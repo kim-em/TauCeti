@@ -12,54 +12,59 @@ import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import Mathlib.Data.Fin.Parity
 import TauCeti.Algebra.Category.ModuleCat.OfHom
 import TauCeti.Data.Fin.FaceSwap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubical modules and their cubical boundary complex
 
-A *cubical module* over a ring `R` is a family of `R`-modules `X n`, one for each `n`, thought of
-as the chains on `n`-dimensional cubes, with
+A _cubical module_ over a ring $`R` is a family of $`R`-modules $`X(n)`, one for each $`n`, thought
+of as the chains on $`n`-dimensional cubes, with
 
-* a face map `face i ε : X (n + 1) → X n` for each coordinate `i` and each endpoint `ε`, the
-  restriction to the face where the `i`-th coordinate is `0` (`ε = false`) or `∞` (`ε = true`),
-  and
-* a degeneracy map `degen i : X n → X (n + 1)` for each coordinate `i`, the pullback along the
-  projection forgetting the `i`-th coordinate,
+* a face map $`\operatorname{face}(i, \varepsilon) : X(n + 1) \to X(n)` for each coordinate $`i` and
+  each endpoint $`\varepsilon`, the restriction to the face where the $`i`-th coordinate is $`0`
+  ({forward_lean}`ε = false`) or $`\infty` ({forward_lean}`ε = true`), and
+* a degeneracy map $`\operatorname{degen}(i) : X(n) \to X(n + 1)` for each coordinate $`i`, the
+  pullback along the projection forgetting the $`i`-th coordinate,
 
-satisfying the cubical identities. The basic example is the family of cycle groups on `Y × □ⁿ`,
-`□ = ℙ¹ ∖ {1}`, meeting all faces properly, whose faces restrict to `xᵢ = 0, ∞` and whose
-degeneracies pull back along the coordinate projections; this is the cubical model of Bloch's
-higher Chow groups.
+satisfying the cubical identities. The basic example is the family of cycle groups on
+$`Y \times \square^n`, $`\square = \mathbb{P}^1 \setminus \{1\}`, meeting all faces properly, whose
+faces restrict to $`x_i = 0, \infty` and whose degeneracies pull back along the coordinate
+projections; this is the cubical model of Bloch's higher Chow groups.
 
-This file defines cubical modules, their morphisms and their (unnormalized) boundary complex,
-with differential `∂ = ∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ^∞)` (coordinates numbered from `0`). Its
-normalization is in `TauCeti.AlgebraicTopology.CubicalModule.Normalized`.
+This file defines cubical modules, their morphisms and their (unnormalized) boundary complex, with
+differential $`\partial = \sum_i (-1)^i (\partial_i^0 - \partial_i^\infty)` (coordinates numbered
+from $`0`). Its normalization is in
+{module -checked}`TauCeti.AlgebraicTopology.CubicalModule.Normalized`.
 
 ## Main definitions
 
-* `TauCeti.CubicalModule`: a cubical object in `R`-modules.
-* `TauCeti.CubicalModule.boundary`: the cubical boundary `∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ^∞)`.
-* `TauCeti.CubicalModule.complex`: the cubical boundary complex.
-* `TauCeti.CubicalModule.Hom`: morphisms of cubical modules, making them a category.
-* `TauCeti.CubicalModule.complexFunctor`: the cubical boundary complex, as a functor.
-* `TauCeti.CubicalModule.const`: the constant cubical module, all of whose faces and degeneracies
-  are the identity.
+* {forward}`TauCeti.CubicalModule`: a cubical object in $`R`-modules.
+* {forward}`TauCeti.CubicalModule.boundary`: the cubical boundary
+  $`\sum_i (-1)^i (\partial_i^0 - \partial_i^\infty)`.
+* {forward}`TauCeti.CubicalModule.complex`: the cubical boundary complex.
+* {forward}`TauCeti.CubicalModule.Hom`: morphisms of cubical modules, making them a category.
+* {forward}`TauCeti.CubicalModule.complexFunctor`: the cubical boundary complex, as a functor.
+* {forward}`TauCeti.CubicalModule.const`: the constant cubical module, all of whose faces and
+  degeneracies are the identity.
 
 ## Main results
 
-* `TauCeti.CubicalModule.boundary_comp_boundary`: `∂ ∘ ∂ = 0`.
+* {forward}`TauCeti.CubicalModule.boundary_comp_boundary`: $`\partial \circ \partial = 0`.
 
 ## Implementation notes
 
-The cubical identities are stated in the form used by `Fin.succAbove` and `Fin.predAbove`: deleting
-the coordinates `i` and `i.succAbove j` of an `(n + 2)`-cube in either order gives the same face,
-which is the single identity `TauCeti.CubicalModule.face_comp_face`, and similarly for the
-degeneracies.
+The cubical identities are stated in the form used by {name}`Fin.succAbove` and
+{name}`Fin.predAbove`: deleting the coordinates $`i` and {forward_lean}`Fin.succAbove i j` of an
+$`(n + 2)`-cube in either order gives the same face, which is the single identity
+{forward}`TauCeti.CubicalModule.face_comp_face`, and similarly for the degeneracies.
 
 ## References
 
-* J. I. Burgos Gil and E. Feliu, *Higher arithmetic Chow groups*, Comment. Math. Helv. 87 (2012),
+* J. I. Burgos Gil and E. Feliu, _Higher arithmetic Chow groups_, Comment. Math. Helv. 87 (2012),
   521–587; arXiv:0907.5169, §1.6 and §2.1.
-* M. Levine, *Bloch's higher Chow groups revisited*, Astérisque 226 (1994), 235–320.
+* M. Levine, _Bloch's higher Chow groups revisited_, Astérisque 226 (1994), 235–320.
 -/
 
 public section
@@ -72,18 +77,20 @@ universe v u
 
 namespace TauCeti
 
-/-- A **cubical module** over `R`: a family of `R`-modules `X n` of `n`-cubes, with face maps at
-the two endpoints `0` (`false`) and `∞` (`true`) of each coordinate and with degeneracy maps,
-satisfying the cubical identities. -/
+/-- A *cubical module* over {lean}`R`: a family of {lean}`R`-modules $`X(n)` of $`n`-cubes, with
+face maps at the two endpoints $`0` ({name}`false`) and $`\infty` ({name}`true`) of each coordinate
+and with degeneracy maps, satisfying the cubical identities. -/
 structure CubicalModule (R : Type u) [Ring R] where
-  /-- The module of `n`-cubes. -/
+  /-- The module of $`n`-cubes. -/
   X : ℕ → ModuleCat.{v} R
-  /-- The face `face i ε : X (n + 1) → X n` in the `i`-th coordinate, at `0` for `ε = false` and
-  at `∞` for `ε = true`. -/
+  /-- The face $`\operatorname{face}(i, \varepsilon) : X(n + 1) \to X(n)` in the {lean}`i`-th
+  coordinate, at $`0` for {lean}`ε = false` and at $`\infty` for {lean}`ε = true`. -/
   face {n : ℕ} (i : Fin (n + 1)) (ε : Bool) : X (n + 1) →ₗ[R] X n
-  /-- The degeneracy `degen i : X n → X (n + 1)` inserting a dummy `i`-th coordinate. -/
+  /-- The degeneracy $`\operatorname{degen}(i) : X(n) \to X(n + 1)` inserting a dummy {lean}`i`-th
+  coordinate. -/
   degen {n : ℕ} (i : Fin (n + 1)) : X n →ₗ[R] X (n + 1)
-  /-- Deleting the coordinates `i` and `i.succAbove j` in either order gives the same face. -/
+  /-- Deleting the coordinates {lean}`i` and {lean}`i.succAbove j` in either order gives the same
+  face. -/
   face_comp_face {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) (ε η : Bool) :
     face j η ∘ₗ face i ε = face (j.predAbove i) ε ∘ₗ face (i.succAbove j) η
   /-- Restricting a degenerate cube to a face in its dummy coordinate recovers the cube. -/
@@ -91,7 +98,7 @@ structure CubicalModule (R : Type u) [Ring R] where
   /-- A face in a coordinate other than the dummy one commutes with the degeneracy. -/
   face_comp_degen {n : ℕ} (j : Fin (n + 2)) (i : Fin (n + 1)) (ε : Bool) :
     face (j.succAbove i) ε ∘ₗ degen j = degen (i.predAbove j) ∘ₗ face i ε
-  /-- Inserting dummy coordinates at `i` and `i.succAbove j` in either order agrees. -/
+  /-- Inserting dummy coordinates at {lean}`i` and {lean}`i.succAbove j` in either order agrees. -/
   degen_comp_degen {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) :
     degen i ∘ₗ degen j = degen (i.succAbove j) ∘ₗ degen (j.predAbove i)
 
@@ -117,7 +124,8 @@ theorem degen_degen {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) (x : A.X n) :
     A.degen i (A.degen j x) = A.degen (i.succAbove j) (A.degen (j.predAbove i) x) :=
   congr($(A.degen_comp_degen i j) x)
 
-/-- The difference `∂ᵢ⁰ - ∂ᵢ^∞` of the two faces in the `i`-th coordinate. -/
+/-- The difference $`\partial_i^0 - \partial_i^\infty` of the two faces in the {lean}`i`-th
+coordinate. -/
 def faceDiff {n : ℕ} (i : Fin (n + 1)) : A.X (n + 1) →ₗ[R] A.X n :=
   A.face i false - A.face i true
 
@@ -134,7 +142,8 @@ theorem faceDiff_comp_faceDiff {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1)) :
     A.face_face i j true true]
   abel
 
-/-- The **cubical boundary** `∂ = ∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ^∞) : X (n + 1) → X n`. -/
+/-- The *cubical boundary*
+$`\partial = \sum_i (-1)^i (\partial_i^0 - \partial_i^\infty) : X(n + 1) \to X(n)`. -/
 def boundary (n : ℕ) : A.X (n + 1) →ₗ[R] A.X n :=
   ∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) • A.faceDiff i
 
@@ -159,8 +168,8 @@ theorem boundary_comp_boundary (n : ℕ) : A.boundary n ∘ₗ A.boundary (n + 1
 theorem boundary_boundary (n : ℕ) (x : A.X (n + 2)) : A.boundary n (A.boundary (n + 1) x) = 0 :=
   congr($(A.boundary_comp_boundary n) x)
 
-/-- The **cubical boundary complex** of a cubical module, with differential
-`∂ = ∑ᵢ (-1)ⁱ (∂ᵢ⁰ - ∂ᵢ^∞)`. -/
+/-- The *cubical boundary complex* of a cubical module, with differential
+$`\partial = \sum_i (-1)^i (\partial_i^0 - \partial_i^\infty)`. -/
 @[expose] def complex : ChainComplex (ModuleCat.{v} R) ℕ :=
   ChainComplex.of A.X (fun n ↦ ModuleCat.ofHom (A.boundary n)) fun n ↦ by
     rw [← ModuleCat.ofHom_comp, A.boundary_comp_boundary]
@@ -181,11 +190,11 @@ theorem complex_d_apply (n : ℕ) (x : A.X (n + 1)) : A.complex.d (n + 1) n x = 
 
 /-! ### Morphisms of cubical modules -/
 
-/-- A **morphism of cubical modules**: linear maps of `n`-cubes, for all `n`, commuting with the
+/-- A *morphism of cubical modules*: linear maps of $`n`-cubes, for all $`n`, commuting with the
 faces and the degeneracies. -/
 @[ext]
 structure Hom (A B : CubicalModule.{v} R) where
-  /-- The linear map on `n`-cubes. -/
+  /-- The linear map on {lean}`n`-cubes. -/
   f (n : ℕ) : A.X n →ₗ[R] B.X n
   /-- The maps commute with the faces. -/
   face_comp_f {n : ℕ} (i : Fin (n + 1)) (ε : Bool) : B.face i ε ∘ₗ f (n + 1) = f n ∘ₗ A.face i ε
@@ -241,7 +250,7 @@ theorem Hom.boundary_comp_f (φ : A ⟶ B) (n : ℕ) :
     B.boundary n ∘ₗ φ.f (n + 1) = φ.f n ∘ₗ A.boundary n :=
   LinearMap.ext φ.boundary_f
 
-/-- The **cubical boundary complex functor**, sending a cubical module to its cubical boundary
+/-- The *cubical boundary complex functor*, sending a cubical module to its cubical boundary
 complex. -/
 @[expose] def complexFunctor : CubicalModule.{v} R ⥤ ChainComplex (ModuleCat.{v} R) ℕ where
   obj A := A.complex
@@ -263,8 +272,8 @@ section const
 
 variable (M : ModuleCat.{v} R)
 
-/-- The **constant cubical module** on `M`: every module of cubes is `M`, and every face and
-degeneracy is the identity. -/
+/-- The *constant cubical module* on {lean}`M`: every module of cubes is {lean}`M`, and every face
+and degeneracy is the identity. -/
 @[expose] def const : CubicalModule.{v} R where
   X _ := M
   face _ _ := .id

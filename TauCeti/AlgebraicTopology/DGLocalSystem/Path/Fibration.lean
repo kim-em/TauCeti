@@ -9,55 +9,63 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Fibration
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.CompositeChange
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Prism
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Append
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the basepoint of the DG local system of a map
 
-For a continuous map `p : E → B` and a point `a ∈ B`, the DG local system of `p` at `a` is the
-chain module `C_*(F'_a)` of the fibre of the Moore-path replacement of `p` over `a`, a right DG
-module over `C_*(Ω_a B)` (`TauCeti.fibrationLocalSystem`). Its basepoint change to `b` is
-`C_*(F'_a) ⊗_{C_*(Ω_a B)} C_*(P_{a→b} B)` (`TauCeti.DGLocalSystem.basepointChange`). This file
-compares it with the DG local system of `p` at `b`: appending Moore paths to the points of the
-fibre, `((e, γ), δ) ↦ (e, γ ⋆ δ)`, is balanced over the loops at `a` and commutes with the loops
-at `b`, so it induces a morphism of DG local systems at `b`
-(`TauCeti.fibrationLocalSystemAppend`)
+For a continuous map $`p : E \to B` and a point $`a \in B`, the DG local system of $`p` at $`a` is
+the chain module $`C_*(F'_a)` of the fibre of the Moore-path replacement of $`p` over $`a`, a right
+DG module over $`C_*(\Omega_a B)` ({name}`TauCeti.fibrationLocalSystem`). Its basepoint change to
+$`b` is $`C_*(F'_a) \otimes_{C_*(\Omega_a B)} C_*(P_{a \to b} B)`
+({name}`TauCeti.DGLocalSystem.basepointChange`). This file compares it with the DG local system of
+$`p` at $`b`: appending Moore paths to the points of the fibre,
+$`((e, \gamma), \delta) \mapsto (e, \gamma \star \delta)`, is balanced over the loops at $`a` and
+commutes with the loops at $`b`, so it induces a morphism of DG local systems at $`b`
+({forward}`TauCeti.fibrationLocalSystemAppend`)
 
-`C_*(F'_a) ⊗_{C_*(Ω_a B)} C_*(P_{a→b} B) ⟶ C_*(F'_b)`, `m ⊗ σ ↦ append_*(m × σ)`.
+$`C_*(F'_a) \otimes_{C_*(\Omega_a B)} C_*(P_{a \to b} B) \longrightarrow C_*(F'_b)`,
+$`m \otimes \sigma \mapsto \operatorname{append}_*(m \times \sigma)`.
 
-It is a quasi-isomorphism as soon as `a` and `b` are joined by a Moore path
-(`TauCeti.isQuasiIso_fibrationLocalSystemAppend`), for every map `p`: no fibration hypothesis is
-needed, because the replacement is always a fibration. So the DG local system of a map is
-independent of the basepoint within a path component, through a specified quasi-isomorphism.
-The morphism is natural in maps over `B` (`TauCeti.fibrationLocalSystemAppend_naturality`) and
+It is a quasi-isomorphism as soon as $`a` and $`b` are joined by a Moore path
+({forward}`TauCeti.isQuasiIso_fibrationLocalSystemAppend`), for every map $`p`: no fibration
+hypothesis is needed, because the replacement is always a fibration. So the DG local system of a map
+is independent of the basepoint within a path component, through a specified quasi-isomorphism. The
+morphism is natural in maps over $`B` ({forward}`TauCeti.fibrationLocalSystemAppend_naturality`) and
 compatible with the composite change of basepoint
-(`TauCeti.tensorPathChainConcat_fibrationLocalSystemAppend`).
+({forward}`TauCeti.tensorPathChainConcat_fibrationLocalSystemAppend`).
 
-The proof shows that source and target are both homotopy retracts of `C_*(F'_a)`, compatibly
-with the morphism. For a Moore path `δ` from `a` to `b`, the source is a homotopy retract through
-`m ⊗ σ ↦ m · ρ_δ(σ)` and `m ↦ m ⊗ [δ]` (`TauCeti.tensorPathChainPoint_tensorPathChainAct`).
-The target is one through appending `δ⁻¹` and appending `δ`, whose composite is homotopic to the
-identity of `F'_b` (`TauCeti.MooreReplacement.Fiber.appendSymmHomotopy`). The morphism sends
-`m ⊗ [δ]` to the push-forward of `m` along appending `δ`, and following it by appending `δ⁻¹`
-gives `m · ρ_δ(σ)` on `m ⊗ σ`, by strict associativity of Moore concatenation. A morphism
-compatible in this way with two homotopy retractions onto the same module is a quasi-isomorphism
-(`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyRetract`).
+The proof shows that source and target are both homotopy retracts of $`C_*(F'_a)`, compatibly with
+the morphism. For a Moore path $`\delta` from $`a` to $`b`, the source is a homotopy retract through
+$`m \otimes \sigma \mapsto m \cdot \rho_{\delta}(\sigma)` and $`m \mapsto m \otimes [\delta]`
+({name}`TauCeti.tensorPathChainPoint_tensorPathChainAct`). The target is one through appending
+$`\delta^{-1}` and appending $`\delta`, whose composite is homotopic to the identity of $`F'_b`
+({name}`TauCeti.MooreReplacement.Fiber.appendSymmHomotopy`). The morphism sends
+$`m \otimes [\delta]` to the push-forward of $`m` along appending $`\delta`, and following it by
+appending $`\delta^{-1}` gives $`m \cdot \rho_{\delta}(\sigma)` on $`m \otimes \sigma`, by strict
+associativity of Moore concatenation. A morphism compatible in this way with two homotopy
+retractions onto the same module is a quasi-isomorphism
+({name}`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyRetract`).
 
 ## Main definitions
 
-* `TauCeti.fibrationLocalSystemAppend R p a b`: the morphism
-  `C_*(F'_a) ⊗_{C_*(Ω_a B)} C_*(P_{a→b} B) ⟶ C_*(F'_b)` of DG local systems at `b`.
+* {forward}`TauCeti.fibrationLocalSystemAppend` applied to $`R`, $`p`, $`a` and $`b`: the morphism
+  $`C_*(F'_a) \otimes_{C_*(\Omega_a B)} C_*(P_{a \to b} B) \longrightarrow C_*(F'_b)` of DG local
+  systems at $`b`.
 
 ## Main results
 
-* `TauCeti.fibrationLocalSystemAppend_tmul`: on pure tensors it is the pairing of chains induced
-  by appending paths.
-* `TauCeti.fibrationLocalSystemAppend_tmul_pathChainPoint`: on `m ⊗ [δ]` it pushes `m` forward
-  along appending `δ`.
-* `TauCeti.isQuasiIso_fibrationLocalSystemAppend`: if `a` and `b` are joined by a Moore path, it
-  is a quasi-isomorphism.
-* `TauCeti.fibrationLocalSystemAppend_naturality`: it is natural in maps over `B`.
-* `TauCeti.tensorPathChainConcat_fibrationLocalSystemAppend`: changing the basepoint from `a` to
-  `b` and then to `c` agrees with changing it from `a` to `c`.
+* {forward}`TauCeti.fibrationLocalSystemAppend_tmul`: on pure tensors it is the pairing of chains
+  induced by appending paths.
+* {forward}`TauCeti.fibrationLocalSystemAppend_tmul_pathChainPoint`: on $`m \otimes [\delta]` it
+  pushes $`m` forward along appending $`\delta`.
+* {forward}`TauCeti.isQuasiIso_fibrationLocalSystemAppend`: if $`a` and $`b` are joined by a Moore
+  path, it is a quasi-isomorphism.
+* {forward}`TauCeti.fibrationLocalSystemAppend_naturality`: it is natural in maps over $`B`.
+* {forward}`TauCeti.tensorPathChainConcat_fibrationLocalSystemAppend`: changing the basepoint from
+  $`a` to $`b` and then to $`c` agrees with changing it from $`a` to $`c`.
 
 ## References
 
@@ -84,13 +92,15 @@ section Append
 
 variable (R) (p : C(E, B)) (a b : B)
 
-/-- **Changing the basepoint of the DG local system of a map**: the morphism of DG local systems
-at `b`
+/-- *Changing the basepoint of the DG local system of a map*: the morphism of DG local systems
+at {lean}`b`
 
-`C_*(F'_a) ⊗_{C_*(Ω_a B)} C_*(P_{a→b} B) ⟶ C_*(F'_b)`, `m ⊗ σ ↦ append_*(m × σ)`,
+$`C_*(F'_a) \otimes_{C_*(\Omega_a B)} C_*(P_{a \to b} B) \longrightarrow C_*(F'_b)`,
+$`m \otimes \sigma \mapsto \operatorname{append}_*(m \times \sigma)`,
 
-from the basepoint change of the DG local system of `p` at `a` to the DG local system of `p` at
-`b`, induced by appending Moore paths to the points of the fibre of the Moore-path replacement. -/
+from the basepoint change of the DG local system of {lean}`p` at {lean}`a` to the DG local system of
+{lean}`p` at {lean}`b`, induced by appending Moore paths to the points of the fibre of the
+Moore-path replacement. -/
 def fibrationLocalSystemAppend :
     tensorBimoduleObj (fibrationLocalSystem R p a) (pathChainBimodule B a b R) ⟶
       fibrationLocalSystem R p b :=
@@ -121,7 +131,8 @@ theorem fibrationLocalSystemAppend_tmul (m : fibrationLocalSystem R p a)
   exact DGBimoduleCat.tensorLift_tmul (M := (fibrationLocalSystem R p a).toScalarBimodule)
     (N := pathChainBimodule B a b R) _ _ _ _ (fun hm hc ↦ cubicalChainPairing_mem _ hm hc) _ m c
 
-/-- On `m ⊗ [δ]`, the change of basepoint pushes `m` forward along appending `δ`. -/
+/-- On $`m \otimes [\delta]`, the change of basepoint pushes {lean}`m` forward along appending
+{lean}`δ`. -/
 theorem fibrationLocalSystemAppend_tmul_pathChainPoint (m : fibrationLocalSystem R p a)
     (δ : MoorePathBetween B a b) :
     fibrationLocalSystemAppend R p a b (tmul R (loopChainAlgebra B a R) m (pathChainPoint R δ)) =
@@ -129,8 +140,10 @@ theorem fibrationLocalSystemAppend_tmul_pathChainPoint (m : fibrationLocalSystem
   rw [fibrationLocalSystemAppend_tmul, pathChainPoint_def, cubicalChainPairing_lof_point_right]
   exact congrArg (fun F ↦ cubicalChainModuleLinearMap R F m) (ContinuousMap.ext fun _ ↦ by simp)
 
-/-- Following the change of basepoint by appending `δ⁻¹` is the map `m ⊗ σ ↦ m · ρ_δ(σ)`, where
-`ρ_δ` appends `δ⁻¹`: on paths, both send `((e, γ), σ)` to `(e, γ ⋆ σ ⋆ δ⁻¹)`. -/
+/-- Following the change of basepoint by appending $`\delta^{-1}` is the map
+$`m \otimes \sigma \mapsto m \cdot \rho_{\delta}(\sigma)`, where $`\rho_{\delta}` appends
+$`\delta^{-1}`: on paths, both send $`((e, \gamma), \sigma)` to
+$`(e, \gamma \star \sigma \star \delta^{-1})`. -/
 theorem cubicalChainModuleLinearMap_appendPath_symm_fibrationLocalSystemAppend
     (δ : MoorePathBetween B a b)
     (z : tensorBimoduleObj (fibrationLocalSystem R p a) (pathChainBimodule B a b R)) :
@@ -153,11 +166,12 @@ theorem cubicalChainModuleLinearMap_appendPath_symm_fibrationLocalSystemAppend
     simp [MoorePath.trans_assoc]
 
 variable (R p a b) in
-/-- **Changing the basepoint of the DG local system of a map is a quasi-isomorphism**: if `a` and
-`b` are joined by a Moore path, the morphism
-`C_*(F'_a) ⊗_{C_*(Ω_a B)} C_*(P_{a→b} B) ⟶ C_*(F'_b)` induced by appending paths is a
-quasi-isomorphism of DG local systems at `b`, for every map `p : E → B`. The hypothesis cannot be
-dropped: without a path from `a` to `b` the source vanishes, while the target need not. -/
+/-- *Changing the basepoint of the DG local system of a map is a quasi-isomorphism*: if {lean}`a`
+and {lean}`b` are joined by a Moore path, the morphism
+$`C_*(F'_a) \otimes_{C_*(\Omega_a B)} C_*(P_{a \to b} B) \longrightarrow C_*(F'_b)` induced by
+appending paths is a quasi-isomorphism of DG local systems at {lean}`b`, for every map
+$`p : E \to B`. The hypothesis cannot be dropped: without a path from {lean}`a` to {lean}`b` the
+source vanishes, while the target need not. -/
 theorem isQuasiIso_fibrationLocalSystemAppend (h : Nonempty (MoorePathBetween B a b)) :
     IsQuasiIso (fibrationLocalSystemAppend R p a b) := by
   obtain ⟨δ⟩ := h
@@ -196,8 +210,9 @@ section Naturality
 
 variable {p : C(E, B)} {p' : C(E', B)} {a b c : B}
 
-/-- **The change of basepoint is natural in maps over `B`**: for a map `h : E → E'` over `B`, it
-commutes with the morphisms of DG local systems induced by `h` at `a` and at `b`. -/
+/-- *The change of basepoint is natural in maps over {lean}`B`*: for a map $`h : E \to E'` over
+{lean}`B`, it commutes with the morphisms of DG local systems induced by {lean}`h` at {lean}`a` and
+at {lean}`b`. -/
 theorem fibrationLocalSystemAppend_naturality (h : C(E, E')) (hh : p'.comp h = p) :
     tensorBimoduleMap (fibrationLocalSystemMap R (b := a) h hh) (𝟙 (pathChainBimodule B a b R)) ≫
         fibrationLocalSystemAppend R p' a b =
@@ -211,10 +226,10 @@ theorem fibrationLocalSystemAppend_naturality (h : C(E, E')) (hh : p'.comp h = p
   exact congrArg (fun F ↦ cubicalChainPairing _ _ R F m σ)
     (ContinuousMap.ext fun q ↦ by simp)
 
-/-- **The change of basepoint is compatible with composite changes of basepoint**: changing the
-basepoint of the DG local system of `p` from `a` to `b` and then from `b` to `c` agrees with
-changing it from `a` to `c`, through the composite change of basepoint
-`(m ⊗ σ) ⊗ τ ↦ m ⊗ (σ ⋆ τ)`. -/
+/-- *The change of basepoint is compatible with composite changes of basepoint*: changing the
+basepoint of the DG local system of {lean}`p` from {lean}`a` to {lean}`b` and then from {lean}`b` to
+{lean}`c` agrees with changing it from {lean}`a` to {lean}`c`, through the composite change of
+basepoint $`(m \otimes \sigma) \otimes \tau \mapsto m \otimes (\sigma \star \tau)`. -/
 theorem tensorPathChainConcat_fibrationLocalSystemAppend :
     tensorPathChainConcat (fibrationLocalSystem R p a) b c ≫
         fibrationLocalSystemAppend R p a c =

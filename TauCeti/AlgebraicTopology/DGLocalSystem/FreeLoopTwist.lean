@@ -8,71 +8,84 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.RankOne
 public import TauCeti.AlgebraicTopology.FundamentalGroup.FreeLoop
 public import TauCeti.Topology.PathSpace.Moore.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twist of a sign character family on the free loop space
 
-Let `χ` be a family of characters `π₁(X, x) →* ℤˣ` of the fundamental groups of a space `X`, and
-`R` a commutative ring. At each point `x` let `o_x` be the rank-one DG local system whose monodromy
-is `χ x` read in `Rˣ`; it is its own inverse. Let `w(γ)` be the sign exponent of a free Moore loop
-`γ`, `0` when `χ` takes the value `1` on `γ` and `-1` otherwise
-(`TauCeti.MooreFreeLoopSpace.signExponent`). The **twist** of `χ` at a free loop `γ` is the
-rank-one local system
+Let $`\chi` be a family of characters $`\pi_1(X, x) \to \mathbb{Z}^\times` of the fundamental groups
+of a space $`X`, and $`R` a commutative ring. At each point $`x` let $`o_x` be the rank-one DG local
+system whose monodromy is $`\chi x` read in $`R^x`; it is its own inverse. Let $`w(\gamma)` be the
+sign exponent of a free Moore loop $`\gamma`, $`0` when $`\chi` takes the value $`1` on $`\gamma`
+and $`-1` otherwise ({name}`TauCeti.MooreFreeLoopSpace.signExponent`). The *twist* of $`\chi` at a
+free loop $`\gamma` is the rank-one local system
 
-`ev₀^*(o⁻¹) ⊗ ev₀^*(o^{-w(γ)})`
+$`\operatorname{ev}_0^*(o^{-1}) \otimes \operatorname{ev}_0^*(o^{-w(\gamma)})`
 
-on `(𝓛X, γ)`, pulled back along the evaluation `ev₀ : 𝓛X → X` at the base point
-(`TauCeti.RankOneLocalSystem.freeLoopTwist`). This is the shape of the orientation factors of the
-degree-zero twist `η₀` of Barraud–Damian–Humilière–Oancea (§4.1): the sign characters of the
-orientation double cover of a vector bundle give `IsCoveringMap.freeLoopSignTwist`, and the
-orientation characters of a manifold give `TauCeti.RankOneLocalSystem.viterboOrientationTwist`.
+on $`(\mathcal{L}X, \gamma)`, pulled back along the evaluation
+$`\operatorname{ev}_0 : \mathcal{L}X \to X` at the base point
+({forward}`TauCeti.RankOneLocalSystem.freeLoopTwist`). This is the shape of the orientation factors
+of the degree-zero twist $`\eta_0` of Barraud–Damian–Humilière–Oancea (§4.1): the sign characters of
+the orientation double cover of a vector bundle give
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Sign")}`IsCoveringMap.freeLoopSignTwist`,
+and the orientation characters of a manifold give
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Orientation.Viterbo")}`TauCeti.RankOneLocalSystem.viterboOrientationTwist`.
 
-When `χ` takes the value `1` on `γ` the twist is `ev₀^* o`, and otherwise it is trivial, because
-`o⁻¹ ⊗ o` is (`TauCeti.RankOneLocalSystem.freeLoopTwist_eq_pullback_of_apply_eq_one`,
-`TauCeti.RankOneLocalSystem.freeLoopTwist_eq_one_of_apply_ne_one`). A loop of free loops acts
-accordingly by `χ` of the loop traced by the base points, or trivially
-(`TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_apply`). The twist is its own inverse, and it is
-trivial when `χ` is trivial at the base point or `2 = 0` in `R`. Along the constant loops it is `o`
-(`TauCeti.RankOneLocalSystem.pullback_constMap_freeLoopTwist`).
+When $`\chi` takes the value $`1` on $`\gamma` the twist is $`\operatorname{ev}_0^* o`, and
+otherwise it is trivial, because $`o^{-1} \otimes o` is
+({forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_eq_pullback_of_apply_eq_one`,
+{forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_eq_one_of_apply_ne_one`). A loop of free loops
+acts accordingly by $`\chi` of the loop traced by the base points, or trivially
+({forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_apply`). The twist is its own inverse, and it
+is trivial when $`\chi` is trivial at the base point or $`2 = 0` in $`R`. Along the constant loops
+it is $`o` ({forward}`TauCeti.RankOneLocalSystem.pullback_constMap_freeLoopTwist`).
 
-The factor `ev₀^*(o^{-w})` is needed to make the twist trivial along rotations. Rotating a free
-loop `γ` once around itself is a loop of free loops based at `γ` whose base points trace `γ`
-(`TauCeti.MooreFreeLoopSpace.rotationLoop`). Along it `ev₀^* o` alone acts by `χ` of `γ`
-(`TauCeti.RankOneLocalSystem.pullback_basepointMap_ofMonodromy_ρ_rotationLoop`), which is not
-trivial when `χ` takes the value `-1` on `γ` and `2 ≠ 0`, while the twist acts trivially along the
-rotation of every loop (`TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_rotationLoop`).
+The factor $`\operatorname{ev}_0^*(o^{-w})` is needed to make the twist trivial along rotations.
+Rotating a free loop $`\gamma` once around itself is a loop of free loops based at $`\gamma` whose
+base points trace $`\gamma` ({name}`TauCeti.MooreFreeLoopSpace.rotationLoop`). Along it
+$`\operatorname{ev}_0^* o` alone acts by $`\chi` of $`\gamma`
+({forward}`TauCeti.RankOneLocalSystem.pullback_basepointMap_ofMonodromy_ρ_rotationLoop`), which is
+not trivial when $`\chi` takes the value $`-1` on $`\gamma` and $`2 \ne 0`, while the twist acts
+trivially along the rotation of every loop
+({forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_rotationLoop`).
 
-The twist is natural under free loop maps: along the free loop map `𝓛f : 𝓛X → 𝓛Y` of a map
-`f : X → Y`, the twist of a family `χ` on `Y` pulls back to the twist of the family `χ (f x) ∘ f_*`
-on `X` (`TauCeti.RankOneLocalSystem.pullback_map_freeLoopTwist`). Since `𝓛f` sends constant loops
-to constant loops, a DG local system `𝓕 ⊗ L` on `𝓛Y`, pulled back along `𝓛f` and then along the
-constant loops `i_X : X → 𝓛X`, is `i_Y^* 𝓕 ⊗ i_Y^* L` pulled back along `f`, naturally in `𝓕`
-(`TauCeti.RankOneLocalSystem.tensorPullbackMapConstMapIso`). Pulling back the local systems of
-`𝓛Q` along the free loop map of the projection of the cotangent bundle of `Q`, after tensoring with
-the degree-zero Viterbo twist, is how the Viterbo isomorphism with DG coefficients transfers them
-to the free loops of the cotangent bundle; these two statements describe that transfer on the twist
-and along the constant loops.
+The twist is natural under free loop maps: along the free loop map
+$`\mathcal{L}f : \mathcal{L}X \to \mathcal{L}Y` of a map $`f : X \to Y`, the twist of a family
+$`\chi` on $`Y` pulls back to the twist of the family $`\chi(f(x)) \circ f_*` on $`X`
+({forward}`TauCeti.RankOneLocalSystem.pullback_map_freeLoopTwist`). Since $`\mathcal{L}f` sends
+constant loops to constant loops, a DG local system $`\mathcal{F} \otimes L` on $`\mathcal{L}Y`,
+pulled back along $`\mathcal{L}f` and then along the constant loops $`i_X : X \to \mathcal{L}X`, is
+$`i_Y^* \mathcal{F} \otimes i_Y^* L` pulled back along $`f`, naturally in $`\mathcal{F}`
+({forward}`TauCeti.RankOneLocalSystem.tensorPullbackMapConstMapIso`). Pulling back the local systems
+of $`\mathcal{L}Q` along the free loop map of the projection of the cotangent bundle of $`Q`, after
+tensoring with the degree-zero Viterbo twist, is how the Viterbo isomorphism with DG coefficients
+transfers them to the free loops of the cotangent bundle; these two statements describe that
+transfer on the twist and along the constant loops.
 
 ## Main definitions
 
-* `TauCeti.RankOneLocalSystem.freeLoopTwist`: the rank-one local system
-  `ev₀^*(o⁻¹) ⊗ ev₀^*(o^{-w})` on the free loop space.
+* {forward}`TauCeti.RankOneLocalSystem.freeLoopTwist`: the rank-one local system
+  $`\operatorname{ev}_0^*(o^{-1}) \otimes \operatorname{ev}_0^*(o^{-w})` on the free loop space.
 
 ## Main results
 
-* `TauCeti.RankOneLocalSystem.freeLoopTwist_eq_pullback_of_apply_eq_one`,
-  `TauCeti.RankOneLocalSystem.freeLoopTwist_eq_one_of_apply_ne_one`: its value on each kind of
-  component.
-* `TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_apply`,
-  `TauCeti.RankOneLocalSystem.monodromy_freeLoopTwist`: its action and its monodromy.
-* `TauCeti.RankOneLocalSystem.pullback_constMap_freeLoopTwist`: along the constant loops it is `o`.
-* `TauCeti.RankOneLocalSystem.pullback_map_freeLoopTwist`: it is natural under free loop maps.
-* `TauCeti.RankOneLocalSystem.pullback_constMap_pullback_map`,
-  `TauCeti.RankOneLocalSystem.tensorPullbackMapConstMapIso`: pulling back along a free loop map and
-  then along the constant loops is pulling back along the constant loops and then along the map,
-  for rank-one local systems and for their tensor products with DG local systems.
-* `TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_rotationLoop`: it is trivial along the rotation of
-  every loop.
+* {forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_eq_pullback_of_apply_eq_one`,
+  {forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_eq_one_of_apply_ne_one`: its value on each kind
+  of component.
+* {forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_apply`,
+  {forward}`TauCeti.RankOneLocalSystem.monodromy_freeLoopTwist`: its action and its monodromy.
+* {forward}`TauCeti.RankOneLocalSystem.pullback_constMap_freeLoopTwist`: along the constant loops it
+  is $`o`.
+* {forward}`TauCeti.RankOneLocalSystem.pullback_map_freeLoopTwist`: it is natural under free loop
+  maps.
+* {forward}`TauCeti.RankOneLocalSystem.pullback_constMap_pullback_map`,
+  {forward}`TauCeti.RankOneLocalSystem.tensorPullbackMapConstMapIso`: pulling back along a free loop
+  map and then along the constant loops is pulling back along the constant loops and then along the
+  map, for rank-one local systems and for their tensor products with DG local systems.
+* {forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_rotationLoop`: it is trivial along the
+  rotation of every loop.
 
 ## References
 
@@ -94,10 +107,11 @@ namespace RankOneLocalSystem
 variable {X : Type*} [TopologicalSpace X] (R : Type*) [CommRing R]
   (χ : ∀ x : X, FundamentalGroup X x →* ℤˣ)
 
-/-- **The twist of a family of sign characters** `χ` at a free loop `γ`: the rank-one local system
-`ev₀^*(o⁻¹) ⊗ ev₀^*(o^{-w(γ)})` on `(𝓛X, γ)`, where `o` is the rank-one local system with monodromy
-`χ` read in `Rˣ`, `w` the sign exponent of `χ` and `ev₀ : 𝓛X → X` the evaluation at the base
-point. -/
+/-- *The twist of a family of sign characters* {lean}`χ` at a free loop {lean}`γ`: the rank-one
+local system $`\operatorname{ev}_0^*(o^{-1}) \otimes \operatorname{ev}_0^*(o^{-w(\gamma)})` on
+$`(\mathcal{L}X, \gamma)`, where $`o` is the rank-one local system with monodromy {lean}`χ` read in
+$`R^x`, $`w` the sign exponent of {lean}`χ` and $`\operatorname{ev}_0 : \mathcal{L}X \to X` the
+evaluation at the base point. -/
 def freeLoopTwist (γ : MooreFreeLoopSpace X) : RankOneLocalSystem (MooreFreeLoopSpace X) γ R :=
   pullback (basepointMap X) (basepointMap_apply γ)
       (ofMonodromy ((Units.map (Int.castRingHom R).toMonoidHom).comp (χ γ.basepoint)))⁻¹ *
@@ -116,7 +130,7 @@ theorem freeLoopTwist_def (γ : MooreFreeLoopSpace X) :
             (-signExponent χ γ)) :=
   (rfl)
 
-/-- **Where `χ` takes the value `1` on `γ`, the twist is `ev₀^* o`.** -/
+/-- *Where {lean}`χ` takes the value $`1` on {lean}`γ`, the twist is $`\operatorname{ev}_0^* o`.* -/
 theorem freeLoopTwist_eq_pullback_of_apply_eq_one {γ : MooreFreeLoopSpace X}
     (h : χ γ.basepoint (MooreLoopSpace.fundamentalGroupHom γ.basepoint γ.toMooreLoop) = 1) :
     freeLoopTwist R χ γ =
@@ -125,8 +139,8 @@ theorem freeLoopTwist_eq_pullback_of_apply_eq_one {γ : MooreFreeLoopSpace X}
   rw [freeLoopTwist_def, (signExponent_eq_zero_iff χ γ).2 h, neg_zero, zpow_zero, map_one, mul_one,
     inv_ofMonodromy_unitsMap_comp]
 
-/-- **Where `χ` takes the value `-1` on `γ`, the twist is trivial**: there it is
-`ev₀^*(o⁻¹ ⊗ o)`. -/
+/-- *Where {lean}`χ` takes the value $`-1` on {lean}`γ`, the twist is trivial*: there it is
+$`\operatorname{ev}_0^*(o^{-1} \otimes o)`. -/
 theorem freeLoopTwist_eq_one_of_apply_ne_one {γ : MooreFreeLoopSpace X}
     (h : χ γ.basepoint (MooreLoopSpace.fundamentalGroupHom γ.basepoint γ.toMooreLoop) ≠ 1) :
     freeLoopTwist R χ γ = 1 := by
@@ -134,9 +148,9 @@ theorem freeLoopTwist_eq_one_of_apply_ne_one {γ : MooreFreeLoopSpace X}
     (signExponent_eq_neg_one_iff χ γ).2 ((Int.units_eq_one_or _).resolve_left h), neg_neg,
     zpow_one, ← map_mul, inv_mul_cancel, map_one]
 
-/-- **The action on the twist**: a loop `Γ` of free loops based at `γ` acts by `χ` of the loop
-`ev₀ ∘ Γ` traced by the base points when `χ` takes the value `1` on `γ`, and trivially
-otherwise. -/
+/-- *The action on the twist*: a loop {lean}`Γ` of free loops based at {lean}`γ` acts by {lean}`χ`
+of the loop $`ev_0 \circ \Gamma` traced by the base points when {lean}`χ` takes the value $`1` on
+{lean}`γ`, and trivially otherwise. -/
 theorem freeLoopTwist_ρ_apply (γ : MooreFreeLoopSpace X)
     (Γ : MooreLoopSpace (MooreFreeLoopSpace X) γ) :
     (freeLoopTwist R χ γ).ρ Γ =
@@ -150,9 +164,9 @@ theorem freeLoopTwist_ρ_apply (γ : MooreFreeLoopSpace X)
       ofMonodromy_unitsMap_comp_ρ_apply]
   · rw [freeLoopTwist_eq_one_of_apply_ne_one h, one_ρ, MonoidHom.one_apply]
 
-/-- The monodromy of the twist: `χ` composed with the map of fundamental groups induced by
-evaluation at the base point, read in `Rˣ`, when `χ` takes the value `1` on `γ`, and trivial
-otherwise. -/
+/-- The monodromy of the twist: {lean}`χ` composed with the map of fundamental groups induced by
+evaluation at the base point, read in $`R^x`, when {lean}`χ` takes the value $`1` on {lean}`γ`, and
+trivial otherwise. -/
 theorem monodromy_freeLoopTwist (γ : MooreFreeLoopSpace X) :
     (freeLoopTwist R χ γ).monodromy =
       if χ γ.basepoint (MooreLoopSpace.fundamentalGroupHom γ.basepoint γ.toMooreLoop) = 1 then
@@ -163,7 +177,7 @@ theorem monodromy_freeLoopTwist (γ : MooreFreeLoopSpace X) :
   · rw [freeLoopTwist_eq_pullback_of_apply_eq_one h, monodromy_pullback, monodromy_ofMonodromy]
   · rw [freeLoopTwist_eq_one_of_apply_ne_one h, monodromy_one]
 
-/-- **The twist is its own inverse.** -/
+/-- *The twist is its own inverse.* -/
 @[simp]
 theorem inv_freeLoopTwist (γ : MooreFreeLoopSpace X) :
     (freeLoopTwist R χ γ)⁻¹ = freeLoopTwist R χ γ := by
@@ -171,8 +185,9 @@ theorem inv_freeLoopTwist (γ : MooreFreeLoopSpace X) :
   · rw [freeLoopTwist_eq_pullback_of_apply_eq_one h, ← map_inv, inv_ofMonodromy_unitsMap_comp]
   · rw [freeLoopTwist_eq_one_of_apply_ne_one h, inv_one]
 
-/-- **The twist is defined over `ℤ`**: extending its coefficients along a ring homomorphism
-`φ : R →+* R'` gives the twist of the same family of sign characters with coefficients in `R'`. -/
+/-- *The twist is defined over $`\mathbb{Z}`*: extending its coefficients along a ring homomorphism
+{lean}`φ : R →+* R'` gives the twist of the same family of sign characters with coefficients in
+{lean}`R'`. -/
 @[simp]
 theorem mapRingHom_freeLoopTwist {R' : Type*} [CommRing R'] (φ : R →+* R')
     (γ : MooreFreeLoopSpace X) : mapRingHom φ (freeLoopTwist R χ γ) = freeLoopTwist R' χ γ := by
@@ -185,7 +200,7 @@ theorem freeLoopTwist_eq_one {γ : MooreFreeLoopSpace X} (h : χ γ.basepoint = 
   rw [freeLoopTwist_def, (ofMonodromy_unitsMap_comp_eq_one_iff _).2 (.inl h), inv_one, one_zpow,
     map_one, one_mul]
 
-/-- **Over a ring of characteristic two the twist is trivial.** -/
+/-- *Over a ring of characteristic two the twist is trivial.* -/
 theorem freeLoopTwist_eq_one_of_two_eq_zero (h2 : (2 : R) = 0) (γ : MooreFreeLoopSpace X) :
     freeLoopTwist R χ γ = 1 := by
   rw [freeLoopTwist_def, (ofMonodromy_unitsMap_comp_eq_one_iff _).2 (.inr h2), inv_one, one_zpow,
@@ -193,10 +208,10 @@ theorem freeLoopTwist_eq_one_of_two_eq_zero (h2 : (2 : R) = 0) (γ : MooreFreeLo
 
 /-! ### Free loop maps -/
 
-/-- **The twist is natural under free loop maps**: the pullback of the twist of a family `ψ` of
-sign characters of `Y` along the free loop map of `f : X → Y` (`TauCeti.MooreFreeLoopSpace.map`) is
-the twist of the pulled-back family `ψ (f x) ∘ f_*` of characters of the fundamental groups of
-`X`. -/
+/-- *The twist is natural under free loop maps*: the pullback of the twist of a family {lean}`ψ` of
+sign characters of {lean}`Y` along the free loop map of $`f : X \to Y`
+({name}`TauCeti.MooreFreeLoopSpace.map`) is the twist of the pulled-back family
+$`\psi(f(x)) \circ f_*` of characters of the fundamental groups of {lean}`X`. -/
 theorem pullback_map_freeLoopTwist {Y : Type*} [TopologicalSpace Y]
     (ψ : ∀ y : Y, FundamentalGroup Y y →* ℤˣ) (f : C(X, Y)) {γ : MooreFreeLoopSpace X}
     {δ : MooreFreeLoopSpace Y} (hf : map f γ = δ) :
@@ -213,8 +228,9 @@ theorem pullback_map_freeLoopTwist {Y : Type*} [TopologicalSpace Y]
 
 /-! ### Constant loops -/
 
-/-- **Along the constant loops the twist is `o`**: its pullback along the inclusion `X → 𝓛X` of the
-constant loops is the rank-one local system with monodromy `χ` read in `Rˣ`. -/
+/-- *Along the constant loops the twist is $`o`*: its pullback along the inclusion
+$`X \to \mathcal{L}X` of the constant loops is the rank-one local system with monodromy {lean}`χ`
+read in $`R^x`. -/
 theorem pullback_constMap_freeLoopTwist (x : X) :
     pullback (constMap X) (constMap_apply x) (freeLoopTwist R χ (const x)) =
       ofMonodromy ((Units.map (Int.castRingHom R).toMonoidHom).comp (χ x)) := by
@@ -230,9 +246,10 @@ section ConstMap
 
 variable {Y : Type*} [TopologicalSpace Y]
 
-/-- **Pulling back along a free loop map and then along the constant loops** is pulling back along
-the constant loops and then along the map: the free loop map of `f : X → Y` sends the constant loop
-at `x` to the constant loop at `f x` (`TauCeti.MooreFreeLoopSpace.map_comp_constMap`). -/
+/-- *Pulling back along a free loop map and then along the constant loops* is pulling back along the
+constant loops and then along the map: the free loop map of $`f : X \to Y` sends the constant loop
+at {lean}`x` to the constant loop at {lean}`f x`
+({name}`TauCeti.MooreFreeLoopSpace.map_comp_constMap`). -/
 @[simp]
 theorem pullback_constMap_pullback_map (f : C(X, Y)) (x : X)
     (L : RankOneLocalSystem (MooreFreeLoopSpace Y) (const (f x)) R) :
@@ -248,11 +265,12 @@ open CategoryTheory
 
 universe uM
 
-/-- **The restriction to the constant loops of a pulled-back tensor product**: for a rank-one local
-system `L` on `(𝓛Y, const (f x))` and a map `f : X → Y`, the DG local system `𝓕 ⊗ L`, pulled back
-along the free loop map of `f` and then along the constant loops of `X`, is `i_Y^* 𝓕 ⊗ i_Y^* L`
-pulled back along `f`, naturally in `𝓕`, where `i_Y : Y → 𝓛Y` is the inclusion of the constant
-loops. -/
+/-- *The restriction to the constant loops of a pulled-back tensor product*: for a rank-one local
+system {lean}`L` on $`(\mathcal{L}Y, \operatorname{const}(f(x)))` and a map $`f : X \to Y`, the DG
+local system $`\mathcal{F} \otimes L`, pulled back along the free loop map of {lean}`f` and then
+along the constant loops of {lean}`X`, is $`i_Y^* \mathcal{F} \otimes i_Y^* L` pulled back along
+{lean}`f`, naturally in $`\mathcal{F}`, where $`i_Y : Y \to \mathcal{L}Y` is the inclusion of the
+constant loops. -/
 def tensorPullbackMapConstMapIso (f : C(X, Y)) (x : X)
     (L : RankOneLocalSystem (MooreFreeLoopSpace Y) (const (f x)) R) :
     L.tensor.{uM} ⋙ DGLocalSystem.pullback R (map f) (map_const f x) ⋙
@@ -272,7 +290,7 @@ def tensorPullbackMapConstMapIso (f : C(X, Y)) (x : X)
     Functor.associator _ _ _ ≪≫
     Functor.isoWhiskerLeft _ (tensorPullbackIso f rfl _).symm
 
-/-- The component of `tensorPullbackMapConstMapIso` at `𝓕`. -/
+/-- The component of {name}`tensorPullbackMapConstMapIso` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorPullbackMapConstMapIso_hom_app (f : C(X, Y)) (x : X)
     (L : RankOneLocalSystem (MooreFreeLoopSpace Y) (const (f x)) R)
@@ -296,7 +314,7 @@ theorem tensorPullbackMapConstMapIso_hom_app (f : C(X, Y)) (x : X)
     Functor.whiskerLeft_app, Functor.associator_hom_app, Functor.associator_inv_app, Iso.symm_hom,
     eqToIso.hom, eqToHom_app, Category.id_comp]
 
-/-- The component of the inverse of `tensorPullbackMapConstMapIso` at `𝓕`. -/
+/-- The component of the inverse of {name}`tensorPullbackMapConstMapIso` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorPullbackMapConstMapIso_inv_app (f : C(X, Y)) (x : X)
     (L : RankOneLocalSystem (MooreFreeLoopSpace Y) (const (f x)) R)
@@ -324,8 +342,8 @@ end ConstMap
 
 /-! ### The rotation of a loop -/
 
-/-- **Along the rotation of a loop `γ`, the pullback `ev₀^* o` acts by `χ` of `γ`**, since the
-base points of the rotation loop trace `γ`. -/
+/-- *Along the rotation of a loop {lean}`γ`, the pullback $`\operatorname{ev}_0^* o` acts by
+{lean}`χ` of {lean}`γ`*, since the base points of the rotation loop trace {lean}`γ`. -/
 theorem pullback_basepointMap_ofMonodromy_ρ_rotationLoop (γ : MooreFreeLoopSpace X) :
     (pullback (basepointMap X) (basepointMap_apply γ)
         (ofMonodromy ((Units.map (Int.castRingHom R).toMonoidHom).comp (χ γ.basepoint)))).ρ
@@ -334,9 +352,10 @@ theorem pullback_basepointMap_ofMonodromy_ρ_rotationLoop (γ : MooreFreeLoopSpa
         (χ γ.basepoint (MooreLoopSpace.fundamentalGroupHom γ.basepoint γ.toMooreLoop)) := by
   rw [pullback_ρ_apply, map_basepointMap_rotationLoop, ofMonodromy_unitsMap_comp_ρ_apply]
 
-/-- **The pullback `ev₀^* o` alone is nontrivial along the rotation of a loop on which `χ` is not
-`1`**, over a ring in which `2 ≠ 0`. So the factor `ev₀^*(o^{-w})` of the twist is needed to make
-it trivial along rotations (`TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_rotationLoop`). -/
+/-- *The pullback $`\operatorname{ev}_0^* o` alone is nontrivial along the rotation of a loop on
+which {lean}`χ` is not $`1`*, over a ring in which $`2 \ne 0`. So the factor
+$`\operatorname{ev}_0^*(o^{-w})` of the twist is needed to make it trivial along rotations
+({forward}`TauCeti.RankOneLocalSystem.freeLoopTwist_ρ_rotationLoop`). -/
 theorem pullback_basepointMap_ofMonodromy_ρ_rotationLoop_ne_one (h2 : (2 : R) ≠ 0)
     {γ : MooreFreeLoopSpace X}
     (h : χ γ.basepoint (MooreLoopSpace.fundamentalGroupHom γ.basepoint γ.toMooreLoop) ≠ 1) :
@@ -346,7 +365,7 @@ theorem pullback_basepointMap_ofMonodromy_ρ_rotationLoop_ne_one (h2 : (2 : R) �
   rw [pullback_basepointMap_ofMonodromy_ρ_rotationLoop, Ne, Int.unitsMap_castRingHom_eq_one_iff]
   exact not_or_intro h h2
 
-/-- **The twist is trivial along the rotation of every loop.** -/
+/-- *The twist is trivial along the rotation of every loop.* -/
 @[simp]
 theorem freeLoopTwist_ρ_rotationLoop (γ : MooreFreeLoopSpace X) :
     (freeLoopTwist R χ γ).ρ γ.rotationLoop = 1 := by

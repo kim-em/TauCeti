@@ -10,41 +10,48 @@ public import Mathlib.Algebra.Homology.HomologicalComplex
 public import Mathlib.AlgebraicTopology.SimplicialSet.Basic
 public import Mathlib.Algebra.Ring.NegOnePow
 import Mathlib.Algebra.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain maps out of the normalized chains of standard simplices
 
-The normalized chain complex `N_*(Δ[n])` of the standard `n`-simplex is free on its nondegenerate
-simplices, which are the nonempty subsets `J ⊆ {0, …, n}`: the generator `e_J` sits in homological
-degree `#J - 1`, and `∂ e_J = ∑_{j ∈ J} (-1) ^ #{s ∈ J | s < j} e_{J \ {j}}`. For a cochain
-complex `K` of modules, a chain map from `N_*(Δ[n])` to the good truncation `τ_{≥ 0} K` therefore
-amounts to elements `g J` of `K` in cohomological degree `1 - #J`, one for each nonempty `J`, with
+The normalized chain complex $`N_*(\Delta[n])` of the standard $`n`-simplex is free on its
+nondegenerate simplices, which are the nonempty subsets $`J \subseteq \{0, \ldots, n\}`: the
+generator $`e_J` sits in homological degree $`\#J - 1`, and
+$`\partial e_J = \sum_{j \in J} (-1)^{\#\{s \in J \mid s < j\}} e_{J \setminus \{j\}}`. For a
+cochain complex $`K` of modules, a chain map from $`N_*(\Delta[n])` to the good truncation
+$`\tau_{\ge 0} K` therefore amounts to elements $`g(J)` of $`K` in cohomological degree $`1 - \#J`,
+one for each nonempty $`J`, with
 
-`d (g J) = ∑_{j ∈ J} (-1) ^ #{s ∈ J | s < j} • g (J \ {j})`,
+$`d(g(J)) = \sum_{j \in J} (-1)^{\#\{s \in J \mid s < j\}} \cdot g(J \setminus \{j\})`,
 
-where the term for the empty set is zero; for a singleton `J` this says that `g J` is a cycle of
-degree zero, as the truncation requires. A monotone map `α : [m] → [n]` acts on such families by
-`(α^* g) J = g (α J)` when `α` is injective on `J`, and `0` otherwise, which is how it acts on
-normalized chains. This gives a simplicial set `K.simplexChainMaps`: the normalized-chain
-description of the simplicial set that the Dold–Kan correspondence attaches to `τ_{≥ 0} K`
-(`CochainComplex.simplexChainMapsIso`). The right mapping spaces of a differential graded nerve
-are computed by it (`TauCeti.dgNerve.rightMappingSpaceIso`).
+where the term for the empty set is zero; for a singleton $`J` this says that $`g(J)` is a cycle of
+degree zero, as the truncation requires. A monotone map $`\alpha : [m] \to [n]` acts on such
+families by $`(\alpha^* g)(J) = g(\alpha(J))` when $`\alpha` is injective on $`J`, and $`0`
+otherwise, which is how it acts on normalized chains. This gives a simplicial set
+{forward}`CochainComplex.simplexChainMaps` of $`K`: the normalized-chain description of the
+simplicial set that the Dold–Kan correspondence attaches to $`\tau_{\ge 0} K`
+({name (scope := "TauCeti.AlgebraicTopology.DoldKan.Simplices")}`CochainComplex.simplexChainMapsIso`).
+The right mapping spaces of a differential graded nerve are computed by it
+({name (scope := "TauCeti.AlgebraicTopology.DGNerve.RightMappingSpace")}`TauCeti.dgNerve.rightMappingSpaceIso`).
 
-We record a family `g` as a function of all finite sets `J` and all degrees `d`, required to
-vanish unless `J` is nonempty and `d + #J = 1`. This avoids degree casts: the value at `J` in the
-wrong degree is zero rather than undefined.
+We record a family $`g` as a function of all finite sets $`J` and all degrees $`d`, required to
+vanish unless $`J` is nonempty and $`d + \#J = 1`. This avoids degree casts: the value at $`J` in
+the wrong degree is zero rather than undefined.
 
 ## Main definitions
 
-* `CochainComplex.SimplexChainMap K n`: the chain maps from `N_*(Δ[n])` to `τ_{≥ 0} K`, by their
-  values on the nondegenerate simplices.
-* `CochainComplex.SimplexChainMap.map`: their pullback along a monotone map.
-* `CochainComplex.simplexChainMaps K`: the simplicial set they form.
+* {forward}`CochainComplex.SimplexChainMap` of $`K` and $`n`: the chain maps from $`N_*(\Delta[n])`
+  to $`\tau_{\ge 0} K`, by their values on the nondegenerate simplices.
+* {forward}`CochainComplex.SimplexChainMap.map`: their pullback along a monotone map.
+* {forward}`CochainComplex.simplexChainMaps` of $`K`: the simplicial set they form.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Section 1.2.3 and Remark 1.3.1.12.
-* P. Goerss and J. Jardine, *Simplicial homotopy theory*, Section III.2.
+* J. Lurie, _Higher Algebra_, Section 1.2.3 and Remark 1.3.1.12.
+* P. Goerss and J. Jardine, _Simplicial homotopy theory_, Section III.2.
 -/
 
 public section
@@ -57,20 +64,22 @@ namespace CochainComplex
 
 variable {R : Type u} [Ring R] (K : CochainComplex (ModuleCat.{v} R) ℤ)
 
-/-- A chain map from the normalized chains of the standard `n`-simplex to the good truncation
-`τ_{≥ 0}` of a cochain complex `K` of modules, given by its values on the nondegenerate simplices:
-for each nonempty set `J` of vertices, an element `val J (1 - #J)` of `K` whose differential is
-the alternating sum of the values on the faces of `J`. The values in all other degrees, and on the
-empty set, vanish. -/
+/-- A chain map from the normalized chains of the standard {lean}`n`-simplex to the good truncation
+$`\tau_{\ge 0}` of a cochain complex {lean}`K` of modules, given by its values on the nondegenerate
+simplices: for each nonempty set $`J` of vertices, an element
+{forward}`CochainComplex.SimplexChainMap.val` at $`J` in degree $`1 - \#J` of {lean}`K` whose
+differential is the alternating sum of the values on the faces of $`J`. The values in all other
+degrees, and on the empty set, vanish. -/
 @[ext]
 structure SimplexChainMap (n : ℕ) : Type v where
-  /-- The value on the simplex with vertex set `J`, in cohomological degree `d`. -/
+  /-- The value on the simplex with vertex set $`J`, in cohomological degree {lean}`d`. -/
   val : Finset (Fin (n + 1)) → ∀ d : ℤ, K.X d
-  /-- The value on `J` vanishes outside cohomological degree `1 - #J`. -/
+  /-- The value on {lean}`J` vanishes outside cohomological degree {lean}`1 - #J`. -/
   val_eq_zero_of_ne (J : Finset (Fin (n + 1))) (d : ℤ) (h : d + #J ≠ 1) : val J d = 0
   /-- The value on the empty set vanishes. -/
   val_empty : val ∅ 1 = 0
-  /-- The differential of the value on `J` is the alternating sum of the values on its faces. -/
+  /-- The differential of the value on {lean}`J` is the alternating sum of the values on its faces.
+-/
   d_val (J : Finset (Fin (n + 1))) (d : ℤ) :
     (K.d d (d + 1)).hom (val J d) =
       ∑ j ∈ J, (#{s ∈ J | s < j} : ℤ).negOnePow • val (J.erase j) (d + 1)
@@ -87,8 +96,8 @@ theorem val_empty' (g : K.SimplexChainMap n) (d : ℤ) : g.val ∅ d = 0 := by
     exact g.val_empty
   · exact g.val_eq_zero_of_ne _ _ (by simpa using hd)
 
-/-- The differential of the value on `J`, with its target degree given by an equation: it is the
-alternating sum of the values on the faces of `J`. -/
+/-- The differential of the value on {lean}`J`, with its target degree given by an equation: it is
+the alternating sum of the values on the faces of {lean}`J`. -/
 theorem d_val_of_eq (g : K.SimplexChainMap n) (J : Finset (Fin (n + 1))) {d d' : ℤ}
     (h : d + 1 = d') :
     (K.d d d').hom (g.val J d) =
@@ -101,9 +110,9 @@ theorem d_val_singleton (g : K.SimplexChainMap n) (j : Fin (n + 1)) (d : ℤ) :
     (K.d d (d + 1)).hom (g.val {j} d) = 0 := by
   simp [g.d_val]
 
-/-- If a monotone map is not injective on `J`, the alternating sum over the faces of `J` of the
-values of the pullback vanishes: the two faces omitting two consecutive vertices of `J` with the
-same image cancel, and every other face is still not mapped injectively. -/
+/-- If a monotone map is not injective on {lean}`J`, the alternating sum over the faces of {lean}`J`
+of the values of the pullback vanishes: the two faces omitting two consecutive vertices of {lean}`J`
+with the same image cancel, and every other face is still not mapped injectively. -/
 private theorem sum_faces_eq_zero_of_not_injOn (g : K.SimplexChainMap n)
     (α : Fin (m + 1) →o Fin (n + 1)) {J : Finset (Fin (m + 1))} (hJ : #(J.image α) ≠ #J)
     (d : ℤ) :
@@ -164,8 +173,8 @@ private theorem sum_faces_eq_zero_of_not_injOn (g : K.SimplexChainMap n)
   rw [himage, hcard, hsign, Nat.cast_add, Nat.cast_one, Int.negOnePow_succ, Units.neg_smul,
     add_neg_cancel]
 
-/-- The pullback of a simplex chain map along a monotone map `α`: its value on `J` is the value
-on the image of `J` when `α` is injective on `J`, and zero otherwise. -/
+/-- The pullback of a simplex chain map along a monotone map {lean}`α`: its value on $`J` is the
+value on the image of $`J` when {lean}`α` is injective on $`J`, and zero otherwise. -/
 noncomputable def map (g : K.SimplexChainMap n) (α : Fin (m + 1) →o Fin (n + 1)) :
     K.SimplexChainMap m where
   val J d := if #(J.image α) = #J then g.val (J.image α) d else 0
@@ -194,7 +203,7 @@ noncomputable def map (g : K.SimplexChainMap n) (α : Fin (m + 1) →o Fin (n + 
       rw [himage, hcount]
     · rw [ite_eq_right hα, map_zero, sum_faces_eq_zero_of_not_injOn g α hα]
 
-/-- The value of a pullback on `J`. -/
+/-- The value of a pullback on {lean}`J`. -/
 theorem map_val (g : K.SimplexChainMap n) (α : Fin (m + 1) →o Fin (n + 1))
     (J : Finset (Fin (m + 1))) (d : ℤ) :
     (g.map α).val J d = if #(J.image α) = #J then g.val (J.image α) d else 0 :=
@@ -206,7 +215,8 @@ theorem map_id (g : K.SimplexChainMap n) : g.map OrderHom.id = g := by
   ext J d
   simp [map_val]
 
-/-- Pulling back along `α` and then along `β` is pulling back along `α ∘ β`. -/
+/-- Pulling back along {lean}`α` and then along {lean}`β` is pulling back along
+$`\alpha \circ \beta`. -/
 @[simp]
 theorem map_map {k : ℕ} (g : K.SimplexChainMap n) (α : Fin (m + 1) →o Fin (n + 1))
     (β : Fin (k + 1) →o Fin (m + 1)) : (g.map α).map β = g.map (α.comp β) := by
@@ -223,8 +233,8 @@ theorem map_map {k : ℕ} (g : K.SimplexChainMap n) (α : Fin (m + 1) →o Fin (
 end SimplexChainMap
 
 /-- The simplicial set of chain maps from the normalized chains of the standard simplices to the
-good truncation `τ_{≥ 0} K`: its `n`-simplices are `K.SimplexChainMap n`, and a monotone map acts
-by `CochainComplex.SimplexChainMap.map`. -/
+good truncation $`\tau_{\ge 0} K`: its $`n`-simplices are the terms of {lean}`K.SimplexChainMap`
+at $`n`, and a monotone map acts by {name}`CochainComplex.SimplexChainMap.map`. -/
 -- Exposed so that the `n`-simplices are definitionally `K.SimplexChainMap n` downstream, where
 -- right mapping spaces are identified with this simplicial set simplex by simplex.
 @[expose] noncomputable def simplexChainMaps : SSet.{v} where
@@ -237,7 +247,8 @@ by `CochainComplex.SimplexChainMap.map`. -/
     ext x : 3
     exact (x.map_map _ _).symm
 
-/-- A simplicial operator acts on `K.simplexChainMaps` by `CochainComplex.SimplexChainMap.map`. -/
+/-- A simplicial operator acts on {lean}`K.simplexChainMaps` by
+{name}`CochainComplex.SimplexChainMap.map`. -/
 @[simp]
 theorem simplexChainMaps_map_apply {Δ Δ' : SimplexCategoryᵒᵖ} (f : Δ ⟶ Δ')
     (g : K.simplexChainMaps.obj Δ) :

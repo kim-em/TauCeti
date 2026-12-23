@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.DoldKan.FunctorGamma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The functor `Γ₀` on the summands of its splitting
+# The functor $`\Gamma_0` on the summands of its splitting
 
-The simplicial object `Γ₀.obj K` attached to a chain complex `K` comes with a splitting
-`Γ₀.splitting K` whose summand indexed by an epimorphism `[m] ⟶ [k]` is `K.X k`. The map of
-simplicial objects induced by a chain map `f : K ⟶ K'` acts on each summand by the component of
-`f` in the corresponding degree (`AlgebraicTopology.DoldKan.Γ₀.map_app_on_summand`).
+The simplicial object $`\Gamma_0(K)` attached to a chain complex $`K` comes with a splitting
+{forward}`AlgebraicTopology.DoldKan.Γ₀.splitting` of $`K` whose summand indexed by an epimorphism
+$`[m] \longrightarrow [k]` is {name}`HomologicalComplex.X` of $`K` at $`k`. The map of simplicial
+objects induced by a chain map $`f : K \longrightarrow K'` acts on each summand by the component of
+$`f` in the corresponding degree ({forward}`AlgebraicTopology.DoldKan.Γ₀.map_app_on_summand`).
 -/
 
 public section
@@ -24,9 +28,9 @@ namespace AlgebraicTopology.DoldKan.Γ₀
 
 variable {C : Type*} [Category* C] [Preadditive C] [HasFiniteCoproducts C]
 
-/-- On the summand of `Γ₀.obj K` indexed by `A`, the map induced by a chain map `f : K ⟶ K'` is
-the component of `f` in degree `A.1.unop.len`, followed by the inclusion of the summand of
-`Γ₀.obj K'` indexed by `A`. -/
+/-- On the summand of {lean}`Γ₀.obj K` indexed by {lean}`A`, the map induced by a chain map
+$`f : K \longrightarrow K'` is the component of {lean}`f` in degree {lean}`A.1.unop.len`, followed
+by the inclusion of the summand of {lean}`Γ₀.obj K'` indexed by {lean}`A`. -/
 @[reassoc]
 lemma map_app_on_summand {K K' : ChainComplex C ℕ} (f : K ⟶ K') (Δ : SimplexCategoryᵒᵖ)
     (A : Splitting.IndexSet Δ) :

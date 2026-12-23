@@ -7,28 +7,31 @@ module
 
 public import TauCeti.AlgebraicTopology.DGNerve.RightMappingSpace
 public import TauCeti.AlgebraicTopology.Quasicategory.LocallySmall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small mapping models for the differential graded nerve
 
-The dg nerve of a category with objects in universe `u` and Hom complexes in universe `v`
-is locally `v`-small, independently of `u`. Its right mapping space between `X` and `Y`
-has the small Kan model obtained by applying good truncation and Dold–Kan to
-`dgHomComplex R X Y`. Thus the object type need not be small in the universe of the
-mapping homotopy types, as required when studying accessibility of derived enhancements.
+The dg nerve of a category with objects in universe $`u` and Hom complexes in universe $`v` is
+locally $`v`-small, independently of $`u`. Its right mapping space between $`X` and $`Y` has the
+small Kan model obtained by applying good truncation and Dold–Kan to
+$`\operatorname{dgHomComplex}(R, X, Y)`. Thus the object type need not be small in the universe of
+the mapping homotopy types, as required when studying accessibility of derived enhancements.
 
-`TauCeti.dgNerve.rightMappingSpaceSmallModel` retains this particular model and its
+{forward}`TauCeti.dgNerve.rightMappingSpaceSmallModel` retains this particular model and its
 comparison maps, rather than making an unrelated choice of a small model at each pair.
 It uses the existing normalized-chain comparison
-`TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet`; the only additional universe
-comparison inserts or removes an `ULift` wrapper. No smallness hypothesis on the
+{name}`TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet`; the only additional universe
+comparison inserts or removes an {name}`ULift` wrapper. No smallness hypothesis on the
 objects, boundedness hypothesis on the Hom complexes, or passage to the homotopy
 category is used.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Remark 1.3.1.12.
-* J. Lurie, *Higher Topos Theory*, Corollary 5.4.1.5 and Proposition 5.4.1.7.
+* J. Lurie, _Higher Algebra_, Remark 1.3.1.12.
+* J. Lurie, _Higher Topos Theory_, Corollary 5.4.1.5 and Proposition 5.4.1.7.
 -/
 
 public section
@@ -52,7 +55,7 @@ noncomputable def rightMappingSpaceSmallModel (X Y : C) :
     (rightMappingSpaceIsoCochainToSSet X Y).symm
 
 /-- The chosen small model is the Dold–Kan construction on the good truncation of
-`Hom(X, Y)`, with cycles in degree zero. -/
+$`\operatorname{Hom}(X, Y)`, with cycles in degree zero. -/
 @[simp]
 theorem rightMappingSpaceSmallModel_model (X Y : C) :
     (rightMappingSpaceSmallModel (R := R) X Y).model =

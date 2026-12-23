@@ -22,12 +22,13 @@ face, with the value of the cochain on the front face of $`\sigma` as coefficien
 simplex of $`A` lie in $`A`, and this gives the two cap products of a pair, in which the chains are
 relative:
 
-* $`H^p(X; L) \longrightarrow (H_n(X, A; K) \longrightarrow H_q(X, A; L \otimes K))` ({forward}`TopPair.absoluteCap`): the back face of a
-  simplex of $`A` lies in $`A`, so capping with any cochain preserves the chains of $`A`, and
-  descends to the relative chains;
-* $`H^p(X, A; L) \longrightarrow (H_n(X, A; K) \longrightarrow H_q(X; L \otimes K))` ({forward}`TopPair.directCap`): a relative cochain
-  vanishes on the front face of a simplex of $`A`, so capping with it kills the chains of $`A`, and
-  the cap product of a relative cochain with a relative chain is an absolute chain.
+* $`H^p(X; L) \longrightarrow (H_n(X, A; K) \longrightarrow H_q(X, A; L \otimes K))`
+  ({forward}`TopPair.absoluteCap`): the back face of a simplex of $`A` lies in $`A`, so capping with
+  any cochain preserves the chains of $`A`, and descends to the relative chains;
+* $`H^p(X, A; L) \longrightarrow (H_n(X, A; K) \longrightarrow H_q(X; L \otimes K))`
+  ({forward}`TopPair.directCap`): a relative cochain vanishes on the front face of a simplex of
+  $`A`, so capping with it kills the chains of $`A`, and the cap product of a relative cochain with
+  a relative chain is an absolute chain.
 
 Here $`p + q = n`, the relative cochains are those vanishing on the simplices of $`A`
 ({name}`TopPair.directCochainComplex`), and the relative chains are the quotient of the chains of
@@ -38,26 +39,32 @@ They are compatible with the maps of the long exact sequences of the pair that r
 absolute cap product. For $`x \in H_n(X; K)`, $`y \in H_n(X, A; K)`, $`\alpha \in H^p(X; L)` and
 $`\beta \in H^p(X, A; L)`, with $`j` the maps from absolute to relative (co)homology:
 
-* $`j_* x \frown \alpha = j_* (x \frown \alpha)` ({forward}`TopPair.twistedHomologyπ_comp_absoluteCap`);
+* $`j_* x \frown \alpha = j_* (x \frown \alpha)`
+  ({forward}`TopPair.twistedHomologyπ_comp_absoluteCap`);
 * $`j_* x \frown \beta = x \frown j^* \beta` ({forward}`TopPair.twistedHomologyπ_comp_directCap`);
 * $`y \frown j^* \beta = j_* (y \frown \beta)` ({forward}`TopPair.absoluteCap_directCohomologyπ`).
 
-They are also compatible with the connecting maps $`\partial` of homology and $`\delta` of cohomology of the
-pair. For $`y \in H_{n+1}(X, A; K)`, $`\alpha \in H^p(X; L)` and $`\gamma \in H^p(A; L|A)`, with $`i : A \longrightarrow X`
-the inclusion and after the identification $`L|A \otimes K|A \cong (L \otimes K)|A`:
+They are also compatible with the connecting maps $`\partial` of homology and $`\delta` of
+cohomology of the pair. For $`y \in H_{n+1}(X, A; K)`, $`\alpha \in H^p(X; L)` and
+$`\gamma \in H^p(A; L|A)`, with $`i : A \longrightarrow X` the inclusion and after the
+identification $`L|A \otimes K|A \cong (L \otimes K)|A`:
 
-* $`\partial(y \frown \alpha) = (-1)^p (\partial y \frown \alpha|A)` ({forward}`TopPair.absoluteCap_comp_twistedHomologyδ`);
-* $`y \frown \delta\gamma = i_* (\partial y \frown \gamma)` ({forward}`TopPair.directCap_directCohomologyδ`).
+* $`\partial(y \frown \alpha) = (-1)^p (\partial y \frown \alpha|A)`
+  ({forward}`TopPair.absoluteCap_comp_twistedHomologyδ`);
+* $`y \frown \delta\gamma = i_* (\partial y \frown \gamma)`
+  ({forward}`TopPair.directCap_directCohomologyδ`).
 
 These are the squares, commuting up to sign, of the ladders of long exact sequences of the pair
 along which Poincaré–Lefschetz duality is deduced from Poincaré duality. The chain-level input is
 the projection formula for the inclusion of $`A`
 ({name}`TauCeti.LocalCoefficientSystem.twistedChainComplexMap_f_capChain`).
 
-Capping relative cohomology with the relative fundamental class of a compact manifold with
-boundary, with coefficients in its orientation system, gives the twisted Poincaré–Lefschetz
-duality maps $`H^p(M, \partial M; L) \longrightarrow H_q(M; L \otimes o)` and $`H^p(M; L) \longrightarrow H_q(M, \partial M; L \otimes o)`, which no
-hypothesis on the fibres of $`L` restricts. The relative cap product {name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Cap")}`TopPair.twistedCap` instead
+Capping relative cohomology with the relative fundamental class of a compact manifold with boundary,
+with coefficients in its orientation system, gives the twisted Poincaré–Lefschetz duality maps
+$`H^p(M, \partial M; L) \longrightarrow H_q(M; L \otimes o)` and
+$`H^p(M; L) \longrightarrow H_q(M, \partial M; L \otimes o)`, which no hypothesis on the fibres of
+$`L` restricts. The relative cap product
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Cap")}`TopPair.twistedCap` instead
 caps with cochains that are homomorphisms out of twisted chains into a fixed module, which carry
 coefficients in the dual system.
 
@@ -96,8 +103,8 @@ variable {R : Type (max v w)} [CommRing R] (P : TopPair.{v})
 
 section Subspace
 
-/-- A class $`y \in H_{n+1}(X, A; K)` is the class of a relative cycle $`z` lifting to a chain $`y'` of
-$`X` whose boundary is the image of a cycle $`w` of $`A` representing $`\partial y`. -/
+/-- A class $`y \in H_{n+1}(X, A; K)` is the class of a relative cycle $`z` lifting to a chain $`y'`
+of $`X` whose boundary is the image of a cycle $`w` of $`A` representing $`\partial y`. -/
 private lemma exists_twistedHomologyδ_eq_homologyπ (n : ℕ) (y : P.twistedHomology K (n + 1)) :
     ∃ (w : (P.subspaceSystem K).twistedChainComplex.cycles n)
       (y' : K.twistedChainComplex.X (n + 1)) (z : (P.twistedChainComplex K).cycles (n + 1)),
@@ -117,8 +124,9 @@ private lemma exists_twistedHomologyδ_eq_homologyπ (n : ℕ) (y : P.twistedHom
   exact ⟨w, y', z, hdy', hπy', hz, hw⟩
 
 /-- For a cochain {lean}`γ'` of $`X` restricting to a cocycle {lean}`g` of $`A` and a cycle
-{lean}`w` of $`A`, the image in $`X` of the cycle $`w \frown g` is $`i_* w \frown \gamma'`, after the identification
-$`L|A \otimes K|A \cong (L \otimes K)|A`: the projection formula for the inclusion $`i` of $`A`. -/
+{lean}`w` of $`A`, the image in $`X` of the cycle $`w \frown g` is $`i_* w \frown \gamma'`, after
+the identification $`L|A \otimes K|A \cong (L \otimes K)|A`: the projection formula for the
+inclusion $`i` of $`A`. -/
 private lemma twistedChainComplexMap_f_iCycles_cyclesMap_capCycles (p q n : ℕ) (h : p + q = n)
     (γ' : L.cochainComplex.X p) (g : (P.subspaceSystem L).cochainComplex.cycles p)
     (hγ' : ((cochainComplexPullback P.map L).f p).hom γ' =
@@ -226,7 +234,8 @@ lemma twistedChainComplexπ_f_absoluteCapChain (p q n : ℕ) (h : p + q = n)
   exact twistedChainComplexπ_f_absoluteCapChainAux P L K p q n h c
 
 /-- *The cap product of the cohomology of $`X` with values in {lean}`L` and the relative homology of
-$`(X, A)` twisted by {lean}`K`*, $`H^p(X; L) \longrightarrow (H_n(X, A; K) \longrightarrow H_q(X, A; L \otimes K))` for $`p + q = n`,
+$`(X, A)` twisted by {lean}`K`*,
+$`H^p(X; L) \longrightarrow (H_n(X, A; K) \longrightarrow H_q(X, A; L \otimes K))` for $`p + q = n`,
 {lean}`R`-linear in the cohomology class. -/
 def absoluteCap (p q n : ℕ) (h : p + q = n) :
     L.cohomology p →ₗ[R] (P.twistedHomology K n ⟶ P.twistedHomology (L ⊗ K) q) :=
@@ -249,8 +258,8 @@ lemma absoluteCap_homologyπ (p q n : ℕ) (h : p + q = n) (c : L.cochainComplex
   (P.absoluteCapProduct L K).cap_homologyπ p q n h c
 
 /-- *The relative cap product extends the absolute one*: for $`x \in H_n(X; K)` and
-$`\alpha \in H^p(X; L)`, the image of $`x` in relative homology, capped with {lean}`α`, is the image of
-$`x \frown \alpha`. -/
+$`\alpha \in H^p(X; L)`, the image of $`x` in relative homology, capped with {lean}`α`, is the image
+of $`x \frown \alpha`. -/
 @[reassoc (attr := simp)]
 lemma twistedHomologyπ_comp_absoluteCap (p q n : ℕ) (h : p + q = n) (α : L.cohomology p) :
     P.twistedHomologyπ K n ≫ P.absoluteCap L K p q n h α =
@@ -259,8 +268,9 @@ lemma twistedHomologyπ_comp_absoluteCap (p q n : ℕ) (h : p + q = n) (α : L.c
     absoluteCapProduct]
   exact (LocalCoefficientSystem.capProduct L K).homologyMap_comp_descend_cap _ _ _ _ p q n h α
 
-/-- The boundary of $`y' \frown a`, for a cocycle {lean}`a` of $`X` and a chain {lean}`y'` of $`X` whose
-boundary is the image of a cycle {lean}`w` of $`A`, is $`(-1)^p` times the image of $`w \frown a|A`. -/
+/-- The boundary of $`y' \frown a`, for a cocycle {lean}`a` of $`X` and a chain {lean}`y'` of $`X`
+whose boundary is the image of a cycle {lean}`w` of $`A`, is $`(-1)^p` times the image of
+$`w \frown a|A`. -/
 private lemma twistedChainComplexMap_f_iCycles_capCycles (p q n : ℕ) (h : p + q = n)
     (a : L.cochainComplex.cycles p) (y' : K.twistedChainComplex.X (n + 1))
     (w : (P.subspaceSystem K).twistedChainComplex.cycles n)
@@ -287,8 +297,9 @@ private lemma twistedChainComplexMap_f_iCycles_capCycles (p q n : ℕ) (h : p + 
   simp
 
 /-- *The relative cap product and the connecting map*: for $`y \in H_{n+1}(X, A; K)` and
-$`\alpha \in H^p(X; L)` with $`p + q = n`, $`\partial(y \frown \alpha) = (-1)^p (\partial y \frown \alpha|A)` in $`H_q(A; (L \otimes K)|A)`, after the
-identification $`L|A \otimes K|A \cong (L \otimes K)|A`. -/
+$`\alpha \in H^p(X; L)` with $`p + q = n`,
+$`\partial(y \frown \alpha) = (-1)^p (\partial y \frown \alpha|A)` in $`H_q(A; (L \otimes K)|A)`,
+after the identification $`L|A \otimes K|A \cong (L \otimes K)|A`. -/
 theorem absoluteCap_comp_twistedHomologyδ (p q n : ℕ) (h : p + q = n) (α : L.cohomology p) :
     P.absoluteCap L K p (q + 1) (n + 1) (by omega) α ≫ P.twistedHomologyδ (L ⊗ K) (q + 1) q =
       ((-1 : ℤ) ^ p) • (P.twistedHomologyδ K (n + 1) n ≫
@@ -361,7 +372,8 @@ private lemma twistedChainComplexπ_f_directCapChainAux (p q n : ℕ) (h : p + q
 /-- *The cap product of relative {lean}`L`-valued cochains of $`(X, A)` with relative
 {lean}`K`-twisted chains of $`(X, A)`*, with values in absolute chains of $`X` twisted by
 $`L \otimes K`: the descent to relative chains of the absolute cap product with cochains vanishing
-on $`A`. It satisfies the boundary formula $`\partial(x \frown c) = (-1)^p (\partial x \frown c - x \frown \delta c)`. -/
+on $`A`. It satisfies the boundary formula
+$`\partial(x \frown c) = (-1)^p (\partial x \frown c - x \frown \delta c)`. -/
 def directCapProduct :
     CapProduct R (P.directCochainComplex L) (P.twistedChainComplex K) (L ⊗ K).twistedChainComplex :=
   ((LocalCoefficientSystem.capProduct L K).comp (P.directCochainComplexι L) (𝟙 _) (𝟙 _)).descend
@@ -369,8 +381,8 @@ def directCapProduct :
       simpa using twistedChainComplexπ_f_directCapChainAux P L K p q n h c
 
 /-- *The cap product of a relative cochain on chains*: the class of a chain $`x` of $`X`, capped
-with a relative cochain {lean}`c`, is $`x \frown c`, the cap product of $`x` with {lean}`c` read as a
-cochain of $`X`. -/
+with a relative cochain {lean}`c`, is $`x \frown c`, the cap product of $`x` with {lean}`c` read as
+a cochain of $`X`. -/
 @[reassoc (attr := simp)]
 lemma twistedChainComplexπ_f_directCapChain (p q n : ℕ) (h : p + q = n)
     (c : (P.directCochainComplex L).X p) :
@@ -381,8 +393,9 @@ lemma twistedChainComplexπ_f_directCapChain (p q n : ℕ) (h : p + q = n)
   exact twistedChainComplexπ_f_directCapChainAux P L K p q n h c
 
 /-- *The cap product of the relative cohomology of $`(X, A)` with values in {lean}`L` and the
-relative homology of $`(X, A)` twisted by {lean}`K`*, $`H^p(X, A; L) \longrightarrow (H_n(X, A; K) \longrightarrow H_q(X; L \otimes K))`
-for $`p + q = n`, {lean}`R`-linear in the cohomology class. -/
+relative homology of $`(X, A)` twisted by {lean}`K`*,
+$`H^p(X, A; L) \longrightarrow (H_n(X, A; K) \longrightarrow H_q(X; L \otimes K))` for $`p + q = n`,
+{lean}`R`-linear in the cohomology class. -/
 def directCap (p q n : ℕ) (h : p + q = n) :
     P.directCohomology L p →ₗ[R] (P.twistedHomology K n ⟶ (L ⊗ K).twistedHomology q) :=
   (P.directCapProduct L K).cap p q n h
@@ -402,9 +415,9 @@ lemma directCap_homologyπ (p q n : ℕ) (h : p + q = n) (c : (P.directCochainCo
       (P.directCapProduct L K).capCycles p q n h c ≫ (L ⊗ K).twistedChainComplex.homologyπ q :=
   (P.directCapProduct L K).cap_homologyπ p q n h c
 
-/-- *Capping with a relative class*: for $`x \in H_n(X; K)` and $`\beta \in H^p(X, A; L)`, the image of $`x` in
-relative homology, capped with {lean}`β`, is $`x` capped with the image of {lean}`β` in the
-cohomology of $`X`. -/
+/-- *Capping with a relative class*: for $`x \in H_n(X; K)` and $`\beta \in H^p(X, A; L)`, the image
+of $`x` in relative homology, capped with {lean}`β`, is $`x` capped with the image of {lean}`β` in
+the cohomology of $`X`. -/
 @[reassoc (attr := simp)]
 lemma twistedHomologyπ_comp_directCap (p q n : ℕ) (h : p + q = n)
     (β : P.directCohomology L p) :
@@ -415,9 +428,9 @@ lemma twistedHomologyπ_comp_directCap (p q n : ℕ) (h : p + q = n)
     (LocalCoefficientSystem.capProduct L K) (P.directCochainComplexι L)
     (P.twistedChainComplexπ K) (𝟙 _) (fun p q n h c ↦ by simp) p q n h β).symm
 
-/-- *The two relative cap products agree*: for $`y \in H_n(X, A; K)` and $`\beta \in H^p(X, A; L)`, $`y`
-capped with the image of {lean}`β` in the cohomology of $`X` is the image in relative homology of
-$`y \frown \beta`. -/
+/-- *The two relative cap products agree*: for $`y \in H_n(X, A; K)` and $`\beta \in H^p(X, A; L)`,
+$`y` capped with the image of {lean}`β` in the cohomology of $`X` is the image in relative homology
+of $`y \frown \beta`. -/
 @[simp]
 lemma absoluteCap_directCohomologyπ (p q n : ℕ) (h : p + q = n) (β : P.directCohomology L p) :
     P.absoluteCap L K p q n h (P.directCohomologyπ L p β) =
@@ -432,8 +445,8 @@ lemma absoluteCap_directCohomologyπ (p q n : ℕ) (h : p + q = n) (β : P.direc
 /-- For a cochain {lean}`γ'` of $`X` whose restriction to $`A` is a cocycle {lean}`g` and whose
 coboundary is a relative cocycle {lean}`r`, and a chain {lean}`y'` of $`X` lifting a relative cycle
 {lean}`z` and whose boundary is the image of a cycle {lean}`w` of $`A`, the cycles $`z \frown r` and
-$`i_* (w \frown g)` of $`X` differ by the boundary of $`-(-1)^p (y' \frown \gamma')`: by the boundary formula,
-$`y' \frown \delta\gamma' - \partial y' \frown \gamma'` is that boundary. -/
+$`i_* (w \frown g)` of $`X` differ by the boundary of $`-(-1)^p (y' \frown \gamma')`: by the
+boundary formula, $`y' \frown \delta\gamma' - \partial y' \frown \gamma'` is that boundary. -/
 private lemma iCycles_capCycles_sub_iCycles_cyclesMap (p q n : ℕ) (h : p + q = n)
     (r : (P.directCochainComplex L).cycles (p + 1)) (γ' : L.cochainComplex.X p)
     (g : (P.subspaceSystem L).cochainComplex.cycles p)
@@ -478,10 +491,11 @@ private lemma iCycles_capCycles_sub_iCycles_cyclesMap (p q n : ℕ) (h : p + q =
     map_zsmul, e₄]
   simp [smul_smul, ← mul_pow]
 
-/-- *The relative cap product and the connecting maps*: for $`y \in H_{n+1}(X, A; K)` and $`\gamma \in H^p(A; L|A)`
-with $`p + q = n`, $`y \frown \delta\gamma = i_* (\partial y \frown \gamma)` in $`H_q(X; L \otimes K)`, where $`\delta\gamma \in H^{p+1}(X, A; L)` is the
-connecting map of cohomology, $`i : A \longrightarrow X` the inclusion, and
-$`L|A \otimes K|A \cong (L \otimes K)|A`. -/
+/-- *The relative cap product and the connecting maps*: for $`y \in H_{n+1}(X, A; K)` and
+$`\gamma \in H^p(A; L|A)` with $`p + q = n`,
+$`y \frown \delta\gamma = i_* (\partial y \frown \gamma)` in $`H_q(X; L \otimes K)`, where
+$`\delta\gamma \in H^{p+1}(X, A; L)` is the connecting map of cohomology, $`i : A \longrightarrow X`
+the inclusion, and $`L|A \otimes K|A \cong (L \otimes K)|A`. -/
 theorem directCap_directCohomologyδ (p q n : ℕ) (h : p + q = n)
     (γ : (P.subspaceSystem L).cohomology p) :
     P.directCap L K (p + 1) q (n + 1) (by omega) ((P.directCohomologyδ L p (p + 1)) γ) =

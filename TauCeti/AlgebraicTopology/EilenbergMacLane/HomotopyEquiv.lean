@@ -7,33 +7,38 @@ module
 
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Degree
 public import TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Asphericity and the `K(G, 1)` and `K(G, n)` properties are homotopy invariants
+# Asphericity and the $`K(G, 1)` and $`K(G, n)` properties are homotopy invariants
 
 Both properties are stated at a base point, but neither depends on it
-(`TauCeti.IsAspherical.of_basepoint`, `TauCeti.IsEilenbergMacLaneSpaceOne.of_basepoint`): an
-aspherical space is path connected, so base-point change identifies its homotopy groups at any two
-points. With that, homotopy invariance follows from the invariance of the homotopy groups
-themselves, since a homotopy equivalence carries no base point with it.
+({name}`TauCeti.IsAspherical.of_basepoint`,
+{name}`TauCeti.IsEilenbergMacLaneSpaceOne.of_basepoint`): an aspherical space is path connected, so
+base-point change identifies its homotopy groups at any two points. With that, homotopy invariance
+follows from the invariance of the homotopy groups themselves, since a homotopy equivalence carries
+no base point with it.
 
-The same argument applies in every degree to the `K(G, n)` property
-`TauCeti.IsEilenbergMacLaneSpace`.
+The same argument applies in every degree to the $`K(G, n)` property
+{name}`TauCeti.IsEilenbergMacLaneSpace`.
 
 These are the canonical invariance statements for these properties. In particular they cover a
-homeomorphism `e : X ≃ₜ Y`, through `e.toHomotopyEquiv`, at any base point of `Y`.
+homeomorphism $`e : X \simeq_{t} Y`, through {name}`Homeomorph.toHomotopyEquiv` of $`e`, at any base
+point of $`Y`.
 
 ## Main declarations
 
-* `TauCeti.IsAspherical.of_homotopyEquiv`: **asphericity is a homotopy invariant.**
-* `TauCeti.IsEilenbergMacLaneSpaceOne.of_homotopyEquiv`: **being a `K(G, 1)` space is a homotopy
-  invariant.**
-* `TauCeti.IsEilenbergMacLaneSpace.of_homotopyEquiv`: **being a `K(G, n)` space is a homotopy
-  invariant.**
+* {forward}`TauCeti.IsAspherical.of_homotopyEquiv`: *asphericity is a homotopy invariant.*
+* {forward}`TauCeti.IsEilenbergMacLaneSpaceOne.of_homotopyEquiv`: *being a $`K(G, 1)` space is a
+  homotopy invariant.*
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.of_homotopyEquiv`: *being a $`K(G, n)` space is a
+  homotopy invariant.*
 
 ## References
 
-Compare Section 1.B of [hatcher02].
+Compare Section 1.B of \[hatcher02\].
 -/
 
 public section
@@ -46,7 +51,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X}
 
 namespace IsAspherical
 
-/-- **Asphericity is a homotopy invariant.** A space homotopy equivalent to an aspherical space
+/-- *Asphericity is a homotopy invariant.* A space homotopy equivalent to an aspherical space
 is aspherical, at every base point. -/
 theorem of_homotopyEquiv (h : IsAspherical X x) (e : X ≃ₕ Y) (y : Y) : IsAspherical Y y := by
   let : PathConnectedSpace X := h.pathConnectedSpace
@@ -61,7 +66,7 @@ namespace IsEilenbergMacLaneSpaceOne
 
 variable {G : Type*} [Group G]
 
-/-- **Being an Eilenberg--Mac Lane space of type `K(G, 1)` is a homotopy invariant.** -/
+/-- *Being an Eilenberg--Mac Lane space of type $`K(G, 1)` is a homotopy invariant.* -/
 theorem of_homotopyEquiv (h : IsEilenbergMacLaneSpaceOne G X x) (e : X ≃ₕ Y) (y : Y) :
     IsEilenbergMacLaneSpaceOne G Y y := by
   let : PathConnectedSpace X := h.isAspherical.pathConnectedSpace
@@ -75,7 +80,7 @@ namespace IsEilenbergMacLaneSpace
 
 variable {G : Type*} [Group G] {n : ℕ} [NeZero n]
 
-/-- **Being an Eilenberg--Mac Lane space of type `K(G, n)` is a homotopy invariant**, at every
+/-- *Being an Eilenberg--Mac Lane space of type $`K(G, n)` is a homotopy invariant*, at every
 base point of the homotopy equivalent space. -/
 theorem of_homotopyEquiv (h : IsEilenbergMacLaneSpace G n X x) (e : X ≃ₕ Y) (y : Y) :
     IsEilenbergMacLaneSpace G n Y y := by

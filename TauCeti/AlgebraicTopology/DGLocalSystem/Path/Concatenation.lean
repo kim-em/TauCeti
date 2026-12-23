@@ -11,47 +11,53 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Pairing
 public import TauCeti.Algebra.Homology.DG.Bimodule.QuasiIso
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Associator
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concatenation of the chain bimodules of Moore paths
 
-For points `a`, `b` and `c` of a space `B`, concatenation of Moore paths
-`P_{a→b} B × P_{b→c} B → P_{a→c} B` is balanced over the loops at `b` and commutes with the
-loops at `a` acting in front and those at `c` acting behind. On normalized cubical chains it
-therefore induces a morphism of differential graded `(C_*(Ω_a B), C_*(Ω_c B))`-bimodules
+For points $`a`, $`b` and $`c` of a space $`B`, concatenation of Moore paths
+$`P_{a\to b} B \times P_{b\to c} B \to P_{a\to c} B` is balanced over the loops at $`b` and commutes
+with the loops at $`a` acting in front and those at $`c` acting behind. On normalized cubical chains
+it therefore induces a morphism of differential graded
+$`(C_*(\Omega_a B), C_*(\Omega_c B))`-bimodules
 
-`C_*(P_{a→b} B) ⊗_{C_*(Ω_b B)} C_*(P_{b→c} B) → C_*(P_{a→c} B)`,
+$`C_*(P_{a\to b} B) \otimes_{C_*(\Omega_b B)} C_*(P_{b\to c} B) \to C_*(P_{a\to c} B)`,
 
-sending `σ ⊗ τ` to the concatenation of the cubes `σ` and `τ`. Since concatenation of Moore paths
-is strictly associative, so is this composition of bimodules, through the associator of tensor
-products.
+sending $`\sigma \otimes \tau` to the concatenation of the cubes $`\sigma` and $`\tau`. Since
+concatenation of Moore paths is strictly associative, so is this composition of bimodules, through
+the associator of tensor products.
 
-The chain bimodule `C_*(P_{b→b'} B)` changes the basepoint of a DG local system from `b` to `b'`,
-by derived tensor product. The composition morphism relates two successive changes of basepoint,
-along paths from `a` to `b` and from `b` to `c`, to the change along paths from `a` to `c`.
+The chain bimodule $`C_*(P_{b\to b'} B)` changes the basepoint of a DG local system from $`b` to
+$`b'`, by derived tensor product. The composition morphism relates two successive changes of
+basepoint, along paths from $`a` to $`b` and from $`b` to $`c`, to the change along paths from $`a`
+to $`c`.
 
-When `a` and `b` are joined by a Moore path, the composition is a quasi-isomorphism of right DG
-modules over `C_*(Ω_c B)`. For `c = a` its target is the chains on the loops at `a`, so the
-bimodule of paths from `b` back to `a` reverses, up to quasi-isomorphism, the change of basepoint
-along the paths from `a` to `b`.
+When $`a` and $`b` are joined by a Moore path, the composition is a quasi-isomorphism of right DG
+modules over $`C_*(\Omega_c B)`. For $`c = a` its target is the chains on the loops at $`a`, so the
+bimodule of paths from $`b` back to $`a` reverses, up to quasi-isomorphism, the change of basepoint
+along the paths from $`a` to $`b`.
 
 ## Main definitions
 
-* `TauCeti.pathChainConcat B a b c R`: the composition morphism
-  `C_*(P_{a→b} B) ⊗_{C_*(Ω_b B)} C_*(P_{b→c} B) ⟶ C_*(P_{a→c} B)`.
+* {forward}`TauCeti.pathChainConcat` applied to $`B`, $`a`, $`b`, $`c` and $`R`: the composition
+  morphism
+  $`C_*(P_{a\to b} B) \otimes_{C_*(\Omega_b B)} C_*(P_{b\to c} B) \longrightarrow C_*(P_{a\to c} B)`.
 
 ## Main results
 
-* `TauCeti.pathChainConcat_tmul`: on pure tensors, the composition is the pairing of cubical
-  chains induced by concatenation of Moore paths.
-* `TauCeti.pathChainConcat_tmul_ofCube`: the composition concatenates cubes pointwise.
-* `TauCeti.pathChainConcat_tmul_pathChainPoint_left`: concatenating the `0`-chain of a path `γ`
-  with a chain prepends `γ` to it.
-* `TauCeti.pathChainConcat_tmul_pathChainPoint`: concatenating the `0`-chains of `δ` and `δ'` gives
-  the `0`-chain of `δ ⋆ δ'`.
-* `TauCeti.pathChainConcat_assoc`: the composition is associative.
-* `TauCeti.isQuasiIso_pathChainConcat`: if `a` and `b` are joined by a Moore path, the composition
-  is a quasi-isomorphism of right DG modules.
+* {forward}`TauCeti.pathChainConcat_tmul`: on pure tensors, the composition is the pairing of
+  cubical chains induced by concatenation of Moore paths.
+* {forward}`TauCeti.pathChainConcat_tmul_ofCube`: the composition concatenates cubes pointwise.
+* {forward}`TauCeti.pathChainConcat_tmul_pathChainPoint_left`: concatenating the $`0`-chain of a
+  path $`\gamma` with a chain prepends $`\gamma` to it.
+* {forward}`TauCeti.pathChainConcat_tmul_pathChainPoint`: concatenating the $`0`-chains of $`\delta`
+  and $`\delta'` gives the $`0`-chain of $`\delta \star \delta'`.
+* {forward}`TauCeti.pathChainConcat_assoc`: the composition is associative.
+* {forward}`TauCeti.isQuasiIso_pathChainConcat`: if $`a` and $`b` are joined by a Moore path, the
+  composition is a quasi-isomorphism of right DG modules.
 
 ## References
 
@@ -78,9 +84,10 @@ private def concatMap :
     C(MoorePathBetween B a b × MoorePathBetween B b c, MoorePathBetween B a c) :=
   ⟨fun p ↦ p.1.trans p.2, MoorePathBetween.continuous_trans⟩
 
-/-- **Concatenation of the chain bimodules of Moore paths**: the morphism of DG
-`(C_*(Ω_a B), C_*(Ω_c B))`-bimodules
-`C_*(P_{a→b} B) ⊗_{C_*(Ω_b B)} C_*(P_{b→c} B) ⟶ C_*(P_{a→c} B)` induced by concatenation. -/
+/-- *Concatenation of the chain bimodules of Moore paths*: the morphism of DG
+$`(C_*(\Omega_a B), C_*(\Omega_c B))`-bimodules
+$`C_*(P_{a\to b} B) \otimes_{C_*(\Omega_b B)} C_*(P_{b\to c} B) \longrightarrow C_*(P_{a\to c} B)`
+induced by concatenation. -/
 def pathChainConcat :
     DGBimoduleCat.tensorObj (pathChainBimodule B a b R) (pathChainBimodule B b c R) ⟶
       pathChainBimodule B a c R :=
@@ -91,7 +98,7 @@ def pathChainConcat :
 
 variable {B a b c d R}
 
-/-- **The composition is the concatenation pairing**: on a pure tensor `m ⊗ n`, it is the
+/-- *The composition is the concatenation pairing*: on a pure tensor $`m \otimes n`, it is the
 pairing of cubical chains induced by concatenation of Moore paths. -/
 @[simp]
 theorem pathChainConcat_tmul
@@ -102,8 +109,9 @@ theorem pathChainConcat_tmul
         ⟨fun p ↦ p.1.trans p.2, MoorePathBetween.continuous_trans⟩ m n :=
   cubicalChainTensorHom_tmul _ _ _ _ m n
 
-/-- **The composition concatenates cubes**: on cubes `σ` of paths from `a` to `b` and `τ` of
-paths from `b` to `c`, it is the cube of the concatenations `σ(s).trans τ(t)`. -/
+/-- *The composition concatenates cubes*: on cubes {lean}`σ` of paths from {lean}`a` to {lean}`b`
+and {lean}`τ` of paths from {lean}`b` to {lean}`c`, it is the cube of the concatenations
+$`\operatorname{trans}(\sigma(s), \tau(t))`. -/
 theorem pathChainConcat_tmul_ofCube {p q : ℕ} (σ : SingularCube (MoorePathBetween B a b) p)
     (τ : SingularCube (MoorePathBetween B b c) q) :
     pathChainConcat B a b c R (tmul R (loopChainAlgebra B b R)
@@ -119,9 +127,9 @@ theorem pathChainConcat_tmul_ofCube {p q : ℕ} (σ : SingularCube (MoorePathBet
   refine ContinuousMap.ext fun x ↦ ?_
   simp only [ContinuousMap.comp_apply, SingularCube.crossProduct_apply, ContinuousMap.coe_mk]
 
-/-- **The composition of path bimodules is associative**: composing paths from `a` to `b`, from
-`b` to `c` and from `c` to `d` in either order gives the same chains, through the associator of
-tensor products. -/
+/-- *The composition of path bimodules is associative*: composing paths from {lean}`a` to {lean}`b`,
+from {lean}`b` to {lean}`c` and from {lean}`c` to {lean}`d` in either order gives the same chains,
+through the associator of tensor products. -/
 theorem pathChainConcat_assoc :
     DGBimoduleCat.tensorMap (pathChainConcat B a b c R) (𝟙 (pathChainBimodule B c d R)) ≫
         pathChainConcat B a c d R =
@@ -144,12 +152,14 @@ theorem pathChainConcat_assoc :
       (fun _ _ _ ↦ MoorePathBetween.trans_assoc _ _ _) m n o
   | ha x y hx hy => simp only [add_tmul, map_add, hx, hy]
 
-/-- Prepending the reversal of `γ` to a path from `a` to `b`, read as a loop at `b`. -/
+/-- Prepending the reversal of {lean}`γ` to a path from {lean}`a` to {lean}`b`, read as a loop at
+{lean}`b`. -/
 private def retraceLoop (γ : MoorePathBetween B a b) :
     C(MoorePathBetween B a b, MooreLoopSpace B b) :=
   ((MoorePathBetween.loopHomeomorph b).symm).toContinuousMap.comp (γ.symm.prepend b)
 
-/-- Prepending `γ⁻¹` to a concatenation `m ⋆ n` is the left action on `n` of the loops `γ⁻¹ ⋆ m`. -/
+/-- Prepending $`\gamma^{-1}` to a concatenation $`m \star n` is the left action on {lean}`n` of the
+loops $`\gamma^{-1} \star m`. -/
 private theorem pathChainPrepend_symm_concat (γ : MoorePathBetween B a b)
     (m : cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R)
     (n : cubicalChainModule (MoorePathBetween B b c) (MooreLoopSpace B c) R) :
@@ -164,7 +174,8 @@ private theorem pathChainPrepend_symm_concat (γ : MoorePathBetween B a b)
   exact MoorePathBetween.ext (by simp [retraceLoop, MoorePathBetween.toMoorePath_leftAct,
     MoorePath.trans_assoc])
 
-/-- The loops `γ⁻¹ ⋆ m` act on the point `γ` by prepending `γ⁻¹` and then `γ` to `m`. -/
+/-- The loops $`\gamma^{-1} \star m` act on the point {lean}`γ` by prepending $`\gamma^{-1}` and
+then {lean}`γ` to {lean}`m`. -/
 private theorem op_smul_pathChainPoint (γ : MoorePathBetween B a b)
     (m : cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R) :
     op (cubicalChainModuleEquiv _ (MooreLoopSpace B b) R
@@ -179,7 +190,8 @@ private theorem op_smul_pathChainPoint (γ : MoorePathBetween B a b)
   refine congrArg (fun F ↦ cubicalChainModuleLinearMap R F m) (ContinuousMap.ext fun σ ↦ ?_)
   exact MoorePathBetween.ext (by simp [retraceLoop, MoorePathBetween.toMoorePath_rightAct])
 
-/-- Concatenating the `0`-chain of `γ` with a chain `y` prepends `γ` to `y`. -/
+/-- Concatenating the $`0`-chain of {lean}`γ` with a chain {lean}`y` prepends {lean}`γ` to
+{lean}`y`. -/
 theorem pathChainConcat_tmul_pathChainPoint_left (γ : MoorePathBetween B a b)
     (y : cubicalChainModule (MoorePathBetween B b c) (MooreLoopSpace B c) R) :
     pathChainConcat B a b c R (tmul R (loopChainAlgebra B b R) (pathChainPoint R γ) y) =
@@ -188,7 +200,8 @@ theorem pathChainConcat_tmul_pathChainPoint_left (γ : MoorePathBetween B a b)
     pathChainPrepend_apply]
   exact congrArg (fun F ↦ cubicalChainModuleLinearMap R F y) (ContinuousMap.ext fun _ ↦ by simp)
 
-/-- Concatenating the `0`-chains of `δ` and `δ'` gives the `0`-chain of `δ ⋆ δ'`. -/
+/-- Concatenating the $`0`-chains of {lean}`δ` and {lean}`δ'` gives the $`0`-chain of
+$`\delta \star \delta'`. -/
 @[simp]
 theorem pathChainConcat_tmul_pathChainPoint (δ : MoorePathBetween B a b)
     (δ' : MoorePathBetween B b c) :
@@ -200,8 +213,8 @@ theorem pathChainConcat_tmul_pathChainPoint (δ : MoorePathBetween B a b)
   exact congrArg (fun σ ↦ cubicalChainModuleLof _ (MooreLoopSpace B c) R 0
     (NormalizedCubicalChain.ofCube _ R σ)) (ContinuousMap.ext fun _ ↦ by simp)
 
-/-- Concatenating, prepending `γ⁻¹` and tensoring with the point `γ` is, by the balancing
-relation, prepending `γ⁻¹` and then `γ` on the first factor. -/
+/-- Concatenating, prepending $`\gamma^{-1}` and tensoring with the point {lean}`γ` is, by the
+balancing relation, prepending $`\gamma^{-1}` and then {lean}`γ` on the first factor. -/
 private theorem tmul_pathChainPoint_pathChainPrepend_symm_concat (γ : MoorePathBetween B a b)
     (m : cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R)
     (n : cubicalChainModule (MoorePathBetween B b c) (MooreLoopSpace B c) R) :
@@ -211,13 +224,14 @@ private theorem tmul_pathChainPoint_pathChainPrepend_symm_concat (γ : MoorePath
         (pathChainPrepend R γ b (pathChainPrepend R γ.symm b m)) n := by
   rw [pathChainPrepend_symm_concat, ← balance, op_smul_pathChainPoint]
 
-/-- **Concatenation of path bimodules is a quasi-isomorphism** of right DG modules over
-`C_*(Ω_c B)`, as soon as `a` and `b` are joined by a Moore path:
-`C_*(P_{a→b} B) ⊗_{C_*(Ω_b B)} C_*(P_{b→c} B) → C_*(P_{a→c} B)` induces an isomorphism on
-cohomology. For `c = a` the target is the chains on the Moore paths from `a` to itself, that is on
-the loops at `a`: the bimodule of paths from `b` back to `a` reverses a change of basepoint along
-paths from `a` to `b`. The hypothesis cannot be dropped: without a path from `a` to `b` the source
-vanishes, while the target need not. -/
+/-- *Concatenation of path bimodules is a quasi-isomorphism* of right DG modules over
+$`C_*(\Omega_c B)`, as soon as {lean}`a` and {lean}`b` are joined by a Moore path:
+$`C_*(P_{a\to b} B) \otimes_{C_*(\Omega_b B)} C_*(P_{b\to c} B) \to C_*(P_{a\to c} B)` induces an
+isomorphism on cohomology. For $`c = a` the target is the chains on the Moore paths from {lean}`a`
+to itself, that is on the loops at {lean}`a`: the bimodule of paths from {lean}`b` back to {lean}`a`
+reverses a change of basepoint along paths from {lean}`a` to {lean}`b`. The hypothesis cannot be
+dropped: without a path from {lean}`a` to {lean}`b` the source vanishes, while the target need not.
+-/
 theorem isQuasiIso_pathChainConcat (h : Nonempty (MoorePathBetween B a b)) :
     DGRightModuleCat.IsQuasiIso
       (DGBimoduleCat.forgetToRightModuleCat.map (pathChainConcat B a b c R)) := by

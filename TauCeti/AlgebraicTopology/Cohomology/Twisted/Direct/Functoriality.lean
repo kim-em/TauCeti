@@ -8,53 +8,62 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Relative
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
 import TauCeti.Algebra.Homology.HomologySequenceLemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of relative cohomology with values in a local system
 
-A map of topological pairs `f : (X, A) ⟶ (Y, B)` and a local coefficient system `L` on `Y` induce
-maps from the relative cochains and cohomology of `(Y, B)` with values in `L` to those of `(X, A)`
-with values in the pullback `f*L` (`TopPair.directCochainComplexMap`,
-`TopPair.directCohomologyMap`): since `f` sends `A` into `B`, a cochain of `Y` vanishing on the
-simplices of `B` pulls back to a cochain of `X` vanishing on the simplices of `A`. This is the
-cohomological counterpart of `TopPair.twistedChainComplexMap`, with values in `L` itself rather
-than in its dual.
+A map of topological pairs $`f : (X, A) \longrightarrow (Y, B)` and a local coefficient system $`L`
+on $`Y` induce maps from the relative cochains and cohomology of $`(Y, B)` with values in $`L` to
+those of $`(X, A)` with values in the pullback $`f\cdot L`
+({forward}`TopPair.directCochainComplexMap`, {forward}`TopPair.directCohomologyMap`): since $`f`
+sends $`A` into $`B`, a cochain of $`Y` vanishing on the simplices of $`B` pulls back to a cochain
+of $`X` vanishing on the simplices of $`A`. This is the cohomological counterpart of
+{name}`TopPair.twistedChainComplexMap`, with values in $`L` itself rather than in its dual.
 
-On the subspaces, pulling back along `A ⟶ B` gives cochains with values in the pullback of `L|B`,
-which is canonically the restriction of `f*L` to `A` (`TopPair.subspaceSystemPullbackIso`); this is
-`TopPair.directSubspaceCochainComplexMap`. With the pullback of cochains of the ambient spaces, it
-makes a morphism between the short exact cochain sequences of the two pairs
-(`TopPair.directCochainComplexShortComplexMap`). Consequently:
+On the subspaces, pulling back along $`A \longrightarrow B` gives cochains with values in the
+pullback of $`L|B`, which is canonically the restriction of $`f\cdot L` to $`A`
+({name}`TopPair.subspaceSystemPullbackIso`); this is
+{forward}`TopPair.directSubspaceCochainComplexMap`. With the pullback of cochains of the ambient
+spaces, it makes a morphism between the short exact cochain sequences of the two pairs
+({forward}`TopPair.directCochainComplexShortComplexMap`). Consequently:
 
 * the long exact sequence of a pair is natural in maps of pairs
-  (`TopPair.directCohomologyπ_naturality`, `TopPair.directCohomologyδ_naturality`);
+  ({forward}`TopPair.directCohomologyπ_naturality`,
+  {forward}`TopPair.directCohomologyδ_naturality`);
 * by the five lemma, a map of pairs inducing isomorphisms on the cohomology of the ambient spaces
   and of the subspaces induces isomorphisms on relative cohomology
-  (`TopPair.quasiIso_directCochainComplexMap_of_quasiIso`,
-  `TopPair.isIso_directCohomologyMap_of_isIso`).
+  ({forward}`TopPair.quasiIso_directCochainComplexMap_of_quasiIso`,
+  {forward}`TopPair.isIso_directCohomologyMap_of_isIso`).
 
 The maps respect identities and composites, up to the canonical identifications of pulled-back
-coefficient systems, and changes of coefficients. A map of pairs whose ambient map lands in `B`
-induces zero (`TopPair.directCohomologyMap_eq_zero_of_fac`).
+coefficient systems, and changes of coefficients. A map of pairs whose ambient map lands in $`B`
+induces zero ({forward}`TopPair.directCohomologyMap_eq_zero_of_fac`).
 
-The cellular cochains with values in a local system (`TauCeti.directCellularCochainComplex`) are
-relative cohomology groups of skeletal pairs `(Xⁿ, Xⁿ⁻¹)`; the characteristic maps of the cells are
-maps of pairs `(Dⁿ, Sⁿ⁻¹) ⟶ (Xⁿ, Xⁿ⁻¹)`, and these are the maps along which the cellular cochain
-groups are compared with the cohomology of the cells.
+The cellular cochains with values in a local system
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Cochains")}`TauCeti.directCellularCochainComplex`)
+are relative cohomology groups of skeletal pairs $`(X^n, X^{n-1})`; the characteristic maps of the
+cells are maps of pairs $`(D^n, S^{n-1}) \longrightarrow (X^n, X^{n-1})`, and these are the maps
+along which the cellular cochain groups are compared with the cohomology of the cells.
 
 ## Main declarations
 
-* `TopPair.directCochainComplexMap`: the map of relative cochains induced by a map of pairs.
-* `TopPair.directCohomologyMap`: the induced map `Hⁿ(Y, B; L) ⟶ Hⁿ(X, A; f*L)`.
-* `TopPair.directCohomologyπ_naturality`, `TopPair.directCohomologyδ_naturality`: naturality of
-  the long exact sequence of a pair.
-* `TopPair.directCohomologyMap_id`, `TopPair.directCohomologyMap_comp`: functoriality.
-* `TopPair.isIso_directCohomologyMap_of_isIso`: the five lemma.
+* {forward}`TopPair.directCochainComplexMap`: the map of relative cochains induced by a map of
+  pairs.
+* {forward}`TopPair.directCohomologyMap`: the induced map
+  $`H^n(Y, B; L) \longrightarrow H^n(X, A; f^*L)`.
+* {forward}`TopPair.directCohomologyπ_naturality`, {forward}`TopPair.directCohomologyδ_naturality`:
+  naturality of the long exact sequence of a pair.
+* {forward}`TopPair.directCohomologyMap_id`, {forward}`TopPair.directCohomologyMap_comp`:
+  functoriality.
+* {forward}`TopPair.isIso_directCohomologyMap_of_isIso`: the five lemma.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -69,24 +78,24 @@ namespace TopPair
 variable {R : Type u} [Ring R] {P Q : TopPair.{v}} (f : P ⟶ Q)
   (L : LocalCoefficientSystem.{u, v, max v w} R Q.fst)
 
-/-- The pullback of cochains of the subspaces along a map of pairs `f : (X, A) ⟶ (Y, B)`: cochains
-of `B` with values in `L|B` are pulled back along `A ⟶ B`, and their values are then read in the
-restriction to `A` of `f*L`. -/
+/-- The pullback of cochains of the subspaces along a map of pairs
+$`f : (X, A) \longrightarrow (Y, B)`: cochains of $`B` with values in $`L|B` are pulled back along
+$`A \longrightarrow B`, and their values are then read in the restriction to $`A` of $`f\cdot L`. -/
 def directSubspaceCochainComplexMap :
     (Q.subspaceSystem L).cochainComplex ⟶
       (P.subspaceSystem ((LocalCoefficientSystem.pullback (Hom.fst f).hom).obj L)).cochainComplex :=
   cochainComplexPullback (Hom.snd f) (Q.subspaceSystem L) ≫
     cochainComplexCoefficientMap (subspaceSystemPullbackIso f L).inv
 
-/-- The pullback of cochains of the subspaces is pullback along `A ⟶ B` followed by the
-identification of the coefficient systems. -/
+/-- The pullback of cochains of the subspaces is pullback along $`A \longrightarrow B` followed by
+the identification of the coefficient systems. -/
 lemma directSubspaceCochainComplexMap_def :
     directSubspaceCochainComplexMap f L =
       cochainComplexPullback (Hom.snd f) (Q.subspaceSystem L) ≫
         cochainComplexCoefficientMap (subspaceSystemPullbackIso f L).inv := (rfl)
 
-/-- Restricting to `B` and pulling back along `A ⟶ B` is pulling back along `X ⟶ Y` and
-restricting to `A`. -/
+/-- Restricting to $`B` and pulling back along $`A \longrightarrow B` is pulling back along
+$`X \longrightarrow Y` and restricting to $`A`. -/
 @[reassoc]
 lemma cochainComplexPullback_comp_directSubspaceCochainComplexMap :
     cochainComplexPullback Q.map L ≫ directSubspaceCochainComplexMap f L =
@@ -103,8 +112,8 @@ lemma cochainComplexPullback_comp_directSubspaceCochainComplexMap :
   exact eqToHom_cochainComplexEval L h _ c
 
 /-- The map on relative cochains with values in a local system induced by a map of pairs
-`f : (X, A) ⟶ (Y, B)`: a cochain of `Y` with values in `L` vanishing on `B` pulls back to a cochain
-of `X` with values in `f*L` vanishing on `A`. -/
+$`f : (X, A) \longrightarrow (Y, B)`: a cochain of $`Y` with values in {lean}`L` vanishing on $`B`
+pulls back to a cochain of $`X` with values in $`f\cdot L` vanishing on $`A`. -/
 def directCochainComplexMap :
     Q.directCochainComplex L ⟶
       P.directCochainComplex ((LocalCoefficientSystem.pullback (Hom.fst f).hom).obj L) :=
@@ -157,8 +166,8 @@ pullback of cochains of the subspaces. -/
 lemma directCochainComplexShortComplexMap_τ₃ :
     (directCochainComplexShortComplexMap f L).τ₃ = directSubspaceCochainComplexMap f L := (rfl)
 
-/-- The map `Hⁿ(Y, B; L) ⟶ Hⁿ(X, A; f*L)` on relative cohomology with values in a local system
-induced by a map of pairs `f : (X, A) ⟶ (Y, B)`. -/
+/-- The map $`H^n(Y, B; L) \longrightarrow H^n(X, A; f^*L)` on relative cohomology with values in a
+local system induced by a map of pairs $`f : (X, A) \longrightarrow (Y, B)`. -/
 abbrev directCohomologyMap (n : ℕ) :
     Q.directCohomology L n ⟶
       P.directCohomology ((LocalCoefficientSystem.pullback (Hom.fst f).hom).obj L) n :=
@@ -172,8 +181,8 @@ lemma directCohomologyπ_naturality (n : ℕ) :
   rw [cohomologyPullback_eq, ← HomologicalComplex.homologyMap_comp,
     ← HomologicalComplex.homologyMap_comp, directCochainComplexMap_comp_directCochainComplexι]
 
-/-- On cohomology, the pullback of cochains of the subspaces is the pullback along `A ⟶ B`
-followed by the identification of the coefficient systems. -/
+/-- On cohomology, the pullback of cochains of the subspaces is the pullback along
+$`A \longrightarrow B` followed by the identification of the coefficient systems. -/
 lemma homologyMap_directSubspaceCochainComplexMap (n : ℕ) :
     HomologicalComplex.homologyMap (directSubspaceCochainComplexMap f L) n =
       cohomologyPullback (Hom.snd f) (Q.subspaceSystem L) n ≫
@@ -276,7 +285,7 @@ lemma directCohomologyMap_comp (n : ℕ) :
   rw [directCohomologyMap, directCochainComplexMap_comp, HomologicalComplex.homologyMap_comp,
     HomologicalComplex.homologyMap_comp]
 
-/-- **Five lemma for relative cochains with values in a local system.** A map of pairs whose
+/-- *Five lemma for relative cochains with values in a local system.* A map of pairs whose
 pullbacks of cochains of the ambient spaces and of the subspaces are quasi-isomorphisms induces a
 quasi-isomorphism of relative cochains. -/
 lemma quasiIso_directCochainComplexMap_of_quasiIso
@@ -292,9 +301,9 @@ lemma quasiIso_directCochainComplexMap_of_quasiIso
     (by rw [directCochainComplexShortComplexMap_τ₂]; infer_instance)
     (by rw [directCochainComplexShortComplexMap_τ₃]; infer_instance)
 
-/-- **Five lemma for relative cohomology with values in a local system.** A map of pairs inducing
-isomorphisms on the cohomology of the ambient spaces and of the subspaces, with values in `L` and
-its restriction, induces isomorphisms on relative cohomology. -/
+/-- *Five lemma for relative cohomology with values in a local system.* A map of pairs inducing
+isomorphisms on the cohomology of the ambient spaces and of the subspaces, with values in {lean}`L`
+and its restriction, induces isomorphisms on relative cohomology. -/
 lemma isIso_directCohomologyMap_of_isIso
     (h₁ : ∀ n, IsIso (cohomologyPullback (Hom.fst f) L n))
     (h₂ : ∀ n, IsIso (cohomologyPullback (Hom.snd f) (Q.subspaceSystem L) n)) (n : ℕ) :
@@ -304,9 +313,10 @@ lemma isIso_directCohomologyMap_of_isIso
   have := quasiIso_directCochainComplexMap_of_quasiIso f L
   infer_instance
 
-/-- **A map of pairs whose ambient map lands in the target subspace is zero on relative cochains
-with values in a local system.** If the ambient map `X ⟶ Y` of `f : (X, A) ⟶ (Y, B)` factors
-through `B`, then a cochain of `Y` vanishing on `B` pulls back to zero. -/
+/-- *A map of pairs whose ambient map lands in the target subspace is zero on relative cochains with
+values in a local system.* If the ambient map $`X \longrightarrow Y` of
+$`f : (X, A) \longrightarrow (Y, B)` factors through $`B`, then a cochain of $`Y` vanishing on $`B`
+pulls back to zero. -/
 theorem directCochainComplexMap_eq_zero_of_fac (g : P.fst ⟶ Q.snd) (hg : g ≫ Q.map = Hom.fst f) :
     directCochainComplexMap f L = 0 := by
   rw [← cancel_mono (P.directCochainComplexι _), zero_comp,
@@ -317,9 +327,10 @@ theorem directCochainComplexMap_eq_zero_of_fac (g : P.fst ⟶ Q.snd) (hg : g ≫
     Category.assoc, cochainComplexPullback_comp,
     directCochainComplexι_comp_cochainComplexPullback_assoc, zero_comp, zero_comp]
 
-/-- **A map of pairs whose ambient map lands in the target subspace is zero on relative cohomology
-with values in a local system.** If the ambient map `X ⟶ Y` of `f : (X, A) ⟶ (Y, B)` factors
-through `B`, then `f` induces the zero map `Hⁿ(Y, B; L) ⟶ Hⁿ(X, A; f*L)`. -/
+/-- *A map of pairs whose ambient map lands in the target subspace is zero on relative cohomology
+with values in a local system.* If the ambient map $`X \longrightarrow Y` of
+$`f : (X, A) \longrightarrow (Y, B)` factors through $`B`, then {lean}`f` induces the zero map
+$`H^n(Y, B; L) \longrightarrow H^n(X, A; f^*L)`. -/
 theorem directCohomologyMap_eq_zero_of_fac (g : P.fst ⟶ Q.snd) (hg : g ≫ Q.map = Hom.fst f)
     (n : ℕ) : directCohomologyMap f L n = 0 := by
   rw [directCohomologyMap, directCochainComplexMap_eq_zero_of_fac f L g hg,

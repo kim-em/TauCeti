@@ -11,6 +11,9 @@ public import TauCeti.Analysis.InnerProductSpace.OrthogonalLast
 public import TauCeti.Geometry.Sphere.LinearIsometry
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial cube boundaries and the last-coordinate equator
@@ -23,11 +26,13 @@ basis-preserving isometry. The radial proportionality factor is positive.
 
 ## Main declarations
 
-* `TauCeti.CubeBoundary.radialHomeomorph`: the radial homeomorphism between the cube boundary
-  and the unit sphere.
-* `TauCeti.CubeBoundary.upperInclusion`: append one to a point of the lower cube boundary.
-* `TauCeti.CubeBoundary.equatorIsometry`: match the lower coordinate basis to the equator basis.
-* `TauCeti.CubeBoundary.equatorHomotopyEquiv_upperOverlap`: the positive equator comparison.
+* {forward}`TauCeti.CubeBoundary.radialHomeomorph`: the radial homeomorphism between the cube
+  boundary and the unit sphere.
+* {forward}`TauCeti.CubeBoundary.upperInclusion`: append one to a point of the lower cube boundary.
+* {forward}`TauCeti.CubeBoundary.equatorIsometry`: match the lower coordinate basis to the equator
+  basis.
+* {forward}`TauCeti.CubeBoundary.equatorHomotopyEquiv_upperOverlap`: the positive equator
+  comparison.
 -/
 
 public section
@@ -75,7 +80,7 @@ theorem radialHomeomorph_symm_apply_down
   rw [radialHomeomorph_symm_apply, diskBoundaryPairIsoCube_hom]
   exact diskBoundaryPairToCube_snd_apply_down ((diskBoundaryHomeomorph.{u} n).symm x)
 
-/-- Inverse radial coordinates have the affine form `(r * yᵢ + 1) / 2` with `r > 0`. -/
+/-- Inverse radial coordinates have the affine form $`(r \cdot y_i + 1) / 2` with $`r > 0`. -/
 theorem exists_pos_radialHomeomorph_symm_coordinates
     (x : sphere (0 : EuclideanSpace ℝ (ULift.{u} (Fin n))) 1) :
     ∃ r : ℝ, 0 < r ∧ ∀ i : Fin n,
@@ -104,7 +109,8 @@ theorem exists_pos_radialHomeomorph_symm_coordinates
   have hy : y i = (x : (EuclideanSpace ℝ (ULift.{u} (Fin n)))) (ULift.up i) :=
     diskBoundaryHomeomorph_symm_apply_down_apply x i
   rw [hy]
-/-- Cube coordinates have the affine form `(r * yᵢ + 1) / 2` for the sphere image and `r > 0`. -/
+/-- Cube coordinates have the affine form $`(r \cdot y_i + 1) / 2` for the sphere image and
+$`r > 0`. -/
 theorem exists_pos_radialHomeomorph_coordinates (x : (cubeBoundaryPair.{u} n).snd) :
     ∃ r : ℝ, 0 < r ∧ ∀ i : Fin n,
       (x.val.down i : ℝ) = (r * (radialHomeomorph n x : (EuclideanSpace ℝ (ULift.{u} (Fin n))))
@@ -150,7 +156,7 @@ theorem upperInclusion_apply_last (n : ℕ) (x : (cubeBoundaryPair.{u} n).snd) :
   rw [upperInclusion]
   exact @Fin.snoc_last n (fun _ : Fin (n + 1) ↦ unitInterval) 1 x.val.down
 
-/-- The upper inclusion is given by `Fin.snoc` on cube coordinates. -/
+/-- The upper inclusion is given by {name}`Fin.snoc` on cube coordinates. -/
 lemma upperInclusion_apply_down (n : ℕ) (x : (cubeBoundaryPair.{u} n).snd) :
     (upperInclusion n x).val.down = Fin.snoc x.val.down 1 := by
   rw [upperInclusion]

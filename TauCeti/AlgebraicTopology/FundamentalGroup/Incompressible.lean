@@ -12,6 +12,9 @@ public import Mathlib.Topology.ContinuousMap.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 import TauCeti.AlgebraicTopology.NotSimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Incompressible embeddings
@@ -21,12 +24,13 @@ fundamental group.  This file records the dimension-independent topological core
 condition.  The embedding and π₁-injectivity conditions are stated independently of surface and
 manifold hypotheses so that this API can be reused in their presence.
 
-The main predicate `IsIncompressible` combines a topological embedding with injectivity of the
-fundamental-group map at every basepoint.  A continuous retraction supplies both properties, and
-the product inclusion `x ↦ (x, y₀)` is the basic example.
+The main predicate {forward (full := TauCeti.IsIncompressible)}`IsIncompressible` combines a
+topological embedding with injectivity of the fundamental-group map at every basepoint. A continuous
+retraction supplies both properties, and the product inclusion $`x \mapsto (x, y_0)` is the basic
+example.
 
 The definition follows the standard usage in 3-manifold topology; see A. Hatcher,
-*Algebraic Topology*, §1.2, and W. Jaco, *Lectures on Three-Manifold Topology*, Chapter II.
+_Algebraic Topology_, §1.2, and W. Jaco, _Lectures on Three-Manifold Topology_, Chapter II.
 -/
 
 public section
@@ -58,7 +62,7 @@ variable {f : C(S, M)}
 theorem isEmbedding (h : IsIncompressible f) : IsEmbedding f :=
   h.1
 
-/-- The induced map on `π₁` is injective at every basepoint. -/
+/-- The induced map on $`\pi_1` is injective at every basepoint. -/
 theorem fundamentalGroup_injective (h : IsIncompressible f) (s : S) :
     Function.Injective (FundamentalGroup.map f s) :=
   h.2 s
@@ -92,8 +96,9 @@ theorem isIncompressible_of_leftInverse {f : C(S, M)} {r : C(M, S)}
         (FundamentalGroup.mapOfEq_mapOfEq_of_comp_eq_id r f rfl hbase h γ)
     exact hleft.injective
 
-/-- **A retract of a simply connected space is simply connected.** Let `i : B → A` and
-`r : A → B` be continuous with `r ∘ i = id`. If `A` is simply connected, then so is `B`. -/
+/-- *A retract of a simply connected space is simply connected.* Let $`i : B \to A` and
+$`r : A \to B` be continuous with $`r \circ i = id`. If {lean}`A` is simply connected, then so is
+{lean}`B`. -/
 theorem simplyConnectedSpace_of_leftInverse {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     [SimplyConnectedSpace A] {i : C(B, A)} {r : C(A, B)}
     (h : r.comp i = ContinuousMap.id B) : SimplyConnectedSpace B := by

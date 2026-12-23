@@ -18,76 +18,85 @@ import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Ring.Parity
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Fin.SuccAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cup products of cosimplicial objects
 
-Let `C` be a monoidal category and `A`, `B`, `D` cosimplicial objects in `C`. A *cup pairing*
-(`CategoryTheory.CosimplicialObject.CupPairing`) is a family of morphisms `μ n : Aⁿ ⊗ Bⁿ ⟶ Dⁿ`,
-natural in `n`: a morphism of cosimplicial objects from the degreewise tensor product of `A` and
-`B` to `D`.
+Let $`C` be a monoidal category and $`A`, $`B`, $`D` cosimplicial objects in $`C`. A _cup pairing_
+({forward}`CategoryTheory.CosimplicialObject.CupPairing`) is a family of morphisms
+$`\mu n : A^n \otimes B^n \longrightarrow D^n`, natural in $`n`: a morphism of cosimplicial objects
+from the degreewise tensor product of $`A` and $`B` to $`D`.
 
-The cup product of `a ∈ Aᵖ` and `b ∈ B^q`, for `p + q = n`, extends `a` along the front `p`-face
-`0, …, p` of `⦋n⦌` and `b` along the back `q`-face `p, …, n`, and pairs the results in degree `n`
-(`CategoryTheory.CosimplicialObject.CupPairing.cup`). This is the Alexander–Whitney formula
-`(φ ⌣ ψ)(σ) = φ(σ|[v₀, …, v_p]) ψ(σ|[v_p, …, v_n])` in the generality where cochains need not be
-homomorphisms out of the chains into a fixed coefficient object: singular cochains with values in
-a local coefficient system form a cosimplicial module, and a pairing `L ⊗ K ⟶ P` of local systems
-pairs them degreewise. With the alternating coface map differentials it satisfies the Leibniz rule
-`δ(a ⌣ b) = δa ⌣ b + (-1)^p a ⌣ δb` (`CategoryTheory.CosimplicialObject.CupPairing.cup_comp_objD`).
+The cup product of $`a \in A^p` and $`b \in B^q`, for $`p + q = n`, extends $`a` along the front
+$`p`-face $`0, \ldots, p` of $`[n]` and $`b` along the back $`q`-face $`p, \ldots, n`, and pairs the
+results in degree $`n` ({forward}`CategoryTheory.CosimplicialObject.CupPairing.cup`). This is the
+Alexander–Whitney formula
+$`(\varphi \smile \psi)(\sigma) = \varphi(\sigma|[v_0, \ldots, v_p])\, \psi(\sigma|[v_p, \ldots, v_n])`
+in the generality where cochains need not be homomorphisms out of the chains into a fixed
+coefficient object: singular cochains with values in a local coefficient system form a cosimplicial
+module, and a pairing $`L \otimes K \longrightarrow P` of local systems pairs them degreewise. With
+the alternating coface map differentials it satisfies the Leibniz rule
+$`\delta(a \smile b) = \delta a \smile b + (-1)^p a \smile \delta b`
+({forward}`CategoryTheory.CosimplicialObject.CupPairing.cup_comp_objD`).
 
 Cup products are associative whenever the pairings are
-(`CategoryTheory.CosimplicialObject.CupPairing.cup_assoc`): the front and back faces of a front or
-back face are again front faces, middle faces or back faces.
+({forward}`CategoryTheory.CosimplicialObject.CupPairing.cup_assoc`): the front and back faces of a
+front or back face are again front faces, middle faces or back faces.
 
 For modules, the cup product is a bilinear map on the alternating coface map complexes
-(`CategoryTheory.CosimplicialObject.CupPairing.cupBilin`) obeying the Leibniz rule
-(`CategoryTheory.CosimplicialObject.CupPairing.d_cupBilin`), the hypothesis under which
-`TauCeti.CochainComplex.moduleCatHomologyMap₂` gives the product on cohomology.
+({forward}`CategoryTheory.CosimplicialObject.CupPairing.cupBilin`) obeying the Leibniz rule
+({forward}`CategoryTheory.CosimplicialObject.CupPairing.d_cupBilin`), the hypothesis under which
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.Bilinear")}`TauCeti.CochainComplex.moduleCatHomologyMap₂`
+gives the product on cohomology.
 
 The cup product is graded commutative up to a coboundary, by Steenrod's cup-one product
-(`CategoryTheory.CosimplicialObject.CupPairing.cupOne`). For `p + q = n + 1` it sends `a ∈ Aᵖ` and
-`b ∈ B^q` to
+({forward}`CategoryTheory.CosimplicialObject.CupPairing.cupOne`). For $`p + q = n + 1` it sends
+$`a \in A^p` and $`b \in B^q` to
 
-`a ⌣₁ b = ∑_{0 ≤ i < p} (-1)^(pq + p + i(q + 1)) a|[0, …, i, i + q, …, n] · b|[i, …, i + q]`,
+$`a \smile_1 b = \sum_{0 \le i < p} (-1)^{pq + p + i(q + 1)} a|[0, \ldots, i, i + q, \ldots, n] \cdot b|[i, \ldots, i + q]`,
 
-and for a cup pairing `P'` of `B` and `A` that is `P` up to the braiding its coboundary is
+and for a cup pairing $`P'` of $`B` and $`A` that is $`P` up to the braiding its coboundary is
 
-`δ(a ⌣₁ b) = δa ⌣₁ b + (-1)^p a ⌣₁ δb + (-1)^(p + q + 1) a ⌣ b + (-1)^(pq + p + q) b ⌣ a`
+$`\delta(a \smile_1 b) = \delta a \smile_1 b + (-1)^p a \smile_1 \delta b + (-1)^{p + q + 1} a \smile b + (-1)^{pq + p + q} b \smile a`
 
-(`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`), the last cup product being that
-of `P'`. The cofaces of a term of `a ⌣₁ b` omit a vertex before, inside or after the subinterval
-`i, …, i + q`, and these are the terms of `δa ⌣₁ b` and of `a ⌣₁ δb` whose coface does not touch the
-ends `i` and `i + q` of the subinterval. The remaining terms of these two cancel in pairs, except
-for two, which are `a ⌣ b` and `b ⌣ a`. Only cofaces and codegeneracies of the simplex category
-are involved, so the formula holds for every cup pairing, in particular for singular cochains with
-values in local systems. For modules it follows that `b ⌣ a - (-1)^(pq) a ⌣ b` is a coboundary for
-cocycles `a` and `b`
-(`CategoryTheory.CosimplicialObject.CupPairing.cupBilin_sub_zsmul_cupBilin_mem_range`).
+({forward}`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`), the last cup product
+being that of $`P'`. The cofaces of a term of $`a \smile_1 b` omit a vertex before, inside or after
+the subinterval $`i, \ldots, i + q`, and these are the terms of $`\delta a \smile_1 b` and of
+$`a \smile_1 \delta b` whose coface does not touch the ends $`i` and $`i + q` of the subinterval.
+The remaining terms of these two cancel in pairs, except for two, which are $`a \smile b` and
+$`b \smile a`. Only cofaces and codegeneracies of the simplex category are involved, so the formula
+holds for every cup pairing, in particular for singular cochains with values in local systems. For
+modules it follows that $`b \smile a - (-1)^{pq} a \smile b` is a coboundary for cocycles $`a` and
+$`b`
+({forward}`CategoryTheory.CosimplicialObject.CupPairing.cupBilin_sub_zsmul_cupBilin_mem_range`).
 
 ## Main definitions and results
 
-* `CategoryTheory.CosimplicialObject.CupPairing`: natural pairings `Aⁿ ⊗ Bⁿ ⟶ Dⁿ`, the morphisms
-  `A ⊗ B ⟶ D` for the pointwise tensor product of functors.
-* `CategoryTheory.CosimplicialObject.CupPairing.cup`: the front-face/back-face cup product.
-* `CategoryTheory.CosimplicialObject.CupPairing.cup_comp_objD`: its Leibniz rule.
-* `CategoryTheory.CosimplicialObject.CupPairing.cup_assoc`: its associativity.
-* `CategoryTheory.CosimplicialObject.CupPairing.cupBilin`: for modules, the cup product as a
-  bilinear map of cochains, with its Leibniz rule
-  `CategoryTheory.CosimplicialObject.CupPairing.d_cupBilin`, its associativity
-  `CategoryTheory.CosimplicialObject.CupPairing.cupBilin_assoc` and its units
-  `CategoryTheory.CosimplicialObject.CupPairing.cupBilin_unit_left` and
-  `CategoryTheory.CosimplicialObject.CupPairing.cupBilin_unit_right`.
-* `CategoryTheory.CosimplicialObject.CupPairing.cupOne`: Steenrod's cup-one product.
-* `CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`: its coboundary formula.
-* `CategoryTheory.CosimplicialObject.CupPairing.cupBilin_sub_zsmul_cupBilin_mem_range`: for
+* {forward}`CategoryTheory.CosimplicialObject.CupPairing`: natural pairings
+  $`A^n \otimes B^n \longrightarrow D^n`, the morphisms $`A \otimes B \longrightarrow D` for the
+  pointwise tensor product of functors.
+* {forward}`CategoryTheory.CosimplicialObject.CupPairing.cup`: the front-face/back-face cup product.
+* {forward}`CategoryTheory.CosimplicialObject.CupPairing.cup_comp_objD`: its Leibniz rule.
+* {forward}`CategoryTheory.CosimplicialObject.CupPairing.cup_assoc`: its associativity.
+* {forward}`CategoryTheory.CosimplicialObject.CupPairing.cupBilin`: for modules, the cup product as
+  a bilinear map of cochains, with its Leibniz rule
+  {forward}`CategoryTheory.CosimplicialObject.CupPairing.d_cupBilin`, its associativity
+  {forward}`CategoryTheory.CosimplicialObject.CupPairing.cupBilin_assoc` and its units
+  {forward}`CategoryTheory.CosimplicialObject.CupPairing.cupBilin_unit_left` and
+  {forward}`CategoryTheory.CosimplicialObject.CupPairing.cupBilin_unit_right`.
+* {forward}`CategoryTheory.CosimplicialObject.CupPairing.cupOne`: Steenrod's cup-one product.
+* {forward}`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`: its coboundary formula.
+* {forward}`CategoryTheory.CosimplicialObject.CupPairing.cupBilin_sub_zsmul_cupBilin_mem_range`: for
   modules, graded commutativity of the cup product of cocycles up to a coboundary.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2, the cup product and Lemma 3.6, and Section 3.H.
-* N. E. Steenrod, *Products of cocycles and extensions of mappings*, Ann. of Math. (2) 48 (1947),
-  290–320, for the cup-`i` products and their coboundary formula.
+* A. Hatcher, _Algebraic Topology_, Section 3.2, the cup product and Lemma 3.6, and Section 3.H.
+* N. E. Steenrod, _Products of cocycles and extensions of mappings_, Ann. of Math. (2) 48 (1947),
+  290–320, for the cup-$`i` products and their coboundary formula.
 -/
 
 public section
@@ -104,10 +113,11 @@ namespace CategoryTheory.CosimplicialObject
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- A **cup pairing** of cosimplicial objects `A` and `B` with values in `D`: a morphism of
-cosimplicial objects from the degreewise tensor product of `A` and `B` to `D`, that is, morphisms
-`μ n : Aⁿ ⊗ Bⁿ ⟶ Dⁿ` natural in `n` (`CategoryTheory.CosimplicialObject.CupPairing.naturality_μ`).
-A cup pairing is built from such components by `CategoryTheory.CosimplicialObject.CupPairing.mk'`.
+/-- A *cup pairing* of cosimplicial objects {lean}`A` and {lean}`B` with values in {lean}`D`: a
+morphism of cosimplicial objects from the degreewise tensor product of {lean}`A` and {lean}`B` to
+{lean}`D`, that is, morphisms $`\mu n : A^n \otimes B^n \longrightarrow D^n` natural in $`n`
+({forward}`CategoryTheory.CosimplicialObject.CupPairing.naturality_μ`). A cup pairing is built from
+such components by {forward}`CategoryTheory.CosimplicialObject.CupPairing.mk'`.
 -/
 abbrev CupPairing (A B D : CosimplicialObject C) :=
   (A : SimplexCategory ⥤ C) ⊗ B ⟶ D
@@ -116,19 +126,20 @@ namespace CupPairing
 
 variable {A B D : CosimplicialObject C} (P : CupPairing A B D)
 
-/-- The component of a cup pairing in degree `n`, a morphism `Aⁿ ⊗ Bⁿ ⟶ Dⁿ`. This is
-`NatTrans.app` with its source written as `Aⁿ ⊗ Bⁿ`. -/
+/-- The component of a cup pairing in degree {lean}`n`, a morphism
+$`A^n \otimes B^n \longrightarrow D^n`. This is {name}`NatTrans.app` with its source written as
+$`A^n \otimes B^n`. -/
 def μ (n : SimplexCategory) : A.obj n ⊗ B.obj n ⟶ D.obj n :=
   P.app n
 
 /-- The component of a cup pairing as a natural transformation is its component
-`CategoryTheory.CosimplicialObject.CupPairing.μ`. -/
+{name}`CategoryTheory.CosimplicialObject.CupPairing.μ`. -/
 @[simp]
 lemma app_eq_μ (n : SimplexCategory) : P.app n = P.μ n :=
   (rfl)
 
-/-- **Naturality of a cup pairing**: pairing the images under `α` is the image under `α` of the
-pairing. -/
+/-- *Naturality of a cup pairing*: pairing the images under {lean}`α` is the image under {lean}`α`
+of the pairing. -/
 @[reassoc]
 lemma naturality_μ ⦃m n : SimplexCategory⦄ (α : m ⟶ n) :
     (A.map α ⊗ₘ B.map α) ≫ P.μ n = P.μ m ≫ D.map α :=
@@ -139,8 +150,9 @@ lemma naturality_μ ⦃m n : SimplexCategory⦄ (α : m ⟶ n) :
 lemma ext {P Q : CupPairing A B D} (h : ∀ n, P.μ n = Q.μ n) : P = Q :=
   NatTrans.ext (funext h)
 
-/-- A **cup pairing from its components** `μ n : Aⁿ ⊗ Bⁿ ⟶ Dⁿ`, given their naturality: for
-`α : m ⟶ n`, `(α_* ⊗ α_*) ≫ μ n = μ m ≫ α_*`. -/
+/-- A *cup pairing from its components* $`\mu n : A^n \otimes B^n \longrightarrow D^n`, given their
+naturality: for $`\alpha : m \longrightarrow n`,
+$`(\alpha_* \otimes \alpha_*) \gg \mu n = \mu m \gg \alpha_*`. -/
 def mk' (μ : ∀ n : SimplexCategory, A.obj n ⊗ B.obj n ⟶ D.obj n)
     (hμ : ∀ ⦃m n : SimplexCategory⦄ (α : m ⟶ n), (A.map α ⊗ₘ B.map α) ≫ μ n = μ m ≫ D.map α) :
     CupPairing A B D where
@@ -148,7 +160,7 @@ def mk' (μ : ∀ n : SimplexCategory, A.obj n ⊗ B.obj n ⟶ D.obj n)
   naturality := hμ
 
 /-- The components of the cup pairing built by
-`CategoryTheory.CosimplicialObject.CupPairing.mk'` are the given ones. -/
+{name}`CategoryTheory.CosimplicialObject.CupPairing.mk'` are the given ones. -/
 @[simp]
 lemma mk'_μ (μ : ∀ n : SimplexCategory, A.obj n ⊗ B.obj n ⟶ D.obj n)
     (hμ : ∀ ⦃m n : SimplexCategory⦄ (α : m ⟶ n), (A.map α ⊗ₘ B.map α) ≫ μ n = μ m ≫ D.map α)
@@ -156,9 +168,9 @@ lemma mk'_μ (μ : ∀ n : SimplexCategory, A.obj n ⊗ B.obj n ⟶ D.obj n)
     (mk' μ hμ).μ n = μ n :=
   (rfl)
 
-/-- **The cup product** of a cup pairing, for `p + q = n`: `a ∈ Aᵖ` is extended along the front
-`p`-face `0, …, p` of `⦋n⦌`, `b ∈ B^q` along the back `q`-face `p, …, n`, and the two are paired in
-degree `n`. -/
+/-- *The cup product* of a cup pairing, for $`p + q = n`: $`a \in A^p` is extended along the front
+{lean}`p`-face $`0, \ldots, p` of {lean}`⦋n⦌`, $`b \in B^q` along the back {lean}`q`-face
+$`p, \ldots, n`, and the two are paired in degree {lean}`n`. -/
 def cup (p q n : ℕ) (h : p + q = n) : A.obj ⦋p⦌ ⊗ B.obj ⦋q⦌ ⟶ D.obj ⦋n⦌ :=
   (A.map (SimplexCategory.subinterval 0 p (by omega)) ⊗ₘ
     B.map (SimplexCategory.subinterval p q (by omega))) ≫ P.μ ⦋n⦌
@@ -169,7 +181,8 @@ lemma cup_def (p q n : ℕ) (h : p + q = n) :
       B.map (SimplexCategory.subinterval p q (by omega))) ≫ P.μ ⦋n⦌ :=
   (rfl)
 
-/-- The term `(A f ⊗ B g) ≫ μ` through which all terms of the Leibniz rule are compared. -/
+/-- The term $`(A f \otimes B g) \gg \mu` through which all terms of the Leibniz rule are compared.
+-/
 private def term {a b m : ℕ} (f : ⦋a⦌ ⟶ ⦋m⦌) (g : ⦋b⦌ ⟶ ⦋m⦌) : A.obj ⦋a⦌ ⊗ B.obj ⦋b⦌ ⟶ D.obj ⦋m⦌ :=
   (A.map f ⊗ₘ B.map g) ≫ P.μ ⦋m⦌
 
@@ -225,9 +238,10 @@ private lemma whiskerLeft_cup_comp_cup_aux {E H : CosimplicialObject C} {G : Cos
     TauCeti.SimplexCategory.subinterval_comp_subinterval q r p (p + q) _ _ rfl,
     tensorHom_comp_whiskerLeft_assoc]
 
-/-- **Associativity of the cup product**: for cup pairings `P₁ : A ⊗ B → D`, `P₂ : D ⊗ E → G`,
-`P₃ : B ⊗ E → H` and `P₄ : A ⊗ H → G` whose two composites agree up to the associator in every
-degree, `(a ⌣₁ b) ⌣₂ c = a ⌣₄ (b ⌣₃ c)`. -/
+/-- *Associativity of the cup product*: for cup pairings $`P_1 : A \otimes B \to D`,
+$`P_2 : D \otimes E \to G`, $`P_3 : B \otimes E \to H` and $`P_4 : A \otimes H \to G` whose two
+composites agree up to the associator in every degree,
+$`(a \smile_1 b) \smile_2 c = a \smile_4 (b \smile_3 c)`. -/
 theorem cup_assoc {E G H : CosimplicialObject C} (P₂ : CupPairing D E G) (P₃ : CupPairing B E H)
     (P₄ : CupPairing A H G)
     (hP : ∀ n, (P.μ n ▷ E.obj n) ≫ P₂.μ n = (α_ _ _ _).hom ≫ (A.obj n ◁ P₃.μ n) ≫ P₄.μ n)
@@ -240,9 +254,9 @@ theorem cup_assoc {E G H : CosimplicialObject C} (P₂ : CupPairing D E G) (P₃
 
 variable [Preadditive C] [MonoidalPreadditive C]
 
-/-- **The Leibniz rule for the cup product** of a cup pairing:
-`δ(a ⌣ b) = δa ⌣ b + (-1)^p a ⌣ δb` for `a` of degree `p`, with the alternating coface map
-differentials of `A`, `B` and `D`. -/
+/-- *The Leibniz rule for the cup product* of a cup pairing:
+$`\delta(a \smile b) = \delta a \smile b + (-1)^p a \smile \delta b` for $`a` of degree {lean}`p`,
+with the alternating coface map differentials of {lean}`A`, {lean}`B` and {lean}`D`. -/
 theorem cup_comp_objD (p q n : ℕ) (h : p + q = n) :
     P.cup p q n h ≫ AlternatingCofaceMapComplex.objD D n =
       (AlternatingCofaceMapComplex.objD A p ▷ B.obj ⦋q⦌) ≫ P.cup (p + 1) q (n + 1) (by omega) +
@@ -278,9 +292,9 @@ theorem cup_comp_objD (p q n : ℕ) (h : p + q = n) :
 
 /-! ### Steenrod's cup-one product -/
 
-/-- The morphism `⦋a⦌ ⟶ ⦋b⦌` sending `j` to `min (f j) b`, for a monotone function `f` of natural
-numbers. Every map of the cup-one product and of its coboundary formula is of this form, and two
-such maps are compared by their values. -/
+/-- The morphism {lean}`⦋a⦌ ⟶ ⦋b⦌` sending $`j` to $`\min(f(j), b)`, for a monotone function
+{lean}`f` of natural numbers. Every map of the cup-one product and of its coboundary formula is of
+this form, and two such maps are compared by their values. -/
 private def ofNat (a b : ℕ) (f : ℕ → ℕ) (hf : Monotone f) : ⦋a⦌ ⟶ ⦋b⦌ :=
   SimplexCategory.mkHom ⟨fun j ↦ ⟨min (f j) b, by omega⟩, fun _ _ hxy ↦ by
     simp only [Fin.mk_le_mk]
@@ -304,31 +318,33 @@ private lemma ofNat_comp_ofNat {a b c : ℕ} {f g : ℕ → ℕ} (hf : Monotone 
       ofNat a c (fun j ↦ g (min (f j) b)) fun _ _ hxy ↦ hg (min_le_min_right b (hf hxy)) :=
   hom_ext_val fun _ ↦ (rfl)
 
-/-- The values of the map `⦋p⦌ ⟶ ⦋n⦌` of the cup-one product that is the identity up to `i` and
-then jumps over the `q - 1` vertices `i + 1, …, i + q - 1`. -/
+/-- The values of the map {forward_lean}`⦋p⦌ ⟶ ⦋n⦌` of the cup-one product that is the identity up
+to {lean}`i` and then jumps over the $`q - 1` vertices $`i + 1, \ldots, i + q - 1`. -/
 private def frontFun (q i j : ℕ) : ℕ := if j ≤ i then j else j + q - 1
 
 private lemma monotone_frontFun (q i : ℕ) : Monotone (frontFun q i) := fun x y hxy ↦ by
   simp only [frontFun]
   split_ifs <;> omega
 
-/-- The values of the coface map omitting the vertex `k`. -/
+/-- The values of the coface map omitting the vertex {lean}`k`. -/
 private def faceFun (k j : ℕ) : ℕ := if j < k then j else j + 1
 
 private lemma monotone_faceFun (k : ℕ) : Monotone (faceFun k) := fun x y hxy ↦ by
   simp only [faceFun]
   split_ifs <;> omega
 
-/-- The map `⦋p⦌ ⟶ ⦋n⦌` that is the identity on `0, …, i` and sends `j > i` to `j + q - 1`. -/
+/-- The map {lean}`⦋p⦌ ⟶ ⦋n⦌` that is the identity on $`0, \ldots, i` and sends $`j > i` to
+$`j + q - 1`. -/
 private def front (p q n i : ℕ) : ⦋p⦌ ⟶ ⦋n⦌ := ofNat p n (frontFun q i) (monotone_frontFun q i)
 
 private lemma monotone_add_const (i : ℕ) : Monotone (· + i) := fun _ _ hxy ↦
   Nat.add_le_add_right hxy i
 
-/-- The map `⦋q⦌ ⟶ ⦋n⦌` onto the vertices `i, …, i + q`. -/
+/-- The map {lean}`⦋q⦌ ⟶ ⦋n⦌` onto the vertices $`i, \ldots, i + q`. -/
 private def back (q n i : ℕ) : ⦋q⦌ ⟶ ⦋n⦌ := ofNat q n (· + i) (monotone_add_const i)
 
-/-- The coface map `⦋m⦌ ⟶ ⦋m + 1⦌` omitting the vertex `k`, indexed by a natural number. -/
+/-- The coface map {lean}`⦋m⦌ ⟶ ⦋m + 1⦌` omitting the vertex {lean}`k`, indexed by a natural number.
+-/
 private def face (m k : ℕ) : ⦋m⦌ ⟶ ⦋m + 1⦌ := ofNat m (m + 1) (faceFun k) (monotone_faceFun k)
 
 private lemma δ_eq_face {m : ℕ} (k : Fin (m + 2)) : SimplexCategory.δ k = face m k :=
@@ -358,22 +374,23 @@ private lemma objD_eq_sum_range (X : CosimplicialObject C) (m : ℕ) :
     ← Fin.sum_univ_eq_sum_range (fun k ↦ ((-1 : ℤ) ^ k) • X.map (face m k))]
   exact Finset.sum_congr rfl fun k _ ↦ by rw [CosimplicialObject.δ, δ_eq_face]
 
-/-- **Steenrod's cup-one product** of a cup pairing, for `p + q = n + 1`: the sum over
-`0 ≤ i < p` of `(-1)^(pq + p + i(q + 1))` times the pairing of `a ∈ Aᵖ`, extended along the map
-`⦋p⦌ ⟶ ⦋n⦌` with vertices `0, …, i, i + q, …, n` (sending `j ≤ i` to `j` and `j > i` to
-`j + q - 1`), with `b ∈ B^q`, extended along the subinterval `i, …, i + q`. On singular cochains
-this is `(a ⌣₁ b)(σ) = ∑ᵢ ± a(σ|[v₀, …, vᵢ, v_{i+q}, …, vₙ]) b(σ|[vᵢ, …, v_{i+q}])`. Its coboundary
-(`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`) compares `a ⌣ b` with `b ⌣ a`,
-which makes the cup product graded commutative on cohomology. -/
+/-- *Steenrod's cup-one product* of a cup pairing, for $`p + q = n + 1`: the sum over $`0 \le i < p`
+of $`(-1)^{pq + p + i(q + 1)}` times the pairing of $`a \in A^p`, extended along the map
+{lean}`⦋p⦌ ⟶ ⦋n⦌` with vertices $`0, \ldots, i, i + q, \ldots, n` (sending $`j \le i` to $`j` and
+$`j > i` to $`j + q - 1`), with $`b \in B^q`, extended along the subinterval $`i, \ldots, i + q`. On
+singular cochains this is
+$`(a \smile_1 b)(\sigma) = \sum_i \pm a(\sigma|[v_0, \ldots, v_i, v_{i+q}, \ldots, v_n])\, b(\sigma|[v_i, \ldots, v_{i+q}])`.
+Its coboundary ({forward}`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`) compares
+$`a \smile b` with $`b \smile a`, which makes the cup product graded commutative on cohomology. -/
 def cupOne (p q n : ℕ) (h : p + q = n + 1) : A.obj ⦋p⦌ ⊗ B.obj ⦋q⦌ ⟶ D.obj ⦋n⦌ :=
   ∑ i : Fin p, ((-1 : ℤ) ^ (p * q + p + (i : ℕ) * (q + 1))) •
     ((A.map (TauCeti.SimplexCategory.jump i q i.isLt h) ⊗ₘ
       B.map (SimplexCategory.subinterval i q (by omega))) ≫ P.μ ⦋n⦌)
 
 omit [MonoidalPreadditive C] in
-/-- Steenrod's cup-one product is the signed sum, over `0 ≤ i < p`, of the pairings of the
-extensions along `TauCeti.SimplexCategory.jump i q`, with vertices `0, …, i, i + q, …, n`, and
-along the subinterval `i, …, i + q`. -/
+/-- Steenrod's cup-one product is the signed sum, over $`0 \le i < p`, of the pairings of the
+extensions along {forward_lean}`TauCeti.SimplexCategory.jump i q`, with vertices
+$`0, \ldots, i, i + q, \ldots, n`, and along the subinterval $`i, \ldots, i + q`. -/
 lemma cupOne_def (p q n : ℕ) (h : p + q = n + 1) :
     P.cupOne p q n h = ∑ i : Fin p, ((-1 : ℤ) ^ (p * q + p + (i : ℕ) * (q + 1))) •
       ((A.map (TauCeti.SimplexCategory.jump i q i.isLt h) ⊗ₘ
@@ -381,7 +398,7 @@ lemma cupOne_def (p q n : ℕ) (h : p + q = n + 1) :
   (rfl)
 
 omit [MonoidalPreadditive C] in
-/-- The cup-one product with a cochain of degree `0` on the left vanishes. -/
+/-- The cup-one product with a cochain of degree $`0` on the left vanishes. -/
 @[simp]
 lemma cupOne_zero_left (q n : ℕ) (h : 0 + q = n + 1) : P.cupOne 0 q n h = 0 :=
   Fin.sum_univ_zero _
@@ -394,20 +411,21 @@ private lemma cupOne_eq_sum_range (p q n : ℕ) (h : p + q = n + 1) :
     (fun i ↦ ((-1 : ℤ) ^ (p * q + p + i * (q + 1))) • term P (front p q n i) (back q n i))]
   exact Finset.sum_congr rfl fun i _ ↦ by rw [jump_eq_front, subinterval_eq_back, term]
 
-/-- A term of the coboundary of the cup-one product: the coface omitting `j` applied to its
-`i`-th term. -/
+/-- A term of the coboundary of the cup-one product: the coface omitting {lean}`j` applied to its
+{lean}`i`-th term. -/
 private def termX (p q n i j : ℕ) : A.obj ⦋p⦌ ⊗ B.obj ⦋q⦌ ⟶ D.obj ⦋n + 1⦌ :=
   ((-1 : ℤ) ^ (p * q + p + i * (q + 1) + j)) •
     term P (front p q n i ≫ face n j) (back q n i ≫ face n j)
 
-/-- A term of the cup-one product of a coboundary on the left: the coface omitting `k` applied to
-the first factor of its `i`-th term. -/
+/-- A term of the cup-one product of a coboundary on the left: the coface omitting {lean}`k` applied
+to the first factor of its {lean}`i`-th term. -/
 private def termY (p q n i k : ℕ) : A.obj ⦋p⦌ ⊗ B.obj ⦋q⦌ ⟶ D.obj ⦋n + 1⦌ :=
   ((-1 : ℤ) ^ ((p + 1) * q + (p + 1) + i * (q + 1) + k)) •
     term P (face p k ≫ front (p + 1) q (n + 1) i) (back q (n + 1) i)
 
-/-- A term of the cup-one product of a coboundary on the right, with the sign `(-1)^p` of the
-coboundary formula: the coface omitting `k` applied to the second factor of its `i`-th term. -/
+/-- A term of the cup-one product of a coboundary on the right, with the sign $`(-1)^p` of the
+coboundary formula: the coface omitting {lean}`k` applied to the second factor of its {lean}`i`-th
+term. -/
 private def termZ (p q n i k : ℕ) : A.obj ⦋p⦌ ⊗ B.obj ⦋q⦌ ⟶ D.obj ⦋n + 1⦌ :=
   ((-1 : ℤ) ^ (p + (p * (q + 1) + p + i * (q + 1 + 1)) + k)) •
     term P (front p (q + 1) (n + 1) i) (face q k ≫ back (q + 1) (n + 1) i)
@@ -438,7 +456,7 @@ private lemma objD_whiskerRight_comp_cupOne_eq (p q n : ℕ) (h : p + 1 + q = n 
   congr 1
   ring
 
-/-- The cup-one product of a coboundary on the right, with the sign `(-1)^p` of the coboundary
+/-- The cup-one product of a coboundary on the right, with the sign $`(-1)^p` of the coboundary
 formula, as a double sum over the cofaces. -/
 private lemma whiskerLeft_objD_comp_cupOne_eq (p q n : ℕ) (h : p + (q + 1) = n + 1 + 1) :
     ((-1 : ℤ) ^ p) •
@@ -467,8 +485,8 @@ local macro "compare_ofNat" : tactic =>
      split_ifs <;> omega))
 
 omit [MonoidalPreadditive C] in
-/-- A coface omitting a vertex of the front part `0, …, i` of a term of the cup-one product is the
-coface of the first factor omitting the same vertex. -/
+/-- A coface omitting a vertex of the front part $`0, \ldots, i` of a term of the cup-one product is
+the coface of the first factor omitting the same vertex. -/
 private lemma termX_of_le {p q n i j : ℕ} (h : p + q = n + 1) (hi : i < p) (hj : j ≤ i) :
     termX P p q n i j = termY P p q n (i + 1) j := by
   have h₁ : front p q n i ≫ face n j = face p j ≫ front (p + 1) q (n + 1) (i + 1) := by
@@ -480,8 +498,8 @@ private lemma termX_of_le {p q n i j : ℕ} (h : p + q = n + 1) (hi : i < p) (hj
   exact neg_one_pow_congr (by grind)
 
 omit [MonoidalPreadditive C] in
-/-- A coface omitting one of the inner vertices `i + 1, …, i + q` of a term of the cup-one product
-is a coface of the second factor. -/
+/-- A coface omitting one of the inner vertices $`i + 1, \ldots, i + q` of a term of the cup-one
+product is a coface of the second factor. -/
 private lemma termX_of_lt {p q n i t : ℕ} (h : p + q = n + 1) (hi : i < p) (ht : t < q) :
     termX P p q n i (i + 1 + t) = termZ P p q n i (t + 1) := by
   have h₁ : front p q n i ≫ face n (i + 1 + t) = front p (q + 1) (n + 1) i := by
@@ -493,7 +511,7 @@ private lemma termX_of_lt {p q n i t : ℕ} (h : p + q = n + 1) (hi : i < p) (ht
   exact neg_one_pow_congr (by grind)
 
 omit [MonoidalPreadditive C] in
-/-- A coface omitting a vertex of the back part `i + q + 1, …, n + 1` of a term of the cup-one
+/-- A coface omitting a vertex of the back part $`i + q + 1, \ldots, n + 1` of a term of the cup-one
 product is a coface of the first factor. -/
 private lemma termX_of_ge {p q n i t : ℕ} (h : p + q = n + 1) (hi : i < p) :
     termX P p q n i (i + q + 1 + t) = termY P p q n i (i + 2 + t) := by
@@ -507,8 +525,8 @@ private lemma termX_of_ge {p q n i t : ℕ} (h : p + q = n + 1) (hi : i < p) :
   exact neg_one_pow_congr (by grind)
 
 omit [MonoidalPreadditive C] in
-/-- The coface of the first factor omitting its vertex `i + 1`, in the `(i + 1)`-th term, is the
-negative of the zeroth coface of the second factor in the `i`-th term. -/
+/-- The coface of the first factor omitting its vertex $`i + 1`, in the $`(i + 1)`-th term, is the
+negative of the zeroth coface of the second factor in the {lean}`i`-th term. -/
 private lemma termY_succ_eq_neg_termZ_zero {p q n i : ℕ} (h : p + q = n + 1) (hi : i < p) :
     termY P p q n (i + 1) (i + 1) = -termZ P p q n i 0 := by
   have h₁ : face p (i + 1) ≫ front (p + 1) q (n + 1) (i + 1) = front p (q + 1) (n + 1) i := by
@@ -520,7 +538,7 @@ private lemma termY_succ_eq_neg_termZ_zero {p q n i : ℕ} (h : p + q = n + 1) (
   exact neg_one_pow_congr (by grind)
 
 omit [MonoidalPreadditive C] in
-/-- The coface of the first factor omitting its vertex `i + 1`, in the `i`-th term, is the
+/-- The coface of the first factor omitting its vertex $`i + 1`, in the {lean}`i`-th term, is the
 negative of the last coface of the second factor in the same term. -/
 private lemma termY_eq_neg_termZ_last {p q n i : ℕ} (h : p + q = n + 1) (hi : i < p) :
     termY P p q n i (i + 1) = -termZ P p q n i (q + 1) := by
@@ -533,8 +551,8 @@ private lemma termY_eq_neg_termZ_last {p q n i : ℕ} (h : p + q = n + 1) (hi : 
   exact neg_one_pow_congr (by grind)
 
 omit [MonoidalPreadditive C] in
-/-- The zeroth coface of the first factor in the zeroth term pairs the back `p`-face with the front
-`q`-face: up to sign, it is the cup product taken in the other order. -/
+/-- The zeroth coface of the first factor in the zeroth term pairs the back {lean}`p`-face with the
+front {lean}`q`-face: up to sign, it is the cup product taken in the other order. -/
 private lemma termY_zero_zero {p q n : ℕ} (h : p + q = n + 1) :
     termY P p q n 0 0 = -(((-1 : ℤ) ^ (p * q + p + q)) •
       term P (SimplexCategory.subinterval q p (by omega))
@@ -548,8 +566,8 @@ private lemma termY_zero_zero {p q n : ℕ} (h : p + q = n + 1) :
   exact neg_one_pow_congr (by grind)
 
 omit [MonoidalPreadditive C] in
-/-- The last coface of the first factor in the last term pairs the front `p`-face with the back
-`q`-face: up to sign, it is the cup product. -/
+/-- The last coface of the first factor in the last term pairs the front {lean}`p`-face with the
+back {lean}`q`-face: up to sign, it is the cup product. -/
 private lemma termY_last {p q n : ℕ} (h : p + q = n + 1) :
     termY P p q n p (p + 1) = -(((-1 : ℤ) ^ (p + q + 1)) •
       term P (SimplexCategory.subinterval 0 p (by omega))
@@ -564,8 +582,9 @@ private lemma termY_last {p q n : ℕ} (h : p + q = n + 1) :
   exact neg_one_pow_congr (by grind)
 
 omit [Preadditive C] [MonoidalPreadditive C] in
-/-- For a pairing `P'` of `B` and `A` that is `P` up to the braiding, the term pairing the back
-`p`-face of `a` with the front `q`-face of `b` is the cup product `b ⌣ a` for `P'`. -/
+/-- For a pairing {lean}`P'` of {lean}`B` and {lean}`A` that is {lean}`P` up to the braiding, the
+term pairing the back {lean}`p`-face of $`a` with the front {lean}`q`-face of $`b` is the cup
+product $`b \smile a` for {lean}`P'`. -/
 private lemma term_subinterval_eq_braiding_comp_cup [BraidedCategory C] (P' : CupPairing B A D)
     (hP : ∀ n, (β_ (A.obj n) (B.obj n)).hom ≫ P'.μ n = P.μ n) {p q m : ℕ} (h : q + p = m) :
     term P (SimplexCategory.subinterval q p (by omega))
@@ -574,8 +593,8 @@ private lemma term_subinterval_eq_braiding_comp_cup [BraidedCategory C] (P' : Cu
   rw [term, cup_def, ← hP, BraidedCategory.braiding_naturality_assoc]
 
 omit [MonoidalPreadditive C] in
-/-- The cofaces of a term of `a ⌣₁ b` omit a vertex of its front part, one of its inner vertices,
-or a vertex of its back part. -/
+/-- The cofaces of a term of $`a \smile_1 b` omit a vertex of its front part, one of its inner
+vertices, or a vertex of its back part. -/
 private lemma sum_sum_termX {p q n : ℕ} (h : p + q = n + 1) :
     ∑ i ∈ Finset.range p, ∑ j ∈ Finset.range (n + 2), termX P p q n i j =
       ∑ i ∈ Finset.range p, ∑ j ∈ Finset.range (i + 1), termY P p q n (i + 1) j +
@@ -596,8 +615,8 @@ private lemma sum_sum_termX {p q n : ℕ} (h : p + q = n + 1) :
     exact termX_of_ge P h hi
 
 omit [MonoidalPreadditive C] in
-/-- The cofaces of the first factor of a term of `δa ⌣₁ b` omit a vertex before the jump, the
-vertex `i` or `i + 1` at the jump, or a vertex after it. -/
+/-- The cofaces of the first factor of a term of $`\delta a \smile_1 b` omit a vertex before the
+jump, the vertex $`i` or $`i + 1` at the jump, or a vertex after it. -/
 private lemma sum_sum_termY {p q n : ℕ} (h : p + q = n + 1) :
     ∑ i ∈ Finset.range (p + 1), ∑ k ∈ Finset.range (p + 2), termY P p q n i k =
       ∑ i ∈ Finset.range p, ∑ j ∈ Finset.range (i + 1), termY P p q n (i + 1) j +
@@ -624,8 +643,8 @@ private lemma sum_sum_termY {p q n : ℕ} (h : p + q = n + 1) :
     Finset.sum_range_zero, add_zero]
 
 omit [MonoidalPreadditive C] in
-/-- The cofaces of the second factor of a term of `a ⌣₁ δb` omit its first vertex, an inner
-vertex, or its last vertex. -/
+/-- The cofaces of the second factor of a term of $`a \smile_1 \delta b` omit its first vertex, an
+inner vertex, or its last vertex. -/
 private lemma sum_sum_termZ {p q n : ℕ} :
     ∑ i ∈ Finset.range p, ∑ k ∈ Finset.range (q + 2), termZ P p q n i k =
       ∑ i ∈ Finset.range p, termZ P p q n i 0 +
@@ -653,11 +672,12 @@ private lemma sum_termY_succ {p q n : ℕ} (h : p + q = n + 1) :
   rw [← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun i hi ↦ termY_eq_neg_termZ_last P h (Finset.mem_range.1 hi)
 
-/-- **The coboundary of Steenrod's cup-one product.** Let `P'` be a cup pairing of `B` and `A`
-that is `P` up to the braiding. For `a` of degree `p` and `b` of degree `q`,
-`δ(a ⌣₁ b) = δa ⌣₁ b + (-1)^p a ⌣₁ δb + (-1)^(p + q + 1) a ⌣ b + (-1)^(pq + p + q) b ⌣ a`, the
-last cup product being that of `P'`. For cocycles `a` and `b` this says that `a ⌣ b` and
-`(-1)^(pq) b ⌣ a` differ by a coboundary. -/
+/-- *The coboundary of Steenrod's cup-one product.* Let {lean}`P'` be a cup pairing of {lean}`B` and
+{lean}`A` that is {lean}`P` up to the braiding. For $`a` of degree {lean}`p` and $`b` of degree
+{lean}`q`,
+$`\delta(a \smile_1 b) = \delta a \smile_1 b + (-1)^p a \smile_1 \delta b + (-1)^{p + q + 1} a \smile b + (-1)^{pq + p + q} b \smile a`,
+the last cup product being that of {lean}`P'`. For cocycles $`a` and $`b` this says that
+$`a \smile b` and $`(-1)^{pq} b \smile a` differ by a coboundary. -/
 theorem cupOne_comp_objD [BraidedCategory C] (P' : CupPairing B A D)
     (hP : ∀ n, (β_ (A.obj n) (B.obj n)).hom ≫ P'.μ n = P.μ n) (p q n : ℕ) (h : p + q = n + 1) :
     P.cupOne p q n h ≫ AlternatingCofaceMapComplex.objD D n =
@@ -681,15 +701,15 @@ namespace CupPairing
 
 variable (P : CupPairing A B D)
 
-/-- **The cup product of a cup pairing of modules**, as a bilinear map of cochains of the
-alternating coface map complexes: `a ⌣ b` is `P.cup (a ⊗ b)`. -/
+/-- *The cup product of a cup pairing of modules*, as a bilinear map of cochains of the
+alternating coface map complexes: $`a \smile b` is {lean}`P.cup` applied to $`a \otimes b`. -/
 def cupBilin (p q n : ℕ) (h : p + q = n) :
     ((alternatingCofaceMapComplex _).obj A).X p →ₗ[R]
       ((alternatingCofaceMapComplex _).obj B).X q →ₗ[R]
         ((alternatingCofaceMapComplex _).obj D).X n :=
   (TensorProduct.mk R (A.obj ⦋p⦌) (B.obj ⦋q⦌)).compr₂ (P.cup p q n h).hom
 
-/-- The bilinear cup product of `a` and `b` is the cup product of `a ⊗ b`. -/
+/-- The bilinear cup product of {lean}`a` and {lean}`b` is the cup product of $`a \otimes b`. -/
 lemma cupBilin_apply (p q n : ℕ) (h : p + q = n) (a : ((alternatingCofaceMapComplex _).obj A).X p)
     (b : ((alternatingCofaceMapComplex _).obj B).X q) :
     P.cupBilin p q n h a b =
@@ -698,15 +718,16 @@ lemma cupBilin_apply (p q n : ℕ) (h : p + q = n) (a : ((alternatingCofaceMapCo
         ((B.map (SimplexCategory.subinterval p q (by omega))).hom b)) :=
   (rfl)
 
-/-- The bilinear cup product of `a` and `b` is the cup product morphism applied to `a ⊗ b`. -/
+/-- The bilinear cup product of {lean}`a` and {lean}`b` is the cup product morphism applied to
+$`a \otimes b`. -/
 lemma cupBilin_apply_eq_cup (p q n : ℕ) (h : p + q = n)
     (a : ((alternatingCofaceMapComplex _).obj A).X p)
     (b : ((alternatingCofaceMapComplex _).obj B).X q) :
     P.cupBilin p q n h a b = (P.cup p q n h).hom (a ⊗ₜ b) :=
   (rfl)
 
-/-- **Associativity of the bilinear cup product**: for cup pairings whose composites agree up to the
-associator in every degree, `(a ⌣₁ b) ⌣₂ c = a ⌣₄ (b ⌣₃ c)`. -/
+/-- *Associativity of the bilinear cup product*: for cup pairings whose composites agree up to the
+associator in every degree, $`(a \smile_1 b) \smile_2 c = a \smile_4 (b \smile_3 c)`. -/
 theorem cupBilin_assoc {E G H : CosimplicialObject (ModuleCat.{u} R)} (P₂ : CupPairing D E G)
     (P₃ : CupPairing B E H) (P₄ : CupPairing A H G)
     (hP : ∀ n, (P.μ n ▷ E.obj n) ≫ P₂.μ n = (α_ _ _ _).hom ≫ (A.obj n ◁ P₃.μ n) ≫ P₄.μ n)
@@ -718,8 +739,8 @@ theorem cupBilin_assoc {E G H : CosimplicialObject (ModuleCat.{u} R)} (P₂ : Cu
       P₄.cupBilin p l n h₄ a (P₃.cupBilin q r l h₃ b c) :=
   congrArg (fun g ↦ g.hom ((a ⊗ₜ b) ⊗ₜ c)) (P.cup_assoc P₂ P₃ P₄ hP h₁ h₂ h₃ h₄)
 
-/-- **A left unit for the bilinear cup product**: if `e ∈ A⁰`, extended along the initial vertex of
-every `⦋n⦌`, pairs every `b ∈ Bⁿ` to `b`, then `e ⌣ b = b`. -/
+/-- *A left unit for the bilinear cup product*: if $`e \in A^0`, extended along the initial vertex
+of every {forward_lean}`⦋n⦌`, pairs every $`b \in B^n` to {lean}`b`, then $`e \smile b = b`. -/
 lemma cupBilin_unit_left (P : CupPairing A B B) (e : ((alternatingCofaceMapComplex _).obj A).X 0)
     (he : ∀ (n : ℕ) (b : B.obj ⦋n⦌),
       (P.μ ⦋n⦌).hom ((A.map (SimplexCategory.subinterval 0 0 (Nat.zero_le n))).hom e ⊗ₜ b) = b)
@@ -728,8 +749,8 @@ lemma cupBilin_unit_left (P : CupPairing A B B) (e : ((alternatingCofaceMapCompl
   rw [cupBilin_apply, TauCeti.SimplexCategory.subinterval_zero_eq_id, Functor.map_id]
   exact he q b
 
-/-- **A right unit for the bilinear cup product**: if `e ∈ B⁰`, extended along the last vertex of
-every `⦋n⦌`, pairs every `a ∈ Aⁿ` to `a`, then `a ⌣ e = a`. -/
+/-- *A right unit for the bilinear cup product*: if $`e \in B^0`, extended along the last vertex of
+every {forward_lean}`⦋n⦌`, pairs every $`a \in A^n` to {lean}`a`, then $`a \smile e = a`. -/
 lemma cupBilin_unit_right (P : CupPairing A B A) (e : ((alternatingCofaceMapComplex _).obj B).X 0)
     (he : ∀ (n : ℕ) (a : A.obj ⦋n⦌),
       (P.μ ⦋n⦌).hom (a ⊗ₜ (B.map (SimplexCategory.subinterval n 0 (by omega))).hom e) = a)
@@ -738,8 +759,11 @@ lemma cupBilin_unit_right (P : CupPairing A B A) (e : ((alternatingCofaceMapComp
   rw [cupBilin_apply, TauCeti.SimplexCategory.subinterval_zero_eq_id, Functor.map_id]
   exact he p a
 
-/-- **The Leibniz rule for the bilinear cup product**: `d(a ⌣ b) = da ⌣ b + (-1)^p a ⌣ db` for
-`a` of degree `p`. This is the hypothesis of `TauCeti.CochainComplex.moduleCatHomologyMap₂`. -/
+/-- *The Leibniz rule for the bilinear cup product*:
+$`d(a \smile b) = da \smile b + (-1)^p a \smile db` for {lean}`a` of degree {lean}`p`. This is the
+hypothesis of
+{name (scope := "TauCeti.Algebra.Homology.ModuleCat.Bilinear")}`TauCeti.CochainComplex.moduleCatHomologyMap₂`.
+-/
 theorem d_cupBilin (p q n : ℕ) (h : p + q = n) (a : ((alternatingCofaceMapComplex _).obj A).X p)
     (b : ((alternatingCofaceMapComplex _).obj B).X q) :
     (((alternatingCofaceMapComplex _).obj D).d n (n + 1)).hom (P.cupBilin p q n h a b) =
@@ -765,15 +789,15 @@ theorem d_cupBilin (p q n : ℕ) (h : p + q = n) (a : ((alternatingCofaceMapComp
   exact e
 
 
-/-- In degree `0` the cup products of `a` and `b` in the two orders agree. -/
+/-- In degree $`0` the cup products of {lean}`a` and {lean}`b` in the two orders agree. -/
 private lemma cup_zero_hom_tmul (P' : CupPairing B A D)
     (hP : ∀ n, (β_ (A.obj n) (B.obj n)).hom ≫ P'.μ n = P.μ n) (a : A.obj ⦋0⦌) (b : B.obj ⦋0⦌) :
     (P'.cup 0 0 0 rfl).hom (b ⊗ₜ a) = (P.cup 0 0 0 rfl).hom (a ⊗ₜ b) := by
   rw [cup_eq_term P, term_subinterval_eq_braiding_comp_cup P P' hP rfl, ModuleCat.hom_comp,
     LinearMap.comp_apply, ModuleCat.MonoidalCategory.braiding_hom_apply]
 
-/-- In positive degree, `b ⌣ a - (-1)^(pq) a ⌣ b` is the coboundary of
-`(-1)^(pq + p + q) a ⌣₁ b` for cocycles `a` and `b`. -/
+/-- In positive degree, $`b \smile a - (-1)^{pq} a \smile b` is the coboundary of
+$`(-1)^{pq + p + q} a \smile_1 b` for cocycles {lean}`a` and {lean}`b`. -/
 private lemma objD_hom_zsmul_cupOne_hom_tmul (P' : CupPairing B A D)
     (hP : ∀ n, (β_ (A.obj n) (B.obj n)).hom ≫ P'.μ n = P.μ n) {p q n : ℕ} (h : p + q = n + 1)
     (a : A.obj ⦋p⦌) (b : B.obj ⦋q⦌) (ha : (AlternatingCofaceMapComplex.objD A p).hom a = 0)
@@ -795,11 +819,12 @@ private lemma objD_hom_zsmul_cupOne_hom_tmul (P' : CupPairing B A D)
     neg_smul]
   abel
 
-/-- **Graded commutativity of the bilinear cup product up to a coboundary.** Let `P'` be a cup
-pairing of `B` and `A` that is `P` up to the braiding. For cocycles `a` of degree `p` and `b` of
-degree `q`, `b ⌣ a - (-1)^(pq) a ⌣ b` is a coboundary, the first cup product being that of `P'`.
-In positive degree it is the coboundary of `(-1)^(pq + p + q) a ⌣₁ b`
-(`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`); in degree `0` the two cup
+/-- *Graded commutativity of the bilinear cup product up to a coboundary.* Let {lean}`P'` be a cup
+pairing of {lean}`B` and {lean}`A` that is {lean}`P` up to the braiding. For cocycles {lean}`a` of
+degree {lean}`p` and {lean}`b` of degree {lean}`q`, $`b \smile a - (-1)^{pq} a \smile b` is a
+coboundary, the first cup product being that of {lean}`P'`. In positive degree it is the coboundary
+of $`(-1)^{pq + p + q} a \smile_1 b`
+({name}`CategoryTheory.CosimplicialObject.CupPairing.cupOne_comp_objD`); in degree $`0` the two cup
 products agree. -/
 theorem cupBilin_sub_zsmul_cupBilin_mem_range (P' : CupPairing B A D)
     (hP : ∀ n, (β_ (A.obj n) (B.obj n)).hom ≫ P'.μ n = P.μ n) {p q m : ℕ} (h : p + q = m)

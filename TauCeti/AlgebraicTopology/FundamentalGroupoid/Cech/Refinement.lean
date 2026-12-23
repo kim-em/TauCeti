@@ -8,20 +8,22 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Cech.Diagram
 public import TauCeti.Topology.Category.TopCat.Cech.Refinement
 
+set_option doc.verso true
+
 /-!
 # Refinements of fundamental-groupoid Čech diagrams
 
-A chosen refinement `r` from a family of open sets `U` to a family `V`, with
-`U i ⊆ V (r i)`, sends every finite intersection for `U` into the intersection for the image of
-its indices under `r`. Applying the fundamental-groupoid functor to these inclusions gives a
-natural transformation between the corresponding Čech diagrams.
+A chosen refinement $`r` from a family of open sets $`U` to a family $`V`, with
+$`U(i) \subseteq V(r(i))`, sends every finite intersection for $`U` into the intersection for the
+image of its indices under $`r`. Applying the fundamental-groupoid functor to these inclusions gives
+a natural transformation between the corresponding Čech diagrams.
 
 The transformation commutes with the legs of the canonical cocones into the fundamental groupoid
 of the ambient space.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, Chapters 6--7.
+* R. Brown, _Topology and Groupoids_, Chapters 6--7.
 -/
 
 public section

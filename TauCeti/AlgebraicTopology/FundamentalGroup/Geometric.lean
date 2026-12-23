@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The geometric fundamental group
 
-Mathlib's `FundamentalGroup X x₀` multiplies loop classes by `p * q = q.trans p`
-(`FundamentalGroup.mul_def`): the right factor is traversed first. The **geometric fundamental
-group** `TauCeti.GeometricFundamentalGroup X x₀ = (FundamentalGroup X x₀)ᵐᵒᵖ` reverses this, so
-that the class of `p.trans q` is the product of the class of `p` and the class of `q`
-(`TauCeti.GeometricFundamentalGroup.mk_trans`): multiplication is first-traverse concatenation.
-Inversion `(MulEquiv.inv' (FundamentalGroup X x₀)).symm`, `op g ↦ g⁻¹`, identifies it with
-`FundamentalGroup X x₀`. Through it the two groups have the same automorphisms
-(`MulAut.congr_inv'`: `φ` corresponds to `MulEquiv.op φ`), inner automorphisms
-(`MulAut.map_congr_range_conj`) and outer automorphisms (`TauCeti.OuterAut.congr` and
-`TauCeti.OuterAut.congr_symm_inv'_mk_op`).
+Mathlib's $`\pi_1(X, x_0)` multiplies loop classes by $`p \cdot q = \operatorname{trans}(q, p)`
+({name}`FundamentalGroup.mul_def`): the right factor is traversed first. The *geometric fundamental
+group* $`\operatorname{GeometricFundamentalGroup}(X, x_0) = (\pi_1(X, x_0))^{\mathrm{mop}}` reverses
+this, so that the class of $`\operatorname{trans}(p, q)` is the product of the class of $`p` and the
+class of $`q` ({forward}`TauCeti.GeometricFundamentalGroup.mk_trans`): multiplication is
+first-traverse concatenation. Inversion $`(\operatorname{inv'}(\pi_1(X, x_0)))^{-1}`,
+$`op g \mapsto g^{-1}`, identifies it with $`\pi_1(X, x_0)`. Through it the two groups have the same
+automorphisms ({name (scope := "TauCeti.GroupTheory.Automorphism.Outer.Basic")}`MulAut.congr_inv'`:
+$`\varphi` corresponds to $`\operatorname{op}(\varphi)`), inner automorphisms
+({name (scope := "TauCeti.GroupTheory.Automorphism.Outer.Basic")}`MulAut.map_congr_range_conj`) and
+outer automorphisms
+({name (scope := "TauCeti.GroupTheory.Automorphism.Outer.Basic")}`TauCeti.OuterAut.congr` and
+{name (scope := "TauCeti.GroupTheory.Automorphism.Outer.Basic")}`TauCeti.OuterAut.congr_symm_inv'_mk_op`).
 
 The deck dictionary for the universal cover, in this convention, is in
-`TauCeti.AlgebraicTopology.UniversalCover.Deck.FundamentalGroup.UniversalCover` (the endpoint
-formula and path lifting) and `TauCeti.AlgebraicTopology.UniversalCover.Classification.DeckGroup`
-(quotients by normal subgroups).
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Deck.FundamentalGroup.UniversalCover`
+(the endpoint formula and path lifting) and
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Classification.DeckGroup` (quotients by
+normal subgroups).
 
 ## Main definitions
 
-* `TauCeti.GeometricFundamentalGroup X x₀`: the opposite of the fundamental group.
-* `TauCeti.GeometricFundamentalGroup.mk`: the class of a loop.
+* $`\operatorname{GeometricFundamentalGroup}(X, x_0)`: the opposite of the fundamental group.
+* {forward}`TauCeti.GeometricFundamentalGroup.mk`: the class of a loop.
 
 ## Main results
 
-* `TauCeti.GeometricFundamentalGroup.mk_trans`: concatenation is multiplication.
-* `TauCeti.GeometricFundamentalGroup.mk_symm`: the reverse loop represents the inverse.
-* `TauCeti.GeometricFundamentalGroup.mk_eq_mk_iff`: two loops have the same class iff they are
-  homotopic.
+* {forward}`TauCeti.GeometricFundamentalGroup.mk_trans`: concatenation is multiplication.
+* {forward}`TauCeti.GeometricFundamentalGroup.mk_symm`: the reverse loop represents the inverse.
+* {forward}`TauCeti.GeometricFundamentalGroup.mk_eq_mk_iff`: two loops have the same class iff they
+  are homotopic.
 
 ## References
 
-* B. Farb, D. Margalit, *A Primer on Mapping Class Groups*, Princeton University Press (2012),
+* B. Farb, D. Margalit, _A Primer on Mapping Class Groups_, Princeton University Press (2012),
   Chapter 8.
 -/
 
@@ -51,9 +58,9 @@ open MulOpposite
 
 namespace TauCeti
 
-/-- The **geometric fundamental group** `(π₁(X, x₀))ᵐᵒᵖ`, whose multiplication is
-first-traverse concatenation of loops: the class of `p.trans q` is the class of `p` times the
-class of `q`. -/
+/-- The *geometric fundamental group* $`(\pi_1(X, x_0))^{mop}`, whose multiplication is
+first-traverse concatenation of loops: the class of $`\operatorname{trans}(p, q)` is the class of
+$`p` times the class of $`q`. -/
 abbrev GeometricFundamentalGroup (X : Type*) [TopologicalSpace X] (x₀ : X) : Type _ :=
   (FundamentalGroup X x₀)ᵐᵒᵖ
 

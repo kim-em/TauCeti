@@ -12,44 +12,51 @@ public import Mathlib.CategoryTheory.ConcreteCategory.Basic
 public import Mathlib.Geometry.Manifold.ChartedSpace
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue
 import TauCeti.Topology.OpenPartialHomeomorph.ClosedBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport along paths of a presheaf on the subsets of a manifold
 
-Let `M` be a topological space modelled on a finite-dimensional real normed space `E`, and let
-`F : (Set M)ᵒᵖ ⥤ A` assign to every subset `S` of `M` an object `F S` of a category `A`, with
-restriction maps `F T ⟶ F S` for `S ⊆ T`. Suppose that `F` is constant along compact convex sets
-of charts: for every open partial homeomorphism `φ : M → E` and every compact convex `K` in the
-target of `φ`, the restriction `F (φ.symm '' K) ⟶ F {x}` is an isomorphism for each point `x` over
-`K` (`TauCeti.IsChartConstant`). Then the values `F {x}` at the points of `M` form a functor out
-of the fundamental groupoid of `M`, `TauCeti.chartTransport E F hF`: along a path inside such a
-set `φ.symm '' K`, the transport is the unique map compatible with the restrictions from
-`F (φ.symm '' K)` to the two endpoints
-(`TauCeti.map_comp_chartTransportMap`), and this property together with compatibility with
-composition characterizes the transport (`TauCeti.eq_chartTransportMap`). Restrictions from `F M`
-to the points of `M` are parallel for this transport
-(`TauCeti.map_univ_comp_chartTransportMap`). Conversely, in a concrete category, a family of
-elements of `F {x}` over an open set `V` that is invariant under transport along paths in `V` is
-represented on a closed ball of the chart at every point of `V`
-(`TauCeti.exists_map_eq_of_transport`).
+Let $`M` be a topological space modelled on a finite-dimensional real normed space $`E`, and let
+$`F : (\operatorname{Set} M)^{\mathrm{op}} \longrightarrow A` assign to every subset $`S` of $`M` an
+object $`F(S)` of a category $`A`, with restriction maps $`F T \longrightarrow F S` for
+$`S \subseteq T`. Suppose that $`F` is constant along compact convex sets of charts: for every open
+partial homeomorphism $`\varphi : M \to E` and every compact convex $`K` in the target of
+$`\varphi`, the restriction $`F(\varphi^{-1}(K)) \longrightarrow F(\{x\})` is an isomorphism for
+each point $`x` over $`K` ({forward}`TauCeti.IsChartConstant`). Then the values $`F(\{x\})` at the
+points of $`M` form a functor out of the fundamental groupoid of $`M`,
+{forward}`TauCeti.chartTransport` applied to $`E`, $`F` and the hypothesis $`hF`: along a path
+inside such a set $`\varphi^{-1}(K)`, the transport is the unique map compatible with the
+restrictions from $`F(\varphi^{-1}(K))` to the two endpoints
+({forward}`TauCeti.map_comp_chartTransportMap`), and this property together with compatibility with
+composition characterizes the transport ({forward}`TauCeti.eq_chartTransportMap`). Restrictions from
+$`F(M)` to the points of $`M` are parallel for this transport
+({forward}`TauCeti.map_univ_comp_chartTransportMap`). Conversely, in a concrete category, a family
+of elements of $`F(\{x\})` over an open set $`V` that is invariant under transport along paths in
+$`V` is represented on a closed ball of the chart at every point of $`V`
+({forward}`TauCeti.exists_map_eq_of_transport`).
 
-The main examples are the local homology groups `Hₖ(M, M ∖ S)`: with constant coefficients this is
-`TauCeti.localHomologySystem`, the orientation local system of `M` in the top degree, and with
-twisted coefficients `TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem`.
+The main examples are the local homology groups $`H_k(M, M \setminus S)`: with constant coefficients
+this is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.LocalHomology.System")}`TauCeti.localHomologySystem`,
+the orientation local system of $`M` in the top degree, and with twisted coefficients
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.LocalHomology.System")}`TauCeti.LocalCoefficientSystem.twistedLocalHomologySystem`.
 
 ## Implementation notes
 
 On each open convex patch of a chart there is a functor sending a path to the comparison of its
 endpoints through the closure of the patch. Two patches give the same comparison near each point
 of their overlap, since both factor through a small ball in one chart. So the local functors
-agree on overlaps, and they glue (`TauCeti.FundamentalGroupoid.glue`) to a functor out of the
-fundamental groupoid of `M`.
+agree on overlaps, and they glue ({name}`TauCeti.FundamentalGroupoid.glue`) to a functor out of the
+fundamental groupoid of $`M`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the local homology groups `Hₙ(M | x)`, local
-  orientations, and the comparison through `Hₙ(M | B)` for balls `B` in charts, which Hatcher
-  uses to topologize the orientation covering `M_R`.
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the local homology groups $`H_n(M | x)`, local
+  orientations, and the comparison through $`H_n(M | B)` for balls $`B` in charts, which Hatcher
+  uses to topologize the orientation covering $`M_R`.
 -/
 
 public section
@@ -66,16 +73,17 @@ variable {A : Type u} [Category.{v} A] {M : Type w} [TopologicalSpace M] {E : Ty
   [NormedAddCommGroup E] [NormedSpace ℝ E] (F : (Set M)ᵒᵖ ⥤ A)
 
 omit [TopologicalSpace M] in
-/-- Restrictions along `S ⊆ T ⊆ W` compose. -/
+/-- Restrictions along $`S \subseteq T \subseteq W` compose. -/
 private lemma map_homOfLE_op_comp {S T W : Set M} (h₁ : S ⊆ T) (h₂ : T ⊆ W) :
     F.map (homOfLE h₂).op ≫ F.map (homOfLE h₁).op = F.map (homOfLE (h₁.trans h₂)).op := by
   rw [← F.map_comp]
   rfl
 
 omit [TopologicalSpace M] in
-/-- Let `S ⊆ T` contain `x` and `y`, and let the restrictions from `S` and from `T` to `x` be
-isomorphisms. Then comparing `x` with `y` through `T` and restricting from `S` to `x` gives the
-restriction from `S` to `y`. -/
+/-- Let $`S \subseteq T` contain {lean}`x` and {lean}`y`, and let the restrictions from {lean}`S`
+and from {lean}`T` to {lean}`x` be isomorphisms. Then comparing {lean}`x` with {lean}`y` through
+{lean}`T` and restricting from {lean}`S` to {lean}`x` gives the restriction from {lean}`S` to
+{lean}`y`. -/
 private lemma map_homOfLE_comp_inv_comp {S T : Set M} (hST : S ⊆ T) {x y : M}
     (hx : {x} ⊆ S) (hy : {y} ⊆ S) [IsIso (F.map (homOfLE hx).op)]
     [IsIso (F.map (homOfLE (hx.trans hST)).op)] :
@@ -90,10 +98,11 @@ private lemma map_homOfLE_comp_inv_comp {S T : Set M} (hST : S ⊆ T) {x y : M}
   rw [← Category.assoc, hinv, ← map_homOfLE_op_comp F hy hST, IsIso.inv_hom_id_assoc]
 
 variable (E) in
-/-- **Constancy along compact convex sets of charts.** A presheaf `F` on the subsets of `M` is
-constant along compact convex sets of charts into `E` if, for every open partial homeomorphism
-`φ : M → E`, every compact convex `K ⊆ φ.target` and every `x ∈ φ.source` with `φ x ∈ K`, the
-restriction `F (φ.symm '' K) ⟶ F {x}` is an isomorphism. -/
+/-- *Constancy along compact convex sets of charts.* A presheaf {lean}`F` on the subsets of
+{lean}`M` is constant along compact convex sets of charts into {lean}`E` if, for every open partial
+homeomorphism $`\varphi : M \to E`, every compact convex $`K` in the target of $`\varphi` and every
+$`x` in the source of $`\varphi` with $`\varphi x \in K`, the restriction
+$`F(\varphi^{-1}(K)) \longrightarrow F(\{x\})` is an isomorphism. -/
 @[expose]
 def IsChartConstant : Prop :=
   ∀ (φ : OpenPartialHomeomorph M E) {K : Set E}, Convex ℝ K → IsCompact K → K ⊆ φ.target →
@@ -112,10 +121,10 @@ private structure Patch (M : Type w) (E : Type w') [TopologicalSpace M] [NormedA
   isBounded : Bornology.IsBounded set
   closure_subset : closure set ⊆ chart.target
 
-/-- The part of `M` lying over a patch. -/
+/-- The part of {lean}`M` lying over a patch. -/
 private def Patch.domain (P : Patch M E) : Set M := P.chart.source ∩ P.chart ⁻¹' P.set
 
-/-- The image in `M` of the closure of a patch. -/
+/-- The image in {lean}`M` of the closure of a patch. -/
 private def Patch.closedImage (P : Patch M E) : Set M := P.chart.symm '' closure P.set
 
 private lemma Patch.isOpen_domain (P : Patch M E) : IsOpen P.domain :=
@@ -133,8 +142,8 @@ private lemma closure_ball_half_subset_ball (c : E) {ε : ℝ} (hε : 0 < ε) :
     closure (ball c (ε / 2)) ⊆ ball c ε :=
   closure_ball_subset_closedBall.trans (closedBall_subset_ball (by linarith))
 
-/-- The patch of `φ` given by the ball of radius `ε / 2` about `c`, where the ball of radius `ε`
-lies in the target of `φ`. -/
+/-- The patch of {lean}`φ` given by the ball of radius $`\varepsilon / 2` about {lean}`c`, where the
+ball of radius {lean}`ε` lies in the target of {lean}`φ`. -/
 private def Patch.ofBall (φ : OpenPartialHomeomorph M E) (c : E) {ε : ℝ} (hε : 0 < ε)
     (h : ball c ε ⊆ φ.target) : Patch M E where
   chart := φ
@@ -149,7 +158,7 @@ private lemma Patch.mem_domain_ofBall (φ : OpenPartialHomeomorph M E) {x : M}
     x ∈ (Patch.ofBall φ (φ x) hε h).domain :=
   ⟨hx, mem_ball_self (by linarith)⟩
 
-/-- Every point of `M` lies in the domain of a patch of a chart at that point. -/
+/-- Every point of {lean}`M` lies in the domain of a patch of a chart at that point. -/
 private lemma Patch.exists_domain_mem_nhds [ChartedSpace E M] (x : M) :
     ∃ P : Patch M E, P.domain ∈ 𝓝 x := by
   let φ := chartAt E x
@@ -158,8 +167,8 @@ private lemma Patch.exists_domain_mem_nhds [ChartedSpace E M] (x : M) :
   let P := Patch.ofBall φ (φ x) hε hεφ
   exact ⟨P, P.isOpen_domain.mem_nhds (Patch.mem_domain_ofBall φ (mem_chart_source E x) hε hεφ)⟩
 
-/-- Near a point `z` of the domain of `P` lying in an open set `U`, there is a patch of the same
-chart whose closed image lies in `U`. -/
+/-- Near a point {lean}`z` of the domain of {lean}`P` lying in an open set {lean}`U`, there is a
+patch of the same chart whose closed image lies in {lean}`U`. -/
 private lemma Patch.exists_closedImage_subset (P : Patch M E) {z : M} (hz : z ∈ P.domain)
     {U : Set M} (hU : IsOpen U) (hzU : z ∈ U) :
     ∃ Q : Patch M E, z ∈ Q.domain ∧ Q.closedImage ⊆ U := by
@@ -208,8 +217,8 @@ private def Patch.functor (P : Patch M E) : FundamentalGroupoid P.domain ⥤ A w
   map_id _ := Iso.inv_hom_id _
   map_comp _ _ := by simp
 
-/-- Comparing two points through a patch `P` agrees with comparing them through a patch `S`
-whose closed image lies in that of `P`. -/
+/-- Comparing two points through a patch {lean}`P` agrees with comparing them through a patch
+{lean}`S` whose closed image lies in that of {lean}`P`. -/
 private lemma Patch.iso_inv_comp_iso_hom (P S : Patch M E) {x y : M} (hxP : x ∈ P.domain)
     (hyP : y ∈ P.domain) (hxS : x ∈ S.domain) (hyS : y ∈ S.domain)
     (hSP : S.closedImage ⊆ P.closedImage) :
@@ -248,8 +257,8 @@ private lemma Patch.map_inclusion_comp_functor (P Q : Patch M E) :
 
 variable [ChartedSpace E M]
 
-/-- The functor out of the fundamental groupoid of `M` glued from the local functors of the
-patches. Its object at `x` is only propositionally `F {x}`. -/
+/-- The functor out of the fundamental groupoid of {lean}`M` glued from the local functors of the
+patches. Its object at $`x` is only propositionally $`F(\{x\})`. -/
 private def gluedSystem : FundamentalGroupoid M ⥤ A :=
   FundamentalGroupoid.glue Patch.exists_domain_mem_nhds (fun P : Patch M E ↦ P.functor hF)
     fun P Q ↦ P.map_inclusion_comp_functor hF Q
@@ -260,11 +269,12 @@ private lemma gluedSystem_obj (x : FundamentalGroupoid M) :
   exact FundamentalGroupoid.glue_obj_mk _ _ _ P (mem_of_mem_nhds hP)
 
 variable (E F) in
-/-- The transport `F {x} ⟶ F {y}` along a path class from `x` to `y`, for a presheaf `F` on the
-subsets of a topological space `M` modelled on a finite-dimensional real normed space `E` which is
-constant along compact convex sets of charts. Along a path inside a compact convex set of a chart
-it is described by `TauCeti.map_comp_chartTransportMap`, which characterizes it
-(`TauCeti.eq_chartTransportMap`). -/
+/-- The transport $`F(\{x\}) \longrightarrow F(\{y\})` along a path class from {lean}`x` to
+{lean}`y`, for a presheaf {lean}`F` on the subsets of a topological space {lean}`M` modelled on a
+finite-dimensional real normed space {lean}`E` which is constant along compact convex sets of
+charts. Along a path inside a compact convex set of a chart it is described by
+{forward}`TauCeti.map_comp_chartTransportMap`, which characterizes it
+({forward}`TauCeti.eq_chartTransportMap`). -/
 def chartTransportMap {x y : FundamentalGroupoid M} (f : x ⟶ y) :
     F.obj (op {x.as}) ⟶ F.obj (op {y.as}) :=
   eqToHom (gluedSystem_obj hF x).symm ≫ (gluedSystem hF).map f ≫ eqToHom (gluedSystem_obj hF y)
@@ -280,11 +290,11 @@ theorem chartTransportMap_comp {x y z : FundamentalGroupoid M} (f : x ⟶ y) (g 
   simp [chartTransportMap]
 
 variable (E F) in
-/-- **Transport along paths of a presheaf constant along chart sets.** For a topological space `M`
-modelled on a finite-dimensional real normed space `E` and a presheaf `F` on the subsets of `M`
-which is constant along compact convex sets of charts, the values `F {x}` at the points of `M`
-form a functor out of the fundamental groupoid of `M`, with the transport maps
-`TauCeti.chartTransportMap`. -/
+/-- *Transport along paths of a presheaf constant along chart sets.* For a topological space
+{lean}`M` modelled on a finite-dimensional real normed space {lean}`E` and a presheaf {lean}`F` on
+the subsets of {lean}`M` which is constant along compact convex sets of charts, the values
+$`F(\{x\})` at the points of {lean}`M` form a functor out of the fundamental groupoid of {lean}`M`,
+with the transport maps {name}`TauCeti.chartTransportMap`. -/
 @[expose, simps]
 def chartTransport : FundamentalGroupoid M ⥤ A where
   obj x := F.obj (op {x.as})
@@ -314,10 +324,11 @@ private lemma Patch.chartTransportMap_mk (P : Patch M E) {x y : M} (γ : Path x 
   -- comparison through `P`.
   exact h
 
-/-- **Transport along a path in a chart.** Let `K ⊆ φ.target` be compact and convex, and let `γ`
-be a path from `x` to `y` inside `φ.symm '' K`. Then the transport along `γ` is compatible with
-the restrictions `F (φ.symm '' K) ⟶ F {x}` and `F (φ.symm '' K) ⟶ F {y}`. Since the first of these
-is an isomorphism, this determines the transport. -/
+/-- *Transport along a path in a chart.* Let {lean}`K ⊆ φ.target` be compact and convex, and let
+{lean}`γ` be a path from {lean}`x` to {lean}`y` inside {lean}`φ.symm '' K`. Then the transport along
+{lean}`γ` is compatible with the restrictions $`F(\varphi^{-1}(K)) \longrightarrow F(\{x\})` and
+$`F(\varphi^{-1}(K)) \longrightarrow F(\{y\})`. Since the first of these is an isomorphism, this
+determines the transport. -/
 theorem map_comp_chartTransportMap (φ : OpenPartialHomeomorph M E) {K : Set E}
     (hK : Convex ℝ K) (hKc : IsCompact K) (hKφ : K ⊆ φ.target) {x y : M} (γ : Path x y)
     (hγ : ∀ t, γ t ∈ φ.symm '' K) :
@@ -352,10 +363,10 @@ theorem map_comp_chartTransportMap (φ : OpenPartialHomeomorph M E) {K : Set E}
   rw [Patch.iso_inv, Patch.iso_hom]
   exact map_homOfLE_comp_inv_comp F hKP _ _
 
-/-- **Uniqueness of the transport.** A family of maps `F {x} ⟶ F {y}` indexed by path classes from
-`x` to `y`, compatible with composition and satisfying the conclusion of
-`TauCeti.map_comp_chartTransportMap` along paths inside compact convex sets of charts, is the
-transport `TauCeti.chartTransport`. -/
+/-- *Uniqueness of the transport.* A family of maps $`F(\{x\}) \longrightarrow F(\{y\})` indexed by
+path classes from {lean}`x` to {lean}`y`, compatible with composition and satisfying the conclusion
+of {name}`TauCeti.map_comp_chartTransportMap` along paths inside compact convex sets of charts, is
+the transport {name}`TauCeti.chartTransport`. -/
 theorem eq_chartTransportMap
     (t : ∀ {x y : FundamentalGroupoid M}, (x ⟶ y) → (F.obj (op {x.as}) ⟶ F.obj (op {y.as})))
     (ht : ∀ {x y z : FundamentalGroupoid M} (f : x ⟶ y) (g : y ⟶ z), t (f ≫ g) = t f ≫ t g)
@@ -395,14 +406,15 @@ theorem eq_chartTransportMap
       (P.chartTransportMap_mk hF (γ.map continuous_subtypeVal) fun s ↦ (γ s).property).symm
   exact eq_of_heq (Functor.hcongr_hom hG f)
 
-/-- **Transport-invariant families are represented on chart balls.** Let `F` take values in a
-concrete category, let `t` be a family of maps `F {x} ⟶ F {y}` along path classes satisfying the
-conclusion of `TauCeti.map_comp_chartTransportMap` along paths inside compact convex sets of
-charts (for instance the transport `TauCeti.chartTransportMap`), let `V` be open, and let
-`s x ∈ F {x}`, `x ∈ V`, be carried to each other by `t` along every path in `V`. Then every
-`x ∈ V` is the centre of a closed ball `K` of its chart, with `K` in the target of the chart and
-its image a neighbourhood of `x` inside `V`, such that some element of `F (φ.symm '' K)` restricts
-to `s y` at every point `y` of the image. -/
+/-- *Transport-invariant families are represented on chart balls.* Let {lean}`F` take values in a
+concrete category, let {lean}`t` be a family of maps $`F(\{x\}) \longrightarrow F(\{y\})` along path
+classes satisfying the conclusion of {name}`TauCeti.map_comp_chartTransportMap` along paths inside
+compact convex sets of charts (for instance the transport {name}`TauCeti.chartTransportMap`), let
+{lean}`V` be open, and let $`s(x) \in F(\{x\})`, $`x \in V`, be carried to each other by {lean}`t`
+along every path in {lean}`V`. Then every $`x \in V` is the centre of a closed ball $`K` of its
+chart, with $`K` in the target of the chart and its image a neighbourhood of {lean}`x` inside
+{lean}`V`, such that some element of $`F(\varphi^{-1}(K))` restricts to $`s(y)` at every point $`y`
+of the image. -/
 theorem exists_map_eq_of_transport {FA : A → A → Type*} {CA : A → Type*}
     [∀ X Y, FunLike (FA X Y) (CA X) (CA Y)] [ConcreteCategory A FA]
     (t : ∀ {x y : FundamentalGroupoid M}, (x ⟶ y) → (F.obj (op {x.as}) ⟶ F.obj (op {y.as})))
@@ -445,8 +457,9 @@ theorem exists_map_eq_of_transport {FA : A → A → Type*} {CA : A → Type*}
   rw [← h, ← hs γ fun τ ↦ hrV (hγ τ)]
   exact congrArg _ (e.inv_hom_id_apply (s x))
 
-/-- **Restrictions of a global section are parallel.** The restrictions `F M ⟶ F {x}` to the points
-of `M` are compatible with the transport along every path class. -/
+/-- *Restrictions of a global section are parallel.* The restrictions
+$`F(M) \longrightarrow F(\{x\})` to the points of {lean}`M` are compatible with the transport along
+every path class. -/
 @[reassoc (attr := simp)]
 theorem map_univ_comp_chartTransportMap {x y : FundamentalGroupoid M} (f : x ⟶ y) :
     F.map (homOfLE (subset_univ {x.as})).op ≫ chartTransportMap E F hF f =

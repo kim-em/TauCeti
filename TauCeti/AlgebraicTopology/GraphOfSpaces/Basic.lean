@@ -9,6 +9,8 @@ public import TauCeti.Combinatorics.Graph.Serre.Basic
 public import TauCeti.Topology.Homeomorph.Cast
 public import Mathlib.Topology.ContinuousMap.Basic
 
+set_option doc.verso true
+
 /-!
 # Graphs of spaces
 
@@ -20,11 +22,11 @@ use the same edge space even for a loop.
 We define maps over a fixed graph, restriction to a reversal-closed set of darts, and the graphs
 of spaces used to form geometric realizations, double mapping cylinders and mapping tori.
 
-The indexing follows `TauCeti.GraphOfGroups` in
-`TauCeti.GroupTheory.GraphOfGroups.Basic` (the dependent boundary-map construction is adapted
-to continuous maps from Tau Ceti revision `012350b5bfd4ca782f9615a05268d708bc6d45c1`).
-For graphs of spaces see Leary–Stancu, *Realising fusion systems*,
-arXiv:math/0701892v1, §6.1.
+The indexing follows
+{name (scope := "TauCeti.GroupTheory.GraphOfGroups.Basic")}`TauCeti.GraphOfGroups` in
+{module -checked}`TauCeti.GroupTheory.GraphOfGroups.Basic` (the dependent boundary-map construction
+is adapted to continuous maps from Tau Ceti revision 012350b5bfd4ca782f9615a05268d708bc6d45c1). For
+graphs of spaces see Leary–Stancu, _Realising fusion systems_, arXiv:math/0701892v1, §6.1.
 -/
 
 public section
@@ -206,8 +208,9 @@ section OneEdge
 variable {A B : Type w} {C₀ : Type x}
   [instA : TopologicalSpace A] [instB : TopologicalSpace B] [TopologicalSpace C₀]
 
-/-- The segment whose vertex spaces at `false` and `true` are `A` and `B`, with attaching
-maps `f` and `g` to those vertices. Its total space is the double mapping cylinder. -/
+/-- The segment whose vertex spaces at {name}`false` and {name}`true` are {lean}`A` and {lean}`B`,
+with attaching maps {lean}`f` and {lean}`g` to those vertices. Its total space is the double mapping
+cylinder. -/
 @[expose, instance_reducible] def segment (f : C(C₀, A)) (g : C(C₀, B)) :
     GraphOfSpaces.{0, 0, w, x} SerreGraph.segment where
   vertexSpace b := cond b B A
@@ -238,7 +241,8 @@ variable (f : C(C₀, A)) (g : C(C₀, B))
   erw [α_apply, cast_eq, segment_edgeCast_apply]
   exact DFunLike.congr_fun (segment_ω_false f g) p
 
-/-- The one-loop graph whose positive dart `((), true)` attaches by `f` at zero and `g` at one. -/
+/-- The one-loop graph whose positive dart {lean}`((), true)` attaches by {lean}`f` at zero and
+{lean}`g` at one. -/
 @[expose, instance_reducible] def loop (f g : C(C₀, A)) :
     GraphOfSpaces.{0, 0, w, x} (SerreGraph.rose Unit) where
   vertexSpace _ := A

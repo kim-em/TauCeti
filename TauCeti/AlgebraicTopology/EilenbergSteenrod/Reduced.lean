@@ -9,52 +9,65 @@ public import Mathlib.Algebra.Homology.ShortComplex.ShortExact
 public import Mathlib.Topology.Category.TopCat.Limits.Products
 public import TauCeti.AlgebraicTopology.EilenbergSteenrod
 public import TauCeti.Topology.Category.BasedTopologicalSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Split pair sequences and reduced homology for homology pretheories
 
-Let `HP` be a homology pretheory with the long exact sequence of pairs. For a pair `(X, A)` the
-sequence `Hᵢ(A) ⟶ Hᵢ(X) ⟶ Hᵢ(X, A)` (`TopPair.HomologyPretheory.pairShortComplex`) is exact. When
-every `Hⱼ(A) ⟶ Hⱼ(X)` is a monomorphism the boundary maps of the pair vanish, and the sequence is
-short exact. A retraction `r : X ⟶ A` of the inclusion splits it, so that
-`Hᵢ(X) ≅ Hᵢ(A) ⊞ Hᵢ(X, A)`, with first component induced by `r`.
+Let $`HP` be a homology pretheory with the long exact sequence of pairs. For a pair $`(X, A)` the
+sequence $`H_i(A) \longrightarrow H_i(X) \longrightarrow H_i(X, A)`
+({forward}`TopPair.HomologyPretheory.pairShortComplex`) is exact. When every
+$`H_j(A) \longrightarrow H_j(X)` is a monomorphism the boundary maps of the pair vanish, and the
+sequence is short exact. A retraction $`r : X \longrightarrow A` of the inclusion splits it, so that
+$`H_i(X) \cong H_i(A) \boxplus H_i(X, A)`, with first component induced by $`r`.
 
 The two main instances are the following.
 
-* For a based space `X`, the reduced groups are the relative groups `H~ᵢ(X) = Hᵢ(X, *)` of the pair
-  `(X, *)` (`TopPair.HomologyPretheory.reducedH`). The map `X ⟶ *` retracts the basepoint, which
-  gives the split augmentation `Hᵢ(X) ≅ Hᵢ(*) ⊞ H~ᵢ(X)`
-  (`TopPair.HomologyPretheory.augmentationIso`), natural in based maps.
-* If the ambient space of a pair is the coproduct `A ⊔ B` of the subspace with a space `B`, and the
-  pretheory takes this coproduct to a coproduct, then the composite `Hᵢ(B) ⟶ Hᵢ(A ⊔ B) ⟶
-  Hᵢ(A ⊔ B, A)` is an isomorphism (`TopPair.HomologyPretheory.isIso_map_inr_comp_hFstToHₚ`). For
-  the point `A = *` this is the identification `Hᵢ(B) ≅ H~ᵢ(B₊)` of unreduced homology with the
-  reduced homology of `B` with a disjoint basepoint (`TopPair.HomologyPretheory.addBasepointIso`).
+* For a based space $`X`, the reduced groups are the relative groups
+  $`\tilde{H}_i(X) = H_i(X, \cdot)` of the pair $`(X, \cdot)`
+  ({forward}`TopPair.HomologyPretheory.reducedH`). The map $`X \longrightarrow \cdot` retracts the
+  basepoint, which gives the split augmentation $`H_i(X) \cong H_i(\cdot) \boxplus \tilde{H}_i(X)`
+  ({forward}`TopPair.HomologyPretheory.augmentationIso`), natural in based maps.
+* If the ambient space of a pair is the coproduct $`A \sqcup B` of the subspace with a space $`B`,
+  and the pretheory takes this coproduct to a coproduct, then the composite
+  $`H_i(B) \longrightarrow H_i(A \sqcup B) \longrightarrow H_i(A \sqcup B, A)` is an isomorphism
+  ({forward}`TopPair.HomologyPretheory.isIso_map_inr_comp_hFstToHₚ`). For the point $`A = \cdot`
+  this is the identification $`H_i(B) \cong \tilde{H}_i(B_+)` of unreduced homology with the reduced
+  homology of $`B` with a disjoint basepoint ({forward}`TopPair.HomologyPretheory.addBasepointIso`).
 
 The coefficient category is only assumed preadditive and balanced. Every abelian category, and the
-opposite of every abelian category, is such a category. A pretheory valued in `Dᵒᵖ` has groups
-`Eⁿ(X)` contravariant in `X`, and read in `D` these results are the corresponding statements in
-cohomology; for instance `Eⁿ(X) ≅ Eⁿ(*) ⊞ E~ⁿ(X)`
-(`TopPair.HomologyPretheory.cohomologyAugmentationIso`).
+opposite of every abelian category, is such a category. A pretheory valued in $`D^{\mathrm{op}}` has
+groups $`E^n(X)` contravariant in $`X`, and read in $`D` these results are the corresponding
+statements in cohomology; for instance $`E^n(X) \cong E^n(\cdot) \boxplus \tilde{E}^n(X)`
+({forward}`TopPair.HomologyPretheory.cohomologyAugmentationIso`).
 
 ## Main declarations
 
-* `TopPair.HomologyPretheory.pairShortComplex`: the sequence `Hᵢ(A) ⟶ Hᵢ(X) ⟶ Hᵢ(X, A)`.
-* `TopPair.HomologyPretheory.δ_app_eq_zero_of_mono`, `epi_hFstToHₚ_of_mono` and
-  `pairShortComplex_shortExact`: monomorphic maps `Hⱼ(A) ⟶ Hⱼ(X)` give short exact sequences.
-* `TopPair.HomologyPretheory.pairSplittingOfRetraction` and `isoBiprodOfRetraction`: the splitting
-  `Hᵢ(X) ≅ Hᵢ(A) ⊞ Hᵢ(X, A)` given by a retraction of the pair.
-* `TopPair.HomologyPretheory.reducedH` and `augmentationIso`: reduced homology of based spaces and
-  the split augmentation `Hᵢ(X) ≅ Hᵢ(*) ⊞ H~ᵢ(X)`.
-* `TopPair.HomologyPretheory.isIso_map_inr_comp_hFstToHₚ` and `addBasepointIso`: the relative
-  homology of a coproduct relative to a summand, and `Hᵢ(B) ≅ H~ᵢ(B₊)`.
-* `TopPair.HomologyPretheory.cohomologyAugmentationIso`: the split augmentation in cohomology,
-  natural in based maps by `TopPair.HomologyPretheory.cohomologyAugmentationIso_hom_naturality`.
+* {forward}`TopPair.HomologyPretheory.pairShortComplex`: the sequence
+  $`H_i(A) \longrightarrow H_i(X) \longrightarrow H_i(X, A)`.
+* {forward}`TopPair.HomologyPretheory.δ_app_eq_zero_of_mono`,
+  {forward (full := TopPair.HomologyPretheory.epi_hFstToHₚ_of_mono)}`epi_hFstToHₚ_of_mono` and
+  {forward (full := TopPair.HomologyPretheory.pairShortComplex_shortExact)}`pairShortComplex_shortExact`:
+  monomorphic maps $`H_j(A) \longrightarrow H_j(X)` give short exact sequences.
+* {forward}`TopPair.HomologyPretheory.pairSplittingOfRetraction` and
+  {forward (full := TopPair.HomologyPretheory.isoBiprodOfRetraction)}`isoBiprodOfRetraction`: the
+  splitting $`H_i(X) \cong H_i(A) \boxplus H_i(X, A)` given by a retraction of the pair.
+* {forward}`TopPair.HomologyPretheory.reducedH` and
+  {forward (full := TopPair.HomologyPretheory.augmentationIso)}`augmentationIso`: reduced homology
+  of based spaces and the split augmentation $`H_i(X) \cong H_i(\cdot) \boxplus \tilde{H}_i(X)`.
+* {forward}`TopPair.HomologyPretheory.isIso_map_inr_comp_hFstToHₚ` and
+  {forward (full := TopPair.HomologyPretheory.addBasepointIso)}`addBasepointIso`: the relative
+  homology of a coproduct relative to a summand, and $`H_i(B) \cong \tilde{H}_i(B_+)`.
+* {forward}`TopPair.HomologyPretheory.cohomologyAugmentationIso`: the split augmentation in
+  cohomology, natural in based maps by
+  {forward}`TopPair.HomologyPretheory.cohomologyAugmentationIso_hom_naturality`.
 
 ## References
 
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter I, Section 8.
-* A. Hatcher, *Algebraic Topology*, Section 2.3, the reduced groups of a homology theory.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter I, Section 8.
+* A. Hatcher, _Algebraic Topology_, Section 2.3, the reduced groups of a homology theory.
 -/
 
 public section
@@ -76,16 +89,18 @@ section PairSequence
 
 variable [HP.HasPairSequence]
 
-/-- The sequence `Hᵢ(A) ⟶ Hᵢ(X) ⟶ Hᵢ(X, A)` of a pair `(X, A)`, induced by the inclusion
-`A ⟶ X` and the map to relative homology. It is exact (`pairShortComplex_exact`). -/
+/-- The sequence $`H_i(A) \longrightarrow H_i(X) \longrightarrow H_i(X, A)` of a pair $`(X, A)`,
+induced by the inclusion $`A \longrightarrow X` and the map to relative homology. It is exact
+({forward}`pairShortComplex_exact`). -/
 abbrev pairShortComplex (i : ι) (X : TopPair.{u}) : ShortComplex C :=
   ShortComplex.mk ((HP.H i).map X.map) (HP.hFstToHₚ i X) ((HP.exact_fst X i).toIsComplex.zero 0)
 
-/-- The sequence `Hᵢ(A) ⟶ Hᵢ(X) ⟶ Hᵢ(X, A)` of a pair is exact. -/
+/-- The sequence $`H_i(A) \longrightarrow H_i(X) \longrightarrow H_i(X, A)` of a pair is exact. -/
 lemma pairShortComplex_exact (i : ι) (X : TopPair.{u}) : (HP.pairShortComplex i X).Exact :=
   (HP.exact_fst X i).exact 0
 
-/-- If `Hⱼ(A) ⟶ Hⱼ(X)` is a monomorphism, the boundary `Hᵢ(X, A) ⟶ Hⱼ(A)` of the pair vanishes. -/
+/-- If $`H_j(A) \longrightarrow H_j(X)` is a monomorphism, the boundary
+$`H_i(X, A) \longrightarrow H_j(A)` of the pair vanishes. -/
 lemma δ_app_eq_zero_of_mono (i j : ι) (X : TopPair.{u}) [Mono ((HP.H j).map X.map)] :
     (HP.δ i j).app X = 0 := by
   by_cases hij : c.Rel i j
@@ -93,8 +108,8 @@ lemma δ_app_eq_zero_of_mono (i j : ι) (X : TopPair.{u}) [Mono ((HP.H j).map X.
       (((HP.exact_snd X i j hij).toIsComplex.zero 0).trans zero_comp.symm)
   · rw [HP.shape_δ i j hij, NatTrans.app_zero]
 
-/-- If the maps `Hⱼ(A) ⟶ Hⱼ(X)` into the degrees `j` following `i` are monomorphisms, then
-`Hᵢ(X) ⟶ Hᵢ(X, A)` is an epimorphism. -/
+/-- If the maps $`H_j(A) \longrightarrow H_j(X)` into the degrees {name}`j` following {lean}`i` are
+monomorphisms, then $`H_i(X) \longrightarrow H_i(X, A)` is an epimorphism. -/
 lemma epi_hFstToHₚ_of_mono (i : ι) (X : TopPair.{u})
     (hX : ∀ j, c.Rel i j → Mono ((HP.H j).map X.map)) : Epi (HP.hFstToHₚ i X) := by
   by_cases hi : ∃ j, c.Rel i j
@@ -104,8 +119,10 @@ lemma epi_hFstToHₚ_of_mono (i : ι) (X : TopPair.{u})
   · push Not at hi
     exact HP.epi_hFstToHₚ_of_not_rel i hi X
 
-/-- If `Hᵢ(A) ⟶ Hᵢ(X)` and the maps `Hⱼ(A) ⟶ Hⱼ(X)` into the following degrees are
-monomorphisms, then `0 ⟶ Hᵢ(A) ⟶ Hᵢ(X) ⟶ Hᵢ(X, A) ⟶ 0` is short exact. -/
+/-- If $`H_i(A) \longrightarrow H_i(X)` and the maps $`H_j(A) \longrightarrow H_j(X)` into the
+following degrees are monomorphisms, then
+$`0 \longrightarrow H_i(A) \longrightarrow H_i(X) \longrightarrow H_i(X, A) \longrightarrow 0` is
+short exact. -/
 lemma pairShortComplex_shortExact (i : ι) (X : TopPair.{u}) [Mono ((HP.H i).map X.map)]
     (hX : ∀ j, c.Rel i j → Mono ((HP.H j).map X.map)) : (HP.pairShortComplex i X).ShortExact :=
   have := HP.epi_hFstToHₚ_of_mono i X hX
@@ -120,35 +137,38 @@ section Retraction
 variable {X : TopPair.{u}} (r : X.fst ⟶ X.snd) (hr : X.map ≫ r = 𝟙 X.snd)
 include hr
 
-/-- For a pair `(X, A)` with a retraction `r : X ⟶ A` of the inclusion, the boundary maps
-`Hᵢ(X, A) ⟶ Hⱼ(A)` vanish. -/
+/-- For a pair $`(X, A)` with a retraction $`r : X \longrightarrow A` of the inclusion, the boundary
+maps $`H_i(X, A) \longrightarrow H_j(A)` vanish. -/
 lemma δ_app_eq_zero_of_retraction (i j : ι) : (HP.δ i j).app X = 0 :=
   have : IsSplitMono X.map := .mk' ⟨r, hr⟩
   HP.δ_app_eq_zero_of_mono i j X
 
-/-- For a pair `(X, A)` with a retraction `r : X ⟶ A` of the inclusion, the map
-`Hᵢ(X) ⟶ Hᵢ(X, A)` is an epimorphism. -/
+/-- For a pair $`(X, A)` with a retraction $`r : X \longrightarrow A` of the inclusion, the map
+$`H_i(X) \longrightarrow H_i(X, A)` is an epimorphism. -/
 lemma epi_hFstToHₚ_of_retraction (i : ι) : Epi (HP.hFstToHₚ i X) :=
   have : IsSplitMono X.map := .mk' ⟨r, hr⟩
   HP.epi_hFstToHₚ_of_mono i X fun _ _ ↦ inferInstance
 
 variable [Balanced C]
 
-/-- The splitting of the short exact sequence `Hᵢ(A) ⟶ Hᵢ(X) ⟶ Hᵢ(X, A)` of a pair given by a
-retraction `r : X ⟶ A` of the inclusion. Its retraction `Hᵢ(X) ⟶ Hᵢ(A)` is induced by `r`. -/
+/-- The splitting of the short exact sequence
+$`H_i(A) \longrightarrow H_i(X) \longrightarrow H_i(X, A)` of a pair given by a retraction
+$`r : X \longrightarrow A` of the inclusion. Its retraction $`H_i(X) \longrightarrow H_i(A)` is
+induced by {lean}`r`. -/
 def pairSplittingOfRetraction (i : ι) : (HP.pairShortComplex i X).Splitting :=
   .ofExactOfRetraction _ (HP.pairShortComplex_exact i X) ((HP.H i).map r)
     (by rw [← (HP.H i).map_comp, hr, (HP.H i).map_id]) (HP.epi_hFstToHₚ_of_retraction r hr i)
 
-/-- The retraction `Hᵢ(X) ⟶ Hᵢ(A)` of the splitting given by `r` is induced by `r`. -/
+/-- The retraction $`H_i(X) \longrightarrow H_i(A)` of the splitting given by {lean}`r` is induced
+by {lean}`r`. -/
 @[simp]
 lemma pairSplittingOfRetraction_r (i : ι) :
     (HP.pairSplittingOfRetraction r hr i).r = (HP.H i).map r :=
   (rfl)
 
-/-- The decomposition `Hᵢ(X) ≅ Hᵢ(A) ⊞ Hᵢ(X, A)` of the homology of a pair `(X, A)` with a
-retraction `r : X ⟶ A` of the inclusion. The first component is induced by `r` and the second is
-the map to relative homology. -/
+/-- The decomposition $`H_i(X) \cong H_i(A) \boxplus H_i(X, A)` of the homology of a pair $`(X, A)`
+with a retraction $`r : X \longrightarrow A` of the inclusion. The first component is induced by
+{lean}`r` and the second is the map to relative homology. -/
 def isoBiprodOfRetraction (i : ι) [HasBinaryBiproduct ((HP.H i).obj X.snd) ((HP.Hₚ i).obj X)] :
     (HP.H i).obj X.fst ≅ (HP.H i).obj X.snd ⊞ (HP.Hₚ i).obj X :=
   (HP.pairSplittingOfRetraction r hr i).isoBinaryBiproduct
@@ -175,9 +195,10 @@ end Retraction
 
 /-! ### The relative homology of a coproduct relative to a summand -/
 
-/-- Let `(X, A)` be a pair whose ambient space is the coproduct of `A` and a space `B`, with
-inclusions `A ⟶ X` and `inr : B ⟶ X`. If the pretheory takes this coproduct to a coproduct, then
-`Hᵢ(B) ⟶ Hᵢ(X) ⟶ Hᵢ(X, A)` is an isomorphism. -/
+/-- Let $`(X, A)` be a pair whose ambient space is the coproduct of $`A` and a space {lean}`B`, with
+inclusions $`A \longrightarrow X` and {lean}`inr` $`: B \longrightarrow X`. If the pretheory takes
+this coproduct to a coproduct, then $`H_i(B) \longrightarrow H_i(X) \longrightarrow H_i(X, A)` is an
+isomorphism. -/
 theorem isIso_map_inr_comp_hFstToHₚ [Balanced C] (i : ι) {X : TopPair.{u}} {B : TopCat.{u}}
     (inr : B ⟶ X.fst) (hc : IsColimit (BinaryCofan.mk X.map inr))
     [∀ j, PreservesColimit (pair X.snd B) (HP.H j)] :
@@ -214,9 +235,11 @@ end PairSequence
 
 open TauCeti
 
-/-- The reduced homology `H~ᵢ(X) = Hᵢ(X, *)` of a based space `X`: the relative homology of the
-pair `(X, *)`, as a functor of based maps. Its value `(HP.reducedH i).obj X` simplifies to
-`(HP.Hₚ i).obj (BasedTopologicalSpace.toTopPair.obj X)`, the form used in the statements below. -/
+/-- The reduced homology $`\tilde{H}_i(X) = H_i(X, \cdot)` of a based space $`X`: the relative
+homology of the pair $`(X, \cdot)`, as a functor of based maps. Its value
+{lean}`fun X : BasedTopologicalSpace => (HP.reducedH i).obj X` simplifies to
+{lean}`fun X : BasedTopologicalSpace => (HP.Hₚ i).obj (BasedTopologicalSpace.toTopPair.obj X)`, the
+form used in the statements below. -/
 abbrev reducedH (i : ι) : BasedTopologicalSpace.{u} ⥤ C :=
   BasedTopologicalSpace.toTopPair ⋙ HP.Hₚ i
 
@@ -224,13 +247,15 @@ section Augmentation
 
 variable [HP.HasPairSequence] [Balanced C] [HasBinaryBiproducts C]
 
-/-- The map from a based space `X` to the point, which retracts the inclusion of the basepoint. -/
+/-- The map from a based space {lean}`X` to the point, which retracts the inclusion of the
+basepoint. -/
 private abbrev toPoint (X : BasedTopologicalSpace.{u}) :
     TopCat.of X.carrier ⟶ TopCat.of PUnit.{u + 1} :=
   TopCat.ofHom (ContinuousMap.const _ PUnit.unit)
 
-/-- The split augmentation `Hᵢ(X) ≅ Hᵢ(*) ⊞ H~ᵢ(X)` of a based space `X`. Its first component is
-induced by the map `X ⟶ *`, and its second is the map to the relative homology of `(X, *)`. -/
+/-- The split augmentation $`H_i(X) \cong H_i(\cdot) \boxplus \tilde{H}_i(X)` of a based space
+{lean}`X`. Its first component is induced by the map $`X \longrightarrow \cdot`, and its second is
+the map to the relative homology of $`(X, \cdot)`. -/
 def augmentationIso (i : ι) (X : BasedTopologicalSpace.{u}) :
     (HP.H i).obj (TopCat.of X.carrier) ≅
       (HP.H i).obj (TopCat.of PUnit.{u + 1}) ⊞
@@ -276,9 +301,9 @@ section AddBasepoint
 variable [HP.HasPairSequence] [Balanced C]
   [∀ j, PreservesColimitsOfShape (Discrete WalkingPair) (HP.H j)]
 
-/-- The isomorphism `Hᵢ(X) ≅ H~ᵢ(X₊)` between the homology of a space and the reduced homology of
-the space with a disjoint basepoint added. It is induced by the inclusion `X ⟶ X₊` followed by the
-map to the relative homology of `(X₊, *)`. -/
+/-- The isomorphism $`H_i(X) \cong \tilde{H}_i(X_+)` between the homology of a space and the reduced
+homology of the space with a disjoint basepoint added. It is induced by the inclusion
+$`X \longrightarrow X_+` followed by the map to the relative homology of $`(X_+, \cdot)`. -/
 def addBasepointIso (i : ι) (X : TopCat.{u}) :
     (HP.H i).obj X ≅ (HP.Hₚ i).obj
       (BasedTopologicalSpace.toTopPair.obj (BasedTopologicalSpace.addBasepoint.obj X)) :=
@@ -294,7 +319,7 @@ lemma addBasepointIso_hom (i : ι) (X : TopCat.{u}) :
         (BasedTopologicalSpace.toTopPair.obj (BasedTopologicalSpace.addBasepoint.obj X)) :=
   (rfl)
 
-/-- The isomorphism `Hᵢ(X) ≅ H~ᵢ(X₊)` is natural in `X`. -/
+/-- The isomorphism $`H_i(X) \cong \tilde{H}_i(X_+)` is natural in {lean}`X`. -/
 @[reassoc]
 lemma addBasepointIso_hom_naturality (i : ι) {X Y : TopCat.{u}} (f : X ⟶ Y) :
     (HP.H i).map f ≫ (HP.addBasepointIso i Y).hom =
@@ -314,10 +339,11 @@ section Cohomology
 variable {D : Type*} [Category* D] [Preadditive D] [Balanced D] [HasBinaryBiproducts D]
   (E : HomologyPretheory.{u} Dᵒᵖ c) [E.HasPairSequence]
 
-/-- For a pretheory `E` valued in `Dᵒᵖ`, whose groups `Eⁱ(X)` are contravariant in `X`, the split
-augmentation `Eⁱ(X) ≅ Eⁱ(*) ⊞ E~ⁱ(X)` of a based space, read in `D`. The summand `Eⁱ(*)` is
-included by the map `X ⟶ *` and `E~ⁱ(X) = Eⁱ(X, *)` by the map from relative to absolute
-groups. -/
+/-- For a pretheory {lean}`E` valued in $`D^{\mathrm{op}}`, whose groups $`E^i(X)` are contravariant
+in {lean}`X`, the split augmentation $`E^i(X) \cong E^i(\cdot) \boxplus \tilde{E}^i(X)` of a based
+space, read in {lean}`D`. The summand $`E^i(\cdot)` is included by the map
+$`X \longrightarrow \cdot` and $`\tilde{E}^i(X) = E^i(X, \cdot)` by the map from relative to
+absolute groups. -/
 def cohomologyAugmentationIso (i : ι) (X : BasedTopologicalSpace.{u}) :
     Opposite.unop ((E.H i).obj (TopCat.of X.carrier)) ≅
       Opposite.unop ((E.H i).obj (TopCat.of PUnit.{u + 1})) ⊞
@@ -363,8 +389,9 @@ lemma cohomologyAugmentationIso_hom_fst (i : ι) (X : BasedTopologicalSpace.{u})
     biprod.fst_op_opIso_hom_assoc]
   exact E.inl_augmentationIso_inv i X
 
-/-- The split augmentation in cohomology is natural in based maps: a based map `f : X ⟶ Y`
-acts on `Eⁱ(*) ⊞ E~ⁱ(Y)` by the identity on `Eⁱ(*)` and by `f` on the reduced groups. -/
+/-- The split augmentation in cohomology is natural in based maps: a based map
+$`f : X \longrightarrow Y` acts on $`E^i(\cdot) \boxplus \tilde{E}^i(Y)` by the identity on
+$`E^i(\cdot)` and by {lean}`f` on the reduced groups. -/
 @[reassoc]
 lemma cohomologyAugmentationIso_inv_naturality (i : ι) {X Y : BasedTopologicalSpace.{u}}
     (f : X ⟶ Y) :
@@ -377,7 +404,7 @@ lemma cohomologyAugmentationIso_inv_naturality (i : ι) {X Y : BasedTopologicalS
   · simpa [← unop_comp] using
       congrArg Quiver.Hom.unop (E.hFstToHₚ_naturality (BasedTopologicalSpace.toTopPair.map f) i)
 
-/-- The forward map of `E.cohomologyAugmentationIso` is natural in based maps: the induced
+/-- The forward map of {lean}`E.cohomologyAugmentationIso` is natural in based maps: the induced
 pullback is the identity on the coefficient summand and the reduced pullback on the other. -/
 @[reassoc]
 lemma cohomologyAugmentationIso_hom_naturality (i : ι) {X Y : BasedTopologicalSpace.{u}}

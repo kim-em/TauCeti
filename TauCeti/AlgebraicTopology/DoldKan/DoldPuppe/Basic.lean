@@ -6,41 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.DoldKan.SimplicialHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dold–Puppe functor
 
-For an arbitrary (not necessarily additive) functor `F : C ⥤ D` from an idempotent-complete
-preadditive category `C` with finite coproducts into a preadditive category `D`, the chain-level
-**Dold–Puppe functor** `CategoryTheory.Functor.doldPuppeFunctor F` is
-`Idempotents.DoldKan.Γ ⋙ (SimplicialObject.whiskering C D).obj F ⋙ alternatingFaceMapComplex D`,
-packaged functorially in `F` as `CategoryTheory.doldPuppe C D`.
+For an arbitrary (not necessarily additive) functor $`F \colon C \to D` from an idempotent-complete
+preadditive category $`C` with finite coproducts into a preadditive category $`D`, the chain-level
+*Dold–Puppe functor* {forward}`CategoryTheory.Functor.doldPuppeFunctor` applied to $`F` is the
+composite of {name (full := CategoryTheory.Idempotents.DoldKan.Γ)}`Idempotents.DoldKan.Γ`, the
+levelwise application of $`F` through
+{name (full := CategoryTheory.SimplicialObject.whiskering)}`SimplicialObject.whiskering` for $`C`
+and $`D`, and
+{name (full := AlgebraicTopology.alternatingFaceMapComplex)}`alternatingFaceMapComplex` for $`D`,
+packaged functorially in $`F` as {forward}`CategoryTheory.doldPuppe` applied to $`C` and $`D`.
 
-Because `Γ` carries chain homotopies to combinatorial simplicial homotopies
-(`Idempotents.DoldKan.Γ.mapHomotopy`), levelwise whiskering by *any* functor preserves simplicial
-homotopies, and `alternatingFaceMapComplex` returns to chain homotopies, `F.doldPuppeFunctor`
-preserves chain homotopies and chain homotopy equivalences with no additivity or projectivity
-hypotheses. The projective resolution-independence theorem
-`CategoryTheory.Functor.quasiIso_doldPuppeFunctor_map_of_projective` lives in
-`TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Projective`, and the degree-zero and constant-functor
-comparisons live in `TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Const`.
+Because $`\Gamma` carries chain homotopies to combinatorial simplicial homotopies
+({name (full := CategoryTheory.Idempotents.DoldKan.Γ.mapHomotopy)}`Idempotents.DoldKan.Γ.mapHomotopy`),
+levelwise whiskering by _any_ functor preserves simplicial homotopies, and
+{name (full := AlgebraicTopology.alternatingFaceMapComplex)}`alternatingFaceMapComplex` returns to
+chain homotopies, {forward}`CategoryTheory.Functor.doldPuppeFunctor` of $`F` preserves chain
+homotopies and chain homotopy equivalences with no additivity or projectivity hypotheses. The
+projective resolution-independence theorem
+{name (scope := "TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Projective")}`CategoryTheory.Functor.quasiIso_doldPuppeFunctor_map_of_projective`
+lives in {module -checked}`TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Projective`, and the
+degree-zero and constant-functor comparisons live in
+{module -checked}`TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Const`.
 
 ## Main definitions and results
 
-* `doldPuppe`, `Functor.doldPuppeFunctor`:
-  `Γ ⋙ (whiskering C D).obj F ⋙ alternatingFaceMapComplex D`, functorial in `F : C ⥤ D`.
-* `Functor.doldPuppeMapHomotopy`, `Functor.doldPuppeMapHomotopyEquiv`: preservation of chain
-  homotopies and homotopy equivalences for arbitrary functors `F`.
-* `Functor.doldPuppeFunctorAdditiveHomotopyEquiv`, `Functor.doldPuppeFunctorAdditiveHom`,
-  `Functor.doldPuppeFunctorAdditiveInv`: when `F` is additive, `F.doldPuppeFunctor` is
-  naturally chain homotopy equivalent to `F.mapHomologicalComplex (.down ℕ)`.
+* {forward (full := CategoryTheory.doldPuppe)}`doldPuppe`,
+  {forward (full := CategoryTheory.Functor.doldPuppeFunctor)}`Functor.doldPuppeFunctor`: the
+  composite of {name (full := CategoryTheory.Idempotents.DoldKan.Γ)}`Γ`, the levelwise application
+  of $`F` through {name (full := CategoryTheory.SimplicialObject.whiskering)}`whiskering` for $`C`
+  and $`D`, and
+  {name (full := AlgebraicTopology.alternatingFaceMapComplex)}`alternatingFaceMapComplex` for $`D`,
+  functorial in $`F \colon C \to D`.
+* {forward (full := CategoryTheory.Functor.doldPuppeMapHomotopy)}`Functor.doldPuppeMapHomotopy`,
+  {forward (full := CategoryTheory.Functor.doldPuppeMapHomotopyEquiv)}`Functor.doldPuppeMapHomotopyEquiv`:
+  preservation of chain homotopies and homotopy equivalences for arbitrary functors $`F`.
+* {forward (full := CategoryTheory.Functor.doldPuppeFunctorAdditiveHomotopyEquiv)}`Functor.doldPuppeFunctorAdditiveHomotopyEquiv`,
+  {forward (full := CategoryTheory.Functor.doldPuppeFunctorAdditiveHom)}`Functor.doldPuppeFunctorAdditiveHom`,
+  {forward (full := CategoryTheory.Functor.doldPuppeFunctorAdditiveInv)}`Functor.doldPuppeFunctorAdditiveInv`:
+  when $`F` is additive, {forward}`CategoryTheory.Functor.doldPuppeFunctor` of $`F` is naturally
+  chain homotopy equivalent to {name}`CategoryTheory.Functor.mapHomologicalComplex` of $`F` for the
+  complex shape {name}`ComplexShape.down` ℕ.
 
 ## References
 
-* A. Dold and D. Puppe, *Homologie nicht-additiver Funktoren. Anwendungen*, Ann. Inst. Fourier 11
+* A. Dold and D. Puppe, _Homologie nicht-additiver Funktoren. Anwendungen_, Ann. Inst. Fourier 11
   (1961), 201–312, §4 (especially 4.4–4.7).
-* D. Quillen, *Homotopical Algebra*, Lecture Notes in Mathematics 43, Springer-Verlag (1967), II.4.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press (1994), §8.4.
+* D. Quillen, _Homotopical Algebra_, Lecture Notes in Mathematics 43, Springer-Verlag (1967), II.4.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press (1994), §8.4.
 -/
 
 public noncomputable section
@@ -57,9 +76,10 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteCoproducts C]
 variable {D : Type u'} [Category.{v'} D] [Preadditive D]
 
 variable (C D) in
-/-- **The Dold–Puppe functor** on `C ⥤ D`: sends a functor `F : C ⥤ D` to
-`Γ ⋙ (SimplicialObject.whiskering C D).obj F ⋙ alternatingFaceMapComplex D` and a natural
-transformation `α : F ⟶ G` to the induced natural transformation between Dold–Puppe functors. -/
+/-- *The Dold–Puppe functor* on {lean}`C ⥤ D`: sends a functor $`F \colon C \to D` to
+{lean}`fun F : C ⥤ D => Γ ⋙ (SimplicialObject.whiskering C D).obj F ⋙ alternatingFaceMapComplex D`
+and a natural transformation $`\alpha : F \longrightarrow G` to the induced natural transformation
+between Dold–Puppe functors. -/
 @[expose]
 def doldPuppe : (C ⥤ D) ⥤ ChainComplex C ℕ ⥤ ChainComplex D ℕ :=
   SimplicialObject.whiskering C D ⋙
@@ -67,19 +87,20 @@ def doldPuppe : (C ⥤ D) ⥤ ChainComplex C ℕ ⥤ ChainComplex D ℕ :=
       (alternatingFaceMapComplex D) ⋙
     (Functor.whiskeringLeft (ChainComplex C ℕ) (SimplicialObject C) (ChainComplex D ℕ)).obj Γ
 
-/-- **The Dold–Puppe chain-complex functor** associated to an arbitrary (not necessarily additive)
-functor `F : C ⥤ D`: sends `K : ChainComplex C ℕ` to the alternating face map complex of `F` applied
-levelwise to `Idempotents.DoldKan.Γ.obj K`. Evaluating `F.doldPuppeFunctor` on a projective
-resolution computes the left derived functor of `F` in the sense of Dold and Puppe. -/
+/-- *The Dold–Puppe chain-complex functor* associated to an arbitrary (not necessarily additive)
+functor {lean}`F : C ⥤ D`: sends $`K` in {lean}`ChainComplex C ℕ` to the alternating face map
+complex of {lean}`F` applied levelwise to $`\Gamma(K)`. Evaluating {lean}`F.doldPuppeFunctor` on a
+projective resolution computes the left derived functor of {lean}`F` in the sense of Dold and Puppe.
+-/
 abbrev Functor.doldPuppeFunctor (F : C ⥤ D) : ChainComplex C ℕ ⥤ ChainComplex D ℕ :=
   (doldPuppe C D).obj F
 
-/-- Functor-level characterization of `Functor.doldPuppeFunctor`. -/
+/-- Functor-level characterization of {name}`Functor.doldPuppeFunctor`. -/
 theorem Functor.doldPuppeFunctor_eq (F : C ⥤ D) :
     F.doldPuppeFunctor = Γ ⋙ (SimplicialObject.whiskering C D).obj F ⋙
       alternatingFaceMapComplex D := (rfl)
 
-/-- Morphism-level characterization of `Functor.doldPuppeFunctor`. -/
+/-- Morphism-level characterization of {name}`Functor.doldPuppeFunctor`. -/
 lemma Functor.doldPuppeFunctor_map (F : C ⥤ D) {K L : ChainComplex C ℕ} (φ : K ⟶ L) :
     F.doldPuppeFunctor.map φ =
       (alternatingFaceMapComplex D).map (((SimplicialObject.whiskering C D).obj F).map (Γ.map φ)) :=
@@ -96,7 +117,7 @@ lemma Functor.doldPuppeFunctor_map (F : C ⥤ D) {K L : ChainComplex C ℕ} (φ 
 @[simp] lemma Functor.doldPuppeFunctor_map_f (F : C ⥤ D) {K L : ChainComplex C ℕ} (f : K ⟶ L)
     (n : ℕ) : (F.doldPuppeFunctor.map f).f n = F.map ((Γ.map f).app (Opposite.op ⦋n⦌)) := (rfl)
 
-/-- Component-level characterization of `(doldPuppe C D).map α`. -/
+/-- Component-level characterization of {lean}`(doldPuppe C D).map α`. -/
 lemma doldPuppe_map_app {F G : C ⥤ D} (α : F ⟶ G) (K : ChainComplex C ℕ) :
     ((doldPuppe C D).map α).app K =
       (alternatingFaceMapComplex D).map (((SimplicialObject.whiskering C D).map α).app (Γ.obj K)) :=
@@ -105,8 +126,8 @@ lemma doldPuppe_map_app {F G : C ⥤ D} (α : F ⟶ G) (K : ChainComplex C ℕ) 
 @[simp] lemma doldPuppe_map_app_f {F G : C ⥤ D} (α : F ⟶ G) (K : ChainComplex C ℕ) (n : ℕ) :
     (((doldPuppe C D).map α).app K).f n = α.app ((Γ.obj K) _⦋n⦌) := (rfl)
 
-/-- For *any* functor `F : C ⥤ D` (not necessarily additive), `F.doldPuppeFunctor` preserves chain
-homotopies. -/
+/-- For _any_ functor {lean}`F : C ⥤ D` (not necessarily additive), {lean}`F.doldPuppeFunctor`
+preserves chain homotopies. -/
 def Functor.doldPuppeMapHomotopy (F : C ⥤ D) {K L : ChainComplex C ℕ} {φ ψ : K ⟶ L}
     (H : Homotopy φ ψ) : Homotopy (F.doldPuppeFunctor.map φ) (F.doldPuppeFunctor.map ψ) :=
   ((Γ.mapHomotopy H).whiskerRight F).toChainHomotopy
@@ -117,8 +138,8 @@ def Functor.doldPuppeMapHomotopy (F : C ⥤ D) {K L : ChainComplex C ℕ} {φ ψ
       -∑ k : Fin (p + 1), (-1 : ℤ) ^ (k : ℕ) • F.map ((Γ.mapHomotopy H).h k) := by
   simp [Functor.doldPuppeMapHomotopy, SimplicialObject.Homotopy.toChainHomotopy]; rfl
 
-/-- For *any* functor `F : C ⥤ D` (not necessarily additive), `F.doldPuppeFunctor` preserves chain
-homotopy equivalences. -/
+/-- For _any_ functor {lean}`F : C ⥤ D` (not necessarily additive), {lean}`F.doldPuppeFunctor`
+preserves chain homotopy equivalences. -/
 def Functor.doldPuppeMapHomotopyEquiv (F : C ⥤ D) {K L : ChainComplex C ℕ} (e : HomotopyEquiv K L) :
     HomotopyEquiv (F.doldPuppeFunctor.obj K) (F.doldPuppeFunctor.obj L) :=
   ((Γ.mapHomotopyEquiv e).whiskerRight F).toChainHomotopyEquiv
@@ -153,9 +174,10 @@ def Functor.doldPuppeMapHomotopyEquiv (F : C ⥤ D) {K L : ChainComplex C ℕ} (
   · simp [Functor.doldPuppeMapHomotopyEquiv, Functor.doldPuppeMapHomotopy,
       SimplicialObject.Homotopy.toChainHomotopy, hpq]; rfl
 
-/-- **Agreement with the classical additive derived functor** (Dold–Puppe, Satz 4.7): when
-`F : C ⥤ D` is additive, `F.doldPuppeFunctor.obj K` is canonically chain homotopy equivalent to
-`(F.mapHomologicalComplex (.down ℕ)).obj K` for every chain complex `K`. -/
+/-- *Agreement with the classical additive derived functor* (Dold–Puppe, Satz 4.7): when
+{lean}`F : C ⥤ D` is additive, {lean}`F.doldPuppeFunctor.obj K` is canonically chain homotopy
+equivalent to {lean}`(F.mapHomologicalComplex (.down ℕ)).obj K` for every chain complex {lean}`K`.
+-/
 def Functor.doldPuppeFunctorAdditiveHomotopyEquiv (F : C ⥤ D) [F.Additive]
     (K : ChainComplex C ℕ) :
     HomotopyEquiv (F.doldPuppeFunctor.obj K) ((F.mapHomologicalComplex (.down ℕ)).obj K) :=
@@ -187,7 +209,7 @@ def Functor.doldPuppeFunctorAdditiveHomotopyEquiv (F : C ⥤ D) [F.Additive]
     HomotopyEquiv.symm_inv, homotopyEquivNAlternatingFaceMapComplex_hom, Category.assoc]
 
 /-- Natural transformation bundling the forward additive comparison
-`(F.doldPuppeFunctorAdditiveHomotopyEquiv K).hom` in `K`. -/
+{lean}`fun K => (F.doldPuppeFunctorAdditiveHomotopyEquiv K).hom` in $`K`. -/
 def Functor.doldPuppeFunctorAdditiveHom (F : C ⥤ D) [F.Additive] :
     F.doldPuppeFunctor ⟶ F.mapHomologicalComplex (.down ℕ) where
   app K := (F.doldPuppeFunctorAdditiveHomotopyEquiv K).hom
@@ -205,7 +227,7 @@ def Functor.doldPuppeFunctorAdditiveHom (F : C ⥤ D) [F.Additive] :
     F.doldPuppeFunctorAdditiveHom.app K = (F.doldPuppeFunctorAdditiveHomotopyEquiv K).hom := (rfl)
 
 /-- Natural transformation bundling the backward additive comparison
-`(F.doldPuppeFunctorAdditiveHomotopyEquiv K).inv` in `K`. -/
+{lean}`fun K => (F.doldPuppeFunctorAdditiveHomotopyEquiv K).inv` in $`K`. -/
 def Functor.doldPuppeFunctorAdditiveInv (F : C ⥤ D) [F.Additive] :
     F.mapHomologicalComplex (.down ℕ) ⟶ F.doldPuppeFunctor where
   app K := (F.doldPuppeFunctorAdditiveHomotopyEquiv K).inv
@@ -241,7 +263,7 @@ lemma Functor.doldPuppeFunctorAdditiveInv_comp_hom (F : C ⥤ D) [F.Additive] :
   simp only [Category.assoc, Iso.hom_inv_id_app_assoc, ← Functor.map_comp_assoc, ← Functor.map_comp]
   rw [reassoc_of% inclusionN_app_comp_PInftyToN_app, Iso.inv_hom_id_app, Functor.map_id]; rfl
 
-/-- Naturality of `(F.doldPuppeFunctorAdditiveHomotopyEquiv K).hom` in `F`. -/
+/-- Naturality of {lean}`(F.doldPuppeFunctorAdditiveHomotopyEquiv K).hom` in {lean}`F`. -/
 lemma NatTrans.doldPuppeFunctorAdditiveHomotopyEquiv_hom_naturality {F G : C ⥤ D}
     [F.Additive] [G.Additive] (α : F ⟶ G) (K : ChainComplex C ℕ) :
     ((doldPuppe C D).map α).app K ≫ (G.doldPuppeFunctorAdditiveHomotopyEquiv K).hom =
@@ -259,7 +281,7 @@ lemma NatTrans.doldPuppeFunctorAdditiveHomotopyEquiv_hom_naturality {F G : C ⥤
   simp only [doldPuppe_map_app, Functor.doldPuppeFunctorAdditiveHomotopyEquiv_hom]
   exact (CommSq.vert_comp hsq1 hsq2).w
 
-/-- Naturality of `(F.doldPuppeFunctorAdditiveHomotopyEquiv K).inv` in `F`. -/
+/-- Naturality of {lean}`(F.doldPuppeFunctorAdditiveHomotopyEquiv K).inv` in {lean}`F`. -/
 lemma NatTrans.doldPuppeFunctorAdditiveHomotopyEquiv_inv_naturality {F G : C ⥤ D}
     [F.Additive] [G.Additive] (α : F ⟶ G) (K : ChainComplex C ℕ) :
     (α.mapHomologicalComplex (.down ℕ)).app K ≫ (G.doldPuppeFunctorAdditiveHomotopyEquiv K).inv =

@@ -7,70 +7,74 @@ module
 
 public import TauCeti.AlgebraicTopology.Cellular.CharacteristicCube
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.SemifreeModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's model of a CW complex pushed to the base
 
-Let `B` be a space with a point `b`, and `R` a commutative ring. The base chain `e_x` of a
-generator `x` of a Brown model (`TauCeti.BrownModel.baseChain`) is the push-forward to `B`, along
-the end point map `P_b B → B`, of the image of `x` in the chains `C_*(P_b B; R)` on the Moore paths
-from `b`, and `∂ e_x = ∑_y ε(m_{x,y}) e_y`
-(`TauCeti.BrownModel.cubicalChainModuleDifferential_baseChain`), where `ε` is the augmentation of
-the loop chains. This file reads these base chains in Brown's model of a CW complex.
+Let $`B` be a space with a point $`b`, and $`R` a commutative ring. The base chain $`e_x` of a
+generator $`x` of a Brown model ({name}`TauCeti.BrownModel.baseChain`) is the push-forward to $`B`,
+along the end point map $`P_b B \to B`, of the image of $`x` in the chains $`C_*(P_b B; R)` on the
+Moore paths from $`b`, and $`\partial e_x = \sum_y \varepsilon(m_{x,y}) e_y`
+({name}`TauCeti.BrownModel.cubicalChainModuleDifferential_baseChain`), where $`\varepsilon` is the
+augmentation of the loop chains. This file reads these base chains in Brown's model of a CW complex.
 
-For Brown's model of a CW complex `C` (`TauCeti.brownModel`), the generator of an `n`-cell `j` goes
-to a chain over the `n`-skeleton congruent to the chain of the cell modulo the
-`(n - 1)`-skeleton. Pushed to `B`, the chain of the cell is its **characteristic cube**
-(`TauCeti.cellCube`), the characteristic map of `j` read on the cube `Iⁿ`
-(`TauCeti.cubicalChainModuleLinearMap_endpoint_cellPathChain`). Hence the base chain of `j` lies
-over the `n`-skeleton and is congruent to the characteristic cube of `j` modulo the
-`(n - 1)`-skeleton, and the boundary of the base chain of an `n`-cell `x` is, modulo the chains
-over the `(n - 2)`-skeleton, the combination of the characteristic cubes of the `(n - 1)`-cells `y`
-with the coefficients `ε(m_{x,y})`. In the relative cubical homology of the pair of skeleta
-`(Bⁿ⁻¹, Bⁿ⁻²)` this reads
+For Brown's model of a CW complex $`C` ({name}`TauCeti.brownModel`), the generator of an $`n`-cell
+$`j` goes to a chain over the $`n`-skeleton congruent to the chain of the cell modulo the
+$`(n - 1)`-skeleton. Pushed to $`B`, the chain of the cell is its *characteristic cube*
+({name}`TauCeti.cellCube`), the characteristic map of $`j` read on the cube $`I^n`
+({forward}`TauCeti.cubicalChainModuleLinearMap_endpoint_cellPathChain`). Hence the base chain of
+$`j` lies over the $`n`-skeleton and is congruent to the characteristic cube of $`j` modulo the
+$`(n - 1)`-skeleton, and the boundary of the base chain of an $`n`-cell $`x` is, modulo the chains
+over the $`(n - 2)`-skeleton, the combination of the characteristic cubes of the $`(n - 1)`-cells
+$`y` with the coefficients $`\varepsilon(m_{x,y})`. In the relative cubical homology of the pair of
+skeleta $`(B^{n-1}, B^{n-2})` this reads
 
-`∂ [χ_x] = ∑_y ε(m_{x,y}) [χ_y]`:
+$`\partial [\chi_x] = \sum_y \varepsilon(m_{x,y}) [\chi_y]`:
 
-the augmentations of the entries `m_{x,y}` of index difference one (chains of degree zero) of
+the augmentations of the entries $`m_{x,y}` of index difference one (chains of degree zero) of
 Brown's cocycle are the coefficients of the cellular boundary of the characteristic cubes. This is
 the cellular reduction of Brown's twisting cocycle.
 
-**The cellular comparison.** Read in relative singular homology, the class of the characteristic
-cube of an `n`-cell `j` in `Hₙ(Bⁿ, Bⁿ⁻¹)` is `(-1) ^ (n choose 2)` times the cellular basis vector
-of `j` (`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis`), and the
-cellular differential is the cubical connecting morphism read in singular homology. Taking
-cellular coordinates in the formula above, and using `(n + 1) choose 2 = n + (n choose 2)`, gives
+*The cellular comparison.* Read in relative singular homology, the class of the characteristic cube
+of an $`n`-cell $`j` in $`H_n(B^n, B^{n-1})` is $`(-1)^{\binom{n}{2}}` times the cellular basis
+vector of $`j`
+({name}`TauCeti.singularCubicalHomologyIso_inv_eq_neg_one_pow_smul_cellularChainBasis`), and the
+cellular differential is the cubical connecting morphism read in singular homology. Taking cellular
+coordinates in the formula above, and using $`\binom{n + 1}{2} = n + \binom{n}{2}`, gives
 
-`ε(m_{x,y}) = (-1) ^ n [x : y]`
+$`\varepsilon(m_{x,y}) = (-1)^n [x : y]`
 
-for an `(n + 1)`-cell `x` and an `n`-cell `y`, where `[x : y]` is the cellular incidence
-coefficient `TauCeti.cellularIncidence` of `y` in the boundary of `x`
-(`TauCeti.brownModel_loopChainAugmentation_cocycle_m_eq_neg_one_pow_mul_cellularIncidence`). So
-the twisted complex of Brown's cocycle with coefficients in the ground ring, with differential
-`x ↦ ∑_y ε(m_{x,y}) y`, is the cellular chain complex of `B` up to the signs `(-1) ^ (n choose 2)`
-on the generators of dimension `n`.
+for an $`(n + 1)`-cell $`x` and an $`n`-cell $`y`, where $`[x : y]` is the cellular incidence
+coefficient {name}`TauCeti.cellularIncidence` of $`y` in the boundary of $`x`
+({forward}`TauCeti.brownModel_loopChainAugmentation_cocycle_m_eq_neg_one_pow_mul_cellularIncidence`).
+So the twisted complex of Brown's cocycle with coefficients in the ground ring, with differential
+$`x \mapsto \sum_y \varepsilon(m_{x,y}) y`, is the cellular chain complex of $`B` up to the signs
+$`(-1)^{\binom{n}{2}}` on the generators of dimension $`n`.
 
 ## Main results
 
-* `TauCeti.cubicalChainModuleLinearMap_endpoint_cellPathChain`: the end point of the chain of a
-  cell is its characteristic cube.
-* `TauCeti.brownModel_baseChain_mem_cubicalChainModuleSupportedIn`,
-  `TauCeti.brownModel_baseChain_sub_cellCube_mem_cubicalChainModuleSupportedIn`: in Brown's model
-  of a CW complex, the base chain of an `n`-cell lies over the `n`-skeleton and is its
-  characteristic cube modulo the `(n - 1)`-skeleton.
-* Modulo the `(n - 2)`-skeleton, the boundary of the base chain of an `n`-cell is the combination
+* {forward}`TauCeti.cubicalChainModuleLinearMap_endpoint_cellPathChain`: the end point of the chain
+  of a cell is its characteristic cube.
+* {forward}`TauCeti.brownModel_baseChain_mem_cubicalChainModuleSupportedIn`,
+  {forward}`TauCeti.brownModel_baseChain_sub_cellCube_mem_cubicalChainModuleSupportedIn`: in Brown's
+  model of a CW complex, the base chain of an $`n`-cell lies over the $`n`-skeleton and is its
+  characteristic cube modulo the $`(n - 1)`-skeleton.
+* Modulo the $`(n - 2)`-skeleton, the boundary of the base chain of an $`n`-cell is the combination
   of the characteristic cubes with the augmented row as coefficients
-  (`brownModel_cubicalChainModuleDifferential_baseChain_sub_mem_cubicalChainModuleSupportedIn`).
-* `TauCeti.brownModel_loopChainAugmentation_cocycle_m_eq_neg_one_pow_mul_cellularIncidence`: the
-  augmented entries of Brown's cocycle of index difference one are the cellular incidence
-  coefficients, up to the sign `(-1) ^ n`.
+  ({forward (full := TauCeti.brownModel_cubicalChainModuleDifferential_baseChain_sub_mem_cubicalChainModuleSupportedIn)}`brownModel_cubicalChainModuleDifferential_baseChain_sub_mem_cubicalChainModuleSupportedIn`).
+* {forward}`TauCeti.brownModel_loopChainAugmentation_cocycle_m_eq_neg_one_pow_mul_cellularIncidence`:
+  the augmented entries of Brown's cocycle of index difference one are the cellular incidence
+  coefficients, up to the sign $`(-1)^n`.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 3.
-* A. Hatcher, *Algebraic Topology*, Section 2.2, the cellular chain complex.
+* A. Hatcher, _Algebraic Topology_, Section 2.2, the cellular chain complex.
 -/
 
 public section
@@ -87,9 +91,9 @@ variable {B : Type} [TopologicalSpace B] [T2Space B] {b : B} {C : Set B} [CWComp
   {H : Type*} {R : Type} [CommRing R]
 
 omit [T2Space B] in
-/-- **The end point of the chain of a cell is its characteristic cube**: pushed forward to `B` along
-the end point map, the chain `TauCeti.cellPathChain τ n j` of the `n`-cell `j` on the based path
-space becomes the characteristic cube of `j`. -/
+/-- *The end point of the chain of a cell is its characteristic cube*: pushed forward to {lean}`B`
+along the end point map, the chain {lean}`TauCeti.cellPathChain H R τ n j` of the {lean}`n`-cell
+{lean}`j` on the based path space becomes the characteristic cube of {lean}`j`. -/
 theorem cubicalChainModuleLinearMap_endpoint_cellPathChain
     (τ : ∀ (n : ℕ) (j : cell C n), MoorePathBetween B b (map n j 0)) (n : ℕ) (j : cell C n) :
     cubicalChainModuleLinearMap R (MoorePathFrom.endpoint B b) (cellPathChain H R τ n j) =
@@ -110,8 +114,9 @@ theorem cubicalChainModuleLinearMap_endpoint_cellPathChain
     ext d
     simp
 
-/-- The chains of `B` over the `q`-skeleton of `C`, read through the identity of `B`, are the chains
-supported over the preimage of the `q`-skeleton under the end point map, pushed forward. -/
+/-- The chains of {lean}`B` over the {lean}`q`-skeleton of {lean}`C`, read through the identity of
+{lean}`B`, are the chains supported over the preimage of the {lean}`q`-skeleton under the end point
+map, pushed forward. -/
 private theorem cubicalChainModuleLinearMap_endpoint_mem {q : ℤ}
     {x : cubicalChainModule (MoorePathFrom B b) H R} (hx : x ∈ pathFromChainSkeleton b C H R q) :
     cubicalChainModuleLinearMap (G' := H) R (MoorePathFrom.endpoint B b) x ∈
@@ -121,8 +126,8 @@ private theorem cubicalChainModuleLinearMap_endpoint_mem {q : ℤ}
 
 variable (τ : ∀ (n : ℕ) (j : cell C n), MoorePathBetween B b (map n j 0)) (hC : pathComponent b ⊆ C)
 
-/-- **In Brown's model of a CW complex, the base chain of an `n`-cell lies over the
-`n`-skeleton.** -/
+/-- *In Brown's model of a CW complex, the base chain of an $`n`-cell lies over the
+$`n`-skeleton.* -/
 theorem brownModel_baseChain_mem_cubicalChainModuleSupportedIn (x : Σ n, cell C n) :
     (brownModel H R τ hC).baseChain x ∈
       cubicalChainModuleSupportedIn H R (preimageSkeleton C id x.1) := by
@@ -130,8 +135,8 @@ theorem brownModel_baseChain_mem_cubicalChainModuleSupportedIn (x : Σ n, cell C
   exact cubicalChainModuleLinearMap_endpoint_mem
     (brownModel_comparison_mem_pathFromChainSkeleton τ hC x)
 
-/-- **In Brown's model of a CW complex, the base chain of an `n`-cell is its characteristic cube
-modulo the `(n - 1)`-skeleton.** -/
+/-- *In Brown's model of a CW complex, the base chain of an $`n`-cell is its characteristic cube
+modulo the $`(n - 1)`-skeleton.* -/
 theorem brownModel_baseChain_sub_cellCube_mem_cubicalChainModuleSupportedIn (x : Σ n, cell C n) :
     (brownModel H R τ hC).baseChain x -
         cubicalChainModuleLof B H R x.1 (NormalizedCubicalChain.ofCube B R (cellCube C x.1 x.2)) ∈
@@ -140,14 +145,15 @@ theorem brownModel_baseChain_sub_cellCube_mem_cubicalChainModuleSupportedIn (x :
   exact cubicalChainModuleLinearMap_endpoint_mem
     (brownModel_comparison_sub_cellPathChain_mem_pathFromChainSkeleton τ hC x)
 
-/-- **The augmented rows of Brown's cocycle are the cellular boundary coefficients of the
-characteristic cubes.** In Brown's model of a CW complex, the boundary of the base chain of an
-`n`-cell `x` is, modulo the chains over the `(n - 2)`-skeleton, the combination
-`∑_y ε(m_{x,y}) χ_y` of the characteristic cubes of the cells `y` with the augmentations of the row
-of `x` as coefficients. Since the base chain of `x` is its characteristic cube `χ_x` modulo the
-`(n - 1)`-skeleton
-(`TauCeti.brownModel_baseChain_sub_cellCube_mem_cubicalChainModuleSupportedIn`), this says
-`∂ [χ_x] = ∑_y ε(m_{x,y}) [χ_y]` in the relative homology of the skeleta `(Bⁿ⁻¹, Bⁿ⁻²)`. -/
+/-- *The augmented rows of Brown's cocycle are the cellular boundary coefficients of the
+characteristic cubes.* In Brown's model of a CW complex, the boundary of the base chain of an
+$`n`-cell {lean}`x` is, modulo the chains over the $`(n - 2)`-skeleton, the combination
+$`\sum_y \varepsilon(m_{x,y}) \chi_y` of the characteristic cubes of the cells $`y` with the
+augmentations of the row of {lean}`x` as coefficients. Since the base chain of {lean}`x` is its
+characteristic cube $`\chi_x` modulo the $`(n - 1)`-skeleton
+({name}`TauCeti.brownModel_baseChain_sub_cellCube_mem_cubicalChainModuleSupportedIn`), this says
+$`\partial [\chi_x] = \sum_y \varepsilon(m_{x,y}) [\chi_y]` in the relative homology of the skeleta
+$`(B^{n-1}, B^{n-2})`. -/
 theorem brownModel_cubicalChainModuleDifferential_baseChain_sub_mem_cubicalChainModuleSupportedIn
     (x : Σ n, cell C n) :
     cubicalChainModuleDifferential B H R ((brownModel H R τ hC).baseChain x) -
@@ -169,14 +175,14 @@ theorem brownModel_cubicalChainModuleDifferential_baseChain_sub_mem_cubicalChain
 /-! ### The cellular comparison -/
 
 variable (H R) in
-/-- The `n`-cells in the row of an `(n + 1)`-cell `x` of Brown's cocycle. -/
+/-- The {lean}`n`-cells in the row of an $`(n + 1)`-cell {lean}`x` of Brown's cocycle. -/
 private abbrev rowCells (n : ℕ) (x : cell C (n + 1)) : Finset (cell C n) :=
   ((brownModel H R τ hC).cocycle.m ⟨n + 1, x⟩).support.preimage (Sigma.mk n)
     sigma_mk_injective.injOn
 
-/-- In the row of an `(n + 1)`-cell, the augmented entries vanish off the `n`-cells, so the
+/-- In the row of an $`(n + 1)`-cell, the augmented entries vanish off the {lean}`n`-cells, so the
 combination of characteristic cubes with the augmented row as coefficients is a chain of
-dimension `n`. -/
+dimension {lean}`n`. -/
 private lemma sum_loopChainAugmentation_smul_cellCube (n : ℕ) (x : cell C (n + 1)) :
     ((brownModel H R τ hC).cocycle.m ⟨n + 1, x⟩).sum (fun y a ↦ loopChainAugmentation B b R a •
         cubicalChainModuleLof B H R y.1 (NormalizedCubicalChain.ofCube B R (cellCube C y.1 y.2))) =
@@ -200,12 +206,12 @@ private lemma sum_loopChainAugmentation_smul_cellCube (n : ℕ) (x : cell C (n +
       (by push_cast; omega)
   rw [h₀, zero_smul]
 
-/-- **The boundary of a characteristic cube through Brown's model.** For an `(n + 1)`-cell `x`,
-the boundary of its characteristic cube is, up to the boundary of a chain over the `n`-skeleton
-and a chain over the `(n - 1)`-skeleton, the combination of the characteristic cubes of the
-`n`-cells with the augmented row of `x` as coefficients. This is
-`TauCeti.brownModel_cubicalChainModuleDifferential_baseChain_sub_mem_cubicalChainModuleSupportedIn`
-read in dimension `n`. -/
+/-- *The boundary of a characteristic cube through Brown's model.* For an $`(n + 1)`-cell {lean}`x`,
+the boundary of its characteristic cube is, up to the boundary of a chain over the
+{lean}`n`-skeleton and a chain over the $`(n - 1)`-skeleton, the combination of the characteristic
+cubes of the {lean}`n`-cells with the augmented row of {lean}`x` as coefficients. This is
+{name}`TauCeti.brownModel_cubicalChainModuleDifferential_baseChain_sub_mem_cubicalChainModuleSupportedIn`
+read in dimension {lean}`n`. -/
 private lemma exists_boundary_cellCube_add_sub_eq (n : ℕ) (x : cell C (n + 1)) :
     ∃ (v : NormalizedCubicalChain (skeletonLT C ((n + 1 : ℕ) : ℕ∞)) R (n + 1))
       (u : NormalizedCubicalChain (skeletonLT C (n : ℕ∞)) R n),
@@ -237,8 +243,8 @@ private lemma exists_boundary_cellCube_add_sub_eq (n : ℕ) (x : cell C (n + 1))
   rw [hv, hu, map_sub]
   abel
 
-/-- Read on `B`, the boundary of the characteristic cube of an `(n + 1)`-cell, as a chain of the
-`n`-skeleton, is the boundary of the characteristic cube of the cell. -/
+/-- Read on {lean}`B`, the boundary of the characteristic cube of an $`(n + 1)`-cell, as a chain of
+the {lean}`n`-skeleton, is the boundary of the characteristic cube of the cell. -/
 private lemma map_cubicalBoundaryChainOfCube_characteristicCube (n : ℕ) (x : cell C (n + 1)) :
     NormalizedCubicalChain.map R (ContinuousMap.subtypeVal _ : C((skeletonPair C n).fst, B)) n
         (TopPair.cubicalBoundaryChainOfCube R (characteristicCube C (n + 1) x)
@@ -260,11 +266,11 @@ private lemma map_cubicalBoundaryChainOfCube_characteristicCube (n : ℕ) (x : c
           (NormalizedCubicalChain.ofCube _ R (characteristicCube C (n + 1) x))
     _ = _ := congrArg _ (map_ofCube_characteristicCube R (n + 1) x)
 
-/-- **The cellular boundary of a characteristic cube, in cubical homology.** For an `(n + 1)`-cell
-`x`, the connecting morphism of the skeletal pair `(Xⁿ⁺¹, Xⁿ)` followed by the map to the relative
-homology of `(Xⁿ, Xⁿ⁻¹)` sends the class of the characteristic cube of `x` to the combination of the
-classes of the characteristic cubes of the `n`-cells with the augmented row of `x` as
-coefficients. -/
+/-- *The cellular boundary of a characteristic cube, in cubical homology.* For an $`(n + 1)`-cell
+{lean}`x`, the connecting morphism of the skeletal pair $`(X^{n+1}, X^n)` followed by the map to the
+relative homology of $`(X^n, X^{n-1})` sends the class of the characteristic cube of {lean}`x` to
+the combination of the classes of the characteristic cubes of the {lean}`n`-cells with the augmented
+row of {lean}`x` as coefficients. -/
 private lemma homologyMap_cubicalHomologyδ_eq_sum (n : ℕ) (x : cell C (n + 1))
     {μx : ((skeletonPair C (n + 1)).cubicalChainComplex R).homology (n + 1)}
     (hμx : (skeletonPair C (n + 1)).IsCubicalRepresentative R
@@ -330,10 +336,10 @@ private lemma homologyMap_cubicalHomologyδ_eq_sum (n : ℕ) (x : cell C (n + 1)
   simp_rw [map_smul, hy]
   abel
 
-/-- **The augmented Brown cocycle is the cellular incidence matrix, up to sign.** In Brown's model
-of a CW complex, the augmentation of the entry of Brown's twisting cocycle from an `(n + 1)`-cell
-`x` to an `n`-cell `y` is `(-1) ^ n` times the cellular incidence coefficient of `y` in the
-boundary of `x`. -/
+/-- *The augmented Brown cocycle is the cellular incidence matrix, up to sign.* In Brown's model of
+a CW complex, the augmentation of the entry of Brown's twisting cocycle from an $`(n + 1)`-cell
+{lean}`x` to an {lean}`n`-cell {lean}`y` is $`(-1)^n` times the cellular incidence coefficient of
+{lean}`y` in the boundary of {lean}`x`. -/
 theorem brownModel_loopChainAugmentation_cocycle_m_eq_neg_one_pow_mul_cellularIncidence (n : ℕ)
     (x : cell C (n + 1)) (y : cell C n) :
     loopChainAugmentation B b R ((brownModel H R τ hC).cocycle.m ⟨n + 1, x⟩ ⟨n, y⟩) =

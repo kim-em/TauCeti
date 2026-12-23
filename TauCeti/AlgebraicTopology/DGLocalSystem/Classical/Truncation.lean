@@ -11,72 +11,82 @@ public import TauCeti.Algebra.Homology.DG.Twisted.Coefficients
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Full
 public import TauCeti.AlgebraicTopology.DGLocalSystem.SecondPage
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG local systems with homology in degree zero
 
-Let `𝓕` be a DG local system on a path-connected pointed space `(X, x)`, a right DG module over
-the chains `C_*(Ω_x X; R)` on the Moore loops. Suppose its homology is concentrated in degree
-zero. Then `𝓕` is quasi-isomorphic to a classical local system, namely its homology `H₀(𝓕)`
-with the action of `π₁(X, x)` through `H₀(Ω_x X; R) = R[π₁(X, x)]`. The DG local system itself
-need not be concentrated in degree zero: the DG local system `C_*(F')` of a covering map is in
-general nonzero in positive degrees, while its homology is the permutation module of the fibre in
-degree zero.
+Let $`\mathcal{F}` be a DG local system on a path-connected pointed space $`(X, x)`, a right DG
+module over the chains $`C_*(\Omega_x X; R)` on the Moore loops. Suppose its homology is
+concentrated in degree zero. Then $`\mathcal{F}` is quasi-isomorphic to a classical local system,
+namely its homology $`H_0(\mathcal{F})` with the action of $`\pi_1(X, x)` through
+$`H_0(\Omega_x X; R) = R[\pi_1(X, x)]`. The DG local system itself need not be concentrated in
+degree zero: the DG local system $`C_*(F')` of a covering map is in general nonzero in positive
+degrees, while its homology is the permutation module of the fibre in degree zero.
 
-Through the grading bridge `C^{-q} = C_q`, homological degree `q` is cohomological degree `-q`.
+Through the grading bridge $`C^{-q} = C_q`, homological degree $`q` is cohomological degree $`-q`.
 
-* **The local system of homology.** The homology `H^0(𝓕)` with the action of the fundamental
-  group is a classical local system (`TauCeti.DGRightModuleCat.cohomologyLocalSystem`, in
-  `DGLocalSystem/SecondPage.lean`), on whose DG local system a chain acts as the class of its image
-  in the group ring acts on `H(𝓕)` (`TauCeti.DGRightModuleCat.coe_op_smul_cohomologyLocalSystem`).
-* **The comparison map.** The chains are concentrated in nonpositive cohomological degrees, so the
-  canonical truncation `τ^{≤ 0} 𝓕` is a sub-DG module (`TauCeti.DGRightModuleCat.truncLE`). Its
-  elements of degree `0` are the cycles of degree `0`. Sending an element of `τ^{≤ 0} 𝓕` to the
-  class of its component of degree `0` is a morphism of DG local systems from `τ^{≤ 0} 𝓕` to the
-  DG local system of `H^0(𝓕)` (`TauCeti.DGRightModuleCat.truncLEZeroToClassical`). Chains of
-  positive dimension lower degrees, and a `0`-chain acts on the class of a cycle of degree `0`
+* *The local system of homology.* The homology $`H^0(\mathcal{F})` with the action of the
+  fundamental group is a classical local system
+  ({name}`TauCeti.DGRightModuleCat.cohomologyLocalSystem`, in
+  {module}`TauCeti.AlgebraicTopology.DGLocalSystem.SecondPage`), on whose DG local system a chain
+  acts as the class of its image in the group ring acts on $`H(\mathcal{F})`
+  ({name}`TauCeti.DGRightModuleCat.coe_op_smul_cohomologyLocalSystem`).
+* *The comparison map.* The chains are concentrated in nonpositive cohomological degrees, so the
+  canonical truncation $`\tau^{\le 0} \mathcal{F}` is a sub-DG module
+  ({name}`TauCeti.DGRightModuleCat.truncLE`). Its elements of degree $`0` are the cycles of degree
+  $`0`. Sending an element of $`\tau^{\le 0} \mathcal{F}` to the class of its component of degree
+  $`0` is a morphism of DG local systems from $`\tau^{\le 0} \mathcal{F}` to the DG local system of
+  $`H^0(\mathcal{F})` ({forward}`TauCeti.DGRightModuleCat.truncLEZeroToClassical`). Chains of
+  positive dimension lower degrees, and a $`0`-chain acts on the class of a cycle of degree $`0`
   through its image in the group ring.
-* **Quasi-isomorphisms.** When `H^p(𝓕) = 0` for `p < 0`, this morphism is a quasi-isomorphism
-  (`TauCeti.DGRightModuleCat.isQuasiIso_truncLEZeroToClassical`). When moreover `H^p(𝓕) = 0` for
-  `p > 0`, the inclusion `τ^{≤ 0} 𝓕 → 𝓕` is one too
-  (`TauCeti.DGRightModuleCat.isQuasiIso_ιTruncLE`).
-  So a DG local system with homology in degree zero is isomorphic in the derived category to the
-  DG local system of the classical local system `H^0(𝓕)`
-  (`TauCeti.DGRightModuleCat.derivedIsoClassicalDGLocalSystem`).
-* **Naturality.** The comparison is natural in `𝓕`: it is a natural transformation from the
-  canonical truncation to the DG local system of `H^0`
-  (`TauCeti.DGRightModuleCat.truncLEZeroToClassicalNatTrans`).
-* **Classical local systems.** The DG local system of a classical local system `L` is its own
-  truncation `τ^{≤ 0}` and has homology only in degree zero, so the comparison makes `L` its own
-  local system of homology in degree zero: `L ≅ H^0(L)`, naturally in `L`
-  (`TauCeti.classicalDGLocalSystemCohomologyIso`).
-* **Twisted homology.** Twisted complexes turn quasi-isomorphisms of coefficients into
-  quasi-isomorphisms (`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`). So for every
-  twisting cocycle `m` with values in `C_*(Ω_x X; R)`, such as the Barraud–Cornea cocycle of a
-  Morse function, the homology of the twisted complex `𝓕 ⊗ ⟨P⟩` is the homology of the twisted
-  complex with coefficients in the classical local system `H^0(𝓕)`
-  (`TauCeti.DGRightModuleCat.twistedHomologyIsoClassical`). Composed with
-  `TauCeti.classicalTwistedHomologyIso`, it is the homology of the complex of the group ring module
-  `H^0(𝓕)` twisted by the image of `m` in `R[π₁(X, x)]`. This is the form in which twisted
-  homology with such coefficients is compared with homology with local coefficients in `H₀(𝓕)`.
+* *Quasi-isomorphisms.* When $`H^p(\mathcal{F}) = 0` for $`p < 0`, this morphism is a
+  quasi-isomorphism ({forward}`TauCeti.DGRightModuleCat.isQuasiIso_truncLEZeroToClassical`). When
+  moreover $`H^p(\mathcal{F}) = 0` for $`p > 0`, the inclusion
+  $`\tau^{\le 0} \mathcal{F} \to \mathcal{F}` is one too
+  ({name}`TauCeti.DGRightModuleCat.isQuasiIso_ιTruncLE`). So a DG local system with homology in
+  degree zero is isomorphic in the derived category to the DG local system of the classical local
+  system $`H^0(\mathcal{F})` ({forward}`TauCeti.DGRightModuleCat.derivedIsoClassicalDGLocalSystem`).
+* *Naturality.* The comparison is natural in $`\mathcal{F}`: it is a natural transformation from the
+  canonical truncation to the DG local system of $`H^0`
+  ({forward}`TauCeti.DGRightModuleCat.truncLEZeroToClassicalNatTrans`).
+* *Classical local systems.* The DG local system of a classical local system $`L` is its own
+  truncation $`\tau^{\le 0}` and has homology only in degree zero, so the comparison makes $`L` its
+  own local system of homology in degree zero: $`L \cong H^0(L)`, naturally in $`L`
+  ({forward}`TauCeti.classicalDGLocalSystemCohomologyIso`).
+* *Twisted homology.* Twisted complexes turn quasi-isomorphisms of coefficients into
+  quasi-isomorphisms ({name}`TauCeti.TwistingCocycle.quasiIso_twistedCochainComplexMap`). So for
+  every twisting cocycle $`m` with values in $`C_*(\Omega_x X; R)`, such as the Barraud–Cornea
+  cocycle of a Morse function, the homology of the twisted complex
+  $`\mathcal{F} \otimes \langle P\rangle` is the homology of the twisted complex with coefficients
+  in the classical local system $`H^0(\mathcal{F})`
+  ({forward}`TauCeti.DGRightModuleCat.twistedHomologyIsoClassical`). Composed with
+  {name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Twisted")}`TauCeti.classicalTwistedHomologyIso`,
+  it is the homology of the complex of the group ring module $`H^0(\mathcal{F})` twisted by the
+  image of $`m` in $`R[\pi_1(X, x)]`. This is the form in which twisted homology with such
+  coefficients is compared with homology with local coefficients in $`H_0(\mathcal{F})`.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.truncLEZeroToClassical`: the morphism from `τ^{≤ 0} 𝓕` to the DG local
-  system of `H^0(𝓕)`.
-* `TauCeti.DGRightModuleCat.derivedIsoClassicalDGLocalSystem`: a DG local system with homology in
-  degree zero is isomorphic in the derived category to the DG local system of its homology.
-* `TauCeti.DGRightModuleCat.twistedHomologyIsoClassical`: its twisted homology is twisted homology
-  with classical coefficients.
-* `TauCeti.DGRightModuleCat.truncLEZeroToClassicalNatTrans`: the comparison `τ^{≤ 0} 𝓕 ⟶ H^0(𝓕)`,
-  natural in `𝓕`.
-* `TauCeti.classicalDGLocalSystemCohomologyIso`: a classical local system is naturally isomorphic
-  to its local system of homology in degree zero.
+* {forward}`TauCeti.DGRightModuleCat.truncLEZeroToClassical`: the morphism from
+  $`\tau^{\le 0} \mathcal{F}` to the DG local system of $`H^0(\mathcal{F})`.
+* {forward}`TauCeti.DGRightModuleCat.derivedIsoClassicalDGLocalSystem`: a DG local system with
+  homology in degree zero is isomorphic in the derived category to the DG local system of its
+  homology.
+* {forward}`TauCeti.DGRightModuleCat.twistedHomologyIsoClassical`: its twisted homology is twisted
+  homology with classical coefficients.
+* {forward}`TauCeti.DGRightModuleCat.truncLEZeroToClassicalNatTrans`: the comparison
+  $`\tau^{\le 0} \mathcal{F} \longrightarrow H^0(\mathcal{F})`, natural in $`\mathcal{F}`.
+* {forward}`TauCeti.classicalDGLocalSystemCohomologyIso`: a classical local system is naturally
+  isomorphic to its local system of homology in degree zero.
 
 ## Main results
 
-* `TauCeti.DGRightModuleCat.isQuasiIso_truncLEZeroToClassical`: the morphism from `τ^{≤ 0} 𝓕` is a
-  quasi-isomorphism when the homology of `𝓕` vanishes in positive homological degrees.
+* {forward}`TauCeti.DGRightModuleCat.isQuasiIso_truncLEZeroToClassical`: the morphism from
+  $`\tau^{\le 0} \mathcal{F}` is a quasi-isomorphism when the homology of $`\mathcal{F}` vanishes in
+  positive homological degrees.
 
 ## References
 
@@ -84,7 +94,7 @@ Through the grading bridge `C^{-q} = C_q`, homological degree `q` is cohomologic
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 2 and 7.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §§1.4 and 2.3.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §1.2 (truncations).
 -/
 
@@ -109,7 +119,7 @@ section Component
 variable {M : DGLocalSystem.{w} X x R}
 
 /-- A chain acts on a homogeneous element of nonpositive degree, as far as the component of degree
-`0` is concerned, through its `0`-dimensional part. -/
+$`0` is concerned, through its $`0`-dimensional part. -/
 private theorem decompose_op_smul_zero_of_mem (a : loopChainAlgebra X x R) {q : ℤ} (hq : q ≤ 0)
     {y : M} (hy : y ∈ M.grading q) :
     (decompose M.grading (op a • y) 0 : M) =
@@ -135,7 +145,7 @@ private theorem decompose_op_smul_zero_of_mem (a : loopChainAlgebra X x R) {q : 
       ha, hb, map_add]
 
 /-- A chain acts on an element whose components of positive degree vanish, as far as the component
-of degree `0` is concerned, through its `0`-dimensional part. -/
+of degree $`0` is concerned, through its $`0`-dimensional part. -/
 private theorem decompose_op_smul_zero (a : loopChainAlgebra X x R) {y : M}
     (hy : ∀ p, 0 < p → (decompose M.grading y p : M) = 0) :
     (decompose M.grading (op a • y) 0 : M) =
@@ -161,7 +171,7 @@ section Comparison
 
 variable (M : DGLocalSystem.{w} X x R)
 
-/-- The component of degree `0` of an element of `τ^{≤ 0} 𝓕`, a cycle. -/
+/-- The component of degree $`0` of an element of $`\tau^{\le 0} \mathcal{F}`, a cycle. -/
 private def truncLEZeroCycle
     (y : M.truncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0) : M.isDGRightModule.cycles :=
   ⟨(decompose M.grading (M.truncLEEquiv _ 0 y : M) 0 : M),
@@ -190,7 +200,8 @@ private theorem truncLEZeroCycle_op_smul (a : loopChainAlgebra X x R)
       coe_truncLEZeroCycle, map_smul, Submodule.coe_smul,
       decompose_op_smul_zero a (mem_truncLESubmodule.1 (M.truncLEEquiv _ 0 y).property).1]
 
-/-- The component of degree `0` of the differential of an element of `τ^{≤ 0} 𝓕` is a boundary. -/
+/-- The component of degree $`0` of the differential of an element of $`\tau^{\le 0} \mathcal{F}` is
+a boundary. -/
 private theorem truncLEZeroCycle_differential_mem_boundaries
     (y : M.truncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0) :
     truncLEZeroCycle M ((M.truncLE _ 0).differential y) ∈ M.isDGRightModule.boundaries :=
@@ -200,8 +211,8 @@ private theorem truncLEZeroCycle_differential_mem_boundaries
 
 variable [PathConnectedSpace X]
 
-/-- The class in `H^0(𝓕)` of the component of degree `0` of an element of `τ^{≤ 0} 𝓕`, as an
-element of the DG local system of `H^0(𝓕)`. -/
+/-- The class in $`H^0(\mathcal{F})` of the component of degree $`0` of an element of
+$`\tau^{\le 0} \mathcal{F}`, as an element of the DG local system of $`H^0(\mathcal{F})`. -/
 private def truncLEZeroClass
     (y : M.truncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0) :
     classicalDGLocalSystem x (M.cohomologyLocalSystem 0) :=
@@ -248,9 +259,10 @@ private theorem truncLEZeroClass_differential
       IsDGRightModule.quotientMk_eq_zero_iff]
     exact truncLEZeroCycle_differential_mem_boundaries M y
 
-/-- **The comparison of `τ^{≤ 0} 𝓕` with its homology in degree zero**: the morphism of DG local
-systems from the canonical truncation `τ^{≤ 0} 𝓕` to the DG local system of the classical local
-system `H^0(𝓕)`, sending an element to the class of its component of degree `0`. -/
+/-- *The comparison of $`\tau^{\le 0} \mathcal{F}` with its homology in degree zero*: the morphism
+of DG local systems from the canonical truncation $`\tau^{\le 0} \mathcal{F}` to the DG local system
+of the classical local system $`H^0(\mathcal{F})`, sending an element to the class of its component
+of degree $`0`. -/
 def truncLEZeroToClassical :
     M.truncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0 ⟶
       classicalDGLocalSystem x (M.cohomologyLocalSystem 0) where
@@ -267,7 +279,8 @@ def truncLEZeroToClassical :
     rw [classicalDGLocalSystem_differential, LinearMap.zero_apply]
     exact (truncLEZeroClass_differential M y).symm
 
-/-- The comparison sends an element of `τ^{≤ 0} 𝓕` to the class of its component of degree `0`. -/
+/-- The comparison sends an element of $`\tau^{\le 0} \mathcal{F}` to the class of its component of
+degree $`0`. -/
 @[simp]
 theorem coe_truncLEZeroToClassical_apply
     (y : M.truncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0) :
@@ -277,7 +290,8 @@ theorem coe_truncLEZeroToClassical_apply
           (mem_truncLESubmodule.1 (M.truncLEEquiv _ 0 y).property).2⟩ :=
   (rfl)
 
-/-- The comparison sends a cycle of degree `0`, an element of `τ^{≤ 0} 𝓕`, to its class. -/
+/-- The comparison sends a cycle of degree $`0`, an element of $`\tau^{\le 0} \mathcal{F}`, to its
+class. -/
 theorem coe_truncLEZeroToClassical_truncLEEquiv_symm_apply {z : M} (hz : z ∈ M.grading 0)
     (hdz : M.differential z = 0) :
     Subtype.val (M.truncLEZeroToClassical ((M.truncLEEquiv _ 0).symm
@@ -287,8 +301,9 @@ theorem coe_truncLEZeroToClassical_truncLEEquiv_symm_apply {z : M} (hz : z ∈ M
   congr 1
   exact Subtype.ext (by rw [LinearEquiv.apply_symm_apply]; exact decompose_of_mem_same _ hz)
 
-/-- **The comparison of `τ^{≤ 0} 𝓕` with `H^0(𝓕)` is a quasi-isomorphism when the homology of `𝓕`
-vanishes in negative cohomological degrees**, that is, in positive homological degrees. -/
+/-- *The comparison of $`\tau^{\le 0} \mathcal{F}` with $`H^0(\mathcal{F})` is a quasi-isomorphism
+when the homology of $`\mathcal{F}` vanishes in negative cohomological degrees*, that is, in
+positive homological degrees. -/
 theorem isQuasiIso_truncLEZeroToClassical
     (hM : ∀ p < 0, M.isDGRightModule.cohomologyGrading p = ⊥) :
     IsQuasiIso M.truncLEZeroToClassical := by
@@ -347,10 +362,11 @@ theorem isQuasiIso_truncLEZeroToClassical
 
 /-! ### DG local systems with homology in degree zero -/
 
-/-- **A DG local system with homology in degree zero is classical in the derived category**: if
-the homology of `𝓕` vanishes outside degree `0`, the inclusion of `τ^{≤ 0} 𝓕` and the comparison
-with `H^0(𝓕)` are quasi-isomorphisms, so `𝓕` is isomorphic in the derived category to the DG local
-system of the classical local system `H^0(𝓕)`. -/
+/-- *A DG local system with homology in degree zero is classical in the derived category*: if the
+homology of $`\mathcal{F}` vanishes outside degree $`0`, the inclusion of
+$`\tau^{\le 0} \mathcal{F}` and the comparison with $`H^0(\mathcal{F})` are quasi-isomorphisms, so
+$`\mathcal{F}` is isomorphic in the derived category to the DG local system of the classical local
+system $`H^0(\mathcal{F})`. -/
 def derivedIsoClassicalDGLocalSystem
     (hM : ∀ p ≠ 0, M.isDGRightModule.cohomologyGrading p = ⊥) :
     (DerivedCategory.Q (loopChain_isDGAlgebra X x R)).obj M ≅
@@ -365,8 +381,8 @@ def derivedIsoClassicalDGLocalSystem
       (M.ιTruncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0))).symm ≪≫
     asIso ((DerivedCategory.Q _).map M.truncLEZeroToClassical)
 
-/-- The isomorphism `derivedIsoClassicalDGLocalSystem` is induced by the zigzag
-`𝓕 ← τ^{≤ 0} 𝓕 → H^0(𝓕)`. -/
+/-- The isomorphism {name}`derivedIsoClassicalDGLocalSystem` is induced by the zigzag
+$`\mathcal{F} \leftarrow \tau^{\le 0} \mathcal{F} \to H^0(\mathcal{F})`. -/
 @[reassoc]
 theorem Q_map_ιTruncLE_comp_derivedIsoClassicalDGLocalSystem_hom
     (hM : ∀ p ≠ 0, M.isDGRightModule.cohomologyGrading p = ⊥) :
@@ -377,11 +393,12 @@ theorem Q_map_ιTruncLE_comp_derivedIsoClassicalDGLocalSystem_hom
 
 variable {P : Type*} [Fintype P] {ind : P → ℤ} (m : LoopTwistingCocycle X x R P ind)
 
-/-- **Twisted homology with coefficients with homology in degree zero is twisted homology with
-classical coefficients**: if the homology of `𝓕` vanishes outside degree `0`, then for every
-twisting cocycle `m` the homology of the twisted complex `𝓕 ⊗ ⟨P⟩` is that of the twisted complex
-with coefficients in the DG local system of the classical local system `H^0(𝓕)`, through the
-zigzag `𝓕 ← τ^{≤ 0} 𝓕 → H^0(𝓕)`. -/
+/-- *Twisted homology with coefficients with homology in degree zero is twisted homology with
+classical coefficients*: if the homology of $`\mathcal{F}` vanishes outside degree $`0`, then for
+every twisting cocycle {lean}`m` the homology of the twisted complex
+$`\mathcal{F} \otimes \langle P\rangle` is that of the twisted complex with coefficients in the DG
+local system of the classical local system $`H^0(\mathcal{F})`, through the zigzag
+$`\mathcal{F} \leftarrow \tau^{\le 0} \mathcal{F} \to H^0(\mathcal{F})`. -/
 def twistedHomologyIsoClassical (hM : ∀ p ≠ 0, M.isDGRightModule.cohomologyGrading p = ⊥)
     (q : ℤ) :
     (m.twistedCochainComplex M.differential M.isDGRightModule).homology q ≅
@@ -395,8 +412,8 @@ def twistedHomologyIsoClassical (hM : ∀ p ≠ 0, M.isDGRightModule.cohomologyG
       (M.ιTruncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0)) q).symm ≪≫
     isoOfQuasiIsoAt (m.twistedCochainComplexMap _ _ M.truncLEZeroToClassical) q
 
-/-- The isomorphism `twistedHomologyIsoClassical` is induced by the zigzag
-`𝓕 ← τ^{≤ 0} 𝓕 → H^0(𝓕)`. -/
+/-- The isomorphism {name}`twistedHomologyIsoClassical` is induced by the zigzag
+$`\mathcal{F} \leftarrow \tau^{\le 0} \mathcal{F} \to H^0(\mathcal{F})`. -/
 @[reassoc]
 theorem homologyMap_twistedCochainComplexMap_ιTruncLE_comp_twistedHomologyIsoClassical_hom
     (hM : ∀ p ≠ 0, M.isDGRightModule.cohomologyGrading p = ⊥) (q : ℤ) :
@@ -420,8 +437,9 @@ section Naturality
 
 variable [PathConnectedSpace X] {M N : DGLocalSystem.{w} X x R}
 
-/-- **The comparison `τ^{≤ 0} 𝓕 ⟶ H^0(𝓕)` is natural in `𝓕`**, stated on elements: the class
-of the degree-zero component of `f y` is the image under `f` of the class of that of `y`. -/
+/-- *The comparison $`\tau^{\le 0} \mathcal{F} \longrightarrow H^0(\mathcal{F})` is natural in
+$`\mathcal{F}`*, stated on elements: the class of the degree-zero component of $`f(y)` is the image
+under {lean}`f` of the class of that of {lean}`y`. -/
 theorem truncLEZeroToClassical_truncLEMap_apply (f : M ⟶ N)
     (y : M.truncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0) :
     N.truncLEZeroToClassical (truncLEMap _ f 0 y) =
@@ -442,8 +460,9 @@ theorem truncLEZeroToClassical_truncLEMap_apply (f : M ⟶ N)
     (map_decompose f _ 0).symm
 
 variable (R x) in
-/-- **The comparison `τ^{≤ 0} 𝓕 ⟶ H^0(𝓕)`, as a natural transformation** from the canonical
-truncation to the DG local system of the local system of homology in degree zero. -/
+/-- *The comparison $`\tau^{\le 0} \mathcal{F} \longrightarrow H^0(\mathcal{F})`, as a natural
+transformation* from the canonical truncation to the DG local system of the local system of homology
+in degree zero. -/
 def truncLEZeroToClassicalNatTrans :
     truncLEFunctor (loopChain_isDGAlgebra X x R) (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0 ⟶
       cohomologyLocalSystemFunctor.{u, w} R x 0 ⋙ classicalDGLocalSystemFunctor R x where
@@ -478,15 +497,16 @@ theorem cohomologyGrading_classicalDGLocalSystem_eq_bot (L : LocalCoefficientSys
   (classicalDGLocalSystem x L).isDGRightModule.cohomologyGrading_eq_bot_of_grading_eq_bot
     (trivialGrading_eq_bot R _ hp)
 
-/-- The truncation `τ^{≤ 0}` of the DG local system of a classical local system is all of it. -/
+/-- The truncation $`\tau^{\le 0}` of the DG local system of a classical local system is all of it.
+-/
 instance isIso_ιTruncLE_classicalDGLocalSystem (L : LocalCoefficientSystem.{u, u, w} R X) :
     IsIso ((classicalDGLocalSystem x L).ιTruncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0) :=
   isIso_ιTruncLE_of_grading_eq_bot fun _ hp ↦ trivialGrading_eq_bot R _ hp.ne'
 
-/-- The component of the inclusion `τ^{≤ 0} ⟶ 𝟭` at the DG local system of a classical local
-system is an isomorphism. This is `isIso_ιTruncLE_classicalDGLocalSystem` in the form met through
-the functors: instance search does not unfold `ιTruncLENatTrans` or
-`classicalDGLocalSystemFunctor`, so it does not find that instance here. -/
+/-- The component of the inclusion $`\tau^{\le 0} \longrightarrow 𝟭` at the DG local system of a
+classical local system is an isomorphism. This is {name}`isIso_ιTruncLE_classicalDGLocalSystem` in
+the form met through the functors: instance search does not unfold {name}`ιTruncLENatTrans` or
+{name}`classicalDGLocalSystemFunctor`, so it does not find that instance here. -/
 instance isIso_ιTruncLENatTrans_app_classicalDGLocalSystemFunctor_obj
     (L : LocalCoefficientSystem.{u, u, w} R X) :
     IsIso ((ιTruncLENatTrans (loopChain_isDGAlgebra X x R) (fun _ ↦ cubicalChainGrading_eq_bot _ _)
@@ -495,8 +515,9 @@ instance isIso_ιTruncLENatTrans_app_classicalDGLocalSystemFunctor_obj
 
 variable [PathConnectedSpace X]
 
-/-- The comparison `L ⟶ H^0(L)` of a classical local system with the local system of homology of
-its DG local system, the preimage of the zigzag `L ≅ τ^{≤ 0} L ⟶ H^0(L)`. -/
+/-- The comparison $`L \longrightarrow H^0(L)` of a classical local system with the local system of
+homology of its DG local system, the preimage of the zigzag
+$`L \cong \tau^{\le 0} L \longrightarrow H^0(L)`. -/
 private def unitMap (L : LocalCoefficientSystem.{u, u, w} R X) :
     L ⟶ (cohomologyLocalSystemFunctor R x 0).obj ((classicalDGLocalSystemFunctor R x).obj L) :=
   (classicalDGLocalSystemFunctor R x).preimage
@@ -538,20 +559,20 @@ private theorem unitMap_naturality {L L' : LocalCoefficientSystem.{u, u, w} R X}
   exact (truncLEZeroToClassicalNatTrans R x).naturality ((classicalDGLocalSystemFunctor R x).map f)
 
 variable (R x) in
-/-- **A classical local system is its own local system of homology in degree zero**: on a
-path-connected space, `L ≅ H^0(L)` naturally in `L`, where `H^0(L)` is the local system of
-homology in degree zero of the DG local system of `L`. Its image in DG local systems is the
-zigzag `L ≅ τ^{≤ 0} L ⟶ H^0(L)`
-(`TauCeti.ιTruncLE_comp_map_classicalDGLocalSystemCohomologyIso_hom_app`). -/
+/-- *A classical local system is its own local system of homology in degree zero*: on a
+path-connected space, $`L \cong H^0(L)` naturally in $`L`, where $`H^0(L)` is the local system of
+homology in degree zero of the DG local system of $`L`. Its image in DG local systems is the
+zigzag $`L \cong \tau^{\le 0} L \longrightarrow H^0(L)`
+({forward}`TauCeti.ιTruncLE_comp_map_classicalDGLocalSystemCohomologyIso_hom_app`). -/
 def classicalDGLocalSystemCohomologyIso :
     𝟭 (LocalCoefficientSystem.{u, u, w} R X) ≅
       classicalDGLocalSystemFunctor R x ⋙ cohomologyLocalSystemFunctor R x 0 :=
   NatIso.ofComponents (fun L ↦ haveI := isIso_unitMap (x := x) L; asIso (unitMap L))
     fun f ↦ unitMap_naturality f
 
-/-- The image of the comparison `L ≅ H^0(L)` in DG local systems is the zigzag
-`L ≅ τ^{≤ 0} L ⟶ H^0(L)`: preceded by the inclusion of `τ^{≤ 0} L`, it is the comparison
-`τ^{≤ 0} L ⟶ H^0(L)`. -/
+/-- The image of the comparison $`L \cong H^0(L)` in DG local systems is the zigzag
+$`L \cong \tau^{\le 0} L \longrightarrow H^0(L)`: preceded by the inclusion of $`\tau^{\le 0} L`, it
+is the comparison $`\tau^{\le 0} L \longrightarrow H^0(L)`. -/
 theorem ιTruncLE_comp_map_classicalDGLocalSystemCohomologyIso_hom_app
     (L : LocalCoefficientSystem.{u, u, w} R X) :
     (classicalDGLocalSystem x L).ιTruncLE (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0 ≫

@@ -8,33 +8,40 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import Mathlib.Topology.Homotopy.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group of a product space
 
-Mathlib knows that the fundamental *groupoid* preserves products
-(`FundamentalGroupoidFunctor.prodIso`, `FundamentalGroupoidFunctor.piIso`). This file records
-the group-level statement: the fundamental *group* of a product is the product of the
-fundamental groups, both for binary and for indexed products. It also records the simplest
+Mathlib knows that the fundamental _groupoid_ preserves products
+({name (scope := "Mathlib.AlgebraicTopology.FundamentalGroupoid.Product")}`FundamentalGroupoidFunctor.prodIso`,
+{name (scope := "Mathlib.AlgebraicTopology.FundamentalGroupoid.Product")}`FundamentalGroupoidFunctor.piIso`).
+This file records the group-level statement: the fundamental _group_ of a product is the product of
+the fundamental groups, both for binary and for indexed products. It also records the simplest
 consequence for path classes: a product of two simply connected spaces, or subsets, is simply
 connected, and conversely each factor of a simply connected product is simply connected.
 
-In both equivalences the forward map is the product of the homomorphisms `FundamentalGroup.map`
-induced by the coordinate projections, and the inverse assembles a loop class in the product
-from its coordinate loop classes by `Path.Homotopic.prod`, respectively `Path.Homotopic.pi`.
+In both equivalences the forward map is the product of the homomorphisms
+{name}`FundamentalGroup.map` induced by the coordinate projections, and the inverse assembles a loop
+class in the product from its coordinate loop classes by {name}`Path.Homotopic.prod`, respectively
+{name}`Path.Homotopic.pi`.
 
 ## Main declarations
 
-* `FundamentalGroup.prodMulEquiv`: `π₁(X × Y, (x, y)) ≃* π₁(X, x) × π₁(Y, y)`.
-* `FundamentalGroup.prodMulEquiv_fromPath_cast_map_prodMap`: the coordinates of the class of the
-  image of a path class under a product map `θ₁ × θ₂`.
-* `FundamentalGroup.piMulEquiv`: `π₁(Π i, X i, x) ≃* Π i, π₁(X i, x i)`.
-* `TauCeti.instSimplyConnectedSpaceProd`: a product of two simply connected spaces is simply
-  connected, and `IsSimplyConnected.prod` is its form for subsets.
-* `TauCeti.simplyConnectedSpace_prod_iff`: a product is simply connected exactly when both
+* {forward}`FundamentalGroup.prodMulEquiv`:
+  $`\pi_1(X \times Y, (x, y)) \simeq_{*} \pi_1(X, x) \times \pi_1(Y, y)`.
+* {forward}`FundamentalGroup.prodMulEquiv_fromPath_cast_map_prodMap`: the coordinates of the class
+  of the image of a path class under a product map $`\theta_1 \times \theta_2`.
+* {forward}`FundamentalGroup.piMulEquiv`:
+  $`\pi_1\left(\prod_i X(i), x\right) \simeq_{*} \prod_i \pi_1(X(i), x(i))`.
+* {forward}`TauCeti.instSimplyConnectedSpaceProd`: a product of two simply connected spaces is
+  simply connected, and {forward}`IsSimplyConnected.prod` is its form for subsets.
+* {forward}`TauCeti.simplyConnectedSpace_prod_iff`: a product is simply connected exactly when both
   factors are.
-* `TauCeti.simplyConnectedSpace_iff_univ`: a space is simply connected exactly when the whole
-  space is a simply connected set.
+* {forward}`TauCeti.simplyConnectedSpace_iff_univ`: a space is simply connected exactly when the
+  whole space is a simply connected set.
 -/
 
 public section
@@ -48,9 +55,9 @@ namespace FundamentalGroup
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- The fundamental group of a binary product is the product of the fundamental groups:
-`π₁(X × Y, (x, y)) ≃* π₁(X, x) × π₁(Y, y)`. The forward map is the pair of the maps induced
-by the two coordinate projections; the inverse sends a pair of loop classes to their product
-`Path.Homotopic.prod`. -/
+$`\pi_1(X \times Y, (x, y)) \simeq_{*} \pi_1(X, x) \times \pi_1(Y, y)`. The forward map is the pair
+of the maps induced by the two coordinate projections; the inverse sends a pair of loop classes to
+their product {name}`Path.Homotopic.prod`. -/
 def prodMulEquiv (x : X) (y : Y) :
     FundamentalGroup (X × Y) (x, y) ≃* FundamentalGroup X x × FundamentalGroup Y y where
   __ := (map (.fst : C(X × Y, X)) (x, y)).prod (map (.snd : C(X × Y, Y)) (x, y))
@@ -76,10 +83,10 @@ section Image
 variable {M N : Type*} [TopologicalSpace M] [TopologicalSpace N] (θ₁ : C(M, X)) (θ₂ : C(N, Y))
   {x : X} {y : Y}
 
-/-- **The coordinates of the class of an image in a product.** Let `P` be a path class in `M × N`
-whose end points are sent to `(x, y)` by `θ₁ × θ₂`. The coordinates in `π₁(X, x) × π₁(Y, y)` of
-the class of its image are the classes of the images of its coordinate path classes under `θ₁` and
-`θ₂`. -/
+/-- *The coordinates of the class of an image in a product.* Let {lean}`P` be a path class in
+$`M \times N` whose end points are sent to $`(x, y)` by $`\theta_1 \times \theta_2`. The coordinates
+in $`\pi_1(X, x) \times \pi_1(Y, y)` of the class of its image are the classes of the images of its
+coordinate path classes under {lean}`θ₁` and {lean}`θ₂`. -/
 theorem prodMulEquiv_fromPath_cast_map_prodMap {a a' : M} {b b' : N}
     (P : Path.Homotopic.Quotient (a, b) (a', b')) (h : θ₁.prodMap θ₂ (a, b) = (x, y))
     (h' : θ₁.prodMap θ₂ (a', b') = (x, y)) :
@@ -102,9 +109,9 @@ end Image
 variable {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)]
 
 /-- The fundamental group of an indexed product is the product of the fundamental groups:
-`π₁(Π i, X i, x) ≃* Π i, π₁(X i, x i)`. The forward map records the loop's image under each
-coordinate projection; the inverse assembles a loop from its coordinate loops via
-`Path.Homotopic.pi`. -/
+$`\pi_1\left(\prod_i X(i), x\right) \simeq_{*} \prod_i \pi_1(X(i), x(i))`. The forward map records
+the loop's image under each coordinate projection; the inverse assembles a loop from its coordinate
+loops via {name}`Path.Homotopic.pi`. -/
 def piMulEquiv (x : ∀ i, X i) :
     FundamentalGroup (∀ i, X i) x ≃* ∀ i, FundamentalGroup (X i) (x i) where
   __ := MonoidHom.pi fun i ↦ map (.eval i) x
@@ -128,8 +135,8 @@ namespace TauCeti
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **A product of two simply connected spaces is simply connected.** A path class in `X × Y`
-is the product of its two coordinate classes (`Path.Homotopic.prod_projLeft_projRight`), and
+/-- *A product of two simply connected spaces is simply connected.* A path class in $`X \times Y`
+is the product of its two coordinate classes ({name}`Path.Homotopic.prod_projLeft_projRight`), and
 those are unique. -/
 instance instSimplyConnectedSpaceProd [SimplyConnectedSpace X] [SimplyConnectedSpace Y] :
     SimplyConnectedSpace (X × Y) := by
@@ -137,10 +144,10 @@ instance instSimplyConnectedSpaceProd [SimplyConnectedSpace X] [SimplyConnectedS
   rw [← prod_projLeft_projRight p, ← prod_projLeft_projRight q,
     Subsingleton.elim (projLeft p) (projLeft q), Subsingleton.elim (projRight p) (projRight q)]
 
-/-- **A product is simply connected exactly when both factors are.** A path class in a factor is
-the coordinate class of its product with a constant path in the other factor
-(`Path.Homotopic.projLeft_prod`), so uniqueness of path classes in `X × Y` gives it in each
-factor. -/
+/-- *A product is simply connected exactly when both factors are.* A path class in a factor is the
+coordinate class of its product with a constant path in the other factor
+({name}`Path.Homotopic.projLeft_prod`), so uniqueness of path classes in $`X \times Y` gives it in
+each factor. -/
 theorem simplyConnectedSpace_prod_iff :
     SimplyConnectedSpace (X × Y) ↔ SimplyConnectedSpace X ∧ SimplyConnectedSpace Y := by
   refine ⟨fun _ ↦ ?_, fun ⟨_, _⟩ ↦ inferInstance⟩
@@ -163,7 +170,7 @@ theorem simplyConnectedSpace_iff_univ :
 
 end TauCeti
 
-/-- **A product of two simply connected sets is simply connected.** -/
+/-- *A product of two simply connected sets is simply connected.* -/
 theorem IsSimplyConnected.prod {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {s : Set X} {t : Set Y} (hs : IsSimplyConnected s) (ht : IsSimplyConnected t) :
     IsSimplyConnected (s ×ˢ t) :=

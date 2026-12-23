@@ -8,51 +8,58 @@ module
 public import TauCeti.AlgebraicTopology.DoldKan.Retract
 public import TauCeti.AlgebraicTopology.SimplicialObject.AlexanderWhitney
 public import TauCeti.CategoryTheory.Monoidal.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monoidal structure of the Dold–Kan correspondence
 
-Let `C` be a preadditive monoidal category whose tensor product is additive in each variable
-(`CategoryTheory.MonoidalPreadditive C`), with finite coproducts and idempotent complete, for
-instance the category of modules over a commutative ring.  Mathlib's Dold–Kan equivalence
-`CategoryTheory.Idempotents.DoldKan.equivalence : SimplicialObject C ≌ ChainComplex C ℕ` has
-functor the normalized chains `N` and inverse `Γ`.  This file makes `N` oplax monoidal through
-the Alexander–Whitney map, and hence `Γ` lax monoidal as its right adjoint.  The lax structure
-of `Γ` is what composes the simplicial mapping objects `Γ(τ_{≥0} Hom(x, y))` of the simplicial
-enrichment of a differential graded category (J. Lurie, *Higher Algebra*, Construction 1.3.1.13).
+Let $`C` be a preadditive monoidal category whose tensor product is additive in each variable
+({name}`CategoryTheory.MonoidalPreadditive` $`C`), with finite coproducts and idempotent complete,
+for instance the category of modules over a commutative ring. Mathlib's Dold–Kan equivalence
+{name}`CategoryTheory.Idempotents.DoldKan.equivalence` between
+{name}`CategoryTheory.SimplicialObject` $`C` and {name}`ChainComplex` $`C` $`ℕ` has functor
+the normalized chains $`N` and inverse $`\Gamma`. This file makes $`N` oplax monoidal through the
+Alexander–Whitney map, and hence $`\Gamma` lax monoidal as its right adjoint. The lax structure of
+$`\Gamma` is what composes the simplicial mapping objects
+$`\Gamma(\tau_{\ge0} \operatorname{Hom}(x, y))` of the simplicial enrichment of a differential
+graded category (J. Lurie, _Higher Algebra_, Construction 1.3.1.13).
 
-The normalized chains `N X` are the direct summand of the alternating face map complex of `X`
-cut out by the idempotent `PInfty`, whose kernel is spanned by the degenerate simplices, with
-inclusion `CategoryTheory.Idempotents.DoldKan.inclusionN` and projection
-`CategoryTheory.Idempotents.DoldKan.PInftyToN`, bundled as the retract
-`CategoryTheory.Idempotents.DoldKan.retractN`.  For an abelian category `C` this summand is
+The normalized chains $`N(X)` are the direct summand of the alternating face map complex of $`X` cut
+out by the idempotent {name (full := AlgebraicTopology.DoldKan.PInfty)}`PInfty`, whose kernel is
+spanned by the degenerate simplices, with inclusion
+{name}`CategoryTheory.Idempotents.DoldKan.inclusionN` and projection
+{name}`CategoryTheory.Idempotents.DoldKan.PInftyToN`, bundled as the retract
+{name}`CategoryTheory.Idempotents.DoldKan.retractN`. For an abelian category $`C` this summand is
 isomorphic to the normalized Moore complex
-(`AlgebraicTopology.DoldKan.N₁_iso_normalizedMooreComplex_comp_toKaroubi`).  The key point is
-that the Alexander–Whitney map of `CategoryTheory.SimplicialObject.alexanderWhitney` preserves
+({name}`AlgebraicTopology.DoldKan.N₁_iso_normalizedMooreComplex_comp_toKaroubi`). The key point is
+that the Alexander–Whitney map of {name}`CategoryTheory.SimplicialObject.alexanderWhitney` preserves
 degenerate chains
-(`CategoryTheory.SimplicialObject.QInfty_comp_alexanderWhitney_comp_tensorHom_PInfty`): every
-summand of the Alexander–Whitney map of a degenerate simplex has a degenerate front or back face.
-The comultiplication of the alternating face map complex therefore passes to the retract `N`
-(`CategoryTheory.Functor.OplaxMonoidal.ofRetract`).
+({forward}`CategoryTheory.SimplicialObject.QInfty_comp_alexanderWhitney_comp_tensorHom_PInfty`):
+every summand of the Alexander–Whitney map of a degenerate simplex has a degenerate front or back
+face. The comultiplication of the alternating face map complex therefore passes to the retract $`N`
+({name}`CategoryTheory.Functor.OplaxMonoidal.ofRetract`).
 
 ## Main definitions and results
 
-* `CategoryTheory.SimplicialObject.PInfty_comp_alexanderWhitney_comp_tensorHom_PInfty`: up to
-  the projection onto normalized chains, the Alexander–Whitney map only depends on normalized
+* {forward}`CategoryTheory.SimplicialObject.PInfty_comp_alexanderWhitney_comp_tensorHom_PInfty`: up
+  to the projection onto normalized chains, the Alexander–Whitney map only depends on normalized
   chains.
-* `CategoryTheory.Idempotents.DoldKan.oplaxMonoidalN`: the Alexander–Whitney oplax monoidal
-  structure on the normalized chain functor `N`, with comultiplication
-  `CategoryTheory.Idempotents.DoldKan.N_δ` and counit `CategoryTheory.Idempotents.DoldKan.N_η`.
-* `CategoryTheory.Idempotents.DoldKan.laxMonoidalΓ`: the induced lax monoidal structure on the
-  Dold–Kan functor `Γ`, with unit `CategoryTheory.Idempotents.DoldKan.Γ_ε` and tensorator
-  `CategoryTheory.Idempotents.DoldKan.Γ_μ`.
+* {forward}`CategoryTheory.Idempotents.DoldKan.oplaxMonoidalN`: the Alexander–Whitney oplax monoidal
+  structure on the normalized chain functor $`N`, with comultiplication
+  {forward}`CategoryTheory.Idempotents.DoldKan.N_δ` and counit
+  {forward}`CategoryTheory.Idempotents.DoldKan.N_η`.
+* {forward}`CategoryTheory.Idempotents.DoldKan.laxMonoidalΓ`: the induced lax monoidal structure on
+  the Dold–Kan functor $`\Gamma`, with unit {forward}`CategoryTheory.Idempotents.DoldKan.Γ_ε` and
+  tensorator {forward}`CategoryTheory.Idempotents.DoldKan.Γ_μ`.
 
 ## References
 
-* C. Weibel, *An Introduction to Homological Algebra*, Section 8.5.
-* S. Schwede and B. Shipley, *Equivalences of monoidal model categories*, Algebr. Geom. Topol. 3
+* C. Weibel, _An Introduction to Homological Algebra_, Section 8.5.
+* S. Schwede and B. Shipley, _Equivalences of monoidal model categories_, Algebr. Geom. Topol. 3
   (2003).
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.13.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.13.
 -/
 
 public section
@@ -73,9 +80,9 @@ attribute [local instance] HasFiniteBiproducts.of_hasFiniteCoproducts
 variable {C : Type u} [Category.{v} C] [Preadditive C] [MonoidalCategory C]
   [MonoidalPreadditive C] [HasFiniteCoproducts C] (A B : SimplicialObject C)
 
-/-- The Alexander–Whitney map of a degenerate simplex of `A ⊗ B` vanishes on normalized chains:
-in each summand, either the front face of `A` or the back face of `B` contains the collapsed
-edge, so it is degenerate and is killed by `PInfty`. -/
+/-- The Alexander–Whitney map of a degenerate simplex of $`A \otimes B` vanishes on normalized
+chains: in each summand, either the front face of {lean}`A` or the back face of {lean}`B` contains
+the collapsed edge, so it is degenerate and is killed by {name}`PInfty`. -/
 private lemma σ_comp_alexanderWhitney_f_comp_tensorHom_PInfty_f (n : ℕ) (i : Fin (n + 1)) :
     (A ⊗ B).σ i ≫ (alexanderWhitney A B).f (n + 1) ≫
       (PInfty (X := A) ⊗ₘ PInfty (X := B)).f (n + 1) = 0 := by
@@ -96,9 +103,9 @@ private lemma σ_comp_alexanderWhitney_f_comp_tensorHom_PInfty_f (n : ℕ) (i : 
       (SimplexCategory.not_mono_subinterval_comp_σ _ i (by omega) (by omega)),
       MonoidalPreadditive.tensor_zero, zero_comp]
 
-/-- **The Alexander–Whitney map preserves degenerate chains**: composed with the projection
-`PInfty ⊗ PInfty` onto normalized chains, it vanishes on the degenerate part `QInfty` of the
-chains of `A ⊗ B`. -/
+/-- *The Alexander–Whitney map preserves degenerate chains*: composed with the projection
+{name}`PInfty` $`\otimes` {name}`PInfty` onto normalized chains, it vanishes on the degenerate part
+{name}`QInfty` of the chains of $`A \otimes B`. -/
 @[reassoc]
 lemma QInfty_comp_alexanderWhitney_comp_tensorHom_PInfty :
     QInfty ≫ alexanderWhitney A B ≫ (PInfty ⊗ₘ PInfty) = 0 := by
@@ -111,8 +118,8 @@ lemma QInfty_comp_alexanderWhitney_comp_tensorHom_PInfty :
     exact (degeneraciesVanish_succ_iff _).2
       (σ_comp_alexanderWhitney_f_comp_tensorHom_PInfty_f A B n)
 
-/-- The Alexander–Whitney map followed by the projection `PInfty ⊗ PInfty` onto normalized chains
-only depends on the normalized part of the chains of `A ⊗ B`. -/
+/-- The Alexander–Whitney map followed by the projection {name}`PInfty` $`\otimes` {name}`PInfty`
+onto normalized chains only depends on the normalized part of the chains of $`A \otimes B`. -/
 @[reassoc]
 lemma PInfty_comp_alexanderWhitney_comp_tensorHom_PInfty :
     PInfty ≫ alexanderWhitney A B ≫ (PInfty ⊗ₘ PInfty) =
@@ -124,8 +131,9 @@ lemma PInfty_comp_alexanderWhitney_comp_tensorHom_PInfty :
   exact h.trans (Category.id_comp _)
 
 variable (C) in
-/-- The projection `PInfty` onto normalized chains does not change the counit of the alternating
-face map complex functor, which lives in degree zero where `PInfty` is the identity. -/
+/-- The projection {name}`PInfty` onto normalized chains does not change the counit of the
+alternating face map complex functor, which lives in degree zero where {name}`PInfty` is the
+identity. -/
 lemma PInfty_comp_η_alternatingFaceMapComplex :
     PInfty ≫ Functor.OplaxMonoidal.η (alternatingFaceMapComplex C) =
       Functor.OplaxMonoidal.η (alternatingFaceMapComplex C) := by
@@ -146,12 +154,12 @@ attribute [local instance] HasFiniteBiproducts.of_hasFiniteCoproducts
 
 variable [MonoidalCategory C] [MonoidalPreadditive C]
 
-/-- **The Alexander–Whitney oplax monoidal structure on normalized chains**: the normalized
-chain functor `N` of the Dold–Kan correspondence is oplax monoidal, with comultiplication the
+/-- *The Alexander–Whitney oplax monoidal structure on normalized chains*: the normalized chain
+functor {name}`N` of the Dold–Kan correspondence is oplax monoidal, with comultiplication the
 Alexander–Whitney map restricted to normalized chains and projected back onto them
-(`CategoryTheory.Idempotents.DoldKan.N_δ`), and counit the counit of the alternating face map
-complex (the identity of `𝟙_ C` in degree zero) restricted to normalized chains
-(`CategoryTheory.Idempotents.DoldKan.N_η`). -/
+({forward}`CategoryTheory.Idempotents.DoldKan.N_δ`), and counit the counit of the alternating face
+map complex (the identity of $`𝟙_C` in degree zero) restricted to normalized chains
+({forward}`CategoryTheory.Idempotents.DoldKan.N_η`). -/
 @[no_expose]
 instance oplaxMonoidalN : (N : SimplicialObject C ⥤ _).OplaxMonoidal :=
   Functor.OplaxMonoidal.ofRetract retractN
@@ -173,14 +181,14 @@ lemma N_δ (X Y : SimplicialObject C) :
     rw [SimplicialObject.alternatingFaceMapComplex_δ, retractN_i, retractN_r])
 
 /-- The counit of the normalized chain functor: the counit of the alternating face map complex,
-the identity of `𝟙_ C` in degree zero, restricted to normalized chains. -/
+the identity of $`𝟙_C` in degree zero, restricted to normalized chains. -/
 @[simp]
 lemma N_η :
     Functor.OplaxMonoidal.η (N : SimplicialObject C ⥤ _) =
       inclusionN.app (𝟙_ _) ≫ Functor.OplaxMonoidal.η (alternatingFaceMapComplex C) :=
   (Functor.OplaxMonoidal.ofRetract_η _ _ _).trans (by rw [retractN_i])
 
-/-- On normalized chains, the comultiplication of `N` is the Alexander–Whitney map followed by
+/-- On normalized chains, the comultiplication of {name}`N` is the Alexander–Whitney map followed by
 the projection onto normalized chains. -/
 @[reassoc]
 lemma N_δ_comp_tensorHom_inclusionN_app (X Y : SimplicialObject C) :
@@ -189,17 +197,18 @@ lemma N_δ_comp_tensorHom_inclusionN_app (X Y : SimplicialObject C) :
   rw [N_δ, Category.assoc, Category.assoc, tensorHom_comp_tensorHom,
     PInftyToN_app_comp_inclusionN_app, PInftyToN_app_comp_inclusionN_app]
 
-/-- **The lax monoidal structure of the Dold–Kan functor** `Γ` from chain complexes to
-simplicial objects: it is the mate, along the Dold–Kan equivalence, of the Alexander–Whitney
-oplax monoidal structure of the normalized chain functor `N`
-(`CategoryTheory.Idempotents.DoldKan.Γ_ε` and `CategoryTheory.Idempotents.DoldKan.Γ_μ`). -/
+/-- *The lax monoidal structure of the Dold–Kan functor* {name}`Γ` from chain complexes to
+simplicial objects: it is the mate, along the Dold–Kan equivalence, of the Alexander–Whitney oplax
+monoidal structure of the normalized chain functor {name}`N`
+({forward}`CategoryTheory.Idempotents.DoldKan.Γ_ε` and
+{forward}`CategoryTheory.Idempotents.DoldKan.Γ_μ`). -/
 @[no_expose]
 instance laxMonoidalΓ : (Γ : ChainComplex C ℕ ⥤ _).LaxMonoidal :=
   letI : (equivalence (C := C)).functor.OplaxMonoidal := oplaxMonoidalN
   (equivalence (C := C)).toAdjunction.rightAdjointLaxMonoidal
 
-/-- The unit of the lax monoidal functor `Γ` is the transpose of the counit of `N` along the
-Dold–Kan equivalence. -/
+/-- The unit of the lax monoidal functor {name}`Γ` is the transpose of the counit of {name}`N` along
+the Dold–Kan equivalence. -/
 lemma Γ_ε :
     Functor.LaxMonoidal.ε (Γ : ChainComplex C ℕ ⥤ _) =
       (equivalence (C := C)).unit.app (𝟙_ _) ≫ Γ.map (Functor.OplaxMonoidal.η N) :=
@@ -209,8 +218,8 @@ lemma Γ_ε :
   equivalence.toAdjunction.rightAdjointLaxMonoidal_ε.trans
     (equivalence.toAdjunction.homEquiv_unit _ _ _)
 
-/-- The tensorator of the lax monoidal functor `Γ` is the transpose of the comultiplication of
-`N` along the Dold–Kan equivalence. -/
+/-- The tensorator of the lax monoidal functor {name}`Γ` is the transpose of the comultiplication of
+{name}`N` along the Dold–Kan equivalence. -/
 lemma Γ_μ (K L : ChainComplex C ℕ) :
     Functor.LaxMonoidal.μ (Γ : ChainComplex C ℕ ⥤ _) K L =
       (equivalence (C := C)).unit.app (Γ.obj K ⊗ Γ.obj L) ≫

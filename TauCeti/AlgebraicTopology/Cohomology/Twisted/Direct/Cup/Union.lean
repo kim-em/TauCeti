@@ -6,47 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Cup.Excisive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the relative cup product into the union, with values in local systems
 
-Let `U` and `V` be subsets of a space `X`. The cochains of `X` vanishing on the simplices of `U`
-and on those of `V` (`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplex`) contain the
-relative cochains of `(X, U ∪ V)`, by a quasi-isomorphism when `U` and `V` are open in `U ∪ V`, and
-the cup product of a relative cochain of `(X, U)` with one of `(X, V)` lies in them. This gives the
-relative cup product
+Let $`U` and $`V` be subsets of a space $`X`. The cochains of $`X` vanishing on the simplices of
+$`U` and on those of $`V` ({name}`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplex`)
+contain the relative cochains of $`(X, U \cup V)`, by a quasi-isomorphism when $`U` and $`V` are
+open in $`U \cup V`, and the cup product of a relative cochain of $`(X, U)` with one of $`(X, V)`
+lies in them. This gives the relative cup product
 
-`Hᵖ(X, U; L) × H^q(X, V; K) ⟶ Hⁿ(X, U ∪ V; N)`
+$`H^p(X, U; L) \times H^q(X, V; K) \longrightarrow H^n(X, U \cup V; N)`
 
-for a pairing `μ : L ⊗ K ⟶ N` over a commutative ring
-(`TauCeti.LocalCoefficientSystem.directRelativeCup`).
+for a pairing $`\mu : L \otimes K \longrightarrow N` over a commutative ring
+({name}`TauCeti.LocalCoefficientSystem.directRelativeCup`).
 
 This file shows that these constructions are natural in the local systems.
 
-* **Small relative cochains.** A morphism `ζ : N ⟶ N'` of local systems keeps a cochain vanishing
-  on the simplices of `U` and of `V`
-  (`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplexCoefficientMap`), functorially, and
-  the inclusion of the relative cochains of `(X, U ∪ V)` commutes with it
-  (`TauCeti.LocalCoefficientSystem.directCochainComplexToSmallRelative_naturality`).
-* **The relative cup product.** For morphisms `η`, `θ` and `ζ` of local systems compatible with the
-  pairings, `μ ≫ ζ = (η ⊗ θ) ≫ μ'`, the image under `ζ` of `x ⌣ y` is `η x ⌣ θ y`
-  (`TauCeti.LocalCoefficientSystem.directRelativeCup_coefficient_naturality`).
+* *Small relative cochains.* A morphism $`\zeta : N \longrightarrow N'` of local systems keeps a
+  cochain vanishing on the simplices of $`U` and of $`V`
+  ({forward}`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplexCoefficientMap`),
+  functorially, and the inclusion of the relative cochains of $`(X, U \cup V)` commutes with it
+  ({forward}`TauCeti.LocalCoefficientSystem.directCochainComplexToSmallRelative_naturality`).
+* *The relative cup product.* For morphisms $`\eta`, $`\theta` and $`\zeta` of local systems
+  compatible with the pairings, $`\mu \gg \zeta = (\eta \otimes \theta) \gg \mu'`, the image under
+  $`\zeta` of $`x \smile y` is $`\eta(x) \smile \theta(y)`
+  ({forward}`TauCeti.LocalCoefficientSystem.directRelativeCup_coefficient_naturality`).
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.smallRelativeCochainComplexCoefficientMap`: change of
-  coefficients on the cochains vanishing on the simplices of `U` and of `V`.
+* {forward}`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplexCoefficientMap`: change of
+  coefficients on the cochains vanishing on the simplices of $`U` and of $`V`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.directRelativeCup_coefficient_naturality`: naturality of the
-  relative cup product in the coefficients.
+* {forward}`TauCeti.LocalCoefficientSystem.directRelativeCup_coefficient_naturality`: naturality of
+  the relative cup product in the coefficients.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2, the relative cup product
-  `Hᵏ(X, A) × Hˡ(X, B) ⟶ Hᵏ⁺ˡ(X, A ∪ B)` for `A` and `B` open, and Section 3.H, local
-  coefficients.
+* A. Hatcher, _Algebraic Topology_, Section 3.2, the relative cup product
+  $`H^k(X, A) \times H^l(X, B) \longrightarrow H^{k+l}(X, A \cup B)` for $`A` and $`B` open, and
+  Section 3.H, local coefficients.
 -/
 
 public section
@@ -66,8 +70,9 @@ section SmallCoefficients
 variable {R : Type u} [Ring R] {N N' N'' : LocalCoefficientSystem.{u, v, max v w} R X}
   (U V : Set X)
 
-/-- **Change of coefficients on the cochains vanishing on the simplices of `U` and of `V`**: a
-morphism `ζ : N ⟶ N'` of local systems keeps a cochain vanishing on those simplices. -/
+/-- *Change of coefficients on the cochains vanishing on the simplices of {lean}`U` and of
+{lean}`V`*: a morphism $`\zeta : N \longrightarrow N'` of local systems keeps a cochain vanishing on
+those simplices. -/
 def smallRelativeCochainComplexCoefficientMap (ζ : N ⟶ N') :
     smallRelativeCochainComplex N U V ⟶ smallRelativeCochainComplex N' U V :=
   smallRelativeCochainComplexLift
@@ -86,15 +91,16 @@ def smallRelativeCochainComplexCoefficientMap (ζ : N ⟶ N') :
       smallRelativeCochainComplexι_unionCochainComplexToSmall]
     simp)
 
-/-- Change of coefficients on the cochains vanishing on the simplices of `U` and of `V` is change of
-coefficients on the cochains of `X`. -/
+/-- Change of coefficients on the cochains vanishing on the simplices of {lean}`U` and of {lean}`V`
+is change of coefficients on the cochains of {name}`X`. -/
 @[reassoc (attr := simp)]
 lemma smallRelativeCochainComplexCoefficientMap_comp_smallRelativeCochainComplexι (ζ : N ⟶ N') :
     smallRelativeCochainComplexCoefficientMap U V ζ ≫ smallRelativeCochainComplexι N' U V =
       smallRelativeCochainComplexι N U V ≫ cochainComplexCoefficientMap ζ :=
   smallRelativeCochainComplexLift_ι _ _
 
-/-- In each degree, the inclusion into the cochains of `X` commutes with change of coefficients. -/
+/-- In each degree, the inclusion into the cochains of {name}`X` commutes with change of
+coefficients. -/
 @[reassoc, elementwise (attr := simp)]
 lemma smallRelativeCochainComplexCoefficientMap_f_comp_smallRelativeCochainComplexι_f (ζ : N ⟶ N')
     (n : ℕ) :
@@ -105,7 +111,7 @@ lemma smallRelativeCochainComplexCoefficientMap_f_comp_smallRelativeCochainCompl
     (smallRelativeCochainComplexCoefficientMap_comp_smallRelativeCochainComplexι U V ζ) n
 
 /-- The identity of a local system induces the identity on the cochains vanishing on the simplices
-of `U` and of `V`. -/
+of {lean}`U` and of {lean}`V`. -/
 @[simp]
 lemma smallRelativeCochainComplexCoefficientMap_id
     (N : LocalCoefficientSystem.{u, v, max v w} R X) :
@@ -113,8 +119,8 @@ lemma smallRelativeCochainComplexCoefficientMap_id
   rw [← cancel_mono (smallRelativeCochainComplexι N U V)]
   simp
 
-/-- Change of coefficients on the cochains vanishing on the simplices of `U` and of `V` is
-functorial. -/
+/-- Change of coefficients on the cochains vanishing on the simplices of {lean}`U` and of {lean}`V`
+is functorial. -/
 @[reassoc]
 lemma smallRelativeCochainComplexCoefficientMap_comp (ζ : N ⟶ N') (ζ' : N' ⟶ N'') :
     smallRelativeCochainComplexCoefficientMap U V (ζ ≫ ζ') =
@@ -123,8 +129,8 @@ lemma smallRelativeCochainComplexCoefficientMap_comp (ζ : N ⟶ N') (ζ' : N' �
   rw [← cancel_mono (smallRelativeCochainComplexι N'' U V)]
   simp [cochainComplexCoefficientMap_comp]
 
-/-- The inclusion of the relative cochains of `(X, U ∪ V)` into the cochains vanishing on the
-simplices of `U` and of `V` is natural in the local system. -/
+/-- The inclusion of the relative cochains of $`(X, U \cup V)` into the cochains vanishing on the
+simplices of {lean}`U` and of {lean}`V` is natural in the local system. -/
 @[reassoc]
 lemma directCochainComplexToSmallRelative_naturality (ζ : N ⟶ N') :
     directCochainComplexToSmallRelative N U V ≫ smallRelativeCochainComplexCoefficientMap U V ζ =
@@ -141,9 +147,10 @@ variable {R : Type (max v w)} [CommRing R]
   {L K L' K' N N' : LocalCoefficientSystem.{max v w, v, max v w} R X} (U V : Set X)
   {μ : L ⊗ K ⟶ N} {μ' : L' ⊗ K' ⟶ N'} {η : L ⟶ L'} {θ : K ⟶ K'} {ζ : N ⟶ N'}
 
-/-- **Naturality of the relative cup product of cochains in the coefficients**: for morphisms `η`,
-`θ` and `ζ` of local systems compatible with the pairings, `μ ≫ ζ = (η ⊗ θ) ≫ μ'`, the image under
-`ζ` of `a ⌣ b` is `η a ⌣ θ b`. -/
+/-- *Naturality of the relative cup product of cochains in the coefficients*: for morphisms
+{lean}`η`, {lean}`θ` and {lean}`ζ` of local systems compatible with the pairings,
+$`\mu \gg \zeta = (\eta \otimes \theta) \gg \mu'`, the image under {lean}`ζ` of $`a \smile b` is
+$`\eta(a) \smile \theta(b)`. -/
 lemma smallRelativeCochainComplexCoefficientMap_f_directRelativeCupCochain
     (hμ : μ ≫ ζ = (η ⊗ₘ θ) ≫ μ') (p q n : ℕ) (h : p + q = n)
     (a : ((TopPair.ofSubset U).directCochainComplex L).X p)
@@ -156,9 +163,10 @@ lemma smallRelativeCochainComplexCoefficientMap_f_directRelativeCupCochain
   refine smallRelativeCochainComplexι_f_injective N' U V n ?_
   simp [cochainComplexCoefficientMap_f_cupCochain hμ]
 
-/-- **Naturality of the relative cup product in the coefficients**: for morphisms `η`, `θ` and `ζ`
-of local systems compatible with the pairings, `μ ≫ ζ = (η ⊗ θ) ≫ μ'`, the image under `ζ` of
-`x ⌣ y` is `η x ⌣ θ y`. -/
+/-- *Naturality of the relative cup product in the coefficients*: for morphisms {lean}`η`, {lean}`θ`
+and {lean}`ζ` of local systems compatible with the pairings,
+$`\mu \gg \zeta = (\eta \otimes \theta) \gg \mu'`, the image under {lean}`ζ` of $`x \smile y` is
+$`\eta(x) \smile \theta(y)`. -/
 theorem directRelativeCup_coefficient_naturality (hμ : μ ≫ ζ = (η ⊗ₘ θ) ≫ μ')
     {U V : Set X} (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V)))
     (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) (p q n : ℕ) (h : p + q = n)

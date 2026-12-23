@@ -15,49 +15,57 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connes' cyclic category and cyclic objects
 
-This file constructs the paracyclic category `Λ_∞` and Connes' cyclic category `Λ`, both with
-objects `[n]` for `n : ℕ`, together with the inclusion of the simplex category `Δ ⥤ Λ_∞ ⥤ Λ`,
-the cyclic operator `τ_n`, and cyclic objects, the functors `Λᵒᵖ ⥤ C`.
+This file constructs the paracyclic category $`\Lambda_{\infty}` and Connes' cyclic category
+$`\Lambda`, both with objects $`[n]` for $`n : \mathbb{N}`, together with the inclusion of the
+simplex category $`\Delta \to \Lambda_{\infty} \to \Lambda`, the cyclic operator $`\tau_n`, and
+cyclic objects, the functors $`\Lambda^{\mathrm{op}} \to C`.
 
 ## The model
 
-A morphism `[m] ⟶ [n]` of `Λ_∞` is a monotone map `f : ℤ → ℤ` with
-`f (x + (m + 1)) = f x + (n + 1)`; composition is composition of maps. A morphism of `Λ` is such
-a map up to translation of the target by multiples of `n + 1`. A monotone map
-`α : Fin (m + 1) → Fin (n + 1)` of `Δ` gives the morphism `q (m + 1) + r ↦ q (n + 1) + α r`
-(`0 ≤ r ≤ m`) of `Λ_∞`; the resulting functors `Δ ⥤ Λ_∞` and `Δ ⥤ Λ` are faithful. The cyclic
-operator `τ_n : [n] ⟶ [n]` is `x ↦ x - 1`. It is an automorphism of infinite order in `Λ_∞`,
-and of order exactly `n + 1` in `Λ` (`TauCeti.CyclicCategory.orderOf_τ`). It satisfies the
-relation `τ_n ∘ d_0 = d_n` with the coface maps (`TauCeti.ParacyclicCategory.δ_zero_comp_τ`,
-`TauCeti.CyclicCategory.δ_zero_comp_τ`).
+A morphism $`[m] \longrightarrow [n]` of $`\Lambda_{\infty}` is a monotone map
+$`f : \mathbb{Z} \to \mathbb{Z}` with $`f(x + (m + 1)) = f(x) + (n + 1)`; composition is composition
+of maps. A morphism of $`\Lambda` is such a map up to translation of the target by multiples of
+$`n + 1`. A monotone map $`\alpha : \operatorname{Fin}(m + 1) \to \operatorname{Fin}(n + 1)` of
+$`\Delta` gives the morphism $`q (m + 1) + r \mapsto q (n + 1) + \alpha r` ($`0 \le r \le m`) of
+$`\Lambda_{\infty}`; the resulting functors $`\Delta \to \Lambda_{\infty}` and $`\Delta \to \Lambda`
+are faithful. The cyclic operator $`\tau_n : [n] \longrightarrow [n]` is $`x \mapsto x - 1`. It is
+an automorphism of infinite order in $`\Lambda_{\infty}`, and of order exactly $`n + 1` in
+$`\Lambda` ({forward}`TauCeti.CyclicCategory.orderOf_τ`). It satisfies the relation
+$`\tau_n \circ d_0 = d_n` with the coface maps ({forward}`TauCeti.ParacyclicCategory.δ_zero_comp_τ`,
+{forward}`TauCeti.CyclicCategory.δ_zero_comp_τ`).
 
 ## Main definitions
 
-* `TauCeti.ParacyclicCategory`: the paracyclic category `Λ_∞`.
-* `TauCeti.CyclicCategory`: Connes' cyclic category `Λ`, the quotient of `Λ_∞` by the congruence
-  `TauCeti.ParacyclicCategory.homRel`.
-* `TauCeti.ParacyclicCategory.fromSimplex`: the inclusion `Δ ⥤ Λ_∞`.
-* `TauCeti.ParacyclicCategory.toCyclic`: the quotient functor `Λ_∞ ⥤ Λ`, full.
-* `TauCeti.CyclicCategory.fromSimplex`: the faithful inclusion `Δ ⥤ Λ`.
-* `TauCeti.ParacyclicCategory.τ`, `TauCeti.CyclicCategory.τ`: the cyclic operator.
-* `TauCeti.ParacyclicCategory.τZPow`: the integer powers `x ↦ x - j` of the cyclic operator of
-  `Λ_∞`.
-* `TauCeti.CyclicCategory.τZModPow`: the powers `τ_m ^ k` of the cyclic operator of `Λ`, for
-  `k : ℤ/(m + 1)`.
-* `TauCeti.ConnesCyclicObject C`: the cyclic objects `Λᵒᵖ ⥤ C` of a category `C`, with
-  `TauCeti.ConnesCyclicObject.toSimplicial` restricting along `Δ ⥤ Λ` and
-  `TauCeti.ConnesCyclicObject.whiskering` postcomposing with a functor. The operator presentation
-  of cyclic objects by simplicial objects with operators `t_n` is `TauCeti.CyclicObject`.
+* {forward}`TauCeti.ParacyclicCategory`: the paracyclic category $`\Lambda_{\infty}`.
+* {forward}`TauCeti.CyclicCategory`: Connes' cyclic category $`\Lambda`, the quotient of
+  $`\Lambda_{\infty}` by the congruence {forward}`TauCeti.ParacyclicCategory.homRel`.
+* {forward}`TauCeti.ParacyclicCategory.fromSimplex`: the inclusion $`\Delta \to \Lambda_{\infty}`.
+* {forward}`TauCeti.ParacyclicCategory.toCyclic`: the quotient functor
+  $`\Lambda_{\infty} \to \Lambda`, full.
+* {forward}`TauCeti.CyclicCategory.fromSimplex`: the faithful inclusion $`\Delta \to \Lambda`.
+* {forward}`TauCeti.ParacyclicCategory.τ`, {forward}`TauCeti.CyclicCategory.τ`: the cyclic operator.
+* {forward}`TauCeti.ParacyclicCategory.τZPow`: the integer powers $`x \mapsto x - j` of the cyclic
+  operator of $`\Lambda_{\infty}`.
+* {forward}`TauCeti.CyclicCategory.τZModPow`: the powers $`\tau_m^k` of the cyclic operator of
+  $`\Lambda`, for $`k : \mathbb{Z}/(m + 1)`.
+* {forward}`TauCeti.ConnesCyclicObject` of $`C`: the cyclic objects $`\Lambda^{\mathrm{op}} \to C`
+  of a category $`C`, with {forward}`TauCeti.ConnesCyclicObject.toSimplicial` restricting along
+  $`\Delta \to \Lambda` and {forward}`TauCeti.ConnesCyclicObject.whiskering` postcomposing with a
+  functor. The operator presentation of cyclic objects by simplicial objects with operators $`t_n`
+  is {name (scope := "TauCeti.AlgebraicTopology.CyclicObject.Basic")}`TauCeti.CyclicObject`.
 
 ## References
 
-* T. Nikolaus and P. Scholze, *On topological cyclic homology*, Acta Math. 221 (2018) 203-409,
+* T. Nikolaus and P. Scholze, _On topological cyclic homology_, Acta Math. 221 (2018) 203-409,
   Appendix B.
-* J.-L. Loday and D. Quillen, *Cyclic homology and the Lie algebra homology of matrices*,
+* J.-L. Loday and D. Quillen, _Cyclic homology and the Lie algebra homology of matrices_,
   Comment. Math. Helv. 59 (1984) 565-591, §1.
 -/
 
@@ -67,24 +75,25 @@ open CategoryTheory
 
 namespace TauCeti
 
-/-- The paracyclic category `Λ_∞`. Its objects are `[n]` for `n : ℕ`, and a morphism
-`[m] ⟶ [n]` is a monotone map `f : ℤ → ℤ` with `f (x + (m + 1)) = f x + (n + 1)`. -/
+/-- The paracyclic category $`\Lambda_{\infty}`. Its objects are $`[n]` for $`n : \mathbb{N}`, and a
+morphism $`[m] \longrightarrow [n]` is a monotone map $`f : \mathbb{Z} \to \mathbb{Z}` with
+$`f(x + (m + 1)) = f(x) + (n + 1)`. -/
 structure ParacyclicCategory : Type where
-  /-- The object `[len]`. -/
+  /-- The object {lean}`[len]`. -/
   mk ::
-  /-- The integer `n` of the object `[n]`. -/
+  /-- The integer $`n` of the object $`[n]`. -/
   len : ℕ
 
 namespace ParacyclicCategory
 
 open scoped AddConstMap
 
-/-- A morphism `[m] ⟶ [n]` of the paracyclic category: a monotone map `ℤ → ℤ` commuting with
-the translations by `m + 1` on the source and by `n + 1` on the target, that is, a monotone
-`AddConstMap`. -/
+/-- A morphism $`[m] \longrightarrow [n]` of the paracyclic category: a monotone map
+$`\mathbb{Z} \to \mathbb{Z}` commuting with the translations by $`m + 1` on the source and by
+$`n + 1` on the target, that is, a monotone {name}`AddConstMap`. -/
 @[ext]
 structure Hom (a b : ParacyclicCategory) where
-  /-- The underlying map `ℤ →+c[m + 1, n + 1] ℤ`. -/
+  /-- The underlying map {forward_lean}`ℤ →+c[m + 1, n + 1] ℤ`. -/
   toAddConstMap : ℤ →+c[(a.len : ℤ) + 1, (b.len : ℤ) + 1] ℤ
   /-- The underlying map is monotone. -/
   monotone : Monotone toAddConstMap
@@ -96,26 +105,27 @@ instance : Category ParacyclicCategory where
 
 variable {a b c : ParacyclicCategory}
 
-/-- A morphism `[m] ⟶ [n]` coerces to its underlying map `ℤ → ℤ`. -/
+/-- A morphism $`[m] \longrightarrow [n]` coerces to its underlying map
+$`\mathbb{Z} \to \mathbb{Z}`. -/
 instance : FunLike (a ⟶ b) ℤ ℤ where
   coe f := f.toAddConstMap
   coe_injective _ _ h := Hom.ext (DFunLike.coe_injective h)
 
-/-- A morphism `[m] ⟶ [n]` sends `x + (m + 1)` to `f x + (n + 1)`. -/
+/-- A morphism $`[m] \longrightarrow [n]` sends $`x + (m + 1)` to $`f(x) + (n + 1)`. -/
 instance : AddConstMapClass (a ⟶ b) ℤ ℤ ((a.len : ℤ) + 1) ((b.len : ℤ) + 1) where
   map_add_const f := f.toAddConstMap.map_add_const'
 
-/-- A morphism of `Λ_∞` is monotone as a map `ℤ → ℤ`. -/
+/-- A morphism of $`\Lambda_{\infty}` is monotone as a map $`\mathbb{Z} \to \mathbb{Z}`. -/
 lemma Hom.monotone_coe {a b : ParacyclicCategory} (f : a ⟶ b) : Monotone f :=
   f.monotone
 
-/-- A morphism `[m] ⟶ [n]` sends `x + k (m + 1)` to `f x + k (n + 1)`. -/
+/-- A morphism $`[m] \longrightarrow [n]` sends $`x + k(m + 1)` to $`f(x) + k(n + 1)`. -/
 lemma map_add_mul_len {a b : ParacyclicCategory} (f : a ⟶ b) (x k : ℤ) :
     f (x + k * ((a.len : ℤ) + 1)) = f x + k * ((b.len : ℤ) + 1) := by
   rw [← smul_eq_mul k, AddConstMapClass.map_add_zsmul, smul_eq_mul]
 
-/-- `map_add_mul_len` for a morphism `[m] ⟶ [n]` written with `mk m` and `mk n`, with the periods
-stated as `m + 1` and `n + 1`. -/
+/-- {name}`map_add_mul_len` for a morphism $`[m] \longrightarrow [n]` written with {lean}`mk m` and
+{lean}`mk n`, with the periods stated as $`m + 1` and $`n + 1`. -/
 lemma map_add_mul_mk {m n : ℕ} (f : mk m ⟶ mk n) (x q : ℤ) :
     f (x + q * ((m : ℤ) + 1)) = f x + q * ((n : ℤ) + 1) :=
   map_add_mul_len f x q
@@ -137,34 +147,35 @@ private lemma exists_eq_add_mul (m : ℕ) (x : ℤ) :
   ⟨_, _, Int.emod_nonneg x hc.ne', Int.emod_lt_of_pos x hc,
     (Int.emod_add_ediv_mul x ((m : ℤ) + 1)).symm⟩
 
-/-- A morphism `[m] ⟶ [n]` is determined by its values at `0, …, m`. -/
+/-- A morphism $`[m] \longrightarrow [n]` is determined by its values at $`0, \ldots, m`. -/
 lemma hom_ext_of_le {f g : a ⟶ b} (h : ∀ r : ℕ, r ≤ a.len → f r = g r) : f = g := by
   ext x
   obtain ⟨r, q, h0, h1, rfl⟩ := exists_eq_add_mul a.len x
   rw [map_add_mul_len, map_add_mul_len, ← Int.toNat_of_nonneg h0, h _ (by omega)]
 
-/-- The map `ℤ →+c[m + 1, n + 1] ℤ` underlying `ofFin m n g`: it sends `r + q (m + 1)` to
-`g r + q (n + 1)` for `0 ≤ r ≤ m`. -/
+/-- The map {lean}`ℤ →+c[m + 1, n + 1] ℤ` underlying {lean}`ofFin m n g`: it sends $`r + q(m + 1)`
+to $`g(r) + q(n + 1)` for $`0 \le r \le m`. -/
 private def ofFinFun (m n : ℕ) (g : Fin (m + 1) → ℤ) : ℤ →+c[(m : ℤ) + 1, (n : ℤ) + 1] ℤ where
   toFun x := g (Fin.ofNat (m + 1) (x % ((m : ℤ) + 1)).toNat) + x / ((m : ℤ) + 1) * ((n : ℤ) + 1)
   map_add_const' x := by
     rw [Int.add_emod_right, Int.add_ediv_of_dvd_right (dvd_refl _), Int.ediv_self (by positivity)]
     ring
 
-/-- `ofFinFun m n g` sends `r` to `g r` for `0 ≤ r ≤ m`. -/
+/-- {lean}`ofFinFun m n g` sends {lean}`r` to $`g(r)` for $`0 \le r \le m`. -/
 private lemma ofFinFun_of_lt (m n : ℕ) (g : Fin (m + 1) → ℤ) {r : ℤ} (h0 : 0 ≤ r)
     (h1 : r < (m : ℤ) + 1) : ofFinFun m n g r = g (Fin.ofNat (m + 1) r.toNat) := by
   rw [ofFinFun, AddConstMap.coe_mk, Int.emod_eq_of_lt h0 h1, Int.ediv_eq_zero_of_lt h0 h1,
     zero_mul, add_zero]
 
-/-- For `0 ≤ r ≤ m`, the element `r` of `Fin (m + 1)` has value `r`. -/
+/-- For $`0 \le r \le m`, the element {lean}`r` of {lean}`Fin (m + 1)` has value {lean}`r`. -/
 private lemma val_ofNat_toNat {m : ℕ} {r : ℤ} (h0 : 0 ≤ r) (h1 : r < (m : ℤ) + 1) :
     ((Fin.ofNat (m + 1) r.toNat : ℕ) : ℤ) = r := by
   rw [Fin.val_ofNat, Nat.mod_eq_of_lt (by omega)]
   omega
 
-/-- The morphism `[m] ⟶ [n]` determined by a monotone map `g : Fin (m + 1) → ℤ` with
-`g m ≤ g 0 + (n + 1)`: it sends `r + q (m + 1)` to `g r + q (n + 1)` for `0 ≤ r ≤ m`. -/
+/-- The morphism $`[m] \longrightarrow [n]` determined by a monotone map {lean}`g : Fin (m + 1) → ℤ`
+with $`g m \le g 0 + (n + 1)`: it sends $`r + q(m + 1)` to $`g(r) + q(n + 1)` for $`0 \le r \le m`.
+-/
 def ofFin (m n : ℕ) (g : Fin (m + 1) → ℤ) (hg : Monotone g)
     (hlast : g (Fin.last m) ≤ g 0 + ((n : ℤ) + 1)) : mk m ⟶ mk n where
   toAddConstMap := ofFinFun m n g
@@ -196,7 +207,7 @@ private lemma ofFin_apply_eq (m n : ℕ) (g : Fin (m + 1) → ℤ) (hg : Monoton
     (hlast : g (Fin.last m) ≤ g 0 + ((n : ℤ) + 1)) (x : ℤ) :
     ofFin m n g hg hlast x = ofFinFun m n g x := rfl
 
-/-- `ofFin m n g` sends `r + q (m + 1)` to `g r + q (n + 1)`. -/
+/-- {lean}`ofFin m n g` sends $`r + q(m + 1)` to $`g(r) + q(n + 1)`. -/
 @[simp]
 lemma ofFin_apply_add_mul (m n : ℕ) (g : Fin (m + 1) → ℤ) (hg : Monotone g)
     (hlast : g (Fin.last m) ≤ g 0 + ((n : ℤ) + 1)) (r : Fin (m + 1)) (q : ℤ) :
@@ -207,14 +218,14 @@ lemma ofFin_apply_add_mul (m n : ℕ) (g : Fin (m + 1) → ℤ) (hg : Monotone g
   ext
   simp
 
-/-- `ofFin m n g` agrees with `g` on `0, …, m`. -/
+/-- {lean}`ofFin m n g` agrees with {lean}`g` on $`0, \ldots, m`. -/
 @[simp]
 lemma ofFin_apply (m n : ℕ) (g : Fin (m + 1) → ℤ) (hg : Monotone g)
     (hlast : g (Fin.last m) ≤ g 0 + ((n : ℤ) + 1)) (r : Fin (m + 1)) :
     ofFin m n g hg hlast r = g r := by
   simpa using ofFin_apply_add_mul m n g hg hlast r 0
 
-/-- `ofFin m n g` agrees with `g` at each `r ≤ m`. -/
+/-- {lean}`ofFin m n g` agrees with {lean}`g` at each $`r \le m`. -/
 lemma ofFin_apply_of_le (m n : ℕ) (g : Fin (m + 1) → ℤ) (hg : Monotone g)
     (hlast : g (Fin.last m) ≤ g 0 + ((n : ℤ) + 1)) (r : ℕ) (hr : r ≤ m) :
     ofFin m n g hg hlast r = g ⟨r, by omega⟩ :=
@@ -230,7 +241,8 @@ private lemma coe_toOrderHom_last_le {m n : SimplexCategory} (α : m ⟶ n) :
   omega
 
 /-- The inclusion of the simplex category into the paracyclic category: a monotone map
-`α : Fin (m + 1) → Fin (n + 1)` gives `r + q (m + 1) ↦ α r + q (n + 1)`. -/
+$`\alpha : \operatorname{Fin}(m + 1) \to \operatorname{Fin}(n + 1)` gives
+$`r + q (m + 1) \mapsto \alpha r + q (n + 1)`. -/
 @[expose]
 def fromSimplex : SimplexCategory ⥤ ParacyclicCategory where
   obj n := mk n.len
@@ -250,14 +262,15 @@ def fromSimplex : SimplexCategory ⥤ ParacyclicCategory where
 @[simp]
 lemma fromSimplex_obj_len (n : SimplexCategory) : (fromSimplex.obj n).len = n.len := rfl
 
-/-- On `0, …, m`, the morphism of `Λ_∞` attached to `α : [m] ⟶ [n]` is `α`. -/
+/-- On $`0, \ldots, m`, the morphism of $`\Lambda_{\infty}` attached to
+$`\alpha : [m] \longrightarrow [n]` is {lean}`α`. -/
 @[simp]
 lemma fromSimplex_map_apply {m n : SimplexCategory} (α : m ⟶ n) (r : Fin (m.len + 1)) :
     fromSimplex.map α r = ((α.toOrderHom r : ℕ) : ℤ) :=
   ofFin_apply m.len n.len _ (monotone_coe_toOrderHom α) (coe_toOrderHom_last_le α) r
 
-/-- The morphism of `Λ_∞` attached to `α : [m] ⟶ [n]` sends `r + q (m + 1)` to
-`α r + q (n + 1)`. -/
+/-- The morphism of $`\Lambda_{\infty}` attached to $`\alpha : [m] \longrightarrow [n]` sends
+$`r + q(m + 1)` to $`\alpha r + q (n + 1)`. -/
 @[simp]
 lemma fromSimplex_map_apply_add_mul {m n : SimplexCategory} (α : m ⟶ n) (r : Fin (m.len + 1))
     (q : ℤ) :
@@ -274,7 +287,7 @@ instance : fromSimplex.Faithful where
     simp only [fromSimplex_map_apply] at this
     exact_mod_cast this
 
-/-- The cyclic operator `τ_n : [n] ⟶ [n]`, `x ↦ x - 1`. -/
+/-- The cyclic operator $`\tau_n : [n] \longrightarrow [n]`, $`x \mapsto x - 1`. -/
 @[expose]
 def τ (n : ℕ) : mk n ⟶ mk n where
   toAddConstMap := ⟨fun x ↦ x - 1, fun x ↦ add_sub_right_comm x _ 1⟩
@@ -283,7 +296,8 @@ def τ (n : ℕ) : mk n ⟶ mk n where
 @[simp]
 lemma τ_apply (n : ℕ) (x : ℤ) : τ n x = x - 1 := rfl
 
-/-- The `k`-th power of `τ_n` in the monoid `End [n]` is `x ↦ x - k`. -/
+/-- The {lean}`k`-th power of $`\tau_n` in the monoid $`\operatorname{End} [n]` is
+$`x \mapsto x - k`. -/
 @[simp]
 lemma τ_pow_apply (n k : ℕ) (x : ℤ) :
     ((End.of (τ n)) ^ k).asHom x = x - k := by
@@ -301,7 +315,8 @@ lemma τ_pow_injective (n : ℕ) : Function.Injective fun k : ℕ ↦ (End.of (�
   simp only [τ_pow_apply] at this
   omega
 
-/-- The integer power `τ_n ^ j : [n] ⟶ [n]` of the cyclic operator, `x ↦ x - j`. -/
+/-- The integer power $`\tau_n^j : [n] \longrightarrow [n]` of the cyclic operator,
+$`x \mapsto x - j`. -/
 def τZPow (n : ℕ) (j : ℤ) : mk n ⟶ mk n where
   toAddConstMap := ⟨fun x ↦ x - j, fun x ↦ add_sub_right_comm x _ j⟩
   monotone _ _ h := by simpa using h
@@ -322,7 +337,8 @@ lemma τZPow_add (n : ℕ) (i j : ℤ) : τZPow n (i + j) = τZPow n i ≫ τZPo
 @[simp]
 lemma τZPow_one (n : ℕ) : τZPow n 1 = τ n := (rfl)
 
-/-- For `k : ℕ`, `τZPow n k` is the `k`-th power of `τ_n` in the monoid `End [n]`. -/
+/-- For $`k : \mathbb{N}`, {lean}`τZPow n k` is the {lean}`k`-th power of $`\tau_n` in the monoid
+$`\operatorname{End} [n]`. -/
 lemma τZPow_natCast (n k : ℕ) : τZPow n k = ((End.of (τ n)) ^ k).asHom := by
   ext x
   simp
@@ -332,21 +348,23 @@ instance (n : ℕ) (j : ℤ) : IsIso (τZPow n j) :=
   ⟨⟨τZPow n (-j), by rw [← τZPow_add, add_neg_cancel, τZPow_zero],
     by rw [← τZPow_add, neg_add_cancel, τZPow_zero]⟩⟩
 
-/-- The inverse of `τ_n ^ j` is `τ_n ^ (-j)`. -/
+/-- The inverse of $`\tau_n^j` is $`\tau_n^{-j}`. -/
 @[simp]
 lemma inv_τZPow (n : ℕ) (j : ℤ) : inv (τZPow n j) = τZPow n (-j) :=
   IsIso.inv_eq_of_hom_inv_id (by rw [← τZPow_add, add_neg_cancel, τZPow_zero])
 
-/-- The cyclic operator is an isomorphism of `Λ_∞`, with inverse `x ↦ x + 1`. -/
+/-- The cyclic operator is an isomorphism of $`\Lambda_{\infty}`, with inverse $`x \mapsto x + 1`.
+-/
 instance (n : ℕ) : IsIso (τ n) :=
   inferInstanceAs (IsIso (τZPow n 1))
 
-/-- The inverse of the cyclic operator is `x ↦ x + 1`. -/
+/-- The inverse of the cyclic operator is $`x \mapsto x + 1`. -/
 @[simp]
 lemma inv_τ_apply (n : ℕ) (x : ℤ) : inv (τ n) x = x + 1 := by
   simp only [← τZPow_one, inv_τZPow, τZPow_apply, sub_neg_eq_add]
 
-/-- **`τ_n ∘ d_0 = d_n`.** The cyclic operator turns the first coface map into the last one. -/
+/-- *$`\tau_n \circ d_0 = d_n`.* The cyclic operator turns the first coface map into the last one.
+-/
 lemma δ_zero_comp_τ (n : ℕ) :
     fromSimplex.map (SimplexCategory.δ (0 : Fin (n + 2))) ≫ τ (n + 1) =
       fromSimplex.map (SimplexCategory.δ (Fin.last (n + 1))) := by
@@ -362,9 +380,9 @@ lemma δ_zero_comp_τ (n : ℕ) :
   rw [h1, h2]
   simp [SimplexCategory.δ, Fin.succAbove_last]
 
-/-- The relation on morphisms of `Λ_∞` whose quotient is Connes' cyclic category: two morphisms
-`[m] ⟶ [n]` are related when they differ by a translation of the target by a multiple of
-`n + 1`. -/
+/-- The relation on morphisms of $`\Lambda_{\infty}` whose quotient is Connes' cyclic category: two
+morphisms $`[m] \longrightarrow [n]` are related when they differ by a translation of the target by
+a multiple of $`n + 1`. -/
 def homRel : HomRel ParacyclicCategory := fun ⦃_ b⦄ f g ↦
   ∃ k : ℤ, ∀ x, g x = f x + k * ((b.len : ℤ) + 1)
 
@@ -373,7 +391,7 @@ lemma homRel_iff {a b : ParacyclicCategory} (f g : a ⟶ b) :
     homRel f g ↔ ∃ k : ℤ, ∀ x, g x = f x + k * ((b.len : ℤ) + 1) :=
   Iff.rfl
 
-/-- Translation of the target by multiples of `n + 1` is a congruence on `Λ_∞`. -/
+/-- Translation of the target by multiples of $`n + 1` is a congruence on $`\Lambda_{\infty}`. -/
 instance : Congruence homRel where
   equivalence :=
     { refl _ := ⟨0, by simp⟩
@@ -385,18 +403,19 @@ instance : Congruence homRel where
 
 end ParacyclicCategory
 
-/-- Connes' cyclic category `Λ`: the quotient of the paracyclic category `Λ_∞` by
-`ParacyclicCategory.homRel`. Its objects are `[n]` for `n : ℕ`, and its morphisms are those of
-`Λ_∞` up to translation of the target by multiples of `n + 1`. -/
+/-- Connes' cyclic category $`\Lambda`: the quotient of the paracyclic category $`\Lambda_{\infty}`
+by {name}`ParacyclicCategory.homRel`. Its objects are $`[n]` for $`n : \mathbb{N}`, and its
+morphisms are those of $`\Lambda_{\infty}` up to translation of the target by multiples of $`n + 1`.
+-/
 abbrev CyclicCategory : Type := CategoryTheory.Quotient ParacyclicCategory.homRel
 
 namespace CyclicCategory
 
-/-- The object `[n]` of Connes' cyclic category. -/
+/-- The object $`[n]` of Connes' cyclic category. -/
 @[expose]
 def mk (n : ℕ) : CyclicCategory := ⟨ParacyclicCategory.mk n⟩
 
-/-- The integer `n` of the object `[n]` of Connes' cyclic category. -/
+/-- The integer $`n` of the object $`[n]` of Connes' cyclic category. -/
 @[expose]
 def len (a : CyclicCategory) : ℕ := a.as.len
 
@@ -407,15 +426,17 @@ end CyclicCategory
 
 namespace ParacyclicCategory
 
-/-- The quotient functor `Λ_∞ ⥤ Λ`. It is an `abbrev`, so that Mathlib's instances
-`Quotient.full_functor` and `Quotient.essSurj_functor` make it full and essentially surjective. -/
+/-- The quotient functor $`\Lambda_{\infty} \to \Lambda`. It is an
+{kw}`abbrev`, so that Mathlib's instances
+{name}`Quotient.full_functor` and {name}`Quotient.essSurj_functor` make it full and essentially
+surjective. -/
 abbrev toCyclic : ParacyclicCategory ⥤ CyclicCategory := Quotient.functor homRel
 
 @[simp]
 lemma toCyclic_obj_len (a : ParacyclicCategory) : (toCyclic.obj a).len = a.len := rfl
 
-/-- Two morphisms `[m] ⟶ [n]` of `Λ_∞` have the same image in `Λ` exactly when they differ by a
-translation of the target by a multiple of `n + 1`. -/
+/-- Two morphisms $`[m] \longrightarrow [n]` of $`\Lambda_{\infty}` have the same image in
+$`\Lambda` exactly when they differ by a translation of the target by a multiple of $`n + 1`. -/
 lemma toCyclic_map_eq_iff {a b : ParacyclicCategory} (f g : a ⟶ b) :
     toCyclic.map f = toCyclic.map g ↔
       ∃ k : ℤ, ∀ x, g x = f x + k * ((b.len : ℤ) + 1) :=
@@ -425,7 +446,7 @@ end ParacyclicCategory
 
 namespace CyclicCategory
 
-/-- The inclusion `Δ ⥤ Λ` of the simplex category into Connes' cyclic category. -/
+/-- The inclusion $`\Delta \to \Lambda` of the simplex category into Connes' cyclic category. -/
 @[expose]
 def fromSimplex : SimplexCategory ⥤ CyclicCategory :=
   ParacyclicCategory.fromSimplex ⋙ ParacyclicCategory.toCyclic
@@ -439,7 +460,7 @@ lemma _root_.TauCeti.ParacyclicCategory.toCyclic_map_fromSimplex_map {m n : Simp
     ParacyclicCategory.toCyclic.map (ParacyclicCategory.fromSimplex.map α) = fromSimplex.map α :=
   rfl
 
-/-- **The inclusion `Δ ⥤ Λ` is faithful.** -/
+/-- *The inclusion $`\Delta \to \Lambda` is faithful.* -/
 instance : fromSimplex.Faithful where
   map_injective {m n} α β h := by
     -- `fromSimplex.map` is `toCyclic.map ∘ ParacyclicCategory.fromSimplex.map` by definition, so
@@ -463,7 +484,7 @@ instance : fromSimplex.Faithful where
     rw [hk0, zero_mul, add_zero] at this
     exact_mod_cast this.symm
 
-/-- The cyclic operator `τ_n : [n] ⟶ [n]` of Connes' cyclic category. -/
+/-- The cyclic operator $`\tau_n : [n] \longrightarrow [n]` of Connes' cyclic category. -/
 @[expose]
 def τ (n : ℕ) : mk n ⟶ mk n :=
   ParacyclicCategory.toCyclic.map (ParacyclicCategory.τ n)
@@ -473,11 +494,11 @@ lemma _root_.TauCeti.ParacyclicCategory.toCyclic_map_τ (n : ℕ) :
     ParacyclicCategory.toCyclic.map (ParacyclicCategory.τ n) = τ n :=
   rfl
 
-/-- The cyclic operator is an automorphism of `[n]` in Connes' cyclic category. -/
+/-- The cyclic operator is an automorphism of $`[n]` in Connes' cyclic category. -/
 instance (n : ℕ) : IsIso (τ n) :=
   inferInstanceAs (IsIso (ParacyclicCategory.toCyclic.map _))
 
-/-- **`τ_n ∘ d_0 = d_n`** in Connes' cyclic category. -/
+/-- *$`\tau_n \circ d_0 = d_n`* in Connes' cyclic category. -/
 lemma δ_zero_comp_τ (n : ℕ) :
     fromSimplex.map (SimplexCategory.δ (0 : Fin (n + 2))) ≫ τ (n + 1) =
       fromSimplex.map (SimplexCategory.δ (Fin.last (n + 1))) :=
@@ -485,7 +506,8 @@ lemma δ_zero_comp_τ (n : ℕ) :
   (ParacyclicCategory.toCyclic.map_comp _ _).symm.trans
     (congrArg ParacyclicCategory.toCyclic.map (ParacyclicCategory.δ_zero_comp_τ n))
 
-/-- The powers of `τ_n` in `Λ` are the images of the powers of `τ_n` in `Λ_∞`. -/
+/-- The powers of $`\tau_n` in $`\Lambda` are the images of the powers of $`\tau_n` in
+$`\Lambda_{\infty}`. -/
 @[simp]
 lemma τ_pow_asHom (n k : ℕ) :
     ((End.of (τ n)) ^ k).asHom =
@@ -494,7 +516,7 @@ lemma τ_pow_asHom (n k : ℕ) :
   congrArg End.asHom (map_pow (ParacyclicCategory.toCyclic.mapEnd (ParacyclicCategory.mk n))
     (End.of (ParacyclicCategory.τ n)) k).symm
 
-/-- `τ_n ^ k` is the identity of `[n]` in `Λ` exactly when `n + 1` divides `k`. -/
+/-- $`\tau_n^k` is the identity of $`[n]` in $`\Lambda` exactly when $`n + 1` divides {lean}`k`. -/
 lemma τ_pow_eq_one_iff (n k : ℕ) : (End.of (τ n)) ^ k = 1 ↔ n + 1 ∣ k := by
   have key : (End.of (τ n)) ^ k = 1 ↔
       ParacyclicCategory.toCyclic.map (𝟙 (ParacyclicCategory.mk n)) =
@@ -519,23 +541,23 @@ lemma τ_pow_eq_one_iff (n k : ℕ) : (End.of (τ n)) ^ k = 1 ↔ n + 1 ∣ k :=
   · rintro ⟨j, rfl⟩
     exact ⟨-(j : ℤ), fun x ↦ by push_cast; ring⟩
 
-/-- **`τ_n ^ (n + 1) = 𝟙`.** -/
+/-- *$`\tau_n^{n + 1} = 𝟙`.* -/
 @[simp]
 lemma τ_pow_len_succ (n : ℕ) : (End.of (τ n)) ^ (n + 1) = 1 :=
   (τ_pow_eq_one_iff n (n + 1)).2 dvd_rfl
 
-/-- **The cyclic operator `τ_n` has order exactly `n + 1`.** -/
+/-- *The cyclic operator $`\tau_n` has order exactly $`n + 1`.* -/
 lemma orderOf_τ (n : ℕ) : orderOf (End.of (τ n)) = n + 1 :=
   orderOf_eq_iff (Nat.succ_pos n) |>.2
     ⟨τ_pow_len_succ n, fun k hk hk0 h ↦ by
       have := Nat.le_of_dvd hk0 ((τ_pow_eq_one_iff n k).1 h)
       omega⟩
 
-/-- The power `τ_m ^ k` of the cyclic operator of `Λ`, for `k : ℤ/(m + 1)`. -/
+/-- The power $`\tau_m^k` of the cyclic operator of $`\Lambda`, for $`k : \mathbb{Z}/(m + 1)`. -/
 def τZModPow (m : ℕ) (k : ZMod (m + 1)) : mk m ⟶ mk m :=
   ((End.of (τ m)) ^ k.val).asHom
 
-/-- The image in `Λ` of `τ_m ^ j` is `τ_m ^ (j mod (m + 1))`. -/
+/-- The image in $`\Lambda` of $`\tau_m^j` is $`\tau_m^{j \bmod (m + 1)}`. -/
 @[simp]
 lemma _root_.TauCeti.ParacyclicCategory.toCyclic_map_τZPow (m : ℕ) (j : ℤ) :
     ParacyclicCategory.toCyclic.map (ParacyclicCategory.τZPow m j) = τZModPow m j := by
@@ -548,7 +570,8 @@ lemma _root_.TauCeti.ParacyclicCategory.toCyclic_map_τZPow (m : ℕ) (j : ℤ) 
   simp only [ParacyclicCategory.τZPow_apply]
   linarith
 
-/-- For `k : ℕ`, `τZModPow m k` is the `k`-th power of `τ_m` in the monoid `End [m]`. -/
+/-- For $`k : \mathbb{N}`, {lean}`τZModPow m k` is the {lean}`k`-th power of $`\tau_m` in the monoid
+$`\operatorname{End} [m]`. -/
 lemma τZModPow_natCast (m k : ℕ) : τZModPow m k = ((End.of (τ m)) ^ k).asHom := by
   rw [← Int.cast_natCast, ← ParacyclicCategory.toCyclic_map_τZPow,
     ParacyclicCategory.τZPow_natCast, τ_pow_asHom]
@@ -573,27 +596,30 @@ lemma τZModPow_one (m : ℕ) : τZModPow m 1 = τ m := by
   rw [← Int.cast_one, ← ParacyclicCategory.toCyclic_map_τZPow, ParacyclicCategory.τZPow_one,
     ParacyclicCategory.toCyclic_map_τ]
 
-/-- The powers `τ_m ^ k`, `k : ℤ/(m + 1)`, are automorphisms of `[m]` in `Λ`. -/
+/-- The powers $`\tau_m^k`, $`k : \mathbb{Z}/(m + 1)`, are automorphisms of $`[m]` in $`\Lambda`. -/
 instance (m : ℕ) (k : ZMod (m + 1)) : IsIso (τZModPow m k) :=
   ⟨⟨τZModPow m (-k), by rw [← τZModPow_add, add_neg_cancel, τZModPow_zero],
     by rw [← τZModPow_add, neg_add_cancel, τZModPow_zero]⟩⟩
 
-/-- The inverse of `τ_m ^ k` is `τ_m ^ (-k)`. -/
+/-- The inverse of $`\tau_m^k` is $`\tau_m^{-k}`. -/
 @[simp]
 lemma inv_τZModPow (m : ℕ) (k : ZMod (m + 1)) : inv (τZModPow m k) = τZModPow m (-k) :=
   IsIso.inv_eq_of_hom_inv_id (by rw [← τZModPow_add, add_neg_cancel, τZModPow_zero])
 
 end CyclicCategory
 
-/-- A cyclic object of a category `C`: a functor `Λᵒᵖ ⥤ C` out of the opposite of Connes' cyclic
-category. (`TauCeti.CyclicObject` is the operator presentation by simplicial objects.) -/
+/-- A cyclic object of a category {lean}`C`: a functor $`\Lambda^{\mathrm{op}} \to C` out of the
+opposite of Connes' cyclic category.
+({name (scope := "TauCeti.AlgebraicTopology.CyclicObject.Basic")}`TauCeti.CyclicObject` is the
+operator presentation by simplicial objects.) -/
 abbrev ConnesCyclicObject (C : Type*) [Category C] : Type _ := CyclicCategoryᵒᵖ ⥤ C
 
 namespace ConnesCyclicObject
 
 variable (C : Type*) [Category C]
 
-/-- The underlying simplicial object of a cyclic object, by restriction along `Δ ⥤ Λ`. -/
+/-- The underlying simplicial object of a cyclic object, by restriction along $`\Delta \to \Lambda`.
+-/
 @[expose]
 def toSimplicial : ConnesCyclicObject C ⥤ SimplicialObject C :=
   (Functor.whiskeringLeft _ _ C).obj CyclicCategory.fromSimplex.op
@@ -606,8 +632,9 @@ lemma toSimplicial_obj_map (X : ConnesCyclicObject C) {m n : SimplexCategoryᵒ�
     ((toSimplicial C).obj X).map f = X.map (CyclicCategory.fromSimplex.map f.unop).op := rfl
 
 variable (C) in
-/-- Postcomposition with a functor `C ⥤ D` sends cyclic objects of `C` to cyclic objects of `D`,
-functorially in the functor (identities and compositions are preserved on the nose). -/
+/-- Postcomposition with a functor {lean}`C ⥤ D` sends cyclic objects of {lean}`C` to cyclic objects
+of {lean}`D`, functorially in the functor (identities and compositions are preserved on the nose).
+-/
 abbrev whiskering (D : Type*) [Category D] :
     (C ⥤ D) ⥤ ConnesCyclicObject C ⥤ ConnesCyclicObject D :=
   Functor.whiskeringRight _ _ _
@@ -618,8 +645,8 @@ lemma toSimplicial_comp_whiskering {D : Type*} [Category D] (F : C ⥤ D) :
       (whiskering C D).obj F ⋙ toSimplicial D :=
   rfl
 
-/-- In a cyclic object `X`, the operator `t_n = X(τ_n)` on `X_n` satisfies `t_n ^ (n + 1) = id`:
-the `(n + 1)`-fold composite of `t_n` is the identity. -/
+/-- In a cyclic object {lean}`X`, the operator $`t_n = X(\tau_n)` on $`X_n` satisfies
+$`t_n^{n + 1} = id`: the $`(n + 1)`-fold composite of $`t_n` is the identity. -/
 lemma map_τ_pow_len_succ (X : ConnesCyclicObject C) (n : ℕ) :
     (End.of (X.map (CyclicCategory.τ n).op)) ^ (n + 1) = 1 := by
   -- `X` sends the `k`-th power of `τ_n` to the `k`-th power of `t_n`.

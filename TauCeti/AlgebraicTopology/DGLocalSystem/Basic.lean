@@ -9,46 +9,56 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Functor
 public import Mathlib.CategoryTheory.Pi.Basic
 public import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG local systems
 
-A **DG local system** on a pointed space `(B, b)` is a right differential graded module over the
-chain algebra `C_*(Ω_b B; R)` of the Moore loop space (the source's Definition 1.8); they form the
-category `DGLocalSystem B b R` of right DG modules over that DG algebra.  For a path-connected
-space this is the notion of local coefficients used for Morse and Floer homology with DG
-coefficients.
+A *DG local system* on a pointed space $`(B, b)` is a right differential graded module over the
+chain algebra $`C_*(\Omega_b B; R)` of the Moore loop space (the source's Definition 1.8); they form
+the category $`\operatorname{DGLocalSystem}(B, b, R)` of right DG modules over that DG algebra. For
+a path-connected space this is the notion of local coefficients used for Morse and Floer homology
+with DG coefficients.
 
-The **pullback** along a based map `f : (B, b) → (B', b')` is restriction of scalars along the
-DG algebra morphism `C_*(Ωf)` of `TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra`.  It is
-functorial up to the canonical isomorphisms: the pullback along the identity is isomorphic to the
-identity functor, and the pullback along a composite to the composite of the pullbacks.
+The *pullback* along a based map $`f : (B, b) \to (B', b')` is restriction of scalars along the DG
+algebra morphism $`C_*(\Omega f)` of {module}`TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra`.
+It is functorial up to the canonical isomorphisms: the pullback along the identity is isomorphic to
+the identity functor, and the pullback along a composite to the composite of the pullbacks.
 
-For a space that is not path-connected, one chooses a basepoint `b_c` in each path component `c`
-(`TauCeti.PathComponentBasepoints`), and a DG local system is a family `(𝓕_c)` of DG local
-systems on the pointed spaces `(B, b_c)` (`DGLocalSystemFamily`).  A map `f : B' → B` that sends
-each chosen basepoint of `B'` to the chosen basepoint of the path component of its image pulls
-such families back component by component (`DGLocalSystemFamily.pullback`), again functorially up
-to the canonical isomorphisms.  The pullback along maps that do not preserve the chosen basepoints
-changes basepoints by tensoring with chains on Moore paths; it is
-`TauCeti.DGLocalSystemFamily.pullbackBasepointChange` in
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Basic`.  Changing the basepoint
-commutes with this pullback up to a natural quasi-isomorphism
-(`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Pullback`), and the pullback satisfies the
-identity and composition laws up to natural quasi-isomorphisms, so that the DG local systems on a
-space do not depend on the chosen basepoints
-(`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Functoriality`).
+For a space that is not path-connected, one chooses a basepoint $`b_c` in each path component $`c`
+({name}`TauCeti.PathComponentBasepoints`), and a DG local system is a family $`(\mathcal{F}_c)` of
+DG local systems on the pointed spaces $`(B, b_c)`
+({forward (full := TauCeti.DGLocalSystemFamily)}`DGLocalSystemFamily`). A map $`f : B' \to B` that
+sends each chosen basepoint of $`B'` to the chosen basepoint of the path component of its image
+pulls such families back component by component
+({forward (full := TauCeti.DGLocalSystemFamily.pullback)}`DGLocalSystemFamily.pullback`), again
+functorially up to the canonical isomorphisms. The pullback along maps that do not preserve the
+chosen basepoints changes basepoints by tensoring with chains on Moore paths; it is
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Basic")}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`
+in {module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Basic`. Changing the
+basepoint commutes with this pullback up to a natural quasi-isomorphism
+({module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Pullback`), and the pullback
+satisfies the identity and composition laws up to natural quasi-isomorphisms, so that the DG local
+systems on a space do not depend on the chosen basepoints
+({module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Functoriality`).
 
 ## Main definitions
 
-* `TauCeti.DGLocalSystem B b R`: DG local systems on `(B, b)`.
-* `TauCeti.DGLocalSystem.pullback R f hf`: the pullback along a based map.
-* `TauCeti.DGLocalSystem.pullbackId`, `TauCeti.DGLocalSystem.pullbackComp`: its functoriality.
-* `TauCeti.DGLocalSystem.pullbackCompOfEq`: the pullback along a map equal to a composite is the
-  composite of the pullbacks.
-* `TauCeti.DGLocalSystemFamily β R`: DG local systems on a space with chosen basepoints.
-* `TauCeti.DGLocalSystemFamily.pullback R f hf`: their pullback along a map preserving the chosen
-  basepoints, with `pullbackId` and `pullbackComp`.
+* {forward}`TauCeti.DGLocalSystem` applied to $`B`, $`b` and $`R`: DG local systems on $`(B, b)`.
+* {forward}`TauCeti.DGLocalSystem.pullback` applied to $`R`, $`f` and $`hf`: the pullback along a
+  based map.
+* {forward}`TauCeti.DGLocalSystem.pullbackId`, {forward}`TauCeti.DGLocalSystem.pullbackComp`: its
+  functoriality.
+* {forward}`TauCeti.DGLocalSystem.pullbackCompOfEq`: the pullback along a map equal to a composite
+  is the composite of the pullbacks.
+* {forward}`TauCeti.DGLocalSystemFamily` applied to $`β` and $`R`: DG local systems on a space
+  with chosen basepoints.
+* {forward}`TauCeti.DGLocalSystemFamily.pullback` applied to $`R`, $`f` and $`hf`: their pullback
+  along a map preserving the chosen basepoints, with
+  {forward (full := TauCeti.DGLocalSystemFamily.pullbackId)}`pullbackId` and
+  {forward (full := TauCeti.DGLocalSystemFamily.pullbackComp)}`pullbackComp`.
 
 ## References
 
@@ -72,8 +82,8 @@ section Pointed
 
 variable (B : Type*) [TopologicalSpace B] (b : B) (R : Type*) [CommRing R]
 
-/-- The category of **DG local systems** on a pointed space `(B, b)`: right differential graded
-modules over the chain algebra `C_*(Ω_b B; R)` of the Moore loop space. -/
+/-- The category of *DG local systems* on a pointed space $`(B, b)`: right differential graded
+modules over the chain algebra $`C_*(\Omega_b B; R)` of the Moore loop space. -/
 abbrev DGLocalSystem : Type _ :=
   DGRightModuleCat.{_, _, uM} (loopChain_isDGAlgebra B b R)
 
@@ -81,7 +91,7 @@ abbrev DGLocalSystem : Type _ :=
 the loop space than those recorded in `DGRightModuleCat.gradedSMul`, and does not see through
 them. So constructions on modules over the chain algebra, such as twisted complexes, do not find
 the bundled field; it is restated here in the form instance search produces. -/
-/-- The action of `C_*(Ω_b B; R)` on a DG local system respects degrees. -/
+/-- The action of $`C_*(\Omega_b B; R)` on a DG local system respects degrees. -/
 instance (𝓕 : DGLocalSystem.{uM} B b R) :
     SetLike.GradedSMul
       (InternalGrading.ofDecomposition (cubicalChainGrading (MooreLoopSpace B b) R)).opposite.piece
@@ -100,9 +110,9 @@ module over the loop chains at `b'` restricted along a morphism of DG algebras: 
 needs the `Algebra` structure of the chain algebra of the loop space while unifying, one
 pending-synthesis level deeper than instance search reaches. The general instance
 `TauCeti.gradedSMul_restrictScalarsGrading` is supplied for them here. -/
-/-- The action of `C_*(Ω_b B; R)` on a graded module over `C_*(Ω_{b'} B'; R)`, such as
-`C_*(Ω_{b'} B'; R)` itself or a DG local system at `b'`, restricted along a morphism of DG algebras,
-such as `C_*(Ωf)` (`TauCeti.loopChainMap`), respects degrees. -/
+/-- The action of $`C_*(\Omega_b B; R)` on a graded module over $`C_*(\Omega_{b'} B'; R)`, such as
+$`C_*(\Omega_{b'} B'; R)` itself or a DG local system at {lean}`b'`, restricted along a morphism of
+DG algebras, such as $`C_*(\Omega f)` ({name}`TauCeti.loopChainMap`), respects degrees. -/
 instance instGradedSMulRestrictScalarsGradingLoopChain {M : Type*} [AddCommGroup M] [Module R M]
     [Module (loopChainAlgebra B' b' R)ᵐᵒᵖ M] {ℳ : ℤ → Submodule R M} [DirectSum.Decomposition ℳ]
     [SetLike.GradedSMul
@@ -121,8 +131,8 @@ namespace DGLocalSystem
 variable {B B' B'' : Type*} [TopologicalSpace B] [TopologicalSpace B'] [TopologicalSpace B'']
   {b : B} {b' : B'} {b'' : B''} (R : Type*) [CommRing R]
 
-/-- The **pullback** of DG local systems along a based map `f : (B, b) → (B', b')`: restriction of
-scalars along `C_*(Ωf) : C_*(Ω_b B) → C_*(Ω_{b'} B')`. -/
+/-- The *pullback* of DG local systems along a based map $`f : (B, b) \to (B', b')`: restriction of
+scalars along $`C_*(\Omega f) : C_*(\Omega_b B) \to C_*(\Omega_{b'} B')`. -/
 abbrev pullback (f : C(B, B')) (hf : f b = b') :
     DGLocalSystem.{uM} B' b' R ⥤ DGLocalSystem.{uM} B b R :=
   DGRightModuleCat.restrictScalars (loopChainMap R f hf)
@@ -131,7 +141,7 @@ abbrev pullback (f : C(B, B')) (hf : f b = b') :
 def pullbackId : pullback.{uM} R (.id B) (ContinuousMap.id_apply b) ≅ 𝟭 _ :=
   eqToIso (by rw [pullback, loopChainMap_id]) ≪≫ DGRightModuleCat.restrictScalarsId
 
-/-- The component of `pullbackId` at `M`. -/
+/-- The component of {name}`pullbackId` at {lean}`M`. -/
 @[simp]
 theorem pullbackId_hom_app (M : DGLocalSystem.{uM} B b R) :
     (pullbackId R).hom.app M =
@@ -140,7 +150,7 @@ theorem pullbackId_hom_app (M : DGLocalSystem.{uM} B b R) :
   rw [pullbackId, Iso.trans_hom, NatTrans.comp_app, eqToIso.hom, eqToHom_app, ← Iso.app_hom,
     DGRightModuleCat.restrictScalarsId_app]
 
-/-- The component of the inverse of `pullbackId` at `M`. -/
+/-- The component of the inverse of {name}`pullbackId` at {lean}`M`. -/
 @[simp]
 theorem pullbackId_inv_app (M : DGLocalSystem.{uM} B b R) :
     (pullbackId R).inv.app M =
@@ -149,7 +159,7 @@ theorem pullbackId_inv_app (M : DGLocalSystem.{uM} B b R) :
   rw [pullbackId, Iso.trans_inv, NatTrans.comp_app, eqToIso.inv, eqToHom_app, ← Iso.app_inv,
     DGRightModuleCat.restrictScalarsId_app]
 
-/-- The inverse of `pullbackId` is the identity of the underlying elements. -/
+/-- The inverse of {name}`pullbackId` is the identity of the underlying elements. -/
 theorem restrictScalarsEquiv_pullbackId_inv_app_apply (M : DGLocalSystem.{uM} B b R) (x : M) :
     DGRightModuleCat.restrictScalarsEquiv (loopChainMap R (.id B) (ContinuousMap.id_apply b)) M
       ((pullbackId R).inv.app M x) = x := by
@@ -164,7 +174,7 @@ def pullbackComp (g : C(B', B'')) (f : C(B, B')) (hg : g b' = b'') (hf : f b = b
   eqToIso (by rw [pullback, loopChainMap_comp R g f hg hf]) ≪≫
     DGRightModuleCat.restrictScalarsComp _ _
 
-/-- The component of `pullbackComp` at `M`. -/
+/-- The component of {name}`pullbackComp` at {lean}`M`. -/
 @[simp]
 theorem pullbackComp_hom_app (g : C(B', B'')) (f : C(B, B')) (hg : g b' = b'') (hf : f b = b')
     (M : DGLocalSystem.{uM} B'' b'' R) :
@@ -175,7 +185,7 @@ theorem pullbackComp_hom_app (g : C(B', B'')) (f : C(B, B')) (hg : g b' = b'') (
   rw [pullbackComp, Iso.trans_hom, NatTrans.comp_app, eqToIso.hom, eqToHom_app, ← Iso.app_hom,
     DGRightModuleCat.restrictScalarsComp_app]
 
-/-- The component of the inverse of `pullbackComp` at `M`. -/
+/-- The component of the inverse of {name}`pullbackComp` at {lean}`M`. -/
 @[simp]
 theorem pullbackComp_inv_app (g : C(B', B'')) (f : C(B, B')) (hg : g b' = b'') (hf : f b = b')
     (M : DGLocalSystem.{uM} B'' b'' R) :
@@ -186,22 +196,23 @@ theorem pullbackComp_inv_app (g : C(B', B'')) (f : C(B, B')) (hg : g b' = b'') (
   rw [pullbackComp, Iso.trans_inv, NatTrans.comp_app, eqToIso.inv, eqToHom_app, ← Iso.app_inv,
     DGRightModuleCat.restrictScalarsComp_app]
 
-/-- The pullback along a map `χ` equal to a composite `g ∘ f` is isomorphic to the composite of
-the pullbacks along `g` and `f`: `TauCeti.DGLocalSystem.pullbackComp` read along `g ∘ f = χ`. -/
+/-- The pullback along a map {lean}`χ` equal to a composite $`g \circ f` is isomorphic to the
+composite of the pullbacks along {lean}`g` and {lean}`f`: {name}`TauCeti.DGLocalSystem.pullbackComp`
+read along $`g \circ f = \chi`. -/
 def pullbackCompOfEq (g : C(B', B'')) (f : C(B, B')) (χ : C(B, B'')) (hg : g b' = b'')
     (hf : f b = b') (hχ : χ b = b'') (h : g.comp f = χ) :
     pullback.{uM} R χ hχ ≅ pullback R g hg ⋙ pullback R f hf :=
   eqToIso (by subst h; rfl) ≪≫ pullbackComp R g f hg hf
 
-/-- Along the composite itself, `TauCeti.DGLocalSystem.pullbackCompOfEq` is
-`TauCeti.DGLocalSystem.pullbackComp`. -/
+/-- Along the composite itself, {name}`TauCeti.DGLocalSystem.pullbackCompOfEq` is
+{name}`TauCeti.DGLocalSystem.pullbackComp`. -/
 @[simp]
 theorem pullbackCompOfEq_rfl (g : C(B', B'')) (f : C(B, B')) (hg : g b' = b'') (hf : f b = b')
     (hχ : (g.comp f) b = b'') :
     pullbackCompOfEq.{uM} R g f (g.comp f) hg hf hχ rfl = pullbackComp R g f hg hf := by
   rw [pullbackCompOfEq, eqToIso_refl, Iso.refl_trans]
 
-/-- The inverse of `pullbackComp` is the identity of the underlying elements. -/
+/-- The inverse of {name}`pullbackComp` is the identity of the underlying elements. -/
 theorem restrictScalarsEquiv_pullbackComp_inv_app_apply (g : C(B', B'')) (f : C(B, B'))
     (hg : g b' = b'') (hf : f b = b') (M : DGLocalSystem.{uM} B'' b'' R)
     (x : (pullback R f hf).obj ((pullback R g hg).obj M)) :
@@ -219,8 +230,9 @@ section Family
 
 variable {B : Type*} [TopologicalSpace B] (β : PathComponentBasepoints B) (R : Type*) [CommRing R]
 
-/-- The category of **DG local systems on a space with chosen basepoints**: families `(𝓕_c)`
-indexed by the path components `c`, with `𝓕_c` a DG local system on `(B, b_c)`. -/
+/-- The category of *DG local systems on a space with chosen basepoints*: families
+$`(\mathcal{F}_c)` indexed by the path components $`c`, with $`\mathcal{F}_c` a DG local system on
+$`(B, b_c)`. -/
 abbrev DGLocalSystemFamily : Type _ :=
   ∀ c : ZerothHomotopy B, DGLocalSystem.{uM} B (β.point c) R
 
@@ -234,9 +246,9 @@ namespace DGLocalSystemFamily
 
 variable {B' : Type*} [TopologicalSpace B'] {β} {β' : PathComponentBasepoints B'}
 
-/-- The **pullback** of DG local systems along a map `f : B' → B` sending each chosen basepoint
-`b'_{c'}` of `B'` to the chosen basepoint of the path component of `f (b'_{c'})`: componentwise,
-the pullback of the based map `f : (B', b'_{c'}) → (B, b_{f(c')})`. -/
+/-- The *pullback* of DG local systems along a map $`f : B' \to B` sending each chosen basepoint
+$`b'_{c'}` of {lean}`B'` to the chosen basepoint of the path component of $`f (b'_{c'})`:
+componentwise, the pullback of the based map $`f : (B', b'_{c'}) \to (B, b_{f(c')})`. -/
 def pullback (f : C(B', B))
     (hf : ∀ c', f (β'.point c') = β.point (ZerothHomotopy.mk (f (β'.point c')))) :
     DGLocalSystemFamily.{uM} β R ⥤ DGLocalSystemFamily.{uM} β' R :=
@@ -246,8 +258,8 @@ def pullback (f : C(B', B))
           (ZerothHomotopy.mk (f (β'.point c'))) ⋙
         DGLocalSystem.pullback R f (hf c')
 
-/-- The component of the pullback of a family at `c'` is the pullback of the component at the
-path component of `f (b'_{c'})`. -/
+/-- The component of the pullback of a family at {lean}`c'` is the pullback of the component at the
+path component of $`f (b'_{c'})`. -/
 @[simp]
 theorem pullback_obj (f : C(B', B))
     (hf : ∀ c', f (β'.point c') = β.point (ZerothHomotopy.mk (f (β'.point c'))))
@@ -256,7 +268,7 @@ theorem pullback_obj (f : C(B', B))
       (DGLocalSystem.pullback R f (hf c')).obj (𝓕 (ZerothHomotopy.mk (f (β'.point c')))) :=
   (rfl)
 
-/-- The component of the pullback of a morphism of families at `c'`. -/
+/-- The component of the pullback of a morphism of families at {lean}`c'`. -/
 @[simp]
 theorem pullback_map (f : C(B', B))
     (hf : ∀ c', f (β'.point c') = β.point (ZerothHomotopy.mk (f (β'.point c'))))
@@ -267,14 +279,15 @@ theorem pullback_map (f : C(B', B))
           eqToHom (pullback_obj R f hf 𝓖 c').symm :=
   ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- The component of `pullbackId`, for an index `c₁` equal to `c` (transport along `h`). -/
+/-- The component of {forward}`pullbackId`, for an index {lean}`c₁` equal to {lean}`c` (transport
+along {lean}`h`). -/
 def pullbackIdApp {c₁ c : ZerothHomotopy B} (h : c₁ = c)
     (hb : (ContinuousMap.id B) (β.point c) = β.point c₁) (𝓕 : DGLocalSystemFamily.{uM} β R) :
     (DGLocalSystem.pullback R (.id B) hb).obj (𝓕 c₁) ≅ 𝓕 c := by
   subst h
   exact (DGLocalSystem.pullbackId R).app (𝓕 c₁)
 
-/-- Naturality of `pullbackIdApp` in the family. -/
+/-- Naturality of {name}`pullbackIdApp` in the family. -/
 theorem pullbackIdApp_naturality {c₁ c : ZerothHomotopy B} (h : c₁ = c)
     (hb : (ContinuousMap.id B) (β.point c) = β.point c₁) {𝓕 𝓖 : DGLocalSystemFamily.{uM} β R}
     (φ : 𝓕 ⟶ 𝓖) :
@@ -292,14 +305,15 @@ def pullbackId :
       fun c ↦ pullbackIdApp R (β.mk_point c) _ 𝓕)
     (fun φ ↦ funext fun c ↦ pullbackIdApp_naturality R (β.mk_point c) _ φ)
 
-/-- The component of `pullbackId` at a family `𝓕` and a path component `c`. -/
+/-- The component of {name}`pullbackId` at a family {lean}`𝓕` and a path component {lean}`c`. -/
 @[simp]
 theorem pullbackId_hom_app (𝓕 : DGLocalSystemFamily.{uM} β R) (c : ZerothHomotopy B) :
     (pullbackId (β := β) R).hom.app 𝓕 c =
       eqToHom (pullback_obj R _ _ 𝓕 c) ≫ (pullbackIdApp R (β.mk_point c) _ 𝓕).hom :=
   (Category.id_comp _).symm
 
-/-- The component of the inverse of `pullbackId` at a family `𝓕` and a path component `c`. -/
+/-- The component of the inverse of {name}`pullbackId` at a family {lean}`𝓕` and a path component
+{lean}`c`. -/
 @[simp]
 theorem pullbackId_inv_app (𝓕 : DGLocalSystemFamily.{uM} β R) (c : ZerothHomotopy B) :
     (pullbackId (β := β) R).inv.app 𝓕 c =
@@ -308,7 +322,7 @@ theorem pullbackId_inv_app (𝓕 : DGLocalSystemFamily.{uM} β R) (c : ZerothHom
 
 variable {B'' : Type*} [TopologicalSpace B''] {β'' : PathComponentBasepoints B''}
 
-/-- The component of `pullbackComp`, for indices `c' = c` (transport along `h`). -/
+/-- The component of {forward}`pullbackComp`, for indices $`c' = c` (transport along {lean}`h`). -/
 def pullbackCompApp (g : C(B, B'')) (f : C(B', B)) {y : B'} {x : B} {c' c : ZerothHomotopy B''}
     (h : c' = c) (hf : f y = x) (hg : g x = β''.point c) (hgf : (g.comp f) y = β''.point c')
     (𝓕 : DGLocalSystemFamily.{uM} β'' R) :
@@ -317,7 +331,7 @@ def pullbackCompApp (g : C(B, B'')) (f : C(B', B)) {y : B'} {x : B} {c' c : Zero
   subst h
   exact (DGLocalSystem.pullbackComp R g f hg hf).app (𝓕 c')
 
-/-- Naturality of `pullbackCompApp` in the family. -/
+/-- Naturality of {name}`pullbackCompApp` in the family. -/
 theorem pullbackCompApp_naturality (g : C(B, B'')) (f : C(B', B)) {y : B'} {x : B}
     {c' c : ZerothHomotopy B''} (h : c' = c) (hf : f y = x) (hg : g x = β''.point c)
     (hgf : (g.comp f) y = β''.point c') {𝓕 𝓖 : DGLocalSystemFamily.{uM} β'' R} (φ : 𝓕 ⟶ 𝓖) :
@@ -346,7 +360,7 @@ def pullbackComp (g : C(B, B'')) (f : C(B', B))
       pullbackCompApp_naturality R g f (congrArg (fun x ↦ ZerothHomotopy.mk (g x)) (hf c'))
         (hf c') (hg _) _ φ)
 
-/-- The component of `pullbackComp` at a family `𝓕` and a path component `c'`. -/
+/-- The component of {name}`pullbackComp` at a family {lean}`𝓕` and a path component {lean}`c'`. -/
 @[simp]
 theorem pullbackComp_hom_app (g : C(B, B'')) (f : C(B', B))
     (hg : ∀ c, g (β.point c) = β''.point (ZerothHomotopy.mk (g (β.point c))))
@@ -359,7 +373,8 @@ theorem pullbackComp_hom_app (g : C(B, B'')) (f : C(B', B))
           eqToHom (by rw [Functor.comp_obj, pullback_obj, pullback_obj]) :=
   ((Category.id_comp _).trans (Category.comp_id _)).symm
 
-/-- The component of the inverse of `pullbackComp` at a family `𝓕` and a path component `c'`. -/
+/-- The component of the inverse of {name}`pullbackComp` at a family {lean}`𝓕` and a path component
+{lean}`c'`. -/
 @[simp]
 theorem pullbackComp_inv_app (g : C(B, B'')) (f : C(B', B))
     (hg : ∀ c, g (β.point c) = β''.point (ZerothHomotopy.mk (g (β.point c))))

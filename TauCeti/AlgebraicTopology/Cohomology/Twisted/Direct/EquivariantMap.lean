@@ -10,68 +10,81 @@ public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
 public import TauCeti.AlgebraicTopology.LocalCoefficient.QuotientCovering.Pullback
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.EquivariantMap
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.ChangeOfGroups
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of groups in direct local-coefficient cohomology of quotient covers
 
-Let `p : E ⟶ B` and `q : F ⟶ C` be quotient covering maps of actions of groups `G` and `H`, let
-`f : E ⟶ F` be an equivariant map along an arbitrary group homomorphism `φ : G →* H` lying over
-`b : B ⟶ C`, and let `ξ : Rep.res φ D ⟶ A` be a compatible morphism of `k`-linear representations.
+Let $`p : E \longrightarrow B` and $`q : F \longrightarrow C` be quotient covering maps of actions
+of groups $`G` and $`H`, let $`f : E \longrightarrow F` be an equivariant map along an arbitrary
+group homomorphism $`\varphi` from $`G` to $`H` lying over $`b : B \longrightarrow C`, and let
+$`\xi : \operatorname{Res}(\varphi)(D) \longrightarrow A` be a compatible morphism of $`k`-linear
+representations.
 
-Pulling direct cochains of `C` valued in `L_D = hH.associatedLocalSystem k D` back along `b`,
-identifying `b^* L_D` with `L_{Res(φ)(D)}` via
-`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`, and changing coefficients along `ξ`
-defines contravariant change-of-groups maps on direct cochains
-(`IsQuotientCoveringMap.associatedCochainComplexMap`) and on direct local-coefficient cohomology
-(`IsQuotientCoveringMap.associatedCohomologyMap`).
+Pulling direct cochains of $`C` valued in $`L_D`, the local system
+{name}`IsQuotientCoveringMap.associatedLocalSystem` built by $`hH` from $`k` and $`D` back along
+$`b`, identifying $`b^* L_D` with $`L_{\operatorname{Res}(\varphi)(D)}` via
+{name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`, and changing coefficients along
+$`\xi` defines contravariant change-of-groups maps on direct cochains
+({forward}`IsQuotientCoveringMap.associatedCochainComplexMap`) and on direct local-coefficient
+cohomology ({forward}`IsQuotientCoveringMap.associatedCohomologyMap`).
 
-In sheet coordinates at `e` over the initial vertex of `σ` and `e'` over the initial vertex of
-`b ∘ σ` with `f e = e'`, `associatedCochainComplexMap` evaluates a cochain on `b ∘ σ` in sheet `e'`
-and applies `ξ`
-(`IsQuotientCoveringMap.associatedLocalSystemFiberIso_hom_eval_associatedCochainComplexMap_f`).
-Under `IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`, this agrees with the algebraic
-change-of-groups map `φ.linearYonedaObjMap ξ (singularChainsRepResMap k f hf)` on equivariant
-cochains of the total spaces
-(`IsQuotientCoveringMap.associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom`).
+In sheet coordinates at $`e` over the initial vertex of $`\sigma` and $`e'` over the initial vertex
+of $`b \circ \sigma` with $`f(e) = e'`,
+{forward (full := IsQuotientCoveringMap.associatedCochainComplexMap)}`associatedCochainComplexMap`
+evaluates a cochain on $`b \circ \sigma` in sheet $`e'` and applies $`\xi`
+({forward}`IsQuotientCoveringMap.associatedLocalSystemFiberIso_hom_eval_associatedCochainComplexMap_f`).
+Under {name}`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`, this agrees with the algebraic
+change-of-groups map
+$`\operatorname{linearYonedaObjMap}_{\varphi}(\xi, \operatorname{singularChainsRepResMap}(k, f, hf))`
+on equivariant cochains of the total spaces
+({forward}`IsQuotientCoveringMap.associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom`).
 
-When `E` and `F` are contractible, `IsQuotientCoveringMap.cohomologyIsoGroupCohomology` therefore
-carries `associatedCohomologyMap` to Mathlib's `groupCohomology.map φ ξ n`
-(`IsQuotientCoveringMap.cohomologyIsoGroupCohomology_hom_naturality_over`), with no hypothesis on
-`φ` and no projectivity or flatness assumption on the representations.
+When $`E` and $`F` are contractible, {name}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology`
+therefore carries
+{forward (full := IsQuotientCoveringMap.associatedCohomologyMap)}`associatedCohomologyMap` to
+Mathlib's {name}`groupCohomology.map` applied to φ, ξ and n
+({forward}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology_hom_naturality_over`), with no
+hypothesis on $`\varphi` and no projectivity or flatness assumption on the representations.
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.associatedCochainComplexMap`,
-  `IsQuotientCoveringMap.associatedCohomologyMap`: the contravariant change-of-groups maps on direct
-  cochains and cohomology along an equivariant map of quotient covers and a compatible coefficient
-  morphism `ξ : Rep.res φ D ⟶ A`.
+* {forward}`IsQuotientCoveringMap.associatedCochainComplexMap`,
+  {forward}`IsQuotientCoveringMap.associatedCohomologyMap`: the contravariant change-of-groups maps
+  on direct cochains and cohomology along an equivariant map of quotient covers and a compatible
+  coefficient morphism $`\xi : \operatorname{Res}(\varphi)(D) \longrightarrow A`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.cochainComplexEval_associatedCochainComplexMap_f`,
-  `IsQuotientCoveringMap.associatedLocalSystemFiberIso_hom_eval_associatedCochainComplexMap_f`:
-  simplex and sheet-coordinate evaluation of `associatedCochainComplexMap`.
-* `IsQuotientCoveringMap.associatedCochainComplexMap_id_hom`,
-  `IsQuotientCoveringMap.associatedCochainComplexMap_id`,
-  `IsQuotientCoveringMap.associatedCochainComplexMap_comp`,
-  `IsQuotientCoveringMap.associatedCohomologyMap_id_hom`,
-  `IsQuotientCoveringMap.associatedCohomologyMap_id`,
-  `IsQuotientCoveringMap.associatedCohomologyMap_comp`: identity and contravariant composition laws
-  for `associatedCochainComplexMap` and `associatedCohomologyMap`.
-* `IsQuotientCoveringMap.associatedCohomologyMap_naturality`,
-  `IsQuotientCoveringMap.cohomologyδ_comp_associatedCohomologyMap`: coefficient naturality and
-  connecting-map compatibility for change of groups on quotient covers.
-* `IsQuotientCoveringMap.associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom`,
-  `IsQuotientCoveringMap.linearYonedaObjMap_comp_cochainComplexIsoLinearYonedaObj_inv`,
-  `IsQuotientCoveringMap.cohomologyIsoGroupCohomology_hom_naturality_over`,
-  `IsQuotientCoveringMap.cohomologyIsoGroupCohomology_hom_pullback`,
-  `IsQuotientCoveringMap.cohomologyIsoGroupCohomology_inv_pullback`: naturality of the direct
-  cochain and cohomology identifications with respect to equivariant maps of quotient covers.
+* {forward}`IsQuotientCoveringMap.cochainComplexEval_associatedCochainComplexMap_f`,
+  {forward}`IsQuotientCoveringMap.associatedLocalSystemFiberIso_hom_eval_associatedCochainComplexMap_f`:
+  simplex and sheet-coordinate evaluation of
+  {forward (full := IsQuotientCoveringMap.associatedCochainComplexMap)}`associatedCochainComplexMap`.
+* {forward}`IsQuotientCoveringMap.associatedCochainComplexMap_id_hom`,
+  {forward}`IsQuotientCoveringMap.associatedCochainComplexMap_id`,
+  {forward}`IsQuotientCoveringMap.associatedCochainComplexMap_comp`,
+  {forward}`IsQuotientCoveringMap.associatedCohomologyMap_id_hom`,
+  {forward}`IsQuotientCoveringMap.associatedCohomologyMap_id`,
+  {forward}`IsQuotientCoveringMap.associatedCohomologyMap_comp`: identity and contravariant
+  composition laws for
+  {forward (full := IsQuotientCoveringMap.associatedCochainComplexMap)}`associatedCochainComplexMap`
+  and {forward (full := IsQuotientCoveringMap.associatedCohomologyMap)}`associatedCohomologyMap`.
+* {forward}`IsQuotientCoveringMap.associatedCohomologyMap_naturality`,
+  {forward}`IsQuotientCoveringMap.cohomologyδ_comp_associatedCohomologyMap`: coefficient naturality
+  and connecting-map compatibility for change of groups on quotient covers.
+* {forward}`IsQuotientCoveringMap.associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom`,
+  {forward}`IsQuotientCoveringMap.linearYonedaObjMap_comp_cochainComplexIsoLinearYonedaObj_inv`,
+  {forward}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology_hom_naturality_over`,
+  {forward}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology_hom_pullback`,
+  {forward}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology_inv_pullback`: naturality of the
+  direct cochain and cohomology identifications with respect to equivariant maps of quotient covers.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections II.4, III.1, and III.8.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections II.4, III.1, and III.8.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H.
 -/
 
 public section
@@ -107,10 +120,10 @@ variable {F C : _root_.TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulActi
   (f : E ⟶ F) (hf : ∀ g e, f (g • e) = φ g • f e)
   (b : B ⟶ C) (hb : p ≫ b = f ≫ q)
 
-/-- The contravariant cochain map `C•(C; L_D) ⟶ C•(B; L_A)` induced by an equivariant map of
-quotient covers along `φ : G →* H` over `b : B ⟶ C` and a compatible coefficient morphism
-`ξ : Rep.res φ D ⟶ A`: pull cochains back along `b`, identify `b^* L_D` with `L_{Res(φ)(D)}`, and
-apply `ξ`. -/
+/-- The contravariant cochain map $`C^\bullet(C; L_D) \longrightarrow C^\bullet(B; L_A)` induced by
+an equivariant map of quotient covers along {lean}`φ : G →* H` over $`b : B \longrightarrow C` and a
+compatible coefficient morphism {lean}`ξ : Rep.res φ D ⟶ A`: pull cochains back along {lean}`b`,
+identify $`b^* L_D` with $`L_{\operatorname{Res}(\varphi)(D)}`, and apply {lean}`ξ`. -/
 def associatedCochainComplexMap {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.res φ D ⟶ A) :
     (hH.associatedLocalSystem k D).cochainComplex ⟶
       (hG.associatedLocalSystem k A).cochainComplex :=
@@ -119,8 +132,8 @@ def associatedCochainComplexMap {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.re
       ((hG.associatedLocalSystemBaseChangeIso k hH f hf b hb D).inv ≫
         hG.associatedLocalSystemMap k ξ)
 
-/-- `associatedCochainComplexMap` is cochain pullback followed by the base-change and coefficient
-morphisms of local systems. -/
+/-- {name}`associatedCochainComplexMap` is cochain pullback followed by the base-change and
+coefficient morphisms of local systems. -/
 theorem associatedCochainComplexMap_def {D : Rep.{u} k H} {A : Rep.{u} k G}
     (ξ : Rep.res φ D ⟶ A) :
     hG.associatedCochainComplexMap k hH f hf b hb ξ =
@@ -130,9 +143,10 @@ theorem associatedCochainComplexMap_def {D : Rep.{u} k H} {A : Rep.{u} k G}
             hG.associatedLocalSystemMap k ξ) :=
   (rfl)
 
-/-- Evaluating `associatedCochainComplexMap` on a simplex `σ` of `B` pulls `c` back along `b`,
-applies `(associatedLocalSystemBaseChangeIso D).inv`, and applies `associatedLocalSystemMap ξ`
-at the initial vertex of `σ`. -/
+/-- Evaluating {name}`associatedCochainComplexMap` on a simplex {lean}`σ` of {lean}`B` pulls
+{lean}`c` back along {lean}`b`, applies the inverse of
+{name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso` at $`D`, and applies
+$`\operatorname{associatedLocalSystemMap}(\xi)` at the initial vertex of {lean}`σ`. -/
 @[simp]
 theorem cochainComplexEval_associatedCochainComplexMap_f
     {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.res φ D ⟶ A) (n : ℕ)
@@ -149,9 +163,9 @@ theorem cochainComplexEval_associatedCochainComplexMap_f
     HomologicalComplex.comp_f, ModuleCat.comp_apply, cochainComplexCoefficientMap_eval.{u, u, u},
     cochainComplexPullback_eval.{u, u, u}]
 
-/-- In sheet coordinates at `e` over the initial vertex of `σ` and `e'` over the initial vertex of
-`b ∘ σ` with `f e = e'`, `associatedCochainComplexMap` evaluates `c` on `b ∘ σ` in sheet `e'` and
-applies `ξ`. -/
+/-- In sheet coordinates at {lean}`e` over the initial vertex of {lean}`σ` and {lean}`e'` over the
+initial vertex of $`b \circ \sigma` with {lean}`f e = e'`, {name}`associatedCochainComplexMap`
+evaluates {lean}`c` on $`b \circ \sigma` in sheet {lean}`e'` and applies {lean}`ξ`. -/
 theorem associatedLocalSystemFiberIso_hom_eval_associatedCochainComplexMap_f
     {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.res φ D ⟶ A) (n : ℕ)
     (c : (hH.associatedLocalSystem k D).cochainComplex.X n)
@@ -182,9 +196,9 @@ theorem associatedLocalSystemFiberIso_hom_eval_associatedCochainComplexMap_f
         (ModuleCat.ofHom ξ.hom.toLinearMap) _).trans
       (ModuleCat.ofHom_apply ξ.hom.toLinearMap _))
 
-/-- Evaluating `associatedCochainComplexMap` on the projection `p ∘ τ` of a simplex `τ` of `E` in
-`initialSheet τ` reads the coordinate of `c` on `q ∘ f ∘ τ` in `initialSheet (f ∘ τ)` and applies
-`ξ`. -/
+/-- Evaluating {name}`associatedCochainComplexMap` on the projection $`p \circ \tau` of a simplex
+{lean}`τ` of {lean}`E` in {lean}`initialSheet τ` reads the coordinate of {lean}`c` on
+$`q \circ f \circ \tau` in $`\operatorname{initialSheet}(f \circ \tau)` and applies {lean}`ξ`. -/
 private lemma fiberIso_hom_eval_associatedCochainComplexMap_map_p
     {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.res φ D ⟶ A) (n : ℕ)
     (c : (hH.associatedLocalSystem k D).cochainComplex.X n)
@@ -221,9 +235,9 @@ private lemma fiberIso_hom_eval_associatedCochainComplexMap_map_p
     (CommSq.fiberMap_apply_coe (CommSq.mk hb.symm) (initialVertex σB).as (initialSheet τ)).symm
     ).trans (congrArg ξ.hom hcongr)
 
-/-- `associatedCochainComplexMap` is natural with respect to compatible morphisms of coefficient
-representations: if `ξ₁ ≫ α = (Rep.resFunctor φ).map β ≫ ξ₂`, then the induced cochain maps form a
-commutative square. -/
+/-- {name}`associatedCochainComplexMap` is natural with respect to compatible morphisms of
+coefficient representations: if {lean}`ξ₁ ≫ α = (Rep.resFunctor φ).map β ≫ ξ₂`, then the induced
+cochain maps form a commutative square. -/
 @[reassoc]
 theorem associatedCochainComplexMap_naturality
     {D₁ D₂ : Rep.{u} k H} {A₁ A₂ : Rep.{u} k G}
@@ -243,8 +257,8 @@ theorem associatedCochainComplexMap_naturality
   rw [hG.associatedLocalSystemBaseChangeIso_inv_naturality_assoc k hH f hf b hb β,
     ← associatedLocalSystemMap_comp, ← hcomm, associatedLocalSystemMap_comp, Category.assoc]
 
-/-- Along the identity map of a quotient cover, `associatedCochainComplexMap` reduces to
-`cochainComplexCoefficientMap`. -/
+/-- Along the identity map of a quotient cover, {name}`associatedCochainComplexMap` reduces to
+{name}`cochainComplexCoefficientMap`. -/
 @[simp]
 theorem associatedCochainComplexMap_id_hom {A A' : Rep.{u} k G} (ξ : A ⟶ A') :
     hG.associatedCochainComplexMap k hG (𝟙 E) (φ := MonoidHom.id G) (fun _ _ ↦ by simp)
@@ -282,7 +296,7 @@ theorem associatedCochainComplexMap_id_hom {A A' : Rep.{u} k G} (ξ : A ⟶ A') 
       ((congrArg (· ≫ hG.associatedLocalSystemMap k ξ) hbc).trans (Category.id_comp _)))
 
 /-- Along the identity map of a quotient cover with the identity representation morphism,
-`associatedCochainComplexMap` is the identity cochain map. -/
+{name}`associatedCochainComplexMap` is the identity cochain map. -/
 -- Match before the general identity-homomorphism rule reduces to coefficient change.
 @[simp↓]
 theorem associatedCochainComplexMap_id (A : Rep.{u} k G) :
@@ -292,7 +306,7 @@ theorem associatedCochainComplexMap_id (A : Rep.{u} k G) :
   rw [associatedCochainComplexMap_id_hom, associatedLocalSystemMap_id,
     cochainComplexCoefficientMap_id]
 
-/-- Along a composite of equivariant maps of quotient covers, `associatedCochainComplexMap`
+/-- Along a composite of equivariant maps of quotient covers, {name}`associatedCochainComplexMap`
 contravariantly composes the two induced cochain maps. -/
 @[reassoc]
 theorem associatedCochainComplexMap_comp
@@ -336,11 +350,11 @@ theorem associatedCochainComplexMap_comp
     hbc, associatedLocalSystemMap_comp]
   congr 1
 
-/-- **The direct cochain comparison is natural for equivariant maps of quotient covers.**
-Pulling direct cochains back along `b : B ⟶ C` and changing local coefficients by
-`ξ : Rep.res φ D ⟶ A` corresponds to the change-of-groups map
-`φ.linearYonedaObjMap ξ (singularChainsRepResMap k f hf)` on equivariant cochains of the total
-spaces. -/
+/-- *The direct cochain comparison is natural for equivariant maps of quotient covers.* Pulling
+direct cochains back along $`b : B \longrightarrow C` and changing local coefficients by
+{lean}`ξ : Rep.res φ D ⟶ A` corresponds to the change-of-groups map
+$`\operatorname{linearYonedaObjMap}_{\varphi}(\xi, \operatorname{singularChainsRepResMap}(k, f, hf))`
+on equivariant cochains of the total spaces. -/
 @[reassoc]
 theorem associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom
     {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.res φ D ⟶ A) :
@@ -395,7 +409,8 @@ theorem associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom
             (one_smul k _)))
   exact hleft.trans hright.symm
 
-/-- Inverse form of `associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom`. -/
+/-- Inverse form of {name}`associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom`.
+-/
 @[reassoc]
 theorem linearYonedaObjMap_comp_cochainComplexIsoLinearYonedaObj_inv
     {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.res φ D ⟶ A) :
@@ -411,9 +426,9 @@ theorem linearYonedaObjMap_comp_cochainComplexIsoLinearYonedaObj_inv
     hG.associatedCochainComplexMap_comp_cochainComplexIsoLinearYonedaObj_hom k hH f hf b hb ξ,
     Iso.inv_hom_id_assoc]
 
-/-- The contravariant map `Hⁿ(C; L_D) ⟶ Hⁿ(B; L_A)` on direct local-coefficient cohomology induced
-by an equivariant map of quotient covers along `φ : G →* H` over `b : B ⟶ C` and a compatible
-coefficient morphism `ξ : Rep.res φ D ⟶ A`. -/
+/-- The contravariant map $`H^n(C; L_D) \longrightarrow H^n(B; L_A)` on direct local-coefficient
+cohomology induced by an equivariant map of quotient covers along {lean}`φ : G →* H` over
+$`b : B \longrightarrow C` and a compatible coefficient morphism {lean}`ξ : Rep.res φ D ⟶ A`. -/
 def associatedCohomologyMap {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
     (hH.associatedLocalSystem k D).cohomology n ⟶
       (hG.associatedLocalSystem k A).cohomology n :=
@@ -422,8 +437,8 @@ def associatedCohomologyMap {D : Rep.{u} k H} {A : Rep.{u} k G} (ξ : Rep.res φ
       ((hG.associatedLocalSystemBaseChangeIso k hH f hf b hb D).inv ≫
         hG.associatedLocalSystemMap k ξ) n
 
-/-- `associatedCohomologyMap` is cohomology pullback along `b` followed by the base-change and
-coefficient maps. -/
+/-- {name}`associatedCohomologyMap` is cohomology pullback along {lean}`b` followed by the
+base-change and coefficient maps. -/
 theorem associatedCohomologyMap_def {D : Rep.{u} k H} {A : Rep.{u} k G}
     (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
     hG.associatedCohomologyMap k hH f hf b hb ξ n =
@@ -433,7 +448,8 @@ theorem associatedCohomologyMap_def {D : Rep.{u} k H} {A : Rep.{u} k G}
             hG.associatedLocalSystemMap k ξ) n :=
   (rfl)
 
-/-- `associatedCohomologyMap` is the map on cohomology induced by `associatedCochainComplexMap`. -/
+/-- {name}`associatedCohomologyMap` is the map on cohomology induced by
+{name}`associatedCochainComplexMap`. -/
 theorem associatedCohomologyMap_eq_homologyMap {D : Rep.{u} k H} {A : Rep.{u} k G}
     (ξ : Rep.res φ D ⟶ A) (n : ℕ) :
     hG.associatedCohomologyMap k hH f hf b hb ξ n =
@@ -441,9 +457,9 @@ theorem associatedCohomologyMap_eq_homologyMap {D : Rep.{u} k H} {A : Rep.{u} k 
   rw [associatedCohomologyMap_def, cohomologyPullback_eq, cohomologyCoefficientMap_eq,
     ← HomologicalComplex.homologyMap_comp, associatedCochainComplexMap_def]
 
-/-- `associatedCohomologyMap` is natural with respect to compatible morphisms of coefficient
-representations: if `ξ₁ ≫ α = (Rep.resFunctor φ).map β ≫ ξ₂`, then the induced cohomology maps form
-a commutative square. -/
+/-- {name}`associatedCohomologyMap` is natural with respect to compatible morphisms of coefficient
+representations: if {lean}`ξ₁ ≫ α = (Rep.resFunctor φ).map β ≫ ξ₂`, then the induced cohomology maps
+form a commutative square. -/
 @[reassoc]
 theorem associatedCohomologyMap_naturality
     {D₁ D₂ : Rep.{u} k H} {A₁ A₂ : Rep.{u} k G}
@@ -459,8 +475,8 @@ theorem associatedCohomologyMap_naturality
     ← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp,
     hG.associatedCochainComplexMap_naturality k hH f hf b hb β α ξ₁ ξ₂ hcomm]
 
-/-- **The geometric connecting map of local-coefficient cohomology commutes with change of groups
-on quotient covers**, without assuming contractibility of the total spaces. -/
+/-- *The geometric connecting map of local-coefficient cohomology commutes with change of groups
+on quotient covers*, without assuming contractibility of the total spaces. -/
 @[reassoc]
 theorem cohomologyδ_comp_associatedCohomologyMap
     {Y : ShortComplex (Rep.{u} k H)} {X : ShortComplex (Rep.{u} k G)}
@@ -485,8 +501,8 @@ theorem cohomologyδ_comp_associatedCohomologyMap
     ((hH.shortExact_associatedLocalSystem k hY).map_cochainComplexFunctor)
     ((hG.shortExact_associatedLocalSystem k hX).map_cochainComplexFunctor) n m h
 
-/-- Along the identity map of a quotient cover, `associatedCohomologyMap` reduces to
-`cohomologyCoefficientMap`. -/
+/-- Along the identity map of a quotient cover, {name}`associatedCohomologyMap` reduces to
+{name}`cohomologyCoefficientMap`. -/
 @[simp]
 theorem associatedCohomologyMap_id_hom {A A' : Rep.{u} k G} (ξ : A ⟶ A') (n : ℕ) :
     hG.associatedCohomologyMap k hG (𝟙 E) (φ := MonoidHom.id G) (fun _ _ ↦ by simp)
@@ -496,7 +512,7 @@ theorem associatedCohomologyMap_id_hom {A A' : Rep.{u} k G} (ξ : A ⟶ A') (n :
     cohomologyCoefficientMap_eq]
 
 /-- Along the identity map of a quotient cover with the identity representation morphism,
-`associatedCohomologyMap` is the identity on cohomology. -/
+{name}`associatedCohomologyMap` is the identity on cohomology. -/
 -- Match before the general identity-homomorphism rule reduces to coefficient change.
 @[simp↓]
 theorem associatedCohomologyMap_id (A : Rep.{u} k G) (n : ℕ) :
@@ -506,7 +522,7 @@ theorem associatedCohomologyMap_id (A : Rep.{u} k G) (n : ℕ) :
   rw [associatedCohomologyMap_id_hom, associatedLocalSystemMap_id,
     cohomologyCoefficientMap_id]
 
-/-- Along a composite of equivariant maps of quotient covers, `associatedCohomologyMap`
+/-- Along a composite of equivariant maps of quotient covers, {name}`associatedCohomologyMap`
 contravariantly composes the two induced cohomology maps. -/
 @[reassoc]
 theorem associatedCohomologyMap_comp
@@ -526,12 +542,13 @@ theorem associatedCohomologyMap_comp
     associatedCohomologyMap_eq_homologyMap, ← HomologicalComplex.homologyMap_comp,
     hG.associatedCochainComplexMap_comp k hH f hf b hb hK f' hf' b' hb' ξ ζ]
 
-/-- **The local-coefficient cohomology of the base of a contractible free cover is naturally group
-cohomology, in the covering and the group**: for quotient covering maps `p : E ⟶ B` and `q : F ⟶ C`
-with contractible total spaces, an equivariant map `f : E ⟶ F` along any `φ : G →* H` over
-`b : B ⟶ C`, and a compatible morphism `ξ : Rep.res φ D ⟶ A`, the identifications
-`Hⁿ(C; L_D) ≅ Hⁿ(H, D)` and `Hⁿ(B; L_A) ≅ Hⁿ(G, A)` carry `associatedCohomologyMap` to Mathlib's
-`groupCohomology.map φ ξ n`. -/
+/-- *The local-coefficient cohomology of the base of a contractible free cover is naturally group
+cohomology, in the covering and the group*: for quotient covering maps $`p : E \longrightarrow B`
+and $`q : F \longrightarrow C` with contractible total spaces, an equivariant map
+$`f : E \longrightarrow F` along any {lean}`φ : G →* H` over $`b : B \longrightarrow C`, and a
+compatible morphism {lean}`ξ : Rep.res φ D ⟶ A`, the identifications $`H^n(C; L_D) \cong H^n(H, D)`
+and $`H^n(B; L_A) \cong H^n(G, A)` carry {name}`associatedCohomologyMap` to Mathlib's
+{lean}`groupCohomology.map φ ξ n`. -/
 @[reassoc]
 theorem cohomologyIsoGroupCohomology_hom_naturality_over
     [ContractibleSpace E] [ContractibleSpace F]
@@ -559,7 +576,7 @@ theorem cohomologyIsoGroupCohomology_hom_naturality_over
         (singularChainsRepResMap_f_zero_comp_augmentation k f hf) n)).trans
     (Category.assoc _ _ _).symm
 
-/-- Inverse form of `cohomologyIsoGroupCohomology_hom_naturality_over`. -/
+/-- Inverse form of {name}`cohomologyIsoGroupCohomology_hom_naturality_over`. -/
 @[reassoc]
 theorem cohomologyIsoGroupCohomology_inv_naturality_over
     [ContractibleSpace E] [ContractibleSpace F]
@@ -571,9 +588,9 @@ theorem cohomologyIsoGroupCohomology_inv_naturality_over
   rw [Iso.comp_inv_eq, Category.assoc,
     hG.cohomologyIsoGroupCohomology_hom_naturality_over k hH f hf b hb ξ n, Iso.inv_hom_id_assoc]
 
-/-- Pulling direct local-coefficient cohomology back along `b : B ⟶ C` from `L_D` to `b^* L_D`
-corresponds, via `IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`, to
-`groupCohomology.map φ (𝟙 (Rep.res φ D)) n`. -/
+/-- Pulling direct local-coefficient cohomology back along $`b : B \longrightarrow C` from $`L_D` to
+$`b^* L_D` corresponds, via {name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`, to
+{lean}`groupCohomology.map φ (𝟙 (Rep.res φ D)) n`. -/
 @[reassoc]
 theorem cohomologyIsoGroupCohomology_hom_pullback
     [ContractibleSpace E] [ContractibleSpace F] (D : Rep.{u} k H) (n : ℕ) :
@@ -589,9 +606,9 @@ theorem cohomologyIsoGroupCohomology_hom_pullback
     Category.assoc] at h
   exact h
 
-/-- Inverse form of `cohomologyIsoGroupCohomology_hom_pullback`: the inverse comparisons carry
-`groupCohomology.map φ (𝟙 (Rep.res φ D)) n` to `cohomologyPullback b`, up to
-`associatedLocalSystemBaseChangeIso`. -/
+/-- Inverse form of {name}`cohomologyIsoGroupCohomology_hom_pullback`: the inverse comparisons carry
+{lean}`groupCohomology.map φ (𝟙 (Rep.res φ D)) n` to $`\operatorname{cohomologyPullback}(b)`, up to
+{name}`associatedLocalSystemBaseChangeIso`. -/
 @[reassoc]
 theorem cohomologyIsoGroupCohomology_inv_pullback
     [ContractibleSpace E] [ContractibleSpace F] (D : Rep.{u} k H) (n : ℕ) :

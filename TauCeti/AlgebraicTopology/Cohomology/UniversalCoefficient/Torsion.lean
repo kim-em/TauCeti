@@ -7,39 +7,49 @@ module
 
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsion of singular cohomology
 
-Over a hereditary commutative ring `k`, the universal coefficient sequence
+Over a hereditary commutative ring $`k`, the universal coefficient sequence
 
-`0 → Ext¹(Hₙ(X; R), M) → Hⁿ⁺¹(X; R, M) → Hom(Hₙ₊₁(X; R), M) → 0`
+$`0 \to \operatorname{Ext}^1(H_n(X; R), M) \to H^{n+1}(X; R, M) \to \operatorname{Hom}(H_{n+1}(X; R), M) \to 0`
 
-locates the torsion of singular cohomology. If `M` is torsion-free, so is `Hom(Hₙ₊₁(X; R), M)`, so
-every torsion class of `Hⁿ⁺¹(X; R, M)` pairs to zero with homology and comes from `Ext¹`. If
-moreover `Ext¹(Hₙ(X; R), M)` is a torsion module, its image consists of torsion classes. In that
-case the torsion submodule of `Hⁿ⁺¹(X; R, M)` is exactly the image of `Ext¹(Hₙ(X; R), M)`
-(`TopCat.torsion_singularCohomology_eq_range_singularExtToCohomology`), and it is isomorphic to
-`Ext¹(Hₙ(X; R), M)`, since the `Ext` term of the sequence is injective
-(`TopCat.extOneSingularHomologyEquivTorsion`). In particular the two have the same cardinality
-(`TopCat.card_torsion_singularCohomology_eq_card_ext`).
+locates the torsion of singular cohomology. If $`M` is torsion-free, so is
+$`\operatorname{Hom}(H_{n+1}(X; R), M)`, so every torsion class of $`H^{n+1}(X; R, M)` pairs to zero
+with homology and comes from $`\operatorname{Ext}^1`. If moreover
+$`\operatorname{Ext}^1(H_n(X; R), M)` is a torsion module, its image consists of torsion classes. In
+that case the torsion submodule of $`H^{n+1}(X; R, M)` is exactly the image of
+$`\operatorname{Ext}^1(H_n(X; R), M)`
+({forward}`TopCat.torsion_singularCohomology_eq_range_singularExtToCohomology`), and it is
+isomorphic to $`\operatorname{Ext}^1(H_n(X; R), M)`, since the $`\operatorname{Ext}^1` term of the
+sequence is injective ({forward}`TopCat.extOneSingularHomologyEquivTorsion`). In particular the two
+have the same cardinality ({forward}`TopCat.card_torsion_singularCohomology_eq_card_ext`).
 
-For `k = R = M = ℤ` and `Hₙ(X; ℤ)` finitely generated, `Ext¹(Hₙ(X; ℤ), ℤ)` is finite, and this is
-the classical statement that the torsion of `Hⁿ⁺¹(X; ℤ)` is that of `Hₙ(X; ℤ)`, up to isomorphism.
+For $`k = R = M = \mathbb{Z}` and $`H_n(X; \mathbb{Z})` finitely generated,
+$`\operatorname{Ext}^1(H_n(X; \mathbb{Z}), \mathbb{Z})` is finite, and this is the classical
+statement that the torsion of $`H^{n+1}(X; \mathbb{Z})` is that of $`H_n(X; \mathbb{Z})`, up to
+isomorphism.
 
 ## Main results
 
-* `TopCat.torsion_singularCohomology_le_range_singularExtToCohomology`: for torsion-free `M`,
-  every torsion class of `Hⁿ⁺¹(X; R, M)` comes from `Ext¹(Hₙ(X; R), M)`.
-* `TopCat.torsion_singularCohomology_eq_range_singularExtToCohomology`: if moreover
-  `Ext¹(Hₙ(X; R), M)` is a torsion module, the torsion of `Hⁿ⁺¹(X; R, M)` is its image.
-* `TopCat.extOneSingularHomologyEquivTorsion`: under the same hypotheses,
-  `Ext¹(Hₙ(X; R), M) ≃ₗ[k] torsion (Hⁿ⁺¹(X; R, M))`.
-* `TopCat.card_torsion_singularCohomology_eq_card_ext`: the two have the same `Nat.card`.
+* {forward}`TopCat.torsion_singularCohomology_le_range_singularExtToCohomology`: for torsion-free
+  $`M`, every torsion class of $`H^{n+1}(X; R, M)` comes from $`\operatorname{Ext}^1(H_n(X; R), M)`.
+* {forward}`TopCat.torsion_singularCohomology_eq_range_singularExtToCohomology`: if moreover
+  $`\operatorname{Ext}^1(H_n(X; R), M)` is a torsion module, the torsion of $`H^{n+1}(X; R, M)` is
+  its image.
+* {forward}`TopCat.extOneSingularHomologyEquivTorsion`: under the same hypotheses, a $`k`-linear
+  isomorphism from $`\operatorname{Ext}^1(H_n(X; R), M)` onto
+  $`\operatorname{torsion}(H^{n+1}(X; R, M))`.
+* {forward}`TopCat.card_torsion_singularCohomology_eq_card_ext`: the two have the same
+  {name}`Nat.card`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1, Theorem 3.2 and Corollary 3.3.
 -/
 
@@ -57,9 +67,9 @@ variable {k : Type w} [CommRing k]
   [∀ V : ModuleCat.{w} k, HasProjectiveDimensionLE V 1]
   (X : TopCat.{w}) (R M : ModuleCat.{w} k) [Module.Projective k R] [Module.IsTorsionFree k M]
 
-/-- **Torsion classes come from `Ext¹`.** Over a hereditary commutative ring, with a torsion-free
-coefficient module `M`, every torsion class of `Hⁿ⁺¹(X; R, M)` pairs to zero with
-`Hₙ₊₁(X; R)`, hence lies in the image of `Ext¹(Hₙ(X; R), M)`. -/
+/-- *Torsion classes come from $`\operatorname{Ext}^1`.* Over a hereditary commutative ring, with a
+torsion-free coefficient module {lean}`M`, every torsion class of $`H^{n+1}(X; R, M)` pairs to zero
+with $`H_{n+1}(X; R)`, hence lies in the image of $`\operatorname{Ext}^1(H_n(X; R), M)`. -/
 theorem torsion_singularCohomology_le_range_singularExtToCohomology (n : ℕ) :
     Submodule.torsion k (X.singularCohomology R k M (n + 1)) ≤
       LinearMap.range (X.singularExtToCohomology R M n) := by
@@ -76,10 +86,10 @@ theorem torsion_singularCohomology_le_range_singularExtToCohomology (n : ℕ) :
     (hx.trans (smul_zero _).symm)
 
 variable {X R M} in
-/-- **The torsion of singular cohomology.** Over a hereditary commutative ring, with a
-torsion-free coefficient module `M`, if `Ext¹(Hₙ(X; R), M)` is a torsion module then the torsion
-submodule of `Hⁿ⁺¹(X; R, M)` is the image of `Ext¹(Hₙ(X; R), M)` under the universal coefficient
-sequence. -/
+/-- *The torsion of singular cohomology.* Over a hereditary commutative ring, with a torsion-free
+coefficient module {lean}`M`, if $`\operatorname{Ext}^1(H_n(X; R), M)` is a torsion module then the
+torsion submodule of $`H^{n+1}(X; R, M)` is the image of $`\operatorname{Ext}^1(H_n(X; R), M)` under
+the universal coefficient sequence. -/
 theorem torsion_singularCohomology_eq_range_singularExtToCohomology {n : ℕ}
     (h : Module.IsTorsion k
       (Ext.{w} (((singularHomologyFunctor (ModuleCat.{w} k) n).obj R).obj X) M 1)) :
@@ -91,9 +101,11 @@ theorem torsion_singularCohomology_eq_range_singularExtToCohomology {n : ℕ}
   exact ⟨a, by rw [Submonoid.smul_def, ← map_smul, ← Submonoid.smul_def, ha, map_zero]⟩
 
 variable {X R M} in
-/-- Under the hypotheses of `TopCat.torsion_singularCohomology_eq_range_singularExtToCohomology`,
-the `Ext` term of the universal coefficient sequence is an isomorphism
-`Ext¹(Hₙ(X; R), M) ≃ₗ[k] torsion (Hⁿ⁺¹(X; R, M))`. -/
+/-- Under the hypotheses of
+{name}`TopCat.torsion_singularCohomology_eq_range_singularExtToCohomology`, the
+$`\operatorname{Ext}` term of the universal coefficient sequence is an isomorphism
+$`\operatorname{Ext}^1(H_n(X; R), M) \simeq_{k} \operatorname{torsion}(H^{n+1}(X; R, M))` (a
+$`k`-linear equivalence). -/
 def extOneSingularHomologyEquivTorsion {n : ℕ}
     (h : Module.IsTorsion k
       (Ext.{w} (((singularHomologyFunctor (ModuleCat.{w} k) n).obj R).obj X) M 1)) :
@@ -103,8 +115,8 @@ def extOneSingularHomologyEquivTorsion {n : ℕ}
     (LinearEquiv.ofEq _ _ (torsion_singularCohomology_eq_range_singularExtToCohomology h).symm)
 
 variable {X R M} in
-/-- The isomorphism `TopCat.extOneSingularHomologyEquivTorsion` is the `Ext` term of the universal
-coefficient sequence. -/
+/-- The isomorphism {name}`TopCat.extOneSingularHomologyEquivTorsion` is the $`\operatorname{Ext}`
+term of the universal coefficient sequence. -/
 @[simp]
 theorem coe_extOneSingularHomologyEquivTorsion_apply {n : ℕ}
     (h : Module.IsTorsion k
@@ -115,8 +127,9 @@ theorem coe_extOneSingularHomologyEquivTorsion_apply {n : ℕ}
   (rfl)
 
 variable {X R M} in
-/-- Under the hypotheses of `TopCat.torsion_singularCohomology_eq_range_singularExtToCohomology`,
-the torsion submodule of `Hⁿ⁺¹(X; R, M)` has the same `Nat.card` as `Ext¹(Hₙ(X; R), M)`. -/
+/-- Under the hypotheses of
+{name}`TopCat.torsion_singularCohomology_eq_range_singularExtToCohomology`, the torsion submodule of
+$`H^{n+1}(X; R, M)` has the same {name}`Nat.card` as $`\operatorname{Ext}^1(H_n(X; R), M)`. -/
 theorem card_torsion_singularCohomology_eq_card_ext {n : ℕ}
     (h : Module.IsTorsion k
       (Ext.{w} (((singularHomologyFunctor (ModuleCat.{w} k) n).obj R).obj X) M 1)) :

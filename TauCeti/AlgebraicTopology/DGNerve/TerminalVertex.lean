@@ -8,38 +8,42 @@ module
 public import TauCeti.AlgebraicTopology.DGNerve.Boundary
 public import TauCeti.AlgebraicTopology.Quasicategory.TerminalVertex
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Terminal vertices of the differential graded nerve
 
-A vertex `Y` of the differential graded nerve `N_dg(C)` of a dg category `C` is terminal exactly
-when every Hom complex `Hom_C(X, Y)` is acyclic in all degrees `d ≤ 0`. These are the degrees whose
-cohomology gives the homotopy groups `π_{-d}` of the mapping spaces of `N_dg(C)` (Lurie, *Higher
-Algebra*, Remark 1.3.1.12), so the criterion is the dg form of the contractibility of all mapping
-spaces into `Y`. In particular an object whose incoming Hom complexes vanish, such as the zero
-complex in a dg category of cochain complexes, is a terminal vertex; this gives the terminal half of
-the zero objects of the `∞`-categories presented by dg categories of complexes.
+A vertex $`Y` of the differential graded nerve $`N_{\mathrm{dg}}(C)` of a dg category $`C` is
+terminal exactly when every Hom complex $`\operatorname{Hom}_C(X, Y)` is acyclic in all degrees
+$`d \le 0`. These are the degrees whose cohomology gives the homotopy groups $`\pi_{-d}` of the
+mapping spaces of $`N_{\mathrm{dg}}(C)` (Lurie, *Higher Algebra*, Remark 1.3.1.12), so the criterion
+is the dg form of the contractibility of all mapping spaces into $`Y`. In particular an object whose
+incoming Hom complexes vanish, such as the zero complex in a dg category of cochain complexes, is a
+terminal vertex; this gives the terminal half of the zero objects of the $`\infty`-categories
+presented by dg categories of complexes.
 
-A map `∂Δ[n + 1] ⟶ N_dg(C)` amounts to coherences on all proper subsets of the vertices
-satisfying the dg nerve equation (`TauCeti.DGNerve.exists_coherences_of_faces` and
-`TauCeti.DGNerve.Coherences.boundaryHom`). It extends to `Δ[n + 1]` exactly when the obstruction,
-the right-hand side of the dg nerve equation for the one missing coherence, a cycle of degree
-`1 - n` in `Hom_C(X 0, X (n + 1))`, is a boundary
-(`TauCeti.DGNerve.Coherences.exists_simplex_iff_of_boundary`). Every cycle `z` of degree `-m` in
-`Hom_C(X, Y)` arises up to the sign `(-1) ^ (m + 1)` as such an obstruction, for a map out of
-`∂Δ[m + 2]` with vertices `X, Y, …, Y`.
+A map $`\partial\Delta[n + 1] \to N_{\mathrm{dg}}(C)` amounts to coherences on all proper subsets of
+the vertices satisfying the dg nerve equation ({name}`TauCeti.DGNerve.exists_coherences_of_faces`
+and {name}`TauCeti.DGNerve.Coherences.boundaryHom`). It extends to $`\Delta[n + 1]` exactly when the
+obstruction, the right-hand side of the dg nerve equation for the one missing coherence, a cycle of
+degree $`1 - n` in $`\operatorname{Hom}_C(X 0, X (n + 1))`, is a boundary
+({name}`TauCeti.DGNerve.Coherences.exists_simplex_iff_of_boundary`). Every cycle $`z` of degree
+$`-m` in $`\operatorname{Hom}_C(X, Y)` arises up to the sign $`(-1)^{m + 1}` as such an obstruction,
+for a map out of $`\partial\Delta[m + 2]` with vertices $`X, Y, \ldots, Y`.
 
 ## Main results
 
-* `TauCeti.dgNerve.isTerminalVertex_iff`: the vertex at `Y` is terminal if and only if
-  `Hom_C(X, Y)` is exact in every degree `d ≤ 0`, for every object `X`.
-* `TauCeti.dgNerve.isTerminalVertex_of_isZero`: an object all of whose incoming Hom complexes
-  vanish is a terminal vertex.
+* {forward}`TauCeti.dgNerve.isTerminalVertex_iff`: the vertex at $`Y` is terminal if and only if
+  $`\operatorname{Hom}_C(X, Y)` is exact in every degree $`d \le 0`, for every object $`X`.
+* {forward}`TauCeti.dgNerve.isTerminalVertex_of_isZero`: an object all of whose incoming Hom
+  complexes vanish is a terminal vertex.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Remark 1.3.1.12.
-* J. Lurie, *Higher Topos Theory*, §1.2.12.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Remark 1.3.1.12.
+* J. Lurie, _Higher Topos Theory_, §1.2.12.
 -/
 
 public section
@@ -56,7 +60,8 @@ variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C]
 
 namespace dgNerve
 
-/-- The last vertex of a map `∂Δ[n + 1] ⟶ N_dg(C)` is the last vertex of its face `0`. -/
+/-- The last vertex of a map $`\partial\Delta[n + 1] \to N_{\mathrm{dg}}(C)` is the last vertex of
+its face $`0`. -/
 private lemma obj_last_of_map_const {n : ℕ} (σ₀ : (∂Δ[n + 1] : SSet) ⟶ dgNerve R C) {Y : C}
     (hσ₀ : (dgNerve R C).map (SimplexCategory.const ⦋0⦌ ⦋n⦌ (Fin.last n)).op
       (SSet.yonedaEquiv (boundary.ι 0 ≫ σ₀)) = (dgNerveEquiv R C).symm Y) :
@@ -64,8 +69,8 @@ private lemma obj_last_of_map_const {n : ℕ} (σ₀ : (∂Δ[n + 1] : SSet) ⟶
   refine (congrArg (fun x : Simplex R C 0 ↦ x.obj 0) hσ₀).trans ?_
   simp
 
-/-- If every Hom complex into `Y` is exact in all degrees `d ≤ 0`, the vertex at `Y` is
-terminal. -/
+/-- If every Hom complex into {lean}`Y` is exact in all degrees $`d \le 0`, the vertex at {lean}`Y`
+is terminal. -/
 private theorem isTerminalVertex_of_exactAt {Y : C}
     (h : ∀ (X : C) (d : ℤ), d ≤ 0 → (dgHomComplex R X Y).ExactAt d) :
     (dgNerve R C).IsTerminalVertex ((dgNerveEquiv R C).symm Y) := by
@@ -84,17 +89,18 @@ section Sphere
 
 variable {X Y : C} {m : ℕ}
 
-/-- The objects `X, Y, …, Y` of the sphere attached to a cycle of degree `-m` in `Hom_C(X, Y)`. -/
+/-- The objects $`X, Y, \ldots, Y` of the sphere attached to a cycle of degree $`-m` in
+$`\operatorname{Hom}_C(X, Y)`. -/
 private abbrev sphereObj (X Y : C) (m : ℕ) : Fin (m + 3) → C :=
   Fin.cons X fun _ ↦ Y
 
-/-- The totally degenerate `(m + 1)`-simplex at `Y`. -/
+/-- The totally degenerate $`(m + 1)`-simplex at {lean}`Y`. -/
 private noncomputable abbrev degenerate (Y : C) (m : ℕ) : Simplex R C (m + 1) :=
   (Simplex.vertex Y : Simplex R C 0).map ⟨fun _ ↦ 0, monotone_const⟩
 
 open Classical in
-/-- The coherences out of the first vertex of the sphere attached to a cycle `z`: the identity of
-`X`, and `z` on the face opposite to the vertex `1`; all others vanish. -/
+/-- The coherences out of the first vertex of the sphere attached to a cycle {lean}`z`: the identity
+of {lean}`X`, and {lean}`z` on the face opposite to the vertex $`1`; all others vanish. -/
 private noncomputable def sphereRow (z : DGHom R (-(m + 1 : ℕ) + 1) X Y) (j : Fin (m + 3))
     (S : Finset (Fin (m + 3))) (p : ℤ) : DGHom R p (sphereObj X Y m 0) (sphereObj X Y m j) :=
   Fin.cases (motive := fun j ↦ DGHom R p (sphereObj X Y m 0) (sphereObj X Y m j))
@@ -103,9 +109,9 @@ private noncomputable def sphereRow (z : DGHom R (-(m + 1 : ℕ) + 1) X Y) (j : 
       p = -(m + 1 : ℕ) + 1 then castDeg R h.2.2.symm z else 0) j
 
 open Classical in
-/-- The coherences of the sphere attached to a cycle `z`: those out of the first vertex are given
-by `TauCeti.dgNerve.sphereRow`, and those between the other vertices are those of the totally
-degenerate simplex at `Y`. -/
+/-- The coherences of the sphere attached to a cycle {lean}`z`: those out of the first vertex are
+given by {name}`TauCeti.dgNerve.sphereRow`, and those between the other vertices are those of the
+totally degenerate simplex at {lean}`Y`. -/
 private noncomputable def sphereCoh (z : DGHom R (-(m + 1 : ℕ) + 1) X Y) :
     Coherences R (sphereObj X Y m) := fun i j S p _ _ _ ↦
   Fin.cases (motive := fun i ↦ DGHom R p (sphereObj X Y m i) (sphereObj X Y m j))
@@ -159,7 +165,7 @@ private lemma dgDifferential_sphereRow (z : DGHom R (-(m + 1 : ℕ) + 1) X Y)
     · exact map_zero _
 
 /-- The coherences of the sphere between the vertices other than the first one are those of the
-totally degenerate simplex at `Y`. -/
+totally degenerate simplex at {lean}`Y`. -/
 private lemma sphereCoh_comap_succ (z : DGHom R (-(m + 1 : ℕ) + 1) X Y) :
     (sphereCoh z).comap (Fin.strictMono_succ (n := m + 2)) = (degenerate (R := R) Y m).coh := by
   funext i j S p hij hS hp
@@ -259,7 +265,7 @@ private lemma sphereRow_last_of_ne (z : DGHom R (-(m + 1 : ℕ) + 1) X Y) {S : F
   rw [← Fin.succ_last, sphereRow_succ]
   exact dite_eq_right fun h ↦ (hS h.2.1).elim
 
-/-- **The obstruction to filling the sphere attached to a cycle `z`** is `± z`. -/
+/-- *The obstruction to filling the sphere attached to a cycle {lean}`z`* is $`\pm z`. -/
 private lemma boundary_sphereCoh_top (z : DGHom R (-(m + 1 : ℕ) + 1) X Y)
     (hd : (-(m + 1 : ℕ) : ℤ) + #(Ioo 0 (Fin.last (m + 2))) = 0) :
     boundary R (sphereCoh z) 0 (Fin.last (m + 2)) (Ioo 0 (Fin.last (m + 2))) _ (Fin.zero_le _)
@@ -288,7 +294,7 @@ section Faces
 
 variable {m : ℕ} {V : Fin (m + 3) → C}
 
-/-- **Spheres fill at a terminal vertex**: coherences satisfying the dg nerve equation for every
+/-- *Spheres fill at a terminal vertex*: coherences satisfying the dg nerve equation for every
 coherence missing some vertex, ending at a terminal vertex, are the coherences on the boundary of a
 simplex. -/
 private lemma exists_simplex_of_isTerminalVertex (f : Coherences R V)
@@ -332,7 +338,8 @@ private lemma exists_simplex_of_isTerminalVertex (f : Coherences R V)
 
 end Faces
 
-/-- At a terminal vertex `Y`, every cycle of degree `d ≤ 0` in `Hom_C(X, Y)` is a boundary. -/
+/-- At a terminal vertex {lean}`Y`, every cycle of degree $`d \le 0` in
+$`\operatorname{Hom}_C(X, Y)` is a boundary. -/
 private lemma exactAt_of_isTerminalVertex {Y : C}
     (hY : (dgNerve R C).IsTerminalVertex ((dgNerveEquiv R C).symm Y)) (X : C) {d : ℤ}
     (hd : d ≤ 0) : (dgHomComplex R X Y).ExactAt d := by
@@ -359,8 +366,8 @@ private lemma exactAt_of_isTerminalVertex {Y : C}
   -- The objects of the sphere at its first and last vertices are `X` and `Y` by definition.
   exact ⟨_, key g z hg⟩
 
-/-- **Terminal vertices of the differential graded nerve**: the vertex at `Y` is terminal if and
-only if every Hom complex `Hom_C(X, Y)` is exact in all degrees `d ≤ 0`. -/
+/-- *Terminal vertices of the differential graded nerve*: the vertex at {lean}`Y` is terminal if and
+only if every Hom complex $`\operatorname{Hom}_C(X, Y)` is exact in all degrees $`d \le 0`. -/
 theorem isTerminalVertex_iff (Y : C) :
     (dgNerve R C).IsTerminalVertex ((dgNerveEquiv R C).symm Y) ↔
       ∀ (X : C) (d : ℤ), d ≤ 0 → (dgHomComplex R X Y).ExactAt d :=

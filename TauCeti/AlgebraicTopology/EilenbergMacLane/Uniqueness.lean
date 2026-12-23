@@ -6,77 +6,85 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps out of the presentation model of `K(A, n + 2)`, and its uniqueness
+# Maps out of the presentation model of $`K(A, n + 2)`, and its uniqueness
 
-Let `Y = TauCeti.EilenbergMacLane.presentation A n ψ` be the presentation complex of an abelian
-group `A`, built from the wedge `W` of `(n + 2)`-spheres indexed by `A` and a homomorphism
-`ψ : Hₙ₊₂(W; ℤ) → A` by attaching an `(n + 3)`-cell along every map `Sⁿ⁺² → W` whose class lies in
-the kernel of `ψ`. Killing its homotopy groups above dimension `n + 2` gives the `K(A, n + 2)`
-space `K = TauCeti.killHomotopyGroups (n + 3) Y y` of `TauCeti.exists_isEilenbergMacLaneSpace`.
+Let $`Y`, the complex {name}`TauCeti.EilenbergMacLane.presentation` of $`A`, $`n` and $`\psi`, be
+the presentation complex of an abelian group $`A`, built from the wedge $`W` of $`(n + 2)`-spheres
+indexed by $`A` and a homomorphism $`\psi : H_{n+2}(W; \mathbb{Z}) \to A` by attaching an
+$`(n + 3)`-cell along every map $`S^{n+2} \to W` whose class lies in the kernel of $`\psi`. Killing
+its homotopy groups above dimension $`n + 2` gives the $`K(A, n + 2)` space
+{forward_lean}`K = TauCeti.killHomotopyGroups (n + 3) Y y` of
+{name}`TauCeti.exists_isEilenbergMacLaneSpace`.
 
 This file maps this model into other spaces, following Hatcher's Lemma 4.31 and
 Proposition 4.30, by constructing maps on the wedge and extending them with the results of
-`TauCeti.AlgebraicTopology.EilenbergMacLane.Extension`.
+{module}`TauCeti.AlgebraicTopology.EilenbergMacLane.Extension`.
 
-* **Skeletal extension.** For an `(n + 1)`-connected space `Z` and a homomorphism
-  `θ : A → Hₙ₊₂(Z; ℤ)`, there is a based map `f : Y ⟶ Z` whose restriction to the wedge induces
-  `θ ∘ ψ` on `Hₙ₊₂`
-  (`TauCeti.EilenbergMacLane.exists_singularHomologyMap_cellAttachmentIncl_comp_eq`).
-  The generator spheres are sent to representatives of the prescribed classes
-  (`TauCeti.exists_sphereWedge_singularHomologyMap_eq`). The induced map on `Hₙ₊₂` kills the
-  kernel of `ψ`, so the map extends over the relation cells
-  (`TauCeti.EilenbergMacLane.exists_cellAttachmentIncl_comp_eq_iff`).
-* **Uniqueness.** If moreover `ψ` is surjective, `θ` is bijective and `Z` is a `K(G, n + 2)`
-  space, the map on the wedge induces on `Hₙ₊₂` a surjection with kernel the kernel of `ψ`, so it
-  extends to a weak homotopy equivalence `K ⟶ Z`
-  (`TauCeti.EilenbergMacLane.exists_isWeakHomotopyEquivalence_killHomotopyGroups_presentation`,
-  through `exists_killHomotopyGroupsIncl_comp_eq_and_isWeakHomotopyEquivalence` in the namespace
-  `TauCeti.EilenbergMacLane`).
-  Every `K(A, n + 2)` space therefore receives a weak homotopy equivalence from the presentation
-  model realizing any prescribed isomorphism `πₙ₊₂(Z) ≃ A`
-  (`TauCeti.IsEilenbergMacLaneSpace.exists_isWeakHomotopyEquivalence_killHomotopyGroups`), so
-  any two `K(A, n + 2)` spaces have the same weak homotopy type.
-* **Homomorphisms on `πₙ₊₂`.** Into any based space `Z`, every homomorphism out of `πₙ₊₂(Y)` is
-  induced by a based map (`TauCeti.EilenbergMacLane.exists_presentation_mapHom_eq`). A
-  homomorphism `φ` is first realized on the wedge after the surjection `πₙ₊₂(W) → πₙ₊₂(Y)`
-  (`TauCeti.exists_sphereWedge_mapHom_eq`); each relation sphere dies in `πₙ₊₂(Y)`, hence under
-  that map, so the map extends over the relation cells
-  (`TopCat.Hom.nullhomotopic_comp_of_ker_le`). If the homotopy groups of `Z` vanish above
-  dimension `n + 2`, the map extends further over `K`
-  (`TauCeti.EilenbergMacLane.exists_killHomotopyGroups_presentation_mapHom_eq`), and when `Z` is
-  a `K(G, n + 2)` space every isomorphism `πₙ₊₂(K) ≃* πₙ₊₂(Z, z)` is induced by a weak homotopy
-  equivalence `K ⟶ Z`
-  (`exists_killHomotopyGroups_presentation_mapHom_eq_and_isWeakHomotopyEquivalence`,
-  in the namespace `TauCeti.EilenbergMacLane`).
+* *Skeletal extension.* For an $`(n + 1)`-connected space $`Z` and a homomorphism
+  $`\theta : A \to H_{n+2}(Z; \mathbb{Z})`, there is a based map $`f : Y \longrightarrow Z` whose
+  restriction to the wedge induces $`\theta \circ \psi` on $`H_{n+2}`
+  ({forward}`TauCeti.EilenbergMacLane.exists_singularHomologyMap_cellAttachmentIncl_comp_eq`). The
+  generator spheres are sent to representatives of the prescribed classes
+  ({name}`TauCeti.exists_sphereWedge_singularHomologyMap_eq`). The induced map on $`H_{n+2}` kills
+  the kernel of $`\psi`, so the map extends over the relation cells
+  ({name}`TauCeti.EilenbergMacLane.exists_cellAttachmentIncl_comp_eq_iff`).
+* *Uniqueness.* If moreover $`\psi` is surjective, $`\theta` is bijective and $`Z` is a
+  $`K(G, n + 2)` space, the map on the wedge induces on $`H_{n+2}` a surjection with kernel the
+  kernel of $`\psi`, so it extends to a weak homotopy equivalence $`K \longrightarrow Z`
+  ({forward}`TauCeti.EilenbergMacLane.exists_isWeakHomotopyEquivalence_killHomotopyGroups_presentation`,
+  through
+  {name (full := TauCeti.EilenbergMacLane.exists_killHomotopyGroupsIncl_comp_eq_and_isWeakHomotopyEquivalence)}`exists_killHomotopyGroupsIncl_comp_eq_and_isWeakHomotopyEquivalence`
+  in the namespace TauCeti.EilenbergMacLane). Every $`K(A, n + 2)` space therefore receives a weak
+  homotopy equivalence from the presentation model realizing any prescribed isomorphism
+  $`\pi_{n+2}(Z) \simeq A`
+  ({forward}`TauCeti.IsEilenbergMacLaneSpace.exists_isWeakHomotopyEquivalence_killHomotopyGroups`),
+  so any two $`K(A, n + 2)` spaces have the same weak homotopy type.
+* *Homomorphisms on $`\pi_{n+2}`.* Into any based space $`Z`, every homomorphism out of
+  $`\pi_{n+2}(Y)` is induced by a based map
+  ({forward}`TauCeti.EilenbergMacLane.exists_presentation_mapHom_eq`). A homomorphism $`\varphi` is
+  first realized on the wedge after the surjection $`\pi_{n+2}(W) \to \pi_{n+2}(Y)`
+  ({name}`TauCeti.exists_sphereWedge_mapHom_eq`); each relation sphere dies in $`\pi_{n+2}(Y)`,
+  hence under that map, so the map extends over the relation cells
+  ({name}`TopCat.Hom.nullhomotopic_comp_of_ker_le`). If the homotopy groups of $`Z` vanish above
+  dimension $`n + 2`, the map extends further over $`K`
+  ({forward}`TauCeti.EilenbergMacLane.exists_killHomotopyGroups_presentation_mapHom_eq`), and when
+  $`Z` is a $`K(G, n + 2)` space every isomorphism $`\pi_{n+2}(K) \simeq_{*} \pi_{n+2}(Z, z)` is
+  induced by a weak homotopy equivalence $`K \longrightarrow Z`
+  ({forward (full := TauCeti.EilenbergMacLane.exists_killHomotopyGroups_presentation_mapHom_eq_and_isWeakHomotopyEquivalence)}`exists_killHomotopyGroups_presentation_mapHom_eq_and_isWeakHomotopyEquivalence`,
+  in the namespace TauCeti.EilenbergMacLane).
 
-The identification of `πₙ₊₂(K)` with `A` is the one through which the presentation complex is
-built: the Hurewicz isomorphism of the wedge followed by `ψ`. The map realizes the prescribed
-homomorphism `θ` in this sense, on the homology of the wedge.
+The identification of $`\pi_{n+2}(K)` with $`A` is the one through which the presentation complex is
+built: the Hurewicz isomorphism of the wedge followed by $`\psi`. The map realizes the prescribed
+homomorphism $`\theta` in this sense, on the homology of the wedge.
 
 ## Main results
 
-* `TauCeti.EilenbergMacLane.exists_singularHomologyMap_cellAttachmentIncl_comp_eq`: Hatcher's
-  Lemma 4.31 for the presentation complex.
-* `TauCeti.EilenbergMacLane.exists_isWeakHomotopyEquivalence_killHomotopyGroups_presentation`:
-  for a bijection `θ : A → Hₙ₊₂(Z; ℤ)` into a `K(G, n + 2)` space `Z`, there is a weak homotopy
-  equivalence from the presentation model to `Z` whose restriction to the wedge induces `θ ∘ ψ`.
-* `TauCeti.IsEilenbergMacLaneSpace.exists_isWeakHomotopyEquivalence_killHomotopyGroups`: every
-  `K(A, n + 2)` space receives a weak homotopy equivalence from the presentation model, realizing
-  a prescribed isomorphism `πₙ₊₂(Z) ≃ A`.
-* `TauCeti.EilenbergMacLane.exists_presentation_mapHom_eq`: Hatcher's Lemma 4.31 on `πₙ₊₂` for
-  the presentation complex, into any based space.
-* `TauCeti.EilenbergMacLane.exists_killHomotopyGroups_presentation_mapHom_eq`: every
-  homomorphism out of `πₙ₊₂(K)` into `πₙ₊₂(Z, z)` is induced by a based map when the homotopy
-  groups of `Z` vanish above dimension `n + 2`.
-* `exists_killHomotopyGroups_presentation_mapHom_eq_and_isWeakHomotopyEquivalence`
-  (in `TauCeti.EilenbergMacLane`): every isomorphism of `πₙ₊₂(K)` with `πₙ₊₂` of a
-  `K(G, n + 2)` space `Z` is induced by a weak homotopy equivalence `K ⟶ Z`.
+* {forward}`TauCeti.EilenbergMacLane.exists_singularHomologyMap_cellAttachmentIncl_comp_eq`:
+  Hatcher's Lemma 4.31 for the presentation complex.
+* {forward}`TauCeti.EilenbergMacLane.exists_isWeakHomotopyEquivalence_killHomotopyGroups_presentation`:
+  for a bijection $`\theta : A \to H_{n+2}(Z; \mathbb{Z})` into a $`K(G, n + 2)` space $`Z`, there
+  is a weak homotopy equivalence from the presentation model to $`Z` whose restriction to the wedge
+  induces $`\theta \circ \psi`.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.exists_isWeakHomotopyEquivalence_killHomotopyGroups`:
+  every $`K(A, n + 2)` space receives a weak homotopy equivalence from the presentation model,
+  realizing a prescribed isomorphism $`\pi_{n+2}(Z) \simeq A`.
+* {forward}`TauCeti.EilenbergMacLane.exists_presentation_mapHom_eq`: Hatcher's Lemma 4.31 on
+  $`\pi_{n+2}` for the presentation complex, into any based space.
+* {forward}`TauCeti.EilenbergMacLane.exists_killHomotopyGroups_presentation_mapHom_eq`: every
+  homomorphism out of $`\pi_{n+2}(K)` into $`\pi_{n+2}(Z, z)` is induced by a based map when the
+  homotopy groups of $`Z` vanish above dimension $`n + 2`.
+* {forward (full := TauCeti.EilenbergMacLane.exists_killHomotopyGroups_presentation_mapHom_eq_and_isWeakHomotopyEquivalence)}`exists_killHomotopyGroups_presentation_mapHom_eq_and_isWeakHomotopyEquivalence`
+  (in TauCeti.EilenbergMacLane): every isomorphism of $`\pi_{n+2}(K)` with $`\pi_{n+2}` of a
+  $`K(G, n + 2)` space $`Z` is induced by a weak homotopy equivalence $`K \longrightarrow Z`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.2, Lemma 4.31 and Proposition 4.30.
 -/
 
@@ -96,10 +104,11 @@ variable {A : Type} [AddCommGroup A] {n : ℕ}
     (sphereWedge A (n + 2)) →ₗ[ℤ] A}
   {Z : TopCat.{0}} {z : Z}
 
-/-- **Maps out of the presentation complex** (Hatcher, Lemma 4.31). Let `Z` be a space whose
-homotopy groups `πₖ(Z, z)` vanish for `k < n + 2`. For every homomorphism
-`θ : A → Hₙ₊₂(Z; ℤ)` there is a map `f` from the presentation complex to `Z`, sending its base
-point to `z`, whose restriction to the wedge of spheres induces `θ ∘ ψ` on `Hₙ₊₂`. -/
+/-- *Maps out of the presentation complex* (Hatcher, Lemma 4.31). Let {lean}`Z` be a space whose
+homotopy groups $`\pi_k(Z, z)` vanish for $`k < n + 2`. For every homomorphism
+$`\theta : A \to H_{n+2}(Z; \mathbb{Z})` there is a map $`f` from the presentation complex to
+{lean}`Z`, sending its base point to {lean}`z`, whose restriction to the wedge of spheres induces
+$`\theta \circ \psi` on $`H_{n+2}`. -/
 theorem exists_singularHomologyMap_cellAttachmentIncl_comp_eq
     (hZ : ∀ k < n + 2, Subsingleton (π_ k Z z))
     (θ : A →ₗ[ℤ] ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj
@@ -116,11 +125,12 @@ theorem exists_singularHomologyMap_cellAttachmentIncl_comp_eq
   · rw [presentationBase, ← ConcreteCategory.comp_apply, hf, hg]
   · rw [hf, hgθ]
 
-/-- **Uniqueness of `K(A, n + 2)`** (Hatcher, Proposition 4.30). Let `ψ` be surjective, let `Z` be
-a `K(G, n + 2)` space and let `θ : A → Hₙ₊₂(Z; ℤ)` be bijective. There is a weak homotopy
-equivalence `F` from the presentation model `killHomotopyGroups (n + 3) (presentation A n ψ)` of
-`K(A, n + 2)` to `Z`, sending the base point to `z`, whose restriction to the wedge of spheres
-induces `θ ∘ ψ` on `Hₙ₊₂`. -/
+/-- *Uniqueness of $`K(A, n + 2)`* (Hatcher, Proposition 4.30). Let {lean}`ψ` be surjective, let
+{lean}`Z` be a $`K(G, n + 2)` space and let $`\theta : A \to H_{n+2}(Z; \mathbb{Z})` be bijective.
+There is a weak homotopy equivalence $`F` from the presentation model
+{lean}`killHomotopyGroups (n + 3) (presentation A n ψ)` of $`K(A, n + 2)` to {lean}`Z`, sending the
+base point to {lean}`z`, whose restriction to the wedge of spheres induces $`\theta \circ \psi` on
+$`H_{n+2}`. -/
 theorem exists_isWeakHomotopyEquivalence_killHomotopyGroups_presentation
     (hψ : Function.Surjective ψ) {G : Type*} [Group G]
     (hZ : IsEilenbergMacLaneSpace G (n + 2) Z z)
@@ -148,12 +158,12 @@ theorem exists_isWeakHomotopyEquivalence_killHomotopyGroups_presentation
     exact h
   · rw [hF, hgθ]
 
-/-! ### Realizing homomorphisms on `πₙ₊₂` -/
+/-! ### Realizing homomorphisms on $`\pi_{n+2}` -/
 
-/-- **Every homomorphism out of `πₙ₊₂` of the presentation complex is induced by a based map**
-(Hatcher, Lemma 4.31). For every homomorphism `φ : πₙ₊₂(Y) → πₙ₊₂(Z, z)` out of the homotopy group
-of the presentation complex `Y = TauCeti.EilenbergMacLane.presentation A n ψ`, into any based
-space, there is a based map `Y ⟶ Z` inducing `φ`. -/
+/-- *Every homomorphism out of $`\pi_{n+2}` of the presentation complex is induced by a based map*
+(Hatcher, Lemma 4.31). For every homomorphism $`\varphi : \pi_{n+2}(Y) \to \pi_{n+2}(Z, z)` out of
+the homotopy group of the presentation complex $`Y = \operatorname{presentation}(A, n, \psi)`,
+into any based space, there is a based map $`Y \longrightarrow Z` inducing {lean}`φ`. -/
 theorem exists_presentation_mapHom_eq
     (φ : HomotopyGroup (Fin (n + 2)) (presentation A n ψ) (presentationBase A n ψ) →*
       HomotopyGroup (Fin (n + 2)) Z z) :
@@ -186,10 +196,11 @@ theorem exists_presentation_mapHom_eq
   exact congrFun (HomotopyGroup.map_comp_map_of_comp_eq (by rw [← TopCat.hom_comp, hig]) hg rfl
     hgW) b
 
-/-- **Maps out of the presentation model of `K(A, n + 2)` realize every homomorphism on `πₙ₊₂`.**
-Let `K` be the presentation complex with its homotopy groups above dimension `n + 2` killed. If the
-homotopy groups `πₖ(Z, z)` vanish for every `k ≥ n + 3`, every homomorphism
-`πₙ₊₂(K) → πₙ₊₂(Z, z)` is induced by a based map `K ⟶ Z`. -/
+/-- *Maps out of the presentation model of $`K(A, n + 2)` realize every homomorphism on
+$`\pi_{n+2}`.* Let $`K` be the presentation complex with its homotopy groups above dimension
+$`n + 2` killed. If the homotopy groups $`\pi_k(Z, z)` vanish for every $`k \ge n + 3`, every
+homomorphism $`\pi_{n+2}(K) \to \pi_{n+2}(Z, z)` is induced by a based map $`K \longrightarrow Z`.
+-/
 theorem exists_killHomotopyGroups_presentation_mapHom_eq
     (hZ : ∀ k, n + 3 ≤ k → Subsingleton (π_ k Z z))
     (φ : HomotopyGroup (Fin (n + 2))
@@ -218,11 +229,12 @@ theorem exists_killHomotopyGroups_presentation_mapHom_eq
   exact congrFun (HomotopyGroup.map_comp_map_of_comp_eq (by rw [← TopCat.hom_comp, hF]) hFz rfl
     hg) b
 
-/-- **The presentation model maps to every `K(G, n + 2)` space by a weak homotopy equivalence
-realizing any isomorphism on `πₙ₊₂`.** Let `K` be the space obtained from the presentation complex
-by killing its homotopy groups above dimension `n + 2`. For a `K(G, n + 2)` space `Z` and an
-isomorphism `φ : πₙ₊₂(K) ≃* πₙ₊₂(Z, z)`, there is a based weak homotopy equivalence `K ⟶ Z`
-inducing `φ`. Here `ψ` need not be surjective. -/
+/-- *The presentation model maps to every $`K(G, n + 2)` space by a weak homotopy equivalence
+realizing any isomorphism on $`\pi_{n+2}`.* Let $`K` be the space obtained from the presentation
+complex by killing its homotopy groups above dimension $`n + 2`. For a $`K(G, n + 2)` space
+{lean}`Z` and an isomorphism $`\varphi : \pi_{n+2}(K) \simeq_{*} \pi_{n+2}(Z, z)`, there is a based
+weak homotopy equivalence $`K \longrightarrow Z` inducing {lean}`φ`. Here {lean}`ψ` need not be
+surjective. -/
 theorem exists_killHomotopyGroups_presentation_mapHom_eq_and_isWeakHomotopyEquivalence
     {G : Type*} [Group G] (hZ : IsEilenbergMacLaneSpace G (n + 2) Z z)
     (φ : HomotopyGroup (Fin (n + 2))
@@ -247,14 +259,15 @@ theorem exists_killHomotopyGroups_presentation_mapHom_eq_and_isWeakHomotopyEquiv
 end EilenbergMacLane
 
 open EilenbergMacLane in
-/-- **Every `K(A, n + 2)` space receives a weak homotopy equivalence from the presentation
-model.** For a surjection `ψ : Hₙ₊₂(W; ℤ) → A` from the homology of the wedge of spheres, a
-`K(G, n + 2)` space `Z` and an isomorphism `e : πₙ₊₂(Z, z) ≃ A` (making `Z` a `K(A, n + 2)`
-space), there is a weak homotopy equivalence `F` from
-`killHomotopyGroups (n + 3) (presentation A n ψ)` to `Z` sending the base point to `z` and
-realizing `e`: its restriction to the wedge induces `θ ∘ ψ` on `Hₙ₊₂`, where
-`θ : A ≃ πₙ₊₂(Z, z) ≃ Hₙ₊₂(Z; ℤ)` is `e⁻¹` followed by the Hurewicz isomorphism. So any two
-`K(A, n + 2)` spaces have the same weak homotopy type. -/
+/-- *Every $`K(A, n + 2)` space receives a weak homotopy equivalence from the presentation model.*
+For a surjection $`\psi : H_{n+2}(W; \mathbb{Z}) \to A` from the homology of the wedge of spheres, a
+$`K(G, n + 2)` space {lean}`Z` and an isomorphism $`e : \pi_{n+2}(Z, z) \simeq A` (making {lean}`Z`
+a $`K(A, n + 2)` space), there is a weak homotopy equivalence $`F` from
+{lean}`killHomotopyGroups (n + 3) (presentation A n ψ)` to {lean}`Z` sending the base point to
+{lean}`z` and realizing {lean}`e`: its restriction to the wedge induces $`\theta \circ \psi` on
+$`H_{n+2}`, where $`\theta : A \simeq \pi_{n+2}(Z, z) \simeq H_{n+2}(Z; \mathbb{Z})` is $`e^{-1}`
+followed by the Hurewicz isomorphism. So any two $`K(A, n + 2)` spaces have the same weak homotopy
+type. -/
 theorem IsEilenbergMacLaneSpace.exists_isWeakHomotopyEquivalence_killHomotopyGroups
     {A : Type} [AddCommGroup A] {n : ℕ}
     {Z : TopCat.{0}} {z : Z} {G : Type*} [Group G] (hZ : IsEilenbergMacLaneSpace G (n + 2) Z z)

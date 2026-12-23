@@ -11,6 +11,8 @@ import TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue
 import TauCeti.CategoryTheory.Groupoid.SingleObj
 import TauCeti.CategoryTheory.Groupoid.ConnectedFunctor
 
+set_option doc.verso true
+
 /-!
 # Based van Kampen for neighborhood covers
 
@@ -30,8 +32,8 @@ is required to be open.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 1.20.
-* R. Brown, *Topology and Groupoids*, 3rd ed., Section 6.7.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 1.20.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Section 6.7.
 -/
 
 public section
@@ -86,9 +88,9 @@ private theorem exists_natIso_app_base {x : X} (hx : ∀ i, x ∈ U i)
         (ContinuousMap.inclusion (inter_subset_right : U i ∩ U j ⊆ U j)) ⋙ F j)
       hconn (Iso.refl _) hnat)⟩
 
-/-- Transitions `t i j` on the double overlaps satisfying the based-path compatibility equation
-`F i q ≫ t i j y = F j q` for every path `q` from the basepoint to `y` obey the cocycle law
-`t i j ≫ t j k = t i k` at every point of a path connected triple overlap. -/
+/-- Transitions {lean}`t i j` on the double overlaps satisfying the based-path compatibility
+equation $`F i q \gg t i j y = F j q` for every path $`q` from the basepoint to {lean}`y` obey the
+cocycle law $`t i j \gg t j k = t i k` at every point of a path connected triple overlap. -/
 private theorem transition_cocycle {x : X} (hx : ∀ i, x ∈ U i)
     (hTriple : ∀ i j k, IsPathConnected (U i ∩ U j ∩ U k))
     {F : ∀ i, FundamentalGroupoid (U i) ⥤ SingleObj Kˣ}
@@ -302,7 +304,7 @@ private theorem exists_gauge_functors {x : X} (hCover : ∀ y, ∃ i, U i ∈ �
 
 end Transition
 
-/-- **The based van Kampen theorem for a neighborhood cover, in universal-property form.**
+/-- *The based van Kampen theorem for a neighborhood cover, in universal-property form.*
 Pairwise compatible homomorphisms out of the fundamental groups of the cover members extend
 uniquely to the ambient fundamental group. Repeated indices in the triple-intersection
 hypothesis imply path connectedness of the double intersections and individual members. No

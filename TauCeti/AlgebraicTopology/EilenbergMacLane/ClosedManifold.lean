@@ -7,25 +7,29 @@ module
 
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.QuotientProd
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Connectivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aspherical quotients of a product with a closed manifold
 
-For a contractible topological group `A`, a compact simply connected manifold `K` with a topological
-group structure, and a discrete subgroup `Γ` of `A × K`, the quotient `(A × K) ⧸ Γ` has the higher
-homotopy groups of `K` (`Subgroup.isAspherical_quotient_iff`). A compact manifold that is simply
-connected and aspherical is a point (`TauCeti.IsAspherical.subsingleton_of_simplyConnectedSpace`),
-so the quotient is aspherical exactly when it is path connected and `K` is a single point
-(`Subgroup.isAspherical_quotient_iff_subsingleton`). A compact connected Lie group `G` is such a
-quotient `(ℝʳ × K) ⧸ Γ`, with `K` compact, simply connected and semisimple, so `G` is a `K(π, 1)`
-exactly when `K` is trivial. This uses only that `K` is a compact simply connected manifold, not
-its Lie structure.
+For a contractible topological group $`A`, a compact simply connected manifold $`K` with a
+topological group structure, and a discrete subgroup $`\Gamma` of $`A \times K`, the quotient
+$`(A \times K) / \Gamma` has the higher homotopy groups of $`K`
+({name}`Subgroup.isAspherical_quotient_iff`). A compact manifold that is simply connected and
+aspherical is a point ({name}`TauCeti.IsAspherical.subsingleton_of_simplyConnectedSpace`), so the
+quotient is aspherical exactly when it is path connected and $`K` is a single point
+({forward}`Subgroup.isAspherical_quotient_iff_subsingleton`). A compact connected Lie group $`G` is
+such a quotient $`(\mathbb{R}^r \times K) / \Gamma`, with $`K` compact, simply connected and
+semisimple, so $`G` is a $`K(\pi, 1)` exactly when $`K` is trivial. This uses only that $`K` is a
+compact simply connected manifold, not its Lie structure.
 
 ## Main results
 
-* `Subgroup.isAspherical_quotient_iff_subsingleton`: for `A` contractible and `K` a compact
-  simply connected manifold, `(A × K) ⧸ Γ` is aspherical exactly when it is path connected and `K`
-  is a point.
+* {forward}`Subgroup.isAspherical_quotient_iff_subsingleton`: for $`A` contractible and $`K` a
+  compact simply connected manifold, $`(A \times K) / \Gamma` is aspherical exactly when it is path
+  connected and $`K` is a point.
 
 ## References
 
@@ -43,11 +47,12 @@ namespace Subgroup
 variable {A : Type*} {K : Type} [Group A] [Group K] [TopologicalSpace A] [TopologicalSpace K]
   [IsTopologicalGroup A] [IsTopologicalGroup K] (Γ : Subgroup (A × K))
 
-/-- **A quotient of `A × K` with `A` contractible and `K` a closed simply connected manifold is
-aspherical exactly when `K` is a point.** For a discrete subgroup `Γ` of `A × K`, where `K` is a
-compact simply connected topological manifold with a topological group structure, the quotient
-`(A × K) ⧸ Γ` is aspherical exactly when it is path connected and `K` is trivial. Applied to a
-compact connected Lie group `(ℝʳ × K) ⧸ Γ`, this says it is a `K(π, 1)` exactly when `K` is
+/-- *A quotient of $`A \times K` with {lean}`A` contractible and {lean}`K` a closed simply connected
+manifold is aspherical exactly when {lean}`K` is a point.* For a discrete subgroup {lean}`Γ` of
+$`A \times K`, where {lean}`K` is a compact simply connected topological manifold with a topological
+group structure, the quotient $`(A \times K) / \Gamma` is aspherical exactly when it is path
+connected and {lean}`K` is trivial. Applied to a compact connected Lie group
+$`(\mathbb{R}^r \times K) / \Gamma`, this says it is a $`K(\pi, 1)` exactly when {lean}`K` is
 trivial. -/
 theorem isAspherical_quotient_iff_subsingleton {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [ChartedSpace E K] [ContractibleSpace A] [DiscreteTopology Γ]

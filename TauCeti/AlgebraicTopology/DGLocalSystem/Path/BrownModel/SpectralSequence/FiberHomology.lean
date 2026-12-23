@@ -14,99 +14,107 @@ public import TauCeti.AlgebraicTopology.Singular.Fibration.Naturality
 public import TauCeti.AlgebraicTopology.Singular.Fibration.SerreLocalSystem
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second page of the Serre spectral sequence of a fibration
 
-Let `p : E → B` be a Serre fibration and `C ⊆ B` a CW complex containing the path component of
-a point `b`. The classical computation of the second page of the Serre spectral sequence of `p`,
-with the local system of fibre homology `H_q(F) : b' ↦ H_q(p⁻¹(b'); R)` and path transport as its
-monodromy, is
+Let $`p : E \to B` be a Serre fibration and $`C \subseteq B` a CW complex containing the path
+component of a point $`b`. The classical computation of the second page of the Serre spectral
+sequence of $`p`, with the local system of fibre homology $`H_q(F) : b' \mapsto H_q(p^{-1}(b'); R)`
+and path transport as its monodromy, is
 
-`E²_{n,q} ≅ H_n(C; H_q(F)|_C)`.
+$`E^2_{n,q} \cong H_n(C; H_q(F)|_C)`.
 
-This file proves it in every column `n ≥ 0` and every row `q ≥ 0`, for the Serre spectral
-sequence of `p` itself on singular chains
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`), with the same local system
-`TauCeti.TopCat.serreFiberLocalSystemOn` as the identifications of the column `n = 0`
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXZeroIsoTwistedHomology`) and of the row `q = 0`
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`), which hold for every
-Serre fibration over a relative CW complex but only along that column or row. So for a Serre
-fibration over a CW base the whole second page is `E²_{n,q} ≅ H_n(C; H_q(F)|_C)`.
+This file proves it in every column $`n \ge 0` and every row $`q \ge 0`, for the Serre spectral
+sequence of $`p` itself on singular chains
+({forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`), with the same local
+system {name}`TauCeti.TopCat.serreFiberLocalSystemOn` as the identifications of the column $`n = 0`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.ZeroColumn.LocalCoefficients")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXZeroIsoTwistedHomology`)
+and of the row $`q = 0`
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.SecondPage")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology`),
+which hold for every Serre fibration over a relative CW complex but only along that column or row.
+So for a Serre fibration over a CW base the whole second page is
+$`E^2_{n,q} \cong H_n(C; H_q(F)|_C)`.
 
 The identification is first made for a Hurewicz fibration
-(`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology`), as the
+({forward}`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology`), as the
 composite of:
 
-* the isomorphism of the Serre spectral sequence of `p` with that of its Moore-path replacement
-  `E' → B`, induced by the fibre homotopy equivalence `E → E'`
-  (`TauCeti.FiberHomotopyEquiv.isIso_serreSpectralSequenceMapOver`), and the comparison of
-  simplicial with cubical chains (`TauCeti.filteredSpaceCubicalSpectralSequenceIso`);
+* the isomorphism of the Serre spectral sequence of $`p` with that of its Moore-path replacement
+  $`E' \to B`, induced by the fibre homotopy equivalence $`E \to E'`
+  ({name}`TauCeti.FiberHomotopyEquiv.isIso_serreSpectralSequenceMapOver`), and the comparison of
+  simplicial with cubical chains ({name}`TauCeti.filteredSpaceCubicalSpectralSequenceIso`);
 * the identification of the second page of the Serre spectral sequence on cubical chains of
-  `E' → B`, in every column, with the homology of `C` with coefficients in any local system
-  `L` whose fibre at `b` is the homology of the fibre `F'_b` as a representation of the fundamental
-  group (`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology`), which goes through
-  Brown's model of `C`;
-* a change of coefficients (`TopPair.twistedHomologyCoefficientIso`).
+  $`E' \to B`, in every column, with the homology of $`C` with coefficients in any local system $`L`
+  whose fibre at $`b` is the homology of the fibre $`F'_b` as a representation of the fundamental
+  group ({name}`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology`), which goes
+  through Brown's model of $`C`;
+* a change of coefficients ({name}`TopPair.twistedHomologyCoefficientIso`).
 
-The local system `L` is the one of fibre homology. For a lifting function `Λ` of `p`, the
-homology of `C_*(F'_b)` in degree `-q` is the homology `H_q(p⁻¹(b))` of the fibre, with the
-fundamental group acting through the transport of `Λ`
-(`TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq`), and the local system of transport
-of `Λ` on cubical chains is the local system of fibre homology of the Serre fibration `p` on
-singular chains (`TauCeti.TopCat.serreFiberLocalSystemIsoFiberLocalSystem`). A Hurewicz
-fibration has a lifting function (`TauCeti.IsHurewiczFibration.nonempty_liftingFunction`); the
-statement does not depend on its choice.
+The local system $`L` is the one of fibre homology. For a lifting function $`\Lambda` of $`p`, the
+homology of $`C_*(F'_b)` in degree $`-q` is the homology $`H_q(p^{-1}(b))` of the fibre, with the
+fundamental group acting through the transport of $`\Lambda`
+({name}`TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq`), and the local system of
+transport of $`\Lambda` on cubical chains is the local system of fibre homology of the Serre
+fibration $`p` on singular chains ({name}`TauCeti.TopCat.serreFiberLocalSystemIsoFiberLocalSystem`).
+A Hurewicz fibration has a lifting function
+({name}`TauCeti.IsHurewiczFibration.nonempty_liftingFunction`); the statement does not depend on its
+choice.
 
-A Serre fibration need not have a lifting function, and the inclusion `E → E'` into its Moore-path
-replacement need not be a fibre homotopy equivalence. It is still a weak homotopy equivalence on
-every fibre, so it induces an isomorphism of Serre spectral sequences
-(`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver_mooreReplacementIncl`) and an isomorphism of
-the local systems of fibre homology
-(`TauCeti.TopCat.isIso_serreFiberLocalSystemOnMap_mooreReplacementIncl`). The end point map
-`E' → B` is a Hurewicz fibration (`TauCeti.MooreReplacement.isHurewiczFibration_endpoint`), so
-the identification for Hurewicz fibrations applies to it, and these two isomorphisms carry it to
-`p` (`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`).
+A Serre fibration need not have a lifting function, and the inclusion $`E \to E'` into its
+Moore-path replacement need not be a fibre homotopy equivalence. It is still a weak homotopy
+equivalence on every fibre, so it induces an isomorphism of Serre spectral sequences
+({name}`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver_mooreReplacementIncl`) and an isomorphism
+of the local systems of fibre homology
+({name}`TauCeti.TopCat.isIso_serreFiberLocalSystemOnMap_mooreReplacementIncl`). The end point map
+$`E' \to B` is a Hurewicz fibration ({name}`TauCeti.MooreReplacement.isHurewiczFibration_endpoint`),
+so the identification for Hurewicz fibrations applies to it, and these two isomorphisms carry it to
+$`p` ({forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`).
 
-The identification is natural in maps over `B`. A map `h : E → E''` over `B` between Serre
-fibrations acts on `E²_{n,q}` as the change of coefficients along the morphism
-`H_q(p⁻¹(b'); R) ⟶ H_q(p''⁻¹(b'); R)` of local systems of fibre homology that it induces
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`), in every
-column and every row. For Hurewicz fibrations
-(`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`)
+The identification is natural in maps over $`B`. A map $`h : E \to E''` over $`B` between Serre
+fibrations acts on $`E^2_{n,q}` as the change of coefficients along the morphism
+$`H_q(p^{-1}(b'); R) \to H_q(p''^{-1}(b'); R)` of local systems of fibre homology that it induces
+({forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`), in
+every column and every row. For Hurewicz fibrations
+({forward}`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`)
 this combines the naturality of Brown's identification on cubical chains of the Moore-path
-replacements (`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`)
-with the naturality of the identification of the cohomology of the fibre chains with fibre homology
-(`TauCeti.fiberLocalSystemCohomologyEquiv_fiberLocalSystemMap_app`) and of the comparison of
+replacements
+({name}`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`) with the
+naturality of the identification of the cohomology of the fibre chains with fibre homology
+({name}`TauCeti.fiberLocalSystemCohomologyEquiv_fiberLocalSystemMap_app`) and of the comparison of
 simplicial and cubical fibre homology
-(`CommSq.serreFiberLocalSystemMap_comp_serreFiberLocalSystemIsoFiberLocalSystem_hom`).
-A Serre fibration is then reduced to its Moore-path replacement, on which `h` acts by
-`TauCeti.MooreReplacement.mapOver`.
+({name (full := CategoryTheory.CommSq.serreFiberLocalSystemMap_comp_serreFiberLocalSystemIsoFiberLocalSystem_hom)}`CommSq.serreFiberLocalSystemMap_comp_serreFiberLocalSystemIsoFiberLocalSystem_hom`).
+A Serre fibration is then reduced to its Moore-path replacement, on which $`h` acts by
+{name}`TauCeti.MooreReplacement.mapOver`.
 
 ## Main definitions
 
-* `TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology`: for a Hurewicz
-  fibration `p`, the object `E²_{n,q}` of the second page of the Serre spectral sequence is
-  `H_n(C; H_q(F)|_C)`, in every column `n` and every row `q`, through a lifting function of `p`.
-* `TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`: the same for a Serre
-  fibration `p`, through its Moore-path replacement.
+* {forward}`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology`: for a
+  Hurewicz fibration $`p`, the object $`E^2_{n,q}` of the second page of the Serre spectral sequence
+  is $`H_n(C; H_q(F)|_C)`, in every column $`n` and every row $`q`, through a lifting function of
+  $`p`.
+* {forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology`: the same for a Serre
+  fibration $`p`, through its Moore-path replacement.
 
 ## Main results
 
-* `TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology_eq`,
-  `TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology_eq`: the isomorphisms are the
-  composites of the comparisons above.
-* `TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`,
-  `TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`: they carry
-  the map induced on the second page by a map over `B` to the change of coefficients along the
-  induced morphism of local systems of fibre homology.
+* {forward}`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology_eq`,
+  {forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology_eq`: the isomorphisms
+  are the composites of the comparisons above.
+* {forward}`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`,
+  {forward}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`: they
+  carry the map induced on the second page by a map over $`B` to the change of coefficients along
+  the induced morphism of local systems of fibre homology.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
-* A. Hatcher, *Spectral Sequences*, Chapter 1, Theorem 1.3 and its form with local coefficients.
+* A. Hatcher, _Spectral Sequences_, Chapter 1, Theorem 1.3 and its form with local coefficients.
 -/
 
 public section
@@ -126,14 +134,14 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
 
 namespace IsHurewiczFibration
 
-/-- **The second page of the Serre spectral sequence of a Hurewicz fibration.** Let `C ⊆ B` be a
-CW complex containing the path component of `b`, with Moore paths `τ` from `b` to the centres of
-its cells, and `p : E → B` a Hurewicz fibration. The object at `pq` of the second page (Mathlib's
-page `3`) of the Serre spectral sequence of `p` on singular chains, with `pq.2 = n - 1` and
-`pq.1 + pq.2 = -(q + n)`, which is the classical `E²_{n,q}`, is the singular homology
-`H_n(C; H_q(F)|_C)` of `C` with coefficients in the local system of fibre homology
-`b' ↦ H_q(p⁻¹(b'); R)` of `p`, restricted to `C`. This holds in every column `n` and every row
-`q`. -/
+/-- *The second page of the Serre spectral sequence of a Hurewicz fibration.* Let $`C \subseteq B`
+be a CW complex containing the path component of {lean}`b`, with Moore paths {lean}`τ` from
+{lean}`b` to the centres of its cells, and $`p : E \to B` a Hurewicz fibration. The object at
+{lean}`pq` of the second page (Mathlib's page $`3`) of the Serre spectral sequence of {lean}`p` on
+singular chains, with {lean}`pq.2 = n - 1` and {lean}`pq.1 + pq.2 = -(q + n)`, which is the
+classical $`E^2_{n,q}`, is the singular homology $`H_n(C; H_q(F)|_C)` of {lean}`C` with coefficients
+in the local system of fibre homology $`b' \mapsto H_q(p^{-1}(b'); R)` of {lean}`p`, restricted to
+{lean}`C`. This holds in every column {lean}`n` and every row {lean}`q`. -/
 def serreSpectralSequenceSecondPageXIsoTwistedHomology (hp : IsHurewiczFibration.{0} p)
     (n q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -(q + n)) :
     ((TopCat.serreSpectralSequence C (TopCat.ofHom p) R).page 3).X pq ≅
@@ -157,16 +165,16 @@ def serreSpectralSequenceSecondPageXIsoTwistedHomology (hp : IsHurewiczFibration
           (mem_serreFibrations (p := TopCat.ofHom p) hp) q Λ R).symm)
       n
 
-/-- `TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology` is the
+/-- {name}`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology` is the
 composite, on the second page, of the isomorphism of Serre spectral sequences induced by the fibre
-homotopy equivalence `TauCeti.MooreReplacement.fiberHomotopyEquiv` from `p` to its Moore-path
-replacement and of the inverse of the comparison
-`TauCeti.filteredSpaceCubicalSpectralSequenceIso` of cubical and simplicial chains, followed by
-`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology` for the identification
-`TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq` of the coefficients with fibre
+homotopy equivalence {name}`TauCeti.MooreReplacement.fiberHomotopyEquiv` from {lean}`p` to its
+Moore-path replacement and of the inverse of the comparison
+{name}`TauCeti.filteredSpaceCubicalSpectralSequenceIso` of cubical and simplicial chains, followed
+by {name}`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology` for the identification
+{name}`TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq` of the coefficients with fibre
 homology, and the change of coefficients along
-`TauCeti.TopCat.serreFiberLocalSystemIsoFiberLocalSystem`, all for the lifting function of `p`
-chosen by `TauCeti.IsHurewiczFibration.nonempty_liftingFunction`. -/
+{name}`TauCeti.TopCat.serreFiberLocalSystemIsoFiberLocalSystem`, all for the lifting function of
+{lean}`p` chosen by {name}`TauCeti.IsHurewiczFibration.nonempty_liftingFunction`. -/
 theorem serreSpectralSequenceSecondPageXIsoTwistedHomology_eq (hp : IsHurewiczFibration.{0} p)
     (n q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -(q + n)) :
     hp.serreSpectralSequenceSecondPageXIsoTwistedHomology R τ hC n q pq hb ha =
@@ -193,14 +201,14 @@ end IsHurewiczFibration
 
 namespace TopCat
 
-/-- **The second page of the Serre spectral sequence of a Serre fibration.** Let `C ⊆ B` be a CW
-complex containing the path component of `b`, with Moore paths `τ` from `b` to the centres of its
-cells, and `p : E → B` a Serre fibration. The object at `pq` of the second page (Mathlib's page
-`3`) of the Serre spectral sequence of `p` on singular chains, with `pq.2 = n - 1` and
-`pq.1 + pq.2 = -(q + n)`, which is the classical `E²_{n,q}`, is the singular homology
-`H_n(C; H_q(F)|_C)` of `C` with coefficients in the local system of fibre homology
-`b' ↦ H_q(p⁻¹(b'); R)` of `p`, restricted to `C`. This holds in every column `n` and every row
-`q`. -/
+/-- *The second page of the Serre spectral sequence of a Serre fibration.* Let $`C \subseteq B` be a
+CW complex containing the path component of {lean}`b`, with Moore paths {lean}`τ` from {lean}`b` to
+the centres of its cells, and $`p : E \to B` a Serre fibration. The object at {lean}`pq` of the
+second page (Mathlib's page $`3`) of the Serre spectral sequence of {lean}`p` on singular chains,
+with {lean}`pq.2 = n - 1` and {lean}`pq.1 + pq.2 = -(q + n)`, which is the classical $`E^2_{n,q}`,
+is the singular homology $`H_n(C; H_q(F)|_C)` of {lean}`C` with coefficients in the local system of
+fibre homology $`b' \mapsto H_q(p^{-1}(b'); R)` of {lean}`p`, restricted to {lean}`C`. This holds in
+every column {lean}`n` and every row {lean}`q`. -/
 def serreSpectralSequenceSecondPageXIsoTwistedHomology (hp : serreFibrations (TopCat.ofHom p))
     (n q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1) (ha : pq.1 + pq.2 = -(q + n)) :
     ((serreSpectralSequence C (TopCat.ofHom p) R).page 3).X pq ≅
@@ -220,12 +228,12 @@ def serreSpectralSequenceSecondPageXIsoTwistedHomology (hp : serreFibrations (To
       (asIso (serreFiberLocalSystemOnMap (B := TopCat.of B) C R hp
         (mem_serreFibrations_endpoint p) (TopCat.hom_ext (endpoint_comp_incl p)) q)).symm n
 
-/-- `TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology` is the composite, on the
-second page, of the isomorphism of Serre spectral sequences induced by the inclusion `E → E'` of
-`p` into its Moore-path replacement, of
-`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology` for the end point
-map `E' → B`, and of the change of coefficients along the inverse of the isomorphism of local
-systems of fibre homology induced by the inclusion. -/
+/-- {name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology` is the composite, on
+the second page, of the isomorphism of Serre spectral sequences induced by the inclusion $`E \to E'`
+of {lean}`p` into its Moore-path replacement, of
+{name}`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology` for the end
+point map $`E' \to B`, and of the change of coefficients along the inverse of the isomorphism of
+local systems of fibre homology induced by the inclusion. -/
 theorem serreSpectralSequenceSecondPageXIsoTwistedHomology_eq
     (hp : serreFibrations (TopCat.ofHom p)) (n q : ℕ) (pq : ℤ × ℤ) (hb : pq.2 = n - 1)
     (ha : pq.1 + pq.2 = -(q + n)) :
@@ -251,8 +259,8 @@ section Naturality
 
 variable {E'' : Type} [TopologicalSpace E''] {p'' : C(E'', B)}
 
-/-- The morphism of local systems of cubical fibre homology induced by a map `h` over `B`, for
-lifting functions `Λ` and `Λ''` of `p` and `p''`. -/
+/-- The morphism of local systems of cubical fibre homology induced by a map {lean}`h` over
+{lean}`B`, for lifting functions {lean}`Λ` and {lean}`Λ''` of {lean}`p` and {lean}`p''`. -/
 private def fiberLocalSystemMapOver (Λ : LiftingFunction (TopCat.ofHom p).hom)
     (Λ'' : LiftingFunction (TopCat.ofHom p'').hom) (h : C(E, E'')) (hh : p''.comp h = p) (q : ℕ) :
     fiberLocalSystem Λ R q ⟶ fiberLocalSystem Λ'' R q :=
@@ -265,7 +273,8 @@ private def fiberLocalSystemMapOver (Λ : LiftingFunction (TopCat.ofHom p).hom)
 
 omit [T2Space B] in
 /-- Under the identifications of fibre homology with the cohomology of the DG local systems, the
-morphism `fiberLocalSystemMapOver` is the map induced by `TauCeti.fibrationLocalSystemMap`. -/
+morphism {name}`fiberLocalSystemMapOver` is the map induced by
+{name}`TauCeti.fibrationLocalSystemMap`. -/
 private theorem fiberLocalSystemMapOver_app_symm (Λ : LiftingFunction (TopCat.ofHom p).hom)
     (Λ'' : LiftingFunction (TopCat.ofHom p'').hom) (h : C(E, E'')) (hh : p''.comp h = p) (q : ℕ)
     {k : ℤ} (hk : k = -(q : ℤ))
@@ -295,9 +304,9 @@ private theorem fiberLocalSystemMapOver_app_symm (Λ : LiftingFunction (TopCat.o
   simp only [TopCat.hom_ofHom]
 
 omit [T2Space B] [CWComplex C] in
-/-- Restricted to `C`, `fiberLocalSystemMapOver` corresponds to
-`TauCeti.TopCat.serreFiberLocalSystemOnMap` under the comparisons of simplicial and cubical fibre
-homology. -/
+/-- Restricted to {lean}`C`, {name}`fiberLocalSystemMapOver` corresponds to
+{name}`TauCeti.TopCat.serreFiberLocalSystemOnMap` under the comparisons of simplicial and cubical
+fibre homology. -/
 private theorem pullback_map_fiberLocalSystemMapOver_comp
     (hp : TopCat.serreFibrations (TopCat.ofHom p))
     (hp'' : TopCat.serreFibrations (TopCat.ofHom p''))
@@ -334,9 +343,10 @@ private theorem pullback_map_fiberLocalSystemMapOver_comp
   rfl
 
 omit [CWComplex C] in
-/-- On Serre spectral sequences, a map `h` over `B` followed by the inclusion of `p''` into its
-Moore-path replacement and the comparison with cubical chains is the inclusion of `p`, the
-comparison with cubical chains, and the map `mapOver h hh` of the Moore-path replacements. -/
+/-- On Serre spectral sequences, a map {lean}`h` over {lean}`B` followed by the inclusion of
+{lean}`p''` into its Moore-path replacement and the comparison with cubical chains is the inclusion
+of {lean}`p`, the comparison with cubical chains, and the map {lean}`mapOver h hh` of the Moore-path
+replacements. -/
 private theorem serreSpectralSequenceMapOver_comp_comp_inv_eq {D : Set B} [RelCWComplex C D]
     (h : C(E, E'')) (hh : p''.comp h = p) :
     TopCat.serreSpectralSequenceMapOver C R (p := TopCat.ofHom p) (p' := TopCat.ofHom p'')
@@ -362,14 +372,15 @@ private theorem serreSpectralSequenceMapOver_comp_comp_inv_eq {D : Set B} [RelCW
 
 namespace IsHurewiczFibration
 
-/-- **The second page of the Serre spectral sequence of a Hurewicz fibration, as homology with
-local coefficients, is natural in maps over the base.** Let `h : E → E''` be a map over `B`
-between Hurewicz fibrations `p` and `p''`. The identifications `E²_{n,q} ≅ H_n(C; H_q(F)|_C)` of
-`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology` carry the morphism
-of Serre spectral sequences induced by `h` to the change of coefficients along the morphism
-`TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems of fibre homology, which acts on
-the fibre over each point `b` of `C` by the map `H_q(p⁻¹(b); R) ⟶ H_q(p''⁻¹(b); R)` induced by
-`h`. -/
+/-- *The second page of the Serre spectral sequence of a Hurewicz fibration, as homology with local
+coefficients, is natural in maps over the base.* Let $`h : E \to E''` be a map over {lean}`B`
+between Hurewicz fibrations {lean}`p` and {lean}`p''`. The identifications
+$`E^2_{n,q} \cong H_n(C; H_q(F)|_C)` of
+{name}`TauCeti.IsHurewiczFibration.serreSpectralSequenceSecondPageXIsoTwistedHomology` carry the
+morphism of Serre spectral sequences induced by {lean}`h` to the change of coefficients along the
+morphism {name}`TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems of fibre homology,
+which acts on the fibre over each point {lean}`b` of {lean}`C` by the map
+$`H_q(p^{-1}(b); R) \to H_q(p''^{-1}(b); R)` induced by {lean}`h`. -/
 @[reassoc]
 theorem serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality
     (hp : IsHurewiczFibration.{0} p) (hp'' : IsHurewiczFibration.{0} p'') (h : C(E, E''))
@@ -428,15 +439,16 @@ end IsHurewiczFibration
 
 namespace TopCat
 
-/-- **The second page of the Serre spectral sequence of a Serre fibration, as homology with local
-coefficients, is natural in maps over the base.** Let `C ⊆ B` be a CW complex containing the path
-component of `b` and `h : E → E''` a map over `B` between Serre fibrations `p` and `p''`. The
-identifications `E²_{n,q} ≅ H_n(C; H_q(F)|_C)` of
-`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology` carry the morphism of Serre
-spectral sequences induced by `h` to the change of coefficients along the morphism
-`TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems of fibre homology, which acts on
-the fibre over each point `b'` of `C` by the map `H_q(p⁻¹(b'); R) ⟶ H_q(p''⁻¹(b'); R)` induced by
-`h`. This holds in every column `n` and every row `q`. -/
+/-- *The second page of the Serre spectral sequence of a Serre fibration, as homology with local
+coefficients, is natural in maps over the base.* Let $`C \subseteq B` be a CW complex containing the
+path component of {lean}`b` and $`h : E \to E''` a map over {lean}`B` between Serre fibrations
+{lean}`p` and {lean}`p''`. The identifications $`E^2_{n,q} \cong H_n(C; H_q(F)|_C)` of
+{name}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology` carry the morphism of
+Serre spectral sequences induced by {lean}`h` to the change of coefficients along the morphism
+{name}`TauCeti.TopCat.serreFiberLocalSystemOnMap` of the local systems of fibre homology, which acts
+on the fibre over each point $`b'` of {lean}`C` by the map
+$`H_q(p^{-1}(b'); R) \to H_q(p''^{-1}(b'); R)` induced by {lean}`h`. This holds in every column
+{lean}`n` and every row {lean}`q`. -/
 @[reassoc]
 theorem serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality
     (hp : serreFibrations (TopCat.ofHom p)) (hp'' : serreFibrations (TopCat.ofHom p''))

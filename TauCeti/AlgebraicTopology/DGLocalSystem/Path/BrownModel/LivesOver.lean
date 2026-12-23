@@ -9,72 +9,76 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.TopCell
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.SpectralSequence.TopColumn
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Basic
 public import TauCeti.AlgebraicTopology.Singular.Fibration.TopCell
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes living over the fundamental class, read on Brown's twisted complex
 
-Let `C ⊆ B` be a CW complex whose `n`-skeleton is all of `B` and which has a single `n`-cell `j`,
-as for a closed connected `n`-manifold with a suitable CW structure, and let `p : E → B` be a map
-with Moore-path replacement `E' → B` and fibre `F'_b` over the base point. Brown's model `M` of the
-chains on the Moore paths from `b` (`TauCeti.brownModel`) gives the fibration comparison
+Let $`C \subseteq B` be a CW complex whose $`n`-skeleton is all of $`B` and which has a single
+$`n`-cell $`j`, as for a closed connected $`n`-manifold with a suitable CW structure, and let
+$`p : E \to B` be a map with Moore-path replacement $`E' \to B` and fibre $`F'_b` over the base
+point. Brown's model $`M` of the chains on the Moore paths from $`b` ({name}`TauCeti.brownModel`)
+gives the fibration comparison
 
-`Ψ : C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m → C_*(E')`,
+$`\Psi : C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m \to C_*(E')`,
 
 a quasi-isomorphism from the twisted complex with coefficients in the chains on the fibre to the
-cubical chains of `E'`. This file identifies, on a cycle `u` of the twisted complex, the classes of
-the total space living over the fundamental class of the base
-(`TauCeti.LivesOverFundamentalClass`, localization at the fibre over the centre of the top cell):
-the class of `Ψ u` lives over the fundamental class exactly when the component of `u` at the top
-cell is not a boundary of `C_*(F'_b)`. For a Hurewicz fibration `p` the inclusion `E → E'` is a
-fibre homotopy equivalence over `B`, which preserves and reflects living over the fundamental class,
-so the same criterion holds for the classes of `E` itself. This is the chain characterization of
-Barraud, Damian, Humilière and Oancea (Proposition 2.5) for the DG local system of chains on the
-fibre (their Example 2.4), over an arbitrary commutative ring.
+cubical chains of $`E'`. This file identifies, on a cycle $`u` of the twisted complex, the classes
+of the total space living over the fundamental class of the base
+({name}`TauCeti.LivesOverFundamentalClass`, localization at the fibre over the centre of the top
+cell): the class of $`\Psi u` lives over the fundamental class exactly when the component of $`u` at
+the top cell is not a boundary of $`C_*(F'_b)`. For a Hurewicz fibration $`p` the inclusion
+$`E \to E'` is a fibre homotopy equivalence over $`B`, which preserves and reflects living over the
+fundamental class, so the same criterion holds for the classes of $`E` itself. This is the chain
+characterization of Barraud, Damian, Humilière and Oancea (Proposition 2.5) for the DG local system
+of chains on the fibre (their Example 2.4), over an arbitrary commutative ring.
 
-The criterion holds for every Brown model `M` at `b` whose generators have index at most `n`, with a
-single generator `x` of index `n` in place of the top cell: the class of `Ψ_M u` lives over the
-fundamental class exactly when the component of `u` at `x` is not a boundary
-(`TauCeti.BrownModel.livesOverFundamentalClass_endpoint_iff_notMem_range`,
-`TauCeti.BrownModel.livesOverFundamentalClass_iff_notMem_range`). The generators of `M` need not be
-the cells of `C`; for the Barraud–Cornea cocycle of a Morse function with a unique maximum they are
-its critical points, and `x` is the maximum. Brown's model of `C` is the case `x = j`, where
-`TauCeti.le_of_subset_skeletonLT` bounds the indices of the generators.
+The criterion holds for every Brown model $`M` at $`b` whose generators have index at most $`n`,
+with a single generator $`x` of index $`n` in place of the top cell: the class of $`\Psi_M u` lives
+over the fundamental class exactly when the component of $`u` at $`x` is not a boundary
+({forward}`TauCeti.BrownModel.livesOverFundamentalClass_endpoint_iff_notMem_range`,
+{forward}`TauCeti.BrownModel.livesOverFundamentalClass_iff_notMem_range`). The generators of $`M`
+need not be the cells of $`C`; for the Barraud–Cornea cocycle of a Morse function with a unique
+maximum they are its critical points, and $`x` is the maximum. Brown's model of $`C` is the case
+$`x = j`, where {name}`TauCeti.le_of_subset_skeletonLT` bounds the indices of the generators.
 
 The proof joins three statements. Brown's theorem in the form
-`TauCeti.BrownModel.mem_range_iff_exists_sub_fibrationComparison_mem` says that `Ψ_M u` is
-homologous to a chain over the preimage of the `(n - 1)`-skeleton exactly when the component of `u`
-at `x` is a boundary. The comparison of cubical and singular relative homology
-(`TopPair.singularHomologyπ_singularCubicalHomologyIso_inv_eq_zero_iff`) reads this as the
-vanishing of the singular class of `Ψ u` relative to that preimage. Finally, for a Serre fibration
-over such a complex, a class lives over the fundamental class at the centre of `j` exactly when it
-does not vanish relative to the preimage of the `(n - 1)`-skeleton
-(`TauCeti.TopCat.livesOverFundamentalClass_iff_singularHomologyπ_ne_zero`); the end point map of
-the Moore-path replacement is a Hurewicz fibration, hence a Serre fibration.
+{name}`TauCeti.BrownModel.mem_range_iff_exists_sub_fibrationComparison_mem` says that $`\Psi_M u` is
+homologous to a chain over the preimage of the $`(n - 1)`-skeleton exactly when the component of
+$`u` at $`x` is a boundary. The comparison of cubical and singular relative homology
+({name}`TopPair.singularHomologyπ_singularCubicalHomologyIso_inv_eq_zero_iff`) reads this as the
+vanishing of the singular class of $`\Psi u` relative to that preimage. Finally, for a Serre
+fibration over such a complex, a class lives over the fundamental class at the centre of $`j`
+exactly when it does not vanish relative to the preimage of the $`(n - 1)`-skeleton
+({name}`TauCeti.TopCat.livesOverFundamentalClass_iff_singularHomologyπ_ne_zero`); the end point map
+of the Moore-path replacement is a Hurewicz fibration, hence a Serre fibration.
 
-The same classes are those detected on the top column `E^∞_{n,*}` of the limit page of the index
-spectral sequence of the twisted complex: the component of a cycle `u` at the only top cell `j` is
-a boundary exactly when the class of `u` vanishes there
-(`RowFiniteTwistingCocycle.indexToTopColumnEInfty_eq_zero_iff_topComponentCohomology_eq_zero`).
+The same classes are those detected on the top column $`E^{\infty}_{n,\cdot}` of the limit page of
+the index spectral sequence of the twisted complex: the component of a cycle $`u` at the only top
+cell $`j` is a boundary exactly when the class of $`u` vanishes there
+({name (full := TauCeti.RowFiniteTwistingCocycle.indexToTopColumnEInfty_eq_zero_iff_topComponentCohomology_eq_zero)}`RowFiniteTwistingCocycle.indexToTopColumnEInfty_eq_zero_iff_topComponentCohomology_eq_zero`).
 So a class lives over the fundamental class exactly when it is detected on that top column, the
-characterization of Barraud, Damian, Humilière and Oancea (Proposition 2.6), and this holds on
-every Brown model with a single generator of top index
-(`TauCeti.BrownModel.livesOverFundamentalClass_iff_indexToTopColumnEInfty_ne_zero`).
+characterization of Barraud, Damian, Humilière and Oancea (Proposition 2.6), and this holds on every
+Brown model with a single generator of top index
+({forward}`TauCeti.BrownModel.livesOverFundamentalClass_iff_indexToTopColumnEInfty_ne_zero`).
 
 ## Main results
 
-* `TauCeti.BrownModel.livesOverFundamentalClass_endpoint_iff_notMem_range`,
-  `TauCeti.BrownModel.livesOverFundamentalClass_iff_notMem_range`: the criterion for every Brown
-  model with a single generator of top index, for the classes of `E'` and of `E`.
-* `TauCeti.BrownModel.livesOverFundamentalClass_endpoint_iff_indexToTopColumnEInfty_ne_zero`,
-  `TauCeti.BrownModel.livesOverFundamentalClass_iff_indexToTopColumnEInfty_ne_zero`: the same
-  classes are those detected on the top column of the index spectral sequence of such a model.
+* {forward}`TauCeti.BrownModel.livesOverFundamentalClass_endpoint_iff_notMem_range`,
+  {forward}`TauCeti.BrownModel.livesOverFundamentalClass_iff_notMem_range`: the criterion for every
+  Brown model with a single generator of top index, for the classes of $`E'` and of $`E`.
+* {forward}`TauCeti.BrownModel.livesOverFundamentalClass_endpoint_iff_indexToTopColumnEInfty_ne_zero`,
+  {forward}`TauCeti.BrownModel.livesOverFundamentalClass_iff_indexToTopColumnEInfty_ne_zero`: the
+  same classes are those detected on the top column of the index spectral sequence of such a model.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4, Definition 2.3, Propositions 2.5
   and 2.6, and Lemma 2.9.
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public section
@@ -95,16 +99,17 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
   {p : C(E, B)}
 
 include hτ in
-/-- **The chain characterization of classes living over the fundamental class, on the Moore-path
-replacement, for every Brown model** (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the
-chains on the fibre). Let `C ⊆ B` be a CW complex whose `n`-skeleton is all of `B`, with a single
-`n`-cell `j`, and `p : E → B` a map. Let `M` be a Brown model at `b` whose generators have index at
-most `n`, with a single generator `x` of index `n`, such as the Barraud–Cornea cocycle of a Morse
-function with a unique maximum. Let `u` be a cycle of the twisted complex of `M` with coefficients
-in the chains on the fibre `F'_b`, whose image under the fibration comparison `Ψ_M` is a cubical
-`k`-cycle `z` of the Moore-path replacement `E'`. Then the singular class of `z` lives over the
-fundamental class at the centre of `j`, for the end point map `E' → B`, exactly when the component
-of `u` at `x` is not a boundary of the chains on `F'_b`. -/
+/-- *The chain characterization of classes living over the fundamental class, on the Moore-path
+replacement, for every Brown model* (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the
+chains on the fibre). Let $`C \subseteq B` be a CW complex whose {lean}`n`-skeleton is all of
+{lean}`B`, with a single {lean}`n`-cell {lean}`j`, and $`p : E \to B` a map. Let {lean}`M` be a
+Brown model at {lean}`b` whose generators have index at most {lean}`n`, with a single generator
+{lean}`x` of index {lean}`n`, such as the Barraud–Cornea cocycle of a Morse function with a unique
+maximum. Let {lean}`u` be a cycle of the twisted complex of {lean}`M` with coefficients in the
+chains on the fibre $`F'_b`, whose image under the fibration comparison $`\Psi_M` is a cubical
+{lean}`k`-cycle {lean}`z` of the Moore-path replacement $`E'`. Then the singular class of {lean}`z`
+lives over the fundamental class at the centre of {lean}`j`, for the end point map $`E' \to B`,
+exactly when the component of {lean}`u` at {lean}`x` is not a boundary of the chains on $`F'_b`. -/
 theorem BrownModel.livesOverFundamentalClass_endpoint_iff_notMem_range {P : Type*} {ind : P → ℤ}
     (M : BrownModel B b H R P ind) {n : ℕ}
     (hB : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set B) = univ) [Subsingleton (cell C n)]
@@ -142,16 +147,17 @@ theorem BrownModel.livesOverFundamentalClass_endpoint_iff_notMem_range {P : Type
   simp only [TopCat.hom_ofHom]
 
 include hτ in
-/-- **The chain characterization of classes living over the fundamental class, for every Brown
-model** (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the chains on the fibre). Let
-`p : E → B` be a Hurewicz fibration and `C ⊆ B` a CW complex whose `n`-skeleton is all of `B`, with
-a single `n`-cell `j`. Let `M` be a Brown model at `b` whose generators have index at most `n`, with
-a single generator `x` of index `n`. Let `u` be a cycle of the twisted complex of `M` with
-coefficients in the chains on the fibre `F'_b` of the Moore-path replacement `E'`, whose image under
-the fibration comparison is a cubical `k`-cycle `z` of `E'`. A class `α ∈ Hₖ(E)` whose image under
-the inclusion `E → E'` is the singular class of `z` lives over the fundamental class at the centre
-of `j` exactly when the component of `u` at `x` is not a boundary of the chains on `F'_b`, that is,
-when its class in the homology of the fibre is nonzero. -/
+/-- *The chain characterization of classes living over the fundamental class, for every Brown model*
+(Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the chains on the fibre). Let $`p : E \to B`
+be a Hurewicz fibration and $`C \subseteq B` a CW complex whose {lean}`n`-skeleton is all of
+{lean}`B`, with a single {lean}`n`-cell {lean}`j`. Let {lean}`M` be a Brown model at {lean}`b` whose
+generators have index at most {lean}`n`, with a single generator {lean}`x` of index {lean}`n`. Let
+{lean}`u` be a cycle of the twisted complex of {lean}`M` with coefficients in the chains on the
+fibre $`F'_b` of the Moore-path replacement $`E'`, whose image under the fibration comparison is a
+cubical {lean}`k`-cycle {lean}`z` of $`E'`. A class $`\alpha \in H_k(E)` whose image under the
+inclusion $`E \to E'` is the singular class of {lean}`z` lives over the fundamental class at the
+centre of {lean}`j` exactly when the component of {lean}`u` at {lean}`x` is not a boundary of the
+chains on $`F'_b`, that is, when its class in the homology of the fibre is nonzero. -/
 theorem BrownModel.livesOverFundamentalClass_iff_notMem_range {P : Type*} {ind : P → ℤ}
     (M : BrownModel B b H R P ind) (hp : IsHurewiczFibration.{0} p) {n : ℕ}
     (hB : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set B) = univ) [Subsingleton (cell C n)]
@@ -193,9 +199,10 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
   {p : C(E, B)}
 
 omit [T2Space B] in
-/-- On a Brown model whose generators have index at most `n`, with a single generator `x` of index
-`n`, a cycle of the twisted complex vanishes on the top column of the limit page of the index
-spectral sequence exactly when its component at `x` is a boundary of the chains on the fibre. -/
+/-- On a Brown model whose generators have index at most {lean}`n`, with a single generator
+{lean}`x` of index {lean}`n`, a cycle of the twisted complex vanishes on the top column of the limit
+page of the index spectral sequence exactly when its component at {lean}`x` is a boundary of the
+chains on the fibre. -/
 private theorem BrownModel.indexToTopColumnEInfty_eq_zero_iff {P : Type*} {ind : P → ℤ}
     (M : BrownModel B b H R P ind) {n : ℕ} (hind : ∀ x, ind x ≤ n) {x : P} (hx : ind x = n)
     (hxu : ∀ x', ind x' = n → x' = x) {i : ℤ}
@@ -221,16 +228,17 @@ private theorem BrownModel.indexToTopColumnEInfty_eq_zero_iff {P : Type*} {ind :
     topComponentCohomology_homologyπ_eq_zero_iff]
 
 include hτ in
-/-- **Classes living over the fundamental class, on the top column of the index spectral sequence,
-for the Moore-path replacement and every Brown model** (Barraud–Damian–Humilière–Oancea, Proposition
-2.6, for the chains on the fibre). Let `C ⊆ B` be a CW complex whose `n`-skeleton is all of `B`,
-with a single `n`-cell `j`, and `p : E → B` a map. Let `M` be a Brown model at `b` whose generators
-have index at most `n`, with a single generator of index `n`. Let `u` be a cycle of degree `-k` of
-the twisted complex of `M` with coefficients in the chains on the fibre `F'_b`, whose image under
-the fibration comparison is a cubical `k`-cycle `z` of the Moore-path replacement `E'`. Then the
-singular class of `z` lives over the fundamental class at the centre of `j`, for the end point map
-`E' → B`, exactly when the class of `u` does not vanish on the top column `E^∞_{n,*}` of the limit
-page of the index spectral sequence. -/
+/-- *Classes living over the fundamental class, on the top column of the index spectral sequence,
+for the Moore-path replacement and every Brown model* (Barraud–Damian–Humilière–Oancea, Proposition
+2.6, for the chains on the fibre). Let $`C \subseteq B` be a CW complex whose {lean}`n`-skeleton is
+all of {lean}`B`, with a single {lean}`n`-cell {lean}`j`, and $`p : E \to B` a map. Let {lean}`M` be
+a Brown model at {lean}`b` whose generators have index at most {lean}`n`, with a single generator of
+index {lean}`n`. Let {lean}`u` be a cycle of degree $`-k` of the twisted complex of {lean}`M` with
+coefficients in the chains on the fibre $`F'_b`, whose image under the fibration comparison is a
+cubical {lean}`k`-cycle {lean}`z` of the Moore-path replacement $`E'`. Then the singular class of
+{lean}`z` lives over the fundamental class at the centre of {lean}`j`, for the end point map
+$`E' \to B`, exactly when the class of {lean}`u` does not vanish on the top column
+$`E^{\infty}_{n,\cdot}` of the limit page of the index spectral sequence. -/
 theorem BrownModel.livesOverFundamentalClass_endpoint_iff_indexToTopColumnEInfty_ne_zero
     {P : Type*} {ind : P → ℤ} (M : BrownModel B b H R P ind) {n : ℕ}
     (hB : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set B) = univ) [Subsingleton (cell C n)]
@@ -263,16 +271,18 @@ theorem BrownModel.livesOverFundamentalClass_endpoint_iff_indexToTopColumnEInfty
     ne_eq, M.indexToTopColumnEInfty_eq_zero_iff hind hx hxu u hu]
 
 include hτ in
-/-- **Classes living over the fundamental class, on the top column of the index spectral sequence,
-for every Brown model** (Barraud–Damian–Humilière–Oancea, Proposition 2.6, for the chains on the
-fibre). Let `p : E → B` be a Hurewicz fibration and `C ⊆ B` a CW complex whose `n`-skeleton is all
-of `B`, with a single `n`-cell `j`. Let `M` be a Brown model at `b` whose generators have index at
-most `n`, with a single generator of index `n`. Let `u` be a cycle of degree `-k` of the twisted
-complex of `M` with coefficients in the chains on the fibre `F'_b` of the Moore-path replacement
-`E'`, whose image under the fibration comparison is a cubical `k`-cycle `z` of `E'`. A class
-`α ∈ Hₖ(E)` whose image under the inclusion `E → E'` is the singular class of `z` lives over the
-fundamental class at the centre of `j` exactly when the class of `u` does not vanish on the top
-column `E^∞_{n,*}` of the limit page of the index spectral sequence. -/
+/-- *Classes living over the fundamental class, on the top column of the index spectral sequence,
+for every Brown model* (Barraud–Damian–Humilière–Oancea, Proposition 2.6, for the chains on the
+fibre). Let $`p : E \to B` be a Hurewicz fibration and $`C \subseteq B` a CW complex whose
+{lean}`n`-skeleton is all of {lean}`B`, with a single {lean}`n`-cell {lean}`j`. Let {lean}`M` be a
+Brown model at {lean}`b` whose generators have index at most {lean}`n`, with a single generator of
+index {lean}`n`. Let {lean}`u` be a cycle of degree $`-k` of the twisted complex of {lean}`M` with
+coefficients in the chains on the fibre $`F'_b` of the Moore-path replacement $`E'`, whose image
+under the fibration comparison is a cubical {lean}`k`-cycle {lean}`z` of $`E'`. A class
+$`\alpha \in H_k(E)` whose image under the inclusion $`E \to E'` is the singular class of {lean}`z`
+lives over the fundamental class at the centre of {lean}`j` exactly when the class of {lean}`u` does
+not vanish on the top column $`E^{\infty}_{n,\cdot}` of the limit page of the index spectral
+sequence. -/
 theorem BrownModel.livesOverFundamentalClass_iff_indexToTopColumnEInfty_ne_zero {P : Type*}
     {ind : P → ℤ} (M : BrownModel B b H R P ind) (hp : IsHurewiczFibration.{0} p) {n : ℕ}
     (hB : (skeletonLT C ((n + 1 : ℕ) : ℕ∞) : Set B) = univ) [Subsingleton (cell C n)]

@@ -8,44 +8,49 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Product
 public import TauCeti.Topology.Homotopy.HomotopyGroup.BasepointChange
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Aspherical spaces and Eilenberg--Mac Lane spaces of type `K(G, 1)`
+# Aspherical spaces and Eilenberg--Mac Lane spaces of type $`K(G, 1)`
 
 A based space is aspherical when it is path-connected and all of its homotopy groups in
-dimensions at least two are trivial. An Eilenberg--Mac Lane space of type `K(G, 1)` is an
-aspherical space whose fundamental group is isomorphic to `G`.
+dimensions at least two are trivial. An Eilenberg--Mac Lane space of type $`K(G, 1)` is an
+aspherical space whose fundamental group is isomorphic to $`G`.
 
 The definitions are properties rather than structures carrying chosen isomorphisms. Thus they
 are invariant under changing an exhibited fundamental-group isomorphism, and do not retain
 noncanonical data. This file records independence of the base point, invariance under
 isomorphism of the target group, as well as closure under binary and indexed products.
 Invariance under homotopy equivalence, and so in particular under homeomorphism, is in
-`TauCeti.AlgebraicTopology.EilenbergMacLane.HomotopyEquiv`.
+{module -checked}`TauCeti.AlgebraicTopology.EilenbergMacLane.HomotopyEquiv`.
 
 The product results reuse the existing product isomorphisms for fundamental and higher
 homotopy groups.
 
 Concrete circle and torus examples are respectively in
-`TauCeti.AlgebraicTopology.UniversalCover.Circle.EilenbergMacLane` and
-`TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane`.
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Circle.EilenbergMacLane` and
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane`.
 
 ## Main declarations
 
-* `TauCeti.IsAspherical`: path-connectedness together with vanishing homotopy groups in
+* {forward}`TauCeti.IsAspherical`: path-connectedness together with vanishing homotopy groups in
   dimensions at least two.
-* `TauCeti.IsEilenbergMacLaneSpaceOne`: the property of being an Eilenberg--Mac Lane space
-  of type `K(G, 1)`.
-* `TauCeti.IsAspherical.of_basepoint`, `TauCeti.IsEilenbergMacLaneSpaceOne.of_basepoint`:
-  neither property depends on the base point.
-* `TauCeti.isAspherical_iff_of_bijective_homotopyGroupMap`: asphericity of the target of a map
-  bijective on higher homotopy groups.
-* `TauCeti.IsAspherical.surjective_pow_homotopyGroup`: every power map is surjective on the
+* {forward}`TauCeti.IsEilenbergMacLaneSpaceOne`: the property of being an Eilenberg--Mac Lane space
+  of type $`K(G, 1)`.
+* {forward}`TauCeti.IsAspherical.of_basepoint`,
+  {forward}`TauCeti.IsEilenbergMacLaneSpaceOne.of_basepoint`: neither property depends on the base
+  point.
+* {forward}`TauCeti.isAspherical_iff_of_bijective_homotopyGroupMap`: asphericity of the target of a
+  map bijective on higher homotopy groups.
+* {forward}`TauCeti.IsAspherical.surjective_pow_homotopyGroup`: every power map is surjective on the
   higher homotopy groups of an aspherical space.
-* `TauCeti.IsAspherical.prod`, `TauCeti.IsAspherical.pi`,
-  `TauCeti.IsEilenbergMacLaneSpaceOne.prod`, `TauCeti.IsEilenbergMacLaneSpaceOne.pi`:
-  closure under products.
-* `TauCeti.not_isAspherical_sum`: a disjoint union of two nonempty spaces is not aspherical.
+* {forward}`TauCeti.IsAspherical.prod`, {forward}`TauCeti.IsAspherical.pi`,
+  {forward}`TauCeti.IsEilenbergMacLaneSpaceOne.prod`,
+  {forward}`TauCeti.IsEilenbergMacLaneSpaceOne.pi`: closure under products.
+* {forward}`TauCeti.not_isAspherical_sum`: a disjoint union of two nonempty spaces is not
+  aspherical.
 -/
 
 public section
@@ -89,14 +94,14 @@ protected theorem subsingleton_homotopyGroup (h : IsAspherical X x) (n : ℕ) :
     Subsingleton (π_ (n + 2) X x) :=
   h.2 n
 
-/-- **Every power map is surjective on the higher homotopy groups of an aspherical space**, since
+/-- *Every power map is surjective on the higher homotopy groups of an aspherical space*, since
 they are trivial. -/
 theorem surjective_pow_homotopyGroup (h : IsAspherical X x) (n d : ℕ) :
     Function.Surjective fun a : π_ (n + 2) X x ↦ a ^ d :=
   have := h.subsingleton_homotopyGroup n
   fun b ↦ ⟨b, Subsingleton.elim _ _⟩
 
-/-- **Asphericity does not depend on the base point.** An aspherical space is path connected, so
+/-- *Asphericity does not depend on the base point.* An aspherical space is path connected, so
 its homotopy groups at any two points are isomorphic. -/
 theorem of_basepoint (h : IsAspherical X x) (x' : X) : IsAspherical X x' := by
   let : PathConnectedSpace X := h.pathConnectedSpace
@@ -127,7 +132,7 @@ theorem pi (h : ∀ i, IsAspherical (Z i) (z i)) :
 
 end IsAspherical
 
-/-- **A disjoint union of two nonempty spaces is not aspherical**, at any base point: it is not
+/-- *A disjoint union of two nonempty spaces is not aspherical*, at any base point: it is not
 path connected, since each summand is a nonempty proper clopen subset. -/
 theorem not_isAspherical_sum {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
     [Nonempty X] [Nonempty Y] (p : X ⊕ Y) : ¬IsAspherical (X ⊕ Y) p := fun h ↦ by
@@ -138,10 +143,10 @@ theorem not_isAspherical_sum {X : Type u} {Y : Type v} [TopologicalSpace X] [Top
   · exact h.subset (Set.mem_range_self x)
   · obtain ⟨_, ⟨⟩⟩ := h.symm.subset (Set.mem_univ (Sum.inr y))
 
-/-- **Asphericity along a map bijective on higher homotopy groups.** If `f : Y → X` induces
-bijections `π_(n + 2)(Y, y) → π_(n + 2)(X, f y)` for every `n`, then `X` is aspherical exactly when
-it is path connected and every homotopy group of `Y` at `y` of dimension at least two is
-trivial. -/
+/-- *Asphericity along a map bijective on higher homotopy groups.* If $`f : Y \to X` induces
+bijections $`\pi_{n + 2}(Y, y) \to \pi_{n + 2}(X, f y)` for every $`n`, then {lean}`X` is aspherical
+exactly when it is path connected and every homotopy group of {lean}`Y` at {lean}`y` of dimension at
+least two is trivial. -/
 theorem isAspherical_iff_of_bijective_homotopyGroupMap {X : Type u} {Y : Type v}
     [TopologicalSpace X] [TopologicalSpace Y] {f : C(Y, X)} {y : Y}
     (hf : ∀ n : ℕ,
@@ -155,20 +160,20 @@ theorem isAspherical_iff_of_bijective_homotopyGroupMap {X : Type u} {Y : Type v}
     have := h n
     exact (Equiv.ofBijective _ (hf n)).symm.subsingleton
 
-/-- A based space is an Eilenberg--Mac Lane space of type `K(G, 1)` when it is aspherical
-and its fundamental group is isomorphic to `G`. -/
+/-- A based space is an Eilenberg--Mac Lane space of type $`K(G, 1)` when it is aspherical
+and its fundamental group is isomorphic to {lean}`G`. -/
 def IsEilenbergMacLaneSpaceOne (G : Type u) [Group G]
     (X : Type v) [TopologicalSpace X] (x : X) : Prop :=
   IsAspherical X x ∧ Nonempty (FundamentalGroup X x ≃* G)
 
-/-- Characteristic restatement of the `K(G, 1)` property. -/
+/-- Characteristic restatement of the $`K(G, 1)` property. -/
 theorem isEilenbergMacLaneSpaceOne_iff {G : Type u} [Group G]
     {X : Type v} [TopologicalSpace X] {x : X} :
     IsEilenbergMacLaneSpaceOne G X x ↔
       IsAspherical X x ∧ Nonempty (FundamentalGroup X x ≃* G) :=
   Iff.rfl
 
-/-- A based space is an Eilenberg--Mac Lane space of type `K(π₁(X, x), 1)` if and only if it is
+/-- A based space is an Eilenberg--Mac Lane space of type $`K(\pi_1(X, x), 1)` if and only if it is
 aspherical. -/
 @[simp]
 theorem isEilenbergMacLaneSpaceOne_fundamentalGroup_iff
@@ -176,7 +181,7 @@ theorem isEilenbergMacLaneSpaceOne_fundamentalGroup_iff
     IsEilenbergMacLaneSpaceOne (FundamentalGroup X x) X x ↔ IsAspherical X x :=
   and_iff_left ⟨MulEquiv.refl _⟩
 
-/-- An aspherical space is an Eilenberg--Mac Lane space of type `K(π₁(X, x), 1)`. -/
+/-- An aspherical space is an Eilenberg--Mac Lane space of type $`K(\pi_1(X, x), 1)`. -/
 theorem IsAspherical.isEilenbergMacLaneSpaceOne_fundamentalGroup
     {X : Type v} [TopologicalSpace X] {x : X} (h : IsAspherical X x) :
     IsEilenbergMacLaneSpaceOne (FundamentalGroup X x) X x :=
@@ -188,23 +193,23 @@ variable {G : Type u} {H : Type v} [Group G] [Group H]
   {X : Type w} {Y : Type w'} [TopologicalSpace X] [TopologicalSpace Y]
   {x : X} {y : Y}
 
-/-- Construct the `K(G, 1)` property from asphericity and an isomorphism between the
-fundamental group and `G`. -/
+/-- Construct the $`K(G, 1)` property from asphericity and an isomorphism between the
+fundamental group and {lean}`G`. -/
 protected theorem mk (hX : IsAspherical X x) (hπ : Nonempty (FundamentalGroup X x ≃* G)) :
     IsEilenbergMacLaneSpaceOne G X x :=
   ⟨hX, hπ⟩
 
-/-- A `K(G, 1)` space is aspherical. -/
+/-- A $`K(G, 1)` space is aspherical. -/
 protected theorem isAspherical (h : IsEilenbergMacLaneSpaceOne G X x) :
     IsAspherical X x :=
   h.1
 
-/-- The fundamental group of a `K(G, 1)` space is isomorphic to `G`. -/
+/-- The fundamental group of a $`K(G, 1)` space is isomorphic to {lean}`G`. -/
 protected theorem nonempty_fundamentalGroupMulEquiv (h : IsEilenbergMacLaneSpaceOne G X x) :
     Nonempty (FundamentalGroup X x ≃* G) :=
   h.2
 
-/-- **The `K(G, 1)` property does not depend on the base point.** -/
+/-- *The $`K(G, 1)` property does not depend on the base point.* -/
 theorem of_basepoint (h : IsEilenbergMacLaneSpaceOne G X x) (x' : X) :
     IsEilenbergMacLaneSpaceOne G X x' := by
   let : PathConnectedSpace X := h.isAspherical.pathConnectedSpace
@@ -212,7 +217,7 @@ theorem of_basepoint (h : IsEilenbergMacLaneSpaceOne G X x) (x' : X) :
     (h.nonempty_fundamentalGroupMulEquiv.map fun f ↦
       (_root_.FundamentalGroup.fundamentalGroupMulEquivOfPathConnected x' x).trans f)
 
-/-- Transporting the target group along an isomorphism preserves the `K(G, 1)` property. -/
+/-- Transporting the target group along an isomorphism preserves the $`K(G, 1)` property. -/
 theorem of_mulEquiv (h : IsEilenbergMacLaneSpaceOne G X x) (e : G ≃* H) :
     IsEilenbergMacLaneSpaceOne H X x :=
   ⟨h.isAspherical, h.nonempty_fundamentalGroupMulEquiv.map fun f ↦ f.trans e⟩
@@ -221,8 +226,8 @@ variable {G₁ : Type u} {G₂ : Type v} [Group G₁] [Group G₂]
   {X₁ : Type w} {X₂ : Type w'} [TopologicalSpace X₁] [TopologicalSpace X₂]
   {x₁ : X₁} {x₂ : X₂}
 
-/-- The product of a `K(G₁, 1)` space and a `K(G₂, 1)` space is a
-`K(G₁ × G₂, 1)` space. -/
+/-- The product of a $`K(G_1, 1)` space and a $`K(G_2, 1)` space is a
+$`K(G_1 \times G_2, 1)` space. -/
 theorem prod (h₁ : IsEilenbergMacLaneSpaceOne G₁ X₁ x₁) (h₂ : IsEilenbergMacLaneSpaceOne G₂ X₂ x₂) :
     IsEilenbergMacLaneSpaceOne (G₁ × G₂) (X₁ × X₂) (x₁, x₂) := by
   refine ⟨h₁.isAspherical.prod h₂.isAspherical, ?_⟩
@@ -233,7 +238,7 @@ theorem prod (h₁ : IsEilenbergMacLaneSpaceOne G₁ X₁ x₁) (h₂ : IsEilenb
 variable {ι : Type w} {G' : ι → Type u} {Z : ι → Type v}
   [∀ i, Group (G' i)] [∀ i, TopologicalSpace (Z i)] {z : ∀ i, Z i}
 
-/-- An indexed product of `K(Gᵢ, 1)` spaces is a `K(Π i, Gᵢ, 1)` space. -/
+/-- An indexed product of $`K(G_i, 1)` spaces is a $`K(\Pi i, G_i, 1)` space. -/
 theorem pi (h : ∀ i, IsEilenbergMacLaneSpaceOne (G' i) (Z i) (z i)) :
     IsEilenbergMacLaneSpaceOne (∀ i, G' i) (∀ i, Z i) z := by
   refine ⟨IsAspherical.pi fun i ↦ (h i).isAspherical, ?_⟩

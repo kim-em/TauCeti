@@ -9,14 +9,17 @@ public import TauCeti.AlgebraicTopology.DGNerve.LeftMappingSpace.Basic
 public import TauCeti.AlgebraicTopology.DGNerve.Quasicategory
 public import TauCeti.AlgebraicTopology.Quasicategory.Postcomposition
 
+set_option doc.verso true
+
 /-!
 # Geometric precomposition on dg-nerve left mapping spaces
 
-A closed degree-zero morphism `f : X' ⟶ X` determines a map from the left mapping space out of `X`
-to the one out of `X'`. We construct it geometrically using `SSet.rightMappingSpace.postcomp`:
-pass to the opposite dg nerve, postcompose in its right mapping space, and transport back through
-`leftMappingSpaceOpIso`. This geometric map provides one side of the comparison with Hom-complex
-precomposition under the Dold–Kan isomorphism.
+A closed degree-zero morphism $`f : X' \longrightarrow X` determines a map from the left mapping
+space out of $`X` to the one out of $`X'`. We construct it geometrically using
+{name}`SSet.rightMappingSpace.postcomp`: pass to the opposite dg nerve, postcompose in its right
+mapping space, and transport back through {name}`TauCeti.dgNerve.leftMappingSpaceOpIso`. This
+geometric map provides one side of the comparison with Hom-complex precomposition under the Dold–Kan
+isomorphism.
 -/
 
 public section

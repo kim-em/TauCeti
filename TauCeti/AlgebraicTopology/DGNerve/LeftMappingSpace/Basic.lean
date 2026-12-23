@@ -10,52 +10,66 @@ public import TauCeti.AlgebraicTopology.DGNerve.RightMappingSpace
 public import TauCeti.AlgebraicTopology.DoldKan.SimplexChainMap.Opposite
 public import TauCeti.AlgebraicTopology.Quasicategory.LeftMappingSpace
 import TauCeti.AlgebraicTopology.SimplicialSet.ULift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left mapping spaces of the differential graded nerve
 
-For objects `X` and `Y` of a differential graded category `C`, the left mapping space
-`Hom^L_{N_dg(C)}(X, Y)` is computed by the same model as the right mapping space: it is isomorphic
-to the simplicial set `(dgHomComplex R X Y).simplexChainMaps` of chain maps from the normalized
-chains of the standard simplices to the good truncation `τ_{≥ 0} Hom_C(X, Y)`, and hence to the
-Dold–Kan construction `(cochainToSSet R).obj (dgHomComplex R X Y)`. Left mapping spaces are the
-fibres of coslices, so this is the form in which the Hom complexes enter universal properties of
+For objects $`X` and $`Y` of a differential graded category $`C`, the left mapping space
+$`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` is computed by the same model as the right
+mapping space: it is isomorphic to the simplicial set
+$`\operatorname{simplexChainMaps}(\operatorname{dgHomComplex}(R, X, Y))` of chain maps from the
+normalized chains of the standard simplices to the good truncation
+$`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`, and hence to the Dold–Kan construction
+$`\operatorname{cochainToSSet}(R)(\operatorname{dgHomComplex}(R, X, Y))`. Left mapping spaces are
+the fibres of coslices, so this is the form in which the Hom complexes enter universal properties of
 colimits in the differential graded nerve.
 
-The comparison reduces to the right mapping space by duality. The left mapping space is the
-opposite of a right mapping space of the opposite simplicial set
-(`SSet.leftMappingSpace.rightMappingSpaceOpIso`), the opposite of `N_dg(C)` is `N_dg(Cᵒᵖ)`
-(`TauCeti.dgNerve.opIso`), and the Hom complex of `Cᵒᵖ` from `op Y` to `op X` is `Hom_C(X, Y)`
-(`TauCeti.dgHomComplex_op`). The right mapping space of `N_dg(Cᵒᵖ)` therefore gives the opposite of
-the normalized-chain model, which signed vertex reversal identifies with the model itself
-(`CochainComplex.simplexChainMapsOpIso`).
+The comparison reduces to the right mapping space by duality. The left mapping space is the opposite
+of a right mapping space of the opposite simplicial set
+({name}`SSet.leftMappingSpace.rightMappingSpaceOpIso`), the opposite of $`N_{\mathrm{dg}}(C)` is
+$`N_{\mathrm{dg}}(C^{\mathrm{op}})` ({name}`TauCeti.dgNerve.opIso`), and the Hom complex of
+$`C^{\mathrm{op}}` from $`\operatorname{op} Y` to $`\operatorname{op} X` is
+$`\operatorname{Hom}_C(X, Y)` ({name}`TauCeti.dgHomComplex_op`). The right mapping space of
+$`N_{\mathrm{dg}}(C^{\mathrm{op}})` therefore gives the opposite of the normalized-chain model,
+which signed vertex reversal identifies with the model itself
+({name}`CochainComplex.simplexChainMapsOpIso`).
 
-An `n`-simplex of `Hom^L_{N_dg(C)}(X, Y)` is an `(n + 1)`-simplex of `N_dg(C)` with first vertex
-`X` whose last `n + 1` vertices span the constant simplex at `Y`. The reversal multiplies the value
-on a set `J` of vertices by `(-1) ^ (#J * (#J - 1) / 2)`, while the sign of `TauCeti.dgNerve.opIso`
-and the sign in the right comparison cancel. So the value of the chain map on `J` is the coherence
-from the initial vertex through all vertices of `J` but the last to the last vertex of `J`,
-multiplied by `(-1) ^ (#J choose 2)`. In the right comparison the sign is
-`(-1) ^ (#J - 1 choose 2)`. On a single vertex, that is, on an edge of `N_dg(C)`, both signs are
-trivial. A homotopy `η` with `d η = f - g` is an edge of the left mapping space from `f` to `g`, and
-its value is `-η`: the differential `g - f` is the value at the target minus that at the source.
+An $`n`-simplex of $`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` is an $`(n + 1)`-simplex of
+$`N_{\mathrm{dg}}(C)` with first vertex $`X` whose last $`n + 1` vertices span the constant simplex
+at $`Y`. The reversal multiplies the value on a set $`J` of vertices by $`(-1)^{\#J (\#J - 1) / 2}`,
+while the sign of {name}`TauCeti.dgNerve.opIso` and the sign in the right comparison cancel. So the
+value of the chain map on $`J` is the coherence from the initial vertex through all vertices of $`J`
+but the last to the last vertex of $`J`, multiplied by $`(-1)^{\binom{\#J}{2}}`. In the right
+comparison the sign is $`(-1)^{\binom{\#J - 1}{2}}`. On a single vertex, that is, on an edge of
+$`N_{\mathrm{dg}}(C)`, both signs are trivial. A homotopy $`\eta` with $`d \eta = f - g` is an edge
+of the left mapping space from $`f` to $`g`, and its value is $`-\eta`: the differential $`g - f` is
+the value at the target minus that at the source.
 
 ## Main definitions and results
 
-* `TauCeti.dgNerve.leftMappingSpaceOpIso`: `Hom^L_{N_dg(C)}(X, Y)` is the opposite of
-  `Hom^R_{N_dg(Cᵒᵖ)}(op Y, op X)`.
-* `TauCeti.dgNerve.mem_leftMappingSpace_iff`: the simplices of `Hom^L_{N_dg(C)}(X, Y)`.
-* `TauCeti.dgNerve.leftMappingSpaceIso`, `TauCeti.dgNerve.leftMappingSpaceEquiv`: the comparison
-  with the normalized-chain model, as an isomorphism of simplicial sets and on `n`-simplices.
-* `TauCeti.dgNerve.leftMappingSpaceEquiv_apply_val_insert_heq`: its values in terms of coherences.
-* `TauCeti.dgNerve.leftMappingSpaceEdge`: the edge of the left mapping space given by a homotopy.
-* `TauCeti.dgNerve.leftMappingSpaceIsoCochainToSSet`: `Hom^L_{N_dg(C)}(X, Y)` is isomorphic to the
-  Dold–Kan construction on `τ_{≥ 0} Hom_C(X, Y)`.
+* {forward}`TauCeti.dgNerve.leftMappingSpaceOpIso`:
+  $`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` is the opposite of
+  $`\operatorname{Hom}^R_{N_{\mathrm{dg}}(C^{\mathrm{op}})}(\operatorname{op} Y, \operatorname{op} X)`.
+* {forward}`TauCeti.dgNerve.mem_leftMappingSpace_iff`: the simplices of
+  $`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)`.
+* {forward}`TauCeti.dgNerve.leftMappingSpaceIso`, {forward}`TauCeti.dgNerve.leftMappingSpaceEquiv`:
+  the comparison with the normalized-chain model, as an isomorphism of simplicial sets and on
+  $`n`-simplices.
+* {forward}`TauCeti.dgNerve.leftMappingSpaceEquiv_apply_val_insert_heq`: its values in terms of
+  coherences.
+* {forward}`TauCeti.dgNerve.leftMappingSpaceEdge`: the edge of the left mapping space given by a
+  homotopy.
+* {forward}`TauCeti.dgNerve.leftMappingSpaceIsoCochainToSSet`:
+  $`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` is isomorphic to the Dold–Kan construction on
+  $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Remark 1.3.1.12.
-* J. Lurie, *Higher Topos Theory*, §1.2.2 (left and right mapping spaces).
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Remark 1.3.1.12.
+* J. Lurie, _Higher Topos Theory_, §1.2.2 (left and right mapping spaces).
 -/
 
 public section
@@ -74,8 +88,10 @@ variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C] {n : ℕ}
 
 /-! ### Left mapping spaces as opposites of right mapping spaces -/
 
-/-- The left mapping space `Hom^L_{N_dg(C)}(X, Y)` is the opposite of the right mapping space
-`Hom^R_{N_dg(Cᵒᵖ)}(op Y, op X)`, by signed reflection of simplices. -/
+/-- The left mapping space $`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` is the opposite of the
+right mapping space
+$`\operatorname{Hom}^R_{N_{\mathrm{dg}}(C^{\mathrm{op}})}(\operatorname{op} Y, \operatorname{op} X)`,
+by signed reflection of simplices. -/
 noncomputable def leftMappingSpaceOpIso (X Y : C) :
     ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) ≅
@@ -86,8 +102,8 @@ noncomputable def leftMappingSpaceOpIso (X Y : C) :
       SSet.Subcomplex.eqToIso (by
         rw [opIso_hom_app_dgNerveEquiv_symm, opIso_hom_app_dgNerveEquiv_symm]))
 
-/-- The isomorphism `leftMappingSpaceOpIso` reflects the simplex of the differential graded nerve
-underlying a simplex of the left mapping space. -/
+/-- The isomorphism {name}`leftMappingSpaceOpIso` reflects the simplex of the differential graded
+nerve underlying a simplex of the left mapping space. -/
 @[simp]
 theorem coe_opObjEquiv_leftMappingSpaceOpIso_hom_app {X Y : C}
     (s : ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
@@ -102,7 +118,7 @@ theorem coe_opObjEquiv_leftMappingSpaceOpIso_hom_app {X Y : C}
   -- `rw` does not see that `joinVertex.obj ⦋n⦌` is `⦋n + 1⦌`, which holds by definition.
   exact opIso_hom_app R C (Δ := op ⦋n + 1⦌) _
 
-/-- The inverse of `leftMappingSpaceOpIso` reflects the underlying simplex back. -/
+/-- The inverse of {name}`leftMappingSpaceOpIso` reflects the underlying simplex back. -/
 @[simp]
 theorem coe_leftMappingSpaceOpIso_inv_app {X Y : C}
     (t : ((dgNerve R Cᵒᵖ).rightMappingSpace ((dgNerveEquiv R Cᵒᵖ).symm (op Y))
@@ -115,10 +131,11 @@ theorem coe_leftMappingSpaceOpIso_inv_app {X Y : C}
   -- By definition, the simplex `s.val` of the nerve is a `Simplex R C (n + 1)`.
   exact (Simplex.unop_op (n := n + 1) s.val).symm
 
-/-- **The left mapping spaces of the differential graded nerve.** For objects `X` and `Y` of a
-differential graded category, `Hom^L_{N_dg(C)}(X, Y)` is isomorphic to the simplicial set of chain
-maps from the normalized chains of the standard simplices to the good truncation
-`τ_{≥ 0} Hom_C(X, Y)`. The target is that of `TauCeti.dgNerve.rightMappingSpaceIso`. -/
+/-- *The left mapping spaces of the differential graded nerve.* For objects {lean}`X` and {lean}`Y`
+of a differential graded category, $`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` is isomorphic
+to the simplicial set of chain maps from the normalized chains of the standard simplices to the good
+truncation $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`. The target is that of
+{name}`TauCeti.dgNerve.rightMappingSpaceIso`. -/
 noncomputable def leftMappingSpaceIso (X Y : C) :
     ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) ≅
@@ -129,32 +146,36 @@ noncomputable def leftMappingSpaceIso (X Y : C) :
       (dgHomComplex R (op Y) (op X)).simplexChainMaps).symm ≪≫
     SSet.uliftFunctor.mapIso (dgHomComplex R X Y).simplexChainMapsOpIso
 
-/-- The `n`-simplices of the left mapping space `Hom^L_{N_dg(C)}(X, Y)` are the chain maps from the
-normalized chains of `Δ[n]` to the good truncation `τ_{≥ 0} Hom_C(X, Y)`. An `n`-simplex goes to its
-coherences from the initial vertex, with signs
-(`TauCeti.dgNerve.leftMappingSpaceEquiv_apply_val_insert_heq`). -/
+/-- The {lean}`n`-simplices of the left mapping space
+$`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` are the chain maps from the normalized chains of
+$`\Delta[n]` to the good truncation $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`. An {lean}`n`-simplex
+goes to its coherences from the initial vertex, with signs
+({forward}`TauCeti.dgNerve.leftMappingSpaceEquiv_apply_val_insert_heq`).
+-/
 noncomputable def leftMappingSpaceEquiv (X Y : C) (n : ℕ) :
     ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) _⦋n⦌ ≃ (dgHomComplex R X Y).SimplexChainMap n :=
   ((leftMappingSpaceIso X Y).app (op ⦋n⦌)).toEquiv.trans Equiv.ulift
 
-/-- The isomorphism `leftMappingSpaceIso` sends an `n`-simplex to its simplex chain map
-`leftMappingSpaceEquiv`. -/
+/-- The isomorphism {name}`leftMappingSpaceIso` sends an $`n`-simplex to its simplex chain map
+{name}`leftMappingSpaceEquiv`. -/
 theorem leftMappingSpaceIso_hom_app_apply (X Y : C) (Δ : SimplexCategoryᵒᵖ)
     (s : ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet).obj Δ) :
     (leftMappingSpaceIso X Y).hom.app Δ s = ULift.up (leftMappingSpaceEquiv X Y Δ.unop.len s) :=
   (rfl)
 
-/-- The inverse of `leftMappingSpaceIso` sends a simplex chain map to its `n`-simplex under
-`leftMappingSpaceEquiv`. -/
+/-- The inverse of {name}`leftMappingSpaceIso` sends a simplex chain map to its $`n`-simplex under
+{name}`leftMappingSpaceEquiv`. -/
 theorem leftMappingSpaceIso_inv_app_apply (X Y : C) (Δ : SimplexCategoryᵒᵖ)
     (g : (SSet.uliftFunctor.{u, v}.obj (dgHomComplex R X Y).simplexChainMaps).obj Δ) :
     (leftMappingSpaceIso X Y).inv.app Δ g = (leftMappingSpaceEquiv X Y Δ.unop.len).symm g.down :=
   (rfl)
 
 /-- The chain map of a simplex of the left mapping space is the signed vertex reversal of the chain
-map of the reflected simplex of `Hom^R_{N_dg(Cᵒᵖ)}(op Y, op X)`. -/
+map of the reflected simplex of
+$`\operatorname{Hom}^R_{N_{\mathrm{dg}}(C^{\mathrm{op}})}(\operatorname{op} Y, \operatorname{op} X)`.
+-/
 theorem leftMappingSpaceEquiv_apply {X Y : C}
     (s : ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) _⦋n⦌) :
@@ -171,8 +192,10 @@ theorem leftMappingSpaceEquiv_apply {X Y : C}
   -- acts under `ULift.up`, and the Hom complexes of `Cᵒᵖ` and `C` agree (`dgHomComplex_op`).
   exact congrArg ULift.up ((dgHomComplex R X Y).simplexChainMapsOpIso_hom_app_apply (op ⦋n⦌) _)
 
-/-- A simplex of the differential graded nerve lies in `Hom^L_{N_dg(C)}(X, Y)` exactly when its
-reflection lies in `Hom^R_{N_dg(Cᵒᵖ)}(op Y, op X)`. -/
+/-- A simplex of the differential graded nerve lies in
+$`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` exactly when its reflection lies in
+$`\operatorname{Hom}^R_{N_{\mathrm{dg}}(C^{\mathrm{op}})}(\operatorname{op} Y, \operatorname{op} X)`.
+-/
 theorem op_mem_rightMappingSpace_iff {X Y : C} (σ : Simplex R C (n + 1)) :
     σ.op ∈ ((dgNerve R Cᵒᵖ).rightMappingSpace ((dgNerveEquiv R Cᵒᵖ).symm (op Y))
         ((dgNerveEquiv R Cᵒᵖ).symm (op X))).obj (op ⦋n⦌) ↔
@@ -246,9 +269,10 @@ private theorem forall_op_coh_empty_heq_iff (σ : Simplex R C n) (Y : C) :
     exact ((key rfl rfl).trans (h j.rev i.rev d (Fin.rev_le_rev.2 hij) (empty_subset _) hd
       (by rwa [← Fin.rev_last, Fin.rev_inj.ne]))).trans (heq_of_eq hid.symm)
 
-/-- The simplices of the left mapping space `Hom^L_{N_dg(C)}(X, Y)`: an `(n + 1)`-simplex of the
-differential graded nerve is an `n`-simplex of `Hom^L_{N_dg(C)}(X, Y)` exactly when its first object
-is `X`, its last `n + 1` objects are `Y`, and its coherences between the last `n + 1` vertices are
+/-- The simplices of the left mapping space $`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)`: an
+$`(n + 1)`-simplex of the differential graded nerve is an {lean}`n`-simplex of
+$`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` exactly when its first object is {lean}`X`, its
+last $`n + 1` objects are {lean}`Y`, and its coherences between the last $`n + 1` vertices are
 identities without interior vertices and zero otherwise. -/
 theorem mem_leftMappingSpace_iff {X Y : C} (σ : Simplex R C (n + 1)) :
     σ ∈ ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
@@ -262,10 +286,11 @@ theorem mem_leftMappingSpace_iff {X Y : C} (σ : Simplex R C (n + 1)) :
   simp only [Simplex.op_obj, Fin.rev_castSucc, op_inj_iff]
   exact (Fin.rev_surjective.forall (p := fun j ↦ σ.obj j.succ = Y)).symm
 
-/-- The value of the chain map attached to an `n`-simplex `σ` of `Hom^L_{N_dg(C)}(X, Y)` on
-`insert j S`, for a set `S` of vertices below `j`, is the coherence of `σ` from the initial vertex
-through `S` to `j`, multiplied by `(-1) ^ (#S + 1 choose 2)`, the orientation sign of the reversal
-of `insert j S`. -/
+/-- The value of the chain map attached to an {lean}`n`-simplex {lean}`σ` of
+$`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` on {lean}`insert j S`, for a set {lean}`S` of
+vertices below {lean}`j`, is the coherence of {lean}`σ` from the initial vertex through {lean}`S` to
+{lean}`j`, multiplied by {lean}`(-1 : ℤ) ^ ((#S + 1).choose 2)`, the orientation sign of the
+reversal of {lean}`insert j S`. -/
 theorem leftMappingSpaceEquiv_apply_val_insert_heq {X Y : C} (σ : Simplex R C (n + 1))
     (hσ : σ ∈ ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y)).obj (op ⦋n⦌)) {j : Fin (n + 1)} {S : Finset (Fin (n + 1))}
@@ -297,8 +322,8 @@ theorem leftMappingSpaceEquiv_apply_val_insert_heq {X Y : C} (σ : Simplex R C (
   ext a
   simp [Fin.rev_castSucc]
 
-/-- The value of the chain map attached to a simplex of the left mapping space on a vertex `j` is
-the closed morphism along the edge from the initial vertex to `j`, without sign. -/
+/-- The value of the chain map attached to a simplex of the left mapping space on a vertex {lean}`j`
+is the closed morphism along the edge from the initial vertex to {lean}`j`, without sign. -/
 theorem leftMappingSpaceEquiv_apply_val_singleton_heq {X Y : C} (σ : Simplex R C (n + 1))
     (hσ : σ ∈ ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y)).obj (op ⦋n⦌)) (j : Fin (n + 1)) :
@@ -307,8 +332,8 @@ theorem leftMappingSpaceEquiv_apply_val_singleton_heq {X Y : C} (σ : Simplex R 
   simpa using leftMappingSpaceEquiv_apply_val_insert_heq σ hσ (empty_subset (Iio j)) (d := 0)
     (by simp)
 
-/-- `leftMappingSpaceEquiv_apply_val_singleton_heq` for a simplex of the left mapping space whose
-underlying simplex of the differential graded nerve is known to be `τ`. -/
+/-- {name}`leftMappingSpaceEquiv_apply_val_singleton_heq` for a simplex of the left mapping space
+whose underlying simplex of the differential graded nerve is known to be {lean}`τ`. -/
 private theorem leftMappingSpaceEquiv_apply_val_singleton_heq_of_coe_eq {X Y : C}
     {s : ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) _⦋n⦌} {τ : Simplex R C (n + 1)} (hs : s.val = τ)
@@ -318,15 +343,16 @@ private theorem leftMappingSpaceEquiv_apply_val_singleton_heq_of_coe_eq {X Y : C
   subst hs
   exact leftMappingSpaceEquiv_apply_val_singleton_heq _ s.property j
 
-/-- The coherence of a `1`-simplex known to be the edge of `f` is `f`. -/
+/-- The coherence of a $`1`-simplex known to be the edge of {lean}`f` is {lean}`f`. -/
 private theorem coh_zero_one_heq_of_eq_edge {X Y : C} {f : dgCycles R X Y} {τ : Simplex R C 1}
     (hτ : τ = Simplex.edge f) :
     τ.coh 0 1 ∅ 0 (Fin.zero_le _) (empty_subset _) (by simp) ≍ f.val := by
   subst hτ
   exact heq_of_eq (Simplex.edge_coh_zero_one f)
 
-/-- The value of the chain map attached to a simplex of the left mapping space on an edge `i < j` is
-minus the homotopy carried by the `2`-face spanned by the initial vertex, `i` and `j`. -/
+/-- The value of the chain map attached to a simplex of the left mapping space on an edge $`i < j`
+is minus the homotopy carried by the $`2`-face spanned by the initial vertex, {lean}`i` and
+{lean}`j`. -/
 theorem leftMappingSpaceEquiv_apply_val_pair_heq {X Y : C} (σ : Simplex R C (n + 1))
     (hσ : σ ∈ ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y)).obj (op ⦋n⦌)) {i j : Fin (n + 1)} (hij : i < j) :
@@ -336,8 +362,8 @@ theorem leftMappingSpaceEquiv_apply_val_pair_heq {X Y : C} (σ : Simplex R C (n 
   simpa using leftMappingSpaceEquiv_apply_val_insert_heq σ hσ (S := {i}) (j := j)
     (by simpa using hij) (d := -1) (by simp)
 
-/-- **The comparison on edges**: the vertex of the left mapping space given by a closed degree-zero
-morphism `f` goes to `f`. -/
+/-- *The comparison on edges*: the vertex of the left mapping space given by a closed degree-zero
+morphism {lean}`f` goes to {lean}`f`. -/
 @[simp]
 theorem leftMappingSpaceEquiv_obj₀Equiv_symm_edgeMk_val {X Y : C} (f : dgCycles R X Y) :
     dsimp% (leftMappingSpaceEquiv X Y 0
@@ -347,8 +373,9 @@ theorem leftMappingSpaceEquiv_obj₀Equiv_symm_edgeMk_val {X Y : C} (f : dgCycle
   exact eq_of_heq ((leftMappingSpaceEquiv_apply_val_singleton_heq_of_coe_eq hf 0).trans
     (coh_zero_one_heq_of_eq_edge rfl))
 
-/-- A homotopy `η` with `d η = f - g` gives an edge from `f` to `g` in the left mapping space: the
-`2`-simplex with edges `f`, the identity of `Y` and `g`, and with coherence `η`. -/
+/-- A homotopy {lean}`η` with $`d \eta = f - g` gives an edge from {lean}`f` to {lean}`g` in the
+left mapping space: the $`2`-simplex with edges {lean}`f`, the identity of {lean}`Y` and {lean}`g`,
+and with coherence {lean}`η`. -/
 noncomputable def leftMappingSpaceEdge {X Y : C} (f g : dgCycles R X Y) (η : DGHom R (-1) X Y)
     (hη : dgDifferential R (-1) η = f.val - g.val) :
     SSet.Edge (X := (dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
@@ -362,7 +389,7 @@ noncomputable def leftMappingSpaceEdge {X Y : C} (f g : dgCycles R X Y) (η : DG
     ((Simplex.mk₂_map_δ_zero ..).trans (by rw [← edgeMk_dgId, edgeMk_edge]))
     ((Simplex.mk₂_map_δ_one ..).trans (by simp)))
 
-/-- The `2`-simplex of the differential graded nerve underlying the edge given by a homotopy. -/
+/-- The $`2`-simplex of the differential graded nerve underlying the edge given by a homotopy. -/
 @[simp]
 theorem leftMappingSpaceEdge_edge_coe {X Y : C} (f g : dgCycles R X Y) (η : DGHom R (-1) X Y)
     (hη : dgDifferential R (-1) η = f.val - g.val) :
@@ -371,7 +398,8 @@ theorem leftMappingSpaceEdge_edge_coe {X Y : C} (f g : dgCycles R X Y) (η : DGH
         (by rw [hη, dgCompZero_def, dgComp_dgId]) :=
   SSet.leftMappingSpace.coe_edgeEquiv_symm_apply_edge _
 
-/-- The chain map of the edge given by a homotopy from `f` to `g` has value `f` at its source. -/
+/-- The chain map of the edge given by a homotopy from {lean}`f` to {lean}`g` has value {lean}`f` at
+its source. -/
 @[simp]
 theorem leftMappingSpaceEquiv_leftMappingSpaceEdge_val_zero {X Y : C} (f g : dgCycles R X Y)
     (η : DGHom R (-1) X Y) (hη : dgDifferential R (-1) η = f.val - g.val) :
@@ -382,7 +410,8 @@ theorem leftMappingSpaceEquiv_leftMappingSpaceEdge_val_zero {X Y : C} (f g : dgC
   exact (heq_of_eq (Simplex.coh_map_δ_two ..).symm).trans
     (coh_zero_one_heq_of_eq_edge (Simplex.mk₂_map_δ_two ..))
 
-/-- The chain map of the edge given by a homotopy from `f` to `g` has value `g` at its target. -/
+/-- The chain map of the edge given by a homotopy from {lean}`f` to {lean}`g` has value {lean}`g` at
+its target. -/
 @[simp]
 theorem leftMappingSpaceEquiv_leftMappingSpaceEdge_val_one {X Y : C} (f g : dgCycles R X Y)
     (η : DGHom R (-1) X Y) (hη : dgDifferential R (-1) η = f.val - g.val) :
@@ -393,8 +422,8 @@ theorem leftMappingSpaceEquiv_leftMappingSpaceEdge_val_one {X Y : C} (f g : dgCy
   exact (heq_of_eq (Simplex.coh_map_δ_one ..).symm).trans
     (coh_zero_one_heq_of_eq_edge (Simplex.mk₂_map_δ_one ..))
 
-/-- **The comparison on one-dimensional homotopies**: the chain map of the edge given by a homotopy
-`η` with `d η = f - g` has value `-η` on the nondegenerate edge of `Δ[1]`. -/
+/-- *The comparison on one-dimensional homotopies*: the chain map of the edge given by a homotopy
+{lean}`η` with $`d \eta = f - g` has value $`-\eta` on the nondegenerate edge of $`\Delta[1]`. -/
 @[simp]
 theorem leftMappingSpaceEquiv_leftMappingSpaceEdge_val_zero_one {X Y : C} (f g : dgCycles R X Y)
     (η : DGHom R (-1) X Y) (hη : dgDifferential R (-1) η = f.val - g.val) :
@@ -407,11 +436,12 @@ theorem leftMappingSpaceEquiv_leftMappingSpaceEdge_val_zero_one {X Y : C} (f g :
         (leftMappingSpaceEdge_edge_coe f g η hη)).trans
         (Simplex.mk₂_coh_zero_two_singleton_heq ..))))
 
-/-- **The Dold–Kan description of the left mapping spaces of the differential graded nerve.**
-For objects `X` and `Y` of a differential graded category, `Hom^L_{N_dg(C)}(X, Y)` is isomorphic to
-`(cochainToSSet R).obj (dgHomComplex R X Y)`, the underlying simplicial set of the Dold–Kan
-construction on the good truncation `τ_{≥ 0} Hom_C(X, Y)`. The target is that of
-`TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet`. -/
+/-- *The Dold–Kan description of the left mapping spaces of the differential graded nerve.* For
+objects {lean}`X` and {lean}`Y` of a differential graded category,
+$`\operatorname{Hom}^L_{N_{\mathrm{dg}}(C)}(X, Y)` is isomorphic to
+{lean}`(cochainToSSet R).obj (dgHomComplex R X Y)`, the underlying simplicial set of the Dold–Kan
+construction on the good truncation $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`. The target is that
+of {name}`TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet`. -/
 noncomputable def leftMappingSpaceIsoCochainToSSet (X Y : C) :
     ((dgNerve R C).leftMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) ≅
@@ -419,8 +449,9 @@ noncomputable def leftMappingSpaceIsoCochainToSSet (X Y : C) :
   leftMappingSpaceIso X Y ≪≫ SSet.uliftFunctor.mapIso
     ((dgHomComplex R X Y).simplexChainMapsIso ≪≫ eqToIso (cochainToSSet_obj R _).symm)
 
-/-- `TauCeti.dgNerve.leftMappingSpaceIsoCochainToSSet` composes `leftMappingSpaceIso` with the
-normalized-chain description `CochainComplex.simplexChainMapsIso` of the Dold–Kan construction. -/
+/-- {name}`TauCeti.dgNerve.leftMappingSpaceIsoCochainToSSet` composes {name}`leftMappingSpaceIso`
+with the normalized-chain description {name}`CochainComplex.simplexChainMapsIso` of the Dold–Kan
+construction. -/
 theorem leftMappingSpaceIsoCochainToSSet_def (X Y : C) :
     leftMappingSpaceIsoCochainToSSet X Y = leftMappingSpaceIso X Y ≪≫ SSet.uliftFunctor.mapIso
       ((dgHomComplex R X Y).simplexChainMapsIso ≪≫ eqToIso (cochainToSSet_obj R _).symm) :=

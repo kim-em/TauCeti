@@ -10,56 +10,66 @@ public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative singular cochains with values in a local system
 
-Let `(X, A)` be a topological pair and `L` a local coefficient system of `R`-modules on `X`. A
-singular cochain of `X` with values in `L` (`TauCeti.LocalCoefficientSystem.cochainComplex`)
-assigns to every singular simplex `σ` of `X` an element of the fibre of `L` at the initial vertex
-of `σ`. Restricting it to the simplices of `A` gives a cochain of `A` with values in the
-restriction `L|A` (`TopPair.subspaceSystem`). The **relative cochains** of `(X, A)` with values in
-`L` are the kernel of this restriction (`TopPair.directCochainComplex`): the cochains of `X` that
-vanish on every simplex of `A` (`TopPair.exists_directCochainComplexι_f_apply_eq_iff`).
+Let $`(X, A)` be a topological pair and $`L` a local coefficient system of $`R`-modules on $`X`. A
+singular cochain of $`X` with values in $`L` ({name}`TauCeti.LocalCoefficientSystem.cochainComplex`)
+assigns to every singular simplex $`\sigma` of $`X` an element of the fibre of $`L` at the initial
+vertex of $`\sigma`. Restricting it to the simplices of $`A` gives a cochain of $`A` with values in
+the restriction $`L|A` ({name}`TopPair.subspaceSystem`). The *relative cochains* of $`(X, A)` with
+values in $`L` are the kernel of this restriction ({forward}`TopPair.directCochainComplex`): the
+cochains of $`X` that vanish on every simplex of $`A`
+({forward}`TopPair.exists_directCochainComplexι_f_apply_eq_iff`).
 
-Since `A ⊆ X` is an embedding, the simplices of `A` are among those of `X`, and every cochain of `A`
-extends to `X` by zero on the other simplices; restriction is therefore surjective in every degree
-(`TauCeti.LocalCoefficientSystem.cochainComplexPullback_f_surjective`). So the sequence
+Since $`A \subseteq X` is an embedding, the simplices of $`A` are among those of $`X`, and every
+cochain of $`A` extends to $`X` by zero on the other simplices; restriction is therefore surjective
+in every degree ({name}`TauCeti.LocalCoefficientSystem.cochainComplexPullback_f_surjective`). So the
+sequence
 
-`0 ⟶ C*(X, A; L) ⟶ C*(X; L) ⟶ C*(A; L|A) ⟶ 0`
+$`0 \to C^*(X, A; L) \to C^*(X; L) \to C^*(A; L|_A) \to 0`
 
-is short exact (`TopPair.shortExact_directCochainComplexShortComplex`), with no hypothesis on the
-fibres of `L`, and its long exact cohomology sequence is the long exact sequence of the pair
-`⋯ ⟶ Hⁿ(X, A; L) ⟶ Hⁿ(X; L) ⟶ Hⁿ(A; L|A) ⟶ Hⁿ⁺¹(X, A; L) ⟶ ⋯`
-(`TopPair.directCohomologyδ`, `TopPair.directCohomology_exact_relative`,
-`TopPair.directCohomology_exact_space` and `TopPair.directCohomology_exact_subspace`). All of it
-is natural in the local coefficient system (`TopPair.directCohomologyδ_naturality_coefficient`).
+is short exact ({forward}`TopPair.shortExact_directCochainComplexShortComplex`), with no hypothesis
+on the fibres of $`L`, and its long exact cohomology sequence is the long exact sequence of the pair
+$`\cdots \to H^n(X, A; L) \to H^n(X; L) \to H^n(A; L|_A) \to H^{n+1}(X, A; L) \to \cdots`
+({forward}`TopPair.directCohomologyδ`, {forward}`TopPair.directCohomology_exact_relative`,
+{forward}`TopPair.directCohomology_exact_space` and
+{forward}`TopPair.directCohomology_exact_subspace`). All of it is natural in the local coefficient
+system ({forward}`TopPair.directCohomologyδ_naturality_coefficient`).
 
-Unlike `TopPair.twistedCochainComplex`, which applies `Hom(-, M)` to the relative twisted chains
-and so has coefficients in the dual of `L`, the cochains here take values in `L` itself. These are
-the cochains whose cohomology is the cohomology `H^p(B; ℋ)` of a base with values in a local system
-`ℋ`, such as the fibre cohomology of a fibration; relative cohomology of skeletal pairs gives the
-cellular cochains with values in a local system
-(`TauCeti.directCellularCochainComplex`).
+Unlike
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Relative")}`TopPair.twistedCochainComplex`,
+which applies $`\operatorname{Hom}(-, M)` to the relative twisted chains and so has coefficients in
+the dual of $`L`, the cochains here take values in $`L` itself. These are the cochains whose
+cohomology is the cohomology $`H^p(B; \mathcal{H})` of a base with values in a local system
+$`\mathcal{H}`, such as the fibre cohomology of a fibration; relative cohomology of skeletal pairs
+gives the cellular cochains with values in a local system
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Cochains")}`TauCeti.directCellularCochainComplex`).
 
 ## Main declarations
 
-* `TopPair.directCochainComplex`: the relative singular cochain complex of a pair with values in
-  `L`.
-* `TopPair.directCochainComplexι`: its inclusion into the cochains of the ambient space.
-* `TopPair.directCochainComplexCoefficientMap`: change of local coefficient system.
-* `TopPair.shortExact_directCochainComplexShortComplex`: the cochain sequence of the pair is short
-  exact.
-* `TopPair.directCohomology`, `TopPair.directCohomologyπ` and `TopPair.directCohomologyδ`: relative
-  cohomology, the map to absolute cohomology and the connecting morphism of the pair.
-* `TopPair.directCochainComplexι_ofSubset_univ` and `TopPair.directCohomologyπ_ofSubset_univ`: the
-  relative cochains of `(X, X)` vanish, and so does the map `Hⁿ(X, X; L) ⟶ Hⁿ(X; L)`.
+* {forward}`TopPair.directCochainComplex`: the relative singular cochain complex of a pair with
+  values in $`L`.
+* {forward}`TopPair.directCochainComplexι`: its inclusion into the cochains of the ambient space.
+* {forward}`TopPair.directCochainComplexCoefficientMap`: change of local coefficient system.
+* {forward}`TopPair.shortExact_directCochainComplexShortComplex`: the cochain sequence of the pair
+  is short exact.
+* {forward}`TopPair.directCohomology`, {forward}`TopPair.directCohomologyπ` and
+  {forward}`TopPair.directCohomologyδ`: relative cohomology, the map to absolute cohomology and the
+  connecting morphism of the pair.
+* {forward}`TopPair.directCochainComplexι_ofSubset_univ` and
+  {forward}`TopPair.directCohomologyπ_ofSubset_univ`: the relative cochains of $`(X, X)` vanish, and
+  so does the map $`H^n(X, X; L) \to H^n(X; L)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H, for cohomology with local coefficients and its
+* A. Hatcher, _Algebraic Topology_, Section 3.H, for cohomology with local coefficients and its
   long exact sequence of a pair.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -76,8 +86,9 @@ namespace TopPair
 variable {R : Type u} [Ring R] (P : TopPair.{v})
   (L : LocalCoefficientSystem.{u, v, max v w} R P.fst)
 
-/-- The relative singular cochain complex of a topological pair `(X, A)` with values in a local
-coefficient system `L` on `X`: the kernel of the restriction of cochains from `X` to `A`. -/
+/-- The relative singular cochain complex of a topological pair $`(X, A)` with values in a local
+coefficient system {lean}`L` on $`X`: the kernel of the restriction of cochains from $`X` to $`A`.
+-/
 def directCochainComplex : CochainComplex (ModuleCat.{max v w} R) ℕ :=
   kernel (cochainComplexPullback P.map L)
 
@@ -99,12 +110,12 @@ def isLimitKernelForkDirectCochainComplexι :
     IsLimit (KernelFork.ofι _ (P.directCochainComplexι_comp_cochainComplexPullback L)) :=
   kernelIsKernel _
 
-/-- The cochain sequence `C*(X, A; L) ⟶ C*(X; L) ⟶ C*(A; L|A)` of a topological pair. -/
+/-- The cochain sequence $`C^*(X, A; L) \to C^*(X; L) \to C^*(A; L|_A)` of a topological pair. -/
 abbrev directCochainComplexShortComplex : ShortComplex (CochainComplex (ModuleCat.{max v w} R) ℕ) :=
   ShortComplex.mk _ _ (P.directCochainComplexι_comp_cochainComplexPullback L)
 
-/-- The cochain sequence `0 ⟶ C*(X, A; L) ⟶ C*(X; L) ⟶ C*(A; L|A) ⟶ 0` of a topological pair is
-short exact. -/
+/-- The cochain sequence $`0 \to C^*(X, A; L) \to C^*(X; L) \to C^*(A; L|_A) \to 0` of a topological
+pair is short exact. -/
 lemma shortExact_directCochainComplexShortComplex :
     (P.directCochainComplexShortComplex L).ShortExact where
   exact := ShortComplex.exact_of_f_is_kernel _ (P.isLimitKernelForkDirectCochainComplexι L)
@@ -117,9 +128,9 @@ theorem directCochainComplexι_f_injective (n : ℕ) :
     ((HomologicalComplex.shortExact_iff_degreewise_shortExact _).1
       (P.shortExact_directCochainComplexShortComplex L) n).mono_f
 
-/-- **Relative cochains are the cochains restricting to zero on the subspace**: a cochain of `X`
-with values in `L` comes from a relative cochain of `(X, A)` exactly when its restriction to `A` is
-zero. -/
+/-- *Relative cochains are the cochains restricting to zero on the subspace*: a cochain of $`X` with
+values in {lean}`L` comes from a relative cochain of $`(X, A)` exactly when its restriction to $`A`
+is zero. -/
 theorem exists_directCochainComplexι_f_apply_eq_iff_cochainComplexPullback (n : ℕ)
     (c : L.cochainComplex.X n) :
     (∃ c', (P.directCochainComplexι L).f n c' = c) ↔
@@ -135,9 +146,9 @@ theorem exists_directCochainComplexι_f_apply_eq_iff_cochainComplexPullback (n :
     simp only [ShortComplex.map_f, ShortComplex.map_g, HomologicalComplex.eval_map] at h
     exact h c hc
 
-/-- **Relative cochains are the cochains vanishing on the subspace**: a cochain of `X` with values
-in `L` comes from a relative cochain of `(X, A)` exactly when it vanishes on every simplex of
-`A`. -/
+/-- *Relative cochains are the cochains vanishing on the subspace*: a cochain of $`X` with values
+in {lean}`L` comes from a relative cochain of $`(X, A)` exactly when it vanishes on every simplex of
+$`A`. -/
 theorem exists_directCochainComplexι_f_apply_eq_iff (n : ℕ) (c : L.cochainComplex.X n) :
     (∃ c', (P.directCochainComplexι L).f n c' = c) ↔
       ∀ σ : (TopCat.toSSet.obj P.snd) _⦋n⦌,
@@ -149,17 +160,19 @@ theorem exists_directCochainComplexι_f_apply_eq_iff (n : ℕ) (c : L.cochainCom
   · rw [cochainComplexPullback_eval, hc σ]
     exact (map_zero _).symm
 
-/-- The relative singular cohomology of a topological pair `(X, A)` in degree `n`, with values in
-a local coefficient system on `X`. -/
+/-- The relative singular cohomology of a topological pair $`(X, A)` in degree {lean}`n`, with
+values in a local coefficient system on $`X`. -/
 abbrev directCohomology (n : ℕ) : ModuleCat.{max v w} R :=
   (P.directCochainComplex L).homology n
 
-/-- The map `Hⁿ(X, A; L) ⟶ Hⁿ(X; L)` from relative to absolute cohomology with values in `L`. -/
+/-- The map $`H^n(X, A; L) \to H^n(X; L)` from relative to absolute cohomology with values in
+{lean}`L`.
+-/
 abbrev directCohomologyπ (n : ℕ) : P.directCohomology L n ⟶ L.cohomology n :=
   HomologicalComplex.homologyMap (P.directCochainComplexι L) n
 
-/-- The connecting morphism `Hⁿ(A; L|A) ⟶ Hᵐ(X, A; L)` of the long exact sequence of a topological
-pair, where `n + 1 = m`. -/
+/-- The connecting morphism $`H^n(A; L|_A) \to H^m(X, A; L)` of the long exact sequence of a
+topological pair, where $`n + 1 = m`. -/
 abbrev directCohomologyδ (n m : ℕ) (h : n + 1 = m := by lia) :
     (P.subspaceSystem L).cohomology n ⟶ P.directCohomology L m :=
   (P.shortExact_directCochainComplexShortComplex L).δ n m (by simpa)
@@ -181,13 +194,13 @@ lemma directCohomologyδ_comp_directCohomologyπ (n m : ℕ) (h : n + 1 = m := b
     P.directCohomologyδ L n m h ≫ P.directCohomologyπ L m = 0 :=
   (P.shortExact_directCochainComplexShortComplex L).δ_comp n m (by simpa)
 
-/-- Exactness at relative cohomology: `Hⁿ(A; L|A) ⟶ Hᵐ(X, A; L) ⟶ Hᵐ(X; L)` is exact for
-`n + 1 = m`. -/
+/-- Exactness at relative cohomology: $`H^n(A; L|_A) \to H^m(X, A; L) \to H^m(X; L)` is exact for
+$`n + 1 = m`. -/
 lemma directCohomology_exact_relative (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _ (P.directCohomologyδ_comp_directCohomologyπ L n m h)).Exact :=
   (P.shortExact_directCochainComplexShortComplex L).homology_exact₁ n m (by simpa)
 
-/-- Exactness at absolute cohomology: `Hⁿ(X, A; L) ⟶ Hⁿ(X; L) ⟶ Hⁿ(A; L|A)` is exact. -/
+/-- Exactness at absolute cohomology: $`H^n(X, A; L) \to H^n(X; L) \to H^n(A; L|_A)` is exact. -/
 lemma directCohomology_exact_space (n : ℕ) :
     (ShortComplex.mk _ _ (P.directCohomologyπ_comp_cohomologyPullback L n)).Exact := by
   refine ShortComplex.exact_of_iso ?_
@@ -195,8 +208,8 @@ lemma directCohomology_exact_space (n : ℕ) :
   exact ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp)
     (by simp [cohomologyPullback_eq])
 
-/-- Exactness at the cohomology of the subspace: `Hⁿ(X; L) ⟶ Hⁿ(A; L|A) ⟶ Hᵐ(X, A; L)` is exact
-for `n + 1 = m`. -/
+/-- Exactness at the cohomology of the subspace: $`H^n(X; L) \to H^n(A; L|_A) \to H^m(X, A; L)` is
+exact for $`n + 1 = m`. -/
 lemma directCohomology_exact_subspace (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _ (P.cohomologyPullback_comp_directCohomologyδ L n m h)).Exact := by
   refine ShortComplex.exact_of_iso ?_
@@ -204,8 +217,8 @@ lemma directCohomology_exact_subspace (n m : ℕ) (h : n + 1 = m := by lia) :
   exact ShortComplex.isoMk (Iso.refl _) (Iso.refl _) (Iso.refl _)
     (by simp [cohomologyPullback_eq]) (by simp)
 
-/-- A cochain of `X` restricting to zero on `W` restricts to zero on the points of `S` lying in `W`,
-read as a subset of `S`. -/
+/-- A cochain of {lean}`X` restricting to zero on {lean}`W` restricts to zero on the points of
+{lean}`S` lying in {lean}`W`, read as a subset of {lean}`S`. -/
 theorem cochainComplexPullback_f_cochainComplexPullback_f_eq_zero {X : TopCat.{v}}
     (L : LocalCoefficientSystem.{u, v, max v w} R X) (S W : Set X) {n : ℕ}
     (c : L.cochainComplex.X n) (hc : (cochainComplexPullback (ofSubset W).map L).f n c = 0) :
@@ -226,8 +239,9 @@ instance mono_directCohomologyπ_zero : Mono (P.directCohomologyπ L 0) := by
     rw [ComplexShape.up_Rel] at h
     omega
 
-/-- **The relative cochains of `(X, X)` vanish**: a relative cochain of the pair of `X` and its
-subset `X` vanishes on every simplex of the subspace, which are all the simplices of `X`. -/
+/-- *The relative cochains of $`(X, X)` vanish*: a relative cochain of the pair of {lean}`X` and its
+subset {lean}`X` vanishes on every simplex of the subspace, which are all the simplices of
+{lean}`X`. -/
 @[simp]
 theorem directCochainComplexι_ofSubset_univ {X : TopCat.{v}}
     (L : LocalCoefficientSystem.{u, v, max v w} R X) :
@@ -241,14 +255,14 @@ theorem directCochainComplexι_ofSubset_univ {X : TopCat.{v}}
     ⟨c, rfl⟩ τ]
   simp
 
-/-- The map `Hⁿ(X, X; L) ⟶ Hⁿ(X; L)` vanishes. -/
+/-- The map $`H^n(X, X; L) \to H^n(X; L)` vanishes. -/
 @[simp]
 lemma directCohomologyπ_ofSubset_univ {X : TopCat.{v}}
     (L : LocalCoefficientSystem.{u, v, max v w} R X) (n : ℕ) :
     (ofSubset (Set.univ : Set X)).directCohomologyπ L n = 0 := by
   rw [directCohomologyπ, directCochainComplexι_ofSubset_univ, HomologicalComplex.homologyMap_zero]
 
-/-- A class of `Hⁿ(X; L)` coming from `Hⁿ(X, S; L)` with `S = X` vanishes. -/
+/-- A class of $`H^n(X; L)` coming from $`H^n(X, S; L)` with $`S = X` vanishes. -/
 lemma eq_zero_of_mem_range_directCohomologyπ_ofSubset_univ {X : TopCat.{v}}
     {L : LocalCoefficientSystem.{u, v, max v w} R X} {S : Set X} (hS : S = Set.univ) {n : ℕ}
     {x : L.cohomology n} (hx : x ∈ Set.range ((ofSubset S).directCohomologyπ L n).hom) : x = 0 := by

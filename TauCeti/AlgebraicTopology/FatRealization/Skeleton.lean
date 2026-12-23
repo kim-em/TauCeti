@@ -15,43 +15,52 @@ import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 import TauCeti.Topology.Category.TopCat.Lindelof
 import TauCeti.Topology.Category.TopCat.Pushout
 import TauCeti.Topology.Compactness.Lindelof
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skeletal filtration of the fat realization
 
-The `n`-skeleton of the fat realization `‖X‖` of a semi-simplicial space `X` is the union of the
-images of the characteristic maps `Xₖ × Δᵏ → ‖X‖` for `k ≤ n` (`TauCeti.fatRealization.skeleton`).
-The skeleta present `‖X‖` as a space built by successive closed attachments:
+The $`n`-skeleton of the fat realization $`\|X\|` of a semi-simplicial space $`X` is the union of
+the images of the characteristic maps $`X_k \times \Delta^k \to \|X\|` for $`k \le n`
+({forward}`TauCeti.fatRealization.skeleton`). The skeleta present $`\|X\|` as a space built by
+successive closed attachments:
 
-* each skeleton is closed (`TauCeti.fatRealization.isClosed_skeleton`), and `‖X‖` is the colimit
-  in `TopCat` of its skeleta along their inclusions (`TauCeti.fatRealization.isColimitSkeleton`);
-* the `(n + 1)`-skeleton is obtained from the `n`-skeleton by attaching `Xₙ₊₁ × Δⁿ⁺¹` along
-  `Xₙ₊₁ × ∂Δⁿ⁺¹`: the square formed by the attaching map, the boundary inclusion, the skeleton
-  inclusion and the characteristic map is a pushout in `TopCat`
-  (`TauCeti.fatRealization.isPushout_skeleton`);
-* the `0`-skeleton is a copy of `X₀ × Δ⁰` (`TauCeti.fatRealization.isHomeomorph_skeletonι_zero`).
+* each skeleton is closed ({forward}`TauCeti.fatRealization.isClosed_skeleton`), and $`\|X\|` is the
+  colimit in {name}`TopCat` of its skeleta along their inclusions
+  ({forward}`TauCeti.fatRealization.isColimitSkeleton`);
+* the $`(n + 1)`-skeleton is obtained from the $`n`-skeleton by attaching
+  $`X_{n+1} \times \Delta^{n+1}` along $`X_{n+1} \times \partial\Delta^{n+1}`: the square formed by
+  the attaching map, the boundary inclusion, the skeleton inclusion and the characteristic map is a
+  pushout in {name}`TopCat` ({forward}`TauCeti.fatRealization.isPushout_skeleton`);
+* the $`0`-skeleton is a copy of $`X_0 \times \Delta^0`
+  ({forward}`TauCeti.fatRealization.isHomeomorph_skeletonι_zero`).
 
-As the fat realization has no degeneracies, the attaching subspace is all of `Xₙ₊₁ × ∂Δⁿ⁺¹`; no
-latching object enters. Attaching along closed subspaces preserves normality, `T1` and the
-Lindelöf property, and a sequential colimit of normal `T1` Lindelöf spaces along closed embeddings
-is paracompact. Hence the fat realization of a semi-simplicial space with regular, `T1`, Lindelöf
-levels is paracompact and `T4` (`TauCeti.fatRealization.paracompactSpace`,
-`TauCeti.fatRealization.t4Space`). For the topological nerve of a groupoid whose arrows form a
-second-countable Hausdorff manifold, this makes the fat classifying space paracompact Hausdorff,
-as needed for partitions of unity and numerable covers on it.
+As the fat realization has no degeneracies, the attaching subspace is all of
+$`X_{n+1} \times \partial\Delta^{n+1}`; no latching object enters. Attaching along closed subspaces
+preserves normality, $`T_1` and the Lindelöf property, and a sequential colimit of normal $`T_1`
+Lindelöf spaces along closed embeddings is paracompact. Hence the fat realization of a
+semi-simplicial space with regular, $`T_1`, Lindelöf levels is paracompact and $`T_4`
+({forward}`TauCeti.fatRealization.paracompactSpace`, {forward}`TauCeti.fatRealization.t4Space`). For
+the topological nerve of a groupoid whose arrows form a second-countable Hausdorff manifold, this
+makes the fat classifying space paracompact Hausdorff, as needed for partitions of unity and
+numerable covers on it.
 
-The combinatorial input concerns topological simplices. Every point of `Δⁿ` lies off the boundary
-of a unique face, its carrier, spanned by the vertices at which its barycentric coordinates
-(`SemiSimplexCategory.toTopWeights`) are nonzero (`SemiSimplexCategory.exists_toTop_map_eq`,
-`SemiSimplexCategory.eq_and_eq_of_toTop_map_eq`). Consequently distinct points `(x, t)` of
-`Xₙ × Δⁿ` with `t` off the boundary `∂Δⁿ` (`SemiSimplexCategory.toTopBoundary`) have distinct
-images in `‖X‖` (`TauCeti.fatRealization.injOn_ι`), so the characteristic map of level `n + 1` is
+The combinatorial input concerns topological simplices. Every point of $`\Delta^n` lies off the
+boundary of a unique face, its carrier, spanned by the vertices at which its barycentric coordinates
+({name}`SemiSimplexCategory.toTopWeights`) are nonzero
+({name}`SemiSimplexCategory.exists_toTop_map_eq`,
+{name}`SemiSimplexCategory.eq_and_eq_of_toTop_map_eq`). Consequently distinct points $`(x, t)` of
+$`X_n \times \Delta^n` with $`t` off the boundary $`\partial\Delta^n`
+({name}`SemiSimplexCategory.toTopBoundary`) have distinct images in $`\|X\|`
+({forward}`TauCeti.fatRealization.injOn_ι`), so the characteristic map of level $`n + 1` is
 injective off the attaching subspace.
 
 ## References
 
-* G. Segal, *Categories and cohomology theories*, Topology **13** (1974), 293–312, Appendix A.
-* J. Ebert and O. Randal-Williams, *Semi-simplicial spaces*, Algebraic & Geometric Topology **19**
+* G. Segal, _Categories and cohomology theories_, Topology *13* (1974), 293–312, Appendix A.
+* J. Ebert and O. Randal-Williams, _Semi-simplicial spaces_, Algebraic & Geometric Topology *19*
   (2019), 2099–2150, §1.2.
 -/
 
@@ -71,20 +80,20 @@ open SemiSimplexCategory TauCeti.TopCat
 
 variable (X : SemiSimplexCategoryᵒᵖ ⥤ TopCat.{u})
 
-/-- The `n`-skeleton of the fat realization `‖X‖`: the union of the images of the characteristic
-maps `Xₖ × Δᵏ → ‖X‖` for `k ≤ n`. -/
+/-- The {lean}`n`-skeleton of the fat realization $`\|X\|`: the union of the images of the
+characteristic maps $`X_k \times \Delta^k \to \|X\|` for $`k \le n`. -/
 def skeleton (n : ℕ) : Set (fatRealization X) :=
   ⋃ (k : ℕ) (_ : k ≤ n), range (ι X ⦋k⦌ₛ)
 
 variable {X}
 
-/-- A point lies in the `n`-skeleton exactly when it is in the image of the characteristic map of
-some level `k ≤ n`. -/
+/-- A point lies in the {lean}`n`-skeleton exactly when it is in the image of the characteristic map
+of some level $`k \le n`. -/
 theorem mem_skeleton_iff {p : fatRealization X} {n : ℕ} :
     p ∈ skeleton X n ↔ ∃ k ≤ n, p ∈ range (ι X ⦋k⦌ₛ) := by
   simp [skeleton]
 
-/-- The image of the characteristic map of a level `k ≤ n` lies in the `n`-skeleton. -/
+/-- The image of the characteristic map of a level $`k \le n` lies in the {lean}`n`-skeleton. -/
 theorem range_ι_subset_skeleton {k n : ℕ} (h : k ≤ n) : range (ι X ⦋k⦌ₛ) ⊆ skeleton X n :=
   fun _ hp ↦ mem_skeleton_iff.2 ⟨k, h, hp⟩
 
@@ -105,8 +114,8 @@ private def card : fatRealization X → ℕ :=
   lift (fun _ p ↦ #(toTopWeights p.2).support) fun _ _ f _ t ↦
     (card_support_toTopWeights_toTop_map f t).symm
 
-/-- A point `[x, t]` lies in the `n`-skeleton exactly when at most `n + 1` barycentric coordinates
-of `t` are nonzero. -/
+/-- A point $`[x, t]` lies in the {lean}`n`-skeleton exactly when at most $`n + 1` barycentric
+coordinates of {lean}`t` are nonzero. -/
 theorem ι_mem_skeleton_iff {m : SemiSimplexCategory} {x : X.obj (op m)} {t : toTop.{u}.obj m}
     {n : ℕ} : ι X m (x, t) ∈ skeleton X n ↔ #(toTopWeights t).support ≤ n + 1 := by
   constructor
@@ -122,8 +131,8 @@ theorem ι_mem_skeleton_iff {m : SemiSimplexCategory} {x : X.obj (op m)} {t : to
     rw [← ι_map]
     exact range_ι_subset_skeleton (show a.len ≤ n by omega) ⟨_, rfl⟩
 
-/-- For a level `n`, the points `(y, u)` of `Xₙ × Δⁿ` with `u` off the boundary which represent a
-given point of the fat realization. -/
+/-- For a level {lean}`n`, the points $`(y, u)` of $`X_n \times \Delta^n` with $`u` off the boundary
+which represent a given point of the fat realization. -/
 private def reps (n : SemiSimplexCategory) :
     fatRealization X → Set (X.obj (op n) × toTop.{u}.obj n) :=
   lift (fun m p ↦ {q | q.2 ∉ toTopBoundary n ∧
@@ -157,15 +166,16 @@ private theorem reps_ι_of_notMem {n : SemiSimplexCategory} {x : X.obj (op n)}
     exact ⟨hu, 𝟙 n, by rw [CategoryTheory.Functor.map_id, TopCat.id_app],
       by rw [op_id, CategoryTheory.Functor.map_id, TopCat.id_app]⟩
 
-/-- The characteristic map of level `n` is injective off `Xₙ × ∂Δⁿ`: distinct points `(x, t)` of
-`Xₙ × Δⁿ` with `t` off the boundary have distinct images in `‖X‖`. -/
+/-- The characteristic map of level {lean}`n` is injective off $`X_n \times \partial\Delta^n`:
+distinct points $`(x, t)` of $`X_n \times \Delta^n` with $`t` off the boundary have distinct images
+in $`\|X\|`. -/
 theorem injOn_ι (n : SemiSimplexCategory) : InjOn (ι X n) {p | p.2 ∉ toTopBoundary n} :=
   fun p hp q hq h ↦ by
     have := congrArg (reps n) h
     rwa [reps_ι_of_notMem hp, reps_ι_of_notMem hq, singleton_eq_singleton_iff] at this
 
-/-- A subset of the `n`-skeleton is closed as soon as its preimages under the characteristic maps
-of the levels `k ≤ n` are closed. -/
+/-- A subset of the {lean}`n`-skeleton is closed as soon as its preimages under the characteristic
+maps of the levels $`k \le n` are closed. -/
 theorem isClosed_of_subset_skeleton {n : ℕ} {C : Set (fatRealization X)} (hC : C ⊆ skeleton X n)
     (h : ∀ k ≤ n, IsClosed (ι X ⦋k⦌ₛ ⁻¹' C)) : IsClosed C := by
   rw [isClosed_iff]
@@ -196,7 +206,8 @@ theorem isClosed_skeleton (n : ℕ) : IsClosed (skeleton X n) :=
     exact isClosed_univ
 
 variable (X) in
-/-- The characteristic map `Xₖ × Δᵏ → skₙ ‖X‖` of a level `k ≤ n`, into the `n`-skeleton. -/
+/-- The characteristic map $`X_k \times \Delta^k \to sk_n \|X\|` of a level $`k \le n`, into the
+{lean}`n`-skeleton. -/
 def skeletonιOfLE {k n : ℕ} (h : k ≤ n) :
     TopCat.of (X.obj (op ⦋k⦌ₛ) × toTop.{u}.obj ⦋k⦌ₛ) ⟶ TopCat.of (skeleton X n) :=
   TopCat.ofHom ⟨fun p ↦ ⟨ι X ⦋k⦌ₛ p, range_ι_subset_skeleton h ⟨p, rfl⟩⟩,
@@ -209,13 +220,14 @@ theorem coe_skeletonιOfLE_apply {k n : ℕ} (h : k ≤ n)
   (rfl)
 
 variable (X) in
-/-- The characteristic map `Xₙ × Δⁿ → skₙ ‖X‖` of the level `n`, into the `n`-skeleton. -/
+/-- The characteristic map $`X_n \times \Delta^n \to sk_n \|X\|` of the level {lean}`n`, into the
+{lean}`n`-skeleton. -/
 def skeletonι (n : ℕ) :
     TopCat.of (X.obj (op ⦋n⦌ₛ) × toTop.{u}.obj ⦋n⦌ₛ) ⟶ TopCat.of (skeleton X n) :=
   skeletonιOfLE X le_rfl
 
-/-- The characteristic map of the level `n` into the `n`-skeleton is the case `k = n` of
-`skeletonιOfLE`. -/
+/-- The characteristic map of the level {lean}`n` into the {lean}`n`-skeleton is the case $`k = n`
+of {name}`skeletonιOfLE`. -/
 theorem skeletonι_eq_skeletonιOfLE (n : ℕ) : skeletonι X n = skeletonιOfLE X le_rfl :=
   (rfl)
 
@@ -224,16 +236,16 @@ theorem coe_skeletonι_apply (n : ℕ) (p : X.obj (op ⦋n⦌ₛ) × toTop.{u}.o
     (skeletonι X n p : fatRealization X) = ι X ⦋n⦌ₛ p :=
   (rfl)
 
-/-- The preimage of a subset of the `n`-skeleton under the characteristic map of a level `k ≤ n`
-is its preimage under the corestriction of that map to the skeleton. -/
+/-- The preimage of a subset of the {lean}`n`-skeleton under the characteristic map of a level
+$`k \le n` is its preimage under the corestriction of that map to the skeleton. -/
 private theorem preimage_ι_image_val {n k : ℕ} (hk : k ≤ n) (C : Set (skeleton X n)) :
     ι X ⦋k⦌ₛ ⁻¹' (Subtype.val '' C) = skeletonιOfLE X hk ⁻¹' C := by
   ext p
   refine ⟨fun ⟨q, hq, hqp⟩ ↦ ?_, fun hp ↦ ⟨_, hp, rfl⟩⟩
   rwa [show q = skeletonιOfLE X hk p from Subtype.ext hqp] at hq
 
-/-- A subset of the `n`-skeleton is closed in the skeleton as soon as its preimages under the
-corestrictions of the characteristic maps of the levels `k ≤ n` are closed. -/
+/-- A subset of the {lean}`n`-skeleton is closed in the skeleton as soon as its preimages under the
+corestrictions of the characteristic maps of the levels $`k \le n` are closed. -/
 private theorem isClosed_of_preimage {n : ℕ} {C : Set (skeleton X n)}
     (h : ∀ k (hk : k ≤ n), IsClosed (skeletonιOfLE X hk ⁻¹' C)) :
     IsClosed C :=
@@ -242,7 +254,7 @@ private theorem isClosed_of_preimage {n : ℕ} {C : Set (skeleton X n)}
       rw [preimage_ι_image_val hk]
       exact h k hk
 
-/-- The points of `Xₙ₊₁ × ∂Δⁿ⁺¹` are mapped into the `n`-skeleton. -/
+/-- The points of $`X_{n+1} \times \partial\Delta^{n+1}` are mapped into the {lean}`n`-skeleton. -/
 theorem ι_mem_skeleton_of_mem_toTopBoundary {n : ℕ} (x : X.obj (op ⦋n + 1⦌ₛ))
     {t : toTop.{u}.obj ⦋n + 1⦌ₛ} (ht : t ∈ toTopBoundary ⦋n + 1⦌ₛ) :
     ι X ⦋n + 1⦌ₛ (x, t) ∈ skeleton X n := by
@@ -250,7 +262,8 @@ theorem ι_mem_skeleton_of_mem_toTopBoundary {n : ℕ} (x : X.obj (op ⦋n + 1�
   exact ι_mem_skeleton_iff.2 (by omega)
 
 variable (X) in
-/-- The attaching map `Xₙ₊₁ × ∂Δⁿ⁺¹ → skₙ ‖X‖` of the level `n + 1`. -/
+/-- The attaching map $`X_{n+1} \times \partial\Delta^{n+1} \to sk_n \|X\|` of the level $`n + 1`.
+-/
 def skeletonAttach (n : ℕ) :
     TopCat.of (X.obj (op ⦋n + 1⦌ₛ) × toTopBoundary.{u} ⦋n + 1⦌ₛ) ⟶ TopCat.of (skeleton X n) :=
   TopCat.ofHom ⟨fun p ↦
@@ -265,9 +278,10 @@ theorem coe_skeletonAttach_apply (n : ℕ)
   (rfl)
 
 variable (X) in
-/-- **The skeletal pushout.** The `(n + 1)`-skeleton of the fat realization is obtained from the
-`n`-skeleton by attaching `Xₙ₊₁ × Δⁿ⁺¹` along `Xₙ₊₁ × ∂Δⁿ⁺¹`: the square of the attaching map, the
-boundary inclusion, the skeleton inclusion and the characteristic map is a pushout in `TopCat`. -/
+/-- *The skeletal pushout.* The $`(n + 1)`-skeleton of the fat realization is obtained from the
+{lean}`n`-skeleton by attaching $`X_{n+1} \times \Delta^{n+1}` along
+$`X_{n+1} \times \partial\Delta^{n+1}`: the square of the attaching map, the boundary inclusion, the
+skeleton inclusion and the characteristic map is a pushout in {name}`TopCat`. -/
 theorem isPushout_skeleton (n : ℕ) :
     IsPushout (skeletonAttach X n)
       (TopCat.ofHom ((ContinuousMap.id _).prodMap (ContinuousMap.subtypeVal _)))
@@ -309,7 +323,7 @@ theorem isPushout_skeleton (n : ℕ) :
       exact hs.preimage (skeletonιOfLE X hk).hom.continuous
     · rwa [← skeletonι_eq_skeletonιOfLE]
 
-/-- The `0`-skeleton of the fat realization is a copy of `X₀ × Δ⁰`. -/
+/-- The $`0`-skeleton of the fat realization is a copy of $`X_0 \times \Delta^0`. -/
 theorem isHomeomorph_skeletonι_zero : IsHomeomorph (skeletonι X 0) := by
   have hΔ (t : toTop.{u}.obj ⦋0⦌ₛ) : t ∉ toTopBoundary ⦋0⦌ₛ := fun ht ↦ by
     have : _ < 0 + 1 := mem_toTopBoundary_iff_card_lt.1 ht
@@ -328,7 +342,7 @@ theorem isHomeomorph_skeletonι_zero : IsHomeomorph (skeletonι X 0) := by
     exact ⟨q, rfl⟩
 
 variable (X) in
-/-- The fat realization is the colimit in `TopCat` of its skeleta along their inclusions: its
+/-- The fat realization is the colimit in {name}`TopCat` of its skeleta along their inclusions: its
 topology is coherent with the skeleta. -/
 def isColimitSkeleton : IsColimit (subspaceCocone (monotone_skeleton (X := X))) :=
   isColimitOfIsCoherentWith _ iUnion_skeleton <| .of_isClosed fun _ hC ↦ (isClosed_iff X).2 fun m ↦
@@ -336,7 +350,8 @@ def isColimitSkeleton : IsColimit (subspaceCocone (monotone_skeleton (X := X))) 
     -- corestriction `skeletonιOfLE X le_rfl` followed by `Subtype.val`.
     (hC _ ⟨m.len, rfl⟩).preimage (skeletonιOfLE X le_rfl).hom.continuous
 
-/-- The boundary inclusion `Xₙ × ∂Δⁿ → Xₙ × Δⁿ` is a closed embedding. -/
+/-- The boundary inclusion $`X_n \times \partial\Delta^n \to X_n \times \Delta^n` is a closed
+embedding. -/
 private theorem isClosedEmbedding_boundary (n : ℕ) :
     IsClosedEmbedding (TopCat.ofHom ((ContinuousMap.id (X.obj (op ⦋n⦌ₛ))).prodMap
       (ContinuousMap.subtypeVal (toTopBoundary.{u} ⦋n⦌ₛ)))) :=
@@ -351,7 +366,7 @@ section Paracompact
 
 variable [∀ n, RegularSpace (X.obj n)] [∀ n, T1Space (X.obj n)] [∀ n, LindelofSpace (X.obj n)]
 
-/-- Every skeleton of the fat realization is normal, `T1` and Lindelöf, by induction along the
+/-- Every skeleton of the fat realization is normal, $`T_1` and Lindelöf, by induction along the
 skeletal pushouts. -/
 private theorem normalSpace_t1Space_lindelofSpace_skeleton (n : ℕ) :
     NormalSpace (skeleton X n) ∧ T1Space (skeleton X n) ∧ LindelofSpace (skeleton X n) := by
@@ -378,13 +393,13 @@ private instance lindelofSpace_skeleton (n : ℕ) :
     LindelofSpace ((subspaceDiagram (monotone_skeleton (X := X))).obj n) :=
   (normalSpace_t1Space_lindelofSpace_skeleton n).2.2
 
-/-- **Paracompactness of fat realizations.** The fat realization of a semi-simplicial space whose
-levels are regular, `T1` and Lindelöf is paracompact. -/
+/-- *Paracompactness of fat realizations.* The fat realization of a semi-simplicial space whose
+levels are regular, $`T_1` and Lindelöf is paracompact. -/
 instance paracompactSpace : ParacompactSpace (fatRealization X) :=
   paracompactSpace_of_isColimit isClosedEmbedding_skeleton_map (isColimitSkeleton X)
 
-/-- The fat realization of a semi-simplicial space whose levels are regular, `T1` and Lindelöf is
-normal and `T1`, in particular Hausdorff. -/
+/-- The fat realization of a semi-simplicial space whose levels are regular, $`T_1` and Lindelöf is
+normal and $`T_1`, in particular Hausdorff. -/
 instance t4Space : T4Space (fatRealization X) :=
   t4Space_of_isColimit isClosedEmbedding_skeleton_map (isColimitSkeleton X)
 

@@ -7,48 +7,57 @@ module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Full
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The essential image of classical local systems
 
-On a path-connected pointed space `(X, x)`, the DG local systems over `C_*(Ω_x X; R)` isomorphic
-to the DG local system of a classical local system are exactly those concentrated in degree zero.
-Together with full faithfulness, the functor from classical local systems is an equivalence onto
-the DG local systems concentrated in degree zero.
+On a path-connected pointed space $`(X, x)`, the DG local systems over $`C_*(\Omega_x X; R)`
+isomorphic to the DG local system of a classical local system are exactly those concentrated in
+degree zero. Together with full faithfulness, the functor from classical local systems is an
+equivalence onto the DG local systems concentrated in degree zero.
 
-Let `M` be a DG local system concentrated in degree zero.  Its differential vanishes, chains of
-positive dimension act on it by zero for degree reasons, and so do boundaries of `1`-chains, by
-the Leibniz rule.  Since the kernel of `loopChainToGroupAlgebra` consists of chains whose
-`0`-dimensional component is a boundary (`loopZeroChainToGroupAlgebra_eq_zero_iff`), the action
-factors through the group ring `R[π₁(X, x)]`, so it is a representation of `π₁(X, x)`
-(`DGRightModuleCat.IsConcentratedInDegreeZero.representation`).  The local system of that
-representation (`LocalCoefficientSystem.ofRepresentation`) has fiber `M` at `x`, and its DG local
-system is `M`.
+Let $`M` be a DG local system concentrated in degree zero. Its differential vanishes, chains of
+positive dimension act on it by zero for degree reasons, and so do boundaries of $`1`-chains, by the
+Leibniz rule. Since the kernel of
+{forward_lean (ns := TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero)}`loopChainToGroupAlgebra`
+consists of chains whose $`0`-dimensional component is a boundary
+({name (full := TauCeti.loopZeroChainToGroupAlgebra_eq_zero_iff)}`loopZeroChainToGroupAlgebra_eq_zero_iff`),
+the action factors through the group ring $`R[\pi_1(X, x)]`, so it is a representation of
+$`\pi_1(X, x)`
+({forward (full := TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.representation)}`DGRightModuleCat.IsConcentratedInDegreeZero.representation`).
+The local system of that representation
+({name (full := TauCeti.LocalCoefficientSystem.ofRepresentation)}`LocalCoefficientSystem.ofRepresentation`)
+has fiber $`M` at $`x`, and its DG local system is $`M`.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.representation`: the representation of
-  `π₁(X, x)` on a DG local system concentrated in degree zero.
-* `TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.classicalDGLocalSystemIso`: such a DG local
-  system is the DG local system of the local system of that representation.
-* `TauCeti.classicalDGLocalSystemEquivalence`: on a path-connected space, classical local systems
-  are equivalent to the DG local systems concentrated in degree zero.
-* `TauCeti.classicalDGLocalSystemEquivalenceInverseObjIso`: its inverse sends `M` to the local
-  system of `hM.representation`.
+* {forward}`TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.representation`: the representation
+  of $`\pi_1(X, x)` on a DG local system concentrated in degree zero.
+* {forward}`TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.classicalDGLocalSystemIso`: such a
+  DG local system is the DG local system of the local system of that representation.
+* {forward}`TauCeti.classicalDGLocalSystemEquivalence`: on a path-connected space, classical local
+  systems are equivalent to the DG local systems concentrated in degree zero.
+* {forward}`TauCeti.classicalDGLocalSystemEquivalenceInverseObjIso`: its inverse sends $`M` to the
+  local system of its representation
+  ({forward (full := TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.representation)}`IsConcentratedInDegreeZero.representation`).
 
 ## Main results
 
-* `DGRightModuleCat.IsConcentratedInDegreeZero.representation_fundamentalGroupHom_inv_apply`:
+* {forward (full := TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.representation_fundamentalGroupHom_inv_apply)}`DGRightModuleCat.IsConcentratedInDegreeZero.representation_fundamentalGroupHom_inv_apply`:
   the inverse of the class of a Moore loop acts as the point chain of the loop.
-* `TauCeti.essImage_classicalDGLocalSystemFunctor`: on a path-connected space, the essential image
-  of the functor from classical local systems is the DG local systems concentrated in degree zero.
+* {forward}`TauCeti.essImage_classicalDGLocalSystemFunctor`: on a path-connected space, the
+  essential image of the functor from classical local systems is the DG local systems concentrated
+  in degree zero.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 2 and 7.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer,
-  1978, Chapter VI, §1 (local systems on a path-connected space and `π₁`-modules).
+* G. W. Whitehead, _Elements of Homotopy Theory_, Graduate Texts in Mathematics 61, Springer,
+  1978, Chapter VI, §1 (local systems on a path-connected space and $`\pi_1`-modules).
 -/
 
 public section
@@ -103,12 +112,12 @@ private def opAction (M : DGLocalSystem.{w} X x R) :
     (AlgEquiv.ofCommutes (R := R) (RingEquiv.opOp (loopChainAlgebra X x R)) fun _ ↦ rfl).toAlgHom
 
 omit hM in
-/-- The algebra map `opAction` is the right action. -/
+/-- The algebra map {name}`opAction` is the right action. -/
 private theorem opAction_apply (a : loopChainAlgebra X x R) (m : M) :
     (opAction M a).unop m = op a • m :=
   (rfl)
 
-/-- **The action of the group ring on a DG local system concentrated in degree zero**: the right
+/-- *The action of the group ring on a DG local system concentrated in degree zero*: the right
 action of the chain algebra factors through the degree-zero ring map, which is surjective. -/
 def groupAlgebraAction :
     MonoidAlgebra R (FundamentalGroup X x) →ₐ[R] (Module.End R M)ᵐᵒᵖ :=
@@ -127,20 +136,20 @@ theorem groupAlgebraAction_loopChainToGroupAlgebra (a : loopChainAlgebra X x R) 
     ← AlgHom.comp_apply, Ideal.Quotient.liftₐ_comp]
   exact opAction_apply a m
 
-/-- **The representation of the fundamental group on a DG local system concentrated in degree
-zero**: a class `g` acts as the group ring element `g⁻¹` does from the right, so that the
+/-- *The representation of the fundamental group on a DG local system concentrated in degree
+zero*: a class $`g` acts as the group ring element $`g^{-1}` does from the right, so that the
 classical DG local system of this representation is the given one. -/
 def representation : Representation R (FundamentalGroup X x) M where
   toFun g := (hM.groupAlgebraAction (MonoidAlgebra.of R _ g⁻¹)).unop
   map_one' := by rw [inv_one, map_one, map_one, unop_one]
   map_mul' g h := by rw [mul_inv_rev, map_mul, map_mul, unop_mul]
 
-/-- A class `g` acts as the group ring element `g⁻¹` does from the right. -/
+/-- A class {lean}`g` acts as the group ring element $`g^{-1}` does from the right. -/
 theorem representation_apply (g : FundamentalGroup X x) :
     hM.representation g = (hM.groupAlgebraAction (MonoidAlgebra.of R _ g⁻¹)).unop :=
   (rfl)
 
-/-- The inverse of the class of a Moore loop `γ` acts as the point chain of `γ`. -/
+/-- The inverse of the class of a Moore loop {lean}`γ` acts as the point chain of {lean}`γ`. -/
 theorem representation_fundamentalGroupHom_inv_apply (γ : MooreLoopSpace X x) (m : M) :
     hM.representation (MooreLoopSpace.fundamentalGroupHom x γ)⁻¹ m =
       op (cubicalChainPoint (MooreLoopSpace X x) R γ) • m := by
@@ -175,7 +184,7 @@ theorem classicalAction_ofRepresentation [PathConnectedSpace X] (a : (loopChainA
   rw [← op_unop a, classicalAction_op_apply, hM.lift_fiberRightAction_ofRepresentation]
   exact hM.groupAlgebraAction_loopChainToGroupAlgebra a.unop m
 
-/-- **A DG local system concentrated in degree zero is classical**: on a path-connected space, it
+/-- *A DG local system concentrated in degree zero is classical*: on a path-connected space, it
 is the DG local system of the local system of its representation of the fundamental group. -/
 def classicalDGLocalSystemIso [PathConnectedSpace X] :
     classicalDGLocalSystem x (LocalCoefficientSystem.ofRepresentation x hM.representation) ≅ M :=
@@ -190,14 +199,14 @@ def classicalDGLocalSystemIso [PathConnectedSpace X] :
       hM.representation).obj (FundamentalGroupoid.mk x))).trans hM.mem_grading_iff.symm)
     (fun m ↦ by rw [hM.differential_eq_zero]; rfl)
 
-/-- The inverse of `classicalDGLocalSystemIso` is the identity of the underlying module. -/
+/-- The inverse of {name}`classicalDGLocalSystemIso` is the identity of the underlying module. -/
 @[simp]
 theorem classicalDGLocalSystemIso_inv_apply [PathConnectedSpace X] (m : M) :
     hM.classicalDGLocalSystemIso.inv m = m := by
   rw [classicalDGLocalSystemIso]
   exact DGRightModuleCat.isoMk_inv_apply _ _ _ m
 
-/-- `classicalDGLocalSystemIso` is the identity of the underlying module. -/
+/-- {name}`classicalDGLocalSystemIso` is the identity of the underlying module. -/
 @[simp]
 theorem classicalDGLocalSystemIso_hom_apply [PathConnectedSpace X] (m : M) :
     hM.classicalDGLocalSystemIso.hom m = m :=
@@ -213,7 +222,7 @@ end DGRightModuleCat.IsConcentratedInDegreeZero
 
 variable [PathConnectedSpace X]
 
-/-- **The essential image of classical local systems**: on a path-connected space, a DG local
+/-- *The essential image of classical local systems*: on a path-connected space, a DG local
 system is isomorphic to the DG local system of a classical local system exactly when it is
 concentrated in degree zero. -/
 theorem essImage_classicalDGLocalSystemFunctor :
@@ -224,7 +233,7 @@ theorem essImage_classicalDGLocalSystemFunctor :
     fun hM ↦ ⟨_, ⟨hM.classicalDGLocalSystemIso⟩⟩⟩
 
 variable (R x) in
-/-- **Classical local systems are the DG local systems concentrated in degree zero**: on a
+/-- *Classical local systems are the DG local systems concentrated in degree zero*: on a
 path-connected space, the functor from classical local systems is an equivalence onto the full
 subcategory of DG local systems concentrated in degree zero. -/
 def classicalDGLocalSystemEquivalence :
@@ -254,7 +263,7 @@ theorem classicalDGLocalSystemEquivalence_functor :
         isConcentratedInDegreeZero_classicalDGLocalSystem :=
   (rfl)
 
-/-- **The inverse of the equivalence**: it sends a DG local system concentrated in degree zero to
+/-- *The inverse of the equivalence*: it sends a DG local system concentrated in degree zero to
 the local system of its representation of the fundamental group, up to isomorphism. -/
 def classicalDGLocalSystemEquivalenceInverseObjIso
     (N : ObjectProperty.FullSubcategory (DGRightModuleCat.IsConcentratedInDegreeZero :

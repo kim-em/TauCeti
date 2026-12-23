@@ -10,82 +10,96 @@ public import TauCeti.AlgebraicTopology.Singular.Twisted.EquivariantMap
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.CoinvariantsTensor
 public import TauCeti.RepresentationTheory.Rep.Ihom
 public import TauCeti.RepresentationTheory.Rep.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted cohomology of the base of a contractible free cover is group cohomology
 
-Let `p : E ⟶ B` be the quotient covering map of an action of a group `G` on `E`, in the sense of
-Mathlib's `IsQuotientCoveringMap`, let `k` be a commutative ring, `A` a `k`-linear representation
-of `G` and `N` a `k`-module. The twisted singular cohomology
-`TauCeti.LocalCoefficientSystem.twistedCohomology` of `B` with coefficients in the local system
-`L_A` associated to `A` (`IsQuotientCoveringMap.associatedLocalSystem`) and values in `N` is the
-cohomology of `Hom(C(B; L_A), N)`. The twisted chains are the coinvariants `(A ⊗ C(E; k))_G`
-(`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`), and a map
-`(A ⊗ C(E; k))_G ⟶ N` is a morphism of representations `C(E; k) ⟶ Homₖ(A, N)`
-(`HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso`). So the twisted cochains of `B` are
-the complex `Hom_G(C(E; k), Homₖ(A, N))`.
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of a group $`G` on $`E`, in
+the sense of Mathlib's {name}`IsQuotientCoveringMap`, let $`k` be a commutative ring, $`A` a
+$`k`-linear representation of $`G` and $`N` a $`k`-module. The twisted singular cohomology
+{name}`TauCeti.LocalCoefficientSystem.twistedCohomology` of $`B` with coefficients in the local
+system $`L_A` associated to $`A` ({name}`IsQuotientCoveringMap.associatedLocalSystem`) and values in
+$`N` is the cohomology of $`\operatorname{Hom}(C(B; L_A), N)`. The twisted chains are the
+coinvariants $`(A \otimes C(E; k))_G`
+({name}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`), and a map
+$`(A \otimes C(E; k))_G \longrightarrow N` is a morphism of representations
+$`C(E; k) \longrightarrow \operatorname{Hom}_k(A, N)`
+({name}`HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso`). So the twisted cochains of
+$`B` are the complex $`\operatorname{Hom}_G(C(E; k), \operatorname{Hom}_k(A, N))`.
 
-If `E` is contractible, its singular chains are a projective resolution of the trivial
-representation (`TauCeti.singularChainsResolution`), so the twisted cohomology of `B` is the group
-cohomology of `G` with coefficients in the internal hom `Homₖ(A, N)`
-(`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology`):
+If $`E` is contractible, its singular chains are a projective resolution of the trivial
+representation ({name}`TauCeti.singularChainsResolution`), so the twisted cohomology of $`B` is the
+group cohomology of $`G` with coefficients in the internal hom $`\operatorname{Hom}_k(A, N)`
+({forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology`):
 
-`Hⁿ(B; L_A, N) ≅ Hⁿ(G, Homₖ(A, N))`.
+$`H^n(B; L_A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))`.
 
-The internal hom appears because Tau Ceti's twisted cochains with values in `N` are maps out of
-the twisted chains, that is, cochains with coefficients in the dual system `Homₖ(L_A, N)`. For the
-trivial representation `A = k` the fibres `(k ⊗ k[p⁻¹ x])_G` of `L_A` are copies of `k` and
-`Homₖ(k, N)` is the trivial representation `N`, so this is the twisted form of the comparison
-`IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology` of untwisted singular cohomology.
-This is the cohomological counterpart of `IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`.
+The internal hom appears because Tau Ceti's twisted cochains with values in $`N` are maps out of the
+twisted chains, that is, cochains with coefficients in the dual system
+$`\operatorname{Hom}_k(L_A, N)`. For the trivial representation $`A = k` the fibres
+$`(k \otimes k[p^{-1} x])_G` of $`L_A` are copies of $`k` and $`\operatorname{Hom}_k(k, N)` is the
+trivial representation $`N`, so this is the twisted form of the comparison
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.GroupCohomology")}`IsQuotientCoveringMap.singularCohomologyIsoGroupCohomology`
+of untwisted singular cohomology. This is the cohomological counterpart of
+{name}`IsQuotientCoveringMap.twistedHomologyIsoGroupHomology`.
 
-The identification is natural in both coefficient variables and in the group. A linear map
-`g : N →ₗ[k] N'` acts on twisted cochains by postcomposition and on `Hⁿ(G, Homₖ(A, -))` through the
-induced map of internal homs
-(`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_right`). A morphism of
-representations `f : A ⟶ A'` induces `L_A ⟶ L_A'`
-(`IsQuotientCoveringMap.associatedLocalSystemMap`), hence `Hⁿ(B; L_A', N) ⟶ Hⁿ(B; L_A, N)`, which
-corresponds to precomposition with `f` on `Hⁿ(G, Homₖ(-, N))`
-(`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_left`). More generally,
-for a second quotient covering `q : F ⟶ C` of a group `H`, an equivariant map `f : E ⟶ F` along
-`φ : G →* H` over `b : B ⟶ C`, and a compatible morphism `ξ : A ⟶ Rep.res φ D`, pulling twisted
-cohomology back along `b` and changing local coefficients along
-`IsQuotientCoveringMap.associatedLocalSystemMapOver` corresponds to
-`groupCohomology.map φ (φ.ihomTrivialPrecomp N ξ)`
-(`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_over`).
+The identification is natural in both coefficient variables and in the group. A linear map $`g`,
+$`k`-linear from $`N` to $`N'`, acts on twisted cochains by postcomposition and on
+$`H^n(G, \operatorname{Hom}_k(A, -))` through the induced map of internal homs
+({forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_right`). A
+morphism of representations $`f : A \longrightarrow A'` induces $`L_A \longrightarrow L_A'`
+({name}`IsQuotientCoveringMap.associatedLocalSystemMap`), hence
+$`H^n(B; L_{A'}, N) \longrightarrow H^n(B; L_A, N)`, which corresponds to precomposition with $`f`
+on $`H^n(G, \operatorname{Hom}_k(-, N))`
+({forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_left`). More
+generally, for a second quotient covering $`q : F \longrightarrow C` of a group $`H`, an equivariant
+map $`f : E \longrightarrow F` along $`\varphi`, a group homomorphism from $`G` to $`H`, over
+$`b : B \longrightarrow C`, and a compatible morphism
+$`\xi : A \longrightarrow \operatorname{res}_\varphi(D)` (with {name}`Rep.res`), pulling twisted
+cohomology back along $`b` and changing local coefficients along
+{name}`IsQuotientCoveringMap.associatedLocalSystemMapOver` corresponds to the change-of-group map
+along $`\varphi` induced by $`\xi` on $`H^n(-, \operatorname{Hom}_k(-, N))`
+({forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_over`).
 
-If the underlying module of `A` is projective over `k`, the fibres of `L_A` are projective, so a
-short exact sequence `0 ⟶ N₁ ⟶ N₂ ⟶ N₃ ⟶ 0` of `k`-modules has a Bockstein homomorphism
-`Hⁿ(B; L_A, N₃) ⟶ Hⁿ⁺¹(B; L_A, N₁)` (`TauCeti.LocalCoefficientSystem.twistedCohomologyBockstein`),
-and `0 ⟶ Homₖ(A, N₁) ⟶ Homₖ(A, N₂) ⟶ Homₖ(A, N₃) ⟶ 0` is a short exact sequence of representations
-(`Rep.shortExact_map_ihom`). The identification carries the first connecting map to Mathlib's
-`groupCohomology.δ` of the second
-(`IsQuotientCoveringMap.twistedCohomologyBockstein_comp_twistedCohomologyIsoGroupCohomology_hom`):
+If the underlying module of $`A` is projective over $`k`, the fibres of $`L_A` are projective, so a
+short exact sequence
+$`0 \longrightarrow N_1 \longrightarrow N_2 \longrightarrow N_3 \longrightarrow 0` of $`k`-modules
+has a Bockstein homomorphism $`H^n(B; L_A, N_3) \longrightarrow H^{n+1}(B; L_A, N_1)`
+({name}`TauCeti.LocalCoefficientSystem.twistedCohomologyBockstein`), and
+$`0 \longrightarrow \operatorname{Hom}_k(A, N_1) \longrightarrow \operatorname{Hom}_k(A, N_2) \longrightarrow \operatorname{Hom}_k(A, N_3) \longrightarrow 0`
+is a short exact sequence of representations ({name}`Rep.shortExact_map_ihom`). The identification
+carries the first connecting map to Mathlib's {name}`groupCohomology.δ` of the second
+({forward}`IsQuotientCoveringMap.twistedCohomologyBockstein_comp_twistedCohomologyIsoGroupCohomology_hom`):
 the comparison of cochains is natural in the module of values, so it is a morphism of short exact
-sequences of cochain complexes, and `groupCohomologyIso` respects connecting maps
-(`TauCeti.Rep.δ_comp_groupCohomologyIso_inv`).
+sequences of cochain complexes, and {name}`groupCohomologyIso` respects connecting maps
+({name}`TauCeti.Rep.δ_comp_groupCohomologyIso_inv`).
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology`: for contractible `E`, the twisted
-  cohomology `Hⁿ(B; L_A, N)` is the group cohomology `Hⁿ(G, Homₖ(A, N))`.
+* {forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology`: for contractible $`E`, the
+  twisted cohomology $`H^n(B; L_A, N)` is the group cohomology
+  $`H^n(G, \operatorname{Hom}_k(A, N))`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_right`,
-  `IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_left`: the
+* {forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_right`,
+  {forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_left`: the
   identification is natural in the module of values and in the representation.
-* `IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_over`,
-  `IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_inv_pullback`: the identification is
-  natural with respect to equivariant maps of quotient covers along arbitrary group homomorphisms.
-* `IsQuotientCoveringMap.twistedCohomologyBockstein_comp_twistedCohomologyIsoGroupCohomology_hom`:
-  for `k`-projective `A`, the identification respects the long exact sequences in the module of
+* {forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_hom_naturality_over`,
+  {forward}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology_inv_pullback`: the
+  identification is natural with respect to equivariant maps of quotient covers along arbitrary
+  group homomorphisms.
+* {forward}`IsQuotientCoveringMap.twistedCohomologyBockstein_comp_twistedCohomologyIsoGroupCohomology_hom`:
+  for $`k`-projective $`A`, the identification respects the long exact sequences in the module of
   values.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections II.4, III.1, and III.8.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections II.4, III.1, and III.8.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -103,13 +117,15 @@ variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} {G : Type u} [Group G] [MulActi
   (hG : IsQuotientCoveringMap p G) (k : Type u) [CommRing k] (A : Rep.{u} k G) (N : Type u)
   [AddCommGroup N] [Module k N]
 
-/-- **The twisted cohomology of the base of a contractible free cover is group cohomology**: for
-the quotient covering map `p : E ⟶ B` of an action of `G` with contractible total space, a
-representation `A` of `G` and a `k`-module `N`, the cohomology of `B` with coefficients in the
-local system associated to `A` and values in `N` is Mathlib's group cohomology
-`Hⁿ(G, Homₖ(A, N))` of the internal hom into the trivial representation `N`. The singular chains
-of `E` form a free resolution of `k` over `k[G]`, the twisted chains of `B` are the coinvariants
-`(A ⊗ C(E; k))_G`, and maps from these to `N` are morphisms `C(E; k) ⟶ Homₖ(A, N)`. -/
+/-- *The twisted cohomology of the base of a contractible free cover is group cohomology*: for the
+quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with contractible total
+space, a representation {lean}`A` of {lean}`G` and a {lean}`k`-module {lean}`N`, the cohomology of
+{lean}`B` with coefficients in the local system associated to {lean}`A` and values in {lean}`N` is
+Mathlib's group cohomology $`H^n(G, \operatorname{Hom}_k(A, N))` of the internal hom into the
+trivial representation {lean}`N`. The singular chains of {lean}`E` form a free resolution of
+{lean}`k` over $`k[G]`, the twisted chains of {lean}`B` are the coinvariants
+$`(A \otimes C(E; k))_G`, and maps from these to {lean}`N` are morphisms
+$`C(E; k) \longrightarrow \operatorname{Hom}_k(A, N)`. -/
 def twistedCohomologyIsoGroupCohomology [ContractibleSpace E] (n : ℕ) :
     (hG.associatedLocalSystem k A).twistedCohomology k (ModuleCat.of k N) n ≅
       groupCohomology ((Rep.ihom A).obj (Rep.trivial k G N)) n :=
@@ -121,9 +137,10 @@ def twistedCohomologyIsoGroupCohomology [ContractibleSpace E] (n : ℕ) :
         (hG.coinvariantsTensorSingularChainsRepIsoTwisted k A).op) ≪≫
     (Rep.groupCohomologyIhomIso A N n (singularChainsResolution k E G)).symm
 
-/-- The comparison `Hⁿ(B; L_A, N) ≅ Hⁿ(G, Homₖ(A, N))` is the cohomology of the comparison of
-cochains induced by `IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`, followed
-by the inverse of `Rep.groupCohomologyIhomIso` for the resolution by singular chains of `E`. -/
+/-- The comparison $`H^n(B; L_A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))` is the cohomology of
+the comparison of cochains induced by
+{name}`IsQuotientCoveringMap.coinvariantsTensorSingularChainsRepIsoTwisted`, followed by the inverse
+of {name}`Rep.groupCohomologyIhomIso` for the resolution by singular chains of {lean}`E`. -/
 lemma twistedCohomologyIsoGroupCohomology_hom_eq [ContractibleSpace E] (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     haveI := hG.isCancelSMul
@@ -135,12 +152,13 @@ lemma twistedCohomologyIsoGroupCohomology_hom_eq [ContractibleSpace E] (n : ℕ)
 
 variable {N' : Type u} [AddCommGroup N'] [Module k N']
 
-/-- **The twisted cohomology of the base of a contractible free cover is naturally group
-cohomology, in the module of values**: for a `k`-linear map `g : N →ₗ[k] N'`, the identifications
-`Hⁿ(B; L_A, N) ≅ Hⁿ(G, Homₖ(A, N))` and `Hⁿ(B; L_A, N') ≅ Hⁿ(G, Homₖ(A, N'))` carry the map on
-twisted cohomology given by postcomposing cochains with `g` to Mathlib's map
-`groupCohomology.map (MonoidHom.id G)` induced by the map `Homₖ(A, N) ⟶ Homₖ(A, N')` of internal
-homs. -/
+/-- *The twisted cohomology of the base of a contractible free cover is naturally group cohomology,
+in the module of values*: for a {lean}`k`-linear map {lean}`g : N →ₗ[k] N'`, the identifications
+$`H^n(B; L_A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))` and
+$`H^n(B; L_A, N') \cong H^n(G, \operatorname{Hom}_k(A, N'))` carry the map on twisted cohomology
+given by postcomposing cochains with {lean}`g` to Mathlib's map {name}`groupCohomology.map` along
+{name}`MonoidHom.id` of $`G` induced by the map
+$`\operatorname{Hom}_k(A, N) \longrightarrow \operatorname{Hom}_k(A, N')` of internal homs. -/
 @[reassoc]
 theorem twistedCohomologyIsoGroupCohomology_hom_naturality_right [ContractibleSpace E]
     (g : N →ₗ[k] N') (n : ℕ) :
@@ -168,13 +186,14 @@ theorem twistedCohomologyIsoGroupCohomology_hom_naturality_right [ContractibleSp
 
 variable {A} {A' : Rep.{u} k G}
 
-/-- **The twisted cohomology of the base of a contractible free cover is naturally group
-cohomology, in the representation**: for a morphism of representations `f : A ⟶ A'`, the
-identifications `Hⁿ(B; L_A', N) ≅ Hⁿ(G, Homₖ(A', N))` and `Hⁿ(B; L_A, N) ≅ Hⁿ(G, Homₖ(A, N))`
-carry the map on twisted cohomology induced by the morphism of associated local systems
-`IsQuotientCoveringMap.associatedLocalSystemMap` to Mathlib's map
-`groupCohomology.map (MonoidHom.id G)` induced by precomposition with `f`,
-`Homₖ(A', N) ⟶ Homₖ(A, N)`. -/
+/-- *The twisted cohomology of the base of a contractible free cover is naturally group cohomology,
+in the representation*: for a morphism of representations $`f : A \longrightarrow A'`, the
+identifications $`H^n(B; L_{A'}, N) \cong H^n(G, \operatorname{Hom}_k(A', N))` and
+$`H^n(B; L_A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))` carry the map on twisted cohomology
+induced by the morphism of associated local systems
+{name}`IsQuotientCoveringMap.associatedLocalSystemMap` to Mathlib's map {name}`groupCohomology.map`
+along {name}`MonoidHom.id` of $`G` induced by precomposition with {lean}`f`,
+$`\operatorname{Hom}_k(A', N) \longrightarrow \operatorname{Hom}_k(A, N)`. -/
 @[reassoc]
 theorem twistedCohomologyIsoGroupCohomology_hom_naturality_left [ContractibleSpace E]
     (f : A ⟶ A') (n : ℕ) :
@@ -205,8 +224,9 @@ section LongExactSequence
 
 variable (A)
 
-/-- The comparison of twisted cochains with `Hom_G(C(E; k), Homₖ(A, -))` underlying
-`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology` commutes with postcomposition by a
+/-- The comparison of twisted cochains with
+$`\operatorname{Hom}_G(C(E; k), \operatorname{Hom}_k(A, -))` underlying
+{name}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology` commutes with postcomposition by a
 linear map of modules of values. -/
 private lemma twistedCochainComparison_naturality {N N' : Type u} [AddCommGroup N] [Module k N]
     [AddCommGroup N'] [Module k N'] (g : N →ₗ[k] N') :
@@ -231,14 +251,17 @@ private lemma twistedCochainComparison_naturality {N N' : Type u} [AddCommGroup 
       (HomologicalComplex.coinvariantsTensorObjLinearYonedaObjIso_hom_naturality_right A
         (singularChainsRep k E G) N g)).trans (Category.assoc _ _ _).symm
 
-/-- **The twisted cohomology of the base of a contractible free cover is group cohomology,
-compatibly with the long exact sequences in the module of values**: for the quotient covering map
-`p : E ⟶ B` of an action of `G` with contractible total space, a representation `A` of `G` whose
-underlying module is projective over `k`, and a short exact sequence `0 ⟶ N₁ ⟶ N₂ ⟶ N₃ ⟶ 0` of
-`k`-modules, the isomorphisms `Hⁿ(B; L_A, Nᵢ) ≅ Hⁿ(G, Homₖ(A, Nᵢ))` carry the Bockstein homomorphism
-`Hⁿ(B; L_A, N₃) ⟶ Hᵐ(B; L_A, N₁)`, `n + 1 = m`, of twisted cohomology to Mathlib's connecting map
-`groupCohomology.δ` of the short exact sequence of representations
-`0 ⟶ Homₖ(A, N₁) ⟶ Homₖ(A, N₂) ⟶ Homₖ(A, N₃) ⟶ 0`. -/
+/-- *The twisted cohomology of the base of a contractible free cover is group cohomology, compatibly
+with the long exact sequences in the module of values*: for the quotient covering map
+$`p : E \longrightarrow B` of an action of {lean}`G` with contractible total space, a representation
+{lean}`A` of {lean}`G` whose underlying module is projective over {lean}`k`, and a short exact
+sequence $`0 \longrightarrow N_1 \longrightarrow N_2 \longrightarrow N_3 \longrightarrow 0` of
+{lean}`k`-modules, the isomorphisms $`H^n(B; L_A, N_i) \cong H^n(G, \operatorname{Hom}_k(A, N_i))`
+carry the Bockstein homomorphism $`H^n(B; L_A, N_3) \longrightarrow H^m(B; L_A, N_1)`, $`n + 1 = m`,
+of twisted cohomology to Mathlib's connecting map {name}`groupCohomology.δ` of the short exact
+sequence of representations
+$`0 \longrightarrow \operatorname{Hom}_k(A, N_1) \longrightarrow \operatorname{Hom}_k(A, N_2) \longrightarrow \operatorname{Hom}_k(A, N_3) \longrightarrow 0`.
+-/
 @[reassoc]
 theorem twistedCohomologyBockstein_comp_twistedCohomologyIsoGroupCohomology_hom
     [ContractibleSpace E] [Module.Projective k A] {S : ShortComplex (ModuleCat.{u} k)}
@@ -299,13 +322,15 @@ variable {F C : _root_.TopCat.{u}} {q : F ⟶ C} {H : Type u} [Group H] [MulActi
   (f : E ⟶ F) (hf : ∀ g e, f (g • e) = φ g • f e)
   (b : B ⟶ C) (hb : p ≫ b = f ≫ q)
 
-/-- **The twisted cohomology of the base of a contractible free cover is naturally group
-cohomology, in the covering and the group**: for quotient covering maps `p : E ⟶ B` and
-`q : F ⟶ C` with contractible total spaces, an equivariant map `f : E ⟶ F` along any group
-homomorphism `φ : G →* H` lying over `b : B ⟶ C`, and a compatible morphism `ξ : A ⟶ Rep.res φ D`,
-the identifications `Hⁿ(C; L_D, N) ≅ Hⁿ(H, Homₖ(D, N))` and `Hⁿ(B; L_A, N) ≅ Hⁿ(G, Homₖ(A, N))`
-carry the composite of `b^*` with `associatedLocalSystemMapOver` on twisted cohomology to
-Mathlib's change-of-group map `groupCohomology.map φ (φ.ihomTrivialPrecomp N ξ)`. -/
+/-- *The twisted cohomology of the base of a contractible free cover is naturally group cohomology,
+in the covering and the group*: for quotient covering maps $`p : E \longrightarrow B` and
+$`q : F \longrightarrow C` with contractible total spaces, an equivariant map
+$`f : E \longrightarrow F` along any group homomorphism {lean}`φ : G →* H` lying over
+$`b : B \longrightarrow C`, and a compatible morphism {lean}`ξ : A ⟶ Rep.res φ D`, the
+identifications $`H^n(C; L_D, N) \cong H^n(H, \operatorname{Hom}_k(D, N))` and
+$`H^n(B; L_A, N) \cong H^n(G, \operatorname{Hom}_k(A, N))` carry the composite of $`b^*` with
+{name}`associatedLocalSystemMapOver` on twisted cohomology to Mathlib's change-of-group map
+{lean}`groupCohomology.map φ (φ.ihomTrivialPrecomp N ξ)`. -/
 @[reassoc]
 theorem twistedCohomologyIsoGroupCohomology_hom_naturality_over [ContractibleSpace E]
     [ContractibleSpace F] {D : Rep.{u} k H} (ξ : A ⟶ Rep.res φ D) (n : ℕ) :
@@ -360,9 +385,10 @@ theorem twistedCohomologyIsoGroupCohomology_inv_naturality_over [ContractibleSpa
     hG.twistedCohomologyIsoGroupCohomology_hom_naturality_over k N hH f hf b hb ξ n,
     Iso.inv_hom_id_assoc]
 
-/-- Pulling twisted cohomology back along `b : B ⟶ C` from `L_D` to `b^* L_D` corresponds, via
-`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`, to the change-of-group map
-`groupCohomology.map φ (φ.ihomTrivialPrecomp N (𝟙 (Rep.res φ D)))` in group cohomology. -/
+/-- Pulling twisted cohomology back along $`b : B \longrightarrow C` from $`L_D` to $`b^* L_D`
+corresponds, via {name}`IsQuotientCoveringMap.associatedLocalSystemBaseChangeIso`, to the
+change-of-group map {lean}`groupCohomology.map φ (φ.ihomTrivialPrecomp N (𝟙 (Rep.res φ D)))` in
+group cohomology. -/
 @[reassoc]
 theorem twistedCohomologyIsoGroupCohomology_inv_pullback [ContractibleSpace E]
     [ContractibleSpace F] (D : Rep.{u} k H) (n : ℕ) :

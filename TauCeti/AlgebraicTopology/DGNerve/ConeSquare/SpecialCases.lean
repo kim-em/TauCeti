@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.DGNerve.Equivalence
 public import TauCeti.AlgebraicTopology.DGNerve.Zero
 public import TauCeti.Algebra.Homology.HomotopyCategory.MappingCocone.Basic
 
+set_option doc.verso true
+
 /-!
 # Special cases of mapping cones and cocones in the dg nerve
 
@@ -51,8 +53,8 @@ theorem isZeroVertex_mappingCocone_id (K : CochainComplex C ℤ) [HasHomotopyCof
         (homotopyCofiber.homotopyToZeroOfId K fun j ↦ ⟨j - 1, by simp⟩) (-1))).trans
         (Homotopy.ofEq (Functor.map_zero _ _ _)))
 
-/-- If `K` is zero, the edge from `L` to the mapping cone of `g : K ⟶ L` in the cone triangle is an
-equivalence. -/
+/-- If {lean}`K` is zero, the edge from {lean}`L` to the mapping cone of $`g : K \longrightarrow L`
+in the cone triangle is an equivalence. -/
 theorem isEquivalence_edgeMk_inr_of_isZero {K L : CochainComplex C ℤ} (hK : IsZero K) (g : K ⟶ L)
     [HasHomotopyCofiber g] :
     (edgeMk R (CochainComplex C ℤ)
@@ -63,8 +65,9 @@ theorem isEquivalence_edgeMk_inr_of_isZero {K L : CochainComplex C ℤ} (hK : Is
 
 variable [HasBinaryBiproducts C]
 
-/-- If `L` is zero, the third morphism of the mapping cone triangle of `g : K ⟶ L` is an equivalence
-from the mapping cone to the cochain shift `K⟦1⟧`. -/
+/-- If {lean}`L` is zero, the third morphism of the mapping cone triangle of
+$`g : K \longrightarrow L` is an equivalence from the mapping cone to the cochain shift
+{lean}`K⟦1⟧`. -/
 theorem isEquivalence_edgeMk_triangle_mor₃_of_isZero {K L : CochainComplex C ℤ} (hL : IsZero L)
     (g : K ⟶ L) :
     (edgeMk R (CochainComplex C ℤ) (cochainHomLinearEquivDGCycles R _ _

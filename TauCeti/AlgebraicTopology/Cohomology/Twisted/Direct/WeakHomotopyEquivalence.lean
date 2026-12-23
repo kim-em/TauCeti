@@ -13,64 +13,68 @@ public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Hom
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
 public import TauCeti.AlgebraicTopology.Cohomology.WeakHomotopyEquivalence
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak homotopy equivalences and cohomology with values in a local system
 
-A weak homotopy equivalence `f : X → Y` induces isomorphisms
+A weak homotopy equivalence $`f : X \to Y` induces isomorphisms
 
-`Hⁿ(Y; L) ≅ Hⁿ(X; f*L)`
+$`H^n(Y; L) \cong H^n(X; f^*L)`
 
-on singular cohomology with values in any local system `L` of modules over a ring, in every
-degree (`ContinuousMap.IsWeakHomotopyEquivalence.isIso_cohomologyPullback`). These are the
-cochains that assign to a simplex an element of the fibre of `L` at its initial vertex
-(`TauCeti.LocalCoefficientSystem.cochainComplex`), with values in `L` itself and no hypothesis on
-its fibres. The same holds for relative cohomology of a map of pairs that is a weak homotopy
-equivalence on the ambient spaces and on the subspaces
-(`TopPair.isIso_directCohomologyMap_of_isWeakHomotopyEquivalence`). No CW structure is needed. For
-homotopy equivalences this is `ContinuousMap.HomotopyEquiv.isIso_cohomologyPullback`, and in
-degree zero, where cohomology is the module of flat sections, it is
-`TauCeti.LocalCoefficientSystem.isIso_cohomologyPullback_zero`.
+on singular cohomology with values in any local system $`L` of modules over a ring, in every degree
+({forward}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_cohomologyPullback`). These are the
+cochains that assign to a simplex an element of the fibre of $`L` at its initial vertex
+({name}`TauCeti.LocalCoefficientSystem.cochainComplex`), with values in $`L` itself and no
+hypothesis on its fibres. The same holds for relative cohomology of a map of pairs that is a weak
+homotopy equivalence on the ambient spaces and on the subspaces
+({forward}`TopPair.isIso_directCohomologyMap_of_isWeakHomotopyEquivalence`). No CW structure is
+needed. For homotopy equivalences this is
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.HomotopyInvariance")}`ContinuousMap.HomotopyEquiv.isIso_cohomologyPullback`,
+and in degree zero, where cohomology is the module of flat sections, it is
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Zero")}`TauCeti.LocalCoefficientSystem.isIso_cohomologyPullback_zero`.
 
-The proof is by dimension shifting from the Hom systems `Hom_R(K, M)`, which are local systems
-of `R`-modules when `R` is commutative. Over an arbitrary ring, the cochains with values in `L`
-are, as abelian groups, the cochains with values in `L` regarded as a local system of abelian
-groups (`TauCeti.LocalCoefficientSystem.forgetCochainsIso`), so it suffices to run the argument
-over `ℤ`.
+The proof is by dimension shifting from the Hom systems $`\operatorname{Hom}_R(K, M)`, which are
+local systems of $`R`-modules when $`R` is commutative. Over an arbitrary ring, the cochains with
+values in $`L` are, as abelian groups, the cochains with values in $`L` regarded as a local system
+of abelian groups ({name}`TauCeti.LocalCoefficientSystem.forgetCochainsIso`), so it suffices to run
+the argument over $`\mathbb{Z}`.
 
-* **Hom systems.** Cochains with values in `Hom_R(K, M)` are the cochains `Hom(C_*(X; K), M)` on
-  the chains twisted by `K` (`TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso`),
-  compatibly with pullback
-  (`TauCeti.LocalCoefficientSystem.cochainComplexPullback_comp_cochainComplexHomSystemIso_hom`). A
-  weak homotopy equivalence induces a chain homotopy equivalence of twisted chains
-  (`ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedCohomologyMap`), so their cohomology is
-  invariant.
-* **Embedding into a Hom system.** The module `M = ∏ₓ L(x)` of families of coefficients, one at
+* *Hom systems.* Cochains with values in $`\operatorname{Hom}_R(K, M)` are the cochains
+  $`\operatorname{Hom}(C_*(X; K), M)` on the chains twisted by $`K`
+  ({name}`TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso`), compatibly with pullback
+  ({name}`TauCeti.LocalCoefficientSystem.cochainComplexPullback_comp_cochainComplexHomSystemIso_hom`).
+  A weak homotopy equivalence induces a chain homotopy equivalence of twisted chains
+  ({name}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedCohomologyMap`), so their cohomology
+  is invariant.
+* *Embedding into a Hom system.* The module $`M = \prod_x L(x)` of families of coefficients, one at
   each point, detects every nonzero coefficient, so the evaluation
-  `L ⟶ Hom_R(Hom_R(L, M), M)` is a monomorphism
-  (`TauCeti.LocalCoefficientSystem.mono_homSystemEval`). Its cokernel `Q` gives a short exact
-  sequence `0 → L → I → Q → 0` of local systems with `I` a Hom system.
-* **Induction on the degree.** The coefficient long exact sequences of this sequence on `Y` and of
-  its pullback on `X` are compared by pullback. If pullback is an isomorphism in degree `n` for
-  every local system, the five lemma makes it injective in degree `n + 1` for every local
-  system, `Q` included, and then bijective there.
+  $`L \longrightarrow \operatorname{Hom}_R(\operatorname{Hom}_R(L, M), M)` is a monomorphism
+  ({name}`TauCeti.LocalCoefficientSystem.mono_homSystemEval`). Its cokernel $`Q` gives a short exact
+  sequence $`0 \to L \to I \to Q \to 0` of local systems with $`I` a Hom system.
+* *Induction on the degree.* The coefficient long exact sequences of this sequence on $`Y` and of
+  its pullback on $`X` are compared by pullback. If pullback is an isomorphism in degree $`n` for
+  every local system, the five lemma makes it injective in degree $`n + 1` for every local
+  system, $`Q` included, and then bijective there.
 
 ## Main results
 
-* `ContinuousMap.IsWeakHomotopyEquivalence.isIso_cohomologyPullback`,
-  `ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_cochainComplexPullback`: a weak homotopy
-  equivalence induces isomorphisms on cohomology with values in a local system, and a
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_cohomologyPullback`,
+  {forward}`ContinuousMap.IsWeakHomotopyEquivalence.quasiIso_cochainComplexPullback`: a weak
+  homotopy equivalence induces isomorphisms on cohomology with values in a local system, and a
   quasi-isomorphism of cochains.
-* `TopPair.isIso_directCohomologyMap_of_isWeakHomotopyEquivalence`,
-  `TopPair.quasiIso_directCochainComplexMap_of_isWeakHomotopyEquivalence`: the same for relative
-  cohomology of a map of pairs which is a weak homotopy equivalence on the ambient spaces and on
-  the subspaces.
+* {forward}`TopPair.isIso_directCohomologyMap_of_isWeakHomotopyEquivalence`,
+  {forward}`TopPair.quasiIso_directCochainComplexMap_of_isWeakHomotopyEquivalence`: the same for
+  relative cohomology of a map of pairs which is a weak homotopy equivalence on the ambient spaces
+  and on the subspaces.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 4.21 and
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 4.21 and
   Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Section III.7 (dimension shifting).
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Section III.7 (dimension shifting).
 -/
 
 public section
@@ -92,7 +96,7 @@ section HomSystem
 variable {X Y : TopCat.{v}} (f : X ⟶ Y) (L : LocalCoefficientSystem.{u, v, v} R Y)
   (M : ModuleCat.{v} R)
 
-/-- **Cohomology with values in a Hom system is invariant under weak homotopy equivalences**: it
+/-- *Cohomology with values in a Hom system is invariant under weak homotopy equivalences*: it
 is the cohomology of the cochains on twisted chains, which a weak homotopy equivalence turns
 into a chain homotopy equivalence. -/
 private lemma isIso_cohomologyPullback_homSystem (hf : f.hom.IsWeakHomotopyEquivalence) (n : ℕ) :
@@ -116,15 +120,16 @@ section DimensionShifting
 
 variable {X Y : TopCat.{v}} (f : X ⟶ Y)
 
-/-- The short complex `L → Hom_R(Hom_R(L, M), M) → Q` of evaluation into the double Hom system
-with values in `M = ∏ₓ L(x)`, followed by its cokernel. -/
+/-- The short complex $`L \to \operatorname{Hom}_R(\operatorname{Hom}_R(L, M), M) \to Q` of
+evaluation into the double Hom system with values in $`M = \prod_x L(x)`, followed by its cokernel.
+-/
 private abbrev homSystemEvalShortComplex (L : LocalCoefficientSystem.{u, v, v} R Y) :
     ShortComplex (LocalCoefficientSystem.{u, v, v} R Y) :=
   ShortComplex.cokernelSequence
     (L.homSystemEval (ModuleCat.of R (∀ y : FundamentalGroupoid Y, L.obj y)))
 
-/-- Evaluation into the double Hom system with values in `∏ₓ L(x)` is injective, since a nonzero
-coefficient at `y` is detected by its inclusion at the factor `y`, so its short complex is
+/-- Evaluation into the double Hom system with values in $`\prod_x L(x)` is injective, since a
+nonzero coefficient at $`y` is detected by its inclusion at the factor $`y`, so its short complex is
 short exact. -/
 private lemma shortExact_homSystemEvalShortComplex (L : LocalCoefficientSystem.{u, v, v} R Y) :
     (homSystemEvalShortComplex L).ShortExact := by
@@ -137,8 +142,8 @@ private lemma shortExact_homSystemEvalShortComplex (L : LocalCoefficientSystem.{
 variable {f}
 
 /-- Pullback along a weak homotopy equivalence is an isomorphism on the cohomology of the middle
-term `Hom_R(Hom_R(L, M), M)` of the evaluation short complex, by
-`isIso_cohomologyPullback_homSystem`. -/
+term $`\operatorname{Hom}_R(\operatorname{Hom}_R(L, M), M)` of the evaluation short complex, by
+{name}`isIso_cohomologyPullback_homSystem`. -/
 private lemma isIso_homologyMap_τ₂_homSystemEvalShortComplex
     (hf : f.hom.IsWeakHomotopyEquivalence) (L : LocalCoefficientSystem.{u, v, v} R Y) (i : ℕ) :
     IsIso (HomologicalComplex.homologyMap
@@ -146,9 +151,9 @@ private lemma isIso_homologyMap_τ₂_homSystemEvalShortComplex
   rw [homologyMap_cochainComplexPullbackShortComplexHom_τ₂]
   exact isIso_cohomologyPullback_homSystem f _ _ hf i
 
-/-- **One step of dimension shifting.** If pullback along a weak homotopy equivalence is an
-isomorphism on cohomology in the degree before `n` for all local systems, then it is injective in
-degree `n` for all local systems. -/
+/-- *One step of dimension shifting.* If pullback along a weak homotopy equivalence is an
+isomorphism on cohomology in the degree before {lean}`n` for all local systems, then it is injective
+in degree {lean}`n` for all local systems. -/
 private lemma mono_cohomologyPullback_of_forall (hf : f.hom.IsWeakHomotopyEquivalence) (n : ℕ)
     (h : ∀ i, i + 1 = n → ∀ K : LocalCoefficientSystem.{u, v, v} R Y,
       IsIso (cohomologyPullback f K i))
@@ -167,7 +172,7 @@ private lemma mono_cohomologyPullback_of_forall (hf : f.hom.IsWeakHomotopyEquiva
   rwa [homologyMap_cochainComplexPullbackShortComplexHom_τ₁] at this
 
 /-- If pullback along a weak homotopy equivalence is an isomorphism on cohomology in the degree
-before `n` for all local systems, then it is an isomorphism in degree `n` for all local
+before {lean}`n` for all local systems, then it is an isomorphism in degree {lean}`n` for all local
 systems. -/
 private lemma isIso_cohomologyPullback_of_forall (hf : f.hom.IsWeakHomotopyEquivalence) (n : ℕ)
     (h : ∀ i, i + 1 = n → ∀ K : LocalCoefficientSystem.{u, v, v} R Y,
@@ -186,7 +191,7 @@ private lemma isIso_cohomologyPullback_of_forall (hf : f.hom.IsWeakHomotopyEquiv
       exact mono_cohomologyPullback_of_forall hf n h _)
   rwa [homologyMap_cochainComplexPullbackShortComplexHom_τ₁] at this
 
-/-- **Dimension shifting.** Over a commutative ring, pullback along a weak homotopy equivalence is
+/-- *Dimension shifting.* Over a commutative ring, pullback along a weak homotopy equivalence is
 an isomorphism on cohomology with values in a local system in every degree. -/
 private lemma isIso_cohomologyPullback_of_commRing (hf : f.hom.IsWeakHomotopyEquivalence) (n : ℕ)
     (L : LocalCoefficientSystem.{u, v, v} R Y) :
@@ -222,9 +227,9 @@ theorem quasiIso_cochainComplexPullback (hf : f.IsWeakHomotopyEquivalence)
   exact (HomologicalComplex.quasiIso_map_iff_of_preservesHomology _
     (ModuleCat.restrictScalars (algebraMap ℤ R))).1 this
 
-/-- **A weak homotopy equivalence induces isomorphisms on cohomology with values in a local
-system**: for a weak homotopy equivalence `f : X → Y` and a local system `L` on `Y`, the pullback
-`Hⁿ(Y; L) ⟶ Hⁿ(X; f*L)` is an isomorphism in every degree. -/
+/-- *A weak homotopy equivalence induces isomorphisms on cohomology with values in a local system*:
+for a weak homotopy equivalence $`f : X \to Y` and a local system {lean}`L` on {lean}`Y`, the
+pullback $`H^n(Y; L) \to H^n(X; f^*L)` is an isomorphism in every degree. -/
 theorem isIso_cohomologyPullback (hf : f.IsWeakHomotopyEquivalence)
     (L : LocalCoefficientSystem.{u, v, v} R (TopCat.of Y)) (n : ℕ) :
     IsIso (cohomologyPullback (TopCat.ofHom f) L n) := by
@@ -241,8 +246,8 @@ open TauCeti TauCeti.LocalCoefficientSystem
 variable {R : Type u} [Ring R] {P Q : TopPair.{v}} (f : P ⟶ Q)
   (L : LocalCoefficientSystem.{u, v, v} R Q.fst)
 
-/-- **A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
-subspaces induces a quasi-isomorphism of relative cochains with values in a local system**. -/
+/-- *A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
+subspaces induces a quasi-isomorphism of relative cochains with values in a local system*. -/
 theorem quasiIso_directCochainComplexMap_of_isWeakHomotopyEquivalence
     (hfst : (Hom.fst f).hom.IsWeakHomotopyEquivalence)
     (hsnd : (Hom.snd f).hom.IsWeakHomotopyEquivalence) :
@@ -251,9 +256,9 @@ theorem quasiIso_directCochainComplexMap_of_isWeakHomotopyEquivalence
   have := hsnd.quasiIso_cochainComplexPullback (Q.subspaceSystem L)
   quasiIso_directCochainComplexMap_of_quasiIso f L
 
-/-- **A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
-subspaces induces isomorphisms on relative cohomology with values in a local system**
-`Hⁿ(Y, B; L) ≅ Hⁿ(X, A; f*L)` in every degree. -/
+/-- *A map of pairs which is a weak homotopy equivalence on the ambient spaces and on the
+subspaces induces isomorphisms on relative cohomology with values in a local system*
+$`H^n(Y, B; L) \cong H^n(X, A; f^*L)` in every degree. -/
 theorem isIso_directCohomologyMap_of_isWeakHomotopyEquivalence
     (hfst : (Hom.fst f).hom.IsWeakHomotopyEquivalence)
     (hsnd : (Hom.snd f).hom.IsWeakHomotopyEquivalence) (n : ℕ) :

@@ -10,13 +10,16 @@ public import TauCeti.Topology.Homotopy.MappingCylinder
 public import Mathlib.Topology.Category.TopCat.Limits.Basic
 public import Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs
 
+set_option doc.verso true
+
 /-!
 # The double mapping cylinder of a span
 
-For continuous maps `f : C(C₀, A)` and `g : C(C₀, B)`, the total space over the segment is
-the pushout of `f` and the free-end inclusion of `C₀` into `MappingCylinder g`. The two
-pushout legs are the inclusion of `A` and the map on the cylinder and target of `g`.
-In `TopCat`, the span uses universe lifts of `C₀` and `A` to the universe of `MappingCylinder g`.
+For continuous maps $`f : C(C_0, A)` and $`g : C(C_0, B)`, the total space over the segment is the
+pushout of $`f` and the free-end inclusion of $`C_0` into $`\operatorname{MappingCylinder}(g)`. The
+two pushout legs are the inclusion of $`A` and the map on the cylinder and target of $`g`. In
+{name}`TopCat`, the span uses universe lifts of $`C_0` and $`A` to the universe of
+$`\operatorname{MappingCylinder}(g)`.
 -/
 
 public section
@@ -50,8 +53,8 @@ variable {A B : Type u} {C₀ : Type v}
   erw [segment_edgeCast_apply] at h
   exact h
 
-/-- The map from the mapping cylinder of `g` into the total space, carrying the free end
-to its image under `f` in the first vertex space. -/
+/-- The map from the mapping cylinder of {lean}`g` into the total space, carrying the free end
+to its image under {lean}`f` in the first vertex space. -/
 noncomputable def segmentMappingCylinderMap : C(MappingCylinder g, (segment f g).TotalSpace) :=
   MappingCylinder.lift (((segment f g).cylinder false).comp ContinuousMap.prodSwap)
     ((segment f g).vertexIncl true) (segment_cylinder_false_one f g)
@@ -164,7 +167,7 @@ private theorem segmentDesc_cylinder_false
   exact segmentLift_cylinder_false f g _ _ _ _ _ p
 
 /-- The total space over a segment is the pushout of the lifted attaching map
-`segmentSpanLeft f` and the lifted free-end inclusion `segmentSpanRight g`. -/
+{lean}`segmentSpanLeft f` and the lifted free-end inclusion {lean}`segmentSpanRight g`. -/
 theorem segmentIsPushout :
     IsPushout (segmentSpanLeft f) (segmentSpanRight g)
       (TopCat.ofHom (ContinuousMap.comp (β := A) ((segment f g).vertexIncl false)

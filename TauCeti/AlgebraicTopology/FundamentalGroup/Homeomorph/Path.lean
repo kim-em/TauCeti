@@ -10,6 +10,8 @@ import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange.Composition
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 public import Mathlib.GroupTheory.GroupAction.Basic
 
+set_option doc.verso true
+
 /-!
 # Fundamental group automorphisms along paths
 
@@ -19,7 +21,7 @@ controls composition, and changing a path changes the result by an inner automor
 
 ## References
 
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, §8.1.
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, §8.1.
 -/
 
 public section

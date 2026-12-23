@@ -12,75 +12,81 @@ public import TauCeti.Topology.CWComplex.Abstract.CellAttachment
 public import TauCeti.Topology.CWComplex.Abstract.ClosedEmbedding
 public import TauCeti.Topology.CWComplex.Abstract.Hausdorff
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Attaching cells: homotopy groups below their dimension, and killing `π_n`
+# Attaching cells: homotopy groups below their dimension, and killing $`\pi_n`
 
-Let `Y` be obtained from a Hausdorff space `X` by attaching `(n + 1)`-cells along maps of their
-boundary spheres `Sⁿ → X`, and let `f : X ⟶ Y` be the inclusion. Then `f` induces a bijection
-`π_k(X, x) → π_k(Y, f x)` for `k < n` and a surjection for `k = n`, at every base point `x`
-(`HomotopicalAlgebra.AttachCells.bijective_homotopyGroupMap`,
-`HomotopicalAlgebra.AttachCells.surjective_homotopyGroupMap`). For the space
-`TauCeti.cellAttachment φ` obtained by attaching cells along a family `φ` of maps from spheres,
-these are `TauCeti.bijective_homotopyGroupMap_cellAttachmentIncl` and
-`TauCeti.surjective_homotopyGroupMap_cellAttachmentIncl`.
+Let $`Y` be obtained from a Hausdorff space $`X` by attaching $`(n + 1)`-cells along maps of their
+boundary spheres $`S^n \to X`, and let $`f : X \longrightarrow Y` be the inclusion. Then $`f`
+induces a bijection $`\pi_k(X, x) \to \pi_k(Y, f x)` for $`k < n` and a surjection for $`k = n`, at
+every base point $`x` ({forward}`HomotopicalAlgebra.AttachCells.bijective_homotopyGroupMap`,
+{forward}`HomotopicalAlgebra.AttachCells.surjective_homotopyGroupMap`). For the space
+{forward_lean}`TauCeti.cellAttachment φ` obtained by attaching cells along a family $`\varphi` of
+maps from spheres, these are {forward}`TauCeti.bijective_homotopyGroupMap_cellAttachmentIncl` and
+{forward}`TauCeti.surjective_homotopyGroupMap_cellAttachmentIncl`.
 
-This is Hatcher's Corollary 4.12 for the pair `(Y, X)`, all of whose cells outside `X` have
-dimension `n + 1`. More generally, for any relative CW complex `f : X ⟶ Y` in Mathlib's categorical
-sense, on a Hausdorff space `X`, the classical skeleton `skeletonLT Y (n + 1)` is the image of the
-stage `c.F.obj (n + 1)`, and it is the range of `f` when no cells of dimension at most `n` are
-attached. So the statements for the inclusion of a skeleton
-(`TauCeti.surjective_homotopyGroupMap_skeletonLT`, `TauCeti.injective_homotopyGroupMap_skeletonLT`)
-apply: the stage `c.F.obj (n + 1)` is surjective on `π_k` for `k ≤ n`
-(`TopCat.RelativeCWComplex.surjective_homotopyGroupMap_incl_app`), and `f` is bijective on `π_k` for
-`k < n` when there are no cells of dimension at most `n`
-(`TopCat.RelativeCWComplex.bijective_homotopyGroupMap`). The stages and `f` are closed embeddings,
-which identifies them with their ranges. Attaching cells of a single dimension is such a relative
-CW complex (`HomotopicalAlgebra.AttachCells.toRelativeCWComplex`).
+This is Hatcher's Corollary 4.12 for the pair $`(Y, X)`, all of whose cells outside $`X` have
+dimension $`n + 1`. More generally, for any relative CW complex $`f : X \longrightarrow Y` in
+Mathlib's categorical sense, on a Hausdorff space $`X`, the classical skeleton
+$`\operatorname{skeletonLT}(Y, n + 1)` is the image of the stage $`F(n + 1)` (the functor $`F` of
+the relative CW complex $`c`, evaluated at $`n + 1`), and it is the range of $`f` when no cells of
+dimension at most $`n` are attached. So the statements for the inclusion of a skeleton
+({name}`TauCeti.surjective_homotopyGroupMap_skeletonLT`,
+{name}`TauCeti.injective_homotopyGroupMap_skeletonLT`) apply: the stage $`F(n + 1)` (the functor
+$`F` of the relative CW complex $`c`, evaluated at $`n + 1`) is surjective on $`\pi_k` for
+$`k \le n` ({forward}`TopCat.RelativeCWComplex.surjective_homotopyGroupMap_incl_app`), and $`f` is
+bijective on $`\pi_k` for $`k < n` when there are no cells of dimension at most $`n`
+({forward}`TopCat.RelativeCWComplex.bijective_homotopyGroupMap`). The stages and $`f` are closed
+embeddings, which identifies them with their ranges. Attaching cells of a single dimension is such a
+relative CW complex ({name}`HomotopicalAlgebra.AttachCells.toRelativeCWComplex`).
 
-Conversely, a cell attached along the constant map at `x` closes up to a sphere at `x`
-(`TauCeti.cellAttachmentCellLoop`), so a map
-out of `Y` that is a generalized loop `γ` on such a cell sends the class of that sphere to the
-class of `γ` (`TauCeti.mk_mem_range_homotopyGroupMap_of_cellAttachmentCell_comp`). This is how
-cells realize classes of a target space in CW approximation.
+Conversely, a cell attached along the constant map at $`x` closes up to a sphere at $`x`
+({forward}`TauCeti.cellAttachmentCellLoop`), so a map out of $`Y` that is a generalized loop
+$`\gamma` on such a cell sends the class of that sphere to the class of $`\gamma`
+({forward}`TauCeti.mk_mem_range_homotopyGroupMap_of_cellAttachmentCell_comp`). This is how cells
+realize classes of a target space in CW approximation.
 
-When `n ≥ 1`, attaching cells kills chosen classes of `π_n(X, x)`. A generalized loop `p`
-representing a class gives the attaching map `GenLoop.diskBoundaryMap p`, the
-corresponding pointed map `Sⁿ → X`. It becomes null-homotopic in `Y`
-(`TauCeti.cellAttachment_attachingMap_nullhomotopic`), so the class of `p` maps to the identity
-(`TauCeti.map_cellAttachmentIncl_mk_eq_one`). If the classes of the attaching loops generate
-`π_n(X, x)` as a normal subgroup, the surjection on `π_n` then makes `π_n(Y, f x)` trivial
-(`TauCeti.subsingleton_homotopyGroup_cellAttachment`).
+When $`n \ge 1`, attaching cells kills chosen classes of $`\pi_n(X, x)`. A generalized loop $`p`
+representing a class gives the attaching map {name}`GenLoop.diskBoundaryMap` applied to $`p`, the
+corresponding pointed map $`S^n \to X`. It becomes null-homotopic in $`Y`
+({name}`TauCeti.cellAttachment_attachingMap_nullhomotopic`), so the class of $`p` maps to the
+identity ({forward}`TauCeti.map_cellAttachmentIncl_mk_eq_one`). If the classes of the attaching
+loops generate $`\pi_n(X, x)` as a normal subgroup, the surjection on $`\pi_n` then makes
+$`\pi_n(Y, f x)` trivial ({forward}`TauCeti.subsingleton_homotopyGroup_cellAttachment`).
 
 ## Main results
 
-* `TopCat.RelativeCWComplex.surjective_homotopyGroupMap_incl_app`: the stage carrying the cells
-  of dimension at most `n` of a relative CW complex is surjective on `π_k` for `k ≤ n`.
-* `TopCat.RelativeCWComplex.bijective_homotopyGroupMap_of_incl_app_comp`: a map out of a relative
-  CW complex is bijective on `π_k` as soon as its restriction to that stage is.
-* `TopCat.RelativeCWComplex.surjective_homotopyGroupMap`,
-  `TopCat.RelativeCWComplex.bijective_homotopyGroupMap`: a relative CW complex without cells of
-  dimension at most `n` is surjective on `π_k` for `k ≤ n` and bijective for `k < n`.
-* `TopCat.RelativeCWComplex.pathConnectedSpace`: a relative CW complex without `0`-cells
+* {forward}`TopCat.RelativeCWComplex.surjective_homotopyGroupMap_incl_app`: the stage carrying the
+  cells of dimension at most $`n` of a relative CW complex is surjective on $`\pi_k` for $`k \le n`.
+* {forward}`TopCat.RelativeCWComplex.bijective_homotopyGroupMap_of_incl_app_comp`: a map out of a
+  relative CW complex is bijective on $`\pi_k` as soon as its restriction to that stage is.
+* {forward}`TopCat.RelativeCWComplex.surjective_homotopyGroupMap`,
+  {forward}`TopCat.RelativeCWComplex.bijective_homotopyGroupMap`: a relative CW complex without
+  cells of dimension at most $`n` is surjective on $`\pi_k` for $`k \le n` and bijective for
+  $`k < n`.
+* {forward}`TopCat.RelativeCWComplex.pathConnectedSpace`: a relative CW complex without $`0`-cells
   preserves path connectedness.
-* `TopCat.RelativeCWComplex.fundamentalGroupMulEquiv`: a relative CW complex without cells of
-  dimension at most `2` induces an isomorphism of fundamental groups.
-* `HomotopicalAlgebra.AttachCells.surjective_homotopyGroupMap`: attaching `(n + 1)`-cells is
-  surjective on `π_k` for `k ≤ n`.
-* `HomotopicalAlgebra.AttachCells.bijective_homotopyGroupMap`: attaching `(n + 1)`-cells is
-  bijective on `π_k` for `k < n`.
-* `TauCeti.pathConnectedSpace_cellAttachment`: attaching cells to a path-connected space gives a
-  path-connected space.
-* `TauCeti.cellAttachmentFundamentalGroupMulEquiv`: attaching cells of dimension at least `3`
-  does not change the fundamental group.
-* `TauCeti.mk_mem_range_homotopyGroupMap_of_cellAttachmentCell_comp`: a cell attached along a
-  constant map realizes the class of the generalized loop it is sent onto.
-* `TauCeti.subsingleton_homotopyGroup_cellAttachment`: attaching `(n + 1)`-cells along
-  generators of `π_n(X, x)` kills `π_n`.
+* {forward}`TopCat.RelativeCWComplex.fundamentalGroupMulEquiv`: a relative CW complex without cells
+  of dimension at most $`2` induces an isomorphism of fundamental groups.
+* {forward}`HomotopicalAlgebra.AttachCells.surjective_homotopyGroupMap`: attaching $`(n + 1)`-cells
+  is surjective on $`\pi_k` for $`k \le n`.
+* {forward}`HomotopicalAlgebra.AttachCells.bijective_homotopyGroupMap`: attaching $`(n + 1)`-cells
+  is bijective on $`\pi_k` for $`k < n`.
+* {forward}`TauCeti.pathConnectedSpace_cellAttachment`: attaching cells to a path-connected space
+  gives a path-connected space.
+* {forward}`TauCeti.cellAttachmentFundamentalGroupMulEquiv`: attaching cells of dimension at least
+  $`3` does not change the fundamental group.
+* {forward}`TauCeti.mk_mem_range_homotopyGroupMap_of_cellAttachmentCell_comp`: a cell attached along
+  a constant map realizes the class of the generalized loop it is sent onto.
+* {forward}`TauCeti.subsingleton_homotopyGroup_cellAttachment`: attaching $`(n + 1)`-cells along
+  generators of $`\pi_n(X, x)` kills $`\pi_n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.1, Corollary 4.12, the same section for attaching cells to kill homotopy
   groups, and Proposition 4.13 for attaching spheres to realize them.
 -/
@@ -98,10 +104,11 @@ namespace TopCat.RelativeCWComplex
 variable {X Y : TopCat.{u}} {f : X ⟶ Y} (c : RelativeCWComplex.{u} f) [T2Space X]
   {N : Type v} [Finite N] {n : ℕ}
 
-/-- **A stage of a relative CW complex is surjective on `π_k` below its dimension** (Hatcher,
-Corollary 4.12). If `f : X ⟶ Y` is a relative CW complex on a Hausdorff space `X`, the inclusion
-of the stage `c.F.obj (n + 1)`, which carries the cells of dimension at most `n`, induces a
-surjection `π_k(c.F.obj (n + 1), y) → π_k(Y, y)`, where `k = Nat.card N ≤ n`. -/
+/-- *A stage of a relative CW complex is surjective on $`\pi_k` below its dimension* (Hatcher,
+Corollary 4.12). If $`f : X \longrightarrow Y` is a relative CW complex on a Hausdorff space
+{lean}`X`, the inclusion of the stage {lean}`c.F.obj (n + 1)`, which carries the cells of dimension
+at most {lean}`n`, induces a surjection $`\pi_k(Z, y) \to \pi_k(Y, y)` with $`Z` the stage
+{lean}`c.F.obj (n + 1)`, where $`k` = {lean}`Nat.card N` $`\le n`. -/
 theorem surjective_homotopyGroupMap_incl_app (hN : Nat.card N ≤ n) (y : c.F.obj (n + 1)) :
     Function.Surjective (HomotopyGroup.map (N := N) (x := y) (c.incl.app (n + 1)).hom rfl) := by
   let := c.toRelCWComplex
@@ -111,11 +118,13 @@ theorem surjective_homotopyGroupMap_incl_app (hN : Nat.card N ≤ n) (y : c.F.ob
     (c.range_incl_app_eq_toRelCWComplex_skeletonLT (n + 1)).symm (subset_univ _) _).comp
       (Equiv.surjective _))
 
-/-- **A map out of a relative CW complex is bijective on `π_k` once a stage is.** Let `f : X ⟶ Y`
-be a relative CW complex on a Hausdorff space `X`, and `g : Y ⟶ Z` a map whose restriction `φ` to
-the stage `c.F.obj (n + 1)`, which carries the cells of dimension at most `n`, is bijective on
-`π_k` at `y`, where `k = Nat.card N ≤ n`. Then `g` is bijective on `π_k` at the image of `y`: the
-stage maps onto `π_k(Y)` (`TopCat.RelativeCWComplex.surjective_homotopyGroupMap_incl_app`). -/
+/-- *A map out of a relative CW complex is bijective on $`\pi_k` once a stage is.* Let
+$`f : X \longrightarrow Y` be a relative CW complex on a Hausdorff space {lean}`X`, and
+$`g : Y \longrightarrow Z` a map whose restriction {lean}`φ` to the stage {lean}`c.F.obj (n + 1)`,
+which carries the cells of dimension at most {lean}`n`, is bijective on $`\pi_k` at {lean}`y`, where
+$`k` = {lean}`Nat.card N` $`\le n`. Then {lean}`g` is bijective on $`\pi_k` at the image of
+{lean}`y`: the stage maps onto $`\pi_k(Y)`
+({name}`TopCat.RelativeCWComplex.surjective_homotopyGroupMap_incl_app`). -/
 theorem bijective_homotopyGroupMap_of_incl_app_comp {Z : TopCat.{u}} (g : Y ⟶ Z)
     {φ : c.F.obj (n + 1) ⟶ Z} (hφ : c.incl.app (n + 1) ≫ g = φ) (hN : Nat.card N ≤ n)
     (y : c.F.obj (n + 1))
@@ -130,10 +139,10 @@ theorem bijective_homotopyGroupMap_of_incl_app_comp {Z : TopCat.{u}} (g : Y ⟶ 
       (c.surjective_homotopyGroupMap_incl_app hN y),
     Function.Surjective.of_comp (hcomp ▸ h.2)⟩
 
-/-- **A relative CW complex without cells of dimension at most `n` is surjective on `π_k` for
-`k ≤ n`** (Hatcher, Corollary 4.12). If `f : X ⟶ Y` is a relative CW complex on a Hausdorff space
-`X` all of whose cells have dimension greater than `n`, then `f` induces a surjection
-`π_k(X, x) → π_k(Y, f x)`, where `k = Nat.card N ≤ n`. -/
+/-- *A relative CW complex without cells of dimension at most {lean}`n` is surjective on $`\pi_k`
+for $`k \le n`* (Hatcher, Corollary 4.12). If $`f : X \longrightarrow Y` is a relative CW complex on
+a Hausdorff space {lean}`X` all of whose cells have dimension greater than {lean}`n`, then {lean}`f`
+induces a surjection $`\pi_k(X, x) \to \pi_k(Y, f x)`, where $`k` = {lean}`Nat.card N` $`\le n`. -/
 theorem surjective_homotopyGroupMap (hc : ∀ m ≤ n, IsEmpty (c.attachCells m (not_isMax m)).ι)
     (hN : Nat.card N ≤ n) (x : X) :
     Function.Surjective (HomotopyGroup.map (N := N) (x := x) f.hom rfl) := by
@@ -144,10 +153,10 @@ theorem surjective_homotopyGroupMap (hc : ∀ m ≤ n, IsEmpty (c.attachCells m 
   exact (Equiv.surjective _).comp ((surjective_homotopyGroupMap_skeletonLT hN hA
     (subset_univ _) _).comp (Equiv.surjective _))
 
-/-- **A relative CW complex without cells of dimension at most `n` is bijective on `π_k` for
-`k < n`** (Hatcher, Corollary 4.12). If `f : X ⟶ Y` is a relative CW complex on a Hausdorff space
-`X` all of whose cells have dimension greater than `n`, then `f` induces a bijection
-`π_k(X, x) → π_k(Y, f x)`, where `k = Nat.card N < n`. -/
+/-- *A relative CW complex without cells of dimension at most {lean}`n` is bijective on $`\pi_k` for
+$`k < n`* (Hatcher, Corollary 4.12). If $`f : X \longrightarrow Y` is a relative CW complex on a
+Hausdorff space {lean}`X` all of whose cells have dimension greater than {lean}`n`, then {lean}`f`
+induces a bijection $`\pi_k(X, x) \to \pi_k(Y, f x)`, where $`k` = {lean}`Nat.card N` $`< n`. -/
 theorem bijective_homotopyGroupMap (hc : ∀ m ≤ n, IsEmpty (c.attachCells m (not_isMax m)).ι)
     (hN : Nat.card N < n) (x : X) :
     Function.Bijective (HomotopyGroup.map (N := N) (x := x) f.hom rfl) := by
@@ -159,9 +168,10 @@ theorem bijective_homotopyGroupMap (hc : ∀ m ≤ n, IsEmpty (c.attachCells m (
   exact (Equiv.injective _).comp ((injective_homotopyGroupMap_skeletonLT hN hA
     (subset_univ _) _).comp (Equiv.injective _))
 
-/-- **A relative CW complex without `0`-cells preserves path connectedness.** If `f : X ⟶ Y` is a
-relative CW complex on a Hausdorff, path-connected space `X` that attaches no `0`-cells, then `Y`
-is path connected: `f` is surjective on `π₀`. -/
+/-- *A relative CW complex without $`0`-cells preserves path connectedness.* If
+$`f : X \longrightarrow Y` is a relative CW complex on a Hausdorff, path-connected space {lean}`X`
+that attaches no $`0`-cells, then {lean}`Y` is path connected: {lean}`f` is surjective on $`\pi_0`.
+-/
 theorem pathConnectedSpace [PathConnectedSpace X]
     (hc : IsEmpty (c.attachCells 0 (not_isMax 0)).ι) : PathConnectedSpace Y := by
   obtain ⟨x⟩ := PathConnectedSpace.nonempty (X := X)
@@ -170,16 +180,17 @@ theorem pathConnectedSpace [PathConnectedSpace X]
     (c.surjective_homotopyGroupMap (n := 0) (N := Fin 0)
       (fun m hm ↦ by obtain rfl := Nat.le_zero.1 hm; exact hc) (by simp) x).subsingleton
 
-/-- **A relative CW complex without cells of dimension at most `2` is an isomorphism on `π₁`.**
-If `f : X ⟶ Y` is a relative CW complex on a Hausdorff space `X` all of whose cells have dimension
-at least `3`, then `f` induces an isomorphism of fundamental groups `π₁(X, x) ≃* π₁(Y, f x)`. -/
+/-- *A relative CW complex without cells of dimension at most $`2` is an isomorphism on $`\pi_1`.*
+If $`f : X \longrightarrow Y` is a relative CW complex on a Hausdorff space {lean}`X` all of whose
+cells have dimension at least $`3`, then {lean}`f` induces an isomorphism of fundamental groups
+$`\pi_1(X, x) \simeq_{*} \pi_1(Y, f(x))`. -/
 def fundamentalGroupMulEquiv (hc : ∀ m ≤ 2, IsEmpty (c.attachCells m (not_isMax m)).ι) (x : X) :
     FundamentalGroup X x ≃* FundamentalGroup Y (f x) :=
   MulEquiv.ofBijective (FundamentalGroup.mapOfEq f.hom rfl)
     ((HomotopyGroup.bijective_map_iff_bijective_mapOfEq _ rfl).1
       (c.bijective_homotopyGroupMap hc (N := Fin 1) (by simp) x))
 
-/-- The isomorphism of fundamental groups is the map induced by `f`. -/
+/-- The isomorphism of fundamental groups is the map induced by {lean}`f`. -/
 @[simp]
 lemma fundamentalGroupMulEquiv_apply (hc : ∀ m ≤ 2, IsEmpty (c.attachCells m (not_isMax m)).ι)
     (x : X) (g : FundamentalGroup X x) :
@@ -194,17 +205,19 @@ variable {X Y : TopCat.{u}} {f : X ⟶ Y} {N : Type v} [T2Space X] [Finite N] {n
   (c : AttachCells.{u} (TopCat.RelativeCWComplex.basicCell (n + 1)) f)
 include c
 
-/-- **Attaching `(n + 1)`-cells is surjective on `π_k` for `k ≤ n`** (Hatcher, Corollary 4.12).
-If `Y` is obtained from a Hausdorff space `X` by attaching `(n + 1)`-disks along `f`, then `f`
-induces a surjection `π_k(X, x) → π_k(Y, f x)`, where `k = Nat.card N ≤ n`. -/
+/-- *Attaching $`(n + 1)`-cells is surjective on $`\pi_k` for $`k \le n`* (Hatcher, Corollary 4.12).
+If {lean}`Y` is obtained from a Hausdorff space {lean}`X` by attaching $`(n + 1)`-disks along
+{lean}`f`, then {lean}`f` induces a surjection $`\pi_k(X, x) \to \pi_k(Y, f x)`, where
+$`k` = {lean}`Nat.card N` $`\le n`. -/
 theorem surjective_homotopyGroupMap (hN : Nat.card N ≤ n) (x : X) :
     Function.Surjective (HomotopyGroup.map (N := N) (x := x) f.hom rfl) :=
   c.toRelativeCWComplex.surjective_homotopyGroupMap
     (fun _ hm ↦ c.isEmpty_toRelativeCWComplex_attachCells_ι (by omega) _) hN x
 
-/-- **Attaching `(n + 1)`-cells is bijective on `π_k` for `k < n`** (Hatcher, Corollary 4.12).
-If `Y` is obtained from a Hausdorff space `X` by attaching `(n + 1)`-disks along `f`, then `f`
-induces a bijection `π_k(X, x) → π_k(Y, f x)`, where `k = Nat.card N < n`. -/
+/-- *Attaching $`(n + 1)`-cells is bijective on $`\pi_k` for $`k < n`* (Hatcher, Corollary 4.12). If
+{lean}`Y` is obtained from a Hausdorff space {lean}`X` by attaching $`(n + 1)`-disks along
+{lean}`f`, then {lean}`f` induces a bijection $`\pi_k(X, x) \to \pi_k(Y, f x)`, where
+$`k` = {lean}`Nat.card N` $`< n`. -/
 theorem bijective_homotopyGroupMap (hN : Nat.card N < n) (x : X) :
     Function.Bijective (HomotopyGroup.map (N := N) (x := x) f.hom rfl) :=
   c.toRelativeCWComplex.bijective_homotopyGroupMap
@@ -217,34 +230,37 @@ namespace TauCeti
 variable {X : TopCat.{u}} [T2Space X] {ι : Type u} {n : ℕ}
   (φ : ι → (TopCat.diskBoundary (n + 1) ⟶ X)) {N : Type v} [Finite N]
 
-/-- Attaching `(n + 1)`-cells to a Hausdorff space `X` along any family of maps `Sⁿ → X` induces
-a surjection `π_k(X, x) → π_k(X ∪ eⁿ⁺¹, x)` for `k = Nat.card N ≤ n`. -/
+/-- Attaching $`(n + 1)`-cells to a Hausdorff space {lean}`X` along any family of maps $`S^n \to X`
+induces a surjection $`\pi_k(X, x) \to \pi_k(X \cup e^{n+1}, x)` for $`k` = {lean}`Nat.card N`
+$`\le n`. -/
 theorem surjective_homotopyGroupMap_cellAttachmentIncl (hN : Nat.card N ≤ n) (x : X) :
     Function.Surjective (HomotopyGroup.map (N := N) (x := x) (cellAttachmentIncl φ).hom rfl) :=
   (cellAttachmentAttachCells φ).surjective_homotopyGroupMap hN x
 
-/-- Attaching `(n + 1)`-cells to a Hausdorff space `X` along any family of maps `Sⁿ → X` induces
-a bijection `π_k(X, x) → π_k(X ∪ eⁿ⁺¹, x)` for `k = Nat.card N < n`. -/
+/-- Attaching $`(n + 1)`-cells to a Hausdorff space {lean}`X` along any family of maps $`S^n \to X`
+induces a bijection $`\pi_k(X, x) \to \pi_k(X \cup e^{n+1}, x)` for $`k` = {lean}`Nat.card N`
+$`< n`. -/
 theorem bijective_homotopyGroupMap_cellAttachmentIncl (hN : Nat.card N < n) (x : X) :
     Function.Bijective (HomotopyGroup.map (N := N) (x := x) (cellAttachmentIncl φ).hom rfl) :=
   (cellAttachmentAttachCells φ).bijective_homotopyGroupMap hN x
 
-/-- Attaching `(n + 1)`-cells to a Hausdorff, path-connected space `X` along any family of maps
-`Sⁿ → X` gives a path-connected space. -/
+/-- Attaching $`(n + 1)`-cells to a Hausdorff, path-connected space {lean}`X` along any family of
+maps $`S^n \to X` gives a path-connected space. -/
 theorem pathConnectedSpace_cellAttachment [PathConnectedSpace X] :
     PathConnectedSpace (cellAttachment φ) :=
   (cellAttachmentAttachCells φ).toRelativeCWComplex.pathConnectedSpace
     ((cellAttachmentAttachCells φ).isEmpty_toRelativeCWComplex_attachCells_ι (by omega) _)
 
-/-- For `n ≥ 2`, attaching `(n + 1)`-cells to a Hausdorff space `X` along any family of maps
-`Sⁿ → X` induces an isomorphism of fundamental groups `π₁(X, x) ≃* π₁(X ∪ eⁿ⁺¹, x)`. -/
+/-- For $`n \ge 2`, attaching $`(n + 1)`-cells to a Hausdorff space {lean}`X` along any family of
+maps $`S^n \to X` induces an isomorphism of fundamental groups
+$`\pi_1(X, x) \simeq_{*} \pi_1(X \cup e^{n+1}, x)`. -/
 def cellAttachmentFundamentalGroupMulEquiv (hn : 1 < n) (x : X) :
     FundamentalGroup X x ≃* FundamentalGroup (cellAttachment φ) (cellAttachmentIncl φ x) :=
   (cellAttachmentAttachCells φ).toRelativeCWComplex.fundamentalGroupMulEquiv
     (fun _ hm ↦ (cellAttachmentAttachCells φ).isEmpty_toRelativeCWComplex_attachCells_ι
       (by omega) _) x
 
-/-- The isomorphism of fundamental groups is the map induced by the inclusion of `X`. -/
+/-- The isomorphism of fundamental groups is the map induced by the inclusion of {lean}`X`. -/
 @[simp]
 lemma cellAttachmentFundamentalGroupMulEquiv_apply (hn : 1 < n) (x : X)
     (g : FundamentalGroup X x) :
@@ -262,11 +278,11 @@ open scoped Topology.Homotopy unitInterval
 
 variable {X Y : TopCat.{u}} {ι : Type u} {n : ℕ} {x : X} {y : Y}
 
-/-- **The sphere of a cell attached along a constant map**, as a generalized loop. If the `n`-cell
-indexed by `i` is attached along the constant map at `x`, its characteristic map, read on the cube
-through `TauCeti.diskHomeomorphCube` (`TauCeti.cellAttachmentCellLoop_apply`), sends the boundary
-of the cube to the boundary sphere of the disk, attached at `x`, so it is a generalized loop at
-`x`. -/
+/-- *The sphere of a cell attached along a constant map*, as a generalized loop. If the
+{lean}`n`-cell indexed by {lean}`i` is attached along the constant map at {lean}`x`, its
+characteristic map, read on the cube through {name}`TauCeti.diskHomeomorphCube`
+({forward}`TauCeti.cellAttachmentCellLoop_apply`), sends the boundary of the cube to the boundary
+sphere of the disk, attached at {lean}`x`, so it is a generalized loop at {lean}`x`. -/
 def cellAttachmentCellLoop (φ : ι → (TopCat.diskBoundary n ⟶ X)) (i : ι)
     (hi : φ i = TopCat.ofHom (ContinuousMap.const _ x)) :
     Ω^ (Fin n) (cellAttachment φ) (cellAttachmentIncl φ x) :=
@@ -282,18 +298,18 @@ def cellAttachmentCellLoop (φ : ι → (TopCat.diskBoundary n ⟶ X)) (i : ι)
       exact h.symm⟩
 
 /-- The sphere of a cell attached along a constant map is the characteristic map of the cell,
-read on the cube through `TauCeti.diskHomeomorphCube`. -/
+read on the cube through {name}`TauCeti.diskHomeomorphCube`. -/
 @[simp]
 lemma cellAttachmentCellLoop_apply (φ : ι → (TopCat.diskBoundary n ⟶ X)) (i : ι)
     (hi : φ i = TopCat.ofHom (ContinuousMap.const _ x)) (t : I^(Fin n)) :
     cellAttachmentCellLoop φ i hi t = cellAttachmentCell φ i ((diskHomeomorphCube n).symm t) :=
   (rfl)
 
-/-- **A cell attached along a constant map realizes a class** (Hatcher, Proposition 4.13). If the
-`(n + 1)`-cell indexed by `i` is attached along the constant map at `x`, it closes up to a sphere
-at `x`. If a map `g` out of the cell attachment is a generalized loop `γ` on this cell, read on
-the disk through `TauCeti.diskHomeomorphCube`, then the class of `γ` is the image under `g` of the
-class of that sphere. -/
+/-- *A cell attached along a constant map realizes a class* (Hatcher, Proposition 4.13). If the
+$`(n + 1)`-cell indexed by {lean}`i` is attached along the constant map at {lean}`x`, it closes up
+to a sphere at {lean}`x`. If a map {lean}`g` out of the cell attachment is a generalized loop
+{lean}`γ` on this cell, read on the disk through {name}`TauCeti.diskHomeomorphCube`, then the class
+of {lean}`γ` is the image under {lean}`g` of the class of that sphere. -/
 theorem mk_mem_range_homotopyGroupMap_of_cellAttachmentCell_comp
     (φ : ι → (TopCat.diskBoundary (n + 1) ⟶ X)) {i : ι}
     (hi : φ i = TopCat.ofHom (ContinuousMap.const _ x)) (g : cellAttachment φ ⟶ Y)
@@ -310,7 +326,7 @@ theorem mk_mem_range_homotopyGroupMap_of_cellAttachmentCell_comp
 
 end TauCeti
 
-/-! ### Killing `πₙ` -/
+/-! ### Killing $`\pi_n` -/
 
 namespace TauCeti
 
@@ -318,19 +334,20 @@ open scoped Topology.Homotopy
 
 variable {X : TopCat.{u}} {ι : Type u} {n : ℕ} [NeZero n] {x : X}
 
-/-- **Attaching a cell along a generalized loop kills its class.** If the cell indexed by `i` is
-attached along the map `GenLoop.diskBoundaryMap p` of a generalized loop `p`, then the class of `p`
-maps to the identity of `πₙ` after attaching the cells. -/
+/-- *Attaching a cell along a generalized loop kills its class.* If the cell indexed by {lean}`i` is
+attached along the map {lean}`GenLoop.diskBoundaryMap p` of a generalized loop {lean}`p`, then the
+class of {lean}`p` maps to the identity of $`\pi_n` after attaching the cells. -/
 theorem map_cellAttachmentIncl_mk_eq_one (φ : ι → (TopCat.diskBoundary (n + 1) ⟶ X)) {i : ι}
     {p : Ω^ (Fin n) X x} (h : φ i = GenLoop.diskBoundaryMap p) :
     HomotopyGroup.map (cellAttachmentIncl φ).hom rfl (⟦p⟧ : HomotopyGroup (Fin n) X x) = 1 := by
   rw [HomotopyGroup.map_mk_eq_one_iff_nullhomotopic_diskBoundaryMap_comp, ← h, TopCat.hom_comp]
   exact cellAttachment_attachingMap_nullhomotopic φ i
 
-/-- **Attaching cells along generators kills `πₙ`** (Hatcher, Section 4.1). If the classes of
-the generalized loops `p i` generate `πₙ(X, x)` as a normal subgroup, with `n ≥ 1` and `X`
-Hausdorff, then attaching `(n + 1)`-cells along them makes `πₙ` trivial at the image of `x`. For
-`n ≥ 2`, where `πₙ` is abelian, this asks that the classes generate `πₙ(X, x)`. -/
+/-- *Attaching cells along generators kills $`\pi_n`* (Hatcher, Section 4.1). If the classes of the
+generalized loops $`p(i)` generate $`\pi_n(X, x)` as a normal subgroup, with $`n \ge 1` and
+{lean}`X` Hausdorff, then attaching $`(n + 1)`-cells along them makes $`\pi_n` trivial at the image
+of {lean}`x`. For $`n \ge 2`, where $`\pi_n` is abelian, this asks that the classes generate
+$`\pi_n(X, x)`. -/
 theorem subsingleton_homotopyGroup_cellAttachment [T2Space X] (p : ι → Ω^ (Fin n) X x)
     (hp : Subgroup.normalClosure (G := HomotopyGroup (Fin n) X x) (Set.range fun i ↦ ⟦p i⟧) = ⊤) :
     Subsingleton (HomotopyGroup (Fin n) (cellAttachment fun i ↦ GenLoop.diskBoundaryMap (p i))

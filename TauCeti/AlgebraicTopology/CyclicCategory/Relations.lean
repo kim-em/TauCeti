@@ -7,28 +7,36 @@ module
 
 public import TauCeti.AlgebraicTopology.CyclicCategory.Basic
 import TauCeti.Data.Fin.SuccAbove
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclic relations
 
-The cyclic operator `τ_n : [n] ⟶ [n]` of the paracyclic category `Λ_∞` and of Connes' cyclic
-category `Λ` satisfies the following relations with the coface maps `d_i = δ i` and the
-codegeneracy maps `s_i = σ i` of the simplex category, written with `≫` for composition in
-diagrammatic order:
+The cyclic operator $`\tau_n : [n] \longrightarrow [n]` of the paracyclic category
+$`\Lambda_{\infty}` and of Connes' cyclic category $`\Lambda` satisfies the following relations with
+the coface maps $`d_i = \delta i` and the codegeneracy maps $`s_i = \sigma i` of the simplex
+category, written with $`\gg` for composition in diagrammatic order:
 
-* `d_{j+1} ≫ τ_{n+1} = τ_n ≫ d_j` for `0 ≤ j ≤ n` (`δ_succ_comp_τ`), and
-  `d_0 ≫ τ_{n+1} = d_{n+1}` (`δ_zero_comp_τ`, in `TauCeti.AlgebraicTopology.CyclicCategory.Basic`);
-* `s_{j+1} ≫ τ_n = τ_{n+1} ≫ s_j` for `0 ≤ j < n` (`σ_succ_comp_τ`);
-* `s_0 ≫ τ_n = τ_{n+1} ≫ τ_{n+1} ≫ s_n` (`σ_zero_comp_τ`).
+* $`d_{j+1} \gg \tau_{n+1} = \tau_n \gg d_j` for $`0 \le j \le n`
+  ({forward_lean (ns := TauCeti.ParacyclicCategory)}`δ_succ_comp_τ`), and
+  $`d_0 \gg \tau_{n+1} = d_{n+1}` ({forward_lean (ns := TauCeti.ParacyclicCategory)}`δ_zero_comp_τ`,
+  in {module}`TauCeti.AlgebraicTopology.CyclicCategory.Basic`);
+* $`s_{j+1} \gg \tau_n = \tau_{n+1} \gg s_j` for $`0 \le j < n`
+  ({forward_lean (ns := TauCeti.ParacyclicCategory)}`σ_succ_comp_τ`);
+* $`s_0 \gg \tau_n = \tau_{n+1} \gg \tau_{n+1} \gg s_n`
+  ({forward_lean (ns := TauCeti.ParacyclicCategory)}`σ_zero_comp_τ`).
 
-In the model of `Λ_∞` by monotone maps `f : ℤ → ℤ` with `f (x + (m + 1)) = f x + (n + 1)`,
-`τ_n` is `x ↦ x - 1`, so each relation is checked on `0, …, m`, the value at `-1` being read off
-from the value at `m` by periodicity. The relations in `Λ` are their images under the quotient
-functor `Λ_∞ ⥤ Λ`.
+In the model of $`\Lambda_{\infty}` by monotone maps $`f : \mathbb{Z} \to \mathbb{Z}` with
+$`f(x + (m + 1)) = f(x) + (n + 1)`, $`\tau_n` is $`x \mapsto x - 1`, so each relation is checked on
+$`0, \ldots, m`, the value at $`-1` being read off from the value at $`m` by periodicity. The
+relations in $`\Lambda` are their images under the quotient functor from $`\Lambda_{\infty}` to
+$`\Lambda`.
 
 ## References
 
-* J.-L. Loday and D. Quillen, *Cyclic homology and the Lie algebra homology of matrices*,
+* J.-L. Loday and D. Quillen, _Cyclic homology and the Lie algebra homology of matrices_,
   Comment. Math. Helv. 59 (1984) 565-591, §1.
 -/
 
@@ -40,14 +48,16 @@ namespace TauCeti
 
 namespace ParacyclicCategory
 
-/-- The coface map `δ i` sends `r` to `r` if `r < i` and to `r + 1` otherwise. -/
+/-- The coface map $`\delta i` sends {lean}`r` to {lean}`r` if $`r < i` and to $`r + 1` otherwise.
+-/
 private lemma coe_δ_toOrderHom {n : ℕ} (i : Fin (n + 2)) (r : Fin (n + 1)) :
     (((SimplexCategory.δ i).toOrderHom r : ℕ) : ℤ) = if (r : ℕ) < i then (r : ℤ) else r + 1 := by
   simp only [SimplexCategory.δ, SimplexCategory.mkHom, SimplexCategory.Hom.toOrderHom_mk,
     OrderEmbedding.toOrderHom_coe, Fin.succAboveOrderEmb_apply, Fin.val_succAbove]
   split_ifs <;> push_cast <;> rfl
 
-/-- The codegeneracy map `σ i` sends `r` to `r - 1` if `i < r` and to `r` otherwise. -/
+/-- The codegeneracy map $`\sigma i` sends {lean}`r` to $`r - 1` if $`i < r` and to {lean}`r`
+otherwise. -/
 private lemma coe_σ_toOrderHom {n : ℕ} (i : Fin (n + 1)) (r : Fin (n + 2)) :
     (((SimplexCategory.σ i).toOrderHom r : ℕ) : ℤ) = if (i : ℕ) < r then (r : ℤ) - 1 else r := by
   simp only [SimplexCategory.σ, SimplexCategory.mkHom, SimplexCategory.Hom.toOrderHom_mk,
@@ -66,7 +76,7 @@ private lemma σ_apply_natCast {n : ℕ} (i : Fin (n + 1)) {r : ℕ} (hr : r ≤
   rw [coe_σ_toOrderHom] at h
   exact h
 
-/-- `δ i` fixes `-1` for `i ≤ n`, as it sends `n` to `n + 1`. -/
+/-- $`\delta i` fixes $`-1` for $`i \le n`, as it sends {lean}`n` to $`n + 1`. -/
 private lemma δ_apply_neg_one {n : ℕ} (i : Fin (n + 2)) (hi : (i : ℕ) ≤ n) :
     fromSimplex.map (SimplexCategory.δ i) (-1) = -1 := by
   conv_lhs => rw [show (-1 : ℤ) = ((Fin.last n : ℕ) : ℤ) +
@@ -75,7 +85,7 @@ private lemma δ_apply_neg_one {n : ℕ} (i : Fin (n + 2)) (hi : (i : ℕ) ≤ n
   simp only [Fin.val_last]
   split_ifs <;> push_cast <;> omega
 
-/-- `σ i` sends `-1` to `-1`, as it sends `n + 1` to `n`. -/
+/-- $`\sigma i` sends $`-1` to $`-1`, as it sends $`n + 1` to {lean}`n`. -/
 private lemma σ_apply_neg_one {n : ℕ} (i : Fin (n + 1)) :
     fromSimplex.map (SimplexCategory.σ i) (-1) = -1 := by
   conv_lhs => rw [show (-1 : ℤ) = ((Fin.last (n + 1) : ℕ) : ℤ) +
@@ -87,7 +97,7 @@ private lemma σ_apply_neg_one {n : ℕ} (i : Fin (n + 1)) :
   push_cast
   omega
 
-/-- `σ_n` sends `-2` to `-1`, as it sends `n` to `n`. -/
+/-- $`\sigma_n` sends $`-2` to $`-1`, as it sends {lean}`n` to {lean}`n`. -/
 private lemma σ_last_apply_neg_two (n : ℕ) :
     fromSimplex.map (SimplexCategory.σ (Fin.last n)) (-2) = -1 := by
   conv_lhs => rw [show (-2 : ℤ) = (((⟨n, by omega⟩ : Fin (n + 2)) : ℕ) : ℤ) +
@@ -96,7 +106,7 @@ private lemma σ_last_apply_neg_two (n : ℕ) :
   simp only [Fin.val_last]
   split_ifs <;> omega
 
-/-- **`d_{j+1} ≫ τ_{n+1} = τ_n ≫ d_j`.** -/
+/-- *$`d_{j+1} \gg \tau_{n+1} = \tau_n \gg d_j`.* -/
 @[reassoc]
 lemma δ_succ_comp_τ (n : ℕ) (j : Fin (n + 1)) :
     fromSimplex.map (SimplexCategory.δ j.succ) ≫ τ (n + 1) =
@@ -116,7 +126,7 @@ lemma δ_succ_comp_τ (n : ℕ) (j : Fin (n + 1)) :
     simp only [Fin.val_succ, Fin.val_castSucc]
     split_ifs <;> omega
 
-/-- **`s_{j+1} ≫ τ_n = τ_{n+1} ≫ s_j`.** -/
+/-- *$`s_{j+1} \gg \tau_n = \tau_{n+1} \gg s_j`.* -/
 @[reassoc]
 lemma σ_succ_comp_τ (n : ℕ) (j : Fin n) :
     fromSimplex.map (SimplexCategory.σ j.succ) ≫ τ n =
@@ -135,7 +145,7 @@ lemma σ_succ_comp_τ (n : ℕ) (j : Fin n) :
     simp only [Fin.val_succ, Fin.val_castSucc]
     split_ifs <;> omega
 
-/-- **`s_0 ≫ τ_n = τ_{n+1} ≫ τ_{n+1} ≫ s_n`.** -/
+/-- *$`s_0 \gg \tau_n = \tau_{n+1} \gg \tau_{n+1} \gg s_n`.* -/
 @[reassoc]
 lemma σ_zero_comp_τ (n : ℕ) :
     fromSimplex.map (SimplexCategory.σ (0 : Fin (n + 1))) ≫ τ n =
@@ -162,7 +172,7 @@ end ParacyclicCategory
 namespace CyclicCategory
 
 open ParacyclicCategory in
-/-- **`d_{j+1} ≫ τ_{n+1} = τ_n ≫ d_j`** in Connes' cyclic category. -/
+/-- *$`d_{j+1} \gg \tau_{n+1} = \tau_n \gg d_j`* in Connes' cyclic category. -/
 @[reassoc]
 lemma δ_succ_comp_τ (n : ℕ) (j : Fin (n + 1)) :
     fromSimplex.map (SimplexCategory.δ j.succ) ≫ τ (n + 1) =
@@ -173,7 +183,7 @@ lemma δ_succ_comp_τ (n : ℕ) (j : Fin (n + 1)) :
     ((congrArg toCyclic.map (ParacyclicCategory.δ_succ_comp_τ n j)).trans (toCyclic.map_comp _ _))
 
 open ParacyclicCategory in
-/-- **`s_{j+1} ≫ τ_n = τ_{n+1} ≫ s_j`** in Connes' cyclic category. -/
+/-- *$`s_{j+1} \gg \tau_n = \tau_{n+1} \gg s_j`* in Connes' cyclic category. -/
 @[reassoc]
 lemma σ_succ_comp_τ (n : ℕ) (j : Fin n) :
     fromSimplex.map (SimplexCategory.σ j.succ) ≫ τ n =
@@ -184,7 +194,7 @@ lemma σ_succ_comp_τ (n : ℕ) (j : Fin n) :
     ((congrArg toCyclic.map (ParacyclicCategory.σ_succ_comp_τ n j)).trans (toCyclic.map_comp _ _))
 
 open ParacyclicCategory in
-/-- **`s_0 ≫ τ_n = τ_{n+1} ≫ τ_{n+1} ≫ s_n`** in Connes' cyclic category. -/
+/-- *$`s_0 \gg \tau_n = \tau_{n+1} \gg \tau_{n+1} \gg s_n`* in Connes' cyclic category. -/
 @[reassoc]
 lemma σ_zero_comp_τ (n : ℕ) :
     fromSimplex.map (SimplexCategory.σ (0 : Fin (n + 1))) ≫ τ n =

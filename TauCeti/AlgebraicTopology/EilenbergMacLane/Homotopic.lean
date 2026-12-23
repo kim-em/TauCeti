@@ -24,80 +24,87 @@ import TauCeti.Topology.Homotopy.HomotopyGroup.Homotopy
 import TauCeti.Topology.Homotopy.HomotopyGroup.PathComponent
 import TauCeti.Topology.Homotopy.Path
 import TauCeti.Topology.PathComponent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from a CW complex into a space without higher homotopy
 
-Let `Y` be a space whose homotopy groups `πₙ(Y, y)` vanish for `n ≥ 2` at every point `y`, such as
-a `K(H, 1)`. A map from a CW complex into `Y` is determined up to homotopy by what it does on the
-`1`-skeleton up to homotopy: two maps `f g : C → Y` out of a relative CW complex `(C, D)` that, on
-every path in `C` between points of the `0`-skeleton, agree up to homotopy relative to the
-endpoints, are homotopic relative to the `0`-skeleton
-(`TauCeti.homotopicRel_skeletonLT_one_of_forall_homotopicRel`). For a relative CW complex whose
-relative `0`-skeleton is a single point `x₀`, this says that pointed maps inducing the same
-homomorphism of fundamental groups are homotopic relative to `{x₀}`
-(`TauCeti.homotopicRel_singleton_of_mapOfEq_eq`).
+Let $`Y` be a space whose homotopy groups $`\pi_n(Y, y)` vanish for $`n \ge 2` at every point $`y`,
+such as a $`K(H, 1)`. A map from a CW complex into $`Y` is determined up to homotopy by what it does
+on the $`1`-skeleton up to homotopy: two maps $`f g : C \to Y` out of a relative CW complex
+$`(C, D)` that, on every path in $`C` between points of the $`0`-skeleton, agree up to homotopy
+relative to the endpoints, are homotopic relative to the $`0`-skeleton
+({forward}`TauCeti.homotopicRel_skeletonLT_one_of_forall_homotopicRel`). For a relative CW complex
+whose relative $`0`-skeleton is a single point $`x_0`, this says that pointed maps inducing the same
+homomorphism of fundamental groups are homotopic relative to $`\{x_0\}`
+({forward}`TauCeti.homotopicRel_singleton_of_mapOfEq_eq`).
 
-More generally, for any path-connected Hausdorff CW complex `(C, x₀)` — with arbitrary `0`-skeleton
-and arbitrary base point `x₀` — and any target `(Y, y₀)` with `πₙ(Y, y₀) = 0` for `n ≥ 2` (only at
-`y₀`, without requiring `Y` to be path connected), pointed maps `f, g : (C, x₀) → (Y, y₀)` are
-homotopic relative to `{x₀}` if and only if they induce the same homomorphism
-`π₁(C, x₀) →* π₁(Y, y₀)` (`TauCeti.homotopicRel_of_mapOfEq_eq`,
-`TauCeti.homotopicRel_singleton_iff_mapOfEq_eq`). This is the uniqueness half of Hatcher's
-Proposition 1B.9 in full generality. Changing base point along a path at `x₀` then characterizes
-free homotopy: unbased maps `f, g : C → Y` out of a path-connected Hausdorff CW complex are freely
-homotopic if and only if their induced homomorphisms on `π₁` are intertwined by basepoint change
-along some path from `f x₀` to `g x₀`
-(`TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath`).
+More generally, for any path-connected Hausdorff CW complex $`(C, x_0)` — with arbitrary
+$`0`-skeleton and arbitrary base point $`x_0` — and any target $`(Y, y_0)` with $`\pi_n(Y, y_0) = 0`
+for $`n \ge 2` (only at $`y_0`, without requiring $`Y` to be path connected), pointed maps
+$`f, g : (C, x_0) \to (Y, y_0)` are homotopic relative to $`\{x_0\}` if and only if they induce the
+same homomorphism from $`\pi_1(C, x_0)` to $`\pi_1(Y, y_0)`
+({forward}`TauCeti.homotopicRel_of_mapOfEq_eq`,
+{forward}`TauCeti.homotopicRel_singleton_iff_mapOfEq_eq`). This is the uniqueness half of Hatcher's
+Proposition 1B.9 in full generality. Changing base point along a path at $`x_0` then characterizes
+free homotopy: unbased maps $`f, g : C \to Y` out of a path-connected Hausdorff CW complex are
+freely homotopic if and only if their induced homomorphisms on $`\pi_1` are intertwined by basepoint
+change along some path from $`f x_0` to $`g x_0`
+({forward}`TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath`).
 
-The proof reads a homotopy from `f` to `g` relative to a set `A` as a deformation, relative to
-`A`, of the map `(f, g) : C → Y × Y` into the diagonal. Since the diagonal `Δ ⊆ Y × Y` is a
-retract of `Y × Y` and `πₙ(Y × Y)` vanishes for `n ≥ 2`, the exact sequence of the pair shows that
-the relative homotopy sets `πₙ(Y × Y, Δ)` vanish for `n ≥ 2`
-(`TauCeti.subsingleton_relHomotopyGroup_diagonal`). So the compression lemma deforms `(f, g)` into
-`Δ` relative to `D` as soon as `(C, D)` has no cells of dimension `0` or `1` and `f = g` on `D`
-(`TauCeti.homotopicRel_base_of_isEmpty_cell`). In general the hypothesis on paths first lets one
-homotope `f`, relative to the `0`-skeleton, to agree with `g` on every `1`-cell, and the
-compression lemma then applies to `C` relative to its `1`-skeleton
-(`Topology.RelCWComplex.Subcomplex.relCWComplex`), which has no cells of dimension below `2`.
+The proof reads a homotopy from $`f` to $`g` relative to a set $`A` as a deformation, relative to
+$`A`, of the map $`(f, g) : C \to Y \times Y` into the diagonal. Since the diagonal
+$`\Delta \subseteq Y \times Y` is a retract of $`Y \times Y` and $`\pi_n(Y \times Y)` vanishes for
+$`n \ge 2`, the exact sequence of the pair shows that the relative homotopy sets
+$`\pi_n(Y \times Y, \Delta)` vanish for $`n \ge 2`
+({forward}`TauCeti.subsingleton_relHomotopyGroup_diagonal`). So the compression lemma deforms
+$`(f, g)` into $`\Delta` relative to $`D` as soon as $`(C, D)` has no cells of dimension $`0` or
+$`1` and $`f = g` on $`D` ({forward}`TauCeti.homotopicRel_base_of_isEmpty_cell`). In general the
+hypothesis on paths first lets one homotope $`f`, relative to the $`0`-skeleton, to agree with $`g`
+on every $`1`-cell, and the compression lemma then applies to $`C` relative to its $`1`-skeleton
+({name}`Topology.RelCWComplex.Subcomplex.relCWComplex`), which has no cells of dimension below $`2`.
 
-For an arbitrary `0`-cell `v₀`, choose a path `α v` from `v₀` to every `0`-cell `v`, constant
-at `v₀`. The paths `(g ∘ α v)⁻¹ · (f ∘ α v)` from `g v` to `f v` form a homotopy on the
-`0`-skeleton, which is discrete, and the homotopy extension property of the `0`-skeleton extends
-it to a homotopy, stationary at `v₀`, from `g` to a map `f'` that agrees with `f` on the
-`0`-skeleton. The square of this homotopy over a path `p` from a `0`-cell `a` to a `0`-cell `b`
-shows that `f' ∘ p` is homotopic to `(f ∘ α a)⁻¹ · g ∘ (α a · p · (α b)⁻¹) · (f ∘ α b)`
-relative to the endpoints, which is homotopic to `f ∘ p` because `f` and `g` agree on loops at
-`v₀`. For an arbitrary base point `x₀`, transporting to a `0`-cell `v₀` along a path `δ` yields a
-homotopy whose trace loop at `x₀` is nullhomotopic by trace naturality along `δ`, and
-`TauCeti.HasHomotopyExtensionProperty.homotopicRel_singleton_of_homotopic_refl` makes the homotopy
-stationary at `x₀`. Corestricting to `pathComponent y₀` eliminates higher-homotopy assumptions
-outside the base point's path component.
+For an arbitrary $`0`-cell $`v_0`, choose a path $`\alpha v` from $`v_0` to every $`0`-cell $`v`,
+constant at $`v_0`. The paths $`(g \circ \alpha v)^{-1} \cdot (f \circ \alpha v)` from $`g(v)` to
+$`f(v)` form a homotopy on the $`0`-skeleton, which is discrete, and the homotopy extension property
+of the $`0`-skeleton extends it to a homotopy, stationary at $`v_0`, from $`g` to a map $`f'` that
+agrees with $`f` on the $`0`-skeleton. The square of this homotopy over a path $`p` from a $`0`-cell
+$`a` to a $`0`-cell $`b` shows that $`f' \circ p` is homotopic to
+$`(f \circ \alpha a)^{-1} \cdot g \circ (\alpha a \cdot p \cdot (\alpha b)^{-1}) \cdot (f \circ \alpha b)`
+relative to the endpoints, which is homotopic to $`f \circ p` because $`f` and $`g` agree on loops
+at $`v_0`. For an arbitrary base point $`x_0`, transporting to a $`0`-cell $`v_0` along a path
+$`\delta` yields a homotopy whose trace loop at $`x_0` is nullhomotopic by trace naturality along
+$`\delta`, and {name}`TauCeti.HasHomotopyExtensionProperty.homotopicRel_singleton_of_homotopic_refl`
+makes the homotopy stationary at $`x_0`. Corestricting to $`\operatorname{pathComponent}(y_0)`
+eliminates higher-homotopy assumptions outside the base point's path component.
 
 ## Main results
 
-* `TauCeti.subsingleton_relHomotopyGroup_diagonal`: the relative homotopy sets of the diagonal in
-  `Y × Y` vanish from degree `2` on.
-* `TauCeti.homotopicRel_base_of_isEmpty_cell`: maps agreeing on the base of a relative CW complex
-  without cells of dimension `0` and `1` are homotopic relative to the base.
-* `TauCeti.homotopicRel_skeletonLT_one_of_forall_homotopicRel`: maps agreeing up to homotopy on
-  paths between points of the `0`-skeleton are homotopic relative to the `0`-skeleton.
-* `TauCeti.homotopicRel_singleton_of_mapOfEq_eq`: pointed uniqueness for a relative CW complex
-  whose relative `0`-skeleton is `{x₀}`.
-* `TauCeti.homotopicRel_of_mapOfEq_eq`, `TauCeti.homotopicRel_singleton_iff_mapOfEq_eq`,
-  `TauCeti.homotopicRel_of_mapOfEq_eq_of_cwComplex`,
-  `TauCeti.homotopicRel_singleton_iff_mapOfEq_eq_of_cwComplex`: **pointed maps from any
-  path-connected Hausdorff CW complex into a space with `πₙ(Y, y₀) = 0` (`n ≥ 2`) are determined, up
-  to homotopy relative to `{x₀}`, by the homomorphism they induce on `π₁`.**
-* `TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath`,
-  `TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath_of_cwComplex`: **unbased maps
-  out of a path-connected Hausdorff CW complex into a space with `πₙ(Y, g x₀) = 0` (`n ≥ 2`) are
-  freely homotopic if and only if their induced maps on `π₁` agree up to basepoint change along a
-  path.**
+* {forward}`TauCeti.subsingleton_relHomotopyGroup_diagonal`: the relative homotopy sets of the
+  diagonal in $`Y \times Y` vanish from degree $`2` on.
+* {forward}`TauCeti.homotopicRel_base_of_isEmpty_cell`: maps agreeing on the base of a relative CW
+  complex without cells of dimension $`0` and $`1` are homotopic relative to the base.
+* {forward}`TauCeti.homotopicRel_skeletonLT_one_of_forall_homotopicRel`: maps agreeing up to
+  homotopy on paths between points of the $`0`-skeleton are homotopic relative to the $`0`-skeleton.
+* {forward}`TauCeti.homotopicRel_singleton_of_mapOfEq_eq`: pointed uniqueness for a relative CW
+  complex whose relative $`0`-skeleton is $`\{x_0\}`.
+* {forward}`TauCeti.homotopicRel_of_mapOfEq_eq`,
+  {forward}`TauCeti.homotopicRel_singleton_iff_mapOfEq_eq`,
+  {forward}`TauCeti.homotopicRel_of_mapOfEq_eq_of_cwComplex`,
+  {forward}`TauCeti.homotopicRel_singleton_iff_mapOfEq_eq_of_cwComplex`: *pointed maps from any
+  path-connected Hausdorff CW complex into a space with $`\pi_n(Y, y_0) = 0` ($`n \ge 2`) are
+  determined, up to homotopy relative to $`\{x_0\}`, by the homomorphism they induce on $`\pi_1`.*
+* {forward}`TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath`,
+  {forward}`TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath_of_cwComplex`: *unbased
+  maps out of a path-connected Hausdorff CW complex into a space with $`\pi_n(Y, g x_0) = 0`
+  ($`n \ge 2`) are freely homotopic if and only if their induced maps on $`\pi_1` agree up to
+  basepoint change along a path.*
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 1.B, Proposition 1B.9, and Section 4.1, Lemma 4.6 (the compression lemma).
 -/
 
@@ -114,9 +121,9 @@ namespace TauCeti
 
 variable {Y : Type v} [TopologicalSpace Y]
 
-/-- If the homotopy groups of `Y` vanish from degree `2` on, at every point, then so do the
-relative homotopy sets `π_{n+2}(Y × Y, Δ, b)` of the diagonal `Δ ⊆ Y × Y`, at every point `b` of
-the diagonal. -/
+/-- If the homotopy groups of {lean}`Y` vanish from degree $`2` on, at every point, then so do the
+relative homotopy sets $`\pi_{n+2}(Y \times Y, \Delta, b)` of the diagonal
+$`\Delta \subseteq Y \times Y`, at every point {lean}`b` of the diagonal. -/
 theorem subsingleton_relHomotopyGroup_diagonal
     (hY : ∀ (y : Y) (n : ℕ), Subsingleton (π_ (n + 2) Y y)) (n : ℕ) (b : diagonal Y) :
     Subsingleton (RelHomotopyGroup (Fin (n + 1))
@@ -144,9 +151,9 @@ section RelCWComplex
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X] {C D : Set X} [RelCWComplex C D]
 
-/-- Let `(C, D)` be a relative CW complex without cells of dimension `0` and `1`, and let `Y` be a
-space whose homotopy groups vanish from degree `2` on, at every point. Then two maps `C → Y` that
-agree on `D` are homotopic relative to `D`. -/
+/-- Let $`(C, D)` be a relative CW complex without cells of dimension $`0` and $`1`, and let
+{lean}`Y` be a space whose homotopy groups vanish from degree $`2` on, at every point. Then two maps
+$`C \to Y` that agree on {lean}`D` are homotopic relative to {lean}`D`. -/
 theorem homotopicRel_base_of_isEmpty_cell (h₀ : IsEmpty (cell C 0)) (h₁ : IsEmpty (cell C 1))
     (hY : ∀ (y : Y) (n : ℕ), Subsingleton (π_ (n + 2) Y y)) {f g : C(C, Y)}
     (hfg : ∀ x : C, (x : X) ∈ D → f x = g x) :
@@ -170,10 +177,11 @@ theorem homotopicRel_base_of_isEmpty_cell (h₀ : IsEmpty (cell C 0)) (h₁ : Is
   rw [hg] at h₂
   exact h₁.trans h₂.symm
 
-/-- Let `(C, D)` be a relative CW complex, and let `Y` be a space whose homotopy groups vanish from
-degree `2` on, at every point. Let `f g : C → Y` be such that, for every path `γ` in `C` between
-points of the `0`-skeleton `skeletonLT C 1`, the paths `f ∘ γ` and `g ∘ γ` are homotopic
-relative to their endpoints. Then `f` and `g` are homotopic relative to the `0`-skeleton. -/
+/-- Let $`(C, D)` be a relative CW complex, and let {lean}`Y` be a space whose homotopy groups
+vanish from degree $`2` on, at every point. Let $`f g : C \to Y` be such that, for every path
+$`\gamma` in {lean}`C` between points of the $`0`-skeleton {lean}`skeletonLT C 1`, the paths
+$`f \circ \gamma` and $`g \circ \gamma` are homotopic relative to their endpoints. Then {lean}`f`
+and {lean}`g` are homotopic relative to the $`0`-skeleton. -/
 theorem homotopicRel_skeletonLT_one_of_forall_homotopicRel
     (hY : ∀ (y : Y) (n : ℕ), Subsingleton (π_ (n + 2) Y y)) {f g : C(C, Y)}
     (hfg : ∀ γ : C(I, C), (γ 0 : X) ∈ skeletonLT C 1 → (γ 1 : X) ∈ skeletonLT C 1 →
@@ -223,12 +231,13 @@ theorem homotopicRel_skeletonLT_one_of_forall_homotopicRel
     (hE 1 one_lt_two) hY f₁ g hf₁g
   exact hff₁.trans (h.mono fun x hx ↦ skeletonLT_mono (by norm_num) hx)
 
-/-- **Maps out of a relative CW complex with a singleton relative `0`-skeleton are determined by
-their effect on `π₁`.** Let `(C, D)` be a relative CW complex whose relative `0`-skeleton
-`skeletonLT C 1` is a single point `x₀` (for an absolute CW complex with an arbitrary `0`-skeleton,
-see `TauCeti.homotopicRel_of_mapOfEq_eq`), and let `Y` be a space whose homotopy groups vanish from
-degree `2` on, at every point. Two maps `C → Y` sending `x₀` to `y₀` and inducing the same
-homomorphism `π₁(C, x₀) → π₁(Y, y₀)` are homotopic relative to `x₀`. -/
+/-- *Maps out of a relative CW complex with a singleton relative $`0`-skeleton are determined by
+their effect on $`\pi_1`.* Let $`(C, D)` be a relative CW complex whose relative $`0`-skeleton
+{lean}`skeletonLT C 1` is a single point {lean}`x₀` (for an absolute CW complex with an arbitrary
+$`0`-skeleton, see {forward}`TauCeti.homotopicRel_of_mapOfEq_eq`), and let {lean}`Y` be a space
+whose homotopy groups vanish from degree $`2` on, at every point. Two maps $`C \to Y` sending
+{lean}`x₀` to {lean}`y₀` and inducing the same homomorphism $`\pi_1(C, x_0) \to \pi_1(Y, y_0)` are
+homotopic relative to {lean}`x₀`. -/
 theorem homotopicRel_singleton_of_mapOfEq_eq
     (hY : ∀ (y : Y) (n : ℕ), Subsingleton (π_ (n + 2) Y y)) {x₀ : C}
     (hx₀ : {x : C | (x : X) ∈ skeletonLT C 1} = {x₀}) {f g : C(C, Y)} {y₀ : Y}
@@ -257,15 +266,16 @@ end RelCWComplex
 
 section Vertex
 
-/-! ### An arbitrary `0`-cell as base point -/
+/-! ### An arbitrary $`0`-cell as base point -/
 
 open CategoryTheory
 
 variable {Z : Type*} [TopologicalSpace Z]
 
-/-- Let `α` be a path from `x₀` to `v`, and let `g x₀ = f x₀`. A path `q` from `g v` running
-through the points of `(g ∘ α)⁻¹ · (f ∘ α)` has, in the fundamental groupoid, the class of that
-composite, read along the equality of its end point with `f v`. -/
+/-- Let {lean}`α` be a path from {lean}`x₀` to {lean}`v`, and let {lean}`g x₀ = f x₀`. A path
+{lean}`q` from {lean}`g v` running through the points of
+$`(g \circ \alpha)^{-1} \cdot (f \circ \alpha)` has, in the fundamental groupoid, the class of that
+composite, read along the equality of its end point with {lean}`f v`. -/
 private theorem mk_eq_inv_comp_of_apply_eq {f g : C(Z, Y)} {x₀ v : Z} (hg : g x₀ = f x₀)
     (α : Path x₀ v) {y : Y} (q : Path (g v) y) (hy : y = f v)
     (hq : ∀ t, q t = ((α.map g.continuous).symm.trans ((α.map f.continuous).cast hg rfl)) t) :
@@ -285,10 +295,11 @@ private theorem mk_eq_inv_comp_of_apply_eq {f g : C(Z, Y)} {x₀ v : Z} (hg : g 
   -- The inverse in Mathlib's fundamental groupoid is defined as the reversal of path classes.
   rfl
 
-/-- Let `G` be a homotopy from `g` to `f'`, and let `f` be a map with `g x₀ = f x₀` inducing the
-same homomorphism as `g` on `π₁(Z, x₀)`. If at the two ends `a` and `b` of a path `p` the trace of
-`G` is the path `(g ∘ α)⁻¹ · (f ∘ α)` for a path `α` from `x₀`, then `f ∘ p` and `f' ∘ p` are
-homotopic relative to their endpoints. -/
+/-- Let {lean}`G` be a homotopy from {lean}`g` to {lean}`f'`, and let {lean}`f` be a map with
+{lean}`g x₀ = f x₀` inducing the same homomorphism as {lean}`g` on $`\pi_1(Z, x_0)`. If at the two
+ends {lean}`a` and {lean}`b` of a path {lean}`p` the trace of {lean}`G` is the path
+$`(g \circ \alpha)^{-1} \cdot (f \circ \alpha)` for a path $`\alpha` from {lean}`x₀`, then
+$`f \circ p` and $`f' \circ p` are homotopic relative to their endpoints. -/
 private theorem homotopicRel_comp_of_apply_eq_trans {f g f' : C(Z, Y)} {x₀ a b : Z}
     (hg : g x₀ = f x₀) (hfg : FundamentalGroup.mapOfEq f rfl = FundamentalGroup.mapOfEq g hg)
     (G : g.Homotopy f') (α₀ : Path x₀ a) (α₁ : Path x₀ b)
@@ -330,7 +341,8 @@ private theorem homotopicRel_comp_of_apply_eq_trans {f g f' : C(Z, Y)} {x₀ a b
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X] {C : Set X} [CWComplex C]
 
-/-- Pointed uniqueness at a `0`-cell `x₀`, when higher homotopy groups of `Y` vanish everywhere. -/
+/-- Pointed uniqueness at a $`0`-cell {lean}`x₀`, when higher homotopy groups of {lean}`Y` vanish
+everywhere. -/
 private theorem homotopicRel_singleton_of_mapOfEq_eq_of_mem_skeletonLT [PathConnectedSpace C]
     (hY : ∀ (y : Y) (n : ℕ), Subsingleton (π_ (n + 2) Y y)) {x₀ : C}
     (hx₀ : (x₀ : X) ∈ skeletonLT C 1) {f g : C(C, Y)} {y₀ : Y}
@@ -386,8 +398,8 @@ section ArbitraryCWComplex
 
 variable {X : Type u} [TopologicalSpace X] [T2Space X]
 
-/-- Pointed uniqueness at an arbitrary base point `x₀ : C`, when higher homotopy groups of `Y`
-vanish everywhere. -/
+/-- Pointed uniqueness at an arbitrary base point $`x_0 : C`, when higher homotopy groups of
+{lean}`Y` vanish everywhere. -/
 private lemma homotopicRel_of_forall_subsingleton {C : Set X} [CWComplex C] [PathConnectedSpace C]
     (hY : ∀ (y : Y) (n : ℕ), Subsingleton (π_ (n + 2) Y y)) {x₀ : C} {f g : C(C, Y)} {y₀ : Y}
     (hf : f x₀ = y₀) (hg : g x₀ = y₀)
@@ -418,12 +430,12 @@ private lemma homotopicRel_of_forall_subsingleton {C : Set X} [CWComplex C] [Pat
     (Path.Homotopic.Quotient.homotopic_refl_evalAt_of_mk_evalAt_eq H δ hg
       (by simp [H, heval₁, hH₂]; simp [γ_v]))
 
-/-- **Pointed maps out of a path-connected Hausdorff CW complex are determined by `π₁` (Hatcher,
-Proposition 1B.9, uniqueness).** Let `C` be a path-connected CW complex in a Hausdorff space `X`
-with arbitrary base point `x₀`, and let `(Y, y₀)` be a based space (in any universe) with
-`πₙ(Y, y₀) = 0` for all `n ≥ 2` (without assuming `Y` is path connected). Two pointed maps
-`f, g : (C, x₀) → (Y, y₀)` inducing the same homomorphism `π₁(C, x₀) →* π₁(Y, y₀)` are homotopic
-relative to `{x₀}`. -/
+/-- *Pointed maps out of a path-connected Hausdorff CW complex are determined by $`\pi_1` (Hatcher,
+Proposition 1B.9, uniqueness).* Let {lean}`C` be a path-connected CW complex in a Hausdorff space
+{lean}`X` with arbitrary base point {lean}`x₀`, and let $`(Y, y_0)` be a based space (in any
+universe) with $`\pi_n(Y, y_0) = 0` for all $`n \ge 2` (without assuming {lean}`Y` is path
+connected). Two pointed maps $`f, g : (C, x_0) \to (Y, y_0)` inducing the same homomorphism
+from $`\pi_1(C, x_0)` to $`\pi_1(Y, y_0)` are homotopic relative to $`\{x_0\}`. -/
 theorem homotopicRel_of_mapOfEq_eq {C : Set X} [CWComplex C] [PathConnectedSpace C]
     {x₀ : C} {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀))
     {f g : C(C, Y)} (hf : f x₀ = y₀) (hg : g x₀ = y₀)
@@ -448,9 +460,9 @@ theorem homotopicRel_of_mapOfEq_eq {C : Set X} [CWComplex C] [PathConnectedSpace
     (fun z n ↦ subsingleton_homotopyGroup_pathComponent (hY n) z) hf' hg' hfg').comp_continuousMap
     (ContinuousMap.subtypeVal (pathComponent y₀))
 
-/-- **Pointed homotopy classification out of a path-connected Hausdorff CW complex.** Pointed maps
-`(C, x₀) → (Y, y₀)` into a space with `πₙ(Y, y₀) = 0` (`n ≥ 2`) are homotopic relative to `{x₀}`
-if and only if they induce the same homomorphism on fundamental groups. -/
+/-- *Pointed homotopy classification out of a path-connected Hausdorff CW complex.* Pointed maps
+$`(C, x_0) \to (Y, y_0)` into a space with $`\pi_n(Y, y_0) = 0` ($`n \ge 2`) are homotopic relative
+to $`\{x_0\}` if and only if they induce the same homomorphism on fundamental groups. -/
 theorem homotopicRel_singleton_iff_mapOfEq_eq {C : Set X} [CWComplex C] [PathConnectedSpace C]
     {x₀ : C} {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀))
     {f g : C(C, Y)} (hf : f x₀ = y₀) (hg : g x₀ = y₀) :
@@ -458,10 +470,11 @@ theorem homotopicRel_singleton_iff_mapOfEq_eq {C : Set X} [CWComplex C] [PathCon
   ⟨FundamentalGroup.mapOfEq_eq_of_homotopicRel hf hg (mem_singleton x₀),
     homotopicRel_of_mapOfEq_eq hY hf hg⟩
 
-/-- **Pointed maps out of a path-connected Hausdorff CW complex on `univ` are determined by `π₁`
-(Hatcher, Proposition 1B.9, uniqueness).** Two maps `f, g : X → Y` sending an arbitrary base point
-`x₀` to `y₀` into a space with `πₙ(Y, y₀) = 0` (`n ≥ 2`) that induce the same homomorphism
-`π₁(X, x₀) →* π₁(Y, y₀)` are homotopic relative to `{x₀}`. -/
+/-- *Pointed maps out of a path-connected Hausdorff CW complex on {name}`univ` are determined by
+$`\pi_1` (Hatcher, Proposition 1B.9, uniqueness).* Two maps $`f, g : X \to Y` sending an arbitrary
+base point {lean}`x₀` to {lean}`y₀` into a space with $`\pi_n(Y, y_0) = 0` ($`n \ge 2`) that induce
+the same homomorphism from $`\pi_1(X, x_0)` to $`\pi_1(Y, y_0)` are homotopic relative to
+$`\{x_0\}`. -/
 theorem homotopicRel_of_mapOfEq_eq_of_cwComplex [CWComplex (univ : Set X)] [PathConnectedSpace X]
     {x₀ : X} {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀))
     {f g : C(X, Y)} (hf : f x₀ = y₀) (hg : g x₀ = y₀)
@@ -472,7 +485,8 @@ theorem homotopicRel_of_mapOfEq_eq_of_cwComplex [CWComplex (univ : Set X)] [Path
       (FundamentalGroup.mapOfEq_comp_eq_of_mapOfEq_eq _ rfl hf hg hfg)).mono
       fun _ hx ↦ Subtype.ext hx
 
-/-- **Pointed homotopy classification for a path-connected Hausdorff CW structure on `univ`.** -/
+/-- *Pointed homotopy classification for a path-connected Hausdorff CW structure on {name}`univ`.*
+-/
 theorem homotopicRel_singleton_iff_mapOfEq_eq_of_cwComplex [CWComplex (univ : Set X)]
     [PathConnectedSpace X] {x₀ : X} {y₀ : Y} (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y y₀))
     {f g : C(X, Y)} (hf : f x₀ = y₀) (hg : g x₀ = y₀) :
@@ -480,12 +494,13 @@ theorem homotopicRel_singleton_iff_mapOfEq_eq_of_cwComplex [CWComplex (univ : Se
   ⟨FundamentalGroup.mapOfEq_eq_of_homotopicRel hf hg (mem_singleton x₀),
     homotopicRel_of_mapOfEq_eq_of_cwComplex hY hf hg⟩
 
-/-- **Free homotopy criterion out of a path-connected Hausdorff CW complex.** Deduced from
-`TauCeti.homotopicRel_of_mapOfEq_eq` via basepoint change: let `C` be a path-connected CW complex in
-a Hausdorff space `X` with base point `x₀`, and let `f, g : C → Y` be continuous maps into a space
-with `πₙ(Y, g x₀) = 0` for all `n ≥ 2`. Then `f` and `g` are freely homotopic if and only if there
-is a path `γ` from `f x₀` to `g x₀` such that changing base point along `γ` intertwines `f_*` and
-`g_*` on `π₁(C, x₀)`. -/
+/-- *Free homotopy criterion out of a path-connected Hausdorff CW complex.* Deduced from
+{name}`TauCeti.homotopicRel_of_mapOfEq_eq` via basepoint change: let {lean}`C` be a path-connected
+CW complex in a Hausdorff space {lean}`X` with base point {lean}`x₀`, and let $`f, g : C \to Y` be
+continuous maps into a space with $`\pi_n(Y, g x_0) = 0` for all $`n \ge 2`. Then {lean}`f` and
+{lean}`g` are freely homotopic if and only if there is a path $`\gamma` from {lean}`f x₀` to
+{lean}`g x₀` such that changing base point along $`\gamma` intertwines $`f_*` and $`g_*` on
+$`\pi_1(C, x_0)`. -/
 theorem homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath {C : Set X} [CWComplex C]
     [PathConnectedSpace C] (x₀ : C) {f g : C(C, Y)}
     (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y (g x₀))) :
@@ -506,10 +521,12 @@ theorem homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath {C : Set X} [CW
   exact ContinuousMap.Homotopic.trans ⟨F⟩
     (homotopicRel_of_mapOfEq_eq hY hf₁ rfl hmap).homotopic
 
-/-- **Free homotopy criterion out of a path-connected Hausdorff CW complex on `univ`.** Deduced
-from `TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath` via `Set.univ ≃ₜ X`: maps
-`f, g : C(X, Y)` into a space with `πₙ(Y, g x₀) = 0` (`n ≥ 2`) are freely homotopic if and only if
-basepoint change along some path `γ : Path (f x₀) (g x₀)` intertwines `f_*` and `g_*`. -/
+/-- *Free homotopy criterion out of a path-connected Hausdorff CW complex on {name}`univ`.* Deduced
+from {name}`TauCeti.homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath` via
+{lean}`(Set.univ : Set X) ≃ₜ X`: maps $`f, g : C(X, Y)` into a space with $`\pi_n(Y, g x_0) = 0`
+($`n \ge 2`) are freely homotopic if and only if basepoint change along some path $`\gamma` of type
+{lean}`Path (f x₀) (g x₀)` intertwines $`f_*` and $`g_*`.
+-/
 theorem homotopic_iff_exists_path_fundamentalGroupMulEquivOfPath_of_cwComplex
     [CWComplex (univ : Set X)] [PathConnectedSpace X] (x₀ : X) {f g : C(X, Y)}
     (hY : ∀ n : ℕ, Subsingleton (π_ (n + 2) Y (g x₀))) :

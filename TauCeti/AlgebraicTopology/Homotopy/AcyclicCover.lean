@@ -10,6 +10,9 @@ public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Basic
 import TauCeti.AlgebraicTopology.EilenbergMacLane.PathFibration
 import TauCeti.AlgebraicTopology.Homotopy.WhiteheadTower
 import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy groups of acyclic spaces along the Whitehead tower
@@ -17,45 +20,46 @@ import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalence
 Serre's theorems that the homotopy groups of a simply connected space are uniquely two-divisible
 when its mod-two homology vanishes, or torsion when its rational homology vanishes, share one
 argument, which climbs the Whitehead tower one homotopy group at a time. This file proves it once,
-for a ring of coefficients `k` and a property `P` of abelian groups invariant under isomorphism
-(`TauCeti.prop_homotopyGroup_of_subsingleton_singularHomology`), with the space, the ring and the
-groups in one arbitrary universe. It needs two inputs:
+for a ring of coefficients $`k` and a property $`P` of abelian groups invariant under isomorphism
+({forward}`TauCeti.prop_homotopyGroup_of_subsingleton_singularHomology`), with the space, the ring
+and the groups in one arbitrary universe. It needs two inputs:
 
-* **the first homotopy group:** if `Z` is `(n + 1)`-connected and has vanishing `k`-homology in
-  degrees `n + 2` and `n + 3`, then `πₙ₊₂(Z)` has the property `P`; this comes from the Hurewicz
-  isomorphism `πₙ₊₂(Z) ≅ Hₙ₊₂(Z; ℤ)` and a change of coefficients;
-* **Eilenberg--Mac Lane spaces:** every `K(A, n)` space, `n ≥ 1`, of a group `A` with the property
-  `P` has the `k`-homology of a point.
+* *the first homotopy group:* if $`Z` is $`(n + 1)`-connected and has vanishing $`k`-homology in
+  degrees $`n + 2` and $`n + 3`, then $`\pi_{n+2}(Z)` has the property $`P`; this comes from the
+  Hurewicz isomorphism $`\pi_{n+2}(Z) \cong H_{n+2}(Z; \mathbb{Z})` and a change of coefficients;
+* *Eilenberg--Mac Lane spaces:* every $`K(A, n)` space, $`n \ge 1`, of a group $`A` with the
+  property $`P` has the $`k`-homology of a point.
 
-The step up the tower is `TauCeti.isIso_singularHomologyMap_nConnectedCoverProj_of_fiber` and
-`TauCeti.subsingleton_singularHomology_nConnectedCover_of_fiber`: the projection `Z⟨n + 2⟩ → Z`
-from the `(n + 2)`-connected cover is a fibration whose fibres are `K(πₙ₊₂(Z), n + 1)` spaces
-(`TauCeti.isEilenbergMacLaneSpace_fiber_nConnectedCoverProj`). When these are `k`-acyclic it is a
-`k`-homology isomorphism in every degree `q`, so vanishing of `H_q(Z; k)` passes to the cover. The
-cover is `(n + 2)`-connected and has the homotopy groups of `Z` above `n + 2`, so the first input
-applies to it in the next degree. This is the shared induction along the Whitehead tower,
-`TauCeti.whiteheadTower_induction`, which replaces each stage by its CW approximation.
+The step up the tower is {forward}`TauCeti.isIso_singularHomologyMap_nConnectedCoverProj_of_fiber`
+and {forward}`TauCeti.subsingleton_singularHomology_nConnectedCover_of_fiber`: the projection
+$`Z\langle n + 2\rangle \to Z` from the $`(n + 2)`-connected cover is a fibration whose fibres are
+$`K(\pi_{n+2}(Z), n + 1)` spaces
+({name}`TauCeti.isEilenbergMacLaneSpace_fiber_nConnectedCoverProj`). When these are $`k`-acyclic it
+is a $`k`-homology isomorphism in every degree $`q`, so vanishing of $`H_q(Z; k)` passes to the
+cover. The cover is $`(n + 2)`-connected and has the homotopy groups of $`Z` above $`n + 2`, so the
+first input applies to it in the next degree. This is the shared induction along the Whitehead
+tower, {name}`TauCeti.whiteheadTower_induction`, which replaces each stage by its CW approximation.
 
-The Eilenberg--Mac Lane fibre sits over the `(n + 1)`-connected stage `Z`, never over the original
-space: only the fibrations `K(πₙ₊₂ Z, n + 1) → Z⟨n + 2⟩ → Z` between successive stages are used,
-and no spectral sequence is needed.
+The Eilenberg--Mac Lane fibre sits over the $`(n + 1)`-connected stage $`Z`, never over the original
+space: only the fibrations $`K(\pi_{n+2} Z, n + 1) \to Z\langle n + 2\rangle \to Z` between
+successive stages are used, and no spectral sequence is needed.
 
 ## Main results
 
-* `TauCeti.isIso_singularHomologyMap_nConnectedCoverProj_of_fiber`: the projection from the
-  `(n + 2)`-connected cover of an `(n + 1)`-connected Hausdorff space induces an isomorphism on
-  `k`-homology in every degree `q` when the `K(πₙ₊₂, n + 1)` spaces are `k`-acyclic.
-* `TauCeti.subsingleton_singularHomology_nConnectedCover_of_fiber`: vanishing of `H_q(X; k)` passes
-  to the `(n + 2)`-connected cover under the same hypothesis.
-* `TauCeti.prop_homotopyGroup_of_subsingleton_singularHomology`: given the two inputs, the
-  homotopy group `πₙ₊₂` of a path-connected space with trivial fundamental group and vanishing
-  `k`-homology in degrees `2, …, n + 3` has the property `P`.
+* {forward}`TauCeti.isIso_singularHomologyMap_nConnectedCoverProj_of_fiber`: the projection from the
+  $`(n + 2)`-connected cover of an $`(n + 1)`-connected Hausdorff space induces an isomorphism on
+  $`k`-homology in every degree $`q` when the $`K(\pi_{n+2}, n + 1)` spaces are $`k`-acyclic.
+* {forward}`TauCeti.subsingleton_singularHomology_nConnectedCover_of_fiber`: vanishing of
+  $`H_q(X; k)` passes to the $`(n + 2)`-connected cover under the same hypothesis.
+* {forward}`TauCeti.prop_homotopyGroup_of_subsingleton_singularHomology`: given the two inputs, the
+  homotopy group $`\pi_{n+2}` of a path-connected space with trivial fundamental group and vanishing
+  $`k`-homology in degrees $`2, \ldots, n + 3` has the property $`P`.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Sections 4.1–4.3.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Sections 4.1–4.3.
 -/
 
 public section
@@ -72,8 +76,8 @@ namespace TauCeti
 
 variable (k : Type u) [CommRing k]
 
-/-- **The projection from the `(m + 2)`-connected cover is a homology isomorphism** when its
-`K(πₘ₊₂(X), m + 1)` fibres are `k`-acyclic. -/
+/-- *The projection from the $`(m + 2)`-connected cover is a homology isomorphism* when its
+$`K(\pi_{m+2}(X), m + 1)` fibres are {lean}`k`-acyclic. -/
 theorem isIso_singularHomologyMap_nConnectedCoverProj_of_fiber (X : TopCat.{u}) [T2Space X]
     [PathConnectedSpace X] (x : X) (m : ℕ)
     (hX : ∀ j, j ≠ 0 → j < m + 2 → Subsingleton (π_ j X x))
@@ -87,10 +91,11 @@ theorem isIso_singularHomologyMap_nConnectedCoverProj_of_fiber (X : TopCat.{u}) 
     (serreFibrations_nConnectedCoverProj (m + 2) X x)
     (isEilenbergMacLaneSpace_fiber_nConnectedCoverProj X x m hX) hK i
 
-/-- **Connected-cover homology vanishing in a single degree.** Let `X` be a Hausdorff,
-path-connected space whose homotopy groups `πⱼ` vanish for `1 ≤ j < m + 2`, and whose `k`-homology
-vanishes in degree `q`. If every `K(πₘ₊₂(X), m + 1)` space has the `k`-homology of a point, then
-the `(m + 2)`-connected cover `X⟨m + 2⟩` also has vanishing `k`-homology in degree `q`. -/
+/-- *Connected-cover homology vanishing in a single degree.* Let {lean}`X` be a Hausdorff,
+path-connected space whose homotopy groups $`\pi_j` vanish for $`1 \le j < m + 2`, and whose
+{lean}`k`-homology vanishes in degree {lean}`q`. If every $`K(\pi_{m+2}(X), m + 1)` space has the
+{lean}`k`-homology of a point, then the $`(m + 2)`-connected cover $`X\langle m + 2\rangle` also has
+vanishing {lean}`k`-homology in degree {lean}`q`. -/
 theorem subsingleton_singularHomology_nConnectedCover_of_fiber (X : TopCat.{u}) [T2Space X]
     [PathConnectedSpace X] (x : X) (m : ℕ)
     (hX : ∀ j, j ≠ 0 → j < m + 2 → Subsingleton (π_ j X x))
@@ -115,17 +120,17 @@ variable (P : (G : Type u) → [AddCommGroup G] → Prop)
       ∀ i, Subsingleton (((singularChains k).obj (TopCat.of X)).homology (i + 1)))
 
 include hP hπ hK in
-/-- **Homotopy groups of acyclic spaces.** Let `k` be a commutative ring and `P` a property of
-abelian groups invariant under isomorphism. Suppose that
+/-- *Homotopy groups of acyclic spaces.* Let {lean}`k` be a commutative ring and {lean}`P` a
+property of abelian groups invariant under isomorphism. Suppose that
 
-* for every `(n + 1)`-connected space `Z` with vanishing `k`-homology in degrees `n + 2` and
-  `n + 3`, `πₙ₊₂(Z)` has the property `P`, and
-* every `K(A, n)` space, `n ≥ 1`, of an abelian group `A` with the property `P` has the
-  `k`-homology of a point.
+* for every $`(n + 1)`-connected space $`Z` with vanishing {lean}`k`-homology in degrees $`n + 2`
+  and $`n + 3`, $`\pi_{n+2}(Z)` has the property {lean}`P`, and
+* every $`K(A, n)` space, $`n \ge 1`, of an abelian group $`A` with the property {lean}`P` has the
+  {lean}`k`-homology of a point.
 
-Then the homotopy group `πₙ₊₂(Y, y)` of a path-connected space `Y` with trivial fundamental group
-`π₁(Y, y)` and vanishing `k`-homology in degrees `2, …, n + 3` has the property `P`. No CW
-structure is assumed on `Y`. -/
+Then the homotopy group $`\pi_{n+2}(Y, y)` of a path-connected space {lean}`Y` with trivial
+fundamental group $`\pi_1(Y, y)` and vanishing {lean}`k`-homology in degrees $`2, \ldots, n + 3` has
+the property {lean}`P`. No CW structure is assumed on {lean}`Y`. -/
 theorem prop_homotopyGroup_of_subsingleton_singularHomology {Y : Type u} [TopologicalSpace Y]
     [PathConnectedSpace Y] (y : Y) (hπ₁ : Subsingleton (π_ 1 Y y)) (n : ℕ)
     (hY : ∀ q ≤ n + 1, Subsingleton (((singularChains k).obj (TopCat.of Y)).homology (q + 2))) :

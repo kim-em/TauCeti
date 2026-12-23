@@ -9,61 +9,70 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra
 public import TauCeti.Algebra.Homology.DG.Algebra.KoszulTwist
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.Basic
 public import TauCeti.Algebra.Homology.DG.Twisted.TwoGenerators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-free module of a cell attached along a cycle of the loops
 
-Brown's twisted tensor product resolves the ground ring `R` over the chains `C_*(Ω_b B; R)` on the
-Moore loops of a CW complex `B` by a semi-free module with one free generator for each cell,
-attached along a cycle representing the attaching map of the cell. For a complex with one `0`-cell
-`e₀` at the base point and one `(n + 1)`-cell `e₁` attached along an `n`-cycle `x` of the Moore
-loops, this module is
+Brown's twisted tensor product resolves the ground ring $`R` over the chains $`C_*(\Omega_b B; R)`
+on the Moore loops of a CW complex $`B` by a semi-free module with one free generator for each cell,
+attached along a cycle representing the attaching map of the cell. For a complex with one $`0`-cell
+$`e_0` at the base point and one $`(n + 1)`-cell $`e_1` attached along an $`n`-cycle $`x` of the
+Moore loops, this module is
 
-`K = C_*(Ω_b B; R) e₀ ⊕ C_*(Ω_b B; R) e₁`,  `D e₀ = 0`,  `D e₁ = x e₀`.
+$`K = C_*(\Omega_b B; R) e_0 \oplus C_*(\Omega_b B; R) e_1`,  $`D e_0 = 0`,  $`D e_1 = x e_0`.
 
-As a row-finite twisting cocycle on the generators `Unit ⊕ Unit`, with `e₀ = Sum.inl ()` of index
-`0` and `e₁ = Sum.inr ()` of index `n + 1`, this is `TauCeti.cycleCellCocycle R n x`: the generator
-`e₁` is attached (`TauCeti.RowFiniteTwistingCocycle.attach`) along the cycle `x e₀` to the free
-module on `e₀` with zero differential (`TauCeti.cycleCellCocycle_m_inr`). It is one-sided, so the
-module is semi-free (`TauCeti.cycleCellCocycle_m_eq_zero_of_le`). The differential of a vector
-`α e₀ + β e₁` is `dα ± β x` on `e₀` and `dβ` on `e₁`
-(`TauCeti.cycleCellCocycle_differential_apply`).
+As a row-finite twisting cocycle on the generators {lean}`Unit ⊕ Unit`, with
+{forward_lean}`e₀ = Sum.inl ()` of index $`0` and {forward_lean}`e₁ = Sum.inr ()` of index $`n + 1`,
+this is {forward}`TauCeti.cycleCellCocycle` applied to $`R`, $`n` and $`x`: the generator $`e_1` is
+attached ({name}`TauCeti.RowFiniteTwistingCocycle.attach`) along the cycle $`x e_0` to the free
+module on $`e_0` with zero differential ({forward}`TauCeti.cycleCellCocycle_m_inr`). It is
+one-sided, so the module is semi-free ({forward}`TauCeti.cycleCellCocycle_m_eq_zero_of_le`). The
+differential of a vector $`\alpha e_0 + \beta e_1` is $`d\alpha \pm \beta x` on $`e_0` and $`d\beta`
+on $`e_1` ({forward}`TauCeti.cycleCellCocycle_differential_apply`).
 
-The augmentation `ε : K → R` takes the augmentation of the coefficient of `e₀`
-(`TauCeti.loopCellAugmentation`). It is linear over the augmentation of the loop chain algebra
-(`TauCeti.loopCellAugmentation_smul`), vanishes on boundaries when `x` has augmentation zero
-(`TauCeti.loopCellAugmentation_cycleCellCocycle_differential`) and takes the value `1` on the
-cycle `e₀`. It is then a quasi-isomorphism as soon as right multiplication by `x` is injective on
-homology and every cycle of augmentation zero is, up to a boundary, a right multiple of `x` by a
-cycle (`TauCeti.exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`): the
-module is then a semi-free resolution of `R`. The circle (`CircleResolution.lean`, with `n = 0`
-and `x = [γ] - [1]`) and the spheres of dimension at least two (`SphereResolution.lean`) are
-instances.
+The augmentation $`\varepsilon : K \to R` takes the augmentation of the coefficient of $`e_0`
+({forward}`TauCeti.loopCellAugmentation`). It is linear over the augmentation of the loop chain
+algebra ({forward}`TauCeti.loopCellAugmentation_smul`), vanishes on boundaries when $`x` has
+augmentation zero ({forward}`TauCeti.loopCellAugmentation_cycleCellCocycle_differential`) and takes
+the value $`1` on the cycle $`e_0`. It is then a quasi-isomorphism as soon as right multiplication
+by $`x` is injective on homology and every cycle of augmentation zero is, up to a boundary, a right
+multiple of $`x` by a cycle
+({forward}`TauCeti.exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`): the
+module is then a semi-free resolution of $`R`. The circle
+({module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.CircleResolution`, with $`n = 0` and
+$`x = [\gamma] - [1]`) and the spheres of dimension at least two
+({module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.SphereResolution`) are instances.
 
-Any twisting cocycle `m` over the loop chains on two generators `p` and `q` with `ind q < ind p`,
-such as the Barraud–Cornea cocycle of a Morse function with two critical points, has as twisted
-complex the free module of `TauCeti.cycleCellCocycle R n (m p q)`, with `q` as `e₀` and `p` as
-`e₁`. So its cycles of augmentation zero are boundaries as soon as those of the cell module are
-(`TauCeti.exists_twistedDifferential_eq_of_cycleCellCocycle`).
+Any twisting cocycle $`m` over the loop chains on two generators $`p` and $`q` with
+$`\operatorname{ind}(q) < \operatorname{ind}(p)`, such as the Barraud–Cornea cocycle of a Morse
+function with two critical points, has as twisted complex the free module of
+{forward}`TauCeti.cycleCellCocycle` applied to $`R`, $`n` and the entry $`m(p, q)`, with $`q` as
+$`e_0` and $`p` as $`e_1`. So its cycles of augmentation zero are boundaries as soon as those of the
+cell module are ({forward}`TauCeti.exists_twistedDifferential_eq_of_cycleCellCocycle`).
 
 ## Main definitions
 
-* `TauCeti.cycleCellCocycle R n x`: the twisting cocycle of one `(n + 1)`-cell attached along an
-  `n`-cycle `x` to one `0`-cell.
-* `TauCeti.loopCellAugmentation B b R`: the augmentation of its free module.
+* {forward}`TauCeti.cycleCellCocycle` applied to $`R`, $`n` and $`x`: the twisting cocycle of one
+  $`(n + 1)`-cell attached along an $`n`-cycle $`x` to one $`0`-cell.
+* {forward}`TauCeti.loopCellAugmentation` of $`B`, $`b` and $`R`: the augmentation of its free
+  module.
 
 ## Main results
 
-* `TauCeti.cycleCellCocycle_differential_apply`: the differential on `α e₀ + β e₁`.
-* `TauCeti.exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`: the module
-  of a cell attached along `x` resolves the ground ring when right multiplication by `x` behaves
-  as for a sphere.
-* `TauCeti.exists_twistedDifferential_eq_of_cycleCellCocycle`: the same then holds for the twisted
-  complex of a twisting cocycle on two generators whose entry is `x`.
+* {forward}`TauCeti.cycleCellCocycle_differential_apply`: the differential on
+  $`\alpha e_0 + \beta e_1`.
+* {forward}`TauCeti.exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`: the
+  module of a cell attached along $`x` resolves the ground ring when right multiplication by $`x`
+  behaves as for a sphere.
+* {forward}`TauCeti.exists_twistedDifferential_eq_of_cycleCellCocycle`: the same then holds for the
+  twisted complex of a twisting cocycle on two generators whose entry is $`x`.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -82,12 +91,13 @@ section CycleCell
 
 variable {B : Type*} [TopologicalSpace B] {b : B} (R : Type*) [CommRing R]
 
-/-- **The twisting cocycle of one `(n + 1)`-cell attached along an `n`-cycle.** On the
-generators `Unit ⊕ Unit`, the `0`-cell `e₀ = Sum.inl ()` of index `0` has zero row, and the cell
-`e₁ = Sum.inr ()` of index `n + 1` is attached (`TauCeti.RowFiniteTwistingCocycle.attach`) along
-the cycle `x e₀`, for an `n`-cycle `x` of the chains `C_*(Ω_b B; R)` on the Moore loops. For a
-sphere and the cycle swept out by the boundary of its top cell, this is Brown's semi-free
-resolution of `R` over `C_*(Ω_b B; R)`. -/
+/-- *The twisting cocycle of one $`(n + 1)`-cell attached along an {lean}`n`-cycle.* On the
+generators {lean}`Unit ⊕ Unit`, the $`0`-cell {forward_lean}`e₀ = Sum.inl ()` of index $`0` has zero
+row, and the cell {forward_lean}`e₁ = Sum.inr ()` of index $`n + 1` is attached
+({name}`TauCeti.RowFiniteTwistingCocycle.attach`) along the cycle $`x e_0`, for an {lean}`n`-cycle
+{lean}`x` of the chains $`C_*(\Omega_b B; R)` on the Moore loops. For a sphere and the cycle swept
+out by the boundary of its top cell, this is Brown's semi-free resolution of {lean}`R` over
+$`C_*(\Omega_b B; R)`. -/
 def cycleCellCocycle (n : ℕ) (x : loopChainAlgebra B b R)
     (hx : x ∈ cubicalChainGrading (MooreLoopSpace B b) R (-(n : ℤ)))
     (hdx : cubicalChainDifferential (MooreLoopSpace B b) R x = 0) :
@@ -111,7 +121,7 @@ variable {R} {n : ℕ} {x : loopChainAlgebra B b R}
 theorem cycleCellCocycle_m_inl : (cycleCellCocycle R n x hx hdx).m (Sum.inl ()) = 0 := by
   simp [cycleCellCocycle]
 
-/-- The row of `e₁` is `x e₀`. -/
+/-- The row of $`e_1` is $`x e_0`. -/
 @[simp]
 theorem cycleCellCocycle_m_inr :
     (cycleCellCocycle R n x hx hdx).m (Sum.inr ()) = Finsupp.single (Sum.inl ()) x := by
@@ -119,7 +129,7 @@ theorem cycleCellCocycle_m_inr :
 
 variable (R n) in
 /-- A cell attached along the zero cycle gives the zero cocycle: its free module is the direct sum
-of two shifted copies of `C_*(Ω_b B; R)` with no twisting. -/
+of two shifted copies of $`C_*(\Omega_b B; R)` with no twisting. -/
 theorem cycleCellCocycle_zero
     {hx : (0 : loopChainAlgebra B b R) ∈ cubicalChainGrading (MooreLoopSpace B b) R (-(n : ℤ))}
     {hdx : cubicalChainDifferential (MooreLoopSpace B b) R 0 = 0} :
@@ -127,7 +137,7 @@ theorem cycleCellCocycle_zero
   RowFiniteTwistingCocycle.ext fun y z ↦ by rcases y with ⟨⟨⟩⟩ | ⟨⟨⟩⟩ <;> simp
 
 /-- The cocycle is one-sided, so its free module is semi-free
-(`TauCeti.RowFiniteTwistingCocycle.wellFounded_mem_support`). -/
+({name}`TauCeti.RowFiniteTwistingCocycle.wellFounded_mem_support`). -/
 theorem cycleCellCocycle_m_eq_zero_of_le {y z : Unit ⊕ Unit}
     (h : Sum.elim (fun _ ↦ (0 : ℤ)) (fun _ ↦ (n : ℤ) + 1) y ≤
       Sum.elim (fun _ ↦ (0 : ℤ)) (fun _ ↦ (n : ℤ) + 1) z) :
@@ -142,9 +152,9 @@ theorem wellFounded_mem_support_cycleCellCocycle :
     (fun _ _ ↦ cycleCellCocycle_m_eq_zero_of_le hx hdx) (p₀ := 0)
     (by rintro (_ | _) <;> simp; omega)
 
-/-- The differential of the free module of `TauCeti.cycleCellCocycle R n x` on `α e₀ + β e₁`: the
-coefficient of `e₀` is `dα + κ(β) x`, with `κ` the Koszul sign twist, and the coefficient of `e₁`
-is `dβ`. -/
+/-- The differential of the free module of {lean}`TauCeti.cycleCellCocycle R n x` on
+$`\alpha e_0 + \beta e_1`: the coefficient of $`e_0` is $`d\alpha + \kappa(\beta) x`, with $`\kappa`
+the Koszul sign twist, and the coefficient of $`e_1` is $`d\beta`. -/
 theorem cycleCellCocycle_differential_apply (u : Unit ⊕ Unit →₀ loopChainAlgebra B b R) :
     rowFiniteTwistedDifferential (R := R) (A := loopChainAlgebra B b R)
       (𝒜 := cubicalChainGrading (MooreLoopSpace B b) R)
@@ -163,7 +173,7 @@ theorem cycleCellCocycle_differential_apply (u : Unit ⊕ Unit →₀ loopChainA
   simp [rowFiniteTwistedDifferential_single_koszulTwist, Finsupp.single_add]
   abel
 
-/-- The coefficient of `e₀` in the differential of `u` is `d(u e₀) + κ(u e₁) x`. -/
+/-- The coefficient of $`e_0` in the differential of {lean}`u` is $`d(u e_0) + \kappa(u e_1) x`. -/
 @[simp]
 theorem cycleCellCocycle_differential_apply_inl (u : Unit ⊕ Unit →₀ loopChainAlgebra B b R) :
     rowFiniteTwistedDifferential (R := R) (A := loopChainAlgebra B b R)
@@ -175,7 +185,7 @@ theorem cycleCellCocycle_differential_apply_inl (u : Unit ⊕ Unit →₀ loopCh
             1 (u (Sum.inr ())) * x := by
   simp [cycleCellCocycle_differential_apply]
 
-/-- The coefficient of `e₁` in the differential of `u` is `d(u e₁)`. -/
+/-- The coefficient of $`e_1` in the differential of {lean}`u` is $`d(u e_1)`. -/
 @[simp]
 theorem cycleCellCocycle_differential_apply_inr (u : Unit ⊕ Unit →₀ loopChainAlgebra B b R) :
     rowFiniteTwistedDifferential (R := R) (A := loopChainAlgebra B b R)
@@ -185,7 +195,7 @@ theorem cycleCellCocycle_differential_apply_inr (u : Unit ⊕ Unit →₀ loopCh
       cubicalChainDifferential (MooreLoopSpace B b) R (u (Sum.inr ())) := by
   simp [cycleCellCocycle_differential_apply]
 
-/-- The differential of `α e₀` is `(dα) e₀`. -/
+/-- The differential of $`\alpha e_0` is $`(d\alpha) e_0`. -/
 @[simp]
 theorem cycleCellCocycle_differential_single_inl (α : loopChainAlgebra B b R) :
     rowFiniteTwistedDifferential (R := R) (A := loopChainAlgebra B b R)
@@ -195,7 +205,9 @@ theorem cycleCellCocycle_differential_single_inl (α : loopChainAlgebra B b R) :
       Finsupp.single (Sum.inl ()) (cubicalChainDifferential (MooreLoopSpace B b) R α) := by
   simp [cycleCellCocycle_differential_apply]
 
-/-- The differential of `β e₁` is `κ(β) x e₀ + (dβ) e₁`, with `κ` the Koszul sign twist. -/
+/-- The differential of $`\beta e_1` is $`\kappa(\beta) x e_0 + (d\beta) e_1`, with $`\kappa` the
+Koszul sign twist.
+-/
 theorem cycleCellCocycle_differential_single_inr (β : loopChainAlgebra B b R) :
     rowFiniteTwistedDifferential (R := R) (A := loopChainAlgebra B b R)
         (𝒜 := cubicalChainGrading (MooreLoopSpace B b) R)
@@ -207,7 +219,7 @@ theorem cycleCellCocycle_differential_single_inr (β : loopChainAlgebra B b R) :
         Finsupp.single (Sum.inr ()) (cubicalChainDifferential (MooreLoopSpace B b) R β) := by
   simp [cycleCellCocycle_differential_apply]
 
-/-- The generator `e₀` is a cycle. -/
+/-- The generator $`e_0` is a cycle. -/
 theorem cycleCellCocycle_differential_single_inl_one :
     rowFiniteTwistedDifferential (R := R) (A := loopChainAlgebra B b R)
         (𝒜 := cubicalChainGrading (MooreLoopSpace B b) R)
@@ -225,9 +237,9 @@ section Augmentation
 variable {B : Type*} [TopologicalSpace B] {b : B} {R : Type*} [CommRing R]
 
 variable (B b R) in
-/-- The augmentation of the free module on the generators `Unit ⊕ Unit` of a cell cocycle such as
-`TauCeti.cycleCellCocycle R n x`: the augmentation of the coefficient of the generator
-`e₀ = Sum.inl ()` of index zero. -/
+/-- The augmentation of the free module on the generators {lean}`Unit ⊕ Unit` of a cell cocycle such
+as {forward}`TauCeti.cycleCellCocycle` applied to $`R`, $`n` and $`x`: the augmentation of the
+coefficient of the generator {forward_lean}`e₀ = Sum.inl ()` of index zero. -/
 def loopCellAugmentation : (Unit ⊕ Unit →₀ loopChainAlgebra B b R) →ₗ[R] R :=
   (loopChainAugmentation B b R).toAlgHom.toLinearMap ∘ₗ
     FunLike.evalLinearMap R (Unit ⊕ Unit →₀ loopChainAlgebra B b R) (Sum.inl ())
@@ -243,26 +255,26 @@ theorem loopCellAugmentation_smul (a : loopChainAlgebra B b R)
       loopChainAugmentation B b R a * loopCellAugmentation B b R u := by
   simp [loopCellAugmentation_apply]
 
-/-- The augmentation takes the augmentation of a coefficient of `e₀`; in particular it takes the
-value `1` on the cycle `e₀`. -/
+/-- The augmentation takes the augmentation of a coefficient of $`e_0`; in particular it takes the
+value $`1` on the cycle $`e_0`. -/
 @[simp]
 theorem loopCellAugmentation_single_inl (a : loopChainAlgebra B b R) :
     loopCellAugmentation B b R (Finsupp.single (Sum.inl ()) a) = loopChainAugmentation B b R a := by
   simp [loopCellAugmentation_apply]
 
-/-- The augmentation vanishes on the multiples of `e₁`. -/
+/-- The augmentation vanishes on the multiples of $`e_1`. -/
 @[simp]
 theorem loopCellAugmentation_single_inr (a : loopChainAlgebra B b R) :
     loopCellAugmentation B b R (Finsupp.single (Sum.inr ()) a) = 0 := by
   simp [loopCellAugmentation_apply]
 
 variable (B b R) in
-/-- The augmentation is surjective: it takes `r e₀` to `r`. -/
+/-- The augmentation is surjective: it takes $`r e_0` to $`r`. -/
 theorem loopCellAugmentation_surjective : Function.Surjective (loopCellAugmentation B b R) :=
   fun r ↦ ⟨Finsupp.single (Sum.inl ()) (algebraMap R _ r), by simp⟩
 
 /-- When the attaching cycle has augmentation zero, as it does in positive dimension, the
-augmentation of the free module of `TauCeti.cycleCellCocycle R n x` vanishes on boundaries. -/
+augmentation of the free module of {lean}`TauCeti.cycleCellCocycle R n x` vanishes on boundaries. -/
 @[simp]
 theorem loopCellAugmentation_cycleCellCocycle_differential {n : ℕ} {x : loopChainAlgebra B b R}
     (hx : x ∈ cubicalChainGrading (MooreLoopSpace B b) R (-(n : ℤ)))
@@ -285,7 +297,7 @@ variable {B : Type*} [TopologicalSpace B] {b : B} {R : Type*} [CommRing R] {n : 
   {x : loopChainAlgebra B b R} (hx : x ∈ cubicalChainGrading (MooreLoopSpace B b) R (-(n : ℤ)))
   (hdx : cubicalChainDifferential (MooreLoopSpace B b) R x = 0)
 
-/-- The Koszul twist `κ` anticommutes with the differential of the loop chain algebra. -/
+/-- The Koszul twist $`\kappa` anticommutes with the differential of the loop chain algebra. -/
 private theorem cubicalChainDifferential_koszulTwist (a : loopChainAlgebra B b R) :
     cubicalChainDifferential (MooreLoopSpace B b) R
         ((InternalGrading.ofDecomposition
@@ -295,9 +307,10 @@ private theorem cubicalChainDifferential_koszulTwist (a : loopChainAlgebra B b R
           (cubicalChainDifferential (MooreLoopSpace B b) R a) := by
   rw [(loopChain_isDGAlgebra B b R).toIsNonUnitalDGAlgebra.koszulTwist_one_map, neg_neg]
 
-/-- A cycle `α` of augmentation zero which is, up to a boundary, a right multiple `β x` of a cycle
-`β` gives a boundary `α e₀` of the free module of `TauCeti.cycleCellCocycle R n x`: if
-`α = β x + d w`, then `α e₀` is the boundary of `w e₀ + κ(β) e₁`. -/
+/-- A cycle {lean}`α` of augmentation zero which is, up to a boundary, a right multiple $`\beta x`
+of a cycle {lean}`β` gives a boundary $`\alpha e_0` of the free module of
+{lean}`TauCeti.cycleCellCocycle R n x`: if $`\alpha = \beta x + d w`, then $`\alpha e_0` is the
+boundary of $`w e_0 + \kappa(\beta) e_1`. -/
 private theorem exists_cycleCellCocycle_differential_eq_single_inl {α β w : loopChainAlgebra B b R}
     (hβ : cubicalChainDifferential (MooreLoopSpace B b) R β = 0)
     (hα : β * x + cubicalChainDifferential (MooreLoopSpace B b) R w = α) :
@@ -311,13 +324,14 @@ private theorem exists_cycleCellCocycle_differential_eq_single_inl {α β w : lo
   simp [cycleCellCocycle_differential_single_inr, InternalGrading.koszulTwist_koszulTwist,
     cubicalChainDifferential_koszulTwist, hβ, ← hα, add_comm]
 
-/-- **The module of a cell attached along a cycle resolves the ground ring** when right
-multiplication by the attaching cycle `x` behaves as for a sphere: a cycle `β` with `β x` a
-boundary is a boundary, and every cycle of augmentation zero is the sum of a right multiple `β x`
-of a cycle `β` and a boundary. Then every cycle of the free module of
-`TauCeti.cycleCellCocycle R n x` whose augmentation vanishes is a boundary. Since the augmentation
-vanishes on boundaries (`TauCeti.loopCellAugmentation_cycleCellCocycle_differential`) and takes
-the value `1` on the cycle `e₀`, it is a quasi-isomorphism onto `R`. -/
+/-- *The module of a cell attached along a cycle resolves the ground ring* when right multiplication
+by the attaching cycle {lean}`x` behaves as for a sphere: a cycle $`\beta` with $`\beta x` a
+boundary is a boundary, and every cycle of augmentation zero is the sum of a right multiple
+$`\beta x` of a cycle $`\beta` and a boundary. Then every cycle of the free module of
+{lean}`TauCeti.cycleCellCocycle R n x` whose augmentation vanishes is a boundary. Since the
+augmentation vanishes on boundaries
+({name}`TauCeti.loopCellAugmentation_cycleCellCocycle_differential`) and takes the value $`1` on the
+cycle $`e_0`, it is a quasi-isomorphism onto {lean}`R`. -/
 theorem exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero
     (hεx : loopChainAugmentation B b R x = 0)
     (hinj : ∀ β w : loopChainAlgebra B b R,
@@ -387,14 +401,17 @@ section TwoGenerators
 variable {B : Type*} [TopologicalSpace B] {b : B} {R : Type*} [CommRing R] {P : Type*}
   [Fintype P] {ind : P → ℤ}
 
-/-- **A twisting cocycle on two generators is the cocycle of a cell.** Let `m` be a twisting
-cocycle over the loop chains `C_*(Ω_b B; R)` on two generators `p` and `q` with `ind q < ind p`,
-whose entry `x = m p q`, a cycle (`TauCeti.TwistingCocycle.d_m_eq_zero_of_forall_eq_or_eq`), is an
-`n`-chain. Relabelling `q` as `e₀` and `p` as `e₁`, its twisted complex
-`C_*(Ω_b B; R) ⊗ ⟨p, q⟩` is the free module of `TauCeti.cycleCellCocycle R n x`. So if every cycle
-of augmentation zero of the latter is a boundary, then so is every cycle `u` of the twisted complex
-of `m` whose coefficient of `q` has augmentation zero. The Barraud–Cornea cocycle of a Morse
-function with two critical points, such as the height function of a sphere, is an example. -/
+/-- *A twisting cocycle on two generators is the cocycle of a cell.* Let {lean}`m` be a twisting
+cocycle over the loop chains $`C_*(\Omega_b B; R)` on two generators {lean}`p` and {lean}`q` with
+{lean}`ind q < ind p`, whose entry $`x = m(p, q)`, a cycle
+({name}`TauCeti.TwistingCocycle.d_m_eq_zero_of_forall_eq_or_eq`), is an {lean}`n`-chain. Relabelling
+{lean}`q` as $`e_0` and {lean}`p` as $`e_1`, its twisted complex
+$`C_*(\Omega_b B; R) \otimes \langle p, q \rangle` is the free module of
+{forward}`TauCeti.cycleCellCocycle` applied to $`R`, $`n` and $`x`. So if every cycle of
+augmentation zero of the latter is a boundary, then so is every cycle {lean}`u` of the twisted
+complex of {lean}`m` whose coefficient of {lean}`q` has augmentation zero. The Barraud–Cornea
+cocycle of a Morse function with two critical points, such as the height function of a sphere, is an
+example. -/
 theorem exists_twistedDifferential_eq_of_cycleCellCocycle
     (m : TwistingCocycle (R := R) (A := loopChainAlgebra B b R)
       (cubicalChainGrading (MooreLoopSpace B b) R)

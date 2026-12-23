@@ -10,81 +10,87 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Pullback
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic
 public import TauCeti.AlgebraicTopology.Singular.Fibration.CompactApproximation
 public import TauCeti.AlgebraicTopology.Singular.Homotopy.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's fibration theorem as a direct limit over approximations
 
-Let `F₀ → F₁ → ⋯` be a sequence of spaces with maps `fₙ : Fₙ → Fₙ₊₁` and base points `bₙ` carried
-to one another, `d` a cocone with apex `X`, with legs `dₙ : Fₙ → X`, and `q : E → X` any map. Pull
-the DG local system `C_*(F'_q)` of `q` (`TauCeti.fibrationLocalSystem`) back to each stage, and
-compute the homology `H(Fₙ; dₙ^* C_*(F'_q))` of the stage with these coefficients by a Brown model
-`Mₙ` at `bₙ` (`TauCeti.BrownModel`). A continuation cocycle `νₙ` lifting `fₙ` from `Mₙ` to `Mₙ₊₁`
-has a direct map `H(Fₙ; fₙ^* dₙ₊₁^* C_*(F'_q)) → H(Fₙ₊₁; dₙ₊₁^* C_*(F'_q))`, and since
-`dₙ = dₙ₊₁ ∘ fₙ` these direct maps form a direct system
-(`TauCeti.BrownModel.pullbackDirectSystem`).
+Let $`F_0 \to F_1 \to \cdots` be a sequence of spaces with maps $`f_n : F_n \to F_{n+1}` and base
+points $`b_n` carried to one another, $`d` a cocone with apex $`X`, with legs $`d_n : F_n \to X`,
+and $`q : E \to X` any map. Pull the DG local system $`C_*(F'_q)` of $`q`
+({name}`TauCeti.fibrationLocalSystem`) back to each stage, and compute the homology
+$`H(F_n; d_n^* C_*(F'_q))` of the stage with these coefficients by a Brown model $`M_n` at $`b_n`
+({name}`TauCeti.BrownModel`). A continuation cocycle $`\nu_n` lifting $`f_n` from $`M_n` to
+$`M_{n+1}` has a direct map
+$`H(F_n; f_n^* d_{n+1}^* C_*(F'_q)) \to H(F_{n+1}; d_{n+1}^* C_*(F'_q))`, and since
+$`d_n = d_{n+1} \circ f_n` these direct maps form a direct system
+({forward}`TauCeti.BrownModel.pullbackDirectSystem`).
 
 The fibration comparison maps each stage to the homology of the homotopy pullback,
-`H(Fₙ; dₙ^* C_*(F'_q)) → H_k(Fₙ ×_X E'_q)`
-(`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`), where `E'_q → X` is the Moore-path
-replacement of `q`. These comparisons carry the direct maps to the maps `(y, e) ↦ (fₙ y, e)` of
-base changes
-(`TauCeti.BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationComparisonHomologyMap`), and
-Brown's isomorphisms onto the parts over the path components of the base points carry them to the
-restrictions of these maps
-(`BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationHomologyIsoPreimagePathComponent_hom`).
-Following them by `Fₙ ×_X E'_q → E'_q → E` gives a cocone over the direct system with apex `H_k(E)`
-(`TauCeti.BrownModel.pullbackDirectSystemCocone`).
+$`H(F_n; d_n^* C_*(F'_q)) \to H_k(F_n \times_X E'_q)`
+({name}`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`), where $`E'_q \to X` is the
+Moore-path replacement of $`q`. These comparisons carry the direct maps to the maps
+$`(y, e) \mapsto (f_n y, e)` of base changes
+({forward}`TauCeti.BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationComparisonHomologyMap`),
+and Brown's isomorphisms onto the parts over the path components of the base points carry them to
+the restrictions of these maps
+({forward (full := TauCeti.BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationHomologyIsoPreimagePathComponent_hom)}`BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationHomologyIsoPreimagePathComponent_hom`).
+Following them by $`F_n \times_X E'_q \to E'_q \to E` gives a cocone over the direct system with
+apex $`H_k(E)` ({forward}`TauCeti.BrownModel.pullbackDirectSystemCocone`).
 
-When the stages are `T1` and embedded in their colimit, the map `colim Fₙ → X` induced by `d` is a
-weak homotopy equivalence (as it is for the closed broken geodesics approximating a free loop
-space) and `X` is path connected, this cocone is a colimit
-(`TauCeti.BrownModel.isColimitPullbackDirectSystemCocone`):
+When the stages are $`T_1` and embedded in their colimit, the map $`\operatorname{colim}(F_n) \to X`
+induced by $`d` is a weak homotopy equivalence (as it is for the closed broken geodesics
+approximating a free loop space) and $`X` is path connected, this cocone is a colimit
+({forward}`TauCeti.BrownModel.isColimitPullbackDirectSystemCocone`):
 
-`colimₙ H(Fₙ; dₙ^* C_*(F'_q)) ≅ H_k(E)`.
+$`\operatorname{colim}_n H(F_n; d_n^* C_*(F'_q)) \cong H_k(E)`.
 
 The stages need not be path connected, as the distance cuts approximating the contractible free
-loops are not. A Brown model at `bₙ` only sees the path component of `bₙ`: through Brown's theorem
-over that path component (`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`),
-the fibration comparison is an isomorphism onto the homology of the part of `Fₙ ×_X E'_q` over the
-path component of `bₙ`, which is a direct summand. The homology of the base changes is the colimit
-of their homologies (`TauCeti.isColimitMapCoconeSingularHomologyPullbackOfIsColimit`), and these
+loops are not. A Brown model at $`b_n` only sees the path component of $`b_n`: through Brown's
+theorem over that path component
+({name}`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`), the fibration
+comparison is an isomorphism onto the homology of the part of $`F_n \times_X E'_q` over the path
+component of $`b_n`, which is a direct summand. The homology of the base changes is the colimit of
+their homologies ({name}`TauCeti.isColimitMapCoconeSingularHomologyPullbackOfIsColimit`), and these
 parts exhaust it along the sequence: a point of a stage is joined to the base point in the colimit,
-which is path connected, hence in a later stage, as the colimit approximates itself on compact
-sets (`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`),
-and every homology class of a base change comes from the parts of its points joined to the base
-point at one later stage
-(`TauCeti.exists_homologyMap_normalizedCubicalChainComplex_map_subtypeVal_eq`). A subdiagram
+which is path connected, hence in a later stage, as the colimit approximates itself on compact sets
+({name}`TauCeti.TopCat.isCoherentCompactApprox_of_isColimit`), and every homology class of a base
+change comes from the parts of its points joined to the base point at one later stage
+({name}`TauCeti.exists_homologyMap_normalizedCubicalChainComplex_map_subtypeVal_eq`). A subdiagram
 exhausting a directed diagram of modules has the same colimit
-(`TauCeti.ModuleCat.isColimitPrecomposeOfInjective`), and the projection `E'_q → E` is a homotopy
-equivalence.
+({name}`TauCeti.ModuleCat.isColimitPrecomposeOfInjective`), and the projection $`E'_q \to E` is a
+homotopy equivalence.
 
 Brown models of the stages and continuation cocycles lifting the stage maps always exist, so the
 statement also holds for some choice of them
-(`TauCeti.BrownModel.exists_isColimit_pullbackDirectSystemCocone`). This is the direct-limit form
-of the fibration theorem of Barraud, Damian, Humilière and Oancea, read in Brown's model of each
-stage instead of its Morse model.
+({forward}`TauCeti.BrownModel.exists_isColimit_pullbackDirectSystemCocone`). This is the
+direct-limit form of the fibration theorem of Barraud, Damian, Humilière and Oancea, read in Brown's
+model of each stage instead of its Morse model.
 
 ## Main definitions
 
-* `TauCeti.BrownModel.pullbackDirectSystem`: the direct system of the homologies of the stages with
-  pulled-back coefficients, along direct maps.
-* `TauCeti.BrownModel.pullbackDirectSystemCocone`: its cocone over the homology of the total space.
+* {forward}`TauCeti.BrownModel.pullbackDirectSystem`: the direct system of the homologies of the
+  stages with pulled-back coefficients, along direct maps.
+* {forward}`TauCeti.BrownModel.pullbackDirectSystemCocone`: its cocone over the homology of the
+  total space.
 
 ## Main results
 
-* `TauCeti.BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationComparisonHomologyMap`: the
-  fibration comparisons carry the transition maps to the maps of base changes.
-* `BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationHomologyIsoPreimagePathComponent_hom`:
-  Brown's isomorphisms over the path components of the base points carry the transition maps to
-  the restrictions of the maps of base changes.
-* `TauCeti.BrownModel.isColimitPullbackDirectSystemCocone`: over a path-connected apex, the
+* {forward}`TauCeti.BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationComparisonHomologyMap`:
+  the fibration comparisons carry the transition maps to the maps of base changes.
+* {forward (full := TauCeti.BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationHomologyIsoPreimagePathComponent_hom)}`BrownModel.pullbackDirectSystemMap_comp_pullbackFibrationHomologyIsoPreimagePathComponent_hom`:
+  Brown's isomorphisms over the path components of the base points carry the transition maps to the
+  restrictions of the maps of base changes.
+* {forward}`TauCeti.BrownModel.isColimitPullbackDirectSystemCocone`: over a path-connected apex, the
   homology of the total space is the colimit of the direct system.
-* `TauCeti.BrownModel.exists_isColimit_pullbackDirectSystemCocone`: the same with chosen Brown
-  models and continuation cocycles.
+* {forward}`TauCeti.BrownModel.exists_isColimit_pullbackDirectSystemCocone`: the same with chosen
+  Brown models and continuation cocycles.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §13.2 (Proposition 13.2.3).
 -/
@@ -110,10 +116,10 @@ variable {E : Type} [TopologicalSpace E] {F : ℕ ⥤ TopCat.{0}}
     ((M n).cocycle.map (loopChainMap R (F.map (homOfLE (n.le_add_right 1))).hom (hb n)))
     (M (n + 1)).cocycle) (k : ℕ)
 
-/-- The transition map `H(Fₙ; dₙ^* C_*(F'_q)) → H(Fₙ₊₁; dₙ₊₁^* C_*(F'_q))`, in degree `-k`, of the
-direct system of the homologies of the stages `Fₙ` with coefficients pulled back along the legs
-`dₙ` of a cocone: the direct map of the continuation cocycle `νₙ` lifting the stage map
-`fₙ : Fₙ → Fₙ₊₁`, read through `dₙ = dₙ₊₁ ∘ fₙ`. -/
+/-- The transition map $`H(F_n; d_n^* C_*(F'_q)) \to H(F_{n+1}; d_{n+1}^* C_*(F'_q))`, in degree
+$`-k`, of the direct system of the homologies of the stages $`F_n` with coefficients pulled back
+along the legs $`d_n` of a cocone: the direct map of the continuation cocycle $`\nu_n` lifting the
+stage map $`f_n : F_n \to F_{n+1}`, read through $`d_n = d_{n+1} \circ f_n`. -/
 def pullbackDirectSystemMap (n : ℕ) :
     ((M n).cocycle.coefficientCochainComplex ((DGLocalSystem.pullback R (d.ι.app n).hom (hx n)).obj
       (fibrationLocalSystem R q x)).isDGRightModule).homology (-k) ⟶
@@ -127,9 +133,9 @@ def pullbackDirectSystemMap (n : ℕ) :
     homologyMap ((ν n).directMap ((DGLocalSystem.pullback R (d.ι.app (n + 1)).hom
       (hx (n + 1))).obj (fibrationLocalSystem R q x))) (-k)
 
-/-- The transition map `TauCeti.BrownModel.pullbackDirectSystemMap` is the coefficient map of
-`TauCeti.DGLocalSystem.pullbackCompOfEq` followed by the direct map of `νₙ`. The definition is not
-exposed, so this is how it is unfolded. -/
+/-- The transition map {name}`TauCeti.BrownModel.pullbackDirectSystemMap` is the coefficient map of
+{name}`TauCeti.DGLocalSystem.pullbackCompOfEq` followed by the direct map of $`\nu_n`. The
+definition is not exposed, so this is how it is unfolded. -/
 theorem pullbackDirectSystemMap_def (n : ℕ) :
     pullbackDirectSystemMap d q hb hx R M ν k n =
       homologyMap ((M n).cocycle.coefficientCochainComplexMap _ _
@@ -140,12 +146,13 @@ theorem pullbackDirectSystemMap_def (n : ℕ) :
           (hx (n + 1))).obj (fibrationLocalSystem R q x))) (-k) := by
   rw [pullbackDirectSystemMap]
 
-/-- The **direct system of Brown models of the stages**: the homologies in degree `-k` of the
-stages `Fₙ` of a sequence of spaces, with coefficients in the pullbacks `dₙ^* C_*(F'_q)` of the DG
-local system of `q : E → X` along the legs of a cocone `d` with apex `X`, computed by Brown models
-`Mₙ` at base points `bₙ` carried to one another, along the direct maps of continuation cocycles
-lifting the stage maps (`TauCeti.BrownModel.pullbackDirectSystemMap`). Its objects and successor
-maps are read off definitionally, as for `CategoryTheory.Functor.ofSequence`. -/
+/-- The *direct system of Brown models of the stages*: the homologies in degree $`-k` of the stages
+$`F_n` of a sequence of spaces, with coefficients in the pullbacks $`d_n^* C_*(F'_q)` of the DG
+local system of $`q : E \to X` along the legs of a cocone {lean}`d` with apex $`X`, computed by
+Brown models $`M_n` at base points $`b_n` carried to one another, along the direct maps of
+continuation cocycles lifting the stage maps ({name}`TauCeti.BrownModel.pullbackDirectSystemMap`).
+Its objects and successor maps are read off definitionally, as for
+{name}`CategoryTheory.Functor.ofSequence`. -/
 @[expose] def pullbackDirectSystem : ℕ ⥤ ModuleCat R :=
   Functor.ofSequence (pullbackDirectSystemMap d q hb hx R M ν k)
 
@@ -180,12 +187,12 @@ variable
           (M (n + 1)).comparison ((ν n).ν y))
 
 include hν in
-/-- **The fibration comparisons are natural along the direct system.** The transition map
-`TauCeti.BrownModel.pullbackDirectSystemMap` followed by the fibration comparison
-`H(Fₙ₊₁; dₙ₊₁^* C_*(F'_q)) → H_k(Fₙ₊₁ ×_X E'_q)`
-(`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`) is the fibration comparison at `Fₙ`
-followed by the map `Fₙ ×_X E'_q → Fₙ₊₁ ×_X E'_q` of base changes. No stage need be path
-connected. -/
+/-- *The fibration comparisons are natural along the direct system.* The transition map
+{name}`TauCeti.BrownModel.pullbackDirectSystemMap` followed by the fibration comparison
+$`H(F_{n+1}; d_{n+1}^* C_*(F'_q)) \to H_k(F_{n+1} \times_X E'_q)`
+({name}`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`) is the fibration comparison at
+$`F_n` followed by the map $`F_n \times_X E'_q \to F_{n+1} \times_X E'_q` of base changes. No stage
+need be path connected. -/
 @[reassoc]
 theorem pullbackDirectSystemMap_comp_pullbackFibrationComparisonHomologyMap (n : ℕ) :
     pullbackDirectSystemMap d q hb hx R M ν k n ≫
@@ -204,12 +211,13 @@ theorem pullbackDirectSystemMap_comp_pullbackFibrationComparisonHomologyMap (n :
     ((CommSq.pullbackMapOfCompEq_comp_pullbackSnd _ _ _).trans (Category.comp_id _)) k
 
 include hν in
-/-- **Brown's isomorphisms over path components are natural along the direct system.** The
-transition map `TauCeti.BrownModel.pullbackDirectSystemMap` followed by Brown's isomorphism
-`H(Fₙ₊₁; dₙ₊₁^* C_*(F'_q)) ≅ H_k(P_{n+1})` onto the part `P_{n+1}` of `Fₙ₊₁ ×_X E'_q` over the path
-component of `b (n + 1)` (`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`)
-is Brown's isomorphism at `Fₙ` followed by the restriction `Pₙ → P_{n+1}` of the map of base
-changes (`CategoryTheory.Limits.Cocone.pullbackPathComponentMap`). The stages need not be path
+/-- *Brown's isomorphisms over path components are natural along the direct system.* The transition
+map {name}`TauCeti.BrownModel.pullbackDirectSystemMap` followed by Brown's isomorphism
+$`H(F_{n+1}; d_{n+1}^* C_*(F'_q)) \cong H_k(P_{n+1})` onto the part $`P_{n+1}` of
+$`F_{n+1} \times_X E'_q` over the path component of {lean}`b (n + 1)`
+({name}`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`) is Brown's
+isomorphism at $`F_n` followed by the restriction $`P_n \to P_{n+1}` of the map of base changes
+({name}`CategoryTheory.Limits.Cocone.pullbackPathComponentMap`). The stages need not be path
 connected. -/
 @[reassoc]
 theorem pullbackDirectSystemMap_comp_pullbackFibrationHomologyIsoPreimagePathComponent_hom
@@ -232,12 +240,12 @@ theorem pullbackDirectSystemMap_comp_pullbackFibrationHomologyIsoPreimagePathCom
     (d.pullbackPathComponentMap (TopCat.ofHom (endpoint q)) hb n).hom
     (Cocone.coe_pullbackPathComponentMap_apply _ _ hb n) k
 
-/-- The map `H(Fₙ; dₙ^* C_*(F'_q)) → H_k(E)` of the cocone
-`TauCeti.BrownModel.pullbackDirectSystemCocone`: the fibration comparison
-`H(Fₙ; dₙ^* C_*(F'_q)) → H_k(Fₙ ×_X E'_q)`
-(`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`), followed by the map induced by
-`Fₙ ×_X E'_q → E'_q → E`. When `Fₙ` is path connected the comparison is the isomorphism of Brown's
-theorem, `TauCeti.BrownModel.pullbackFibrationHomologyIso`. -/
+/-- The map $`H(F_n; d_n^* C_*(F'_q)) \to H_k(E)` of the cocone
+{forward}`TauCeti.BrownModel.pullbackDirectSystemCocone`: the fibration comparison
+$`H(F_n; d_n^* C_*(F'_q)) \to H_k(F_n \times_X E'_q)`
+({name}`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`), followed by the map induced by
+$`F_n \times_X E'_q \to E'_q \to E`. When $`F_n` is path connected the comparison is the isomorphism
+of Brown's theorem, {name}`TauCeti.BrownModel.pullbackFibrationHomologyIso`. -/
 def pullbackDirectSystemCoconeι (n : ℕ) :
     ((M n).cocycle.coefficientCochainComplex ((DGLocalSystem.pullback R (d.ι.app n).hom (hx n)).obj
       (fibrationLocalSystem R q x)).isDGRightModule).homology (-k) ⟶
@@ -246,8 +254,9 @@ def pullbackDirectSystemCoconeι (n : ℕ) :
     homologyMap ((normalizedCubicalChainComplex R).map (TopCat.ofHom ((proj q).comp
       (TopCat.pullbackSnd (TopCat.ofHom (d.ι.app n).hom) (TopCat.ofHom (endpoint q))).hom))) k
 
-/-- The map `TauCeti.BrownModel.pullbackDirectSystemCoconeι` is the fibration comparison followed by
-the map of total spaces. The definition is not exposed, so this is how it is unfolded. -/
+/-- The map {name}`TauCeti.BrownModel.pullbackDirectSystemCoconeι` is the fibration comparison
+followed by the map of total spaces. The definition is not exposed, so this is how it is unfolded.
+-/
 theorem pullbackDirectSystemCoconeι_def (n : ℕ) :
     pullbackDirectSystemCoconeι d q hx R M k n =
       (M n).pullbackFibrationComparisonHomologyMap (d.ι.app n).hom (hx n) q k ≫
@@ -257,8 +266,8 @@ theorem pullbackDirectSystemCoconeι_def (n : ℕ) :
   rw [pullbackDirectSystemCoconeι]
 
 include hν in
-/-- The transition maps of `TauCeti.BrownModel.pullbackDirectSystem` are compatible with the maps
-`TauCeti.BrownModel.pullbackDirectSystemCoconeι` to the homology of the total space. -/
+/-- The transition maps of {name}`TauCeti.BrownModel.pullbackDirectSystem` are compatible with the
+maps {name}`TauCeti.BrownModel.pullbackDirectSystemCoconeι` to the homology of the total space. -/
 @[reassoc]
 theorem pullbackDirectSystemMap_comp_pullbackDirectSystemCoconeι (n : ℕ) :
     pullbackDirectSystemMap d q hb hx R M ν k n ≫
@@ -281,11 +290,12 @@ theorem pullbackDirectSystemMap_comp_pullbackDirectSystemCoconeι (n : ℕ) :
     ((normalizedCubicalChainComplex R ⋙ homologyFunctor _ _ k).map_comp _ _).symm)
 
 include hν in
-/-- The cocone of the direct system `TauCeti.BrownModel.pullbackDirectSystem` over the homology
-`H_k(E)` of the total space, with the maps `TauCeti.BrownModel.pullbackDirectSystemCoconeι` given by
-the fibration comparison on each stage. Its apex and maps are read off definitionally
-(`TauCeti.BrownModel.pullbackDirectSystemCocone_pt`,
-`TauCeti.BrownModel.pullbackDirectSystemCocone_ι_app`). -/
+/-- The cocone of the direct system {name}`TauCeti.BrownModel.pullbackDirectSystem` over the
+homology $`H_k(E)` of the total space, with the maps
+{name}`TauCeti.BrownModel.pullbackDirectSystemCoconeι` given by the fibration comparison on each
+stage. Its apex and maps are read off definitionally
+({forward}`TauCeti.BrownModel.pullbackDirectSystemCocone_pt`,
+{forward}`TauCeti.BrownModel.pullbackDirectSystemCocone_ι_app`). -/
 @[expose] def pullbackDirectSystemCocone : Cocone (pullbackDirectSystem d q hb hx R M ν k) where
   pt := ((normalizedCubicalChainComplex R).obj (TopCat.of E)).homology k
   ι := NatTrans.ofSequence (pullbackDirectSystemCoconeι d q hx R M k) fun n ↦ by
@@ -300,7 +310,7 @@ theorem pullbackDirectSystemCocone_pt :
       ((normalizedCubicalChainComplex R).obj (TopCat.of E)).homology k :=
   (rfl)
 
-/-- The maps of the cocone are `TauCeti.BrownModel.pullbackDirectSystemCoconeι`. -/
+/-- The maps of the cocone are {name}`TauCeti.BrownModel.pullbackDirectSystemCoconeι`. -/
 @[simp]
 theorem pullbackDirectSystemCocone_ι_app (n : ℕ) :
     (pullbackDirectSystemCocone d q hb hx R M ν k hν).ι.app n =
@@ -308,10 +318,10 @@ theorem pullbackDirectSystemCocone_ι_app (n : ℕ) :
   (rfl)
 
 include hb in
-/-- Over a path-connected apex, the cubical homology of a base change `Fₙ ×_X E'_q` is exhausted,
-along the sequence, by the parts over the path components of the base points: every class of
-`H_k(Fₙ ×_X E'_q)` is carried, at a later stage `Fₘ`, into the homology of the part of
-`Fₘ ×_X E'_q` over the path component of `bₘ`. -/
+/-- Over a path-connected apex, the cubical homology of a base change $`F_n \times_X E'_q` is
+exhausted, along the sequence, by the parts over the path components of the base points: every class
+of $`H_k(F_n \times_X E'_q)` is carried, at a later stage $`F_m`, into the homology of the part of
+$`F_m \times_X E'_q` over the path component of $`b_m`. -/
 private theorem exists_homologyMap_pullbackFunctor_map_eq {c : Cocone F} (hc : IsColimit c)
     [∀ n, T1Space (F.obj n)] (hι : ∀ n, IsEmbedding (c.ι.app n))
     (hd : (hc.desc d).hom.IsWeakHomotopyEquivalence) [PathConnectedSpace d.pt] (n : ℕ)
@@ -382,14 +392,15 @@ private theorem exists_homologyMap_pullbackFunctor_map_eq {c : Cocone F} (hc : I
   exact congrArg (fun f ↦ homologyMap ((normalizedCubicalChainComplex R).map f) k w) hr
 
 include hν in
-/-- **The direct-limit form of Brown's fibration theorem.** Let `Fₙ` be a sequence of `T1` spaces
-with embedded stages, `c` its colimit and `d` a cocone with path-connected apex `X` whose induced
-map `colim Fₙ → X` is a weak homotopy equivalence; the stages need not be path connected. Let
-`q : E → X` be any map, `Mₙ` Brown models at points `bₙ` of the stages carried to one another by
-the stage maps, and `νₙ` continuation cocycles lifting the stage maps, with their homotopies. Then
-`H_k(E)` is the colimit of the homologies `H(Fₙ; dₙ^* C_*(F'_q))` in degree `-k` along the direct
-maps of the `νₙ`, through the fibration comparison on each stage, although each stage contributes
-only the part of `Fₙ ×_X E'_q` over the path component of `bₙ`. -/
+/-- *The direct-limit form of Brown's fibration theorem.* Let $`F_n` be a sequence of $`T_1` spaces
+with embedded stages, {lean}`c` its colimit and {lean}`d` a cocone with path-connected apex $`X`
+whose induced map $`\operatorname{colim}(F_n) \to X` is a weak homotopy equivalence; the stages need
+not be path connected. Let $`q : E \to X` be any map, $`M_n` Brown models at points $`b_n` of the
+stages carried to one another by the stage maps, and $`\nu_n` continuation cocycles lifting the
+stage maps, with their homotopies. Then $`H_k(E)` is the colimit of the homologies
+$`H(F_n; d_n^* C_*(F'_q))` in degree $`-k` along the direct maps of the $`\nu_n`, through the
+fibration comparison on each stage, although each stage contributes only the part of
+$`F_n \times_X E'_q` over the path component of $`b_n`. -/
 def isColimitPullbackDirectSystemCocone {c : Cocone F} (hc : IsColimit c)
     [∀ n, T1Space (F.obj n)] (hι : ∀ n, IsEmbedding (c.ι.app n))
     (hd : (hc.desc d).hom.IsWeakHomotopyEquivalence) [PathConnectedSpace d.pt] :
@@ -451,12 +462,12 @@ def isColimitPullbackDirectSystemCocone {c : Cocone F} (hc : IsColimit c)
   -- (`Functor.comp_map`, `TopCat.ofHom_hom`).
   exact Category.assoc _ _ _
 
-/-- **The direct-limit form of Brown's fibration theorem, with chosen models.** In the setting of
-`TauCeti.BrownModel.isColimitPullbackDirectSystemCocone`, there exist Brown models of the
+/-- *The direct-limit form of Brown's fibration theorem, with chosen models.* In the setting of
+{name}`TauCeti.BrownModel.isColimitPullbackDirectSystemCocone`, there exist Brown models of the
 stages at the base points and continuation cocycles lifting the stage maps, with their homotopies,
-for which `TauCeti.BrownModel.pullbackDirectSystemCocone` is a colimit: `H_k(E)` is the colimit of
-the homologies `H(Fₙ; dₙ^* C_*(F'_q))` in degree `-k`. That the cocone is a colimit for every such
-choice is `TauCeti.BrownModel.isColimitPullbackDirectSystemCocone`. -/
+for which {name}`TauCeti.BrownModel.pullbackDirectSystemCocone` is a colimit: $`H_k(E)` is the
+colimit of the homologies $`H(F_n; d_n^* C_*(F'_q))` in degree $`-k`. That the cocone is a colimit
+for every such choice is {name}`TauCeti.BrownModel.isColimitPullbackDirectSystemCocone`. -/
 theorem exists_isColimit_pullbackDirectSystemCocone {c : Cocone F} (hc : IsColimit c)
     [∀ n, T1Space (F.obj n)]
     (hι : ∀ n, IsEmbedding (c.ι.app n)) (hd : (hc.desc d).hom.IsWeakHomotopyEquivalence)

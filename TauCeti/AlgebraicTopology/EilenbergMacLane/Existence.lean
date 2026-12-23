@@ -13,58 +13,64 @@ public import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.DiskBoundary
 public import TauCeti.AlgebraicTopology.Homotopy.KillHomotopyGroups
 public import TauCeti.AlgebraicTopology.Homotopy.SphereWedge
 import TauCeti.AlgebraicTopology.Singular.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eilenberg--Mac Lane spaces `K(A, n + 2)` from a presentation
+# Eilenberg--Mac Lane spaces $`K(A, n + 2)` from a presentation
 
-For every abelian group `A` and every `n`, there is a Hausdorff Eilenberg--Mac Lane space of type
-`K(A, n + 2)` (`TauCeti.exists_isEilenbergMacLaneSpace`), so every degree at least two is covered.
-It is built from a presentation of `A` by cells, following Hatcher:
+For every abelian group $`A` and every $`n`, there is a Hausdorff Eilenberg--Mac Lane space of type
+$`K(A, n + 2)` ({forward}`TauCeti.exists_isEilenbergMacLaneSpace`), so every degree at least two is
+covered. It is built from a presentation of $`A` by cells, following Hatcher:
 
-1. Attach one `(n + 2)`-cell to a point for each element of `A`, along the constant map. The result
-   `W = TauCeti.sphereWedge A (n + 2)` is a wedge of `(n + 2)`-spheres. It is
-   `(n + 1)`-connected, so by the Hurewicz theorem `πₙ₊₂(W) ≅ Hₙ₊₂(W; ℤ)`, and `Hₙ₊₂(W; ℤ)` is free
-   on the cells (`TauCeti.nonempty_singularHomology_cellAttachment_iso_sigma`). Sending the cell of
-   `a` to `a` gives a surjection `ψ : Hₙ₊₂(W; ℤ) → A`
-   (`TauCeti.EilenbergMacLane.exists_surjective_singularHomology_wedge`).
-2. Attach an `(n + 3)`-cell along every map `g : Sⁿ⁺² → W` whose class `g_*[Sⁿ⁺²]` lies in the
-   kernel of `ψ`. The result `Y = TauCeti.EilenbergMacLane.presentation A n ψ` is still
-   `(n + 1)`-connected. By `TauCeti.ker_singularHomologyMap_cellAttachmentIncl`, the kernel of
-   `Hₙ₊₂(W) → Hₙ₊₂(Y)` is spanned by the classes of the attaching spheres. Every class of
-   `Hₙ₊₂(W)` is a Hurewicz class, hence up to sign the class of the attaching sphere of a
-   generalized loop (`TauCeti.exists_singularHomologyMap_diskBoundaryMap_eq_units_smul_hurewicz`),
-   so this kernel is exactly the kernel of `ψ`
-   (`TauCeti.EilenbergMacLane.ker_singularHomologyMap_presentation`). Hence
-   `πₙ₊₂(Y) ≅ Hₙ₊₂(Y; ℤ) ≅ Hₙ₊₂(W; ℤ) ⧸ ker ψ ≅ A`.
-3. Kill the homotopy groups of `Y` above dimension `n + 2` by attaching cells of dimension at least
-   `n + 4` (`TauCeti.isEilenbergMacLaneSpace_killHomotopyGroups`).
+1. Attach one $`(n + 2)`-cell to a point for each element of $`A`, along the constant map. The
+   result {forward_lean}`W = TauCeti.sphereWedge A (n + 2)` is a wedge of $`(n + 2)`-spheres. It is
+   $`(n + 1)`-connected, so by the Hurewicz theorem $`\pi_{n+2}(W) \cong H_{n+2}(W; \mathbb{Z})`,
+   and $`H_{n+2}(W; \mathbb{Z})` is free on the cells
+   ({name}`TauCeti.nonempty_singularHomology_cellAttachment_iso_sigma`). Sending the cell of $`a` to
+   $`a` gives a surjection $`\psi : H_{n+2}(W; \mathbb{Z}) \to A`
+   ({forward}`TauCeti.EilenbergMacLane.exists_surjective_singularHomology_wedge`).
+2. Attach an $`(n + 3)`-cell along every map $`g : S^{n+2} \to W` whose class $`g_*[S^{n+2}]` lies
+   in the kernel of $`\psi`. The result $`Y` =
+   {forward_lean (ns := TauCeti.EilenbergMacLane)}`TauCeti.EilenbergMacLane.presentation A n ψ` is
+   still $`(n + 1)`-connected. By {name}`TauCeti.ker_singularHomologyMap_cellAttachmentIncl`, the
+   kernel of $`H_{n+2}(W) \to H_{n+2}(Y)` is spanned by the classes of the attaching spheres. Every
+   class of $`H_{n+2}(W)` is a Hurewicz class, hence up to sign the class of the attaching sphere of
+   a generalized loop
+   ({name}`TauCeti.exists_singularHomologyMap_diskBoundaryMap_eq_units_smul_hurewicz`), so this
+   kernel is exactly the kernel of $`\psi`
+   ({forward}`TauCeti.EilenbergMacLane.ker_singularHomologyMap_presentation`). Hence
+   $`\pi_{n+2}(Y) \cong H_{n+2}(Y; \mathbb{Z}) \cong H_{n+2}(W; \mathbb{Z}) / \ker \psi \cong A`.
+3. Kill the homotopy groups of $`Y` above dimension $`n + 2` by attaching cells of dimension at
+   least $`n + 4` ({name}`TauCeti.isEilenbergMacLaneSpace_killHomotopyGroups`).
 
-The stages are stated for an arbitrary surjection `ψ`, so later constructions can work with this
+The stages are stated for an arbitrary surjection $`\psi`, so later constructions can work with this
 specific model. The construction uses the Hurewicz theorem with integer coefficients, which is
-stated for spaces in the lowest universe, so `A` is a type in `Type`.
+stated for spaces in the lowest universe, so $`A` is a type in {lean}`Type`.
 
 ## Main definitions
 
-* `TauCeti.EilenbergMacLane.presentation A n ψ`: the wedge with an `(n + 3)`-cell attached along
-  every map in the kernel of `ψ`.
+* {forward_lean (ns := TauCeti.EilenbergMacLane)}`TauCeti.EilenbergMacLane.presentation A n ψ`:
+  the wedge with an $`(n + 3)`-cell attached along every map in the kernel of $`\psi`.
 
 ## Main results
 
-* `TauCeti.EilenbergMacLane.subsingleton_homotopyGroup_presentation`: the presentation complex is
-  `(n + 1)`-connected, in particular path connected
-  (`TauCeti.EilenbergMacLane.pathConnectedSpace_presentation`).
-* `TauCeti.EilenbergMacLane.ker_singularHomologyMap_presentation`: attaching the relation cells
-  kills exactly the kernel of `ψ` in `Hₙ₊₂`.
-* `TauCeti.EilenbergMacLane.nonempty_homotopyGroup_presentation_mulEquiv`: for surjective `ψ`, the
-  presentation complex has `πₙ₊₂ ≅ A`.
-* `TauCeti.EilenbergMacLane.isEilenbergMacLaneSpace_killHomotopyGroups_presentation`: killing its
-  higher homotopy groups gives a `K(A, n + 2)`.
-* `TauCeti.exists_isEilenbergMacLaneSpace`: every abelian group `A` has a Hausdorff `K(A, n + 2)`
-  for every `n`.
+* {forward}`TauCeti.EilenbergMacLane.subsingleton_homotopyGroup_presentation`: the presentation
+  complex is $`(n + 1)`-connected, in particular path connected
+  ({forward}`TauCeti.EilenbergMacLane.pathConnectedSpace_presentation`).
+* {forward}`TauCeti.EilenbergMacLane.ker_singularHomologyMap_presentation`: attaching the relation
+  cells kills exactly the kernel of $`\psi` in $`H_{n+2}`.
+* {forward}`TauCeti.EilenbergMacLane.nonempty_homotopyGroup_presentation_mulEquiv`: for surjective
+  $`\psi`, the presentation complex has $`\pi_{n+2} \cong A`.
+* {forward}`TauCeti.EilenbergMacLane.isEilenbergMacLaneSpace_killHomotopyGroups_presentation`:
+  killing its higher homotopy groups gives a $`K(A, n + 2)`.
+* {forward}`TauCeti.exists_isEilenbergMacLaneSpace`: every abelian group $`A` has a Hausdorff
+  $`K(A, n + 2)` for every $`n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 2.2, Example 2.40 (Moore spaces from a presentation), and Section 4.2, Theorem 4.32
   (the Hurewicz theorem) and the construction of Eilenberg--Mac Lane spaces preceding
   Proposition 4.30.
@@ -83,19 +89,20 @@ namespace EilenbergMacLane
 
 variable (A : Type) (n : ℕ)
 
-/-- Integral singular homology in degree `k`, as a functor. -/
+/-- Integral singular homology in degree {lean}`k`, as a functor. -/
 private abbrev H (k : ℕ) : TopCat.{0} ⥤ ModuleCat.{0} ℤ :=
   (singularHomologyFunctor (ModuleCat.{0} ℤ) k).obj (ModuleCat.of ℤ ℤ)
 
-/-- The generator `[Sⁿ⁺²]` of the integral homology of the sphere `TopCat.diskBoundary (n + 3)`. -/
+/-- The generator $`[S^{n+2}]` of the integral homology of the sphere
+{lean}`TopCat.diskBoundary (n + 3)`. -/
 private abbrev sphereClass : (H (n + 2)).obj (TopCat.diskBoundary.{0} (n + 3)) :=
   (reducedSingularHomologyι (ModuleCat.of ℤ ℤ) (n + 2)).app (TopCat.diskBoundary.{0} (n + 3))
     ((reducedSingularHomologyTopCatSphereIso (ModuleCat.of ℤ ℤ) (n + 2)).inv 1)
 
 variable [AddCommGroup A]
 
-/-- **The homology of the wedge surjects onto `A`.** There is a surjection `Hₙ₊₂(W; ℤ) → A` from
-the homology of the wedge of `(n + 2)`-spheres. -/
+/-- *The homology of the wedge surjects onto {lean}`A`.* There is a surjection
+$`H_{n+2}(W; \mathbb{Z}) \to A` from the homology of the wedge of $`(n + 2)`-spheres. -/
 theorem exists_surjective_singularHomology_wedge :
     ∃ ψ : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj (ModuleCat.of ℤ ℤ)).obj
       (sphereWedge A (n + 2)) →ₗ[ℤ] A, Function.Surjective ψ := by
@@ -116,21 +123,22 @@ theorem exists_surjective_singularHomology_wedge :
 variable (ψ : ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj (ModuleCat.of ℤ ℤ)).obj
   (sphereWedge A (n + 2)) →ₗ[ℤ] A)
 
-/-- The relations of the presentation: the maps `g : Sⁿ⁺² → W` into the wedge of spheres whose class
-`g_*[Sⁿ⁺²]` lies in the kernel of `ψ`. -/
+/-- The relations of the presentation: the maps $`g : S^{n+2} \to W` into the wedge of spheres whose
+class $`g_*[S^{n+2}]` lies in the kernel of {lean}`ψ`. -/
 abbrev Relation : Type :=
   {g : TopCat.diskBoundary.{0} (n + 3) ⟶ sphereWedge A (n + 2) //
     ψ ((((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj (ModuleCat.of ℤ ℤ)).map g).hom
       ((reducedSingularHomologyι (ModuleCat.of ℤ ℤ) (n + 2)).app (TopCat.diskBoundary.{0} (n + 3))
         ((reducedSingularHomologyTopCatSphereIso (ModuleCat.of ℤ ℤ) (n + 2)).inv 1))) = 0}
 
-/-- The relations of the presentation, as attaching maps of `(n + 3)`-cells. -/
+/-- The relations of the presentation, as attaching maps of $`(n + 3)`-cells. -/
 abbrev relationAttach (r : Relation A n ψ) :
     TopCat.diskBoundary.{0} (n + 3) ⟶ sphereWedge A (n + 2) :=
   r.val
 
-/-- **The presentation complex.** The wedge of `(n + 2)`-spheres indexed by `A`, with an
-`(n + 3)`-cell attached along every map `Sⁿ⁺² → W` whose class lies in the kernel of `ψ`. -/
+/-- *The presentation complex.* The wedge of $`(n + 2)`-spheres indexed by {lean}`A`, with an
+$`(n + 3)`-cell attached along every map $`S^{n+2} \to W` whose class lies in the kernel of
+{lean}`ψ`. -/
 abbrev presentation : TopCat.{0} :=
   cellAttachment (relationAttach A n ψ)
 
@@ -138,7 +146,7 @@ abbrev presentation : TopCat.{0} :=
 abbrev presentationBase : presentation A n ψ :=
   cellAttachmentIncl (relationAttach A n ψ) (sphereWedgeBase A (n + 2))
 
-/-- **The presentation complex is `(n + 1)`-connected.** -/
+/-- *The presentation complex is $`(n + 1)`-connected.* -/
 theorem subsingleton_homotopyGroup_presentation (k : ℕ) (hk : k < n + 2) :
     Subsingleton (π_ k (presentation A n ψ) (presentationBase A n ψ)) :=
   have := subsingleton_homotopyGroup_sphereWedge A (n + 1) (Nat.le_of_lt_succ hk)
@@ -150,9 +158,9 @@ of spheres by attaching cells. -/
 instance pathConnectedSpace_presentation : PathConnectedSpace (presentation A n ψ) :=
   pathConnectedSpace_cellAttachment (relationAttach A n ψ)
 
-/-- **Attaching the relation cells kills exactly the kernel of `ψ` in `Hₙ₊₂`.** The kernel of the
-map `Hₙ₊₂(W; ℤ) → Hₙ₊₂(Y; ℤ)` induced by the inclusion of the wedge into the presentation complex
-is the kernel of `ψ`. -/
+/-- *Attaching the relation cells kills exactly the kernel of {lean}`ψ` in $`H_{n+2}`.* The kernel
+of the map $`H_{n+2}(W; \mathbb{Z}) \to H_{n+2}(Y; \mathbb{Z})` induced by the inclusion of the
+wedge into the presentation complex is the kernel of {lean}`ψ`. -/
 theorem ker_singularHomologyMap_presentation :
     LinearMap.ker (((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj
       (ModuleCat.of ℤ ℤ)).map (cellAttachmentIncl (relationAttach A n ψ))).hom =
@@ -174,8 +182,9 @@ theorem ker_singularHomologyMap_presentation :
   exact (GenLoop.singularHomologyMap_diskBoundaryMap_mem_iff p _).1
     (Submodule.subset_span ⟨⟨GenLoop.diskBoundaryMap p, LinearMap.mem_ker.1 hr⟩, rfl⟩)
 
-/-- **The presentation complex has `πₙ₊₂ ≅ A`.** For a surjection `ψ : Hₙ₊₂(W; ℤ) → A`, the
-`(n + 2)`-nd homotopy group of the presentation complex is isomorphic to `A`. -/
+/-- *The presentation complex has $`\pi_{n+2} \cong A`.* For a surjection
+$`\psi : H_{n+2}(W; \mathbb{Z}) \to A`, the $`(n + 2)`-nd homotopy group of the presentation complex
+is isomorphic to {lean}`A`. -/
 theorem nonempty_homotopyGroup_presentation_mulEquiv (hψ : Function.Surjective ψ) :
     Nonempty (π_ (n + 2) (presentation A n ψ) (presentationBase A n ψ) ≃* Multiplicative A) := by
   let f := (H (n + 2)).map (cellAttachmentIncl (relationAttach A n ψ))
@@ -189,10 +198,10 @@ theorem nonempty_homotopyGroup_presentation_mulEquiv (hψ : Function.Surjective 
     ((HomotopyGroup.hurewiczAddEquiv (subsingleton_homotopyGroup_presentation A n ψ)).trans
       e.toAddEquiv)⟩
 
-/-- **Killing the higher homotopy groups of the presentation complex gives a `K(A, n + 2)`.** For a
-surjection `ψ : Hₙ₊₂(W; ℤ) → A`, attaching cells of dimension at least `n + 4` to the presentation
-complex to kill its homotopy groups above dimension `n + 2` gives an Eilenberg--Mac Lane space of
-type `K(A, n + 2)`. -/
+/-- *Killing the higher homotopy groups of the presentation complex gives a $`K(A, n + 2)`.* For a
+surjection $`\psi : H_{n+2}(W; \mathbb{Z}) \to A`, attaching cells of dimension at least $`n + 4` to
+the presentation complex to kill its homotopy groups above dimension $`n + 2` gives an
+Eilenberg--Mac Lane space of type $`K(A, n + 2)`. -/
 theorem isEilenbergMacLaneSpace_killHomotopyGroups_presentation (hψ : Function.Surjective ψ) :
     IsEilenbergMacLaneSpace (Multiplicative A) (n + 2)
       (killHomotopyGroups (n + 3) (presentation A n ψ) (presentationBase A n ψ))
@@ -206,11 +215,11 @@ theorem isEilenbergMacLaneSpace_killHomotopyGroups_presentation (hψ : Function.
 end EilenbergMacLane
 
 open EilenbergMacLane in
-/-- **Every abelian group has a `K(A, n + 2)`.** For an abelian group `A` and every `n`, there is a
-Hausdorff based space whose homotopy groups vanish outside dimension `n + 2` and whose
-`(n + 2)`-nd homotopy group is isomorphic to `A`. It is obtained from a presentation of `A` by
-cells: a wedge of `(n + 2)`-spheres, `(n + 3)`-cells killing the relations, and cells of dimension
-at least `n + 4` killing the higher homotopy groups. -/
+/-- *Every abelian group has a $`K(A, n + 2)`.* For an abelian group {lean}`A` and every {lean}`n`,
+there is a Hausdorff based space whose homotopy groups vanish outside dimension $`n + 2` and whose
+$`(n + 2)`-nd homotopy group is isomorphic to {lean}`A`. It is obtained from a presentation of
+{lean}`A` by cells: a wedge of $`(n + 2)`-spheres, $`(n + 3)`-cells killing the relations, and cells
+of dimension at least $`n + 4` killing the higher homotopy groups. -/
 theorem exists_isEilenbergMacLaneSpace (A : Type) [AddCommGroup A] (n : ℕ) :
     ∃ (X : Type) (_ : TopologicalSpace X) (x : X), T2Space X ∧
       IsEilenbergMacLaneSpace (Multiplicative A) (n + 2) X x := by

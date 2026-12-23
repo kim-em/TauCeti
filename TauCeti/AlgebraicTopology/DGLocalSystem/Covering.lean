@@ -13,78 +13,85 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.TotallyDi
 public import TauCeti.Topology.Circle.DoubleCover
 public import TauCeti.Topology.Covering.AddCircle
 public import TauCeti.Topology.PathSpace.Moore.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG local system of a covering map
 
-Let `p : E → B` be a covering map and `b ∈ B`. Its unique Moore lifting function is transitive
-(`IsCoveringMap.isTransitive`), so the Moore loops at `b` act strictly on the fibre
-`F = p⁻¹(b)` and its normalized cubical chains form the DG local system `C_*(F)_Φ`
-(`TauCeti.liftingLocalSystem`). This file identifies that DG local system.
+Let $`p : E \to B` be a covering map and $`b \in B`. Its unique Moore lifting function is transitive
+({name}`IsCoveringMap.isTransitive`), so the Moore loops at $`b` act strictly on the fibre
+$`F = p^{-1}(b)` and its normalized cubical chains form the DG local system $`C_*(F)_\Phi`
+({name}`TauCeti.liftingLocalSystem`). This file identifies that DG local system.
 
 The fibre of a covering map is discrete, so its chains vanish in positive dimension and
-`C_*(F)_Φ` is concentrated in degree zero
-(`IsCoveringMap.isConcentratedInDegreeZero_liftingLocalSystem`): it is the free module `R[F]` on
-the sheets, and a Moore loop acts on a sheet by lifting the loop from it, that is by monodromy
-(`IsCoveringMap.coe_fiberAct_eq_monodromy`). So `C_*(F)_Φ` is the DG local system of the
-classical **permutation local system** of the covering, whose fibre over `x` is the free module on
-`p⁻¹(x)` with transport the linear extension of monodromy
-(`IsCoveringMap.liftingLocalSystemPermutationIso`, on the classical side
-`IsCoveringMap.permutationLocalSystem` and `TauCeti.classicalDGLocalSystem`). In other words, the DG
-local system of a covering map is the permutation module of the monodromy action of `π₁(B, b)` on
-the fibre, placed in degree zero.
+$`C_*(F)_\Phi` is concentrated in degree zero
+({forward}`IsCoveringMap.isConcentratedInDegreeZero_liftingLocalSystem`): it is the free module
+$`R[F]` on the sheets, and a Moore loop acts on a sheet by lifting the loop from it, that is by
+monodromy ({name}`IsCoveringMap.coe_fiberAct_eq_monodromy`). So $`C_*(F)_\Phi` is the DG local
+system of the classical *permutation local system* of the covering, whose fibre over $`x` is the
+free module on $`p^{-1}(x)` with transport the linear extension of monodromy
+({forward}`IsCoveringMap.liftingLocalSystemPermutationIso`, on the classical side
+{name}`IsCoveringMap.permutationLocalSystem` and {name}`TauCeti.classicalDGLocalSystem`). In other
+words, the DG local system of a covering map is the permutation module of the monodromy action of
+$`\pi_1(B, b)` on the fibre, placed in degree zero.
 
-For the double cover `z ↦ z²` of the circle, the lift of the loop `t ↦ exp(2πit)` from `1` is the
-half turn `t ↦ exp(πit)`, which ends at `-1`; so the generator of `π₁(S¹)` exchanges the two
-sheets `±1` (`Circle.coe_monodromy_sq_expLoop`, in `TauCeti.Topology.Circle.DoubleCover`), and it
-acts on the point chains of `C_*(F)_Φ` by swapping `[1]` and `[-1]`
-(`Circle.representation_liftingLocalSystem_sq`). The DG local system of this cover is the rank-two
-permutation module `R[ℤ/2]` with the generator acting by the swap, not the trivial module and not
-the rank-one sign representation.
+For the double cover $`z \mapsto z^2` of the circle, the lift of the loop
+$`t \mapsto \exp(2\pi i t)` from $`1` is the half turn $`t \mapsto \exp(\pi i t)`, which ends at
+$`-1`; so the generator of $`\pi_1(S^1)` exchanges the two sheets $`\pm1`
+({name}`Circle.coe_monodromy_sq_expLoop`, in {module}`TauCeti.Topology.Circle.DoubleCover`), and it
+acts on the point chains of $`C_*(F)_\Phi` by swapping $`[1]` and $`[-1]`
+({forward}`Circle.representation_liftingLocalSystem_sq`). The DG local system of this cover is the
+rank-two permutation module $`R[\mathbb{Z}/2]` with the generator acting by the swap, not the
+trivial module and not the rank-one sign representation.
 
-In the basis of points of the fibre (`IsCoveringMap.liftingLocalSystemEquiv`), the point chain of
-a Moore loop `ω` moves each point of the fibre to the end of its lift along `ω`
-(`IsCoveringMap.op_cubicalChainPoint_smul_liftingLocalSystemEquiv`), and a class
-`g ∈ π₁(B, b)` acts through Mathlib's monodromy permutation `IsCoveringMap.monodromyPerm`
-(`IsCoveringMap.representation_liftingLocalSystemEquiv_single`), that is, by the linear extension
-of the monodromy permutation (`IsCoveringMap.representation_comp_liftingLocalSystemEquiv`). For
-the double cover `x ↦ 2 • x` of the circle `ℝ ⧸ ℤ` (`TauCeti.addCircleDoubleCover`), whose fibre
-over `0` is `{0, 1 / 2}`, the generator swaps the two basis vectors
-(`TauCeti.representation_liftingLocalSystemEquiv_addCircleDoubleCover`).
+In the basis of points of the fibre ({forward}`IsCoveringMap.liftingLocalSystemEquiv`), the point
+chain of a Moore loop $`\omega` moves each point of the fibre to the end of its lift along $`\omega`
+({forward}`IsCoveringMap.op_cubicalChainPoint_smul_liftingLocalSystemEquiv`), and a class
+$`g \in \pi_1(B, b)` acts through Mathlib's monodromy permutation
+{name}`IsCoveringMap.monodromyPerm`
+({forward}`IsCoveringMap.representation_liftingLocalSystemEquiv_single`), that is, by the linear
+extension of the monodromy permutation
+({forward}`IsCoveringMap.representation_comp_liftingLocalSystemEquiv`). For the double cover
+$`x \mapsto 2 \cdot x` of the circle $`\mathbb{R} / \mathbb{Z}`
+({name}`TauCeti.addCircleDoubleCover`), whose fibre over $`0` is $`\{0, 1 / 2\}`, the generator
+swaps the two basis vectors
+({forward}`TauCeti.representation_liftingLocalSystemEquiv_addCircleDoubleCover`).
 
 ## Main definitions
 
-* `IsCoveringMap.liftingLocalSystemPermutationIso`: the DG local system of a covering map is the DG
-  local system of its permutation local system.
-* `IsCoveringMap.liftingLocalSystemEquiv`: the DG local system of a covering map is, as a module,
-  the free module on the points of the fibre.
+* {forward}`IsCoveringMap.liftingLocalSystemPermutationIso`: the DG local system of a covering map
+  is the DG local system of its permutation local system.
+* {forward}`IsCoveringMap.liftingLocalSystemEquiv`: the DG local system of a covering map is, as a
+  module, the free module on the points of the fibre.
 
 ## Main results
 
-* `IsCoveringMap.isConcentratedInDegreeZero_liftingLocalSystem`: the DG local system of a covering
-  map is concentrated in degree zero.
-* `IsCoveringMap.liftingLocalSystemPermutationIso_hom_apply_lof_ofCube_point`: the identification
-  sends the `0`-chain of a sheet to that sheet.
-* `IsCoveringMap.liftingLocalSystemPermutationIso_inv_apply_single`: conversely, its inverse sends a
-  sheet to the `0`-chain of that sheet.
-* `Circle.representation_liftingLocalSystem_sq`: for the double cover of the circle, the generator
-  of the fundamental group exchanges the two point chains of the DG local system.
-* `IsCoveringMap.op_cubicalChainPoint_smul_liftingLocalSystemEquiv`: a Moore loop acts on the
-  basis of points by lifting.
-* `IsCoveringMap.representation_liftingLocalSystemEquiv_single`,
-  `IsCoveringMap.representation_comp_liftingLocalSystemEquiv`: the representation of the
+* {forward}`IsCoveringMap.isConcentratedInDegreeZero_liftingLocalSystem`: the DG local system of a
+  covering map is concentrated in degree zero.
+* {forward}`IsCoveringMap.liftingLocalSystemPermutationIso_hom_apply_lof_ofCube_point`: the
+  identification sends the $`0`-chain of a sheet to that sheet.
+* {forward}`IsCoveringMap.liftingLocalSystemPermutationIso_inv_apply_single`: conversely, its
+  inverse sends a sheet to the $`0`-chain of that sheet.
+* {forward}`Circle.representation_liftingLocalSystem_sq`: for the double cover of the circle, the
+  generator of the fundamental group exchanges the two point chains of the DG local system.
+* {forward}`IsCoveringMap.op_cubicalChainPoint_smul_liftingLocalSystemEquiv`: a Moore loop acts on
+  the basis of points by lifting.
+* {forward}`IsCoveringMap.representation_liftingLocalSystemEquiv_single`,
+  {forward}`IsCoveringMap.representation_comp_liftingLocalSystemEquiv`: the representation of the
   fundamental group on it is the permutation representation of the monodromy.
-* `IsCoveringMap.map_range_representation_sub_one_liftingLocalSystemEquiv`,
-  `IsCoveringMap.map_ker_representation_sub_one_liftingLocalSystemEquiv`: so its coinvariant
-  relations and invariants are those of the permutation module of the monodromy.
-* `TauCeti.representation_liftingLocalSystemEquiv_addCircleDoubleCover`: for the double cover of
-  `ℝ ⧸ ℤ`, the generator swaps the two basis vectors.
+* {forward}`IsCoveringMap.map_range_representation_sub_one_liftingLocalSystemEquiv`,
+  {forward}`IsCoveringMap.map_ker_representation_sub_one_liftingLocalSystemEquiv`: so its
+  coinvariant relations and invariants are those of the permutation module of the monodromy.
+* {forward}`TauCeti.representation_liftingLocalSystemEquiv_addCircleDoubleCover`: for the double
+  cover of $`\mathbb{R} / \mathbb{Z}`, the generator swaps the two basis vectors.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.3 (the monodromy action
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.3 (the monodromy action
   on the fibre of a covering) and Section 3.H.
 -/
 
@@ -103,7 +110,7 @@ section Degree
 variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {p : C(E, B)}
   (hp : IsCoveringMap p) (R : Type*) [CommRing R]
 
-/-- **The DG local system of a covering map is concentrated in degree zero**: its fibre is
+/-- *The DG local system of a covering map is concentrated in degree zero*: its fibre is
 discrete, so its chains of positive dimension vanish. -/
 theorem isConcentratedInDegreeZero_liftingLocalSystem (Φ : MooreLiftingFunction p) (b : B) :
     (liftingLocalSystem (R := R) (hp.isTransitive Φ) b).IsConcentratedInDegreeZero :=
@@ -114,8 +121,8 @@ theorem isConcentratedInDegreeZero_liftingLocalSystem (Φ : MooreLiftingFunction
 
 variable (Φ : MooreLiftingFunction p) (b : B)
 
-/-- **The DG local system of a covering map is the free module on the fibre**: the basis vector at a
-point `f` of the fibre is its point chain. -/
+/-- *The DG local system of a covering map is the free module on the fibre*: the basis vector at a
+point $`f` of the fibre is its point chain. -/
 def liftingLocalSystemEquiv :
     ({e // p e = b} →₀ R) ≃ₗ[R] liftingLocalSystem (R := R) (hp.isTransitive Φ) b :=
   have : DiscreteTopology {e // p e = b} := (hp b).discreteTopology_fiber
@@ -132,9 +139,9 @@ theorem liftingLocalSystemEquiv_single (f : {e // p e = b}) (r : R) :
   rw [liftingLocalSystemEquiv, cubicalChainModuleFinsuppEquiv_symm_single,
     cubicalChainModulePoint_def]
 
-/-- **A Moore loop acts on the fibre of a covering map by lifting**: the point chain of a Moore loop
-`ω` at `b` acts on the DG local system, read in the basis of points of the fibre, by sending each
-point `f` to the end of the lift of `ω` from `f`. -/
+/-- *A Moore loop acts on the fibre of a covering map by lifting*: the point chain of a Moore loop
+{lean}`ω` at {lean}`b` acts on the DG local system, read in the basis of points of the fibre, by
+sending each point $`f` to the end of the lift of {lean}`ω` from $`f`. -/
 theorem op_cubicalChainPoint_smul_liftingLocalSystemEquiv (ω : MooreLoopSpace B b)
     (x : {e // p e = b} →₀ R) :
     letI := (hp.isTransitive Φ).mulAction b
@@ -155,10 +162,10 @@ section Basis
 variable {E : Type u} {B : TopCat.{u}} [TopologicalSpace E] {p : C(E, B)} (hp : IsCoveringMap p)
   (Φ : MooreLiftingFunction p) (b : B) {R : Type u} [CommRing R]
 
-/-- **The DG local system of a covering map is the permutation module of the monodromy**: the
-representation of `π₁(B, b)` through which the DG local system, concentrated in degree zero, is
-classical sends the basis vector at a point `f` of the fibre to the basis vector at the image of `f`
-under the monodromy permutation of the class. -/
+/-- *The DG local system of a covering map is the permutation module of the monodromy*: the
+representation of $`\pi_1(B, b)` through which the DG local system, concentrated in degree zero, is
+classical sends the basis vector at a point {lean}`f` of the fibre to the basis vector at the image
+of {lean}`f` under the monodromy permutation of the class. -/
 theorem representation_liftingLocalSystemEquiv_single (g : FundamentalGroup B b)
     (f : {e // p e = b}) (r : R) :
     (hp.isConcentratedInDegreeZero_liftingLocalSystem R Φ b).representation g
@@ -174,9 +181,9 @@ theorem representation_liftingLocalSystemEquiv_single (g : FundamentalGroup B b)
   congr 2
   exact Subtype.ext (hp.coe_fiberAct_eq_monodromyPerm Φ b f γ)
 
-/-- **The representation on the DG local system of a covering map is the permutation
-representation of the monodromy**: read in the basis of points of the fibre, a class `g` of
-`π₁(B, b)` acts by the linear extension of its monodromy permutation of the fibre. -/
+/-- *The representation on the DG local system of a covering map is the permutation
+representation of the monodromy*: read in the basis of points of the fibre, a class {lean}`g` of
+$`\pi_1(B, b)` acts by the linear extension of its monodromy permutation of the fibre. -/
 theorem representation_comp_liftingLocalSystemEquiv (g : FundamentalGroup B b) :
     (hp.isConcentratedInDegreeZero_liftingLocalSystem R Φ b).representation g ∘ₗ
         (hp.liftingLocalSystemEquiv R Φ b).toLinearMap =
@@ -187,10 +194,10 @@ theorem representation_comp_liftingLocalSystemEquiv (g : FundamentalGroup B b) :
     (congrArg (hp.liftingLocalSystemEquiv R Φ b)
       (by rw [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, coe_monodromyPerm]))
 
-/-- **The coinvariant relations of the DG local system of a covering map are those of the
-permutation module of the monodromy**: read in the basis of points of the fibre, the range of
-`ρ(g) - 1` is the range of `σ - 1`, for `σ` the linear extension of the monodromy permutation of
-`g`. -/
+/-- *The coinvariant relations of the DG local system of a covering map are those of the permutation
+module of the monodromy*: read in the basis of points of the fibre, the range of $`\rho(g) - 1` is
+the range of $`\sigma - 1`, for $`\sigma` the linear extension of the monodromy permutation of
+{lean}`g`. -/
 theorem map_range_representation_sub_one_liftingLocalSystemEquiv (g : FundamentalGroup B b) :
     (LinearMap.range ((hp.isConcentratedInDegreeZero_liftingLocalSystem R Φ b).representation g -
         1)).map ((hp.liftingLocalSystemEquiv R Φ b).symm : _ →ₗ[R] {e // p e = b} →₀ R) =
@@ -203,9 +210,9 @@ theorem map_range_representation_sub_one_liftingLocalSystemEquiv (g : Fundamenta
     hp.representation_comp_liftingLocalSystemEquiv, Module.End.one_eq_id, Module.End.one_eq_id,
     LinearMap.comp_id, LinearMap.id_comp]
 
-/-- **The invariants of the DG local system of a covering map are those of the permutation module
-of the monodromy**: read in the basis of points of the fibre, the kernel of `ρ(g) - 1` is the
-kernel of `σ - 1`, for `σ` the linear extension of the monodromy permutation of `g`. -/
+/-- *The invariants of the DG local system of a covering map are those of the permutation module of
+the monodromy*: read in the basis of points of the fibre, the kernel of $`\rho(g) - 1` is the kernel
+of $`\sigma - 1`, for $`\sigma` the linear extension of the monodromy permutation of {lean}`g`. -/
 theorem map_ker_representation_sub_one_liftingLocalSystemEquiv (g : FundamentalGroup B b) :
     (LinearMap.ker ((hp.isConcentratedInDegreeZero_liftingLocalSystem R Φ b).representation g -
         1)).map ((hp.liftingLocalSystemEquiv R Φ b).symm : _ →ₗ[R] {e // p e = b} →₀ R) =
@@ -227,9 +234,9 @@ section Permutation
 variable {E B : TopCat.{u}} {p : E ⟶ B} (hp : IsCoveringMap p) (R : Type u) [CommRing R]
   (Φ : MooreLiftingFunction p.hom) (b : B)
 
-/-- **A class of loops acts on the `0`-chain of a sheet by monodromy**: in the representation of
-`π₁(B, b)` on the DG local system of a covering map, a class `g` sends the `0`-chain of a sheet `f`
-over `b` to the `0`-chain of its image under the monodromy of `g`. -/
+/-- *A class of loops acts on the $`0`-chain of a sheet by monodromy*: in the representation of
+$`\pi_1(B, b)` on the DG local system of a covering map, a class {lean}`g` sends the $`0`-chain of a
+sheet {lean}`f` over {lean}`b` to the $`0`-chain of its image under the monodromy of {lean}`g`. -/
 @[simp]
 theorem representation_liftingLocalSystem_lof_ofCube_point (g : FundamentalGroup B b)
     (f : {e // p.hom e = b}) :
@@ -249,7 +256,7 @@ theorem representation_liftingLocalSystem_lof_ofCube_point (g : FundamentalGroup
   refine Subtype.ext ((hp.coe_fiberAct_eq_monodromyPerm Φ b f γ).trans ?_)
   rw [coe_monodromyPerm]
 
-/-- The chains on the fibre over `b` are the free module on the sheets over `b`. -/
+/-- The chains on the fibre over {lean}`b` are the free module on the sheets over {lean}`b`. -/
 private def chainEquiv :
     (liftingLocalSystem (R := R) (hp.isTransitive Φ) b : Type u) ≃ₗ[R]
       (hp.permutationLocalSystem R).obj (FundamentalGroupoid.mk b) :=
@@ -269,7 +276,7 @@ private theorem chainEquiv_lof_ofCube_point (f : {e // p.hom e = b}) :
     (cubicalChainModuleFinsuppEquiv_lof_ofCube_point (G := MooreLoopSpace B b) (R := R) f)).trans
     (Finsupp.domLCongr_single _ _ _)
 
-/-- The representation of `π₁(B, b)` on the DG local system of a covering map is the permutation
+/-- The representation of $`\pi_1(B, b)` on the DG local system of a covering map is the permutation
 representation of the monodromy action on the sheets. -/
 private def representationEquiv :
     (hp.isConcentratedInDegreeZero_liftingLocalSystem R Φ b).representation.Equiv
@@ -290,10 +297,10 @@ private def representationEquiv :
       exact congrArg (r • ·) ((LocalCoefficientSystem.monodromyRepresentation_apply _ b g _).trans
         (hp.permutationLocalSystem_map_single R g.asHom _ 1)).symm
 
-/-- **The DG local system of a covering map is its permutation local system**: the chains on the
-fibre of `p` over `b`, with the Moore loops acting through the lifting function, are the free
-module on the sheets over `b`, concentrated in degree zero, with a loop acting by the monodromy of
-its class. -/
+/-- *The DG local system of a covering map is its permutation local system*: the chains on the fibre
+of {lean}`p` over {lean}`b`, with the Moore loops acting through the lifting function, are the free
+module on the sheets over {lean}`b`, concentrated in degree zero, with a loop acting by the
+monodromy of its class. -/
 def liftingLocalSystemPermutationIso [PathConnectedSpace B] :
     liftingLocalSystem (R := R) (hp.isTransitive Φ) b ≅
       classicalDGLocalSystem b (hp.permutationLocalSystem R) :=
@@ -302,7 +309,7 @@ def liftingLocalSystemPermutationIso [PathConnectedSpace B] :
       (LocalCoefficientSystem.ofRepresentationIso b (representationEquiv hp R Φ b) ≪≫
         LocalCoefficientSystem.ofRepresentationMonodromyIso b (hp.permutationLocalSystem R))
 
-/-- **The identification sends the `0`-chain of a sheet to that sheet.** -/
+/-- *The identification sends the $`0`-chain of a sheet to that sheet.* -/
 @[simp]
 theorem liftingLocalSystemPermutationIso_hom_apply_lof_ofCube_point [PathConnectedSpace B]
     (f : {e // p.hom e = b}) :
@@ -323,7 +330,7 @@ theorem liftingLocalSystemPermutationIso_hom_apply_lof_ofCube_point [PathConnect
   exact (hmon _).trans ((LocalCoefficientSystem.ofRepresentationIso_hom_app_apply b _ _ _).trans
     (chainEquiv_lof_ofCube_point hp R Φ b f))
 
-/-- **The inverse identification sends a sheet to the `0`-chain of that sheet.** -/
+/-- *The inverse identification sends a sheet to the $`0`-chain of that sheet.* -/
 @[simp]
 theorem liftingLocalSystemPermutationIso_inv_apply_single [PathConnectedSpace B]
     (f : {e // p.hom e = b}) (r : R) :
@@ -349,10 +356,10 @@ namespace Circle
 
 open Real
 
-/-- **The DG local system of the double cover of the circle is the permutation module of the
-swap**: the generator of `π₁(S¹)`, the class of `t ↦ exp(2πit)`, sends the `0`-chain of the sheet
-`z` of the fibre of `z ↦ z²` over `1` to the `0`-chain of the sheet `-z`. So it exchanges the two
-point chains `[1]` and `[-1]`. -/
+/-- *The DG local system of the double cover of the circle is the permutation module of the swap*:
+the generator of $`\pi_1(S^1)`, the class of $`t \mapsto \exp(2\pi i t)`, sends the $`0`-chain of
+the sheet {lean}`z` of the fibre of $`z \mapsto z^2` over $`1` to the $`0`-chain of the sheet $`-z`.
+So it exchanges the two point chains $`[1]` and $`[-1]`. -/
 theorem representation_liftingLocalSystem_sq (z : Circle) (hz : z ^ 2 = 1) {R : Type}
     [CommRing R]
     (Φ : MooreLiftingFunction
@@ -372,13 +379,13 @@ end Circle
 
 namespace TauCeti
 
-/-! ### The double cover of `ℝ ⧸ ℤ` -/
+/-! ### The double cover of $`\mathbb{R} / \mathbb{Z}` -/
 
-/-- **The DG local system of the double cover of `ℝ ⧸ ℤ` is the permutation module of the
-fibre**: the generator of the fundamental group exchanges the basis vectors at the two points `0`
-and `1 / 2` of the fibre over `0`. So the DG local system is `R²` in degree zero with the generator
-acting by the swap, not by a sign. The target of the double cover is read in `TopCat`, where the
-DG local systems of a covering live. -/
+/-- *The DG local system of the double cover of $`\mathbb{R} / \mathbb{Z}` is the permutation module
+of the fibre*: the generator of the fundamental group exchanges the basis vectors at the two points
+$`0` and $`1 / 2` of the fibre over $`0`. So the DG local system is $`R^2` in degree zero with the
+generator acting by the swap, not by a sign. The target of the double cover is read in
+{name}`TopCat`, where the DG local systems of a covering live. -/
 theorem representation_liftingLocalSystemEquiv_addCircleDoubleCover {R : Type} [CommRing R]
     (Φ : MooreLiftingFunction (B := TopCat.of (AddCircle (1 : ℝ))) addCircleDoubleCover) (r : R) :
     let hM := isCoveringMap_addCircleDoubleCover.isConcentratedInDegreeZero_liftingLocalSystem R Φ

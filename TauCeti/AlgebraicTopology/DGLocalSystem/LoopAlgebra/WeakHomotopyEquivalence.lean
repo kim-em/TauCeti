@@ -8,23 +8,28 @@ module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Restriction.Regular
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The loop chains along a weak homotopy equivalence of Moore loop spaces
 
-A map `φ : B → B'` with `φ b = b'` induces the morphism `C_*(Ωφ)` of chain algebras of Moore loops
-(`TauCeti.loopChainMap`), and so a morphism of right DG modules over `C_*(Ω_b B)`, from the loop
-chains at `b` acting on themselves to the loop chains at `b'` restricted along `C_*(Ωφ)`
-(`TauCeti.DGAlgHom.toRestrictScalars`). When the Moore loop map `Ωφ : Ω_b B → Ω_{b'} B'` is a weak
-homotopy equivalence, it induces a quasi-isomorphism of cubical chains (in the namespace
-`ContinuousMap.IsWeakHomotopyEquivalence`,
-`exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq`), so this morphism of right DG
-modules is a quasi-isomorphism.
+A map $`\varphi : B \to B'` with $`\varphi b = b'` induces the morphism $`C_*(\Omega\varphi)` of
+chain algebras of Moore loops ({name}`TauCeti.loopChainMap`), and so a morphism of right DG modules
+over $`C_*(\Omega_b B)`, from the loop chains at $`b` acting on themselves to the loop chains at
+$`b'` restricted along $`C_*(\Omega\varphi)` ({name}`TauCeti.DGAlgHom.toRestrictScalars`). When the
+Moore loop map $`\Omega\varphi : \Omega_b B \to \Omega_{b'} B'` is a weak homotopy equivalence, it
+induces a quasi-isomorphism of cubical chains (in the namespace
+{name}`ContinuousMap.IsWeakHomotopyEquivalence`,
+{name (full := ContinuousMap.IsWeakHomotopyEquivalence.exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq)}`exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq`),
+so this morphism of right DG modules is a quasi-isomorphism.
 
 ## Main results
 
-* `TauCeti.isQuasiIso_toRestrictScalars_loopChainMap`: `C_*(Ωφ)` is a quasi-isomorphism of right
-  modules over the loop chains at `b` when `Ωφ` is a weak homotopy equivalence.
+* {forward}`TauCeti.isQuasiIso_toRestrictScalars_loopChainMap`: $`C_*(\Omega\varphi)` is a
+  quasi-isomorphism of right modules over the loop chains at $`b` when $`\Omega\varphi` is a weak
+  homotopy equivalence.
 -/
 
 public section
@@ -36,9 +41,10 @@ namespace TauCeti
 variable {B B' : Type u} [TopologicalSpace B] [TopologicalSpace B'] {b : B} {b' : B'} (R : Type u)
   [CommRing R]
 
-/-- **`C_*(Ωφ)` is a quasi-isomorphism of right modules over the loop chains at `b`** when the Moore
-loop map `Ωφ : Ω_b B → Ω_{b'} B'` is a weak homotopy equivalence: from the loop chains at `b`
-acting on themselves to the loop chains at `b'` restricted along `C_*(Ωφ)`. -/
+/-- *$`C_*(\Omega\varphi)` is a quasi-isomorphism of right modules over the loop chains at
+{lean}`b`* when the Moore loop map $`\Omega\varphi : \Omega_b B \to \Omega_{b'} B'` is a weak
+homotopy equivalence: from the loop chains at {lean}`b` acting on themselves to the loop chains at
+{lean}`b'` restricted along $`C_*(\Omega\varphi)`. -/
 theorem isQuasiIso_toRestrictScalars_loopChainMap (φ : C(B, B')) (hb : φ b = b')
     (hφ : (MooreLoopSpace.map φ hb).toContinuousMap.IsWeakHomotopyEquivalence) :
     (loopChainMap R φ hb).toRestrictScalars.IsQuasiIso :=

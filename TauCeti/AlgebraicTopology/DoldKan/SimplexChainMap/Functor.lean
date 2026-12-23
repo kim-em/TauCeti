@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.DoldKan.SimplexChainMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the normalized-chain model
 
 A cochain map induces a map of the normalized-simplex-chain models by
 postcomposition. This operation commutes with simplicial pullback, so the models
-form the functor `CochainComplex.simplexChainMapsFunctor`. It allows chain-level
+form the functor {forward}`CochainComplex.simplexChainMapsFunctor`. It allows chain-level
 constructions, such as signed vertex reversal, to be natural in the coefficient
 complex without passing through the abstract Dold–Kan equivalence.
 -/
@@ -102,7 +105,7 @@ lemma simplexChainMapsFunctor_obj_obj (K : CochainComplex (ModuleCat.{v} R) ℤ)
   (rfl)
 
 /-- After the canonical identification of simplices, simplicial operators on a value of the
-functor act by `CochainComplex.SimplexChainMap.map`. -/
+functor act by {name}`CochainComplex.SimplexChainMap.map`. -/
 @[simp]
 lemma simplexChainMapsFunctor_obj_map_apply {Δ Δ' : SimplexCategoryᵒᵖ} (θ : Δ ⟶ Δ')
     (g : ((simplexChainMapsFunctor R).obj K).obj Δ) :

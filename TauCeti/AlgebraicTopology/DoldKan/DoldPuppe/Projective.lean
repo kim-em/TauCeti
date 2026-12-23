@@ -7,15 +7,19 @@ module
 
 public import Mathlib.Algebra.Homology.DerivedCategory.KProjective
 public import TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resolution independence of the Dold–Puppe functor
 
-In an abelian category `C`, quasi-isomorphisms between degreewise projective chain complexes are
-chain homotopy equivalences, and `CategoryTheory.Functor.doldPuppeFunctor F` preserves chain
-homotopy equivalences for any functor `F : C ⥤ D` (not necessarily additive). Hence
-`F.doldPuppeFunctor` sends quasi-isomorphisms between degreewise projective chain complexes to
-quasi-isomorphisms (`CategoryTheory.Functor.quasiIso_doldPuppeFunctor_map_of_projective`).
+In an abelian category $`C`, quasi-isomorphisms between degreewise projective chain complexes are
+chain homotopy equivalences, and {name}`CategoryTheory.Functor.doldPuppeFunctor` applied to $`F`
+preserves chain homotopy equivalences for any functor $`F \colon C \to D` (not necessarily
+additive). Hence {name}`CategoryTheory.Functor.doldPuppeFunctor` of $`F` sends quasi-isomorphisms
+between degreewise projective chain complexes to quasi-isomorphisms
+({forward}`CategoryTheory.Functor.quasiIso_doldPuppeFunctor_map_of_projective`).
 -/
 
 public noncomputable section
@@ -31,10 +35,10 @@ section AbelianDoldPuppe
 variable {C : Type u} [Category.{v} C] [Abelian C]
 variable {D : Type u'} [Category.{v'} D] [Preadditive D] [CategoryWithHomology D]
 
-/-- **Resolution independence of the Dold–Puppe construction**: in an abelian category `C`, if
-`P` and `Q` are degreewise projective chain complexes and `f : P ⟶ Q` is a quasi-isomorphism, then
-for *any* functor `F : C ⥤ D` (not necessarily additive), `F.doldPuppeFunctor.map f` is a
-quasi-isomorphism. -/
+/-- *Resolution independence of the Dold–Puppe construction*: in an abelian category {lean}`C`, if
+{lean}`P` and {lean}`Q` are degreewise projective chain complexes and $`f : P \longrightarrow Q` is
+a quasi-isomorphism, then for _any_ functor {lean}`F : C ⥤ D` (not necessarily additive),
+{lean}`F.doldPuppeFunctor.map f` is a quasi-isomorphism. -/
 theorem Functor.quasiIso_doldPuppeFunctor_map_of_projective (F : C ⥤ D)
     {P Q : ChainComplex C ℕ} [∀ n, Projective (P.X n)] [∀ n, Projective (Q.X n)]
     (f : P ⟶ Q) [hf : QuasiIso f] :

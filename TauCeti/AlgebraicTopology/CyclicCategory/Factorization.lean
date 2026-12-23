@@ -10,32 +10,39 @@ import Mathlib.Data.ZMod.Basic
 import Mathlib.Order.Int.LeastGreatest
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique factorisation in the cyclic category
 
-Every morphism `[m] ⟶ [n]` of the paracyclic category `Λ_∞` is uniquely a power `τ_m ^ j`
-(`j : ℤ`) of the cyclic operator followed by a morphism of the simplex category `Δ`, and every
-morphism `[m] ⟶ [n]` of Connes' cyclic category `Λ` is uniquely `τ_m ^ k` (`k : ℤ/(m + 1)`)
-followed by a morphism of `Δ`:
-`Λ_∞([m], [n]) ≃ ℤ × Δ([m], [n])` and `Λ([m], [n]) ≃ ℤ/(m + 1) × Δ([m], [n])`.
+Every morphism $`[m] \longrightarrow [n]` of the paracyclic category $`\Lambda_{\infty}` is uniquely
+a power $`\tau_m^j` ($`j : \mathbb{Z}`) of the cyclic operator followed by a morphism of the simplex
+category $`\Delta`, and every morphism $`[m] \longrightarrow [n]` of Connes' cyclic category
+$`\Lambda` is uniquely $`\tau_m^k` ($`k : \mathbb{Z}/(m + 1)`) followed by a morphism of $`\Delta`:
+$`\Lambda_{\infty}([m], [n]) \simeq \mathbb{Z} \times \Delta([m], [n])` and
+$`\Lambda([m], [n]) \simeq \mathbb{Z}/(m + 1) \times \Delta([m], [n])`.
 
-For `f : [m] ⟶ [n]` in `Λ_∞`, the exponent is the least `j : ℤ` with `0 ≤ f j`
-(`TauCeti.ParacyclicCategory.rotationIndex`); then `f` sends `j, …, j + m` into `0, …, n`, and
-the morphism of `Δ` is `r ↦ f (j + r)` (`TauCeti.ParacyclicCategory.simplexPart`).
+For $`f : [m] \longrightarrow [n]` in $`\Lambda_{\infty}`, the exponent is the least
+$`j : \mathbb{Z}` with $`0 \le f j` ({forward}`TauCeti.ParacyclicCategory.rotationIndex`); then $`f`
+sends $`j, \ldots, j + m` into $`0, \ldots, n`, and the morphism of $`\Delta` is
+$`r \mapsto f (j + r)` ({forward}`TauCeti.ParacyclicCategory.simplexPart`).
 
 ## Main definitions and results
 
-* `TauCeti.ParacyclicCategory.homEquiv`: `Λ_∞([m], [n]) ≃ ℤ × Δ([m], [n])`, inverse to
-  `(j, φ) ↦ τ_m ^ j ≫ φ`.
-* `TauCeti.CyclicCategory.homEquiv`: `Λ([m], [n]) ≃ ZMod (m + 1) × Δ([m], [n])`, inverse to
-  `(k, φ) ↦ τ_m ^ k ≫ φ`.
-* `TauCeti.CyclicCategory.existsUnique_factorization`: every morphism of `Λ` is uniquely a cyclic
-  automorphism followed by a morphism of `Δ`.
+* {forward}`TauCeti.ParacyclicCategory.homEquiv`:
+  $`\Lambda_{\infty}([m], [n]) \simeq \mathbb{Z} \times \Delta([m], [n])`, inverse to
+  $`(j, \varphi) \mapsto \tau_m^j \gg \varphi`.
+* {forward}`TauCeti.CyclicCategory.homEquiv`:
+  $`\Lambda([m], [n]) \simeq \operatorname{ZMod}(m + 1) \times \Delta([m], [n])`, inverse to
+  $`(k, \varphi) \mapsto \tau_m^k \gg \varphi`.
+* {forward}`TauCeti.CyclicCategory.existsUnique_factorization`: every morphism of $`\Lambda` is
+  uniquely a cyclic automorphism followed by a morphism of $`\Delta`.
 
 ## References
 
-* T. Nikolaus and P. Scholze, *On topological cyclic homology*, Acta Math. 221 (2018) 203-409,
+* T. Nikolaus and P. Scholze, _On topological cyclic homology_, Acta Math. 221 (2018) 203-409,
   Appendix B.
 -/
 
@@ -49,7 +56,7 @@ namespace ParacyclicCategory
 
 variable {m n : ℕ}
 
-/-- The set of `z : ℤ` with `0 ≤ f z` is bounded below. -/
+/-- The set of $`z : \mathbb{Z}` with {lean}`0 ≤ f z` is bounded below. -/
 private lemma rotationIndex_bdd (f : mk m ⟶ mk n) :
     ∀ z : ℤ, 0 ≤ f z → -((|f 0| + 1) * ((m : ℤ) + 1)) ≤ z := by
   intro z hz
@@ -61,7 +68,7 @@ private lemma rotationIndex_bdd (f : mk m ⟶ mk n) :
   have : (0 : ℤ) ≤ n := by positivity
   nlinarith [abs_nonneg (f 0)]
 
-/-- Some `z : ℤ` has `0 ≤ f z`. -/
+/-- Some $`z : \mathbb{Z}` has $`0 \le f z`. -/
 private lemma rotationIndex_inh (f : mk m ⟶ mk n) : ∃ z : ℤ, 0 ≤ f z := by
   refine ⟨0 + (|f 0| + 1) * ((m : ℤ) + 1), ?_⟩
   rw [map_add_mul_mk]
@@ -69,8 +76,9 @@ private lemma rotationIndex_inh (f : mk m ⟶ mk n) : ∃ z : ℤ, 0 ≤ f z := 
   have : (0 : ℤ) ≤ n := by positivity
   nlinarith [abs_nonneg (f 0)]
 
-/-- The rotation index of `f : [m] ⟶ [n]` in `Λ_∞`: the least `j : ℤ` with `0 ≤ f j`. It is the
-exponent of the cyclic operator in the factorisation `f = τ_m ^ j ≫ φ`. -/
+/-- The rotation index of $`f : [m] \longrightarrow [n]` in $`\Lambda_{\infty}`: the least
+$`j : \mathbb{Z}` with $`0 \le f j`. It is the exponent of the cyclic operator in the factorisation
+$`f = \tau_m^j \gg \varphi`. -/
 def rotationIndex (f : mk m ⟶ mk n) : ℤ :=
   Int.leastOfBdd _ (rotationIndex_bdd f) (rotationIndex_inh f)
 
@@ -85,7 +93,7 @@ lemma apply_rotationIndex_sub_one_neg (f : mk m ⟶ mk n) : f (rotationIndex f -
   have := rotationIndex_le f h
   omega
 
-/-- The rotation index is characterised by `0 ≤ f j` and `f (j - 1) < 0`. -/
+/-- The rotation index is characterised by {lean}`0 ≤ f j` and {lean}`f (j - 1) < 0`. -/
 lemma rotationIndex_eq_iff (f : mk m ⟶ mk n) (j : ℤ) :
     rotationIndex f = j ↔ 0 ≤ f j ∧ f (j - 1) < 0 := by
   constructor
@@ -98,7 +106,7 @@ lemma rotationIndex_eq_iff (f : mk m ⟶ mk n) (j : ℤ) :
     have := apply_rotationIndex_nonneg f
     omega
 
-/-- `f` sends `j, …, j + m` into `0, …, n`, where `j` is the rotation index. -/
+/-- {lean}`f` sends $`j, \ldots, j + m` into $`0, \ldots, n`, where $`j` is the rotation index. -/
 lemma apply_rotationIndex_add_mem (f : mk m ⟶ mk n) (r : Fin (m + 1)) :
     0 ≤ f (rotationIndex f + r) ∧ f (rotationIndex f + r) < (n : ℤ) + 1 := by
   have hr := r.isLt
@@ -109,7 +117,8 @@ lemma apply_rotationIndex_add_mem (f : mk m ⟶ mk n) (r : Fin (m + 1)) :
   have := apply_rotationIndex_sub_one_neg f
   omega
 
-/-- The morphism `r ↦ f (j + r)` of `Δ`, where `j` is the rotation index of `f`. -/
+/-- The morphism $`r \mapsto f (j + r)` of $`\Delta`, where $`j` is the rotation index of {lean}`f`.
+-/
 def simplexPart (f : mk m ⟶ mk n) : ⦋m⦌ ⟶ ⦋n⦌ :=
   SimplexCategory.mkHom
     { toFun r := ⟨(f (rotationIndex f + r)).toNat, by
@@ -131,8 +140,9 @@ lemma coe_simplexPart_apply (f : mk m ⟶ mk n) (r : Fin (m + 1)) :
   rw [simplexPart_apply]
   omega
 
-/-- A morphism `φ : [m] ⟶ [n]` of `Δ`, as a morphism `[m] ⟶ [n]` of `Λ_∞`: this is
-`fromSimplex.map φ`, with source and target written `mk m` and `mk n`. -/
+/-- A morphism $`\varphi : [m] \longrightarrow [n]` of $`\Delta`, as a morphism
+$`[m] \longrightarrow [n]` of $`\Lambda_{\infty}`: this is {lean}`fromSimplex.map φ`, with source
+and target written {lean}`mk m` and {lean}`mk n`. -/
 def ofSimplex (φ : ⦋m⦌ ⟶ ⦋n⦌) : mk m ⟶ mk n :=
   fromSimplex.map φ
 
@@ -161,8 +171,8 @@ lemma ofSimplex_apply_of_le (φ : ⦋m⦌ ⟶ ⦋n⦌) {r : ℕ} (hr : r ≤ m) 
 lemma ofSimplex_apply_zero (φ : ⦋m⦌ ⟶ ⦋n⦌) : ofSimplex φ 0 = ((φ.toOrderHom 0 : ℕ) : ℤ) :=
   ofSimplex_apply_of_le φ (Nat.zero_le m)
 
-/-- **Factorisation in `Λ_∞`.** `f = τ_m ^ j ≫ φ` with `j` the rotation index and `φ` the
-simplicial part of `f`. -/
+/-- *Factorisation in $`\Lambda_{\infty}`.* $`f = \tau_m^j \gg \varphi` with $`j` the rotation index
+and $`\varphi` the simplicial part of {lean}`f`. -/
 lemma τZPow_comp_ofSimplex_simplexPart (f : mk m ⟶ mk n) :
     τZPow m (rotationIndex f) ≫ ofSimplex (simplexPart f) = f := by
   -- Both sides agree after precomposing with `τ_m ^ (-j)`, by their values at `0, …, m`.
@@ -175,7 +185,7 @@ lemma τZPow_comp_ofSimplex_simplexPart (f : mk m ⟶ mk n) :
   push_cast
   ring
 
-/-- **Uniqueness of the factorisation in `Λ_∞`**, for the rotation index. -/
+/-- *Uniqueness of the factorisation in $`\Lambda_{\infty}`*, for the rotation index. -/
 @[simp]
 lemma rotationIndex_τZPow_comp (j : ℤ) (φ : ⦋m⦌ ⟶ ⦋n⦌) :
     rotationIndex (τZPow m j ≫ ofSimplex φ) = j := by
@@ -191,7 +201,7 @@ lemma rotationIndex_τZPow_comp (j : ℤ) (φ : ⦋m⦌ ⟶ ⦋n⦌) :
   simp [τZPow_apply, hshift, ofSimplex_apply_of_le φ le_rfl]
   omega
 
-/-- **Uniqueness of the factorisation in `Λ_∞`**, for the simplicial part. -/
+/-- *Uniqueness of the factorisation in $`\Lambda_{\infty}`*, for the simplicial part. -/
 @[simp]
 lemma simplexPart_τZPow_comp (j : ℤ) (φ : ⦋m⦌ ⟶ ⦋n⦌) :
     simplexPart (τZPow m j ≫ ofSimplex φ) = φ := by
@@ -201,8 +211,9 @@ lemma simplexPart_τZPow_comp (j : ℤ) (φ : ⦋m⦌ ⟶ ⦋n⦌) :
     ofSimplex_apply] at h
   exact Fin.ext (by exact_mod_cast h)
 
-/-- **Unique factorisation in `Λ_∞`.** `Λ_∞([m], [n]) ≃ ℤ × Δ([m], [n])`: every morphism is
-uniquely `τ_m ^ j ≫ φ` with `j : ℤ` and `φ` a morphism of `Δ`. -/
+/-- *Unique factorisation in $`\Lambda_{\infty}`.*
+$`\Lambda_{\infty}([m], [n]) \simeq \mathbb{Z} \times \Delta([m], [n])`: every morphism is uniquely
+$`\tau_m^j \gg \varphi` with $`j : \mathbb{Z}` and $`\varphi` a morphism of $`\Delta`. -/
 def homEquiv (m n : ℕ) : (mk m ⟶ mk n) ≃ ℤ × (⦋m⦌ ⟶ ⦋n⦌) where
   toFun f := (rotationIndex f, simplexPart f)
   invFun p := τZPow m p.1 ≫ ofSimplex p.2
@@ -218,7 +229,7 @@ lemma homEquiv_symm_apply (p : ℤ × (⦋m⦌ ⟶ ⦋n⦌)) :
     (homEquiv m n).symm p = τZPow m p.1 ≫ ofSimplex p.2 :=
   (rfl)
 
-/-- Translating the target of `f` by `q (n + 1)` lowers its rotation index by `q (m + 1)` and
+/-- Translating the target of {lean}`f` by $`q(n + 1)` lowers its rotation index by $`q(m + 1)` and
 leaves its simplicial part unchanged. -/
 lemma homEquiv_of_homRel {f g : mk m ⟶ mk n} (q : ℤ) (h : ∀ x, g x = f x + q * ((n : ℤ) + 1)) :
     homEquiv m n g = (rotationIndex f - q * ((m : ℤ) + 1), simplexPart f) := by
@@ -237,8 +248,9 @@ open ParacyclicCategory (rotationIndex simplexPart τZPow)
 
 variable {m n : ℕ}
 
-/-- A morphism `φ : [m] ⟶ [n]` of `Δ`, as a morphism `[m] ⟶ [n]` of `Λ`: this is
-`fromSimplex.map φ`, with source and target written `mk m` and `mk n`. -/
+/-- A morphism $`\varphi : [m] \longrightarrow [n]` of $`\Delta`, as a morphism
+$`[m] \longrightarrow [n]` of $`\Lambda`: this is {lean}`fromSimplex.map φ`, with source and target
+written {lean}`mk m` and {lean}`mk n`. -/
 def ofSimplex (φ : ⦋m⦌ ⟶ ⦋n⦌) : mk m ⟶ mk n :=
   fromSimplex.map φ
 
@@ -259,16 +271,16 @@ lemma _root_.TauCeti.ParacyclicCategory.toCyclic_map_ofSimplex (φ : ⦋m⦌ ⟶
     ParacyclicCategory.toCyclic.map (ParacyclicCategory.ofSimplex φ) = ofSimplex φ :=
   (rfl)
 
-/-- The factorisation of `f : [m] ⟶ [n]` in `Λ`: the factorisation in `Λ_∞` of a lift of `f`,
-with the rotation index reduced modulo `m + 1`. It does not depend on the lift
-(`TauCeti.CyclicCategory.factorization_toCyclic_map`). -/
+/-- The factorisation of $`f : [m] \longrightarrow [n]` in $`\Lambda`: the factorisation in
+$`\Lambda_{\infty}` of a lift of {lean}`f`, with the rotation index reduced modulo $`m + 1`. It does
+not depend on the lift ({forward}`TauCeti.CyclicCategory.factorization_toCyclic_map`). -/
 private noncomputable def factorization (f : mk m ⟶ mk n) : ZMod (m + 1) × (⦋m⦌ ⟶ ⦋n⦌) :=
   let f' : ParacyclicCategory.mk m ⟶ ParacyclicCategory.mk n :=
     ParacyclicCategory.toCyclic.preimage f
   ((rotationIndex f' : ZMod (m + 1)), simplexPart f')
 
-/-- On the image of `f` of `Λ_∞`, `factorization` is the factorisation of `f` in `Λ_∞`, with the
-rotation index reduced modulo `m + 1`. -/
+/-- On the image of {lean}`f` of $`\Lambda_{\infty}`, {name}`factorization` is the factorisation of
+{lean}`f` in $`\Lambda_{\infty}`, with the rotation index reduced modulo $`m + 1`. -/
 private lemma factorization_toCyclic_map
     (f : ParacyclicCategory.mk m ⟶ ParacyclicCategory.mk n) :
     factorization (ParacyclicCategory.toCyclic.map f) =
@@ -283,7 +295,8 @@ private lemma factorization_toCyclic_map
   push_cast
   rw [h0, mul_zero, sub_zero]
 
-/-- The image in `Λ` of `τ_m ^ j ≫ φ` is `τ_m ^ (j mod (m + 1)) ≫ φ`. -/
+/-- The image in $`\Lambda` of $`\tau_m^j \gg \varphi` is $`\tau_m^{j \bmod (m + 1)} \gg \varphi`.
+-/
 private lemma toCyclic_map_τZPow_comp (j : ℤ) (φ : ⦋m⦌ ⟶ ⦋n⦌) :
     ParacyclicCategory.toCyclic.map (τZPow m j ≫ ParacyclicCategory.ofSimplex φ) =
       τZModPow m j ≫ ofSimplex φ := by
@@ -293,8 +306,9 @@ private lemma toCyclic_map_τZPow_comp (j : ℤ) (φ : ⦋m⦌ ⟶ ⦋n⦌) :
   -- and `CyclicCategory.mk m` on the right, equal by unfolding `CyclicCategory.mk`.
   rfl
 
-/-- **Unique factorisation in `Λ`.** `Λ([m], [n]) ≃ ℤ/(m + 1) × Δ([m], [n])`: every morphism is
-uniquely `τ_m ^ k ≫ φ` with `k : ℤ/(m + 1)` and `φ` a morphism of `Δ`. -/
+/-- *Unique factorisation in $`\Lambda`.*
+$`\Lambda([m], [n]) \simeq \mathbb{Z}/(m + 1) \times \Delta([m], [n])`: every morphism is uniquely
+$`\tau_m^k \gg \varphi` with $`k : \mathbb{Z}/(m + 1)` and $`\varphi` a morphism of $`\Delta`. -/
 noncomputable def homEquiv (m n : ℕ) : (mk m ⟶ mk n) ≃ ZMod (m + 1) × (⦋m⦌ ⟶ ⦋n⦌) where
   toFun := factorization
   invFun p := τZModPow m p.1 ≫ ofSimplex p.2
@@ -315,21 +329,22 @@ lemma homEquiv_symm_apply (p : ZMod (m + 1) × (⦋m⦌ ⟶ ⦋n⦌)) :
     (homEquiv m n).symm p = τZModPow m p.1 ≫ ofSimplex p.2 :=
   (rfl)
 
-/-- The factorisation of `τ_m ^ k ≫ φ` in `Λ` is `(k, φ)`. -/
+/-- The factorisation of $`\tau_m^k \gg \varphi` in $`\Lambda` is $`(k, \varphi)`. -/
 @[simp]
 lemma homEquiv_τZModPow_comp (k : ZMod (m + 1)) (φ : ⦋m⦌ ⟶ ⦋n⦌) :
     homEquiv m n (τZModPow m k ≫ ofSimplex φ) = (k, φ) :=
   (homEquiv m n).apply_symm_apply (k, φ)
 
-/-- On the image of `f : [m] ⟶ [n]` of `Λ_∞`, the factorisation in `Λ` is that of `f`, with the
-rotation index reduced modulo `m + 1`. -/
+/-- On the image of $`f : [m] \longrightarrow [n]` of $`\Lambda_{\infty}`, the factorisation in
+$`\Lambda` is that of {lean}`f`, with the rotation index reduced modulo $`m + 1`. -/
 @[simp]
 lemma homEquiv_toCyclic_map (f : ParacyclicCategory.mk m ⟶ ParacyclicCategory.mk n) :
     homEquiv m n (ParacyclicCategory.toCyclic.map f) =
       ((rotationIndex f : ZMod (m + 1)), simplexPart f) :=
   factorization_toCyclic_map f
 
-/-- **Every morphism of `Λ` is uniquely a cyclic automorphism followed by a morphism of `Δ`.** -/
+/-- *Every morphism of $`\Lambda` is uniquely a cyclic automorphism followed by a morphism of
+$`\Delta`.* -/
 lemma existsUnique_factorization (f : mk m ⟶ mk n) :
     ∃! p : ZMod (m + 1) × (⦋m⦌ ⟶ ⦋n⦌), τZModPow m p.1 ≫ ofSimplex p.2 = f :=
   (homEquiv m n).symm.bijective.existsUnique f

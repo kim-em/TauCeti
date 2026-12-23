@@ -10,25 +10,28 @@ public import TauCeti.AlgebraicTopology.DGNerve.FullSubcategory
 public import TauCeti.CategoryTheory.DG.CochainComplex.KInjective
 public import TauCeti.Algebra.Homology.HomotopyCategory.KInjective
 public import TauCeti.AlgebraicTopology.Quasicategory.Stable.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cone squares in the dg nerve of K-injective complexes
 
-K-injective complexes are closed under mapping cones and mapping cocones. Thus the
-coherent cone and cocone squares of complexes lift to their full dg subcategory. The
-lifts retain the original triangle coherences, including the negative second projection
-in the cocone square. The squares are obtained by lifting the ambient squares along the
-inclusion with `TauCeti.DGFullSubcategory.liftDGNerve`, so their images under the inclusion are
-the ambient squares.
+K-injective complexes are closed under mapping cones and mapping cocones. Thus the coherent cone and
+cocone squares of complexes lift to their full dg subcategory. The lifts retain the original
+triangle coherences, including the negative second projection in the cocone square. The squares are
+obtained by lifting the ambient squares along the inclusion with
+{name}`TauCeti.DGFullSubcategory.liftDGNerve`, so their images under the inclusion are the ambient
+squares.
 
-This is the candidate-diagram construction for the K-injective enhancement of
-Lurie's *Higher Algebra*, Definition 1.3.5.8. The corner `(0, 1)` of both squares, the zero
-complex, is a zero vertex of the dg nerve of K-injective complexes, so the cone square is a
-cofibre square exactly when it is a pushout square
-(`TauCeti.KInjectiveDGCategory.isCofiberSquare_mappingConeSquare_iff`), and the cocone square is
-a fibre square exactly when it is a pullback square
-(`TauCeti.KInjectiveDGCategory.isFiberSquare_mappingCoconeSquare_iff`). The universal properties
-themselves are separate results.
+This is the candidate-diagram construction for the K-injective enhancement of Lurie's _Higher
+Algebra_, Definition 1.3.5.8. The corner $`(0, 1)` of both squares, the zero complex, is a zero
+vertex of the dg nerve of K-injective complexes, so the cone square is a cofibre square exactly when
+it is a pushout square
+({forward}`TauCeti.KInjectiveDGCategory.isCofiberSquare_mappingConeSquare_iff`), and the cocone
+square is a fibre square exactly when it is a pullback square
+({forward}`TauCeti.KInjectiveDGCategory.isFiberSquare_mappingCoconeSquare_iff`). The universal
+properties themselves are separate results.
 -/
 
 public section
@@ -45,26 +48,26 @@ namespace TauCeti.KInjectiveDGCategory
 variable (R : Type v) [CommRing R] {C : Type u} [Category.{v} C] [Abelian C]
   [Linear R C] {X Y : CochainComplex C ℤ} (f : X ⟶ Y) [X.IsKInjective] [Y.IsKInjective]
 
-/-- Every vertex of the ambient `mappingConeTriangle` is K-injective. -/
+/-- Every vertex of the ambient {forward}`mappingConeTriangle` is K-injective. -/
 lemma isKInjective_mappingConeTriangle_obj (i : Fin 3) :
     ((dgNerve.mappingConeTriangle R f).obj i).IsKInjective := by
   rw [dgNerve.mappingConeTriangle_obj]
   fin_cases i <;> dsimp <;> infer_instance
 
-/-- Every vertex of the ambient `zeroTriangle` is K-injective. -/
+/-- Every vertex of the ambient {forward}`zeroTriangle` is K-injective. -/
 lemma isKInjective_zeroTriangle_obj (A B : CochainComplex C ℤ)
     [A.IsKInjective] [B.IsKInjective] (i : Fin 3) :
     ((dgNerve.zeroTriangle R A B).obj i).IsKInjective := by
   rw [dgNerve.zeroTriangle_obj]
   fin_cases i <;> dsimp <;> infer_instance
 
-/-- Every vertex of the ambient `mappingCoconeTriangle` is K-injective. -/
+/-- Every vertex of the ambient {forward}`mappingCoconeTriangle` is K-injective. -/
 lemma isKInjective_mappingCoconeTriangle_obj (i : Fin 3) :
     ((dgNerve.mappingCoconeTriangle R f).obj i).IsKInjective := by
   rw [dgNerve.mappingCoconeTriangle_obj]
   fin_cases i <;> dsimp <;> infer_instance
 
-/-- The lifted `mappingConeTriangle` in the K-injective dg nerve. -/
+/-- The lifted {name}`mappingConeTriangle` in the K-injective dg nerve. -/
 def mappingConeTriangle : (dgNerve R (KInjectiveDGCategory C)) _⦋2⦌ :=
   (dgNerve.mappingConeTriangle R f).liftDGFullSubcategory
     (P := fun K : CochainComplex C ℤ ↦ K.IsKInjective)
@@ -78,7 +81,7 @@ lemma mapDGNerveSimplex_inclusion_mappingConeTriangle :
   rw [mappingConeTriangle]
   exact DGNerve.Simplex.mapDGNerveSimplex_inclusion_liftDGFullSubcategory _ _
 
-/-- The lifted `zeroTriangle` in the K-injective dg nerve. -/
+/-- The lifted {name}`zeroTriangle` in the K-injective dg nerve. -/
 def zeroTriangle (A B : CochainComplex C ℤ)
     [A.IsKInjective] [B.IsKInjective] : (dgNerve R (KInjectiveDGCategory C)) _⦋2⦌ :=
   (dgNerve.zeroTriangle R A B).liftDGFullSubcategory
@@ -94,7 +97,7 @@ lemma mapDGNerveSimplex_inclusion_zeroTriangle (A B : CochainComplex C ℤ)
   rw [zeroTriangle]
   exact DGNerve.Simplex.mapDGNerveSimplex_inclusion_liftDGFullSubcategory _ _
 
-/-- The lifted `mappingCoconeTriangle` in the K-injective dg nerve. -/
+/-- The lifted {name}`mappingCoconeTriangle` in the K-injective dg nerve. -/
 def mappingCoconeTriangle : (dgNerve R (KInjectiveDGCategory C)) _⦋2⦌ :=
   (dgNerve.mappingCoconeTriangle R f).liftDGFullSubcategory
     (P := fun K : CochainComplex C ℤ ↦ K.IsKInjective)
@@ -170,7 +173,7 @@ lemma mappingCoconeTriangle_coh :
     (dgNerve.mappingCoconeTriangle_coh R f)
 
 /-- The candidate mappingCone square in the dg nerve of K-injective complexes: the lift of
-`TauCeti.dgNerve.mappingConeSquare`, all of whose vertices are K-injective. -/
+{name}`TauCeti.dgNerve.mappingConeSquare`, all of whose vertices are K-injective. -/
 def mappingConeSquare : Δ[1] ⊗ Δ[1] ⟶ dgNerve R (KInjectiveDGCategory C) :=
   DGFullSubcategory.liftDGNerve (dgNerve.mappingConeSquare R f)
     ((SSet.range_le_fullEnhancedSubcategory_iff _ _).1 <| (prodStdSimplex₁.range_le_iff _ _).2
@@ -198,8 +201,8 @@ lemma ι_zero_mappingConeSquare :
     (mapDGNerveSimplex_inclusion_zeroTriangle R X (mappingCone f))
     (dgNerve.ι_zero_mappingConeSquare R f)
 
-/-- The lower triangle of the K-injective cone square is the lifted triangle through `Y`,
-with coherence `mappingCone.inl f`. -/
+/-- The lower triangle of the K-injective cone square is the lifted triangle through {lean}`Y`,
+with coherence {lean}`mappingCone.inl f`. -/
 @[reassoc (attr := simp)]
 lemma ι_one_mappingConeSquare :
     prodStdSimplex₁.ι 1 ≫ mappingConeSquare R f =
@@ -209,7 +212,7 @@ lemma ι_one_mappingConeSquare :
     (dgNerve.ι_one_mappingConeSquare R f)
 
 /-- The candidate mappingCocone square in the dg nerve of K-injective complexes: the lift of
-`TauCeti.dgNerve.mappingCoconeSquare`, all of whose vertices are K-injective. -/
+{name}`TauCeti.dgNerve.mappingCoconeSquare`, all of whose vertices are K-injective. -/
 def mappingCoconeSquare : Δ[1] ⊗ Δ[1] ⟶ dgNerve R (KInjectiveDGCategory C) :=
   DGFullSubcategory.liftDGNerve (dgNerve.mappingCoconeSquare R f)
     ((SSet.range_le_fullEnhancedSubcategory_iff _ _).1 <| (prodStdSimplex₁.range_le_iff _ _).2
@@ -237,8 +240,8 @@ lemma ι_zero_mappingCoconeSquare :
     (mapDGNerveSimplex_inclusion_zeroTriangle R (mappingCocone f) Y)
     (dgNerve.ι_zero_mappingCoconeSquare R f)
 
-/-- The lower triangle of the K-injective cocone square is the lifted triangle through `X`,
-with coherence `-mappingCocone.snd f`. -/
+/-- The lower triangle of the K-injective cocone square is the lifted triangle through {lean}`X`,
+with coherence {lean}`-mappingCocone.snd f`. -/
 @[reassoc (attr := simp)]
 lemma ι_one_mappingCoconeSquare :
     prodStdSimplex₁.ι 1 ≫ mappingCoconeSquare R f =
@@ -247,11 +250,11 @@ lemma ι_one_mappingCoconeSquare :
     (mapDGNerveSimplex_inclusion_mappingCoconeTriangle R f)
     (dgNerve.ι_one_mappingCoconeSquare R f)
 
-/-! ### The zero corners -/
+/-! ## The zero corners -/
 
 variable {R} in
-/-- A square in the dg nerve of K-injective complexes whose left edge, from `(0, 0)` to `(0, 1)`, is
-a zero morphism into the zero complex has a zero vertex at `(0, 1)`. -/
+/-- A square in the dg nerve of K-injective complexes whose left edge, from $`(0, 0)` to $`(0, 1)`,
+is a zero morphism into the zero complex has a zero vertex at $`(0, 1)`. -/
 private lemma isZeroVertex_vertex_zero_one {A : CochainComplex C ℤ}
     {τ : Δ[1] ⊗ Δ[1] ⟶ dgNerve R (KInjectiveDGCategory C)}
     (hτ : CartesianMonoidalCategory.lift (stdSimplex.σ 0 ≫ stdSimplex.δ 1) (𝟙 Δ[1]) ≫ τ ≫
@@ -285,30 +288,30 @@ private lemma isZeroVertex_vertex_zero_one {A : CochainComplex C ℤ}
   rw [← (dgNerveEquiv R _).symm_apply_apply (square.vertex τ 0 1), isZeroVertex_iff_acyclic, hv']
   exact HomologicalComplex.acyclic_of_isZero _ (isZero_zero _)
 
-/-- The vertex `(0, 1)` of the K-injective cone square, the zero complex, is a zero vertex. -/
+/-- The vertex $`(0, 1)` of the K-injective cone square, the zero complex, is a zero vertex. -/
 lemma isZeroVertex_vertex_mappingConeSquare :
     (dgNerve R (KInjectiveDGCategory C)).IsZeroVertex
       (square.vertex (mappingConeSquare R f) 0 1) :=
   isZeroVertex_vertex_zero_one (by
     rw [mappingConeSquare_comp_inclusion, dgNerve.mappingConeSquare_left])
 
-/-- The vertex `(0, 1)` of the K-injective cocone square, the zero complex, is a zero vertex. -/
+/-- The vertex $`(0, 1)` of the K-injective cocone square, the zero complex, is a zero vertex. -/
 lemma isZeroVertex_vertex_mappingCoconeSquare :
     (dgNerve R (KInjectiveDGCategory C)).IsZeroVertex
       (square.vertex (mappingCoconeSquare R f) 0 1) :=
   isZeroVertex_vertex_zero_one (by
     rw [mappingCoconeSquare_comp_inclusion, dgNerve.mappingCoconeSquare_left])
 
-/-- The K-injective cone square is a cofibre square of its edge from `(0, 0)` to `(1, 0)` exactly
-when it is a pushout square: its corner `(0, 1)` is a zero vertex. -/
+/-- The K-injective cone square is a cofibre square of its edge from $`(0, 0)` to $`(1, 0)` exactly
+when it is a pushout square: its corner $`(0, 1)` is a zero vertex. -/
 theorem isCofiberSquare_mappingConeSquare_iff :
     IsCofiberSquare (square.edgeFst (mappingConeSquare R f) 0) (mappingConeSquare R f) ↔
       IsPushoutSquare (mappingConeSquare R f) :=
   ⟨IsCofiberSquare.isPushoutSquare,
     fun h ↦ ⟨rfl, isZeroVertex_vertex_mappingConeSquare R f, h⟩⟩
 
-/-- The K-injective cocone square is a fibre square of its edge from `(1, 0)` to `(1, 1)` exactly
-when it is a pullback square: its corner `(0, 1)` is a zero vertex. -/
+/-- The K-injective cocone square is a fibre square of its edge from $`(1, 0)` to $`(1, 1)` exactly
+when it is a pullback square: its corner $`(0, 1)` is a zero vertex. -/
 theorem isFiberSquare_mappingCoconeSquare_iff :
     IsFiberSquare (square.edgeSnd (mappingCoconeSquare R f) 1) (mappingCoconeSquare R f) ↔
       IsPullbackSquare (mappingCoconeSquare R f) :=

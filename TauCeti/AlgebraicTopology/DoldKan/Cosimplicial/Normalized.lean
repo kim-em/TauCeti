@@ -8,48 +8,54 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.Algebra.Homology.QuasiIso
 public import TauCeti.AlgebraicTopology.DoldKan.Cosimplicial.Projector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized cochain complex of a cosimplicial module
 
-A cochain of degree `n` of a cosimplicial module `X` is *normalized* when every codegeneracy
-`X.σ i : Xⁿ → Xⁿ⁻¹` kills it. For the cosimplicial module of functions `Gⁿ → M` on a group, whose
-codegeneracies insert the identity element, these are the functions that vanish as soon as one
-argument is the identity: the normalized cochains of group cohomology.
+A cochain of degree $`n` of a cosimplicial module $`X` is _normalized_ when every codegeneracy
+$`\sigma_i \colon X^n \to X^{n-1}` kills it. For the cosimplicial module of functions $`G^n \to M`
+on a group, whose codegeneracies insert the identity element, these are the functions that vanish as
+soon as one argument is the identity: the normalized cochains of group cohomology.
 
 The alternating sum of the cofaces preserves the normalized cochains, which therefore form a
-subcomplex `X.normalizedCochainComplex` of the alternating coface map complex of `X`. The
-inclusion is a homotopy equivalence, hence a quasi-isomorphism: the normalized cochains compute
-the same cohomology. The homotopy inverse is the Dold–Kan projector
-`AlgebraicTopology.AlternatingCofaceMapComplex.PInfty X`, whose image in each degree is the
-submodule of normalized cochains.
+subcomplex of the alternating coface map complex of $`X`, namely
+{forward}`CategoryTheory.CosimplicialObject.normalizedCochainComplex` applied to $`X`. The
+inclusion is a homotopy equivalence, hence a quasi-isomorphism: the normalized cochains compute the
+same cohomology. The homotopy inverse is the Dold–Kan projector
+{name}`AlgebraicTopology.AlternatingCofaceMapComplex.PInfty` applied to $`X`, whose image in each
+degree is the submodule of normalized cochains.
 
 Elementwise, every cocycle is cohomologous to a normalized one, and a normalized cocycle that is
 a coboundary is the coboundary of a normalized cochain. This is the form in which normalization
-is used: in the classification of group extensions by `H²`, sections are chosen to preserve the
+is used: in the classification of group extensions by $`H^2`, sections are chosen to preserve the
 identity, and their factor sets are normalized cocycles.
 
 ## Main declarations
 
-* `CategoryTheory.CosimplicialObject.normalizedCochains`: the submodule of normalized cochains.
-* `CategoryTheory.CosimplicialObject.PInfty_f_apply_eq_self_iff`: the normalized cochains are the
-  fixed points of the Dold–Kan projector.
-* `CategoryTheory.CosimplicialObject.normalizedCochainComplex`: the normalized cochain complex.
-* `CategoryTheory.CosimplicialObject.homotopyEquivNormalizedCochainComplex`: its inclusion in the
-  alternating coface map complex is a homotopy equivalence.
-* `CategoryTheory.CosimplicialObject.exists_objD_add_mem_normalizedCochains`,
-  `CategoryTheory.CosimplicialObject.exists_mem_normalizedCochains_objD_eq`: the elementwise
-  comparison of cocycles and coboundaries.
+* {forward}`CategoryTheory.CosimplicialObject.normalizedCochains`: the submodule of normalized
+  cochains.
+* {forward}`CategoryTheory.CosimplicialObject.PInfty_f_apply_eq_self_iff`: the normalized cochains
+  are the fixed points of the Dold–Kan projector.
+* {forward}`CategoryTheory.CosimplicialObject.normalizedCochainComplex`: the normalized cochain
+  complex.
+* {forward}`CategoryTheory.CosimplicialObject.homotopyEquivNormalizedCochainComplex`: its inclusion
+  in the alternating coface map complex is a homotopy equivalence.
+* {forward}`CategoryTheory.CosimplicialObject.exists_objD_add_mem_normalizedCochains`,
+  {forward}`CategoryTheory.CosimplicialObject.exists_mem_normalizedCochains_objD_eq`: the
+  elementwise comparison of cocycles and coboundaries.
 
 ## References
 
-* Mathlib's `Mathlib.AlgebraicTopology.DoldKan.Normalized` and
-  `Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence` (Joël Riou), for the simplicial
-  constructions dualized here: `AlgebraicTopology.DoldKan.PInftyToNormalizedMooreComplex` and
-  `AlgebraicTopology.DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex`.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Section 8.3, for the normalized complex
+* Mathlib's {module}`Mathlib.AlgebraicTopology.DoldKan.Normalized` and
+  {module}`Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence` (Joël Riou), for the simplicial
+  constructions dualized here: {name}`AlgebraicTopology.DoldKan.PInftyToNormalizedMooreComplex` and
+  {name}`AlgebraicTopology.DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex`.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Section 8.3, for the normalized complex
   of a simplicial object, of which this is the dual.
-* S. Mac Lane, *Homology*, Chapter VIII, Section 6, for the normalization theorem.
+* S. Mac Lane, _Homology_, Chapter VIII, Section 6, for the normalization theorem.
 -/
 
 public noncomputable section
@@ -64,8 +70,8 @@ namespace CategoryTheory.CosimplicialObject
 
 variable {R : Type*} [Ring R] (X : CosimplicialObject (ModuleCat.{u} R))
 
-/-- The normalized cochains of degree `n` of a cosimplicial module: the cochains killed by every
-codegeneracy. In degree zero there are no codegeneracies and every cochain is normalized. -/
+/-- The normalized cochains of degree {lean}`n` of a cosimplicial module: the cochains killed by
+every codegeneracy. In degree zero there are no codegeneracies and every cochain is normalized. -/
 def normalizedCochains : (n : ℕ) → Submodule R (X.obj ⦋n⦌)
   | 0 => ⊤
   | n + 1 => ⨅ i : Fin (n + 1), LinearMap.ker (X.σ i).hom
@@ -149,8 +155,8 @@ coface map complex formed by the cochains that every codegeneracy kills. -/
     (fun n ↦ ModuleCat.ofHom ((objD X n).hom.restrict fun _ ↦ X.objD_apply_mem_normalizedCochains))
     fun n ↦ ModuleCat.hom_ext <| LinearMap.ext fun x ↦ Subtype.ext congr($(d_squared X n) x.val)
 
-/-- The term of degree `n` of the normalized cochain complex is the module of normalized
-cochains of degree `n`. -/
+/-- The term of degree {lean}`n` of the normalized cochain complex is the module of normalized
+cochains of degree {lean}`n`. -/
 @[simp]
 theorem normalizedCochainComplex_X (n : ℕ) :
     X.normalizedCochainComplex.X n = ModuleCat.of R (X.normalizedCochains n) :=

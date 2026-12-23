@@ -9,59 +9,64 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.PositiveCe
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Skeleton
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ZeroCell
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.SemifreeModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's theorem for the Brown model of a CW complex
 
-Let `C ⊆ B` be a CW complex containing the path component of `b`, `M` Brown's model of the chains
-`C_*(P_b B)` on the Moore paths from `b` over the chains `C_*(Ω_b B)` on the Moore loops at `b`,
-built on the cells of `C` (`TauCeti.brownModel`), and `p : E → B` a continuous map. The fibration
-comparison of `M` (`TauCeti.BrownModel.fibrationComparison`)
+Let $`C \subseteq B` be a CW complex containing the path component of $`b`, $`M` Brown's model of
+the chains $`C_*(P_b B)` on the Moore paths from $`b` over the chains $`C_*(\Omega_b B)` on the
+Moore loops at $`b`, built on the cells of $`C` ({name}`TauCeti.brownModel`), and $`p : E \to B` a
+continuous map. The fibration comparison of $`M` ({name}`TauCeti.BrownModel.fibrationComparison`)
 
-`Ψ : C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m → C_*(E')`,  `σ ⊗ x ↦ append_*(σ × g(x))`,
+$`\Psi : C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m \to C_*(E')`,
+$`\sigma \otimes x \mapsto \operatorname{append}_*(\sigma \times g(x))`,
 
-goes from the twisted complex of `M` with coefficients in the DG local system `C_*(F'_b)` of `p`,
-which computes the homology of `B` with coefficients in `C_*(F'_b)`, to the chains on the total
-space `E'` of the Moore-path replacement of `p`, which is homotopy equivalent to `E`. This file
+goes from the twisted complex of $`M` with coefficients in the DG local system $`C_*(F'_b)` of $`p`,
+which computes the homology of $`B` with coefficients in $`C_*(F'_b)`, to the chains on the total
+space $`E'` of the Moore-path replacement of $`p`, which is homotopy equivalent to $`E`. This file
 proves Brown's theorem, the form of the fibration theorem of Barraud, Damian, Humilière and Oancea
-for Brown's model: `Ψ` is a quasi-isomorphism whenever the end points of `E'` lie in `C`
-(`TauCeti.exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq`), for
-instance for every map when `C = B` is path connected. No fibration hypothesis on `p` is needed.
+for Brown's model: $`\Psi` is a quasi-isomorphism whenever the end points of $`E'` lie in $`C`
+({forward}`TauCeti.exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq`),
+for instance for every map when $`C = B` is path connected. No fibration hypothesis on $`p` is
+needed.
 
-The comparison preserves the filtrations of both sides by the skeleta of `C`, and
-`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists` (in
-the namespace `TauCeti`) reduces the theorem to the graded pieces. On the coefficients carried by
-the cells of dimension `n`, the twisting part of the differential of the twisted complex drops to
-lower cells, since the rows of `M` only involve cells of smaller dimension, and the image `g(x)` of
-the generator of a cell is the chain `TauCeti.cellPathChain` of the cell modulo the lower skeleta.
-So the graded piece of `Ψ` is the pairing of coefficients with the chains of the cells, which is a
-quasi-isomorphism by the cell-by-cell computations of
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ZeroCell` and
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.PositiveCell`.
+The comparison preserves the filtrations of both sides by the skeleta of $`C`, and
+{name (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists)}`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`
+(in the namespace TauCeti) reduces the theorem to the graded pieces. On the coefficients carried by
+the cells of dimension $`n`, the twisting part of the differential of the twisted complex drops to
+lower cells, since the rows of $`M` only involve cells of smaller dimension, and the image $`g(x)`
+of the generator of a cell is the chain {name}`TauCeti.cellPathChain` of the cell modulo the lower
+skeleta. So the graded piece of $`\Psi` is the pairing of coefficients with the chains of the cells,
+which is a quasi-isomorphism by the cell-by-cell computations of
+{module}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ZeroCell` and
+{module}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.PositiveCell`.
 
 ## Main results
 
-* `TauCeti.BrownModel.fibrationComparison_mapDomain_sub_coefficientPairing_mem`: on the
-  coefficients of generators whose images agree with the chains of the `n`-cells, the fibration
-  comparison is the pairing with those chains, modulo the `(n - 1)`-skeleton.
-* `TauCeti.exists_mapRange_eq_and_coefficientPairing_cellPathChain_add_differential_sub_mem`: the
-  pairing of coefficients with the chains of the cells of one dimension is a quasi-isomorphism onto
-  the graded piece of the skeletal filtration, for a CW complex relative to a base.
-* `TauCeti.BrownModel.exists_mem_rowFiniteIndexFiltration_and_fibrationComparison_add_sub_mem`:
+* {forward}`TauCeti.BrownModel.fibrationComparison_mapDomain_sub_coefficientPairing_mem`: on the
+  coefficients of generators whose images agree with the chains of the $`n`-cells, the fibration
+  comparison is the pairing with those chains, modulo the $`(n - 1)`-skeleton.
+* {forward}`TauCeti.exists_mapRange_eq_and_coefficientPairing_cellPathChain_add_differential_sub_mem`:
+  the pairing of coefficients with the chains of the cells of one dimension is a quasi-isomorphism
+  onto the graded piece of the skeletal filtration, for a CW complex relative to a base.
+* {forward}`TauCeti.BrownModel.exists_mem_rowFiniteIndexFiltration_and_fibrationComparison_add_sub_mem`:
   the fibration comparison of a Brown model whose generators of one index are the cells of one
   dimension is a quasi-isomorphism on that graded piece of the filtrations.
-* `TauCeti.exists_mem_rowFiniteIndexFiltration_and_brownModel_fibrationComparison_add_eq`: the
-  fibration comparison is a quasi-isomorphism from the coefficients on the cells of dimension at
-  most `q` to the chains over the preimage of the `q`-skeleton, for every `q`.
-* `TauCeti.exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq`: the
-  fibration comparison of Brown's model of a CW complex is a quasi-isomorphism.
-* `exists_sub_coefficientDifferential_mem_iff_exists_sub_brownModel_fibrationComparison_mem`:
-  a cycle of the twisted complex is homologous to one carried by the cells of dimension at most
-  `q` exactly when its image is homologous to a chain over the preimage of the `q`-skeleton.
+* {forward}`TauCeti.exists_mem_rowFiniteIndexFiltration_and_brownModel_fibrationComparison_add_eq`:
+  the fibration comparison is a quasi-isomorphism from the coefficients on the cells of dimension at
+  most $`q` to the chains over the preimage of the $`q`-skeleton, for every $`q`.
+* {forward}`TauCeti.exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq`:
+  the fibration comparison of Brown's model of a CW complex is a quasi-isomorphism.
+* {forward (full := TauCeti.exists_sub_coefficientDifferential_mem_iff_exists_sub_brownModel_fibrationComparison_mem)}`exists_sub_coefficientDifferential_mem_iff_exists_sub_brownModel_fibrationComparison_mem`:
+  a cycle of the twisted complex is homologous to one carried by the cells of dimension at most $`q`
+  exactly when its image is homologous to a chain over the preimage of the $`q`-skeleton.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1 and §7.2 (Theorem 7.2.1).
 -/
@@ -82,11 +87,11 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
   [RelCWComplex C D] {H : Type*} {R : Type} [CommRing R]
   (τ : ∀ (n : ℕ) (j : cell C n), MoorePathBetween B b (map n j 0)) (p : C(E, B))
 
-/-- **The cells of one dimension.** For the cells of dimension `n` of a CW complex `C` relative to a
-base `D`, every relative cycle `(c, w)` of the pairing of coefficients with the chains of the cells,
-with `w` over the `n`-skeleton, is a relative boundary modulo the `(n - 1)`-skeleton, which is the
-chains over `D` when `n = 0`: the zero-cells and the cells of positive dimension, treated
-separately. -/
+/-- *The cells of one dimension.* For the cells of dimension {lean}`n` of a CW complex {lean}`C`
+relative to a base {lean}`D`, every relative cycle $`(c, w)` of the pairing of coefficients with the
+chains of the cells, with {lean}`w` over the {lean}`n`-skeleton, is a relative boundary modulo the
+$`(n - 1)`-skeleton, which is the chains over {lean}`D` when $`n = 0`: the zero-cells and the cells
+of positive dimension, treated separately. -/
 theorem exists_mapRange_eq_and_coefficientPairing_cellPathChain_add_differential_sub_mem
     (n : ℕ) (c : cell C n →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R)
     (w : cubicalChainModule (MooreReplacement p) H R)
@@ -114,11 +119,12 @@ theorem exists_mapRange_eq_and_coefficientPairing_cellPathChain_add_differential
     exact exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_succ
       (τ (m + 1)) c w hc hw hcw
 
-/-- **The fibration comparison on the cells of one dimension.** Let `M` be a Brown model at `b`
-and `ι` a map from the `n`-cells of `C` to its generators such that the image of `ι j` agrees with
-the chain of the cell `TauCeti.cellPathChain τ n j` modulo the chains over the `(n - 1)`-skeleton.
-On the coefficients carried by the generators `ι j`, the fibration comparison of `M` is the pairing
-with the chains of the cells, modulo the chains over the preimage of the `(n - 1)`-skeleton. -/
+/-- *The fibration comparison on the cells of one dimension.* Let {lean}`M` be a Brown model at
+{lean}`b` and {lean}`ι` a map from the {lean}`n`-cells of {lean}`C` to its generators such that the
+image of $`\iota j` agrees with the chain of the cell {name}`TauCeti.cellPathChain` applied to
+{lean}`τ`, {lean}`n` and $`j` modulo the chains over the $`(n - 1)`-skeleton. On the coefficients
+carried by the generators $`\iota j`, the fibration comparison of {lean}`M` is the pairing with the
+chains of the cells, modulo the chains over the preimage of the $`(n - 1)`-skeleton. -/
 theorem BrownModel.fibrationComparison_mapDomain_sub_coefficientPairing_mem {P : Type*}
     {ind : P → ℤ} (M : BrownModel B b H R P ind) {n : ℕ} {ι : cell C n → P}
     (hι : ∀ j, M.comparison (ι j) - cellPathChain H R τ n j ∈
@@ -139,19 +145,19 @@ theorem BrownModel.fibrationComparison_mapDomain_sub_coefficientPairing_mem {P :
       (mem_pathFromChainSkeleton.1 (hι j))
     simpa [mem_preimageSkeleton_iff, MoorePathFrom.endpoint_apply] using hδ
 
-/-- **The graded pieces of the skeletal filtrations.** Let `M` be a Brown model at `b` on
-generators `P`, filtered by an index `φ : P → ℤ` such that the image of every generator `x` lies
-over the `φ x`-skeleton of `C`, and let `ι` be an injection from the `n`-cells of `C` onto the
-generators of index `n`, such that
+/-- *The graded pieces of the skeletal filtrations.* Let {lean}`M` be a Brown model at {lean}`b` on
+generators {lean}`P`, filtered by an index $`\varphi : P \to \mathbb{Z}` such that the image of
+every generator $`x` lies over the $`\varphi x`-skeleton of {lean}`C`, and let {lean}`ι` be an
+injection from the {lean}`n`-cells of {lean}`C` onto the generators of index {lean}`n`, such that
 
-* the image of `ι j` agrees with the chain of the cell `TauCeti.cellPathChain τ n j` modulo the
-  chains over the `(n - 1)`-skeleton;
-* the generators of index at most `n` do not involve `ι j` in their rows, and the row of `ι j`
-  involves generators of index `< n` only.
+* the image of $`\iota j` agrees with the chain of the cell {name}`TauCeti.cellPathChain` applied to
+  {lean}`τ`, {lean}`n` and $`j` modulo the chains over the $`(n - 1)`-skeleton;
+* the generators of index at most {lean}`n` do not involve $`\iota j` in their rows, and the row of
+  $`\iota j` involves generators of index $`< n` only.
 
-Then the fibration comparison of `M` is a quasi-isomorphism from the coefficients carried by the
-generators of index at most `n` to the chains over the `n`-skeleton, modulo the generators of index
-at most `n - 1` and the chains over the `(n - 1)`-skeleton. -/
+Then the fibration comparison of {lean}`M` is a quasi-isomorphism from the coefficients carried by
+the generators of index at most {lean}`n` to the chains over the {lean}`n`-skeleton, modulo the
+generators of index at most $`n - 1` and the chains over the $`(n - 1)`-skeleton. -/
 theorem BrownModel.exists_mem_rowFiniteIndexFiltration_and_fibrationComparison_add_sub_mem
     {P : Type*} {ind : P → ℤ} (M : BrownModel B b H R P ind) {φ : P → ℤ}
     (hMφ : ∀ x, M.comparison x ∈ pathFromChainSkeleton b C H R (φ x)) {n : ℕ} {ι : cell C n → P}
@@ -234,10 +240,10 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
   {p : C(E, B)}
 
 variable (p) in
-/-- **The graded pieces of the skeletal filtrations.** For Brown's model of a CW complex, the
+/-- *The graded pieces of the skeletal filtrations.* For Brown's model of a CW complex, the
 fibration comparison is a quasi-isomorphism from the coefficients carried by the cells of dimension
-at most `n` to the chains over the `n`-skeleton, modulo the cells of dimension at most `n - 1` and
-the chains over the `(n - 1)`-skeleton. -/
+at most {lean}`n` to the chains over the {lean}`n`-skeleton, modulo the cells of dimension at most
+$`n - 1` and the chains over the $`(n - 1)`-skeleton. -/
 private theorem brownModel_exists_of_mem_rowFiniteIndexFiltration (n : ℕ)
     {u : (Σ n, cell C n) →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R}
     (hu : u ∈ rowFiniteIndexFiltration (R := R) (fun x : Σ n, cell C n ↦ (x.1 : ℤ)) n)
@@ -265,8 +271,8 @@ private theorem brownModel_exists_of_mem_rowFiniteIndexFiltration (n : ℕ)
     (fun _ _ h ↦ (brownModel _ _ τ hC).cocycle_m_eq_zero_of_le h) hu hw hDu huw
 
 variable (p) in
-/-- **Brown's theorem on the stages of the skeletal filtrations, below the stage `0`.** At and
-below the stage `-1` both stages vanish, so every relative cycle of them is a relative boundary. -/
+/-- *Brown's theorem on the stages of the skeletal filtrations, below the stage $`0`.* At and
+below the stage $`-1` both stages vanish, so every relative cycle of them is a relative boundary. -/
 private theorem brownModel_exists_of_le_neg_one {k : ℤ} (hk : k ≤ -1)
     {u : (Σ n, cell C n) →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R}
     (hu : u ∈ rowFiniteIndexFiltration (R := R) (fun x : Σ n, cell C n ↦ (x.1 : ℤ)) k)
@@ -284,12 +290,13 @@ private theorem brownModel_exists_of_le_neg_one {k : ℤ} (hk : k ≤ -1)
   exact ⟨0, zero_mem _, 0, zero_mem _, by simp [hu], by simp [hw]⟩
 
 variable (p) in
-/-- **Brown's theorem on the stages of the skeletal filtrations.** For Brown's model of a CW
-complex `C`, a map `p : E → B` and every `q`, the fibration comparison is a quasi-isomorphism from
-the coefficients carried by the cells of dimension at most `q` to the chains over the preimage of
-the `q`-skeleton of `C` under the end point map of the Moore-path replacement of `p`: every
-relative cycle `(u, w)` of these stages, with `D u = 0` and `Ψ u = ∂ w`, is a relative boundary
-`(D u', Ψ u' + ∂ w')` with `u'` and `w'` in the same stages. -/
+/-- *Brown's theorem on the stages of the skeletal filtrations.* For Brown's model of a CW complex
+{lean}`C`, a map $`p : E \to B` and every {lean}`q`, the fibration comparison is a quasi-isomorphism
+from the coefficients carried by the cells of dimension at most {lean}`q` to the chains over the
+preimage of the {lean}`q`-skeleton of {lean}`C` under the end point map of the Moore-path
+replacement of {lean}`p`: every relative cycle $`(u, w)` of these stages, with $`D u = 0` and
+$`\Psi u = \partial w`, is a relative boundary $`(D u', \Psi u' + \partial w')` with $`u'` and $`w'`
+in the same stages. -/
 theorem exists_mem_rowFiniteIndexFiltration_and_brownModel_fibrationComparison_add_eq (q : ℤ)
     {u : (Σ n, cell C n) →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R}
     (hu : u ∈ rowFiniteIndexFiltration (R := R) (fun x : Σ n, cell C n ↦ (x.1 : ℤ)) q)
@@ -320,17 +327,18 @@ theorem exists_mem_rowFiniteIndexFiltration_and_brownModel_fibrationComparison_a
         exact brownModel_exists_of_mem_rowFiniteIndexFiltration τ hC p n hu hw hDu huw)
       hq u hu w hw hdu huw
 
-/-- **Brown's theorem for the Brown model of a CW complex.** Let `C` be a CW complex in `B`
-containing the path component of `b`, `M` Brown's model of the chains on the Moore paths from `b`
-built on the cells of `C` (`TauCeti.brownModel`), and `p : E → B` a map whose Moore-path
-replacement `E' → B` has its end points in `C`, for instance any map when `C = B` is path
-connected. Then the fibration comparison of `M`
-(`TauCeti.BrownModel.fibrationComparison`), from the twisted complex
-`C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m` of `M` with coefficients in the DG local system `C_*(F'_b)` of `p`
-to the chains on the total space `E'`, is a quasi-isomorphism: every relative cycle `(u, w)`, with
-`D u = 0` and `Ψ u = ∂ w`, is a relative boundary `(D u', Ψ u' + ∂ w')`. So the homology of `B`
-with coefficients in `C_*(F'_b)` is the homology of `E'`, which is homotopy equivalent to `E`
-(`TauCeti.MooreReplacement.homotopyEquiv`). -/
+/-- *Brown's theorem for the Brown model of a CW complex.* Let {lean}`C` be a CW complex in
+{lean}`B` containing the path component of {lean}`b`, $`M` Brown's model of the chains on the Moore
+paths from {lean}`b` built on the cells of {lean}`C` ({name}`TauCeti.brownModel`), and
+$`p : E \to B` a map whose Moore-path replacement $`E' \to B` has its end points in {lean}`C`, for
+instance any map when $`C = B` is path connected. Then the fibration comparison of $`M`
+({name}`TauCeti.BrownModel.fibrationComparison`), from the twisted complex
+$`C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m` of $`M` with coefficients in the DG local system
+$`C_*(F'_b)` of {lean}`p` to the chains on the total space $`E'`, is a quasi-isomorphism: every
+relative cycle $`(u, w)`, with $`D u = 0` and $`\Psi u = \partial w`, is a relative boundary
+$`(D u', \Psi u' + \partial w')`. So the homology of {lean}`B` with coefficients in $`C_*(F'_b)` is
+the homology of $`E'`, which is homotopy equivalent to {lean}`E`
+({name}`TauCeti.MooreReplacement.homotopyEquiv`). -/
 theorem exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq
     (p : C(E, B)) (hpC : range (endpoint p) ⊆ C)
     {u : (Σ n, cell C n) →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R}
@@ -350,11 +358,12 @@ theorem exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add
       exact brownModel_exists_of_mem_rowFiniteIndexFiltration τ hC p q hu hw hDu huw)
     hu hw
 
-/-- **Brown's comparison detects the classes coming from a skeleton.** For Brown's model of a CW
-complex `C` and a map `p` whose Moore-path replacement has its end points in `C`, a cycle `u` of
-the twisted complex with coefficients in the chains on the fibre is homologous to a vector carried
-by the cells of dimension at most `q` exactly when its image `Ψ u` under the fibration comparison
-is homologous to a chain over the preimage of the `q`-skeleton of `C` under the end point map. -/
+/-- *Brown's comparison detects the classes coming from a skeleton.* For Brown's model of a CW
+complex {lean}`C` and a map {lean}`p` whose Moore-path replacement has its end points in {lean}`C`,
+a cycle {lean}`u` of the twisted complex with coefficients in the chains on the fibre is homologous
+to a vector carried by the cells of dimension at most {lean}`q` exactly when its image $`\Psi u`
+under the fibration comparison is homologous to a chain over the preimage of the {lean}`q`-skeleton
+of {lean}`C` under the end point map. -/
 theorem exists_sub_coefficientDifferential_mem_iff_exists_sub_brownModel_fibrationComparison_mem
     (hpC : range (endpoint p) ⊆ C) (q : ℤ)
     {u : (Σ n, cell C n) →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R}

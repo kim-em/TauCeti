@@ -7,27 +7,35 @@ module
 
 public import Mathlib.AlgebraicTopology.DoldKan.Equivalence
 public import TauCeti.AlgebraicTopology.DoldKan.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chain maps out of the normalized Moore complex
 
-For a simplicial object `X` in an abelian category, the normalized Moore complex `N[X]` is a
-retract of the alternating face map complex `K[X]`, cut out by the idempotent `PInfty`, whose
-complementary idempotent `QInfty` has image spanned by the degeneracies. Hence chain maps
-`N[X] ⟶ L` are the chain maps `K[X] ⟶ L` that vanish on degeneracies: precompose with the
-projection `PInftyToNormalizedMooreComplex X`, and restrict along the inclusion
-`inclusionOfMooreComplexMap X`. This is how chain maps out of normalized chains are computed in
-practice, for instance through the free simplicial objects on standard simplices, whose
-alternating face map complexes have the simplices as a basis.
+For a simplicial object $`X` in an abelian category, the normalized Moore complex $`N[X]` is a
+retract of the alternating face map complex $`K[X]`, cut out by the idempotent
+{name}`AlgebraicTopology.DoldKan.PInfty`, whose complementary idempotent
+{name}`AlgebraicTopology.DoldKan.QInfty` has image spanned by the degeneracies. Hence chain maps
+$`N[X] \longrightarrow L` are the chain maps $`K[X] \longrightarrow L` that vanish on degeneracies:
+precompose with the projection
+{name (full := AlgebraicTopology.DoldKan.PInftyToNormalizedMooreComplex)}`PInftyToNormalizedMooreComplex`
+of $`X`, and restrict along the inclusion $`\operatorname{inclusionOfMooreComplexMap}(X)`. This is
+how chain maps out of normalized chains are computed in practice, for instance through the free
+simplicial objects on standard simplices, whose alternating face map complexes have the simplices as
+a basis.
 
 ## Main definitions and results
 
-* `AlgebraicTopology.DoldKan.normalizedMooreComplexHomEquiv`: chain maps `N[X] ⟶ L` are the chain
-  maps `K[X] ⟶ L` vanishing on degeneracies.
-* `CategoryTheory.SimplicialObject.quasiIso_normalizedMooreComplex_map_iff_N`,
-  `CategoryTheory.SimplicialObject.quasiIso_normalizedMooreComplex_map_iff`: quasi-isomorphism
-  comparisons between `normalizedMooreComplex`, `Idempotents.DoldKan.N`, and
-  `alternatingFaceMapComplex`.
+* {forward}`AlgebraicTopology.DoldKan.normalizedMooreComplexHomEquiv`: chain maps
+  $`N[X] \longrightarrow L` are the chain maps $`K[X] \longrightarrow L` vanishing on degeneracies.
+* {forward}`CategoryTheory.SimplicialObject.quasiIso_normalizedMooreComplex_map_iff_N`,
+  {forward}`CategoryTheory.SimplicialObject.quasiIso_normalizedMooreComplex_map_iff`:
+  quasi-isomorphism comparisons between
+  {forward_lean (ns := AlgebraicTopology.DoldKan)}`normalizedMooreComplex`,
+  {name (full := CategoryTheory.Idempotents.DoldKan.N)}`Idempotents.DoldKan.N`, and
+  {forward_lean (ns := AlgebraicTopology.DoldKan)}`alternatingFaceMapComplex`.
 -/
 
 public section
@@ -38,8 +46,8 @@ namespace AlgebraicTopology.DoldKan
 
 variable {A : Type*} [Category* A] [Abelian A]
 
-/-- Chain maps out of the normalized Moore complex of a simplicial object `X` are the chain maps
-out of its alternating face map complex that vanish on degeneracies. -/
+/-- Chain maps out of the normalized Moore complex of a simplicial object {lean}`X` are the chain
+maps out of its alternating face map complex that vanish on degeneracies. -/
 noncomputable def normalizedMooreComplexHomEquiv (X : SimplicialObject A)
     (L : ChainComplex A ℕ) :
     ((normalizedMooreComplex A).obj X ⟶ L) ≃
@@ -65,7 +73,7 @@ noncomputable def normalizedMooreComplexHomEquiv (X : SimplicialObject A)
       exact h
 
 /-- A chain map out of the normalized Moore complex corresponds to its composite with the
-projection `PInftyToNormalizedMooreComplex X`. -/
+projection {lean}`PInftyToNormalizedMooreComplex X`. -/
 @[simp]
 lemma normalizedMooreComplexHomEquiv_apply_coe (X : SimplicialObject A) (L : ChainComplex A ℕ)
     (φ : (normalizedMooreComplex A).obj X ⟶ L) :
@@ -81,7 +89,7 @@ lemma normalizedMooreComplexHomEquiv_symm_apply (X : SimplicialObject A) (L : Ch
     (normalizedMooreComplexHomEquiv X L).symm f = inclusionOfMooreComplexMap X ≫ f.val :=
   (rfl)
 
-/-- `AlgebraicTopology.DoldKan.normalizedMooreComplexHomEquiv` is natural in the simplicial
+/-- {name}`AlgebraicTopology.DoldKan.normalizedMooreComplexHomEquiv` is natural in the simplicial
 object. -/
 lemma normalizedMooreComplexHomEquiv_naturality {X Y : SimplicialObject A} (g : X ⟶ Y)
     {L : ChainComplex A ℕ} (φ : (normalizedMooreComplex A).obj Y ⟶ L) :
@@ -98,9 +106,9 @@ open AlgebraicTopology
 
 variable {A : Type*} [Category* A] [Abelian A]
 
-/-- In an abelian category, a morphism `f : X ⟶ Y` of simplicial objects induces a quasi-isomorphism
-on normalized Moore complexes if and only if it induces a quasi-isomorphism on pseudoabelian
-normalized chains `Idempotents.DoldKan.N`. -/
+/-- In an abelian category, a morphism $`f : X \longrightarrow Y` of simplicial objects induces a
+quasi-isomorphism on normalized Moore complexes if and only if it induces a quasi-isomorphism on
+pseudoabelian normalized chains {name}`Idempotents.DoldKan.N`. -/
 theorem quasiIso_normalizedMooreComplex_map_iff_N {X Y : SimplicialObject A} (f : X ⟶ Y) :
     QuasiIso ((normalizedMooreComplex A).map f) ↔ QuasiIso (Idempotents.DoldKan.N.map f) := by
   -- `Abelian.DoldKan.N` is defined as `AlgebraicTopology.normalizedMooreComplex A`
@@ -111,9 +119,9 @@ theorem quasiIso_normalizedMooreComplex_map_iff_N {X Y : SimplicialObject A} (f 
     quasiIso_iff_comp_right (Idempotents.DoldKan.N.map f)
       (Abelian.DoldKan.comparisonN.inv.app Y)]
 
-/-- In an abelian category, a morphism `f : X ⟶ Y` of simplicial objects induces a quasi-isomorphism
-on normalized Moore complexes if and only if it induces a quasi-isomorphism on alternating face map
-complexes. -/
+/-- In an abelian category, a morphism $`f : X \longrightarrow Y` of simplicial objects induces a
+quasi-isomorphism on normalized Moore complexes if and only if it induces a quasi-isomorphism on
+alternating face map complexes. -/
 theorem quasiIso_normalizedMooreComplex_map_iff {X Y : SimplicialObject A} (f : X ⟶ Y) :
     QuasiIso ((normalizedMooreComplex A).map f) ↔
       QuasiIso ((alternatingFaceMapComplex A).map f) :=

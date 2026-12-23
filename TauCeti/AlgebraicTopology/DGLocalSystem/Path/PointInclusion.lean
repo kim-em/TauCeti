@@ -11,48 +11,53 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Regular
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Pairing
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Point
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG local system of the inclusion of a point
 
-Let `a` and `b` be points of a space `B`. The DG local system at `b` of the inclusion of `a`
-(`TauCeti.fibrationLocalSystem` of `ContinuousMap.subtypeVal {a}`) is the chain module of the fibre
-over `b` of the Moore-path replacement of the inclusion, the total space of the path fibration
-`P_a B → B`. That fibre is the space of Moore paths from `a` to `b`
-(`TauCeti.MooreReplacement.Fiber.homeomorphPathsBetween`), compatibly with the loops at `b` acting
-from behind. So the DG local system of the inclusion of `a` is the right DG module of chains on
-the Moore paths from `a` to `b` (`TauCeti.fibrationLocalSystemSubtypeValIso`).
+Let $`a` and $`b` be points of a space $`B`. The DG local system at $`b` of the inclusion of $`a`
+({name}`TauCeti.fibrationLocalSystem` of {name}`ContinuousMap.subtypeVal` for the set $`\{a\}`) is
+the chain module of the fibre over $`b` of the Moore-path replacement of the inclusion, the total
+space of the path fibration $`P_a B \to B`. That fibre is the space of Moore paths from $`a` to $`b`
+({name}`TauCeti.MooreReplacement.Fiber.homeomorphPathsBetween`), compatibly with the loops at $`b`
+acting from behind. So the DG local system of the inclusion of $`a` is the right DG module of chains
+on the Moore paths from $`a` to $`b` ({forward}`TauCeti.fibrationLocalSystemSubtypeValIso`).
 
-For `a = b` the Moore paths from `b` to itself are the Moore loops at `b`, acted on by right
-multiplication, so **the path fibration gives the regular DG local system**: the DG local system
-at `b` of the inclusion of `b` is the chain algebra `C_*(Ω_b B; R)` as a right DG module over
-itself (`TauCeti.fibrationLocalSystemSubtypeValSelfIso`). This is the DG local system
-`C_*(Ω_b B)` of Barraud, Damian, Humilière and Oancea, read as the DG local system of a map, the
-form in which the fibration theorem of DG Morse homology applies to it.
+For $`a = b` the Moore paths from $`b` to itself are the Moore loops at $`b`, acted on by right
+multiplication, so *the path fibration gives the regular DG local system*: the DG local system at
+$`b` of the inclusion of $`b` is the chain algebra $`C_*(\Omega_b B; R)` as a right DG module over
+itself ({forward}`TauCeti.fibrationLocalSystemSubtypeValSelfIso`). This is the DG local system
+$`C_*(\Omega_b B)` of Barraud, Damian, Humilière and Oancea, read as the DG local system of a map,
+the form in which the fibration theorem of DG Morse homology applies to it.
 
-For a point `a` joined to `b` by a Moore path `γ`, appending loops at `b` to `γ` is a homotopy
-equivalence, so the regular DG local system at `b` is quasi-isomorphic to the DG local system at
-`b` of the inclusion of `a` (`TauCeti.loopChainToFibrationLocalSystemSubtypeVal`,
-`TauCeti.isQuasiIso_loopChainToFibrationLocalSystemSubtypeVal`). When `B` is moreover aspherical
-at `b`, the homology of this DG local system is the group ring `R[π₁(B, b)]` with the left regular
-representation of the fundamental group
-(`TauCeti.fibrationLocalSystemSubtypeValCohomologyRepresentationEquiv`).
+For a point $`a` joined to $`b` by a Moore path $`\gamma`, appending loops at $`b` to $`\gamma` is a
+homotopy equivalence, so the regular DG local system at $`b` is quasi-isomorphic to the DG local
+system at $`b` of the inclusion of $`a`
+({forward}`TauCeti.loopChainToFibrationLocalSystemSubtypeVal`,
+{forward}`TauCeti.isQuasiIso_loopChainToFibrationLocalSystemSubtypeVal`). When $`B` is moreover
+aspherical at $`b`, the homology of this DG local system is the group ring $`R[\pi_1(B, b)]` with
+the left regular representation of the fundamental group
+({forward}`TauCeti.fibrationLocalSystemSubtypeValCohomologyRepresentationEquiv`).
 
 ## Main definitions
 
-* `TauCeti.fibrationLocalSystemSubtypeValIso`: the DG local system at `b` of the inclusion of `a`
-  is the chain module of the Moore paths from `a` to `b`.
-* `TauCeti.fibrationLocalSystemSubtypeValSelfIso`: the DG local system at `b` of the inclusion of
-  `b` is the regular DG local system.
-* `TauCeti.loopChainToFibrationLocalSystemSubtypeVal`: for a Moore path `γ` from `a` to `b`, the
-  morphism from the regular DG local system at `b` appending loops to `γ`.
-* `TauCeti.fibrationLocalSystemSubtypeValCohomologyRepresentationEquiv`: for aspherical `B`, the
-  homology of the DG local system of the inclusion of a point is the left regular representation.
+* {forward}`TauCeti.fibrationLocalSystemSubtypeValIso`: the DG local system at $`b` of the inclusion
+  of $`a` is the chain module of the Moore paths from $`a` to $`b`.
+* {forward}`TauCeti.fibrationLocalSystemSubtypeValSelfIso`: the DG local system at $`b` of the
+  inclusion of $`b` is the regular DG local system.
+* {forward}`TauCeti.loopChainToFibrationLocalSystemSubtypeVal`: for a Moore path $`\gamma` from $`a`
+  to $`b`, the morphism from the regular DG local system at $`b` appending loops to $`\gamma`.
+* {forward}`TauCeti.fibrationLocalSystemSubtypeValCohomologyRepresentationEquiv`: for aspherical
+  $`B`, the homology of the DG local system of the inclusion of a point is the left regular
+  representation.
 
 ## Main results
 
-* `TauCeti.isQuasiIso_loopChainToFibrationLocalSystemSubtypeVal`: appending loops to a path is a
-  quasi-isomorphism.
+* {forward}`TauCeti.isQuasiIso_loopChainToFibrationLocalSystemSubtypeVal`: appending loops to a path
+  is a quasi-isomorphism.
 
 ## References
 
@@ -77,10 +82,10 @@ universe u
 
 variable {B : Type u} [TopologicalSpace B] (R : Type*) [CommRing R]
 
-/-- **The DG local system of the inclusion of a point is the chains on the paths from it**: the DG
-local system at `b` of the inclusion of `a` is the chain module of the Moore paths from `a` to
-`b`, through the identification of the fibre over `b` of the Moore-path replacement of the
-inclusion with these paths. -/
+/-- *The DG local system of the inclusion of a point is the chains on the paths from it*: the DG
+local system at {lean}`b` of the inclusion of {lean}`a` is the chain module of the Moore paths from
+{lean}`a` to {lean}`b`, through the identification of the fibre over {lean}`b` of the Moore-path
+replacement of the inclusion with these paths. -/
 def fibrationLocalSystemSubtypeValIso (a b : B) :
     fibrationLocalSystem R (ContinuousMap.subtypeVal ({a} : Set B)) b ≅
       pathChainLocalSystem R a b :=
@@ -94,16 +99,16 @@ theorem fibrationLocalSystemSubtypeValIso_hom_apply (a b : B)
       cubicalChainModuleLinearMap R (Fiber.homeomorphPathsBetween a b).toContinuousMap x :=
   cubicalChainModuleIso_hom_apply _ _ x
 
-/-- The inverse identification pushes chains on the paths from `a` to `b` forward to the fibre of
-the Moore-path replacement of the inclusion of `a`. -/
+/-- The inverse identification pushes chains on the paths from {lean}`a` to {lean}`b` forward to the
+fibre of the Moore-path replacement of the inclusion of {lean}`a`. -/
 theorem fibrationLocalSystemSubtypeValIso_inv_apply (a b : B) (x : pathChainLocalSystem R a b) :
     (fibrationLocalSystemSubtypeValIso R a b).inv x =
       cubicalChainModuleLinearMap R (Fiber.homeomorphPathsBetween a b).symm.toContinuousMap x :=
   cubicalChainModuleIso_inv_apply _ _ x
 
-/-- **The path fibration gives the regular DG local system**: the DG local system at `b` of the
-inclusion of `b`, the chains on the Moore paths from `b` to `b`, is the chain algebra
-`C_*(Ω_b B; R)` of the Moore loops as a right DG module over itself. -/
+/-- *The path fibration gives the regular DG local system*: the DG local system at {lean}`b` of the
+inclusion of {lean}`b`, the chains on the Moore paths from {lean}`b` to {lean}`b`, is the chain
+algebra $`C_*(\Omega_b B; R)` of the Moore loops as a right DG module over itself. -/
 def fibrationLocalSystemSubtypeValSelfIso (b : B) :
     fibrationLocalSystem R (ContinuousMap.subtypeVal ({b} : Set B)) b ≅
       DGRightModuleCat.of (loopChain_isDGAlgebra B b R).isDGRightModule :=
@@ -140,17 +145,19 @@ theorem fibrationLocalSystemSubtypeValSelfIso_inv_apply (b : B) (x : loopChainAl
     fibrationLocalSystemSubtypeValIso_inv_apply, cubicalChainModuleLinearMap_linearMap]
 
 variable {R} in
-/-- For a Moore path `γ` from `a` to `b`, the morphism from the regular DG local system at `b` to
-the DG local system at `b` of the inclusion of `a` that appends loops at `b` to `γ`. -/
+/-- For a Moore path {lean}`γ` from {lean}`a` to {lean}`b`, the morphism from the regular DG local
+system at {lean}`b` to the DG local system at {lean}`b` of the inclusion of {lean}`a` that appends
+loops at {lean}`b` to {lean}`γ`. -/
 def loopChainToFibrationLocalSystemSubtypeVal {a b : B} (γ : MoorePathBetween B a b) :
     DGRightModuleCat.of (loopChain_isDGAlgebra B b R).isDGRightModule ⟶
       fibrationLocalSystem R (ContinuousMap.subtypeVal ({a} : Set B)) b :=
   (cubicalChainModuleRegularIso R (MooreLoopSpace B b)).inv ≫ loopChainPrepend R γ ≫
     (fibrationLocalSystemSubtypeValIso R a b).inv
 
-/-- The morphism of `loopChainToFibrationLocalSystemSubtypeVal` pushes a chain of Moore loops
-forward along appending the loops to `γ`, followed by the identification of the paths from `a` to
-`b` with the fibre of the Moore-path replacement of the inclusion of `a`. -/
+/-- The morphism of {name}`loopChainToFibrationLocalSystemSubtypeVal` pushes a chain of Moore loops
+forward along appending the loops to {lean}`γ`, followed by the identification of the paths from
+{lean}`a` to {lean}`b` with the fibre of the Moore-path replacement of the inclusion of {lean}`a`.
+-/
 theorem loopChainToFibrationLocalSystemSubtypeVal_apply {a b : B} (γ : MoorePathBetween B a b)
     (x : loopChainAlgebra B b R) :
     loopChainToFibrationLocalSystemSubtypeVal γ x =
@@ -161,21 +168,21 @@ theorem loopChainToFibrationLocalSystemSubtypeVal_apply {a b : B} (γ : MoorePat
     DGRightModuleCat.comp_apply, cubicalChainModuleRegularIso_inv_apply, loopChainPrepend_apply,
     fibrationLocalSystemSubtypeValIso_inv_apply, cubicalChainModuleLinearMap_linearMap]
 
-/-- **The regular DG local system is quasi-isomorphic to the DG local system of the inclusion of
-any point of its path component**: for a Moore path `γ` from `a` to `b`, appending loops at `b` to
-`γ` is a quasi-isomorphism from the regular DG local system at `b` to the DG local system at `b` of
-the inclusion of `a`. -/
+/-- *The regular DG local system is quasi-isomorphic to the DG local system of the inclusion of any
+point of its path component*: for a Moore path {lean}`γ` from {lean}`a` to {lean}`b`, appending
+loops at {lean}`b` to {lean}`γ` is a quasi-isomorphism from the regular DG local system at {lean}`b`
+to the DG local system at {lean}`b` of the inclusion of {lean}`a`. -/
 theorem isQuasiIso_loopChainToFibrationLocalSystemSubtypeVal (R : Type u) [CommRing R] {a b : B}
     (γ : MoorePathBetween B a b) :
     DGRightModuleCat.IsQuasiIso (loopChainToFibrationLocalSystemSubtypeVal (R := R) γ) :=
   (DGRightModuleCat.isQuasiIso_of_isIso _).comp
     ((isQuasiIso_loopChainPrepend R γ).comp (DGRightModuleCat.isQuasiIso_of_isIso _))
 
-/-- **The homology of the DG local system of the inclusion of a point of an aspherical space** is
-the left regular representation of the fundamental group: if `π_(n + 2)(B, b)` vanishes for every
-`n` and `γ` is a Moore path from `a` to `b`, the homology of the DG local system at `b` of the
-inclusion of `a` is the group ring `R[π₁(B, b)]`, on which the fundamental group acts by left
-multiplication. -/
+/-- *The homology of the DG local system of the inclusion of a point of an aspherical space* is the
+left regular representation of the fundamental group: if $`\pi_{n + 2}(B, b)` vanishes for every
+$`n` and {lean}`γ` is a Moore path from {lean}`a` to {lean}`b`, the homology of the DG local system
+at {lean}`b` of the inclusion of {lean}`a` is the group ring $`R[\pi_1(B, b)]`, on which the
+fundamental group acts by left multiplication. -/
 def fibrationLocalSystemSubtypeValCohomologyRepresentationEquiv (R : Type u) [CommRing R]
     {a b : B} (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b)) (γ : MoorePathBetween B a b) :
     (Representation.leftRegular R (FundamentalGroup B b)).Equiv
@@ -186,7 +193,7 @@ def fibrationLocalSystemSubtypeValCohomologyRepresentationEquiv (R : Type u) [Co
 
 /-- The identification of the left regular representation with the homology of the DG local system
 of the inclusion of a point is the identification with the homology of the regular DG local
-system, followed by the map induced on homology by appending loops to `γ`. -/
+system, followed by the map induced on homology by appending loops to {lean}`γ`. -/
 theorem fibrationLocalSystemSubtypeValCohomologyRepresentationEquiv_apply (R : Type u)
     [CommRing R] {a b : B} (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b))
     (γ : MoorePathBetween B a b) (x : MonoidAlgebra R (FundamentalGroup B b)) :

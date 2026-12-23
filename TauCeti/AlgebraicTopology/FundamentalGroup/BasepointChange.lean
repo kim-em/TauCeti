@@ -13,6 +13,9 @@ import Mathlib.Tactic.Group
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basepoint change for fundamental groups
@@ -20,7 +23,7 @@ import TauCeti.Topology.Homotopy.Path
 The pointed classification of connected covers records a subgroup of the fundamental group at
 a chosen basepoint. Changing the basepoint along a path transports that subgroup by the
 standard path-conjugation isomorphism of fundamental groups. This file packages that transport
-and the induced transport of the normalizer quotient `N(H) / H` used for deck groups of covers
+and the induced transport of the normalizer quotient $`N(H) / H` used for deck groups of covers
 attached to subgroups. It also descends basepoint change to conjugacy classes, where the result is
 independent of the chosen path.
 
@@ -31,46 +34,48 @@ Surjectivity, injectivity and bijectivity of an induced fundamental-group map tr
 path in its source.
 
 Mathlib already supplies the fundamental-group isomorphism
-`FundamentalGroup.fundamentalGroupMulEquivOfPath`; the declarations here are the computation
+{name}`FundamentalGroup.fundamentalGroupMulEquivOfPath`; the declarations here are the computation
 rules, subgroup, and normalizer-quotient bookkeeping built on it.
 
 ## Main declarations
 
-* `FundamentalGroup.basepointChangeSubgroup`: transport a subgroup of `π₁(X, x₀)`
-  along a path `γ : Path x₀ x₁`.
+* {forward}`FundamentalGroup.basepointChangeSubgroup`: transport a subgroup of $`\pi_1(X, x_0)`
+  along a path $`\gamma : \operatorname{Path}(x_0, x_1)`.
 * Domain-specific membership, inclusion, monotonicity, and normality lemmas for
-  `basepointChangeSubgroup`.
-* `FundamentalGroup.basepointChangeNormalizerQuotientEquiv`: the corresponding
-  isomorphism `N(H) / H ≃* N(γ₊H) / γ₊H`.
-* `FundamentalGroup.fundamentalGroupMulEquivOfPath_apply` and
-  `FundamentalGroup.fundamentalGroupMulEquivOfPath_symm_apply`: basepoint change as conjugation
-  by the path in the path quotient.
-* `FundamentalGroup.fundamentalGroupMulEquivOfPath_trans`: basepoint change along a
+  {forward (full := FundamentalGroup.basepointChangeSubgroup)}`basepointChangeSubgroup`.
+* {forward}`FundamentalGroup.basepointChangeNormalizerQuotientEquiv`: the corresponding
+  isomorphism $`N(H) / H \simeq_{*} N(\gamma_+ H) / \gamma_+ H`.
+* {forward}`FundamentalGroup.fundamentalGroupMulEquivOfPath_apply` and
+  {forward}`FundamentalGroup.fundamentalGroupMulEquivOfPath_symm_apply`: basepoint change as
+  conjugation by the path in the path quotient.
+* {forward}`FundamentalGroup.fundamentalGroupMulEquivOfPath_trans`: basepoint change along a
   concatenated path is the composite of the basepoint changes.
-* `FundamentalGroup.fundamentalGroupMulEquivOfPath_eq_conj`,
-  `FundamentalGroup.fundamentalGroupMulEquivOfPath_loop_apply`: basepoint change along a loop is
-  conjugation by its class.
-* `FundamentalGroup.map_fundamentalGroupMulEquivOfPath`,
-  `FundamentalGroup.mapOfEq_fundamentalGroupMulEquivOfPath`: induced maps commute with basepoint
-  change.
-* `FundamentalGroup.map_surjective_of_path`, `FundamentalGroup.map_injective_of_path`,
-  `FundamentalGroup.map_bijective_of_path`: surjectivity, injectivity and bijectivity of an
+* {forward}`FundamentalGroup.fundamentalGroupMulEquivOfPath_eq_conj`,
+  {forward}`FundamentalGroup.fundamentalGroupMulEquivOfPath_loop_apply`: basepoint change along a
+  loop is conjugation by its class.
+* {forward}`FundamentalGroup.map_fundamentalGroupMulEquivOfPath`,
+  {forward}`FundamentalGroup.mapOfEq_fundamentalGroupMulEquivOfPath`: induced maps commute with
+  basepoint change.
+* {forward}`FundamentalGroup.map_surjective_of_path`,
+  {forward}`FundamentalGroup.map_injective_of_path`,
+  {forward}`FundamentalGroup.map_bijective_of_path`: surjectivity, injectivity and bijectivity of an
   induced map transport along paths.
-* `ContinuousMap.Homotopy.fundamentalGroupMulEquivOfPath_evalAt_map`,
-  `ContinuousMap.Homotopy.mapOfEq_eq_fundamentalGroupMulEquivOfPath`,
-  `ContinuousMap.Homotopy.mapOfEq_eq_of_evalAt_basepointChange`: **freely homotopic maps
+* {forward}`ContinuousMap.Homotopy.fundamentalGroupMulEquivOfPath_evalAt_map`,
+  {forward}`ContinuousMap.Homotopy.mapOfEq_eq_fundamentalGroupMulEquivOfPath`,
+  {forward}`ContinuousMap.Homotopy.mapOfEq_eq_of_evalAt_basepointChange`: *freely homotopic maps
   induce the same map on fundamental groups, up to basepoint change along the trace of the
-  homotopy.**
-* `ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp_eq_mapOfEq`:
-  composing with a lift `s` of `h` through `f` up to homotopy realizes, up to basepoint change,
-  `φ ∘ h_*` for any homomorphism `φ` through which `g_*` factors via `f_*`.
-* `ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp`: the case of a
-  homotopy right inverse `s` of `f`.
-* `FundamentalGroup.conjClassesEquivOfPath`: the induced equivalence of conjugacy classes.
-* `FundamentalGroup.conjClassesEquivOfPath_eq`: this equivalence is independent of the path.
-* `FundamentalGroup.conjClassesEquivOfPathConnected_trans`: canonical conjugacy-class transport
-  in a path-connected space is natural under further path transport.
-* `FundamentalGroup.mem_basepointChangeSubgroup` and the representative `[simp]`
+  homotopy.*
+* {forward}`ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp_eq_mapOfEq`:
+  composing with a lift $`s` of $`h` through $`f` up to homotopy realizes, up to basepoint change,
+  $`\varphi \circ h_*` for any homomorphism $`\varphi` through which $`g_*` factors via $`f_*`.
+* {forward}`ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp`: the case of
+  a homotopy right inverse $`s` of $`f`.
+* {forward}`FundamentalGroup.conjClassesEquivOfPath`: the induced equivalence of conjugacy classes.
+* {forward}`FundamentalGroup.conjClassesEquivOfPath_eq`: this equivalence is independent of the
+  path.
+* {forward}`FundamentalGroup.conjClassesEquivOfPathConnected_trans`: canonical conjugacy-class
+  transport in a path-connected space is natural under further path transport.
+* {forward}`FundamentalGroup.mem_basepointChangeSubgroup` and the representative {attr}`simp`
   lemmas for membership and quotient calculations under these domain-specific names.
 
 -/
@@ -116,9 +121,9 @@ lemma fundamentalGroupMulEquivOfPath_symm_apply
   rw [hconj]
   exact (α.self_symm_conj g).symm
 
-/-- **Basepoint change along a loop is an inner automorphism.** For a loop `γ` at `x`, changing
-basepoint along `γ` is conjugation by the class of `γ` in `π₁(X, x)`. In particular it is invisible
-to any homomorphism from `π₁(X, x)` to a commutative group. -/
+/-- *Basepoint change along a loop is an inner automorphism.* For a loop {lean}`γ` at {lean}`x`,
+changing basepoint along {lean}`γ` is conjugation by the class of {lean}`γ` in $`\pi_1(X, x)`. In
+particular it is invisible to any homomorphism from $`\pi_1(X, x)` to a commutative group. -/
 lemma fundamentalGroupMulEquivOfPath_eq_conj {X : Type*}
     [TopologicalSpace X] {x : X} (γ : Path x x) :
     fundamentalGroupMulEquivOfPath γ =
@@ -132,8 +137,8 @@ lemma fundamentalGroupMulEquivOfPath_eq_conj {X : Type*}
   change g = c⁻¹ * (c * g * c⁻¹) * c
   group
 
-/-- Pointwise form of `FundamentalGroup.fundamentalGroupMulEquivOfPath_eq_conj`: basepoint change
-along a loop `γ` conjugates by `fromPath ⟦γ⟧`. -/
+/-- Pointwise form of {name}`FundamentalGroup.fundamentalGroupMulEquivOfPath_eq_conj`: basepoint
+change along a loop {lean}`γ` conjugates by {lean}`fromPath ⟦γ⟧`. -/
 lemma fundamentalGroupMulEquivOfPath_loop_apply {X : Type*} [TopologicalSpace X] {x : X}
     (γ : Path x x) (g : FundamentalGroup X x) :
     fundamentalGroupMulEquivOfPath γ g =
@@ -142,9 +147,10 @@ lemma fundamentalGroupMulEquivOfPath_loop_apply {X : Type*} [TopologicalSpace X]
   rw [fundamentalGroupMulEquivOfPath_eq_conj, MulAut.conj_apply]
 
 open CategoryTheory in
-/-- Basepoint change along `γ` is represented by conjugation with `γ` in the path quotient: a loop
-`g` at `x₀` goes to the class of `γ⁻¹ ⬝ g ⬝ γ`. This is the forward counterpart of
-`FundamentalGroup.fundamentalGroupMulEquivOfPath_symm_apply`. -/
+/-- Basepoint change along {lean}`γ` is represented by conjugation with {lean}`γ` in the path
+quotient: a loop {lean}`g` at {lean}`x₀` goes to the class of $`\gamma^{-1} \cdot g \cdot \gamma`.
+This is the forward counterpart of
+{name}`FundamentalGroup.fundamentalGroupMulEquivOfPath_symm_apply`. -/
 @[simp]
 lemma fundamentalGroupMulEquivOfPath_apply
     {X : Type*} [TopologicalSpace X] {x₀ x₁ : X}
@@ -209,8 +215,9 @@ lemma fundamentalGroupMulEquivOfPath_refl
   simp
 
 open CategoryTheory in
-/-- **Induced maps commute with basepoint change.** Changing basepoint along `γ` and then applying
-`f` is applying `f` and then changing basepoint along the image path `γ.map f.continuous`. -/
+/-- *Induced maps commute with basepoint change.* Changing basepoint along {lean}`γ` and then
+applying {lean}`f` is applying {lean}`f` and then changing basepoint along the image path
+{lean}`γ.map f.continuous`. -/
 lemma map_fundamentalGroupMulEquivOfPath {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {x₀ x₁ : X} (f : C(X, Y)) (γ : Path x₀ x₁) (g : FundamentalGroup X x₀) :
     map f x₁ (fundamentalGroupMulEquivOfPath γ g) =
@@ -226,9 +233,9 @@ lemma map_fundamentalGroupMulEquivOfPath {X Y : Type*} [TopologicalSpace X] [Top
   -- `Functor.mapEnd`, so the two sides now agree by unfolding these definitions.
   rfl
 
-/-- **Basepoint-adjusted induced maps commute with basepoint change.** Changing basepoint along
-`γ : Path x₀ x₁` and applying `mapOfEq f hf₁` agrees with applying `mapOfEq f hf₀` and changing
-basepoint along `(γ.map f.continuous).cast hf₀.symm hf₁.symm`. -/
+/-- *Basepoint-adjusted induced maps commute with basepoint change.* Changing basepoint along
+{lean}`γ : Path x₀ x₁` and applying {lean}`mapOfEq f hf₁` agrees with applying {lean}`mapOfEq f hf₀`
+and changing basepoint along {lean}`(γ.map f.continuous).cast hf₀.symm hf₁.symm`. -/
 lemma mapOfEq_fundamentalGroupMulEquivOfPath {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {x₀ x₁ : X} {y₀ y₁ : Y} (f : C(X, Y)) (hf₀ : f x₀ = y₀)
     (hf₁ : f x₁ = y₁) (γ : Path x₀ x₁) (g : FundamentalGroup X x₀) :
@@ -238,8 +245,9 @@ lemma mapOfEq_fundamentalGroupMulEquivOfPath {X Y : Type*} [TopologicalSpace X]
   subst hf₀ hf₁
   simpa only [Path.cast_rfl_rfl, mapOfEq_rfl] using map_fundamentalGroupMulEquivOfPath f γ g
 
-/-- **Surjectivity of an induced map moves along paths.** If `f` induces a surjection of
-fundamental groups at `x₀`, then it induces one at every point joined to `x₀` by a path. -/
+/-- *Surjectivity of an induced map moves along paths.* If {lean}`f` induces a surjection of
+fundamental groups at {lean}`x₀`, then it induces one at every point joined to {lean}`x₀` by a path.
+-/
 lemma map_surjective_of_path {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x₀ x₁ : X} (γ : Path x₀ x₁) (hf : Function.Surjective (map f x₀)) :
     Function.Surjective (map f x₁) := by
@@ -248,8 +256,9 @@ lemma map_surjective_of_path {X Y : Type*} [TopologicalSpace X] [TopologicalSpac
   exact ⟨fundamentalGroupMulEquivOfPath γ k, by
     rw [map_fundamentalGroupMulEquivOfPath, hk, MulEquiv.apply_symm_apply]⟩
 
-/-- **Injectivity of an induced map moves along paths.** If `f` induces an injection of
-fundamental groups at `x₀`, then it induces one at every point joined to `x₀` by a path. -/
+/-- *Injectivity of an induced map moves along paths.* If {lean}`f` induces an injection of
+fundamental groups at {lean}`x₀`, then it induces one at every point joined to {lean}`x₀` by a path.
+-/
 lemma map_injective_of_path {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x₀ x₁ : X} (γ : Path x₀ x₁) (hf : Function.Injective (map f x₀)) :
     Function.Injective (map f x₁) := by
@@ -259,19 +268,20 @@ lemma map_injective_of_path {X Y : Type*} [TopologicalSpace X] [TopologicalSpace
   rwa [← map_fundamentalGroupMulEquivOfPath, ← map_fundamentalGroupMulEquivOfPath,
     MulEquiv.apply_symm_apply, MulEquiv.apply_symm_apply]
 
-/-- **Bijectivity of an induced map moves along paths.** If `f` induces a bijection of
-fundamental groups at `x₀`, then it induces one at every point joined to `x₀` by a path. -/
+/-- *Bijectivity of an induced map moves along paths.* If {lean}`f` induces a bijection of
+fundamental groups at {lean}`x₀`, then it induces one at every point joined to {lean}`x₀` by a path.
+-/
 lemma map_bijective_of_path {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     (f : C(X, Y)) {x₀ x₁ : X} (γ : Path x₀ x₁) (hf : Function.Bijective (map f x₀)) :
     Function.Bijective (map f x₁) :=
   ⟨map_injective_of_path f γ hf.1, map_surjective_of_path f γ hf.2⟩
 
 open CategoryTheory in
-/-- **Freely homotopic maps induce the same map on fundamental groups, up to basepoint change.**
-A homotopy `H` from `f₀` to `f₁` moves the image of the basepoint `x` along its trace
-`H.evalAt x`, and changing basepoint along this trace carries the map induced by `f₀` to the map
-induced by `f₁`. This is the naturality of Mathlib's
-`FundamentalGroupoidFunctor.homotopicMapsNatIso`, read on endomorphisms of `x`. -/
+/-- *Freely homotopic maps induce the same map on fundamental groups, up to basepoint change.* A
+homotopy {lean}`H` from {lean}`f₀` to {lean}`f₁` moves the image of the basepoint {lean}`x` along
+its trace {lean}`H.evalAt x`, and changing basepoint along this trace carries the map induced by
+{lean}`f₀` to the map induced by {lean}`f₁`. This is the naturality of Mathlib's
+{name}`FundamentalGroupoidFunctor.homotopicMapsNatIso`, read on endomorphisms of {lean}`x`. -/
 lemma _root_.ContinuousMap.Homotopy.fundamentalGroupMulEquivOfPath_evalAt_map {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {f₀ f₁ : C(X, Y)} (H : f₀.Homotopy f₁) (x : X)
     (g : FundamentalGroup X x) :
@@ -287,9 +297,9 @@ lemma _root_.ContinuousMap.Homotopy.fundamentalGroupMulEquivOfPath_evalAt_map {X
   exact (Iso.conj_apply_asHom α _).trans
     ((congrArg (α.inv ≫ ·) h).trans (Iso.inv_hom_id_assoc α _))
 
-/-- **Freely homotopic maps induce the same map on fundamental groups, up to basepoint change**,
-with explicit target basepoint equalities: if `H.evalAt x = γ.cast hf₀ hf₁`, then `mapOfEq f₁ hf₁`
-is `mapOfEq f₀ hf₀` followed by basepoint change along `γ`. -/
+/-- *Freely homotopic maps induce the same map on fundamental groups, up to basepoint change*, with
+explicit target basepoint equalities: if {lean}`H.evalAt x = γ.cast hf₀ hf₁`, then
+{lean}`mapOfEq f₁ hf₁` is {lean}`mapOfEq f₀ hf₀` followed by basepoint change along {lean}`γ`. -/
 lemma _root_.ContinuousMap.Homotopy.mapOfEq_eq_fundamentalGroupMulEquivOfPath {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {f₀ f₁ : C(X, Y)} (H : f₀.Homotopy f₁)
     {x : X} {y₀ y₁ : Y} (hf₀ : f₀ x = y₀) (hf₁ : f₁ x = y₁) (γ : Path y₀ y₁)
@@ -299,9 +309,10 @@ lemma _root_.ContinuousMap.Homotopy.mapOfEq_eq_fundamentalGroupMulEquivOfPath {X
   rw [mapOfEq_rfl, mapOfEq_rfl, ← H.fundamentalGroupMulEquivOfPath_evalAt_map x a, hγ,
     Path.cast_rfl_rfl]
 
-/-- **Transporting agreement on `π₁` along a path and a conjugate homotopy trace.** If `f` and `g`
-induce the same homomorphism at `x₀` and `H : f.Homotopy f₁` moves `v₀` along `(f ∘ δ)⁻¹ · (g ∘ δ)`
-for a path `δ : Path x₀ v₀`, then `f₁` and `g` induce the same homomorphism at `v₀`. -/
+/-- *Transporting agreement on $`\pi_1` along a path and a conjugate homotopy trace.* If {lean}`f`
+and {lean}`g` induce the same homomorphism at {lean}`x₀` and {lean}`H : f.Homotopy f₁` moves
+{lean}`v₀` along $`(f \circ \delta)^{-1} \cdot (g \circ \delta)` for a path {lean}`δ : Path x₀ v₀`,
+then {lean}`f₁` and {lean}`g` induce the same homomorphism at {lean}`v₀`. -/
 lemma _root_.ContinuousMap.Homotopy.mapOfEq_eq_of_evalAt_basepointChange {X Y : Type*}
     [TopologicalSpace X] [TopologicalSpace Y] {f f₁ g : C(X, Y)} (H : f.Homotopy f₁)
     {x₀ v₀ : X} (δ : Path x₀ v₀) {y₀ y₁ : Y} (hf : f x₀ = y₀) (hg : g x₀ = y₀)
@@ -320,11 +331,12 @@ lemma _root_.ContinuousMap.Homotopy.mapOfEq_eq_of_evalAt_basepointChange {X Y : 
     H.mapOfEq_eq_fundamentalGroupMulEquivOfPath rfl hf₁v _ heval
       (fundamentalGroupMulEquivOfPath δ b)
 
-/-- **Basepoint change through a homotopy lift.** If `s` lifts `h` through `f` up to the
-homotopy `H`, so that `f ∘ s` is homotopic to `h`, then `g ∘ s` induces on fundamental groups the
-composite of `h_*` with any homomorphism `φ` satisfying `φ ∘ f_* = g_*`, up to a change of base
-point in the target. The path changing the base point combines the image under `g` of a path from
-`w` to `s x` with a loop at `y` correcting by an inner automorphism. -/
+/-- *Basepoint change through a homotopy lift.* If {lean}`s` lifts {lean}`h` through {lean}`f` up to
+the homotopy {lean}`H`, so that $`f \circ s` is homotopic to {lean}`h`, then $`g \circ s` induces on
+fundamental groups the composite of $`h_*` with any homomorphism {lean}`φ` satisfying
+$`\varphi \circ f_* = g_*`, up to a change of base point in the target. The path changing the base
+point combines the image under {lean}`g` of a path from {lean}`w` to {lean}`s x` with a loop at
+{lean}`y` correcting by an inner automorphism. -/
 lemma _root_.ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp_eq_mapOfEq
     {W X Y Z : Type*} [TopologicalSpace W] [TopologicalSpace X] [TopologicalSpace Y]
     [TopologicalSpace Z] [PathConnectedSpace W] {f : C(W, Z)} {g : C(W, Y)} {s : C(X, W)}
@@ -374,10 +386,11 @@ lemma _root_.ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_m
       simp
     _ = φ (mapOfEq h hh a) := by rw [h₁]
 
-/-- **Basepoint change through a homotopy right inverse.** If `s` is a right inverse of `f` up to
-the homotopy `H`, then `g ∘ s` induces on fundamental groups any homomorphism `φ` with
-`φ ∘ f_* = g_*`, up to a change of base point in the target. This is the case `h = id` of
-`ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp_eq_mapOfEq`. -/
+/-- *Basepoint change through a homotopy right inverse.* If {lean}`s` is a right inverse of
+{lean}`f` up to the homotopy {lean}`H`, then $`g \circ s` induces on fundamental groups any
+homomorphism {lean}`φ` with $`\varphi \circ f_* = g_*`, up to a change of base point in the target.
+This is the case $`h = \operatorname{id}` of
+{name}`ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp_eq_mapOfEq`. -/
 lemma _root_.ContinuousMap.Homotopy.exists_path_fundamentalGroupMulEquivOfPath_map_comp
     {W X Y : Type*} [TopologicalSpace W] [TopologicalSpace X] [TopologicalSpace Y]
     [PathConnectedSpace W] {f : C(W, X)} {g : C(W, Y)} {s : C(X, W)}
@@ -452,7 +465,7 @@ lemma conjClassesEquivOfPath_refl
     fundamentalGroupMulEquivOfPath_refl,
     MulEquiv.conjClassesEquiv_refl]
 
-/-- **Conjugacy-class basepoint change is independent of the path.** Two paths with the same
+/-- *Conjugacy-class basepoint change is independent of the path.* Two paths with the same
 endpoints can change individual fundamental-group elements by an inner automorphism, but induce
 the same equivalence on conjugacy classes. -/
 lemma conjClassesEquivOfPath_eq
@@ -567,8 +580,9 @@ lemma conjClassesEquivOfPathConnected_trans_conjClassesEquivOfPathConnected
 
 variable {X : Type*} [TopologicalSpace X] {x₀ x₁ : X}
 
-/-- The subgroup of `π₁(X, x₁)` obtained from `H ≤ π₁(X, x₀)` by changing basepoint along a
-path `γ : Path x₀ x₁`. This is the subgroup-level form of conjugating loops by `γ`. -/
+/-- The subgroup of $`\pi_1(X, x_1)` obtained from $`H \le \pi_1(X, x_0)` by changing basepoint
+along a path {lean}`γ : Path x₀ x₁`. This is the subgroup-level form of conjugating loops by
+{lean}`γ`. -/
 noncomputable def basepointChangeSubgroup (γ : Path x₀ x₁)
     (H : Subgroup (FundamentalGroup X x₀)) :
     Subgroup (FundamentalGroup X x₁) :=
@@ -641,7 +655,7 @@ lemma basepointChangeSubgroup.normal (γ : Path x₀ x₁)
     (basepointChangeSubgroup γ H).Normal :=
   (basepointChangeSubgroup_normal_iff γ H).2 hH
 
-/-- The normalizer quotient `N(H) / H` transported along a basepoint-change path. -/
+/-- The normalizer quotient $`N(H) / H` transported along a basepoint-change path. -/
 noncomputable def basepointChangeNormalizerQuotientEquiv (γ : Path x₀ x₁)
     (H : Subgroup (FundamentalGroup X x₀)) :
     Subgroup.normalizerQuotient H ≃*

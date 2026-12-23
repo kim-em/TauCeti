@@ -19,52 +19,65 @@ import TauCeti.AlgebraicTopology.Sphere.Puncture
 import TauCeti.Analysis.Normed.Module.Normalize
 import TauCeti.CategoryTheory.Groupoid.SingleObj
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Van Kampen for the circle covered by two arcs
 
 This file checks the two-set van Kampen theorem for fundamental groupoids on a set of basepoints,
-`TauCeti.isPushout_fundamentalGroupoidOn`, on the simplest cover whose intersection is not path
-connected. The unit circle `S¹ = sphere (0 : ℂ) 1` is covered by the two open arcs
-`upper = S¹ ∖ {-i}` and `lower = S¹ ∖ {i}`. Each arc is contractible, but their intersection
-`S¹ ∖ {i, -i}` has two path components, the right and the left open half circles, and `1` and `-1`
-cannot be joined inside it (`TauCeti.CircleArcs.not_joinedIn_one_neg_one`). The based theorem
-`TauCeti.isPushout_fundamentalGroup` therefore does not apply with any basepoint, while the
-groupoid theorem applies with the two basepoints `{1, -1}`.
+{name}`TauCeti.isPushout_fundamentalGroupoidOn`, on the simplest cover whose intersection is not
+path connected. The unit circle $`S^1 = \operatorname{sphere}(0 : \mathbb{C}, 1)` is covered by the
+two open arcs $`\operatorname{upper} = S^1 \setminus \{-i\}` and
+$`\operatorname{lower} = S^1 \setminus \{i\}`. Each arc is contractible, but their intersection
+$`S^1 \setminus \{i, -i\}` has two path components, the right and the left open half circles, and
+$`1` and $`-1` cannot be joined inside it ({forward}`TauCeti.CircleArcs.not_joinedIn_one_neg_one`).
+The based theorem
+{name (scope := "TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic")}`TauCeti.isPushout_fundamentalGroup`
+therefore does not apply with any basepoint, while the groupoid theorem applies with the two
+basepoints $`\{1, -1\}`.
 
-The pushout square on `{1, -1}` is computed as follows. The fundamental groupoids of the arcs on
-`{1, -1}` are indiscrete, since the arcs are simply connected, and that of the intersection is
-discrete. A group-valued consequence is that a functor out of the fundamental groupoid of `S¹` on
-`{1, -1}` to a group `K` may send the classes of a path from `1` to `-1` in `upper` and of one in
-`lower` to arbitrary elements of `K` (`TauCeti.CircleArcs.lift`), and is determined by these two
-values (`TauCeti.CircleArcs.functor_ext`).
+The pushout square on $`\{1, -1\}` is computed as follows. The fundamental groupoids of the arcs on
+$`\{1, -1\}` are indiscrete, since the arcs are simply connected, and that of the intersection is
+discrete. A group-valued consequence is that a functor out of the fundamental groupoid of $`S^1` on
+$`\{1, -1\}` to a group $`K` may send the classes of a path from $`1` to $`-1` in
+{forward (full := TauCeti.CircleArcs.upper)}`upper` and of one in
+{forward (full := TauCeti.CircleArcs.lower)}`lower` to arbitrary elements of $`K`
+({forward}`TauCeti.CircleArcs.lift`), and is determined by these two values
+({forward}`TauCeti.CircleArcs.functor_ext`).
 
-Only after choosing the basepoint does the familiar based statement follow: if `γ₊` runs from `1`
-to `-1` in `upper` and `γ₋` does so in `lower`, then the class of the loop `γ₊ · γ₋⁻¹` generates
-`π₁(S¹, 1)` freely (`TauCeti.CircleArcs.zpowersHom_bijective`). Writing `ℤ` additively, the
-loop is sent to `1` by the `ℤ`-valued functor with values `0` on `γ₊` and `-1` on `γ₋`, which gives
-injectivity, and every loop is a power of it because conjugating by `γ₊` retracts the groupoid onto
-`π₁(S¹, 1)` and that retraction agrees with the `π₁(S¹, 1)`-valued functor with values the identity
-on `γ₊` and `(γ₊ · γ₋⁻¹)⁻¹` on `γ₋`. The covering-space computation of the same group is
-`Circle.fundamentalGroupMulEquiv`.
+Only after choosing the basepoint does the familiar based statement follow: if $`\gamma_+` runs from
+$`1` to $`-1` in {forward (full := TauCeti.CircleArcs.upper)}`upper` and $`\gamma_-` does so in
+{forward (full := TauCeti.CircleArcs.lower)}`lower`, then the class of the loop
+$`\gamma_+ \cdot \gamma_-^{-1}` generates $`\pi_1(S^1, 1)` freely
+({forward}`TauCeti.CircleArcs.zpowersHom_bijective`). Writing $`\mathbb{Z}` additively, the loop is
+sent to $`1` by the $`\mathbb{Z}`-valued functor with values $`0` on $`\gamma_+` and $`-1` on
+$`\gamma_-`, which gives injectivity, and every loop is a power of it because conjugating by
+$`\gamma_+` retracts the groupoid onto $`\pi_1(S^1, 1)` and that retraction agrees with the
+$`\pi_1(S^1, 1)`-valued functor with values the identity on $`\gamma_+` and
+$`(\gamma_+ \cdot \gamma_-^{-1})^{-1}` on $`\gamma_-`. The covering-space computation of the same
+group is
+{name (scope := "TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup")}`Circle.fundamentalGroupMulEquiv`.
 
 ## Main declarations
 
-* `TauCeti.CircleArcs.upper`, `TauCeti.CircleArcs.lower`, `TauCeti.CircleArcs.basepoints`: the
-  two arcs and the two basepoints.
-* `TauCeti.CircleArcs.not_joinedIn_one_neg_one`: the intersection of the arcs is not path
+* {forward}`TauCeti.CircleArcs.upper`, {forward}`TauCeti.CircleArcs.lower`,
+  {forward}`TauCeti.CircleArcs.basepoints`: the two arcs and the two basepoints.
+* {forward}`TauCeti.CircleArcs.not_joinedIn_one_neg_one`: the intersection of the arcs is not path
   connected.
-* `TauCeti.CircleArcs.isPushout`: the van Kampen pushout square of the cover on `{1, -1}`.
-* `TauCeti.CircleArcs.lift`, `TauCeti.CircleArcs.lift_map_upper`,
-  `TauCeti.CircleArcs.lift_map_lower`, `TauCeti.CircleArcs.functor_ext`: the group-valued
-  lift-and-uniqueness property for one arrow `1 ⟶ -1` in each arc.
-* `TauCeti.CircleArcs.zpowersHom_bijective`: the based consequence, `π₁(S¹, 1) ≅ ℤ` generated by
-  the loop through the two arcs.
+* {forward}`TauCeti.CircleArcs.isPushout`: the van Kampen pushout square of the cover on
+  $`\{1, -1\}`.
+* {forward}`TauCeti.CircleArcs.lift`, {forward}`TauCeti.CircleArcs.lift_map_upper`,
+  {forward}`TauCeti.CircleArcs.lift_map_lower`, {forward}`TauCeti.CircleArcs.functor_ext`: the
+  group-valued lift-and-uniqueness property for one arrow $`1 \longrightarrow -1` in each arc.
+* {forward}`TauCeti.CircleArcs.zpowersHom_bijective`: the based consequence,
+  $`\pi_1(S^1, 1) \cong \mathbb{Z}` generated by the loop through the two arcs.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, 3rd ed., Section 6.7 and Section 6.8 (the circle).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.2.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Section 6.7 and Section 6.8 (the circle).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.2.
 -/
 
 public section
@@ -77,15 +90,15 @@ namespace TauCeti.CircleArcs
 
 /-! ### The cover of the circle by two arcs -/
 
-/-- The unit circle with the point `-i` removed: an open arc containing the closed upper half
+/-- The unit circle with the point $`-i` removed: an open arc containing the closed upper half
 circle. -/
 def upper : Set (sphere (0 : ℂ) 1) := {z | (z : ℂ) ≠ -I}
 
-/-- The unit circle with the point `i` removed: an open arc containing the closed lower half
+/-- The unit circle with the point $`i` removed: an open arc containing the closed lower half
 circle. -/
 def lower : Set (sphere (0 : ℂ) 1) := {z | (z : ℂ) ≠ I}
 
-/-- The two basepoints `1` and `-1`, one in each path component of `upper ∩ lower`. -/
+/-- The two basepoints $`1` and $`-1`, one in each path component of {lean}`upper ∩ lower`. -/
 def basepoints : Set (sphere (0 : ℂ) 1) := {1, -1}
 
 @[simp]
@@ -128,7 +141,7 @@ instance contractibleSpace_lower : ContractibleSpace lower := by
   rw [lower_eq]
   exact contractibleSpace_sphere_compl_singleton _
 
-/-- A point of both arcs is not `±i`, so its real part is nonzero. -/
+/-- A point of both arcs is not $`\pm i`, so its real part is nonzero. -/
 theorem re_ne_zero_of_mem_inter {z : sphere (0 : ℂ) 1} (hz : z ∈ upper ∩ lower) :
     (z : ℂ).re ≠ 0 := by
   intro h0
@@ -168,7 +181,8 @@ private theorem isPathConnected_re_pos :
       Complex.real_smul, re_ofReal_mul]
     exact mul_pos (inv_pos.mpr (norm_pos_iff.mpr (hne w))) hw
 
-/-- Every point of `upper ∩ lower` is joined inside `upper ∩ lower` to one of the basepoints. -/
+/-- Every point of {lean}`upper ∩ lower` is joined inside {lean}`upper ∩ lower` to one of the
+basepoints. -/
 private theorem exists_joinedIn_inter {z : sphere (0 : ℂ) 1} (hz : z ∈ upper ∩ lower) :
     ∃ y ∈ basepoints, JoinedIn (upper ∩ lower) z y := by
   have hsub : {z : sphere (0 : ℂ) 1 | 0 < (z : ℂ).re} ⊆ upper ∩ lower :=
@@ -183,7 +197,7 @@ private theorem exists_joinedIn_inter {z : sphere (0 : ℂ) 1} (hz : z ∈ upper
     exact mem_inter_of_re_ne_zero (by simpa using (ne_of_gt hx))
   · exact ⟨1, Or.inl rfl, (isPathConnected_re_pos.joinedIn z h 1 (by simp)).mono hsub⟩
 
-/-- Inside `upper ∩ lower` the sign of the real part is constant along paths. -/
+/-- Inside {lean}`upper ∩ lower` the sign of the real part is constant along paths. -/
 private theorem re_pos_iff_of_joinedIn {x y : sphere (0 : ℂ) 1} (h : JoinedIn (upper ∩ lower) x y) :
     0 < (x : ℂ).re ↔ 0 < (y : ℂ).re := by
   obtain ⟨γ, hγ⟩ := h
@@ -200,12 +214,12 @@ private theorem re_pos_iff_of_joinedIn {x y : sphere (0 : ℂ) 1} (h : JoinedIn 
       ⟨(h0 ▸ not_lt.mp hneg), h1 ▸ hpos.le⟩
     exact hne t ht
 
-/-- **The intersection of the two arcs is not path connected**: `1` and `-1` cannot be joined
+/-- *The intersection of the two arcs is not path connected*: $`1` and $`-1` cannot be joined
 inside it. -/
 theorem not_joinedIn_one_neg_one : ¬ JoinedIn (upper ∩ lower) 1 (-1) := fun h ↦
   absurd ((re_pos_iff_of_joinedIn h).mp (by simp)) (by simp)
 
-/-- Two basepoints joined inside `upper ∩ lower` are equal. -/
+/-- Two basepoints joined inside {lean}`upper ∩ lower` are equal. -/
 private theorem eq_of_joinedIn_inter {a b : sphere (0 : ℂ) 1} (ha : a ∈ basepoints)
     (hb : b ∈ basepoints) (h : JoinedIn (upper ∩ lower) a b) : a = b := by
   rcases ha with rfl | rfl <;> rcases hb with rfl | rfl
@@ -225,7 +239,7 @@ private theorem one_mem_upper : (1 : sphere (0 : ℂ) 1) ∈ upper := by
 private theorem one_mem_lower : (1 : sphere (0 : ℂ) 1) ∈ lower := by
   simp [Complex.ext_iff]
 
-/-- **The van Kampen square of the circle covered by two arcs**, on the basepoints `{1, -1}`. The
+/-- *The van Kampen square of the circle covered by two arcs*, on the basepoints $`\{1, -1\}`. The
 intersection of the arcs has two path components, so a single basepoint would not do. -/
 theorem isPushout :
     IsPushout (C := Grpd.{0, 0})
@@ -243,10 +257,12 @@ theorem isPushout :
 
 /-! ### The fundamental groupoid on the two basepoints is free on the two arcs -/
 
-/-- The basepoint `1`, as an object of the fundamental groupoid of the circle on `basepoints`. -/
+/-- The basepoint $`1`, as an object of the fundamental groupoid of the circle on
+{name}`basepoints`. -/
 abbrev one : FundamentalGroupoidOn basepoints := ⟨1, mem_basepoints.mpr (Or.inl rfl)⟩
 
-/-- The basepoint `-1`, as an object of the fundamental groupoid of the circle on `basepoints`. -/
+/-- The basepoint $`-1`, as an object of the fundamental groupoid of the circle on
+{name}`basepoints`. -/
 abbrev negOne : FundamentalGroupoidOn basepoints := ⟨-1, mem_basepoints.mpr (Or.inr rfl)⟩
 
 private theorem neg_one_ne_one : (-1 : sphere (0 : ℂ) 1) ≠ 1 :=
@@ -254,20 +270,20 @@ private theorem neg_one_ne_one : (-1 : sphere (0 : ℂ) 1) ≠ 1 :=
 
 variable {T : Set (sphere (0 : ℂ) 1)}
 
-/-- The basepoint `1` of an arc `T`, as an object of the fundamental groupoid of `T` on the
-basepoints. -/
+/-- The basepoint $`1` of an arc {lean}`T`, as an object of the fundamental groupoid of {lean}`T` on
+the basepoints. -/
 private abbrev oneIn (h1 : (1 : sphere (0 : ℂ) 1) ∈ T) :
     FundamentalGroupoidOn (Subtype.val ⁻¹' basepoints : Set T) :=
   ⟨⟨1, h1⟩, mem_basepoints.mpr (Or.inl rfl)⟩
 
-/-- The morphism of the fundamental groupoid of the arc `T` on the basepoints given by a path from
-`1` to `-1` in `T`. -/
+/-- The morphism of the fundamental groupoid of the arc {lean}`T` on the basepoints given by a path
+from $`1` to $`-1` in {lean}`T`. -/
 private def arcHom (γ : Path (1 : sphere (0 : ℂ) 1) (-1)) (hγ : ∀ t, γ t ∈ T) :
     oneIn (T := T) (γ.source ▸ hγ 0) ⟶ ⟨⟨-1, γ.target ▸ hγ 1⟩, mem_basepoints.mpr (Or.inr rfl)⟩ :=
   InducedCategory.homMk (Path.Homotopic.Quotient.mk
     (Path.codRestrict (x := ⟨1, γ.source ▸ hγ 0⟩) (y := ⟨-1, γ.target ▸ hγ 1⟩) γ hγ))
 
-/-- Including the arc into the circle sends `arcHom γ hγ` to the class of `γ`. -/
+/-- Including the arc into the circle sends {lean}`arcHom γ hγ` to the class of {lean}`γ`. -/
 private theorem map_arcHom (γ : Path (1 : sphere (0 : ℂ) 1) (-1)) (hγ : ∀ t, γ t ∈ T) :
     (FundamentalGroupoidOn.map (ContinuousMap.subtypeVal T) fun _ h ↦ h).map (arcHom γ hγ) =
       (InducedCategory.homMk (Path.Homotopic.Quotient.mk γ) : one ⟶ negOne) := by
@@ -275,8 +291,8 @@ private theorem map_arcHom (γ : Path (1 : sphere (0 : ℂ) 1) (-1)) (hγ : ∀ 
   exact congrArg Path.Homotopic.Quotient.mk
     (Path.map_codRestrict (x := ⟨1, γ.source ▸ hγ 0⟩) (y := ⟨-1, γ.target ▸ hγ 1⟩) γ hγ)
 
-/-- On a simply connected arc `T` containing a path from `1` to `-1`, two functors to
-`SingleObj K` agree once they agree on that path. -/
+/-- On a simply connected arc {lean}`T` containing a path from $`1` to $`-1`, two functors to
+{lean}`SingleObj K` agree once they agree on that path. -/
 private theorem functor_ext_arc [SimplyConnectedSpace T] (γ : Path (1 : sphere (0 : ℂ) 1) (-1))
     (hγ : ∀ t, γ t ∈ T) {K : Type*} [Monoid K]
     {F G : FundamentalGroupoidOn (Subtype.val ⁻¹' basepoints : Set T) ⥤ SingleObj K}
@@ -291,8 +307,8 @@ private theorem functor_ext_arc [SimplyConnectedSpace T] (γ : Path (1 : sphere 
       rfl
     · rwa [Subsingleton.elim f (arcHom γ hγ)]
 
-/-- The functor out of the fundamental groupoid of an arc `T` on the basepoints which sends every
-morphism from `1` to `-1` to `k`. -/
+/-- The functor out of the fundamental groupoid of an arc {lean}`T` on the basepoints which sends
+every morphism from $`1` to $`-1` to {lean}`k`. -/
 private def arcFunctor (T : Set (sphere (0 : ℂ) 1)) {K : Type*} [Group K] (k : K) :
     FundamentalGroupoidOn (Subtype.val ⁻¹' basepoints : Set T) ⥤ SingleObj K :=
   open scoped Classical in
@@ -303,8 +319,8 @@ private theorem arcFunctor_map_arcHom {K : Type*} [Group K] (k : K)
     (arcFunctor T k).map (arcHom γ hγ) = k := by
   simp [arcFunctor, neg_one_ne_one]
 
-/-- The two arc functors agree on the fundamental groupoid of `upper ∩ lower` on the basepoints:
-there, every morphism joins a basepoint to itself. -/
+/-- The two arc functors agree on the fundamental groupoid of {lean}`upper ∩ lower` on the
+basepoints: there, every morphism joins a basepoint to itself. -/
 private theorem arcFunctor_comp_eq {K : Type*} [Group K] (kA kB : K) :
     FundamentalGroupoidOn.map (S := (Subtype.val ⁻¹' basepoints : Set ↥(upper ∩ lower)))
         (ContinuousMap.inclusion inter_subset_left) (fun _ h ↦ h) ⋙ arcFunctor upper kA =
@@ -320,14 +336,15 @@ private theorem arcFunctor_comp_eq {K : Type*} [Group K] (kA kB : K) :
 
 variable {K : Type} [Group K]
 
-/-- The functor out of the fundamental groupoid of the circle on `{1, -1}` which sends the class of
-a path from `1` to `-1` in `upper` to `kA`, and that of one in `lower` to `kB`. It exists by the
-van Kampen pushout `TauCeti.CircleArcs.isPushout`. -/
+/-- The functor out of the fundamental groupoid of the circle on $`\{1, -1\}` which sends the class
+of a path from $`1` to $`-1` in {name}`upper` to {lean}`kA`, and that of one in {name}`lower` to
+{lean}`kB`. It exists by the van Kampen pushout {name}`TauCeti.CircleArcs.isPushout`. -/
 def lift (kA kB : K) : FundamentalGroupoidOn basepoints ⥤ SingleObj K :=
   isPushout.desc (W := Grpd.of (SingleObj K)) (arcFunctor upper kA) (arcFunctor lower kB)
     (arcFunctor_comp_eq kA kB)
 
-/-- `TauCeti.CircleArcs.lift` sends the class of a path from `1` to `-1` in `upper` to `kA`. -/
+/-- {name}`TauCeti.CircleArcs.lift` sends the class of a path from $`1` to $`-1` in {name}`upper` to
+{lean}`kA`. -/
 @[simp]
 theorem lift_map_upper (kA kB : K) (γ : Path (1 : sphere (0 : ℂ) 1) (-1))
     (hγ : ∀ t, γ t ∈ upper) :
@@ -339,7 +356,8 @@ theorem lift_map_upper (kA kB : K) (γ : Path (1 : sphere (0 : ℂ) 1) (-1))
   rw [← map_arcHom γ hγ]
   exact (congrArg (fun E ↦ (E.map (arcHom γ hγ) : K)) h).trans (arcFunctor_map_arcHom kA γ hγ)
 
-/-- `TauCeti.CircleArcs.lift` sends the class of a path from `1` to `-1` in `lower` to `kB`. -/
+/-- {name}`TauCeti.CircleArcs.lift` sends the class of a path from $`1` to $`-1` in {name}`lower` to
+{lean}`kB`. -/
 @[simp]
 theorem lift_map_lower (kA kB : K) (γ : Path (1 : sphere (0 : ℂ) 1) (-1))
     (hγ : ∀ t, γ t ∈ lower) :
@@ -351,8 +369,9 @@ theorem lift_map_lower (kA kB : K) (γ : Path (1 : sphere (0 : ℂ) 1) (-1))
   rw [← map_arcHom γ hγ]
   exact (congrArg (fun E ↦ (E.map (arcHom γ hγ) : K)) h).trans (arcFunctor_map_arcHom kB γ hγ)
 
-/-- A functor out of the fundamental groupoid of the circle on `{1, -1}` to a group is determined
-by its values on the class of a path from `1` to `-1` in `upper` and on that of one in `lower`. -/
+/-- A functor out of the fundamental groupoid of the circle on $`\{1, -1\}` to a group is determined
+by its values on the class of a path from $`1` to $`-1` in {name}`upper` and on that of one in
+{name}`lower`. -/
 theorem functor_ext {F G : FundamentalGroupoidOn basepoints ⥤ SingleObj K}
     (γA : Path (1 : sphere (0 : ℂ) 1) (-1)) (hγA : ∀ t, γA t ∈ upper)
     (γB : Path (1 : sphere (0 : ℂ) 1) (-1)) (hγB : ∀ t, γB t ∈ lower)
@@ -373,8 +392,8 @@ section Based
 
 variable (γA γB : Path (1 : sphere (0 : ℂ) 1) (-1))
 
-/-- The class of the loop `γA · γB⁻¹`, as a morphism of the fundamental groupoid on the
-basepoints. -/
+/-- The class of the loop $`\gamma_A \cdot \gamma_B^{-1}`, as a morphism of the fundamental groupoid
+on the basepoints. -/
 private theorem homMk_loop :
     (InducedCategory.homMk (Path.Homotopic.Quotient.mk (γA.trans γB.symm)) : one ⟶ one) =
       InducedCategory.homMk (Path.Homotopic.Quotient.mk γA) ≫
@@ -383,8 +402,8 @@ private theorem homMk_loop :
   simp [FundamentalGroupoid.comp_eq, Path.Homotopic.Quotient.mk_trans,
     Path.Homotopic.Quotient.mk_symm]
 
-/-- The homomorphism `π₁(S¹, 1) →* ℤ` induced by the functor `lift` with values `0` on `upper` and
-`-1` on `lower`, written multiplicatively. -/
+/-- The homomorphism from $`\pi_1(S^1, 1)` to $`\mathbb{Z}` induced by the functor {name}`lift` with
+values $`0` on {name}`upper` and $`-1` on {name}`lower`, written multiplicatively. -/
 private def loopHom : FundamentalGroup (sphere (0 : ℂ) 1) 1 →* Multiplicative ℤ :=
   MonoidHom.mk' (fun g ↦ (lift 1 (Multiplicative.ofAdd (-1))).map
     (InducedCategory.homMk g.asHom : one ⟶ one)) fun g h ↦ by
@@ -413,8 +432,8 @@ private theorem loopHom_loop (hγA : ∀ t, γA t ∈ upper) (hγB : ∀ t, γB 
     lift_map_upper _ _ γA hγA, lift_map_lower _ _ γB hγB]
   exact (by simp : (Multiplicative.ofAdd (-1 : ℤ))⁻¹ * 1 = Multiplicative.ofAdd 1)
 
-/-- The morphism `one ⟶ y` in the fundamental groupoid on the basepoints given by the identity
-for `y = 1` and by the class of `γA` for `y = -1`. -/
+/-- The morphism {lean}`one ⟶ y` in the fundamental groupoid on the basepoints given by the identity
+for $`y = 1` and by the class of {lean}`γA` for $`y = -1`. -/
 private def conn (γA : Path (1 : sphere (0 : ℂ) 1) (-1)) (y : FundamentalGroupoidOn basepoints) :
     one ⟶ y := by
   classical
@@ -429,8 +448,8 @@ private theorem conn_negOne :
     conn γA negOne = InducedCategory.homMk (Path.Homotopic.Quotient.mk γA) := by
   simp [conn, neg_one_ne_one]
 
-/-- Conjugation by `conn γA` retracts the fundamental groupoid on the basepoints onto
-`π₁(S¹, 1)`. -/
+/-- Conjugation by {lean}`conn γA` retracts the fundamental groupoid on the basepoints onto
+$`\pi_1(S^1, 1)`. -/
 private def retraction (γA : Path (1 : sphere (0 : ℂ) 1) (-1)) :
     FundamentalGroupoidOn basepoints ⥤ SingleObj (FundamentalGroup (sphere (0 : ℂ) 1) 1) :=
   Groupoid.functorOfEndHom one (conn γA) ((FundamentalGroupoidOn.incl basepoints).mapEnd one)
@@ -441,8 +460,9 @@ private theorem retraction_map {y : FundamentalGroupoidOn basepoints} (x : one �
   -- `mapEnd` of the inclusion takes the underlying morphism.
   rfl
 
-/-- The retraction agrees with the functor with values `1` on `upper` and `(γA · γB⁻¹)⁻¹` on
-`lower`, since it does so on the classes of `γA` and `γB`. -/
+/-- The retraction agrees with the functor with values $`1` on {name}`upper` and
+$`(\gamma_A \cdot \gamma_B^{-1})^{-1}` on {name}`lower`, since it does so on the classes of
+{lean}`γA` and {lean}`γB`. -/
 private theorem retraction_eq (hγA : ∀ t, γA t ∈ upper) (hγB : ∀ t, γB t ∈ lower) :
     retraction γA = lift 1 (Multiplicative.ofAdd (-1)) ⋙ SingleObj.mapHom _ _ (zpowersHom _
       (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk (γA.trans γB.symm)))) := by
@@ -478,9 +498,10 @@ private theorem retraction_eq (hγA : ∀ t, γA t ∈ upper) (hγB : ∀ t, γB
 
 end Based
 
-/-- **The fundamental group of the circle, by van Kampen.** If `γA` runs from `1` to `-1` in
-`upper` and `γB` does so in `lower`, then `n ↦ (γA · γB⁻¹)ⁿ` is an isomorphism from `ℤ` onto
-`π₁(S¹, 1)`. -/
+/-- *The fundamental group of the circle, by van Kampen.* If {lean}`γA` runs from $`1` to $`-1` in
+{name}`upper` and {lean}`γB` does so in {name}`lower`, then
+$`n \mapsto (\gamma_A \cdot \gamma_B^{-1})^n` is an isomorphism from $`\mathbb{Z}` onto
+$`\pi_1(S^1, 1)`. -/
 theorem zpowersHom_bijective (γA : Path (1 : sphere (0 : ℂ) 1) (-1)) (hγA : ∀ t, γA t ∈ upper)
     (γB : Path (1 : sphere (0 : ℂ) 1) (-1)) (hγB : ∀ t, γB t ∈ lower) :
     Function.Bijective (zpowersHom (FundamentalGroup (sphere (0 : ℂ) 1) 1)

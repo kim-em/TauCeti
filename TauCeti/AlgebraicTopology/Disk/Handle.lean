@@ -8,60 +8,67 @@ module
 public import TauCeti.AlgebraicTopology.Disk.Prod
 public import TauCeti.Topology.Category.TopCat.Pushout
 import TauCeti.Analysis.Normed.Module.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A handle attachment deformation retracts onto the attachment of its cores
 
-A handle of index `k` and coindex `l` is the product `D^k × D^l` of two closed Euclidean disks
-(`TopCat.disk`). It is attached to a space `X` along its attaching region `∂D^k × D^l`, and its
-core is the disk `D^k × {0}`, which meets the attaching region in the core sphere `∂D^k × {0}`.
+A handle of index $`k` and coindex $`l` is the product $`D^k \times D^l` of two closed Euclidean
+disks ({name}`TopCat.disk`). It is attached to a space $`X` along its attaching region
+$`\partial D^k \times D^l`, and its core is the disk $`D^k \times \{0\}`, which meets the attaching
+region in the core sphere $`\partial D^k \times \{0\}`.
 
 The handle deformation retracts onto the union of its core and its attaching region, relative to
-that union (`TauCeti.TopCat.handleCoreRetraction`, `TauCeti.TopCat.handleCoreHomotopy`). Write a
-point of the handle as `(x, y)`. Over each direction `y / ‖y‖`, the pair `(‖y‖, x)` lies in the
-cylinder `[0, 1] × D^k`, and it is moved by the radial projection of that cylinder onto its bottom
-`{0} × D^k` and its side `[0, 1] × ∂D^k` from the point at height `2` on its axis
-(`TauCeti.ballRadialProjection`); the bottom is the core and the side is the attaching region.
+that union ({forward}`TauCeti.TopCat.handleCoreRetraction`,
+{forward}`TauCeti.TopCat.handleCoreHomotopy`). Write a point of the handle as $`(x, y)`. Over each
+direction $`y / \|y\|`, the pair $`(\|y\|, x)` lies in the cylinder $`[0, 1] \times D^k`, and it is
+moved by the radial projection of that cylinder onto its bottom $`\{0\} \times D^k` and its side
+$`[0, 1] \times \partial D^k` from the point at height $`2` on its axis
+({name}`TauCeti.ballRadialProjection`); the bottom is the core and the side is the attaching region.
 The straight-line homotopy to this retraction stays in the handle, which is convex.
 
-Attaching handles along maps `α i : ∂D^{k i} × D^{l i} → X` therefore deformation retracts,
-relative to `X`, onto `X` with the cores attached along the restrictions of `α i` to the core
-spheres `∂D^{k i} × {0}`: the comparison map from this cell attachment to the handle attachment
-has a left inverse `g`, and its composite with `g` is homotopic to the identity relative to its
-image (`CategoryTheory.IsPushout.exists_coreAttachment_deformation`). So a space obtained by
-attaching handles is homotopy equivalent, relative to `X`, to the space obtained by attaching
-cells of the same indices along the core spheres. This is how a handle decomposition, for instance
-the one given by a Morse function across a critical level, yields a cell decomposition. The
-handles may be infinitely many and of any indices; a handle of index `0` has an empty attaching
-region and its core is a disk attached along the empty sphere.
+Attaching handles along maps $`\alpha i : \partial D^{k i} \times D^{l i} \to X` therefore
+deformation retracts, relative to $`X`, onto $`X` with the cores attached along the restrictions of
+$`\alpha i` to the core spheres $`\partial D^{k i} \times \{0\}`: the comparison map from this cell
+attachment to the handle attachment has a left inverse $`g`, and its composite with $`g` is
+homotopic to the identity relative to its image
+({forward}`CategoryTheory.IsPushout.exists_coreAttachment_deformation`). So a space obtained by
+attaching handles is homotopy equivalent, relative to $`X`, to the space obtained by attaching cells
+of the same indices along the core spheres. This is how a handle decomposition, for instance the one
+given by a Morse function across a critical level, yields a cell decomposition. The handles may be
+infinitely many and of any indices; a handle of index $`0` has an empty attaching region and its
+core is a disk attached along the empty sphere.
 
-For handles `TauCeti.TopCat.handle (k i) m` attached along a map of the disjoint union of their
-attaching regions, as a pushout of `TauCeti.TopCat.attachingRegionIncl k m`, the same statement
-reads as a strong deformation retraction: a retraction `r` of the attachment space onto the union
-of `X` and of the cores, homotopic to the identity relative to that union
-(`CategoryTheory.IsPushout.exists_strong_deformation_retraction_cores`).
+For handles {forward}`TauCeti.TopCat.handle` of indices $`k(i)` and $`m` attached along a map of the
+disjoint union of their attaching regions, as a pushout of
+{forward_lean}`TauCeti.TopCat.attachingRegionIncl k m`, the same statement reads as a strong
+deformation retraction: a retraction $`r` of the attachment space onto the union of $`X` and of the
+cores, homotopic to the identity relative to that union
+({forward}`CategoryTheory.IsPushout.exists_strong_deformation_retraction_cores`).
 
 ## Main declarations
 
-* `TauCeti.TopCat.handleCoreRetraction`: the retraction of `D^k × D^l` onto
-  `D^k × {0} ∪ ∂D^k × D^l`.
-* `TauCeti.TopCat.handleCoreRetraction_apply_of_mem`,
-  `TauCeti.TopCat.handleCoreRetraction_mem`: it fixes that union and lands in it.
-* `TauCeti.TopCat.handleCoreHomotopy`: the straight-line homotopy from the identity to the
+* {forward}`TauCeti.TopCat.handleCoreRetraction`: the retraction of $`D^k \times D^l` onto
+  $`D^k \times \{0\} \cup \partial D^k \times D^l`.
+* {forward}`TauCeti.TopCat.handleCoreRetraction_apply_of_mem`,
+  {forward}`TauCeti.TopCat.handleCoreRetraction_mem`: it fixes that union and lands in it.
+* {forward}`TauCeti.TopCat.handleCoreHomotopy`: the straight-line homotopy from the identity to the
   retraction, relative to the union.
-* `CategoryTheory.IsPushout.exists_coreAttachment_deformation`: a handle attachment deformation
-  retracts, relative to the attached space, onto the attachment of the cores along the core
-  spheres.
-* `CategoryTheory.IsPushout.exists_strong_deformation_retraction_cores`: the same for a pushout of
-  `TauCeti.TopCat.attachingRegionIncl k m`, as a strong deformation retraction onto the union of the
-  attached space and the cores.
+* {forward}`CategoryTheory.IsPushout.exists_coreAttachment_deformation`: a handle attachment
+  deformation retracts, relative to the attached space, onto the attachment of the cores along the
+  core spheres.
+* {forward}`CategoryTheory.IsPushout.exists_strong_deformation_retraction_cores`: the same for a
+  pushout of {forward_lean}`TauCeti.TopCat.attachingRegionIncl k m`, as a strong deformation
+  retraction onto the union of the attached space and the cores.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Chapter 0, proof of Proposition 0.16, for the radial projection of `Dⁿ × I` onto
-  `Dⁿ × {0} ∪ ∂Dⁿ × I`.
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+  Chapter 0, proof of Proposition 0.16, for the radial projection of $`D^n \times I` onto
+  $`D^n \times \{0\} \cup \partial D^n \times I`.
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   §3, proof of Theorem 3.2, which deforms a handle onto its core cell.
 -/
 
@@ -79,8 +86,8 @@ section Retraction
 
 variable {k l : ℕ}
 
-/-- The point `(‖y‖, x)` of the cylinder `[0, 1] × D^k` over the first factor, read off a point
-`(x, y)` of the handle `D^k × D^l`. -/
+/-- The point $`(\|y\|, x)` of the cylinder $`[0, 1] \times D^k` over the first factor, read off a
+point $`(x, y)` of the handle $`D^k \times D^l`. -/
 private def handleCylinderPoint (p : TopCat.disk.{u} k × TopCat.disk.{u} l) :
     I × closedBall (0 : EuclideanSpace ℝ (Fin k)) 1 :=
   (⟨‖p.2.down.val‖, norm_nonneg _, mem_closedBall_zero_iff.1 p.2.down.property⟩, p.1.down)
@@ -91,18 +98,19 @@ private lemma continuous_handleCylinderPoint :
     (continuous_uliftDown.comp continuous_snd))).subtype_mk _).prodMk
       (continuous_uliftDown.comp continuous_fst)
 
-/-- The height of the radial projection of `handleCylinderPoint p` is at most `‖y‖`. -/
+/-- The height of the radial projection of {lean}`handleCylinderPoint p` is at most $`\|y\|`. -/
 private lemma ballRadialProjection_handleCylinderPoint_fst_le
     (p : TopCat.disk.{u} k × TopCat.disk.{u} l) :
     (ballRadialProjection (handleCylinderPoint p)).1 ≤ ‖p.2.down.val‖ :=
   ballRadialProjection_fst_le _
 
-/-- **The retraction of a handle onto its core and its attaching region.** For a point `(x, y)`
-of `D^k × D^l`, the pair `(‖y‖, x)` of the cylinder `[0, 1] × D^k` is moved to `(t', x')` by the
-radial projection `TauCeti.ballRadialProjection` onto the bottom and the side of the cylinder, and
-`(x, y)` is sent to `(x', (t' / ‖y‖) • y)`. This lands in `D^k × {0} ∪ ∂D^k × D^l`
-(`TauCeti.TopCat.handleCoreRetraction_mem`) and fixes it
-(`TauCeti.TopCat.handleCoreRetraction_apply_of_mem`). -/
+/-- *The retraction of a handle onto its core and its attaching region.* For a point $`(x, y)` of
+$`D^k \times D^l`, the pair $`(\|y\|, x)` of the cylinder $`[0, 1] \times D^k` is moved to
+$`(t', x')` by the radial projection {name}`TauCeti.ballRadialProjection` onto the bottom and the
+side of the cylinder, and $`(x, y)` is sent to $`(x', (t' / \|y\|) \cdot y)`. This lands in
+$`D^k \times \{0\} \cup \partial D^k \times D^l`
+({forward}`TauCeti.TopCat.handleCoreRetraction_mem`) and fixes it
+({forward}`TauCeti.TopCat.handleCoreRetraction_apply_of_mem`). -/
 def handleCoreRetraction (k l : ℕ) :
     C(TopCat.disk.{u} k × TopCat.disk.{u} l, TopCat.disk.{u} k × TopCat.disk.{u} l) where
   toFun p :=
@@ -137,8 +145,8 @@ private theorem coe_handleCoreRetraction_snd (p : TopCat.disk.{u} k × TopCat.di
       ((ballRadialProjection (handleCylinderPoint p)).1 / ‖p.2.down.val‖) • p.2.down.val :=
   (rfl)
 
-/-- The retraction `TauCeti.TopCat.handleCoreRetraction` fixes the attaching region
-`∂D^k × D^l` and the core `D^k × {0}` of the handle. -/
+/-- The retraction {name}`TauCeti.TopCat.handleCoreRetraction` fixes the attaching region
+$`\partial D^k \times D^l` and the core $`D^k \times \{0\}` of the handle. -/
 theorem handleCoreRetraction_apply_of_mem {p : TopCat.disk.{u} k × TopCat.disk.{u} l}
     (hp : p ∈ {q : TopCat.disk.{u} k × TopCat.disk.{u} l | ‖q.1.down.val‖ = 1 ∨ q.2 = diskCenter l})
         :
@@ -161,7 +169,7 @@ theorem handleCoreRetraction_apply_of_mem {p : TopCat.disk.{u} k × TopCat.disk.
     · simp [h0]
     · rw [div_self (norm_ne_zero_iff.2 h0), one_smul]
 
-/-- The retraction fixes the attaching region `∂D^k × D^l` of the handle. -/
+/-- The retraction fixes the attaching region $`\partial D^k \times D^l` of the handle. -/
 @[simp]
 theorem handleCoreRetraction_diskBoundaryInclusion (s : TopCat.diskBoundary.{u} k)
     (y : TopCat.disk.{u} l) :
@@ -169,14 +177,14 @@ theorem handleCoreRetraction_diskBoundaryInclusion (s : TopCat.diskBoundary.{u} 
       (TopCat.diskBoundaryInclusion k s, y) :=
   handleCoreRetraction_apply_of_mem (Or.inl (norm_diskBoundaryInclusion s))
 
-/-- The retraction fixes the core `D^k × {0}` of the handle. -/
+/-- The retraction fixes the core $`D^k \times \{0\}` of the handle. -/
 @[simp]
 theorem handleCoreRetraction_diskCenter (x : TopCat.disk.{u} k) :
     handleCoreRetraction k l (x, diskCenter l) = (x, diskCenter l) :=
   handleCoreRetraction_apply_of_mem (Or.inr rfl)
 
-/-- The retraction `TauCeti.TopCat.handleCoreRetraction` lands in the union of the attaching
-region `∂D^k × D^l` and the core `D^k × {0}` of the handle. -/
+/-- The retraction {name}`TauCeti.TopCat.handleCoreRetraction` lands in the union of the attaching
+region $`\partial D^k \times D^l` and the core $`D^k \times \{0\}` of the handle. -/
 theorem handleCoreRetraction_mem (p : TopCat.disk.{u} k × TopCat.disk.{u} l) :
     handleCoreRetraction k l p ∈
       {q : TopCat.disk.{u} k × TopCat.disk.{u} l | ‖q.1.down.val‖ = 1 ∨ q.2 = diskCenter l} := by
@@ -185,9 +193,10 @@ theorem handleCoreRetraction_mem (p : TopCat.disk.{u} k × TopCat.disk.{u} l) :
     rw [coe_handleCoreRetraction_snd, h0, zero_div, zero_smul, coe_diskCenter_down]
   · exact Or.inl (mem_sphere_zero_iff_norm.1 hs)
 
-/-- **A handle deformation retracts onto its core and its attaching region.** The straight-line
-homotopy from the identity of `D^k × D^l` to `TauCeti.TopCat.handleCoreRetraction`, relative to
-the union `D^k × {0} ∪ ∂D^k × D^l` of the core and the attaching region. -/
+/-- *A handle deformation retracts onto its core and its attaching region.* The straight-line
+homotopy from the identity of $`D^k \times D^l` to {name}`TauCeti.TopCat.handleCoreRetraction`,
+relative to the union $`D^k \times \{0\} \cup \partial D^k \times D^l` of the core and the attaching
+region. -/
 def handleCoreHomotopy (k l : ℕ) :
     (ContinuousMap.id (TopCat.disk.{u} k × TopCat.disk.{u} l)).HomotopyRel
       (handleCoreRetraction k l) {p | ‖p.1.down.val‖ = 1 ∨ p.2 = diskCenter l} where
@@ -222,7 +231,8 @@ def handleCoreHomotopy (k l : ℕ) :
         p.2.down.val
       rw [h, ← add_smul, sub_add_cancel, one_smul]
 
-/-- The homotopy `TauCeti.TopCat.handleCoreHomotopy` fixes the attaching region of the handle. -/
+/-- The homotopy {name}`TauCeti.TopCat.handleCoreHomotopy` fixes the attaching region of the handle.
+-/
 @[simp]
 theorem handleCoreHomotopy_diskBoundaryInclusion (t : I) (s : TopCat.diskBoundary.{u} k)
     (y : TopCat.disk.{u} l) :
@@ -231,7 +241,7 @@ theorem handleCoreHomotopy_diskBoundaryInclusion (t : I) (s : TopCat.diskBoundar
   (handleCoreHomotopy k l).eq_fst (x := (TopCat.diskBoundaryInclusion k s, y)) t
     (Or.inl (norm_diskBoundaryInclusion s))
 
-/-- The homotopy `TauCeti.TopCat.handleCoreHomotopy` fixes the core of the handle. -/
+/-- The homotopy {name}`TauCeti.TopCat.handleCoreHomotopy` fixes the core of the handle. -/
 @[simp]
 theorem handleCoreHomotopy_diskCenter (t : I) (x : TopCat.disk.{u} k) :
     handleCoreHomotopy k l (t, (x, diskCenter l)) = (x, diskCenter l) :=
@@ -243,15 +253,16 @@ section Attachment
 
 variable {k l : ℕ}
 
-/-- On the union of the attaching region `∂D^k × D^l` and the core `D^k × {0}` of a handle, the
-map to a space `Q` given by `a` on the attaching region and by `c` on the core. Off that union it
-is `c` of the first coordinate, a value that plays no role. -/
+/-- On the union of the attaching region $`\partial D^k \times D^l` and the core $`D^k \times \{0\}`
+of a handle, the map to a space {lean}`Q` given by {lean}`a` on the attaching region and by
+{lean}`c` on the core. Off that union it is {lean}`c` of the first coordinate, a value that plays no
+role. -/
 private def coreAttachmentValue {Q : Type*} (a : TopCat.diskBoundary.{u} k × TopCat.disk.{u} l → Q)
     (c : TopCat.disk.{u} k → Q) (p : TopCat.disk.{u} k × TopCat.disk.{u} l) : Q :=
   if h : ‖p.1.down.val‖ = 1 then a (ULift.up ⟨p.1.down.val, mem_sphere_zero_iff_norm.2 h⟩, p.2)
   else c p.1
 
-/-- On the attaching region, `coreAttachmentValue a c` is `a`. -/
+/-- On the attaching region, {lean}`coreAttachmentValue a c` is {lean}`a`. -/
 private lemma coreAttachmentValue_diskBoundaryInclusion {Q : Type*}
     (a : TopCat.diskBoundary.{u} k × TopCat.disk.{u} l → Q) (c : TopCat.disk.{u} k → Q)
     (s : TopCat.diskBoundary.{u} k) (y : TopCat.disk.{u} l) :
@@ -259,7 +270,8 @@ private lemma coreAttachmentValue_diskBoundaryInclusion {Q : Type*}
   simp only [coreAttachmentValue, norm_diskBoundaryInclusion, ↓reduceDIte]
   rfl
 
-/-- On the core, `coreAttachmentValue a c` is `c`, when `a` and `c` agree on the core sphere. -/
+/-- On the core, {lean}`coreAttachmentValue a c` is {lean}`c`, when {lean}`a` and {lean}`c` agree on
+the core sphere. -/
 private lemma coreAttachmentValue_diskCenter {Q : Type*}
     {a : TopCat.diskBoundary.{u} k × TopCat.disk.{u} l → Q} {c : TopCat.disk.{u} k → Q}
     (hac : ∀ s, a (s, diskCenter l) = c (TopCat.diskBoundaryInclusion k s))
@@ -269,7 +281,8 @@ private lemma coreAttachmentValue_diskCenter {Q : Type*}
   · exact hac _
   · rfl
 
-/-- `coreAttachmentValue a c` is continuous on the union of the attaching region and the core. -/
+/-- {lean}`coreAttachmentValue a c` is continuous on the union of the attaching region and the core.
+-/
 private lemma continuousOn_coreAttachmentValue {Q : Type*} [TopologicalSpace Q]
     {a : TopCat.diskBoundary.{u} k × TopCat.disk.{u} l → Q} {c : TopCat.disk.{u} k → Q}
     (ha : Continuous a) (hc : Continuous c)
@@ -325,8 +338,8 @@ private lemma handle_w_apply
   simpa using ConcreteCategory.congr_hom (Sigma.ι (fun i ↦ _root_.TopCat.of
     (TopCat.diskBoundary.{u} (k i) × TopCat.disk.{u} (l i))) i ≫= hP.w) (s, y)
 
-/-- The homotopy of a handle attachment `P` which is constant on `X` and is
-`TauCeti.TopCat.handleCoreHomotopy` on each handle. -/
+/-- The homotopy of a handle attachment {lean}`P` which is constant on {lean}`X` and is
+{name}`TauCeti.TopCat.handleCoreHomotopy` on each handle. -/
 private lemma exists_handleAttachment_homotopy
     (hP : IsPushout (Sigma.desc α) (Limits.Sigma.map fun i ↦ _root_.TopCat.ofHom
       ((TopCat.diskBoundaryInclusion (k i)).hom.prodMap (ContinuousMap.id _))) j (Sigma.desc χ)) :
@@ -358,9 +371,9 @@ private lemma exists_handleAttachment_homotopy
     rw [← hp, hP.cylinderDesc_inr, _root_.TopCat.sigmaCylinderDesc_ι]
     rfl
 
-/-- The collapse of a handle attachment `P` onto the attachment `Q` of the cores: `j'` on `X`, and
-on each handle the core retraction followed by `α i` on the attaching region and by the
-characteristic map `χ' i` of the cell on the core. -/
+/-- The collapse of a handle attachment {lean}`P` onto the attachment {lean}`Q` of the cores:
+{lean}`j'` on {lean}`X`, and on each handle the core retraction followed by $`\alpha i` on the
+attaching region and by the characteristic map $`\chi' i` of the cell on the core. -/
 private lemma exists_handleAttachment_collapse
     (hP : IsPushout (Sigma.desc α) (Limits.Sigma.map fun i ↦ _root_.TopCat.ofHom
       ((TopCat.diskBoundaryInclusion (k i)).hom.prodMap (ContinuousMap.id _))) j (Sigma.desc χ))
@@ -389,15 +402,16 @@ private lemma exists_handleAttachment_collapse
   simpa using ConcreteCategory.congr_hom hgχ (Sigma.ι (fun i ↦
     _root_.TopCat.of (TopCat.disk.{u} (k i) × TopCat.disk.{u} (l i))) i p)
 
-/-- **A handle attachment deformation retracts onto the attachment of its cores.** Let `P` be
-obtained from `X` by attaching handles `D^{k i} × D^{l i}` along maps
-`α i : ∂D^{k i} × D^{l i} → X` of their attaching regions, with characteristic maps `χ i`, and let
-`Q` be obtained from `X` by attaching disks `D^{k i}` along the restrictions
-`s ↦ α i (s, 0)` of the `α i` to the core spheres, with characteristic maps `χ' i`; both are
-pushouts in `TopCat`. Then the comparison map `Φ : Q → P`, which is the inclusion of `X` and
-sends the `i`-th disk onto the core `D^{k i} × {0}` of the `i`-th handle, has image the union of
-`X` and of the cores, and it has a left inverse `g` such that `Φ ∘ g` is homotopic to the identity
-of `P` relative to that image. In particular `Φ` is a homotopy equivalence relative to `X`. -/
+/-- *A handle attachment deformation retracts onto the attachment of its cores.* Let {lean}`P` be
+obtained from {lean}`X` by attaching handles $`D^{k i} \times D^{l i}` along maps
+$`\alpha i : \partial D^{k i} \times D^{l i} \to X` of their attaching regions, with characteristic
+maps $`\chi i`, and let {lean}`Q` be obtained from {lean}`X` by attaching disks $`D^{k i}` along the
+restrictions $`s \mapsto \alpha i (s, 0)` of the $`\alpha i` to the core spheres, with
+characteristic maps $`\chi' i`; both are pushouts in {name}`TopCat`. Then the comparison map
+$`\Phi : Q \to P`, which is the inclusion of {lean}`X` and sends the $`i`-th disk onto the core
+$`D^{k i} \times \{0\}` of the $`i`-th handle, has image the union of {lean}`X` and of the cores,
+and it has a left inverse $`g` such that $`\Phi \circ g` is homotopic to the identity of {lean}`P`
+relative to that image. In particular $`\Phi` is a homotopy equivalence relative to {lean}`X`. -/
 theorem exists_coreAttachment_deformation
     (hP : IsPushout (Sigma.desc α) (Limits.Sigma.map fun i ↦ _root_.TopCat.ofHom
       ((TopCat.diskBoundaryInclusion (k i)).hom.prodMap (ContinuousMap.id _))) j (Sigma.desc χ))
@@ -490,12 +504,13 @@ section AttachingRegionIncl
 
 variable {ι : Type u} {k : ι → ℕ} {m : ℕ} {X P : _root_.TopCat.{u}}
 
-/-- **A handle attachment deformation retracts onto its cores.** Let `P` be obtained from `X` by
-attaching the handles `𝔻 (k i) × 𝔻 (m - k i)` along a map `φ` of the disjoint union of their
-attaching regions, with characteristic map `χ`, as a pushout of `φ` and
-`TauCeti.TopCat.attachingRegionIncl k m`. Then there is a retraction `r` of `P` onto the union of
-the image of `X` and of the cores `χ (i, 𝔻 (k i) × {0})` of the handles, such that `r` is homotopic
-to the identity of `P` relative to that union. -/
+/-- *A handle attachment deformation retracts onto its cores.* Let {lean}`P` be obtained from
+{lean}`X` by attaching the handles $`\mathbb{D}(k(i)) \times \mathbb{D}(m - k(i))` along a map
+{lean}`φ` of the disjoint union of their attaching regions, with characteristic map {lean}`χ`, as a
+pushout of {lean}`φ` and {lean}`TauCeti.TopCat.attachingRegionIncl k m`. Then there is a retraction
+$`r` of {lean}`P` onto the union of the image of {lean}`X` and of the cores
+$`\chi(i, \mathbb{D}(k(i)) \times \{0\})` of the handles, such that $`r` is homotopic to the
+identity of {lean}`P` relative to that union. -/
 theorem exists_strong_deformation_retraction_cores
     {φ : _root_.TopCat.of ((i : ι) × attachingRegion.{u} (k i) m) ⟶ X} {j : X ⟶ P}
     {χ : _root_.TopCat.of ((i : ι) × handle.{u} (k i) m) ⟶ P}

@@ -19,25 +19,30 @@ set_option doc.verso true
 
 Let $`L` and $`K` be local systems of modules over a commutative ring $`R` on a space $`X`, and let
 $`M` be an $`R`-module. A twisted cochain of degree $`p` with values in $`M` is a morphism
-$`\varphi : C_p(X; L) \longrightarrow M`, so it reads a coefficient of $`L` at the initial vertex of a simplex. Its cap
-product with a chain twisted by $`L \otimes K` is a chain twisted by $`M \otimes K`, the tensor
-product of the constant system $`M` with $`K`: a singular $`(p + q)`-simplex $`\sigma` with
-coefficient $`a \otimes b` goes to its back $`q`-face, with coefficient $`\varphi(a') \otimes b'`,
-where $`a'` is $`a` placed on the front $`p`-face of $`\sigma` and $`b'` is $`b` transported along
-the edge of $`\sigma` from vertex $`0` to vertex $`p`, the initial vertex of the back face
+$`\varphi : C_p(X; L) \longrightarrow M`, so it reads a coefficient of $`L` at the initial vertex of
+a simplex. Its cap product with a chain twisted by $`L \otimes K` is a chain twisted by
+$`M \otimes K`, the tensor product of the constant system $`M` with $`K`: a singular
+$`(p + q)`-simplex $`\sigma` with coefficient $`a \otimes b` goes to its back $`q`-face, with
+coefficient $`\varphi(a') \otimes b'`, where $`a'` is $`a` placed on the front $`p`-face of
+$`\sigma` and $`b'` is $`b` transported along the edge of $`\sigma` from vertex $`0` to vertex $`p`,
+the initial vertex of the back face
 ({forward}`TauCeti.LocalCoefficientSystem.ιTwistedChainComplex_capChain`). This is Hatcher's
-front-face/back-face formula $`\sigma \frown \varphi = \varphi(\sigma|[v_0, \ldots, v_p])\, \sigma|[v_p, \ldots, v_n]` with the coefficients
-paired at $`v_0` and the result transported to the first vertex of the surviving back face.
+front-face/back-face formula
+$`\sigma \frown \varphi = \varphi(\sigma|[v_0, \ldots, v_p])\, \sigma|[v_p, \ldots, v_n]` with the
+coefficients paired at $`v_0` and the result transported to the first vertex of the surviving back
+face.
 
 The construction applies the cap product of chains and cochains along a diagonal,
 {name}`TauCeti.ChainComplex.capChain`, to the twisted Alexander–Whitney diagonal
 {name}`TauCeti.LocalCoefficientSystem.twistedAlexanderWhitneyDiagonal`, with the action
 {name}`TauCeti.LocalCoefficientSystem.twistedChainComplexAction` of $`M` on the chains twisted by
 $`K`, which sends $`m \otimes (\sigma, b)` to $`(\sigma, m \otimes b)`. So it satisfies the boundary
-formula $`\partial(x \frown \varphi) = (-1)^p (\partial x \frown \varphi - x \frown \delta\varphi)` ({name}`TauCeti.ChainComplex.capChain_comp_d`) and
-descends to the cap product of twisted cohomology and twisted homology,
+formula $`\partial(x \frown \varphi) = (-1)^p (\partial x \frown \varphi - x \frown \delta\varphi)`
+({name}`TauCeti.ChainComplex.capChain_comp_d`) and descends to the cap product of twisted cohomology
+and twisted homology,
 
-$`H^p(X; L, M) \longrightarrow (H_n(X; L \otimes K) \longrightarrow H_q(X; M \otimes K))`,  $`p + q = n`,
+$`H^p(X; L, M) \longrightarrow (H_n(X; L \otimes K) \longrightarrow H_q(X; M \otimes K))`,
+$`p + q = n`,
 
 ({forward}`TauCeti.LocalCoefficientSystem.twistedCap`), which is $`R`-linear in the cohomology
 class, natural in both coefficient systems
@@ -51,7 +56,8 @@ capping with a class with coefficients in $`o` sends untwisted homology to homol
 
 For a pair $`(X, A)`, a relative cochain vanishes on the front faces of the simplices of $`A`, so
 the cap product descends to relative chains: the twisted diagonal read in relative chains in its
-first factor gives the relative diagonal $`C(X, A; L \otimes K) \longrightarrow C(X, A; L) \otimes C(X; K)`
+first factor gives the relative diagonal
+$`C(X, A; L \otimes K) \longrightarrow C(X, A; L) \otimes C(X; K)`
 ({name}`TopPair.twistedAlexanderWhitneyDiagonal`), and with it the relative cap product
 
 $`H^p(X, A; L, M) \longrightarrow (H_n(X, A; L \otimes K) \longrightarrow H_q(X; M \otimes K))`
@@ -63,9 +69,10 @@ natural in maps of pairs ({name}`TopPair.twistedAlexanderWhitneyDiagonal_space_n
 
 Followed by a push-forward, it gives {forward}`TopPair.twistedPushforwardCap`: for a map
 $`p_0 : X \longrightarrow Y`, local systems $`L`, $`K` and $`N` on $`Y` with a morphism
-$`\varepsilon : K \longrightarrow L \otimes N`, and a class $`u \in H^n(X, A; p_0^*L, R)`, the morphism
-$`H_m(X, A; p_0^*K) \longrightarrow H_p(Y; N)`, $`x \mapsto p_{0*}(\varepsilon_* x \frown u)`, $`R`-linear in $`u`. The morphism
-$`\varepsilon` reads a chain twisted by $`p_0^*K` as a chain twisted by $`p_0^*L \otimes p_0^*N`, and the cap
+$`\varepsilon : K \longrightarrow L \otimes N`, and a class $`u \in H^n(X, A; p_0^*L, R)`, the
+morphism $`H_m(X, A; p_0^*K) \longrightarrow H_p(Y; N)`,
+$`x \mapsto p_{0*}(\varepsilon_* x \frown u)`, $`R`-linear in $`u`. The morphism $`\varepsilon`
+reads a chain twisted by $`p_0^*K` as a chain twisted by $`p_0^*L \otimes p_0^*N`, and the cap
 product with $`u` consumes the first factor, the constant system $`R` being the unit of the tensor
 product ({name}`TauCeti.LocalCoefficientSystem.constantTensorIso`). For a copairing
 $`R \longrightarrow L \otimes L` tensored with a local system $`J` on $`Y`, this is a morphism
@@ -75,20 +82,23 @@ compatible with $`\varepsilon` ({forward}`TopPair.twistedPushforwardCap_coeffici
 Along a composite $`g \circ p_1` it is the push-forward cap product along $`p_1`, with the
 coefficient systems pulled back along $`g`, followed by the push-forward along $`g`
 ({forward}`TopPair.twistedPushforwardCap_comp`). Together, for a map of pairs $`\varphi` and a map
-of bases $`g` with $`p_0 \circ \varphi = g \circ p_1'`, these compute $`p_{0*}(\varphi_* x \frown u)` as
-$`g_*(p'_{1*}(x \frown \varphi^*u))` ({forward}`TopPair.twistedPushforwardCap_naturality_of_comp_eq`).
+of bases $`g` with $`p_0 \circ \varphi = g \circ p_1'`, these compute
+$`p_{0*}(\varphi_* x \frown u)` as $`g_*(p'_{1*}(x \frown \varphi^*u))`
+({forward}`TopPair.twistedPushforwardCap_naturality_of_comp_eq`).
 
-The twisted push-forward cap product is the form of the homology Thom map $`x \mapsto \pi_*(x \frown u)` of a
-possibly non-orientable vector bundle $`E` with Thom pair $`(E, E_0)`, when the Thom class $`u` is a
-relative class with coefficients in the orientation system of $`E`
-({name (scope := "TauCeti.Topology.VectorBundle.Thom.LocalCoefficients")}`TauCeti.twistedHomologyThomMap`). For the Thom pairs of a pull-back bundle $`f^*E \longrightarrow E` over $`f`,
-such as the pull-back of a bundle to its orientation double cover,
+The twisted push-forward cap product is the form of the homology Thom map
+$`x \mapsto \pi_*(x \frown u)` of a possibly non-orientable vector bundle $`E` with Thom pair
+$`(E, E_0)`, when the Thom class $`u` is a relative class with coefficients in the orientation
+system of $`E`
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.LocalCoefficients")}`TauCeti.twistedHomologyThomMap`).
+For the Thom pairs of a pull-back bundle $`f^*E \longrightarrow E` over $`f`, such as the pull-back
+of a bundle to its orientation double cover,
 {forward}`TopPair.twistedPushforwardCap_naturality_of_comp_eq` reads this Thom map of $`E` on chains
 pushed forward from $`f^*E` over the base of $`f^*E`.
 
 At the chain level, a relative cocycle $`\varphi` of degree $`n` twisted by $`p_0^*L` gives a chain
-map $`x \mapsto (-1)^{n p} p_{0*}(\varepsilon_* x \frown \varphi)` from the relative chains of $`(X, A)` twisted by $`p_0^*K` to the
-chains of $`Y` twisted by $`N`, placed $`n` degrees higher
+map $`x \mapsto (-1)^{n p} p_{0*}(\varepsilon_* x \frown \varphi)` from the relative chains of
+$`(X, A)` twisted by $`p_0^*K` to the chains of $`Y` twisted by $`N`, placed $`n` degrees higher
 ({forward}`TopPair.twistedPushforwardCapChainMap`, an instance of
 {name}`TauCeti.ChainComplex.capChainMap`). On homology it is
 {forward}`TopPair.twistedPushforwardCap` of the class of $`\varphi`, up to sign
@@ -100,8 +110,11 @@ $`p_{0*}(\varepsilon_* f_*x \frown \varphi) = (p_0 \circ f)_*(\varepsilon_* x \f
 ({forward}`TopPair.twistedPushforwardCapChainMap_naturality`), and in the coefficient systems
 ({forward}`TopPair.twistedPushforwardCapChainMap_coefficient_naturality`). This is the form in which
 a twisted cap product is compared with other chain maps before passing to homology. The construction
-follows the untwisted {name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward")}`TopPair.pushforwardCapChainMap` and {name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward")}`TopPair.pushforwardCap_eq_cap` in
-{module -checked}`TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward`.
+follows the untwisted
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward")}`TopPair.pushforwardCapChainMap`
+and
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward")}`TopPair.pushforwardCap_eq_cap`
+in {module -checked}`TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward`.
 
 ## Main definitions and results
 
@@ -124,8 +137,9 @@ follows the untwisted {name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.
   {forward}`TopPair.twistedPushforwardCap_congr`, its form along a composite map
   {forward}`TopPair.twistedPushforwardCap_comp`, and its naturality along a map of pairs over a map
   of bases {forward}`TopPair.twistedPushforwardCap_naturality_of_comp_eq`.
-* {forward}`TopPair.twistedPushforwardCapChainMap`: $`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` for a relative twisted
-  cocycle $`\varphi`, as a chain map to the shifted twisted chains of $`Y`, with
+* {forward}`TopPair.twistedPushforwardCapChainMap`:
+  $`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` for a relative twisted cocycle $`\varphi`, as
+  a chain map to the shifted twisted chains of $`Y`, with
   {forward}`TopPair.homologyMap_twistedPushforwardCapChainMap_comp_extendHomologyIso_hom`
   identifying it on homology, {forward}`TopPair.quasiIso_twistedPushforwardCapChainMap`, and its
   naturality in maps of pairs {forward}`TopPair.twistedPushforwardCapChainMap_naturality` and in the
@@ -181,9 +195,9 @@ lemma ιTwistedChainComplex_capChain (p q n : ℕ) (h : p + q = n)
     whiskerLeft_ιTwistedChainComplex_twistedChainComplexAction_f]
 
 /-- *The cap product of twisted cohomology and twisted homology*,
-$`H^p(X; L, M) \longrightarrow (H_n(X; L \otimes K) \longrightarrow H_q(X; M \otimes K))` for $`p + q = n`: the cap product along the twisted
-Alexander–Whitney diagonal and the action of {lean}`M` on the chains twisted by {lean}`K`. It is
-{lean}`R`-linear in the cohomology class. -/
+$`H^p(X; L, M) \longrightarrow (H_n(X; L \otimes K) \longrightarrow H_q(X; M \otimes K))` for
+$`p + q = n`: the cap product along the twisted Alexander–Whitney diagonal and the action of
+{lean}`M` on the chains twisted by {lean}`K`. It is {lean}`R`-linear in the cohomology class. -/
 def twistedCap (p q n : ℕ) (h : p + q = n) :
     L.twistedCohomology R M p →ₗ[R]
       ((L ⊗ K).twistedHomology n ⟶ ((constantFunctor X).obj M ⊗ K).twistedHomology q) :=
@@ -223,8 +237,9 @@ variable {Y : TopCat.{v}} (f : X ⟶ Y) (L K : LocalCoefficientSystem.{max v w, 
   (M : ModuleCat.{max v w} R)
 
 /-- *The projection formula for the twisted cap product*: for $`f : X \longrightarrow Y`, a class
-{lean}`α` of $`H^p(Y; L, M)` and a class $`x` of $`H_n(X; f^*L \otimes f^*K)`, $`f_*(x \frown f^*\alpha) = f_*x \frown \alpha`,
-where the pushforwards are taken after the canonical identifications $`f^*L \otimes f^*K \cong f^*(L \otimes K)` and
+{lean}`α` of $`H^p(Y; L, M)` and a class $`x` of $`H_n(X; f^*L \otimes f^*K)`,
+$`f_*(x \frown f^*\alpha) = f_*x \frown \alpha`, where the pushforwards are taken after the
+canonical identifications $`f^*L \otimes f^*K \cong f^*(L \otimes K)` and
 $`M \otimes f^*K \cong f^*(M \otimes K)`. -/
 lemma twistedCap_space_naturality (p q n : ℕ) (h : p + q = n) (α : L.twistedCohomology R M p) :
     twistedCap ((pullback f.hom).obj L) ((pullback f.hom).obj K) M p q n h
@@ -268,9 +283,9 @@ variable {R : Type (max v w)} [CommRing R] (P : TopPair.{v})
   (L K : LocalCoefficientSystem.{max v w, v, max v w} R P.fst) (M : ModuleCat.{max v w} R)
 
 /-- *The relative cap product with local coefficients*,
-$`H^p(X, A; L, M) \longrightarrow (H_n(X, A; L \otimes K) \longrightarrow H_q(X; M \otimes K))` for $`p + q = n`: a relative cochain vanishes
-on the front faces of the simplices of $`A`, so capping with it descends to relative chains. It is
-{lean}`R`-linear in the cohomology class. -/
+$`H^p(X, A; L, M) \longrightarrow (H_n(X, A; L \otimes K) \longrightarrow H_q(X; M \otimes K))` for
+$`p + q = n`: a relative cochain vanishes on the front faces of the simplices of $`A`, so capping
+with it descends to relative chains. It is {lean}`R`-linear in the cohomology class. -/
 def twistedCap (p q n : ℕ) (h : p + q = n) :
     P.twistedCohomology L R M p →ₗ[R]
       (P.twistedHomology (L ⊗ K) n ⟶ ((constantFunctor P.fst).obj M ⊗ K).twistedHomology q) :=
@@ -305,8 +320,8 @@ variable {P L K M} {L' K' : LocalCoefficientSystem.{max v w, v, max v w} R P.fst
 
 /-- *Naturality of the relative cap product in the coefficient systems*: for morphisms
 $`\eta : L \longrightarrow L'` and $`\theta : K \longrightarrow K'`, capping with the pulled-back
-relative class $`\eta^* \alpha` and changing coefficients along {lean}`θ` is changing relative coefficients
-along $`\eta \otimes \theta` and capping with {lean}`α`. -/
+relative class $`\eta^* \alpha` and changing coefficients along {lean}`θ` is changing relative
+coefficients along $`\eta \otimes \theta` and capping with {lean}`α`. -/
 lemma twistedCap_coefficient_naturality (η : L ⟶ L') (θ : K ⟶ K') (p q n : ℕ) (h : p + q = n)
     (α : P.twistedCohomology L' R M p) :
     P.twistedCap L K M p q n h (P.twistedCohomologyCoefficientMap R M η p α) ≫
@@ -337,8 +352,9 @@ variable {Q : TopPair.{v}} (f : P ⟶ Q)
 
 /-- *The projection formula for the relative twisted cap product*: for a map of pairs
 $`f : (X, A) \longrightarrow (Y, B)`, a class {lean}`α` of $`H^p(Y, B; L, M)` and a class $`x` of
-$`H_n(X, A; f^*L \otimes f^*K)`, $`f_*(x \frown f^*\alpha) = f_*x \frown \alpha`, where the pushforwards are taken after the
-canonical identifications $`f^*L \otimes f^*K \cong f^*(L \otimes K)` and $`M \otimes f^*K \cong f^*(M \otimes K)`. -/
+$`H_n(X, A; f^*L \otimes f^*K)`, $`f_*(x \frown f^*\alpha) = f_*x \frown \alpha`, where the
+pushforwards are taken after the canonical identifications
+$`f^*L \otimes f^*K \cong f^*(L \otimes K)` and $`M \otimes f^*K \cong f^*(M \otimes K)`. -/
 lemma twistedCap_space_naturality (p q n : ℕ) (h : p + q = n)
     (α : Q.twistedCohomology L R M p) :
     P.twistedCap ((LocalCoefficientSystem.pullback (Hom.fst f).hom).obj L)
@@ -387,13 +403,16 @@ variable {Y : TopCat.{v}} (p₀ : P.fst ⟶ Y) (L : LocalCoefficientSystem.{max 
 /-- *The relative cap product followed by push-forward, with local coefficients*: for a pair
 $`P = (X, A)`, a map $`p_0 : X \longrightarrow Y`, local systems {lean}`L`, {lean}`K` and {lean}`N`
 on {lean}`Y` with a morphism $`\varepsilon : K \longrightarrow L \otimes N`, and a relative class
-$`u \in H^n(X, A; p_0^*L, R)`, the morphism $`H_m(X, A; p_0^*K) \longrightarrow H_p(Y; N)`, $`x \mapsto p_{0*}(\varepsilon_* x \frown u)`
-($`n + p = m`), {lean}`R`-linear in $`u`. The morphism {lean}`ε` reads a chain twisted by $`p_0^*K` as
-a chain twisted by $`p_0^*L \otimes p_0^*N`; capping with $`u` consumes the first factor. For a copairing
-$`R \longrightarrow L \otimes L` tensored with a local system $`J` on {lean}`Y`, this is a morphism
-$`H_m(X, A; p_0^*J) \longrightarrow H_p(Y; L \otimes J)`. For the Thom pair $`(E, E_0)` of a vector bundle, its projection
-and the orientation local system $`o(E)`, whose tensor square is constant, this is the homology Thom
-map with coefficients twisted by $`o(E)` ({name (scope := "TauCeti.Topology.VectorBundle.Thom.LocalCoefficients")}`TauCeti.twistedHomologyThomMap`). -/
+$`u \in H^n(X, A; p_0^*L, R)`, the morphism $`H_m(X, A; p_0^*K) \longrightarrow H_p(Y; N)`,
+$`x \mapsto p_{0*}(\varepsilon_* x \frown u)` ($`n + p = m`), {lean}`R`-linear in $`u`. The morphism
+{lean}`ε` reads a chain twisted by $`p_0^*K` as a chain twisted by $`p_0^*L \otimes p_0^*N`; capping
+with $`u` consumes the first factor. For a copairing $`R \longrightarrow L \otimes L` tensored with
+a local system $`J` on {lean}`Y`, this is a morphism
+$`H_m(X, A; p_0^*J) \longrightarrow H_p(Y; L \otimes J)`. For the Thom pair $`(E, E_0)` of a vector
+bundle, its projection and the orientation local system $`o(E)`, whose tensor square is constant,
+this is the homology Thom map with coefficients twisted by $`o(E)`
+({name (scope := "TauCeti.Topology.VectorBundle.Thom.LocalCoefficients")}`TauCeti.twistedHomologyThomMap`).
+-/
 def twistedPushforwardCap (n p m : ℕ) (h : n + p = m) :
     P.twistedCohomology ((LocalCoefficientSystem.pullback p₀.hom).obj L) R (ModuleCat.of R R) n
       →ₗ[R] (P.twistedHomology ((LocalCoefficientSystem.pullback p₀.hom).obj K) m ⟶
@@ -408,8 +427,8 @@ def twistedPushforwardCap (n p m : ℕ) (h : n + p = m) :
       ((LocalCoefficientSystem.pullback p₀.hom).obj N) (ModuleCat.of R R) n p m h
 
 /-- {name}`TopPair.twistedPushforwardCap` is the change of coefficients along {lean}`ε`, the
-relative cap product with {lean}`u`, the identification $`R \otimes p_0^*N \cong p_0^*N` and the push-forward
-along {lean}`p₀`. -/
+relative cap product with {lean}`u`, the identification $`R \otimes p_0^*N \cong p_0^*N` and the
+push-forward along {lean}`p₀`. -/
 lemma twistedPushforwardCap_apply {n p m : ℕ} (h : n + p = m)
     (u : P.twistedCohomology ((LocalCoefficientSystem.pullback p₀.hom).obj L) R
       (ModuleCat.of R R) n) :
@@ -426,8 +445,8 @@ lemma twistedPushforwardCap_apply {n p m : ℕ} (h : n + p = m)
 variable {p₀ L ε} in
 /-- *The twisted push-forward cap product along equal maps*: if $`p_0 = p_0'`, capping with
 {lean}`u` and pushing forward along {lean}`p₀` is capping with {lean}`u`, read with coefficients
-pulled back along {lean}`p₀'`, and pushing forward along {lean}`p₀'`, after identifying $`p_0^*K` with
-$`p_0'^*K`. -/
+pulled back along {lean}`p₀'`, and pushing forward along {lean}`p₀'`, after identifying $`p_0^*K`
+with $`p_0'^*K`. -/
 lemma twistedPushforwardCap_congr {p₀' : P.fst ⟶ Y} (hp : p₀ = p₀') {n p m : ℕ} (h : n + p = m)
     (u : P.twistedCohomology ((LocalCoefficientSystem.pullback p₀.hom).obj L) R
       (ModuleCat.of R R) n) :
@@ -462,7 +481,8 @@ private lemma twistedHomologyCoefficientMap_pullback_comp (m : ℕ) :
   simp only [← P'.twistedHomologyCoefficientMap_comp, Category.assoc, TopCat.hom_comp]
   rw [← pullbackCompIso_hom_app_pullback_map_comp_pullbackTensorIso_hom, Iso.inv_hom_id_app_assoc]
 
-/-- The identification $`R \otimes p_0^*N \cong p_0^*N` is compatible with pulling back along {lean}`φ`. -/
+/-- The identification $`R \otimes p_0^*N \cong p_0^*N` is compatible with pulling back along
+{lean}`φ`. -/
 private lemma twistedHomologyCoefficientMap_constantTensorIso_pullback (p : ℕ) :
     LocalCoefficientSystem.twistedHomologyCoefficientMap
         ((constantFunctor P'.fst).obj (ModuleCat.of R R) ◁
@@ -487,10 +507,11 @@ private lemma twistedHomologyCoefficientMap_constantTensorIso_pullback (p : ℕ)
   rfl
 
 /-- *Naturality of the twisted push-forward cap product in maps of pairs*: for a map of pairs
-$`\varphi : (X', A') \longrightarrow (X, A)` and $`u \in H^n(X, A; p_0^*L, R)`, pushing a class forward
-along {lean}`φ` and then capping with {lean}`u` and pushing forward along {lean}`p₀` is capping with
-$`\varphi^*u` and pushing forward along $`p_0 \circ \varphi`, after identifying $`\varphi^*p_0^*K` with
-$`(p_0 \circ \varphi)^*K` and $`\varphi^*p_0^*L` with $`(p_0 \circ \varphi)^*L`. -/
+$`\varphi : (X', A') \longrightarrow (X, A)` and $`u \in H^n(X, A; p_0^*L, R)`, pushing a class
+forward along {lean}`φ` and then capping with {lean}`u` and pushing forward along {lean}`p₀` is
+capping with $`\varphi^*u` and pushing forward along $`p_0 \circ \varphi`, after identifying
+$`\varphi^*p_0^*K` with $`(p_0 \circ \varphi)^*K` and $`\varphi^*p_0^*L` with
+$`(p_0 \circ \varphi)^*L`. -/
 lemma twistedPushforwardCap_naturality {n p m : ℕ} (h : n + p = m)
     (u : P.twistedCohomology ((LocalCoefficientSystem.pullback p₀.hom).obj L) R
       (ModuleCat.of R R) n) :
@@ -535,8 +556,8 @@ variable {Y' : TopCat.{v}} (p₁ : P.fst ⟶ Y') (g : Y' ⟶ Y)
 $`p_1 : X \longrightarrow Y'` and $`g : Y' \longrightarrow Y`, capping with {lean}`u` and pushing
 forward along $`g \circ p_1` is capping with {lean}`u`, read with coefficients pulled back to
 {lean}`Y'` first, pushing forward along {lean}`p₁` with the coefficient systems $`g^*L`, $`g^*K` and
-$`g^*N` and the pulled-back morphism $`g^*\varepsilon`, and then pushing forward along {lean}`g`. The
-coefficient systems on {name}`X` are identified through $`(g \circ p_1)^* \cong p_1^* g^*`. -/
+$`g^*N` and the pulled-back morphism $`g^*\varepsilon`, and then pushing forward along {lean}`g`.
+The coefficient systems on {name}`X` are identified through $`(g \circ p_1)^* \cong p_1^* g^*`. -/
 lemma twistedPushforwardCap_comp {n p m : ℕ} (h : n + p = m)
     (u : P.twistedCohomology ((LocalCoefficientSystem.pullback (p₁ ≫ g).hom).obj L) R
       (ModuleCat.of R R) n) :
@@ -584,12 +605,14 @@ variable {p₀ L ε} in
 /-- *Naturality of the twisted push-forward cap product along a map of bases*: for a map of pairs
 $`\varphi : (X', A') \longrightarrow (X, A)` and maps $`p_1' : X' \longrightarrow Y'` and
 $`g : Y' \longrightarrow Y` with $`p_0 \circ \varphi = g \circ p_1'`, pushing a class forward along
-{lean}`φ`, capping with {lean}`u` and pushing forward along {lean}`p₀` is capping with $`\varphi^*u` over
-{lean}`Y'`, with the coefficient systems $`g^*L`, $`g^*K` and $`g^*N` and the morphism $`g^*\varepsilon`, pushing
-forward along {lean}`p₁'` and then along {lean}`g`. The coefficient systems on $`X'` are identified
-through $`\varphi^* p_0^* \cong (p_0 \circ \varphi)^* = (g \circ p_1')^* \cong p_1'^* g^*`. For {lean}`g` the identity this is
-{name}`twistedPushforwardCap_naturality`; for the map of Thom pairs of a pull-back bundle $`f^*E \longrightarrow E`
-over $`f`, it computes the push-forward cap product of $`E` on chains pushed forward from $`f^*E`. -/
+{lean}`φ`, capping with {lean}`u` and pushing forward along {lean}`p₀` is capping with $`\varphi^*u`
+over {lean}`Y'`, with the coefficient systems $`g^*L`, $`g^*K` and $`g^*N` and the morphism
+$`g^*\varepsilon`, pushing forward along {lean}`p₁'` and then along {lean}`g`. The coefficient
+systems on $`X'` are identified through
+$`\varphi^* p_0^* \cong (p_0 \circ \varphi)^* = (g \circ p_1')^* \cong p_1'^* g^*`. For {lean}`g`
+the identity this is {name}`twistedPushforwardCap_naturality`; for the map of Thom pairs of a
+pull-back bundle $`f^*E \longrightarrow E` over $`f`, it computes the push-forward cap product of
+$`E` on chains pushed forward from $`f^*E`. -/
 @[reassoc]
 lemma twistedPushforwardCap_naturality_of_comp_eq {p₁' : P'.fst ⟶ Y'} {g : Y' ⟶ Y}
     (hφ : Hom.fst φ ≫ p₀ = p₁' ≫ g) {n p m : ℕ} (h : n + p = m)
@@ -617,9 +640,10 @@ lemma twistedPushforwardCap_naturality_of_comp_eq {p₁' : P'.fst ⟶ Y'} {g : Y
 variable {L} {L' K' N' : LocalCoefficientSystem.{max v w, v, max v w} R Y} {ε} {ε' : K' ⟶ L' ⊗ N'}
   {η : L ⟶ L'} {θK : K ⟶ K'} {θN : N ⟶ N'}
 
-/-- The change of coefficients along {lean}`ε` followed by $`\eta \otimes \theta N` is the change of coefficients
-along {lean}`θK` followed by {lean}`ε'`, after pulling back along {lean}`p₀`: both are
-$`p_0^*(\varepsilon \gg (\eta \otimes \theta N)) = p_0^*(\theta K \gg \varepsilon')` read through the natural $`p_0^*(L \otimes N) \cong p_0^*L \otimes p_0^*N`
+/-- The change of coefficients along {lean}`ε` followed by $`\eta \otimes \theta N` is the change of
+coefficients along {lean}`θK` followed by {lean}`ε'`, after pulling back along {lean}`p₀`: both are
+$`p_0^*(\varepsilon \gg (\eta \otimes \theta N)) = p_0^*(\theta K \gg \varepsilon')` read through
+the natural $`p_0^*(L \otimes N) \cong p_0^*L \otimes p_0^*N`
 ({name}`pullbackTensorIso_hom_naturality`). -/
 private lemma pullback_map_comp_pullbackTensorIso_hom_comp_tensorHom
     (hε : ε ≫ (η ⊗ₘ θN) = θK ≫ ε') :
@@ -634,10 +658,10 @@ private lemma pullback_map_comp_pullbackTensorIso_hom_comp_tensorHom
 /-- *Naturality of the twisted push-forward cap product in the coefficient systems*: for morphisms
 $`\eta : L \longrightarrow L'`, {lean}`θK : K ⟶ K'` and {lean}`θN : N ⟶ N'` compatible with
 $`\varepsilon : K \longrightarrow L \otimes N` and
-$`\varepsilon' : K' \longrightarrow L' \otimes N'`, that is {lean}`ε ≫ (η ⊗ₘ θN) = θK ≫ ε'`, and a class
-$`u \in H^n(X, A; p_0^*L', R)`, capping with the pulled-back class $`\eta^*u` along {lean}`ε` and changing
-coefficients along {lean}`θN` is changing coefficients along {lean}`θK` and capping with {lean}`u`
-along {lean}`ε'`. -/
+$`\varepsilon' : K' \longrightarrow L' \otimes N'`, that is {lean}`ε ≫ (η ⊗ₘ θN) = θK ≫ ε'`, and a
+class $`u \in H^n(X, A; p_0^*L', R)`, capping with the pulled-back class $`\eta^*u` along {lean}`ε`
+and changing coefficients along {lean}`θN` is changing coefficients along {lean}`θK` and capping
+with {lean}`u` along {lean}`ε'`. -/
 lemma twistedPushforwardCap_coefficient_naturality (hε : ε ≫ (η ⊗ₘ θN) = θK ≫ ε') {n p m : ℕ}
     (h : n + p = m)
     (u : P.twistedCohomology ((LocalCoefficientSystem.pullback p₀.hom).obj L') R
@@ -672,8 +696,10 @@ variable {Y : TopCat.{v}} (p₀ : P.fst ⟶ Y) (L : LocalCoefficientSystem.{max 
 /-- *{name}`TopPair.twistedPushforwardCap` as a single cap product*: it is
 {name}`TauCeti.ChainComplex.cap` along the change of coefficients {name}`ε` followed by the relative
 twisted Alexander–Whitney diagonal, with the action of {lean}`R`, the identification
-$`R \otimes p_0^*N \cong p_0^*N` and the push-forward along {lean}`p₀` as the action. This is the twisted form of
-{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward")}`TopPair.pushforwardCap_eq_cap`. -/
+$`R \otimes p_0^*N \cong p_0^*N` and the push-forward along {lean}`p₀` as the action. This is the
+twisted form of
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward")}`TopPair.pushforwardCap_eq_cap`.
+-/
 lemma twistedPushforwardCap_eq_cap {n p m : ℕ} (h : n + p = m)
     (u : P.twistedCohomology ((LocalCoefficientSystem.pullback p₀.hom).obj L) R
       (ModuleCat.of R R) n) :
@@ -728,15 +754,16 @@ lemma twistedPushforwardCap_eq_cap {n p m : ℕ} (h : n + p = m)
     ModuleCat.hom_id, LinearMap.id_coe, id_eq, Category.id_comp, Category.comp_id] at h₁ h₂
   rw [twistedPushforwardCap_apply, twistedCap, h₁, ← h₂, homologyMap_comp]
 
-/-- *$`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` as a chain map, with local coefficients.* For a pair $`P = (X, A)`, a map
-$`p_0 : X \longrightarrow Y`, local systems {lean}`L`, {lean}`K` and {lean}`N` on {lean}`Y` with a
-morphism $`\varepsilon : K \longrightarrow L \otimes N`, and a relative cocycle {lean}`φ` of degree
-{lean}`n` of {lean}`P` twisted by $`p_0^*L` with values in {lean}`R`, the chain map from the relative
-chains of {lean}`P` twisted by $`p_0^*K` to the chains of {lean}`Y` twisted by {lean}`N`, placed
-{lean}`n` degrees higher, which sends a relative chain $`x` of degree $`n + p` to
-$`(-1)^{n p} p_{0*}(\varepsilon_* x \frown \varphi)`
+/-- *$`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` as a chain map, with local coefficients.*
+For a pair $`P = (X, A)`, a map $`p_0 : X \longrightarrow Y`, local systems {lean}`L`, {lean}`K` and
+{lean}`N` on {lean}`Y` with a morphism $`\varepsilon : K \longrightarrow L \otimes N`, and a
+relative cocycle {lean}`φ` of degree {lean}`n` of {lean}`P` twisted by $`p_0^*L` with values in
+{lean}`R`, the chain map from the relative chains of {lean}`P` twisted by $`p_0^*K` to the chains of
+{lean}`Y` twisted by {lean}`N`, placed {lean}`n` degrees higher, which sends a relative chain $`x`
+of degree $`n + p` to $`(-1)^{n p} p_{0*}(\varepsilon_* x \frown \varphi)`
 ({forward}`TopPair.twistedPushforwardCapChainMap_f_comp_extendXIso_hom`). It is an instance of
-{name}`TauCeti.ChainComplex.capChainMap`, and the twisted form of {name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward")}`TopPair.pushforwardCapChainMap`.
+{name}`TauCeti.ChainComplex.capChainMap`, and the twisted form of
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cap.Pushforward")}`TopPair.pushforwardCapChainMap`.
 On homology it is {name}`TopPair.twistedPushforwardCap` of the class of {lean}`φ`, up to sign
 ({forward}`TopPair.homologyMap_twistedPushforwardCapChainMap_comp_extendHomologyIso_hom`). -/
 def twistedPushforwardCapChainMap (n : ℕ)
@@ -758,8 +785,8 @@ def twistedPushforwardCapChainMap (n : ℕ)
 
 /-- {name}`TopPair.twistedPushforwardCapChainMap` is capping with the cocycle along the change of
 coefficients {name}`ε` followed by the relative twisted Alexander–Whitney diagonal, with the action
-of {lean}`R`, the identification $`R \otimes p_0^*N \cong p_0^*N` and the push-forward along {lean}`p₀` as the
-action. -/
+of {lean}`R`, the identification $`R \otimes p_0^*N \cong p_0^*N` and the push-forward along
+{lean}`p₀` as the action. -/
 lemma twistedPushforwardCapChainMap_def (n : ℕ)
     (φ : (P.twistedChainComplex ((LocalCoefficientSystem.pullback p₀.hom).obj L)).X n ⟶
       ModuleCat.of R R)
@@ -779,7 +806,8 @@ lemma twistedPushforwardCapChainMap_def (n : ℕ)
   (rfl)
 
 /-- In degree $`m = n + p`, the chain map {name}`TopPair.twistedPushforwardCapChainMap`, read in the
-chains of {lean}`Y` of degree {lean}`p`, is $`(-1)^{n p}` times $`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)`. -/
+chains of {lean}`Y` of degree {lean}`p`, is $`(-1)^{n p}` times
+$`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)`. -/
 @[reassoc (attr := simp)]
 lemma twistedPushforwardCapChainMap_f_comp_extendXIso_hom {n : ℕ}
     (φ : (P.twistedChainComplex ((LocalCoefficientSystem.pullback p₀.hom).obj L)).X n ⟶
@@ -801,10 +829,11 @@ lemma twistedPushforwardCapChainMap_f_comp_extendXIso_hom {n : ℕ}
           LocalCoefficientSystem.twistedChainComplexMap p₀ N) n p m h φ :=
   TauCeti.ChainComplex.capChainMap_f_comp_extendXIso_hom _ _ hφ p m h
 
-/-- *$`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` as a chain map computes {name}`TopPair.twistedPushforwardCap`*: for a
-relative twisted cocycle {lean}`φ` of degree {lean}`n`, the map it induces on homology in degree
-$`m = n + p`, read in $`H_p(Y; N)`, is $`(-1)^{n p}` times $`x \mapsto p_{0*}(\varepsilon_* x \frown u)` for the class $`u` of
-{lean}`φ`. -/
+/-- *$`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` as a chain map computes
+{name}`TopPair.twistedPushforwardCap`*: for a relative twisted cocycle {lean}`φ` of degree
+{lean}`n`, the map it induces on homology in degree $`m = n + p`, read in $`H_p(Y; N)`, is
+$`(-1)^{n p}` times $`x \mapsto p_{0*}(\varepsilon_* x \frown u)` for the class $`u` of {lean}`φ`.
+-/
 theorem homologyMap_twistedPushforwardCapChainMap_comp_extendHomologyIso_hom {n p m : ℕ}
     (h : n + p = m)
     (φ : (P.twistedCochainComplex ((LocalCoefficientSystem.pullback p₀.hom).obj L) R
@@ -822,11 +851,12 @@ theorem homologyMap_twistedPushforwardCapChainMap_comp_extendHomologyIso_hom {n 
     h φ).trans ?_
   rw [twistedPushforwardCap_eq_cap]
 
-/-- *$`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` is a quasi-isomorphism* onto the chains of {lean}`Y` twisted by
-{lean}`N`, placed {lean}`n` degrees higher, when the relative homology of {lean}`P` twisted by
-$`p_0^*K` vanishes below {lean}`n` and $`x \mapsto p_{0*}(\varepsilon_* x \frown u)` is an isomorphism
-$`H_{n+p}(X, A; p_0^*K) \cong H_p(Y; N)` in every degree, for the class $`u` of the relative twisted cocycle
-{lean}`φ`. -/
+/-- *$`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` is a quasi-isomorphism* onto the chains of
+{lean}`Y` twisted by {lean}`N`, placed {lean}`n` degrees higher, when the relative homology of
+{lean}`P` twisted by $`p_0^*K` vanishes below {lean}`n` and
+$`x \mapsto p_{0*}(\varepsilon_* x \frown u)` is an isomorphism
+$`H_{n+p}(X, A; p_0^*K) \cong H_p(Y; N)` in every degree, for the class $`u` of the relative twisted
+cocycle {lean}`φ`. -/
 theorem quasiIso_twistedPushforwardCapChainMap {n : ℕ}
     (φ : (P.twistedCochainComplex ((LocalCoefficientSystem.pullback p₀.hom).obj L) R
       (ModuleCat.of R R)).cycles n)
@@ -845,10 +875,10 @@ theorem quasiIso_twistedPushforwardCapChainMap {n : ℕ}
 
 variable {P' : TopPair.{v}} (f : P' ⟶ P)
 
-/-- The action of {lean}`R` followed by $`R \otimes p_0^*N \cong p_0^*N` and the push-forward along {lean}`p₀`,
-through which {name}`TopPair.twistedPushforwardCapChainMap` caps, is natural in maps of pairs: on
-the chains of $`X'` it is the push-forward along {lean}`f` followed by the same action on the chains
-of {name}`X`. -/
+/-- The action of {lean}`R` followed by $`R \otimes p_0^*N \cong p_0^*N` and the push-forward along
+{lean}`p₀`, through which {name}`TopPair.twistedPushforwardCapChainMap` caps, is natural in maps of
+pairs: on the chains of $`X'` it is the push-forward along {lean}`f` followed by the same action on
+the chains of {name}`X`. -/
 private lemma pushforwardCapAction_naturality :
     (twistedChainComplexAction (ModuleCat.of R R)
         ((LocalCoefficientSystem.pullback (Hom.fst f ≫ p₀).hom).obj N) ≫
@@ -878,11 +908,11 @@ private lemma pushforwardCapAction_naturality :
   -- `p₀.hom.comp f.hom`, which agree by `TopCat.hom_comp`.
   rfl
 
-/-- *Naturality of $`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` as a chain map in maps of pairs*, the chain-level
-projection formula: for a map of pairs $`f : (X', A') \longrightarrow (X, A)`, identifying
-$`(p_0 \circ f)^*K` with $`f^*p_0^*K`, pushing a relative chain forward along {lean}`f` and then capping
-with {lean}`φ` and pushing forward along {lean}`p₀` is capping with the pull-back $`f^*\varphi` and pushing
-forward along $`p_0 \circ f`. -/
+/-- *Naturality of $`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` as a chain map in maps of
+pairs*, the chain-level projection formula: for a map of pairs
+$`f : (X', A') \longrightarrow (X, A)`, identifying $`(p_0 \circ f)^*K` with $`f^*p_0^*K`, pushing a
+relative chain forward along {lean}`f` and then capping with {lean}`φ` and pushing forward along
+{lean}`p₀` is capping with the pull-back $`f^*\varphi` and pushing forward along $`p_0 \circ f`. -/
 theorem twistedPushforwardCapChainMap_naturality (n : ℕ)
     (φ : (P.twistedChainComplex ((LocalCoefficientSystem.pullback p₀.hom).obj L)).X n ⟶
       ModuleCat.of R R)
@@ -934,13 +964,13 @@ theorem twistedPushforwardCapChainMap_naturality (n : ℕ)
 variable {L} {L' K' N' : LocalCoefficientSystem.{max v w, v, max v w} R Y} {ε} {ε' : K' ⟶ L' ⊗ N'}
   {η : L ⟶ L'} {θK : K ⟶ K'} {θN : N ⟶ N'}
 
-/-- *Naturality of $`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` as a chain map in the coefficient systems*: for morphisms
-$`\eta : L \longrightarrow L'`, {lean}`θK : K ⟶ K'` and {lean}`θN : N ⟶ N'` compatible with
-$`\varepsilon : K \longrightarrow L \otimes N` and
-$`\varepsilon' : K' \longrightarrow L' \otimes N'`, that is {lean}`ε ≫ (η ⊗ₘ θN) = θK ≫ ε'`, and a relative
-cocycle {lean}`φ` twisted by $`p_0^*L'`, changing coefficients along {lean}`θK` and then capping with
-{lean}`φ` along {lean}`ε'` is capping with the pulled-back cocycle $`\eta^*\varphi` along {name}`ε` and then
-changing coefficients along {lean}`θN`. -/
+/-- *Naturality of $`x \mapsto p_{0*}(\varepsilon_* x \frown \varphi)` as a chain map in the
+coefficient systems*: for morphisms $`\eta : L \longrightarrow L'`, {lean}`θK : K ⟶ K'` and
+{lean}`θN : N ⟶ N'` compatible with $`\varepsilon : K \longrightarrow L \otimes N` and
+$`\varepsilon' : K' \longrightarrow L' \otimes N'`, that is {lean}`ε ≫ (η ⊗ₘ θN) = θK ≫ ε'`, and a
+relative cocycle {lean}`φ` twisted by $`p_0^*L'`, changing coefficients along {lean}`θK` and then
+capping with {lean}`φ` along {lean}`ε'` is capping with the pulled-back cocycle $`\eta^*\varphi`
+along {name}`ε` and then changing coefficients along {lean}`θN`. -/
 theorem twistedPushforwardCapChainMap_coefficient_naturality (hε : ε ≫ (η ⊗ₘ θN) = θK ≫ ε')
     (n : ℕ)
     (φ : (P.twistedChainComplex ((LocalCoefficientSystem.pullback p₀.hom).obj L')).X n ⟶

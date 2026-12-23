@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.OuterAction
 public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Relative
 
+set_option doc.verso true
+
 /-!
 # The mapping class action on conjugacy classes of representations
 

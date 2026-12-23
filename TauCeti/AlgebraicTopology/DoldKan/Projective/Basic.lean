@@ -8,34 +8,39 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.Equivalence
 public import TauCeti.AlgebraicTopology.DoldKan.Retract
 import TauCeti.CategoryTheory.Preadditive.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity across the Dold–Kan correspondence
 
-In an idempotent-complete preadditive category with finite coproducts (and in an abelian
-category), the Dold–Kan functors `Γ` and `N` preserve and reflect degreewise projectivity: a
-simplicial object `X` is degreewise projective if and only if its normalized chain complex
-`Idempotents.DoldKan.N.obj X` (or `normalizedMooreComplex A |>.obj X` in the abelian case) is
-degreewise projective.
+In an idempotent-complete preadditive category with finite coproducts (and in an abelian category),
+the Dold–Kan functors $`\Gamma` and $`N` preserve and reflect degreewise projectivity: a simplicial
+object $`X` is degreewise projective if and only if its normalized chain complex the image of $`X`
+under {name (full := CategoryTheory.Idempotents.DoldKan.N)}`Idempotents.DoldKan.N` (or the image of
+$`X` under {name (full := AlgebraicTopology.normalizedMooreComplex)}`normalizedMooreComplex` for
+$`A` in the abelian case) is degreewise projective.
 
 ## Main definitions and results
 
-* `AlgebraicTopology.DoldKan.Γ₀.projective_obj`,
-  `CategoryTheory.Idempotents.DoldKan.Γ.projective_obj`,
-  `CategoryTheory.Abelian.DoldKan.Γ.projective_obj`: `Γ` sends degreewise projective chain
-  complexes to degreewise projective simplicial objects.
-* `CategoryTheory.Idempotents.DoldKan.N.projective_X`,
-  `AlgebraicTopology.normalizedMooreComplex.projective_X`: normalized chains of a degreewise
-  projective simplicial object are degreewise projective.
-* `CategoryTheory.SimplicialObject.projective_iff_N_projective`,
-  `CategoryTheory.SimplicialObject.projective_iff_normalizedMooreComplex_projective`: `X` is
-  degreewise projective iff its normalized chain complex / Moore complex is degreewise projective.
+* {forward}`AlgebraicTopology.DoldKan.Γ₀.projective_obj`,
+  {forward}`CategoryTheory.Idempotents.DoldKan.Γ.projective_obj`,
+  {forward}`CategoryTheory.Abelian.DoldKan.Γ.projective_obj`: $`\Gamma` sends degreewise projective
+  chain complexes to degreewise projective simplicial objects.
+* {forward}`CategoryTheory.Idempotents.DoldKan.N.projective_X`,
+  {forward}`AlgebraicTopology.normalizedMooreComplex.projective_X`: normalized chains of a
+  degreewise projective simplicial object are degreewise projective.
+* {forward}`CategoryTheory.SimplicialObject.projective_iff_N_projective`,
+  {forward}`CategoryTheory.SimplicialObject.projective_iff_normalizedMooreComplex_projective`: $`X`
+  is degreewise projective iff its normalized chain complex / Moore complex is degreewise
+  projective.
 
 ## References
 
-* A. Dold and D. Puppe, *Homologie nicht-additiver Funktoren. Anwendungen*, Ann. Inst. Fourier 11
+* A. Dold and D. Puppe, _Homologie nicht-additiver Funktoren. Anwendungen_, Ann. Inst. Fourier 11
   (1961), 201–312, §3.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press (1994), §8.4.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press (1994), §8.4.
 -/
 
 public noncomputable section
@@ -101,9 +106,9 @@ end AlgebraicTopology
 
 namespace CategoryTheory.SimplicialObject
 
-/-- In an idempotent-complete preadditive category with finite coproducts, a simplicial object `X`
-is degreewise projective if and only if its normalized chain complex `Idempotents.DoldKan.N.obj X`
-is degreewise projective. -/
+/-- In an idempotent-complete preadditive category with finite coproducts, a simplicial object
+{lean}`X` is degreewise projective if and only if its normalized chain complex
+{lean}`Idempotents.DoldKan.N.obj X` is degreewise projective. -/
 theorem projective_iff_N_projective {C : Type u} [Category.{v} C] [Preadditive C]
     [HasFiniteCoproducts C] [IsIdempotentComplete C] (X : SimplicialObject C) :
     (∀ n : ℕ, Projective (X _⦋n⦌)) ↔ ∀ n : ℕ, Projective ((Idempotents.DoldKan.N.obj X).X n) := by
@@ -112,8 +117,8 @@ theorem projective_iff_N_projective {C : Type u} [Category.{v} C] [Preadditive C
     (inferInstanceAs (Projective
       ((Idempotents.DoldKan.Γ.obj (Idempotents.DoldKan.N.obj X)).obj (op ⦋n⦌))))⟩
 
-/-- In an abelian category, a simplicial object `X` is degreewise projective if and only if its
-normalized Moore complex `(normalizedMooreComplex A).obj X` is degreewise projective. -/
+/-- In an abelian category, a simplicial object {lean}`X` is degreewise projective if and only if
+its normalized Moore complex {lean}`(normalizedMooreComplex A).obj X` is degreewise projective. -/
 theorem projective_iff_normalizedMooreComplex_projective {A : Type u} [Category.{v} A] [Abelian A]
     (X : SimplicialObject A) :
     (∀ n : ℕ, Projective (X _⦋n⦌)) ↔

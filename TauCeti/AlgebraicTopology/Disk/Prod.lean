@@ -10,69 +10,84 @@ public import TauCeti.Analysis.Normed.Module.Ball.Homeomorph
 public import TauCeti.Topology.Category.TopCat.ClosedEmbedding
 public import TauCeti.Topology.CWComplex.Abstract.Hausdorff
 public import TauCeti.Topology.ContinuousMap.Sigma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of disks and handle attachments
 
-A handle of index `k` and dimension `k + l` is the product `𝔻 k × 𝔻 l` of two Euclidean disks,
-attached along its attaching region `∂𝔻 k × 𝔻 l` through the map
-`(TopCat.diskBoundaryInclusion k).hom.prodMap (ContinuousMap.id _)`. This is the convention of the
-handle attachment across a critical level of a Morse function
-(`TauCeti.IsMorse.exists_isPushout_sublevel_handles`). This file records the point-set topology
-of handles and of handle attachments.
+A handle of index $`k` and dimension $`k + l` is the product $`\mathbb{D} k \times \mathbb{D} l` of
+two Euclidean disks, attached along its attaching region $`\partial\mathbb{D} k \times \mathbb{D} l`
+through the map $`\partial\mathbb{D} k \times \mathbb{D} l \to \mathbb{D} k \times \mathbb{D} l`
+given by {name}`ContinuousMap.prodMap` of {name}`TopCat.diskBoundaryInclusion` $`k` and
+{name}`ContinuousMap.id`. This is the convention of the handle attachment across a critical level of
+a Morse function
+({name (scope := "TauCeti.Geometry.Manifold.Morse.Cell.HandlePushout")}`TauCeti.IsMorse.exists_isPushout_sublevel_handles`).
+This file records the point-set topology of handles and of handle attachments.
 
-* A handle is a disk: `𝔻 k × 𝔻 l` is homeomorphic to the closed unit ball of every real normed
-  space of dimension `k + l` (`TauCeti.TopCat.diskProdHomeomorphClosedBall`), by a homeomorphism
-  carrying the boundary `∂𝔻 k × 𝔻 l ∪ 𝔻 k × ∂𝔻 l` of the handle onto the unit sphere
-  (`TauCeti.TopCat.norm_diskProdHomeomorphClosedBall_eq_one_iff`). The closed unit ball of the
-  product norm on the product of the two Euclidean spaces is the product of their closed unit
-  balls, and `TauCeti.closedBallHomeomorphOfFinrankEq` compares it with the closed unit ball of
-  any other norm by rescaling rays. For a handle of index `k ≤ m` in dimension `m`, take
-  `l = m - k` and `F = EuclideanSpace ℝ (Fin m)`.
-* Attaching any family of handles to a space `X` along any map `φ` gives a space `P` containing
-  `X` as a closed subspace (`TauCeti.TopCat.isClosedEmbedding_of_isPushout_handles`), and `P` is
-  Hausdorff when `X` is (`TauCeti.TopCat.t2Space_of_isPushout_handles`). No finiteness of the
-  family and no condition on `φ` are needed, and the second factor `𝔻 (l i)` of each handle may be
-  replaced by any space `Y i`, regular and Hausdorff for the second statement. The attaching
-  regions are closed in the handles, and each has a neighbourhood `‖x‖ > 1 / 2` retracting onto it
-  radially, so its inclusion extends disjoint open sets
-  (`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion_prodMap`); the attachment is then
-  Hausdorff by the argument for cell attachments (`HomotopicalAlgebra.AttachCells.t2Space`).
+* A handle is a disk: $`\mathbb{D} k \times \mathbb{D} l` is homeomorphic to the closed unit ball of
+  every real normed space of dimension $`k + l`
+  ({forward}`TauCeti.TopCat.diskProdHomeomorphClosedBall`), by a homeomorphism carrying the boundary
+  $`\partial\mathbb{D} k \times \mathbb{D} l \cup \mathbb{D} k \times \partial\mathbb{D} l` of the
+  handle onto the unit sphere
+  ({forward}`TauCeti.TopCat.norm_diskProdHomeomorphClosedBall_eq_one_iff`). The closed unit ball of
+  the product norm on the product of the two Euclidean spaces is the product of their closed unit
+  balls, and {name}`TauCeti.closedBallHomeomorphOfFinrankEq` compares it with the closed unit ball
+  of any other norm by rescaling rays. For a handle of index $`k \le m` in dimension $`m`, take
+  $`l = m - k` and {forward_lean}`F = EuclideanSpace ℝ (Fin m)`.
+* Attaching any family of handles to a space $`X` along any map $`\varphi` gives a space $`P`
+  containing $`X` as a closed subspace
+  ({forward}`TauCeti.TopCat.isClosedEmbedding_of_isPushout_handles`), and $`P` is Hausdorff when
+  $`X` is ({forward}`TauCeti.TopCat.t2Space_of_isPushout_handles`). No finiteness of the family and
+  no condition on $`\varphi` are needed, and the second factor $`\mathbb{D} (l(i))` of each handle
+  may be replaced by any space $`Y(i)`, regular and Hausdorff for the second statement. The
+  attaching regions are closed in the handles, and each has a neighbourhood $`\|x\| > 1 / 2`
+  retracting onto it radially, so its inclusion extends disjoint open sets
+  ({name}`TauCeti.TopCat.extendsDisjointOpens_diskBoundaryInclusion_prodMap`); the attachment is
+  then Hausdorff by the argument for cell attachments
+  ({name}`HomotopicalAlgebra.AttachCells.t2Space`).
 
-The handle of index `l` in dimension `m` is also given its own name, as a type:
-`TauCeti.TopCat.handle l m` is `𝔻 l × 𝔻 (m - l)`, `TauCeti.TopCat.attachingRegion l m` is
-`∂𝔻 l × 𝔻 (m - l)`, and for indices `k : ι → ℕ` the map `TauCeti.TopCat.attachingRegionIncl k m`
-includes the disjoint union `Σ i, attachingRegion (k i) m` of the attaching regions into the
-disjoint union `Σ i, handle (k i) m` of the handles, summand by summand. A handle is compact,
-Hausdorff and contractible, and for `l ≤ m` it is homeomorphic to the closed unit ball of every
-real normed space of dimension `m` (`TauCeti.TopCat.diskProdHomeomorphClosedBall`). Its attaching
-region is compact, and it is nonempty exactly when `l ≠ 0`
-(`TauCeti.TopCat.nonempty_attachingRegion_iff`), so a handle of index `0` is attached along
-nothing; it is the point `𝔻 0` times the disk `𝔻 m` (`Homeomorph.uniqueProd`), and attaching it
-adds a new component. The attaching sphere `∂𝔻 0` is the unit sphere of the zero space, which is
-empty since `‖0‖ = 0 ≠ 1`; a sphere of radius `0` would be the point `{0}` instead
-(`Metric.sphere_zero`), and would glue the handle to `X`. In the lowest nontrivial case, the
-handle `𝔻 1 × 𝔻 0` of index `1` in dimension `1` is the interval `[-1, 1]`
-(`TauCeti.TopCat.handleOneOneHomeomorphIcc`), its attaching region has two points
-(`TauCeti.TopCat.natCard_attachingRegion_one_one`), and these go to the endpoints `±1`
-(`TauCeti.TopCat.abs_handleOneOneHomeomorphIcc_eq_one_iff`): attaching it joins two points of `X`
-by an arc. With these names, attaching handles to `X` along a map `φ` is the pushout in `TopCat` of
-`φ` and `attachingRegionIncl k m`. Such a square is the same as the square of coproducts above
-(`TauCeti.TopCat.isPushout_attachingRegionIncl_iff`), read through Mathlib's identification
-`TopCat.sigmaIsoSigma` of coproducts in `TopCat` with disjoint unions. So
-`attachingRegionIncl k m` is a closed embedding
-(`TauCeti.TopCat.isClosedEmbedding_attachingRegionIncl`), the pushout contains `X` as a closed
-subspace (`TauCeti.TopCat.isClosedEmbedding_pushout_inl_attachingRegionIncl`), and the pushout is
-Hausdorff when `X` is (`TauCeti.TopCat.t2Space_pushout_attachingRegionIncl`). It deformation
-retracts, relative to `X`, onto `X` with the cores `𝔻 (k i) × {0}` of the handles attached
-(`CategoryTheory.IsPushout.exists_strong_deformation_retraction_cores`, in
-`TauCeti.AlgebraicTopology.Disk.Handle`).
+The handle of index $`l` in dimension $`m` is also given its own name, as a type:
+{forward_lean}`TauCeti.TopCat.handle l m` is $`\mathbb{D} l \times \mathbb{D} (m - l)`,
+{forward_lean}`TauCeti.TopCat.attachingRegion l m` is
+$`\partial\mathbb{D} l \times \mathbb{D} (m - l)`, and for indices $`k : \iota \to \mathbb{N}` the
+map {forward_lean}`TauCeti.TopCat.attachingRegionIncl k m` includes the disjoint union
+$`\Sigma(i), \operatorname{attachingRegion}(k(i), m)` of the attaching regions into the disjoint
+union $`\Sigma(i), \operatorname{handle}(k(i), m)` of the handles, summand by summand. A handle is
+compact, Hausdorff and contractible, and for $`l \le m` it is homeomorphic to the closed unit ball
+of every real normed space of dimension $`m`
+({forward}`TauCeti.TopCat.diskProdHomeomorphClosedBall`). Its attaching region is compact, and it is
+nonempty exactly when $`l \ne 0` ({forward}`TauCeti.TopCat.nonempty_attachingRegion_iff`), so a
+handle of index $`0` is attached along nothing; it is the point $`\mathbb{D} 0` times the disk
+$`\mathbb{D} m` ({name}`Homeomorph.uniqueProd`), and attaching it adds a new component. The
+attaching sphere $`\partial\mathbb{D} 0` is the unit sphere of the zero space, which is empty since
+$`\|0\| = 0 \ne 1`; a sphere of radius $`0` would be the point $`\{0\}` instead
+({name}`Metric.sphere_zero`), and would glue the handle to $`X`. In the lowest nontrivial case, the
+handle $`\mathbb{D} 1 \times \mathbb{D} 0` of index $`1` in dimension $`1` is the interval
+$`[-1, 1]` ({forward}`TauCeti.TopCat.handleOneOneHomeomorphIcc`), its attaching region has two
+points ({forward}`TauCeti.TopCat.natCard_attachingRegion_one_one`), and these go to the endpoints
+$`\pm1` ({forward}`TauCeti.TopCat.abs_handleOneOneHomeomorphIcc_eq_one_iff`): attaching it joins two
+points of $`X` by an arc. With these names, attaching handles to $`X` along a map $`\varphi` is the
+pushout in {name}`TopCat` of $`\varphi` and
+{forward_lean (ns := TauCeti.TopCat)}`attachingRegionIncl k m`. Such a square is the same as the
+square of coproducts above ({forward}`TauCeti.TopCat.isPushout_attachingRegionIncl_iff`), read
+through Mathlib's identification {name}`TopCat.sigmaIsoSigma` of coproducts in {name}`TopCat` with
+disjoint unions. So {forward_lean (ns := TauCeti.TopCat)}`attachingRegionIncl k m` is a closed
+embedding ({forward}`TauCeti.TopCat.isClosedEmbedding_attachingRegionIncl`), the pushout contains
+$`X` as a closed subspace
+({forward}`TauCeti.TopCat.isClosedEmbedding_pushout_inl_attachingRegionIncl`), and the pushout is
+Hausdorff when $`X` is ({forward}`TauCeti.TopCat.t2Space_pushout_attachingRegionIncl`). It
+deformation retracts, relative to $`X`, onto $`X` with the cores $`\mathbb{D} (k(i)) \times \{0\}`
+of the handles attached
+({name (scope := "TauCeti.AlgebraicTopology.Disk.Handle")}`CategoryTheory.IsPushout.exists_strong_deformation_retraction_cores`,
+in {module -checked}`TauCeti.AlgebraicTopology.Disk.Handle`).
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
-  §3 (handles `Dᵏ × Dⁿ⁻ᵏ` attached along `∂Dᵏ × Dⁿ⁻ᵏ`).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+  §3 (handles $`D^k \times D^{n-k}` attached along $`\partial D^k \times D^{n-k}`).
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Appendix, proof of Proposition A.3: separating the points of an attachment space by radially
   extended open sets.
 -/
@@ -91,12 +106,12 @@ section Homeomorph
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- The product `𝔻 k × 𝔻 l` of two Euclidean disks is homeomorphic to the closed unit ball of every
-real normed space `F` of dimension `k + l`. The two disks form the closed unit ball of the product
-norm on `EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)`, which
-`TauCeti.closedBallHomeomorphOfFinrankEq` carries onto the closed unit ball of `F`
-(`TauCeti.TopCat.coe_diskProdHomeomorphClosedBall_apply`). The boundary of the product goes to the
-unit sphere (`TauCeti.TopCat.norm_diskProdHomeomorphClosedBall_eq_one_iff`). -/
+/-- The product $`\mathbb{D} k \times \mathbb{D} l` of two Euclidean disks is homeomorphic to the
+closed unit ball of every real normed space {lean}`F` of dimension $`k + l`. The two disks form the
+closed unit ball of the product norm on {lean}`EuclideanSpace ℝ (Fin k) × EuclideanSpace ℝ (Fin l)`,
+which {name}`TauCeti.closedBallHomeomorphOfFinrankEq` carries onto the closed unit ball of {lean}`F`
+({forward}`TauCeti.TopCat.coe_diskProdHomeomorphClosedBall_apply`). The boundary of the product goes
+to the unit sphere ({forward}`TauCeti.TopCat.norm_diskProdHomeomorphClosedBall_eq_one_iff`). -/
 def diskProdHomeomorphClosedBall (k l : ℕ) (hF : Module.finrank ℝ F = k + l) :
     TopCat.disk.{u} k × TopCat.disk.{v} l ≃ₜ closedBall (0 : F) 1 :=
   (Homeomorph.ulift.prodCongr Homeomorph.ulift).trans <|
@@ -105,8 +120,8 @@ def diskProdHomeomorphClosedBall (k l : ℕ) (hF : Module.finrank ℝ F = k + l)
         (0 : EuclideanSpace ℝ (Fin l)) 1))).trans <|
       closedBallHomeomorphOfFinrankEq (by simp [hF])
 
-/-- `TauCeti.TopCat.diskProdHomeomorphClosedBall` is the radial rescaling
-`ContinuousLinearEquiv.unitBallHomeomorph` of a linear equivalence, applied to the pair of
+/-- {name}`TauCeti.TopCat.diskProdHomeomorphClosedBall` is the radial rescaling
+{name}`ContinuousLinearEquiv.unitBallHomeomorph` of a linear equivalence, applied to the pair of
 underlying vectors. -/
 @[simp]
 theorem coe_diskProdHomeomorphClosedBall_apply {k l : ℕ} (hF : Module.finrank ℝ F = k + l)
@@ -120,9 +135,9 @@ theorem coe_diskProdHomeomorphClosedBall_apply {k l : ℕ} (hF : Module.finrank 
             EuclideanSpace ℝ (Fin l))) :=
   coe_closedBallHomeomorphOfFinrankEq_apply _ _
 
-/-- A point of `𝔻 k × 𝔻 l` is sent to the unit sphere by
-`TauCeti.TopCat.diskProdHomeomorphClosedBall` exactly when it lies on the boundary of the product,
-that is, when one of its two coordinates lies on the boundary sphere of its disk. -/
+/-- A point of $`\mathbb{D} k \times \mathbb{D} l` is sent to the unit sphere by
+{name}`TauCeti.TopCat.diskProdHomeomorphClosedBall` exactly when it lies on the boundary of the
+product, that is, when one of its two coordinates lies on the boundary sphere of its disk. -/
 theorem norm_diskProdHomeomorphClosedBall_eq_one_iff {k l : ℕ} (hF : Module.finrank ℝ F = k + l)
     (z : TopCat.disk.{u} k × TopCat.disk.{v} l) :
     ‖(diskProdHomeomorphClosedBall k l hF z : F)‖ = 1 ↔
@@ -147,37 +162,42 @@ end Homeomorph
 
 section Handle
 
-/-- The **handle** of index `l` in dimension `m`: the product `𝔻 l × 𝔻 (m - l)` of the closed unit
-balls of `EuclideanSpace ℝ (Fin l)` and `EuclideanSpace ℝ (Fin (m - l))`. It is compact, Hausdorff
-and contractible, and for `l ≤ m` it is homeomorphic to the closed unit ball of every real normed
-space of dimension `m` (`TauCeti.TopCat.diskProdHomeomorphClosedBall l (m - l)`). -/
+/-- The *handle* of index {lean}`l` in dimension {lean}`m`: the product
+$`\mathbb{D} l \times \mathbb{D} (m - l)` of the closed unit balls of
+{lean}`EuclideanSpace ℝ (Fin l)` and {lean}`EuclideanSpace ℝ (Fin (m - l))`. It is compact,
+Hausdorff and contractible, and for $`l \le m` it is homeomorphic to the closed unit ball of every
+real normed space of dimension {lean}`m` ({forward}`TauCeti.TopCat.diskProdHomeomorphClosedBall`
+applied to {lean}`l` and {lean}`m - l`).
+-/
 abbrev handle (l m : ℕ) : Type u :=
   TopCat.disk.{u} l × TopCat.disk.{u} (m - l)
 
-/-- The **attaching region** `∂𝔻 l × 𝔻 (m - l)` of the handle of index `l` in dimension `m`: the
-product of the unit sphere of `EuclideanSpace ℝ (Fin l)` and the closed unit ball of
-`EuclideanSpace ℝ (Fin (m - l))`. It is compact, and empty exactly when `l = 0`
-(`TauCeti.TopCat.nonempty_attachingRegion_iff`). -/
+/-- The *attaching region* $`\partial\mathbb{D} l \times \mathbb{D} (m - l)` of the handle of index
+{lean}`l` in dimension {lean}`m`: the product of the unit sphere of {lean}`EuclideanSpace ℝ (Fin l)`
+and the closed unit ball of {lean}`EuclideanSpace ℝ (Fin (m - l))`. It is compact, and empty exactly
+when $`l = 0` ({forward}`TauCeti.TopCat.nonempty_attachingRegion_iff`). -/
 abbrev attachingRegion (l m : ℕ) : Type u :=
   TopCat.diskBoundary.{u} l × TopCat.disk.{u} (m - l)
 
-/-- For handles of indices `k i` in dimension `m`, the inclusion of the disjoint union of their
-attaching regions `∂𝔻 (k i) × 𝔻 (m - k i)` into the disjoint union of the handles
-`𝔻 (k i) × 𝔻 (m - k i)`, summand by summand. -/
+/-- For handles of indices $`k(i)` in dimension {lean}`m`, the inclusion of the disjoint union of
+their attaching regions $`\partial\mathbb{D} (k(i)) \times \mathbb{D} (m - k(i))` into the disjoint
+union of the handles $`\mathbb{D} (k(i)) \times \mathbb{D} (m - k(i))`, summand by summand. -/
 def attachingRegionIncl {ι : Type v} (k : ι → ℕ) (m : ℕ) :
     C((i : ι) × attachingRegion.{u} (k i) m, (i : ι) × handle.{u} (k i) m) where
   toFun := Sigma.map id fun i ↦ Prod.map (TopCat.diskBoundaryInclusion (k i)) id
   continuous_toFun := continuous_sigma_map.2 fun i ↦
     (TopCat.diskBoundaryInclusion (k i)).hom.continuous.prodMap continuous_id
 
-/-- `TauCeti.TopCat.attachingRegionIncl` is the map of disjoint unions induced by the inclusions
-`∂𝔻 (k i) × 𝔻 (m - k i) → 𝔻 (k i) × 𝔻 (m - k i)`. -/
+/-- {name}`TauCeti.TopCat.attachingRegionIncl` is the map of disjoint unions induced by the
+inclusions
+$`\partial\mathbb{D} (k(i)) \times \mathbb{D} (m - k(i)) \to \mathbb{D} (k(i)) \times \mathbb{D} (m - k(i))`.
+-/
 theorem coe_attachingRegionIncl {ι : Type v} (k : ι → ℕ) (m : ℕ) :
     ⇑(attachingRegionIncl.{u} k m) =
       Sigma.map id fun (i : ι) ↦ Prod.map (TopCat.diskBoundaryInclusion (k i)) id :=
   (rfl)
 
-/-- `TauCeti.TopCat.attachingRegionIncl` keeps the summand and includes the sphere factor into
+/-- {name}`TauCeti.TopCat.attachingRegionIncl` keeps the summand and includes the sphere factor into
 the disk. -/
 @[simp]
 theorem attachingRegionIncl_apply {ι : Type v} (k : ι → ℕ) (m : ℕ) (i : ι)
@@ -185,8 +205,8 @@ theorem attachingRegionIncl_apply {ι : Type v} (k : ι → ℕ) (m : ℕ) (i : 
     attachingRegionIncl k m ⟨i, q⟩ = ⟨i, TopCat.diskBoundaryInclusion (k i) q.1, q.2⟩ :=
   (rfl)
 
-/-- The attaching region `∂𝔻 l × 𝔻 (m - l)` is nonempty exactly when `l ≠ 0`: a handle of index
-`0` is attached along the empty set. -/
+/-- The attaching region $`\partial\mathbb{D} l \times \mathbb{D} (m - l)` is nonempty exactly when
+$`l \ne 0`: a handle of index $`0` is attached along the empty set. -/
 theorem nonempty_attachingRegion_iff {l m : ℕ} : Nonempty (attachingRegion.{u} l m) ↔ l ≠ 0 := by
   rw [nonempty_prod, nonempty_diskBoundary_iff]
   exact and_iff_left ⟨diskCenter _⟩
@@ -198,10 +218,10 @@ theorem isClosedEmbedding_attachingRegionIncl {ι : Type v} (k : ι → ℕ) (m 
   exact (Topology.isClosedEmbedding_sigmaMap Function.injective_id).2 fun i ↦
     (isClosedEmbedding_diskBoundaryInclusion (k i)).prodMap IsClosedEmbedding.id
 
-/-- The handle `𝔻 1 × 𝔻 0` of index `1` in dimension `1` is the interval `[-1, 1]`, by the
-coordinate of its first factor (`TauCeti.diskOneHomeomorphIcc`). Its attaching region
-`∂𝔻 1 × 𝔻 0` goes onto the two endpoints `±1`
-(`TauCeti.TopCat.abs_handleOneOneHomeomorphIcc_eq_one_iff`). -/
+/-- The handle $`\mathbb{D} 1 \times \mathbb{D} 0` of index $`1` in dimension $`1` is the interval
+$`[-1, 1]`, by the coordinate of its first factor ({name}`TauCeti.diskOneHomeomorphIcc`). Its
+attaching region $`\partial\mathbb{D} 1 \times \mathbb{D} 0` goes onto the two endpoints $`\pm1`
+({forward}`TauCeti.TopCat.abs_handleOneOneHomeomorphIcc_eq_one_iff`). -/
 def handleOneOneHomeomorphIcc : handle.{u} 1 1 ≃ₜ Icc (-1 : ℝ) 1 :=
   -- The second factor `𝔻 (1 - 1)` is the point `𝔻 0`.
   letI : Unique (TopCat.disk.{u} (1 - 1)) := uniqueDiskZero
@@ -216,22 +236,25 @@ theorem coe_handleOneOneHomeomorphIcc_apply (z : handle.{u} 1 1) :
     (handleOneOneHomeomorphIcc z : ℝ) = z.1.down.val 0 := by
   rw [handleOneOneHomeomorphIcc_apply, coe_diskOneHomeomorphIcc_apply]
 
-/-- The point of the handle `𝔻 1 × 𝔻 0` over `t ∈ [-1, 1]` has first factor the point of `𝔻 1`
-with coordinate `t`; its second factor is the only point of `𝔻 0`. -/
+/-- The point of the handle $`\mathbb{D} 1 \times \mathbb{D} 0` over $`t \in [-1, 1]` has first
+factor the point of $`\mathbb{D} 1` with coordinate {lean}`t`; its second factor is the only point
+of $`\mathbb{D} 0`. -/
 @[simp]
 theorem handleOneOneHomeomorphIcc_symm_apply_fst (t : Icc (-1 : ℝ) 1) :
     (handleOneOneHomeomorphIcc.{u}.symm t).1 = diskOneHomeomorphIcc.symm t :=
   (rfl)
 
-/-- A point of the handle `𝔻 1 × 𝔻 0` lies on its attaching region `∂𝔻 1 × 𝔻 0` exactly when
-`TauCeti.TopCat.handleOneOneHomeomorphIcc` sends it to an endpoint `±1` of `[-1, 1]`. -/
+/-- A point of the handle $`\mathbb{D} 1 \times \mathbb{D} 0` lies on its attaching region
+$`\partial\mathbb{D} 1 \times \mathbb{D} 0` exactly when
+{name}`TauCeti.TopCat.handleOneOneHomeomorphIcc` sends it to an endpoint $`\pm1` of $`[-1, 1]`. -/
 theorem abs_handleOneOneHomeomorphIcc_eq_one_iff (z : handle.{u} 1 1) :
     |(handleOneOneHomeomorphIcc z : ℝ)| = 1 ↔
       z.1 ∈ range (TopCat.diskBoundaryInclusion.{u} 1) := by
   rw [handleOneOneHomeomorphIcc_apply, abs_diskOneHomeomorphIcc_eq_one_iff]
 
-/-- The attaching region `∂𝔻 1 × 𝔻 0` of the handle of index `1` in dimension `1` consists of
-exactly two points, the poles `±1` of `S⁰` times the point `𝔻 0`. -/
+/-- The attaching region $`\partial\mathbb{D} 1 \times \mathbb{D} 0` of the handle of index $`1` in
+dimension $`1` consists of exactly two points, the poles $`\pm1` of $`S^0` times the point
+$`\mathbb{D} 0`. -/
 theorem natCard_attachingRegion_one_one : Nat.card (attachingRegion.{u} 1 1) = 2 := by
   have : Unique (TopCat.disk.{u} (1 - 1)) := uniqueDiskZero
   rw [Nat.card_prod, natCard_diskBoundary_one, Nat.card_unique, mul_one]
@@ -244,10 +267,11 @@ variable {ι : Type u} {k : ι → ℕ} {Y : ι → TopCat.{u}} {X P : TopCat.{u
   {φ : ∐ (fun i ↦ TopCat.of (TopCat.diskBoundary.{u} (k i) × Y i)) ⟶ X}
   {j : X ⟶ P} {χ : ∐ (fun i ↦ TopCat.of (TopCat.disk.{u} (k i) × Y i)) ⟶ P}
 
-/-- Attaching handles `𝔻 (k i) × Y i` to a space `X` along their attaching regions
-`∂𝔻 (k i) × Y i`, by any map `φ`, gives a space `P` containing `X` as a closed subspace: in a
-pushout square in `TopCat` of `φ` and the inclusion of the attaching regions, the map `j : X ⟶ P`
-is a closed embedding. In Morse theory `Y i` is the disk `𝔻 (l i)`. -/
+/-- Attaching handles $`\mathbb{D} (k(i)) \times Y(i)` to a space {lean}`X` along their attaching
+regions $`\partial\mathbb{D} (k(i)) \times Y(i)`, by any map {lean}`φ`, gives a space {lean}`P`
+containing {lean}`X` as a closed subspace: in a pushout square in {name}`TopCat` of {lean}`φ` and
+the inclusion of the attaching regions, the map $`j : X \longrightarrow P` is a closed embedding. In
+Morse theory $`Y(i)` is the disk $`\mathbb{D} (l(i))`. -/
 theorem isClosedEmbedding_of_isPushout_handles
     (sq : IsPushout φ (Limits.Sigma.map fun i ↦ TopCat.ofHom
       ((TopCat.diskBoundaryInclusion (k i)).hom.prodMap (ContinuousMap.id (Y i)))) j χ) :
@@ -255,10 +279,11 @@ theorem isClosedEmbedding_of_isPushout_handles
   isClosedEmbedding_of_isPushout sq <| isClosedEmbedding_sigmaMap _ fun i ↦
     (isClosedEmbedding_diskBoundaryInclusion (k i)).prodMap IsClosedEmbedding.id
 
-/-- Attaching handles `𝔻 (k i) × Y i` to a Hausdorff space `X` along their attaching regions
-`∂𝔻 (k i) × Y i`, by any map `φ`, gives a Hausdorff space when each `Y i` is regular and
-Hausdorff, for instance the disk `𝔻 (l i)` of Morse theory: in a pushout square in `TopCat` of `φ`
-and the inclusion of the attaching regions, the corner `P` is Hausdorff. -/
+/-- Attaching handles $`\mathbb{D} (k(i)) \times Y(i)` to a Hausdorff space {lean}`X` along their
+attaching regions $`\partial\mathbb{D} (k(i)) \times Y(i)`, by any map {lean}`φ`, gives a Hausdorff
+space when each $`Y(i)` is regular and Hausdorff, for instance the disk $`\mathbb{D} (l(i))` of
+Morse theory: in a pushout square in {name}`TopCat` of {lean}`φ` and the inclusion of the attaching
+regions, the corner {lean}`P` is Hausdorff. -/
 theorem t2Space_of_isPushout_handles [T2Space X] [∀ i, T2Space (Y i)] [∀ i, RegularSpace (Y i)]
     (sq : IsPushout φ (Limits.Sigma.map fun i ↦ TopCat.ofHom
       ((TopCat.diskBoundaryInclusion (k i)).hom.prodMap (ContinuousMap.id (Y i)))) j χ) :
@@ -287,13 +312,15 @@ section Pushout
 
 variable {ι : Type u} {k : ι → ℕ} {m : ℕ} {X P : _root_.TopCat.{u}}
 
-/-- **Handle attachments along disjoint unions and along coproducts.** A square in `TopCat` with
-the inclusion `attachingRegionIncl k m` of the disjoint union of the attaching regions into that of
-the handles, a map `φ` out of the attaching regions and a map `χ` out of the handles, is a pushout
-exactly when the corresponding square of coproducts is one, with the restrictions of `φ` and `χ` to
-the summands. The second form is the one of `TauCeti.TopCat.isClosedEmbedding_of_isPushout_handles`,
-`TauCeti.TopCat.t2Space_of_isPushout_handles` and
-`CategoryTheory.IsPushout.exists_coreAttachment_deformation`. -/
+/-- *Handle attachments along disjoint unions and along coproducts.* A square in {name}`TopCat` with
+the inclusion {lean}`attachingRegionIncl k m` of the disjoint union of the attaching regions into
+that of the handles, a map {lean}`φ` out of the attaching regions and a map {lean}`χ` out of the
+handles, is a pushout exactly when the corresponding square of coproducts is one, with the
+restrictions of {lean}`φ` and {lean}`χ` to the summands. The second form is the one of
+{name}`TauCeti.TopCat.isClosedEmbedding_of_isPushout_handles`,
+{name}`TauCeti.TopCat.t2Space_of_isPushout_handles` and
+{name (scope := "TauCeti.AlgebraicTopology.Disk.Handle")}`CategoryTheory.IsPushout.exists_coreAttachment_deformation`.
+-/
 theorem isPushout_attachingRegionIncl_iff
     {φ : _root_.TopCat.of ((i : ι) × attachingRegion.{u} (k i) m) ⟶ X} {j : X ⟶ P}
     {χ : _root_.TopCat.of ((i : ι) × handle.{u} (k i) m) ⟶ P} :
@@ -326,18 +353,18 @@ theorem isPushout_attachingRegionIncl_iff
     (TopCat.sigmaIsoSigma A) (Iso.refl X) (TopCat.sigmaIsoSigma B) (Iso.refl P)
     (by simpa using hφ.symm) hincl.symm (by simp) (by simpa using hχ.symm)⟩
 
-/-- Attaching handles to a space `X` along any map `φ` of their attaching regions gives a space
-containing `X` as a closed subspace: the first inclusion of the pushout of `φ` and
-`attachingRegionIncl k m` is a closed embedding. -/
+/-- Attaching handles to a space {lean}`X` along any map {lean}`φ` of their attaching regions gives
+a space containing {lean}`X` as a closed subspace: the first inclusion of the pushout of {lean}`φ`
+and {lean}`attachingRegionIncl k m` is a closed embedding. -/
 theorem isClosedEmbedding_pushout_inl_attachingRegionIncl
     (φ : _root_.TopCat.of ((i : ι) × attachingRegion.{u} (k i) m) ⟶ X) :
     IsClosedEmbedding (pushout.inl φ (TopCat.ofHom (attachingRegionIncl k m))) :=
   isClosedEmbedding_of_isPushout (IsPushout.of_hasPushout _ _)
     (isClosedEmbedding_attachingRegionIncl k m)
 
-/-- Attaching handles to a Hausdorff space `X` along any map `φ` of their attaching regions gives a
-Hausdorff space: the pushout of `φ` and `attachingRegionIncl k m` is Hausdorff. No finiteness of
-the family of handles is needed. -/
+/-- Attaching handles to a Hausdorff space {lean}`X` along any map {lean}`φ` of their attaching
+regions gives a Hausdorff space: the pushout of {lean}`φ` and {lean}`attachingRegionIncl k m` is
+Hausdorff. No finiteness of the family of handles is needed. -/
 instance t2Space_pushout_attachingRegionIncl [T2Space X]
     (φ : _root_.TopCat.of ((i : ι) × attachingRegion.{u} (k i) m) ⟶ X) :
     T2Space (pushout φ (TopCat.ofHom (attachingRegionIncl k m)) : _root_.TopCat.{u}) := by

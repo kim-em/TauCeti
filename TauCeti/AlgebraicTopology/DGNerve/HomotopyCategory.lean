@@ -8,44 +8,49 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.HomotopyCat
 public import TauCeti.AlgebraicTopology.DGNerve.Basic
 import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homotopy category of the differential graded nerve
 
-The homotopy category of the differential graded nerve `N_dg(C)` of a differential graded category
-`C` is the homotopy category `H⁰(C)`, whose morphisms are the closed degree-zero morphisms modulo
-boundaries. This identifies the shadow of `N_dg(C)` among ordinary categories, so that statements
-about the `∞`-category `N_dg(C)` can be compared with statements about `H⁰(C)`. Mathlib's homotopy
-category of a simplicial set is defined through its `2`-truncation for every simplicial set, so the
-comparison does not involve horn filling.
+The homotopy category of the differential graded nerve $`N_{dg}(C)` of a differential graded
+category $`C` is the homotopy category $`H^0(C)`, whose morphisms are the closed degree-zero
+morphisms modulo boundaries. This identifies the shadow of $`N_{dg}(C)` among ordinary categories,
+so that statements about the $`\infty`-category $`N_{dg}(C)` can be compared with statements about
+$`H^0(C)`. Mathlib's homotopy category of a simplicial set is defined through its $`2`-truncation
+for every simplicial set, so the comparison does not involve horn filling.
 
-The canonical functor `H⁰(C) ⥤ ho(N_dg(C))` is the identity on objects and sends the class of a
-closed morphism to its edge. A morphism `η` of degree `-1` with `d η = f - f'` is the coherence of a
-`2`-simplex with edges `f`, the identity and `f'`, so homotopic morphisms give the same morphism of
-`ho(N_dg(C))`; the zero homotopy gives a `2`-simplex with edges `f`, `g` and their composite. In the
-other direction an edge goes to the class of the closed morphism it carries, and a `2`-simplex
-becomes a commutative triangle of classes because its coherence `η` satisfies `d η = g ∘ f - h`. The
-two functors are inverse to each other on the nose.
+The canonical functor $`H^0(C) \to \operatorname{ho}(N_{dg}(C))` is the identity on objects and
+sends the class of a closed morphism to its edge. A morphism $`\eta` of degree $`-1` with
+$`d \eta = f - f'` is the coherence of a $`2`-simplex with edges $`f`, the identity and $`f'`, so
+homotopic morphisms give the same morphism of $`\operatorname{ho}(N_{dg}(C))`; the zero homotopy
+gives a $`2`-simplex with edges $`f`, $`g` and their composite. In the other direction an edge goes
+to the class of the closed morphism it carries, and a $`2`-simplex becomes a commutative triangle of
+classes because its coherence $`\eta` satisfies $`d \eta = g \circ f - h`. The two functors are
+inverse to each other on the nose.
 
 ## Main definitions
 
-* `TauCeti.dgNerve.toHomotopyCategory`: the canonical functor `H⁰(C) ⥤ ho(N_dg(C))`.
-* `TauCeti.dgNerve.fromHomotopyCategory`: the functor `ho(N_dg(C)) ⥤ H⁰(C)` sending an edge to the
-  class of its closed morphism.
-* `TauCeti.dgNerve.homotopyCategoryEquiv`: the resulting isomorphism of categories, as an
+* {forward}`TauCeti.dgNerve.toHomotopyCategory`: the canonical functor
+  $`H^0(C) \to \operatorname{ho}(N_{dg}(C))`.
+* {forward}`TauCeti.dgNerve.fromHomotopyCategory`: the functor
+  $`\operatorname{ho}(N_{dg}(C)) \to H^0(C)` sending an edge to the class of its closed morphism.
+* {forward}`TauCeti.dgNerve.homotopyCategoryEquiv`: the resulting isomorphism of categories, as an
   equivalence.
 
 ## Main results
 
-* `TauCeti.DGNerve.Simplex.homOf_comp_homOf`: the edges of a `2`-simplex form a commutative
-  triangle in `H⁰(C)`.
-* `TauCeti.dgNerve.toHomotopyCategory_comp_fromHomotopyCategory` and
-  `TauCeti.dgNerve.fromHomotopyCategory_comp_toHomotopyCategory`: the two functors are inverse
-  isomorphisms of categories.
+* {forward}`TauCeti.DGNerve.Simplex.homOf_comp_homOf`: the edges of a $`2`-simplex form a
+  commutative triangle in $`H^0(C)`.
+* {forward}`TauCeti.dgNerve.toHomotopyCategory_comp_fromHomotopyCategory` and
+  {forward}`TauCeti.dgNerve.fromHomotopyCategory_comp_toHomotopyCategory`: the two functors are
+  inverse isomorphisms of categories.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Remark 1.3.1.11.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Remark 1.3.1.11.
 -/
 
 public section
@@ -62,9 +67,9 @@ namespace Simplex
 
 variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C]
 
-/-- **A `2`-simplex commutes in the homotopy category**: the classes of its edges `f : X 0 ⟶ X 1`
-and `g : X 1 ⟶ X 2` compose to the class of its edge `h : X 0 ⟶ X 2`, since its coherence
-`η` satisfies `d η = g ∘ f - h`. -/
+/-- *A $`2`-simplex commutes in the homotopy category*: the classes of its edges
+$`f : X 0 \longrightarrow X 1` and $`g : X 1 \longrightarrow X 2` compose to the class of its edge
+$`h : X 0 \longrightarrow X 2`, since its coherence $`\eta` satisfies $`d \eta = g \circ f - h`. -/
 @[reassoc]
 theorem homOf_comp_homOf (x : Simplex R C 2) :
     DGHomotopyCategory.homOf R _ (x.coh_empty_mem_dgCycles 0 1 (by decide)) ≫
@@ -84,8 +89,8 @@ namespace dgNerve
 
 variable (R : Type v) [CommRing R] (C : Type u) [DGCategory R C]
 
-/-- The `2`-simplex `TauCeti.DGNerve.Simplex.mk₂` witnesses that the edge of `h` is a composite of
-the edges of `f` and `g`. -/
+/-- The $`2`-simplex {name}`TauCeti.DGNerve.Simplex.mk₂` witnesses that the edge of {lean}`h` is a
+composite of the edges of {lean}`f` and {lean}`g`. -/
 private noncomputable def compStructMk₂ {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁)
     (g : dgCycles R X₁ X₂) (h : dgCycles R X₀ X₂) (η : DGHom R (-1) X₀ X₂)
     (hη : dgDifferential R (-1) η = dgCompZero R f.val g.val - h.val) :
@@ -94,8 +99,8 @@ private noncomputable def compStructMk₂ {X₀ X₁ X₂ : C} (f : dgCycles R X
     ((Simplex.mk₂_map_δ_zero f g h η hη).trans (edgeMk_edge R C g).symm)
     ((Simplex.mk₂_map_δ_one f g h η hη).trans (edgeMk_edge R C h).symm)
 
-/-- In the homotopy category of the differential graded nerve, the edge of `h` is the composite of
-the edges of `f` and `g` when `d η = g ∘ f - h`. -/
+/-- In the homotopy category of the differential graded nerve, the edge of {lean}`h` is the
+composite of the edges of {lean}`f` and {lean}`g` when $`d \eta = g \circ f - h`. -/
 private lemma homMk_comp_homMk_of_dgDifferential_eq {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁)
     (g : dgCycles R X₁ X₂) (h : dgCycles R X₀ X₂) (η : DGHom R (-1) X₀ X₂)
     (hη : dgDifferential R (-1) η = dgCompZero R f.val g.val - h.val) :
@@ -127,18 +132,19 @@ private lemma homMk_edgeMk_comp {X Y Z : C} (f : dgCycles R X Y) (g : dgCycles R
       HomotopyCategory.homMk (edgeMk R C ⟨_, dgCompZero_mem_dgCycles R f.property g.property⟩) :=
   homMk_comp_homMk_of_dgDifferential_eq R C f g _ 0 (by rw [map_zero, sub_self])
 
-/-- A chosen closed degree-zero representative of a morphism of the homotopy category of `C`. -/
+/-- A chosen closed degree-zero representative of a morphism of the homotopy category of {lean}`C`.
+-/
 private noncomputable def rep {X Y : DGHomotopyCategory R C} (φ : X ⟶ Y) :
     dgCycles R X.underlying Y.underlying :=
   ⟨_, (exists_dgHomotopyClass_eq R (X := X.underlying) (Y := Y.underlying) φ).choose_spec.choose⟩
 
-/-- The chosen representative of a morphism of the homotopy category of `C` represents it. -/
+/-- The chosen representative of a morphism of the homotopy category of {lean}`C` represents it. -/
 private lemma homOf_rep {X Y : DGHomotopyCategory R C} (φ : X ⟶ Y) :
     DGHomotopyCategory.homOf R (rep R C φ).val (rep R C φ).property = φ :=
   (DGHomotopyCategory.homOf_def R _ _).trans
     (exists_dgHomotopyClass_eq R (X := X.underlying) (Y := Y.underlying) φ).choose_spec.choose_spec
 
-/-- The canonical functor from the homotopy category `H⁰(C)` of a differential graded category
+/-- The canonical functor from the homotopy category $`H^0(C)` of a differential graded category
 to the homotopy category of its differential graded nerve: it is the identity on objects and sends
 the class of a closed degree-zero morphism to its edge. -/
 noncomputable def toHomotopyCategory :
@@ -156,7 +162,8 @@ noncomputable def toHomotopyCategory :
       ((congrArg₂ (· ≫ ·) (homOf_rep R C φ) (homOf_rep R C ψ)).symm.trans
         (DGHomotopyCategory.homOf_comp R _ _ (rep R C φ).property (rep R C ψ).property))
 
-/-- The canonical functor sends an object of `C` to its vertex of the differential graded nerve. -/
+/-- The canonical functor sends an object of {lean}`C` to its vertex of the differential graded
+nerve. -/
 @[simp]
 theorem toHomotopyCategory_obj (X : DGHomotopyCategory R C) :
     (toHomotopyCategory R C).obj X = HomotopyCategory.mk ((dgNerveEquiv R C).symm X.underlying) :=
@@ -172,7 +179,7 @@ theorem toHomotopyCategory_map_homOf {X Y : C} (f : DGHom R 0 X Y) (hf : f ∈ d
   (conj_eqToHom_iff_heq _ _ _ (toHomotopyCategory_obj R C _)).2
     (heq_of_eq (homMk_edgeMk_eq_of_homOf_eq R C (homOf_rep R C _)))
 
-/-- The class in `H⁰(C)` of the closed degree-zero morphism carried by an edge of the differential
+/-- The class in $`H^0(C)` of the closed degree-zero morphism carried by an edge of the differential
 graded nerve. -/
 private noncomputable def edgeHom {x y : (dgNerve R C) _⦋0⦌} (e : (dgNerve R C).Edge x y) :
     DGHomotopyCategory.of R (dgNerveEquiv R C x) ⟶ DGHomotopyCategory.of R (dgNerveEquiv R C y) :=
@@ -186,8 +193,8 @@ private noncomputable def edgeHom {x y : (dgNerve R C) _⦋0⦌} (e : (dgNerve R
         exact congrArg (fun z : (dgNerve R C) _⦋0⦌ ↦ DGHomotopyCategory.of R (Simplex.obj z 0))
           e.tgt_eq)
 
-/-- `TauCeti.dgNerve.edgeHom` in terms of any morphism heterogeneously equal to the coherence of
-the edge. -/
+/-- {name}`TauCeti.dgNerve.edgeHom` in terms of any morphism heterogeneously equal to the coherence
+of the edge. -/
 private lemma edgeHom_eq {x y : (dgNerve R C) _⦋0⦌} (e : (dgNerve R C).Edge x y) {X Y : C}
     (hX : Simplex.obj x 0 = X) (hY : Simplex.obj y 0 = Y) (f : DGHom R 0 X Y)
     (hf : f ∈ dgCycles R X Y)
@@ -207,7 +214,7 @@ private lemma edgeHom_id (x : (dgNerve R C) _⦋0⦌) : edgeHom R C (Edge.id x) 
     DGHomotopyCategory.homOf_dgId]
   simp
 
-/-- The three edges of a `2`-simplex of the differential graded nerve form a commutative triangle
+/-- The three edges of a $`2`-simplex of the differential graded nerve form a commutative triangle
 of homotopy classes. -/
 private lemma edgeHom_comp_edgeHom {x₀ x₁ x₂ : (dgNerve R C) _⦋0⦌} {e₀₁ : (dgNerve R C).Edge x₀ x₁}
     {e₁₂ : (dgNerve R C).Edge x₁ x₂} {e₀₂ : (dgNerve R C).Edge x₀ x₂}
@@ -233,8 +240,8 @@ private lemma edgeHom_comp_edgeHom {x₀ x₁ x₂ : (dgNerve R C) _⦋0⦌} {e�
     Simplex.homOf_comp_homOf_assoc]
 
 /-- The functor from the homotopy category of the differential graded nerve to the homotopy
-category `H⁰(C)`: it is the identity on objects and sends an edge to the class of the closed
-degree-zero morphism it carries. It is inverse to `TauCeti.dgNerve.toHomotopyCategory`. -/
+category $`H^0(C)`: it is the identity on objects and sends an edge to the class of the closed
+degree-zero morphism it carries. It is inverse to {name}`TauCeti.dgNerve.toHomotopyCategory`. -/
 noncomputable def fromHomotopyCategory :
     (dgNerve R C).HomotopyCategory ⥤ DGHomotopyCategory R C :=
   Truncated.HomotopyCategory.lift (fun x ↦ DGHomotopyCategory.of R (dgNerveEquiv R C x))
@@ -248,7 +255,7 @@ theorem fromHomotopyCategory_obj_mk (x : (dgNerve R C) _⦋0⦌) :
       DGHomotopyCategory.of R (dgNerveEquiv R C x) :=
   (rfl)
 
-/-- The inverse functor sends an edge to `TauCeti.dgNerve.edgeHom`. -/
+/-- The inverse functor sends an edge to {name}`TauCeti.dgNerve.edgeHom`. -/
 private lemma fromHomotopyCategory_map_homMk {x y : (dgNerve R C) _⦋0⦌}
     (e : (dgNerve R C).Edge x y) :
     (fromHomotopyCategory R C).map (HomotopyCategory.homMk e) = edgeHom R C e := by
@@ -279,9 +286,9 @@ theorem fromHomotopyCategory_map_homMk_edgeMk {X Y : C} (f : dgCycles R X Y) :
     (by rw [dgNerveEquiv_symm_apply, Simplex.vertex_obj]) f.val f.property
     (by rw [edgeMk_edge]; exact heq_of_eq (Simplex.edge_coh_zero_one f)))
 
-/-- **Inverse functors, first composite**: the canonical functor
-`TauCeti.dgNerve.toHomotopyCategory` followed by `TauCeti.dgNerve.fromHomotopyCategory` is the
-identity of `H⁰(C)`. -/
+/-- *Inverse functors, first composite*: the canonical functor
+{name}`TauCeti.dgNerve.toHomotopyCategory` followed by {name}`TauCeti.dgNerve.fromHomotopyCategory`
+is the identity of $`H^0(C)`. -/
 theorem toHomotopyCategory_comp_fromHomotopyCategory :
     toHomotopyCategory R C ⋙ fromHomotopyCategory R C = 𝟭 _ := by
   refine CategoryTheory.Functor.hext
@@ -295,9 +302,9 @@ theorem toHomotopyCategory_comp_fromHomotopyCategory :
     (by rw [edgeMk_edge]; exact heq_of_eq (Simplex.edge_coh_zero_one _))).trans
       (heq_of_eq (homOf_rep R C φ))
 
-/-- **Inverse functors, second composite**: `TauCeti.dgNerve.fromHomotopyCategory` followed by the
-canonical functor `TauCeti.dgNerve.toHomotopyCategory` is the identity of the homotopy category of
-the differential graded nerve. -/
+/-- *Inverse functors, second composite*: {name}`TauCeti.dgNerve.fromHomotopyCategory` followed by
+the canonical functor {name}`TauCeti.dgNerve.toHomotopyCategory` is the identity of the homotopy
+category of the differential graded nerve. -/
 theorem fromHomotopyCategory_comp_toHomotopyCategory :
     fromHomotopyCategory R C ⋙ toHomotopyCategory R C = 𝟭 _ := by
   refine Truncated.HomotopyCategory.functor_ext
@@ -326,10 +333,10 @@ theorem fromHomotopyCategory_comp_toHomotopyCategory :
   exact (h₂.trans ((conj_eqToHom_iff_heq _ _ _ (toHomotopyCategory_obj R C _)).1
     (toHomotopyCategory_map_homOf R C c.val c.property))).trans h₃
 
-/-- **The homotopy category of the differential graded nerve** is the homotopy category `H⁰(C)` of
+/-- *The homotopy category of the differential graded nerve* is the homotopy category $`H^0(C)` of
 the differential graded category. The equivalence is an isomorphism of categories: its functor is
-the canonical functor `TauCeti.dgNerve.toHomotopyCategory`, its inverse is
-`TauCeti.dgNerve.fromHomotopyCategory`, and both composites are identities. -/
+the canonical functor {name}`TauCeti.dgNerve.toHomotopyCategory`, its inverse is
+{name}`TauCeti.dgNerve.fromHomotopyCategory`, and both composites are identities. -/
 noncomputable def homotopyCategoryEquiv :
     DGHomotopyCategory R C ≌ (dgNerve R C).HomotopyCategory where
   functor := toHomotopyCategory R C
@@ -338,14 +345,14 @@ noncomputable def homotopyCategoryEquiv :
   counitIso := eqToIso (fromHomotopyCategory_comp_toHomotopyCategory R C)
   functor_unitIso_comp X := by simp [eqToHom_map]
 
-/-- The functor of `TauCeti.dgNerve.homotopyCategoryEquiv` is the canonical functor. -/
+/-- The functor of {name}`TauCeti.dgNerve.homotopyCategoryEquiv` is the canonical functor. -/
 @[simp]
 theorem homotopyCategoryEquiv_functor :
     (homotopyCategoryEquiv R C).functor = toHomotopyCategory R C :=
   (rfl)
 
-/-- The inverse of `TauCeti.dgNerve.homotopyCategoryEquiv` is
-`TauCeti.dgNerve.fromHomotopyCategory`. -/
+/-- The inverse of {name}`TauCeti.dgNerve.homotopyCategoryEquiv` is
+{name}`TauCeti.dgNerve.fromHomotopyCategory`. -/
 @[simp]
 theorem homotopyCategoryEquiv_inverse :
     (homotopyCategoryEquiv R C).inverse = fromHomotopyCategory R C :=

@@ -6,40 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical local systems embed fully faithfully into DG local systems
 
-On a path-connected pointed space `(X, x)`, the functor `classicalDGLocalSystemFunctor R x`
-from classical local systems to DG local systems over `C_*(Ω_x X; R)` is fully faithful.
+On a path-connected pointed space $`(X, x)`, the functor
+$`\operatorname{classicalDGLocalSystemFunctor}(R, x)` from classical local systems to DG local
+systems over $`C_*(\Omega_x X; R)` is fully faithful.
 
-Faithfulness is `classicalDGLocalSystemMap_injective`.  For fullness, a morphism
-`f : L_x → L'_x` of DG local systems commutes with the action of the point chain of every Moore
-loop; that chain acts by the monodromy of the class of the loop (`classicalAction_lof_ofCube`),
-and every class of `π₁(X, x)` is the class of a Moore loop, so `f` commutes with the monodromy.
-An equivariant map between the fibers at the basepoint extends to a morphism of local systems by
-transport along paths from the basepoint (`TauCeti.Groupoid.natTransOfEnd`), and the extension
-induces `f`.
+Faithfulness is
+{name (full := TauCeti.classicalDGLocalSystemMap_injective)}`classicalDGLocalSystemMap_injective`.
+For fullness, a morphism $`f : L_x \to L'_x` of DG local systems commutes with the action of the
+point chain of every Moore loop; that chain acts by the monodromy of the class of the loop
+({name (full := TauCeti.classicalAction_lof_ofCube)}`classicalAction_lof_ofCube`), and every class
+of $`\pi_1(X, x)` is the class of a Moore loop, so $`f` commutes with the monodromy. An equivariant
+map between the fibers at the basepoint extends to a morphism of local systems by transport along
+paths from the basepoint ({name}`TauCeti.Groupoid.natTransOfEnd`), and the extension induces $`f`.
 
 ## Main definitions
 
-* `TauCeti.classicalDGLocalSystemFunctorFullyFaithful`: the functor from classical to DG local
-  systems is fully faithful.
+* {forward}`TauCeti.classicalDGLocalSystemFunctorFullyFaithful`: the functor from classical to DG
+  local systems is fully faithful.
 
 ## Main results
 
-* `TauCeti.classicalDGLocalSystem_hom_naturality`: a morphism of DG local systems commutes with
-  the monodromy.
+* {forward}`TauCeti.classicalDGLocalSystem_hom_naturality`: a morphism of DG local systems commutes
+  with the monodromy.
 
-The extension of an equivariant map is a private construction: the interface is the `Full`
-instance, so that the round trips are those of `CategoryTheory.Functor.preimage`.
+The extension of an equivariant map is a private construction: the interface is the
+{name}`CategoryTheory.Functor.Full` instance, so that the round trips are those of
+{name}`CategoryTheory.Functor.preimage`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 2 and 7.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer,
-  1978, Chapter VI, §1 (local systems on a path-connected space and `π₁`-modules).
+* G. W. Whitehead, _Elements of Homotopy Theory_, Graduate Texts in Mathematics 61, Springer,
+  1978, Chapter VI, §1 (local systems on a path-connected space and $`\pi_1`-modules).
 -/
 
 public section
@@ -54,8 +60,8 @@ universe u w
 
 variable {R : Type u} [CommRing R] {X : TopCat.{u}} {x : X}
 
-/-- **A morphism of DG local systems commutes with the monodromy**: the monodromy of a class
-`g ∈ π₁(X, x)` is the action of the point chain of a Moore loop of class `g⁻¹`. -/
+/-- *A morphism of DG local systems commutes with the monodromy*: the monodromy of a class
+$`g \in \pi_1(X, x)` is the action of the point chain of a Moore loop of class $`g^{-1}`. -/
 theorem classicalDGLocalSystem_hom_naturality {L L' : LocalCoefficientSystem.{u, u, w} R X}
     (f : classicalDGLocalSystem x L ⟶ classicalDGLocalSystem x L') (g : FundamentalGroup X x)
     (m : L.obj (FundamentalGroupoid.mk x)) :
@@ -84,8 +90,8 @@ private theorem fiberHom_apply {L L' : LocalCoefficientSystem.{u, u, w} R X}
 variable [PathConnectedSpace X]
 
 /-- The preimage of a morphism of DG local systems: on a path-connected space, a morphism
-`f : L_x → L'_x` of DG local systems commutes with the monodromy, so it extends to a morphism of
-local systems `L ⟶ L'` by transport along paths from the basepoint. -/
+$`f : L_x \to L'_x` of DG local systems commutes with the monodromy, so it extends to a morphism of
+local systems $`L \longrightarrow L'` by transport along paths from the basepoint. -/
 private def classicalDGLocalSystemPreimage {L L' : LocalCoefficientSystem.{u, u, w} R X}
     (f : classicalDGLocalSystem x L ⟶ classicalDGLocalSystem x L') : L ⟶ L' :=
   Groupoid.natTransOfEnd (FundamentalGroupoid.nonempty_hom _) (fiberHom f) fun g ↦ by
@@ -116,8 +122,8 @@ instance : (classicalDGLocalSystemFunctor R x).Full where
   map_surjective f := ⟨classicalDGLocalSystemPreimage f, classicalDGLocalSystemMap_preimage f⟩
 
 variable (R x) in
-/-- **Classical local systems are DG local systems**: on a path-connected space, the functor
-from classical local systems to DG local systems over `C_*(Ω_x X; R)` is fully faithful. -/
+/-- *Classical local systems are DG local systems*: on a path-connected space, the functor
+from classical local systems to DG local systems over $`C_*(\Omega_x X; R)` is fully faithful. -/
 def classicalDGLocalSystemFunctorFullyFaithful :
     (classicalDGLocalSystemFunctor.{u, w} R x).FullyFaithful :=
   .ofFullyFaithful _

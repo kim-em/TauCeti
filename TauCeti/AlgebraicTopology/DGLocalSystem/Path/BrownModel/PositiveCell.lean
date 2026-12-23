@@ -9,67 +9,77 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.PositiveCell
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.ReplacementCell
 public import TauCeti.AlgebraicTopology.Singular.Cubical.CrossProduct.Relative
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CoefficientPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fibration comparison over the cells of positive dimension
 
-Let `p : E → B` be a continuous map, `E'` the total space of its Moore-path replacement and `F'_b`
-the fibre of `E' → B` over a point `b`, so that the chains `C_*(F'_b)` form the DG local system of
-`p` at `b` (`TauCeti.fibrationLocalSystem`). Let `C ⊆ B` be a relative CW complex. Brown's
-theorem compares the twisted complex of Brown's model of `C`, with coefficients in `C_*(F'_b)`,
-with the chains of `E'`, through the fibration comparison
-`TauCeti.BrownModel.fibrationComparison`, `σ ⊗ x ↦ append_*(σ × g(x))`. Both sides are filtered by
-the skeleta of `C`, and the comparison is a quasi-isomorphism as soon as it is one on the graded
+Let $`p : E \to B` be a continuous map, $`E'` the total space of its Moore-path replacement and
+$`F'_b` the fibre of $`E' \to B` over a point $`b`, so that the chains $`C_*(F'_b)` form the DG
+local system of $`p` at $`b`
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Fibration")}`TauCeti.fibrationLocalSystem`).
+Let $`C \subseteq B` be a relative CW complex. Brown's theorem compares the twisted complex of
+Brown's model of $`C`, with coefficients in $`C_*(F'_b)`, with the chains of $`E'`, through the
+fibration comparison
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Fibration")}`TauCeti.BrownModel.fibrationComparison`,
+$`\sigma \otimes x \mapsto \operatorname{append}_*(\sigma \times g(x))`. Both sides are filtered by
+the skeleta of $`C`, and the comparison is a quasi-isomorphism as soon as it is one on the graded
 pieces
-(`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`
-in the namespace `TauCeti`). This file proves the cellular statement from which the cases of that
-hypothesis in every positive dimension `m + 1` are derived, once the graded piece of Brown's
-model of index `m + 1` is identified with the coefficient vectors on the `(m + 1)`-cells
-(`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.QuasiIso`).
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Skeleton")}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`
+in the namespace TauCeti). This file proves the cellular statement from which the cases of that
+hypothesis in every positive dimension $`m + 1` are derived, once the graded piece of Brown's model
+of index $`m + 1` is identified with the coefficient vectors on the $`(m + 1)`-cells
+({module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.QuasiIso`).
 
-Choose a Moore path from `b` to the centre of each `(m + 1)`-cell `j`, and let `cⱼ` be the cube of
-paths that follows it and then the radial segments of the disk of `j`
-(`TauCeti.cellSectionPathChain`), the image of the generator of `j` in Brown's model modulo the
-lower skeleta. Pairing coefficient vectors `(σⱼ)ⱼ`, with `σⱼ` a chain of `F'_b`, with these chains
-along appending paths, `(σⱼ)ⱼ ↦ ∑ⱼ append_*(σⱼ × cⱼ)`, is a quasi-isomorphism onto the quotient of
-the chains of `E'` over the `(m + 1)`-skeleton by those over the `m`-skeleton, written as the
-relative cycles of the map being relative boundaries (in the namespace
-`TauCeti.MooreReplacement`,
-`exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_succ`).
+Choose a Moore path from $`b` to the centre of each $`(m + 1)`-cell $`j`, and let $`c_j` be the cube
+of paths that follows it and then the radial segments of the disk of $`j`
+({name}`TauCeti.cellSectionPathChain`), the image of the generator of $`j` in Brown's model modulo
+the lower skeleta. Pairing coefficient vectors $`(\sigma_j)_j`, with $`\sigma_j` a chain of $`F'_b`,
+with these chains along appending paths,
+$`(\sigma_j)_j \mapsto \sum_j \operatorname{append}_*(\sigma_j \times c_j)`, is a quasi-isomorphism
+onto the quotient of the chains of $`E'` over the $`(m + 1)`-skeleton by those over the
+$`m`-skeleton, written as the relative cycles of the map being relative boundaries (in the namespace
+{name}`TauCeti.MooreReplacement`,
+{forward (full := TauCeti.MooreReplacement.exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_succ)}`exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_succ`).
 
-The proof goes through the pullback `P` of `E' → B` to the disks of the `(m + 1)`-cells and its
-part `∂P` over the boundary spheres, `TauCeti.cellReplacementPullbackPair`. Read in `E'`, the chain
-`append_*(σⱼ × cⱼ)` is the push-forward of `append_*(σⱼ × [Iᵐ⁺¹])`, the cross product with the
-identity cube pushed forward along appending the radial paths of `j` (`TauCeti.cellAppendSection`).
-The relative chains of `(P, ∂P)` map quasi-isomorphically onto the quotient of the two stages of
-the skeletal filtration
-(`TauCeti.MooreReplacement.exists_add_differential_sub_mem_preimageSkeleton`). Their relative
-homology vanishes below degree `m + 1`
-(`TauCeti.isZero_cubicalHomology_cellReplacementPullbackPair_of_lt`), and above it is a direct sum
-of copies of the homology of `F'_b`, one for each cell, through the chains
-`append_*(z × [Iᵐ⁺¹])` (`TauCeti.cellReplacementPullbackHomologyEquiv`). Read on chains, these say
-that a cycle of coefficient vectors whose append map bounds modulo `∂P` is itself a boundary, and
-that every relative cycle of `(P, ∂P)` is, up to a relative boundary, the append map of a cycle of
-coefficient vectors (`TauCeti.exists_d_eq_of_cubicalChainModuleLof_sum_sub_differential_mem`,
-`TauCeti.exists_sub_cubicalChainModuleLof_sum_sub_differential_mem`). These combine with the
-quasi-isomorphism onto the skeletal quotient by `TauCeti.exists_relative_boundary_of_comp`, as for
-the based path space, the inclusion of a point, in
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.PositiveCell`, with the coefficients in the chains of
-the fibre in place of the chains on the Moore loops.
+The proof goes through the pullback $`P` of $`E' \to B` to the disks of the $`(m + 1)`-cells and its
+part $`\partial P` over the boundary spheres, {name}`TauCeti.cellReplacementPullbackPair`. Read in
+$`E'`, the chain $`\operatorname{append}_*(\sigma_j \times c_j)` is the push-forward of
+$`\operatorname{append}_*(\sigma_j \times [I^{m+1}])`, the cross product with the identity cube
+pushed forward along appending the radial paths of $`j` ({name}`TauCeti.cellAppendSection`). The
+relative chains of $`(P, \partial P)` map quasi-isomorphically onto the quotient of the two stages
+of the skeletal filtration
+({name}`TauCeti.MooreReplacement.exists_add_differential_sub_mem_preimageSkeleton`). Their relative
+homology vanishes below degree $`m + 1`
+({name}`TauCeti.isZero_cubicalHomology_cellReplacementPullbackPair_of_lt`), and above it is a direct
+sum of copies of the homology of $`F'_b`, one for each cell, through the chains
+$`\operatorname{append}_*(z \times [I^{m+1}])`
+({name}`TauCeti.cellReplacementPullbackHomologyEquiv`). Read on chains, these say that a cycle of
+coefficient vectors whose append map bounds modulo $`\partial P` is itself a boundary, and that
+every relative cycle of $`(P, \partial P)` is, up to a relative boundary, the append map of a cycle
+of coefficient vectors
+({name}`TauCeti.exists_d_eq_of_cubicalChainModuleLof_sum_sub_differential_mem`,
+{name}`TauCeti.exists_sub_cubicalChainModuleLof_sum_sub_differential_mem`). These combine with the
+quasi-isomorphism onto the skeletal quotient by {name}`TauCeti.exists_relative_boundary_of_comp`, as
+for the based path space, the inclusion of a point, in
+{module}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.PositiveCell`, with the coefficients in the
+chains of the fibre in place of the chains on the Moore loops.
 
 ## Main results
 
-* `exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_succ`
-  (in the namespace `TauCeti.MooreReplacement`): the coefficient vectors on the `(m + 1)`-cells
-  are quasi-isomorphic to the `(m + 1)`-th quotient
-  of the skeletal filtration of the chains on the Moore-path replacement.
+* {forward (full := TauCeti.MooreReplacement.exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_succ)}`exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_succ`
+  (in the namespace {name}`TauCeti.MooreReplacement`): the coefficient vectors on the
+  $`(m + 1)`-cells are quasi-isomorphic to the $`(m + 1)`-th quotient of the skeletal filtration of
+  the chains on the Moore-path replacement.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (Theorem 7.2.1).
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 -/
 
@@ -85,8 +95,8 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] {p : C(E, B)} {b
   {C D : Set B} [RelCWComplex C D] {R : Type} [CommRing R]
 
 variable (p C) in
-/-- The part `∂P` of the pullback of the Moore-path replacement to the disks of the `n`-cells
-lying over their boundary spheres. -/
+/-- The part $`\partial P` of the pullback of the Moore-path replacement to the disks of the
+{lean}`n`-cells lying over their boundary spheres. -/
 private abbrev cellReplacementSphere (n : ℕ) :
     Set (MooreReplacementPullback p (sigmaCellMap C n)) :=
   ContinuousMap.pullbackFst ⇑(sigmaCellMap C n) ⇑(endpoint p) ⁻¹' {q | ‖(q.2 : Fin n → ℝ)‖ = 1}
@@ -97,9 +107,10 @@ open Finsupp
 
 variable {m : ℕ} (γ : ∀ j : cell C (m + 1), MoorePathBetween B b (map (m + 1) j 0)) {H : Type*}
 
-/-- The chain `append_*(a × [Iᵐ⁺¹])` of the pullback over the cells, for a chain `a` of the fibre
-and an `(m + 1)`-cell `j`: the cross product with the identity cube pushed forward along appending
-the radial paths of `j` (`TauCeti.cellAppendSection`). -/
+/-- The chain $`\operatorname{append}_*(a \times [I^{m+1}])` of the pullback over the cells, for a
+chain {lean}`a` of the fibre and an $`(m + 1)`-cell {lean}`j`: the cross product with the identity
+cube pushed forward along appending the radial paths of {lean}`j`
+({name}`TauCeti.cellAppendSection`). -/
 private def cellAppendCube (j : cell C (m + 1)) {q : ℕ}
     (a : NormalizedCubicalChain (Fiber p b) R q) :
     NormalizedCubicalChain (MooreReplacementPullback p (sigmaCellMap C (m + 1))) R (q + (m + 1)) :=
@@ -107,8 +118,9 @@ private def cellAppendCube (j : cell C (m + 1)) {q : ℕ}
     (NormalizedCubicalChain.crossProduct (Fiber p b) (Fin (m + 1) → I) R q (m + 1) a
       (NormalizedCubicalChain.ofCube _ R (ContinuousMap.id _)))
 
-/-- Appending the radial paths of the `(m + 1)`-cell `j` to the chains of the fibre,
-`σ ↦ append_*(σ × [Iᵐ⁺¹])`, with values in the chains of the pullback over the cells. -/
+/-- Appending the radial paths of the $`(m + 1)`-cell {lean}`j` to the chains of the fibre,
+$`\sigma \mapsto \operatorname{append}_*(\sigma \times [I^{m+1}])`, with values in the chains of the
+pullback over the cells. -/
 private def cellAppendChain (j : cell C (m + 1)) :
     cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R →ₗ[R]
       cubicalChainModule (MooreReplacementPullback p (sigmaCellMap C (m + 1))) H R :=
@@ -116,14 +128,15 @@ private def cellAppendChain (j : cell C (m + 1)) :
     (cubicalChainModuleLof (Fin (m + 1) → I) H R (m + 1)
       (NormalizedCubicalChain.ofCube _ R (ContinuousMap.id _)))
 
-/-- Appending the radial paths of the cells to coefficient vectors on the `(m + 1)`-cells. -/
+/-- Appending the radial paths of the cells to coefficient vectors on the $`(m + 1)`-cells. -/
 private def cellAppendMap :
     (cell C (m + 1) →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R) →ₗ[R]
       cubicalChainModule (MooreReplacementPullback p (sigmaCellMap C (m + 1))) H R :=
   Finsupp.lsum R (cellAppendChain (H := H) γ)
 
-/-- On a finite sum of generators with coefficients of a single dimension `q`, the append map is
-the sum of the chains `append_*(aⱼ × [Iᵐ⁺¹])`, in dimension `q + (m + 1)`. -/
+/-- On a finite sum of generators with coefficients of a single dimension {lean}`q`, the append map
+is the sum of the chains $`\operatorname{append}_*(a_j \times [I^{m+1}])`, in dimension
+$`q + (m + 1)`. -/
 private theorem cellAppendMap_sum_single {q : ℕ} (s : Finset (cell C (m + 1)))
     (a : cell C (m + 1) → NormalizedCubicalChain (Fiber p b) R q) :
     cellAppendMap (H := H) γ
@@ -228,8 +241,8 @@ private theorem endpoint_pullbackSnd (z : MooreReplacementPullback p (sigmaCellM
   rw [ContinuousMap.coe_pullbackSnd, ContinuousMap.coe_pullbackFst]
   exact z.property.symm
 
-/-- The chains of the pullback over the disks of the `(m + 1)`-cells lie over the
-`(m + 1)`-skeleton. -/
+/-- The chains of the pullback over the disks of the $`(m + 1)`-cells lie over the
+$`(m + 1)`-skeleton. -/
 private theorem cubicalChainModuleLinearMap_pullbackSnd_mem_succ
     (x : cubicalChainModule (MooreReplacementPullback p (sigmaCellMap C (m + 1))) H R) :
     cubicalChainModuleLinearMap R
@@ -243,8 +256,8 @@ private theorem cubicalChainModuleLinearMap_pullbackSnd_mem_succ
   exact map_mem_skeletonLT_succ _ (mem_closedBall_zero_iff.1
     (ContinuousMap.pullbackFst ⇑(sigmaCellMap C (m + 1)) ⇑(endpoint p) z).2.property)
 
-/-- The chains of the pullback over the boundary spheres of the `(m + 1)`-cells lie over the
-`m`-skeleton. -/
+/-- The chains of the pullback over the boundary spheres of the $`(m + 1)`-cells lie over the
+{lean}`m`-skeleton. -/
 private theorem cubicalChainModuleLinearMap_pullbackSnd_mem_of_mem
     {x : cubicalChainModule (MooreReplacementPullback p (sigmaCellMap C (m + 1))) H R}
     (hx : x ∈ cubicalChainModuleSupportedIn H R (cellReplacementSphere p C (m + 1))) :
@@ -258,9 +271,9 @@ private theorem cubicalChainModuleLinearMap_pullbackSnd_mem_of_mem
   exact cellFrontier_subset_skeletonLT (m + 1) _ ⟨_, mem_sphere_zero_iff_norm.2 hz, rfl⟩
 
 omit [T2Space B] in
-/-- **Injectivity on coefficient vectors.** If appending the radial paths of the cells to a cycle
-`y` of coefficient vectors on the `(m + 1)`-cells gives a relative boundary of the pullback over
-the cells, then `y` is a boundary. -/
+/-- *Injectivity on coefficient vectors.* If appending the radial paths of the cells to a cycle
+{lean}`y` of coefficient vectors on the $`(m + 1)`-cells gives a relative boundary of the pullback
+over the cells, then {lean}`y` is a boundary. -/
 private theorem exists_mapRange_eq_of_cellAppendMap_sub_differential_mem {i : ℤ}
     {y : cell C (m + 1) →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R}
     (hy : ∀ j, y j ∈
@@ -323,8 +336,8 @@ private theorem exists_mapRange_eq_of_cellAppendMap_sub_differential_mem {i : �
       hc j hj]
 
 omit [T2Space B] in
-/-- **Surjectivity onto the relative cycles of the pullback over the cells.** Every relative cycle
-of the pullback over the `(m + 1)`-cells is, up to a relative boundary, the append map of a cycle
+/-- *Surjectivity onto the relative cycles of the pullback over the cells.* Every relative cycle
+of the pullback over the $`(m + 1)`-cells is, up to a relative boundary, the append map of a cycle
 of coefficient vectors on the cells. -/
 private theorem exists_sub_cellAppendMap_sub_differential_mem {i : ℤ}
     {r : cubicalChainModule (MooreReplacementPullback p (sigmaCellMap C (m + 1))) H R}
@@ -355,25 +368,29 @@ private theorem exists_sub_cellAppendMap_sub_differential_mem {i : ℤ}
 
 namespace MooreReplacement
 
-/-- **The coefficient vectors on the `(m + 1)`-cells are quasi-isomorphic to the `(m + 1)`-th
-quotient of the skeletal filtration of the chains on the Moore-path replacement.** Let `p : E → B`
-be continuous, `C ⊆ B` a relative CW complex, and choose a Moore path from `b` to the centre of
-each `(m + 1)`-cell. Pairing coefficient vectors `(σⱼ)ⱼ` on the `(m + 1)`-cells, with values in
-the chains of the fibre `F'_b` of the Moore-path replacement `E' → B` of `p`, with the chains `cⱼ`
-of the radial paths to the points of the disks of the cells (`TauCeti.cellSectionPathChain`)
-along appending paths, `(σⱼ)ⱼ ↦ ∑ⱼ append_*(σⱼ × cⱼ)`, is a quasi-isomorphism onto the quotient of
-the chains of `E'` over the `(m + 1)`-skeleton by those over the `m`-skeleton: every relative cycle
-`(y, w)`, with `w` over the `(m + 1)`-skeleton, is a relative boundary
-`(d y', ∑ⱼ append_*(y'ⱼ × cⱼ) + d w')` with `w'` over the `(m + 1)`-skeleton, modulo the chains
-over the `m`-skeleton.
+/-- *The coefficient vectors on the $`(m + 1)`-cells are quasi-isomorphic to the $`(m + 1)`-th
+quotient of the skeletal filtration of the chains on the Moore-path replacement.* Let $`p : E \to B`
+be continuous, $`C \subseteq B` a relative CW complex, and choose a Moore path from {lean}`b` to the
+centre of each $`(m + 1)`-cell. Pairing coefficient vectors $`(\sigma_j)_j` on the $`(m + 1)`-cells,
+with values in the chains of the fibre $`F'_b` of the Moore-path replacement $`E' \to B` of
+{lean}`p`, with the chains $`c_j` of the radial paths to the points of the disks of the cells
+({name}`TauCeti.cellSectionPathChain`) along appending paths,
+$`(\sigma_j)_j \mapsto \sum_j \operatorname{append}_*(\sigma_j \times c_j)`, is a quasi-isomorphism
+onto the quotient of the chains of $`E'` over the $`(m + 1)`-skeleton by those over the
+{lean}`m`-skeleton: every relative cycle $`(y, w)`, with {lean}`w` over the $`(m + 1)`-skeleton, is
+a relative boundary $`(d(y'), \sum_j \operatorname{append}_*(y'_j \times c_j) + d(w'))` with $`w'`
+over the $`(m + 1)`-skeleton, modulo the chains over the {lean}`m`-skeleton.
 
-This is the cellular statement from which the case of index `m + 1` of the hypothesis `hgr` of
-`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`
-(in the namespace `TauCeti`), for Brown's model with coefficients in the DG local system of `p`, is
-derived in `TauCeti.exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq`,
-once the graded piece of index `m + 1` of that model is identified with the coefficient vectors on
-the `(m + 1)`-cells. For the inclusion of a point it is
-`exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ`. -/
+This is the cellular statement from which the case of index $`m + 1` of the hypothesis on the graded
+pieces of
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Skeleton")}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`
+(in the namespace TauCeti), for Brown's model with coefficients in the DG local system of {lean}`p`,
+is derived in
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.QuasiIso")}`TauCeti.exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq`,
+once the graded piece of index $`m + 1` of that model is identified with the coefficient vectors on
+the $`(m + 1)`-cells. For the inclusion of a point it is
+{name}`exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ`.
+-/
 theorem exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_succ
     (y : cell C (m + 1) →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R)
     (w : cubicalChainModule (MooreReplacement p) H R)

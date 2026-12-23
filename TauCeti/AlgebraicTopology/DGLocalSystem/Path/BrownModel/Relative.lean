@@ -8,78 +8,83 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.QuasiIso
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Subcomplex
 import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.TopIndex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's theorem relative to a base
 
-Let `C ⊆ B` be a CW complex relative to a base `D`, and `p : E → B` a continuous map, with
-Moore-path replacement `E' → B` and fibre `F'_b` over `b`. Let `M` be a Brown model at `b`
-(`TauCeti.BrownModel`) on base generators `P` together with the cells of `C`, built relative to
-`D` as by `TauCeti.exists_relSemifreeModel_pathFromChain`:
+Let $`C \subseteq B` be a CW complex relative to a base $`D`, and $`p : E \to B` a continuous map,
+with Moore-path replacement $`E' \to B` and fibre $`F'_b` over $`b`. Let $`M` be a Brown model at
+$`b` ({name}`TauCeti.BrownModel`) on base generators $`P` together with the cells of $`C`, built
+relative to $`D` as by {name}`TauCeti.exists_relSemifreeModel_pathFromChain`:
 
-* the rows of the base generators involve base generators only, and their images lie over `D`, so
-  the base generators span a twisted submodule `K₀ ⊆ K_m` whose images lie in the chains on the
-  paths from `b` ending in `D`;
-* the image of the cell `⟨n, j⟩` agrees with the chain of the cell `TauCeti.cellPathChain τ n j`
-  modulo the chains over the `(n - 1)`-skeleton, and its row involves base generators and cells of
-  dimension `< n` only.
+* the rows of the base generators involve base generators only, and their images lie over $`D`, so
+  the base generators span a twisted submodule $`K_0 \subseteq K_m` whose images lie in the chains
+  on the paths from $`b` ending in $`D`;
+* the image of the cell $`\langle n, j\rangle` agrees with the chain of the cell
+  {name}`TauCeti.cellPathChain` applied to τ, $`n` and $`j` modulo the chains over the
+  $`(n - 1)`-skeleton, and its row involves base generators and cells of dimension $`< n` only.
 
-The fibration comparison (`TauCeti.BrownModel.fibrationComparison`)
+The fibration comparison ({name}`TauCeti.BrownModel.fibrationComparison`)
 
-`Ψ : C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m → C_*(E')`,  `σ ⊗ x ↦ append_*(σ × g(x))`,
+$`\Psi : C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m \to C_*(E')`,
+$`\sigma \otimes x \mapsto \operatorname{append}_*(\sigma \times g(x))`,
 
-then carries the coefficient vectors on the base generators to the chains of `E'` over `D`. This
-file proves **Brown's theorem relative to the base**: `Ψ` induces a quasi-isomorphism
+then carries the coefficient vectors on the base generators to the chains of $`E'` over $`D`. This
+file proves *Brown's theorem relative to the base*: $`\Psi` induces a quasi-isomorphism
 
-`C_*(F'_b) ⊗ (K_m / K₀) → C_*(E') / C_*(E'|_D)`
+$`C_*(F'_b) \otimes (K_m / K_0) \to C_*(E') / C_*(E'|_D)`
 
-from the twisted complex of the quotient by the base generators, which is free on the cells of `C`
-not in `D`, to the chains of the total space relative to the part over `D`
-(`TauCeti.BrownModel.exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem`).
+from the twisted complex of the quotient by the base generators, which is free on the cells of $`C`
+not in $`D`, to the chains of the total space relative to the part over $`D`
+({forward}`TauCeti.BrownModel.exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem`).
 It is stated on elements, as Brown's theorem
-(`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`) is: every
-relative cycle `(u, w)` modulo the base generators and the chains over `D` is a relative boundary
-modulo them. When `D` is a subcomplex of a CW complex `C` and `M` is the Brown model of `C`
-extending that of `D` (`TauCeti.exists_brownModel_subcomplex`), this computes the homology of the
-pair `(E'|_C, E'|_D)` from the cells of `C` not in `D`, twisted by the DG local system `C_*(F'_b)`
-of `p` (`TauCeti.exists_brownModel_subcomplex_forall_exists_coefficientDifferential_sub_mem`).
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Independence")}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`)
+is: every relative cycle $`(u, w)` modulo the base generators and the chains over $`D` is a relative
+boundary modulo them. When $`D` is a subcomplex of a CW complex $`C` and $`M` is the Brown model of
+$`C` extending that of $`D` ({name}`TauCeti.exists_brownModel_subcomplex`), this computes the
+homology of the pair $`(E'|_C, E'|_D)` from the cells of $`C` not in $`D`, twisted by the DG local
+system $`C_*(F'_b)` of $`p`
+({forward}`TauCeti.exists_brownModel_subcomplex_forall_exists_coefficientDifferential_sub_mem`).
 
 Nothing is asked of the base model beyond the position of its rows and images: the proof does not
-use Brown's theorem over `D`. Both sides are filtered, starting from the stage `-1` given by the
-base, the twisted complex by the base generators together with the cells of dimension at most `q`,
-and the chains of `E'` by the chains over the preimages of the skeleta of `C` relative to `D`. The
-comparison theorem for filtered complexes relative to the stage `-1`
-(`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_iSup_eq_top`) reduces the statement to
-the graded pieces, where the twisted complex is free on the cells of one dimension and the
+use Brown's theorem over $`D`. Both sides are filtered, starting from the stage $`-1` given by the
+base, the twisted complex by the base generators together with the cells of dimension at most $`q`,
+and the chains of $`E'` by the chains over the preimages of the skeleta of $`C` relative to $`D`.
+The comparison theorem for filtered complexes relative to the stage $`-1`
+({name}`TauCeti.exists_differential_sub_mem_and_add_sub_mem_of_iSup_eq_top`) reduces the statement
+to the graded pieces, where the twisted complex is free on the cells of one dimension and the
 comparison is the pairing with the chains of the cells. This is a quasi-isomorphism
-(`TauCeti.BrownModel.exists_mem_rowFiniteIndexFiltration_and_fibrationComparison_add_sub_mem`) by
-the cell-by-cell computation for relative CW complexes
-(`TauCeti.exists_mapRange_eq_and_coefficientPairing_cellPathChain_add_differential_sub_mem`),
-whose zero-cells are computed modulo the chains over `D`.
+({name}`TauCeti.BrownModel.exists_mem_rowFiniteIndexFiltration_and_fibrationComparison_add_sub_mem`)
+by the cell-by-cell computation for relative CW complexes
+({name}`TauCeti.exists_mapRange_eq_and_coefficientPairing_cellPathChain_add_differential_sub_mem`),
+whose zero-cells are computed modulo the chains over $`D`.
 
-When the cells of `C` have dimension at most `n`, the top graded piece also detects which classes
-come from the `(n - 1)`-skeleton: for a relative cycle `u` modulo the base generators, `Ψ u` is
-homologous to a chain over the preimage of the `(n - 1)`-skeleton, which contains the part over `D`,
-exactly when the component of `u` at every `n`-cell is a boundary of `C_*(F'_b)`
-(`TauCeti.BrownModel.forall_inr_mem_range_iff_exists_sub_fibrationComparison_mem`). This is the
-chain-level form of the criterion for classes living over the fundamental class of a base with
+When the cells of $`C` have dimension at most $`n`, the top graded piece also detects which classes
+come from the $`(n - 1)`-skeleton: for a relative cycle $`u` modulo the base generators, $`\Psi u`
+is homologous to a chain over the preimage of the $`(n - 1)`-skeleton, which contains the part over
+$`D`, exactly when the component of $`u` at every $`n`-cell is a boundary of $`C_*(F'_b)`
+({forward}`TauCeti.BrownModel.forall_inr_mem_range_iff_exists_sub_fibrationComparison_mem`). This is
+the chain-level form of the criterion for classes living over the fundamental class of a base with
 boundary.
 
 ## Main results
 
-* `TauCeti.BrownModel.exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem`:
+* {forward}`TauCeti.BrownModel.exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem`:
   Brown's theorem relative to the base, for a Brown model built on a CW complex relative to a base.
-* `TauCeti.exists_brownModel_subcomplex_forall_exists_coefficientDifferential_sub_mem`: Brown's
-  theorem for a fibration over a CW pair, for the Brown model of a CW complex extending that of a
-  subcomplex.
-* `TauCeti.BrownModel.forall_inr_mem_range_iff_exists_sub_fibrationComparison_mem`: for a
-  relative CW complex of dimension at most `n`, the image of a relative cycle is homologous to a
-  chain over the preimage of the `(n - 1)`-skeleton exactly when its components at the `n`-cells
+* {forward}`TauCeti.exists_brownModel_subcomplex_forall_exists_coefficientDifferential_sub_mem`:
+  Brown's theorem for a fibration over a CW pair, for the Brown model of a CW complex extending that
+  of a subcomplex.
+* {forward}`TauCeti.BrownModel.forall_inr_mem_range_iff_exists_sub_fibrationComparison_mem`: for a
+  relative CW complex of dimension at most $`n`, the image of a relative cycle is homologous to a
+  chain over the preimage of the $`(n - 1)`-skeleton exactly when its components at the $`n`-cells
   are boundaries.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (Theorem 7.2.1).
 -/
@@ -100,13 +105,13 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
   {C D : Set B} [RelCWComplex C D] {H : Type*} {R : Type} [CommRing R] {P : Type*}
   {ind : P ⊕ (Σ n, cell C n) → ℤ}
 
-/-- The index of the relative cell filtration: `-1` on the base generators, and the dimension on
+/-- The index of the relative cell filtration: $`-1` on the base generators, and the dimension on
 the cells. -/
 private abbrev relCellIndex : P ⊕ (Σ n, cell C n) → ℤ :=
   Sum.elim (fun _ ↦ -1) fun x ↦ (x.1 : ℤ)
 
 omit [T2Space B] in
-/-- The stage `-1` of the relative cell filtration is the vectors carried by the base
+/-- The stage $`-1` of the relative cell filtration is the vectors carried by the base
 generators. -/
 private theorem relCellIndex_filtration_neg_one {A : Type*} [AddCommMonoid A] [Module R A] :
     rowFiniteIndexFiltration (R := R) (A := A) (relCellIndex (P := P) (C := C)) (-1) =
@@ -125,8 +130,8 @@ variable (M : BrownModel B b H R (P ⊕ Σ n, cell C n) ind)
   (τ : ∀ (n : ℕ) (j : cell C n), MoorePathBetween B b (map n j 0)) (p : C(E, B))
 
 /-- Under the hypotheses of the relative theorem, the image of every generator lies over the
-skeleton of its relative cell index: the base generators over `D`, and the cells over the skeleton
-of their dimension. -/
+skeleton of its relative cell index: the base generators over {lean}`D`, and the cells over the
+skeleton of their dimension. -/
 private theorem comparison_mem_pathFromChainSkeleton_relCellIndex
     (hbaseD : ∀ i, M.comparison (.inl i) ∈ pathFromChainSkeleton b C H R (-1))
     (hcell : ∀ x, M.comparison (.inr x) - cellPathChain H R τ x.1 x.2 ∈
@@ -141,8 +146,8 @@ private theorem comparison_mem_pathFromChainSkeleton_relCellIndex
 
 omit [T2Space B] in
 /-- Under the hypotheses on the rows of the base generators and of the cells, a generator of
-relative cell index at most `n` involves no generator of relative cell index at least `n` in its
-row. -/
+relative cell index at most {lean}`n` involves no generator of relative cell index at least
+{lean}`n` in its row. -/
 private theorem m_eq_zero_of_relCellIndex_le_of_le
     (hbase : ∀ i y, M.cocycle.m (.inl i) (.inr y) = 0)
     (hrow : ∀ x y, .inr y ∈ (M.cocycle.m (.inr x)).support → y.1 < x.1) {n : ℕ}
@@ -158,11 +163,11 @@ private theorem m_eq_zero_of_relCellIndex_le_of_le
     simp at hx hz
     omega
 
-/-- **The graded pieces of the relative cell filtration.** Under the hypotheses of the relative
+/-- *The graded pieces of the relative cell filtration.* Under the hypotheses of the relative
 theorem, the fibration comparison is a quasi-isomorphism from the coefficients carried by the base
-generators and the cells of dimension at most `n` to the chains over the `n`-skeleton, modulo the
-base generators and the cells of dimension at most `n - 1` and the chains over the
-`(n - 1)`-skeleton. -/
+generators and the cells of dimension at most {lean}`n` to the chains over the {lean}`n`-skeleton,
+modulo the base generators and the cells of dimension at most $`n - 1` and the chains over the
+$`(n - 1)`-skeleton. -/
 private theorem exists_mem_relCellIndex_filtration_and_fibrationComparison_add_sub_mem
     (hbase : ∀ i y, M.cocycle.m (.inl i) (.inr y) = 0)
     (hbaseD : ∀ i, M.comparison (.inl i) ∈ pathFromChainSkeleton b C H R (-1))
@@ -200,22 +205,25 @@ private theorem exists_mem_relCellIndex_filtration_and_fibrationComparison_add_s
     exact Nat.cast_inj
 
 include τ in
-/-- **Brown's theorem relative to the base.** Let `C ⊆ B` be a CW complex relative to a base `D`,
-with Moore paths `τ` from `b` to the centres of its cells, and `M` a Brown model at `b` on base
-generators `P` together with the cells of `C`, such that
+/-- *Brown's theorem relative to the base.* Let $`C \subseteq B` be a CW complex relative to a base
+{lean}`D`, with Moore paths {lean}`τ` from {lean}`b` to the centres of its cells, and {lean}`M` a
+Brown model at {lean}`b` on base generators {lean}`P` together with the cells of {lean}`C`, such
+that
 
-* the rows of the base generators involve base generators only, and their images lie over `D`;
-* the image of the cell `⟨n, j⟩` agrees with the chain of the cell `TauCeti.cellPathChain τ n j`
-  modulo the chains over the `(n - 1)`-skeleton, and its row involves the base generators and the
-  cells of dimension `< n` only,
+* the rows of the base generators involve base generators only, and their images lie over {lean}`D`;
+* the image of the cell $`\langle n, j\rangle` agrees with the chain of the cell
+  {name}`TauCeti.cellPathChain` applied to τ, $`n` and $`j` modulo the chains over the
+  $`(n - 1)`-skeleton, and its row involves the base generators and the cells of dimension $`< n`
+  only,
 
-as for the model built relative to `D` by `TauCeti.exists_relSemifreeModel_pathFromChain`. Let
-`p : E → B` be a map whose Moore-path replacement has its end points in `C`. Then the fibration
-comparison of `M` is a quasi-isomorphism from the twisted complex of `M` with coefficients in the
-DG local system `C_*(F'_b)` of `p`, modulo the coefficient vectors carried by the base generators,
-to the chains of the total space `E'` modulo those over `D`: every relative cycle `(u, w)` modulo
-them, with `D u` carried by the base generators and `Ψ u - ∂ w` over `D`, is a relative boundary
-`(D u', Ψ u' + ∂ w')` modulo them. -/
+as for the model built relative to {lean}`D` by
+{name}`TauCeti.exists_relSemifreeModel_pathFromChain`. Let $`p : E \to B` be a map whose Moore-path
+replacement has its end points in {lean}`C`. Then the fibration comparison of {lean}`M` is a
+quasi-isomorphism from the twisted complex of {lean}`M` with coefficients in the DG local system
+$`C_*(F'_b)` of {lean}`p`, modulo the coefficient vectors carried by the base generators, to the
+chains of the total space $`E'` modulo those over {lean}`D`: every relative cycle $`(u, w)` modulo
+them, with $`D u` carried by the base generators and $`\Psi u - \partial w` over {lean}`D`, is a
+relative boundary $`(D u', \Psi u' + \partial w')` modulo them. -/
 theorem exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem
     (hbase : ∀ i y, M.cocycle.m (.inl i) (.inr y) = 0)
     (hbaseD : ∀ i, M.comparison (.inl i) ∈ pathFromChainSkeleton b C H R (-1))
@@ -259,16 +267,17 @@ theorem exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_m
     hu hw
 
 include τ in
-/-- **The components at the top cells detect the classes over the lower skeleton, relative to the
-base.** Let `C ⊆ B` be a CW complex relative to a base `D` whose cells have dimension at most `n`,
-and `M` a Brown model at `b` on base generators `P` together with the cells of `C`, as in Brown's
-theorem relative to the base
-(`TauCeti.BrownModel.exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem`).
-Let `p : E → B` be a map whose Moore-path replacement has its end points in the `n`-skeleton of `C`.
-For a relative cycle `u` of the twisted complex of `M` modulo the base generators, with coefficients
-in the chains on the fibre, the image `Ψ u` under the fibration comparison is homologous to a chain
-over the preimage of the `(n - 1)`-skeleton exactly when the component of `u` at every `n`-cell is
-a boundary of the chains on the fibre. -/
+/-- *The components at the top cells detect the classes over the lower skeleton, relative to the
+base.* Let $`C \subseteq B` be a CW complex relative to a base {lean}`D` whose cells have dimension
+at most {lean}`n`, and {lean}`M` a Brown model at {lean}`b` on base generators {lean}`P` together
+with the cells of {lean}`C`, as in Brown's theorem relative to the base
+({name}`TauCeti.BrownModel.exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem`).
+Let $`p : E \to B` be a map whose Moore-path replacement has its end points in the
+{lean}`n`-skeleton of {lean}`C`. For a relative cycle {lean}`u` of the twisted complex of {lean}`M`
+modulo the base generators, with coefficients in the chains on the fibre, the image $`\Psi u` under
+the fibration comparison is homologous to a chain over the preimage of the $`(n - 1)`-skeleton
+exactly when the component of {lean}`u` at every {lean}`n`-cell is a boundary of the chains on the
+fibre. -/
 theorem forall_inr_mem_range_iff_exists_sub_fibrationComparison_mem
     (hbase : ∀ i y, M.cocycle.m (.inl i) (.inr y) = 0)
     (hbaseD : ∀ i, M.comparison (.inl i) ∈ pathFromChainSkeleton b C H R (-1))
@@ -335,22 +344,23 @@ section Subcomplex
 variable {B : Type} [TopologicalSpace B] [T2Space B] {b : B} {H : Type*} {R : Type} [CommRing R]
   {C : Set B} [CWComplex C]
 
-/-- **Brown's theorem for a fibration over a CW pair.** Let `C` be a CW complex in `B` containing
-the path component of `b` and `E` a subcomplex of `C`, with Moore paths `τE` from `b` to the centres
-of the cells of `E` and `τ` to the centres of the cells of `C` not in `E`. There is a Brown model
-`M` of `C_*(P_b B; R)` on the cells of `E` together with the cells of `C` not in `E`
-(`TauCeti.exists_brownModel_subcomplex`) such that
+/-- *Brown's theorem for a fibration over a CW pair.* Let {lean}`C` be a CW complex in {lean}`B`
+containing the path component of {lean}`b` and {lean}`E` a subcomplex of {lean}`C`, with Moore paths
+{lean}`τE` from {lean}`b` to the centres of the cells of {lean}`E` and {lean}`τ` to the centres of
+the cells of {lean}`C` not in {lean}`E`. There is a Brown model $`M` of $`C_*(P_b B; R)` on the
+cells of {lean}`E` together with the cells of {lean}`C` not in {lean}`E`
+({name}`TauCeti.exists_brownModel_subcomplex`) such that
 
-* the cells of `E` span a twisted submodule `K₀`: their rows involve cells of `E` only, and their
-  images lie over `E`;
-* for every map `p : X → B` whose Moore-path replacement has its end points in `C`, the fibration
-  comparison of `M` is a quasi-isomorphism from the twisted complex with coefficients in the DG
-  local system `C_*(F'_b)` of `p` modulo the coefficient vectors carried by the cells of `E`, which
-  is `C_*(F'_b) ⊗ (K_m / K₀)`, to the chains of the total space `X'` of the Moore-path replacement
-  modulo those over `E`.
+* the cells of {lean}`E` span a twisted submodule $`K_0`: their rows involve cells of {lean}`E`
+  only, and their images lie over {lean}`E`;
+* for every map $`p : X \to B` whose Moore-path replacement has its end points in {lean}`C`, the
+  fibration comparison of $`M` is a quasi-isomorphism from the twisted complex with coefficients in
+  the DG local system $`C_*(F'_b)` of $`p` modulo the coefficient vectors carried by the cells of
+  {lean}`E`, which is $`C_*(F'_b) \otimes (K_m / K_0)`, to the chains of the total space $`X'` of
+  the Moore-path replacement modulo those over {lean}`E`.
 
-So the homology of the pair `(C, E)` with coefficients in `C_*(F'_b)`, computed by the cells of
-`C` not in `E`, is the homology of `X'` relative to its part over `E`. -/
+So the homology of the pair $`(C, E)` with coefficients in $`C_*(F'_b)`, computed by the cells of
+{lean}`C` not in {lean}`E`, is the homology of $`X'` relative to its part over {lean}`E`. -/
 theorem exists_brownModel_subcomplex_forall_exists_coefficientDifferential_sub_mem
     (hC : pathComponent b ⊆ C) (E : Subcomplex C)
     (τE : ∀ (n : ℕ) (j : cell (E : Set B) n), MoorePathBetween B b (map n j 0))

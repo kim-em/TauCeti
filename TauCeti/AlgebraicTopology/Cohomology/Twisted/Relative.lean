@@ -9,58 +9,64 @@ public import Mathlib.Algebra.Homology.HomologySequenceLemmas
 public import TauCeti.AlgebraicTopology.Cohomology.Relative
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative singular cohomology with local coefficients
 
-Let `(X, A)` be a topological pair and let `L` be a local coefficient system of `R`-modules on `X`.
-Applying `Hom(-, M)` to the relative twisted chains of the pair gives its relative twisted cochain
-complex, whose cohomology is the relative singular cohomology of `(X, A)` with coefficients in `L`
-and values in `M`.
+Let $`(X, A)` be a topological pair and let $`L` be a local coefficient system of $`R`-modules on
+$`X`. Applying $`\operatorname{Hom}(-, M)` to the relative twisted chains of the pair gives its
+relative twisted cochain complex, whose cohomology is the relative singular cohomology of $`(X, A)`
+with coefficients in $`L` and values in $`M`.
 
-The twisted chains of `A` sit inside those of `X` as the summands indexed by the singular simplices
-of `A`, so that inclusion is split in each degree.  Applying `Hom(-, M)` to the short exact
-sequence `0 ⟶ C(A; L) ⟶ C(X; L) ⟶ C(X, A; L) ⟶ 0` therefore again gives a short exact sequence
+The twisted chains of $`A` sit inside those of $`X` as the summands indexed by the singular
+simplices of $`A`, so that inclusion is split in each degree. Applying $`\operatorname{Hom}(-, M)`
+to the short exact sequence $`0 \to C(A; L) \to C(X; L) \to C(X, A; L) \to 0` therefore again gives
+a short exact sequence
 
-`0 ⟶ C*(X, A; L) ⟶ C*(X; L) ⟶ C*(A; L) ⟶ 0`,
+$`0 \to C^*(X, A; L) \to C^*(X; L) \to C^*(A; L) \to 0`,
 
 and its long exact cohomology sequence is the long exact sequence of the pair with local
 coefficients.  This is the sequence in which the cap product with the orientation system expresses
 Poincaré--Lefschetz duality, so the twisted theory, and not only the untwisted one of
-`TauCeti.AlgebraicTopology.Cohomology.Relative`, is needed.
+{module}`TauCeti.AlgebraicTopology.Cohomology.Relative`, is needed.
 
 ## Main declarations
 
-* `TopPair.twistedCochainComplex` and `TopPair.twistedCohomology`: the relative twisted cochain
-  complex of a pair and its cohomology.
-* `TopPair.twistedCochainComplexCoefficientMap` and `TopPair.twistedCohomologyCoefficientMap`:
-  change of local coefficient system.
-* `TopPair.twistedCochainComplexMap` and `TopPair.twistedCohomologyMap`: the maps induced by a map
-  of topological pairs.
-* `TopPair.shortExact_twistedCochainComplexShortComplex`: the twisted cochain sequence of a pair is
-  short exact.
-* `TopPair.twistedCohomologyδ`: the connecting morphism `Hⁿ(A; L) ⟶ Hᵐ(X, A; L)` for `n + 1 = m`,
-  with the exactness statements `TopPair.twistedCohomology_exact_relative`,
-  `TopPair.twistedCohomology_exact_space` and `TopPair.twistedCohomology_exact_subspace`, and its
-  naturality `TopPair.twistedCohomologyδ_naturality` in maps of pairs and
-  `TopPair.twistedCohomologyδ_naturality_coefficient` in morphisms of local coefficient systems.
-* `TopPair.isZero_twistedCohomology_of_isZero_twistedHomology`: for a system with projective
-  fibres, relative twisted cohomology vanishes up to the degree where relative twisted homology
-  does, since the relative twisted chains are then projective.
-* `TopPair.homologyMap_twistedSubspaceCochainComplexMap`,
-  `TopPair.homologyMap_twistedCochainComplexShortComplexMap_τ₂`,
-  `TopPair.homologyMap_twistedCochainComplexShortComplexMap_τ₃_mem`: on cohomology, the components
-  of the morphism of cochain sequences induced by a map of pairs are the maps induced by its ambient
-  and subspace components, up to the coefficient comparison on the subspaces, as needed for the
-  five lemma.
-* `TopPair.twistedCohomologyConstantIso`: for a constant system, relative twisted cohomology is
-  ordinary relative singular cohomology.
+* {forward}`TopPair.twistedCochainComplex` and {forward}`TopPair.twistedCohomology`: the relative
+  twisted cochain complex of a pair and its cohomology.
+* {forward}`TopPair.twistedCochainComplexCoefficientMap` and
+  {forward}`TopPair.twistedCohomologyCoefficientMap`: change of local coefficient system.
+* {forward}`TopPair.twistedCochainComplexMap` and {forward}`TopPair.twistedCohomologyMap`: the maps
+  induced by a map of topological pairs.
+* {forward}`TopPair.shortExact_twistedCochainComplexShortComplex`: the twisted cochain sequence of a
+  pair is short exact.
+* {forward}`TopPair.twistedCohomologyδ`: the connecting morphism $`H^n(A; L) \to H^m(X, A; L)` for
+  $`n + 1 = m`, with the exactness statements {forward}`TopPair.twistedCohomology_exact_relative`,
+  {forward}`TopPair.twistedCohomology_exact_space` and
+  {forward}`TopPair.twistedCohomology_exact_subspace`, and its naturality
+  {forward}`TopPair.twistedCohomologyδ_naturality` in maps of pairs and
+  {forward}`TopPair.twistedCohomologyδ_naturality_coefficient` in morphisms of local coefficient
+  systems.
+* {forward}`TopPair.isZero_twistedCohomology_of_isZero_twistedHomology`: for a system with
+  projective fibres, relative twisted cohomology vanishes up to the degree where relative twisted
+  homology does, since the relative twisted chains are then projective.
+* {forward}`TopPair.homologyMap_twistedSubspaceCochainComplexMap`,
+  {forward}`TopPair.homologyMap_twistedCochainComplexShortComplexMap_τ₂`,
+  {forward}`TopPair.homologyMap_twistedCochainComplexShortComplexMap_τ₃_mem`: on cohomology, the
+  components of the morphism of cochain sequences induced by a map of pairs are the maps induced by
+  its ambient and subspace components, up to the coefficient comparison on the subspaces, as needed
+  for the five lemma.
+* {forward}`TopPair.twistedCohomologyConstantIso`: for a constant system, relative twisted
+  cohomology is ordinary relative singular cohomology.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Sections 3.1 and 3.H.
-* A. Dold, *Lectures on Algebraic Topology*, Springer, 1972, Chapters VII--VIII.
+* A. Dold, _Lectures on Algebraic Topology_, Springer, 1972, Chapters VII--VIII.
 -/
 
 public section
@@ -81,13 +87,13 @@ variable (P : TopPair.{v}) (L : LocalCoefficientSystem.{u, v, max v w} R P.fst)
   (k : Type*) [Ring k] [Linear k (ModuleCat.{max v w} R)] (M : ModuleCat.{max v w} R)
 
 /-- The relative singular cochain complex of a topological pair with coefficients in a local
-coefficient system `L` on its ambient space and values in `M`: in degree `n`, the `k`-module of
-morphisms from the relative twisted `n`-chains to `M`. -/
+coefficient system {lean}`L` on its ambient space and values in {lean}`M`: in degree $`n`, the
+{lean}`k`-module of morphisms from the relative twisted $`n`-chains to {lean}`M`. -/
 abbrev twistedCochainComplex : CochainComplex (ModuleCat.{max v w} k) ℕ :=
   (P.twistedChainComplex L).linearYonedaObj k M
 
-/-- The relative singular cohomology of a topological pair in degree `n`, with coefficients in a
-local coefficient system on its ambient space and values in `M`. -/
+/-- The relative singular cohomology of a topological pair in degree {lean}`n`, with coefficients in
+a local coefficient system on its ambient space and values in {lean}`M`. -/
 abbrev twistedCohomology (n : ℕ) : ModuleCat.{max v w} k :=
   (P.twistedCochainComplex L k M).homology n
 
@@ -117,7 +123,7 @@ lemma twistedCochainComplexCoefficientMap_comp (η : L ⟶ K) (θ : K ⟶ J) :
       (P.twistedChainComplexCoefficientMap_comp η θ)).trans
     (CategoryTheory.Functor.map_comp _ _ _)
 
-/-- The degree-`n` component of the relative cochain map induced by a morphism of local
+/-- The degree-{lean}`n` component of the relative cochain map induced by a morphism of local
 coefficient systems acts by precomposition. -/
 lemma twistedCochainComplexCoefficientMap_f_apply (η : L ⟶ K) (n : ℕ)
     (g : (P.twistedCochainComplex K k M).X n) :
@@ -148,11 +154,12 @@ lemma twistedCohomologyCoefficientMap_comp (η : L ⟶ K) (θ : K ⟶ J) (n : �
 end Coefficients
 
 variable {k} in
-/-- **Relative cohomology with local coefficients vanishes up to the degree where relative homology
-does**: if the fibres of `L` are projective and `Hⱼ(X, A; L) = 0` for `j ≤ n`, then
-`Hⁿ(X, A; L, M) = 0` for every module `M`. The relative twisted chains are then projective
-(`TopPair.projective_twistedChainComplex_X`), so their dual `Hom(C(X, A; L), M)` is exact wherever
-they are (`ChainComplex.exactAt_linearYonedaObj_of_projective`). -/
+/-- *Relative cohomology with local coefficients vanishes up to the degree where relative homology
+does*: if the fibres of {lean}`L` are projective and $`H_j(X, A; L) = 0` for $`j \le n`, then
+$`H^n(X, A; L, M) = 0` for every module {lean}`M`. The relative twisted chains are then projective
+({name}`TopPair.projective_twistedChainComplex_X`), so their dual
+$`\operatorname{Hom}(C(X, A; L), M)` is exact wherever they are
+({name}`ChainComplex.exactAt_linearYonedaObj_of_projective`). -/
 theorem isZero_twistedCohomology_of_isZero_twistedHomology [∀ x, Projective (L.obj x)] (n : ℕ)
     (h : ∀ j ≤ n, IsZero (P.twistedHomology L j)) : IsZero (P.twistedCohomology L k M n) := by
   rw [← HomologicalComplex.exactAt_iff_isZero_homology]
@@ -161,14 +168,14 @@ theorem isZero_twistedCohomology_of_isZero_twistedHomology [∀ x, Projective (L
 
 section LongExactSequence
 
-/-- The twisted cochain sequence `C*(X, A; L) ⟶ C*(X; L) ⟶ C*(A; L)` of a topological pair
-`(X, A)`: the image under `Hom(-, M)` of the twisted chain sequence of the pair. -/
+/-- The twisted cochain sequence $`C^*(X, A; L) \to C^*(X; L) \to C^*(A; L)` of a topological pair
+$`(X, A)`: the image under $`\operatorname{Hom}(-, M)` of the twisted chain sequence of the pair. -/
 abbrev twistedCochainComplexShortComplex :
     ShortComplex (CochainComplex (ModuleCat.{max v w} k) ℕ) :=
   (P.twistedChainComplexShortComplex L).op.map (ChainComplex.linearYonedaFunctor k M)
 
-/-- The first map of the twisted cochain sequence of a pair is the image under `Hom(-, M)` of the
-quotient map from ambient to relative twisted chains. -/
+/-- The first map of the twisted cochain sequence of a pair is the image under
+$`\operatorname{Hom}(-, M)` of the quotient map from ambient to relative twisted chains. -/
 lemma twistedCochainComplexShortComplex_f_eq :
     (P.twistedCochainComplexShortComplex L k M).f =
       (ChainComplex.linearYonedaFunctor k M).map (P.twistedChainComplexπ L).op := (rfl)
@@ -179,20 +186,20 @@ lemma twistedCochainComplexShortComplex_g_eq :
     (P.twistedCochainComplexShortComplex L k M).g =
       LocalCoefficientSystem.twistedCochainComplexMap k M P.map L := (rfl)
 
-/-- The twisted cochain sequence `0 ⟶ C*(X, A; L) ⟶ C*(X; L) ⟶ C*(A; L) ⟶ 0` of a topological
-pair is short exact. -/
+/-- The twisted cochain sequence $`0 \to C^*(X, A; L) \to C^*(X; L) \to C^*(A; L) \to 0` of a
+topological pair is short exact. -/
 lemma shortExact_twistedCochainComplexShortComplex :
     (P.twistedCochainComplexShortComplex L k M).ShortExact :=
   ChainComplex.shortExact_map_linearYonedaFunctor k M
     (P.shortExact_twistedChainComplexShortComplex L)
 
-/-- The map `Hⁿ(X, A; L) ⟶ Hⁿ(X; L)` from relative to absolute twisted cohomology. -/
+/-- The map $`H^n(X, A; L) \to H^n(X; L)` from relative to absolute twisted cohomology. -/
 abbrev twistedCohomologyπ (n : ℕ) :
     P.twistedCohomology L k M n ⟶ L.twistedCohomology k M n :=
   HomologicalComplex.homologyMap (P.twistedCochainComplexShortComplex L k M).f n
 
-/-- The connecting morphism `Hⁿ(A; L) ⟶ Hᵐ(X, A; L)` of the long exact sequence of a topological
-pair, where `n + 1 = m`. -/
+/-- The connecting morphism $`H^n(A; L) \to H^m(X, A; L)` of the long exact sequence of a
+topological pair, where $`n + 1 = m`. -/
 abbrev twistedCohomologyδ (n m : ℕ) (h : n + 1 = m := by lia) :
     (P.subspaceSystem L).twistedCohomology k M n ⟶ P.twistedCohomology L k M m :=
   (P.shortExact_twistedCochainComplexShortComplex L k M).δ n m (by simpa)
@@ -212,20 +219,20 @@ lemma twistedCohomologyMap_comp_twistedCohomologyδ (n m : ℕ) (h : n + 1 = m :
         P.twistedCohomologyδ L k M n m h = 0 :=
   (P.shortExact_twistedCochainComplexShortComplex L k M).comp_δ n m (by simpa)
 
-/-- Exactness at relative cohomology: `Hⁿ(A; L) ⟶ Hᵐ(X, A; L) ⟶ Hᵐ(X; L)` is exact for
-`n + 1 = m`. -/
+/-- Exactness at relative cohomology: $`H^n(A; L) \to H^m(X, A; L) \to H^m(X; L)` is exact for
+$`n + 1 = m`. -/
 lemma twistedCohomology_exact_relative (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
       ((P.shortExact_twistedCochainComplexShortComplex L k M).δ_comp n m (by simpa))).Exact :=
   (P.shortExact_twistedCochainComplexShortComplex L k M).homology_exact₁ n m (by simpa)
 
-/-- Exactness at ambient cohomology: `Hⁿ(X, A; L) ⟶ Hⁿ(X; L) ⟶ Hⁿ(A; L)` is exact. -/
+/-- Exactness at ambient cohomology: $`H^n(X, A; L) \to H^n(X; L) \to H^n(A; L)` is exact. -/
 lemma twistedCohomology_exact_space (n : ℕ) :
     (ShortComplex.mk _ _ (P.twistedCohomologyπ_comp_twistedCohomologyMap L k M n)).Exact :=
   (P.shortExact_twistedCochainComplexShortComplex L k M).homology_exact₂ n
 
-/-- Exactness at subspace cohomology: `Hⁿ(X; L) ⟶ Hⁿ(A; L) ⟶ Hᵐ(X, A; L)` is exact for
-`n + 1 = m`. -/
+/-- Exactness at subspace cohomology: $`H^n(X; L) \to H^n(A; L) \to H^m(X, A; L)` is exact for
+$`n + 1 = m`. -/
 lemma twistedCohomology_exact_subspace (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
       (P.twistedCohomologyMap_comp_twistedCohomologyδ L k M n m h)).Exact :=
@@ -323,7 +330,7 @@ abbrev twistedCochainComplexMap :
       P.twistedCochainComplex ((LocalCoefficientSystem.pullback (Hom.fst f).hom).obj L) k M :=
   (ChainComplex.linearYonedaFunctor k M).map (twistedChainComplexMap f L).op
 
-/-- The degree-`n` component of the relative cochain map induced by a map of pairs acts by
+/-- The degree-{lean}`n` component of the relative cochain map induced by a map of pairs acts by
 precomposition with the induced morphism of relative twisted chains. -/
 lemma twistedCochainComplexMap_f_apply (n : ℕ) (g : (Q.twistedCochainComplex L k M).X n) :
     (twistedCochainComplexMap k M f L).f n g = (twistedChainComplexMap f L).f n ≫ g := (rfl)
@@ -346,7 +353,7 @@ lemma twistedCochainComplexMap_naturality
   ((CommSq.mk (twistedChainComplexMap_naturality f L η)).op.map
     (ChainComplex.linearYonedaFunctor k M)).w.symm
 
-/-- The cohomology form of `TopPair.twistedCochainComplexMap_naturality`. -/
+/-- The cohomology form of {name}`TopPair.twistedCochainComplexMap_naturality`. -/
 @[reassoc]
 lemma twistedCohomologyMap_naturality
     {K : LocalCoefficientSystem.{u, v, max v w} R Q.fst} (η : L ⟶ K) (n : ℕ) :
@@ -367,7 +374,7 @@ lemma twistedCochainComplexMap_id (P : TopPair.{v})
   congrArg (fun φ ↦ (ChainComplex.linearYonedaFunctor k M).map (Opposite.op φ))
     (twistedChainComplexMap_id L)
 
-/-- The cohomology form of `TopPair.twistedCochainComplexMap_id`. -/
+/-- The cohomology form of {name}`TopPair.twistedCochainComplexMap_id`. -/
 @[simp]
 lemma twistedCohomologyMap_id (P : TopPair.{v})
     (L : LocalCoefficientSystem.{u, v, max v w} R P.fst) (n : ℕ) :
@@ -393,7 +400,7 @@ lemma twistedCochainComplexMap_comp :
     (congrArg ((ChainComplex.linearYonedaFunctor k M).map _ ≫ ·)
       ((ChainComplex.linearYonedaFunctor k M).map_comp _ _))
 
-/-- The cohomology form of `TopPair.twistedCochainComplexMap_comp`. -/
+/-- The cohomology form of {name}`TopPair.twistedCochainComplexMap_comp`. -/
 @[simp, reassoc]
 lemma twistedCohomologyMap_comp (n : ℕ) :
     twistedCohomologyMap k M (f ≫ g) K n =
@@ -466,7 +473,7 @@ lemma homologyMap_twistedSubspaceCochainComplexMap (n : ℕ) :
       (HomologicalComplex.homologyMap_comp _ _ n)
 
 /-- On cohomology, the ambient component of the morphism of twisted cochain sequences induced by
-a map of pairs `f` is the twisted cohomology map of `Hom.fst f`. -/
+a map of pairs {lean}`f` is the twisted cohomology map of {lean}`Hom.fst f`. -/
 lemma homologyMap_twistedCochainComplexShortComplexMap_τ₂ (n : ℕ) :
     HomologicalComplex.homologyMap (twistedCochainComplexShortComplexMap k M f L).τ₂ n =
       LocalCoefficientSystem.twistedCohomologyMap k M (Hom.fst f) L n :=

@@ -8,43 +8,50 @@ module
 public import Mathlib.AlgebraicTopology.SimplicialSet.Nerve
 public import TauCeti.AlgebraicTopology.DGNerve.Basic
 public import TauCeti.CategoryTheory.DG.ClosedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded nerve and the ordinary nerve
 
-Let `C` be a differential graded category and `Z⁰(C)` its underlying ordinary category, whose
+Let $`C` be a differential graded category and $`Z^0(C)` its underlying ordinary category, whose
 morphisms are the closed degree-zero morphisms (Mathlib's
-`ForgetEnrichment (CochainComplex (ModuleCat R) ℤ) C`). A string of composable morphisms of
-`Z⁰(C)` is an `n`-simplex of the differential graded nerve `N_dg(C)`: take the morphisms of the
-string as the coherences without interior vertices and zero as every higher coherence. This gives a
-map of simplicial sets `nerve Z⁰(C) ⟶ N_dg(C)`, which is the identity on vertices.
+{name (full := CategoryTheory.ForgetEnrichment)}`ForgetEnrichment` of $`C` over the category
+{name}`CochainComplex` of $`\mathbb{Z}`-indexed cochain complexes in {name}`ModuleCat` $`R`). A
+string of composable morphisms of $`Z^0(C)` is an $`n`-simplex of the differential graded nerve
+$`N_{dg}(C)`: take the morphisms of the string as the coherences without interior vertices and
+zero as every higher coherence. This gives a map of simplicial sets
+$`\operatorname{nerve} Z^0(C) \to N_{dg}(C)`, which is the identity on vertices.
 
-In general this map is far from surjective, since a simplex of `N_dg(C)` records homotopies and
-higher homotopies of negative degree rather than equalities. When the Hom complexes of `C` vanish in
-negative degrees there is nothing to record: every higher coherence of a simplex is zero, and a
-`2`-simplex says that its long edge is the composite of the two short ones. The map is then an
+In general this map is far from surjective, since a simplex of $`N_{dg}(C)` records homotopies and
+higher homotopies of negative degree rather than equalities. When the Hom complexes of $`C` vanish
+in negative degrees there is nothing to record: every higher coherence of a simplex is zero, and a
+$`2`-simplex says that its long edge is the composite of the two short ones. The map is then an
 isomorphism, so the differential graded nerve of a differential graded category with Hom complexes
 concentrated in degree zero is the nerve of its underlying category. Nothing is assumed about the
 positive degrees.
 
 ## Main definitions
 
-* `TauCeti.DGNerve.Simplex.ofComposableArrows`: the simplex of the differential graded nerve given
-  by a string of closed degree-zero morphisms.
-* `TauCeti.dgNerve.fromNerve`: the resulting map `nerve Z⁰(C) ⟶ N_dg(C)`.
-* `TauCeti.dgNerve.nerveIso`: the isomorphism `nerve Z⁰(C) ≅ N_dg(C)` when the Hom complexes vanish
-  in negative degrees.
+* {forward}`TauCeti.DGNerve.Simplex.ofComposableArrows`: the simplex of the differential graded
+  nerve given by a string of closed degree-zero morphisms.
+* {forward}`TauCeti.dgNerve.fromNerve`: the resulting map
+  $`\operatorname{nerve} Z^0(C) \to N_{dg}(C)`.
+* {forward}`TauCeti.dgNerve.nerveIso`: the isomorphism
+  $`\operatorname{nerve} Z^0(C) \cong N_{dg}(C)` when the Hom complexes vanish in negative degrees.
 
 ## Main results
 
-* `TauCeti.DGNerve.Simplex.composableArrowsEquiv`: when the Hom complexes vanish in negative
-  degrees, the `n`-simplices of `N_dg(C)` are the strings of `n` composable morphisms of `Z⁰(C)`.
-* `TauCeti.dgNerve.nerveIso_hom`: the isomorphism `TauCeti.dgNerve.nerveIso` is
-  `TauCeti.dgNerve.fromNerve`.
+* {forward}`TauCeti.DGNerve.Simplex.composableArrowsEquiv`: when the Hom complexes vanish in
+  negative degrees, the $`n`-simplices of $`N_{dg}(C)` are the strings of $`n` composable morphisms
+  of $`Z^0(C)`.
+* {forward}`TauCeti.dgNerve.nerveIso_hom`: the isomorphism {forward}`TauCeti.dgNerve.nerveIso` is
+  {forward}`TauCeti.dgNerve.fromNerve`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Example 1.3.1.8.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Example 1.3.1.8.
 -/
 
 public section
@@ -138,9 +145,9 @@ theorem dgDifferential_cohOfComposableArrows
         (ne_empty_iff_nonempty.2 ⟨s, mem_filter.2 ⟨hsS, h⟩⟩), dgComp_zero, smul_zero, neg_zero,
         smul_zero]
 
-/-- The `n`-simplex of the differential graded nerve given by a string of `n` composable closed
-degree-zero morphisms: its coherences without interior vertices are the morphisms of the string,
-and all its higher coherences vanish. -/
+/-- The {lean}`n`-simplex of the differential graded nerve given by a string of {lean}`n` composable
+closed degree-zero morphisms: its coherences without interior vertices are the morphisms of the
+string, and all its higher coherences vanish. -/
 -- Exposed so that the objects of the simplex reduce to the objects of the string: the types of its
 -- coherences depend on them.
 @[expose] noncomputable def ofComposableArrows
@@ -217,7 +224,7 @@ variable (h₁ : ∀ X Y : C, Subsingleton (DGHom R (-1) X Y))
 include h₁
 
 /-- The string of closed degree-zero morphisms formed by the edges of a simplex of the differential
-graded nerve, when the Hom complexes vanish in degree `-1`, so that these edges compose. -/
+graded nerve, when the Hom complexes vanish in degree $`-1`, so that these edges compose. -/
 -- Exposed so that the objects of the string reduce to the objects of the simplex.
 @[expose] noncomputable def toComposableArrows (x : Simplex R C n) :
     ComposableArrows (ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C) n where
@@ -327,8 +334,8 @@ theorem fromNerve_app_apply {Δ : SimplexCategoryᵒᵖ}
     (fromNerve R C).app Δ F = Simplex.ofComposableArrows F :=
   (rfl)
 
-/-- **The differential graded nerve of a differential graded category with Hom complexes
-concentrated in degree zero** (or more generally vanishing in negative degrees) is the nerve of its
+/-- *The differential graded nerve of a differential graded category with Hom complexes
+concentrated in degree zero* (or more generally vanishing in negative degrees) is the nerve of its
 underlying category of closed degree-zero morphisms. -/
 noncomputable def nerveIso (h : ∀ (X Y : C) (d : ℤ), d < 0 → Subsingleton (DGHom R d X Y)) :
     nerve (ForgetEnrichment (CochainComplex (ModuleCat.{v} R) ℤ) C) ≅ dgNerve R C :=

@@ -14,41 +14,47 @@ public import TauCeti.AlgebraicTopology.AlternatingCofaceMapComplex
 public import TauCeti.AlgebraicTopology.SimplexCategory.Subinterval
 public import TauCeti.CategoryTheory.Monoidal.Preadditive
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cap products of cosimplicial and simplicial objects
 
-Let `C` be a preadditive monoidal category, `A` a cosimplicial object and `B`, `D` simplicial
-objects in `C`. A *cap pairing* (`CategoryTheory.CosimplicialObject.CapPairing`) is a dinatural
-transformation (Mathlib's `CategoryTheory.DinatTrans`) from the difunctor `(m, n) ↦ Aⁿ ⊗ Bₘ`
-(`CategoryTheory.CosimplicialObject.tensorDifunctor`) to `(m, n) ↦ Dₘ`: morphisms
-`μ n : Aⁿ ⊗ Bₙ ⟶ Dₙ` such that, for every `α : ⦋m⦌ ⟶ ⦋n⦌`, pairing an element of `Aᵐ` with the
-restriction `α^* x` of `x ∈ Bₙ` is restricting along `α` the pairing of `α_* a ∈ Aⁿ` with `x`.
+Let $`C` be a preadditive monoidal category, $`A` a cosimplicial object and $`B`, $`D` simplicial
+objects in $`C`. A _cap pairing_ ({forward}`CategoryTheory.CosimplicialObject.CapPairing`) is a
+dinatural transformation (Mathlib's {name}`CategoryTheory.DinatTrans`) from the difunctor
+$`(m, n) \mapsto A^n \otimes B_m` ({forward}`CategoryTheory.CosimplicialObject.tensorDifunctor`) to
+$`(m, n) \mapsto D_m`: morphisms $`\mu n : A^n \otimes B_n \longrightarrow D_n` such that, for every
+$`\alpha : [m] \longrightarrow [n]`, pairing an element of $`A^m` with the restriction $`\alpha^* x`
+of $`x \in B_n` is restricting along $`\alpha` the pairing of $`\alpha_* a \in A^n` with $`x`.
 
-The cap product of `a ∈ Aᵏ` and `x ∈ Bₙ`, for `k + q = n`, pairs the extension of `a` along the
-front `k`-face of `⦋n⦌` with `x` and restricts the result to the back `q`-face
-(`CategoryTheory.CosimplicialObject.CapPairing.cap`). This is Hatcher's front-face/back-face formula
-`σ ⌢ φ = φ(σ|[v₀, …, v_k]) σ|[v_k, …, v_n]` in the generality where cochains need not be
-homomorphisms out of the chains into one fixed coefficient object: singular cochains with values in
-a local coefficient system form a cosimplicial module, and their pairing with chains twisted by a
-second local system, with values in chains twisted by the tensor product, is dinatural. With the
-alternating (co)face map differentials it satisfies the boundary formula
-`∂(a ⌢ x) = (-1)^k (a ⌢ ∂x - δa ⌢ x)`
-(`CategoryTheory.CosimplicialObject.CapPairing.cap_comp_objD`).
+The cap product of $`a \in A^k` and $`x \in B_n`, for $`k + q = n`, pairs the extension of $`a`
+along the front $`k`-face of $`[n]` with $`x` and restricts the result to the back $`q`-face
+({forward}`CategoryTheory.CosimplicialObject.CapPairing.cap`). This is Hatcher's
+front-face/back-face formula
+$`\sigma \frown \varphi = \varphi(\sigma|[v_0, \ldots, v_k])\, \sigma|[v_k, \ldots, v_n]` in the
+generality where cochains need not be homomorphisms out of the chains into one fixed coefficient
+object: singular cochains with values in a local coefficient system form a cosimplicial module, and
+their pairing with chains twisted by a second local system, with values in chains twisted by the
+tensor product, is dinatural. With the alternating (co)face map differentials it satisfies the
+boundary formula $`\partial(a \frown x) = (-1)^k (a \frown \partial x - \delta a \frown x)`
+({forward}`CategoryTheory.CosimplicialObject.CapPairing.cap_comp_objD`).
 
 ## Main definitions and results
 
-* `CategoryTheory.CosimplicialObject.CapPairing`: dinatural pairings `Aⁿ ⊗ Bₙ ⟶ Dₙ`, built from
-  their components `CategoryTheory.CosimplicialObject.CapPairing.μ` by
-  `CategoryTheory.CosimplicialObject.CapPairing.mk'`.
-* `CategoryTheory.CosimplicialObject.CapPairing.cap`: the front-face/back-face cap product.
-* `CategoryTheory.CosimplicialObject.CapPairing.cap_comp_objD`: its boundary formula.
-* `CategoryTheory.CosimplicialObject.CapPairing.capProduct`: for modules, the induced cap product
-  of the alternating (co)face map complexes, which descends to (co)homology.
+* {forward}`CategoryTheory.CosimplicialObject.CapPairing`: dinatural pairings
+  $`A^n \otimes B_n \longrightarrow D_n`, built from their components
+  {forward}`CategoryTheory.CosimplicialObject.CapPairing.μ` by
+  {forward}`CategoryTheory.CosimplicialObject.CapPairing.mk'`.
+* {forward}`CategoryTheory.CosimplicialObject.CapPairing.cap`: the front-face/back-face cap product.
+* {forward}`CategoryTheory.CosimplicialObject.CapPairing.cap_comp_objD`: its boundary formula.
+* {forward}`CategoryTheory.CosimplicialObject.CapPairing.capProduct`: for modules, the induced cap
+  product of the alternating (co)face map complexes, which descends to (co)homology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.3, the cap product and its boundary formula, and
+* A. Hatcher, _Algebraic Topology_, Section 3.3, the cap product and its boundary formula, and
   Section 3.H.
 -/
 
@@ -66,41 +72,45 @@ namespace CategoryTheory.CosimplicialObject
 
 variable {C : Type u} [Category.{v} C] [MonoidalCategory C]
 
-/-- The difunctor `(m, n) ↦ Aⁿ ⊗ Bₘ` of a cosimplicial object `A` and a simplicial object `B`,
-contravariant in `m` and covariant in `n`. -/
+/-- The difunctor $`(m, n) \mapsto A^n \otimes B_m` of a cosimplicial object {lean}`A` and a
+simplicial object {lean}`B`, contravariant in $`m` and covariant in $`n`. -/
 -- The body is exposed: the statements of its component lemmas below, and of the component
 -- `CapPairing.μ`, type-check only up to unfolding it.
 @[expose] def tensorDifunctor (A : CosimplicialObject C) (B : SimplicialObject C) :
     SimplexCategoryᵒᵖ ⥤ SimplexCategory ⥤ C :=
   B ⋙ (curriedTensor C).flip ⋙ (Functor.whiskeringLeft _ _ _).obj A
 
-/-- The difunctor `(m, n) ↦ Aⁿ ⊗ Bₘ` on objects. -/
+/-- The difunctor $`(m, n) \mapsto A^n \otimes B_m` on objects. -/
 @[simp]
 lemma tensorDifunctor_obj_obj (A : CosimplicialObject C) (B : SimplicialObject C)
     (m : SimplexCategoryᵒᵖ) (n : SimplexCategory) :
     ((tensorDifunctor A B).obj m).obj n = A.obj n ⊗ B.obj m :=
   rfl
 
-/-- The difunctor `(m, n) ↦ Aⁿ ⊗ Bₘ` acts on the covariant variable `n` through `A`. -/
+/-- The difunctor $`(m, n) \mapsto A^n \otimes B_m` acts on the covariant variable {lean}`n` through
+{lean}`A`. -/
 @[simp]
 lemma tensorDifunctor_obj_map (A : CosimplicialObject C) (B : SimplicialObject C)
     (m : SimplexCategoryᵒᵖ) {n n' : SimplexCategory} (f : n ⟶ n') :
     ((tensorDifunctor A B).obj m).map f = A.map f ▷ B.obj m :=
   rfl
 
-/-- The difunctor `(m, n) ↦ Aⁿ ⊗ Bₘ` acts on the contravariant variable `m` through `B`. -/
+/-- The difunctor $`(m, n) \mapsto A^n \otimes B_m` acts on the contravariant variable {lean}`m`
+through {lean}`B`. -/
 @[simp]
 lemma tensorDifunctor_map_app (A : CosimplicialObject C) (B : SimplicialObject C)
     {m m' : SimplexCategoryᵒᵖ} (g : m ⟶ m') (n : SimplexCategory) :
     ((tensorDifunctor A B).map g).app n = A.obj n ◁ B.map g :=
   rfl
 
-/-- A **cap pairing** of a cosimplicial object `A` with a simplicial object `B`, with values in a
-simplicial object `D`: a dinatural transformation with components `Aⁿ ⊗ Bₙ ⟶ Dₙ`, from the
-difunctor `(m, n) ↦ Aⁿ ⊗ Bₘ` to `(m, n) ↦ Dₘ`. For `α : m ⟶ n`, pairing `a ∈ Aᵐ` with the
-restriction `α^* x` of `x ∈ Bₙ` is the restriction along `α` of the pairing of the extension
-`α_* a ∈ Aⁿ` with `x` (`CategoryTheory.CosimplicialObject.CapPairing.dinaturality_μ`). A cap
-pairing is built from such components by `CategoryTheory.CosimplicialObject.CapPairing.mk'`. -/
+/-- A *cap pairing* of a cosimplicial object {lean}`A` with a simplicial object {lean}`B`, with
+values in a simplicial object {lean}`D`: a dinatural transformation with components
+$`A^n \otimes B_n \longrightarrow D_n`, from the difunctor $`(m, n) \mapsto A^n \otimes B_m` to
+$`(m, n) \mapsto D_m`. For $`\alpha : m \longrightarrow n`, pairing $`a \in A^m` with the
+restriction $`\alpha^* x` of $`x \in B_n` is the restriction along $`\alpha` of the pairing of the
+extension $`\alpha_* a \in A^n` with $`x`
+({forward}`CategoryTheory.CosimplicialObject.CapPairing.dinaturality_μ`). A cap pairing is built
+from such components by {forward}`CategoryTheory.CosimplicialObject.CapPairing.mk'`. -/
 abbrev CapPairing (A : CosimplicialObject C) (B D : SimplicialObject C) :=
   DinatTrans (tensorDifunctor A B) (D ⋙ Functor.const SimplexCategory)
 
@@ -108,20 +118,22 @@ namespace CapPairing
 
 variable {A : CosimplicialObject C} {B D : SimplicialObject C} (P : CapPairing A B D)
 
-/-- The component of a cap pairing in degree `n`, a morphism `Aⁿ ⊗ Bₙ ⟶ Dₙ`. This is
-`DinatTrans.app` with its source and target written as `Aⁿ ⊗ Bₙ` and `Dₙ`; the cap product and
-its boundary formula compose it with morphisms of `Aⁿ`, `Bₙ` and `Dₙ`. -/
+/-- The component of a cap pairing in degree {lean}`n`, a morphism
+$`A^n \otimes B_n \longrightarrow D_n`. This is {name}`DinatTrans.app` with its source and target
+written as $`A^n \otimes B_n` and $`D_n`; the cap product and its boundary formula compose it with
+morphisms of $`A^n`, $`B_n` and $`D_n`. -/
 def μ (n : SimplexCategory) : A.obj n ⊗ B.obj (op n) ⟶ D.obj (op n) :=
   P.app n
 
 /-- The component of a cap pairing as a dinatural transformation is its component
-`CategoryTheory.CosimplicialObject.CapPairing.μ`. -/
+{name}`CategoryTheory.CosimplicialObject.CapPairing.μ`. -/
 @[simp]
 lemma app_eq_μ (n : SimplexCategory) : P.app n = P.μ n :=
   (rfl)
 
-/-- **Dinaturality of a cap pairing**: for `α : m ⟶ n`, pairing with the restriction along `α` is
-restricting along `α` the pairing with the extension along `α`. -/
+/-- *Dinaturality of a cap pairing*: for $`\alpha : m \longrightarrow n`, pairing with the
+restriction along {lean}`α` is restricting along {lean}`α` the pairing with the extension along
+{lean}`α`. -/
 @[reassoc]
 lemma dinaturality_μ {m n : SimplexCategory} (α : m ⟶ n) :
     (A.obj m ◁ B.map α.op) ≫ P.μ m = (A.map α ▷ B.obj (op n)) ≫ P.μ n ≫ D.map α.op := by
@@ -129,8 +141,10 @@ lemma dinaturality_μ {m n : SimplexCategory} (α : m ⟶ n) :
     app_eq_μ, Functor.comp_obj, Functor.comp_map, Functor.const_obj_obj, Functor.const_obj_map,
     Functor.const_map_app, Category.comp_id] using P.dinaturality α
 
-/-- A **cap pairing from its components** `μ n : Aⁿ ⊗ Bₙ ⟶ Dₙ`, given their dinaturality: for
-`α : m ⟶ n`, `(Aᵐ ◁ α^*) ≫ μ m = (α_* ▷ Bₙ) ≫ μ n ≫ α^*`. -/
+/-- A *cap pairing from its components* $`\mu n : A^n \otimes B_n \longrightarrow D_n`, given their
+dinaturality: for $`\alpha : m \longrightarrow n`,
+$`(A^m \triangleleft \alpha^*) \gg \mu(m) = (\alpha_* \triangleright B_n) \gg \mu(n) \gg \alpha^*`.
+-/
 def mk' (μ : ∀ n : SimplexCategory, A.obj n ⊗ B.obj (op n) ⟶ D.obj (op n))
     (hμ : ∀ ⦃m n : SimplexCategory⦄ (α : m ⟶ n),
       (A.obj m ◁ B.map α.op) ≫ μ m = (A.map α ▷ B.obj (op n)) ≫ μ n ≫ D.map α.op) :
@@ -142,7 +156,7 @@ def mk' (μ : ∀ n : SimplexCategory, A.obj n ⊗ B.obj (op n) ⟶ D.obj (op n)
       Functor.const_map_app, Category.comp_id] using hμ α
 
 /-- The components of the cap pairing built by
-`CategoryTheory.CosimplicialObject.CapPairing.mk'` are the given ones. -/
+{name}`CategoryTheory.CosimplicialObject.CapPairing.mk'` are the given ones. -/
 @[simp]
 lemma mk'_μ (μ : ∀ n : SimplexCategory, A.obj n ⊗ B.obj (op n) ⟶ D.obj (op n))
     (hμ : ∀ ⦃m n : SimplexCategory⦄ (α : m ⟶ n),
@@ -151,8 +165,9 @@ lemma mk'_μ (μ : ∀ n : SimplexCategory, A.obj n ⊗ B.obj (op n) ⟶ D.obj (
     (mk' μ hμ).μ n = μ n :=
   (rfl)
 
-/-- **The cap product** of a cap pairing, for `k + q = n`: `a ∈ Aᵏ` is extended along the front
-`k`-face of `⦋n⦌`, paired with `x ∈ Bₙ`, and the result is restricted to the back `q`-face. -/
+/-- *The cap product* of a cap pairing, for $`k + q = n`: $`a \in A^k` is extended along the front
+{lean}`k`-face of {lean}`⦋n⦌`, paired with $`x \in B_n`, and the result is restricted to the back
+{lean}`q`-face. -/
 def cap (k q n : ℕ) (h : k + q = n) : A.obj ⦋k⦌ ⊗ B _⦋n⦌ ⟶ D _⦋q⦌ :=
   (A.map (SimplexCategory.subinterval 0 k (by omega)) ▷ B _⦋n⦌) ≫ P.μ ⦋n⦌ ≫
     D.map (SimplexCategory.subinterval k q (by omega)).op
@@ -164,7 +179,8 @@ lemma cap_def (k q n : ℕ) (h : k + q = n) :
       D.map (SimplexCategory.subinterval k q (by omega)).op :=
   (rfl)
 
-/-- The term `(A f ▷ B) ≫ μ ≫ D g` through which all terms of the boundary formula are compared. -/
+/-- The term $`(A(f) \triangleright B) \gg \mu \gg D(g)` through which all terms of the boundary
+formula are compared. -/
 private def term {k q m : ℕ} (f : ⦋k⦌ ⟶ ⦋m⦌) (g : ⦋q⦌ ⟶ ⦋m⦌) : A.obj ⦋k⦌ ⊗ B _⦋m⦌ ⟶ D _⦋q⦌ :=
   (A.map f ▷ B _⦋m⦌) ≫ P.μ ⦋m⦌ ≫ D.map g.op
 
@@ -190,9 +206,11 @@ private lemma term_comp_δ {k q m : ℕ} (j : Fin (q + 2)) (f : ⦋k⦌ ⟶ ⦋m
 
 variable [Preadditive C] [MonoidalPreadditive C]
 
-/-- **The boundary formula for the cap product** of a cap pairing:
-`∂(a ⌢ x) = (-1)^k (a ⌢ ∂x - δa ⌢ x)` for `a` of degree `k`, with the alternating face map
-differentials of `B` and `D` and the alternating coface map differential of `A`. -/
+/-- *The boundary formula for the cap product* of a cap pairing:
+$`\partial(a \frown x) = (-1)^k (a \frown \partial x - \delta a \frown x)` for $`a` of degree
+{lean}`k`, with the alternating face map differentials of {lean}`B` and {lean}`D` and the
+alternating coface map differential of {lean}`A`.
+-/
 theorem cap_comp_objD (k q n : ℕ) (h : k + q = n) :
     P.cap k (q + 1) (n + 1) (by omega) ≫ AlternatingFaceMapComplex.objD D q =
       ((-1 : ℤ) ^ k) • ((A.obj ⦋k⦌ ◁ AlternatingFaceMapComplex.objD B n) ≫ P.cap k q n h -
@@ -240,10 +258,11 @@ variable {R : Type u} [CommRing R] {A : CosimplicialObject (ModuleCat.{u} R)}
 namespace CapPairing
 
 open TensorProduct in
-/-- **The cap product of a cap pairing of modules**, on the alternating (co)face map complexes: the
-cap product with `a ∈ Aᵖ` is `x ↦ P.cap (a ⊗ x)`. It satisfies the boundary formula
-(`CategoryTheory.CosimplicialObject.CapPairing.cap_comp_objD`), so it descends to the cap product
-on (co)homology (`TauCeti.CapProduct.cap`). -/
+/-- *The cap product of a cap pairing of modules*, on the alternating (co)face map complexes: the
+cap product with $`a \in A^p` is $`x \mapsto`
+{name}`CategoryTheory.CosimplicialObject.CapPairing.cap` of {lean}`P` applied to $`a \otimes x`. It
+satisfies the boundary formula ({name}`CategoryTheory.CosimplicialObject.CapPairing.cap_comp_objD`),
+so it descends to the cap product on (co)homology ({name}`TauCeti.CapProduct.cap`). -/
 def capProduct (P : CapPairing A B D) :
     TauCeti.CapProduct R ((alternatingCofaceMapComplex _).obj A)
       ((alternatingFaceMapComplex _).obj B) ((alternatingFaceMapComplex _).obj D) where
@@ -280,8 +299,8 @@ def capProduct (P : CapPairing A B D) :
       P.cap_comp_objD p q n h, Preadditive.comp_zsmul, Preadditive.comp_sub, reassoc_of% h₁,
       reassoc_of% h₂]
 
-/-- The cap product of a cap pairing of modules on `a ⊗ x`: `a` is extended along the front face,
-paired with `x`, and the result restricted to the back face. -/
+/-- The cap product of a cap pairing of modules on $`a \otimes x`: {lean}`a` is extended along the
+front face, paired with {lean}`x`, and the result restricted to the back face. -/
 lemma capProduct_capChain_apply (P : CapPairing A B D) (p q n : ℕ) (h : p + q = n)
     (a : ((alternatingCofaceMapComplex _).obj A).X p)
     (x : ((alternatingFaceMapComplex _).obj B).X n) :

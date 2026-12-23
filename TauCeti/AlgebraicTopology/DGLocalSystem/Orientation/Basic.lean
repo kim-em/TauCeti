@@ -7,49 +7,54 @@ module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.RankOne
 public import TauCeti.AlgebraicTopology.Singular.LocalHomology.Orientation.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orientation local system as a rank-one DG local system
 
-Let `M` be a topological manifold of dimension `d`, modelled on a real normed space `E`, with a
-base point `x`. Transport of the integral local homology `H_d(M, M ∖ {x}; ℤ)` along a loop is
-multiplication by the orientation character `w₁ : π₁(M, x) →* ℤˣ`
-(`TauCeti.orientationCharacter`). Over a commutative ring `R`, the **orientation local system**
-`o_M` is the rank-one local system on `(M, x)` whose monodromy is `w₁` read in `Rˣ`
-(`TauCeti.RankOneLocalSystem.orientation`): a DG local system concentrated in degree zero, on which
-a Moore loop acts by the sign by which transport along it acts on local orientations
-(`TauCeti.RankOneLocalSystem.orientation_ρ_apply`). Twisting DG local systems and twisting cocycles
-by `o_M` and by its inverse is then the rank-one twisting of `TauCeti.RankOneLocalSystem`.
+Let $`M` be a topological manifold of dimension $`d`, modelled on a real normed space $`E`, with a
+base point $`x`. Transport of the integral local homology $`H_d(M, M \setminus \{x\}; \mathbb{Z})`
+along a loop is multiplication by the orientation character $`w_1`, a monoid homomorphism from
+$`\pi_1(M, x)` to $`\mathbb{Z}^\times`, ({name}`TauCeti.orientationCharacter`). Over a commutative
+ring $`R`, the *orientation local system* $`o_M` is the rank-one local system on $`(M, x)` whose
+monodromy is $`w_1` read in $`R^x` ({forward}`TauCeti.RankOneLocalSystem.orientation`): a DG local
+system concentrated in degree zero, on which a Moore loop acts by the sign by which transport along
+it acts on local orientations ({forward}`TauCeti.RankOneLocalSystem.orientation_ρ_apply`). Twisting
+DG local systems and twisting cocycles by $`o_M` and by its inverse is then the rank-one twisting of
+{name}`TauCeti.RankOneLocalSystem`.
 
-The character takes only the values `±1`, so `o_M` is its own inverse
-(`TauCeti.RankOneLocalSystem.inv_orientation`). It is trivial on an orientable manifold
-(`TauCeti.HomologicalOrientation.rankOneLocalSystem_orientation_eq_one`) and, since `-1 = 1` there,
-over every ring in which `2 = 0` (`TauCeti.RankOneLocalSystem.orientation_eq_one_of_two_eq_zero`).
-Over a ring in which `2 ≠ 0` it is trivial exactly when the orientation character is
-(`TauCeti.RankOneLocalSystem.orientation_eq_one_iff_orientationCharacter_eq_one`), so it detects
-orientability: on a connected manifold it is trivial exactly when the manifold is orientable
-(`TauCeti.RankOneLocalSystem.orientation_eq_one_iff`). These coefficient laws are those of every
-rank-one local system of a `ℤˣ`-valued character
-(`TauCeti.RankOneLocalSystem.ofMonodromy_unitsMap_comp_eq_one_iff`).
+The character takes only the values $`\pm1`, so $`o_M` is its own inverse
+({forward}`TauCeti.RankOneLocalSystem.inv_orientation`). It is trivial on an orientable manifold
+({forward}`TauCeti.HomologicalOrientation.rankOneLocalSystem_orientation_eq_one`) and, since
+$`-1 = 1` there, over every ring in which $`2 = 0`
+({forward}`TauCeti.RankOneLocalSystem.orientation_eq_one_of_two_eq_zero`). Over a ring in which
+$`2 \ne 0` it is trivial exactly when the orientation character is
+({forward}`TauCeti.RankOneLocalSystem.orientation_eq_one_iff_orientationCharacter_eq_one`), so it
+detects orientability: on a connected manifold it is trivial exactly when the manifold is orientable
+({forward}`TauCeti.RankOneLocalSystem.orientation_eq_one_iff`). These coefficient laws are those of
+every rank-one local system of a $`\mathbb{Z}^x`-valued character
+({name}`TauCeti.RankOneLocalSystem.ofMonodromy_unitsMap_comp_eq_one_iff`).
 
 ## Main definitions
 
-* `TauCeti.RankOneLocalSystem.orientation`: the orientation local system `o_M` with coefficients
-  in `R`.
+* {forward}`TauCeti.RankOneLocalSystem.orientation`: the orientation local system $`o_M` with
+  coefficients in $`R`.
 
 ## Main results
 
-* `TauCeti.RankOneLocalSystem.monodromy_orientation`: the monodromy of `o_M` is the orientation
-  character.
-* `TauCeti.RankOneLocalSystem.inv_orientation`: `o_M⁻¹ = o_M`.
-* `TauCeti.RankOneLocalSystem.orientation_eq_one_iff_orientationCharacter_eq_one`: over a ring
-  with `2 ≠ 0`, `o_M` is trivial exactly when the orientation character is.
-* `TauCeti.RankOneLocalSystem.orientation_eq_one_iff`: over a ring with `2 ≠ 0`, `o_M` is trivial
-  exactly when the connected manifold `M` is orientable.
+* {forward}`TauCeti.RankOneLocalSystem.monodromy_orientation`: the monodromy of $`o_M` is the
+  orientation character.
+* {forward}`TauCeti.RankOneLocalSystem.inv_orientation`: $`o_M^{-1} = o_M`.
+* {forward}`TauCeti.RankOneLocalSystem.orientation_eq_one_iff_orientationCharacter_eq_one`: over a
+  ring with $`2 \ne 0`, $`o_M` is trivial exactly when the orientation character is.
+* {forward}`TauCeti.RankOneLocalSystem.orientation_eq_one_iff`: over a ring with $`2 \ne 0`, $`o_M`
+  is trivial exactly when the connected manifold $`M` is orientable.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 and Section 3.H, local coefficients.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.3 and §4.1.
@@ -71,9 +76,10 @@ variable {M E : Type w} [TopologicalSpace M] [T2Space M]
 
 namespace RankOneLocalSystem
 
-/-- The **orientation local system** `o_M` of a manifold `M` of dimension `d`, with coefficients
-in a commutative ring `R`, as a rank-one DG local system on `(M, x)`: its monodromy is the
-orientation character `π₁(M, x) →* ℤˣ` read in `Rˣ`. -/
+/-- The *orientation local system* $`o_M` of a manifold {lean}`M` of dimension {lean}`d`, with
+coefficients in a commutative ring {lean}`R`, as a rank-one DG local system on $`(M, x)`: its
+monodromy is the orientation character (a monoid homomorphism from $`\pi_1(M, x)` to
+$`\mathbb{Z}^\times`) read in $`R^x`. -/
 def orientation (hd : finrank ℝ E = d) (x : M) : RankOneLocalSystem M x R :=
   ofMonodromy ((Units.map (Int.castRingHom R).toMonoidHom).comp (orientationCharacter hd x))
 
@@ -100,8 +106,8 @@ theorem orientation_ρ_apply (hd : finrank ℝ E = d) {x : M} (γ : MooreLoopSpa
         (orientationCharacter hd x (MooreLoopSpace.fundamentalGroupHom x γ)) :=
   ofMonodromy_unitsMap_comp_ρ_apply _ γ
 
-/-- **The orientation local system is its own inverse**, since the orientation character takes
-only the values `±1`. -/
+/-- *The orientation local system is its own inverse*, since the orientation character takes
+only the values $`\pm1`. -/
 @[simp]
 theorem inv_orientation (hd : finrank ℝ E = d) (x : M) :
     (orientation R hd x)⁻¹ = orientation R hd x :=
@@ -114,20 +120,21 @@ theorem orientation_mul_self (hd : finrank ℝ E = d) (x : M) :
   nth_rw 1 [← inv_orientation hd x]
   exact inv_mul_cancel _
 
-/-- **Over a ring of characteristic two the orientation local system is trivial**: there `-1 = 1`,
+/-- *Over a ring of characteristic two the orientation local system is trivial*: there $`-1 = 1`,
 so every sign acts trivially. -/
 theorem orientation_eq_one_of_two_eq_zero (h : (2 : R) = 0) (hd : finrank ℝ E = d) (x : M) :
     orientation R hd x = 1 :=
   (ofMonodromy_unitsMap_comp_eq_one_iff _).2 (.inr h)
 
-/-- Over a ring in which `2 ≠ 0`, the orientation local system is trivial exactly when the
+/-- Over a ring in which $`2 \ne 0`, the orientation local system is trivial exactly when the
 orientation character is trivial. -/
 theorem orientation_eq_one_iff_orientationCharacter_eq_one (h : (2 : R) ≠ 0)
     (hd : finrank ℝ E = d) (x : M) : orientation R hd x = 1 ↔ orientationCharacter hd x = 1 :=
   (ofMonodromy_unitsMap_comp_eq_one_iff _).trans (or_iff_left h)
 
-/-- **The orientation local system is defined over `ℤ`**: extending its coefficients along a ring
-homomorphism `φ : R →+* R'` gives the orientation local system with coefficients in `R'`. -/
+/-- *The orientation local system is defined over $`\mathbb{Z}`*: extending its coefficients along a
+ring homomorphism {lean}`φ : R →+* R'` gives the orientation local system with coefficients in
+{lean}`R'`. -/
 @[simp]
 theorem mapRingHom_orientation {R' : Type*} [CommRing R'] (φ : R →+* R') (hd : finrank ℝ E = d)
     (x : M) : mapRingHom φ (orientation R hd x) = orientation R' hd x :=
@@ -135,7 +142,7 @@ theorem mapRingHom_orientation {R' : Type*} [CommRing R'] (φ : R →+* R') (hd 
 
 end RankOneLocalSystem
 
-/-- **The orientation local system of an orientable manifold is trivial**, with coefficients in
+/-- *The orientation local system of an orientable manifold is trivial*, with coefficients in
 every commutative ring. -/
 theorem HomologicalOrientation.rankOneLocalSystem_orientation_eq_one
     (o : HomologicalOrientation M E d) (hd : finrank ℝ E = d) (x : M) :
@@ -148,7 +155,7 @@ namespace RankOneLocalSystem
 
 variable {R}
 
-/-- **The orientation local system detects orientability**: over a ring in which `2 ≠ 0`, the
+/-- *The orientation local system detects orientability*: over a ring in which $`2 \ne 0`, the
 orientation local system of a connected manifold is trivial exactly when the manifold is
 orientable. -/
 theorem orientation_eq_one_iff [ConnectedSpace M] (h : (2 : R) ≠ 0) (hd : finrank ℝ E = d)

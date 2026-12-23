@@ -10,37 +10,44 @@ public import TauCeti.Topology.MetricSpace.Lebesgue
 public import Mathlib.CategoryTheory.Functor.OfSequence
 import TauCeti.Topology.Path.Basic
 import TauCeti.Topology.UnitInterval.Contractible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing functors out of the fundamental groupoid
 
-Let `U : ι → Set X` be a family of subsets such that every point of `X` has some `U i` as a
-neighbourhood, and let `F i` be functors, with values in any category, out of the fundamental
-groupoids of the sets `U i`, which agree on the fundamental groupoids of the pairwise
-intersections `U i ∩ U j`. This file constructs the functor `TauCeti.FundamentalGroupoid.glue`
-out of the fundamental groupoid of `X` which restricts to every `F i`. Together with the
-uniqueness statement `TauCeti.FundamentalGroupoid.functor_ext`, this is the universal property
-behind the groupoid Seifert--van Kampen theorem; no connectedness assumption is made on the sets
-`U i` or on their intersections.
+Let $`U : \iota \to \operatorname{Set}(X)` be a family of subsets such that every point of $`X` has
+some $`U(i)` as a neighbourhood, and let $`F(i)` be functors, with values in any category, out of
+the fundamental groupoids of the sets $`U(i)`, which agree on the fundamental groupoids of the
+pairwise intersections $`U i \cap U j`. This file constructs the functor
+{forward}`TauCeti.FundamentalGroupoid.glue` out of the fundamental groupoid of $`X` which restricts
+to every $`F(i)`. Together with the uniqueness statement
+{name}`TauCeti.FundamentalGroupoid.functor_ext`, this is the universal property behind the groupoid
+Seifert--van Kampen theorem; no connectedness assumption is made on the sets $`U(i)` or on their
+intersections.
 
-The covering hypothesis holds for every open cover of `X`, and more generally for every family
-whose interiors cover `X`. To define a functor out of the fundamental groupoid of `X`, it
-therefore suffices to give compatible functors out of the fundamental groupoids of the members
-of such a cover; `map_subtypeVal_comp_glue` and `glue_obj_mk` compute the result on each member.
-This is how `TauCeti.FundamentalGroupoid.isColimitCechCocone` constructs the functor induced by
-a cocone over the Čech diagram of an open cover.
+The covering hypothesis holds for every open cover of $`X`, and more generally for every family
+whose interiors cover $`X`. To define a functor out of the fundamental groupoid of $`X`, it
+therefore suffices to give compatible functors out of the fundamental groupoids of the members of
+such a cover;
+{forward (full := TauCeti.FundamentalGroupoid.map_subtypeVal_comp_glue)}`map_subtypeVal_comp_glue`
+and {forward (full := TauCeti.FundamentalGroupoid.glue_obj_mk)}`glue_obj_mk` compute the result on
+each member. This is how
+{name (scope := "TauCeti.AlgebraicTopology.FundamentalGroupoid.Cech.Colimit")}`TauCeti.FundamentalGroupoid.isColimitCechCocone`
+constructs the functor induced by a cocone over the Čech diagram of an open cover.
 
 ## Main declarations
 
-* `TauCeti.FundamentalGroupoid.glue`: the functor glued from the functors `F i`.
-* `TauCeti.FundamentalGroupoid.map_subtypeVal_comp_glue`: the glued functor restricts to `F i`
-  on the fundamental groupoid of `U i`.
-* `TauCeti.FundamentalGroupoid.eq_glue`: it is the only functor with this property.
+* {forward}`TauCeti.FundamentalGroupoid.glue`: the functor glued from the functors $`F(i)`.
+* {forward}`TauCeti.FundamentalGroupoid.map_subtypeVal_comp_glue`: the glued functor restricts to
+  $`F(i)` on the fundamental groupoid of $`U(i)`.
+* {forward}`TauCeti.FundamentalGroupoid.eq_glue`: it is the only functor with this property.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, 3rd ed., Section 6.7.
-* A. Hatcher, *Algebraic Topology*, Section 1.2, proof of Theorem 1.20.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Section 6.7.
+* A. Hatcher, _Algebraic Topology_, Section 1.2, proof of Theorem 1.20.
 -/
 
 public section
@@ -59,8 +66,8 @@ variable {X : Type*} [TopologicalSpace X] {ι : Type*} {U : ι → Set X}
 
 section Partition
 
-/-- The `k`-th point of the uniform partition of the unit interval into `N` pieces; for
-`N ≠ 0` it is constant at `1` from `k = N` on. -/
+/-- The {lean}`k`-th point of the uniform partition of the unit interval into {lean}`N` pieces; for
+$`N \ne 0` it is constant at $`1` from $`k = N` on. -/
 private def pt (N k : ℕ) : I := Set.Icc.addNSMul zero_le_one (1 / N : ℝ) k
 
 private lemma coe_pt {N k : ℕ} (hk : k ≤ N) : (pt N k : ℝ) = k / N := by
@@ -165,8 +172,8 @@ private lemma trans_subpath_right {x y z : X} (γ : Path x y) (δ : Path y z) {N
   field_simp
   ring
 
-/-- A path traced by a homotopy of paths: the `k`-th partition point, while the homotopy
-parameter runs through the `l`-th piece of the uniform partition into `N` pieces. -/
+/-- A path traced by a homotopy of paths: the {lean}`k`-th partition point, while the homotopy
+parameter runs through the {lean}`l`-th piece of the uniform partition into {lean}`N` pieces. -/
 private def colSeg {x y : X} {p q : Path x y} (H : p.Homotopy q) (N l k : ℕ) :
     Path (H.eval (pt N l) (pt N k)) (H.eval (pt N (l + 1)) (pt N k)) where
   toFun u := H (Icc.convexComb (pt N l) (pt N (l + 1)) u, pt N k)
@@ -181,8 +188,8 @@ variable (hU : ∀ x, ∃ i, U i ∈ 𝓝 x)
 section Fine
 
 variable (U) in
-/-- `γ` maps every piece of the uniform partition of the unit interval into `N` pieces into a
-single member of `U`. -/
+/-- {lean}`γ` maps every piece of the uniform partition of the unit interval into {lean}`N` pieces
+into a single member of {lean}`U`. -/
 private def IsFine {x y : X} (γ : Path x y) (N : ℕ) : Prop :=
   ∀ k, ∃ i, ∀ t ∈ Icc (pt N k) (pt N (k + 1)), γ t ∈ U i
 
@@ -228,7 +235,7 @@ variable (F : ∀ i, _root_.FundamentalGroupoid (U i) ⥤ D)
   (hF : ∀ i j, map (ContinuousMap.inclusion (inter_subset_left : U i ∩ U j ⊆ U i)) ⋙ F i =
     map (ContinuousMap.inclusion (inter_subset_right : U i ∩ U j ⊆ U j)) ⋙ F j)
 
-/-- The object of `D` assigned to a point, through a chosen member of the cover. -/
+/-- The object of {lean}`D` assigned to a point, through a chosen member of the cover. -/
 private def glueObj (x : X) : D :=
   (F (hU x).choose).obj (mk ⟨x, mem_of_mem_nhds (hU x).choose_spec⟩)
 
@@ -238,7 +245,7 @@ private lemma obj_eq (i : ι) {x : X} (hx : x ∈ U i) :
     (F i).obj (mk ⟨x, hx⟩) = glueObj hU F x :=
   Functor.congr_obj (hF i (hU x).choose) (mk ⟨x, hx, mem_of_mem_nhds (hU x).choose_spec⟩)
 
-/-- The value of the local functor `F i` on a path lying in `U i`. -/
+/-- The value of the local functor {lean}`F i` on a path lying in {lean}`U i`. -/
 private def locVal (i : ι) {x y : X} (P : Path x y) (hP : ∀ t, P t ∈ U i) :
     glueObj hU F x ⟶ glueObj hU F y :=
   eqToHom (obj_eq hU F hF i (P.source ▸ hP 0)).symm ≫
@@ -293,8 +300,8 @@ private lemma locVal_trans (i : ι) {x y z : X} (P : Path x y) (Q : Path y z)
   rw [← comp_eq, Functor.map_comp]
   simp
 
-/-- Local values compose along a relation `[P] ⬝ [Q] = [R]` between the homotopy classes of the
-restrictions of the paths to `U i`. -/
+/-- Local values compose along a relation $`[P] \cdot [Q] = [R]` between the homotopy classes of the
+restrictions of the paths to {lean}`U i`. -/
 private lemma locVal_comp_eq_of_trans (i : ι) {x y z : X} (P : Path x y) (Q : Path y z)
     (R : Path x z) (hP : ∀ t, P t ∈ U i) (hQ : ∀ t, Q t ∈ U i) (hR : ∀ t, R t ∈ U i)
     (h : Path.Homotopic.Quotient.trans
@@ -321,9 +328,9 @@ private lemma locVal_congr (i : ι) {x y x' y' : X} (P : Path x y) (Q : Path x' 
   obtain rfl : P = Q := Path.ext (funext h)
   simp
 
-/-- The square relation for the local values along a homotopy of maps `f₀ ≃ f₁ : Y → U i`: the
-paths `P`, `Q`, `R`, `S` in `X` are the images of the four sides of the naturality square of
-`p : Path y₁ y₂` and `K`. -/
+/-- The square relation for the local values along a homotopy of maps $`f_0 \simeq f_1 : Y \to U i`:
+the paths {lean}`P`, {lean}`Q`, {lean}`R`, {lean}`S` in {lean}`X` are the images of the four sides
+of the naturality square of {lean}`p : Path y₁ y₂` and {lean}`K`. -/
 private lemma locVal_comm_of_homotopy (i : ι) {Y : Type*} [TopologicalSpace Y]
     {f₀ f₁ : C(Y, U i)} (K : f₀.Homotopy f₁) {y₁ y₂ : Y} (p : Path y₁ y₂)
     {a b c d : X} (P : Path a b) (Q : Path b c) (R : Path a d) (S : Path d c)
@@ -386,9 +393,9 @@ private lemma pathVal_eq_eqToHom {x y : X} (P : Path x y) (hP : ∃ i, ∀ t, P 
   rw [pathVal_eq hU F hF i P _ hi]
   exact locVal_eq_eqToHom hU F hF i P hi hconst
 
-/-- Local values compose along subpaths inside one member of the cover: for any `a`, `b`, `c` in
-`[lo, hi]`, the value on `γ|[a, b]` followed by the value on `γ|[b, c]` is the value on
-`γ|[a, c]`. -/
+/-- Local values compose along subpaths inside one member of the cover: for any {lean}`a`,
+{lean}`b`, {lean}`c` in {lean}`[lo, hi]`, the value on $`\gamma|[a, b]` followed by the value on
+$`\gamma|[b, c]` is the value on $`\gamma|[a, c]`. -/
 private lemma pathVal_subpath_trans {x y : X} (γ : Path x y) (i : ι) {lo hi : I}
     (hγ : ∀ t ∈ Icc lo hi, γ t ∈ U i) {a b c : I} (ha : a ∈ Icc lo hi) (hb : b ∈ Icc lo hi)
     (hc : c ∈ Icc lo hi) (hab : ∃ i, ∀ t, γ.subpath a b t ∈ U i)
@@ -428,13 +435,15 @@ private lemma pathVal_congr {x y x' y' : X} (P : Path x y) (Q : Path x' y') (hx 
   rw [pathVal_eq hU F hF i P hP fun t ↦ h t ▸ hi t, pathVal_eq hU F hF i Q _ hi]
   exact locVal_congr hU F hF i P Q hx hy h _ hi
 
-/-- The value of `γ` on the `k`-th piece of the uniform partition into `N` pieces. -/
+/-- The value of {lean}`γ` on the {lean}`k`-th piece of the uniform partition into {lean}`N` pieces.
+-/
 private def segVal {x y : X} (γ : Path x y) {N : ℕ} (h : IsFine U γ N) (k : ℕ) :
     glueObj hU F (γ (pt N k)) ⟶ glueObj hU F (γ (pt N (k + 1))) :=
   pathVal hU F hF (γ.subpath (pt N k) (pt N (k + 1))) (h.subpath_mem k)
 
-/-- On a run of partition points inside an interval which `γ` maps into one member of the cover,
-the composite of the segment values is the value of the subpath between the extreme points. -/
+/-- On a run of partition points inside an interval which {lean}`γ` maps into one member of the
+cover, the composite of the segment values is the value of the subpath between the extreme points.
+-/
 private lemma map_segVal_eq {x y : X} (γ : Path x y) {N : ℕ} (h : IsFine U γ N) (i : ι)
     {lo hi : I} (hγ : ∀ t ∈ Icc lo hi, γ t ∈ U i) {a b : ℕ} (hab : a ≤ b)
     (hpt : ∀ j, a ≤ j → j ≤ b → pt N j ∈ Icc lo hi) :
@@ -453,7 +462,7 @@ private lemma map_segVal_eq {x y : X} (γ : Path x y) {N : ℕ} (h : IsFine U γ
       pathVal_subpath_trans hU F hF γ i hγ (hpt a le_rfl (by omega)) (hpt b hab (by omega))
         (hpt (b + 1) (by omega) le_rfl)]
 
-/-- The value of `γ` computed along the uniform partition into `N` pieces. -/
+/-- The value of {lean}`γ` computed along the uniform partition into {lean}`N` pieces. -/
 private def liftN {x y : X} (γ : Path x y) {N : ℕ} (h : IsFine U γ N) (hN : N ≠ 0) :
     glueObj hU F x ⟶ glueObj hU F y :=
   eqToHom (by rw [pt_zero, γ.source]) ≫
@@ -654,12 +663,12 @@ private lemma lift_eq_of_homotopy {x y : X} {p q : Path x y} (H : p.Homotopy q) 
       rw [lift_eq_liftN hU F hF _ (hrow 0) hN, lift_eq_liftN hU F hF _ (hrow N) hN, hall N]
     _ = lift hU F hF q := by rw [pt_self hN, Path.Homotopy.eval_one]
 
-/-- **Gluing functors out of fundamental groupoids.** Let every point of `X` have some `U i` as a
-neighbourhood, and let `F i` be functors out of the fundamental groupoids of the sets `U i` which
-agree on the fundamental groupoids of the pairwise intersections. This is the functor out of the
-fundamental groupoid of `X` which restricts to every `F i`
-(`TauCeti.FundamentalGroupoid.map_subtypeVal_comp_glue`); it is the unique such functor
-(`TauCeti.FundamentalGroupoid.eq_glue`). -/
+/-- *Gluing functors out of fundamental groupoids.* Let every point of {lean}`X` have some $`U(i)`
+as a neighbourhood, and let $`F(i)` be functors out of the fundamental groupoids of the sets $`U(i)`
+which agree on the fundamental groupoids of the pairwise intersections. This is the functor out of
+the fundamental groupoid of {lean}`X` which restricts to every $`F(i)`
+({forward}`TauCeti.FundamentalGroupoid.map_subtypeVal_comp_glue`); it is the unique such functor
+({forward}`TauCeti.FundamentalGroupoid.eq_glue`). -/
 def glue : _root_.FundamentalGroupoid X ⥤ D where
   obj x := glueObj hU F x.as
   map {x y} := Quotient.lift (lift hU F hF (x := x.as) (y := y.as))
@@ -669,7 +678,7 @@ def glue : _root_.FundamentalGroupoid X ⥤ D where
     rintro _ _ _ ⟨γ⟩ ⟨δ⟩
     exact lift_trans hU F hF γ δ
 
-/-- The glued functor restricts to `F i` on the fundamental groupoid of `U i`. -/
+/-- The glued functor restricts to {lean}`F i` on the fundamental groupoid of {lean}`U i`. -/
 @[simp] theorem map_subtypeVal_comp_glue (i : ι) :
     map (ContinuousMap.subtypeVal (U i)) ⋙ glue hU F hF = F i := by
   refine CategoryTheory.Functor.ext (fun a ↦ (obj_eq hU F hF i a.as.property).symm) fun a b γ ↦ ?_
@@ -687,13 +696,13 @@ def glue : _root_.FundamentalGroupoid X ⥤ D where
   -- value `lift hU F hF γ'` of the image path `γ'`.
   exact (lift_eq_locVal hU F hF γ' i hγ').trans key
 
-/-- On objects, the glued functor agrees with each `F i`. -/
+/-- On objects, the glued functor agrees with each {lean}`F i`. -/
 theorem glue_obj_mk (i : ι) {x : X} (hx : x ∈ U i) :
     (glue hU F hF).obj (mk x) = (F i).obj (mk ⟨x, hx⟩) :=
   Functor.congr_obj (map_subtypeVal_comp_glue hU F hF i) (mk ⟨x, hx⟩)
 
-/-- A functor out of the fundamental groupoid of `X` which restricts to `F i` on the fundamental
-groupoid of every `U i` is the glued functor. -/
+/-- A functor out of the fundamental groupoid of {lean}`X` which restricts to $`F(i)` on the
+fundamental groupoid of every $`U(i)` is the glued functor. -/
 theorem eq_glue {G : _root_.FundamentalGroupoid X ⥤ D}
     (hG : ∀ i, map (ContinuousMap.subtypeVal (U i)) ⋙ G = F i) : G = glue hU F hF :=
   functor_ext hU fun i ↦ (hG i).trans (map_subtypeVal_comp_glue hU F hF i).symm

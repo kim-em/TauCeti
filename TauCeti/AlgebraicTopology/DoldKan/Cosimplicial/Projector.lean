@@ -8,41 +8,44 @@ module
 public import Mathlib.AlgebraicTopology.DoldKan.Degeneracies
 public import Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence
 public import TauCeti.AlgebraicTopology.AlternatingCofaceMapComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dold–Kan projector of a cosimplicial object
 
 For a simplicial object in a preadditive category, Mathlib constructs the idempotent endomorphism
-`AlgebraicTopology.DoldKan.PInfty` of the alternating face map complex. It is homotopic to the
+{name}`AlgebraicTopology.DoldKan.PInfty` of the alternating face map complex. It is homotopic to the
 identity and it kills the degenerate simplices.
 
-This file gives the cosimplicial counterpart. A cosimplicial object `X` of a preadditive category
-`C` is a simplicial object of `Cᵒᵖ`, and the differential of the alternating coface map complex
-of `X` is the opposite of the differential of the alternating face map complex of that simplicial
-object (Mathlib's `AlgebraicTopology.AlternatingCofaceMapComplex.d_eq_unop_d`). Taking the
-opposite of Mathlib's projector therefore gives an endomorphism
-`AlgebraicTopology.AlternatingCofaceMapComplex.PInfty X` of the alternating coface map complex
-of `X`. It is an idempotent cochain map, homotopic to the identity. Its values are
-killed by every codegeneracy, and it fixes whatever every codegeneracy kills. For a cosimplicial
-module, its image in each degree is thus the submodule of normalized cochains, the intersection of
-the kernels of the codegeneracies, and the homotopy shows that the normalized cochains compute the
-same cohomology as all cochains.
+This file gives the cosimplicial counterpart. A cosimplicial object $`X` of a preadditive category
+$`C` is a simplicial object of $`C^{\mathrm{op}}`, and the differential of the alternating coface
+map complex of $`X` is the opposite of the differential of the alternating face map complex of that
+simplicial object (Mathlib's {name}`AlgebraicTopology.AlternatingCofaceMapComplex.d_eq_unop_d`).
+Taking the opposite of Mathlib's projector therefore gives an endomorphism
+{forward}`AlgebraicTopology.AlternatingCofaceMapComplex.PInfty` of the alternating coface map
+complex of $`X`. It is an idempotent cochain map, homotopic to the identity. Its values are killed
+by every codegeneracy, and it fixes whatever every codegeneracy kills. For a cosimplicial module,
+its image in each degree is thus the submodule of normalized cochains, the intersection of the
+kernels of the codegeneracies, and the homotopy shows that the normalized cochains compute the same
+cohomology as all cochains.
 
 ## Main declarations
 
-* `AlgebraicTopology.AlternatingCofaceMapComplex.PInfty`: the projector, as a cochain map.
-* `AlgebraicTopology.AlternatingCofaceMapComplex.PInfty_f_comp_σ`: the codegeneracies vanish on
-  its values.
-* `AlgebraicTopology.AlternatingCofaceMapComplex.comp_PInfty_f_eq_self_iff`: a morphism into a
-  term of positive degree is fixed by the projector exactly when every codegeneracy kills it.
-* `AlgebraicTopology.AlternatingCofaceMapComplex.homotopyPInftyToId`: the projector is homotopic
-  to the identity.
+* {forward}`AlgebraicTopology.AlternatingCofaceMapComplex.PInfty`: the projector, as a cochain map.
+* {forward}`AlgebraicTopology.AlternatingCofaceMapComplex.PInfty_f_comp_σ`: the codegeneracies
+  vanish on its values.
+* {forward}`AlgebraicTopology.AlternatingCofaceMapComplex.comp_PInfty_f_eq_self_iff`: a morphism
+  into a term of positive degree is fixed by the projector exactly when every codegeneracy kills it.
+* {forward}`AlgebraicTopology.AlternatingCofaceMapComplex.homotopyPInftyToId`: the projector is
+  homotopic to the identity.
 
 ## References
 
-* Mathlib's `AlgebraicTopology.DoldKan.PInfty` and the files of
-  `Mathlib.AlgebraicTopology.DoldKan` (Joël Riou), which this file dualizes.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Section 8.3, for normalized complexes.
+* Mathlib's {name}`AlgebraicTopology.DoldKan.PInfty` and the files of Mathlib's Dold–Kan directory
+  (Mathlib/AlgebraicTopology/DoldKan) (Joël Riou), which this file dualizes.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Section 8.3, for normalized complexes.
 -/
 
 public noncomputable section
@@ -55,16 +58,18 @@ namespace AlgebraicTopology.AlternatingCofaceMapComplex
 
 variable {C : Type*} [Category* C] [Preadditive C]
 
-/-- A cosimplicial object of `C`, as a simplicial object of `Cᵒᵖ`. This is the simplicial object
-in terms of which Mathlib's `AlgebraicTopology.AlternatingCofaceMapComplex.d_eq_unop_d` expresses
-the differential of the alternating coface map complex. -/
+/-- A cosimplicial object of {lean}`C`, as a simplicial object of $`C^{\mathrm{op}}`. This is the
+simplicial object in terms of which Mathlib's
+{name}`AlgebraicTopology.AlternatingCofaceMapComplex.d_eq_unop_d` expresses the differential of the
+alternating coface map complex. -/
 private abbrev opSimplicial (X : CosimplicialObject C) : SimplicialObject Cᵒᵖ :=
   (cosimplicialSimplicialEquiv C).functor.obj (op X)
 
 variable (X : CosimplicialObject C)
 
-/-- The differential of the alternating coface map complex of `X` is the opposite of the
-differential of the alternating face map complex of `X`, seen as a simplicial object of `Cᵒᵖ`. -/
+/-- The differential of the alternating coface map complex of {lean}`X` is the opposite of the
+differential of the alternating face map complex of {lean}`X`, seen as a simplicial object of
+$`C^{\mathrm{op}}`. -/
 private lemma op_obj_d (n : ℕ) :
     (((alternatingCofaceMapComplex C).obj X).d n (n + 1)).op =
       ((alternatingFaceMapComplex Cᵒᵖ).obj (opSimplicial X)).d (n + 1) n := by
@@ -80,10 +85,10 @@ private def pInftyF (n : ℕ) :
     ((alternatingCofaceMapComplex C).obj X).X n ⟶ ((alternatingCofaceMapComplex C).obj X).X n :=
   ((DoldKan.PInfty (X := opSimplicial X)).f n).unop
 
-/-- The Dold–Kan projector of a cosimplicial object `X` of a preadditive category: the
-endomorphism of the alternating coface map complex of `X` that is, in each degree, the opposite
-of Mathlib's `AlgebraicTopology.DoldKan.PInfty` for `X` seen as a simplicial object of the
-opposite category. -/
+/-- The Dold–Kan projector of a cosimplicial object {lean}`X` of a preadditive category: the
+endomorphism of the alternating coface map complex of {lean}`X` that is, in each degree, the
+opposite of Mathlib's {name}`AlgebraicTopology.DoldKan.PInfty` for {lean}`X` seen as a simplicial
+object of the opposite category. -/
 def PInfty : (alternatingCofaceMapComplex C).obj X ⟶ (alternatingCofaceMapComplex C).obj X where
   f := pInftyF X
   comm' i j hij := by
@@ -159,7 +164,7 @@ private def homotopyHom (i j : ℕ) :
   ((DoldKan.homotopyPInftyToId (opSimplicial X)).hom j i).unop
 
 /-- The Dold–Kan projector of a cosimplicial object is homotopic to the identity: the opposite of
-Mathlib's `AlgebraicTopology.DoldKan.homotopyPInftyToId`. -/
+Mathlib's {name}`AlgebraicTopology.DoldKan.homotopyPInftyToId`. -/
 def homotopyPInftyToId : Homotopy (PInfty X) (𝟙 ((alternatingCofaceMapComplex C).obj X)) where
   hom := homotopyHom X
   zero i j hij :=

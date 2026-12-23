@@ -10,27 +10,30 @@ public import TauCeti.AlgebraicTopology.DGNerve.HornFilling
 import Mathlib.AlgebraicTopology.SimplicialSet.HornColimits
 import TauCeti.Data.Fin.SuccAbove
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded nerve is a quasicategory
 
-Every inner horn `Λ[n, k] ⟶ N_dg(C)` in the differential graded nerve of a dg category has a
-filler, so `TauCeti.dgNerve R C` is a quasicategory. The faces of the horn are glued into
-coherences on the horn: a coherence missing a vertex `l ≠ k` is read off the face opposite to `l`,
-extended degenerately to the whole simplex, and two faces give the same coherence because they
-agree on their common face. These coherences satisfy the dg nerve equation, since each of them
-lies in a face, so `TauCeti.DGNerve.Coherences.exists_simplex_of_horn` fills the horn. Outer horns
-do not fill in general.
+Every inner horn $`\Lambda[n, k] \to N_{dg}(C)` in the differential graded nerve of a dg category
+has a filler, so {name}`TauCeti.dgNerve` applied to $`R` and $`C` is a quasicategory. The faces of
+the horn are glued into coherences on the horn: a coherence missing a vertex $`l \ne k` is read off
+the face opposite to $`l`, extended degenerately to the whole simplex, and two faces give the same
+coherence because they agree on their common face. These coherences satisfy the dg nerve equation,
+since each of them lies in a face, so {name}`TauCeti.DGNerve.Coherences.exists_simplex_of_horn`
+fills the horn. Outer horns do not fill in general.
 
 ## Main results
 
-* `TauCeti.DGNerve.exists_coherences_of_faces`: simplices agreeing on their common faces glue to
-  coherences on the union of these faces.
-* `TauCeti.dgNerve.quasicategory`: the differential graded nerve is a quasicategory.
+* {forward}`TauCeti.DGNerve.exists_coherences_of_faces`: simplices agreeing on their common faces
+  glue to coherences on the union of these faces.
+* {forward}`TauCeti.dgNerve.quasicategory`: the differential graded nerve is a quasicategory.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Proposition 1.3.1.10.
+* J. Lurie, _Higher Algebra_, Proposition 1.3.1.10.
 -/
 
 public section
@@ -45,9 +48,9 @@ namespace DGNerve
 
 variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C] {n : ℕ}
 
-/-- Two faces `a < b` of a horn that agree on their common face give the same coherences away from
-`a` and `b`, once extended degenerately to the whole simplex along retractions `ρa` and `ρb` of
-the face maps. -/
+/-- Two faces $`a < b` of a horn that agree on their common face give the same coherences away from
+{lean}`a` and {lean}`b`, once extended degenerately to the whole simplex along retractions
+{lean}`ρa` and {lean}`ρb` of the face maps. -/
 private lemma map_coh_heq_of_retraction {a b : Fin (n + 3)} (hab : a < b)
     (ya yb : Simplex R C (n + 1))
     (hy : ya.map (SimplexCategory.δ (b.pred (Fin.ne_zero_of_lt hab))).toOrderHom =
@@ -84,7 +87,7 @@ private lemma map_coh_heq_of_retraction {a b : Fin (n + 3)} (hab : a < b)
     (h₂ j (hT j (Or.inr (Or.inl rfl))).1 (hT j (Or.inr (Or.inl rfl))).2)
     fun s hs ↦ h₂ s (hT' s hs).1 (hT' s hs).2
 
-/-- The extensions along the retractions `ρ l` of faces that agree on their common faces give
+/-- The extensions along the retractions $`\rho l` of faces that agree on their common faces give
 the same coherences away from both faces. -/
 private lemma coh_map_retraction_heq (P : Fin (n + 3) → Prop)
     (y : ∀ l, P l → Simplex R C (n + 1))
@@ -105,8 +108,8 @@ private lemma coh_map_retraction_heq (P : Fin (n + 3) → Prop)
   · exact (map_coh_heq_of_retraction hab _ _ (hy b a hb ha hab) (hρ b) (hρ a)
       (Fin.exists_orderHom_succAbove_eq _).choose_spec fun v hv ↦ (hT v hv).symm).symm
 
-/-- Glue the extended faces into coherences `f` on `X`: on a coherence missing a vertex `l`
-satisfying `P`, `f` is read off the face opposite to `l`. -/
+/-- Glue the extended faces into coherences $`f` on {lean}`X`: on a coherence missing a vertex $`l`
+satisfying {lean}`P`, $`f` is read off the face opposite to $`l`. -/
 private lemma exists_coherences_heq_map_retraction (P : Fin (n + 3) → Prop)
     (X : Fin (n + 3) → C) (y : ∀ l, P l → Simplex R C (n + 1))
     (ρ : Fin (n + 3) → Fin (n + 3) →o Fin (n + 2))
@@ -133,7 +136,7 @@ private lemma exists_coherences_heq_map_retraction (P : Fin (n + 3) → Prop)
   · exact ⟨Ne.symm hj, Ne.symm hlj⟩
   · exact ⟨fun h ↦ hS' (h ▸ hv), fun h ↦ hlS (h ▸ hv)⟩
 
-/-- On the face opposite to `l` the glued coherences are those of `y l`. -/
+/-- On the face opposite to {lean}`l` the glued coherences are those of {lean}`y l`. -/
 private lemma comap_heq_coh_of_heq_map_retraction (P : Fin (n + 3) → Prop) {X : Fin (n + 3) → C}
     (y : ∀ l, P l → Simplex R C (n + 1))
     (ρ : Fin (n + 3) → Fin (n + 3) →o Fin (n + 2))
@@ -181,7 +184,7 @@ private lemma dgDifferential_eq_boundary_of_comap_heq (P : Fin (n + 3) → Prop)
   rw [← Coherences.comap_apply f he hij' hS' hd', ← boundary_comap f he hij' hS' hd', hcomap]
   exact y'.dgDifferential_coh i' j' S' d hij' hS' hd'
 
-/-- A simplex agreeing with the glued coherences has the faces `y l`. -/
+/-- A simplex agreeing with the glued coherences has the faces {lean}`y l`. -/
 private lemma map_δ_eq_of_comap_heq (P : Fin (n + 3) → Prop) {X : Fin (n + 3) → C}
     (y : ∀ l, P l → Simplex R C (n + 1))
     (hX : ∀ l hl p, (y l hl).obj p = X (l.succAbove p)) (f : Coherences R X)
@@ -203,12 +206,13 @@ private lemma map_δ_eq_of_comap_heq (P : Fin (n + 3) → Prop) {X : Fin (n + 3)
   obtain ⟨s, -, hs⟩ := mem_image.1 h
   exact Fin.succAbove_ne l s hs
 
-/-- **Gluing faces into coherences**: `(n + 1)`-simplices `y l` of the differential graded nerve,
-for the vertices `l` satisfying `P`, with objects given by `X` and agreeing on their common faces,
-glue to coherences on `X`. These coherences are normalized at every vertex `i` such that some
-`l ≠ i` satisfies `P`, and satisfy the dg nerve equation for every coherence missing some vertex `l`
-satisfying `P`. An `(n + 2)`-simplex with objects `X` whose coherences agree with them on these
-coherences has the faces `y l`. -/
+/-- *Gluing faces into coherences*: $`(n + 1)`-simplices {lean}`y` at $`l` of the differential
+graded nerve, for the vertices $`l` satisfying {lean}`P`, with objects given by {lean}`X` and
+agreeing on their common faces, glue to coherences on {lean}`X`. These coherences are normalized at
+every vertex $`i` such that some $`l \ne i` satisfies {lean}`P`, and satisfy the dg nerve equation
+for every coherence missing some vertex $`l` satisfying {lean}`P`. An $`(n + 2)`-simplex with
+objects {lean}`X` whose coherences agree with them on these coherences has the faces {lean}`y` at
+$`l`. -/
 theorem exists_coherences_of_faces (P : Fin (n + 3) → Prop) (X : Fin (n + 3) → C)
     (y : ∀ l, P l → Simplex R C (n + 1)) (hX : ∀ l hl p, (y l hl).obj p = X (l.succAbove p))
     (hy : ∀ a b (ha : P a) (hb : P b) (hab : a < b),
@@ -238,7 +242,7 @@ end DGNerve
 
 open DGNerve SSet
 
-/-- **The differential graded nerve is a quasicategory**: every inner horn in it has a filler. -/
+/-- *The differential graded nerve is a quasicategory*: every inner horn in it has a filler. -/
 instance dgNerve.quasicategory (R : Type v) [CommRing R] (C : Type u) [DGCategory R C] :
     (dgNerve R C).Quasicategory where
   hornFilling' n k σ₀ hk₀ hkn := by

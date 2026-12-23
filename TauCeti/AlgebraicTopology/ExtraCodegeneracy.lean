@@ -8,55 +8,71 @@ module
 public import Mathlib.AlgebraicTopology.ExtraDegeneracy
 public import TauCeti.Algebra.Homology.Homotopy
 public import TauCeti.AlgebraicTopology.AlternatingCofaceMapComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmented cosimplicial objects with an extra codegeneracy
 
-An extra codegeneracy on an augmented cosimplicial object `X` consists of a retraction
-`s' : X.right ^⦋0⦌ ⟶ X.left` of the augmentation and maps `s n : X.right ^⦋n + 1⦌ ⟶ X.right ^⦋n⦌`
-which behave formally like a codegeneracy `σ (-1)`: they split the zeroth cofaces and commute
-with the other cofaces and codegeneracies. This is the cosimplicial dual of Mathlib's
-`SimplicialObject.Augmented.ExtraDegeneracy` (due to Joël Riou), whose definitions and proofs
-this file follows.
+An extra codegeneracy on an augmented cosimplicial object $`X` consists of a retraction
+$`s' : \operatorname{right}(X)^{[0]} \to \operatorname{left}(X)` of the augmentation and maps
+$`s(n) : \operatorname{right}(X)^{[n + 1]} \to \operatorname{right}(X)^{[n]}` which behave formally
+like a codegeneracy $`\sigma (-1)`: they split the zeroth cofaces and commute with the other cofaces
+and codegeneracies. This is the cosimplicial dual of Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy)}`SimplicialObject.Augmented.ExtraDegeneracy`
+(due to Joël Riou), whose definitions and proofs this file follows.
 
 ## Main definitions
 
-* `CosimplicialObject.Augmented.ExtraCodegeneracy`: extra codegeneracies.
-* `ExtraCodegeneracy.map`: extra codegeneracies are preserved by any functor.
-* `ExtraCodegeneracy.ofIso`: extra codegeneracies are transported along isomorphisms.
-* `SimplicialObject.Augmented.ExtraDegeneracy.rightOp`: an extra degeneracy of an augmented
-  simplicial object is an extra codegeneracy of the opposite augmented cosimplicial object.
-  Composed with `ExtraCodegeneracy.map`, this turns an extra degeneracy into an extra
-  codegeneracy after applying a contravariant functor such as a `Hom` functor `Hom(-, Y)`.
-* `ExtraCodegeneracy.homotopyEquiv`: in a preadditive category with a zero object, the
-  augmentation `AlgebraicTopology.AlternatingCofaceMapComplex.ε` of an augmented cosimplicial
-  object with an extra codegeneracy is a homotopy equivalence from the augmentation object in
-  degree `0` to the alternating coface map complex. Its inverse is the retraction `s'` in degree
-  `0` and its contracting homotopy is `-s n` from degree `n + 1` to degree `n`
-  (`ExtraCodegeneracy.homotopyEquiv_inv`,
-  `ExtraCodegeneracy.homotopyEquiv_homotopyInvHomId_hom_succ`).
-* `ExtraCodegeneracy.homotopyEquivOfOpFunctor`: the same conclusion from an extra
-  codegeneracy of the reversal `CosimplicialObject.Augmented.opFunctor.obj X`, that is, from maps
-  splitting the *last* cofaces of `X` and a retraction of its augmentation which, once reversed,
-  satisfy all the identities of an extra codegeneracy, including those involving the
-  augmentation. It is transported along the sign comparison
-  `AlgebraicTopology.opFunctorCompAlternatingCofaceMapComplexIso`, which multiplies the
-  contracting homotopy by `(-1) ^ (n + 1)` in degree `n + 1`.
+* {forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy)}`CosimplicialObject.Augmented.ExtraCodegeneracy`:
+  extra codegeneracies.
+* {forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.map)}`ExtraCodegeneracy.map`:
+  extra codegeneracies are preserved by any functor.
+* {forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.ofIso)}`ExtraCodegeneracy.ofIso`:
+  extra codegeneracies are transported along isomorphisms.
+* {forward (full := CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.rightOp)}`SimplicialObject.Augmented.ExtraDegeneracy.rightOp`:
+  an extra degeneracy of an augmented simplicial object is an extra codegeneracy of the opposite
+  augmented cosimplicial object. Composed with
+  {forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.map)}`ExtraCodegeneracy.map`,
+  this turns an extra degeneracy into an extra codegeneracy after applying a contravariant functor
+  such as a $`\operatorname{Hom}` functor $`\operatorname{Hom}(-, Y)`.
+* {forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquiv)}`ExtraCodegeneracy.homotopyEquiv`:
+  in a preadditive category with a zero object, the augmentation
+  {name}`AlgebraicTopology.AlternatingCofaceMapComplex.ε` of an augmented cosimplicial object with
+  an extra codegeneracy is a homotopy equivalence from the augmentation object in degree $`0` to the
+  alternating coface map complex. Its inverse is the retraction
+  {forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.s')}`s'` in degree
+  $`0` and its contracting homotopy is $`-s(n)` from degree $`n + 1` to degree $`n`
+  ({forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquiv_inv)}`ExtraCodegeneracy.homotopyEquiv_inv`,
+  {forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquiv_homotopyInvHomId_hom_succ)}`ExtraCodegeneracy.homotopyEquiv_homotopyInvHomId_hom_succ`).
+* {forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.homotopyEquivOfOpFunctor)}`ExtraCodegeneracy.homotopyEquivOfOpFunctor`:
+  the same conclusion from an extra codegeneracy of the reversal the image
+  ({name}`CategoryTheory.Functor.obj`) of $`X` under
+  {name (full := CategoryTheory.CosimplicialObject.Augmented.opFunctor)}`CosimplicialObject.Augmented.opFunctor`,
+  that is, from maps splitting the _last_ cofaces of $`X` and a retraction of its augmentation
+  which, once reversed, satisfy all the identities of an extra codegeneracy, including those
+  involving the augmentation. It is transported along the sign comparison
+  {name}`AlgebraicTopology.opFunctorCompAlternatingCofaceMapComplexIso`, which multiplies the
+  contracting homotopy by $`(-1)^{n + 1}` in degree $`n + 1`.
 
 ## Implementation notes
 
-Unlike Mathlib's `SimplicialObject.Augmented`, the type `CosimplicialObject.Augmented` is not
-`@[implicit_reducible]`. A goal mentioning a projection such as `X.right` of an augmented
-cosimplicial object `X` is therefore not type-correct at the transparency used by `simp`, `dsimp`
-and `rw`, which fail on it (`simp made no progress`, with the note that the target is not
-type-correct under the `implicit` transparency level). Mathlib's dual proofs in
-`Mathlib.AlgebraicTopology.ExtraDegeneracy` close such goals by `simp`; here the proofs compose
-the component equations by hand instead.
+Unlike Mathlib's
+{name (full := CategoryTheory.SimplicialObject.Augmented)}`SimplicialObject.Augmented`, the type
+{name (full := CategoryTheory.CosimplicialObject.Augmented)}`CosimplicialObject.Augmented` is not
+{attr}`@[implicit_reducible]`. A goal mentioning a projection of an augmented
+cosimplicial object $`X`, such as its {name (full := CategoryTheory.Comma.right)}`right` component,
+is therefore not type-correct at the transparency used by {tactic}`simp`, {tactic}`dsimp` and
+{tactic}`rw`, which fail on it ({lit}`simp made no progress`, with the note that the target
+is not type-correct under the {name (full := Lean.Meta.TransparencyMode.implicit)}`implicit`
+transparency level). Mathlib's dual proofs in {module}`Mathlib.AlgebraicTopology.ExtraDegeneracy`
+close such goals by {tactic}`simp`; here the proofs compose the component equations by hand instead.
 
 ## References
 
-* [Paul G. Goerss, John F. Jardine, *Simplicial Homotopy Theory*][goerss-jardine-2009]
-* M. Barr, J. Beck, *Homology and standard constructions*, in *Seminar on Triples and
+* {cite "goerss-jardine-2009"}[Paul G. Goerss, John F. Jardine, _Simplicial Homotopy Theory_]
+* M. Barr, J. Beck, _Homology and standard constructions_, in *Seminar on Triples and
   Categorical Homology Theory*, Lecture Notes in Math. 80 (1969), §1.
 -/
 
@@ -72,12 +88,15 @@ namespace CategoryTheory.CosimplicialObject.Augmented
 
 variable {C : Type u} [Category.{v} C]
 
-/-- An extra codegeneracy of an augmented cosimplicial object `X`: a retraction `s'` of the
-augmentation in degree `0` and maps `s n` which formally behave like a codegeneracy `σ (-1)`.
-This is the cosimplicial dual of `SimplicialObject.Augmented.ExtraDegeneracy`. -/
+/-- An extra codegeneracy of an augmented cosimplicial object {lean}`X`: a retraction
+{forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.s')}`s'` of the
+augmentation in degree $`0` and maps
+{forward (full := CategoryTheory.CosimplicialObject.Augmented.ExtraCodegeneracy.s)}`s` $`n` which
+formally behave like a codegeneracy $`\sigma (-1)`. This is the cosimplicial dual of
+{name}`SimplicialObject.Augmented.ExtraDegeneracy`. -/
 @[ext]
 structure ExtraCodegeneracy (X : CosimplicialObject.Augmented C) where
-  /-- a retraction of the augmentation in degree `0` -/
+  /-- a retraction of the augmentation in degree $`0` -/
   s' : X.right.obj ⦋0⦌ ⟶ X.left
   /-- the extra codegeneracy -/
   s : ∀ n : ℕ, X.right.obj ⦋n + 1⦌ ⟶ X.right.obj ⦋n⦌
@@ -94,8 +113,9 @@ attribute [reassoc (attr := simp)] ε_comp_s' δ₀_comp_s
 
 variable {X : CosimplicialObject.Augmented C}
 
-/-- If `ed` is an extra codegeneracy of `X` and `F : C ⥤ D` is a functor, then `ed.map F` is an
-extra codegeneracy of the augmented cosimplicial object in `D` obtained by applying `F` to `X`. -/
+/-- If {lean}`ed` is an extra codegeneracy of {lean}`X` and {lean}`F : C ⥤ D` is a functor, then
+{lean}`ed.map F` is an extra codegeneracy of the augmented cosimplicial object in {lean}`D` obtained
+by applying {lean}`F` to {lean}`X`. -/
 def map {D : Type*} [Category D] (ed : ExtraCodegeneracy X) (F : C ⥤ D) :
     ExtraCodegeneracy (((whiskering C D).obj F).obj X) where
   s' := F.map ed.s'
@@ -122,9 +142,9 @@ lemma map_s' {D : Type*} [Category D] (ed : ExtraCodegeneracy X) (F : C ⥤ D) :
 lemma map_s {D : Type*} [Category D] (ed : ExtraCodegeneracy X) (F : C ⥤ D) (n : ℕ) :
     (ed.map F).s n = F.map (ed.s n) := (rfl)
 
-/-- If `ed` is an extra codegeneracy of `X` and `e : X ≅ Y` is an isomorphism of augmented
-cosimplicial objects, then `ed.ofIso e` is the extra codegeneracy of `Y` obtained by conjugating
-`ed` with the components of `e`. -/
+/-- If {lean}`ed` is an extra codegeneracy of {lean}`X` and $`e : X \cong Y` is an isomorphism of
+augmented cosimplicial objects, then {lean}`ed.ofIso e` is the extra codegeneracy of {lean}`Y`
+obtained by conjugating {lean}`ed` with the components of {lean}`e`. -/
 def ofIso {Y : CosimplicialObject.Augmented C} (e : X ≅ Y) (ed : ExtraCodegeneracy X) :
     ExtraCodegeneracy Y where
   s' := e.inv.right.app ⦋0⦌ ≫ ed.s' ≫ e.hom.left
@@ -157,8 +177,8 @@ section Preadditive
 
 variable [Preadditive C]
 
-/-- In degree `0`, the first differential followed by the extra codegeneracy is the identity minus
-the retraction `s'` followed by the augmentation. -/
+/-- In degree $`0`, the first differential followed by the extra codegeneracy is the identity minus
+the retraction {name}`s'` followed by the augmentation. -/
 lemma objD_zero_comp_s_zero (ed : ExtraCodegeneracy X) :
     AlternatingCofaceMapComplex.objD X.right 0 ≫ ed.s 0 = 𝟙 _ - ed.s' ≫ X.hom.app ⦋0⦌ := by
   simp [Fin.sum_univ_two, sub_eq_add_neg, ed.δ₁_comp_s₀]
@@ -175,8 +195,8 @@ lemma objD_succ_comp_s_add_s_comp_objD (ed : ExtraCodegeneracy X) (n : ℕ) :
     Finset.sum_neg_distrib]
   abel
 
-/-- The homotopy identity in degree `0`, from the contraction identity in degree `0`. It is
-stated for a plain cosimplicial object `Y`, so that its computations do not pass through the
+/-- The homotopy identity in degree $`0`, from the contraction identity in degree $`0`. It is
+stated for a plain cosimplicial object {lean}`Y`, so that its computations do not pass through the
 projections of augmented objects. -/
 private lemma sub_id_eq_d_zero_comp_neg {Y : CosimplicialObject C} {A : C}
     (s₀ : Y.obj ⦋1⦌ ⟶ Y.obj ⦋0⦌) (e : A ⟶ Y.obj ⦋0⦌) (s' : Y.obj ⦋0⦌ ⟶ A)
@@ -210,8 +230,8 @@ private lemma zero_sub_id_eq_d_comp_neg_add {Y : CosimplicialObject C}
 
 variable [HasZeroObject C]
 
-/-- The retraction `s'` of an extra codegeneracy, as a cochain map to the augmentation object in
-degree `0`, is a left inverse of the augmentation cochain map. -/
+/-- The retraction {name}`s'` of an extra codegeneracy, as a cochain map to the augmentation object
+in degree $`0`, is a left inverse of the augmentation cochain map. -/
 @[reassoc]
 lemma ε_app_comp_toSingle₀Equiv_symm_s' (ed : ExtraCodegeneracy X) :
     AlternatingCofaceMapComplex.ε.app X ≫
@@ -225,11 +245,11 @@ lemma ε_app_comp_toSingle₀Equiv_symm_s' (ed : ExtraCodegeneracy X) :
         (CochainComplex.toSingle₀Equiv_symm_apply_f_zero ed.s')).trans ed.ε_comp_s')).trans
       (HomologicalComplex.id_f _ 0).symm
 
-/-- If `X` is an augmented cosimplicial object in a preadditive category with an extra
-codegeneracy, then the augmentation `AlternatingCofaceMapComplex.ε.app X`, from the augmentation
-object placed in degree `0` to the alternating coface map complex, is a homotopy equivalence. Its
-inverse is the retraction `s'` in degree `0`, and its contracting homotopy is `-s n` from degree
-`n + 1` to degree `n`. -/
+/-- If {lean}`X` is an augmented cosimplicial object in a preadditive category with an extra
+codegeneracy, then the augmentation {lean}`AlternatingCofaceMapComplex.ε.app X`, from the
+augmentation object placed in degree $`0` to the alternating coface map complex, is a homotopy
+equivalence. Its inverse is the retraction {name}`s'` in degree $`0`, and its contracting homotopy
+is $`-s(n)` from degree $`n + 1` to degree $`n`. -/
 def homotopyEquiv (ed : ExtraCodegeneracy X) :
     HomotopyEquiv ((CochainComplex.single₀ C).obj X.left)
       ((alternatingCofaceMapComplex C).obj X.right) where
@@ -265,23 +285,24 @@ augmentation. -/
 lemma homotopyEquiv_hom (ed : ExtraCodegeneracy X) :
     ed.homotopyEquiv.hom = AlternatingCofaceMapComplex.ε.app X := (rfl)
 
-/-- The homotopy inverse of an extra codegeneracy is its retraction `s'` in degree `0`. -/
+/-- The homotopy inverse of an extra codegeneracy is its retraction {name}`s'` in degree $`0`. -/
 @[simp]
 lemma homotopyEquiv_inv (ed : ExtraCodegeneracy X) :
     ed.homotopyEquiv.inv = (CochainComplex.toSingle₀Equiv _ _).symm ed.s' := (rfl)
 
-/-- The contracting homotopy of an extra codegeneracy is `-s n` from degree `n + 1` to
-degree `n`. -/
+/-- The contracting homotopy of an extra codegeneracy is $`-s(n)` from degree $`n + 1` to
+degree {lean}`n`. -/
 @[simp]
 lemma homotopyEquiv_homotopyInvHomId_hom_succ (ed : ExtraCodegeneracy X) (n : ℕ) :
     ed.homotopyEquiv.homotopyInvHomId.hom (n + 1) n = -ed.s n :=
   Homotopy.mkCochainComplex_hom_succ _ _ _ _ n
 
-/-- An extra codegeneracy of the reversal of `X` also makes the augmentation of `X` a homotopy
-equivalence: the homotopy equivalence of `homotopyEquiv` is transported along the sign comparison
-`opFunctorCompAlternatingCofaceMapComplexIso` between the two alternating coface map complexes.
-Such an extra codegeneracy consists of maps splitting the last cofaces of `X` and a retraction of
-its augmentation, subject to all the identities of an extra codegeneracy of the reversal. -/
+/-- An extra codegeneracy of the reversal of {lean}`X` also makes the augmentation of {lean}`X` a
+homotopy equivalence: the homotopy equivalence of {name}`homotopyEquiv` is transported along the
+sign comparison {name}`opFunctorCompAlternatingCofaceMapComplexIso` between the two alternating
+coface map complexes. Such an extra codegeneracy consists of maps splitting the last cofaces of
+{lean}`X` and a retraction of its augmentation, subject to all the identities of an extra
+codegeneracy of the reversal. -/
 def homotopyEquivOfOpFunctor (ed : ExtraCodegeneracy (opFunctor.obj X)) :
     HomotopyEquiv ((CochainComplex.single₀ C).obj X.left)
       ((alternatingCofaceMapComplex C).obj X.right) where
@@ -305,13 +326,13 @@ def homotopyEquivOfOpFunctor (ed : ExtraCodegeneracy (opFunctor.obj X)) :
         (Homotopy.ofEq ((congrArg (_ ≫ ·) (id_comp _)).trans (Iso.inv_hom_id_app _ _))))
 
 /-- The forward cochain map of the homotopy equivalence obtained from an extra codegeneracy of
-the reversal is the augmentation of `X`. -/
+the reversal is the augmentation of {lean}`X`. -/
 @[simp]
 lemma homotopyEquivOfOpFunctor_hom (ed : ExtraCodegeneracy (opFunctor.obj X)) :
     ed.homotopyEquivOfOpFunctor.hom = AlternatingCofaceMapComplex.ε.app X := (rfl)
 
 /-- The homotopy inverse obtained from an extra codegeneracy of the reversal is the retraction
-`s'` in degree `0`, precomposed with the identity isomorphism `opObjIso`. -/
+{name}`s'` in degree $`0`, precomposed with the identity isomorphism {name}`opObjIso`. -/
 @[simp]
 lemma homotopyEquivOfOpFunctor_inv (ed : ExtraCodegeneracy (opFunctor.obj X)) :
     ed.homotopyEquivOfOpFunctor.inv =
@@ -326,8 +347,8 @@ lemma homotopyEquivOfOpFunctor_inv (ed : ExtraCodegeneracy (opFunctor.obj X)) :
       (CosimplicialObject.opObjIso.inv ≫ ed.s')).symm)
 
 /-- The contracting homotopy obtained from an extra codegeneracy of the reversal is
-`-(-1) ^ (n + 1) • s n`, conjugated by the identity isomorphisms `opObjIso`, from degree `n + 1`
-to degree `n`. -/
+$`-(-1)^{n + 1} \cdot s n`, conjugated by the identity isomorphisms {name}`opObjIso`, from degree
+$`n + 1` to degree {lean}`n`. -/
 @[simp]
 lemma homotopyEquivOfOpFunctor_homotopyInvHomId_hom_succ
     (ed : ExtraCodegeneracy (opFunctor.obj X)) (n : ℕ) :
@@ -367,8 +388,8 @@ namespace CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy
 
 variable {C : Type u} [Category.{v} C]
 
-/-- An extra degeneracy of an augmented simplicial object `X` gives an extra codegeneracy of the
-augmented cosimplicial object `X.rightOp` in the opposite category. -/
+/-- An extra degeneracy of an augmented simplicial object {lean}`X` gives an extra codegeneracy of
+the augmented cosimplicial object {lean}`X.rightOp` in the opposite category. -/
 def rightOp {X : SimplicialObject.Augmented C} (ed : ExtraDegeneracy X) :
     CosimplicialObject.Augmented.ExtraCodegeneracy X.rightOp where
   s' := ed.s'.op

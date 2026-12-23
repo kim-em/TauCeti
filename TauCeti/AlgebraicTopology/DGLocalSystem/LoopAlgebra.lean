@@ -13,71 +13,83 @@ public import TauCeti.Algebra.Homology.DG.Algebra.Cohomology
 public import TauCeti.Algebra.Homology.DG.Algebra.Hom.Cohomology
 public import TauCeti.Algebra.MonoidAlgebra.Augmentation.Basic
 public import TauCeti.Algebra.Module.GradedModule.Internal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmented DG algebra of chains on the Moore loop space
 
-For a pointed space `(B, b)`, the Moore loop space `Ω_b B = MooreLoopSpace B b` is a topological
-monoid, strictly associative and strictly unital under concatenation.  Its normalized cubical
-chains `C_*(Ω_b B; R)`, with the Pontryagin product, `C_n` in cohomological degree `-n` and the
-boundary as differential, form an augmented differential graded algebra: the DG algebra over
-which the DG local systems on `(B, b)` are right modules.
+For a pointed space $`(B, b)`, the Moore loop space
+$`\Omega_b B = \operatorname{MooreLoopSpace}(B, b)` is a topological monoid, strictly associative
+and strictly unital under concatenation. Its normalized cubical chains $`C_*(\Omega_b B; R)`, with
+the Pontryagin product, $`C_n` in cohomological degree $`-n` and the boundary as differential, form
+an augmented differential graded algebra: the DG algebra over which the DG local systems on
+$`(B, b)` are right modules.
 
-A based map `f : (B, b) → (B', b')` induces the continuous monoid homomorphism
-`MooreLoopSpace.map f`, hence a morphism of augmented DG algebras
-`C_*(Ωf) : C_*(Ω_b B; R) → C_*(Ω_{b'} B'; R)`, functorially in `f`.
+A based map $`f : (B, b) \to (B', b')` induces the continuous monoid homomorphism
+$`\Omega f : \Omega_b B \to \Omega_{b'} B'` ({name}`TauCeti.MooreLoopSpace.map`), hence a morphism
+of augmented DG algebras $`C_*(\Omega f) : C_*(\Omega_b B; R) \to C_*(\Omega_{b'} B'; R)`,
+functorially in $`f`.
 
 ## Main definitions
 
-* `TauCeti.loopChainAlgebra B b R`: the algebra `C_*(Ω_b B; R)`.
-* `TauCeti.loopChainAugmentation B b R`: its augmentation.
-* `TauCeti.loopChainMap R f hf`: the DG algebra morphism `C_*(Ωf)` of a based map.
-* `TauCeti.loopChainToGroupAlgebra B b R`: the algebra map to the group algebra `R[π₁(B, b)]`,
-  the zeroth-homology projection `loopZeroChainToGroupAlgebra` in dimension zero and zero in
-  positive dimension.
-* `TauCeti.loopChainToGroupAlgebraDGAlgHom B b R`: the same map as a morphism of DG algebras to
-  the trivially graded group algebra with the zero differential.
-* `TauCeti.groupAlgebraToLoopChainCohomology B b R`: the algebra map
-  `R[π₁(B, b)] → H(C_*(Ω_b B; R))`, the inverse of `loopZeroChainToGroupAlgebra` on classes of
-  zero chains.
+* {forward}`TauCeti.loopChainAlgebra` applied to $`B`, $`b` and $`R`: the algebra
+  $`C_*(\Omega_b B; R)`.
+* {forward}`TauCeti.loopChainAugmentation` applied to $`B`, $`b` and $`R`: its augmentation.
+* {forward}`TauCeti.loopChainMap` applied to $`R`, $`f` and $`hf`: the DG algebra morphism
+  $`C_*(\Omega f)` of a based map.
+* {forward}`TauCeti.loopChainToGroupAlgebra` applied to $`B`, $`b` and $`R`: the algebra map to the
+  group algebra $`R[\pi_1(B, b)]`, the zeroth-homology projection
+  {forward_lean (ns := TauCeti)}`loopZeroChainToGroupAlgebra` in dimension zero and zero in positive
+  dimension.
+* {forward}`TauCeti.loopChainToGroupAlgebraDGAlgHom` applied to $`B`, $`b` and $`R`: the same map as
+  a morphism of DG algebras to the trivially graded group algebra with the zero differential.
+* {forward}`TauCeti.groupAlgebraToLoopChainCohomology` applied to $`B`, $`b` and $`R`: the algebra
+  map $`R[\pi_1(B, b)] \to H(C_*(\Omega_b B; R))`, the inverse of
+  {forward_lean (ns := TauCeti)}`loopZeroChainToGroupAlgebra` on classes of zero chains.
 
 ## Main results
 
-* `TauCeti.loopChain_isDGAlgebra`: `C_*(Ω_b B; R)` is a differential graded algebra.
-* `TauCeti.loopChainMap_lof`, `TauCeti.loopChainAugmentation_lof_zero`,
-  `TauCeti.loopChainAugmentation_lof_succ`: the values on chains of a given dimension.
-* `TauCeti.loopChainMap_cubicalChainPoint`, `TauCeti.loopChainAugmentation_cubicalChainPoint`:
-  `C_*(Ωf)` sends the point chain of `γ` to that of `Ωf γ`, and the augmentation sends it to `1`.
-* `TauCeti.loopChainMap_apply`: `C_*(Ωf)` is the push-forward of chains along `Ωf`.
-* `TauCeti.loopChainMap_cubicalChainSumMap`: `C_*(Ωf)` of a push-forward along `φ` is the
-  push-forward along `Ωf ∘ φ`.
-* `TauCeti.loopChainMap_id`, `TauCeti.loopChainMap_comp`: functoriality.
-* `TauCeti.loopChainAugmentation_comp_loopChainMap`: compatibility with the augmentations.
-* `TauCeti.loopChainToGroupAlgebra_differential`,
-  `TauCeti.loopChainToGroupAlgebra_eq_zero_of_mem`: it kills boundaries and elements of nonzero
-  cohomological degree.
-* `TauCeti.loopChainToGroupAlgebra_loopChainMap`: naturality in based maps.
-* `TauCeti.loopChainToGroupAlgebra_cubicalChainPoint`: it sends the point chain of a loop to the
-  basis element of its class.
-* `TauCeti.loopChainToGroupAlgebra_cubicalChainSumMap`: on the push-forward of the chains of a
-  space along a map into the Moore loops, it is the sum of the classes of the images of the points
-  of the `0`-chain, weighted by their coefficients.
-* `TauCeti.loopChainToGroupAlgebra_apply`, `TauCeti.loopChainToGroupAlgebra_surjective`: it only
-  sees the component of dimension zero, and it is surjective.
-* `TauCeti.exists_cubicalChainDifferential_eq_mul_sub_one_of_isUnit`: a chain of degree zero
-  whose image in the group ring is a unit is invertible up to homotopy.
-* `TauCeti.augmentation_loopChainToGroupAlgebra`: it is compatible with the augmentations.
-* `TauCeti.loopChainToGroupAlgebra_koszulTwist`: it is invariant under the Koszul sign twists.
-* `TauCeti.groupAlgebraToLoopChainCohomology_of_fundamentalGroupHom`: the basis element of the
-  class of a Moore loop goes to the cohomology class of its point chain.
-* `TauCeti.groupAlgebraToLoopChainCohomology_mem_cohomologyGrading_zero`: the group ring lands in
-  cohomological degree zero.
-* `TauCeti.cohomologyMap_loopChainToGroupAlgebraDGAlgHom_groupAlgebraToLoopChainCohomology`: the
-  degree-zero truncation is a left inverse of the inclusion of zeroth homology, on cohomology.
-* `TauCeti.groupAlgebraToLoopChainCohomology_injective`: the inclusion of zeroth homology is
-  injective.
-* `TauCeti.quotientMk_eq_groupAlgebraToLoopChainCohomology`: the class of a chain of degree zero,
-  a cycle, is the class of its truncation in the group ring.
+* {forward}`TauCeti.loopChain_isDGAlgebra`: $`C_*(\Omega_b B; R)` is a differential graded algebra.
+* {forward}`TauCeti.loopChainMap_lof`, {forward}`TauCeti.loopChainAugmentation_lof_zero`,
+  {forward}`TauCeti.loopChainAugmentation_lof_succ`: the values on chains of a given dimension.
+* {forward}`TauCeti.loopChainMap_cubicalChainPoint`,
+  {forward}`TauCeti.loopChainAugmentation_cubicalChainPoint`: $`C_*(\Omega f)` sends the point chain
+  of $`\gamma` to that of $`\Omega f(\gamma)`, and the augmentation sends it to $`1`.
+* {forward}`TauCeti.loopChainMap_apply`: $`C_*(\Omega f)` is the push-forward of chains along
+  $`\Omega f`.
+* {forward}`TauCeti.loopChainMap_cubicalChainSumMap`: $`C_*(\Omega f)` of a push-forward along
+  $`\varphi` is the push-forward along $`\Omega f \circ \varphi`.
+* {forward}`TauCeti.loopChainMap_id`, {forward}`TauCeti.loopChainMap_comp`: functoriality.
+* {forward}`TauCeti.loopChainAugmentation_comp_loopChainMap`: compatibility with the augmentations.
+* {forward}`TauCeti.loopChainToGroupAlgebra_differential`,
+  {forward}`TauCeti.loopChainToGroupAlgebra_eq_zero_of_mem`: it kills boundaries and elements of
+  nonzero cohomological degree.
+* {forward}`TauCeti.loopChainToGroupAlgebra_loopChainMap`: naturality in based maps.
+* {forward}`TauCeti.loopChainToGroupAlgebra_cubicalChainPoint`: it sends the point chain of a loop
+  to the basis element of its class.
+* {forward}`TauCeti.loopChainToGroupAlgebra_cubicalChainSumMap`: on the push-forward of the chains
+  of a space along a map into the Moore loops, it is the sum of the classes of the images of the
+  points of the $`0`-chain, weighted by their coefficients.
+* {forward}`TauCeti.loopChainToGroupAlgebra_apply`,
+  {forward}`TauCeti.loopChainToGroupAlgebra_surjective`: it only sees the component of dimension
+  zero, and it is surjective.
+* {forward}`TauCeti.exists_cubicalChainDifferential_eq_mul_sub_one_of_isUnit`: a chain of degree
+  zero whose image in the group ring is a unit is invertible up to homotopy.
+* {forward}`TauCeti.augmentation_loopChainToGroupAlgebra`: it is compatible with the augmentations.
+* {forward}`TauCeti.loopChainToGroupAlgebra_koszulTwist`: it is invariant under the Koszul sign
+  twists.
+* {forward}`TauCeti.groupAlgebraToLoopChainCohomology_of_fundamentalGroupHom`: the basis element of
+  the class of a Moore loop goes to the cohomology class of its point chain.
+* {forward}`TauCeti.groupAlgebraToLoopChainCohomology_mem_cohomologyGrading_zero`: the group ring
+  lands in cohomological degree zero.
+* {forward}`TauCeti.cohomologyMap_loopChainToGroupAlgebraDGAlgHom_groupAlgebraToLoopChainCohomology`:
+  the degree-zero truncation is a left inverse of the inclusion of zeroth homology, on cohomology.
+* {forward}`TauCeti.groupAlgebraToLoopChainCohomology_injective`: the inclusion of zeroth homology
+  is injective.
+* {forward}`TauCeti.quotientMk_eq_groupAlgebraToLoopChainCohomology`: the class of a chain of degree
+  zero, a cycle, is the class of its truncation in the group ring.
 
 ## References
 
@@ -97,29 +109,30 @@ section Algebra
 
 variable (B : Type*) [TopologicalSpace B] (b : B) (R : Type*) [CommRing R]
 
-/-- The **chain algebra of the Moore loop space**: `C_*(Ω_b B; R)`, the normalized cubical chains
-of the Moore loops at `b`, with the Pontryagin product. -/
+/-- The *chain algebra of the Moore loop space*: $`C_*(\Omega_b B; R)`, the normalized cubical
+chains of the Moore loops at {lean}`b`, with the Pontryagin product. -/
 abbrev loopChainAlgebra : Type _ := normalizedCubicalChainAlgebra (MooreLoopSpace B b) R
 
-/-- **`C_*(Ω_b B; R)` is a differential graded algebra**, with the chains of dimension `n` in
-cohomological degree `-n` and the boundary as differential. -/
+/-- *$`C_*(\Omega_b B; R)` is a differential graded algebra*, with the chains of dimension $`n` in
+cohomological degree $`-n` and the boundary as differential. -/
 theorem loopChain_isDGAlgebra :
     IsDGAlgebra (R := R) (A := loopChainAlgebra B b R) (cubicalChainGrading (MooreLoopSpace B b) R)
       (cubicalChainDifferential (MooreLoopSpace B b) R) :=
   cubicalChain_isDGAlgebra (MooreLoopSpace B b) R
 
-/-- The **augmentation** of `C_*(Ω_b B; R)`, induced by the map to a point. -/
+/-- The *augmentation* of $`C_*(\Omega_b B; R)`, induced by the map to a point. -/
 def loopChainAugmentation : DGAlgAugmentation (loopChain_isDGAlgebra B b R) :=
   cubicalChainAugmentation (MooreLoopSpace B b) R
 
-/-- The augmentation of `C_*(Ω_b B; R)` is the augmentation of the chains of the monoid `Ω_b B`. -/
+/-- The augmentation of $`C_*(\Omega_b B; R)` is the augmentation of the chains of the monoid
+$`\Omega_b B`. -/
 theorem loopChainAugmentation_def :
     loopChainAugmentation B b R = cubicalChainAugmentation (MooreLoopSpace B b) R :=
   (rfl)
 
 variable {B b R}
 
-/-- The augmentation of a `0`-chain of Moore loops. -/
+/-- The augmentation of a $`0`-chain of Moore loops. -/
 @[simp]
 theorem loopChainAugmentation_lof_zero (y : NormalizedCubicalChain (MooreLoopSpace B b) R 0) :
     loopChainAugmentation B b R (cubicalChainLof (MooreLoopSpace B b) R 0 y) =
@@ -134,7 +147,7 @@ theorem loopChainAugmentation_lof_succ (k : ℕ)
   rw [loopChainAugmentation, cubicalChainAugmentation_lof,
     cubicalChainAugmentLof_of_ne_zero (Nat.succ_ne_zero k)]
 
-/-- The augmentation of the point chain of a Moore loop is `1`. -/
+/-- The augmentation of the point chain of a Moore loop is $`1`. -/
 @[simp]
 theorem loopChainAugmentation_cubicalChainPoint (γ : MooreLoopSpace B b) :
     loopChainAugmentation B b R (cubicalChainPoint (MooreLoopSpace B b) R γ) = 1 :=
@@ -147,18 +160,19 @@ section Map
 variable {B B' B'' : Type*} [TopologicalSpace B] [TopologicalSpace B'] [TopologicalSpace B'']
   {b : B} {b' : B'} {b'' : B''} (R : Type*) [CommRing R]
 
-/-- The **morphism of DG algebras `C_*(Ωf)`** induced by a based map `f : (B, b) → (B', b')`. -/
+/-- The *morphism of DG algebras $`C_*(\Omega f)`* induced by a based map
+$`f : (B, b) \to (B', b')`. -/
 def loopChainMap (f : C(B, B')) (hf : f b = b') :
     DGAlgHom (loopChain_isDGAlgebra B b R) (loopChain_isDGAlgebra B' b' R) :=
   cubicalChainDGAlgHom R (MooreLoopSpace.map f hf)
 
-/-- `C_*(Ωf)` is the morphism of cubical chain algebras induced by the continuous monoid
-homomorphism `Ωf`. -/
+/-- $`C_*(\Omega f)` is the morphism of cubical chain algebras induced by the continuous monoid
+homomorphism $`\Omega f`. -/
 theorem loopChainMap_def (f : C(B, B')) (hf : f b = b') :
     loopChainMap R f hf = cubicalChainDGAlgHom R (MooreLoopSpace.map f hf) :=
   (rfl)
 
-/-- `C_*(Ωf)` on a chain of dimension `n` is the push-forward along `Ωf`. -/
+/-- $`C_*(\Omega f)` on a chain of dimension {lean}`n` is the push-forward along $`\Omega f`. -/
 @[simp]
 theorem loopChainMap_lof (f : C(B, B')) (hf : f b = b') (n : ℕ)
     (y : NormalizedCubicalChain (MooreLoopSpace B b) R n) :
@@ -167,20 +181,21 @@ theorem loopChainMap_lof (f : C(B, B')) (hf : f b = b') (n : ℕ)
         (NormalizedCubicalChain.map R (MooreLoopSpace.map f hf).toContinuousMap n y) := by
   rw [loopChainMap, cubicalChainDGAlgHom_lof]
 
-/-- `C_*(Ωf)` sends the point chain of a Moore loop `γ` to the point chain of `Ωf γ`. -/
+/-- $`C_*(\Omega f)` sends the point chain of a Moore loop {lean}`γ` to the point chain of
+$`\Omega f(\gamma)`. -/
 @[simp]
 theorem loopChainMap_cubicalChainPoint (f : C(B, B')) (hf : f b = b') (γ : MooreLoopSpace B b) :
     loopChainMap R f hf (cubicalChainPoint (MooreLoopSpace B b) R γ) =
       cubicalChainPoint (MooreLoopSpace B' b') R (MooreLoopSpace.map f hf γ) := by
   rw [loopChainMap_def, cubicalChainDGAlgHom_cubicalChainPoint]
 
-/-- `C_*(Ωf)` is the push-forward of chains along `Ωf`. -/
+/-- $`C_*(\Omega f)` is the push-forward of chains along $`\Omega f`. -/
 theorem loopChainMap_apply (f : C(B, B')) (hf : f b = b') (a : loopChainAlgebra B b R) :
     loopChainMap R f hf a = cubicalChainSumMap R (MooreLoopSpace.map f hf).toContinuousMap a :=
   cubicalChainDGAlgHom_apply _ a
 
-/-- `C_*(Ωf)` of the push-forward of a chain along `φ` into the Moore loops is the push-forward
-along `Ωf ∘ φ`. -/
+/-- $`C_*(\Omega f)` of the push-forward of a chain along {lean}`φ` into the Moore loops is the
+push-forward along $`\Omega f \circ \varphi`. -/
 @[simp]
 theorem loopChainMap_cubicalChainSumMap {X : Type*} [TopologicalSpace X] (f : C(B, B'))
     (hf : f b = b') (φ : C(X, MooreLoopSpace B b)) (a : normalizedCubicalChainAlgebra X R) :
@@ -215,8 +230,8 @@ universe u
 
 variable (B : Type u) [TopologicalSpace B] (b : B) (R : Type u) [CommRing R]
 
-/-- The component of `loopChainToGroupAlgebra` in dimension `n`: the class map in dimension zero and
-zero in positive dimensions. -/
+/-- The component of {forward}`loopChainToGroupAlgebra` in dimension {lean}`n`: the class map in
+dimension zero and zero in positive dimensions. -/
 private def loopChainToGroupAlgebraComponent :
     (n : ℕ) → NormalizedCubicalChain (MooreLoopSpace B b) R n →ₗ[R]
       MonoidAlgebra R (FundamentalGroup B b)
@@ -238,8 +253,8 @@ private theorem loopChainToGroupAlgebraComponent_eq_zero {n : ℕ} (h : n ≠ 0)
 
 variable (B b R)
 
-/-- **The degree-zero ring map**: the algebra map from the chains on the Moore loop space to the
-group ring of the fundamental group, which is `loopZeroChainToGroupAlgebra` on `0`-chains and zero
+/-- *The degree-zero ring map*: the algebra map from the chains on the Moore loop space to the group
+ring of the fundamental group, which is {name}`loopZeroChainToGroupAlgebra` on $`0`-chains and zero
 on chains of positive dimension. -/
 def loopChainToGroupAlgebra : loopChainAlgebra B b R →ₐ[R] MonoidAlgebra R (FundamentalGroup B b) :=
   DirectSum.toAlgebra R _ (loopChainToGroupAlgebraComponent B b R)
@@ -263,7 +278,7 @@ private theorem loopChainToGroupAlgebra_lof_component (n : ℕ)
   rw [loopChainToGroupAlgebra, DirectSum.toAlgebra_apply, cubicalChainLof, DirectSum.lof_eq_of]
   exact DirectSum.toSemiring_of _ _ _ n y
 
-/-- The degree-zero ring map on a `0`-chain is the projection to the group algebra. -/
+/-- The degree-zero ring map on a $`0`-chain is the projection to the group algebra. -/
 @[simp]
 theorem loopChainToGroupAlgebra_lof_zero (y : NormalizedCubicalChain (MooreLoopSpace B b) R 0) :
     loopChainToGroupAlgebra B b R (cubicalChainLof (MooreLoopSpace B b) R 0 y) =
@@ -292,7 +307,7 @@ theorem loopChainToGroupAlgebra_apply (a : loopChainAlgebra B b R) :
   | add x y hx hy => rw [map_add, hx, hy, DirectSum.add_apply, map_add]
 
 /-- The degree-zero ring map is surjective: every element of the group ring is the class of a
-`0`-chain. -/
+$`0`-chain. -/
 theorem loopChainToGroupAlgebra_surjective :
     Function.Surjective (loopChainToGroupAlgebra B b R) := fun y ↦ by
   obtain ⟨c, rfl⟩ := loopZeroChainToGroupAlgebra_surjective (X := B) (x := b) (R := R) y
@@ -363,7 +378,7 @@ theorem loopChainToGroupAlgebra_eq_zero_of_mem {i : ℤ} (hi : i ≠ 0) {a : loo
     exact loopChainToGroupAlgebra_lof_succ k y
 
 /-- The degree-zero ring map sends the point chain of a Moore loop to the basis element of its
-class in `π₁(B, b)`. -/
+class in $`\pi_1(B, b)`. -/
 @[simp]
 theorem loopChainToGroupAlgebra_cubicalChainPoint (γ : MooreLoopSpace B b) :
     loopChainToGroupAlgebra B b R (cubicalChainPoint (MooreLoopSpace B b) R γ) =
@@ -387,8 +402,8 @@ private theorem loopChainToGroupAlgebraComponent_map {B' : Type u} [TopologicalS
     rw [loopChainToGroupAlgebraComponent_eq_zero n.succ_ne_zero,
       loopChainToGroupAlgebraComponent_eq_zero n.succ_ne_zero, map_zero]
 
-/-- **Naturality of the degree-zero ring map**: it intertwines `C_*(Ωf)` with the map of group
-rings induced by `π₁(f)`. -/
+/-- *Naturality of the degree-zero ring map*: it intertwines $`C_*(\Omega f)` with the map of group
+rings induced by $`\pi_1(f)`. -/
 @[simp]
 theorem loopChainToGroupAlgebra_loopChainMap {B' : Type u} [TopologicalSpace B'] {b' : B'}
     (f : C(B, B')) (hf : f b = b') (a : loopChainAlgebra B b R) :
@@ -403,11 +418,11 @@ theorem loopChainToGroupAlgebra_loopChainMap {B' : Type u} [TopologicalSpace B']
     exact loopChainToGroupAlgebraComponent_map f hf n y
   | add x y hx hy => simp only [map_add, hx, hy]
 
-/-- **The degree-zero ring map on a push-forward into the Moore loops.** Push chains of a space `Z`
-forward along `e : Z → Ω_b B` and truncate: the `0`-chain `∑ r_z [z]` of `Z`, read as a finitely
-supported function by `NormalizedCubicalChain.zeroEquiv`, goes to `∑ r_z [e z]`, the classes in
-`π₁(B, b)` of the loops `e z` weighted by the coefficients; the chains of positive dimension of `Z`
-do not contribute. -/
+/-- *The degree-zero ring map on a push-forward into the Moore loops.* Push chains of a space
+{lean}`Z` forward along $`e : Z \to \Omega_b B` and truncate: the $`0`-chain $`\sum r_z [z]` of
+{lean}`Z`, read as a finitely supported function by {name}`NormalizedCubicalChain.zeroEquiv`, goes
+to $`\sum r_z [e(z)]`, the classes in $`\pi_1(B, b)` of the loops $`e(z)` weighted by the
+coefficients; the chains of positive dimension of {lean}`Z` do not contribute. -/
 theorem loopChainToGroupAlgebra_cubicalChainSumMap {Z : Type*} [TopologicalSpace Z]
     (e : C(Z, MooreLoopSpace B b)) (a : normalizedCubicalChainAlgebra Z R) :
     loopChainToGroupAlgebra B b R (cubicalChainSumMap R e a) =
@@ -423,9 +438,9 @@ theorem loopChainToGroupAlgebra_cubicalChainSumMap {Z : Type*} [TopologicalSpace
     simp
 
 variable (B b R) in
-/-- **The degree-zero truncation as a morphism of DG algebras**: `loopChainToGroupAlgebra` from
-`C_*(Ω_b B; R)` to the group ring `R[π₁(B, b)]`, trivially graded with the zero differential.  It
-kills the chains of positive dimension and the boundaries. -/
+/-- *The degree-zero truncation as a morphism of DG algebras*: {name}`loopChainToGroupAlgebra` from
+$`C_*(\Omega_b B; R)` to the group ring $`R[\pi_1(B, b)]`, trivially graded with the zero
+differential. It kills the chains of positive dimension and the boundaries. -/
 def loopChainToGroupAlgebraDGAlgHom :
     DGAlgHom (loopChain_isDGAlgebra B b R)
       (isDGAlgebra_zero (trivialGrading R (MonoidAlgebra R (FundamentalGroup B b)))) where
@@ -438,18 +453,19 @@ def loopChainToGroupAlgebraDGAlgHom :
       exact zero_mem _
   map_d' a := (LinearMap.zero_apply _).trans (loopChainToGroupAlgebra_differential a).symm
 
-/-- The DG algebra morphism `loopChainToGroupAlgebraDGAlgHom` is `loopChainToGroupAlgebra`. -/
+/-- The DG algebra morphism {name}`loopChainToGroupAlgebraDGAlgHom` is
+{name}`loopChainToGroupAlgebra`. -/
 @[simp]
 theorem loopChainToGroupAlgebraDGAlgHom_apply (a : loopChainAlgebra B b R) :
     loopChainToGroupAlgebraDGAlgHom B b R a = loopChainToGroupAlgebra B b R a :=
   (rfl)
 
-/-- **A chain of degree zero whose image in the group ring is a unit is invertible up to
-homotopy.** If `a ∈ C_0(Ω_b B; R)` goes to a unit of `R[π₁(B, b)]`, there is a cycle `μ` of degree
-zero such that `a μ - 1` and `μ a - 1` are boundaries of elements of cohomological degree `-1`, the
-chains of dimension one. The point chain of a single loop is an example; it is not invertible in
-`C_*(Ω_b B; R)` itself when the loop has positive length, since lengths add under the Pontryagin
-product and the unit is the constant loop of length zero. -/
+/-- *A chain of degree zero whose image in the group ring is a unit is invertible up to homotopy.*
+If $`a \in C_0(\Omega_b B; R)` goes to a unit of $`R[\pi_1(B, b)]`, there is a cycle $`\mu` of
+degree zero such that $`a \mu - 1` and $`\mu a - 1` are boundaries of elements of cohomological
+degree $`-1`, the chains of dimension one. The point chain of a single loop is an example; it is not
+invertible in $`C_*(\Omega_b B; R)` itself when the loop has positive length, since lengths add
+under the Pontryagin product and the unit is the constant loop of length zero. -/
 theorem exists_cubicalChainDifferential_eq_mul_sub_one_of_isUnit {a : loopChainAlgebra B b R}
     (ha : a ∈ cubicalChainGrading (MooreLoopSpace B b) R 0)
     (hu : IsUnit (loopChainToGroupAlgebra B b R a)) :
@@ -507,7 +523,7 @@ private theorem zeroChainToCohomology_apply
       (loopChain_isDGAlgebra B b R).mem_cycles.mpr (cubicalChainDifferential_lof_zero _ _ a)⟩ :=
   (rfl)
 
-/-- Boundaries of `1`-chains have zero class in the cohomology of the chain algebra. -/
+/-- Boundaries of $`1`-chains have zero class in the cohomology of the chain algebra. -/
 private theorem ker_le_ker_zeroChainToCohomology :
     LinearMap.ker (loopZeroChainToGroupAlgebra B b R) ≤
       LinearMap.ker (zeroChainToCohomology B b R) := fun a ha ↦ by
@@ -517,8 +533,8 @@ private theorem ker_le_ker_zeroChainToCohomology :
     (cubicalChainLof (MooreLoopSpace B b) R 1 c) using 3
   rw [cubicalChainDifferential_lof_succ]
 
-/-- The linear map underlying `groupAlgebraToLoopChainCohomology`: the class of a zero chain,
-descended along the surjection `loopZeroChainToGroupAlgebra`, whose kernel consists of
+/-- The linear map underlying {forward}`groupAlgebraToLoopChainCohomology`: the class of a zero
+chain, descended along the surjection {name}`loopZeroChainToGroupAlgebra`, whose kernel consists of
 boundaries. -/
 private def groupAlgebraToLoopChainCohomologyLinear :
     MonoidAlgebra R (FundamentalGroup B b) →ₗ[R] (loopChain_isDGAlgebra B b R).Cohomology :=
@@ -531,11 +547,13 @@ private theorem groupAlgebraToLoopChainCohomologyLinear_apply
       zeroChainToCohomology B b R a :=
   LinearMap.equivOfSurjective_apply _ _
 
-/-- **The group ring in the cohomology of the loop chain algebra**: the algebra map
-`R[π₁(B, b)] → H(C_*(Ω_b B; R))` sending the basis element
-`MooreLoopSpace.fundamentalGroupHom b γ` of the class of a Moore loop `γ` to the cohomology class
-of the point chain of `γ`. It is the inverse of the identification of `H₀(Ω_b B; R)` with
-`R[π₁(B, b)]` by `loopZeroChainToGroupAlgebra`, followed by the inclusion of degree zero. -/
+/-- *The group ring in the cohomology of the loop chain algebra*: the algebra map
+$`R[\pi_1(B, b)] \to H(C_*(\Omega_b B; R))` sending the basis element
+of the class $`[\gamma] \in \pi_1(B, b)` of a Moore loop $`\gamma` (its image under
+{name}`MooreLoopSpace.fundamentalGroupHom`) to the cohomology class of the point chain of
+$`\gamma`. It is the inverse of the identification of
+$`H_0(\Omega_b B; R)` with $`R[\pi_1(B, b)]` by {name}`loopZeroChainToGroupAlgebra`, followed by the
+inclusion of degree zero. -/
 def groupAlgebraToLoopChainCohomology :
     MonoidAlgebra R (FundamentalGroup B b) →ₐ[R] (loopChain_isDGAlgebra B b R).Cohomology :=
   AlgHom.ofLinearMap (groupAlgebraToLoopChainCohomologyLinear B b R)
@@ -555,8 +573,8 @@ def groupAlgebraToLoopChainCohomology :
         zeroChainToCohomology_apply, zeroChainToCohomology_apply, ← map_mul]
       exact congrArg _ (Subtype.ext (cubicalChainLof_mul _ R a a').symm))
 
-/-- `groupAlgebraToLoopChainCohomology` sends the image of a zero chain in the group ring to the
-cohomology class of the zero chain. -/
+/-- {name}`groupAlgebraToLoopChainCohomology` sends the image of a zero chain in the group ring to
+the cohomology class of the zero chain. -/
 @[simp]
 theorem groupAlgebraToLoopChainCohomology_loopZeroChainToGroupAlgebra
     (a : NormalizedCubicalChain (MooreLoopSpace B b) R 0) :
@@ -566,8 +584,8 @@ theorem groupAlgebraToLoopChainCohomology_loopZeroChainToGroupAlgebra
   groupAlgebraToLoopChainCohomologyLinear_apply B b R a
 
 variable {B b R} in
-/-- `groupAlgebraToLoopChainCohomology` sends the basis element of the class of a Moore loop `γ`
-to the cohomology class of the point chain of `γ`. -/
+/-- {name}`groupAlgebraToLoopChainCohomology` sends the basis element of the class of a Moore loop
+{lean}`γ` to the cohomology class of the point chain of {lean}`γ`. -/
 theorem groupAlgebraToLoopChainCohomology_of_fundamentalGroupHom (γ : MooreLoopSpace B b) :
     groupAlgebraToLoopChainCohomology B b R
         (MonoidAlgebra.of R _ (MooreLoopSpace.fundamentalGroupHom b γ)) =
@@ -580,9 +598,10 @@ theorem groupAlgebraToLoopChainCohomology_of_fundamentalGroupHom (γ : MooreLoop
     ← MonoidAlgebra.of_apply, ← cubicalChainPoint_def] using h
 
 variable {B b R} in
-/-- **The group ring in the cohomology of the loop chains is natural.** For a based map
-`f : (B, b) → (B', b')`, the map that `C_*(Ωf)` induces on cohomology restricts on the group ring
-`R[π₁(B, b)]` to the map of group rings induced by `f` on fundamental groups. -/
+/-- *The group ring in the cohomology of the loop chains is natural.* For a based map
+$`f : (B, b) \to (B', b')`, the map that $`C_*(\Omega f)` induces on cohomology restricts on the
+group ring $`R[\pi_1(B, b)]` to the map of group rings induced by {lean}`f` on fundamental groups.
+-/
 @[simp]
 theorem cohomologyMap_loopChainMap_groupAlgebraToLoopChainCohomology {B' : Type u}
     [TopologicalSpace B'] {b' : B'} (f : C(B, B')) (hf : f b = b')
@@ -605,7 +624,8 @@ theorem cohomologyMap_loopChainMap_groupAlgebraToLoopChainCohomology {B' : Type 
   refine (DGAlgHom.cohomologyMap_mk _ _).trans (congrArg _ (Subtype.ext ?_))
   exact (DGAlgHom.cyclesMap_apply_coe _ _).trans (loopChainMap_cubicalChainPoint R f hf γ)
 
-/-- `groupAlgebraToLoopChainCohomology` lands in degree zero: the group ring is `H₀(Ω_b B; R)`. -/
+/-- {name}`groupAlgebraToLoopChainCohomology` lands in degree zero: the group ring is
+$`H_0(\Omega_b B; R)`. -/
 theorem groupAlgebraToLoopChainCohomology_mem_cohomologyGrading_zero
     (a : MonoidAlgebra R (FundamentalGroup B b)) :
     groupAlgebraToLoopChainCohomology B b R a ∈
@@ -615,9 +635,9 @@ theorem groupAlgebraToLoopChainCohomology_mem_cohomologyGrading_zero
   exact (loopChain_isDGAlgebra B b R).mem_cohomologyGrading.mpr
     ⟨_, by simpa using cubicalChainLof_mem (MooreLoopSpace B b) R c, rfl⟩
 
-/-- **The degree-zero truncation inverts the inclusion of zeroth homology.** On cohomology,
-`C_*(Ω_b B; R) → R[π₁(B, b)]` sends the class of a group-ring element, included as a class of
-zero chains, back to that element. -/
+/-- *The degree-zero truncation inverts the inclusion of zeroth homology.* On cohomology,
+$`C_*(\Omega_b B; R) \to R[\pi_1(B, b)]` sends the class of a group-ring element, included as a
+class of zero chains, back to that element. -/
 @[simp]
 theorem cohomologyMap_loopChainToGroupAlgebraDGAlgHom_groupAlgebraToLoopChainCohomology
     (a : MonoidAlgebra R (FundamentalGroup B b)) :
@@ -631,8 +651,8 @@ theorem cohomologyMap_loopChainToGroupAlgebraDGAlgHom_groupAlgebraToLoopChainCoh
   ext
   simp [DGAlgHom.cyclesMap_apply_coe]
 
-/-- The inclusion `R[π₁(B, b)] → H(C_*(Ω_b B; R))` of zeroth homology is injective, for every
-space: the degree-zero truncation is a left inverse on cohomology. -/
+/-- The inclusion $`R[\pi_1(B, b)] \to H(C_*(\Omega_b B; R))` of zeroth homology is injective, for
+every space: the degree-zero truncation is a left inverse on cohomology. -/
 theorem groupAlgebraToLoopChainCohomology_injective :
     Function.Injective (groupAlgebraToLoopChainCohomology B b R) := fun a a' h ↦ by
   have := congrArg (loopChainToGroupAlgebraDGAlgHom B b R).cohomologyMap h
@@ -641,10 +661,10 @@ theorem groupAlgebraToLoopChainCohomology_injective :
   exact (algEquivCohomologyOfZero _).injective this
 
 variable {B b R} in
-/-- **The class of a chain of degree zero of the loop chain algebra is the class of its
-truncation**: a chain `a` of degree zero of `C_*(Ω_b B; R)` is a cycle and a zero chain, and its
-class in the cohomology of the chain algebra is the image under `groupAlgebraToLoopChainCohomology`
-of its degree-zero truncation `loopChainToGroupAlgebra a` in the group ring. -/
+/-- *The class of a chain of degree zero of the loop chain algebra is the class of its truncation*:
+a chain {lean}`a` of degree zero of $`C_*(\Omega_b B; R)` is a cycle and a zero chain, and its class
+in the cohomology of the chain algebra is the image under {name}`groupAlgebraToLoopChainCohomology`
+of its degree-zero truncation {lean}`loopChainToGroupAlgebra _ _ _ a` in the group ring. -/
 theorem quotientMk_eq_groupAlgebraToLoopChainCohomology
     {a : loopChainAlgebra B b R} (ha : a ∈ cubicalChainGrading (MooreLoopSpace B b) R 0) :
     Ideal.Quotient.mk (loopChain_isDGAlgebra B b R).boundaries.asIdeal

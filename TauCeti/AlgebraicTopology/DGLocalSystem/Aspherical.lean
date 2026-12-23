@@ -9,61 +9,66 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra
 public import TauCeti.Algebra.Homology.DG.Module.Right.Homology
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.QuasiIso
 import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Aspherical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The loop chain algebra of an aspherical space
 
-For a pointed space `(B, b)`, the degree-zero truncation
-`C_*(Ω_b B; R) → R[π₁(B, b)]` (`TauCeti.loopChainToGroupAlgebraDGAlgHom`) is a morphism of
-differential graded algebras to the group ring with the zero differential. On cohomology it is a
-left inverse of the inclusion `R[π₁(B, b)] → H(C_*(Ω_b B; R))` of zeroth homology
-(`TauCeti.groupAlgebraToLoopChainCohomology`), which is therefore injective for every space.
+For a pointed space $`(B, b)`, the degree-zero truncation $`C_*(\Omega_b B; R) \to R[\pi_1(B, b)]`
+({name}`TauCeti.loopChainToGroupAlgebraDGAlgHom`) is a morphism of differential graded algebras to
+the group ring with the zero differential. On cohomology it is a left inverse of the inclusion
+$`R[\pi_1(B, b)] \to H(C_*(\Omega_b B; R))` of zeroth homology
+({name}`TauCeti.groupAlgebraToLoopChainCohomology`), which is therefore injective for every space.
 
-When `B` is aspherical at `b`, that is, `π_(n + 2)(B, b)` vanishes for every `n`, each path
-component of the Moore loop space is weakly contractible, so the cubical homology of `Ω_b B`
+When $`B` is aspherical at $`b`, that is, $`\pi_{n + 2}(B, b)` vanishes for every $`n`, each path
+component of the Moore loop space is weakly contractible, so the cubical homology of $`\Omega_b B`
 vanishes in positive degrees
-(`TauCeti.MooreLoopSpace.isZero_homology_normalizedCubicalChainComplex_of_forall_subsingleton`).
-Then the cohomology of `C_*(Ω_b B; R)` is the group ring, concentrated in degree zero
-(`TauCeti.groupAlgebraLoopChainCohomologyAlgEquiv`), and the degree-zero truncation is a
+({name}`TauCeti.MooreLoopSpace.isZero_homology_normalizedCubicalChainComplex_of_forall_subsingleton`).
+Then the cohomology of $`C_*(\Omega_b B; R)` is the group ring, concentrated in degree zero
+({forward}`TauCeti.groupAlgebraLoopChainCohomologyAlgEquiv`), and the degree-zero truncation is a
 quasi-isomorphism of differential graded algebras
-(`TauCeti.bijective_cohomologyMap_loopChainToGroupAlgebraDGAlgHom`). So over an aspherical space,
-the chain algebra over which DG local systems are modules is quasi-isomorphic to the group ring
-of the fundamental group, over which classical local systems are modules. Path-connectedness of
-`B` is not needed.
+({forward}`TauCeti.bijective_cohomologyMap_loopChainToGroupAlgebraDGAlgHom`). So over an aspherical
+space, the chain algebra over which DG local systems are modules is quasi-isomorphic to the group
+ring of the fundamental group, over which classical local systems are modules. Path-connectedness of
+$`B` is not needed.
 
-The same holds for `C_*(Ω_b B; R)` as a right module over itself
-(`TauCeti.IsDGAlgebra.isDGRightModule`), the coefficients of the twisted complexes whose homology
-is that of the based path space. The degree-zero truncation induces an `R`-linear map
-`H(C_*(Ω_b B; R)) → R[π₁(B, b)]` on its cohomology
-(`TauCeti.loopChainRightCohomologyToGroupAlgebra`), which is bijective when `B` is aspherical
-(`TauCeti.loopChainRightCohomologyToGroupAlgebra_bijective`). Read degree by degree, this
-cohomology vanishes outside degree zero (`TauCeti.cohomologyGrading_loopChainRight_eq_bot`) and is
-the group ring in degree zero (`TauCeti.loopChainRightCohomologyGradingZeroEquiv`).
+The same holds for $`C_*(\Omega_b B; R)` as a right module over itself
+({name}`TauCeti.IsDGAlgebra.isDGRightModule`), the coefficients of the twisted complexes whose
+homology is that of the based path space. The degree-zero truncation induces an $`R`-linear map
+$`H(C_*(\Omega_b B; R)) \to R[\pi_1(B, b)]` on its cohomology
+({forward}`TauCeti.loopChainRightCohomologyToGroupAlgebra`), which is bijective when $`B` is
+aspherical ({forward}`TauCeti.loopChainRightCohomologyToGroupAlgebra_bijective`). Read degree by
+degree, this cohomology vanishes outside degree zero
+({forward}`TauCeti.cohomologyGrading_loopChainRight_eq_bot`) and is the group ring in degree zero
+({forward}`TauCeti.loopChainRightCohomologyGradingZeroEquiv`).
 
 Since twisted complexes of semi-free cocycles preserve quasi-isomorphisms of DG algebras
-(`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_and_map_comp_add_eq`), a cycle of the
-twisted complex of a twisting cocycle over `C_*(Ω_b B; R)` is a boundary as soon as its
-truncation is a boundary of the twisted complex over `R[π₁(B, b)]` of the truncated cocycle (in
-the namespace `TauCeti.TwistingCocycle`,
-`exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom`).
+({name}`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_and_map_comp_add_eq`), a cycle of the
+twisted complex of a twisting cocycle over $`C_*(\Omega_b B; R)` is a boundary as soon as its
+truncation is a boundary of the twisted complex over $`R[\pi_1(B, b)]` of the truncated cocycle (in
+the namespace {name}`TauCeti.TwistingCocycle`,
+{forward (full := TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom)}`exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom`).
 
 ## Main results
 
-* `TauCeti.groupAlgebraToLoopChainCohomology_surjective`: for an aspherical space the inclusion
-  of zeroth homology is surjective.
-* `TauCeti.groupAlgebraLoopChainCohomologyAlgEquiv`: for an aspherical space,
-  `R[π₁(B, b)] ≃ₐ[R] H(C_*(Ω_b B; R))`, whose inverse is the degree-zero truncation on cohomology
-  (`TauCeti.groupAlgebraLoopChainCohomologyAlgEquiv_symm_apply`).
-* `TauCeti.bijective_cohomologyMap_loopChainToGroupAlgebraDGAlgHom`: for an aspherical space, the
-  degree-zero truncation `C_*(Ω_b B; R) → R[π₁(B, b)]` is a quasi-isomorphism.
-* `TauCeti.exists_cubicalChainDifferential_eq_of_loopChainToGroupAlgebra_eq_zero`: for an
+* {forward}`TauCeti.groupAlgebraToLoopChainCohomology_surjective`: for an aspherical space the
+  inclusion of zeroth homology is surjective.
+* {forward}`TauCeti.groupAlgebraLoopChainCohomologyAlgEquiv`: for an aspherical space,
+  $`R[\pi_1(B, b)] \simeq_{R\text{-alg}} H(C_*(\Omega_b B; R))`, whose inverse is the degree-zero
+  truncation on cohomology ({forward}`TauCeti.groupAlgebraLoopChainCohomologyAlgEquiv_symm_apply`).
+* {forward}`TauCeti.bijective_cohomologyMap_loopChainToGroupAlgebraDGAlgHom`: for an aspherical
+  space, the degree-zero truncation $`C_*(\Omega_b B; R) \to R[\pi_1(B, b)]` is a quasi-isomorphism.
+* {forward}`TauCeti.exists_cubicalChainDifferential_eq_of_loopChainToGroupAlgebra_eq_zero`: for an
   aspherical space, a cycle whose truncation vanishes is a boundary.
-* `TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom`:
+* {forward}`TauCeti.TwistingCocycle.exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom`:
   for an aspherical space, a cycle of a twisted complex with loop-chain coefficients whose
   truncation is a boundary over the group ring is a boundary.
-* `TauCeti.cohomologyGrading_loopChainRight_eq_bot`,
-  `TauCeti.loopChainRightCohomologyGradingZeroEquiv`: for an aspherical space, the cohomology of the
-  loop chains as a right module over themselves is the group ring, concentrated in degree zero.
+* {forward}`TauCeti.cohomologyGrading_loopChainRight_eq_bot`,
+  {forward}`TauCeti.loopChainRightCohomologyGradingZeroEquiv`: for an aspherical space, the
+  cohomology of the loop chains as a right module over themselves is the group ring, concentrated in
+  degree zero.
 
 ## References
 
@@ -71,7 +76,7 @@ the namespace `TauCeti.TwistingCocycle`,
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 2.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 4.21.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 4.21.
 -/
 
 public section
@@ -123,11 +128,11 @@ private theorem quotientMk_mem_range_groupAlgebraToLoopChainCohomology
     rw [hz', h.quotientMk_map_eq_zero]
     exact zero_mem _
 
-/-- **Over an aspherical space, the cohomology of the loop chain algebra is the group ring.** If
-`π_(n + 2)(B, b)` vanishes for every `n`, every cohomology class of `C_*(Ω_b B; R)` is the class of
-a zero chain. A homogeneous class of nonzero degree is represented by a positive-dimensional cycle
-of the Moore loop space, which is a boundary since the path components of the Moore loop space are
-weakly contractible. -/
+/-- *Over an aspherical space, the cohomology of the loop chain algebra is the group ring.* If
+$`\pi_{n + 2}(B, b)` vanishes for every $`n`, every cohomology class of $`C_*(\Omega_b B; R)` is the
+class of a zero chain. A homogeneous class of nonzero degree is represented by a
+positive-dimensional cycle of the Moore loop space, which is a boundary since the path components of
+the Moore loop space are weakly contractible. -/
 theorem groupAlgebraToLoopChainCohomology_surjective
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b)) :
     Function.Surjective (groupAlgebraToLoopChainCohomology B b R) := by
@@ -144,10 +149,10 @@ theorem groupAlgebraToLoopChainCohomology_surjective
     obtain ⟨z, hz, rfl⟩ := h.mem_cohomologyGrading.1 hx
     exact quotientMk_mem_range_groupAlgebraToLoopChainCohomology R hB hz z.property
 
-/-- **The cohomology of the loop chain algebra of an aspherical space.** If `π_(n + 2)(B, b)`
-vanishes for every `n`, the inclusion of zeroth homology is an isomorphism
-`R[π₁(B, b)] ≃ₐ[R] H(C_*(Ω_b B; R))`: the cohomology is the group ring, concentrated in degree
-zero. -/
+/-- *The cohomology of the loop chain algebra of an aspherical space.* If $`\pi_{n + 2}(B, b)`
+vanishes for every $`n`, the inclusion of zeroth homology is an isomorphism
+$`R[\pi_1(B, b)] \simeq_{R\text{-alg}} H(C_*(\Omega_b B; R))`: the cohomology is the group ring,
+concentrated in degree zero. -/
 def groupAlgebraLoopChainCohomologyAlgEquiv (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b)) :
     MonoidAlgebra R (FundamentalGroup B b) ≃ₐ[R] (loopChain_isDGAlgebra B b R).Cohomology :=
   AlgEquiv.ofBijective (groupAlgebraToLoopChainCohomology B b R)
@@ -160,8 +165,8 @@ theorem groupAlgebraLoopChainCohomologyAlgEquiv_apply
     groupAlgebraLoopChainCohomologyAlgEquiv R hB a = groupAlgebraToLoopChainCohomology B b R a :=
   (rfl)
 
-/-- The inverse of `groupAlgebraLoopChainCohomologyAlgEquiv` is the degree-zero truncation
-`C_*(Ω_b B; R) → R[π₁(B, b)]` on cohomology. -/
+/-- The inverse of {name}`groupAlgebraLoopChainCohomologyAlgEquiv` is the degree-zero truncation
+$`C_*(\Omega_b B; R) \to R[\pi_1(B, b)]` on cohomology. -/
 @[simp]
 theorem groupAlgebraLoopChainCohomologyAlgEquiv_symm_apply
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b)) (x : (loopChain_isDGAlgebra B b R).Cohomology) :
@@ -173,9 +178,9 @@ theorem groupAlgebraLoopChainCohomologyAlgEquiv_symm_apply
     cohomologyMap_loopChainToGroupAlgebraDGAlgHom_groupAlgebraToLoopChainCohomology,
     AlgEquiv.symm_apply_apply]
 
-/-- **Over an aspherical space, the loop chain algebra is quasi-isomorphic to the group ring.** If
-`π_(n + 2)(B, b)` vanishes for every `n`, the degree-zero truncation
-`C_*(Ω_b B; R) → R[π₁(B, b)]` induces a bijection on cohomology. -/
+/-- *Over an aspherical space, the loop chain algebra is quasi-isomorphic to the group ring.* If
+$`\pi_{n + 2}(B, b)` vanishes for every $`n`, the degree-zero truncation
+$`C_*(\Omega_b B; R) \to R[\pi_1(B, b)]` induces a bijection on cohomology. -/
 theorem bijective_cohomologyMap_loopChainToGroupAlgebraDGAlgHom
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b)) :
     Function.Bijective (loopChainToGroupAlgebraDGAlgHom B b R).cohomologyMap := by
@@ -187,9 +192,9 @@ theorem bijective_cohomologyMap_loopChainToGroupAlgebraDGAlgHom
     (groupAlgebraLoopChainCohomologyAlgEquiv R hB).bijective), hcomp]
   exact (algEquivCohomologyOfZero _).bijective
 
-/-- **Over an aspherical space, a cycle of the loop chain algebra is a boundary as soon as its
-degree-zero truncation vanishes.** This is injectivity of the truncation
-`C_*(Ω_b B; R) → R[π₁(B, b)]` on cohomology, read on representatives. -/
+/-- *Over an aspherical space, a cycle of the loop chain algebra is a boundary as soon as its
+degree-zero truncation vanishes.* This is injectivity of the truncation
+$`C_*(\Omega_b B; R) \to R[\pi_1(B, b)]` on cohomology, read on representatives. -/
 theorem exists_cubicalChainDifferential_eq_of_loopChainToGroupAlgebra_eq_zero
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b)) {z : loopChainAlgebra B b R}
     (hz : cubicalChainDifferential (MooreLoopSpace B b) R z = 0)
@@ -210,11 +215,11 @@ theorem exists_cubicalChainDifferential_eq_of_loopChainToGroupAlgebra_eq_zero
 /-! ### The loop chains as a right module over themselves -/
 
 variable (B b) in
-/-- **The degree-zero truncation on the cohomology of the loop chains as a right module over
-themselves.** The truncation `C_*(Ω_b B; R) → R[π₁(B, b)]` kills boundaries, so it induces an
-`R`-linear map on the cohomology of `C_*(Ω_b B; R)` acting on itself by right multiplication
-(`TauCeti.IsDGAlgebra.isDGRightModule`): the class of a cycle goes to its truncation
-(`TauCeti.loopChainRightCohomologyToGroupAlgebra_mk`). -/
+/-- *The degree-zero truncation on the cohomology of the loop chains as a right module over
+themselves.* The truncation $`C_*(\Omega_b B; R) \to R[\pi_1(B, b)]` kills boundaries, so it induces
+an {lean}`R`-linear map on the cohomology of $`C_*(\Omega_b B; R)` acting on itself by right
+multiplication ({name}`TauCeti.IsDGAlgebra.isDGRightModule`): the class of a cycle goes to its
+truncation ({forward}`TauCeti.loopChainRightCohomologyToGroupAlgebra_mk`). -/
 def loopChainRightCohomologyToGroupAlgebra :
     (loopChain_isDGAlgebra B b R).isDGRightModule.Cohomology →ₗ[R]
       MonoidAlgebra R (FundamentalGroup B b) :=
@@ -256,10 +261,10 @@ private theorem exists_mem_cohomologyGrading_zero_loopChainRightCohomologyToGrou
     hM.mem_cycles.2 (cubicalChainDifferential_lof_zero _ _ y)⟩) hy, by
       rw [loopChainRightCohomologyToGroupAlgebra_mk, loopChainToGroupAlgebra_lof_zero]⟩
 
-/-- **The cohomology of the loop chains of an aspherical space, as a right module over
-themselves, is the group ring.** If `π_(n + 2)(B, b)` vanishes for every `n`, the truncation
-`H(C_*(Ω_b B; R)) → R[π₁(B, b)]` is bijective: a cycle whose truncation vanishes is a boundary,
-and every element of the group ring is the truncation of a zero chain. -/
+/-- *The cohomology of the loop chains of an aspherical space, as a right module over themselves, is
+the group ring.* If $`\pi_{n + 2}(B, b)` vanishes for every $`n`, the truncation
+$`H(C_*(\Omega_b B; R)) \to R[\pi_1(B, b)]` is bijective: a cycle whose truncation vanishes is a
+boundary, and every element of the group ring is the truncation of a zero chain. -/
 theorem loopChainRightCohomologyToGroupAlgebra_bijective
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b)) :
     Function.Bijective (loopChainRightCohomologyToGroupAlgebra B b R) := by
@@ -275,18 +280,18 @@ theorem loopChainRightCohomologyToGroupAlgebra_bijective
       exists_mem_cohomologyGrading_zero_loopChainRightCohomologyToGroupAlgebra_eq R a
     exact ⟨c, hc⟩
 
-/-- **The cohomology of the loop chains of an aspherical space vanishes outside degree zero.** If
-`π_(n + 2)(B, b)` vanishes for every `n`, the cohomology of `C_*(Ω_b B; R)` as a right module over
-itself has no nonzero class of degree `k ≠ 0`. -/
+/-- *The cohomology of the loop chains of an aspherical space vanishes outside degree zero.* If
+$`\pi_{n + 2}(B, b)` vanishes for every $`n`, the cohomology of $`C_*(\Omega_b B; R)` as a right
+module over itself has no nonzero class of degree $`k \ne 0`. -/
 theorem cohomologyGrading_loopChainRight_eq_bot (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b))
     {k : ℤ} (hk : k ≠ 0) : (loopChain_isDGAlgebra B b R).isDGRightModule.cohomologyGrading k = ⊥ :=
   (Submodule.eq_bot_iff _).2 fun c hc ↦
     (loopChainRightCohomologyToGroupAlgebra_bijective R hB).injective <| by
       rw [loopChainRightCohomologyToGroupAlgebra_eq_zero_of_mem R hk hc, map_zero]
 
-/-- **The cohomology of the loop chains of an aspherical space in degree zero is the group
-ring.** If `π_(n + 2)(B, b)` vanishes for every `n`, the truncation identifies the degree-zero
-cohomology of `C_*(Ω_b B; R)`, as a right module over itself, with `R[π₁(B, b)]`. -/
+/-- *The cohomology of the loop chains of an aspherical space in degree zero is the group
+ring.* If $`\pi_{n + 2}(B, b)` vanishes for every $`n`, the truncation identifies the degree-zero
+cohomology of $`C_*(\Omega_b B; R)`, as a right module over itself, with $`R[\pi_1(B, b)]`. -/
 def loopChainRightCohomologyGradingZeroEquiv (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b)) :
     (loopChain_isDGAlgebra B b R).isDGRightModule.cohomologyGrading 0 ≃ₗ[R]
       MonoidAlgebra R (FundamentalGroup B b) :=
@@ -310,14 +315,15 @@ theorem loopChainRightCohomologyGradingZeroEquiv_apply (hB : ∀ n : ℕ, Subsin
 
 variable {P : Type*} [Fintype P] {ind : P → ℤ}
 
-/-- **Over an aspherical space, a cycle of a twisted complex with loop-chain coefficients is a
-boundary as soon as its truncation is one.** Let `m` be a twisting cocycle over `C_*(Ω_b B; R)` on
-finitely many generators, `u` a cycle of its free module `K_m`, written as a function on the
-generators, and suppose that `π_(n + 2)(B, b)` vanishes for every `n`. If the truncation of `u`,
-with values in `R[π₁(B, b)]`, is a boundary of the twisted complex of the truncated cocycle
-`m.map (loopChainToGroupAlgebraDGAlgHom B b R)`, then `u` is a boundary. The twisted complex over
-the group ring only sees the entries of `m` between generators whose indices differ by one, since
-the truncation kills the chains of positive dimension. -/
+/-- *Over an aspherical space, a cycle of a twisted complex with loop-chain coefficients is a
+boundary as soon as its truncation is one.* Let {lean}`m` be a twisting cocycle over
+$`C_*(\Omega_b B; R)` on finitely many generators, {lean}`u` a cycle of its free module $`K_m`,
+written as a function on the generators, and suppose that $`\pi_{n + 2}(B, b)` vanishes for every
+$`n`. If the truncation of {lean}`u`, with values in $`R[\pi_1(B, b)]`, is a boundary of the twisted
+complex of the truncated cocycle {lean}`m.map (loopChainToGroupAlgebraDGAlgHom B b R)`, then
+{lean}`u` is a boundary. The twisted complex over the group ring only sees the entries of {lean}`m`
+between generators whose indices differ by one, since the truncation kills the chains of positive
+dimension. -/
 theorem TwistingCocycle.exists_twistedDifferential_eq_of_map_loopChainToGroupAlgebraDGAlgHom
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B b))
     (m : TwistingCocycle (R := R) (A := loopChainAlgebra B b R)

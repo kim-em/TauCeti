@@ -16,90 +16,99 @@ public import TauCeti.Topology.PathSpace.Moore.Replacement.Equiv
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Transport
 import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Basic
 import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of the DG local system of a Hurewicz fibration
 
-For a map `p : E → B` and a point `b ∈ B`, the DG local system of `p` at `b`
-(`TauCeti.fibrationLocalSystem`) is the DG module `C_*(F')` of normalized cubical chains of the
-fibre `F'` over `b` of the Moore-path replacement of `p`. Its cohomology in degree `-n` is the
-cubical homology `H_n^□(F')` (`TauCeti.cubicalChainModuleCohomologyEquiv`). When `p` is a Hurewicz
-fibration, the inclusion `f ↦ (f, const)` of the fibre `p⁻¹(b)` into `F'` is a homotopy
-equivalence (`TauCeti.MooreReplacement.fiberHomotopyEquivFiber`), so this is the cubical homology
-of the fibre of `p` itself (`TauCeti.fibrationLocalSystemCohomologyEquiv`):
+For a map $`p : E \to B` and a point $`b \in B`, the DG local system of $`p` at $`b`
+({name}`TauCeti.fibrationLocalSystem`) is the DG module $`C_*(F')` of normalized cubical chains of
+the fibre $`F'` over $`b` of the Moore-path replacement of $`p`. Its cohomology in degree $`-n` is
+the cubical homology $`H_n^{\square}(F')` ({name}`TauCeti.cubicalChainModuleCohomologyEquiv`). When
+$`p` is a Hurewicz fibration, the inclusion $`f \mapsto (f, \operatorname{const})` of the fibre
+$`p^{-1}(b)` into $`F'` is a homotopy equivalence
+({name}`TauCeti.MooreReplacement.fiberHomotopyEquivFiber`), so this is the cubical homology of the
+fibre of $`p` itself ({forward}`TauCeti.fibrationLocalSystemCohomologyEquiv`):
 
-`H_n^□(p⁻¹(b); R) ≃ H^{-n}(C_*(F'))`,
+$`H_n^{\square}(p^{-1}(b); R) \simeq H^{-n}(C_*(F'))`,
 
-induced by the inclusion of the fibre (`TauCeti.fibrationLocalSystemCohomologyEquiv_apply`). In the
-fibration theorem of Barraud, Damian, Humilière and Oancea these are the coefficients `H_q(𝓕)` of
-the second page of the index spectral sequence of the DG Morse complex with coefficients in
-`𝓕 = C_*(F')`, which is compared with the second page `H_p(B; H_q(F))` of the Serre spectral
-sequence.
+induced by the inclusion of the fibre
+({forward}`TauCeti.fibrationLocalSystemCohomologyEquiv_apply`). In the fibration theorem of Barraud,
+Damian, Humilière and Oancea these are the coefficients $`H_q(\mathcal{F})` of the second page of
+the index spectral sequence of the DG Morse complex with coefficients in $`\mathcal{F} = C_*(F')`,
+which is compared with the second page $`H_p(B; H_q(F))` of the Serre spectral sequence.
 
 In particular the DG local system has no cohomology in the degrees in which the fibre has no
-homology (`TauCeti.fibrationLocalSystem_cohomologyGrading_eq_bot_of_isZero`). For the Hopf
-fibration `S²ⁿ⁺¹ → CPⁿ`, whose `F'` is homotopy equivalent to a circle
-(`TauCeti.ComplexProjectiveSpace.hopfReplacementFiberHomotopyEquiv`), it has no cohomology in the
-degrees `-k`, `k ≥ 2`
-(`TauCeti.ComplexProjectiveSpace.fibrationLocalSystem_hopfHom_cohomologyGrading_eq_bot`). The same
-holds for the Hopf map `S³ → S²` to the round sphere, a Hurewicz fibration whose fibres are circles
-(`TauCeti.fibrationLocalSystem_hopfSphere2_cohomologyGrading_eq_bot`); this is the vanishing of
-`H_q(𝓕)` for `q ≥ 2` used in the Wang sequence of the twisted complex of `S²` with coefficients in
-the DG local system of the Hopf fibration.
+homology ({forward}`TauCeti.fibrationLocalSystem_cohomologyGrading_eq_bot_of_isZero`). For the Hopf
+fibration $`S^{2n+1} \to \mathrm{CP}^n`, whose $`F'` is homotopy equivalent to a circle
+({name}`TauCeti.ComplexProjectiveSpace.hopfReplacementFiberHomotopyEquiv`), it has no cohomology in
+the degrees $`-k`, $`k \ge 2`
+({forward}`TauCeti.ComplexProjectiveSpace.fibrationLocalSystem_hopfHom_cohomologyGrading_eq_bot`).
+The same holds for the Hopf map $`S^3 \to S^2` to the round sphere, a Hurewicz fibration whose
+fibres are circles ({forward}`TauCeti.fibrationLocalSystem_hopfSphere2_cohomologyGrading_eq_bot`);
+this is the vanishing of $`H_q(\mathcal{F})` for $`q \ge 2` used in the Wang sequence of the twisted
+complex of $`S^2` with coefficients in the DG local system of the Hopf fibration.
 
 The identification is one of representations of the fundamental group. The homology of a DG local
-system is a representation of `π₁(B, b)` (`TauCeti.IsDGRightModule.cohomologyRepresentation`), and
-the homology of the fibres of a Hurewicz fibration with a lifting function `Λ` is a local system on
-`B`, with monodromy the transport along loops (`TauCeti.fiberLocalSystem`). Acting on the image of
-the fibre in `F'` by the Moore loop of a loop `γ` at `b` is homotopic to transporting along `γ`
-(`TauCeti.LiftingFunction.actLoop_comp_preimageFiberIncl_homotopic`), and the point chain of a
-Moore loop acts on the homology of `C_*(F')` as the map induced by its action
-(`TauCeti.op_cubicalChainPoint_smul_cubicalChainModuleCohomologyEquiv`). So the identification
-intertwines the action of `π₁(B, b)` on `C_*(F')` with the monodromy of the local system of fibre
-homology (`TauCeti.fiberLocalSystemCohomologyEquiv_map`,
-`TauCeti.fiberLocalSystemCohomologyRepresentationEquiv`). It is natural in maps `h : E → E''` over
-`B`: the map induced by `h` on fibre homology corresponds to the map induced on cohomology by the
-morphism of DG local systems `TauCeti.fibrationLocalSystemMap`
-(`TauCeti.fiberLocalSystemCohomologyEquiv_fiberLocalSystemMap_app`). These are the coefficients
-`H_q(𝓕)` of the index spectral sequence and `H_q(F)` of the Serre spectral sequence; the latter is
-identified with `TauCeti.fiberLocalSystem` by
-`TauCeti.TopCat.serreFiberLocalSystemIsoFiberLocalSystem`.
+system is a representation of $`\pi_1(B, b)`
+({name}`TauCeti.IsDGRightModule.cohomologyRepresentation`), and the homology of the fibres of a
+Hurewicz fibration with a lifting function $`\Lambda` is a local system on $`B`, with monodromy the
+transport along loops ({name}`TauCeti.fiberLocalSystem`). Acting on the image of the fibre in $`F'`
+by the Moore loop of a loop $`\gamma` at $`b` is homotopic to transporting along $`\gamma`
+({name}`TauCeti.LiftingFunction.actLoop_comp_preimageFiberIncl_homotopic`), and the point chain of a
+Moore loop acts on the homology of $`C_*(F')` as the map induced by its action
+({name}`TauCeti.op_cubicalChainPoint_smul_cubicalChainModuleCohomologyEquiv`). So the identification
+intertwines the action of $`\pi_1(B, b)` on $`C_*(F')` with the monodromy of the local system of
+fibre homology ({forward}`TauCeti.fiberLocalSystemCohomologyEquiv_map`,
+{forward}`TauCeti.fiberLocalSystemCohomologyRepresentationEquiv`). It is natural in maps
+$`h : E \to E''` over $`B`: the map induced by $`h` on fibre homology corresponds to the map induced
+on cohomology by the morphism of DG local systems {name}`TauCeti.fibrationLocalSystemMap`
+({forward}`TauCeti.fiberLocalSystemCohomologyEquiv_fiberLocalSystemMap_app`). These are the
+coefficients $`H_q(\mathcal{F})` of the index spectral sequence and $`H_q(F)` of the Serre spectral
+sequence; the latter is identified with {name}`TauCeti.fiberLocalSystem` by
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.SerreLocalSystem")}`TauCeti.TopCat.serreFiberLocalSystemIsoFiberLocalSystem`.
 
 ## Main definitions
 
-* `TauCeti.fibrationLocalSystemCohomologyEquiv R hp b n`: for a Hurewicz fibration `p`, the
-  identification `H_n^□(p⁻¹(b); R) ≃ H^{-n}(C_*(F'))`.
-* `TauCeti.fiberLocalSystemCohomologyEquiv R Λ b n`: the same identification, from the value at `b`
-  of the local system of fibre homology.
-* `TauCeti.fiberLocalSystemCohomologyRepresentationEquiv R Λ b n`: it is an isomorphism of
-  representations of `π₁(B, b)`.
-* `TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq R Λ b n hk`: the same, with the
-  homology of `C_*(F')` read in a degree `k` equal to `-n`.
+* {forward}`TauCeti.fibrationLocalSystemCohomologyEquiv` applied to $`R`, hp, $`b` and $`n`: for a
+  Hurewicz fibration $`p`, the identification $`H_n^{\square}(p^{-1}(b); R) \simeq H^{-n}(C_*(F'))`.
+* {forward}`TauCeti.fiberLocalSystemCohomologyEquiv` applied to $`R`, Λ, $`b` and $`n`: the same
+  identification, from the value at $`b` of the local system of fibre homology.
+* {forward}`TauCeti.fiberLocalSystemCohomologyRepresentationEquiv` applied to $`R`, Λ, $`b` and
+  $`n`: it is an isomorphism of representations of $`\pi_1(B, b)`.
+* {forward}`TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq` applied to $`R`, Λ, $`b`,
+  $`n` and hk: the same, with the homology of $`C_*(F')` read in a degree $`k` equal to $`-n`.
 
 ## Main results
 
-* `TauCeti.quasiIso_normalizedCubicalChainComplex_map_fiberIncl`: for a Hurewicz fibration, the
-  inclusion of the fibre of `p` into `F'` induces a quasi-isomorphism of normalized cubical chains.
-* `TauCeti.fibrationLocalSystemCohomologyEquiv_apply`: it is the map induced by the inclusion of the
-  fibre of `p` into `F'`.
-* `TauCeti.fiberLocalSystemCohomologyEquiv_fiberLocalSystemMap_app`: the identification is natural
-  in maps over the base, which act on the DG local systems by `TauCeti.fibrationLocalSystemMap`.
-* `TauCeti.fibrationLocalSystem_cohomologyGrading_eq_bot_of_isZero`: the DG local system of a
-  Hurewicz fibration has no cohomology in degree `-n` when the fibre has no homology in degree `n`.
-* `TauCeti.fiberLocalSystemCohomologyEquiv_map`: the action of `π₁(B, b)` on the homology of the DG
-  local system of a Hurewicz fibration is the monodromy of its local system of fibre homology.
-* `TauCeti.ComplexProjectiveSpace.fibrationLocalSystem_hopfHom_cohomologyGrading_eq_bot`: the DG
-  local system of the Hopf fibration has no cohomology in the degrees `-k`, `k ≥ 2`.
-* `TauCeti.isZero_normalizedCubicalChainComplex_homology_hopfSphere2Fiber`,
-  `TauCeti.fibrationLocalSystem_hopfSphere2_cohomologyGrading_eq_bot`: the fibres of the Hopf map
-  `S³ → S²` have no homology in degrees `k ≥ 2`, so its DG local system has no cohomology in the
-  degrees `-k`.
+* {forward}`TauCeti.quasiIso_normalizedCubicalChainComplex_map_fiberIncl`: for a Hurewicz fibration,
+  the inclusion of the fibre of $`p` into $`F'` induces a quasi-isomorphism of normalized cubical
+  chains.
+* {forward}`TauCeti.fibrationLocalSystemCohomologyEquiv_apply`: it is the map induced by the
+  inclusion of the fibre of $`p` into $`F'`.
+* {forward}`TauCeti.fiberLocalSystemCohomologyEquiv_fiberLocalSystemMap_app`: the identification is
+  natural in maps over the base, which act on the DG local systems by
+  {name}`TauCeti.fibrationLocalSystemMap`.
+* {forward}`TauCeti.fibrationLocalSystem_cohomologyGrading_eq_bot_of_isZero`: the DG local system of
+  a Hurewicz fibration has no cohomology in degree $`-n` when the fibre has no homology in degree
+  $`n`.
+* {forward}`TauCeti.fiberLocalSystemCohomologyEquiv_map`: the action of $`\pi_1(B, b)` on the
+  homology of the DG local system of a Hurewicz fibration is the monodromy of its local system of
+  fibre homology.
+* {forward}`TauCeti.ComplexProjectiveSpace.fibrationLocalSystem_hopfHom_cohomologyGrading_eq_bot`:
+  the DG local system of the Hopf fibration has no cohomology in the degrees $`-k`, $`k \ge 2`.
+* {forward}`TauCeti.isZero_normalizedCubicalChainComplex_homology_hopfSphere2Fiber`,
+  {forward}`TauCeti.fibrationLocalSystem_hopfSphere2_cohomologyGrading_eq_bot`: the fibres of the
+  Hopf map $`S^3 \to S^2` have no homology in degrees $`k \ge 2`, so its DG local system has no
+  cohomology in the degrees $`-k`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1 and Theorem 7.2.1.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §4.2, Example 4.45 (the Hopf
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §4.2, Example 4.45 (the Hopf
   fibration).
 -/
 
@@ -118,9 +127,10 @@ section Fibration
 variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] (R : Type u) [CommRing R]
   {p : C(E, B)}
 
-/-- For a Hurewicz fibration `p`, the inclusion `f ↦ (f, const)` of the fibre `p⁻¹(b)` into the
-fibre `F'` of the Moore-path replacement induces a quasi-isomorphism of normalized cubical chains:
-it is the homotopy equivalence `TauCeti.MooreReplacement.fiberHomotopyEquivFiber`. -/
+/-- For a Hurewicz fibration {lean}`p`, the inclusion $`f \mapsto (f, \operatorname{const})` of the
+fibre $`p^{-1}(b)` into the fibre $`F'` of the Moore-path replacement induces a quasi-isomorphism of
+normalized cubical chains: it is the homotopy equivalence
+{name}`TauCeti.MooreReplacement.fiberHomotopyEquivFiber`. -/
 theorem quasiIso_normalizedCubicalChainComplex_map_fiberIncl (hp : IsHurewiczFibration.{u} p)
     (b : B) :
     QuasiIso ((normalizedCubicalChainComplex R).map
@@ -129,12 +139,12 @@ theorem quasiIso_normalizedCubicalChainComplex_map_fiberIncl (hp : IsHurewiczFib
   exact ContinuousMap.HomotopyEquiv.quasiIso_normalizedCubicalChainComplex_map
     (MooreReplacement.fiberHomotopyEquivFiber hp b)
 
-/-- **The cohomology of the DG local system of a Hurewicz fibration is the homology of its
-fibre**: for a Hurewicz fibration `p : E → B` and `b ∈ B`, the piece of degree `-n` of the
-cohomology of the DG local system `C_*(F')` of `p` at `b` is the normalized cubical homology
-`H_n^□(p⁻¹(b); R)` of the fibre. It is induced by the homotopy equivalence `f ↦ (f, const)` from
-the fibre of `p` to the fibre `F'` of the Moore-path replacement
-(`TauCeti.fibrationLocalSystemCohomologyEquiv_apply`). -/
+/-- *The cohomology of the DG local system of a Hurewicz fibration is the homology of its fibre*:
+for a Hurewicz fibration $`p : E \to B` and $`b \in B`, the piece of degree $`-n` of the cohomology
+of the DG local system $`C_*(F')` of {lean}`p` at {lean}`b` is the normalized cubical homology
+$`H_n^{\square}(p^{-1}(b); R)` of the fibre. It is induced by the homotopy equivalence
+$`f \mapsto (f, \operatorname{const})` from the fibre of {lean}`p` to the fibre $`F'` of the
+Moore-path replacement ({forward}`TauCeti.fibrationLocalSystemCohomologyEquiv_apply`). -/
 def fibrationLocalSystemCohomologyEquiv (hp : IsHurewiczFibration.{u} p) (b : B) (n : ℕ) :
     ((normalizedCubicalChainComplex R).obj (TopCat.of {e // p e = b})).homology n ≃ₗ[R]
       (fibrationLocalSystem R p b).isDGRightModule.cohomologyGrading (-(n : ℤ)) :=
@@ -143,11 +153,12 @@ def fibrationLocalSystemCohomologyEquiv (hp : IsHurewiczFibration.{u} p) (b : B)
       (TopCat.ofHom (MooreLiftingFunction.fiberIncl p b))) n)).toLinearEquiv ≪≫ₗ
     cubicalChainModuleCohomologyEquiv (MooreReplacement.Fiber p b) (MooreLoopSpace B b) R n
 
-/-- The identification `TauCeti.fibrationLocalSystemCohomologyEquiv` is the map induced on cubical
-homology by the inclusion `f ↦ (f, const)` of the fibre `p⁻¹(b)` into the fibre `F'` of the
-Moore-path replacement, followed by the identification of `H_n^□(F')` with the cohomology of the DG
-module `C_*(F')`. So the class of a cycle `c` of the fibre goes to the class of the image of `c` in
-`C_*(F')` (`TauCeti.cubicalChainModuleCohomologyEquiv_homologyπ`). -/
+/-- The identification {name}`TauCeti.fibrationLocalSystemCohomologyEquiv` is the map induced on
+cubical homology by the inclusion $`f \mapsto (f, \operatorname{const})` of the fibre $`p^{-1}(b)`
+into the fibre $`F'` of the Moore-path replacement, followed by the identification of
+$`H_n^{\square}(F')` with the cohomology of the DG module $`C_*(F')`. So the class of a cycle $`c`
+of the fibre goes to the class of the image of $`c` in $`C_*(F')`
+({name}`TauCeti.cubicalChainModuleCohomologyEquiv_homologyπ`). -/
 @[simp]
 theorem fibrationLocalSystemCohomologyEquiv_apply (hp : IsHurewiczFibration.{u} p) (b : B) {n : ℕ}
     (x : ((normalizedCubicalChainComplex R).obj (TopCat.of {e // p e = b})).homology n) :
@@ -158,9 +169,10 @@ theorem fibrationLocalSystemCohomologyEquiv_apply (hp : IsHurewiczFibration.{u} 
   rw [fibrationLocalSystemCohomologyEquiv, LinearEquiv.trans_apply, Iso.toLinearEquiv_apply,
     asIso_hom]
 
-/-- **The DG local system of a Hurewicz fibration has no cohomology where the fibre has no
-homology**: if the normalized cubical homology `H_n^□(p⁻¹(b); R)` of the fibre vanishes, so does
-the piece of degree `-n` of the cohomology of the DG local system `C_*(F')` of `p` at `b`. -/
+/-- *The DG local system of a Hurewicz fibration has no cohomology where the fibre has no homology*:
+if the normalized cubical homology $`H_n^{\square}(p^{-1}(b); R)` of the fibre vanishes, so does the
+piece of degree $`-n` of the cohomology of the DG local system $`C_*(F')` of {lean}`p` at {lean}`b`.
+-/
 theorem fibrationLocalSystem_cohomologyGrading_eq_bot_of_isZero (hp : IsHurewiczFibration.{u} p)
     (b : B) {n : ℕ}
     (h : Limits.IsZero
@@ -179,10 +191,10 @@ open MooreReplacement MooreLiftingFunction
 
 variable {E B : TopCat.{u}} {p : E ⟶ B} (R : Type u) [CommRing R] (Λ : LiftingFunction p.hom)
 
-/-- The fibre homology of a Hurewicz fibration, as the value at `b` of its local system of fibre
-homology `TauCeti.fiberLocalSystem`, identified with the cohomology of degree `-n` of the DG local
-system `C_*(F')`: the fibre `p⁻¹(b)` is the subtype of the points over `b`, whose homology is
-`TauCeti.fibrationLocalSystemCohomologyEquiv`. -/
+/-- The fibre homology of a Hurewicz fibration, as the value at {lean}`b` of its local system of
+fibre homology {name}`TauCeti.fiberLocalSystem`, identified with the cohomology of degree $`-n` of
+the DG local system $`C_*(F')`: the fibre $`p^{-1}(b)` is the subtype of the points over {lean}`b`,
+whose homology is {name}`TauCeti.fibrationLocalSystemCohomologyEquiv`. -/
 def fiberLocalSystemCohomologyEquiv (b : B) (n : ℕ) :
     (fiberLocalSystem Λ R n).obj (FundamentalGroupoid.mk b) ≃ₗ[R]
       (fibrationLocalSystem R p.hom b).isDGRightModule.cohomologyGrading (-(n : ℤ)) :=
@@ -192,9 +204,10 @@ def fiberLocalSystemCohomologyEquiv (b : B) (n : ℕ) :
         ((Homeomorph.refl E).subtype fun _ ↦ Iff.rfl))) n).toLinearEquiv ≪≫ₗ
     fibrationLocalSystemCohomologyEquiv R Λ.isHurewiczFibration b n
 
-/-- The identification `TauCeti.fiberLocalSystemCohomologyEquiv` is induced by the inclusion
-`f ↦ (f, const)` of the fibre `p⁻¹(b)` into the fibre `F'` of the Moore-path replacement, followed
-by the identification of `H_n^□(F')` with the cohomology of the DG module `C_*(F')`. -/
+/-- The identification {name}`TauCeti.fiberLocalSystemCohomologyEquiv` is induced by the inclusion
+$`f \mapsto (f, \operatorname{const})` of the fibre $`p^{-1}(b)` into the fibre $`F'` of the
+Moore-path replacement, followed by the identification of $`H_n^{\square}(F')` with the cohomology
+of the DG module $`C_*(F')`. -/
 theorem fiberLocalSystemCohomologyEquiv_apply (b : B) {n : ℕ}
     (x : (fiberLocalSystem Λ R n).obj (FundamentalGroupoid.mk b)) :
     fiberLocalSystemCohomologyEquiv R Λ b n x =
@@ -218,12 +231,12 @@ theorem fiberLocalSystemCohomologyEquiv_apply (b : B) {n : ℕ}
   -- Split the map induced by `preimageFiberIncl` along `h`.
   rw [h, Functor.map_comp, HomologicalComplex.homologyMap_comp, ConcreteCategory.comp_apply]
 
-/-- **The monodromy of the DG local system of a Hurewicz fibration is fibre transport.** Under the
-identification of the fibre homology `H_n(p⁻¹(b))` with the cohomology of degree `-n` of the DG
-local system `C_*(F')` (`TauCeti.fiberLocalSystemCohomologyEquiv`), the action of a class
-`g ∈ π₁(B, b)` on the homology of `C_*(F')`
-(`TauCeti.IsDGRightModule.cohomologyRepresentation`) is the action of `g` on the local system of
-fibre homology, the map induced by transport along a loop representing `g`. -/
+/-- *The monodromy of the DG local system of a Hurewicz fibration is fibre transport.* Under the
+identification of the fibre homology $`H_n(p^{-1}(b))` with the cohomology of degree $`-n` of the DG
+local system $`C_*(F')` ({name}`TauCeti.fiberLocalSystemCohomologyEquiv`), the action of a class
+$`g \in \pi_1(B, b)` on the homology of $`C_*(F')`
+({name}`TauCeti.IsDGRightModule.cohomologyRepresentation`) is the action of {lean}`g` on the local
+system of fibre homology, the map induced by transport along a loop representing {lean}`g`. -/
 theorem fiberLocalSystemCohomologyEquiv_map (b : B) {n : ℕ} (g : FundamentalGroup B b)
     (x : (fiberLocalSystem Λ R n).obj (FundamentalGroupoid.mk b)) :
     (fiberLocalSystemCohomologyEquiv R Λ b n ((fiberLocalSystem Λ R n).map g.asHom x) :
@@ -275,13 +288,13 @@ theorem fiberLocalSystemCohomologyEquiv_map (b : B) {n : ℕ} (g : FundamentalGr
   rw [ConcreteCategory.comp_apply, ConcreteCategory.comp_apply] at hx
   rw [hx]
 
-/-- **The homology of the DG local system in degree `-n` is the monodromy representation of fibre
-homology at `b`**: the identification `TauCeti.fiberLocalSystemCohomologyEquiv` of the fibre
-homology `H_n(p⁻¹(b))` with the cohomology of degree `-n` of the DG local system `C_*(F')` is an
-isomorphism from the monodromy representation of `π₁(B, b)` on the local system of fibre homology
-to its representation on the cohomology of `C_*(F')`. These are the coefficients of the second
-pages of the Serre spectral sequence of `p` and of the index spectral sequence of a twisted
-complex with coefficients in `C_*(F')`. -/
+/-- *The homology of the DG local system in degree $`-n` is the monodromy representation of fibre
+homology at {lean}`b`*: the identification {name}`TauCeti.fiberLocalSystemCohomologyEquiv` of the
+fibre homology $`H_n(p^{-1}(b))` with the cohomology of degree $`-n` of the DG local system
+$`C_*(F')` is an isomorphism from the monodromy representation of $`\pi_1(B, b)` on the local system
+of fibre homology to its representation on the cohomology of $`C_*(F')`. These are the coefficients
+of the second pages of the Serre spectral sequence of {lean}`p` and of the index spectral sequence
+of a twisted complex with coefficients in $`C_*(F')`. -/
 def fiberLocalSystemCohomologyRepresentationEquiv (b : B) (n : ℕ) :
     (LocalCoefficientSystem.monodromyRepresentation (fiberLocalSystem Λ R n) b).Equiv
       ((fibrationLocalSystem R p.hom b).isDGRightModule.cohomologyGradingRepresentation
@@ -298,19 +311,20 @@ theorem coe_fiberLocalSystemCohomologyRepresentationEquiv (b : B) (n : ℕ) :
       fiberLocalSystemCohomologyEquiv R Λ b n :=
   (rfl)
 
-/-- The isomorphism of representations `TauCeti.fiberLocalSystemCohomologyRepresentationEquiv`,
-with the homology of `C_*(F')` read in a cohomological degree `k` equal to `-n`. The second page of
-an index spectral sequence has its coefficients in the degrees `a + 2 * b + 1`, which are equal to
-`-n` without being syntactically so. -/
+/-- The isomorphism of representations
+{name}`TauCeti.fiberLocalSystemCohomologyRepresentationEquiv`, with the homology of $`C_*(F')` read
+in a cohomological degree {lean}`k` equal to $`-n`. The second page of an index spectral sequence
+has its coefficients in the degrees $`a + 2 \cdot b + 1`, which are equal to $`-n` without being
+syntactically so. -/
 def fiberLocalSystemCohomologyRepresentationEquivOfEq (b : B) (n : ℕ) {k : ℤ}
     (hk : k = -(n : ℤ)) :
     (LocalCoefficientSystem.monodromyRepresentation (fiberLocalSystem Λ R n) b).Equiv
       ((fibrationLocalSystem R p.hom b).isDGRightModule.cohomologyGradingRepresentation k) :=
   hk ▸ fiberLocalSystemCohomologyRepresentationEquiv R Λ b n
 
-/-- The isomorphism `TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq` sends a class of
-fibre homology to its image under `TauCeti.fiberLocalSystemCohomologyEquiv`, whatever the degree
-in which that image is read. -/
+/-- The isomorphism {name}`TauCeti.fiberLocalSystemCohomologyRepresentationEquivOfEq` sends a class
+of fibre homology to its image under {name}`TauCeti.fiberLocalSystemCohomologyEquiv`, whatever the
+degree in which that image is read. -/
 @[simp]
 theorem coe_fiberLocalSystemCohomologyRepresentationEquivOfEq_apply (b : B) (n : ℕ) {k : ℤ}
     (hk : k = -(n : ℤ)) (x : (fiberLocalSystem Λ R n).obj (FundamentalGroupoid.mk b)) :
@@ -320,13 +334,14 @@ theorem coe_fiberLocalSystemCohomologyRepresentationEquivOfEq_apply (b : B) (n :
   subst hk
   rfl
 
-/-- **The identification of fibre homology with the cohomology of the DG local system is natural
-in maps over the base.** Let `h : E → E''` be a map over `B` from `p` to `p''`, given as a
-commutative square over the identity of `B`, and `Λ''` a lifting function of `p''`. Under the
-identifications `TauCeti.fiberLocalSystemCohomologyEquiv` of `H_n(p⁻¹(b))` and `H_n(p''⁻¹(b))` with
-the cohomology of degree `-n` of the DG local systems `C_*(F'_b)` and `C_*(F''_b)`, the map induced
-by `h` on fibre homology (`CategoryTheory.CommSq.fiberLocalSystemMap`) is the map induced on
-cohomology by the morphism of DG local systems `TauCeti.fibrationLocalSystemMap` of `h`. -/
+/-- *The identification of fibre homology with the cohomology of the DG local system is natural in
+maps over the base.* Let $`h : E \to E''` be a map over {lean}`B` from {lean}`p` to {lean}`p''`,
+given as a commutative square over the identity of {lean}`B`, and {lean}`Λ''` a lifting function of
+{lean}`p''`. Under the identifications {name}`TauCeti.fiberLocalSystemCohomologyEquiv` of
+$`H_n(p^{-1}(b))` and $`H_n(p''^{-1}(b))` with the cohomology of degree $`-n` of the DG local
+systems $`C_*(F'_b)` and $`C_*(F''_b)`, the map induced by {lean}`h` on fibre homology
+({name}`CategoryTheory.CommSq.fiberLocalSystemMap`) is the map induced on cohomology by the morphism
+of DG local systems {name}`TauCeti.fibrationLocalSystemMap` of {lean}`h`. -/
 theorem fiberLocalSystemCohomologyEquiv_fiberLocalSystemMap_app {E'' : TopCat.{u}}
     {p'' : E'' ⟶ B} {h : E ⟶ E''} (sq : CommSq h p p'' (𝟙 B)) (Λ'' : LiftingFunction p''.hom)
     (b : B) {n : ℕ} (x : (fiberLocalSystem Λ R n).obj (FundamentalGroupoid.mk b)) :
@@ -390,9 +405,10 @@ namespace ComplexProjectiveSpace
 
 variable (R : Type) [CommRing R] (n : ℕ)
 
-/-- The fibre `F'` of the Moore-path replacement of the Hopf fibration `S²ⁿ⁺¹ → CPⁿ` has no
-normalized cubical homology in degrees `k ≥ 2`: it is homotopy equivalent to a circle
-(`TauCeti.ComplexProjectiveSpace.hopfReplacementFiberHomotopyEquiv`). -/
+/-- The fibre $`F'` of the Moore-path replacement of the Hopf fibration
+$`S^{2n+1} \to \mathrm{CP}^n` has no normalized cubical homology in degrees $`k \ge 2`: it is
+homotopy equivalent to a circle
+({name}`TauCeti.ComplexProjectiveSpace.hopfReplacementFiberHomotopyEquiv`). -/
 theorem isZero_normalizedCubicalChainComplex_homology_hopfReplacementFiber
     (b : ComplexProjectiveSpace n) {k : ℕ} (hk : 2 ≤ k) :
     Limits.IsZero (((normalizedCubicalChainComplex R).obj
@@ -401,10 +417,10 @@ theorem isZero_normalizedCubicalChainComplex_homology_hopfReplacementFiber
   exact isZero_normalizedCubicalChainComplex_homology_of_homotopyEquiv_circle R
     (Circle.homeomorphSphere.toHomotopyEquiv.trans (hopfReplacementFiberHomotopyEquiv v)) hk
 
-/-- **The DG local system of the Hopf fibration has no cohomology in degrees `-k`, `k ≥ 2`**: at
-every point `b` of `CPⁿ`, the cohomology of the DG local system `C_*(F')` of the Hopf fibration
-`S²ⁿ⁺¹ → CPⁿ` vanishes in the degrees `-k`, `k ≥ 2`, since `F'` is homotopy equivalent to a
-circle. -/
+/-- *The DG local system of the Hopf fibration has no cohomology in degrees $`-k`, $`k \ge 2`*: at
+every point {lean}`b` of $`\mathrm{CP}^n`, the cohomology of the DG local system $`C_*(F')` of the
+Hopf fibration $`S^{2n+1} \to \mathrm{CP}^n` vanishes in the degrees $`-k`, $`k \ge 2`, since $`F'`
+is homotopy equivalent to a circle. -/
 theorem fibrationLocalSystem_hopfHom_cohomologyGrading_eq_bot (b : ComplexProjectiveSpace n)
     {k : ℕ} (hk : 2 ≤ k) :
     (fibrationLocalSystem R (hopfHom n).hom b).isDGRightModule.cohomologyGrading (-(k : ℤ)) = ⊥ :=
@@ -413,8 +429,8 @@ theorem fibrationLocalSystem_hopfHom_cohomologyGrading_eq_bot (b : ComplexProjec
 
 end ComplexProjectiveSpace
 
-/-- The fibres of the Hopf map `S³ → S²` have no normalized cubical homology in degrees `k ≥ 2`:
-they are circles (`TauCeti.hopfSphere2FiberHomeomorph`). -/
+/-- The fibres of the Hopf map $`S^3 \to S^2` have no normalized cubical homology in degrees
+$`k \ge 2`: they are circles ({name}`TauCeti.hopfSphere2FiberHomeomorph`). -/
 theorem isZero_normalizedCubicalChainComplex_homology_hopfSphere2Fiber (R : Type) [CommRing R]
     (b : Sphere2) {k : ℕ} (hk : 2 ≤ k) :
     Limits.IsZero (((normalizedCubicalChainComplex R).obj
@@ -424,11 +440,11 @@ theorem isZero_normalizedCubicalChainComplex_homology_hopfSphere2Fiber (R : Type
     (Circle.homeomorphSphere.trans ((hopfSphere2FiberHomeomorph v rfl).trans
       ((Homeomorph.refl _).subtype fun _ ↦ by simp))).toHomotopyEquiv hk
 
-/-- **The DG local system of the Hopf map `S³ → S²` has no cohomology in degrees `-k`, `k ≥ 2`**:
-at every point `b` of `S²`, the cohomology of the DG local system `C_*(F')` of the Hopf map
-vanishes in the degrees `-k`, `k ≥ 2`, since the Hopf map is a Hurewicz fibration
-(`TauCeti.isHurewiczFibration_hopfSphere2`) whose fibres are circles
-(`TauCeti.hopfSphere2FiberHomeomorph`). -/
+/-- *The DG local system of the Hopf map $`S^3 \to S^2` has no cohomology in degrees $`-k`,
+$`k \ge 2`*: at every point {lean}`b` of $`S^2`, the cohomology of the DG local system $`C_*(F')` of
+the Hopf map vanishes in the degrees $`-k`, $`k \ge 2`, since the Hopf map is a Hurewicz fibration
+({name}`TauCeti.isHurewiczFibration_hopfSphere2`) whose fibres are circles
+({name}`TauCeti.hopfSphere2FiberHomeomorph`). -/
 theorem fibrationLocalSystem_hopfSphere2_cohomologyGrading_eq_bot (R : Type) [CommRing R]
     (b : Sphere2) {k : ℕ} (hk : 2 ≤ k) :
     (fibrationLocalSystem R hopfSphere2 b).isDGRightModule.cohomologyGrading (-(k : ℤ)) = ⊥ :=

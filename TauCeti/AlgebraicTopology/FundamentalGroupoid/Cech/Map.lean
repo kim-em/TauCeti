@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Cech.Diagram
 public import TauCeti.Topology.Category.TopCat.Cech.Map
 
+set_option doc.verso true
+
 /-!
 # Maps of fundamental-groupoid Čech diagrams
 
@@ -18,7 +20,7 @@ the usual map on fundamental groupoids.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, Chapters 6--7.
+* R. Brown, _Topology and Groupoids_, Chapters 6--7.
 * T. Zhu, [mathlib4#41603](https://github.com/leanprover-community/mathlib4/pull/41603), whose
   fundamental-groupoid cosheaf interface guides the colimit formulation.
 -/

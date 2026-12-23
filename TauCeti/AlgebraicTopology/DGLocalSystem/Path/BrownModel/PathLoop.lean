@@ -7,49 +7,55 @@ module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.DerivedTensor
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path-loop fibration: coefficients in the chains on the loops
 
-Let `M` be a Brown model of the chains `C_*(P_b B; R)` on the Moore paths from `b` over the chains
-`C_*(Ω_b B; R)` on the Moore loops at `b` (`TauCeti.BrownModel`), with free module
-`K_m = P →₀ C_*(Ω_b B; R)`. Take as coefficients the DG local system `C_*(Ω_b B; R)` itself, the
-loop chains acting on themselves by right multiplication
-(`TauCeti.IsDGAlgebra.isDGRightModule`). It is the DG local system of the path-loop fibration
-`Ω_b B → P_b B → B`, whose total space is contractible, so the fibration theorem predicts that the
-twisted complex `C_*(Ω_b B; R) ⊗ K_m` has the homology of a point. This file proves it: the
-twisted homology is `R` in degree `0`
-(`TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv`) and vanishes in every
-other degree (`TauCeti.BrownModel.isZero_coefficientCochainComplex_loopChain_homology`).
+Let $`M` be a Brown model of the chains $`C_*(P_b B; R)` on the Moore paths from $`b` over the
+chains $`C_*(\Omega_b B; R)` on the Moore loops at $`b` ({name}`TauCeti.BrownModel`), with free
+module $`K_m = P \to_0 C_*(\Omega_b B; R)`. Take as coefficients the DG local system
+$`C_*(\Omega_b B; R)` itself, the loop chains acting on themselves by right multiplication
+({name}`TauCeti.IsDGAlgebra.isDGRightModule`). It is the DG local system of the path-loop fibration
+$`\Omega_b B \to P_b B \to B`, whose total space is contractible, so the fibration theorem predicts
+that the twisted complex $`C_*(\Omega_b B; R) \otimes K_m` has the homology of a point. This file
+proves it: the twisted homology is $`R` in degree $`0`
+({forward}`TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv`) and vanishes in
+every other degree
+({forward}`TauCeti.BrownModel.isZero_coefficientCochainComplex_loopChain_homology`).
 
-With these coefficients the twisted complex is the free module `K_m` itself: the twisted
-differential on `P →₀ C_*(Ω_b B; R)` is the differential of `K_m`
-(`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_isDGRightModule`). A Brown model
-resolves the ground ring (`TauCeti.BrownModel.exists_differential_eq_and_augmentation_add_eq`):
-the augmentation `u ↦ ε(g(u))`, the augmentation of the image of `u` in `C_*(P_b B; R)`, is a
-quasi-isomorphism from `K_m` onto `R`. Since it vanishes outside total degree `0`, every cycle of
-nonzero degree is a boundary, and in degree `0` the cycles of augmentation zero are the
-boundaries, while some cycle has augmentation `1`.
+With these coefficients the twisted complex is the free module $`K_m` itself: the twisted
+differential on $`P \to_0 C_*(\Omega_b B; R)` is the differential of $`K_m`
+({name}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_isDGRightModule`). A Brown model
+resolves the ground ring
+({name}`TauCeti.BrownModel.exists_differential_eq_and_augmentation_add_eq`): the augmentation
+$`u \mapsto \varepsilon(g(u))`, the augmentation of the image of $`u` in $`C_*(P_b B; R)`, is a
+quasi-isomorphism from $`K_m` onto $`R`. Since it vanishes outside total degree $`0`, every cycle of
+nonzero degree is a boundary, and in degree $`0` the cycles of augmentation zero are the boundaries,
+while some cycle has augmentation $`1`.
 
 The action matters: with the loops acting on their chains trivially, through the augmentation, the
-twisted homology of a sphere is `H_*(Sⁿ) ⊗ H_*(Ω_b Sⁿ)`
-(`TauCeti.sphereCellCocycleTrivialActionHomologyEquiv`), which is not the homology of a point.
+twisted homology of a sphere is $`H_*(S^n) \otimes H_*(\Omega_b S^n)`
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.SphereResolution.Coefficients")}`TauCeti.sphereCellCocycleTrivialActionHomologyEquiv`),
+which is not the homology of a point.
 
 ## Main definitions
 
-* `TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv`: the twisted homology
-  in degree `0` with coefficients in the loop chains is `R`, through the augmentation.
+* {forward}`TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv`: the twisted
+  homology in degree $`0` with coefficients in the loop chains is $`R`, through the augmentation.
 
 ## Main results
 
-* `TauCeti.BrownModel.isZero_coefficientCochainComplex_loopChain_homology`: the twisted homology
-  with coefficients in the loop chains vanishes outside degree `0`.
-* `TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv_homologyπ`: the
-  equivalence sends the class of a cycle `u` to the augmentation `ε(g(u))`.
+* {forward}`TauCeti.BrownModel.isZero_coefficientCochainComplex_loopChain_homology`: the twisted
+  homology with coefficients in the loop chains vanishes outside degree $`0`.
+* {forward}`TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv_homologyπ`: the
+  equivalence sends the class of a cycle $`u` to the augmentation $`\varepsilon(g(u))`.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -89,7 +95,8 @@ private theorem augmentation_eq_zero {q : ℤ} (hq : q ≠ 0) {u : P →₀ loop
   cubicalChainModuleAugmentation_eq_zero_of_mem hq
     (linearCombination_mem_of_mem_rowFiniteTotalGrading M.comparison_mem hu)
 
-/-- The augmentation of the image of `u` in `C_*(P_b B; R)`, read in the bimodule `{}_ε R`. -/
+/-- The augmentation of the image of {lean}`u` in $`C_*(P_b B; R)`, read in the bimodule
+$`{}_\varepsilon R`. -/
 private theorem linearCombination_pathFromChainAugmentationHom (u : P →₀ loopChainAlgebra B b R) :
     Finsupp.linearCombination (loopChainAlgebra B b R)
         (pathFromChainAugmentationHom B b H R ∘ M.comparison) u =
@@ -106,7 +113,7 @@ private theorem augmentation_coefficientDifferential (u : P →₀ loopChainAlge
     (loopChainAugmentation B b R).bimoduleDifferential_eq_zero rfl, LinearMap.zero_apply,
     map_zero]
 
-/-- **Brown's resolution**: a twisted cycle of augmentation zero is a twisted boundary. -/
+/-- *Brown's resolution*: a twisted cycle of augmentation zero is a twisted boundary. -/
 private theorem exists_coefficientDifferential_eq {u : P →₀ loopChainAlgebra B b R}
     (hu : M.cocycle.coefficientDifferential (loopChain_isDGAlgebra B b R).isDGRightModule u = 0)
     (hε : (aug u) = 0) :
@@ -116,8 +123,8 @@ private theorem exists_coefficientDifferential_eq {u : P →₀ loopChainAlgebra
     (by rw [map_zero, linearCombination_pathFromChainAugmentationHom, hε, map_zero])
   exact ⟨v, (LinearMap.congr_fun M.cocycle.coefficientDifferential_isDGRightModule v).trans hv⟩
 
-/-- **A twisted cycle of degree `0` with augmentation `1`**: the twisted homology in degree `0`
-reaches every element of `R`. -/
+/-- *A twisted cycle of degree $`0` with augmentation $`1`*: the twisted homology in degree $`0`
+reaches every element of {lean}`R`. -/
 private theorem exists_coefficientDifferential_eq_zero_and_augmentation_eq_one :
     ∃ u ∈ 𝒢 0, M.cocycle.coefficientDifferential (loopChain_isDGAlgebra B b R).isDGRightModule u =
       0 ∧ (aug u) = 1 := by
@@ -144,10 +151,10 @@ private theorem exists_coefficientDifferential_eq_zero_and_augmentation_eq_one :
         map_zero])] at hsum
     exact hsum.trans ((Bimodule.of _).injective hw)
 
-/-- **The twisted homology with coefficients in the loop chains vanishes outside degree `0`.** For
-a Brown model `M` of the chains on the based path space of `B`, the twisted complex with
-coefficients in the chains `C_*(Ω_b B; R)` on the loops, acted on by right multiplication, has
-zero homology in every degree `q ≠ 0`: the homology of the contractible total space of the
+/-- *The twisted homology with coefficients in the loop chains vanishes outside degree $`0`.* For
+a Brown model {lean}`M` of the chains on the based path space of {lean}`B`, the twisted complex with
+coefficients in the chains $`C_*(\Omega_b B; R)` on the loops, acted on by right multiplication, has
+zero homology in every degree $`q \ne 0`: the homology of the contractible total space of the
 path-loop fibration. -/
 theorem isZero_coefficientCochainComplex_loopChain_homology {q : ℤ} (hq : q ≠ 0) :
     IsZero ((M.cocycle.coefficientCochainComplex
@@ -163,7 +170,7 @@ theorem isZero_coefficientCochainComplex_loopChain_homology {q : ℤ} (hq : q �
   exact M.cocycle.mem_range_coefficientCochainComplex_d_of_coefficientDifferential_eq
     (loopChain_isDGAlgebra B b R).isDGRightModule rfl x hv
 
-/-- The augmentation of the vector of a degree-`0` cycle of `𝒦`. -/
+/-- The augmentation of the vector of a degree-$`0` cycle of $`\mathcal{K}`. -/
 private def kerAugmentation : LinearMap.ker ((𝒦).d 0 1).hom →ₗ[R] R :=
   (cubicalChainModuleAugmentation (MoorePathFrom B b) H R ∘ₗ
       (Finsupp.linearCombination (loopChainAlgebra B b R) M.comparison).restrictScalars R) ∘ₗ
@@ -173,7 +180,7 @@ private theorem kerAugmentation_apply (z : LinearMap.ker ((𝒦).d 0 1).hom) :
     kerAugmentation M z = aug (𝒦e 0 z) :=
   (rfl)
 
-/-- Every element of `R` is the augmentation of a degree-`0` cycle. -/
+/-- Every element of {lean}`R` is the augmentation of a degree-$`0` cycle. -/
 private theorem kerAugmentation_surjective : Function.Surjective (kerAugmentation M) := by
   obtain ⟨u, hu, hdu, hεu⟩ := exists_coefficientDifferential_eq_zero_and_augmentation_eq_one M
   have hz : (𝒦e 0).symm ⟨u, hu⟩ ∈ LinearMap.ker ((𝒦).d 0 1).hom :=
@@ -183,7 +190,7 @@ private theorem kerAugmentation_surjective : Function.Surjective (kerAugmentatio
   refine fun r ↦ ⟨r • ⟨_, hz⟩, ?_⟩
   rw [map_smul, kerAugmentation_apply, LinearEquiv.apply_symm_apply, hεu, smul_eq_mul, mul_one]
 
-/-- The degree-`0` cycles of augmentation zero are the boundaries. -/
+/-- The degree-$`0` cycles of augmentation zero are the boundaries. -/
 private theorem kerAugmentation_eq_zero_iff (z : LinearMap.ker ((𝒦).d 0 1).hom) :
     kerAugmentation M z = 0 ↔ (z : (𝒦).X 0) ∈ LinearMap.range ((𝒦).d (-1) 0).hom := by
   rw [kerAugmentation_apply]
@@ -205,21 +212,21 @@ private theorem kerAugmentation_eq_zero_iff (z : LinearMap.ker ((𝒦).d 0 1).ho
       M.cocycle.coefficientCochainComplexXEquiv_d _ (-1) y
     rw [hd, augmentation_coefficientDifferential]
 
-/-- **The twisted homology with coefficients in the loop chains is `R` in degree `0`.** For a
-Brown model `M` of the chains on the based path space of `B`, the twisted complex with
-coefficients in the chains `C_*(Ω_b B; R)` on the loops, acted on by right multiplication, has
-homology `R` in degree `0`, through the augmentation `u ↦ ε(g(u))` of the image of a cycle in the
-chains on the based path space
-(`TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv_homologyπ`). -/
+/-- *The twisted homology with coefficients in the loop chains is {lean}`R` in degree $`0`.* For a
+Brown model {lean}`M` of the chains on the based path space of {lean}`B`, the twisted complex with
+coefficients in the chains $`C_*(\Omega_b B; R)` on the loops, acted on by right multiplication, has
+homology {lean}`R` in degree $`0`, through the augmentation $`u \mapsto \varepsilon(g(u))` of the
+image of a cycle in the chains on the based path space
+({forward}`TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv_homologyπ`). -/
 def coefficientCochainComplexLoopChainHomologyZeroEquiv :
     (M.cocycle.coefficientCochainComplex
       (loopChain_isDGAlgebra B b R).isDGRightModule).homology 0 ≃ₗ[R] R :=
   (𝒦).homologyLinearEquivOfSurjective (m := 1) (by simp) (p := -1) (by simp)
     (kerAugmentation M) (kerAugmentation_surjective M) (kerAugmentation_eq_zero_iff M)
 
-/-- The equivalence `TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv` sends
-the class of a cycle `z` to the augmentation `ε(g(u))` of the image `g(u)` of its vector `u` in
-the chains on the based path space. -/
+/-- The equivalence {name}`TauCeti.BrownModel.coefficientCochainComplexLoopChainHomologyZeroEquiv`
+sends the class of a cycle {lean}`z` to the augmentation $`\varepsilon(g(u))` of the image $`g(u)`
+of its vector $`u` in the chains on the based path space. -/
 @[simp]
 theorem coefficientCochainComplexLoopChainHomologyZeroEquiv_homologyπ
     (z : (M.cocycle.coefficientCochainComplex

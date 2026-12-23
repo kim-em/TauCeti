@@ -8,30 +8,37 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Abelian
 public import Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementwise Dold–Kan facts for simplicial modules
 
-For a simplicial module `G` over a ring `R`, this file records elementwise facts about the
-alternating face map complex `C(G)` and Mathlib's Dold–Kan projector
-`AlgebraicTopology.DoldKan.PInfty`, and packages the homotopy equivalence between the normalized
-Moore complex `N(G)` and `C(G)` as an `R`-linear isomorphism on homology.
+For a simplicial module $`G` over a ring $`R`, this file records elementwise facts about the
+alternating face map complex $`C(G)` and Mathlib's Dold–Kan projector
+{name}`AlgebraicTopology.DoldKan.PInfty`, and packages the homotopy equivalence between the
+normalized Moore complex $`N(G)` and $`C(G)` as an $`R`-linear isomorphism on homology.
 
 ## Main declarations
 
-* `CategoryTheory.SimplicialObject.alternatingFaceMapComplex_d_apply_of_δ_succ_eq_zero`: on an
-  element whose faces `δᵢ`, `i ≥ 1`, vanish, the differential of `C(G)` is the face `δ₀`.
-* `CategoryTheory.SimplicialObject.δ_succ_PInfty_f_apply`,
-  `CategoryTheory.SimplicialObject.PInfty_f_apply_of_δ_succ_eq_zero`: the values of `PInfty` have
-  vanishing faces `δᵢ` for `i ≥ 1`, and `PInfty` fixes such elements.
-* `CategoryTheory.SimplicialObject.δ_PInfty_f_apply_of_d_eq_zero`,
-  `CategoryTheory.SimplicialObject.exists_d_add_eq_PInfty_f_apply`: on a cycle `z` of `C(G)`, every
-  face of `PInfty z` vanishes, and `PInfty z - z` is a boundary.
-* `CategoryTheory.SimplicialObject.alternatingFaceMapComplex_exactAt_succ_iff`: `C(G)` is exact in
-  degree `n + 1` exactly when every `(n + 1)`-simplex with all faces zero is a boundary.
-* `CategoryTheory.SimplicialObject.toNormalizedMooreComplexHomology`: the isomorphism
-  `H_k(C(G)) ≃ₗ[R] H_k(N(G))`, with its naturality
-  (`CategoryTheory.SimplicialObject.toNormalizedMooreComplexHomology_homologyMap`).
+* {forward}`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_d_apply_of_δ_succ_eq_zero`: on
+  an element whose faces $`\delta_i`, $`i \ge 1`, vanish, the differential of $`C(G)` is the face
+  $`\delta_0`.
+* {forward}`CategoryTheory.SimplicialObject.δ_succ_PInfty_f_apply`,
+  {forward}`CategoryTheory.SimplicialObject.PInfty_f_apply_of_δ_succ_eq_zero`: the values of
+  {name (full := AlgebraicTopology.DoldKan.PInfty)}`PInfty` have vanishing faces $`\delta_i` for
+  $`i \ge 1`, and {name (full := AlgebraicTopology.DoldKan.PInfty)}`PInfty` fixes such elements.
+* {forward}`CategoryTheory.SimplicialObject.δ_PInfty_f_apply_of_d_eq_zero`,
+  {forward}`CategoryTheory.SimplicialObject.exists_d_add_eq_PInfty_f_apply`: on a cycle $`z` of
+  $`C(G)`, every face of {name (full := AlgebraicTopology.DoldKan.PInfty)}`PInfty` applied to $`z`
+  vanishes, and $`\operatorname{PInfty}(z) - z` is a boundary.
+* {forward}`CategoryTheory.SimplicialObject.alternatingFaceMapComplex_exactAt_succ_iff`: $`C(G)` is
+  exact in degree $`n + 1` exactly when every $`(n + 1)`-simplex with all faces zero is a boundary.
+* {forward}`CategoryTheory.SimplicialObject.toNormalizedMooreComplexHomology`: the isomorphism
+  $`H_k(C(G)) \simeq_{R} H_k(N(G))` of $`R`-modules (an $`R`-linear equivalence), with its
+  naturality
+  ({forward}`CategoryTheory.SimplicialObject.toNormalizedMooreComplexHomology_homologyMap`).
 -/
 
 public noncomputable section
@@ -52,22 +59,22 @@ lemma alternatingFaceMapComplex_d_apply (z : G _⦋n + 1⦌) :
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) • G.δ i z := by
   simp
 
-/-- On an element whose faces `δᵢ`, `i ≥ 1`, vanish, the differential of the alternating face map
-complex is the face `δ₀`. -/
+/-- On an element whose faces $`\delta_i`, $`i \ge 1`, vanish, the differential of the alternating
+face map complex is the face $`\delta_0`. -/
 lemma alternatingFaceMapComplex_d_apply_of_δ_succ_eq_zero {z : G _⦋n + 1⦌}
     (hz : ∀ i : Fin (n + 1), G.δ i.succ z = 0) :
     ((alternatingFaceMapComplex (ModuleCat R)).obj G).d (n + 1) n z = G.δ 0 z := by
   rw [alternatingFaceMapComplex_d_apply]
   simp [Fin.sum_univ_succ, hz]
 
-/-- The faces `δᵢ`, `i ≥ 1`, vanish on the values of the projector `PInfty`. -/
+/-- The faces $`\delta_i`, $`i \ge 1`, vanish on the values of the projector {name}`PInfty`. -/
 lemma δ_succ_PInfty_f_apply (z : G _⦋n + 1⦌) (i : Fin (n + 1)) :
     G.δ i.succ ((PInfty.f (n + 1) : G _⦋n + 1⦌ ⟶ G _⦋n + 1⦌) z) = 0 := by
   have := (HigherFacesVanish.of_P (X := G) (n + 1) n) i (by omega)
   rw [← PInfty_f] at this
   exact congr($this z)
 
-/-- The projector `PInfty` fixes the elements whose faces `δᵢ`, `i ≥ 1`, vanish. -/
+/-- The projector {name}`PInfty` fixes the elements whose faces $`\delta_i`, $`i \ge 1`, vanish. -/
 lemma PInfty_f_apply_of_δ_succ_eq_zero {z : G _⦋n + 1⦌}
     (hz : ∀ i : Fin (n + 1), G.δ i.succ z = 0) :
     (PInfty.f (n + 1) : G _⦋n + 1⦌ ⟶ G _⦋n + 1⦌) z = z := by
@@ -79,7 +86,7 @@ lemma PInfty_f_apply_of_δ_succ_eq_zero {z : G _⦋n + 1⦌}
   exact congr($this ⟨z, (Submodule.mem_iInf _).2 hz⟩)
 
 /-- On a cycle of the alternating face map complex, every face of the value of the projector
-`PInfty` vanishes, including `δ₀`. -/
+{name}`PInfty` vanishes, including $`\delta_0`. -/
 lemma δ_PInfty_f_apply_of_d_eq_zero {z : G _⦋n + 1⦌} (hz : K[G].d (n + 1) n z = 0)
     (i : Fin (n + 2)) :
     G.δ i ((PInfty.f (n + 1) : G _⦋n + 1⦌ ⟶ G _⦋n + 1⦌) z) = 0 := by
@@ -89,9 +96,9 @@ lemma δ_PInfty_f_apply_of_d_eq_zero {z : G _⦋n + 1⦌} (hz : K[G].d (n + 1) n
       HomologicalComplex.Hom.comm_apply, hz, map_zero]
   | succ i => exact δ_succ_PInfty_f_apply G z i
 
-/-- A cycle `z` of the alternating face map complex differs from its image under the projector
-`PInfty` by a boundary, given by the homotopy `homotopyPInftyToId` from `PInfty` to the
-identity. -/
+/-- A cycle {lean}`z` of the alternating face map complex differs from its image under the projector
+{name}`PInfty` by a boundary, given by the homotopy {name}`homotopyPInftyToId` from {name}`PInfty`
+to the identity. -/
 lemma exists_d_add_eq_PInfty_f_apply {z : K[G].X (n + 1)} (hz : K[G].d (n + 1) n z = 0) :
     ∃ y : G _⦋n + 2⦌, K[G].d (n + 2) (n + 1) y + z = (PInfty (X := G)).f (n + 1) z := by
   let H := homotopyPInftyToId G
@@ -103,9 +110,9 @@ lemma exists_d_add_eq_PInfty_f_apply {z : K[G].X (n + 1)} (hz : K[G].d (n + 1) n
     HomologicalComplex.id_f, ModuleCat.hom_id, LinearMap.id_apply, hz, map_zero, zero_add]
     using h.symm
 
-/-- **Exactness of the alternating face map complex from normalized cycles.** The alternating face
-map complex of a simplicial module is exact in degree `n + 1` exactly when every
-`(n + 1)`-simplex all of whose faces vanish is a boundary. -/
+/-- *Exactness of the alternating face map complex from normalized cycles.* The alternating face
+map complex of a simplicial module is exact in degree $`n + 1` exactly when every
+$`(n + 1)`-simplex all of whose faces vanish is a boundary. -/
 theorem alternatingFaceMapComplex_exactAt_succ_iff :
     ((alternatingFaceMapComplex (ModuleCat R)).obj G).ExactAt (n + 1) ↔
       ∀ z : G _⦋n + 1⦌, (∀ i : Fin (n + 2), G.δ i z = 0) →
@@ -137,8 +144,8 @@ theorem alternatingFaceMapComplex_exactAt_succ_iff :
 
 /-! ### The comparison with the homology of the normalized Moore complex -/
 
-/-- The isomorphism `H_k(C(G)) ≃ H_k(N(G))`, the inverse of the map induced by the inclusion of the
-normalized Moore complex, a homotopy equivalence. -/
+/-- The isomorphism $`H_k(C(G)) \simeq H_k(N(G))`, the inverse of the map induced by the inclusion
+of the normalized Moore complex, a homotopy equivalence. -/
 def toNormalizedMooreComplexHomology (k : ℕ) :
     ((alternatingFaceMapComplex (ModuleCat R)).obj G).homology k ≃ₗ[R]
       ((normalizedMooreComplex (ModuleCat R)).obj G).homology k :=
@@ -147,8 +154,8 @@ def toNormalizedMooreComplexHomology (k : ℕ) :
 
 variable {G}
 
-/-- The isomorphism `H_k(C(G)) ≃ H_k(N(G))` is inverse to the map induced by the inclusion
-`N(G) ⟶ C(G)`. -/
+/-- The isomorphism $`H_k(C(G)) \simeq H_k(N(G))` is inverse to the map induced by the inclusion
+$`N(G) \longrightarrow C(G)`. -/
 lemma homologyMap_inclusionOfMooreComplexMap_toNormalizedMooreComplexHomology {k : ℕ}
     (x : ((alternatingFaceMapComplex (ModuleCat R)).obj G).homology k) :
     HomologicalComplex.homologyMap (inclusionOfMooreComplexMap G) k
@@ -156,13 +163,13 @@ lemma homologyMap_inclusionOfMooreComplexMap_toNormalizedMooreComplexHomology {k
   ((homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex (Y := G)).toHomologyIso
     k).toLinearEquiv.apply_symm_apply x
 
-/-- The map induced on homology by the inclusion `N(G) ⟶ C(G)` is injective. -/
+/-- The map induced on homology by the inclusion $`N(G) \longrightarrow C(G)` is injective. -/
 lemma homologyMap_inclusionOfMooreComplexMap_injective (k : ℕ) :
     Function.Injective (HomologicalComplex.homologyMap (inclusionOfMooreComplexMap G) k) :=
   ((homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex (Y := G)).toHomologyIso
     k).toLinearEquiv.injective
 
-/-- The isomorphism `H_k(C(G)) ≃ H_k(N(G))` is natural in the simplicial module `G`. -/
+/-- The isomorphism $`H_k(C(G)) \simeq H_k(N(G))` is natural in the simplicial module {lean}`G`. -/
 lemma toNormalizedMooreComplexHomology_homologyMap {G' : SimplicialObject (ModuleCat.{u} R)}
     (f : G ⟶ G') {k : ℕ} (x : ((alternatingFaceMapComplex (ModuleCat R)).obj G).homology k) :
     toNormalizedMooreComplexHomology G' k

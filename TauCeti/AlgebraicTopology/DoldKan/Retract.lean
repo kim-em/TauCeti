@@ -7,33 +7,39 @@ module
 
 public import Mathlib.Algebra.Homology.QuasiIso
 public import Mathlib.AlgebraicTopology.DoldKan.EquivalencePseudoabelian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized chains as a retract of the alternating face map complex
 
-In an idempotent-complete preadditive category `C` with finite coproducts, the pseudoabelian
-Dold–Kan normalized chain functor `CategoryTheory.Idempotents.DoldKan.N` is a retract of the
-alternating face map complex functor `AlgebraicTopology.alternatingFaceMapComplex C`, cut out by
-the idempotent `PInfty`.
+In an idempotent-complete preadditive category $`C` with finite coproducts, the pseudoabelian
+Dold–Kan normalized chain functor {name}`CategoryTheory.Idempotents.DoldKan.N` is a retract of the
+alternating face map complex functor {name}`AlgebraicTopology.alternatingFaceMapComplex` of $`C`,
+cut out by the idempotent {name (full := AlgebraicTopology.DoldKan.PInfty)}`PInfty`.
 
-This file defines the natural inclusion `CategoryTheory.Idempotents.DoldKan.inclusionN`, the
-projection `CategoryTheory.Idempotents.DoldKan.PInftyToN`, the bundled retract
-`CategoryTheory.Idempotents.DoldKan.retractN`, and the resulting chain homotopy equivalence
-`CategoryTheory.Idempotents.DoldKan.homotopyEquivNAlternatingFaceMapComplex`.
+This file defines the natural inclusion {forward}`CategoryTheory.Idempotents.DoldKan.inclusionN`,
+the projection {forward}`CategoryTheory.Idempotents.DoldKan.PInftyToN`, the bundled retract
+{forward}`CategoryTheory.Idempotents.DoldKan.retractN`, and the resulting chain homotopy equivalence
+{forward}`CategoryTheory.Idempotents.DoldKan.homotopyEquivNAlternatingFaceMapComplex`.
 
 ## Main definitions and results
 
-* `CategoryTheory.Idempotents.DoldKan.inclusionN`: inclusion `N ⟶ alternatingFaceMapComplex C`.
-* `CategoryTheory.Idempotents.DoldKan.PInftyToN`: projection `alternatingFaceMapComplex C ⟶ N`.
-* `CategoryTheory.Idempotents.DoldKan.retractN`: `Retract N (alternatingFaceMapComplex C)`.
-* `CategoryTheory.Idempotents.DoldKan.N_map_eq_inclusionN_comp_PInftyToN`,
-  `CategoryTheory.Idempotents.DoldKan.PInfty_comp_alternatingFaceMapComplex_map_eq`:
-  factorization of `N.map f` and `PInfty ≫ K.map f`.
-* `CategoryTheory.Idempotents.DoldKan.homotopyEquivNAlternatingFaceMapComplex`: chain homotopy
-  equivalence `N.obj X ≃ K[X]`.
-* `CategoryTheory.Idempotents.DoldKan.N.fullyFaithful`: full faithfulness of `N`.
-* `CategoryTheory.SimplicialObject.quasiIso_N_map_iff`: a simplicial morphism induces a
-  quasi-isomorphism on `N` iff it does on alternating face map complexes.
+* {forward}`CategoryTheory.Idempotents.DoldKan.inclusionN`: inclusion
+  $`N \longrightarrow \operatorname{alternatingFaceMapComplex}(C)`.
+* {forward}`CategoryTheory.Idempotents.DoldKan.PInftyToN`: projection
+  $`\operatorname{alternatingFaceMapComplex}(C) \longrightarrow N`.
+* {forward}`CategoryTheory.Idempotents.DoldKan.retractN`:
+  $`\operatorname{Retract}(N, \operatorname{alternatingFaceMapComplex}(C))`.
+* {forward}`CategoryTheory.Idempotents.DoldKan.N_map_eq_inclusionN_comp_PInftyToN`,
+  {forward}`CategoryTheory.Idempotents.DoldKan.PInfty_comp_alternatingFaceMapComplex_map_eq`:
+  factorization of $`N(f)` and $`\operatorname{PInfty} \gg K(f)`.
+* {forward}`CategoryTheory.Idempotents.DoldKan.homotopyEquivNAlternatingFaceMapComplex`: chain
+  homotopy equivalence $`N(X) \simeq K[X]`.
+* {forward}`CategoryTheory.Idempotents.DoldKan.N.fullyFaithful`: full faithfulness of $`N`.
+* {forward}`CategoryTheory.SimplicialObject.quasiIso_N_map_iff`: a simplicial morphism induces a
+  quasi-isomorphism on $`N` iff it does on alternating face map complexes.
 -/
 
 public noncomputable section
@@ -61,8 +67,8 @@ private lemma PInfty_comp_counitIso_inv_app_N₁_obj_f (X : SimplicialObject C) 
   simpa [N₁_obj_p] using
     Karoubi.p_comp ((toKaroubiEquivalence (ChainComplex C ℕ)).counitIso.inv.app (N₁.obj X))
 
-/-- The inclusion of the normalized chains `N X` of the pseudoabelian Dold–Kan correspondence
-into the alternating face map complex of `X`, as the direct summand cut out by `PInfty`. -/
+/-- The inclusion of the normalized chains $`N(X)` of the pseudoabelian Dold–Kan correspondence
+into the alternating face map complex of $`X`, as the direct summand cut out by {name}`PInfty`. -/
 def inclusionN : (N : SimplicialObject C ⥤ _) ⟶ alternatingFaceMapComplex C where
   app X := ((toKaroubiEquivalence (ChainComplex C ℕ)).counitIso.hom.app (N₁.obj X)).f
   naturality X Y f := by
@@ -71,7 +77,7 @@ def inclusionN : (N : SimplicialObject C ⥤ _) ⟶ alternatingFaceMapComplex C 
     simp only [Karoubi.comp_f, Functor.comp_map, Functor.id_map, N₁_map_f,
       reassoc_of% (counitIso_hom_app_N₁_obj_f_comp_PInfty X)] at h; exact h
 
-/-- The projection of the alternating face map complex of `X` onto the normalized chains `N X`
+/-- The projection of the alternating face map complex of $`X` onto the normalized chains $`N(X)`
 of the pseudoabelian Dold–Kan correspondence. -/
 def PInftyToN : alternatingFaceMapComplex C ⟶ (N : SimplicialObject C ⥤ _) where
   app X := ((toKaroubiEquivalence (ChainComplex C ℕ)).counitIso.inv.app (N₁.obj X)).f
@@ -94,7 +100,7 @@ lemma inclusionN_app_comp_PInftyToN_app (X : SimplicialObject C) :
     Functor.asEquivalence_functor, toKaroubi_obj_p] at h; exact h
 
 /-- The idempotent of the alternating face map complex cutting out the normalized chains is
-`PInfty`. -/
+{name}`PInfty`. -/
 @[reassoc (attr := simp)]
 lemma PInftyToN_app_comp_inclusionN_app (X : SimplicialObject C) :
     PInftyToN.app X ≫ inclusionN.app X = PInfty := by
@@ -102,32 +108,32 @@ lemma PInftyToN_app_comp_inclusionN_app (X : SimplicialObject C) :
     ((toKaroubiEquivalence (ChainComplex C ℕ)).counitIso.inv_hom_id_app (N₁.obj X))
   simp only [Karoubi.comp_f, Karoubi.id_f, Functor.id_obj, N₁_obj_p] at h; exact h
 
-/-- The projection onto normalized chains is unchanged by first applying `PInfty`. -/
+/-- The projection onto normalized chains is unchanged by first applying {name}`PInfty`. -/
 @[reassoc (attr := simp)]
 lemma PInfty_comp_PInftyToN_app (X : SimplicialObject C) :
     PInfty ≫ PInftyToN.app X = PInftyToN.app X := PInfty_comp_counitIso_inv_app_N₁_obj_f X
 
-/-- Normalized chains are fixed by `PInfty`. -/
+/-- Normalized chains are fixed by {name}`PInfty`. -/
 @[reassoc (attr := simp)]
 lemma inclusionN_app_comp_PInfty (X : SimplicialObject C) :
     inclusionN.app X ≫ PInfty = inclusionN.app X := counitIso_hom_app_N₁_obj_f_comp_PInfty X
 
-/-- `N.map f` is obtained by restricting `(alternatingFaceMapComplex C).map f` to normalized
-chains via `inclusionN` and projecting back via `PInftyToN`. -/
+/-- {lean}`N.map f` is obtained by restricting {lean}`(alternatingFaceMapComplex C).map f` to
+normalized chains via {name}`inclusionN` and projecting back via {name}`PInftyToN`. -/
 lemma N_map_eq_inclusionN_comp_PInftyToN {X Y : SimplicialObject C} (f : X ⟶ Y) :
     N.map f = inclusionN.app X ≫ (alternatingFaceMapComplex C).map f ≫ PInftyToN.app Y := by
   rw [PInftyToN.naturality, inclusionN_app_comp_PInftyToN_app_assoc]
 
-/-- The projection `PInfty` followed by `(alternatingFaceMapComplex C).map f` factors through
-`N.map f` via `PInftyToN` and `inclusionN`. -/
+/-- The projection {name}`PInfty` followed by {lean}`(alternatingFaceMapComplex C).map f` factors
+through {lean}`N.map f` via {name}`PInftyToN` and {name}`inclusionN`. -/
 lemma PInfty_comp_alternatingFaceMapComplex_map_eq {X Y : SimplicialObject C} (f : X ⟶ Y) :
     PInfty ≫ (alternatingFaceMapComplex C).map f =
       PInftyToN.app X ≫ N.map f ≫ inclusionN.app Y := by
   rw [inclusionN.naturality, PInftyToN_app_comp_inclusionN_app_assoc]
 
 /-- The normalized chain functor is a retract of the alternating face map complex functor, with
-inclusion `CategoryTheory.Idempotents.DoldKan.inclusionN` and projection
-`CategoryTheory.Idempotents.DoldKan.PInftyToN`. -/
+inclusion {name}`CategoryTheory.Idempotents.DoldKan.inclusionN` and projection
+{name}`CategoryTheory.Idempotents.DoldKan.PInftyToN`. -/
 def retractN : Retract (N : SimplicialObject C ⥤ _) (alternatingFaceMapComplex C) where
   i := inclusionN
   r := PInftyToN
@@ -140,8 +146,8 @@ def retractN : Retract (N : SimplicialObject C ⥤ _) (alternatingFaceMapComplex
 @[simp] lemma retractN_r : (retractN (C := C)).r = PInftyToN := (rfl)
 
 /-- In an idempotent-complete preadditive category with finite coproducts, the inclusion
-`inclusionN.app X` and projection `PInftyToN.app X` form a chain homotopy equivalence between the
-normalized chains `N.obj X` and the alternating face map complex `K[X]`. -/
+{lean}`inclusionN.app X` and projection {lean}`PInftyToN.app X` form a chain homotopy equivalence
+between the normalized chains {lean}`N.obj X` and the alternating face map complex $`K[X]`. -/
 def homotopyEquivNAlternatingFaceMapComplex (X : SimplicialObject C) :
     HomotopyEquiv (N.obj X) ((alternatingFaceMapComplex C).obj X) where
   hom := inclusionN.app X
@@ -156,14 +162,14 @@ def homotopyEquivNAlternatingFaceMapComplex (X : SimplicialObject C) :
 @[simp] lemma homotopyEquivNAlternatingFaceMapComplex_inv (X : SimplicialObject C) :
     (homotopyEquivNAlternatingFaceMapComplex X).inv = PInftyToN.app X := (rfl)
 
-/-- The pseudoabelian Dold–Kan normalized chain functor `N` is fully faithful. -/
+/-- The pseudoabelian Dold–Kan normalized chain functor {name}`N` is fully faithful. -/
 def N.fullyFaithful : (N (C := C)).FullyFaithful :=
   (equivalence (C := C)).fullyFaithfulFunctor.ofIso (CategoryTheory.eqToIso equivalence_functor)
 
-/-- The pseudoabelian Dold–Kan normalized chain functor `N` is full. -/
+/-- The pseudoabelian Dold–Kan normalized chain functor {name}`N` is full. -/
 instance N.full : (N (C := C)).Full := N.fullyFaithful.full
 
-/-- The pseudoabelian Dold–Kan normalized chain functor `N` is faithful. -/
+/-- The pseudoabelian Dold–Kan normalized chain functor {name}`N` is faithful. -/
 instance N.faithful : (N (C := C)).Faithful := N.fullyFaithful.faithful
 
 end CategoryTheory.Idempotents.DoldKan
@@ -172,10 +178,10 @@ namespace CategoryTheory.SimplicialObject
 
 open Idempotents.DoldKan
 
-/-- A morphism `f : X ⟶ Y` of simplicial objects in an idempotent-complete preadditive category
-with finite coproducts and homology induces a quasi-isomorphism on normalized chains
-`Idempotents.DoldKan.N` if and only if it induces a quasi-isomorphism on alternating face map
-complexes. -/
+/-- A morphism $`f : X \longrightarrow Y` of simplicial objects in an idempotent-complete
+preadditive category with finite coproducts and homology induces a quasi-isomorphism on normalized
+chains {name}`Idempotents.DoldKan.N` if and only if it induces a quasi-isomorphism on alternating
+face map complexes. -/
 theorem quasiIso_N_map_iff {C : Type u} [Category.{v} C] [Preadditive C] [HasFiniteCoproducts C]
     [IsIdempotentComplete C] [CategoryWithHomology C] {X Y : SimplicialObject C} (f : X ⟶ Y) :
     QuasiIso (N.map f) ↔ QuasiIso ((alternatingFaceMapComplex C).map f) := by

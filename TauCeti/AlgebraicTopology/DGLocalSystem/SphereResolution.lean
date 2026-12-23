@@ -10,68 +10,72 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Sphere.Basic
 public import TauCeti.Algebra.Homology.ModuleCat.Basic
 public import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Relative.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-free resolution of the ground ring over the chains on the loops of a sphere
 
-Brown's twisted tensor product resolves the ground ring `R` over the chains `C_*(Ω_b B; R)` on the
-Moore loops of a CW complex `B` by a semi-free module with one free generator for each cell,
-attached along a cycle representing the attaching map of the cell. For a complex with one `0`-cell
-`e₀` at the base point and one `(n + 1)`-cell `e₁` attached along an `n`-cycle `x` of the Moore
-loops, this module is
+Brown's twisted tensor product resolves the ground ring $`R` over the chains $`C_*(\Omega_b B; R)`
+on the Moore loops of a CW complex $`B` by a semi-free module with one free generator for each cell,
+attached along a cycle representing the attaching map of the cell. For a complex with one $`0`-cell
+$`e_0` at the base point and one $`(n + 1)`-cell $`e_1` attached along an $`n`-cycle $`x` of the
+Moore loops, this module is
 
-`K = C_*(Ω_b B; R) e₀ ⊕ C_*(Ω_b B; R) e₁`,  `D e₀ = 0`,  `D e₁ = x e₀`,
+$`K = C_*(\Omega_b B; R) e_0 \oplus C_*(\Omega_b B; R) e_1`,  $`D e_0 = 0`,  $`D e_1 = x e_0`,
 
-the free module of the cocycle `TauCeti.cycleCellCocycle R n x` of a cell attached along `x`, on
-the generators `Unit ⊕ Unit` with `e₀ = Sum.inl ()` of index `0` and `e₁ = Sum.inr ()` of index
-`n + 1`. That cocycle, its differential, the augmentation `ε : K → R`
-(`TauCeti.loopCellAugmentation`) and the criterion below are set up in `CellResolution.lean`; the
-cocycle of the circle, `TauCeti.loopCellCocycle R γ`, is its case `n = 0` and `x = [γ] - [1]`.
-The augmentation vanishes on boundaries as soon as `x` has augmentation zero
-(`TauCeti.loopCellAugmentation_cycleCellCocycle_differential`). It is a quasi-isomorphism as soon
-as right multiplication by `x` is injective on homology and every cycle of augmentation zero is,
-up to a boundary, a right multiple of `x` by a cycle
-(`TauCeti.exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`): the module is
-then a semi-free resolution of `R`.
+the free module of the cocycle $`\operatorname{cycleCellCocycle}(R, n, x)` of a cell attached along
+$`x`, on the generators {lean}`Unit ⊕ Unit` with {forward_lean}`e₀ = Sum.inl ()` of index $`0` and
+{forward_lean}`e₁ = Sum.inr ()` of index $`n + 1`. That cocycle, its differential, the augmentation
+$`\varepsilon : K \to R` ({name}`TauCeti.loopCellAugmentation`) and the criterion below are set up
+in {module}`TauCeti.AlgebraicTopology.DGLocalSystem.CellResolution`; the cocycle of the circle,
+$`\operatorname{loopCellCocycle}(R, \gamma)`, is its case $`n = 0` and $`x = [\gamma] - [1]`. The
+augmentation vanishes on boundaries as soon as $`x` has augmentation zero
+({name}`TauCeti.loopCellAugmentation_cycleCellCocycle_differential`). It is a quasi-isomorphism as
+soon as right multiplication by $`x` is injective on homology and every cycle of augmentation zero
+is, up to a boundary, a right multiple of $`x` by a cycle
+({name}`TauCeti.exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`): the
+module is then a semi-free resolution of $`R`.
 
-For the sphere `Sⁿ`, `n = m + 2`, with one `0`-cell at the pole and one `n`-cell, the attaching
-cycle `x` is the signed sum of the faces of the cube of Moore paths from the pole along the
-characteristic map of the top cell (`TauCeti.sphereAttachingCycle`), an `(n - 1)`-cycle of the
-Moore loops. Right multiplication by `x` is an isomorphism
-`H_q(Ω_b Sⁿ) ≅ H_{q+n-1}(Ω_b Sⁿ)` (`TauCeti.sphereLoopHomologyMulRightEquiv`), the loops have no
-homology in the degrees not divisible by `n - 1`, among them `1, …, n - 2`
-(`TauCeti.isZero_homology_sphereLoop`), and they form a path
-connected space, since `Sⁿ` is simply connected. So both conditions hold
-(`TauCeti.exists_cubicalChainDifferential_eq_of_eq_mul_sphereAttachingChain`,
-`TauCeti.exists_mul_sphereAttachingChain_add_cubicalChainDifferential_eq`), and the module
-of the sphere (`TauCeti.sphereCellCocycle`) is a semi-free resolution of the ground ring
-over `C_*(Ω_b Sⁿ)`
-(`TauCeti.exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`). For `S²` the
-attaching cycle has dimension `1`.
+For the sphere $`S^n`, $`n = m + 2`, with one $`0`-cell at the pole and one $`n`-cell, the attaching
+cycle $`x` is the signed sum of the faces of the cube of Moore paths from the pole along the
+characteristic map of the top cell ({name}`TauCeti.sphereAttachingCycle`), an $`(n - 1)`-cycle of
+the Moore loops. Right multiplication by $`x` is an isomorphism
+$`H_q(\Omega_b S^n) \cong H_{q+n-1}(\Omega_b S^n)`
+({name}`TauCeti.sphereLoopHomologyMulRightEquiv`), the loops have no homology in the degrees not
+divisible by $`n - 1`, among them $`1, \ldots, n - 2` ({name}`TauCeti.isZero_homology_sphereLoop`),
+and they form a path connected space, since $`S^n` is simply connected. So both conditions hold
+({forward}`TauCeti.exists_cubicalChainDifferential_eq_of_eq_mul_sphereAttachingChain`,
+{forward}`TauCeti.exists_mul_sphereAttachingChain_add_cubicalChainDifferential_eq`), and the module
+of the sphere ({forward}`TauCeti.sphereCellCocycle`) is a semi-free resolution of the ground ring
+over $`C_*(\Omega_b S^n)`
+({forward}`TauCeti.exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`). For
+$`S^2` the attaching cycle has dimension $`1`.
 
-The homological conditions are stated on all of the algebra `C_*(Ω_b B; R)`, a direct sum of the
-chains of every dimension, and are proved for the sphere one dimension at a time. The passage uses
-the components of the differential and of right multiplication by a homogeneous chain
-(`TauCeti.cubicalChainDifferential_apply`, `TauCeti.mul_cubicalChainLof_apply_add`) and of the
-augmentation (`TauCeti.cubicalChainAugmentation_eq_augment`).
+The homological conditions are stated on all of the algebra $`C_*(\Omega_b B; R)`, a direct sum of
+the chains of every dimension, and are proved for the sphere one dimension at a time. The passage
+uses the components of the differential and of right multiplication by a homogeneous chain
+({name}`TauCeti.cubicalChainDifferential_apply`, {name}`TauCeti.mul_cubicalChainLof_apply_add`) and
+of the augmentation ({name}`TauCeti.cubicalChainAugmentation_eq_augment`).
 
 ## Main definitions
 
-* `TauCeti.sphereAttachingChain h k`: the attaching cycle of the top cell of the sphere, in the
-  loop chain algebra.
-* `TauCeti.sphereCellCocycle h k`: the cocycle of the top cell of the sphere.
+* {forward}`TauCeti.sphereAttachingChain` of $`h` and $`k`: the attaching cycle of the top cell of
+  the sphere, in the loop chain algebra.
+* {forward}`TauCeti.sphereCellCocycle` of $`h` and $`k`: the cocycle of the top cell of the sphere.
 
 ## Main results
 
-* `TauCeti.exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`: Brown's
-  resolution of the ground ring over the chains on the loops of a sphere.
-* `TauCeti.exists_smul_sphereAttachingChain_add_cubicalChainDifferential_eq`: every cycle of
-  dimension `n - 1` of the loops of `Sⁿ` is homologous to a multiple of the attaching cycle.
+* {forward}`TauCeti.exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`:
+  Brown's resolution of the ground ring over the chains on the loops of a sphere.
+* {forward}`TauCeti.exists_smul_sphereAttachingChain_add_cubicalChainDifferential_eq`: every cycle
+  of dimension $`n - 1` of the loops of $`S^n` is homologous to a multiple of the attaching cycle.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
-* R. Bott and H. Samelson, *On the Pontryagin product in spaces of paths*, Comment. Math. Helv. 27
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
+* R. Bott and H. Samelson, _On the Pontryagin product in spaces of paths_, Comment. Math. Helv. 27
   (1953), 320–337.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4.
@@ -99,21 +103,22 @@ private def sphereAttachingCycleChain :
     NormalizedCubicalChain (MooreLoopSpace Sph (spherePolePoint h)) k (m + 1) :=
   (((normalizedCubicalChainComplex k).obj _).iCycles (m + 1)).hom (sphereAttachingCycle h k)
 
-/-- The **attaching cycle of the top cell of the sphere** `Sⁿ`, `n = m + 2`, as an element of the
-loop chain algebra `C_*(Ω_b Sⁿ; k)`: the `(m + 1)`-cycle `TauCeti.sphereAttachingCycle`, the
-signed sum of the faces of the cube of Moore paths from the pole along the top cell. -/
+/-- The *attaching cycle of the top cell of the sphere* $`S^n`, $`n = m + 2`, as an element of the
+loop chain algebra $`C_*(\Omega_b S^n; k)`: the $`(m + 1)`-cycle
+{name}`TauCeti.sphereAttachingCycle`, the signed sum of the faces of the cube of Moore paths from
+the pole along the top cell. -/
 def sphereAttachingChain : loopChainAlgebra Sph (spherePolePoint h) k :=
   cubicalChainLof (MooreLoopSpace Sph (spherePolePoint h)) k (m + 1) (sphereAttachingCycleChain h k)
 
-/-- The attaching chain is the image of the attaching cycle `TauCeti.sphereAttachingCycle` in the
-loop chain algebra; this connects it to `TauCeti.sphereLoopHomologyMulRightEquiv`. -/
+/-- The attaching chain is the image of the attaching cycle {name}`TauCeti.sphereAttachingCycle` in
+the loop chain algebra; this connects it to {name}`TauCeti.sphereLoopHomologyMulRightEquiv`. -/
 theorem sphereAttachingChain_def :
     sphereAttachingChain h k = cubicalChainLof (MooreLoopSpace Sph (spherePolePoint h)) k (m + 1)
       ((((normalizedCubicalChainComplex k).obj _).iCycles (m + 1)).hom
         (sphereAttachingCycle h k)) :=
   (rfl)
 
-/-- The attaching cycle has dimension `m + 1`. -/
+/-- The attaching cycle has dimension $`m + 1`. -/
 theorem sphereAttachingChain_mem :
     sphereAttachingChain h k ∈
       cubicalChainGrading (MooreLoopSpace Sph (spherePolePoint h)) k (-((m + 1 : ℕ) : ℤ)) :=
@@ -133,12 +138,13 @@ theorem loopChainAugmentation_sphereAttachingChain :
     loopChainAugmentation Sph (spherePolePoint h) k (sphereAttachingChain h k) = 0 :=
   loopChainAugmentation_lof_succ _ _
 
-/-- **Brown's cocycle of the sphere** `Sⁿ`, `n = m + 2`: one `0`-cell at the pole and
-one `n`-cell attached along the attaching cycle `TauCeti.sphereAttachingChain h k`. Its free
-module is a semi-free resolution of `k` over `C_*(Ω_b Sⁿ; k)`
-(`TauCeti.exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`). It is
-reducible to the cocycle `TauCeti.cycleCellCocycle` of a cell attached along that cycle, so the
-lemmas about the latter, such as `TauCeti.cycleCellCocycle_differential_apply`, apply to it. -/
+/-- *Brown's cocycle of the sphere* $`S^n`, $`n = m + 2`: one $`0`-cell at the pole and one
+$`n`-cell attached along the attaching cycle {lean}`TauCeti.sphereAttachingChain h k`. Its free
+module is a semi-free resolution of {lean}`k` over $`C_*(\Omega_b S^n; k)`
+({forward}`TauCeti.exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`). It is
+reducible to the cocycle {name}`TauCeti.cycleCellCocycle` of a cell attached along that cycle, so
+the lemmas about the latter, such as {name}`TauCeti.cycleCellCocycle_differential_apply`, apply to
+it. -/
 abbrev sphereCellCocycle :
     RowFiniteTwistingCocycle (R := k) (A := loopChainAlgebra Sph (spherePolePoint h) k)
       (cubicalChainGrading (MooreLoopSpace Sph (spherePolePoint h)) k)
@@ -148,13 +154,13 @@ abbrev sphereCellCocycle :
     (cubicalChainDifferential_sphereAttachingChain h k)
 
 include h in
-/-- The sphere `Sⁿ`, `n = m + 2 ≥ 2`, is simply connected. -/
+/-- The sphere $`S^n`, $`n = m + 2 \ge 2`, is simply connected. -/
 private theorem simplyConnectedSpace_sph : SimplyConnectedSpace Sph :=
   simplyConnectedSpace_sphere_of_lt_finrank (by simp [finrank_euclideanSpace, h]) 0 zero_le_one
 
-/-- A cycle `y` of dimension `j` of the loops of the sphere whose product with the attaching
-cycle is a boundary is a boundary, since right multiplication by the attaching class is injective
-on homology. -/
+/-- A cycle {lean}`y` of dimension {lean}`j` of the loops of the sphere whose product with the
+attaching cycle is a boundary is a boundary, since right multiplication by the attaching class is
+injective on homology. -/
 private theorem exists_boundary_eq_of_boundary_eq_mul {j : ℕ}
     {y : NormalizedCubicalChain (MooreLoopSpace Sph (spherePolePoint h)) k j}
     (hy : cubicalChainDifferential (MooreLoopSpace Sph (spherePolePoint h)) k
@@ -187,8 +193,8 @@ private theorem exists_boundary_eq_of_boundary_eq_mul {j : ℕ}
   obtain ⟨y', hy'⟩ := (normalizedCubicalChainComplex_homologyπ_eq_iff j z 0).1 hπz
   exact ⟨y', by simpa [hz] using hy'⟩
 
-/-- **Right multiplication by the attaching cycle of the sphere is injective on homology**: a
-cycle `β` of the loop chain algebra of `Sⁿ` such that `β x` is a boundary is a boundary. -/
+/-- *Right multiplication by the attaching cycle of the sphere is injective on homology*: a cycle
+{lean}`β` of the loop chain algebra of $`S^n` such that $`\beta x` is a boundary is a boundary. -/
 theorem exists_cubicalChainDifferential_eq_of_eq_mul_sphereAttachingChain
     {β w : loopChainAlgebra Sph (spherePolePoint h) k}
     (hβ : cubicalChainDifferential (MooreLoopSpace Sph (spherePolePoint h)) k β = 0)
@@ -209,7 +215,7 @@ theorem exists_cubicalChainDifferential_eq_of_eq_mul_sphereAttachingChain
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [cubicalChainDifferential_lof_succ, hγ, DirectSum.lof_eq_of]
 
-/-- A cycle of dimension `i + 1 ≤ m` of the loops of the sphere is a boundary. -/
+/-- A cycle of dimension $`i + 1 \le m` of the loops of the sphere is a boundary. -/
 private theorem exists_boundary_eq_of_lt {i : ℕ} (hi : i < m)
     {a : NormalizedCubicalChain (MooreLoopSpace Sph (spherePolePoint h)) k (i + 1)}
     (ha : cubicalChainDifferential (MooreLoopSpace Sph (spherePolePoint h)) k
@@ -223,8 +229,8 @@ private theorem exists_boundary_eq_of_lt {i : ℕ} (hi : i < m)
     (DirectSum.of_injective (β := fun n ↦ NormalizedCubicalChain _ k n) i
       (by simpa [DirectSum.lof_eq_of] using ha))
 
-/-- A cycle `a` of dimension `i + m + 1` of the loops of the sphere is, up to a boundary, the
-product `y x` of a cycle `y` of dimension `i` with the attaching cycle, since right
+/-- A cycle {lean}`a` of dimension $`i + m + 1` of the loops of the sphere is, up to a boundary, the
+product $`y x` of a cycle $`y` of dimension {lean}`i` with the attaching cycle, since right
 multiplication by the attaching class is onto on homology. -/
 private theorem exists_mul_add_boundary_eq {i : ℕ}
     {a : NormalizedCubicalChain (MooreLoopSpace Sph (spherePolePoint h)) k (i + (m + 1))}
@@ -268,8 +274,9 @@ private theorem exists_mul_add_boundary_eq {i : ℕ}
   rw [map_neg, hbc]
   abel
 
-/-- **Cycles of the loops of the sphere are right multiples of the attaching cycle**: every cycle
-`α` of the loop chain algebra of `Sⁿ` with augmentation zero is `β x + d w` for a cycle `β`. -/
+/-- *Cycles of the loops of the sphere are right multiples of the attaching cycle*: every cycle
+{lean}`α` of the loop chain algebra of $`S^n` with augmentation zero is $`\beta x + d w` for a cycle
+$`\beta`. -/
 theorem exists_mul_sphereAttachingChain_add_cubicalChainDifferential_eq
     {α : loopChainAlgebra Sph (spherePolePoint h) k}
     (hα : cubicalChainDifferential (MooreLoopSpace Sph (spherePolePoint h)) k α = 0)
@@ -309,10 +316,10 @@ theorem exists_mul_sphereAttachingChain_add_cubicalChainDifferential_eq
   conv_rhs => rw [← DirectSum.sum_support_of α]
   exact Finset.sum_congr rfl fun j _ ↦ (hw j).trans (DirectSum.lof_eq_of _ _ _ _ _)
 
-/-- **The cycles of dimension `n - 1` of the loops of the sphere are multiples of the attaching
-cycle.** Every `(m + 1)`-cycle `α` of the loop chain algebra of `Sⁿ`, `n = m + 2`, is homologous
-to `a x` for a scalar `a`, where `x` is the attaching cycle of the top cell: the homology
-`Hₙ₋₁(Ω_b Sⁿ; k)` is generated by the class of `x`. -/
+/-- *The cycles of dimension $`n - 1` of the loops of the sphere are multiples of the attaching
+cycle.* Every $`(m + 1)`-cycle {lean}`α` of the loop chain algebra of $`S^n`, $`n = m + 2`, is
+homologous to $`a x` for a scalar $`a`, where $`x` is the attaching cycle of the top cell: the
+homology $`H_{n-1}(\Omega_b S^n; k)` is generated by the class of $`x`. -/
 theorem exists_smul_sphereAttachingChain_add_cubicalChainDifferential_eq
     {α : loopChainAlgebra Sph (spherePolePoint h) k}
     (hα : α ∈ cubicalChainGrading (MooreLoopSpace Sph (spherePolePoint h)) k (-((m + 1 : ℕ) : ℤ)))
@@ -353,13 +360,13 @@ theorem exists_smul_sphereAttachingChain_add_cubicalChainDifferential_eq
     smul_mul_assoc, one_mul]
   exact (add_assoc _ _ _).symm
 
-/-- **Brown's resolution of the ground ring over the chains on the loops of a sphere.** For the
-sphere `Sⁿ`, `n = m + 2`, with one `0`-cell at the pole and one `n`-cell attached along the
-attaching cycle `x` of its top cell, every cycle of the free module of
-`TauCeti.sphereCellCocycle h k` whose augmentation vanishes is a boundary. Since the augmentation
-vanishes on boundaries and takes the value `1` on the cycle `e₀`, it is a quasi-isomorphism onto
-`k`: the module `C_*(Ω_b Sⁿ; k) e₀ ⊕ C_*(Ω_b Sⁿ; k) e₁` with `D e₁ = x e₀` is a semi-free
-resolution of `k` over the chains `C_*(Ω_b Sⁿ; k)` on the Moore loops. -/
+/-- *Brown's resolution of the ground ring over the chains on the loops of a sphere.* For the sphere
+$`S^n`, $`n = m + 2`, with one $`0`-cell at the pole and one $`n`-cell attached along the attaching
+cycle $`x` of its top cell, every cycle of the free module of {lean}`TauCeti.sphereCellCocycle h k`
+whose augmentation vanishes is a boundary. Since the augmentation vanishes on boundaries and takes
+the value $`1` on the cycle $`e_0`, it is a quasi-isomorphism onto {lean}`k`: the module
+$`C_*(\Omega_b S^n; k) e_0 \oplus C_*(\Omega_b S^n; k) e_1` with $`D e_1 = x e_0` is a semi-free
+resolution of {lean}`k` over the chains $`C_*(\Omega_b S^n; k)` on the Moore loops. -/
 theorem exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero
     {u : Unit ⊕ Unit →₀ loopChainAlgebra Sph (spherePolePoint h) k}
     (hu : rowFiniteTwistedDifferential (R := k) (A := loopChainAlgebra Sph (spherePolePoint h) k)

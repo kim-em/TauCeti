@@ -12,6 +12,8 @@ public import TauCeti.Algebra.Homology.LinearHomComplex.Homotopy
 public import TauCeti.Algebra.Homology.LinearHomComplex.Zero
 public import TauCeti.CategoryTheory.DG.CochainComplex.Basic
 
+set_option doc.verso true
+
 /-!
 # Zero complexes are zero objects of the dg nerve
 
@@ -28,7 +30,7 @@ because its Hom complexes are contractible.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Definition 1.1.1.9 and §1.3.2.
+* J. Lurie, _Higher Algebra_, Definition 1.1.1.9 and §1.3.2.
 -/
 
 public section

@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak homotopy equivalences induce equivalences of fundamental groupoids
 
-A weak homotopy equivalence `f : X → Y` is a bijection on path components and on the fundamental
+A weak homotopy equivalence $`f : X \to Y` is a bijection on path components and on the fundamental
 group at every base point. These are exactly the conditions for the functor
-`FundamentalGroupoid.map f : Π₁(X) ⥤ Π₁(Y)` to be an equivalence of categories
-(`ContinuousMap.IsWeakHomotopyEquivalence.isEquivalence_fundamentalGroupoidMap`):
+{name}`FundamentalGroupoid.map` $`f : \Pi_1(X) \rightsquigarrow \Pi_1(Y)` to be an equivalence of
+categories
+({forward}`ContinuousMap.IsWeakHomotopyEquivalence.isEquivalence_fundamentalGroupoidMap`):
 
-* it is faithful and full because, in a groupoid, the morphisms `a ⟶ b` form a torsor under the
-  automorphism group of `a` as soon as there is one, and `f` is bijective on these groups
-  (`ContinuousMap.IsWeakHomotopyEquivalence.mapOfEq_bijective`) and on the existence of paths
-  (`ContinuousMap.IsWeakHomotopyEquivalence.joined_iff`);
-* it is essentially surjective because every point of `Y` is joined by a path to a point of the
-  image of `f`.
+* it is faithful and full because, in a groupoid, the morphisms $`a \longrightarrow b` form a torsor
+  under the automorphism group of $`a` as soon as there is one, and $`f` is bijective on these
+  groups ({name}`ContinuousMap.IsWeakHomotopyEquivalence.mapOfEq_bijective`) and on the existence of
+  paths ({name}`ContinuousMap.IsWeakHomotopyEquivalence.joined_iff`);
+* it is essentially surjective because every point of $`Y` is joined by a path to a point of the
+  image of $`f`.
 
-So anything defined from the fundamental groupoid alone, such as the local coefficient systems on
-a space, and the flat sections of such a system, transfers along a weak homotopy equivalence. This
-is the case of the topological homotopy equivalences
-(`FundamentalGroupoidFunctor.equivOfHomotopyEquiv`) for maps that need not have a homotopy
-inverse, such as a CW approximation.
+So anything defined from the fundamental groupoid alone, such as the local coefficient systems on a
+space, and the flat sections of such a system, transfers along a weak homotopy equivalence. This is
+the case of the topological homotopy equivalences
+({name (scope := "Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps")}`FundamentalGroupoidFunctor.equivOfHomotopyEquiv`)
+for maps that need not have a homotopy inverse, such as a CW approximation.
 
 ## Main results
 
-* `ContinuousMap.IsWeakHomotopyEquivalence.isEquivalence_fundamentalGroupoidMap`: a weak homotopy
-  equivalence induces an equivalence of fundamental groupoids.
+* {forward}`ContinuousMap.IsWeakHomotopyEquivalence.isEquivalence_fundamentalGroupoidMap`: a weak
+  homotopy equivalence induces an equivalence of fundamental groupoids.
 -/
 
 public section
@@ -52,9 +56,9 @@ private theorem bijective_mapEnd (hf : f.IsWeakHomotopyEquivalence) (a : Fundame
   rw [FundamentalGroup.mapOfEq, MonoidHom.coe_comp, MulEquiv.coe_toMonoidHom] at h
   exact (Function.Bijective.of_comp_iff' (MulEquiv.bijective _) _).1 h
 
-/-- **A weak homotopy equivalence induces an equivalence of fundamental groupoids.** For a weak
-homotopy equivalence `f : X → Y`, the functor `Π₁(X) ⥤ Π₁(Y)` induced by `f` is an equivalence of
-categories. -/
+/-- *A weak homotopy equivalence induces an equivalence of fundamental groupoids.* For a weak
+homotopy equivalence $`f : X \to Y`, the functor from $`\Pi_1(X)` to $`\Pi_1(Y)` induced by
+{lean}`f` is an equivalence of categories. -/
 theorem isEquivalence_fundamentalGroupoidMap (hf : f.IsWeakHomotopyEquivalence) :
     (FundamentalGroupoid.map f).IsEquivalence where
   faithful := ⟨fun {a b} p q hpq ↦ by

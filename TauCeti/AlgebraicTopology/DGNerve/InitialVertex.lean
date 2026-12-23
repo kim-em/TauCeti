@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.DGNerve.Boundary
 public import TauCeti.AlgebraicTopology.Quasicategory.InitialVertex
 
+set_option doc.verso true
+
 /-!
 # Initial vertices of the differential graded nerve
 
@@ -17,15 +19,16 @@ groups of its outgoing mapping spaces. In particular, vanishing outgoing Hom com
 suffice. Together with the terminal-vertex criterion, this constructs zero objects without
 replacing mapping spaces by sets of homotopy classes.
 
-The obstruction to extending a simplex boundary starting at `X` is a cycle in an outgoing
-Hom complex of `X`. Exactness makes it a boundary, supplying the missing coherence. As in
-the terminal-vertex criterion, the construction uses `DGNerve.exists_coherences_of_faces`
-and `DGNerve.Coherences.exists_simplex_iff_of_boundary`.
+The obstruction to extending a simplex boundary starting at $`X` is a cycle in an outgoing Hom
+complex of $`X`. Exactness makes it a boundary, supplying the missing coherence. As in the
+terminal-vertex criterion, the construction uses
+{name (full := TauCeti.DGNerve.exists_coherences_of_faces)}`DGNerve.exists_coherences_of_faces` and
+{name (full := TauCeti.DGNerve.Coherences.exists_simplex_iff_of_boundary)}`DGNerve.Coherences.exists_simplex_iff_of_boundary`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Remark 1.3.1.12.
-* J. Lurie, *Higher Topos Theory*, §1.2.12.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Remark 1.3.1.12.
+* J. Lurie, _Higher Topos Theory_, §1.2.12.
 -/
 
 public section

@@ -8,38 +8,42 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Monodromy
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Regular
 public import TauCeti.RepresentationTheory.LeftRegular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back the regular DG local system along a map that moves the basepoint
 
-The chains `C_*(Ω_a B; R)` on the Moore loops at `a` are a right DG module over themselves, the
-regular DG local system at `a`. When `B` is aspherical at `a`, its homology is the left regular
-representation of `π₁(B, a)` on the group ring `R[π₁(B, a)]`
-(`TauCeti.regularCohomologyRepresentationEquiv`, in
-`TauCeti.AlgebraicTopology.DGLocalSystem.Regular`).
+The chains $`C_*(\Omega_a B; R)` on the Moore loops at $`a` are a right DG module over themselves,
+the regular DG local system at $`a`. When $`B` is aspherical at $`a`, its homology is the left
+regular representation of $`\pi_1(B, a)` on the group ring $`R[\pi_1(B, a)]`
+({name}`TauCeti.regularCohomologyRepresentationEquiv`, in
+{module}`TauCeti.AlgebraicTopology.DGLocalSystem.Regular`).
 
-Pull it back along a map `f : B' → B`, changing its basepoint to `f y` along a Moore path `δ`
-from `a` as `TauCeti.DGLocalSystemFamily.pullbackBasepointChange` does. By
-`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv`, the homology of the
-result is `R[π₁(B, a)]`, on which `π₁(B', y)` acts by left multiplication through
-`ψ = (δ-conjugation) ∘ f_* : π₁(B', y) → π₁(B, a)`
-(`TauCeti.DGLocalSystem.pullbackBasepointChangeLeftRegularEquiv`). When `ψ` is injective this is
-the free representation of `π₁(B', y)` on the cosets of the image of `ψ`
-(`TauCeti.DGLocalSystem.pullbackBasepointChangeRegularFreeEquiv`, from
-`Representation.freeEquivLeftRegularComp`): the homology of the pulled-back regular system is a
-free module over `R[π₁(B', y)]` with one generator for each coset. These statements hold for any
-DG local system whose homology is the regular representation
-(`TauCeti.DGLocalSystem.pullbackBasepointChangeFreeEquiv`). The case of a map of degree `d` of
-the circle is in `TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Circle`.
+Pull it back along a map $`f : B' \to B`, changing its basepoint to $`f(y)` along a Moore path
+$`\delta` from $`a` as {name}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange` does. By
+{name}`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv`, the homology of
+the result is $`R[\pi_1(B, a)]`, on which $`\pi_1(B', y)` acts by left multiplication through
+$`\psi = (\delta\text{-conjugation}) \circ f_* : \pi_1(B', y) \to \pi_1(B, a)`
+({forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeLeftRegularEquiv`). When $`\psi` is
+injective this is the free representation of $`\pi_1(B', y)` on the cosets of the image of $`\psi`
+({forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeRegularFreeEquiv`, from
+{name}`Representation.freeEquivLeftRegularComp`): the homology of the pulled-back regular system is
+a free module over $`R[\pi_1(B', y)]` with one generator for each coset. These statements hold for
+any DG local system whose homology is the regular representation
+({forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeFreeEquiv`). The case of a map of degree
+$`d` of the circle is in
+{module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Circle`.
 
 ## Main definitions
 
-* `TauCeti.DGLocalSystem.pullbackBasepointChangeLeftRegularEquiv`: the pullback of a DG local
-  system with regular homology along a map moving the basepoint is the regular representation
-  restricted along `ψ`.
-* `TauCeti.DGLocalSystem.pullbackBasepointChangeFreeEquiv`,
-  `TauCeti.DGLocalSystem.pullbackBasepointChangeRegularFreeEquiv`: when `ψ` is injective, it is
-  free on the cosets of the image of `ψ`.
+* {forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeLeftRegularEquiv`: the pullback of a DG
+  local system with regular homology along a map moving the basepoint is the regular representation
+  restricted along $`\psi`.
+* {forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeFreeEquiv`,
+  {forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeRegularFreeEquiv`: when $`\psi` is
+  injective, it is free on the cosets of the image of $`\psi`.
 
 ## References
 
@@ -68,13 +72,14 @@ variable {R} (f : C(B', B)) (y : B') {a : B}
   (M : DGRightModuleCat.{u, u, v} (loopChain_isDGAlgebra B a R))
   (δ : MoorePathBetween B a (f y))
 
-/-- **The pullback of a DG local system with regular homology along a map moving the basepoint.**
-Let `M` be a DG local system at `a` whose homology is the left regular representation of
-`π₁(B, a)`, through `σ`; for instance the regular system of an aspherical space
-(`TauCeti.regularCohomologyRepresentationEquiv`). Let `f : B' → B` be a map, `y` a point of `B'`
-and `δ` a Moore path from `a` to `f y`. Changing the basepoint of `M` to `f y` and pulling back
-along `f` gives a DG local system at `y` whose homology is `R[π₁(B, a)]`, on which `π₁(B', y)`
-acts by left multiplication through `ψ = (δ-conjugation) ∘ f_* : π₁(B', y) → π₁(B, a)`. -/
+/-- *The pullback of a DG local system with regular homology along a map moving the basepoint.* Let
+{lean}`M` be a DG local system at {lean}`a` whose homology is the left regular representation of
+$`\pi_1(B, a)`, through {lean}`σ`; for instance the regular system of an aspherical space
+({name}`TauCeti.regularCohomologyRepresentationEquiv`). Let $`f : B' \to B` be a map, {lean}`y` a
+point of {lean}`B'` and {lean}`δ` a Moore path from {lean}`a` to {lean}`f y`. Changing the basepoint
+of {lean}`M` to {lean}`f y` and pulling back along {lean}`f` gives a DG local system at {lean}`y`
+whose homology is $`R[\pi_1(B, a)]`, on which $`\pi_1(B', y)` acts by left multiplication through
+$`\psi = (\delta\text{-conjugation}) \circ f_* : \pi_1(B', y) \to \pi_1(B, a)`. -/
 def pullbackBasepointChangeLeftRegularEquiv
     (σ : (Representation.leftRegular R (FundamentalGroup B a)).Equiv
       M.isDGRightModule.cohomologyRepresentation) :
@@ -90,8 +95,8 @@ def pullbackBasepointChangeLeftRegularEquiv
       fun g ↦ σ.isIntertwining' (ψ g)).trans
     (pullbackBasepointChangeCohomologyRepresentationEquiv f y M δ).symm
 
-/-- The equivalence is `σ` followed by the inverse of
-`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv`. -/
+/-- The equivalence is {lean}`σ` followed by the inverse of
+{name}`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv`. -/
 @[simp]
 theorem pullbackBasepointChangeLeftRegularEquiv_apply
     (σ : (Representation.leftRegular R (FundamentalGroup B a)).Equiv
@@ -101,10 +106,10 @@ theorem pullbackBasepointChangeLeftRegularEquiv_apply
       (pullbackBasepointChangeCohomologyRepresentationEquiv f y M δ).symm (σ x) :=
   (rfl)
 
-/-- **The pullback of a DG local system with regular homology along a `π₁`-injective map is
-free.** With the notation of `TauCeti.DGLocalSystem.pullbackBasepointChangeLeftRegularEquiv`, if
-`ψ : π₁(B', y) → π₁(B, a)` is injective, the homology of the pullback is the free representation
-of `π₁(B', y)` on the cosets `π₁(B, a) ⧸ ψ(π₁(B', y))`. -/
+/-- *The pullback of a DG local system with regular homology along a $`\pi_1`-injective map is
+free.* With the notation of {name}`TauCeti.DGLocalSystem.pullbackBasepointChangeLeftRegularEquiv`,
+if $`\psi : \pi_1(B', y) \to \pi_1(B, a)` is injective, the homology of the pullback is the free
+representation of $`\pi_1(B', y)` on the cosets $`\pi_1(B, a) / \psi(\pi_1(B', y))`. -/
 def pullbackBasepointChangeFreeEquiv
     (σ : (Representation.leftRegular R (FundamentalGroup B a)).Equiv
       M.isDGRightModule.cohomologyRepresentation)
@@ -118,9 +123,10 @@ def pullbackBasepointChangeFreeEquiv
   (Representation.freeEquivLeftRegularComp R _ hψ).trans
     (pullbackBasepointChangeLeftRegularEquiv f y M δ σ)
 
-/-- The generator `single q (single g r)` of the free representation on the cosets corresponds to
-the monomial `single (ψ g * q.out⁻¹) r` of `R[π₁(B, a)]`, where
-`ψ = (δ-conjugation) ∘ f_*`. -/
+/-- The generator {lean}`single q (single g r)` of the free representation on the cosets corresponds
+to the monomial $`\operatorname{single}(\psi(g) \cdot \operatorname{out}(q)^{-1}, r)` of
+$`R[\pi_1(B, a)]`, where $`\psi = (\delta\text{-conjugation}) \circ f_*`.
+-/
 theorem pullbackBasepointChangeFreeEquiv_single
     (σ : (Representation.leftRegular R (FundamentalGroup B a)).Equiv
       M.isDGRightModule.cohomologyRepresentation)
@@ -138,12 +144,13 @@ theorem pullbackBasepointChangeFreeEquiv_single
     (Representation.freeEquivLeftRegularComp_single R _ hψ q g r)
 
 variable (R) in
-/-- **The pullback of the regular DG local system along a `π₁`-injective map is free.** Let `B` be
-aspherical at `a`, `f : B' → B` a map, `y` a point of `B'` and `δ` a Moore path from `a` to
-`f y`, such that `ψ = (δ-conjugation) ∘ f_* : π₁(B', y) → π₁(B, a)` is injective. Changing the
-basepoint of the regular DG local system `C_*(Ω_a B; R)` to `f y` and pulling back along `f` gives a
-DG local system at `y` whose homology is the free representation of `π₁(B', y)` on the cosets
-`π₁(B, a) ⧸ ψ(π₁(B', y))`. -/
+/-- *The pullback of the regular DG local system along a $`\pi_1`-injective map is free.* Let
+{lean}`B` be aspherical at {lean}`a`, $`f : B' \to B` a map, {lean}`y` a point of {lean}`B'` and
+{lean}`δ` a Moore path from {lean}`a` to {lean}`f y`, such that
+$`\psi = (\delta\text{-conjugation}) \circ f_* : \pi_1(B', y) \to \pi_1(B, a)` is injective.
+Changing the basepoint of the regular DG local system $`C_*(\Omega_a B; R)` to {lean}`f y` and
+pulling back along {lean}`f` gives a DG local system at {lean}`y` whose homology is the free
+representation of $`\pi_1(B', y)` on the cosets $`\pi_1(B, a) / \psi(\pi_1(B', y))`. -/
 def pullbackBasepointChangeRegularFreeEquiv (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B a))
     (hψ : Function.Injective ((FundamentalGroup.fundamentalGroupMulEquivOfPath
       δ.toPath).symm.toMonoidHom.comp (FundamentalGroup.map f y))) :
@@ -156,10 +163,12 @@ def pullbackBasepointChangeRegularFreeEquiv (hB : ∀ n : ℕ, Subsingleton (π_
   pullbackBasepointChangeFreeEquiv f y _ δ (regularCohomologyRepresentationEquiv R hB) hψ
 
 variable (R) in
-/-- The generator `single q (single g r)` of the free representation on the cosets corresponds to
-the monomial `single (ψ g * q.out⁻¹) r` of `R[π₁(B, a)]`, where `ψ = (δ-conjugation) ∘ f_*`; by
-`TauCeti.regularCohomologyRepresentationEquiv_single`, it is `r` times the class of `[ℓ] ⊗ [δ]` in
-the homology of the pullback, for `ℓ` a loop at `a` of class `q.out * (ψ g)⁻¹`. -/
+/-- The generator {lean}`single q (single g r)` of the free representation on the cosets corresponds
+to the monomial $`\operatorname{single}(\psi(g) \cdot \operatorname{out}(q)^{-1}, r)` of
+$`R[\pi_1(B, a)]`, where $`\psi = (\delta\text{-conjugation}) \circ f_*`; by
+{name}`TauCeti.regularCohomologyRepresentationEquiv_single`, it is {lean}`r` times the class of
+$`[\mathcal{l}] \otimes [\delta]` in the homology of the pullback, for $`\mathcal{l}` a loop at
+{lean}`a` of class $`\operatorname{out}(q) \cdot \psi(g)^{-1}`. -/
 theorem pullbackBasepointChangeRegularFreeEquiv_single
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B a))
     (hψ : Function.Injective ((FundamentalGroup.fundamentalGroupMulEquivOfPath

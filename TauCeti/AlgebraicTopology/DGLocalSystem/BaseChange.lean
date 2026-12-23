@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Fibration
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.HomotopyInvariance
 public import TauCeti.Topology.Category.TopCat.Pullback
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG local system of a map of fibrations
@@ -19,41 +22,42 @@ E --h--> E'
 |p       |p'
 B --g--> B'
 ```
-with `g b = b'` induces the map `(e, γ) ↦ (h e, g ∘ γ)` from the fibre `F'_p` over `b` of the
-Moore-path replacement of `p` to the fibre `F'_{p'}` over `b'`
-(`TauCeti.MooreReplacement.Fiber.squareMap`). It intertwines the actions of the Moore loops
-through `Ω g : Ω_b B → Ω_{b'} B'`, so on chains it is a morphism
-`C_*(F'_p) → g^* C_*(F'_{p'})` of DG local systems on `(B, b)`, from the DG local system of `p` to
-the pullback of the DG local system of `p'` (restriction of scalars along `C_*(Ω g)`). Over the
-identity of `B` it is the naturality morphism `TauCeti.fibrationLocalSystemMap` of maps over `B`.
+with $`g(b) = b'` induces the map $`(e, \gamma) \mapsto (h e, g \circ \gamma)` from the fibre
+$`F'_p` over $`b` of the Moore-path replacement of $`p` to the fibre $`F'_{p'}` over $`b'`
+({name}`TauCeti.MooreReplacement.Fiber.squareMap`). It intertwines the actions of the Moore loops
+through $`\Omega g : \Omega_b B \to \Omega_{b'} B'`, so on chains it is a morphism
+$`C_*(F'_p) \to g^* C_*(F'_{p'})` of DG local systems on $`(B, b)`, from the DG local system of $`p`
+to the pullback of the DG local system of $`p'` (restriction of scalars along $`C_*(\Omega g)`).
+Over the identity of $`B` it is the naturality morphism {name}`TauCeti.fibrationLocalSystemMap` of
+maps over $`B`.
 
-When `p` and `p'` are Hurewicz fibrations and `h` restricts to a homotopy equivalence from the
-fibre of `p` over `b` to the fibre of `p'` over `b'`, this morphism is a quasi-isomorphism: the
-fibres of both replacements are homotopy equivalent to the fibres of `p` and `p'`, compatibly
-with the map. In particular, for the base change `B ×_{B'} E' → B` of a Hurewicz fibration `p'`
-along any map `g`, the DG local system of the base change is quasi-isomorphic to the pullback
-along `g` of the DG local system of `p'`: pulling back fibrations and pulling back their DG local
+When $`p` and $`p'` are Hurewicz fibrations and $`h` restricts to a homotopy equivalence from the
+fibre of $`p` over $`b` to the fibre of $`p'` over $`b'`, this morphism is a quasi-isomorphism: the
+fibres of both replacements are homotopy equivalent to the fibres of $`p` and $`p'`, compatibly with
+the map. In particular, for the base change $`B \times_{B'} E' \to B` of a Hurewicz fibration $`p'`
+along any map $`g`, the DG local system of the base change is quasi-isomorphic to the pullback along
+$`g` of the DG local system of $`p'`: pulling back fibrations and pulling back their DG local
 systems agree up to quasi-isomorphism, so the coefficients of a pulled-back fibration in DG Morse
 homology are computed from those of the original fibration.
 
 ## Main definitions
 
-* `TauCeti.fibrationLocalSystemSquareMap R h g hsq hg`: the morphism
-  `C_*(F'_p) → g^* C_*(F'_{p'})` induced by a commutative square.
-* `TauCeti.fibrationLocalSystemPullbackSndMap R p' g hg`: the morphism induced by the base change
-  square of `p'` along `g`.
+* {forward}`TauCeti.fibrationLocalSystemSquareMap` applied to $`R`, $`h`, $`g`, $`hsq`, $`hg`: the
+  morphism $`C_*(F'_p) \to g^* C_*(F'_{p'})` induced by a commutative square.
+* {name}`TauCeti.fibrationLocalSystemPullbackSndMap` applied to $`R`, $`p'`, $`g`, $`hg`: the
+  morphism induced by the base change square of $`p'` along $`g`.
 
 ## Main results
 
-* `TauCeti.fibrationLocalSystemSquareMap_id`, `TauCeti.fibrationLocalSystemSquareMap_comp`:
-  over the identity of the base it is `TauCeti.fibrationLocalSystemMap`, and pasting squares
-  composes the induced morphisms.
-* `TauCeti.fibrationLocalSystemPullbackSndMap_comp_pullbackComp_hom_app`: the base-change square
-  along a composite is the paste of a square over the first map and the base-change square along
-  the second.
-* `TauCeti.isQuasiIso_fibrationLocalSystemSquareMap`: for Hurewicz fibrations, it is a
-  quasi-isomorphism when `h` is a homotopy equivalence on the fibres.
-* `TauCeti.isQuasiIso_fibrationLocalSystemPullbackSndMap`: the DG local system of the base
+* {forward}`TauCeti.fibrationLocalSystemSquareMap_id`,
+  {forward}`TauCeti.fibrationLocalSystemSquareMap_comp`: over the identity of the base it is
+  {name}`TauCeti.fibrationLocalSystemMap`, and pasting squares composes the induced morphisms.
+* {forward}`TauCeti.fibrationLocalSystemPullbackSndMap_comp_pullbackComp_hom_app`: the base-change
+  square along a composite is the paste of a square over the first map and the base-change square
+  along the second.
+* {forward}`TauCeti.isQuasiIso_fibrationLocalSystemSquareMap`: for Hurewicz fibrations, it is a
+  quasi-isomorphism when $`h` is a homotopy equivalence on the fibres.
+* {forward}`TauCeti.isQuasiIso_fibrationLocalSystemPullbackSndMap`: the DG local system of the base
   change of a Hurewicz fibration is quasi-isomorphic to the pullback of its DG local system.
 
 ## References
@@ -79,10 +83,11 @@ section SquareMap
 variable {E E' B B' : Type u} [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace B]
   [TopologicalSpace B'] (R : Type*) [CommRing R] {p : C(E, B)} {p' : C(E', B')} {b : B} {b' : B'}
 
-/-- The **morphism of DG local systems induced by a commutative square** `p' ∘ h = g ∘ p` with
-`g b = b'`: the push-forward of chains along the map `(e, γ) ↦ (h e, g ∘ γ)` of the fibres of the
-Moore-path replacements, from the DG local system of `p` at `b` to the pullback along `g` of the
-DG local system of `p'` at `b'`. -/
+/-- The *morphism of DG local systems induced by a commutative square* $`p' \circ h = g \circ p`
+with {lean}`g b = b'`: the push-forward of chains along the map
+$`(e, \gamma) \mapsto (h e, g \circ \gamma)` of the fibres of the Moore-path replacements, from the
+DG local system of {lean}`p` at {lean}`b` to the pullback along {lean}`g` of the DG local system of
+{lean}`p'` at {lean}`b'`. -/
 def fibrationLocalSystemSquareMap (h : C(E, E')) (g : C(B, B')) (hsq : p'.comp h = g.comp p)
     (hg : g b = b') :
     fibrationLocalSystem R p b ⟶
@@ -106,8 +111,8 @@ theorem restrictScalarsEquiv_fibrationLocalSystemSquareMap_apply (h : C(E, E')) 
   rw [fibrationLocalSystemSquareMap,
     DGRightModuleCat.restrictScalarsEquiv_restrictScalarsHomMk_apply]
 
-/-- **Over the identity of the base**, the morphism induced by a commutative square is the
-morphism `TauCeti.fibrationLocalSystemMap` of a map over `B`, read through the identification of
+/-- *Over the identity of the base*, the morphism induced by a commutative square is the morphism
+{name}`TauCeti.fibrationLocalSystemMap` of a map over {lean}`B`, read through the identification of
 the pullback along the identity. -/
 theorem fibrationLocalSystemSquareMap_id {q : C(E', B)} (h : C(E, E')) (hh : q.comp h = p) :
     fibrationLocalSystemSquareMap R (b := b) h (.id B) (by rw [ContinuousMap.id_comp, hh])
@@ -125,7 +130,7 @@ theorem fibrationLocalSystemSquareMap_id {q : C(E', B)} (h : C(E, E')) (hh : q.c
     restrictScalarsEquiv_fibrationLocalSystemSquareMap_apply, fibrationLocalSystemMap_apply,
     MooreReplacement.Fiber.squareMap_id h hh]
 
-/-- **Pasting two commutative squares** induces the composite of the induced morphisms, read
+/-- *Pasting two commutative squares* induces the composite of the induced morphisms, read
 through the identification of the pullback along a composite with the composite of the pullbacks.
 -/
 theorem fibrationLocalSystemSquareMap_comp {E'' B'' : Type u} [TopologicalSpace E'']
@@ -152,22 +157,24 @@ theorem fibrationLocalSystemSquareMap_comp {E'' B'' : Type u} [TopologicalSpace 
     MooreReplacement.Fiber.squareMap_comp h g h' g' hsq hsq' hg hg',
     cubicalChainModuleLinearMap_comp, LinearMap.comp_apply]
 
-/-- The morphism of DG local systems induced by the **base change square** of `p' : E' → B'`
-along `g : B → B'`, from the DG local system at `b` of the base change `B ×_{B'} E' → B` to the
-pullback along `g` of the DG local system of `p'` at `b'`. For a Hurewicz fibration `p'` it is a
-quasi-isomorphism (`TauCeti.isQuasiIso_fibrationLocalSystemPullbackSndMap`). -/
+/-- The morphism of DG local systems induced by the *base change square* of $`p' : E' \to B'` along
+$`g : B \to B'`, from the DG local system at {lean}`b` of the base change $`B \times_{B'} E' \to B`
+to the pullback along {lean}`g` of the DG local system of {lean}`p'` at {lean}`b'`. For a Hurewicz
+fibration {lean}`p'` it is a quasi-isomorphism
+({forward}`TauCeti.isQuasiIso_fibrationLocalSystemPullbackSndMap`). -/
 abbrev fibrationLocalSystemPullbackSndMap (p' : C(E', B')) (g : C(B, B')) (hg : g b = b') :
     fibrationLocalSystem R (TopCat.pullbackFst (TopCat.ofHom g) (TopCat.ofHom p')).hom b ⟶
       (DGLocalSystem.pullback R g hg).obj (fibrationLocalSystem R p' b') :=
   fibrationLocalSystemSquareMap R (TopCat.pullbackSnd (TopCat.ofHom g) (TopCat.ofHom p')).hom g
     (TopCat.comp_pullbackSnd_eq_comp_pullbackFst (TopCat.ofHom g) (TopCat.ofHom p')) hg
 
-/-- **Pasting a square with a base-change square.** Let `q : E → X` be a map, `φ : B → B'` and
-`ψ : B' → X`, and let `h : B ×_X E → B' ×_X E` be a map of the base changes of `q` along `ψ ∘ φ`
-and `ψ` lying over `φ` and commuting with the projections to `E`. Then the morphism of DG local
-systems induced by the base-change square along `ψ ∘ φ`, read through
-`TauCeti.DGLocalSystem.pullbackComp`, is the one induced by the square of `h` over `φ` followed by
-the pullback along `φ` of the one induced by the base-change square along `ψ`. -/
+/-- *Pasting a square with a base-change square.* Let $`q : E \to X` be a map, $`\varphi : B \to B'`
+and $`\psi : B' \to X`, and let $`h : B \times_X E \to B' \times_X E` be a map of the base changes
+of {lean}`q` along $`\psi \circ \varphi` and {lean}`ψ` lying over {lean}`φ` and commuting with the
+projections to {lean}`E`. Then the morphism of DG local systems induced by the base-change square
+along $`\psi \circ \varphi`, read through {name}`TauCeti.DGLocalSystem.pullbackComp`, is the one
+induced by the square of {lean}`h` over {lean}`φ` followed by the pullback along {lean}`φ` of the
+one induced by the base-change square along {lean}`ψ`. -/
 theorem fibrationLocalSystemPullbackSndMap_comp_pullbackComp_hom_app {X : Type u}
     [TopologicalSpace X] {x : X} (q : C(E, X)) (ψ : C(B', X)) (φ : C(B, B')) (hψ : ψ b' = x)
     (hφ : φ b = b') (hχ : (ψ.comp φ) b = x)
@@ -200,8 +207,8 @@ variable {E E' B B' : Type u} [TopologicalSpace E] [TopologicalSpace E'] [Topolo
   [TopologicalSpace B'] {R : Type u} [CommRing R] {p : C(E, B)} {p' : C(E', B')} {b : B}
   {b' : B'}
 
-/-- **A map of Hurewicz fibrations that is a homotopy equivalence on the fibres induces a
-quasi-isomorphism of DG local systems** `C_*(F'_p) → g^* C_*(F'_{p'})`. -/
+/-- *A map of Hurewicz fibrations that is a homotopy equivalence on the fibres induces a
+quasi-isomorphism of DG local systems* $`C_*(F'_p) \to g^* C_*(F'_{p'})`. -/
 theorem isQuasiIso_fibrationLocalSystemSquareMap (hp : IsHurewiczFibration.{u} p)
     (hp' : IsHurewiczFibration.{u} p') (h : C(E, E')) (g : C(B, B'))
     (hsq : p'.comp h = g.comp p) (hg : g b = b') (e : {x // p x = b} ≃ₕ {x // p' x = b'})
@@ -212,11 +219,11 @@ theorem isQuasiIso_fibrationLocalSystemSquareMap (hp : IsHurewiczFibration.{u} p
       rw [MooreReplacement.Fiber.squareMapHomotopyEquiv_toFun]
       exact restrictScalarsEquiv_fibrationLocalSystemSquareMap_apply R h g hsq hg x
 
-/-- **The DG local system of a base change is the pullback of the DG local system.** For a
-Hurewicz fibration `p' : E' → B'` and any map `g : B → B'` with `g b = b'`, the morphism from the
-DG local system at `b` of the base change `B ×_{B'} E' → B` to the pullback along `g` of the DG
-local system of `p'` at `b'`, induced by the projection `B ×_{B'} E' → E'`, is a
-quasi-isomorphism. -/
+/-- *The DG local system of a base change is the pullback of the DG local system.* For a Hurewicz
+fibration $`p' : E' \to B'` and any map $`g : B \to B'` with {lean}`g b = b'`, the morphism from the
+DG local system at {lean}`b` of the base change $`B \times_{B'} E' \to B` to the pullback along
+{lean}`g` of the DG local system of {lean}`p'` at {lean}`b'`, induced by the projection
+$`B \times_{B'} E' \to E'`, is a quasi-isomorphism. -/
 theorem isQuasiIso_fibrationLocalSystemPullbackSndMap (hp' : IsHurewiczFibration.{u} p')
     (g : C(B, B')) (hg : g b = b') :
     DGRightModuleCat.IsQuasiIso (fibrationLocalSystemPullbackSndMap R p' g hg) := by

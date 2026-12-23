@@ -7,30 +7,33 @@ module
 
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Cech.Diagram
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The groupoid van Kampen theorem
 
-For an open cover `U` of a topological space `X`, the fundamental groupoid of `X` is the colimit,
+For an open cover $`U` of a topological space $`X`, the fundamental groupoid of $`X` is the colimit,
 in the category of groupoids, of the fundamental groupoids of the nonempty finite intersections
-of members of `U`, along the inclusions of intersections. No connectedness assumption is made on
+of members of $`U`, along the inclusions of intersections. No connectedness assumption is made on
 the members of the cover or on their intersections.
 
-The functor induced by a cocone is `TauCeti.FundamentalGroupoid.glue`, applied to the legs of the
-cocone at the singleton indices: these are functors out of the fundamental groupoids of the
-members of the cover which agree on pairwise intersections, because both factor through the leg
-at the corresponding two-element index. Its uniqueness is `TauCeti.FundamentalGroupoid.eq_glue`.
+The functor induced by a cocone is {name}`TauCeti.FundamentalGroupoid.glue`, applied to the legs of
+the cocone at the singleton indices: these are functors out of the fundamental groupoids of the
+members of the cover which agree on pairwise intersections, because both factor through the leg at
+the corresponding two-element index. Its uniqueness is {name}`TauCeti.FundamentalGroupoid.eq_glue`.
 With this theorem, the naturality statements of
-`TauCeti.AlgebraicTopology.FundamentalGroupoid.Cech.Map` apply to every open cover.
+{module -checked}`TauCeti.AlgebraicTopology.FundamentalGroupoid.Cech.Map` apply to every open cover.
 
 ## Main results
 
-* `TauCeti.FundamentalGroupoid.isColimitCechCocone`: the Čech cocone of an open cover is a
+* {forward}`TauCeti.FundamentalGroupoid.isColimitCechCocone`: the Čech cocone of an open cover is a
   colimit cocone in the category of groupoids.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, 3rd ed., Section 6.7.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Section 6.7.
 * T. Zhu, [mathlib4#41603](https://github.com/leanprover-community/mathlib4/pull/41603), whose
   fundamental-groupoid cosheaf interface guides the colimit formulation.
 -/
@@ -50,8 +53,8 @@ open TauCeti.TopCat _root_.FundamentalGroupoid
 
 variable {X : TopCat.{v}} {ι : Type u} (U : ι → Opens X)
 
-/-- The leg at `s` of a cocone over the Čech diagram, as a functor out of the fundamental
-groupoid of the intersection indexed by `s`. -/
+/-- The leg at {lean}`s` of a cocone over the Čech diagram, as a functor out of the fundamental
+groupoid of the intersection indexed by {lean}`s`. -/
 private def coconeLeg (c : Cocone (cechDiagram U)) (s : CechIndex ι) :
     fundamentalGroupoidFunctor.obj (TopCat.of (cechIntersection U s)) ⟶ c.pt :=
   eqToHom (cechDiagram_obj U s).symm ≫ c.ι.app s
@@ -119,9 +122,9 @@ private lemma coconeLeg_singleton_compat (c : Cocone (cechDiagram U)) (i j : ι)
     rw [CechIndex.coe_singleton, Finset.singleton_subset_iff]
   exacts [Finset.mem_insert_self i {j}, Finset.mem_insert_of_mem (Finset.mem_singleton_self j)]
 
-/-- **The groupoid van Kampen theorem.** For an open cover of `X`, the fundamental groupoid of
-`X` is the colimit of the fundamental groupoids of the nonempty finite intersections of members
-of the cover. -/
+/-- *The groupoid van Kampen theorem.* For an open cover of {lean}`X`, the fundamental groupoid of
+{lean}`X` is the colimit of the fundamental groupoids of the nonempty finite intersections of
+members of the cover. -/
 def isColimitCechCocone (hU : IsOpenCover U) : IsColimit (cechCocone U) where
   desc c := glue (exists_cechIntersection_singleton_mem_nhds hU)
     (fun i ↦ coconeLeg U c (CechIndex.singleton i)) (coconeLeg_singleton_compat c)

@@ -10,19 +10,21 @@ public import TauCeti.AlgebraicTopology.DoldKan.Monoidal
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.SimplicialGroup.Basic
 public import TauCeti.Algebra.Category.ModuleCat.Monoidal.Forget
 
+set_option doc.verso true
+
 /-!
 # From cochain complexes to Kan complexes
 
-Good truncation and Dold–Kan send a cochain complex `K` to the underlying simplicial set
-of `Γ(K.truncLE' embeddingDownNat)`. In particular degree zero uses cycles, rather than
-the whole of `K.X 0`. This functor is lax monoidal, using the lax good truncation and
-the Alexander–Whitney lax structure on `Γ`, and its values are Kan complexes by Moore's
-theorem for simplicial groups. It supplies the mapping objects for simplicial enrichment
-of differential graded categories.
+Good truncation and Dold–Kan send a cochain complex $`K` to the underlying simplicial set of
+$`\Gamma(\operatorname{truncLE'}(K, \operatorname{embeddingDownNat}))`. In particular degree zero
+uses cycles, rather than the whole of $`K^0`. This functor is lax monoidal, using the lax good
+truncation and the Alexander–Whitney lax structure on $`\Gamma`, and its values are Kan complexes by
+Moore's theorem for simplicial groups. It supplies the mapping objects for simplicial enrichment of
+differential graded categories.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.13.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.13.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable (R : Type u) [CommRing R]
 
 /-- Send a cochain complex to the underlying simplicial set of the Dold–Kan image of its
 good homological truncation. The values of this functor are Kan complexes.
-Its nonnegative chain degree `n` corresponds to cochain degree `-n`. -/
+Its nonnegative chain degree $`n` corresponds to cochain degree $`-n`. -/
 def cochainToSSet : CochainComplex (ModuleCat.{u} R) ℤ ⥤ SSet.{u} :=
   ComplexShape.embeddingDownNat.truncLE'Functor (ModuleCat.{u} R) ⋙
     Idempotents.DoldKan.Γ ⋙

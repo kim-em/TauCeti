@@ -20,40 +20,43 @@ import TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic
 import TauCeti.GroupTheory.CoprodI
 import TauCeti.Topology.Homotopy.DeformationRetract
 import TauCeti.Topology.MetricSpace.SeparatedBalls
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group of the plane minus finitely many points
 
-The fundamental group of `ℂ` with a finite set `s` of points removed is the free group on `s`, at
-every base point (`TauCeti.nonempty_fundamentalGroup_compl_mulEquiv_freeGroup`).
+The fundamental group of $`\mathbb{C}` with a finite set $`s` of points removed is the free group on
+$`s`, at every base point ({forward}`TauCeti.nonempty_fundamentalGroup_compl_mulEquiv_freeGroup`).
 
-A homeomorphism of the plane first moves the punctures onto the real axis: a linear map gives
-them distinct real parts, and a vertical shear along a polynomial through their imaginary parts
-then makes them real. So it suffices to treat real points `c i`, for `i : ι`, any two of which are
-at distance at least `δ > 0`.
+A homeomorphism of the plane first moves the punctures onto the real axis: a linear map gives them
+distinct real parts, and a vertical shear along a polynomial through their imaginary parts then
+makes them real. So it suffices to treat real points $`c(i)`, for $`i : \iota`, any two of which are
+at distance at least $`\delta > 0`.
 
 For those, the proof is the Seifert--van Kampen theorem for a family of open sets with a common
-simply connected pairwise intersection (`TauCeti.vanKampenWideEquiv`). The common part is a
-*comb*: the open lower half-plane together with the *teeth*, the points whose real part is at
-distance more than `δ / 4` from every `c i`. The `k`-th member of the cover adds to the comb the
-vertical strip of half-width `δ / 2` about `c k`, punctured at `c k`. Distinct strips are disjoint,
-so two members meet exactly in the comb.
+simply connected pairwise intersection ({name}`TauCeti.vanKampenWideEquiv`). The common part is a
+_comb_: the open lower half-plane together with the _teeth_, the points whose real part is at
+distance more than $`\delta / 4` from every $`c(i)`. The $`k`-th member of the cover adds to the
+comb the vertical strip of half-width $`\delta / 2` about $`c(k)`, punctured at $`c(k)`. Distinct
+strips are disjoint, so two members meet exactly in the comb.
 
 Both computations are vertical deformations which keep real parts fixed. Pushing every point
 down into the lower half-plane deformation retracts the comb onto that convex set, so the comb is
-contractible. Pushing down only the points of the `k`-th member outside a narrower strip about
-`c k` deformation retracts that member, in the weak sense, onto the union of the lower
-half-plane and the strip, punctured at `c k`. This union is star-convex about `c k`, so its
-fundamental group is infinite cyclic (`StarConvex.fundamentalGroupMulEquivInt`).
+contractible. Pushing down only the points of the $`k`-th member outside a narrower strip about
+$`c(k)` deformation retracts that member, in the weak sense, onto the union of the lower
+half-plane and the strip, punctured at $`c(k)`. This union is star-convex about $`c(k)`, so its
+fundamental group is infinite cyclic ({name}`StarConvex.fundamentalGroupMulEquivInt`).
 
 ## Main results
 
-* `TauCeti.nonempty_fundamentalGroup_compl_mulEquiv_freeGroup`: the fundamental group of `ℂ`
-  minus a finite set of points is free on that set.
+* {forward}`TauCeti.nonempty_fundamentalGroup_compl_mulEquiv_freeGroup`: the fundamental group of
+  $`\mathbb{C}` minus a finite set of points is free on that set.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.2, Theorem 1.20
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.2, Theorem 1.20
   (the Seifert--van Kampen theorem), and Chapter 0, Exercise 4 (weak deformation retractions).
 -/
 
@@ -68,18 +71,18 @@ namespace TauCeti
 
 variable {ι : Type*} {c : ι → ℝ} {δ : ℝ}
 
-/-! ### The pieces of the cover, as subsets of `ℂ` -/
+/-! ### The pieces of the cover, as subsets of $`\mathbb{C}` -/
 
 /-- The open lower half-plane. -/
 private def lower : Set ℂ := {z | z.im < 0}
 
 variable (c δ) in
-/-- The teeth of the comb: the points whose real part is at distance more than `δ / 4` from
-every `c i`. -/
+/-- The teeth of the comb: the points whose real part is at distance more than $`\delta / 4` from
+every $`c(i)`. -/
 private def teeth : Set ℂ := {z | ∀ i, δ / 4 < |z.re - c i|}
 
 variable (c δ) in
-/-- The vertical strip of half-width `δ / 2` about the real point `c k`. -/
+/-- The vertical strip of half-width $`\delta / 2` about the real point {lean}`c k`. -/
 private def strip (k : ι) : Set ℂ := {z | |z.re - c k| < δ / 2}
 
 variable (c δ) in
@@ -87,12 +90,13 @@ variable (c δ) in
 private def comb : Set ℂ := lower ∪ teeth c δ
 
 variable (c δ) in
-/-- The `k`-th member of the cover: the comb together with the strip about `c k`, punctured
-at `c k`. -/
+/-- The {lean}`k`-th member of the cover: the comb together with the strip about {lean}`c k`,
+punctured at {lean}`c k`. -/
 private def piece (k : ι) : Set ℂ := comb c δ ∪ (strip c δ k \ {(c k : ℂ)})
 
 variable (c δ) in
-/-- The lower half-plane together with the strip about `c k`, a set star-convex about `c k`. -/
+/-- The lower half-plane together with the strip about {lean}`c k`, a set star-convex about
+{lean}`c k`. -/
 private def model (k : ι) : Set ℂ := lower ∪ strip c δ k
 
 private theorem convex_lower : Convex ℝ lower := by
@@ -159,7 +163,8 @@ private theorem piece_inter_piece_subset (hc : Pairwise fun i j ↦ δ ≤ |c i 
     rw [abs_sub_comm] at hi
     linarith [hc hij]
 
-/-- The union of the lower half-plane and the strip about `c k` is star-convex about `c k`. -/
+/-- The union of the lower half-plane and the strip about {lean}`c k` is star-convex about
+{lean}`c k`. -/
 private theorem starConvex_model (hδ : 0 < δ) (k : ι) : StarConvex ℝ (c k : ℂ) (model c δ k) := by
   intro z hz a b ha hb hab
   rcases hz with hz | hz
@@ -191,8 +196,8 @@ private theorem sphere_subset_model (hδ : 0 < δ) (k : ι) :
 
 /-! ### Pushing points down -/
 
-/-- Push `z` down by `s * (max z.im 0 + 1)`, keeping its real part. For `s = 1` the result lies in
-the lower half-plane. -/
+/-- Push {lean}`z` down by {lean}`s * (max z.im 0 + 1)`, keeping its real part. For $`s = 1` the
+result lies in the lower half-plane. -/
 private def pushDown (s : ℝ) (z : ℂ) : ℂ := z - ((s * (max z.im 0 + 1) : ℝ) : ℂ) * I
 
 @[simp]
@@ -232,7 +237,8 @@ private theorem pushDown_mem_comb {s : ℝ} (hs : 0 ≤ s) {z : ℂ} (hz : z ∈
   · exact .inl (pushDown_mem_lower hs hz)
   · exact .inr (by simpa [teeth] using hz)
 
-/-- The weight of the push in the `k`-th member: `0` within `δ / 4` of `0`, `1` from `δ / 2` on. -/
+/-- The weight of the push in the $`k`-th member: $`0` within $`\delta / 4` of $`0`, $`1` from
+$`\delta / 2` on. -/
 private def ramp (δ x : ℝ) : ℝ := min 1 (max 0 (4 * |x| / δ - 1))
 
 private theorem ramp_nonneg (δ x : ℝ) : 0 ≤ ramp δ x :=
@@ -251,8 +257,8 @@ private theorem continuous_ramp (δ : ℝ) : Continuous (ramp δ) := by
   unfold ramp
   fun_prop
 
-/-- The push in the `k`-th member never reaches the puncture `c k`: it moves only points whose real
-part differs from `c k`. -/
+/-- The push in the {lean}`k`-th member never reaches the puncture {lean}`c k`: it moves only points
+whose real part differs from {lean}`c k`. -/
 private theorem pushDown_ramp_ne {k : ι} {t : ℝ} {z : ℂ} (hz : z ≠ c k) :
     pushDown (t * ramp δ (z.re - c k)) z ≠ c k := by
   intro h
@@ -276,7 +282,7 @@ private theorem contractibleSpace_comb : ContractibleSpace (comb c δ) :=
   haveI : ContractibleSpace lower := convex_lower.contractibleSpace ⟨-I, neg_I_mem_lower⟩
   lowerHomotopyEquivComb.symm.contractibleSpace
 
-/-- The time-`t` push of a point of the `k`-th member. -/
+/-- The time-$`t` push of a point of the {lean}`k`-th member. -/
 private def piecePush (k : ι) (p : unitInterval × ℂ) : ℂ :=
   pushDown ((p.1 : ℝ) * ramp δ (p.2.re - c k)) p.2
 
@@ -313,8 +319,8 @@ private theorem piecePush_one_mem_model (hδ : 0 < δ) (k : ι) {z : ℂ} (hz : 
   · rw [piecePush, ramp_eq_one hδ (not_lt.1 h), Icc.coe_one, one_mul]
     exact .inl (pushDown_one_mem_lower z)
 
-/-- The `k`-th member deformation retracts, in the weak sense, onto the union of the lower
-half-plane and the strip about `c k`, punctured at `c k`. -/
+/-- The {lean}`k`-th member deformation retracts, in the weak sense, onto the union of the lower
+half-plane and the strip about {lean}`c k`, punctured at {lean}`c k`. -/
 private def modelHomotopyEquivPiece (hδ : 0 < δ) (k : ι) :
     ↥(model c δ k \ {(c k : ℂ)}) ≃ₕ piece c δ k :=
   .ofWeakDeformationRetraction (model_diff_subset_piece k) (fun p ↦ piecePush k (p.1, p.2))
@@ -346,11 +352,11 @@ private theorem exists_piece_mem_nhds [Nonempty ι] (hδ : 0 < δ) {z : ℂ}
     linarith [h i]
 
 variable (c δ) in
-/-- The `k`-th member of the cover, as a subset of the punctured plane. -/
+/-- The {lean}`k`-th member of the cover, as a subset of the punctured plane. -/
 private def cover (k : ι) : Set ↥(range fun i ↦ (c i : ℂ))ᶜ := Subtype.val ⁻¹' piece c δ k
 
 /-- A member of the cover, as a subset of the punctured plane, is homeomorphic to the
-corresponding subset of `ℂ`. -/
+corresponding subset of $`\mathbb{C}`. -/
 private def coverHomeomorph (hδ : 0 < δ) (hc : Pairwise fun i j ↦ δ ≤ |c i - c j|) (k : ι) :
     cover c δ k ≃ₜ piece c δ k :=
   Topology.IsEmbedding.subtypeVal.homeomorphOfSubsetRange
@@ -388,8 +394,9 @@ private theorem pathConnectedSpace_compl_range [Nonempty ι] (hδ : 0 < δ)
       (comb_subset_piece k neg_I_mem_comb)).joined
   exact ⟨⟨b⟩, fun z w ↦ (hb z).trans (hb w).symm⟩
 
-/-- If the real numbers `c i` are pairwise at distance at least `δ > 0`, then the fundamental
-group of `ℂ` with the points `c i` removed is the free group on `ι`, at every base point. -/
+/-- If the real numbers $`c(i)` are pairwise at distance at least $`\delta > 0`, then the
+fundamental group of $`\mathbb{C}` with the points $`c(i)` removed is the free group on {lean}`ι`,
+at every base point. -/
 private theorem nonempty_fundamentalGroup_compl_range_mulEquiv_freeGroup (hδ : 0 < δ)
     (hc : Pairwise fun i j ↦ δ ≤ |c i - c j|) (z : ↥(range fun i ↦ (c i : ℂ))ᶜ) :
     Nonempty (FundamentalGroup ↥(range fun i ↦ (c i : ℂ))ᶜ z ≃* FreeGroup ι) := by
@@ -422,7 +429,8 @@ private theorem nonempty_fundamentalGroup_compl_range_mulEquiv_freeGroup (hδ : 
 
 /-! ### Finitely many punctures anywhere in the plane -/
 
-/-- The vertical shear `z ↦ z - ψ z.re * I` of the plane, a homeomorphism keeping real parts. -/
+/-- The vertical shear {lean}`fun (z : ℂ) ↦ z - ψ z.re * I` of the plane, a homeomorphism keeping
+real parts. -/
 private def shearIm (ψ : ℝ → ℝ) (hψ : Continuous ψ) : ℂ ≃ₜ ℂ where
   toFun z := z - (ψ z.re : ℂ) * I
   invFun z := z + (ψ z.re : ℂ) * I
@@ -466,7 +474,7 @@ private theorem exists_homeomorph_eq_ofReal {s : Set ℂ} (hs : s.Finite) :
   rw [Homeomorph.trans_apply, Homeomorph.coe_mulLeft₀, shearIm_apply, hP]
   apply Complex.ext <;> simp
 
-/-- **The fundamental group of the plane minus finitely many points is free** on those points,
+/-- *The fundamental group of the plane minus finitely many points is free* on those points,
 at every base point. -/
 theorem nonempty_fundamentalGroup_compl_mulEquiv_freeGroup {s : Set ℂ} (hs : s.Finite)
     (z : ↥sᶜ) : Nonempty (FundamentalGroup ↥sᶜ z ≃* FreeGroup s) := by

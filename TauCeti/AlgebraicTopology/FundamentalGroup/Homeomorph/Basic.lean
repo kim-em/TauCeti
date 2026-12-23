@@ -9,40 +9,47 @@ public import Mathlib.Topology.Algebra.ConstMulAction
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Algebra.Category.Grp.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group is a homeomorphism invariant
 
-Mathlib records the homomorphism `FundamentalGroup.map` induced by a continuous map and the
-variant `FundamentalGroup.mapOfEq` that adjusts the target basepoint along an equality, but it
-stops short of packaging a homeomorphism as an *isomorphism* of fundamental groups. This file
-supplies that: a homeomorphism `e : X ≃ₜ Y` induces a group isomorphism
-`π₁(X, x) ≃* π₁(Y, e x)`, and more generally `π₁(X, x) ≃* π₁(Y, y)` whenever `e x = y`.
+Mathlib records the homomorphism {name}`FundamentalGroup.map` induced by a continuous map and the
+variant {name}`FundamentalGroup.mapOfEq` that adjusts the target basepoint along an equality, but it
+stops short of packaging a homeomorphism as an _isomorphism_ of fundamental groups. This file
+supplies that: a homeomorphism $`e : X \simeq_{t} Y` induces a group isomorphism
+$`\pi_1(X, x) \simeq_{*} \pi_1(Y, e(x))`, and more generally $`\pi_1(X, x) \simeq_{*} \pi_1(Y, y)`
+whenever $`e(x) = y`.
 
-The forward map is the basepoint-adjusted induced map `FundamentalGroup.mapOfEq` of `e` and the
-inverse is that of `e.symm`. `TauCeti.AlgebraicTopology.FundamentalGroup.Basic` records the
-composition and identity transport laws for `mapOfEq`, which also serve as the general transport
-facts for basepoint-adjusted induced maps.
+The forward map is the basepoint-adjusted induced map {name}`FundamentalGroup.mapOfEq` of $`e` and
+the inverse is that of the inverse homeomorphism $`e^{-1}`.
+{module}`TauCeti.AlgebraicTopology.FundamentalGroup.Basic` records the composition and identity
+transport laws for {name (full := FundamentalGroup.mapOfEq)}`mapOfEq`, which also serve as the
+general transport facts for basepoint-adjusted induced maps.
 
-For a subspace `S` of a subspace `C` of `X`, the canonical homeomorphism between the preimage of
-`S` in `C` and `S` itself commutes, on fundamental groups, with the inclusions of nested subspaces
-and with the inclusion into `C`. These two naturality squares let a fundamental-group diagram of
-subspaces of `C` be transported to the corresponding subspaces of `X`.
+For a subspace $`S` of a subspace $`C` of $`X`, the canonical homeomorphism between the preimage of
+$`S` in $`C` and $`S` itself commutes, on fundamental groups, with the inclusions of nested
+subspaces and with the inclusion into $`C`. These two naturality squares let a fundamental-group
+diagram of subspaces of $`C` be transported to the corresponding subspaces of $`X`.
 
-Transporting a fundamental-group computation across a homeomorphism computes the fundamental
-group of a space identified with an already-known one: for example the fundamental group of the
-unit circle `Circle ⊆ ℂ` is read off from the additive-circle computation through Mathlib's
-`AddCircle.homeomorphCircle`, and that of the real projective line from the circle.
+Transporting a fundamental-group computation across a homeomorphism computes the fundamental group
+of a space identified with an already-known one: for example the fundamental group of the unit
+circle $`\operatorname{Circle} \subseteq \mathbb{C}` is read off from the additive-circle
+computation through Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Complex.Circle")}`AddCircle.homeomorphCircle`,
+and that of the real projective line from the circle.
 
 ## Main declarations
 
-* `FundamentalGroup.homeomorphMulEquivOfEq`: `π₁(X, x) ≃* π₁(Y, y)` from `e : X ≃ₜ Y`
-  with `e x = y`.
-* `FundamentalGroup.homeomorphMulEquiv`: `π₁(X, x) ≃* π₁(Y, e x)`.
-* `TauCeti.basedHomeomorphAction`: the action on the fundamental group of homeomorphisms
+* {forward}`FundamentalGroup.homeomorphMulEquivOfEq`: $`\pi_1(X, x) \simeq_{*} \pi_1(Y, y)` from
+  $`e : X \simeq_{t} Y` with $`e(x) = y`.
+* {forward}`FundamentalGroup.homeomorphMulEquiv`: $`\pi_1(X, x) \simeq_{*} \pi_1(Y, e(x))`.
+* {forward}`TauCeti.basedHomeomorphAction`: the action on the fundamental group of homeomorphisms
   fixing its basepoint.
-* `TauCeti.FundamentalGroup.subspace_inclusion_square`: naturality for nested inclusions.
-* `TauCeti.FundamentalGroup.subspace_subtypeVal_square`: naturality for subtype inclusion.
+* {forward}`TauCeti.FundamentalGroup.subspace_inclusion_square`: naturality for nested inclusions.
+* {forward}`TauCeti.FundamentalGroup.subspace_subtypeVal_square`: naturality for subtype inclusion.
 -/
 
 public section
@@ -51,9 +58,10 @@ namespace FundamentalGroup
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y}
 
-/-- A homeomorphism `e : X ≃ₜ Y` carrying `x` to `y` induces an isomorphism of fundamental groups
-`π₁(X, x) ≃* π₁(Y, y)`. The forward map is `FundamentalGroup.mapOfEq` of `e`; the inverse is
-`FundamentalGroup.mapOfEq` of `e.symm`. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` carrying {lean}`x` to {lean}`y` induces an isomorphism of
+fundamental groups $`\pi_1(X, x) \simeq_{*} \pi_1(Y, y)`. The forward map is
+{name}`FundamentalGroup.mapOfEq` of {lean}`e`; the inverse is {name}`FundamentalGroup.mapOfEq` of
+{lean}`e.symm`. -/
 noncomputable def homeomorphMulEquivOfEq (e : X ≃ₜ Y) (h : e x = y) :
     FundamentalGroup X x ≃* FundamentalGroup Y y where
   __ := mapOfEq e.toContinuousMap h
@@ -72,8 +80,8 @@ theorem homeomorphMulEquivOfEq_symm_apply (e : X ≃ₜ Y) (h : e x = y)
       mapOfEq e.symm.toContinuousMap (e.symm_apply_eq.mpr h.symm) q :=
   (rfl)
 
-/-- A homeomorphism `e : X ≃ₜ Y` induces an isomorphism of fundamental groups
-`π₁(X, x) ≃* π₁(Y, e x)`. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` induces an isomorphism of fundamental groups
+$`\pi_1(X, x) \simeq_{*} \pi_1(Y, e(x))`. -/
 noncomputable def homeomorphMulEquiv (e : X ≃ₜ Y) (x : X) :
     FundamentalGroup X x ≃* FundamentalGroup Y (e x) :=
   homeomorphMulEquivOfEq e rfl

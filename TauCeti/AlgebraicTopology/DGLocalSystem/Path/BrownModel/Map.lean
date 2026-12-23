@@ -14,65 +14,72 @@ public import TauCeti.AlgebraicTopology.Homotopy.CWApproximation.Basic
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.ConnectedMap
 public import TauCeti.Topology.CWComplex.Abstract.Classical
 public import TauCeti.Topology.PathSpace.Moore.From.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown models along weak homotopy equivalences
 
-Let `M` be a Brown model at a point `b` of a space `B` (`TauCeti.BrownModel`): a semi-free
-row-finite twisting cocycle `m` over the chains `C_*(Ω_b B)` on the Moore loops at `b`, on
-generators `P`, with a quasi-isomorphism `K_m → C_*(P_b B)` of left modules onto the chains on the
-Moore paths from `b`, the generator `x` going to a chain `g(x)`. A map `φ : B → B'` with
-`φ b = b'` induces the morphism `C_*(Ωφ)` of chain algebras of Moore loops
-(`TauCeti.loopChainMap`) and the map `P_b B → P_{b'} B'` of based path spaces
-(`TauCeti.MoorePathFrom.map`). Pushing `M` forward along them gives the cocycle `C_*(Ωφ) ∘ m` on the
-same generators, the generator `x` going to `φ_* g(x)`; pushing chains forward along
-`P_b B → P_{b'} B'` is semilinear over `C_*(Ωφ)`
-(`TauCeti.cubicalChainModuleLinearMap_moorePathFromMap_linearCombination`), also for the
+Let $`M` be a Brown model at a point $`b` of a space $`B` ({name}`TauCeti.BrownModel`): a semi-free
+row-finite twisting cocycle $`m` over the chains $`C_*(\Omega_b B)` on the Moore loops at $`b`, on
+generators $`P`, with a quasi-isomorphism $`K_m \to C_*(P_b B)` of left modules onto the chains on
+the Moore paths from $`b`, the generator $`x` going to a chain $`g(x)`. A map $`\varphi : B \to B'`
+with $`\varphi b = b'` induces the morphism $`C_*(\Omega\varphi)` of chain algebras of Moore loops
+({name}`TauCeti.loopChainMap`) and the map $`P_b B \to P_{b'} B'` of based path spaces
+({name}`TauCeti.MoorePathFrom.map`). Pushing $`M` forward along them gives the cocycle
+$`C_*(\Omega\varphi) \circ m` on the same generators, the generator $`x` going to $`\varphi_* g(x)`;
+pushing chains forward along $`P_b B \to P_{b'} B'` is semilinear over $`C_*(\Omega\varphi)`
+({name}`TauCeti.cubicalChainModuleLinearMap_moorePathFromMap_linearCombination`), also for the
 Koszul-signed extensions of families of chains, through which homotopies given on generators act
-(`TauCeti.cubicalChainModuleLinearMap_moorePathFromMap_rowFiniteSignedMap`).
+({forward}`TauCeti.cubicalChainModuleLinearMap_moorePathFromMap_rowFiniteSignedMap`).
 
-When the Moore loop map `Ωφ : Ω_b B → Ω_{b'} B'` is a weak homotopy equivalence, for instance when
-`φ` itself is one (`ContinuousMap.IsWeakHomotopyEquivalence.mooreLoopSpaceMap`), this is a Brown
-model at `b'` (`TauCeti.BrownModel.map`). Its comparison is a quasi-isomorphism by two out of
-three (`TauCeti.exists_differential_eq_and_add_eq_of_comp`):
+When the Moore loop map $`\Omega\varphi : \Omega_b B \to \Omega_{b'} B'` is a weak homotopy
+equivalence, for instance when $`\varphi` itself is one
+({name}`ContinuousMap.IsWeakHomotopyEquivalence.mooreLoopSpaceMap`), this is a Brown model at $`b'`
+({forward}`TauCeti.BrownModel.map`). Its comparison is a quasi-isomorphism by two out of three
+({name}`TauCeti.exists_differential_eq_and_add_eq_of_comp`):
 
-* the coefficientwise map `K_m → K_{C_*(Ωφ) ∘ m}` is a quasi-isomorphism
-  (`TauCeti.RowFiniteTwistingCocycle.exists_rowFiniteTwistedDifferential_eq_and_mapRange_add_eq`).
-  Since `m` is semi-free, its free module is K-flat, and `C_*(Ωφ)` is a quasi-isomorphism of
-  right modules over `C_*(Ω_b B)` (`TauCeti.isQuasiIso_toRestrictScalars_loopChainMap`), because
-  `Ωφ` is a weak homotopy equivalence and so induces a quasi-isomorphism of cubical chains (in the
-  namespace `ContinuousMap.IsWeakHomotopyEquivalence`,
-  `exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq`);
-* its composite with the comparison of the pushed-forward model is the comparison of `M` followed
-  by `φ_*`, a map between the chains of the contractible based path spaces, and both are
+* the coefficientwise map $`K_m \to K_{C_*(\Omega\varphi) \circ m}` is a quasi-isomorphism
+  ({name}`TauCeti.RowFiniteTwistingCocycle.exists_rowFiniteTwistedDifferential_eq_and_mapRange_add_eq`).
+  Since $`m` is semi-free, its free module is K-flat, and $`C_*(\Omega\varphi)` is a
+  quasi-isomorphism of right modules over $`C_*(\Omega_b B)`
+  ({name}`TauCeti.isQuasiIso_toRestrictScalars_loopChainMap`), because $`\Omega\varphi` is a weak
+  homotopy equivalence and so induces a quasi-isomorphism of cubical chains (in the namespace
+  {name}`ContinuousMap.IsWeakHomotopyEquivalence`,
+  {name (full := ContinuousMap.IsWeakHomotopyEquivalence.exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq)}`exists_cubicalChainDifferential_eq_and_cubicalChainSumMap_add_eq`);
+* its composite with the comparison of the pushed-forward model is the comparison of $`M` followed
+  by $`\varphi_*`, a map between the chains of the contractible based path spaces, and both are
   quasi-isomorphisms.
 
-Every space `B : Type` has a Brown model at each of its points `b`, over every ring `R : Type`
-(`TauCeti.nonempty_brownModel`). For the path component `B₀` of `b`, the CW approximation
-`W → B₀` (`TauCeti.cwApproximationMap`) is a weak homotopy equivalence from a CW complex, and
-Brown's model of `W` (`TauCeti.brownModel`) has one generator for each cell of `W`. Its push-forward
-to `B₀`, then along the inclusion `B₀ → B`, whose Moore loop map at `b` is a weak homotopy
-equivalence (`TauCeti.MooreLoopSpace.isWeakHomotopyEquivalence_map_pathComponent`), is a Brown model
-of `B` at `b`. So the twisted complexes of Brown models, which compute the homology with
-coefficients in DG local systems and the derived tensor product with the ground ring
-(`TauCeti.BrownModel.nonempty_localizedFunctor_iso_derivedTensor`), exist over every base
-`B : Type`, such as a closed manifold, not only over CW complexes.
+Every space $`B` in {lean}`Type` has a Brown model at each of its points $`b`, over every ring $`R`
+in {lean}`Type` ({forward}`TauCeti.nonempty_brownModel`). For the path component $`B_0` of $`b`, the
+CW approximation $`W \to B_0` ({name}`TauCeti.cwApproximationMap`) is a weak homotopy equivalence
+from a CW complex, and Brown's model of $`W` ({name}`TauCeti.brownModel`) has one generator for each
+cell of $`W`. Its push-forward to $`B_0`, then along the inclusion $`B_0 \to B`, whose Moore loop
+map at $`b` is a weak homotopy equivalence
+({name}`TauCeti.MooreLoopSpace.isWeakHomotopyEquivalence_map_pathComponent`), is a Brown model of
+$`B` at $`b`. So the twisted complexes of Brown models, which compute the homology with coefficients
+in DG local systems and the derived tensor product with the ground ring
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.DerivedTensor")}`TauCeti.BrownModel.nonempty_localizedFunctor_iso_derivedTensor`),
+exist over every base $`B` in {lean}`Type`, such as a closed manifold, not only over CW complexes.
 
 ## Main definitions
 
-* `TauCeti.BrownModel.map M φ hb hφ`: the push-forward of a Brown model along a map whose Moore loop
-  map is a weak homotopy equivalence.
+* {forward}`TauCeti.BrownModel.map` applied to M, φ, hb and hφ: the push-forward of a Brown model
+  along a map whose Moore loop map is a weak homotopy equivalence.
 
 ## Main results
 
-* `TauCeti.nonempty_brownModel`: every space `B : Type` has a Brown model at each point.
+* {forward}`TauCeti.nonempty_brownModel`: every space $`B` in {lean}`Type` has a Brown model at each
+  point.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3--4 and §7.1.
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Proposition 4.13 (CW approximation).
 -/
 
@@ -93,9 +100,9 @@ section SignedMap
 variable {B B' : Type u} [TopologicalSpace B] [TopologicalSpace B'] {b : B} {b' : B'} {H : Type*}
   {R : Type u} [CommRing R]
 
-/-- **Pushing chains forward along `φ` intertwines the signed extensions**: the push-forward along
-`P_b B → P_{b'} B'` of the signed extension of a family `k` of chains is the signed extension of
-the pushed-forward family, with the coefficients mapped by `C_*(Ωφ)`. -/
+/-- *Pushing chains forward along {lean}`φ` intertwines the signed extensions*: the push-forward
+along $`P_b B \to P_{b'} B'` of the signed extension of a family {lean}`k` of chains is the signed
+extension of the pushed-forward family, with the coefficients mapped by $`C_*(\Omega\varphi)`. -/
 theorem cubicalChainModuleLinearMap_moorePathFromMap_rowFiniteSignedMap {P : Type*}
     (φ : C(B, B')) (hb : φ b = b') (k : P → cubicalChainModule (MoorePathFrom B b) H R)
     (u : P →₀ loopChainAlgebra B b R) :
@@ -117,8 +124,8 @@ namespace BrownModel
 variable {B B' : Type u} [TopologicalSpace B] [TopologicalSpace B'] {b : B} {b' : B'} {H : Type*}
   {R : Type u} [CommRing R] {P : Type*} {ind : P → ℤ}
 
-/-- The comparison of the push-forward of a Brown model along `φ` commutes with the differentials:
-it sends the row of a generator to the boundary of its image. -/
+/-- The comparison of the push-forward of a Brown model along {lean}`φ` commutes with the
+differentials: it sends the row of a generator to the boundary of its image. -/
 theorem linearCombination_map_m (M : BrownModel B b H R P ind) (φ : C(B, B'))
     (hb : φ b = b') (x : P) :
     linearCombination (loopChainAlgebra B' b' R)
@@ -130,7 +137,7 @@ theorem linearCombination_map_m (M : BrownModel B b H R P ind) (φ : C(B, B'))
     ← cubicalChainModuleLinearMap_moorePathFromMap_linearCombination,
     M.linearCombination_comparison_m, cubicalChainModuleDifferential_linearMap]
 
-/-- The comparison of a Brown model followed by the push-forward along `P_b B → P_{b'} B'` is a
+/-- The comparison of a Brown model followed by the push-forward along $`P_b B \to P_{b'} B'` is a
 quasi-isomorphism, on elements: the comparison is one, and so is the push-forward, a map between
 the chains of contractible spaces. -/
 private theorem exists_differential_eq_and_moorePathFromMap_linearCombination_add_eq
@@ -162,8 +169,8 @@ private theorem exists_differential_eq_and_moorePathFromMap_linearCombination_ad
       exists_pathFromChainDifferential_eq_of_augmentation_eq_zero hc hcz)
     u w hu huw
 
-/-- **The comparison of the push-forward of a Brown model is a quasi-isomorphism**, on elements,
-when `Ωφ` is a weak homotopy equivalence. -/
+/-- *The comparison of the push-forward of a Brown model is a quasi-isomorphism*, on elements,
+when $`\Omega\varphi` is a weak homotopy equivalence. -/
 private theorem exists_differential_eq_and_linearCombination_map_add_eq
     (M : BrownModel B b H R P ind) (φ : C(B, B')) (hb : φ b = b')
     (hφ : (MooreLoopSpace.map φ hb).toContinuousMap.IsWeakHomotopyEquivalence)
@@ -219,12 +226,13 @@ private theorem exists_differential_eq_and_linearCombination_map_add_eq
   simp only [← cubicalChainModuleLinearMap_moorePathFromMap_linearCombination]
   exact M.exists_differential_eq_and_moorePathFromMap_linearCombination_add_eq φ hb v z hv hvz
 
-/-- **The push-forward of a Brown model along a map** `φ : B → B'` whose Moore loop map
-`Ωφ : Ω_b B → Ω_{b'} B'` is a weak homotopy equivalence, for instance a weak homotopy equivalence
-`φ` (`ContinuousMap.IsWeakHomotopyEquivalence.mooreLoopSpaceMap`). Its cocycle is the image of the
-cocycle of `M` under `C_*(Ωφ)` (`TauCeti.BrownModel.map_cocycle`), on the same generators, and the
-generator `x` goes to the push-forward along `P_b B → P_{b'} B'` of its image in `M`
-(`TauCeti.BrownModel.map_comparison`). -/
+/-- *The push-forward of a Brown model along a map* $`\varphi : B \to B'` whose Moore loop map
+$`\Omega\varphi : \Omega_b B \to \Omega_{b'} B'` is a weak homotopy equivalence, for instance a weak
+homotopy equivalence {lean}`φ` ({name}`ContinuousMap.IsWeakHomotopyEquivalence.mooreLoopSpaceMap`).
+Its cocycle is the image of the cocycle of {lean}`M` under $`C_*(\Omega\varphi)`
+({forward}`TauCeti.BrownModel.map_cocycle`), on the same generators, and the generator $`x` goes to
+the push-forward along $`P_b B \to P_{b'} B'` of its image in {lean}`M`
+({forward}`TauCeti.BrownModel.map_comparison`). -/
 def map (M : BrownModel B b H R P ind) (φ : C(B, B')) (hb : φ b = b')
     (hφ : (MooreLoopSpace.map φ hb).toContinuousMap.IsWeakHomotopyEquivalence) :
     BrownModel B' b' H R P ind where
@@ -236,7 +244,7 @@ def map (M : BrownModel B b H R P ind) (φ : C(B, B')) (hb : φ b = b')
   exists_differential_eq_and_linearCombination_add_eq :=
     M.exists_differential_eq_and_linearCombination_map_add_eq φ hb hφ
 
-/-- The cocycle of the push-forward is the image of the cocycle under `C_*(Ωφ)`. -/
+/-- The cocycle of the push-forward is the image of the cocycle under $`C_*(\Omega\varphi)`. -/
 @[simp]
 theorem map_cocycle (M : BrownModel B b H R P ind) (φ : C(B, B')) (hb : φ b = b')
     (hφ : (MooreLoopSpace.map φ hb).toContinuousMap.IsWeakHomotopyEquivalence) :
@@ -257,9 +265,9 @@ end BrownModel
 
 variable {B : Type} [TopologicalSpace B] (H : Type*) (R : Type) [CommRing R]
 
-/-- **Every space `B : Type` has a Brown model** at each of its points, over every ring
-`R : Type`. The model is built over the path component of the point, whose loops are those of `B`,
-from the CW approximation of that path component; its generators are the cells of the CW
+/-- *Every space {lean}`B : Type` has a Brown model* at each of its points, over every ring
+{lean}`R : Type`. The model is built over the path component of the point, whose loops are those of
+{lean}`B`, from the CW approximation of that path component; its generators are the cells of the CW
 approximation, of index their dimensions. -/
 theorem nonempty_brownModel (b : B) :
     ∃ (P : Type) (ind : P → ℤ), Nonempty (BrownModel B b H R P ind) := by

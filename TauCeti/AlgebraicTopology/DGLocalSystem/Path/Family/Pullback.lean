@@ -8,44 +8,51 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange
 public import TauCeti.Algebra.Homology.DG.Bimodule.TensorProduct.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of DG local systems along maps that move the basepoints
 
-A DG local system at a point `a` of a space `B` is a right DG module over `C_*(Ω_a B)`. Tensoring
-with the chain bimodule `C_*(P_{a→b} B)` of Moore paths from `a` to `b` moves it to a DG local
-system at `b` (`TauCeti.DGLocalSystem.basepointChange`). Together with restriction of scalars
-along `C_*(Ωf)`, this gives the pullback of families of DG local systems along maps that do not
-preserve the chosen basepoints (`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`).
+A DG local system at a point $`a` of a space $`B` is a right DG module over $`C_*(\Omega_a B)`.
+Tensoring with the chain bimodule $`C_*(P_{a\to b} B)` of Moore paths from $`a` to $`b` moves it to
+a DG local system at $`b` ({name}`TauCeti.DGLocalSystem.basepointChange`). Together with restriction
+of scalars along $`C_*(\Omega f)`, this gives the pullback of families of DG local systems along
+maps that do not preserve the chosen basepoints
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Basic")}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`).
 
-Changing the basepoint commutes with pullback, up to a natural quasi-isomorphism. For points
-`a, b` of `B'` and a DG local system `M` at `f a`, pushing paths forward along `f` gives the map
+Changing the basepoint commutes with pullback, up to a natural quasi-isomorphism. For points $`a, b`
+of $`B'` and a DG local system $`M` at $`f(a)`, pushing paths forward along $`f` gives the map
 
-`f^*M ⊗ C_*(P_{a→b} B') → f^*(M ⊗ C_*(P_{f a→f b} B))`,  `m ⊗ c ↦ m ⊗ f_* c`
+$`f^*M \otimes C_*(P_{a\to b} B') \to f^*(M \otimes C_*(P_{f(a)\to f(b)} B))`,
+$`m \otimes c \mapsto m \otimes f_* c`
 
-of DG local systems at `b` (`TauCeti.DGLocalSystem.changeBasepointPullbackHom`), natural in `M`
-(`TauCeti.DGLocalSystem.changeBasepointPullback`). When `a` and `b` are joined by a Moore path, it
-is a quasi-isomorphism (`TauCeti.DGLocalSystem.isQuasiIso_changeBasepointPullbackHom`): for a Moore
-path `δ` from `a` to `b`, both sides are homotopy retracts of `M` over the ground ring, through `δ`
-and its image `f ∘ δ` (`TauCeti.tensorPathChainAct`), compatibly with the map. Without such a path
-the source vanishes while the target need not, since `f a` and `f b` may still be joined in `B`.
+of DG local systems at $`b` ({forward}`TauCeti.DGLocalSystem.changeBasepointPullbackHom`), natural
+in $`M` ({forward}`TauCeti.DGLocalSystem.changeBasepointPullback`). When $`a` and $`b` are joined by
+a Moore path, it is a quasi-isomorphism
+({forward}`TauCeti.DGLocalSystem.isQuasiIso_changeBasepointPullbackHom`): for a Moore path $`\delta`
+from $`a` to $`b`, both sides are homotopy retracts of $`M` over the ground ring, through $`\delta`
+and its image $`f \circ \delta` ({name}`TauCeti.tensorPathChainAct`), compatibly with the map.
+Without such a path the source vanishes while the target need not, since $`f(a)` and $`f(b)` may
+still be joined in $`B`.
 
-The chain-level ingredient is the push-forward of path chains along `f`, the map
-`TauCeti.cubicalChainModuleLinearMap` induced by `TauCeti.MoorePathBetween.map f`. It is
-semilinear for the loops acting in front and behind, through `C_*(Ωf)`
-(`TauCeti.cubicalChainModuleLinearMap_moorePathBetweenMap_smul`,
-`TauCeti.cubicalChainModuleLinearMap_moorePathBetweenMap_op_smul`), and commutes with appending
-the reversal of a path (`TauCeti.pathChainToLoopChain_cubicalChainModuleLinearMap`).
+The chain-level ingredient is the push-forward of path chains along $`f`, the map
+{name}`TauCeti.cubicalChainModuleLinearMap` induced by {name}`TauCeti.MoorePathBetween.map` applied
+to $`f`. It is semilinear for the loops acting in front and behind, through $`C_*(\Omega f)`
+({name}`TauCeti.cubicalChainModuleLinearMap_moorePathBetweenMap_smul`,
+{name}`TauCeti.cubicalChainModuleLinearMap_moorePathBetweenMap_op_smul`), and commutes with
+appending the reversal of a path ({name}`TauCeti.pathChainToLoopChain_cubicalChainModuleLinearMap`).
 
 ## Main definitions
 
-* `TauCeti.DGLocalSystem.changeBasepointPullback R f a b`: the natural transformation
-  `f^*M ⊗ C_*(P_{a→b} B') → f^*(M ⊗ C_*(P_{f a→f b} B))`.
+* {forward}`TauCeti.DGLocalSystem.changeBasepointPullback` for $`R`, $`f`, $`a`, $`b`: the natural
+  transformation $`f^*M \otimes C_*(P_{a\to b} B') \to f^*(M \otimes C_*(P_{f(a)\to f(b)} B))`.
 
 ## Main results
 
-* `TauCeti.DGLocalSystem.isQuasiIso_changeBasepointPullbackHom`: changing the basepoint commutes
-  with pullback up to quasi-isomorphism.
+* {forward}`TauCeti.DGLocalSystem.isQuasiIso_changeBasepointPullbackHom`: changing the basepoint
+  commutes with pullback up to quasi-isomorphism.
 
 ## References
 
@@ -75,7 +82,7 @@ variable {B B' : Type u} [TopologicalSpace B] [TopologicalSpace B'] {R : Type w}
   (f : C(B', B)) {a b : B'} (M : DGLocalSystem.{v} B (f a) R)
 
 omit [TopologicalSpace B'] in
-/-- The loops at `b` act on `M ⊗ C_*(P_{a→b} B)` through the path factor. -/
+/-- The loops at {lean}`b` act on $`M \otimes C_*(P_{a\to b} B)` through the path factor. -/
 private theorem op_smul_tmul_changeBasepoint {a b : B} (N : DGLocalSystem.{v} B a R)
     (x : loopChainAlgebra B b R) (n : N)
     (c : cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R) :
@@ -84,8 +91,8 @@ private theorem op_smul_tmul_changeBasepoint {a b : B} (N : DGLocalSystem.{v} B 
       tmul R (loopChainAlgebra B a R) n (op x • c) :=
   smul_tmul_right _ _ _ _
 
-/-- Pushing paths forward along `f` is balanced over the loops at `a`, acting on `f^*M` through
-`C_*(Ωf)`. -/
+/-- Pushing paths forward along {lean}`f` is balanced over the loops at {lean}`a`, acting on $`f^*M`
+through $`C_*(\Omega f)`. -/
 private theorem tmul_restrictScalarsEquiv_smul (α : loopChainAlgebra B' a R)
     (m : (pullback R f rfl).obj M)
     (c : cubicalChainModule (MoorePathBetween B' a b) (MooreLoopSpace B' b) R) :
@@ -98,8 +105,8 @@ private theorem tmul_restrictScalarsEquiv_smul (α : loopChainAlgebra B' a R)
   rw [restrictScalarsEquiv_smul, unop_op, cubicalChainModuleLinearMap_moorePathBetweenMap_smul f]
   exact balance R (loopChainAlgebra B (f a) R) _ _ _
 
-/-- The bilinear map `(m, c) ↦ m ⊗ f_* c` underlying `changeBasepointPullbackHom`, before
-restriction. -/
+/-- The bilinear map $`(m, c) \mapsto m \otimes f_* c` underlying
+{forward}`changeBasepointPullbackHom`, before restriction. -/
 private def changeBasepointPullbackBilin₀ :
     (pullback R f rfl).obj M →ₗ[R]
       cubicalChainModule (MoorePathBetween B' a b) (MooreLoopSpace B' b) R →ₗ[R]
@@ -110,7 +117,8 @@ private def changeBasepointPullbackBilin₀ :
     (fun m m' c ↦ by rw [map_add, add_tmul]) (fun r m c ↦ by rw [map_smul, smul_tmul])
     (fun m c c' ↦ by rw [map_add, tmul_add]) (fun r m c ↦ by rw [map_smul, tmul_smul])
 
-/-- The bilinear map `(m, c) ↦ m ⊗ f_* c` underlying `changeBasepointPullbackHom`. -/
+/-- The bilinear map $`(m, c) \mapsto m \otimes f_* c` underlying
+{forward}`changeBasepointPullbackHom`. -/
 private def changeBasepointPullbackBilin :
     (pullback R f rfl).obj M →ₗ[R]
       cubicalChainModule (MoorePathBetween B' a b) (MooreLoopSpace B' b) R →ₗ[R]
@@ -189,12 +197,14 @@ private theorem differential_changeBasepointPullbackBilin {p : ℤ} {m : (pullba
   rw [Units.smul_def, Units.smul_def]
   exact (map_zsmul _ _ _).symm
 
-/-- **Changing the basepoint commutes with pullback**: for a map `f : B' → B`, points `a, b` of
-`B'` and a DG local system `M` at `f a`, the morphism of DG local systems at `b`
+/-- *Changing the basepoint commutes with pullback*: for a map $`f : B' \to B`, points $`a, b` of
+{lean}`B'` and a DG local system {lean}`M` at {lean}`f a`, the morphism of DG local systems at
+{lean}`b`
 
-`f^*M ⊗ C_*(P_{a→b} B') → f^*(M ⊗ C_*(P_{f a→f b} B))`,  `m ⊗ c ↦ m ⊗ f_* c`,
+$`f^*M \otimes C_*(P_{a\to b} B') \to f^*(M \otimes C_*(P_{f(a)\to f(b)} B))`,
+$`m \otimes c \mapsto m \otimes f_* c`,
 
-pushing paths forward along `f`. -/
+pushing paths forward along {lean}`f`. -/
 def changeBasepointPullbackHom :
     tensorBimoduleObj ((pullback R f rfl).obj M) (pathChainBimodule B' a b R) ⟶
       (pullback R f (rfl : f b = f b)).obj
@@ -222,8 +232,8 @@ private theorem changeBasepointPullbackHom_tmul (m : (pullback R f rfl).obj M)
   exact DGBimoduleCat.tensorLift_tmul (M := ((pullback R f rfl).obj M).toScalarBimodule)
     (N := pathChainBimodule B' a b R) _ _ _ _ _ _ m c
 
-/-- On a pure tensor, `changeBasepointPullbackHom` pushes the path factor forward along `f`:
-`m ⊗ c ↦ m ⊗ f_* c`. -/
+/-- On a pure tensor, {name}`changeBasepointPullbackHom` pushes the path factor forward along
+{lean}`f`: $`m \otimes c \mapsto m \otimes f_* c`. -/
 @[simp]
 theorem restrictScalarsEquiv_changeBasepointPullbackHom_tmul (m : (pullback R f rfl).obj M)
     (c : cubicalChainModule (MoorePathBetween B' a b) (MooreLoopSpace B' b) R) :
@@ -236,8 +246,8 @@ theorem restrictScalarsEquiv_changeBasepointPullbackHom_tmul (m : (pullback R f 
   (congrArg _ (changeBasepointPullbackHom_tmul m c)).trans
     (restrictScalarsEquiv_changeBasepointPullbackBilin f M m c)
 
-/-- The left side of `changeBasepointPullbackHom_naturality` on a pure tensor `m ⊗ c`, after
-restriction: `e (φ_N (g m ⊗ c)) = g (e m) ⊗ f_* c`. -/
+/-- The left side of {forward}`changeBasepointPullbackHom_naturality` on a pure tensor
+$`m \otimes c`, after restriction: $`e(\varphi_N(g(m) \otimes c)) = g(e(m)) \otimes f_* c`. -/
 private theorem restrictScalarsEquiv_tensorBimoduleMap_comp_changeBasepointPullbackHom_tmul
     {N : DGLocalSystem.{v} B (f a) R} (g : M ⟶ N) (m : (pullback R f rfl).obj M)
     (c : cubicalChainModule (MoorePathBetween B' a b) (MooreLoopSpace B' b) R) :
@@ -251,8 +261,10 @@ private theorem restrictScalarsEquiv_tensorBimoduleMap_comp_changeBasepointPullb
   rw [DGRightModuleCat.comp_apply, tensorBimoduleMap_tmul, DGBimoduleCat.id_apply,
     restrictScalarsEquiv_changeBasepointPullbackHom_tmul, restrictScalars_map_apply]
 
-/-- The right side of `changeBasepointPullbackHom_naturality` on a pure tensor `m ⊗ c`, after
-restriction: `e (f^* (g ⊗ 1) (φ_M (m ⊗ c))) = (g ⊗ 1) (e m ⊗ f_* c) = g (e m) ⊗ f_* c`. -/
+/-- The right side of {forward}`changeBasepointPullbackHom_naturality` on a pure tensor
+$`m \otimes c`, after restriction:
+$`e(f^*(g \otimes 1)(\varphi_M(m \otimes c))) = (g \otimes 1)(e(m) \otimes f_* c) = g(e(m)) \otimes f_* c`.
+-/
 private theorem restrictScalarsEquiv_changeBasepointPullbackHom_comp_map_tmul
     {N : DGLocalSystem.{v} B (f a) R} (g : M ⟶ N) (m : (pullback R f rfl).obj M)
     (c : cubicalChainModule (MoorePathBetween B' a b) (MooreLoopSpace B' b) R) :
@@ -269,7 +281,7 @@ private theorem restrictScalarsEquiv_changeBasepointPullbackHom_comp_map_tmul
     DGBimoduleCat.id_apply]
 
 variable (f M) in
-/-- `changeBasepointPullbackHom` is natural in the DG local system. -/
+/-- {name}`changeBasepointPullbackHom` is natural in the DG local system. -/
 theorem changeBasepointPullbackHom_naturality {N : DGLocalSystem.{v} B (f a) R} (g : M ⟶ N) :
     tensorBimoduleMap ((pullback R f rfl).map g) (𝟙 (pathChainBimodule B' a b R)) ≫
         changeBasepointPullbackHom f N =
@@ -288,9 +300,9 @@ theorem changeBasepointPullbackHom_naturality {N : DGLocalSystem.{v} B (f a) R} 
         (restrictScalarsEquiv_changeBasepointPullbackHom_comp_map_tmul g m c).symm)
 
 variable (R f a b) in
-/-- **Changing the basepoint commutes with pullback**, as a natural transformation
-`f^*(-) ⊗ C_*(P_{a→b} B') ⟶ f^*((-) ⊗ C_*(P_{f a→f b} B))` with components
-`TauCeti.DGLocalSystem.changeBasepointPullbackHom`. -/
+/-- *Changing the basepoint commutes with pullback*, as a natural transformation
+$`f^*(-) \otimes C_*(P_{a\to b} B') \longrightarrow f^*((-) \otimes C_*(P_{f(a)\to f(b)} B))` with
+components {name}`TauCeti.DGLocalSystem.changeBasepointPullbackHom`. -/
 def changeBasepointPullback :
     pullback.{v} R f (rfl : f a = f a) ⋙ basepointChange R a b ⟶
       basepointChange R (f a) (f b) ⋙ pullback R f (rfl : f b = f b) where
@@ -302,8 +314,9 @@ theorem changeBasepointPullback_app :
     (changeBasepointPullback R f a b).app M = changeBasepointPullbackHom f M :=
   (rfl)
 
-/-- `changeBasepointPullbackHom` is compatible with the retractions `m ⊗ c ↦ m · ρ(c)` of both
-sides onto `M`, through a path `δ` and its image. -/
+/-- {name}`changeBasepointPullbackHom` is compatible with the retractions
+$`m \otimes c \mapsto m \cdot \rho(c)` of both sides onto {lean}`M`, through a path {lean}`δ` and
+its image. -/
 private theorem tensorPathChainAct_changeBasepointPullbackHom (δ : MoorePathBetween B' a b)
     (x : tensorBimoduleObj ((pullback R f rfl).obj M) (pathChainBimodule B' a b R)) :
     tensorPathChainAct M (MoorePathBetween.map f δ)
@@ -322,8 +335,8 @@ private theorem tensorPathChainAct_changeBasepointPullbackHom (δ : MoorePathBet
       pathChainToLoopChain_cubicalChainModuleLinearMap, tensorPathChainAct_tmul,
       restrictScalarsEquiv_smul, unop_op]
 
-/-- `changeBasepointPullbackHom` is compatible with the sections `m ↦ m ⊗ [δ]` of both sides,
-through a path `δ` and its image. -/
+/-- {name}`changeBasepointPullbackHom` is compatible with the sections
+$`m \mapsto m \otimes [\delta]` of both sides, through a path {lean}`δ` and its image. -/
 private theorem changeBasepointPullbackHom_tensorPathChainPoint (δ : MoorePathBetween B' a b)
     (m : M) :
     changeBasepointPullbackHom f M (tensorPathChainPoint ((pullback R f rfl).obj M) δ
@@ -343,12 +356,14 @@ private theorem changeBasepointPullbackHom_tensorPathChainPoint (δ : MoorePathB
         tensorPathChainPoint_apply]
 
 variable (f M) in
-/-- **Changing the basepoint commutes with pullback up to quasi-isomorphism**: if `a` and `b` are
-joined by a Moore path, the morphism `f^*M ⊗ C_*(P_{a→b} B') → f^*(M ⊗ C_*(P_{f a→f b} B))` is a
-quasi-isomorphism. Both sides are homotopy retracts of `M` over the ground ring, through a Moore
-path `δ` from `a` to `b` and its image `f ∘ δ`, compatibly with the morphism. The hypothesis
-cannot be dropped: without a path from `a` to `b` the source vanishes, while the target need
-not. -/
+/-- *Changing the basepoint commutes with pullback up to quasi-isomorphism*: if {lean}`a` and
+{lean}`b` are joined by a Moore path, the morphism
+$`f^*M \otimes C_*(P_{a\to b} B') \to f^*(M \otimes C_*(P_{f(a)\to f(b)} B))` is a
+quasi-isomorphism. Both sides are homotopy retracts of {lean}`M` over the ground ring, through a
+Moore path $`\delta` from {lean}`a` to {lean}`b` and its image $`f \circ \delta`, compatibly with
+the morphism. The hypothesis cannot be dropped: without a path from {lean}`a` to {lean}`b` the
+source vanishes, while the target need not.
+-/
 theorem isQuasiIso_changeBasepointPullbackHom (h : Nonempty (MoorePathBetween B' a b)) :
     IsQuasiIso (changeBasepointPullbackHom (b := b) f M) := by
   obtain ⟨δ⟩ := h

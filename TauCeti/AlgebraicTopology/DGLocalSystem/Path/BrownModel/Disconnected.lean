@@ -10,54 +10,60 @@ public import TauCeti.Algebra.Homology.Embedding.MapExtend
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Components
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.BaseChange
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Additivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's theorem over a base that is not path connected
 
-Let `p : E → B` be a continuous map to a space `B` that need not be path connected, with a
-basepoint `b_c` chosen in each path component `c` of `B` (`TauCeti.PathComponentBasepoints`). The
-DG local system of `p` is then the family `c ↦ C_*(F'_{b_c})` of the DG local systems of `p` at the
-chosen basepoints (`TauCeti.fibrationLocalSystem`), and a family of Brown models `M_c` at the chosen
-basepoints (`TauCeti.BrownModel`) computes the homology of `B` with these coefficients as the
-twisted complex `⨁_c C_*(F'_{b_c}) ⊗ K_{M_c}` (`TauCeti.DGLocalSystemFamily.twistedComplex`).
-The fibration comparisons of the components, followed by the projections to `E`, assemble into a
-cochain map to the chains on `E`
-(`TauCeti.BrownModel.projFibrationComparisonFamilyCochainMap`), and this is a quasi-isomorphism
-(`TauCeti.BrownModel.quasiIso_projFibrationComparisonFamilyCochainMap`). So the homology of `B`
-with coefficients in the DG local system of `p` is the homology of `E`
-(`TauCeti.BrownModel.fibrationFamilyHomologyIso`), with no fibration hypothesis on `p` and no
-condition on the path components of `B`, which need not be open. The main example is the free loop
-space of a manifold, whose path components are the free homotopy classes of loops.
+Let $`p : E \to B` be a continuous map to a space $`B` that need not be path connected, with a
+basepoint $`b_c` chosen in each path component $`c` of $`B`
+({name}`TauCeti.PathComponentBasepoints`). The DG local system of $`p` is then the family
+$`c \mapsto C_*(F'_{b_c})` of the DG local systems of $`p` at the chosen basepoints
+({name}`TauCeti.fibrationLocalSystem`), and a family of Brown models $`M_c` at the chosen basepoints
+({name}`TauCeti.BrownModel`) computes the homology of $`B` with these coefficients as the twisted
+complex $`\bigoplus_c C_*(F'_{b_c}) \otimes K_{M_c}`
+({name}`TauCeti.DGLocalSystemFamily.twistedComplex`). The fibration comparisons of the components,
+followed by the projections to $`E`, assemble into a cochain map to the chains on $`E`
+({forward}`TauCeti.BrownModel.projFibrationComparisonFamilyCochainMap`), and this is a
+quasi-isomorphism ({forward}`TauCeti.BrownModel.quasiIso_projFibrationComparisonFamilyCochainMap`).
+So the homology of $`B` with coefficients in the DG local system of $`p` is the homology of $`E`
+({forward}`TauCeti.BrownModel.fibrationFamilyHomologyIso`), with no fibration hypothesis on $`p` and
+no condition on the path components of $`B`, which need not be open. The main example is the free
+loop space of a manifold, whose path components are the free homotopy classes of loops.
 
-The proof splits `E` along the path components of `B`. Let `E_c` be the set of points of `E` over
-the path component `c`.
+The proof splits $`E` along the path components of $`B`. Let $`E_c` be the set of points of $`E`
+over the path component $`c`.
 
-* A singular cube of `E` lies over a single path component of `B`, so the cubical chains of `E` are
-  the direct sum of the cubical chains of the pieces `E_c`
-  (`TauCeti.isColimitCofanNormalizedCubicalChainComplex`).
-* A point `(e, γ)` of the fibre `F'_{b_c}` of the Moore-path replacement of `p` has `γ` joining
-  `p e` to `b_c`, so `e ∈ E_c` (`TauCeti.MooreReplacement.Fiber.subtypeValHomeomorph`), and the
-  inclusion `E_c → E` induces a quasi-isomorphism of DG local systems at `b_c`
-  (`TauCeti.isQuasiIso_fibrationLocalSystemMap_subtypeVal`).
-* The restriction of `p` to `E_c` has its values in the path component of `b_c`, where Brown's
+* A singular cube of $`E` lies over a single path component of $`B`, so the cubical chains of $`E`
+  are the direct sum of the cubical chains of the pieces $`E_c`
+  ({name}`TauCeti.isColimitCofanNormalizedCubicalChainComplex`).
+* A point $`(e, \gamma)` of the fibre $`F'_{b_c}` of the Moore-path replacement of $`p` has
+  $`\gamma` joining $`p(e)` to $`b_c`, so $`e \in E_c`
+  ({name}`TauCeti.MooreReplacement.Fiber.subtypeValHomeomorph`), and the inclusion $`E_c \to E`
+  induces a quasi-isomorphism of DG local systems at $`b_c`
+  ({name}`TauCeti.isQuasiIso_fibrationLocalSystemMap_subtypeVal`).
+* The restriction of $`p` to $`E_c` has its values in the path component of $`b_c`, where Brown's
   theorem holds
-  (`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`).
+  ({name}`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`).
 
 ## Main definitions
 
-* `TauCeti.BrownModel.projFibrationComparisonFamilyCochainMap M p`: the cochain map
-  `⨁_c C_*(F'_{b_c}) ⊗ K_{M_c} → C_*(E)`.
-* `TauCeti.BrownModel.fibrationFamilyHomologyIso M p n`: the isomorphism from the homology of `B`
-  with coefficients in the DG local system of `p` to `H_n(E)`.
+* {forward}`TauCeti.BrownModel.projFibrationComparisonFamilyCochainMap` applied to $`M` and $`p`:
+  the cochain map $`\bigoplus_c C_*(F'_{b_c}) \otimes K_{M_c} \to C_*(E)`.
+* {forward}`TauCeti.BrownModel.fibrationFamilyHomologyIso` applied to $`M`, $`p` and $`n`: the
+  isomorphism from the homology of $`B` with coefficients in the DG local system of $`p` to
+  $`H_n(E)`.
 
 ## Main results
 
-* `TauCeti.BrownModel.quasiIso_projFibrationComparisonFamilyCochainMap`: Brown's theorem over a
-  base that is not path connected.
+* {forward}`TauCeti.BrownModel.quasiIso_projFibrationComparisonFamilyCochainMap`: Brown's theorem
+  over a base that is not path connected.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (Theorem 7.2.1) and
   Chapter 13.
@@ -81,19 +87,19 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] {β : PathCompon
   {H : Type*} {R : Type} [CommRing R] {P : ZerothHomotopy B → Type} {ind : ∀ c, P c → ℤ}
   (M : ∀ c, BrownModel B (β.point c) H R (P c) (ind c)) (p : C(E, B))
 
-/-- **The fibration comparison over all the path components**, from the twisted complex
-`⨁_c C_*(F'_{b_c}) ⊗ K_{M_c}` of a family of Brown models at the chosen basepoints, with
-coefficients in the DG local systems of `p` at these basepoints, to the chains on `E`: on the
-summand of each path component, the fibration comparison of `M_c` followed by the projection
-`E' → E` (`TauCeti.BrownModel.projFibrationComparisonCochainMap`). -/
+/-- *The fibration comparison over all the path components*, from the twisted complex
+$`\bigoplus_c C_*(F'_{b_c}) \otimes K_{M_c}` of a family of Brown models at the chosen basepoints,
+with coefficients in the DG local systems of {lean}`p` at these basepoints, to the chains on
+{lean}`E`: on the summand of each path component, the fibration comparison of $`M_c` followed by the
+projection $`E' \to E` ({name}`TauCeti.BrownModel.projFibrationComparisonCochainMap`). -/
 def projFibrationComparisonFamilyCochainMap :
     twistedComplex (fun c ↦ (M c).cocycle) (fun c ↦ fibrationLocalSystem R p (β.point c)) ⟶
       ((normalizedCubicalChainComplex R).obj (TopCat.of E)).extend
         ComplexShape.embeddingDownNat :=
   Sigma.desc fun c ↦ (M c).projFibrationComparisonCochainMap p
 
-/-- On the summand of the path component `c`, the fibration comparison over all the path
-components is the fibration comparison of `M_c`. -/
+/-- On the summand of the path component {lean}`c`, the fibration comparison over all the path
+components is the fibration comparison of $`M_c`. -/
 @[reassoc (attr := simp)]
 theorem twistedComplexι_projFibrationComparisonFamilyCochainMap (c : ZerothHomotopy B) :
     twistedComplexι (fun c ↦ (M c).cocycle) (fun c ↦ fibrationLocalSystem R p (β.point c)) c ≫
@@ -101,12 +107,12 @@ theorem twistedComplexι_projFibrationComparisonFamilyCochainMap (c : ZerothHomo
       (M c).projFibrationComparisonCochainMap p :=
   twistedComplexι_desc _ _ _ c
 
-/-- The points of `E` over the path component `c` of `B`. -/
+/-- The points of {lean}`E` over the path component {lean}`c` of {lean}`B`. -/
 private abbrev piece (c : ZerothHomotopy B) : Set E :=
   (fun e ↦ ZerothHomotopy.mk (p e)) ⁻¹' {c}
 
-/-- Over each piece, Brown's theorem holds, since `p` takes the points over `c` into the path
-component of `b_c`. -/
+/-- Over each piece, Brown's theorem holds, since {lean}`p` takes the points over $`c` into the path
+component of $`b_c`. -/
 private theorem quasiIso_sigmaMap_piece :
     QuasiIso (Limits.Sigma.map fun c ↦
       (M c).projFibrationComparisonCochainMap (p.comp (ContinuousMap.subtypeVal (piece p c)))) := by
@@ -117,8 +123,8 @@ private theorem quasiIso_sigmaMap_piece :
   infer_instance
 
 omit M in
-/-- The chains on `E` are the direct sum of the chains on the pieces over the path components of
-`B`, after reindexing as cochain complexes. -/
+/-- The chains on {lean}`E` are the direct sum of the chains on the pieces over the path components
+of {lean}`B`, after reindexing as cochain complexes. -/
 private theorem isIso_sigmaDesc_extendMap_piece :
     IsIso (Sigma.desc fun c ↦ HomologicalComplex.extendMap
       ((normalizedCubicalChainComplex R).map (TopCat.ofHom (ContinuousMap.subtypeVal (piece p c))))
@@ -129,7 +135,7 @@ private theorem isIso_sigmaDesc_extendMap_piece :
         fun _ _ h ↦ ZerothHomotopy.mk_eq_mk_iff.2 (h.map p.continuous)))⟩
 
 /-- The morphism of coefficient families induced by the inclusions of the pieces over the path
-components of `B`. -/
+components of {lean}`B`. -/
 private abbrev pieceCoefficientMap :
     (fun c ↦ fibrationLocalSystem R (p.comp (ContinuousMap.subtypeVal (piece p c))) (β.point c) :
       DGLocalSystemFamily β R) ⟶ fun c ↦ fibrationLocalSystem R p (β.point c) :=
@@ -150,10 +156,10 @@ private theorem twistedComplexMap_pieceCoefficientMap_comp :
   rw [coefficientCochainComplexMap_comp_projFibrationComparisonCochainMap]
   simp [twistedComplexι_def]
 
-/-- **Brown's theorem over a base that is not path connected.** For every map `p : E → B` and every
-family of Brown models `M_c` at the chosen basepoints of the path components of `B`, the fibration
-comparison over all the path components is a quasi-isomorphism from the twisted complex
-`⨁_c C_*(F'_{b_c}) ⊗ K_{M_c}` to the chains on `E`. -/
+/-- *Brown's theorem over a base that is not path connected.* For every map $`p : E \to B` and every
+family of Brown models $`M_c` at the chosen basepoints of the path components of {lean}`B`, the
+fibration comparison over all the path components is a quasi-isomorphism from the twisted complex
+$`\bigoplus_c C_*(F'_{b_c}) \otimes K_{M_c}` to the chains on {lean}`E`. -/
 instance quasiIso_projFibrationComparisonFamilyCochainMap :
     QuasiIso (projFibrationComparisonFamilyCochainMap M p) := by
   -- The inclusions of the pieces induce quasi-isomorphisms of coefficients, and after this change
@@ -170,11 +176,12 @@ instance quasiIso_projFibrationComparisonFamilyCochainMap :
     infer_instance
   exact quasiIso_of_comp_left (twistedComplexMap _ (pieceCoefficientMap (β := β) (R := R) p)) _
 
-/-- **Brown's theorem in homology over a base that is not path connected.** For every map
-`p : E → B` and every family of Brown models `M_c` at the chosen basepoints of the path components
-of `B`, the homology in degree `-n` of the twisted complex `⨁_c C_*(F'_{b_c}) ⊗ K_{M_c}`, the
-homology of `B` with coefficients in the DG local system of `p`, is isomorphic to the cubical
-singular homology `H_n(E)` of the total space, through the fibration comparison. -/
+/-- *Brown's theorem in homology over a base that is not path connected.* For every map
+$`p : E \to B` and every family of Brown models $`M_c` at the chosen basepoints of the path
+components of {lean}`B`, the homology in degree $`-n` of the twisted complex
+$`\bigoplus_c C_*(F'_{b_c}) \otimes K_{M_c}`, the homology of {lean}`B` with coefficients in the DG
+local system of {lean}`p`, is isomorphic to the cubical singular homology $`H_n(E)` of the total
+space, through the fibration comparison. -/
 def fibrationFamilyHomologyIso (n : ℕ) :
     (twistedComplex (fun c ↦ (M c).cocycle)
         (fun c ↦ fibrationLocalSystem R p (β.point c))).homology (-n) ≅
@@ -183,9 +190,9 @@ def fibrationFamilyHomologyIso (n : ℕ) :
     ((normalizedCubicalChainComplex R).obj (TopCat.of E)).extendHomologyIso
       ComplexShape.embeddingDownNat rfl
 
-/-- The isomorphism `TauCeti.BrownModel.fibrationFamilyHomologyIso` is induced by the fibration
-comparison over all the path components, followed by the identification of the homology of the
-reindexed chain complex. -/
+/-- The isomorphism {name}`TauCeti.BrownModel.fibrationFamilyHomologyIso` is induced by the
+fibration comparison over all the path components, followed by the identification of the homology of
+the reindexed chain complex. -/
 @[simp]
 theorem fibrationFamilyHomologyIso_hom (n : ℕ) :
     (fibrationFamilyHomologyIso M p n).hom =
@@ -194,8 +201,9 @@ theorem fibrationFamilyHomologyIso_hom (n : ℕ) :
           ComplexShape.embeddingDownNat rfl).hom :=
   (rfl)
 
-/-- On the homology of the summand of the path component `c`, the isomorphism
-`TauCeti.BrownModel.fibrationFamilyHomologyIso` is induced by the fibration comparison of `M_c`. -/
+/-- On the homology of the summand of the path component {lean}`c`, the isomorphism
+{name}`TauCeti.BrownModel.fibrationFamilyHomologyIso` is induced by the fibration comparison of
+$`M_c`. -/
 @[reassoc]
 theorem homologyMap_twistedComplexι_fibrationFamilyHomologyIso_hom (c : ZerothHomotopy B)
     (n : ℕ) :

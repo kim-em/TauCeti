@@ -7,19 +7,23 @@ module
 
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import Mathlib.CategoryTheory.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic objects via operators
 
-A `TauCeti.CyclicObject` is a `CategoryTheory.SimplicialObject` with cyclic operators satisfying
-the face, degeneracy, and order relations. This is the Connes–Loday operator presentation,
-using the convention `d₀ ∘ τₙ = dₙ` for `n ≥ 1`. The cyclic bar construction of an algebra
-gives cyclic data of this kind for cyclic homology. We do not construct Connes’ cyclic category
-`Λ` or prove the equivalence with functors `Λᵒᵖ ⥤ C`.
+A {forward}`TauCeti.CyclicObject` is a {name}`CategoryTheory.SimplicialObject` with cyclic operators
+satisfying the face, degeneracy, and order relations. This is the Connes–Loday operator
+presentation, using the convention $`d_0 \circ \tau_n = d_n` for $`n \ge 1`. The cyclic bar
+construction of an algebra gives cyclic data of this kind for cyclic homology. We do not construct
+Connes’ cyclic category $`\Lambda` or prove the equivalence with functors
+$`\Lambda^{\mathrm{op}} \to C`.
 
-`TauCeti.CyclicObject.map` postcomposes a cyclic object with a functor;
-`TauCeti.CyclicObject.map_id` and `TauCeti.CyclicObject.map_comp` give the identity and
-composition laws.
+{forward}`TauCeti.CyclicObject.map` postcomposes a cyclic object with a functor;
+{forward}`TauCeti.CyclicObject.map_id` and {forward}`TauCeti.CyclicObject.map_comp` give the
+identity and composition laws.
 -/
 
 public section
@@ -31,24 +35,24 @@ universe v v' v'' u u' u''
 namespace TauCeti
 
 /-- The operator presentation of a cyclic object: a simplicial object with a degreewise rotation
-whose `(n + 1)`-st power is the identity in degree `n`, and which satisfies the cyclic face and
+whose $`(n + 1)`-st power is the identity in degree $`n`, and which satisfies the cyclic face and
 degeneracy identities. See Loday–Quillen, *Cyclic homology and the Lie algebra homology of
 matrices*, §1. -/
 structure CyclicObject (C : Type u) [Category.{v} C] where
   /-- The underlying simplicial object. -/
   toSimplicial : SimplicialObject C
-  /-- The cyclic operator in degree `n`. -/
+  /-- The cyclic operator in degree {lean}`n`. -/
   t (n : ℕ) : End (toSimplicial _⦋n⦌)
-  /-- In degree `n`, the `(n + 1)`-st power of the cyclic operator is the identity. -/
+  /-- In degree {lean}`n`, the $`(n + 1)`-st power of the cyclic operator is the identity. -/
   t_pow (n : ℕ) : t n ^ (n + 1) = 1
-  /-- Rotating before taking face `0` gives the last face. -/
+  /-- Rotating before taking face $`0` gives the last face. -/
   t_comp_δ_zero (n : ℕ) : (t (n + 1)).asHom ≫ toSimplicial.δ 0 =
     toSimplicial.δ (Fin.last (n + 1))
   /-- Taking a nonzero face after rotating lowers the face index and rotates the result. -/
   t_comp_δ_succ {n : ℕ} (i : Fin (n + 1)) :
     (t (n + 1)).asHom ≫ toSimplicial.δ i.succ =
       toSimplicial.δ i.castSucc ≫ (t n).asHom
-  /-- Rotating before taking degeneracy `0` gives the last degeneracy followed by two rotations. -/
+  /-- Rotating before taking degeneracy $`0` gives the last degeneracy followed by two rotations. -/
   t_comp_σ_zero (n : ℕ) : (t n).asHom ≫ toSimplicial.σ 0 =
     toSimplicial.σ (Fin.last n) ≫ (t (n + 1) ^ 2).asHom
   /-- Taking a nonzero degeneracy after rotating lowers the index and rotates the result. -/

@@ -9,50 +9,58 @@ public import TauCeti.AlgebraicTopology.Cohomology.Triple
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Constant.Relative
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Functoriality
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Triple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling cohomology with values in a local system back to ordinary cohomology
 
-Let `f : X ⟶ Y` be a continuous map, `K` a local coefficient system on `Y` and `M` a module over a
-commutative ring `R`. A morphism `s` from the pullback `f*K` to the constant system `M` on `X`, that
-is, a family of linear maps `s x : K(f x) ⟶ M` compatible with transport, is a flat section of the
-local system `Hom(f*K, M)`, a cosection of `f*K` with values in `M`. It turns cohomology of `Y`
-with values in `K` into ordinary singular cohomology of `X` with values in `M`:
+Let $`f : X \longrightarrow Y` be a continuous map, $`K` a local coefficient system on $`Y` and $`M`
+a module over a commutative ring $`R`. A morphism $`s` from the pullback $`f\cdot K` to the constant
+system $`M` on $`X`, that is, a family of linear maps $`s x : K(f x) \longrightarrow M` compatible
+with transport, is a flat section of the local system $`\operatorname{Hom}(f\cdot K, M)`, a
+cosection of $`f\cdot K` with values in $`M`. It turns cohomology of $`Y` with values in $`K` into
+ordinary singular cohomology of $`X` with values in $`M`:
 
-`Hⁿ(Y; K) ⟶ Hⁿ(X; f*K) ⟶ Hⁿ(X; M) ≅ Hⁿ(X; R, M)`,
+$`H^n(Y; K) \longrightarrow H^n(X; f\cdot K) \longrightarrow H^n(X; M) \cong H^n(X; R, M)`,
 
-the pullback along `f`, the change of coefficients along `s`, and the comparison of cohomology
+the pullback along $`f`, the change of coefficients along $`s`, and the comparison of cohomology
 with values in a constant system with singular cohomology
-(`TauCeti.LocalCoefficientSystem.sectionCohomologyMap`). On cochains, a cochain `c` with values in
-`K` goes to the cochain `σ ↦ s (σ 0) (c (f ∘ σ))`. The same composite is defined for a map of pairs
-(`TopPair.sectionCohomologyMap`), and it commutes with the maps from relative to absolute
-cohomology (`TopPair.sectionCohomologyMap_comp_singularCohomologyπ`), with the connecting
-morphisms of pairs (`TopPair.sectionCohomologyMap_comp_singularCohomologyδ`) and of triples
-(`TauCeti.TopTriple.sectionCohomologyMap_comp_singularCohomologyδ`), the flat section being
+({forward}`TauCeti.LocalCoefficientSystem.sectionCohomologyMap`). On cochains, a cochain $`c` with
+values in $`K` goes to the cochain $`\sigma \mapsto s (\sigma 0) (c (f \circ \sigma))`. The same
+composite is defined for a map of pairs ({forward}`TopPair.sectionCohomologyMap`), and it commutes
+with the maps from relative to absolute cohomology
+({forward}`TopPair.sectionCohomologyMap_comp_singularCohomologyπ`), with the connecting morphisms of
+pairs ({forward}`TopPair.sectionCohomologyMap_comp_singularCohomologyδ`) and of triples
+({forward}`TauCeti.TopTriple.sectionCohomologyMap_comp_singularCohomologyδ`), the flat section being
 restricted to the subspace, and with changes of coefficients
-(`TopPair.directCohomologyCoefficientMap_comp_sectionCohomologyMap`). Both forms are natural in the
-target (`TopPair.directCohomologyMap_comp_sectionCohomologyMap`), and in the source, the cosection
-being pulled back (`TopPair.sectionCohomologyMap_comp_singularCohomologyMap`), and similarly for
-the absolute form.
+({forward}`TopPair.directCohomologyCoefficientMap_comp_sectionCohomologyMap`). Both forms are
+natural in the target ({forward}`TopPair.directCohomologyMap_comp_sectionCohomologyMap`), and in the
+source, the cosection being pulled back
+({forward}`TopPair.sectionCohomologyMap_comp_singularCohomologyMap`), and similarly for the absolute
+form.
 
-This is the cohomological counterpart of `TauCeti.LocalCoefficientSystem.sectionHomologyMap`,
-which pushes ordinary homology forward along a flat section of `Hom(M, f*K)`. For a Serre
-fibration `p : E → B` and `K` the local system `b ↦ H⁰(p⁻¹(b); M)`, evaluation at the points of
-`E` is such a section; the resulting map relates the cohomology of the base with values in `H⁰` of
-the fibres to the cohomology of `E`.
+This is the cohomological counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.FlatSection")}`TauCeti.LocalCoefficientSystem.sectionHomologyMap`,
+which pushes ordinary homology forward along a flat section of $`\operatorname{Hom}(M, f\cdot K)`.
+For a Serre fibration $`p : E \to B` and $`K` the local system $`b \mapsto H^0(p^{-1}(b); M)`,
+evaluation at the points of $`E` is such a section; the resulting map relates the cohomology of the
+base with values in $`H^0` of the fibres to the cohomology of $`E`.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.sectionCohomologyMap`: `Hⁿ(Y; K) ⟶ Hⁿ(X; R, M)` for a flat
-  section of `Hom(f*K, M)`.
-* `TopPair.sectionCohomologyMap`: its relative form, for a map of pairs.
-* `TopPair.subspaceCosection`: the restriction of a cosection to the subspace of a pair.
-* `TopPair.pullbackCosection`, `TauCeti.LocalCoefficientSystem.pullbackCosection`: the pullback
-  of a cosection along a map of pairs, or a continuous map.
+* {forward}`TauCeti.LocalCoefficientSystem.sectionCohomologyMap`:
+  $`H^n(Y; K) \longrightarrow H^n(X; R, M)` for a flat section of
+  $`\operatorname{Hom}(f\cdot K, M)`.
+* {forward}`TopPair.sectionCohomologyMap`: its relative form, for a map of pairs.
+* {forward}`TopPair.subspaceCosection`: the restriction of a cosection to the subspace of a pair.
+* {forward}`TopPair.pullbackCosection`, {forward}`TauCeti.LocalCoefficientSystem.pullbackCosection`:
+  the pullback of a cosection along a map of pairs, or a continuous map.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H, for cohomology with local coefficients.
 -/
 
@@ -70,11 +78,12 @@ variable {R : Type u} [CommRing R] {X Y : TopCat.{u}} (f : X ⟶ Y)
   (K : LocalCoefficientSystem.{u, u, u} R Y) {M : ModuleCat.{u} R}
   (s : (pullback f.hom).obj K ⟶ (constantFunctor X).obj M)
 
-/-- **Pulling cohomology with values in a local system back along a flat section.** For a
-continuous map `f : X ⟶ Y`, a local system `K` on `Y` and a morphism `s` from `f*K` to the constant
-system `M` on `X`, the map `Hⁿ(Y; K) ⟶ Hⁿ(X; R, M)`: the pullback along `f`, followed by the change
-of coefficients along `s` and the comparison of cohomology with values in the constant system with
-singular cohomology. -/
+/-- *Pulling cohomology with values in a local system back along a flat section.* For a continuous
+map $`f : X \longrightarrow Y`, a local system {lean}`K` on {lean}`Y` and a morphism {lean}`s` from
+$`f\cdot K` to the constant system {lean}`M` on {lean}`X`, the map
+$`H^n(Y; K) \longrightarrow H^n(X; R, M)`: the pullback along {lean}`f`, followed by the change of
+coefficients along {lean}`s` and the comparison of cohomology with values in the constant system
+with singular cohomology. -/
 def sectionCohomologyMap (n : ℕ) :
     cohomology K n ⟶ X.singularCohomology (ModuleCat.of R R) R M n :=
   cohomologyPullback f K n ≫ cohomologyCoefficientMap s n ≫ (cohomologyConstantIso X M n).hom
@@ -85,10 +94,11 @@ lemma sectionCohomologyMap_def (n : ℕ) :
         (cohomologyConstantIso X M n).hom :=
   (rfl)
 
-/-- **Pulling back along a flat section is natural in the target space.** For continuous maps
-`f : X ⟶ Y` and `g : Y ⟶ Z`, a local system `K` on `Z` and a cosection `s` of `f*(g*K)` over `X`,
-the pullback along `g` followed by the pullback along `s` is the pullback, along the composite, of
-`s` read as a cosection of `(f ≫ g)*K`. -/
+/-- *Pulling back along a flat section is natural in the target space.* For continuous maps
+$`f : X \longrightarrow Y` and $`g : Y \longrightarrow Z`, a local system {lean}`K` on {lean}`Z` and
+a cosection {lean}`s` of $`f\cdot(g\cdot K)` over {lean}`X`, the pullback along {lean}`g` followed
+by the pullback along {lean}`s` is the pullback, along the composite, of {lean}`s` read as a
+cosection of $`(f \gg g)\cdot K`. -/
 @[reassoc]
 lemma cohomologyPullback_comp_sectionCohomologyMap {Z : TopCat.{u}} (g : Y ⟶ Z)
     (K : LocalCoefficientSystem.{u, u, u} R Z)
@@ -102,8 +112,9 @@ section Pullback
 
 variable {W : TopCat.{u}} (g : W ⟶ X)
 
-/-- The pullback of a cosection `s` of `f*K` over `X` along a continuous map `g : W ⟶ X`: a
-cosection of `(g ≫ f)*K` over `W`, taking at `w` the value of `s` at `g w`. -/
+/-- The pullback of a cosection {lean}`s` of $`f\cdot K` over {lean}`X` along a continuous map
+$`g : W \longrightarrow X`: a cosection of $`(g \gg f)\cdot K` over {lean}`W`, taking at $`w` the
+value of {lean}`s` at $`g(w)`. -/
 def pullbackCosection : (pullback (g ≫ f).hom).obj K ⟶ (constantFunctor W).obj M :=
   (pullbackCompIso g.hom f.hom).hom.app K ≫ (pullback g.hom).map s ≫
     (pullbackConstantIso g.hom M).hom
@@ -119,9 +130,10 @@ lemma pullbackCosection_app (x : FundamentalGroupoid W) :
   -- written through definitionally equal pullbacks, which the simp set cannot rewrite.
   exact (Category.id_comp _).trans (Category.comp_id _)
 
-/-- **Pulling back along a flat section is natural in the source space.** For a continuous map
-`g : W ⟶ X`, the pullback along a cosection `s` over `X` followed by the map induced by `g` on
-singular cohomology is the pullback, along the composite, of the pullback of `s` to `W`. -/
+/-- *Pulling back along a flat section is natural in the source space.* For a continuous map
+$`g : W \longrightarrow X`, the pullback along a cosection {lean}`s` over {lean}`X` followed by the
+map induced by {lean}`g` on singular cohomology is the pullback, along the composite, of the
+pullback of {lean}`s` to {lean}`W`. -/
 @[reassoc]
 lemma sectionCohomologyMap_comp_singularCohomologyMap (n : ℕ) :
     sectionCohomologyMap f K s n ≫ TopCat.singularCohomologyMap g n =
@@ -143,10 +155,11 @@ variable {R : Type u} [CommRing R] {P Q : TopPair.{u}} (f : P ⟶ Q)
   (K : LocalCoefficientSystem.{u, u, u} R Q.fst) {M : ModuleCat.{u} R}
   (s : (pullback (Hom.fst f).hom).obj K ⟶ (constantFunctor P.fst).obj M)
 
-/-- **Pulling relative cohomology with values in a local system back along a flat section.** For a
-map of pairs `f : P ⟶ Q`, a local system `K` on `Q` and a morphism `s` from `f*K` to the constant
-system `M` on `P`, the map `Hⁿ(Q; K) ⟶ Hⁿ(P; R, M)`: the map induced by `f`, followed by the change
-of coefficients along `s` and the comparison of relative cohomology with values in the constant
+/-- *Pulling relative cohomology with values in a local system back along a flat section.* For a map
+of pairs $`f : P \longrightarrow Q`, a local system {lean}`K` on {lean}`Q` and a morphism {lean}`s`
+from $`f\cdot K` to the constant system {lean}`M` on {lean}`P`, the map
+$`H^n(Q; K) \longrightarrow H^n(P; R, M)`: the map induced by {lean}`f`, followed by the change of
+coefficients along {lean}`s` and the comparison of relative cohomology with values in the constant
 system with relative singular cohomology. -/
 def sectionCohomologyMap (n : ℕ) :
     Q.directCohomology K n ⟶ P.singularCohomology (ModuleCat.of R R) R M n :=
@@ -190,10 +203,11 @@ lemma sectionCohomologyMap_congr {f' : P ⟶ Q} (h : Hom.fst f = Hom.fst f') (n 
   obtain rfl : f = f' := hom_ext_of_fst f h
   rw [eqToHom_refl, Category.id_comp]
 
-/-- **Pulling back along a flat section is natural in the target pair.** For maps of pairs
-`f : P ⟶ Q` and `g : Q ⟶ S`, a local system `K` on `S` and a cosection `s` of `f*(g*K)` over `P`,
-the map induced by `g` followed by the pullback along `s` is the pullback, along the composite map
-of pairs, of `s` read as a cosection of `(f ≫ g)*K`. -/
+/-- *Pulling back along a flat section is natural in the target pair.* For maps of pairs
+$`f : P \longrightarrow Q` and $`g : Q \longrightarrow S`, a local system {lean}`K` on {lean}`S` and
+a cosection {lean}`s` of $`f\cdot(g\cdot K)` over {lean}`P`, the map induced by {lean}`g` followed
+by the pullback along {lean}`s` is the pullback, along the composite map of pairs, of {lean}`s` read
+as a cosection of $`(f \gg g)\cdot K`. -/
 @[reassoc]
 lemma directCohomologyMap_comp_sectionCohomologyMap {S : TopPair.{u}} (g : Q ⟶ S)
     (K : LocalCoefficientSystem.{u, u, u} R S.fst)
@@ -208,8 +222,9 @@ section Pullback
 
 variable {P' : TopPair.{u}} (g : P' ⟶ P)
 
-/-- The pullback of a cosection `s` of `f*K` over `P` along a map of pairs `g : P' ⟶ P`: a
-cosection of `(g ≫ f)*K` over `P'`, taking at `x` the value of `s` at `g x`. -/
+/-- The pullback of a cosection {lean}`s` of $`f\cdot K` over {lean}`P` along a map of pairs
+$`g : P' \longrightarrow P`: a cosection of $`(g \gg f)\cdot K` over {lean}`P'`, taking at $`x` the
+value of {lean}`s` at $`g(x)`. -/
 def pullbackCosection :
     (pullback (Hom.fst (g ≫ f)).hom).obj K ⟶ (constantFunctor P'.fst).obj M :=
   (fstPullbackCompIso g f K).hom ≫ (pullback (Hom.fst g).hom).map s ≫
@@ -227,10 +242,10 @@ lemma pullbackCosection_app (x : FundamentalGroupoid P'.fst) :
   -- pullbacks.
   exact (Category.id_comp _).trans (Category.comp_id _)
 
-/-- **Pulling back along a flat section is natural in the source pair.** For a map of pairs
-`g : P' ⟶ P`, the pullback along a cosection `s` over `P` followed by the map induced by `g` on
-relative singular cohomology is the pullback, along the composite map of pairs, of the pullback of
-`s` to `P'`. -/
+/-- *Pulling back along a flat section is natural in the source pair.* For a map of pairs
+$`g : P' \longrightarrow P`, the pullback along a cosection {lean}`s` over {lean}`P` followed by the
+map induced by {lean}`g` on relative singular cohomology is the pullback, along the composite map of
+pairs, of the pullback of {lean}`s` to {lean}`P'`. -/
 @[reassoc]
 lemma sectionCohomologyMap_comp_singularCohomologyMap (n : ℕ) :
     sectionCohomologyMap f K s n ≫ TopPair.singularCohomologyMap g n =
@@ -243,9 +258,9 @@ lemma sectionCohomologyMap_comp_singularCohomologyMap (n : ℕ) :
 
 end Pullback
 
-/-- The restriction of a cosection `s` of `f*K` with values in `M`, over `P`, to the subspace of
-`P`: a cosection, with values in `M`, of the pullback along the map of subspaces of the restriction
-of `K` to the subspace of `Q`. -/
+/-- The restriction of a cosection {lean}`s` of $`f\cdot K` with values in {lean}`M`, over
+{lean}`P`, to the subspace of {lean}`P`: a cosection, with values in {lean}`M`, of the pullback
+along the map of subspaces of the restriction of {lean}`K` to the subspace of {lean}`Q`. -/
 def subspaceCosection :
     (pullback (Hom.snd f).hom).obj (Q.subspaceSystem K) ⟶ (constantFunctor P.snd).obj M :=
   (subspaceSystemPullbackIso f K).inv ≫ (pullback P.map.hom).map s ≫
@@ -264,8 +279,8 @@ lemma subspaceCosection_app (x : FundamentalGroupoid P.snd) :
   -- pullback of the constant system, which the simp set cannot rewrite.
   exact congrArg (_ ≫ ·) (Category.comp_id _)
 
-/-- **The pullback along a flat section commutes with the connecting morphisms of pairs**, the
-section being restricted to the subspaces (`TopPair.subspaceCosection`). -/
+/-- *The pullback along a flat section commutes with the connecting morphisms of pairs*, the
+section being restricted to the subspaces ({name}`TopPair.subspaceCosection`). -/
 @[reassoc]
 lemma sectionCohomologyMap_comp_singularCohomologyδ (n m : ℕ) (h : n + 1 = m := by lia) :
     LocalCoefficientSystem.sectionCohomologyMap (Hom.snd f) (Q.subspaceSystem K)
@@ -288,11 +303,12 @@ variable {R : Type u} [CommRing R] {T T' : TopTriple.{u}} (φ : T ⟶ T')
   (K : LocalCoefficientSystem.{u, u, u} R T'.fst) {M : ModuleCat.{u} R}
   (s : (pullback (homFst φ).hom).obj K ⟶ (constantFunctor T.fst).obj M)
 
-/-- **The pullback along a flat section commutes with the connecting morphisms of triples.** For a
-map of triples `φ : (X, A, B) ⟶ (X', A', B')`, a local system `K` on `X'` and a flat section `s`
-of `Hom(φ*K, M)` over `X`, the pullback along the restriction of `s` to `A` followed by the
-connecting morphism `Hⁿ(A, B; R, M) ⟶ Hᵐ(X, A; R, M)` is the connecting morphism
-`Hⁿ(A', B'; K) ⟶ Hᵐ(X', A'; K)` followed by the pullback along `s`. -/
+/-- *The pullback along a flat section commutes with the connecting morphisms of triples.* For a map
+of triples $`\varphi : (X, A, B) \longrightarrow (X', A', B')`, a local system {lean}`K` on $`X'`
+and a flat section {lean}`s` of $`\operatorname{Hom}(\varphi\cdot K, M)` over $`X`, the pullback
+along the restriction of {lean}`s` to $`A` followed by the connecting morphism
+$`H^n(A, B; R, M) \longrightarrow H^m(X, A; R, M)` is the connecting morphism
+$`H^n(A', B'; K) \longrightarrow H^m(X', A'; K)` followed by the pullback along {lean}`s`. -/
 @[reassoc]
 lemma sectionCohomologyMap_comp_singularCohomologyδ (n m : ℕ) (h : n + 1 = m := by lia) :
     TopPair.sectionCohomologyMap (innerPair.map φ) ((outerPair.obj T').subspaceSystem K)

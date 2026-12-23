@@ -15,43 +15,47 @@ import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
 import TauCeti.AlgebraicTopology.FundamentalGroup.HomotopyEquiv
 import TauCeti.GroupTheory.FreeGroup.Basic
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group of a wedge sum
 
-Let `(X i, x i)` be path-connected pointed spaces, each base point `x i` having an open
-neighbourhood `V i` which deformation retracts onto `x i` (relative to `x i`).  Then the
-fundamental group of the wedge sum `⋁ᵢ X i` is the free product of the groups `π₁(X i, x i)`: the
-homomorphism `TauCeti.WedgeSum.fundamentalGroupLift` out of the free product, induced by the
-inclusions of the summands, is an isomorphism.
+Let $`(X(i), x(i))` be path-connected pointed spaces, each base point $`x(i)` having an open
+neighbourhood $`V(i)` which deformation retracts onto $`x(i)` (relative to $`x(i)`). Then the
+fundamental group of the wedge sum $`\bigvee_i X(i)` is the free product of the groups
+$`\pi_1(X i, x i)`: the homomorphism {forward}`TauCeti.WedgeSum.fundamentalGroupLift` out of the
+free product, induced by the inclusions of the summands, is an isomorphism.
 
 This is the Seifert--van Kampen theorem for the family of open sets
-`U i = X i ∨ ⋁_{j ≠ i} V j` (`TauCeti.vanKampenWideEquiv`): any two of them meet in
-`C = ⋁ⱼ V j`, which contracts onto the wedge point, and each `U i` deformation retracts onto
-`X i` by contracting the other neighbourhoods `V j`.
+$`U(i) = X(i) \vee \bigvee_{j \ne i} V(j)` ({name}`TauCeti.vanKampenWideEquiv`): any two of them
+meet in $`C = \bigvee_j V(j)`, which contracts onto the wedge point, and each $`U(i)` deformation
+retracts onto $`X(i)` by contracting the other neighbourhoods $`V(j)`.
 
-For a family of circles `Circle` based at `1`, where `Circle ∖ {-1}` contracts onto `1` along
-the chords to `1`, the free product is a free product of copies of `ℤ`, so the fundamental group
-of a wedge of circles indexed by `ι` is the free group on `ι`
-(`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`), the generator `i` being the loop going once
-counterclockwise around the `i`-th circle.
+For a family of circles {name}`Circle` based at $`1`, where {name}`Circle` minus the point $`-1`
+contracts onto $`1` along the chords to $`1`, the free product is a free product of copies of
+$`\mathbb{Z}`, so the fundamental group of a wedge of circles indexed by $`\iota` is the free group
+on $`\iota` ({forward}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv`), the generator $`i` being
+the loop going once counterclockwise around the $`i`-th circle.
 
 ## Main declarations
 
-* `TauCeti.WedgeSum.fundamentalGroupLift`: the homomorphism `∗ᵢ π₁(X i, x i) →* π₁(⋁ᵢ X i)`
-  induced by the inclusions of the summands.
-* `TauCeti.WedgeSum.fundamentalGroupLift_bijective` and
-  `TauCeti.WedgeSum.fundamentalGroupMulEquiv`: **the fundamental group of a wedge sum is the free
-  product of the fundamental groups of the summands.**
-* `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv` and
-  `TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`: **the fundamental group of a wedge
-  of circles is free on the circles**, with the loop around the `i`-th circle sent to the
-  generator `i`.
-* `TauCeti.WedgeSum.isMulTorsionFree_circleFundamentalGroup`: in particular it is torsion-free.
+* {forward}`TauCeti.WedgeSum.fundamentalGroupLift`: the homomorphism from
+  $`\ast_i \pi_1(X(i), x(i))` to $`\pi_1(\bigvee_i X(i))` induced by the inclusions of the summands.
+* {forward}`TauCeti.WedgeSum.fundamentalGroupLift_bijective` and
+  {forward}`TauCeti.WedgeSum.fundamentalGroupMulEquiv`: *the fundamental group of a wedge sum is the
+  free product of the fundamental groups of the summands.*
+* {forward}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv` and
+  {forward}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`: *the fundamental group of a
+  wedge of circles is free on the circles*, with the loop around the $`i`-th circle sent to the
+  generator $`i`.
+* {forward}`TauCeti.WedgeSum.isMulTorsionFree_circleFundamentalGroup`: in particular it is
+  torsion-free.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 1.2, Example 1.21: the fundamental group of a wedge sum, and of a wedge of circles.
 -/
 
@@ -83,16 +87,18 @@ lemma fundamentalGroupLift_of {i : ι} (g : FundamentalGroup (X i) (x i)) :
 
 /-! ### The open cover of the wedge sum
 
-Fix open neighbourhoods `V i ∋ x i` with deformation retractions `H i` onto the base points. The
-open set `U i` of the cover is the wedge sum of the sets `nbhd V i j`, which are `X i` for `j = i`
-and `V j` otherwise. -/
+Fix open neighbourhoods $`V i \ni x i` with deformation retractions $`H(i)` onto the base points.
+The open set $`U(i)` of the cover is the wedge sum of the sets
+{name (full := TauCeti.WedgeSum.nbhd)}`nbhd`$`(V, i, j)`, which are $`X(i)` for $`j = i` and $`V(j)`
+otherwise. -/
 
 section Cover
 
 variable (V : ∀ i, Set (X i)) (hxV : ∀ i, x i ∈ V i)
   (H : ∀ i, (ContinuousMap.id (V i)).HomotopyRel (.const (V i) ⟨x i, hxV i⟩) {⟨x i, hxV i⟩})
 
-/-- The summands of the `i`-th open set of the cover: all of `X i`, and `V j` for `j ≠ i`. -/
+/-- The summands of the {lean}`i`-th open set of the cover: all of {lean}`X i`, and {lean}`V j` for
+$`j \ne i`. -/
 private def nbhd (i : ι) (j : ι) : Set (X j) :=
   {z | j = i ∨ z ∈ V j}
 
@@ -114,7 +120,7 @@ private lemma isOpen_nbhd (hVo : ∀ i, IsOpen (V i)) (i j : ι) : IsOpen (nbhd 
     ext z
     simp [nbhd, hj]
 
-/-- The wedge of the neighbourhoods `V j` lies in each open set of the cover. -/
+/-- The wedge of the neighbourhoods $`V(j)` lies in each open set of the cover. -/
 private lemma range_subtypeVal_subset (i : ι) :
     range (subtypeVal hxV) ⊆ range (subtypeVal (base_mem_nbhd hxV i)) := by
   rintro _ ⟨w, rfl⟩
@@ -126,7 +132,7 @@ private lemma range_subtypeVal_subset (i : ι) :
     rw [subtypeVal_incl]
     exact (incl_mem_range_subtypeVal_iff _).2 (Or.inr a.property)
 
-/-- Two distinct open sets of the cover meet in the wedge of the neighbourhoods `V j`. -/
+/-- Two distinct open sets of the cover meet in the wedge of the neighbourhoods {lean}`V j`. -/
 private lemma range_inter_range_subset {i j : ι} (hij : i ≠ j) :
     range (subtypeVal (base_mem_nbhd hxV i)) ∩ range (subtypeVal (base_mem_nbhd hxV j)) ⊆
       range (subtypeVal hxV) := by
@@ -144,8 +150,9 @@ private lemma range_inter_range_subset {i j : ι} (hij : i ≠ j) :
 private lemma homotopy_base (i : ι) (t : I) : H i (t, ⟨x i, hxV i⟩) = ⟨x i, hxV i⟩ :=
   (H i).eq_fst t rfl
 
-/-- The deformation retraction of the wedge sum of the sets `nbhd V i j` onto `X i`: it fixes
-`X i` and contracts each `V j`, `j ≠ i`, onto the base point. -/
+/-- The deformation retraction of the wedge sum of the sets
+{name (full := TauCeti.WedgeSum.nbhd)}`nbhd`$`(V, i, j)` onto {lean}`X i`: it fixes {lean}`X i` and
+contracts each $`V(j)`, $`j \ne i`, onto the base point. -/
 private def retraction (i : ι) :
     Homotopy (ContinuousMap.id (WedgeSum fun j => (⟨x j, base_mem_nbhd hxV i j⟩ : nbhd V i j)))
       (((incl _ i).comp ⟨fun z => ⟨z, mem_nbhd_self V i z⟩, by fun_prop⟩).comp
@@ -177,8 +184,9 @@ private def retraction (i : ι) :
         simp
       · simp [hj, proj_incl_of_ne hj]
 
-/-- The homotopy equivalence of `X i` with the wedge sum of the sets `nbhd V i j`, given by the
-inclusion of the `i`-th summand. -/
+/-- The homotopy equivalence of {lean}`X i` with the wedge sum of the sets
+{name (full := TauCeti.WedgeSum.nbhd)}`nbhd`$`(V, i, j)`, given by the inclusion of the {lean}`i`-th
+summand. -/
 private def nbhdHomotopyEquiv (i : ι) :
     X i ≃ₕ WedgeSum fun j => (⟨x j, base_mem_nbhd hxV i j⟩ : nbhd V i j) where
   toFun := (incl _ i).comp ⟨fun z => ⟨z, mem_nbhd_self V i z⟩, by fun_prop⟩
@@ -214,11 +222,11 @@ variable [∀ i, PathConnectedSpace (X i)]
     Nonempty ((ContinuousMap.id V).HomotopyRel (.const V ⟨x i, hx⟩) {⟨x i, hx⟩}))
 
 include hV in
-/-- **The fundamental group of a wedge sum is the free product of the fundamental groups of the
-summands.**  If every summand `X i` is path connected and its base point `x i` has an open
-neighbourhood `V` which deformation retracts onto `x i`, then the homomorphism from the free
-product of the groups `π₁(X i, x i)` to `π₁(⋁ᵢ X i)` induced by the inclusions of the summands is
-bijective. -/
+/-- *The fundamental group of a wedge sum is the free product of the fundamental groups of the
+summands.* If every summand $`X(i)` is path connected and its base point $`x(i)` has an open
+neighbourhood $`V` which deformation retracts onto $`x(i)`, then the homomorphism from the free
+product of the groups $`\pi_1(X i, x i)` to $`\pi_1(\bigvee_i X(i))` induced by the inclusions of
+the summands is bijective. -/
 theorem fundamentalGroupLift_bijective :
     Function.Bijective (fundamentalGroupLift x) := by
   rcases isEmpty_or_nonempty ι with hι | hι
@@ -273,9 +281,9 @@ theorem fundamentalGroupLift_bijective :
   exact (vanKampenWideEquiv hU hUp hC hCU hUC hx).bijective.comp
     (MulEquiv.coprodICongr fun i => MulEquiv.ofBijective (ψ i) (hψ i)).bijective
 
-/-- **The fundamental group of a wedge sum is the free product of the fundamental groups of the
-summands**, under the hypotheses of `TauCeti.WedgeSum.fundamentalGroupLift_bijective`.  Its
-underlying homomorphism is `TauCeti.WedgeSum.fundamentalGroupLift`. -/
+/-- *The fundamental group of a wedge sum is the free product of the fundamental groups of the
+summands*, under the hypotheses of {name}`TauCeti.WedgeSum.fundamentalGroupLift_bijective`.  Its
+underlying homomorphism is {name}`TauCeti.WedgeSum.fundamentalGroupLift`. -/
 def fundamentalGroupMulEquiv :
     CoprodI (fun i => FundamentalGroup (X i) (x i)) ≃* FundamentalGroup (WedgeSum x) (base x) :=
   MulEquiv.ofBijective _ (fundamentalGroupLift_bijective hV)
@@ -285,8 +293,9 @@ lemma fundamentalGroupMulEquiv_apply (g : CoprodI fun i => FundamentalGroup (X i
     fundamentalGroupMulEquiv hV g = fundamentalGroupLift x g :=
   (rfl)
 
-/-- The inverse of `TauCeti.WedgeSum.fundamentalGroupMulEquiv` sends the image of a loop in the
-`i`-th summand to the corresponding element of the `i`-th factor of the free product. -/
+/-- The inverse of {name}`TauCeti.WedgeSum.fundamentalGroupMulEquiv` sends the image of a loop in
+the {lean}`i`-th summand to the corresponding element of the {lean}`i`-th factor of the free
+product. -/
 @[simp]
 lemma fundamentalGroupMulEquiv_symm_mapOfEq {i : ι} (g : FundamentalGroup (X i) (x i)) :
     (fundamentalGroupMulEquiv hV).symm (FundamentalGroup.mapOfEq (incl x i) (incl_apply_self i) g) =
@@ -299,9 +308,9 @@ end FreeProduct
 
 section Circle
 
-/-- **The fundamental group of a wedge of circles is the free group on the circles.**  The
-generator `i` of the free group corresponds to the loop going once counterclockwise around the
-`i`-th circle (`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`). -/
+/-- *The fundamental group of a wedge of circles is the free group on the circles.*  The
+generator $`i` of the free group corresponds to the loop going once counterclockwise around the
+$`i`-th circle ({forward}`TauCeti.WedgeSum.circleFundamentalGroupMulEquiv_expLoop`). -/
 def circleFundamentalGroupMulEquiv (ι : Type u) :
     FundamentalGroup (WedgeSum fun _ : ι => (1 : Circle)) (base _) ≃* FreeGroup ι :=
   (fundamentalGroupMulEquiv fun _ => ⟨{z : Circle | z ≠ -1}, isOpen_ne,
@@ -310,8 +319,8 @@ def circleFundamentalGroupMulEquiv (ι : Type u) :
       (Circle.fundamentalGroupMulEquiv 1).trans FreeGroup.mulEquivIntOfUnique.symm).trans
       freeGroupEquivCoprodI.symm)
 
-/-- The loop going once counterclockwise around the `i`-th circle of a wedge of circles is the
-generator `i` of the free group. -/
+/-- The loop going once counterclockwise around the {lean}`i`-th circle of a wedge of circles is the
+generator {lean}`i` of the free group. -/
 @[simp]
 theorem circleFundamentalGroupMulEquiv_expLoop (i : ι) :
     circleFundamentalGroupMulEquiv ι

@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Disk.RadialPush
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing a homotopy of the disk from an inner disk and a collar
 
-Fix `0 < d < 1`. The disk `D^k` is the union of the ball of radius `d` and the collar
-`d ≤ ‖x‖ ≤ 1`, which is parametrized by `I × ∂D^k` through `(s, θ) ↦ (d + (1 - d) s) • θ`. A
-homotopy `inner` of maps out of `D^k` and a homotopy `outer` of maps out of the annulus
-`I × ∂D^k` that agree along the seam, `outer (t, 0, θ) = inner (t, θ)`, glue to a homotopy
-`TauCeti.TopCat.diskCollar` of maps out of `D^k`: at the point `d • y` it is `inner (t, y)`, and at
-the point `(d + (1 - d) s) • θ` it is `outer (t, s, θ)`. On the boundary sphere it is the outer
-edge `outer (t, 1, θ)` of the annulus.
+Fix $`0 < d < 1`. The disk $`D^k` is the union of the ball of radius $`d` and the collar
+$`d \le \|x\| \le 1`, which is parametrized by $`I \times \partial D^k` through
+$`(s, \theta) \mapsto (d + (1 - d) s) \cdot \theta`. A homotopy {name}`inner` of maps out of $`D^k`
+and a homotopy $`\operatorname{outer}` of maps out of the annulus $`I \times \partial D^k` that
+agree along the seam, $`\operatorname{outer}(t, 0, \theta) = \operatorname{inner}(t, \theta)`, glue
+to a homotopy {forward}`TauCeti.TopCat.diskCollar` of maps out of $`D^k`: at the point $`d \cdot y`
+it is $`\operatorname{inner}(t, y)`, and at the point $`(d + (1 - d) s) \cdot \theta` it is
+$`\operatorname{outer}(t, s, \theta)`. On the boundary sphere it is the outer edge
+$`\operatorname{outer}(t, 1, \theta)` of the annulus.
 
 This is how a deformation of a disk is assembled from a deformation of a smaller concentric disk
 and a deformation of the surrounding annulus, as in the comparison of the characteristic maps of
-Morse cells in J. Milnor, *Morse Theory*, Princeton University Press, 1963, §3, Remark 3.3.
+Morse cells in J. Milnor, _Morse Theory_, Princeton University Press, 1963, §3, Remark 3.3.
 
 ## Main declarations
 
-* `TauCeti.TopCat.diskCollar`: the glued homotopy.
-* `TauCeti.TopCat.diskCollar_apply_of_eq_smul` and
-  `TauCeti.TopCat.diskCollar_apply_of_eq_smul_sphere`: its values on the inner disk and on the
-  collar.
-* `TauCeti.TopCat.diskCollar_diskBoundaryInclusion`: its values on the boundary sphere.
-* `TauCeti.TopCat.apply_diskCollar_eq_of_radial`: a glued homotopy at a given time is a given map
-  of the disk when its two pieces are that map read in the two parametrizations.
+* {forward}`TauCeti.TopCat.diskCollar`: the glued homotopy.
+* {forward}`TauCeti.TopCat.diskCollar_apply_of_eq_smul` and
+  {forward}`TauCeti.TopCat.diskCollar_apply_of_eq_smul_sphere`: its values on the inner disk and on
+  the collar.
+* {forward}`TauCeti.TopCat.diskCollar_diskBoundaryInclusion`: its values on the boundary sphere.
+* {forward}`TauCeti.TopCat.apply_diskCollar_eq_of_radial`: a glued homotopy at a given time is a
+  given map of the disk when its two pieces are that map read in the two parametrizations.
 -/
 
 public section
@@ -45,8 +50,8 @@ namespace TauCeti.TopCat
 
 variable {X : Type*} [TopologicalSpace X] {k : ℕ} {d : ℝ}
 
-/-- The point `x / max d ‖x‖` of the disk: `d⁻¹ • x` on the ball of radius `d` and `x / ‖x‖` on
-the collar `d ≤ ‖x‖`. -/
+/-- The point $`x / \max d \|x\|` of the disk: $`d^{-1} \cdot x` on the ball of radius {lean}`d` and
+$`x / \|x\|` on the collar $`d \le \|x\|`. -/
 private def collarRadial (hd : 0 < d) (w : _root_.TopCat.disk.{u} k) :
     _root_.TopCat.disk.{u} k :=
   diskRadialPush k hd.le (1, w)
@@ -59,7 +64,7 @@ private theorem coe_collarRadial_of_norm_le (hd : 0 < d) {w : _root_.TopCat.disk
     (hw : ‖w.down.val‖ ≤ d) : (collarRadial hd w).down.val = d⁻¹ • w.down.val :=
   coe_diskRadialPush_one_of_norm_le hd.le hw
 
-/-- The point `x / ‖x‖` of the boundary sphere, for a point `x` of the collar `d ≤ ‖x‖`. -/
+/-- The point $`x / \|x\|` of the boundary sphere, for a point $`x` of the collar $`d \le \|x\|`. -/
 private def collarSphere (hd : 0 < d) (w : {w : _root_.TopCat.disk.{u} k // d ≤ ‖w.down.val‖}) :
     _root_.TopCat.diskBoundary.{u} k :=
   ULift.up ⟨(collarRadial hd w.val).down.val,
@@ -75,7 +80,7 @@ private theorem diskBoundaryInclusion_collarSphere (hd : 0 < d)
     _root_.TopCat.diskBoundaryInclusion k (collarSphere hd w) = collarRadial hd w.val :=
   ULift.ext (Subtype.ext (coe_diskBoundaryInclusion_apply_down k _))
 
-/-- The radial coordinate `(‖x‖ - d) / (1 - d)` of the collar, clamped to `[0, 1]`. -/
+/-- The radial coordinate $`(\|x\| - d) / (1 - d)` of the collar, clamped to $`[0, 1]`. -/
 private def collarTime (d : ℝ) (w : _root_.TopCat.disk.{u} k) : I :=
   projIcc 0 1 zero_le_one ((‖w.down.val‖ - d) / (1 - d))
 
@@ -100,8 +105,8 @@ private theorem coe_collarSphere (hd : 0 < d)
     (collarSphere hd w).down.val = ‖w.val.down.val‖⁻¹ • w.val.down.val :=
   coe_diskRadialPush_one_of_le_norm hd w.property
 
-/-- The glued map: `inner (t, x / d)` on the ball of radius `d` and
-`outer (t, (‖x‖ - d) / (1 - d), x / ‖x‖)` on the collar `d ≤ ‖x‖`. -/
+/-- The glued map: $`\operatorname{inner}(t, x / d)` on the ball of radius {lean}`d` and
+$`\operatorname{outer}(t, (\|x\| - d) / (1 - d), x / \|x\|)` on the collar $`d \le \|x\|`. -/
 private def diskCollarFun (hd : 0 < d) (inner : C(I × _root_.TopCat.disk.{u} k, X))
     (outer : C(I × (I × _root_.TopCat.diskBoundary.{u} k), X))
     (p : I × _root_.TopCat.disk.{u} k) : X :=
@@ -149,9 +154,11 @@ private theorem continuous_diskCollarFun (hd : 0 < d)
     (continuous_uliftDown.comp continuous_snd))) houter hinner.continuousOn
     fun p hp ↦ diskCollarFun_of_norm_le hd hseam hp.symm.le
 
-/-- Glue a homotopy `inner` of maps out of the disk, placed on the ball of radius `d` by
-`y ↦ d • y`, to a homotopy `outer` of maps out of the annulus `I × ∂D^k`, placed on the collar
-`d ≤ ‖x‖` by `(s, θ) ↦ (d + (1 - d) s) • θ`. The two must agree along the seam `‖x‖ = d`. -/
+/-- Glue a homotopy {name}`inner` of maps out of the disk, placed on the ball of radius {lean}`d` by
+$`y \mapsto d \cdot y`, to a homotopy {lean}`outer` of maps out of the annulus
+$`I \times \partial D^k`, placed on the collar $`d \le \|x\|` by
+$`(s, \theta) \mapsto (d + (1 - d) s) \cdot \theta`. The two must agree along the seam $`\|x\| = d`.
+-/
 def diskCollar (hd : 0 < d) (inner : C(I × _root_.TopCat.disk.{u} k, X))
     (outer : C(I × (I × _root_.TopCat.diskBoundary.{u} k), X))
     (hseam : ∀ t θ, outer (t, 0, θ) = inner (t, _root_.TopCat.diskBoundaryInclusion k θ)) :
@@ -169,7 +176,7 @@ variable (hd : 0 < d) (inner : C(I × _root_.TopCat.disk.{u} k, X))
   (outer : C(I × (I × _root_.TopCat.diskBoundary.{u} k), X))
   (hseam : ∀ t θ, outer (t, 0, θ) = inner (t, _root_.TopCat.diskBoundaryInclusion k θ))
 
-/-- On the inner disk, the glued homotopy at the point `d • y` is `inner (t, y)`. -/
+/-- On the inner disk, the glued homotopy at the point $`d \cdot y` is {lean}`inner (t, y)`. -/
 theorem diskCollar_apply_of_eq_smul {t : I} {w y : _root_.TopCat.disk.{u} k}
     (h : w.down.val = d • y.down.val) : diskCollar hd inner outer hseam (t, w) = inner (t, y) := by
   have hy : ‖y.down.val‖ ≤ 1 := mem_closedBall_zero_iff.1 y.down.property
@@ -180,7 +187,8 @@ theorem diskCollar_apply_of_eq_smul {t : I} {w y : _root_.TopCat.disk.{u} k}
   refine congrArg _ (Prod.ext rfl (ULift.ext (Subtype.ext ?_)))
   rw [coe_collarRadial_of_norm_le hd hw, h, smul_smul, inv_mul_cancel₀ hd.ne', one_smul]
 
-/-- On the collar, the glued homotopy at the point `(d + (1 - d) s) • θ` is `outer (t, s, θ)`. -/
+/-- On the collar, the glued homotopy at the point $`(d + (1 - d) s) \cdot \theta` is
+{lean}`outer (t, s, θ)`. -/
 theorem diskCollar_apply_of_eq_smul_sphere (hd1 : d < 1) {t s : I}
     {w : _root_.TopCat.disk.{u} k} {θ : _root_.TopCat.diskBoundary.{u} k}
     (h : w.down.val = (d + (1 - d) * s) • θ.down.val) :
@@ -206,8 +214,9 @@ theorem diskCollar_diskBoundaryInclusion (hd1 : d < 1) (t : I)
     rw [coe_diskBoundaryInclusion_apply_down, Set.Icc.coe_one, mul_one, add_sub_cancel,
       one_smul])
 
-/-- A glued homotopy at time `t`, read through `v`, is a given map `Φ` of the disk when its inner
-piece reads as `y ↦ Φ (d • y)` and its outer piece as `(s, θ) ↦ Φ ((d + (1 - d) s) • θ)`. -/
+/-- A glued homotopy at time {lean}`t`, read through {lean}`v`, is a given map {lean}`Φ` of the disk
+when its inner piece reads as $`y \mapsto \Phi (d \cdot y)` and its outer piece as
+$`(s, \theta) \mapsto \Phi ((d + (1 - d) s) \cdot \theta)`. -/
 theorem apply_diskCollar_eq_of_radial (hd1 : d < 1) {Z : Type*} (v : X → Z)
     {Φ : EuclideanSpace ℝ (Fin k) → Z} {t : I}
     (hi : ∀ y : _root_.TopCat.disk.{u} k, v (inner (t, y)) = Φ (d • y.down.val))

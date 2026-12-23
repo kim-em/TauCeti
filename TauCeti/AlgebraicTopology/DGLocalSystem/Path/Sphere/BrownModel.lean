@@ -7,41 +7,47 @@ module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.DerivedTensor
 public import TauCeti.AlgebraicTopology.DGLocalSystem.SphereResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's model of a sphere
 
-For the sphere `Sⁿ`, `n = m + 2`, with one `0`-cell at the pole and one `n`-cell attached along the
-attaching cycle `x` of its top cell, Brown's twisted tensor product is the free module of
-`TauCeti.sphereCellCocycle`, one cell attached along a cycle (`TauCeti.cycleCellCocycle`). Its
-comparison with the chains `C_*(P_b Sⁿ; k)` on the Moore paths from the pole
-(`TauCeti.cycleCellPathComparison`) sends the generator of the top cell to the path cube
-`TauCeti.spherePathCube` of Moore paths from the pole along the top cell
-(`TauCeti.spherePathChain`), whose boundary is the image of the attaching cycle `x`
-(`TauCeti.cubicalChainModuleDifferential_spherePathChain`). The module of
-`TauCeti.sphereCellCocycle` resolves the ground ring
-(`TauCeti.exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`), so it is a
-Brown model of `C_*(P_b Sⁿ; k)` (`TauCeti.sphereBrownModel`), and it computes the derived tensor
-product with the ground ring
-(`TauCeti.nonempty_sphereCellCocycle_localizedFunctor_iso_derivedTensor_loopChainAugmentation`):
-for every DG local system `𝓕` on `Sⁿ`, the twisted complex `𝓕 e₀ ⊕ 𝓕 e₁` with `D e₁ = x e₀` has
-cohomology `Tor^{C_*(Ω_b Sⁿ; k)}(𝓕, k)`. For `S²` the attaching cycle has dimension `1`.
+For the sphere $`S^n`, $`n = m + 2`, with one $`0`-cell at the pole and one $`n`-cell attached along
+the attaching cycle $`x` of its top cell, Brown's twisted tensor product is the free module of
+{name}`TauCeti.sphereCellCocycle`, one cell attached along a cycle
+({name}`TauCeti.cycleCellCocycle`). Its comparison with the chains $`C_*(P_b S^n; k)` on the Moore
+paths from the pole ({name}`TauCeti.cycleCellPathComparison`) sends the generator of the top cell to
+the path cube {name}`TauCeti.spherePathCube` of Moore paths from the pole along the top cell
+({forward}`TauCeti.spherePathChain`), whose boundary is the image of the attaching cycle $`x`
+({forward}`TauCeti.cubicalChainModuleDifferential_spherePathChain`). The module of
+{name}`TauCeti.sphereCellCocycle` resolves the ground ring
+({name}`TauCeti.exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`), so it is
+a Brown model of $`C_*(P_b S^n; k)` ({forward}`TauCeti.sphereBrownModel`), and it computes the
+derived tensor product with the ground ring
+({forward}`TauCeti.nonempty_sphereCellCocycle_localizedFunctor_iso_derivedTensor_loopChainAugmentation`):
+for every DG local system $`\mathcal{F}` on $`S^n`, the twisted complex
+$`\mathcal{F} e_0 \oplus \mathcal{F} e_1` with $`D e_1 = x e_0` has cohomology
+$`\operatorname{Tor}^{C_*(\Omega_b S^n; k)}(\mathcal{F}, k)`. For $`S^2` the attaching cycle has
+dimension $`1`.
 
 ## Main definitions
 
-* `TauCeti.spherePathChain`: the path cube of the top cell of a sphere, in `C_*(P_b Sⁿ; k)`.
-* `TauCeti.sphereBrownModel`: Brown's model of the chains on the based paths of a sphere.
+* {forward}`TauCeti.spherePathChain`: the path cube of the top cell of a sphere, in
+  $`C_*(P_b S^n; k)`.
+* {forward}`TauCeti.sphereBrownModel`: Brown's model of the chains on the based paths of a sphere.
 
 ## Main results
 
-* `TauCeti.cubicalChainModuleDifferential_spherePathChain`: the boundary of the path cube of a
-  sphere is the attaching cycle acting on the point chain of the pole.
-* `TauCeti.nonempty_sphereCellCocycle_localizedFunctor_iso_derivedTensor_loopChainAugmentation`:
+* {forward}`TauCeti.cubicalChainModuleDifferential_spherePathChain`: the boundary of the path cube
+  of a sphere is the attaching cycle acting on the point chain of the pole.
+* {forward}`TauCeti.nonempty_sphereCellCocycle_localizedFunctor_iso_derivedTensor_loopChainAugmentation`:
   Brown's resolution of a sphere computes the derived tensor product with the ground ring.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -67,28 +73,28 @@ variable {ι : Type} [Fintype ι] {m : ℕ} (h : Fintype.card ι = m + 3) (H : T
 
 local notation "Sph" => sphere (0 : EuclideanSpace ℝ ι) 1
 
-/-- **The path cube of the top cell of a sphere**, as a chain on the based path space: the singular
-`(m + 2)`-cube `TauCeti.spherePathCube` of Moore paths from the pole along the top cell of `Sⁿ`,
-`n = m + 2`, in `C_*(P_b Sⁿ; k)`. It is the image of the generator of the top cell in Brown's model
-of the sphere. -/
+/-- *The path cube of the top cell of a sphere*, as a chain on the based path space: the singular
+$`(m + 2)`-cube {name}`TauCeti.spherePathCube` of Moore paths from the pole along the top cell of
+$`S^n`, $`n = m + 2`, in $`C_*(P_b S^n; k)`. It is the image of the generator of the top cell in
+Brown's model of the sphere. -/
 def spherePathChain : cubicalChainModule (MoorePathFrom Sph (spherePolePoint h)) H k :=
   cubicalChainModuleLof _ H k (m + 1 + 1)
     (ofCube (MoorePathFrom Sph (spherePolePoint h)) k (spherePathCube h))
 
-/-- Unfold `TauCeti.spherePathChain`. -/
+/-- Unfold {name}`TauCeti.spherePathChain`. -/
 theorem spherePathChain_def :
     spherePathChain h H k = cubicalChainModuleLof _ H k (m + 1 + 1)
       (ofCube (MoorePathFrom Sph (spherePolePoint h)) k (spherePathCube h)) :=
   (rfl)
 
-/-- The path cube of a sphere `Sⁿ`, `n = m + 2`, has dimension `n`. -/
+/-- The path cube of a sphere $`S^n`, $`n = m + 2`, has dimension $`n`. -/
 theorem spherePathChain_mem :
     spherePathChain h H k ∈ cubicalChainModuleGrading (MoorePathFrom Sph (spherePolePoint h)) H k
       (-(((m + 1 : ℕ) : ℤ) + 1)) :=
   mem_cubicalChainModuleGrading_iff.2 (Or.inr ⟨m + 1 + 1, _, by push_cast; ring, rfl⟩)
 
-/-- **The boundary of the path cube of a sphere** is the attaching cycle `x` of the top cell acting
-on the point chain `[b]` of the constant path at the pole: `d σ = x · [b]`. -/
+/-- *The boundary of the path cube of a sphere* is the attaching cycle $`x` of the top cell acting
+on the point chain $`[b]` of the constant path at the pole: $`d \sigma = x \cdot [b]`. -/
 theorem cubicalChainModuleDifferential_spherePathChain :
     cubicalChainModuleDifferential (MoorePathFrom Sph (spherePolePoint h)) H k
         (spherePathChain h H k) =
@@ -111,12 +117,12 @@ theorem cubicalChainModuleDifferential_spherePathChain :
   exact (key ((((normalizedCubicalChainComplex k).obj _).iCycles (m + 1)).hom
     (sphereAttachingCycle h k))).symm
 
-/-- **Brown's model of a sphere.** For the sphere `Sⁿ`, `n = m + 2`, with one `0`-cell at the
-pole and one `n`-cell attached along the attaching cycle `x` of its top cell, the semi-free
-resolution `C_*(Ω_b Sⁿ; k) e₀ ⊕ C_*(Ω_b Sⁿ; k) e₁` with `D e₁ = x e₀` of
-`TauCeti.sphereCellCocycle h k`, with the comparison sending `e₀` to the point chain `[b]` of the
-pole and `e₁` to the path cube `TauCeti.spherePathChain` of the top cell, is a Brown model of the
-chains `C_*(P_b Sⁿ; k)` on the based paths. -/
+/-- *Brown's model of a sphere.* For the sphere $`S^n`, $`n = m + 2`, with one $`0`-cell at the pole
+and one $`n`-cell attached along the attaching cycle $`x` of its top cell, the semi-free resolution
+$`C_*(\Omega_b S^n; k) e_0 \oplus C_*(\Omega_b S^n; k) e_1` with $`D e_1 = x e_0` of
+{lean}`TauCeti.sphereCellCocycle h k`, with the comparison sending $`e_0` to the point chain $`[b]`
+of the pole and $`e_1` to the path cube {name}`TauCeti.spherePathChain` of the top cell, is a Brown
+model of the chains $`C_*(P_b S^n; k)` on the based paths. -/
 def sphereBrownModel :
     BrownModel Sph (spherePolePoint h) H k (Unit ⊕ Unit)
       (Sum.elim (fun _ ↦ 0) (fun _ ↦ ((m + 1 : ℕ) : ℤ) + 1)) :=
@@ -125,13 +131,13 @@ def sphereBrownModel :
     (spherePathChain_mem h H k) (cubicalChainModuleDifferential_spherePathChain h H k)
     (exists_sphereCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero h k)
 
-/-- The cocycle of Brown's model of a sphere is `TauCeti.sphereCellCocycle`. -/
+/-- The cocycle of Brown's model of a sphere is {name}`TauCeti.sphereCellCocycle`. -/
 @[simp]
 theorem sphereBrownModel_cocycle : (sphereBrownModel h H k).cocycle = sphereCellCocycle h k :=
   cycleCellBrownModel_cocycle _ _ _
 
-/-- Brown's model of a sphere sends the generator `e₀` of the `0`-cell to the point chain `[b]` of
-the constant path at the pole. -/
+/-- Brown's model of a sphere sends the generator $`e_0` of the $`0`-cell to the point chain $`[b]`
+of the constant path at the pole. -/
 @[simp]
 theorem sphereBrownModel_comparison_inl (y : Unit) :
     (sphereBrownModel h H k).comparison (Sum.inl y) =
@@ -139,14 +145,14 @@ theorem sphereBrownModel_comparison_inl (y : Unit) :
         (MoorePathFrom.refl Sph (spherePolePoint h)) :=
   cycleCellBrownModel_comparison_inl _ _ _ y
 
-/-- Brown's model of a sphere sends the generator `e₁` of the top cell to its path cube. -/
+/-- Brown's model of a sphere sends the generator $`e_1` of the top cell to its path cube. -/
 @[simp]
 theorem sphereBrownModel_comparison_inr (y : Unit) :
     (sphereBrownModel h H k).comparison (Sum.inr y) = spherePathChain h H k :=
   cycleCellBrownModel_comparison_inr _ _ _ y
 
-/-- The comparison of Brown's model of a sphere sends `e₀` to the point chain of the pole and `e₁`
-to the path cube of the top cell. -/
+/-- The comparison of Brown's model of a sphere sends $`e_0` to the point chain of the pole and
+$`e_1` to the path cube of the top cell. -/
 @[simp]
 theorem linearCombination_sphereBrownModel_comparison :
     Finsupp.linearCombination (loopChainAlgebra Sph (spherePolePoint h) k)
@@ -154,12 +160,12 @@ theorem linearCombination_sphereBrownModel_comparison :
       cycleCellPathComparison H k (spherePathChain h H k) :=
   linearCombination_cycleCellBrownModel_comparison _ _ _
 
-/-- **Brown's resolution of a sphere computes the derived tensor product with the ground ring.**
-For the sphere `Sⁿ`, `n = m + 2`, based at the pole, tensoring DG right modules `𝓕` over
-`C_*(Ω_b Sⁿ; k)` with the free module of `TauCeti.sphereCellCocycle`, which gives the twisted
-complex `𝓕 e₀ ⊕ 𝓕 e₁` with `D e₁ = x e₀` for the attaching cycle `x` of the top cell, induces on
-any localizations at the quasi-isomorphisms a functor isomorphic to the derived tensor product
-`- ⊗^L k` with the ground ring. -/
+/-- *Brown's resolution of a sphere computes the derived tensor product with the ground ring.* For
+the sphere $`S^n`, $`n = m + 2`, based at the pole, tensoring DG right modules $`\mathcal{F}` over
+$`C_*(\Omega_b S^n; k)` with the free module of {name}`TauCeti.sphereCellCocycle`, which gives the
+twisted complex $`\mathcal{F} e_0 \oplus \mathcal{F} e_1` with $`D e_1 = x e_0` for the attaching
+cycle $`x` of the top cell, induces on any localizations at the quasi-isomorphisms a functor
+isomorphic to the derived tensor product $`- \otimes^L k` with the ground ring. -/
 theorem nonempty_sphereCellCocycle_localizedFunctor_iso_derivedTensor_loopChainAugmentation
     {D₁ D₂ : Type*} [Category* D₁] [Category* D₂]
     (L₁ : DGRightModuleCat.{0, 0, uM} (loopChain_isDGAlgebra Sph (spherePolePoint h) k) ⥤ D₁)

@@ -8,57 +8,65 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Cell
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Excision
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Cycles
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wang map of a cell is multiplication by its boundary loops
 
-Let `f : Iᵐ⁺¹ → X` be a map from a cube sending the boundary of the cube to a point `b`, and `τ` a
-continuous family of Moore paths, `τ d` from `b` to `f d`. Over the boundary of the cube the paths
-`τ d` are loops at `b`, so the boundary of the cube of paths `d ↦ τ d` is a cycle `y` of the Moore
-loops at `b`, of degree `m` (`TauCeti.MoorePathPullback.boundaryLoopCycle`).
+Let $`f : I^{m+1} \to X` be a map from a cube sending the boundary of the cube to a point $`b`, and
+$`\tau` a continuous family of Moore paths, $`\tau d` from $`b` to $`f(d)`. Over the boundary of the
+cube the paths $`\tau d` are loops at $`b`, so the boundary of the cube of paths $`d \mapsto \tau d`
+is a cycle $`y` of the Moore loops at $`b`, of degree $`m`
+({forward}`TauCeti.MoorePathPullback.boundaryLoopCycle`).
 
-The **Wang map** (`TauCeti.MoorePathPullback.wangMap`) is the composite
+The *Wang map* ({forward}`TauCeti.MoorePathPullback.wangMap`) is the composite
 
-`H_q(Ω_b X) ≅ H_{q+m+1}(f^*P_b X, f^*P_b X|_{∂Iᵐ⁺¹}) ⟶ H_{q+m+1}(P_b X, Ω_b X) ⟶ H_{q+m}(Ω_b X)`
+$`H_q(\Omega_b X) \cong H_{q+m+1}(f^*P_b X, f^*P_b X|_{\partial I^{m+1}}) \to H_{q+m+1}(P_b X, \Omega_b X) \to H_{q+m}(\Omega_b X)`
 
 of the computation of the relative homology of the pulled-back based path fibration over the cube
-(`TauCeti.MoorePathPullback.cubicalHomologyCubeBoundaryEquiv`), the map induced by the projection
-of the pullback to the based path space `P_b X`, and the connecting morphism of the pair
-`(P_b X, Ω_b X)`, where the Moore loops sit in `P_b X` as the fibre of the end point over `b`. This
-file computes it: it is right Pontryagin multiplication by `y`, up to the sign `(-1) ^ q`,
-`[z] ↦ (-1) ^ q [z · y]` (`TauCeti.MoorePathPullback.wangMap_homologyπ`). The class of `z` is
-represented by the chain `z · c₀` of the pullback, `c₀` the section cube; its image in `P_b X` is
-`z · c`, `c` the cube of paths, and the boundary of `z · c` is `(-1) ^ q z · ∂ c`, the product of
-`z` with `y` read in the fibre.
+({name}`TauCeti.MoorePathPullback.cubicalHomologyCubeBoundaryEquiv`), the map induced by the
+projection of the pullback to the based path space $`P_b X`, and the connecting morphism of the pair
+$`(P_b X, \Omega_b X)`, where the Moore loops sit in $`P_b X` as the fibre of the end point over
+$`b`. This file computes it: it is right Pontryagin multiplication by $`y`, up to the sign
+$`(-1)^q`, $`[z] \mapsto (-1)^q [z \cdot y]`
+({forward}`TauCeti.MoorePathPullback.wangMap_homologyπ`). The class of $`z` is represented by the
+chain $`z \cdot c_0` of the pullback, $`c_0` the section cube; its image in $`P_b X` is
+$`z \cdot c`, $`c` the cube of paths, and the boundary of $`z \cdot c` is
+$`(-1)^q z \cdot \partial c`, the product of $`z` with $`y` read in the fibre.
 
 The based path space is contractible, so the connecting morphism is an isomorphism in positive
-degrees (`TopPair.isIso_cubicalHomologyδ_of_contractibleSpace_of_ne_zero`). So whenever the
-projection of the pullback induces isomorphisms of relative homology, for instance when `f` is the
+degrees ({name}`TopPair.isIso_cubicalHomologyδ_of_contractibleSpace_of_ne_zero`). So whenever the
+projection of the pullback induces isomorphisms of relative homology, for instance when $`f` is the
 characteristic map of the top cell of a sphere, the Wang map is bijective
-(`TauCeti.MoorePathPullback.bijective_wangMap`): right multiplication by `y` is an isomorphism
-`H_q(Ω_b X) ≅ H_{q+m}(Ω_b X)`. For a sphere this is the input of the computation of the Pontryagin
-ring of its loop space.
+({forward}`TauCeti.MoorePathPullback.bijective_wangMap`): right multiplication by $`y` is an
+isomorphism $`H_q(\Omega_b X) \cong H_{q+m}(\Omega_b X)`. For a sphere this is the input of the
+computation of the Pontryagin ring of its loop space.
 
 ## Main definitions
 
-* `TauCeti.pathFromLoopPair X b`: the pair `(P_b X, Ω_b X)`.
-* `TauCeti.MoorePathPullback.toPathFromLoopPair`: the projection of the pullback, as a map of pairs.
-* `TauCeti.MoorePathPullback.boundaryLoopCycle`: the cycle `y` of boundary loops.
-* `TauCeti.MoorePathPullback.wangMap`: the Wang map `H_q(Ω_b X) → H_{q+m}(Ω_b X)`.
+* {name}`TauCeti.pathFromLoopPair` of $`X` and $`b`: the pair $`(P_b X, \Omega_b X)`.
+* {forward}`TauCeti.MoorePathPullback.toPathFromLoopPair`: the projection of the pullback, as a map
+  of pairs.
+* {forward}`TauCeti.MoorePathPullback.boundaryLoopCycle`: the cycle $`y` of boundary loops.
+* {forward}`TauCeti.MoorePathPullback.wangMap`: the Wang map
+  $`H_q(\Omega_b X) \to H_{q+m}(\Omega_b X)`.
 
 ## Main results
 
-* `TauCeti.MoorePathPullback.wangMap_homologyπ`: the Wang map is `[z] ↦ (-1) ^ q [z · y]`.
-* `TauCeti.MoorePathPullback.bijective_wangMap`: it is bijective when the projection of the
+* {forward}`TauCeti.MoorePathPullback.wangMap_homologyπ`: the Wang map is
+  $`[z] \mapsto (-1)^q [z \cdot y]`.
+* {forward}`TauCeti.MoorePathPullback.bijective_wangMap`: it is bijective when the projection of the
   pullback induces isomorphisms of relative homology.
 
 ## References
 
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38.
-* R. Bott, H. Samelson, *On the Pontryagin product in spaces of paths*, Comment. Math. Helv. 27
+* R. Bott, H. Samelson, _On the Pontryagin product in spaces of paths_, Comment. Math. Helv. 27
   (1953), 320–337.
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public noncomputable section
@@ -70,8 +78,8 @@ namespace TauCeti
 
 variable (X : Type) [TopologicalSpace X] (b : X)
 
-/-- The pair `(P_b X, Ω_b X)` of the based Moore path space and the Moore loop space at `b`, the
-fibre of the end point map over `b`. -/
+/-- The pair $`(P_b X, \Omega_b X)` of the based Moore path space and the Moore loop space at
+{lean}`b`, the fibre of the end point map over {lean}`b`. -/
 abbrev pathFromLoopPair : TopPair.{0} where
   left := TopCat.of (MooreLoopSpace X b)
   right := TopCat.of (MoorePathFrom X b)
@@ -89,8 +97,8 @@ theorem point_mem_boundary (x : proj f b ⁻¹' Cube.boundary (Fin (m + 1))) :
   have h := x.property
   rwa [Set.mem_preimage, proj_apply] at h
 
-/-- Over the boundary of the cube, where `f` takes the value `b`, the paths of the pullback are
-loops at `b`. -/
+/-- Over the boundary of the cube, where {lean}`f` takes the value {lean}`b`, the paths of the
+pullback are loops at {lean}`b`. -/
 def boundaryLoop : C(proj f b ⁻¹' Cube.boundary (Fin (m + 1)), MooreLoopSpace X b) :=
   ⟨fun x ↦ ⟨x.val.path, x.val.source_path, (x.val.target_path).trans (hf _ (point_mem_boundary x))⟩,
     continuous_induced_rng.2 (continuous_path.comp continuous_subtypeVal)⟩
@@ -100,7 +108,7 @@ theorem toMoorePath_boundaryLoop (x : proj f b ⁻¹' Cube.boundary (Fin (m + 1)
     (boundaryLoop hf x).toMoorePath = x.val.path := (rfl)
 
 /-- The projection of the pullback to the based path space, as a map of pairs
-`(f^*P_b X, f^*P_b X|_{∂Iᵐ⁺¹}) ⟶ (P_b X, Ω_b X)`. -/
+$`(f^*P_b X, f^*P_b X|_{\partial I^{m+1}}) \to (P_b X, \Omega_b X)`. -/
 def toPathFromLoopPair :
     TopPair.ofSubset (X := TopCat.of (MoorePathPullback f b))
         (proj f b ⁻¹' Cube.boundary (Fin (m + 1))) ⟶ pathFromLoopPair X b :=
@@ -109,7 +117,7 @@ def toPathFromLoopPair :
     exact MoorePathFrom.ext ((MooreLoopSpace.toMoorePath_toMoorePathFrom _).trans
       ((toMoorePath_boundaryLoop hf x).trans (toMoorePathFrom_toMoorePath x.val).symm)))
 
-/-- The map of pairs `toPathFromLoopPair` is `toMoorePathFrom` on the ambient spaces. -/
+/-- The map of pairs {name}`toPathFromLoopPair` is {name}`toMoorePathFrom` on the ambient spaces. -/
 @[simp]
 theorem fst_toPathFromLoopPair_apply (x : MoorePathPullback f b) :
     TopPair.Hom.fst (toPathFromLoopPair hf) x = toMoorePathFrom x :=
@@ -118,8 +126,8 @@ theorem fst_toPathFromLoopPair_apply (x : MoorePathPullback f b) :
 variable (τ : C(Fin (m + 1) → I, MoorePath X)) (h₀ : ∀ d, (τ d).source = b)
   (h₁ : ∀ d, (τ d).target = f d) (k : Type) [CommRing k]
 
-/-- The cube `d ↦ τ d` of Moore paths from `b`, the image in `P_b X` of the section cube of the
-pullback. -/
+/-- The cube $`d \mapsto \tau d` of Moore paths from {lean}`b`, the image in $`P_b X` of the section
+cube of the pullback. -/
 def pathCube : SingularCube (MoorePathFrom X b) (m + 1) :=
   toMoorePathFrom.comp (sectionCube τ h₀ h₁)
 
@@ -129,14 +137,15 @@ theorem toMoorePath_pathCube (d : Fin (m + 1) → I) :
   simp [pathCube]
 
 include hf in
-/-- Over the boundary of the cube the paths `τ d` are loops. -/
+/-- Over the boundary of the cube the paths $`\tau d` are loops. -/
 theorem mapsTo_pathCube :
     Set.MapsTo (pathCube τ h₀ h₁) (Cube.boundary (Fin (m + 1)))
       (Set.range (pathFromLoopPair X b).map) := fun d hd ↦
   MooreLoopSpace.range_toMoorePathFrom.ge <| (MoorePathFrom.endpoint_apply _).trans <|
     (congrArg MoorePath.target (toMoorePath_pathCube τ h₀ h₁ d)).trans ((h₁ d).trans (hf d hd))
 
-/-- The cycle of Moore loops at `b` swept out by the boundary of the cube of paths `τ`. -/
+/-- The cycle of Moore loops at {lean}`b` swept out by the boundary of the cube of paths {lean}`τ`.
+-/
 def boundaryLoopCycle :
     ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).cycles m :=
   TopPair.cubicalBoundaryCycleOfCube k (P := pathFromLoopPair X b) (pathCube τ h₀ h₁)
@@ -152,9 +161,9 @@ theorem iCycles_boundaryLoopCycle :
         (mapsTo_pathCube hf τ h₀ h₁) :=
   TopPair.iCycles_cubicalBoundaryCycleOfCube k (P := pathFromLoopPair X b) _ _
 
-/-- The **Wang map** `H_q(Ω_b X) → H_{q+m}(Ω_b X)` of the cube: the isomorphism
-`H_q(Ω_b X) ≅ H_{q+m+1}(f^*P_b X, f^*P_b X|_{∂Iᵐ⁺¹})`, the map to `H_{q+m+1}(P_b X, Ω_b X)` and the
-connecting morphism of the pair `(P_b X, Ω_b X)`. -/
+/-- The *Wang map* $`H_q(\Omega_b X) \to H_{q+m}(\Omega_b X)` of the cube: the isomorphism
+$`H_q(\Omega_b X) \cong H_{q+m+1}(f^*P_b X, f^*P_b X|_{\partial I^{m+1}})`, the map to
+$`H_{q+m+1}(P_b X, \Omega_b X)` and the connecting morphism of the pair $`(P_b X, \Omega_b X)`. -/
 def wangMap (q : ℕ) :
     ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).homology q →ₗ[k]
       ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).homology
@@ -163,8 +172,8 @@ def wangMap (q : ℕ) :
     (homologyMap (TopPair.cubicalChainComplexMap k (toPathFromLoopPair hf)) (q + (m + 1))).hom ∘ₗ
       (cubicalHomologyCubeBoundaryEquiv τ h₀ h₁ k q).toLinearMap
 
-/-- The projection of the pullback carries `z · c₀`, the action of a chain `z` of loops on the
-section cube, to `z · c`, its action on the cube of paths. -/
+/-- The projection of the pullback carries $`z \cdot c_0`, the action of a chain {lean}`z` of loops
+on the section cube, to $`z \cdot c`, its action on the cube of paths. -/
 private theorem map_leftAct_sectionCube {q : ℕ}
     (z : NormalizedCubicalChain (MooreLoopSpace X b) k q) :
     NormalizedCubicalChain.map k toMoorePathFrom (q + (m + 1))
@@ -175,8 +184,9 @@ private theorem map_leftAct_sectionCube {q : ℕ}
   (NormalizedCubicalChain.map_leftAct toMoorePathFrom (fun ω x ↦ toMoorePathFrom_leftAct ω x) _
     _).trans (congrArg _ (NormalizedCubicalChain.map_ofCube _ _ _))
 
-/-- Reading loops as paths carries the product of a chain `z` of loops with the boundary of the
-cube of paths, read in the loops, to the action of `z` on the boundary of the cube of paths. -/
+/-- Reading loops as paths carries the product of a chain {lean}`z` of loops with the boundary of
+the cube of paths, read in the loops, to the action of {lean}`z` on the boundary of the cube of
+paths. -/
 private theorem map_mul_cubicalBoundaryChainOfCube {q : ℕ}
     (z : NormalizedCubicalChain (MooreLoopSpace X b) k q) :
     NormalizedCubicalChain.map k MooreLoopSpace.toMoorePathFrom (q + m)
@@ -210,8 +220,9 @@ private theorem iCycles_mulCycles_boundaryLoopCycle {q : ℕ}
   -- chain is typed as a chain of `(pathFromLoopPair X b).snd`
   rfl
 
-/-- **The Wang map is right multiplication by the boundary loops**: it sends the class of a cycle
-`z` of degree `q` to `(-1) ^ q` times the class of `z · y`, `y` the cycle `boundaryLoopCycle`. -/
+/-- *The Wang map is right multiplication by the boundary loops*: it sends the class of a cycle
+{lean}`z` of degree {lean}`q` to $`(-1)^q` times the class of $`z \cdot y`, $`y` the cycle
+{name}`boundaryLoopCycle`. -/
 theorem wangMap_homologyπ (q : ℕ)
     (z : ((normalizedCubicalChainComplex k).obj (TopCat.of (MooreLoopSpace X b))).cycles q) :
     wangMap hf τ h₀ h₁ k q
@@ -247,10 +258,10 @@ theorem wangMap_homologyπ (q : ℕ)
     rw [map_smul]
     exact (map_smul _ _ _).trans (congrArg _ (map_mul_cubicalBoundaryChainOfCube hf τ h₀ h₁ k _))
 
-/-- **The Wang map is bijective** in every degree `q` with `q + m ≥ 1` in which the projection of
-the pullback induces an isomorphism
-`H_{q+m+1}(f^*P_b X, f^*P_b X|_{∂Iᵐ⁺¹}) ≅ H_{q+m+1}(P_b X, Ω_b X)`, for instance when `f` is the
-characteristic map of the top cell of a sphere. -/
+/-- *The Wang map is bijective* in every degree {lean}`q` with $`q + m \ge 1` in which the
+projection of the pullback induces an isomorphism
+$`H_{q+m+1}(f^*P_b X, f^*P_b X|_{\partial I^{m+1}}) \cong H_{q+m+1}(P_b X, \Omega_b X)`, for
+instance when {lean}`f` is the characteristic map of the top cell of a sphere. -/
 theorem bijective_wangMap (q : ℕ)
     (hg : IsIso (homologyMap (TopPair.cubicalChainComplexMap k (toPathFromLoopPair hf))
       (q + (m + 1)))) (hqm : q + m ≠ 0) :

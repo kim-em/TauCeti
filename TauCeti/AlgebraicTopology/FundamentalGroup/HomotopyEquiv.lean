@@ -8,25 +8,30 @@ module
 public import TauCeti.Topology.Homotopy.HomotopyGroup.HomotopyEquiv
 import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental group is a homotopy invariant
 
-A homotopy equivalence `e : X ≃ₕ Y` induces an isomorphism `π₁(X, x) ≃* π₁(Y, e x)`.
-Its forward map sends each loop class to the class of its image under `e.toFun`.
-The inverse uses `e.invFun` and a change of base point along the trace of the homotopy
-from `e.invFun ∘ e.toFun` to the identity.
+A homotopy equivalence $`e : X \simeq_h Y` (a {name}`ContinuousMap.HomotopyEquiv`) induces an
+isomorphism $`\pi_1(X, x) \simeq_* \pi_1(Y, e(x))`. Its forward map sends each loop class to the
+class of its image under {name}`ContinuousMap.HomotopyEquiv.toFun` of $`e`. The inverse uses
+{name}`ContinuousMap.HomotopyEquiv.invFun` of $`e` and a change of base point along the trace of the
+homotopy from the composite of {name}`ContinuousMap.HomotopyEquiv.invFun` after
+{name}`ContinuousMap.HomotopyEquiv.toFun` of $`e` to the identity.
 
 ## Main declarations
 
-* `ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv` is the induced isomorphism.
-  Its application lemma `ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv_apply`
-  identifies the forward map with `FundamentalGroup.map`. The inverse formula
-  `ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv_symm_apply` also uses
-  `FundamentalGroup.fundamentalGroupMulEquivOfPath` to return to the original base point.
-* `ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv_refl` and
-  `ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv_trans` give the functoriality laws.
-* `ContinuousMap.HomotopyEquiv.nonempty_fundamentalGroupMulEquiv` allows arbitrary base
+* {forward}`ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv` is the induced isomorphism.
+  Its application lemma {forward}`ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv_apply`
+  identifies the forward map with {name}`FundamentalGroup.map`. The inverse formula
+  {forward}`ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv_symm_apply` also uses
+  {name}`FundamentalGroup.fundamentalGroupMulEquivOfPath` to return to the original base point.
+* {forward}`ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv_refl` and
+  {forward}`ContinuousMap.HomotopyEquiv.fundamentalGroupMulEquiv_trans` give the functoriality laws.
+* {forward}`ContinuousMap.HomotopyEquiv.nonempty_fundamentalGroupMulEquiv` allows arbitrary base
   points when the spaces are path connected.
 -/
 
@@ -48,14 +53,14 @@ noncomputable def fundamentalGroupMulEquiv :
   pi1MulEquivFundamentalGroup.symm.trans
     ((HomotopyGroup.mulEquivOfHomotopyEquiv (N := Fin 1) e x).trans pi1MulEquivFundamentalGroup)
 
-/-- The induced isomorphism maps loop classes by the forward map of `e`. -/
+/-- The induced isomorphism maps loop classes by the forward map of {lean}`e`. -/
 @[simp]
 theorem fundamentalGroupMulEquiv_apply (a : FundamentalGroup X x) :
     e.fundamentalGroupMulEquiv x a = FundamentalGroup.map e.toFun x a := by
   simp [fundamentalGroupMulEquiv]
 
-/-- The inverse maps loops by `e.invFun` and changes the base point along the trace of the
-homotopy from `e.invFun ∘ e.toFun` to the identity. -/
+/-- The inverse maps loops by {lean}`e.invFun` and changes the base point along the trace of the
+homotopy from {lean}`e.invFun ∘ e.toFun` to the identity. -/
 @[simp]
 theorem fundamentalGroupMulEquiv_symm_apply (b : FundamentalGroup Y (e.toFun x)) :
     (e.fundamentalGroupMulEquiv x).symm b =

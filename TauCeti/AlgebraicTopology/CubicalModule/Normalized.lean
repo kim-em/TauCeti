@@ -8,58 +8,66 @@ module
 public import Mathlib.LinearAlgebra.Projection
 public import TauCeti.AlgebraicTopology.CubicalModule.Basic
 import TauCeti.Algebra.Category.ModuleCat.OfHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normalized complex of a cubical module
 
-For a cubical module `A`, the **normalized** `n`-cubes are those all of whose faces at `∞`
-vanish, `Nₙ = ⋂ᵢ ker ∂ᵢ^∞`, and the **degenerate** `n`-cubes form the span `Dₙ = ∑ᵢ im sᵢ` of
-the images of the degeneracies. Both are subcomplexes of the cubical boundary complex, and on
-`N` the boundary is `∑ᵢ (-1)ⁱ ∂ᵢ⁰`.
+For a cubical module $`A`, the *normalized* $`n`-cubes are those all of whose faces at $`\infty`
+vanish, $`N_n = \bigcap_i \ker \partial_i^\infty`, and the *degenerate* $`n`-cubes form the span
+$`D_n = \sum_i \operatorname{im} s_i` of the images of the degeneracies. Both are subcomplexes of
+the cubical boundary complex, and on $`N` the boundary is $`\sum_i (-1)^i \partial_i^0`.
 
-The elementary projectors `1 - sᵢ ∘ ∂ᵢ^∞` kill the image of `sᵢ` and the `∞`-face in the `i`-th
-coordinate, and they commute with the other faces and degeneracies up to reindexing. Their
-composite over all coordinates is a projector `normalize` with image `N` and kernel `D`. Hence
-`Aₙ = Nₙ ⊕ Dₙ`, and the inclusion of the normalized complex followed by the projection to the
-quotient by degenerate cubes is an isomorphism of complexes, natural in the cubical module.
+The elementary projectors $`1 - s_i \circ \partial_i^\infty` kill the image of $`s_i` and the
+$`\infty`-face in the $`i`-th coordinate, and they commute with the other faces and degeneracies up
+to reindexing. Their composite over all coordinates is a projector
+{forward (full := TauCeti.CubicalModule.normalize)}`normalize` with image $`N` and kernel $`D`.
+Hence $`A_n = N_n \oplus D_n`, and the inclusion of the normalized complex followed by the
+projection to the quotient by degenerate cubes is an isomorphism of complexes, natural in the
+cubical module.
 
 For the cubical cycle complexes of Bloch's higher Chow groups, both descriptions occur: the
-cycles all of whose faces at `∞` vanish, and all admissible cycles modulo the degenerate ones.
+cycles all of whose faces at $`\infty` vanish, and all admissible cycles modulo the degenerate ones.
 The isomorphism here identifies the two, compatibly with every map of cycle complexes that
 commutes with faces and degeneracies.
 
 ## Main definitions
 
-* `TauCeti.CubicalModule.normalized`: the normalized `n`-cubes `⋂ᵢ ker ∂ᵢ^∞`.
-* `TauCeti.CubicalModule.degenerate`: the degenerate `n`-cubes `∑ᵢ im sᵢ`.
-* `TauCeti.CubicalModule.normalizeAt`: the elementary projector `1 - sᵢ ∘ ∂ᵢ^∞`.
-* `TauCeti.CubicalModule.normalize`: the normalization projector, the composite of the elementary
-  projectors in all coordinates.
-* `TauCeti.CubicalModule.normalizedComplex`: the normalized cubical complex.
-* `TauCeti.CubicalModule.degeneracyQuotientComplex`: the quotient of the cubical boundary complex
-  by the degenerate cubes.
-* `TauCeti.CubicalModule.normalizedComplexIsoDegeneracyQuotient`: the isomorphism of complexes
-  between them.
-* `TauCeti.CubicalModule.normalizedComplexFunctorIsoDegeneracyQuotient`: the same isomorphism,
-  natural in the cubical module.
+* {forward}`TauCeti.CubicalModule.normalized`: the normalized $`n`-cubes
+  $`\bigcap_i \ker \partial_i^\infty`.
+* {forward}`TauCeti.CubicalModule.degenerate`: the degenerate $`n`-cubes
+  $`\sum_i \operatorname{im} s_i`.
+* {forward}`TauCeti.CubicalModule.normalizeAt`: the elementary projector
+  $`1 - s_i \circ \partial_i^\infty`.
+* {forward}`TauCeti.CubicalModule.normalize`: the normalization projector, the composite of the
+  elementary projectors in all coordinates.
+* {forward}`TauCeti.CubicalModule.normalizedComplex`: the normalized cubical complex.
+* {forward}`TauCeti.CubicalModule.degeneracyQuotientComplex`: the quotient of the cubical boundary
+  complex by the degenerate cubes.
+* {forward}`TauCeti.CubicalModule.normalizedComplexIsoDegeneracyQuotient`: the isomorphism of
+  complexes between them.
+* {forward}`TauCeti.CubicalModule.normalizedComplexFunctorIsoDegeneracyQuotient`: the same
+  isomorphism, natural in the cubical module.
 
 ## Main results
 
-* `TauCeti.CubicalModule.isCompl_normalized_degenerate`: `Aₙ = Nₙ ⊕ Dₙ`.
-* `TauCeti.CubicalModule.range_normalize`, `TauCeti.CubicalModule.ker_normalize`: the
-  normalization projector has image `N` and kernel `D`.
-* `TauCeti.CubicalModule.boundary_mem_normalized`, `TauCeti.CubicalModule.boundary_mem_degenerate`:
-  `N` and `D` are subcomplexes.
-* `TauCeti.CubicalModule.normalizedComplexIsoDegeneracyQuotient_hom`: the isomorphism is the
-  inclusion followed by the projection.
-* `TauCeti.CubicalModule.const_normalized_succ`: the normalized complex of a constant cubical
-  module is concentrated in degree `0`.
+* {forward}`TauCeti.CubicalModule.isCompl_normalized_degenerate`: $`A_n = N_n \oplus D_n`.
+* {forward}`TauCeti.CubicalModule.range_normalize`, {forward}`TauCeti.CubicalModule.ker_normalize`:
+  the normalization projector has image $`N` and kernel $`D`.
+* {forward}`TauCeti.CubicalModule.boundary_mem_normalized`,
+  {forward}`TauCeti.CubicalModule.boundary_mem_degenerate`: $`N` and $`D` are subcomplexes.
+* {forward}`TauCeti.CubicalModule.normalizedComplexIsoDegeneracyQuotient_hom`: the isomorphism is
+  the inclusion followed by the projection.
+* {forward}`TauCeti.CubicalModule.const_normalized_succ`: the normalized complex of a constant
+  cubical module is concentrated in degree $`0`.
 
 ## References
 
-* J. I. Burgos Gil and E. Feliu, *Higher arithmetic Chow groups*, Comment. Math. Helv. 87 (2012),
+* J. I. Burgos Gil and E. Feliu, _Higher arithmetic Chow groups_, Comment. Math. Helv. 87 (2012),
   521–587; arXiv:0907.5169, §1.6 and §2.1.
-* M. Levine, *Bloch's higher Chow groups revisited*, Astérisque 226 (1994), 235–320.
+* M. Levine, _Bloch's higher Chow groups revisited_, Astérisque 226 (1994), 235–320.
 -/
 
 public section
@@ -76,8 +84,8 @@ variable {R : Type u} [Ring R] (A : CubicalModule.{v} R)
 
 /-! ### Normalized and degenerate cubes -/
 
-/-- The **normalized** `n`-cubes `⋂ᵢ ker ∂ᵢ^∞`, those whose faces at `∞` all vanish. Every
-`0`-cube is normalized. -/
+/-- The *normalized* {lean}`n`-cubes $`\bigcap_i \ker \partial_i^\infty`, those whose faces at
+$`\infty` all vanish. Every $`0`-cube is normalized. -/
 def normalized : (n : ℕ) → Submodule R (A.X n)
   | 0 => ⊤
   | n + 1 => ⨅ i : Fin (n + 1), LinearMap.ker (A.face i true)
@@ -95,8 +103,8 @@ theorem mem_normalized_succ_iff {n : ℕ} {x : A.X (n + 1)} :
     x ∈ A.normalized (n + 1) ↔ ∀ i, A.face i true x = 0 := by
   simp [normalized_succ]
 
-/-- The **degenerate** `n`-cubes `∑ᵢ im sᵢ`, spanned by the images of the degeneracies. No
-`0`-cube is degenerate. -/
+/-- The *degenerate* {lean}`n`-cubes $`\sum_i \operatorname{im} s_i`, spanned by the images of the
+degeneracies. No $`0`-cube is degenerate. -/
 def degenerate : (n : ℕ) → Submodule R (A.X n)
   | 0 => ⊥
   | n + 1 => ⨆ i : Fin (n + 1), LinearMap.range (A.degen i)
@@ -125,7 +133,8 @@ theorem degenerate_succ_le_iff {n : ℕ} {p : Submodule R (A.X (n + 1))} :
 
 /-! ### The elementary projectors -/
 
-/-- The **elementary normalization** `1 - sᵢ ∘ ∂ᵢ^∞` in the `i`-th coordinate. -/
+/-- The *elementary normalization* $`1 - s_i \circ \partial_i^\infty` in the {lean}`i`-th
+coordinate. -/
 def normalizeAt {n : ℕ} (i : Fin (n + 1)) : Module.End R (A.X (n + 1)) :=
   LinearMap.id - A.degen i ∘ₗ A.face i true
 
@@ -151,8 +160,8 @@ theorem sub_normalizeAt_mem_degenerate {n : ℕ} (i : Fin (n + 1)) (x : A.X (n +
     x - A.normalizeAt i x ∈ A.degenerate (n + 1) := by
   simpa [normalizeAt_apply] using A.degen_mem_degenerate i _
 
-/-- An `∞`-face in another coordinate turns an elementary projector into the elementary projector
-in the reindexed coordinate. -/
+/-- An $`\infty`-face in another coordinate turns an elementary projector into the elementary
+projector in the reindexed coordinate. -/
 theorem face_succAbove_normalizeAt {n : ℕ} (i : Fin (n + 2)) (k : Fin (n + 1))
     (x : A.X (n + 2)) :
     A.face (i.succAbove k) true (A.normalizeAt i x) =
@@ -165,7 +174,7 @@ theorem normalizeAt_succAbove_degen {n : ℕ} (j : Fin (n + 2)) (k : Fin (n + 1)
     A.normalizeAt (j.succAbove k) (A.degen j x) = A.degen j (A.normalizeAt k x) := by
   rw [normalizeAt_apply, normalizeAt_apply, face_succAbove_degen, ← degen_degen, map_sub]
 
-/-- Every elementary projector preserves the kernel of each `∞`-face. -/
+/-- Every elementary projector preserves the kernel of each $`\infty`-face. -/
 theorem face_normalizeAt_eq_zero {n : ℕ} (i k : Fin (n + 1)) {x : A.X (n + 1)}
     (hx : A.face k true x = 0) : A.face k true (A.normalizeAt i x) = 0 := by
   obtain rfl | hki := eq_or_ne k i
@@ -248,9 +257,10 @@ end List
 
 /-! ### The normalization projector -/
 
-/-- The **normalization projector**: on `(n + 1)`-cubes, the composite
-`(1 - s₀ ∘ ∂₀^∞) ∘ ⋯ ∘ (1 - sₙ ∘ ∂ₙ^∞)` of the elementary projectors; the identity on
-`0`-cubes. Its image is the normalized cubes and its kernel the degenerate cubes. -/
+/-- The *normalization projector*: on $`(n + 1)`-cubes, the composite
+$`(1 - s_0 \circ \partial_0^\infty) \circ \cdots \circ (1 - s_n \circ \partial_n^\infty)` of the
+elementary projectors; the identity on $`0`-cubes. Its image is the normalized cubes and its kernel
+the degenerate cubes. -/
 def normalize : (n : ℕ) → Module.End R (A.X n)
   | 0 => 1
   | n + 1 => (List.ofFn fun i : Fin (n + 1) ↦ A.normalizeAt i).prod
@@ -347,7 +357,7 @@ theorem boundary_mem_normalized {n : ℕ} {x : A.X (n + 1)} (hx : x ∈ A.normal
     simp [mem_normalized_succ_iff, boundary_apply, faceDiff_apply,
       A.face_face_eq_zero_of_mem_normalized hx]
 
-/-- On normalized cubes, the cubical boundary is `∑ᵢ (-1)ⁱ ∂ᵢ⁰`. -/
+/-- On normalized cubes, the cubical boundary is $`\sum_i (-1)^i \partial_i^0`. -/
 theorem boundary_apply_of_mem_normalized {n : ℕ} {x : A.X (n + 1)}
     (hx : x ∈ A.normalized (n + 1)) :
     A.boundary n x = ∑ i : Fin (n + 1), (-1 : ℤ) ^ (i : ℕ) • A.face i false x := by
@@ -416,15 +426,15 @@ theorem degeneracyQuotientBoundary_mk (n : ℕ) (x : A.X (n + 1)) :
       Submodule.Quotient.mk (A.boundary n x) :=
   (rfl)
 
-/-- The **normalized cubical complex**: the normalized cubes `⋂ᵢ ker ∂ᵢ^∞` with the cubical
-boundary, which on them is `∑ᵢ (-1)ⁱ ∂ᵢ⁰`. -/
+/-- The *normalized cubical complex*: the normalized cubes $`\bigcap_i \ker \partial_i^\infty` with
+the cubical boundary, which on them is $`\sum_i (-1)^i \partial_i^0`. -/
 @[expose] def normalizedComplex : ChainComplex (ModuleCat.{v} R) ℕ :=
   ChainComplex.of (fun n ↦ ModuleCat.of R (A.normalized n))
     (fun n ↦ ModuleCat.ofHom (A.normalizedBoundary n)) fun n ↦ by
       ext x
       simp
 
-/-- The **degeneracy quotient complex**: the quotient of the cubical boundary complex by the
+/-- The *degeneracy quotient complex*: the quotient of the cubical boundary complex by the
 degenerate cubes. -/
 @[expose] def degeneracyQuotientComplex : ChainComplex (ModuleCat.{v} R) ℕ :=
   ChainComplex.of (fun n ↦ ModuleCat.of R (A.X n ⧸ A.degenerate n))
@@ -488,8 +498,8 @@ theorem degeneracyQuotientComplexπ_f_apply (n : ℕ) (x : A.X n) :
     A.degeneracyQuotientComplexπ.f n x = Submodule.Quotient.mk x :=
   (rfl)
 
-/-- The linear equivalence between the normalized `n`-cubes and the `n`-cubes modulo degenerate
-ones, induced by the inclusion. -/
+/-- The linear equivalence between the normalized {lean}`n`-cubes and the {lean}`n`-cubes modulo
+degenerate ones, induced by the inclusion. -/
 def normalizedEquivDegeneracyQuotient (n : ℕ) : A.normalized n ≃ₗ[R] A.X n ⧸ A.degenerate n :=
   (Submodule.quotientEquivOfIsCompl _ _ (A.isCompl_normalized_degenerate n).symm).symm
 
@@ -498,7 +508,7 @@ theorem normalizedEquivDegeneracyQuotient_apply (n : ℕ) (x : A.normalized n) :
     A.normalizedEquivDegeneracyQuotient n x = Submodule.Quotient.mk (x : A.X n) :=
   (rfl)
 
-/-- The inverse of `normalizedEquivDegeneracyQuotient` is induced by the normalization
+/-- The inverse of {name}`normalizedEquivDegeneracyQuotient` is induced by the normalization
 projector. -/
 @[simp]
 theorem normalizedEquivDegeneracyQuotient_symm_mk (n : ℕ) (x : A.X n) :
@@ -507,7 +517,7 @@ theorem normalizedEquivDegeneracyQuotient_symm_mk (n : ℕ) (x : A.X n) :
   rw [LinearEquiv.symm_apply_eq, normalizedEquivDegeneracyQuotient_apply]
   exact (Submodule.Quotient.eq _).2 (A.sub_normalize_mem_degenerate n x)
 
-/-- The **normalized complex is isomorphic to the degeneracy quotient complex**, by the inclusion
+/-- The *normalized complex is isomorphic to the degeneracy quotient complex*, by the inclusion
 of the normalized cubes followed by the projection to the quotient by the degenerate cubes. -/
 def normalizedComplexIsoDegeneracyQuotient :
     A.normalizedComplex ≅ A.degeneracyQuotientComplex :=
@@ -531,7 +541,7 @@ theorem normalizedComplexIsoDegeneracyQuotient_hom :
   ext n : 1
   rfl
 
-/-- The inverse of `normalizedComplexIsoDegeneracyQuotient` is induced by the normalization
+/-- The inverse of {name}`normalizedComplexIsoDegeneracyQuotient` is induced by the normalization
 projector. -/
 @[simp]
 theorem normalizedComplexIsoDegeneracyQuotient_inv_f_mk (n : ℕ) (x : A.X n) :
@@ -568,7 +578,7 @@ theorem Hom.f_normalize (φ : A ⟶ B) (n : ℕ) (x : A.X n) :
   congr($(normalize_comp_of_le (φ.f n) (fun _ ↦ φ.f_mem_normalized)
     fun _ ↦ φ.f_mem_degenerate) x).symm
 
-/-- The **normalized cubical complex functor**, sending a cubical module to its normalized
+/-- The *normalized cubical complex functor*, sending a cubical module to its normalized
 cubical complex. -/
 @[expose] def normalizedComplexFunctor :
     CubicalModule.{v} R ⥤ ChainComplex (ModuleCat.{v} R) ℕ where
@@ -588,7 +598,7 @@ theorem normalizedComplexFunctor_map_f_apply (φ : A ⟶ B) (n : ℕ) (x : A.nor
     (normalizedComplexFunctor.map φ).f n x = ⟨φ.f n x, φ.f_mem_normalized x.property⟩ :=
   (rfl)
 
-/-- The **degeneracy quotient complex functor**, sending a cubical module to the quotient of its
+/-- The *degeneracy quotient complex functor*, sending a cubical module to the quotient of its
 cubical boundary complex by the degenerate cubes. -/
 @[expose] def degeneracyQuotientComplexFunctor :
     CubicalModule.{v} R ⥤ ChainComplex (ModuleCat.{v} R) ℕ where
@@ -640,7 +650,8 @@ theorem degeneracyQuotientComplexFunctorπ_app :
     degeneracyQuotientComplexFunctorπ.app A = A.degeneracyQuotientComplexπ :=
   (rfl)
 
-/-- The isomorphism `normalizedComplexIsoDegeneracyQuotient`, natural in the cubical module. -/
+/-- The isomorphism {name}`normalizedComplexIsoDegeneracyQuotient`, natural in the cubical module.
+-/
 def normalizedComplexFunctorIsoDegeneracyQuotient :
     normalizedComplexFunctor ≅ degeneracyQuotientComplexFunctor (R := R) :=
   NatIso.ofComponents (fun A ↦ A.normalizedComplexIsoDegeneracyQuotient) fun φ ↦ by
@@ -665,7 +676,7 @@ section const
 variable (M : ModuleCat.{v} R)
 
 /-- A constant cubical module has no nonzero normalized cubes in positive degrees, so its
-normalized complex is concentrated in degree `0`. -/
+normalized complex is concentrated in degree $`0`. -/
 @[simp]
 theorem const_normalized_succ (n : ℕ) : (const M).normalized (n + 1) = ⊥ := by
   ext x

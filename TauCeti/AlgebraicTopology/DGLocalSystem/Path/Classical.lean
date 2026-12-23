@@ -8,56 +8,62 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Homotopic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the basepoint of a classical local system is parallel transport
 
-A classical local system `L` on a space `X` is a DG local system at every point `a`: its fiber
-`L_a`, concentrated in degree zero, on which a chain of Moore loops at `a` acts through its
-degree-zero part in the group ring of `π₁(X, a)` (`TauCeti.classicalDGLocalSystem`). Changing the
-basepoint to `b` tensors this DG local system with the chain bimodule `C_*(P_{a→b} X)` of Moore
-paths from `a` to `b`. This file shows that the result is the DG local system of `L` at `b`, the
-fiber `L_b` with its own monodromy, up to a specified quasi-isomorphism.
+A classical local system $`L` on a space $`X` is a DG local system at every point $`a`: its fiber
+$`L_a`, concentrated in degree zero, on which a chain of Moore loops at $`a` acts through its
+degree-zero part in the group ring of $`\pi_1(X, a)` ({name}`TauCeti.classicalDGLocalSystem`).
+Changing the basepoint to $`b` tensors this DG local system with the chain bimodule
+$`C_*(P_{a\to b} X)` of Moore paths from $`a` to $`b`. This file shows that the result is the DG
+local system of $`L` at $`b`, the fiber $`L_b` with its own monodromy, up to a specified
+quasi-isomorphism.
 
-The comparison is parallel transport. A `0`-chain of Moore paths from `a` to `b` transports
-`L_a` to `L_b` along the homotopy class of each of its paths, and chains of positive dimension act
-by zero (`TauCeti.pathChainTransport`). Boundaries of `1`-chains act by zero, since the two ends
-of a path in the space of Moore paths are homotopic paths
-(`TauCeti.pathChainTransport_cubicalChainModuleDifferential`), and transport is compatible with
-the Moore loops acting by concatenation at either end, which act on the fibers by monodromy. So
-`m ⊗ c ↦ c(m)` is a morphism of DG local systems at `b`,
-`L_a ⊗_{C_*(Ω_a X)} C_*(P_{a→b} X) → L_b` (`TauCeti.tensorPathChainTransport`), which sends
-`m ⊗ [δ]` to the transport of `m` along `δ`
-(`TauCeti.tensorPathChainTransport_tmul_pathChainPoint`).
+The comparison is parallel transport. A $`0`-chain of Moore paths from $`a` to $`b` transports
+$`L_a` to $`L_b` along the homotopy class of each of its paths, and chains of positive dimension act
+by zero ({forward}`TauCeti.pathChainTransport`). Boundaries of $`1`-chains act by zero, since the
+two ends of a path in the space of Moore paths are homotopic paths
+({forward}`TauCeti.pathChainTransport_cubicalChainModuleDifferential`), and transport is compatible
+with the Moore loops acting by concatenation at either end, which act on the fibers by monodromy. So
+$`m \otimes c \mapsto c(m)` is a morphism of DG local systems at $`b`,
+$`L_a \otimes_{C_*(\Omega_a X)} C_*(P_{a\to b} X) \to L_b`
+({forward}`TauCeti.tensorPathChainTransport`), which sends $`m \otimes [\delta]` to the transport of
+$`m` along $`\delta` ({forward}`TauCeti.tensorPathChainTransport_tmul_pathChainPoint`).
 
-It is a quasi-isomorphism as soon as `a` and `b` are joined by a path, say by a Moore path `δ`
-(`TauCeti.tensorPathChainTransport_isQuasiIso`). The tensor product is a homotopy retract of
-`L_a`, through `m ⊗ c ↦ m · ρ_δ(c)` and `m ↦ m ⊗ [δ]` (the general change of basepoint,
-`TauCeti.tensorPathChainPoint_tensorPathChainAct`), and under this retraction the comparison is
-transport along `δ`, an isomorphism `L_a ≅ L_b`. For `b = a`, the comparison is the isomorphism
-`L_a ⊗ C_*(P_{a→a} X) ≅ L_a` of the unit law of basepoint change
-(`TauCeti.tensorPathChainTransport_eq_tensorPathChainAct_one`).
+It is a quasi-isomorphism as soon as $`a` and $`b` are joined by a path, say by a Moore path
+$`\delta` ({forward}`TauCeti.tensorPathChainTransport_isQuasiIso`). The tensor product is a homotopy
+retract of $`L_a`, through $`m \otimes c \mapsto m \cdot \rho_{\delta}(c)` and
+$`m \mapsto m \otimes [\delta]` (the general change of basepoint,
+{name}`TauCeti.tensorPathChainPoint_tensorPathChainAct`), and under this retraction the comparison
+is transport along $`\delta`, an isomorphism $`L_a \cong L_b`. For $`b = a`, the comparison is the
+isomorphism $`L_a \otimes C_*(P_{a\to a} X) \cong L_a` of the unit law of basepoint change
+({forward}`TauCeti.tensorPathChainTransport_eq_tensorPathChainAct_one`).
 
 ## Main definitions
 
-* `TauCeti.pathChainTransport`: parallel transport along the chains of Moore paths from `a` to
-  `b`, as a linear map from these chains to the linear maps `L_a → L_b`.
-* `TauCeti.tensorPathChainTransport`: the morphism of DG local systems
-  `L_a ⊗ C_*(P_{a→b} X) → L_b`, `m ⊗ c ↦ c(m)`.
+* {forward}`TauCeti.pathChainTransport`: parallel transport along the chains of Moore paths from
+  $`a` to $`b`, as a linear map from these chains to the linear maps $`L_a \to L_b`.
+* {forward}`TauCeti.tensorPathChainTransport`: the morphism of DG local systems
+  $`L_a \otimes C_*(P_{a\to b} X) \to L_b`, $`m \otimes c \mapsto c(m)`.
 
 ## Main results
 
-* `TauCeti.pathChainTransport_cubicalChainModuleDifferential`: transport vanishes on boundaries.
-* `TauCeti.pathChainTransport_smul`, `TauCeti.pathChainTransport_op_smul`: transport is
-  compatible with the actions of the Moore loops at both ends, reduced to point chains by
-  `TauCeti.pathChainTransport_pathChainPoint_leftAct` and
-  `TauCeti.pathChainTransport_pathChainPoint_rightAct`.
-* `TauCeti.tensorPathChainTransport_isQuasiIso`: within a path component, changing the basepoint
-  of a classical local system is transport, up to quasi-isomorphism.
-* `TauCeti.transport_comp_tensorPathChainAct`: under the retraction of the change of basepoint
-  along a Moore path `δ`, the comparison is transport along `δ`.
-* `TauCeti.tensorPathChainTransport_eq_tensorPathChainAct_one`: for `b = a`, the comparison is the
-  unit isomorphism of basepoint change.
+* {forward}`TauCeti.pathChainTransport_cubicalChainModuleDifferential`: transport vanishes on
+  boundaries.
+* {forward}`TauCeti.pathChainTransport_smul`, {forward}`TauCeti.pathChainTransport_op_smul`:
+  transport is compatible with the actions of the Moore loops at both ends, reduced to point chains
+  by {forward}`TauCeti.pathChainTransport_pathChainPoint_leftAct` and
+  {forward}`TauCeti.pathChainTransport_pathChainPoint_rightAct`.
+* {forward}`TauCeti.tensorPathChainTransport_isQuasiIso`: within a path component, changing the
+  basepoint of a classical local system is transport, up to quasi-isomorphism.
+* {forward}`TauCeti.transport_comp_tensorPathChainAct`: under the retraction of the change of
+  basepoint along a Moore path $`\delta`, the comparison is transport along $`\delta`.
+* {forward}`TauCeti.tensorPathChainTransport_eq_tensorPathChainAct_one`: for $`b = a`, the
+  comparison is the unit isomorphism of basepoint change.
 
 ## References
 
@@ -80,8 +86,8 @@ variable {R : Type u} [CommRing R] {X : TopCat.{u}} {a b : X}
 
 section Transport
 
-/-- The degree-zero part of `pathChainTransport`: a formal combination of Moore paths from `a` to
-`b` transports `L_a` to `L_b` along the homotopy classes of its paths. -/
+/-- The degree-zero part of {forward}`pathChainTransport`: a formal combination of Moore paths from
+{lean}`a` to {lean}`b` transports $`L_a` to $`L_b` along the homotopy classes of its paths. -/
 private def pathChainTransportZero :
     NormalizedCubicalChain (MoorePathBetween X a b) R 0 →ₗ[R]
       L.obj (FundamentalGroupoid.mk a) →ₗ[R] L.obj (FundamentalGroupoid.mk b) :=
@@ -89,7 +95,7 @@ private def pathChainTransportZero :
       (LocalCoefficientSystem.transport L (Path.Homotopic.Quotient.mk γ.toPath)).toLinearMap) ∘ₗ
     (zeroEquiv (MoorePathBetween X a b) R).toLinearMap
 
-/-- The components of `pathChainTransport`: transport on `0`-chains, zero in positive
+/-- The components of {forward}`pathChainTransport`: transport on $`0`-chains, zero in positive
 dimensions. -/
 private def pathChainTransportComponent : ∀ n : ℕ,
     NormalizedCubicalChain (MoorePathBetween X a b) R n →ₗ[R]
@@ -97,15 +103,15 @@ private def pathChainTransportComponent : ∀ n : ℕ,
   | 0 => pathChainTransportZero L
   | _ + 1 => 0
 
-/-- **Parallel transport along chains of Moore paths**: a `0`-chain of Moore paths from `a` to
-`b` transports the fiber `L_a` to `L_b` along the homotopy classes of its paths, and chains of
-positive dimension act by zero. -/
+/-- *Parallel transport along chains of Moore paths*: a $`0`-chain of Moore paths from {lean}`a` to
+{lean}`b` transports the fiber $`L_a` to $`L_b` along the homotopy classes of its paths, and chains
+of positive dimension act by zero. -/
 def pathChainTransport :
     cubicalChainModule (MoorePathBetween X a b) (MooreLoopSpace X b) R →ₗ[R]
       L.obj (FundamentalGroupoid.mk a) →ₗ[R] L.obj (FundamentalGroupoid.mk b) :=
   cubicalChainModuleDesc (pathChainTransportComponent L)
 
-/-- The `0`-chain of a `0`-cube of Moore paths transports along the homotopy class of its path. -/
+/-- The $`0`-chain of a $`0`-cube of Moore paths transports along the homotopy class of its path. -/
 theorem pathChainTransport_lof_zero_ofCube (c : SingularCube (MoorePathBetween X a b) 0) :
     pathChainTransport L (cubicalChainModuleLof _ _ R 0 (ofCube _ R c)) =
       (LocalCoefficientSystem.transport L
@@ -113,7 +119,7 @@ theorem pathChainTransport_lof_zero_ofCube (c : SingularCube (MoorePathBetween X
   rw [SingularCube.eq_point c]
   simp [pathChainTransport, pathChainTransportComponent, pathChainTransportZero]
 
-/-- **The `0`-chain of a Moore path transports along its homotopy class.** -/
+/-- *The $`0`-chain of a Moore path transports along its homotopy class.* -/
 @[simp]
 theorem pathChainTransport_pathChainPoint (γ : MoorePathBetween X a b) :
     pathChainTransport L (pathChainPoint R γ) =
@@ -136,7 +142,7 @@ theorem pathChainTransport_eq_zero_of_mem {i : ℤ} (hi : i ≠ 0)
   · obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := Nat.exists_eq_succ_of_ne_zero (by omega)
     exact pathChainTransport_lof_succ L k c
 
-/-- The two ends of a `1`-cube of Moore paths have the same transport, since they are joined by
+/-- The two ends of a $`1`-cube of Moore paths have the same transport, since they are joined by
 a path in the space of Moore paths. -/
 private theorem pathChainTransportZero_boundary_ofCube
     (c : SingularCube (MoorePathBetween X a b) 1) :
@@ -151,8 +157,8 @@ private theorem pathChainTransportZero_boundary_ofCube
     Quotient.sound (MoorePathBetween.homotopic_toPath_of_joined hjoined)
   simp [pathChainTransportZero, SingularCube.face_eq_point, h]
 
-/-- **Transport vanishes on boundaries**: the two ends of a path in the space of Moore paths from
-`a` to `b` are homotopic paths, so they transport alike. -/
+/-- *Transport vanishes on boundaries*: the two ends of a path in the space of Moore paths from
+{lean}`a` to {lean}`b` are homotopic paths, so they transport alike. -/
 @[simp]
 theorem pathChainTransport_cubicalChainModuleDifferential
     (x : cubicalChainModule (MoorePathBetween X a b) (MooreLoopSpace X b) R) :
@@ -173,8 +179,8 @@ theorem pathChainTransport_cubicalChainModuleDifferential
             pathChainTransportZero_boundary_ofCube L c
       · exact pathChainTransport_lof_succ L j _
 
-/-- The `0`-chain of a Moore loop `ω` at `a` followed by a Moore path `γ` transports along `γ`
-after transport along `ω`. -/
+/-- The $`0`-chain of a Moore loop {lean}`ω` at {lean}`a` followed by a Moore path {lean}`γ`
+transports along {lean}`γ` after transport along {lean}`ω`. -/
 theorem pathChainTransport_pathChainPoint_leftAct (ω : MooreLoopSpace X a)
     (γ : MoorePathBetween X a b) :
     pathChainTransport L (pathChainPoint R (MoorePathBetween.leftAct ω γ)) =
@@ -185,8 +191,8 @@ theorem pathChainTransport_pathChainPoint_leftAct (ω : MooreLoopSpace X a)
     Path.Homotopic.Quotient.mk_trans, LocalCoefficientSystem.transport_trans,
     LinearEquiv.coe_trans]
 
-/-- The `0`-chain of a Moore path `γ` followed by a Moore loop `ω` at `b` transports along `ω`
-after transport along `γ`. -/
+/-- The $`0`-chain of a Moore path {lean}`γ` followed by a Moore loop {lean}`ω` at {lean}`b`
+transports along {lean}`ω` after transport along {lean}`γ`. -/
 theorem pathChainTransport_pathChainPoint_rightAct (γ : MoorePathBetween X a b)
     (ω : MooreLoopSpace X b) :
     pathChainTransport L (pathChainPoint R (MoorePathBetween.rightAct γ ω)) =
@@ -197,8 +203,9 @@ theorem pathChainTransport_pathChainPoint_rightAct (γ : MoorePathBetween X a b)
     Path.Homotopic.Quotient.mk_trans, LocalCoefficientSystem.transport_trans,
     LinearEquiv.coe_trans]
 
-/-- **Transport is compatible with the loops at `a`**: a chain of Moore loops at `a` acting in
-front of a chain of paths acts, after transport, on the fiber `L_a` before it, by monodromy. -/
+/-- *Transport is compatible with the loops at {lean}`a`*: a chain of Moore loops at {lean}`a`
+acting in front of a chain of paths acts, after transport, on the fiber $`L_a` before it, by
+monodromy. -/
 theorem pathChainTransport_smul (α : loopChainAlgebra X a R)
     (x : cubicalChainModule (MoorePathBetween X a b) (MooreLoopSpace X b) R) :
     pathChainTransport L (α • x) = pathChainTransport L x ∘ₗ classicalAction L (op α) := by
@@ -235,8 +242,8 @@ theorem pathChainTransport_smul (α : loopChainAlgebra X a R)
       · rw [pathChainTransport_eq_zero_of_mem L (by omega) (cubicalChainModuleLof_mem _),
           classicalAction_lof_succ, LinearMap.comp_zero]
 
-/-- **Transport is compatible with the loops at `b`**: a chain of Moore loops at `b` acting behind
-a chain of paths acts, after transport, on the fiber `L_b` after it, by monodromy. -/
+/-- *Transport is compatible with the loops at {lean}`b`*: a chain of Moore loops at {lean}`b`
+acting behind a chain of paths acts, after transport, on the fiber $`L_b` after it, by monodromy. -/
 theorem pathChainTransport_op_smul (β : loopChainAlgebra X b R)
     (x : cubicalChainModule (MoorePathBetween X a b) (MooreLoopSpace X b) R) :
     pathChainTransport L (op β • x) = classicalAction L (op β) ∘ₗ pathChainTransport L x := by
@@ -280,20 +287,22 @@ section Tensor
 
 open BalancedTensorProduct DGRightModuleCat
 
-/-- The right action of the loop chains at `b` on `L_a ⊗ C_*(P_{a→b} X)`, which instance search
-does not see through the carrier of the tensor product. -/
+/-- The right action of the loop chains at {lean}`b` on $`L_a \otimes C_*(P_{a\to b} X)`, which
+instance search does not see through the carrier of the tensor product. -/
 local instance :
     Module (loopChainAlgebra X b R)ᵐᵒᵖ
       (tensorBimoduleObj (classicalDGLocalSystem a L) (pathChainBimodule X a b R)) :=
   (tensorBimoduleObj (classicalDGLocalSystem a L) (pathChainBimodule X a b R)).moduleOp
 
-/-- The ground ring and the loop chains at `b` act compatibly on `L_a ⊗ C_*(P_{a→b} X)`. -/
+/-- The ground ring and the loop chains at {lean}`b` act compatibly on
+$`L_a \otimes C_*(P_{a\to b} X)`. -/
 local instance :
     IsScalarTower R (loopChainAlgebra X b R)ᵐᵒᵖ
       (tensorBimoduleObj (classicalDGLocalSystem a L) (pathChainBimodule X a b R)) :=
   (tensorBimoduleObj (classicalDGLocalSystem a L) (pathChainBimodule X a b R)).scalarTower
 
-/-- The loop chains at `b` act on `L_a ⊗ C_*(P_{a→b} X)` compatibly with the gradings. -/
+/-- The loop chains at {lean}`b` act on $`L_a \otimes C_*(P_{a\to b} X)` compatibly with the
+gradings. -/
 local instance :
     SetLike.GradedSMul
       (InternalGrading.ofDecomposition (cubicalChainGrading (MooreLoopSpace X b) R)).opposite.piece
@@ -308,7 +317,8 @@ local instance :
   rw [InternalGrading.ofDecomposition_piece]
   exact (classicalDGLocalSystem a L).gradedSMul
 
-/-- `m ⊗ c ↦ c(m)` on `L_a ⊗ C_*(P_{a→b} X)`, transporting `m` along the chain of paths `c`. -/
+/-- $`m \otimes c \mapsto c(m)` on $`L_a \otimes C_*(P_{a\to b} X)`, transporting $`m` along the
+chain of paths $`c`. -/
 private def tensorPathChainTransportLinearMap :
     tensorBimoduleObj (classicalDGLocalSystem a L) (pathChainBimodule X a b R) →ₗ[R]
       L.obj (FundamentalGroupoid.mk b) :=
@@ -325,7 +335,7 @@ private theorem tensorPathChainTransportLinearMap_tmul (m : classicalDGLocalSyst
       pathChainTransport L c m :=
   lift_tmul _ _ m c
 
-/-- The comparison vanishes on the image of the differential: every element of `L_a` lies in
+/-- The comparison vanishes on the image of the differential: every element of $`L_a` lies in
 degree zero with zero differential, and transport vanishes on boundaries of chains of paths. -/
 private theorem tensorPathChainTransportLinearMap_differential
     (z : tensorBimoduleObj (classicalDGLocalSystem a L) (pathChainBimodule X a b R)) :
@@ -348,9 +358,9 @@ private theorem tensorPathChainTransportLinearMap_differential
   rw [map_zero, zero_add]
   exact smul_zero _
 
-/-- **Changing the basepoint of a classical local system is parallel transport**: the morphism of
-DG local systems at `b`, `L_a ⊗ C_*(P_{a→b} X) → L_b`, `m ⊗ c ↦ c(m)`, transporting `m` along the
-chain of paths `c`. -/
+/-- *Changing the basepoint of a classical local system is parallel transport*: the morphism of DG
+local systems at {lean}`b`, $`L_a \otimes C_*(P_{a\to b} X) \to L_b`, $`m \otimes c \mapsto c(m)`,
+transporting $`m` along the chain of paths $`c`. -/
 def tensorPathChainTransport :
     DGRightModuleHom
       (tensorBimoduleObj (classicalDGLocalSystem a L) (pathChainBimodule X a b R)).isDGRightModule
@@ -395,15 +405,16 @@ theorem tensorPathChainTransport_tmul (m : classicalDGLocalSystem a L)
     tensorPathChainTransport L (tmul R (loopChainAlgebra X a R) m c) = pathChainTransport L c m :=
   tensorPathChainTransportLinearMap_tmul L m c
 
-/-- `m ⊗ [δ]` goes to the transport of `m` along `δ`. -/
+/-- $`m \otimes [\delta]` goes to the transport of {lean}`m` along {lean}`δ`. -/
 theorem tensorPathChainTransport_tmul_pathChainPoint (δ : MoorePathBetween X a b)
     (m : classicalDGLocalSystem a L) :
     tensorPathChainTransport L (tmul R (loopChainAlgebra X a R) m (pathChainPoint R δ)) =
       LocalCoefficientSystem.transport L (Path.Homotopic.Quotient.mk δ.toPath) m := by
   rw [tensorPathChainTransport_tmul, pathChainTransport_pathChainPoint, LinearEquiv.coe_toLinearMap]
 
-/-- On the fiber `L_a`, the loop `ρ_δ(c)` acts by transport along `c` followed by transport back
-along `δ`: transport along `δ` after the action of `ρ_δ(c)` is transport along `c`. -/
+/-- On the fiber $`L_a`, the loop $`\rho_{\delta}(c)` acts by transport along {lean}`c` followed by
+transport back along {lean}`δ`: transport along {lean}`δ` after the action of $`\rho_{\delta}(c)` is
+transport along {lean}`c`. -/
 private theorem transport_comp_classicalAction_pathChainToLoopChain (δ : MoorePathBetween X a b)
     (c : cubicalChainModule (MoorePathBetween X a b) (MooreLoopSpace X b) R) :
     (LocalCoefficientSystem.transport L (Path.Homotopic.Quotient.mk δ.toPath)).toLinearMap ∘ₗ
@@ -444,10 +455,12 @@ private theorem transport_comp_classicalAction_pathChainToLoopChain (δ : MooreP
           ← LinearEquiv.coe_trans, ← LocalCoefficientSystem.transport_trans, hclass]
     · rw [classicalAction_lof_succ, pathChainTransport_lof_succ, LinearMap.comp_zero]
 
-/-- **The comparison is transport along a path, after the retraction of the change of
-basepoint**: for a Moore path `δ` from `a` to `b`, following `m ⊗ c ↦ m · ρ_δ(c)` into `L_a` by
-transport along `δ` is `m ⊗ c ↦ c(m)`. On a path `σ`, the loop `ρ_δ(σ) = σ ⋆ δ⁻¹` acts by
-transport along it, and transport along `δ` then gives transport along `σ`. -/
+/-- *The comparison is transport along a path, after the retraction of the change of basepoint*: for
+a Moore path {lean}`δ` from {lean}`a` to {lean}`b`, following
+$`m \otimes c \mapsto m \cdot \rho_{\delta}(c)` into $`L_a` by transport along {lean}`δ` is
+$`m \otimes c \mapsto c(m)`. On a path $`\sigma`, the loop
+$`\rho_{\delta}(\sigma) = \sigma \star \delta^{-1}` acts by transport along it, and transport along
+{lean}`δ` then gives transport along $`\sigma`. -/
 theorem transport_comp_tensorPathChainAct (δ : MoorePathBetween X a b) :
     (LocalCoefficientSystem.transport L (Path.Homotopic.Quotient.mk δ.toPath)).toLinearMap ∘ₗ
         tensorPathChainAct (classicalDGLocalSystem a L) δ =
@@ -465,9 +478,11 @@ theorem transport_comp_tensorPathChainAct (δ : MoorePathBetween X a b) :
     (tensorPathChainAct_tmul (classicalDGLocalSystem a L) δ m c)).trans ?_
   exact LinearMap.congr_fun (transport_comp_classicalAction_pathChainToLoopChain L δ c) m
 
-/-- **For `b = a` the comparison is the unit isomorphism of basepoint change**: on
-`L_a ⊗ C_*(P_{a→a} X)` it is `m ⊗ c ↦ m · ρ(c)`, reading chains of paths from `a` to itself as
-chains of loops, the underlying map of the isomorphism `TauCeti.tensorPathChainOneIso`. -/
+/-- *For $`b = a` the comparison is the unit isomorphism of basepoint change*: on
+$`L_a \otimes C_*(P_{a\to a} X)` it is $`m \otimes c \mapsto m \cdot \rho(c)`, reading chains of
+paths from {lean}`a` to itself as chains of loops, the underlying map of the isomorphism
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.Unit")}`TauCeti.tensorPathChainOneIso`.
+-/
 theorem tensorPathChainTransport_eq_tensorPathChainAct_one
     (z : tensorBimoduleObj (classicalDGLocalSystem a L) (pathChainBimodule X a a R)) :
     tensorPathChainTransport L z =
@@ -479,11 +494,11 @@ theorem tensorPathChainTransport_eq_tensorPathChainAct_one
     LocalCoefficientSystem.transport_refl] at h
   exact h.symm
 
-/-- **Within a path component, changing the basepoint of a classical local system is transport,
-up to quasi-isomorphism**: if a path joins `a` to `b`, the comparison
-`L_a ⊗ C_*(P_{a→b} X) → L_b`, `m ⊗ c ↦ c(m)`, is a quasi-isomorphism of DG local systems at `b`.
-The tensor product is a homotopy retract of `L_a`, and under the retraction the comparison is
-transport along the path, an isomorphism. -/
+/-- *Within a path component, changing the basepoint of a classical local system is transport, up to
+quasi-isomorphism*: if a path joins {lean}`a` to {lean}`b`, the comparison
+$`L_a \otimes C_*(P_{a\to b} X) \to L_b`, $`m \otimes c \mapsto c(m)`, is a quasi-isomorphism of DG
+local systems at {lean}`b`. The tensor product is a homotopy retract of $`L_a`, and under the
+retraction the comparison is transport along the path, an isomorphism. -/
 theorem tensorPathChainTransport_isQuasiIso (h : Joined a b) :
     (tensorPathChainTransport (a := a) (b := b) L).IsQuasiIso := by
   obtain ⟨δ⟩ := nonempty_moorePathBetween_iff.2 h

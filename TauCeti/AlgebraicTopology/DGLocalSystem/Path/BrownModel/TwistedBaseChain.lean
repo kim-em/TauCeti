@@ -12,73 +12,81 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Pushf
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Support
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Support
 import TauCeti.Topology.PathSpace.Moore.Comparison.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted base chains of a Brown model
 
-Let `L` be a classical local system on a pointed space `(X, b)`, with fibre `L_b` at `b`. The chains
-`C_*(P_b X; R)` on the Moore paths starting at `b` push forward to the cubical chains of `X` with
-coefficients in `L` along the end point map `P_b X → X`: the based path space is contractible, so a
-coefficient `a ∈ L_b` transports along the end point of any path in `P_b X` from the constant path
-to the origin of a cube. This is the **twisted end point push-forward**
-(`TauCeti.twistedEndpointPushforward`), in each dimension `n` a bilinear map
+Let $`L` be a classical local system on a pointed space $`(X, b)`, with fibre $`L_b` at $`b`. The
+chains $`C_*(P_b X; R)` on the Moore paths starting at $`b` push forward to the cubical chains of
+$`X` with coefficients in $`L` along the end point map $`P_b X \to X`: the based path space is
+contractible, so a coefficient $`a \in L_b` transports along the end point of any path in $`P_b X`
+from the constant path to the origin of a cube. This is the *twisted end point push-forward*
+({forward}`TauCeti.twistedEndpointPushforward`), in each dimension $`n` a bilinear map
 
-`C_*(P_b X; R) × L_b → C_n(X; L)`.
+$`C_*(P_b X; R) \times L_b \to C_n(X; L)`.
 
-It commutes with the boundaries (`TauCeti.boundary_twistedEndpointPushforward`), and it is
-balanced over the loop chains: a chain `α` on the Moore loops at `b`, acting on the paths by
+It commutes with the boundaries ({forward}`TauCeti.boundary_twistedEndpointPushforward`), and it is
+balanced over the loop chains: a chain $`\alpha` on the Moore loops at $`b`, acting on the paths by
 concatenation in front, can be moved to the coefficient, where it acts through its degree-zero part
-by the monodromy of `L` (`TauCeti.twistedEndpointPushforward_smul`),
+by the monodromy of $`L` ({forward}`TauCeti.twistedEndpointPushforward_smul`),
 
-`ev_*(α · c, a) = ev_*(c, a · α)`.
+$`\operatorname{ev}_*(\alpha \cdot c, a) = \operatorname{ev}_*(c, a \cdot \alpha)`.
 
-Indeed a loop `ω` concatenated in front of a path does not move its end point, and the coefficient
-is then transported along `ω` first. A chain of positive dimension on the loops pushes forward to
-degenerate cubes, which vanish in the normalized chains.
+Indeed a loop $`\omega` concatenated in front of a path does not move its end point, and the
+coefficient is then transported along $`\omega` first. A chain of positive dimension on the loops
+pushes forward to degenerate cubes, which vanish in the normalized chains.
 
-For a Brown model `M` at `b` (`TauCeti.BrownModel`), with twisting cocycle `m` and comparison
-`g : K_m → C_*(P_b X; R)`, the **twisted base chain** of a generator `x` with coefficient `a`
-(`TauCeti.BrownModel.twistedBaseChain`) is `e_x^a = ev_*(g(x), a)`. It vanishes outside the
-dimension of `x` (`TauCeti.BrownModel.twistedBaseChain_eq_zero`), and the equation
-`g(m_x) = ∂ g(x)` of the model gives
-(`TauCeti.BrownModel.boundary_twistedBaseChain`)
+For a Brown model $`M` at $`b` ({name}`TauCeti.BrownModel`), with twisting cocycle $`m` and
+comparison $`g : K_m \to C_*(P_b X; R)`, the *twisted base chain* of a generator $`x` with
+coefficient $`a` ({forward}`TauCeti.BrownModel.twistedBaseChain`) is
+$`e_x^a = \operatorname{ev}_*(g(x), a)`. It vanishes outside the dimension of $`x`
+({forward}`TauCeti.BrownModel.twistedBaseChain_eq_zero`), and the equation $`g(m_x) = \partial g(x)`
+of the model gives ({forward}`TauCeti.BrownModel.boundary_twistedBaseChain`)
 
-`∂ e_x^a = ∑_y e_y^{a · m_{x,y}}`,
+$`\partial e_x^a = \sum_y e_y^{a \cdot m_{x,y}}`,
 
-where `m_{x,y}` acts on `L_b` through its degree-zero part in the group ring of `π₁(X, b)`. So
-`x ⊗ a ↦ e_x^a` is a chain map from the twisted complex of the classical DG local system of `L`
-(`TauCeti.classicalDGLocalSystem`), on the coefficient vectors `P →₀ L_b`, to the cubical chains of
-`X` with coefficients in `L` (`TauCeti.BrownModel.boundary_twistedBaseChainMap`). It is the
-counterpart with local coefficients of the base chain `x ↦ e_x` of `TauCeti.BrownModel.baseChain`,
-whose boundary coefficients are the augmentations `ε(m_{x,y})`.
+where $`m_{x,y}` acts on $`L_b` through its degree-zero part in the group ring of $`\pi_1(X, b)`. So
+$`x \otimes a \mapsto e_x^a` is a chain map from the twisted complex of the classical DG local
+system of $`L` ({name}`TauCeti.classicalDGLocalSystem`), on the coefficient vectors the finitely
+supported functions $`P \to L_b`, to the cubical chains of $`X` with coefficients in $`L`
+({forward}`TauCeti.BrownModel.boundary_twistedBaseChainMap`). It is the counterpart with local
+coefficients of the base chain $`x \mapsto e_x` of {name}`TauCeti.BrownModel.baseChain`, whose
+boundary coefficients are the augmentations $`\varepsilon(m_{x,y})`.
 
 This chain map is the comparison between the twisted complex of a Brown model with classical
-coefficients and the chains of `X` with local coefficients. This file does not show that it is a
+coefficients and the chains of $`X` with local coefficients. This file does not show that it is a
 quasi-isomorphism.
 
 ## Main definitions
 
-* `TauCeti.twistedEndpointPushforward L H n`: the twisted end point push-forward
-  `C_*(P_b X; R) → Hom(L_b, C_n(X; L))`.
-* `TauCeti.BrownModel.twistedBaseChain M L n x`: the twisted base chain `a ↦ e_x^a` of a generator.
-* `TauCeti.BrownModel.twistedBaseChainMap M L n`: its extension `P →₀ L_b → C_n(X; L)`.
+* {forward}`TauCeti.twistedEndpointPushforward` applied to $`L`, $`H` and $`n`: the twisted end
+  point push-forward $`C_*(P_b X; R) \to \operatorname{Hom}(L_b, C_n(X; L))`.
+* {forward}`TauCeti.BrownModel.twistedBaseChain` applied to $`M`, $`L`, $`n` and $`x`: the twisted
+  base chain $`a \mapsto e_x^a` of a generator.
+* {forward}`TauCeti.BrownModel.twistedBaseChainMap` applied to $`M`, $`L` and $`n`: its extension to
+  the finitely supported functions $`P \to L_b`, with values in $`C_n(X; L)`.
 
 ## Main results
 
-* `TauCeti.boundary_twistedEndpointPushforward`: the push-forward commutes with the boundaries.
-* `TauCeti.twistedEndpointPushforward_mem_supportedIn`: it sends chains supported over the preimage
-  of a subset to chains supported in that subset.
-* `TauCeti.twistedEndpointPushforward_smul`: it is balanced over the loop chains.
-* `TauCeti.BrownModel.boundary_twistedBaseChain`: `∂ e_x^a = ∑_y e_y^{a · m_{x,y}}`.
-* `TauCeti.BrownModel.boundary_twistedBaseChainMap`: the twisted base chains form a chain map from
-  the twisted complex of the classical DG local system.
+* {forward}`TauCeti.boundary_twistedEndpointPushforward`: the push-forward commutes with the
+  boundaries.
+* {forward}`TauCeti.twistedEndpointPushforward_mem_supportedIn`: it sends chains supported over the
+  preimage of a subset to chains supported in that subset.
+* {forward}`TauCeti.twistedEndpointPushforward_smul`: it is balanced over the loop chains.
+* {forward}`TauCeti.BrownModel.boundary_twistedBaseChain`:
+  $`\partial e_x^a = \sum_y e_y^{a \cdot m_{x,y}}`.
+* {forward}`TauCeti.BrownModel.boundary_twistedBaseChainMap`: the twisted base chains form a chain
+  map from the twisted complex of the classical DG local system.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3--4 and §7.1.
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter II.
 -/
 
@@ -99,10 +107,10 @@ variable {R : Type u} [CommRing R] {X : TopCat.{u}} {b : X}
 
 section Endpoint
 
-/-- The **twisted end point push-forward** in dimension `n`: a chain of dimension `n` on the Moore
-paths from `b` with a coefficient `a ∈ L_b` goes to its push-forward along the end point map, with
-`a` transported along the end points of paths from the constant path to the origins of its cubes.
-The chains of other dimensions go to `0`. -/
+/-- The *twisted end point push-forward* in dimension {lean}`n`: a chain of dimension {lean}`n` on
+the Moore paths from {lean}`b` with a coefficient $`a \in L_b` goes to its push-forward along the
+end point map, with $`a` transported along the end points of paths from the constant path to the
+origins of its cubes. The chains of other dimensions go to $`0`. -/
 def twistedEndpointPushforward (n : ℕ) :
     cubicalChainModule (MoorePathFrom X b) H R →ₗ[R]
       L.obj (FundamentalGroupoid.mk b) →ₗ[R] L.NormalizedTwistedCubicalChain n :=
@@ -113,8 +121,8 @@ def twistedEndpointPushforward (n : ℕ) :
 
 variable {L H}
 
-/-- On a chain of dimension `n`, the twisted end point push-forward is the twisted push-forward
-along the end point map from the constant path at `b`. -/
+/-- On a chain of dimension {lean}`n`, the twisted end point push-forward is the twisted
+push-forward along the end point map from the constant path at {lean}`b`. -/
 @[simp]
 theorem twistedEndpointPushforward_lof {n : ℕ} (c : NormalizedCubicalChain (MoorePathFrom X b) R n)
     (a : L.obj (FundamentalGroupoid.mk b)) :
@@ -123,7 +131,7 @@ theorem twistedEndpointPushforward_lof {n : ℕ} (c : NormalizedCubicalChain (Mo
         (L.map (eqToHom (congrArg FundamentalGroupoid.mk MoorePathFrom.endpoint_refl.symm)) a) := by
   simp [twistedEndpointPushforward]
 
-/-- The twisted end point push-forward in dimension `n` vanishes on the chains of every other
+/-- The twisted end point push-forward in dimension {lean}`n` vanishes on the chains of every other
 dimension. -/
 theorem twistedEndpointPushforward_lof_of_ne {m n : ℕ} (h : m ≠ n)
     (c : NormalizedCubicalChain (MoorePathFrom X b) R m) :
@@ -131,7 +139,7 @@ theorem twistedEndpointPushforward_lof_of_ne {m n : ℕ} (h : m ≠ n)
   ext a
   simp [twistedEndpointPushforward, DirectSum.component.of, h]
 
-/-- **The twisted end point push-forward commutes with the boundaries.** -/
+/-- *The twisted end point push-forward commutes with the boundaries.* -/
 theorem boundary_twistedEndpointPushforward (n : ℕ)
     (x : cubicalChainModule (MoorePathFrom X b) H R) (a : L.obj (FundamentalGroupoid.mk b)) :
     boundary L n (twistedEndpointPushforward L H (n + 1) x a) =
@@ -152,9 +160,9 @@ theorem boundary_twistedEndpointPushforward (n : ℕ)
           twistedEndpointPushforward_lof_of_ne hm]
         simp
 
-/-- **The twisted end point push-forward preserves supports**: a chain on the based path space
-supported over the preimage of a subset `S` under the end point map pushes forward, with any
-coefficient, to a chain supported in `S`. -/
+/-- *The twisted end point push-forward preserves supports*: a chain on the based path space
+supported over the preimage of a subset {lean}`S` under the end point map pushes forward, with any
+coefficient, to a chain supported in {lean}`S`. -/
 theorem twistedEndpointPushforward_mem_supportedIn {S : Set X} (n : ℕ)
     {x : cubicalChainModule (MoorePathFrom X b) H R}
     (hx : x ∈ cubicalChainModuleSupportedIn H R (MoorePathFrom.endpoint X b ⁻¹' S))
@@ -180,7 +188,7 @@ theorem twistedEndpointPushforward_mem_supportedIn {S : Set X} (n : ℕ)
     rw [map_smul, LinearMap.smul_apply]
     exact Submodule.smul_mem _ r hy
 
-/-- A cube of positive dimension on the Moore loops at `b`, acting on a cube of paths by
+/-- A cube of positive dimension on the Moore loops at {lean}`b`, acting on a cube of paths by
 concatenation in front, gives a cube whose end point does not depend on the first coordinate. -/
 private theorem isDegenerate_endpoint_comp_leftActMap {p q : ℕ}
     (a : SingularCube (MooreLoopSpace X b) (p + 1)) (d : SingularCube (MoorePathFrom X b) q) :
@@ -204,8 +212,8 @@ private theorem isDegenerate_endpoint_comp_leftActMap {p q : ℕ}
     SingularCube.isDegenerate_iff.2 ⟨0, SingularCube.isDegenerateAt_iff.2 fun x t ↦ by simp⟩
   exact (((SingularCube.isDegenerate_crossProduct_iff _ _).2 (Or.inl hconst)).comp _).comp _
 
-/-- A chain of positive dimension on the Moore loops at `b`, acting on a chain of paths, pushes
-forward to `0`. -/
+/-- A chain of positive dimension on the Moore loops at {lean}`b`, acting on a chain of paths,
+pushes forward to $`0`. -/
 private theorem scalarPushforward_leftAct_succ {p q : ℕ}
     (z : NormalizedCubicalChain (MooreLoopSpace X b) R (p + 1))
     (c : NormalizedCubicalChain (MoorePathFrom X b) R q)
@@ -226,7 +234,7 @@ private theorem scalarPushforward_leftAct_succ {p q : ℕ}
       rw [NormalizedCubicalChain.leftAct_ofCube, scalarPushforward_ofCube]
       exact ofCube_eq_zero (isDegenerate_endpoint_comp_leftActMap e d) _
 
-/-- Concatenation in front with the Moore loop `ω`, as a self-map of the based path space. -/
+/-- Concatenation in front with the Moore loop {lean}`ω`, as a self-map of the based path space. -/
 private def leftActBy (ω : MooreLoopSpace X b) : C(MoorePathFrom X b, MoorePathFrom X b) :=
   ⟨(ω • ·), continuous_const_smul ω⟩
 
@@ -239,8 +247,8 @@ private theorem endpoint_comp_leftActBy (ω : MooreLoopSpace X b) :
     (MoorePathFrom.endpoint X b).comp (leftActBy ω) = MoorePathFrom.endpoint X b :=
   ContinuousMap.ext fun y ↦ by simp [leftActBy_apply]
 
-/-- The point chain of a Moore loop `ω` acts on a chain of paths as the push-forward along the
-concatenation with `ω` in front. -/
+/-- The point chain of a Moore loop {lean}`ω` acts on a chain of paths as the push-forward along the
+concatenation with {lean}`ω` in front. -/
 private theorem cubicalChainModuleLof_leftAct_point (ω : MooreLoopSpace X b) {q : ℕ}
     (c : NormalizedCubicalChain (MoorePathFrom X b) R q) :
     cubicalChainModuleLof (MoorePathFrom X b) H R (0 + q)
@@ -255,8 +263,8 @@ private theorem cubicalChainModuleLof_leftAct_point (ω : MooreLoopSpace X b) {q
     ← NormalizedCubicalChain.map_cast, NormalizedCubicalChain.crossProduct_point_left, ← h,
     NormalizedCubicalChain.map_map]
 
-/-- A path in the based path space from the constant path to the loop `ω` read as a path, by
-truncation of `ω`. Its end points run along `ω`. -/
+/-- A path in the based path space from the constant path to the loop {lean}`ω` read as a path, by
+truncation of {lean}`ω`. Its end points run along {lean}`ω`. -/
 private def truncatePath (ω : MooreLoopSpace X b) :
     Path (MoorePathFrom.refl X b) (leftActBy ω (MoorePathFrom.refl X b)) where
   toFun t := MoorePathFrom.truncateHomotopy (t, leftActBy ω (MoorePathFrom.refl X b))
@@ -264,7 +272,7 @@ private def truncatePath (ω : MooreLoopSpace X b) :
   source' := MoorePathFrom.truncateHomotopy.apply_zero _
   target' := MoorePathFrom.truncateHomotopy.apply_one _
 
-/-- The end points of the truncations of `ω` run along `ω`. -/
+/-- The end points of the truncations of {lean}`ω` run along {lean}`ω`. -/
 private theorem endpoint_truncatePath (ω : MooreLoopSpace X b) (t : unitInterval) :
     MoorePathFrom.endpoint X b (truncatePath ω t) = ω.toPath t := by
   -- The truncation stops at time `t * length`, while `toPath` reads `ω` at time `length * t`.
@@ -272,8 +280,8 @@ private theorem endpoint_truncatePath (ω : MooreLoopSpace X b) (t : unitInterva
   simp [truncatePath, leftActBy_apply, MoorePathFrom.smul_eq_leftAct,
     MoorePathFrom.endpoint_apply, MoorePathFrom.toMoorePath_truncateHomotopy]
 
-/-- **The monodromy of concatenation with a loop.** The end points of the truncations of `ω`,
-read between the fibres at `b`, are the loop `ω` itself. -/
+/-- *The monodromy of concatenation with a loop.* The end points of the truncations of {lean}`ω`,
+read between the fibres at {lean}`b`, are the loop {lean}`ω` itself. -/
 private theorem eqToHom_comp_mk_truncatePath_comp_eqToHom (ω : MooreLoopSpace X b)
     (hb : MoorePathFrom.endpoint X b (MoorePathFrom.refl X b) = b)
     (hω : MoorePathFrom.endpoint X b (leftActBy ω (MoorePathFrom.refl X b)) = b) :
@@ -286,8 +294,9 @@ private theorem eqToHom_comp_mk_truncatePath_comp_eqToHom (ω : MooreLoopSpace X
   ext t
   simp [endpoint_truncatePath]
 
-/-- Transporting a coefficient at `b` to the end point of the constant path, and then along the end
-points of paths to the loop `ω` read as a path, is transporting it along `ω` first. -/
+/-- Transporting a coefficient at {lean}`b` to the end point of the constant path, and then along
+the end points of paths to the loop {lean}`ω` read as a path, is transporting it along {lean}`ω`
+first. -/
 private theorem eqToHom_comp_pathClass_comp_eqToHom (ω : MooreLoopSpace X b)
     (h : FundamentalGroupoid.mk
         (((MoorePathFrom.endpoint X b).comp (leftActBy ω)) (MoorePathFrom.refl X b)) =
@@ -304,9 +313,9 @@ private theorem eqToHom_comp_pathClass_comp_eqToHom (ω : MooreLoopSpace X b)
     ← eqToHom_comp_mk_truncatePath_comp_eqToHom ω MoorePathFrom.endpoint_refl hω]
   simp
 
-/-- **The twisted end point push-forward is balanced over the loop chains**: a chain `α` on the
-Moore loops at `b`, concatenated in front of the paths, can be moved to the coefficient, on which it
-acts by the monodromy of its degree-zero part. -/
+/-- *The twisted end point push-forward is balanced over the loop chains*: a chain {lean}`α` on the
+Moore loops at {lean}`b`, concatenated in front of the paths, can be moved to the coefficient, on
+which it acts by the monodromy of its degree-zero part. -/
 theorem twistedEndpointPushforward_smul (n : ℕ) (α : loopChainAlgebra X b R)
     (x : cubicalChainModule (MoorePathFrom X b) H R) (a : L.obj (FundamentalGroupoid.mk b)) :
     twistedEndpointPushforward L H n (α • x) a = twistedEndpointPushforward L H n x (op α • a) := by
@@ -354,9 +363,10 @@ namespace BrownModel
 
 variable {L H} {P : Type uP} {ind : P → ℤ} (M : BrownModel X b H R P ind)
 
-/-- The **twisted base chain** `a ↦ e_x^a` of a generator `x` of a Brown model, in dimension `n`:
-the twisted end point push-forward of the image of `x` in the chains on the based path space, with
-coefficient `a ∈ L_b`. It vanishes unless `n` is the index of `x`. -/
+/-- The *twisted base chain* $`a \mapsto e_x^a` of a generator {lean}`x` of a Brown model, in
+dimension {lean}`n`: the twisted end point push-forward of the image of {lean}`x` in the chains on
+the based path space, with coefficient $`a \in L_b`. It vanishes unless {lean}`n` is the index of
+{lean}`x`. -/
 def twistedBaseChain (L : LocalCoefficientSystem.{u, u, w} R X) (n : ℕ) (x : P) :
     L.obj (FundamentalGroupoid.mk b) →ₗ[R] L.NormalizedTwistedCubicalChain n :=
   twistedEndpointPushforward L H n (M.comparison x)
@@ -372,8 +382,9 @@ theorem twistedBaseChain_eq_zero {n : ℕ} {x : P} (hn : (n : ℤ) ≠ ind x) :
   · rw [twistedBaseChain_def, h, map_zero]
   · rw [twistedBaseChain_def, ← h, twistedEndpointPushforward_lof_of_ne (by omega)]
 
-/-- **The boundary of a twisted base chain**: `∂ e_x^a = ∑_y e_y^{a · m_{x,y}}`, where the row
-`m_{x,y}` of the twisting cocycle acts on `L_b` through its degree-zero part, by monodromy. -/
+/-- *The boundary of a twisted base chain*: $`\partial e_x^a = \sum_y e_y^{a \cdot m_{x,y}}`, where
+the row $`m_{x,y}` of the twisting cocycle acts on $`L_b` through its degree-zero part, by
+monodromy. -/
 theorem boundary_twistedBaseChain (n : ℕ) (x : P) (a : L.obj (FundamentalGroupoid.mk b)) :
     boundary L n (M.twistedBaseChain L (n + 1) x a) =
       (M.cocycle.m x).sum fun y α ↦ M.twistedBaseChain L n y (op α • a) := by
@@ -381,8 +392,8 @@ theorem boundary_twistedBaseChain (n : ℕ) (x : P) (a : L.obj (FundamentalGroup
   simp [Finsupp.linearCombination_apply, map_finsuppSum, twistedEndpointPushforward_smul,
     twistedBaseChain_def]
 
-/-- The **twisted base chain map** in dimension `n`: the coefficient vector `∑_x x ⊗ a_x` goes to
-`∑_x e_x^{a_x}`. -/
+/-- The *twisted base chain map* in dimension {lean}`n`: the coefficient vector
+$`\sum_x x \otimes a_x` goes to $`\sum_x e_x^{a_x}`. -/
 def twistedBaseChainMap (L : LocalCoefficientSystem.{u, u, w} R X) (n : ℕ) :
     (P →₀ L.obj (FundamentalGroupoid.mk b)) →ₗ[R] L.NormalizedTwistedCubicalChain n :=
   Finsupp.lsum R (M.twistedBaseChain L n)
@@ -393,9 +404,9 @@ theorem twistedBaseChainMap_single (n : ℕ) (x : P) (a : L.obj (FundamentalGrou
     M.twistedBaseChainMap L n (Finsupp.single x a) = M.twistedBaseChain L n x a := by
   simp [twistedBaseChainMap]
 
-/-- **The twisted base chains form a chain map** from the twisted complex of the classical DG local
-system of `L`, on the coefficient vectors `P →₀ L_b`, to the normalized cubical chains of `X` with
-coefficients in `L`. -/
+/-- *The twisted base chains form a chain map* from the twisted complex of the classical DG local
+system of {lean}`L`, on the coefficient vectors the finitely supported functions $`P \to L_b`, to
+the normalized cubical chains of {lean}`X` with coefficients in {lean}`L`. -/
 theorem boundary_twistedBaseChainMap (n : ℕ) (f : P →₀ L.obj (FundamentalGroupoid.mk b)) :
     boundary L n (M.twistedBaseChainMap L (n + 1) f) =
       M.twistedBaseChainMap L n

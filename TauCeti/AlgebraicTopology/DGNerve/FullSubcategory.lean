@@ -8,29 +8,31 @@ module
 public import TauCeti.AlgebraicTopology.DGNerve.Functor
 public import TauCeti.AlgebraicTopology.Quasicategory.FullyFaithful
 public import TauCeti.CategoryTheory.DG.FullSubcategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full subcategories of the differential graded nerve
 
 The dg nerve commutes with restriction to a full dg subcategory. More precisely,
-`TauCeti.DGFullSubcategory.dgNerveIso` identifies the nerve of the full dg subcategory
-on `P` with the full enhanced subcategory of the ambient nerve on the vertices satisfying
-`P`. The isomorphism intertwines the two inclusions. In particular the dg nerve of a full
+{forward}`TauCeti.DGFullSubcategory.dgNerveIso` identifies the nerve of the full dg subcategory
+on $`P` with the full enhanced subcategory of the ambient nerve on the vertices satisfying
+$`P`. The isomorphism intertwines the two inclusions. In particular the dg nerve of a full
 dg inclusion is fully faithful on mapping spaces, not merely on homotopy categories.
 
-A simplex lifts precisely when all its objects satisfy `P`: its coherences and their
-identities are unchanged. More generally, a map of simplicial sets into the ambient nerve
-whose vertices all satisfy `P` lifts along the inclusion
-(`TauCeti.DGFullSubcategory.liftDGNerve`), and the inclusion is a monomorphism, so the lift is
-unique. This applies, for example, to the full dg subcategory of K-injective complexes inside
-all cochain complexes. Recognizing its nerve as a full subcategory allows limits and colimits
-constructed in the ambient enhancement to be restricted once closure of the chosen objects has
-been established.
+A simplex lifts precisely when all its objects satisfy $`P`: its coherences and their identities are
+unchanged. More generally, a map of simplicial sets into the ambient nerve whose vertices all
+satisfy $`P` lifts along the inclusion ({forward}`TauCeti.DGFullSubcategory.liftDGNerve`), and the
+inclusion is a monomorphism, so the lift is unique. This applies, for example, to the full dg
+subcategory of K-injective complexes inside all cochain complexes. Recognizing its nerve as a full
+subcategory allows limits and colimits constructed in the ambient enhancement to be restricted once
+closure of the chosen objects has been established.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Definition 1.3.5.8.
-* J. Lurie, *Higher Topos Theory*, §1.2.11.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Definition 1.3.5.8.
+* J. Lurie, _Higher Topos Theory_, §1.2.11.
 -/
 
 public section
@@ -111,8 +113,8 @@ end DGNerve.Simplex
 
 namespace dgNerve
 
-/-- A dg simplex belongs to the full enhanced subcategory on `P` exactly when all its
-objects satisfy `P`. -/
+/-- A dg simplex belongs to the full enhanced subcategory on {lean}`P` exactly when all its
+objects satisfy {lean}`P`. -/
 @[simp]
 lemma mem_fullEnhancedSubcategory_obj_iff_forall_fin {n : ℕ} (x : (dgNerve R C) _⦋n⦌) :
     x ∈ ((dgNerve R C).fullEnhancedSubcategory (fun v ↦ P (v.obj 0))).obj
@@ -121,8 +123,8 @@ lemma mem_fullEnhancedSubcategory_obj_iff_forall_fin {n : ℕ} (x : (dgNerve R C
   -- The object map of a simplex restricts by composition; the constant operator evaluates to i.
   rfl
 
-/-- The map classifying a dg simplex lands in the full enhanced subcategory on `P` exactly
-when all objects of the simplex satisfy `P`. -/
+/-- The map classifying a dg simplex lands in the full enhanced subcategory on {lean}`P` exactly
+when all objects of the simplex satisfy {lean}`P`. -/
 lemma range_yonedaEquiv_symm_le_fullEnhancedSubcategory_iff {n : ℕ} (x : (dgNerve R C) _⦋n⦌) :
     SSet.Subcomplex.range (SSet.yonedaEquiv.symm x) ≤
         (dgNerve R C).fullEnhancedSubcategory (fun v ↦ P (v.obj 0)) ↔ ∀ i, P (x.obj i) := by
@@ -220,8 +222,8 @@ instance mono_mapDGNerve_inclusion : Mono (inclusion (R := R) (P := P)).mapDGNer
   infer_instance
 
 variable {R P} in
-/-- Lift a map into the dg nerve whose vertices all satisfy `P` to the dg nerve of the full
-dg subcategory on `P`. -/
+/-- Lift a map into the dg nerve whose vertices all satisfy {lean}`P` to the dg nerve of the full
+dg subcategory on {lean}`P`. -/
 def liftDGNerve {A : SSet.{max u v}} (F : A ⟶ dgNerve R C)
     (hF : ∀ a : A _⦋0⦌, P ((F.app _ a).obj 0)) : A ⟶ dgNerve R (DGFullSubcategory P) :=
   SSet.Subcomplex.lift F ((SSet.range_le_fullEnhancedSubcategory_iff _ F).2 hF) ≫
@@ -236,9 +238,9 @@ lemma liftDGNerve_comp_mapDGNerve {A : SSet.{max u v}} (F : A ⟶ dgNerve R C)
   rw [liftDGNerve, Category.assoc, dgNerveIso_inv_mapDGNerve, SSet.Subcomplex.lift_ι]
 
 variable {R P} in
-/-- If `F` restricts along `g` to the map classifying a dg simplex `x`, then the lift of `F`
-to the full dg subcategory restricts along `g` to the map classifying any simplex `y` lying
-over `x`. -/
+/-- If {lean}`F` restricts along {lean}`g` to the map classifying a dg simplex {lean}`x`, then the
+lift of {lean}`F` to the full dg subcategory restricts along {lean}`g` to the map classifying any
+simplex {lean}`y` lying over {lean}`x`. -/
 lemma comp_liftDGNerve_eq_yonedaEquiv_symm {A : SSet.{max u v}} {n : ℕ} {g : Δ[n] ⟶ A}
     {F : A ⟶ dgNerve R C} (hF : ∀ a : A _⦋0⦌, P ((F.app _ a).obj 0))
     {x : (dgNerve R C) _⦋n⦌} {y : (dgNerve R (DGFullSubcategory P)) _⦋n⦌}

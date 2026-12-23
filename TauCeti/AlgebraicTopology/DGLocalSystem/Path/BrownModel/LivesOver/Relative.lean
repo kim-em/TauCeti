@@ -8,57 +8,64 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Relative
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.Relative.Support
 public import TauCeti.AlgebraicTopology.Singular.Fibration.TopCell.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classes living over the fundamental class of a base with boundary, on Brown's twisted complex
 
-Let `C ⊆ B` be a CW complex relative to a base `D` whose `n`-skeleton is all of `B` and which has a
-single `n`-cell `j`, as for a compact connected `n`-manifold with boundary `D` and a suitable CW
-structure relative to it, and let `p : E → B` be a map with Moore-path replacement `E' → B` and
-fibre `F'_b` over the base point. Let `M` be a Brown model at `b` on base generators `P` together
-with the cells of `C`, built relative to `D` as in Brown's theorem relative to the base
-(`TauCeti.BrownModel.exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem`).
+Let $`C \subseteq B` be a CW complex relative to a base $`D` whose $`n`-skeleton is all of $`B` and
+which has a single $`n`-cell $`j`, as for a compact connected $`n`-manifold with boundary $`D` and a
+suitable CW structure relative to it, and let $`p : E \to B` be a map with Moore-path replacement
+$`E' \to B` and fibre $`F'_b` over the base point. Let $`M` be a Brown model at $`b` on base
+generators $`P` together with the cells of $`C`, built relative to $`D` as in Brown's theorem
+relative to the base
+({name}`TauCeti.BrownModel.exists_coefficientDifferential_sub_mem_and_fibrationComparison_add_sub_mem`).
 Its fibration comparison
 
-`Ψ : C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m → C_*(E')`
+$`\Psi : C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m \to C_*(E')`
 
 induces a quasi-isomorphism from the twisted complex modulo the base generators to the chains of
-`E'` modulo those over `D`, so a relative cycle `u` of the twisted complex modulo the base
-generators gives a class of `Hₖ(E', E'|_D)`. This file identifies, on such a cycle, the classes
-living over the fundamental class of the base relative to its interior `B ∖ D`
-(`TauCeti.LivesOverFundamentalClassRel`, the restriction to the local homology along the fibre over
-the centre of `j`): the class of `Ψ u` lives over the fundamental class exactly when the component
-of `u` at `j` is not a boundary of `C_*(F'_b)`
-(`TauCeti.BrownModel.livesOverFundamentalClassRel_endpoint_iff_notMem_range`). For a Hurewicz
-fibration `p` the inclusion `E → E'` is a fibre homotopy equivalence over `B`, which preserves and
-reflects living over the fundamental class, so the same criterion holds for the classes of
-`Hₖ(E, E|_D)` (`TauCeti.BrownModel.livesOverFundamentalClassRel_iff_notMem_range`). This is the
-chain characterization of Barraud, Damian, Humilière and Oancea (Proposition 2.5) for a base with
-boundary and the DG local system of chains on the fibre (their Example 2.4), over an arbitrary
-commutative ring; `TauCeti.BrownModel.livesOverFundamentalClass_iff_notMem_range` is the closed
-case.
+$`E'` modulo those over $`D`, so a relative cycle $`u` of the twisted complex modulo the base
+generators gives a class of $`H_k(E', E'|_D)`. This file identifies, on such a cycle, the classes
+living over the fundamental class of the base relative to its interior $`B \setminus D`
+({name}`TauCeti.LivesOverFundamentalClassRel`, the restriction to the local homology along the fibre
+over the centre of $`j`): the class of $`\Psi u` lives over the fundamental class exactly when the
+component of $`u` at $`j` is not a boundary of $`C_*(F'_b)`
+({forward}`TauCeti.BrownModel.livesOverFundamentalClassRel_endpoint_iff_notMem_range`). For a
+Hurewicz fibration $`p` the inclusion $`E \to E'` is a fibre homotopy equivalence over $`B`, which
+preserves and reflects living over the fundamental class, so the same criterion holds for the
+classes of $`H_k(E, E|_D)`
+({forward}`TauCeti.BrownModel.livesOverFundamentalClassRel_iff_notMem_range`). This is the chain
+characterization of Barraud, Damian, Humilière and Oancea (Proposition 2.5) for a base with boundary
+and the DG local system of chains on the fibre (their Example 2.4), over an arbitrary commutative
+ring;
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.LivesOver")}`TauCeti.BrownModel.livesOverFundamentalClass_iff_notMem_range`
+is the closed case.
 
-The proof joins three statements. On the chain level, `Ψ u` is homologous to a chain over the
-preimage of the `(n - 1)`-skeleton exactly when the component of `u` at `j` is a boundary
-(`TauCeti.BrownModel.forall_inr_mem_range_iff_exists_sub_fibrationComparison_mem`). Read in
-singular homology, this is the vanishing of the class of `Ψ u` relative to that preimage
-(`TopPair.singularHomologyMap_ofSubsetMap_singularCubicalHomologyIso_inv_eq_zero_iff`). Finally,
-for a Serre fibration over such a complex, a class of `Hₖ(E', E'|_D)` lives over the fundamental
-class at the centre of `j` exactly when it does not vanish relative to the preimage of the
-`(n - 1)`-skeleton (`TauCeti.TopCat.livesOverFundamentalClassRel_iff_singularHomologyMap_ne_zero`).
+The proof joins three statements. On the chain level, $`\Psi u` is homologous to a chain over the
+preimage of the $`(n - 1)`-skeleton exactly when the component of $`u` at $`j` is a boundary
+({name}`TauCeti.BrownModel.forall_inr_mem_range_iff_exists_sub_fibrationComparison_mem`). Read in
+singular homology, this is the vanishing of the class of $`\Psi u` relative to that preimage
+({name}`TopPair.singularHomologyMap_ofSubsetMap_singularCubicalHomologyIso_inv_eq_zero_iff`).
+Finally, for a Serre fibration over such a complex, a class of $`H_k(E', E'|_D)` lives over the
+fundamental class at the centre of $`j` exactly when it does not vanish relative to the preimage of
+the $`(n - 1)`-skeleton
+({name}`TauCeti.TopCat.livesOverFundamentalClassRel_iff_singularHomologyMap_ne_zero`).
 
 ## Main results
 
-* `TauCeti.BrownModel.livesOverFundamentalClassRel_endpoint_iff_notMem_range`,
-  `TauCeti.BrownModel.livesOverFundamentalClassRel_iff_notMem_range`: the criterion for a Brown
-  model built relative to the base, for the classes of `(E', E'|_D)` and of `(E, E|_D)`.
+* {forward}`TauCeti.BrownModel.livesOverFundamentalClassRel_endpoint_iff_notMem_range`,
+  {forward}`TauCeti.BrownModel.livesOverFundamentalClassRel_iff_notMem_range`: the criterion for a
+  Brown model built relative to the base, for the classes of $`(E', E'|_D)` and of $`(E, E|_D)`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §2.4, Definition 2.3, Example 2.4,
   Proposition 2.5 and Lemma 2.9.
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 -/
 
 public section
@@ -80,17 +87,19 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
   (τ : ∀ (n : ℕ) (j : cell C n), MoorePathBetween B b (map n j 0)) {p : C(E, B)}
 
 include τ in
-/-- **The chain characterization of classes living over the fundamental class of a base with
-boundary, on the Moore-path replacement** (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for
-the chains on the fibre and a base with boundary). Let `C ⊆ B` be a CW complex relative to a base
-`D` whose `n`-skeleton is all of `B`, with a single `n`-cell `j`, and `p : E → B` a map. Let `M` be
-a Brown model at `b` on base generators together with the cells of `C`, built relative to `D` as
-in Brown's theorem relative to the base. Let `u` be a relative cycle of the twisted complex of `M`
-modulo the base generators, with coefficients in the chains on the fibre `F'_b`, whose image under
-the fibration comparison agrees modulo the chains over `D` with a cubical `k`-chain `c` of the
-Moore-path replacement `E'`, representing the class `μ` of `Hₖ(E', E'|_D)`. Then the singular class
-of `μ` lives over the fundamental class at the centre of `j` relative to `B ∖ D`, for the end point
-map `E' → B`, exactly when the component of `u` at `j` is not a boundary of the chains on `F'_b`. -/
+/-- *The chain characterization of classes living over the fundamental class of a base with
+boundary, on the Moore-path replacement* (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the
+chains on the fibre and a base with boundary). Let $`C \subseteq B` be a CW complex relative to a
+base {lean}`D` whose {lean}`n`-skeleton is all of {lean}`B`, with a single {lean}`n`-cell {lean}`j`,
+and $`p : E \to B` a map. Let {lean}`M` be a Brown model at {lean}`b` on base generators together
+with the cells of {lean}`C`, built relative to {lean}`D` as in Brown's theorem relative to the base.
+Let {lean}`u` be a relative cycle of the twisted complex of {lean}`M` modulo the base generators,
+with coefficients in the chains on the fibre $`F'_b`, whose image under the fibration comparison
+agrees modulo the chains over {lean}`D` with a cubical {lean}`k`-chain {lean}`c` of the Moore-path
+replacement $`E'`, representing the class {lean}`μ` of $`H_k(E', E'|_D)`. Then the singular class of
+{lean}`μ` lives over the fundamental class at the centre of {lean}`j` relative to $`B \setminus D`,
+for the end point map $`E' \to B`, exactly when the component of {lean}`u` at {lean}`j` is not a
+boundary of the chains on $`F'_b`. -/
 theorem livesOverFundamentalClassRel_endpoint_iff_notMem_range
     (hbase : ∀ i y, M.cocycle.m (.inl i) (.inr y) = 0)
     (hbaseD : ∀ i, M.comparison (.inl i) ∈ pathFromChainSkeleton b C H R (-1))
@@ -144,19 +153,20 @@ theorem livesOverFundamentalClassRel_endpoint_iff_notMem_range
   · simpa using sub_mem hw hzn
 
 include τ in
-/-- **The chain characterization of classes living over the fundamental class of a base with
-boundary** (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the chains on the fibre and a base
-with boundary). Let `p : E → B` be a Hurewicz fibration and `C ⊆ B` a CW complex relative to a base
-`D` whose `n`-skeleton is all of `B`, with a single `n`-cell `j`. Let `M` be a Brown model at `b`
-on base generators together with the cells of `C`, built relative to `D` as in Brown's theorem
-relative to the base. Let `u` be a relative cycle of the twisted complex of `M` modulo the base
-generators, with coefficients in the chains on the fibre `F'_b` of the Moore-path replacement `E'`,
-whose image under the fibration comparison agrees modulo the chains over `D` with a cubical
-`k`-chain `c` of `E'`, representing the class `μ` of `Hₖ(E', E'|_D)`. A class
-`α ∈ Hₖ(E, E|_D)` whose image under the inclusion `E → E'` is the singular class of `μ` lives over
-the fundamental class at the centre of `j`, relative to `B ∖ D`, exactly when the component of `u`
-at `j` is not a boundary of the chains on `F'_b`, that is, when its class in the homology of the
-fibre is nonzero. -/
+/-- *The chain characterization of classes living over the fundamental class of a base with
+boundary* (Barraud–Damian–Humilière–Oancea, Proposition 2.5, for the chains on the fibre and a base
+with boundary). Let $`p : E \to B` be a Hurewicz fibration and $`C \subseteq B` a CW complex
+relative to a base {lean}`D` whose {lean}`n`-skeleton is all of {lean}`B`, with a single
+{lean}`n`-cell {lean}`j`. Let {lean}`M` be a Brown model at {lean}`b` on base generators together
+with the cells of {lean}`C`, built relative to {lean}`D` as in Brown's theorem relative to the base.
+Let {lean}`u` be a relative cycle of the twisted complex of {lean}`M` modulo the base generators,
+with coefficients in the chains on the fibre $`F'_b` of the Moore-path replacement $`E'`, whose
+image under the fibration comparison agrees modulo the chains over {lean}`D` with a cubical
+{lean}`k`-chain {lean}`c` of $`E'`, representing the class {lean}`μ` of $`H_k(E', E'|_D)`. A class
+$`\alpha \in H_k(E, E|_D)` whose image under the inclusion $`E \to E'` is the singular class of
+{lean}`μ` lives over the fundamental class at the centre of {lean}`j`, relative to $`B \setminus D`,
+exactly when the component of {lean}`u` at {lean}`j` is not a boundary of the chains on $`F'_b`,
+that is, when its class in the homology of the fibre is nonzero. -/
 theorem livesOverFundamentalClassRel_iff_notMem_range (hp : IsHurewiczFibration.{0} p)
     (hbase : ∀ i y, M.cocycle.m (.inl i) (.inr y) = 0)
     (hbaseD : ∀ i, M.comparison (.inl i) ∈ pathFromChainSkeleton b C H R (-1))

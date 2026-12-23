@@ -6,56 +6,60 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.QuasiIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's theorem for every Brown model
 
-Let `p : E → B` be a continuous map and `b` a point of `B`. A Brown model `M` at `b`
-(`TauCeti.BrownModel`) is a semi-free twisting cocycle `m` over the chains `C_*(Ω_b B)` on the
-Moore loops at `b` with a quasi-isomorphism `g : K_m → C_*(P_b B)` onto the chains on the Moore
-paths from `b`. Its fibration comparison (`TauCeti.BrownModel.fibrationComparison`)
+Let $`p : E \to B` be a continuous map and $`b` a point of $`B`. A Brown model $`M` at $`b`
+({name}`TauCeti.BrownModel`) is a semi-free twisting cocycle $`m` over the chains $`C_*(\Omega_b B)`
+on the Moore loops at $`b` with a quasi-isomorphism $`g : K_m \to C_*(P_b B)` onto the chains on the
+Moore paths from $`b`. Its fibration comparison ({name}`TauCeti.BrownModel.fibrationComparison`)
 
-`Ψ_M : C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m → C_*(E')`,  `σ ⊗ x ↦ append_*(σ × g(x))`,
+$`\Psi_M : C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m \to C_*(E')`,
+$`\sigma \otimes x \mapsto \operatorname{append}_*(\sigma \times g(x))`,
 
-goes from the twisted complex of `m` with coefficients in the DG local system of `p` to the chains
-on the total space of the Moore-path replacement of `p`. This file shows that whether `Ψ_M` is a
-quasi-isomorphism does not depend on the Brown model.
+goes from the twisted complex of $`m` with coefficients in the DG local system of $`p` to the chains
+on the total space of the Moore-path replacement of $`p`. This file shows that whether $`\Psi_M` is
+a quasi-isomorphism does not depend on the Brown model.
 
-Two Brown models `M` and `M'` at `b` are homologous: a continuation cocycle `ν` from `M` to `M'`
-induces a homotopy equivalence `Φ` of their twisted complexes, and a homotopy `k`, given on the
-generators, joins the comparison `g` of `M` to `g' ∘ ν`
-(`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy`). Pairing coefficients with `k`, after
-the Koszul sign, is then a chain homotopy from `Ψ_{M'} ∘ Φ` to `Ψ_M`
-(`TauCeti.BrownModel.exists_rowFiniteHomologous_fibrationComparison_sub_eq`): the fibration
+Two Brown models $`M` and $`M'` at $`b` are homologous: a continuation cocycle $`\nu` from $`M` to
+$`M'` induces a homotopy equivalence $`\Phi` of their twisted complexes, and a homotopy $`k`, given
+on the generators, joins the comparison $`g` of $`M` to $`g' \circ \nu`
+({name}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy`). Pairing coefficients with $`k`,
+after the Koszul sign, is then a chain homotopy from $`\Psi_{M'} \circ \Phi` to $`\Psi_M`
+({forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_fibrationComparison_sub_eq`): the fibration
 comparisons of two Brown models agree, up to homotopy, along the homotopy equivalence of their
-twisted complexes. Since `Φ` is a homotopy equivalence, `Ψ_M` is a quasi-isomorphism as soon as
-`Ψ_{M'}` is one
-(`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel`, in the
-namespace `TauCeti.BrownModel`).
+twisted complexes. Since $`\Phi` is a homotopy equivalence, $`\Psi_M` is a quasi-isomorphism as soon
+as $`\Psi_{M'}` is one
+({forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel)}`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel`,
+in the namespace {name}`TauCeti.BrownModel`).
 
 Brown's theorem holds for Brown's model of a CW complex
-(`TauCeti.exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq`). Hence it
-holds for every Brown model at `b`, whenever `B` has a CW subcomplex `C` containing the path
-component of `b` and the end points of the Moore-path replacement of `p` lie in `C`
-(`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`), whatever
-the generators of the model and their universe, even when they are not the cells of `C`: the
-twisted complex of every Brown model with coefficients in `C_*(F'_b)` computes the homology of
-`E'`, which is homotopy equivalent to `E`.
+({name}`TauCeti.exists_coefficientDifferential_eq_and_brownModel_fibrationComparison_add_eq`). Hence
+it holds for every Brown model at $`b`, whenever $`B` has a CW subcomplex $`C` containing the path
+component of $`b` and the end points of the Moore-path replacement of $`p` lie in $`C`
+({forward}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`),
+whatever the generators of the model and their universe, even when they are not the cells of $`C`:
+the twisted complex of every Brown model with coefficients in $`C_*(F'_b)` computes the homology of
+$`E'`, which is homotopy equivalent to $`E`.
 
 ## Main results
 
-* `TauCeti.BrownModel.exists_rowFiniteHomologous_fibrationComparison_sub_eq`: the fibration
+* {forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_fibrationComparison_sub_eq`: the fibration
   comparisons of two Brown models are chain homotopic along the continuation between them.
-* `BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel`:
+* {forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel)}`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel`:
   the fibration comparison of a Brown model is a quasi-isomorphism when that of another Brown model
   at the same point is.
-* `TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`: Brown's
-  theorem for every Brown model, when a CW subcomplex contains the path component of the base
-  point and the end points of the Moore-path replacement.
+* {forward}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`:
+  Brown's theorem for every Brown model, when a CW subcomplex contains the path component of the
+  base point and the end points of the Moore-path replacement.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 3 and §7.2
   (Theorem 7.2.1).
@@ -76,12 +80,13 @@ universe u uP uQ
 variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] {b : B} {H : Type*}
   {R : Type*} [CommRing R] {P : Type uP} {Q : Type uQ} {ind : P → ℤ} {indQ : Q → ℤ}
 
-/-- **The fibration comparisons of two Brown models are chain homotopic.** For Brown models `M`
-and `M'` at `b` and a map `p : E → B`, there are a homology `η` between their cocycles and a map
-`K` from the coefficient vectors of `M` to the chains on the total space of the
-Moore-path replacement of `p`, such that `Ψ_M - Ψ_{M'} ∘ Φ = ∂ K + K D`, where `Φ` is the
-continuation map of `η` on coefficients in the DG local system of `p` and `D` the twisted
-differential of `M`. -/
+/-- *The fibration comparisons of two Brown models are chain homotopic.* For Brown models {lean}`M`
+and {lean}`M'` at {lean}`b` and a map $`p : E \to B`, there are a homology $`\eta` between their
+cocycles and a map $`K` from the coefficient vectors of {lean}`M` to the chains on the total space
+of the Moore-path replacement of {lean}`p`, such that
+$`\Psi_M - \Psi_{M'} \circ \Phi = \partial K + K D`, where $`\Phi` is the continuation map of
+$`\eta` on coefficients in the DG local system of {lean}`p` and $`D` the twisted differential of
+{lean}`M`. -/
 theorem exists_rowFiniteHomologous_fibrationComparison_sub_eq (M : BrownModel B b H R P ind)
     (M' : BrownModel B b H R Q indQ) (p : C(E, B)) :
     ∃ (η : RowFiniteHomologous (loopChain_isDGAlgebra B b R) M.cocycle M'.cocycle)
@@ -99,10 +104,10 @@ theorem exists_rowFiniteHomologous_fibrationComparison_sub_eq (M : BrownModel B 
     coefficientPairing_coefficientMap _ _ Fiber.appendFromMap_op_smul]
   exact coefficientPairing_sub_coefficientPairing M.cocycle hk Fiber.appendFromMap_op_smul u
 
-/-- **Brown's theorem does not depend on the Brown model.** If every relative cycle of the
-fibration comparison of a Brown model `M'` at `b` is a relative boundary, then so is every
-relative cycle `(u, w)` of the fibration comparison of any other Brown model `M` at `b`, with
-`D u = 0` and `Ψ_M u = ∂ w`. -/
+/-- *Brown's theorem does not depend on the Brown model.* If every relative cycle of the fibration
+comparison of a Brown model {lean}`M'` at {lean}`b` is a relative boundary, then so is every
+relative cycle $`(u, w)` of the fibration comparison of any other Brown model {lean}`M` at
+{lean}`b`, with $`D u = 0` and $`\Psi_M u = \partial w`. -/
 theorem exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel
     (M : BrownModel B b H R P ind) (M' : BrownModel B b H R Q indQ) {p : C(E, B)}
     (hM' : ∀ u w, M'.cocycle.coefficientDifferential
@@ -143,12 +148,13 @@ open Topology Topology.RelCWComplex
 variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b : B} {C : Set B}
   [CWComplex C] {H : Type*} {R : Type} [CommRing R] {P : Type uP} {ind : P → ℤ}
 
-/-- **Brown's theorem for every Brown model.** Let `C ⊆ B` be a CW complex containing the path
-component of `b`, with Moore paths `τ` from `b` to the centres of its cells, and `p : E → B` a map
-whose Moore-path replacement has its end points in `C`. For every Brown model `M` at `b`, the
-fibration comparison of `M` is a quasi-isomorphism: every relative cycle `(u, w)`, with `D u = 0`
-and `Ψ_M u = ∂ w`, is a relative boundary `(D u', Ψ_M u' + ∂ w')`. So the twisted complex of `M`
-with coefficients in the DG local system of `p` computes the homology of the total space. -/
+/-- *Brown's theorem for every Brown model.* Let $`C \subseteq B` be a CW complex containing the
+path component of {lean}`b`, with Moore paths {lean}`τ` from {lean}`b` to the centres of its cells,
+and $`p : E \to B` a map whose Moore-path replacement has its end points in {lean}`C`. For every
+Brown model {lean}`M` at {lean}`b`, the fibration comparison of {lean}`M` is a quasi-isomorphism:
+every relative cycle $`(u, w)`, with $`D u = 0` and $`\Psi_M u = \partial w`, is a relative boundary
+$`(D u', \Psi_M u' + \partial w')`. So the twisted complex of {lean}`M` with coefficients in the DG
+local system of {lean}`p` computes the homology of the total space. -/
 theorem BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq
     (M : BrownModel B b H R P ind)
     (τ : ∀ (n : ℕ) (j : cell C n), MoorePathBetween B b (map n j 0)) (hC : pathComponent b ⊆ C)

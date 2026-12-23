@@ -6,26 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.DoldKan.Retract
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant simplicial objects and degree-zero complexes under Dold–Kan
 
-In an idempotent-complete preadditive category `C` with finite coproducts and a zero object, the
-pseudoabelian Dold–Kan correspondence identifies constant simplicial objects
-`(SimplicialObject.const C).obj X` with degree-zero complexes `(ChainComplex.single₀ C).obj X`.
+In an idempotent-complete preadditive category $`C` with finite coproducts and a zero object, the
+pseudoabelian Dold–Kan correspondence identifies constant simplicial objects the
+{name}`CategoryTheory.Functor.obj` at $`X` of
+{name (full := CategoryTheory.SimplicialObject.const)}`SimplicialObject.const` for $`C` with
+degree-zero complexes the {name}`CategoryTheory.Functor.obj` at $`X` of
+{name (full := ChainComplex.single₀)}`ChainComplex.single₀` for $`C`.
 
 ## Main definitions and results
 
-* `isZero_N_const_obj_X_succ`: in positive degrees, the normalized chains of a constant simplicial
-  object vanish.
-* `N.constIso`: `SimplicialObject.const C ⋙ N ≅ ChainComplex.single₀ C`.
-* `Γ.single₀Iso`: `ChainComplex.single₀ C ⋙ Γ ≅ SimplicialObject.const C`.
+* {forward (full := CategoryTheory.Idempotents.DoldKan.isZero_N_const_obj_X_succ)}`isZero_N_const_obj_X_succ`:
+  in positive degrees, the normalized chains of a constant simplicial object vanish.
+* {forward (full := CategoryTheory.Idempotents.DoldKan.N.constIso)}`N.constIso`:
+  $`\operatorname{const}(C) \ggg N \cong \operatorname{single}_0(C)`.
+* {forward (full := CategoryTheory.Idempotents.DoldKan.Γ.single₀Iso)}`Γ.single₀Iso`:
+  $`\operatorname{single}_0(C) \ggg \Gamma \cong \operatorname{const}(C)`.
 
 ## References
 
-* A. Dold and D. Puppe, *Homologie nicht-additiver Funktoren. Anwendungen*, Ann. Inst. Fourier 11
+* A. Dold and D. Puppe, _Homologie nicht-additiver Funktoren. Anwendungen_, Ann. Inst. Fourier 11
   (1961), 201–312, §3.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge University Press (1994), §8.4.
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge University Press (1994), §8.4.
 -/
 
 public noncomputable section
@@ -40,8 +48,8 @@ variable {C : Type u} [Category.{v} C] [Preadditive C] [HasZeroObject C] [HasFin
   [IsIdempotentComplete C]
 
 omit [HasZeroObject C] in
-/-- In positive degree `m + 1`, the normalized chain complex of a constant simplicial object is
-zero, because every simplex is in the image of `σ 0 = 𝟙 X`. -/
+/-- In positive degree $`m + 1`, the normalized chain complex of a constant simplicial object is
+zero, because every simplex is in the image of $`\sigma 0 = 𝟙 X`. -/
 lemma isZero_N_const_obj_X_succ (X : C) (m : ℕ) :
     IsZero ((N.obj ((SimplicialObject.const C).obj X)).X (m + 1)) := by
   have hP : (PInfty (X := (SimplicialObject.const C).obj X)).f (m + 1) = 0 := by
@@ -67,8 +75,8 @@ private def N.constIsoApp (X : C) :
           (HomologicalComplex.isZero_single_obj_X (.down ℕ) 0 X (m + 1) (by omega)))
     (fun _ j hij ↦ by obtain rfl := hij.symm; exact (isZero_N_const_obj_X_succ X j).eq_of_src _ _)
 
-/-- The normalized chain complex functor `N` sends constant simplicial objects to degree-zero
-complexes, naturally in the object `X : C`. -/
+/-- The normalized chain complex functor {name}`N` sends constant simplicial objects to degree-zero
+complexes, naturally in the object $`X : C`. -/
 def N.constIso : SimplicialObject.const C ⋙ N ≅ ChainComplex.single₀ C :=
   NatIso.ofComponents N.constIsoApp fun f ↦ by
     ext
@@ -80,33 +88,36 @@ def N.constIso : SimplicialObject.const C ⋙ N ≅ ChainComplex.single₀ C :=
     simp only [HomologicalComplex.comp_f, AlgebraicTopology.alternatingFaceMapComplex_map_f] at hnat
     simpa using hnat
 
-/-- In degree `0`, the forward map of `N.constIso` at `X` is the inclusion of normalized chains. -/
+/-- In degree $`0`, the forward map of {name}`N.constIso` at {lean}`X` is the inclusion of
+normalized chains. -/
 @[simp] lemma N.constIso_hom_app_f_zero (X : C) :
     (N.constIso.hom.app X).f 0 = (inclusionN.app ((SimplicialObject.const C).obj X)).f 0 := by
   simp [N.constIso, N.constIsoApp]
 
-/-- In degree `0`, the inverse map of `N.constIso` at `X` is the projection onto normalized
-chains. -/
+/-- In degree $`0`, the inverse map of {name}`N.constIso` at {lean}`X` is the projection onto
+normalized chains. -/
 @[simp] lemma N.constIso_inv_app_f_zero (X : C) :
     (N.constIso.inv.app X).f 0 = (PInftyToN.app ((SimplicialObject.const C).obj X)).f 0 := by
   simp [N.constIso, N.constIsoApp]
 
-/-- Under the inverse Dold–Kan functor `Γ`, degree-zero chain complexes
-`(ChainComplex.single₀ C).obj X` correspond naturally to constant simplicial objects
-`(SimplicialObject.const C).obj X`. -/
+/-- Under the inverse Dold–Kan functor {name}`Γ`, degree-zero chain complexes the
+{name}`CategoryTheory.Functor.obj` at $`X` of
+{name (full := ChainComplex.single₀)}`ChainComplex.single₀` for $`C` correspond naturally to
+constant simplicial objects the {name}`CategoryTheory.Functor.obj` at $`X` of
+{name (full := CategoryTheory.SimplicialObject.const)}`SimplicialObject.const` for $`C`. -/
 def Γ.single₀Iso : ChainComplex.single₀ C ⋙ Γ ≅ SimplicialObject.const C :=
   N.constIso.symm.compInverseIso (H := equivalence)
 
-/-- The forward map of `Γ.single₀Iso` at `X` is `Γ.map (N.constIso.inv.app X)` followed by the
-inverse of the Dold–Kan unit isomorphism `ε`. -/
+/-- The forward map of {name}`Γ.single₀Iso` at {lean}`X` is {lean}`Γ.map (N.constIso.inv.app X)`
+followed by the inverse of the Dold–Kan unit isomorphism {name}`ε`. -/
 @[simp] lemma Γ.single₀Iso_hom_app (X : C) :
     Γ.single₀Iso.hom.app X =
       Γ.map (N.constIso.inv.app X) ≫ ε.inv.app ((SimplicialObject.const C).obj X) := by
   simp [Γ.single₀Iso, Iso.compInverseIso, equivalence_unitIso, equivalence_inverse,
     equivalence_functor]
 
-/-- The inverse map of `Γ.single₀Iso` at `X` is the Dold–Kan unit isomorphism `ε` followed by
-`Γ.map (N.constIso.hom.app X)`. -/
+/-- The inverse map of {name}`Γ.single₀Iso` at {lean}`X` is the Dold–Kan unit isomorphism {name}`ε`
+followed by {lean}`Γ.map (N.constIso.hom.app X)`. -/
 @[simp] lemma Γ.single₀Iso_inv_app (X : C) :
     Γ.single₀Iso.inv.app X =
       ε.hom.app ((SimplicialObject.const C).obj X) ≫ Γ.map (N.constIso.hom.app X) := by

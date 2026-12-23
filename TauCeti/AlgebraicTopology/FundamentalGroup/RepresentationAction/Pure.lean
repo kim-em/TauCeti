@@ -8,26 +8,30 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.RepresentationAction
 public import TauCeti.GroupTheory.GroupAction.Orbit.Card
 public import TauCeti.Topology.Homotopy.Isotopy.FinitePunctures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite orbits of representation classes under pure mapping classes
 
-Let `X` be a compact Hausdorff space and `P ⊆ X` a finite set of punctures with a connected
-puncture basis. The ambient mapping classes of the punctured complement `Pᶜ` permute the
-punctures (`TauCeti.punctureMappingClassPerm`); the kernel of this permutation homomorphism is
+Let $`X` be a compact Hausdorff space and $`P \subseteq X` a finite set of punctures with a
+connected puncture basis. The ambient mapping classes of the punctured complement $`P^c` permute the
+punctures ({name}`TauCeti.punctureMappingClassPerm`); the kernel of this permutation homomorphism is
 the group of pure mapping classes, those with a representative fixing every puncture
-(`TauCeti.mem_punctureMappingClassPerm_ker_iff_exists`). Since the punctures form a finite set,
-the pure mapping classes have finite index (`TauCeti.finiteIndex_punctureMappingClassPerm_ker`).
+({name}`TauCeti.mem_punctureMappingClassPerm_ker_iff_exists`). Since the punctures form a finite
+set, the pure mapping classes have finite index
+({name}`TauCeti.finiteIndex_punctureMappingClassPerm_ker`).
 
-Consequently a conjugacy class of representations of `π₁(Pᶜ, x)` has finite orbit under the pure
-mapping classes exactly when it has finite orbit under all ambient mapping classes of `Pᶜ`. This is
-the finite-index comparison between the pure and full mapping class groups used to state
+Consequently a conjugacy class of representations of $`\pi_1(P^c, x)` has finite orbit under the
+pure mapping classes exactly when it has finite orbit under all ambient mapping classes of $`P^c`.
+This is the finite-index comparison between the pure and full mapping class groups used to state
 finiteness of the mapping class orbit of a representation.
 
 ## Main results
 
-* `TauCeti.finite_orbit_punctureMappingClassPerm_ker_iff`: a representation class has finite
-  orbit under the pure mapping classes if and only if it has finite orbit under all ambient
+* {forward}`TauCeti.finite_orbit_punctureMappingClassPerm_ker_iff`: a representation class has
+  finite orbit under the pure mapping classes if and only if it has finite orbit under all ambient
   mapping classes.
 -/
 
@@ -39,7 +43,7 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X] [CompactSpace X] [T2Space X] {P : Set X}
 
-/-- **Finite orbits under pure mapping classes.** A conjugacy class of representations of the
+/-- *Finite orbits under pure mapping classes.* A conjugacy class of representations of the
 fundamental group of the punctured complement has finite orbit under the pure mapping classes if
 and only if it has finite orbit under all ambient mapping classes. -/
 theorem finite_orbit_punctureMappingClassPerm_ker_iff [PathConnectedSpace (Pᶜ : Set X)]

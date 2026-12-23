@@ -10,60 +10,65 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSe
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Transport
 public import TauCeti.AlgebraicTopology.Singular.Fibration.MooreReplacement
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's theorem on spectral sequences for a fibration
 
-Let `C ⊆ B` be a CW complex containing the path component of `b`, and `p : E → B` a map. For
-Brown's model of `C` (`TauCeti.brownModel`), the fibration comparison identifies the index
-spectral sequence of the twisted complex with coefficients in the chains `C_*(F'_b)` on the fibre
-of the Moore-path replacement `E' → B` of `p` with the Serre spectral sequence on cubical chains
-of `E' → B` (`TauCeti.brownModelSerreSpectralSequenceIso`). This file moves both ends of that
-isomorphism to the fibration `p` itself.
+Let $`C \subseteq B` be a CW complex containing the path component of $`b`, and $`p : E \to B` a
+map. For Brown's model of $`C` ({name}`TauCeti.brownModel`), the fibration comparison identifies the
+index spectral sequence of the twisted complex with coefficients in the chains $`C_*(F'_b)` on the
+fibre of the Moore-path replacement $`E' \to B` of $`p` with the Serre spectral sequence on cubical
+chains of $`E' \to B` ({name}`TauCeti.brownModelSerreSpectralSequenceIso`). This file moves both
+ends of that isomorphism to the fibration $`p` itself.
 
-* **The total space.** When `p` is a Serre fibration, the inclusion `E → E'` of `p` into its
-  Moore-path replacement is a weak homotopy equivalence on every fibre, so it induces an
-  isomorphism from the Serre spectral sequence of `p` to that of `E' → B`
-  (`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver_mooreReplacementIncl`). Together with the
-  comparison of cubical and simplicial chains (`TauCeti.filteredSpaceCubicalSpectralSequenceIso`),
-  the index spectral sequence with coefficients in `C_*(F'_b)` is the Serre spectral sequence of
-  `p` on singular chains (`TauCeti.brownModelFibrationSerreSpectralSequenceIso`). A Hurewicz
-  fibration is a Serre fibration, and for it the inclusion is even a fibre homotopy equivalence
-  (`TauCeti.MooreReplacement.fiberHomotopyEquiv`).
-* **The coefficients.** When `p` has a transitive Moore lifting function `Φ`, transport
-  `C_*(F'_b) → C_*(F)_Φ` onto the chains on the fibre `F = p⁻¹(b)`, with the loops acting
-  through `Φ`, is a quasi-isomorphism of DG local systems
-  (`TauCeti.isQuasiIso_transportLocalSystemHom`). The generators of Brown's model are cells, of
-  nonnegative index, so it induces an isomorphism of index spectral sequences from the first page
-  on (`TauCeti.RowFiniteTwistingCocycle.isIso_indexSpectralSequenceCoefficientMap`). A Moore
-  lifting function makes `p` a Hurewicz fibration
-  (`TauCeti.MooreLiftingFunction.isHurewiczFibration`), hence a Serre fibration, so the index
-  spectral sequence with coefficients in `C_*(F)_Φ` is the Serre spectral sequence of `p`
-  (`TauCeti.brownModelLiftingSerreSpectralSequenceIso`).
+* *The total space.* When $`p` is a Serre fibration, the inclusion $`E \to E'` of $`p` into its
+  Moore-path replacement is a weak homotopy equivalence on every fibre, so it induces an isomorphism
+  from the Serre spectral sequence of $`p` to that of $`E' \to B`
+  ({name}`TauCeti.TopCat.isIso_serreSpectralSequenceMapOver_mooreReplacementIncl`). Together with
+  the comparison of cubical and simplicial chains
+  ({name}`TauCeti.filteredSpaceCubicalSpectralSequenceIso`), the index spectral sequence with
+  coefficients in $`C_*(F'_b)` is the Serre spectral sequence of $`p` on singular chains
+  ({forward}`TauCeti.brownModelFibrationSerreSpectralSequenceIso`). A Hurewicz fibration is a Serre
+  fibration, and for it the inclusion is even a fibre homotopy equivalence
+  ({name}`TauCeti.MooreReplacement.fiberHomotopyEquiv`).
+* *The coefficients.* When $`p` has a transitive Moore lifting function $`\Phi`, transport
+  $`C_*(F'_b) \to C_*(F)_\Phi` onto the chains on the fibre $`F = p^{-1}(b)`, with the loops acting
+  through $`\Phi`, is a quasi-isomorphism of DG local systems
+  ({name}`TauCeti.isQuasiIso_transportLocalSystemHom`). The generators of Brown's model are cells,
+  of nonnegative index, so it induces an isomorphism of index spectral sequences from the first page
+  on ({name}`TauCeti.RowFiniteTwistingCocycle.isIso_indexSpectralSequenceCoefficientMap`). A Moore
+  lifting function makes $`p` a Hurewicz fibration
+  ({name}`TauCeti.MooreLiftingFunction.isHurewiczFibration`), hence a Serre fibration, so the index
+  spectral sequence with coefficients in $`C_*(F)_\Phi` is the Serre spectral sequence of $`p`
+  ({forward}`TauCeti.brownModelLiftingSerreSpectralSequenceIso`).
 
 This is the comparison of spectral sequences in the fibration theorem of Barraud, Damian,
 Humilière and Oancea (BDHO Theorem 7.2.1), for Brown's model and a fibration with a transitive
-lifting function. On the second page it computes the classical `E²` term of the Serre spectral
-sequence of `p` as the homology of the classical complex of Brown's cocycle on the homology of the
-fibre `F` itself, with the fundamental group acting through the transport of `Φ`
-(`TauCeti.brownModelLiftingSerreSecondPageXIso`).
+lifting function. On the second page it computes the classical $`E^2` term of the Serre spectral
+sequence of $`p` as the homology of the classical complex of Brown's cocycle on the homology of the
+fibre $`F` itself, with the fundamental group acting through the transport of $`\Phi`
+({forward}`TauCeti.brownModelLiftingSerreSecondPageXIso`).
 
 ## Main definitions
 
-* `TauCeti.brownModelFibrationSerreSpectralSequenceIso`: for a Serre fibration `p`, the index
-  spectral sequence of Brown's model with coefficients in `C_*(F'_b)` is the Serre spectral
-  sequence of `p`.
-* `TauCeti.brownModelLiftingSerreSpectralSequenceIso`: for a transitive lifting function `Φ`, the
-  same with coefficients in `C_*(F)_Φ`.
-* `TauCeti.brownModelLiftingSerreSecondPageXIso`: the second page of the Serre spectral sequence of
-  `p` is the homology of the classical complex of Brown's cocycle on the cohomology of `C_*(F)_Φ`.
+* {forward}`TauCeti.brownModelFibrationSerreSpectralSequenceIso`: for a Serre fibration $`p`, the
+  index spectral sequence of Brown's model with coefficients in $`C_*(F'_b)` is the Serre spectral
+  sequence of $`p`.
+* {forward}`TauCeti.brownModelLiftingSerreSpectralSequenceIso`: for a transitive lifting function
+  $`\Phi`, the same with coefficients in $`C_*(F)_\Phi`.
+* {forward}`TauCeti.brownModelLiftingSerreSecondPageXIso`: the second page of the Serre spectral
+  sequence of $`p` is the homology of the classical complex of Brown's cocycle on the cohomology of
+  $`C_*(F)_\Phi`.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.1 and §7.2 (Theorem 7.2.1).
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 -/
 
@@ -83,15 +88,15 @@ variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b :
 
 /-! ### The total space of a Serre fibration -/
 
-/-- **Brown's theorem on spectral sequences for a Serre fibration.** Let `C ⊆ B` be a CW
-complex containing the path component of `b` and `p : E → B` a Serre fibration. For Brown's
-model of `C`, the index spectral sequence of the twisted complex with coefficients in the chains
-on the fibre `F'_b` of the Moore-path replacement of `p` is isomorphic to the Serre spectral
-sequence of `p` on singular chains, on every page from the first one on. It is Brown's isomorphism
-`TauCeti.brownModelSerreSpectralSequenceIso` onto the Serre spectral sequence on cubical chains of
-the Moore-path replacement `E' → B`, followed by the comparison of cubical and simplicial chains
-and the inverse of the isomorphism induced by the inclusion `E → E'`, which is a weak homotopy
-equivalence on every fibre. -/
+/-- *Brown's theorem on spectral sequences for a Serre fibration.* Let $`C \subseteq B` be a CW
+complex containing the path component of {lean}`b` and $`p : E \to B` a Serre fibration. For Brown's
+model of {lean}`C`, the index spectral sequence of the twisted complex with coefficients in the
+chains on the fibre $`F'_b` of the Moore-path replacement of {lean}`p` is isomorphic to the Serre
+spectral sequence of {lean}`p` on singular chains, on every page from the first one on. It is
+Brown's isomorphism {name}`TauCeti.brownModelSerreSpectralSequenceIso` onto the Serre spectral
+sequence on cubical chains of the Moore-path replacement $`E' \to B`, followed by the comparison of
+cubical and simplicial chains and the inverse of the isomorphism induced by the inclusion
+$`E \to E'`, which is a weak homotopy equivalence on every fibre. -/
 def brownModelFibrationSerreSpectralSequenceIso {p : C(E, B)}
     (hp : TopCat.serreFibrations (TopCat.ofHom p)) :
     (brownModel H R τ hC).cocycle.indexSpectralSequence
@@ -105,11 +110,11 @@ def brownModelFibrationSerreSpectralSequenceIso {p : C(E, B)}
       (p' := TopCat.ofHom (endpoint p)) (f := TopCat.ofHom (incl p))
       (TopCat.hom_ext (endpoint_comp_incl p)))).symm
 
-/-- **The characteristic square of `TauCeti.brownModelFibrationSerreSpectralSequenceIso`.**
-Followed by the morphism of Serre spectral sequences induced by the inclusion `E → E'` of `p` into
-its Moore-path replacement, the isomorphism is the morphism of spectral sequences induced by the
-fibration comparison of Brown's model, followed by the comparison of cubical and simplicial
-chains. -/
+/-- *The characteristic square of {name}`TauCeti.brownModelFibrationSerreSpectralSequenceIso`.*
+Followed by the morphism of Serre spectral sequences induced by the inclusion $`E \to E'` of
+{lean}`p` into its Moore-path replacement, the isomorphism is the morphism of spectral sequences
+induced by the fibration comparison of Brown's model, followed by the comparison of cubical and
+simplicial chains. -/
 @[reassoc (attr := simp)]
 theorem brownModelFibrationSerreSpectralSequenceIso_hom_comp {p : C(E, B)}
     (hp : TopCat.serreFibrations (TopCat.ofHom p)) :
@@ -125,14 +130,14 @@ theorem brownModelFibrationSerreSpectralSequenceIso_hom_comp {p : C(E, B)}
 
 /-! ### The coefficients of a transitive lifting function -/
 
-/-- **Brown's theorem on spectral sequences for a transitive lifting function.** Let `C ⊆ B` be a
-CW complex containing the path component of `b`, and `Φ` a transitive Moore lifting function for
-`p : E → B`. For Brown's model of `C`, the index spectral sequence of the twisted complex with
-coefficients in the DG local system `C_*(F)_Φ` on the fibre `F = p⁻¹(b)` is isomorphic to the
-Serre spectral sequence of `p` on singular chains, on every page from the first one on. It is the
-inverse of the isomorphism of index spectral sequences induced by transport
-`C_*(F'_b) → C_*(F)_Φ`, a quasi-isomorphism of coefficients, followed by
-`TauCeti.brownModelFibrationSerreSpectralSequenceIso`. -/
+/-- *Brown's theorem on spectral sequences for a transitive lifting function.* Let $`C \subseteq B`
+be a CW complex containing the path component of {lean}`b`, and {lean}`Φ` a transitive Moore lifting
+function for $`p : E \to B`. For Brown's model of {lean}`C`, the index spectral sequence of the
+twisted complex with coefficients in the DG local system $`C_*(F)_\Phi` on the fibre
+$`F = p^{-1}(b)` is isomorphic to the Serre spectral sequence of {lean}`p` on singular chains, on
+every page from the first one on. It is the inverse of the isomorphism of index spectral sequences
+induced by transport $`C_*(F'_b) \to C_*(F)_\Phi`, a quasi-isomorphism of coefficients, followed by
+{name}`TauCeti.brownModelFibrationSerreSpectralSequenceIso`. -/
 def brownModelLiftingSerreSpectralSequenceIso {p : C(E, B)} {Φ : MooreLiftingFunction p}
     (hΦ : Φ.IsTransitive) :
     letI := hΦ.mulAction b
@@ -152,10 +157,10 @@ def brownModelLiftingSerreSpectralSequenceIso {p : C(E, B)} {Φ : MooreLiftingFu
     brownModelFibrationSerreSpectralSequenceIso τ hC
       ((Φ.isHurewiczFibration.{0}).mem_serreFibrations (p := TopCat.ofHom p))
 
-/-- **Transport and the spectral-sequence isomorphisms.** The isomorphism
-`TauCeti.brownModelLiftingSerreSpectralSequenceIso` for a transitive lifting function `Φ` is
-compatible with `TauCeti.brownModelFibrationSerreSpectralSequenceIso` along the morphism of index
-spectral sequences induced by transport `C_*(F'_b) → C_*(F)_Φ`. -/
+/-- *Transport and the spectral-sequence isomorphisms.* The isomorphism
+{name}`TauCeti.brownModelLiftingSerreSpectralSequenceIso` for a transitive lifting function
+{lean}`Φ` is compatible with {name}`TauCeti.brownModelFibrationSerreSpectralSequenceIso` along the
+morphism of index spectral sequences induced by transport $`C_*(F'_b) \to C_*(F)_\Phi`. -/
 @[reassoc (attr := simp)]
 theorem indexSpectralSequenceCoefficientMap_brownModelLiftingSerreSpectralSequenceIso_hom
     {p : C(E, B)} {Φ : MooreLiftingFunction p} (hΦ : Φ.IsTransitive) :
@@ -169,15 +174,15 @@ theorem indexSpectralSequenceCoefficientMap_brownModelLiftingSerreSpectralSequen
         ((Φ.isHurewiczFibration.{0}).mem_serreFibrations (p := TopCat.ofHom p))).hom := by
   simp [brownModelLiftingSerreSpectralSequenceIso]
 
-/-- **The second page of the Serre spectral sequence of a fibration through Brown's model.** Let
-`C ⊆ B` be a CW complex containing the path component of `b`, and `Φ` a transitive Moore lifting
-function for `p : E → B`. The object at `(i, j)` of the page `3` of the Serre spectral sequence of
-`p` (the classical `E₂` page, in Mathlib's numbering of pages) is the homology in degree `j + 1`
-of the classical complex of Brown's cocycle on the cohomology `H^{i + 2j + 1}` of the chains
-`C_*(F)_Φ` on the fibre `F = p⁻¹(b)`: in degree `q`, the finitely supported families indexed by
-the `q`-cells with values in that cohomology, with the differential given by the truncations of
-the entries of Brown's cocycle in the group ring of `π₁(B, b)`, acting on the homology of `F`
-through the transport of `Φ`. -/
+/-- *The second page of the Serre spectral sequence of a fibration through Brown's model.* Let
+$`C \subseteq B` be a CW complex containing the path component of {lean}`b`, and {lean}`Φ` a
+transitive Moore lifting function for $`p : E \to B`. The object at $`(i, j)` of the page $`3` of
+the Serre spectral sequence of {lean}`p` (the classical $`E_2` page, in Mathlib's numbering of
+pages) is the homology in degree $`j + 1` of the classical complex of Brown's cocycle on the
+cohomology $`H^{i + 2j + 1}` of the chains $`C_*(F)_\Phi` on the fibre $`F = p^{-1}(b)`: in degree
+$`q`, the finitely supported families indexed by the $`q`-cells with values in that cohomology, with
+the differential given by the truncations of the entries of Brown's cocycle in the group ring of
+$`\pi_1(B, b)`, acting on the homology of $`F` through the transport of {lean}`Φ`. -/
 def brownModelLiftingSerreSecondPageXIso {p : C(E, B)} {Φ : MooreLiftingFunction p}
     (hΦ : Φ.IsTransitive) (i j : ℤ) :
     letI := hΦ.mulAction b
@@ -194,9 +199,9 @@ def brownModelLiftingSerreSecondPageXIso {p : C(E, B)} {Φ : MooreLiftingFunctio
     RowFiniteTwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology _ _ i j
 
 /-- The second-page isomorphism for a transitive lifting function is the image on the object at
-`(i, j)` of page `3` of the inverse of `TauCeti.brownModelLiftingSerreSpectralSequenceIso`,
+$`(i, j)` of page $`3` of the inverse of {name}`TauCeti.brownModelLiftingSerreSpectralSequenceIso`,
 followed by the second-page isomorphism
-`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology` of the index
+{name}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceSecondPageXIsoCohomology` of the index
 spectral sequence. -/
 theorem brownModelLiftingSerreSecondPageXIso_eq {p : C(E, B)} {Φ : MooreLiftingFunction p}
     (hΦ : Φ.IsTransitive) (i j : ℤ) :

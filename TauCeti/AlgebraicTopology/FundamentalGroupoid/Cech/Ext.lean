@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Cech.Diagram
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration
 
+set_option doc.verso true
+
 /-!
 # Uniqueness for the fundamental-groupoid Čech cocone
 
@@ -16,7 +18,7 @@ restrictions to the finite intersections in the Čech diagram. In fact the singl
 suffice: subdivision of paths shows that the cover members generate every path class. This is
 the uniqueness part of the colimit universal property of the Čech cocone.
 
-The path-generation argument is the groupoid form of Brown, *Topology and Groupoids*,
+The path-generation argument is the groupoid form of Brown, _Topology and Groupoids_,
 Section 6.7.
 -/
 

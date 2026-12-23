@@ -12,45 +12,53 @@ import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.Expand
 import TauCeti.RingTheory.PowerSeries.InvOneSubPow
 import TauCeti.RingTheory.PowerSeries.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double-loop factors and the weighted diagonal of the squarefree Euler product
 
-For `n ≥ 4` and `r ≥ 1`, the `r`-th double-loop factor is the formal power series
-`(1 - (-t) ^ (r (n - 2) - 1)) ^ (-e_r(n, N))` over `ℚ`, where `e_r(n, N)` are the signed Euler
-exponents. The product `∏_{r ≥ 1}` of these factors is the generating function of the stable
-twisted cohomology of the configuration spaces of `ℂ` in Browning–Sawin, Corollary 7.5; the same
-product is the rational Poincaré series of the double loop space of a wedge of `N` spheres of
-dimension `n - 1` (op. cit., §7).
+For $`n \ge 4` and $`r \ge 1`, the $`r`-th double-loop factor is the formal power series
+$`(1 - (-t)^{r (n - 2) - 1})^{-e_r(n, N)}` over $`\mathbb{Q}`, where $`e_r(n, N)` are the signed
+Euler exponents. The product $`\prod_{r \ge 1}` of these factors is the generating function of the
+stable twisted cohomology of the configuration spaces of $`\mathbb{C}` in Browning–Sawin, Corollary
+7.5; the same product is the rational Poincaré series of the double loop space of a wedge of $`N`
+spheres of dimension $`n - 1` (op. cit., §7).
 
-The exponents `r (n - 2) - 1` are positive, so the product converges coefficientwise, and the
-coefficient of `t ^ j` only involves the first `j` factors. This file identifies that coefficient
-with the weighted diagonal `i = m (n - 2) - j` of the bivariate squarefree Euler product
-`∏_{r ≥ 1} (1 - q U ^ r) ^ (-e_r(n, N))`: substituting `q = (-t)⁻¹` and `U = (-t) ^ (n - 2)` sends
-`q U ^ r` to `(-t) ^ (r (n - 2) - 1)`, and the monomial `q ^ i U ^ m` to `(-t) ^ (m (n - 2) - i)`.
-Every monomial of the bivariate product has `i ≤ m`, so only `m` with `m (n - 3) ≤ j` contribute.
+The exponents $`r(n - 2) - 1` are positive, so the product converges coefficientwise, and the
+coefficient of $`t^j` only involves the first $`j` factors. This file identifies that coefficient
+with the weighted diagonal $`i = m(n - 2) - j` of the bivariate squarefree Euler product
+$`\prod_{r \ge 1} (1 - q U^r)^{-e_r(n, N)}`: substituting $`q = (-t)^{-1}` and $`U = (-t)^{n - 2}`
+sends $`q U^r` to $`(-t)^{r (n - 2) - 1}`, and the monomial $`q^i U^m` to $`(-t)^{m (n - 2) - i}`.
+Every monomial of the bivariate product has $`i \le m`, so only $`m` with $`m (n - 3) \le j`
+contribute.
 
 ## Main definitions
 
-* `TauCeti.doubleLoopFactor n N r hn hr`: the factor `(1 - (-t) ^ (r (n - 2) - 1)) ^ (-e_r(n, N))`.
+* {forward}`TauCeti.doubleLoopFactor`, applied to $`n`, $`N`, $`r` and proofs of $`n \ge 4` and
+  $`r \ge 1`: the factor $`(1 - (-t)^{r (n - 2) - 1})^{-e_r(n, N)}`.
 
 ## Main results
 
-* `TauCeti.doubleLoopExponent_ne_zero`: the exponent `r (n - 2) - 1` is positive.
-* `TauCeti.doubleLoopFactor_eq_expand`, `TauCeti.doubleLoopFactor_mul_one_sub_neg_X_pow_pow`: the
-  factor is the integer power of `1 - (-t) ^ (r (n - 2) - 1)` with exponent `-e_r(n, N)`.
-* `TauCeti.constantCoeff_doubleLoopFactor`, `TauCeti.X_pow_dvd_doubleLoopFactor_sub_one`: the
-  factor is `1` modulo `t ^ (r (n - 2) - 1)`.
-* `TauCeti.multipliable_doubleLoopFactor`, `TauCeti.coeff_tprod_doubleLoopFactor`: the infinite
-  product converges coefficientwise, and its coefficient of `t ^ j` is that of the first `j`
-  factors.
-* `TauCeti.coeff_prod_doubleLoopFactor`: the coefficient of `t ^ j` is `(-1) ^ j` times the sum
-  over `m ≤ d` of the coefficients of `q ^ (m (n - 2) - j)` in the squarefree count polynomials
-  `TauCeti.weightedSquarefreeCountPolynomial n N m`, whenever `j ≤ d (n - 3)`.
+* {forward}`TauCeti.doubleLoopExponent_ne_zero`: the exponent $`r(n - 2) - 1` is positive.
+* {forward}`TauCeti.doubleLoopFactor_eq_expand`,
+  {forward}`TauCeti.doubleLoopFactor_mul_one_sub_neg_X_pow_pow`: the factor is the integer power of
+  $`1 - (-t)^{r (n - 2) - 1}` with exponent $`-e_r(n, N)`.
+* {forward}`TauCeti.constantCoeff_doubleLoopFactor`,
+  {forward}`TauCeti.X_pow_dvd_doubleLoopFactor_sub_one`: the factor is $`1` modulo
+  $`t^{r (n - 2) - 1}`.
+* {forward}`TauCeti.multipliable_doubleLoopFactor`, {forward}`TauCeti.coeff_tprod_doubleLoopFactor`:
+  the infinite product converges coefficientwise, and its coefficient of $`t^j` is that of the first
+  $`j` factors.
+* {forward}`TauCeti.coeff_prod_doubleLoopFactor`: the coefficient of $`t^j` is $`(-1)^j` times the
+  sum over $`m \le d` of the coefficients of $`q^{m (n - 2) - j}` in the squarefree count
+  polynomials {forward_lean}`TauCeti.weightedSquarefreeCountPolynomial n N m`, whenever
+  $`j \le d (n - 3)`.
 
 ## References
 
-* T. Browning, W. Sawin, *A geometric version of the circle method*, Ann. of Math. 191 (2020),
+* T. Browning, W. Sawin, _A geometric version of the circle method_, Ann. of Math. 191 (2020),
   Lemma 7.4, Corollary 7.5 and equation (7.3).
 -/
 
@@ -60,23 +68,23 @@ open Finset PowerSeries
 
 namespace TauCeti
 
-/-- The exponent `r (n - 2) - 1` of `-t` in the `r`-th double-loop factor is positive for `n ≥ 4`
-and `r ≥ 1`. -/
+/-- The exponent $`r(n - 2) - 1` of $`-t` in the {lean}`r`-th double-loop factor is positive for
+$`n \ge 4` and $`r \ge 1`. -/
 theorem doubleLoopExponent_ne_zero {n r : ℕ} (hn : 4 ≤ n) (hr : 0 < r) :
     r * (n - 2) - 1 ≠ 0 := by
   have := Nat.mul_le_mul hr (show 2 ≤ n - 2 by omega)
   omega
 
-/-- The `r`-th **double-loop factor** `(1 - (-t) ^ (r (n - 2) - 1)) ^ (-e_r(n, N))` for `n ≥ 4`
-and `r ≥ 1`: the binomial series `(1 + X) ^ (-e_r(n, N))` with the monomial
-`(-1) ^ (r (n - 2)) t ^ (r (n - 2) - 1)` substituted for `X`. The hypotheses make the substituted
-degree `r (n - 2) - 1` positive. -/
+/-- The {lean}`r`-th *double-loop factor* $`(1 - (-t)^{r (n - 2) - 1})^{-e_r(n, N)}` for $`n \ge 4`
+and $`r \ge 1`: the binomial series $`(1 + X)^{-e_r(n, N)}` with the monomial
+$`(-1)^{r (n - 2)} t^{r (n - 2) - 1}` substituted for {name}`X`. The hypotheses make the substituted
+degree $`r(n - 2) - 1` positive. -/
 noncomputable def doubleLoopFactor (n N r : ℕ) (_hn : 4 ≤ n) (_hr : 0 < r) : ℚ⟦X⟧ :=
   subst (C ((-1 : ℚ) ^ (r * (n - 2))) * X ^ (r * (n - 2) - 1))
     (binomialSeries ℚ (-eulerExponent n N r))
 
-/-- The double-loop factor is the integer power `(1 - Y) ^ (-e_r(n, N))`, written as the unit
-`(1 - Y)⁻¹ ^ e_r(n, N)`, evaluated at `Y = (-t) ^ (r (n - 2) - 1)`. -/
+/-- The double-loop factor is the integer power $`(1 - Y)^{-e_r(n, N)}`, written as the unit
+$`(1 - Y{)^{-1}}^e_r(n, N)`, evaluated at $`Y = (-t)^{r (n - 2) - 1}`. -/
 theorem doubleLoopFactor_eq_expand (n N r : ℕ) (hn : 4 ≤ n) (hr : 0 < r) :
     doubleLoopFactor n N r hn hr =
       expand (r * (n - 2) - 1) (doubleLoopExponent_ne_zero hn hr)
@@ -89,9 +97,9 @@ theorem doubleLoopFactor_eq_expand (n N r : ℕ) (hn : 4 ≤ n) (hr : 0 < r) :
   rw [doubleLoopFactor, subst_C_mul_X_pow _ (doubleLoopExponent_ne_zero hn hr),
     ← rescale_neg_one_invOneSubPow_zpow, ← RingHom.comp_apply, ← rescale_mul, hsign]
 
-/-- The double-loop factor is the formal power `(1 - (-t) ^ (r (n - 2) - 1)) ^ (-e)` with
-`e = e_r(n, N)`, for exponents of either sign: multiplying it by the `e⁺`-th power of
-`1 - (-t) ^ (r (n - 2) - 1)` gives the `e⁻`-th power. -/
+/-- The double-loop factor is the formal power $`(1 - (-t)^{r (n - 2) - 1})^{-e}` with
+$`e = e_r(n, N)`, for exponents of either sign: multiplying it by the $`e^+`-th power of
+$`1 - (-t)^{r (n - 2) - 1}` gives the $`e^-`-th power. -/
 theorem doubleLoopFactor_mul_one_sub_neg_X_pow_pow (n N r : ℕ) (hn : 4 ≤ n) (hr : 0 < r) :
     doubleLoopFactor n N r hn hr * (1 - (-X) ^ (r * (n - 2) - 1)) ^ (eulerExponent n N r).toNat =
       (1 - (-X) ^ (r * (n - 2) - 1)) ^ (-eulerExponent n N r).toNat := by
@@ -110,14 +118,14 @@ theorem doubleLoopFactor_mul_one_sub_neg_X_pow_pow (n N r : ℕ) (hn : 4 ≤ n) 
   rw [doubleLoopFactor_eq_expand, ← rescale_expand, ← hX]
   simpa [φ] using congrArg (fun v : ℚ⟦X⟧ˣ => φ v) hkey
 
-/-- The double-loop factors have constant coefficient `1`. -/
+/-- The double-loop factors have constant coefficient $`1`. -/
 @[simp]
 theorem constantCoeff_doubleLoopFactor (n N r : ℕ) (hn : 4 ≤ n) (hr : 0 < r) :
     constantCoeff (doubleLoopFactor n N r hn hr) = 1 := by
   simp [doubleLoopFactor_eq_expand, constantCoeff_expand, constantCoeff_rescale]
 
-/-- The `r`-th double-loop factor is `1` modulo `t ^ (r (n - 2) - 1)`: its first possible
-positive degree is `r (n - 2) - 1`. -/
+/-- The {lean}`r`-th double-loop factor is $`1` modulo $`t^{r (n - 2) - 1}`: its first possible
+positive degree is $`r(n - 2) - 1`. -/
 theorem X_pow_dvd_doubleLoopFactor_sub_one (n N r : ℕ) (hn : 4 ≤ n) (hr : 0 < r) :
     X ^ (r * (n - 2) - 1) ∣ doubleLoopFactor n N r hn hr - 1 := by
   rw [doubleLoopFactor_eq_expand]
@@ -125,7 +133,7 @@ theorem X_pow_dvd_doubleLoopFactor_sub_one (n N r : ℕ) (hn : 4 ≤ n) (hr : 0 
     X_pow_dvd_expand_sub_C_constantCoeff (R := ℚ) _ _ (rescale ((-1 : ℚ) ^ (r * (n - 2) - 1))
       ↑(invOneSubPow ℚ 1 ^ eulerExponent n N r))
 
-/-- The expansion degree `r (n - 2) - 1` of the `r`-th double-loop factor, as a positive
+/-- The expansion degree $`r(n - 2) - 1` of the {lean}`r`-th double-loop factor, as a positive
 integer. -/
 private def doubleLoopDegree (n : ℕ) (hn : 4 ≤ n) (r : ℕ+) : ℕ+ :=
   ⟨r * (n - 2) - 1, Nat.pos_of_ne_zero (doubleLoopExponent_ne_zero hn r.pos)⟩
@@ -149,7 +157,7 @@ section Product
 
 open scoped PowerSeries.WithPiTopology
 
-/-- Only the factors with `r ≤ j + 1` have expansion degree at most `j`. -/
+/-- Only the factors with $`r \le j + 1` have expansion degree at most {lean}`j`. -/
 private theorem finite_doubleLoopDegree_le (n : ℕ) (hn : 4 ≤ n) (j : ℕ) :
     {r : ℕ+ | (doubleLoopDegree n hn r : ℕ) ≤ j}.Finite := by
   refine ((Set.finite_Iic (j + 1)).preimage PNat.coe_injective.injOn).subset fun r hr ↦ ?_
@@ -165,8 +173,8 @@ theorem multipliable_doubleLoopFactor (n N : ℕ) (hn : 4 ≤ n) :
   exact multipliable_expand (finite_doubleLoopDegree_le n hn) fun r ↦ by
     simp [constantCoeff_rescale]
 
-/-- The coefficient of `t ^ j` in the infinite product of the double-loop factors is that of the
-product of the first `j` factors. -/
+/-- The coefficient of $`t^j` in the infinite product of the double-loop factors is that of the
+product of the first {lean}`j` factors. -/
 theorem coeff_tprod_doubleLoopFactor (n N : ℕ) (hn : 4 ≤ n) (j : ℕ) :
     coeff j (∏' r : ℕ+, doubleLoopFactor n N r hn r.pos) =
       coeff j (∏ r ∈ range j, doubleLoopFactor n N (r + 1) hn r.succ_pos) := by
@@ -184,8 +192,9 @@ theorem coeff_tprod_doubleLoopFactor (n N : ℕ) (hn : 4 ≤ n) (j : ℕ) :
 
 end Product
 
-/-- The coefficient of `t ^ j` in the product of the first `j` double-loop factors, as a signed
-sum over the exponent assignments `l` of the factors `k + 1`, `k ∈ s`, of double-loop degree `j`.
+/-- The coefficient of $`t^j` in the product of the first {lean}`j` double-loop factors, as a signed
+sum over the exponent assignments $`l` of the factors $`k + 1`, $`k \in s`, of double-loop degree
+{lean}`j`.
 -/
 private theorem coeff_prod_doubleLoopFactor_eq_sum (n N : ℕ) (hn : 4 ≤ n) {j : ℕ}
     {s : Finset ℕ} (hs : range j ⊆ s) :
@@ -211,9 +220,9 @@ private theorem coeff_prod_doubleLoopFactor_eq_sum (n N : ℕ) (hn : 4 ≤ n) {j
   simp only [g, coeff_rescale, coeff_map, prod_mul_distrib, ← pow_mul, prod_pow_eq_pow_sum,
     eq_intCast, Int.cast_prod, (mem_weightedFinsuppAntidiag.1 hl).2]
 
-/-- Regrouping the exponent assignments of double-loop degree `j` by their squarefree degree
-`m = ∑ (k + 1) l k`: the double-loop degree is `m (n - 2) - ∑ l k`, and `m ≤ d` once
-`j ≤ d (n - 3)`. -/
+/-- Regrouping the exponent assignments of double-loop degree {lean}`j` by their squarefree degree
+$`m = \sum_k (k + 1) \, l(k)`: the double-loop degree is $`m (n - 2) - \sum_k l(k)`, and $`m \le d`
+once $`j \le d (n - 3)`. -/
 private theorem sum_weightedFinsuppAntidiag_doubleLoopDegree {M : Type*} [AddCommMonoid M]
     (n : ℕ) (hn : 4 ≤ n) {j d : ℕ} (hd : j ≤ d * (n - 3)) (s : Finset ℕ)
     (F : (ℕ →₀ ℕ) → M) :
@@ -260,12 +269,13 @@ private theorem sum_weightedFinsuppAntidiag_doubleLoopDegree {M : Type*} [AddCom
     have h5 : G * (n - 3) ≤ d * (n - 3) := by omega
     exact mem_range.2 (Nat.lt_succ_of_le (Nat.le_of_mul_le_mul_right h5 (by omega)))
 
-/-- **The weighted diagonal of the squarefree Euler product.** For `n ≥ 4` and `j ≤ d (n - 3)`,
-the coefficient of `t ^ j` in the product of the first `j` double-loop factors is `(-1) ^ j` times
-the sum over `m ≤ d` of the coefficients of `q ^ (m (n - 2) - j) U ^ m` in
-`∏_{r ≥ 1} (1 - q U ^ r) ^ (-e_r(n, N))`, the summands with `m (n - 2) < j` being zero. These
-coefficients also vanish when `m (n - 3) > j`, by
-`TauCeti.natDegree_weightedSquarefreeCountPolynomial_le`, so the sum does not depend on `d`. -/
+/-- *The weighted diagonal of the squarefree Euler product.* For $`n \ge 4` and $`j \le d (n - 3)`,
+the coefficient of $`t^j` in the product of the first {lean}`j` double-loop factors is $`(-1)^j`
+times the sum over $`m \le d` of the coefficients of $`q^{m (n - 2) - j} U^m` in
+$`\prod_{r \ge 1} (1 - q U^r)^{-e_r(n, N)}`, the summands with $`m(n - 2) < j` being zero. These
+coefficients also vanish when $`m(n - 3) > j`, by
+{name}`TauCeti.natDegree_weightedSquarefreeCountPolynomial_le`, so the sum does not depend on
+{lean}`d`. -/
 theorem coeff_prod_doubleLoopFactor (n N : ℕ) (hn : 4 ≤ n) {j d : ℕ} (hd : j ≤ d * (n - 3)) :
     coeff j (∏ r ∈ range j, doubleLoopFactor n N (r + 1) hn r.succ_pos) =
       (-1) ^ j * ∑ m ∈ range (d + 1), if j ≤ m * (n - 2) then

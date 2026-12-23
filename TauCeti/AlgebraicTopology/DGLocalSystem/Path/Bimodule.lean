@@ -8,34 +8,39 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Bimodule
 public import TauCeti.Topology.PathSpace.Moore.Between.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chain bimodule of Moore paths between two basepoints
 
-For two points `b` and `b'` of a space `B`, the Moore loops at `b` act on the Moore paths from `b`
-to `b'` by concatenation in front, and those at `b'` by concatenation behind; the two actions are
-strictly associative and unital, and commute (`TauCeti.MoorePathBetween`).  So the normalized
-cubical chains `C_*(P_{b→b'} B; R)` form a differential graded
-`(C_*(Ω_b B; R), C_*(Ω_{b'} B; R))`-bimodule.  The derived tensor product with this bimodule
-carries DG local systems at `b` to DG local systems at `b'`, which is how a DG local system
-changes basepoint.
+For two points $`b` and $`b'` of a space $`B`, the Moore loops at $`b` act on the Moore paths from
+$`b` to $`b'` by concatenation in front, and those at $`b'` by concatenation behind; the two actions
+are strictly associative and unital, and commute ({name}`TauCeti.MoorePathBetween`). So the
+normalized cubical chains $`C_*(P_{b\to b'} B; R)` form a differential graded
+$`(C_*(\Omega_b B; R), C_*(\Omega_{b'} B; R))`-bimodule. The derived tensor product with this
+bimodule carries DG local systems at $`b` to DG local systems at $`b'`, which is how a DG local
+system changes basepoint.
 
-The chains are the module
-`TauCeti.cubicalChainModule (MoorePathBetween B b b') (MooreLoopSpace B b') R` of
-`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`, whose left action is that of
-`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Bimodule`.
+The chains are the module {name}`TauCeti.cubicalChainModule` of
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`, taken over the space
+{name}`TauCeti.MoorePathBetween` of Moore paths from $`b` to $`b'`, with monoid of Moore loops
+{name}`TauCeti.MooreLoopSpace` at $`b'` and coefficients $`R`; its left action is that
+of {module}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Bimodule`.
 
 ## Main definitions
 
-* `TauCeti.pathChainPoint`: the `0`-chain of a single Moore path.
+* {forward}`TauCeti.pathChainPoint`: the $`0`-chain of a single Moore path.
 
 ## Main results
 
-* `TauCeti.pathChain_isDGBimodule`: the chains `C_*(P_{b→b'} B; R)` form a DG
-  `(C_*(Ω_b B), C_*(Ω_{b'} B))`-bimodule, bundled as `TauCeti.pathChainBimodule`.
-* `TauCeti.cubicalChainModuleLinearMap_moorePathBetweenMap_smul`,
-  `TauCeti.cubicalChainModuleLinearMap_moorePathBetweenMap_op_smul`: pushing path chains forward
-  along a continuous map `f` is semilinear for both actions, through `C_*(Ωf)`.
+* {forward}`TauCeti.pathChain_isDGBimodule`: the chains $`C_*(P_{b\to b'} B; R)` form a DG
+  $`(C_*(\Omega_b B), C_*(\Omega_{b'} B))`-bimodule, bundled as
+  {forward}`TauCeti.pathChainBimodule`.
+* {forward}`TauCeti.cubicalChainModuleLinearMap_moorePathBetweenMap_smul`,
+  {forward}`TauCeti.cubicalChainModuleLinearMap_moorePathBetweenMap_op_smul`: pushing path chains
+  forward along a continuous map $`f` is semilinear for both actions, through $`C_*(\Omega f)`.
 
 ## References
 
@@ -49,10 +54,10 @@ namespace TauCeti
 
 variable (B : Type*) [TopologicalSpace B] (b b' : B) (R : Type*) [CommRing R]
 
-/-- **The chains of the Moore paths from `b` to `b'` form a differential graded
-`(C_*(Ω_b B), C_*(Ω_{b'} B))`-bimodule**: the loops at `b` act by concatenation in front, those
-at `b'` by concatenation behind, the chains of dimension `n` lie in cohomological degree `-n`, and
-the boundary is the differential. -/
+/-- *The chains of the Moore paths from {lean}`b` to {lean}`b'` form a differential graded
+$`(C_*(\Omega_b B), C_*(\Omega_{b'} B))`-bimodule*: the loops at {lean}`b` act by concatenation in
+front, those at {lean}`b'` by concatenation behind, the chains of dimension $`n` lie in
+cohomological degree $`-n`, and the boundary is the differential. -/
 theorem pathChain_isDGBimodule :
     IsDGBimodule (loopChain_isDGAlgebra B b R) (loopChain_isDGAlgebra B b' R)
       (cubicalChainModuleGrading (MoorePathBetween B b b') (MooreLoopSpace B b') R)
@@ -60,8 +65,8 @@ theorem pathChain_isDGBimodule :
   cubicalChainModule_isDGBimodule (MooreLoopSpace B b) (MoorePathBetween B b b')
     (MooreLoopSpace B b') R
 
-/-- **The chains of Moore paths from `b` to `b'`**, as an object of the category of DG
-`(C_*(Ω_b B), C_*(Ω_{b'} B))`-bimodules. -/
+/-- *The chains of Moore paths from {lean}`b` to {lean}`b'`*, as an object of the category of DG
+$`(C_*(\Omega_b B), C_*(\Omega_{b'} B))`-bimodules. -/
 noncomputable abbrev pathChainBimodule :
     DGBimoduleCat (loopChain_isDGAlgebra B b R) (loopChain_isDGAlgebra B b' R) :=
   DGBimoduleCat.of (pathChain_isDGBimodule B b b' R)
@@ -78,25 +83,25 @@ section Point
 variable {B b b' R}
 
 variable (R) in
-/-- The `0`-chain of a path. -/
+/-- The $`0`-chain of a path. -/
 noncomputable def pathChainPoint (δ : MoorePathBetween B b b') :
     cubicalChainModule (MoorePathBetween B b b') (MooreLoopSpace B b') R :=
   cubicalChainModuleLof _ _ R 0 (NormalizedCubicalChain.ofCube _ R (SingularCube.point δ))
 
-/-- The `0`-chain of a path is the class of the constant `0`-cube at the path. -/
+/-- The $`0`-chain of a path is the class of the constant $`0`-cube at the path. -/
 theorem pathChainPoint_def (δ : MoorePathBetween B b b') :
     pathChainPoint R δ =
       cubicalChainModuleLof (MoorePathBetween B b b') (MooreLoopSpace B b') R 0
         (NormalizedCubicalChain.ofCube (MoorePathBetween B b b') R (SingularCube.point δ)) :=
   (rfl)
 
-/-- The `0`-chain of a path has degree `0`. -/
+/-- The $`0`-chain of a path has degree $`0`. -/
 theorem pathChainPoint_mem (δ : MoorePathBetween B b b') :
     pathChainPoint R δ ∈
       cubicalChainModuleGrading (MoorePathBetween B b b') (MooreLoopSpace B b') R 0 :=
   mem_cubicalChainModuleGrading_iff.2 (Or.inr ⟨0, _, by simp, rfl⟩)
 
-/-- The `0`-chain of a path is a cycle. -/
+/-- The $`0`-chain of a path is a cycle. -/
 @[simp]
 theorem cubicalChainModuleDifferential_pathChainPoint (δ : MoorePathBetween B b b') :
     cubicalChainModuleDifferential _ _ R (pathChainPoint R δ) = 0 :=
@@ -111,8 +116,8 @@ open MulOpposite
 variable {B B' : Type*} [TopologicalSpace B] [TopologicalSpace B'] {R : Type*} [CommRing R]
   (f : C(B', B)) {a b : B'}
 
-/-- Pushing path chains forward along `f` is semilinear for the loops acting in front, through
-`C_*(Ωf)`. -/
+/-- Pushing path chains forward along {lean}`f` is semilinear for the loops acting in front, through
+$`C_*(\Omega f)`. -/
 theorem cubicalChainModuleLinearMap_moorePathBetweenMap_smul (α : loopChainAlgebra B' a R)
     (x : cubicalChainModule (MoorePathBetween B' a b) (MooreLoopSpace B' b) R) :
     cubicalChainModuleLinearMap (G' := MooreLoopSpace B (f b)) R (MoorePathBetween.map f)
@@ -126,8 +131,8 @@ theorem cubicalChainModuleLinearMap_moorePathBetweenMap_smul (α : loopChainAlge
       (MooreLoopSpace.map f rfl).toContinuousMap (MoorePathBetween.map_smul f),
       cubicalChainSumMap_lof]
 
-/-- Pushing path chains forward along `f` is semilinear for the loops acting behind, through
-`C_*(Ωf)`. -/
+/-- Pushing path chains forward along {lean}`f` is semilinear for the loops acting behind, through
+$`C_*(\Omega f)`. -/
 theorem cubicalChainModuleLinearMap_moorePathBetweenMap_op_smul (α : loopChainAlgebra B' b R)
     (x : cubicalChainModule (MoorePathBetween B' a b) (MooreLoopSpace B' b) R) :
     cubicalChainModuleLinearMap (G' := MooreLoopSpace B (f b)) R (MoorePathBetween.map f)

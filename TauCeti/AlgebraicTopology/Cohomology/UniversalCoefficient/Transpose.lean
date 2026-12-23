@@ -7,42 +7,50 @@ module
 
 public import Mathlib.LinearAlgebra.Determinant
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback in cohomology as the transpose of pushforward in homology
 
-The Kronecker pairing `⟨g^* α, z⟩ = ⟨α, g_* z⟩` (`TopCat.singularKronecker_naturality`) makes the
-pullback `g^*` along a self-map `g : X → X` the transpose of the pushforward `g_*`, as far as the
-universal coefficient theorem identifies cohomology with the dual of homology. This file records
-two consequences, with coefficients in a commutative ring `k`.
+The Kronecker pairing $`\langle g^* \alpha, z\rangle = \langle \alpha, g_* z\rangle`
+({name}`TopCat.singularKronecker_naturality`) makes the pullback $`g^*` along a self-map
+$`g : X \to X` the transpose of the pushforward $`g_*`, as far as the universal coefficient theorem
+identifies cohomology with the dual of homology. This file records two consequences, with
+coefficients in a commutative ring $`k`.
 
-* In degree one the Kronecker map `H¹(X; k) → Hom(H₁(X; k), k)` is an isomorphism for every space
-  (`TopCat.singularKroneckerEquivOne`). When `H₁(X; k)` is free of finite rank, `g^*` on `H¹(X; k)`
-  and `g_*` on `H₁(X; k)` therefore have the same determinant
-  (`TopCat.det_singularCohomologyMap_one`).
-* If `g^*` is multiplication by a scalar `c` on `Hⁿ(X; k)`, then `g_*` is multiplication by `c` on
-  `Hₙ(X; k)`, provided `Hⱼ(X; k)` is projective for `j < n` (so that every linear form on
-  `Hₙ(X; k)` is a Kronecker pairing) and `Hₙ(X; k)` is projective (so that linear forms separate
-  its points) (`TopCat.singularHomologyMap_eq_smul_of_singularCohomologyMap_eq_smul`).
+* In degree one the Kronecker map $`H^1(X; k) \to \operatorname{Hom}(H_1(X; k), k)` is an
+  isomorphism for every space ({name}`TopCat.singularKroneckerEquivOne`). When $`H_1(X; k)` is free
+  of finite rank, $`g^*` on $`H^1(X; k)` and $`g_*` on $`H_1(X; k)` therefore have the same
+  determinant ({forward}`TopCat.det_singularCohomologyMap_one`).
+* If $`g^*` is multiplication by a scalar $`c` on $`H^n(X; k)`, then $`g_*` is multiplication by
+  $`c` on $`H_n(X; k)`, provided $`H_j(X; k)` is projective for $`j < n` (so that every linear form
+  on $`H_n(X; k)` is a Kronecker pairing) and $`H_n(X; k)` is projective (so that linear forms
+  separate its points)
+  ({forward}`TopCat.singularHomologyMap_eq_smul_of_singularCohomologyMap_eq_smul`).
 
 These transport statements about cohomology, where the cup product is natural for every continuous
 map, to homology: for instance, the degree of a self-map of a torus is computed from the cup product
-structure of its cohomology. Over a field every homology module is free and the companion
-statements are `TopCat.det_id_sub_singularCohomologyMap` and
-`TopCat.singularCohomologyMap_eq_singularCohomologyMap_iff`; here the coefficient ring is an
-arbitrary commutative ring, such as `ℤ`, and the freeness of the homology is a hypothesis.
+structure of its cohomology. Over a field every homology module is free and the companion statements
+are
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient.Field")}`TopCat.det_id_sub_singularCohomologyMap`
+and
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient.Field")}`TopCat.singularCohomologyMap_eq_singularCohomologyMap_iff`;
+here the coefficient ring is an arbitrary commutative ring, such as $`\mathbb{Z}`, and the freeness
+of the homology is a hypothesis.
 
 ## Main results
 
-* `TopCat.det_singularCohomologyMap_one`: a self-map has the same determinant on `H¹(X; k)` as on
-  `H₁(X; k)` when `H₁(X; k)` is free of finite rank.
-* `TopCat.singularHomologyMap_eq_smul_of_singularCohomologyMap_eq_smul`: a scalar action on
-  `Hⁿ(X; k)` is the same scalar action on `Hₙ(X; k)` when the homology is projective in degrees at
-  most `n`.
+* {forward}`TopCat.det_singularCohomologyMap_one`: a self-map has the same determinant on
+  $`H^1(X; k)` as on $`H_1(X; k)` when $`H_1(X; k)` is free of finite rank.
+* {forward}`TopCat.singularHomologyMap_eq_smul_of_singularCohomologyMap_eq_smul`: a scalar action on
+  $`H^n(X; k)` is the same scalar action on $`H_n(X; k)` when the homology is projective in degrees
+  at most $`n`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1, Theorem 3.2 (the universal coefficient theorem).
 -/
 
@@ -58,10 +66,10 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k] (X : TopCat.{w})
 
-/-- **A self-map has the same determinant on `H¹` as on `H₁`.** When `H₁(X; k)` is free of finite
-rank, the universal coefficient isomorphism `H¹(X; k) ≅ Hom(H₁(X; k), k)` identifies the pullback
-`g^*` on `H¹(X; k)` with the transpose of `g_*` on `H₁(X; k)`, so the two have the same
-determinant. -/
+/-- *A self-map has the same determinant on $`H^1` as on $`H_1`.* When $`H_1(X; k)` is free of
+finite rank, the universal coefficient isomorphism
+$`H^1(X; k) \cong \operatorname{Hom}(H_1(X; k), k)` identifies the pullback $`g^*` on $`H^1(X; k)`
+with the transpose of $`g_*` on $`H_1(X; k)`, so the two have the same determinant. -/
 theorem det_singularCohomologyMap_one
     [Module.Free k (((singularHomologyFunctor (ModuleCat.{w} k) 1).obj (𝟙_ _)).obj X)]
     [Module.Finite k (((singularHomologyFunctor (ModuleCat.{w} k) 1).obj (𝟙_ _)).obj X)]
@@ -87,11 +95,11 @@ theorem det_singularCohomologyMap_one
     rfl
   rw [← LinearMap.det_conj _ K, hK, LinearMap.det_dualMap]
 
-/-- **A scalar on cohomology is the same scalar on homology.** If a self-map `g` of `X` pulls back
-every class of `Hⁿ(X; k)` to `c` times itself, then it pushes forward every class of `Hₙ(X; k)` to
-`c` times itself, provided `Hⱼ(X; k)` is projective for `j < n`, so that every linear form on
-`Hₙ(X; k)` is the Kronecker pairing with a class of `Hⁿ(X; k)`, and `Hₙ(X; k)` is projective, so
-that these linear forms separate its points. -/
+/-- *A scalar on cohomology is the same scalar on homology.* If a self-map {lean}`g` of {lean}`X`
+pulls back every class of $`H^n(X; k)` to {lean}`c` times itself, then it pushes forward every class
+of $`H_n(X; k)` to {lean}`c` times itself, provided $`H_j(X; k)` is projective for $`j < n`, so that
+every linear form on $`H_n(X; k)` is the Kronecker pairing with a class of $`H^n(X; k)`, and
+$`H_n(X; k)` is projective, so that these linear forms separate its points. -/
 theorem singularHomologyMap_eq_smul_of_singularCohomologyMap_eq_smul {n : ℕ}
     (hX : ∀ j < n, Projective (((singularHomologyFunctor (ModuleCat.{w} k) j).obj (𝟙_ _)).obj X))
     [Module.Projective k (((singularHomologyFunctor (ModuleCat.{w} k) n).obj (𝟙_ _)).obj X)]

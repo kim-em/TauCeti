@@ -8,11 +8,13 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Cover
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
+set_option doc.verso true
+
 /-!
 # Van Kampen presentations with varying overlaps
 
-For a neighborhood cover `U i` containing a common basepoint, the overlap relations in the
-indexed free product identify the two images of each loop in `U i ∩ U j`. These intersections
+For a neighborhood cover $`U i` containing a common basepoint, the overlap relations in the
+indexed free product identify the two images of each loop in $`U i \cap U j`. These intersections
 may vary with the pair of indices. If all triple intersections are path connected (including
 repeated indices), the canonical map to the ambient fundamental group has exactly these
 relations as its kernel. Thus the fundamental group is the indexed free product modulo their
@@ -24,8 +26,8 @@ the interiors cover the space. No inclusion-induced homomorphism is assumed inje
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.2, Theorem 1.20.
-* R. Brown, *Topology and Groupoids*, 3rd ed., Chapters 6–7.
+* A. Hatcher, _Algebraic Topology_, Section 1.2, Theorem 1.20.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Chapters 6–7.
 -/
 
 /- The proof uses the neighborhood-cover descent theorem and Mathlib's normal closure and
@@ -131,7 +133,7 @@ lemma vanKampenCoverRelations_le_ker :
 
 variable {U x hx}
 
-/-- **The relations half of van Kampen for a neighborhood cover with varying overlaps.**
+/-- *The relations half of van Kampen for a neighborhood cover with varying overlaps.*
 The kernel of the inclusion-induced indexed free-product map is the normal closure of the
 pairwise overlap relators. Repeated triple indices include connectedness of the cover members
 and their double intersections. -/
@@ -157,7 +159,7 @@ theorem ker_vanKampenWideLift_of_isPathConnected_triple
   exact (DFunLike.congr_fun hfac g).symm.trans (by
     rw [MonoidHom.comp_apply, MonoidHom.mem_ker.mp hg, map_one])
 
-/-- **The van Kampen presentation for a neighborhood cover with varying overlaps.** The
+/-- *The van Kampen presentation for a neighborhood cover with varying overlaps.* The
 indexed free product modulo the pairwise overlap relations is the ambient fundamental group.
 In particular this applies to finite open covers with path-connected triple intersections. -/
 def vanKampenCoverQuotientEquiv (hCover : ∀ y, ∃ i, U i ∈ 𝓝 y)

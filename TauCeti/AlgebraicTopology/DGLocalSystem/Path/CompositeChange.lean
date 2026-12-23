@@ -8,57 +8,65 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Concatenation
 public import TauCeti.Algebra.Homology.DG.Twisted.BimoduleContinuation.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the basepoint twice
 
-A DG local system at `a`, a right DG module `M` over the chain algebra `C_*(Ω_a B)`, changes its
-basepoint to `b` by tensoring with the chain bimodule `C_*(P_{a→b} B)` of Moore paths from `a`
-to `b`. This file compares two successive changes of basepoint, along the paths from `a` to `b`
-and then along those from `b` to `c`, with the single change along the paths from `a` to `c`.
-Reassociating the tensor products and concatenating the path chains gives a morphism of DG local
-systems at `c` (`TauCeti.tensorPathChainConcat`),
+A DG local system at $`a`, a right DG module $`M` over the chain algebra $`C_*(\Omega_a B)`, changes
+its basepoint to $`b` by tensoring with the chain bimodule $`C_*(P_{a \to b} B)` of Moore paths from
+$`a` to $`b`. This file compares two successive changes of basepoint, along the paths from $`a` to
+$`b` and then along those from $`b` to $`c`, with the single change along the paths from $`a` to
+$`c`. Reassociating the tensor products and concatenating the path chains gives a morphism of DG
+local systems at $`c` ({forward}`TauCeti.tensorPathChainConcat`),
 
-`(M ⊗ C_*(P_{a→b} B)) ⊗ C_*(P_{b→c} B) ⟶ M ⊗ C_*(P_{a→c} B)`, `(m ⊗ σ) ⊗ τ ↦ m ⊗ (σ ⋆ τ)`,
+$`(M \otimes C_*(P_{a \to b} B)) \otimes C_*(P_{b \to c} B) \longrightarrow M \otimes C_*(P_{a \to c} B)`,
+$`(m \otimes \sigma) \otimes \tau \mapsto m \otimes (\sigma \star \tau)`,
 
-and it is a quasi-isomorphism as soon as `a` and `b` are joined by a Moore path
-(`TauCeti.isQuasiIso_tensorPathChainConcat`). So the composite of two changes of basepoint is the
-change along the composite, through a specified quasi-isomorphism. For `c = a`, changing the
-basepoint to `b` and back gives, up to quasi-isomorphism, the tensor product of `M` with the
-chains on the Moore paths from `a` to itself.
+and it is a quasi-isomorphism as soon as $`a` and $`b` are joined by a Moore path
+({forward}`TauCeti.isQuasiIso_tensorPathChainConcat`). So the composite of two changes of basepoint
+is the change along the composite, through a specified quasi-isomorphism. For $`c = a`, changing the
+basepoint to $`b` and back gives, up to quasi-isomorphism, the tensor product of $`M` with the
+chains on the Moore paths from $`a` to itself.
 
-The proof shows that both sides are homotopy retracts of `M`, compatibly with the morphism. For a
-Moore path `δ` from `a` to `c`, the map `m ⊗ σ ↦ m · ρ_δ(σ)`, where `ρ_δ` appends the reversal
-of `δ`, and the map `m ↦ m ⊗ [δ]` back make `M ⊗ C_*(P_{a→c} B)` a homotopy retract of `M`
-(`TauCeti.tensorPathChainPoint_tensorPathChainAct`). For Moore paths `γ` from `a` to `b` and `δ`
-from `b` to `c`, doing this along `γ` and then along `δ` makes
-`(M ⊗ C_*(P_{a→b} B)) ⊗ C_*(P_{b→c} B)` a homotopy retract of `M` as well. The morphism carries
-`(m ⊗ [γ]) ⊗ [δ]` to `m ⊗ [γ ⋆ δ]`, and since reversing a concatenation of Moore paths
-concatenates the reversals in the opposite order,
-`ρ_{γ ⋆ δ}(σ ⋆ τ) = ρ_γ(σ · ρ_δ(τ))` (`TauCeti.pathChainToLoopChain_trans_pathChainConcat`). A
-morphism compatible in this way with two homotopy retractions onto the same module is a
-quasi-isomorphism (`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyRetract`). None of the maps
-of the retractions needs to be linear over the loops at `c`.
+The proof shows that both sides are homotopy retracts of $`M`, compatibly with the morphism. For a
+Moore path $`\delta` from $`a` to $`c`, the map
+$`m \otimes \sigma \mapsto m \cdot \rho_{\delta}(\sigma)`, where $`\rho_{\delta}` appends the
+reversal of $`\delta`, and the map $`m \mapsto m \otimes [\delta]` back make
+$`M \otimes C_*(P_{a \to c} B)` a homotopy retract of $`M`
+({name}`TauCeti.tensorPathChainPoint_tensorPathChainAct`). For Moore paths $`\gamma` from $`a` to
+$`b` and $`\delta` from $`b` to $`c`, doing this along $`\gamma` and then along $`\delta` makes
+$`(M \otimes C_*(P_{a \to b} B)) \otimes C_*(P_{b \to c} B)` a homotopy retract of $`M` as well. The
+morphism carries $`(m \otimes [\gamma]) \otimes [\delta]` to $`m \otimes [\gamma \star \delta]`, and
+since reversing a concatenation of Moore paths concatenates the reversals in the opposite order,
+$`\rho_{\gamma \star \delta}(\sigma \star \tau) = \rho_{\gamma}(\sigma \cdot \rho_{\delta}(\tau))`
+({forward}`TauCeti.pathChainToLoopChain_trans_pathChainConcat`). A morphism compatible in this way
+with two homotopy retractions onto the same module is a quasi-isomorphism
+({name}`TauCeti.DGRightModuleHom.isQuasiIso_of_homotopyRetract`). None of the maps of the
+retractions needs to be linear over the loops at $`c`.
 
 ## Main definitions
 
-* `TauCeti.tensorPathChainConcat`: the composite change of basepoint
-  `(M ⊗ C_*(P_{a→b} B)) ⊗ C_*(P_{b→c} B) ⟶ M ⊗ C_*(P_{a→c} B)`.
-* `TauCeti.tensorPathChainConcatNatTrans`: the composite change of basepoint, as a natural
-  transformation from changing along `a → b` and then `b → c` to changing along `a → c`.
+* {forward}`TauCeti.tensorPathChainConcat`: the composite change of basepoint
+  $`(M \otimes C_*(P_{a \to b} B)) \otimes C_*(P_{b \to c} B) \longrightarrow M \otimes C_*(P_{a \to c} B)`.
+* {forward}`TauCeti.tensorPathChainConcatNatTrans`: the composite change of basepoint, as a natural
+  transformation from changing along $`a \to b` and then $`b \to c` to changing along $`a \to c`.
 
 ## Main results
 
-* `TauCeti.tensorPathChainConcat_tmul`: on pure tensors it concatenates the path chains.
-* `TauCeti.tensorPathChainConcat_naturality`: the composite change of basepoint is natural in the
-  DG local system.
-* `TauCeti.pathChainToLoopChain_trans_pathChainConcat`: `ρ_{γ ⋆ δ}(σ ⋆ τ) = ρ_γ(σ · ρ_δ(τ))`.
-* `TauCeti.isQuasiIso_tensorPathChainConcat`: if `a` and `b` are joined by a Moore path, the
-  composite change of basepoint is a quasi-isomorphism.
-* `TauCeti.BimoduleContinuationCocycle.continuationHom_map_pathChainConcat_comp`: two continuation
-  cocycles through the path chains from `a` to `b` and from `b` to `c` compose to one through the
-  path chains from `a` to `c`, whose continuation map is the composite of the two followed by
-  `TauCeti.tensorPathChainConcat`.
+* {forward}`TauCeti.tensorPathChainConcat_tmul`: on pure tensors it concatenates the path chains.
+* {forward}`TauCeti.tensorPathChainConcat_naturality`: the composite change of basepoint is natural
+  in the DG local system.
+* {forward}`TauCeti.pathChainToLoopChain_trans_pathChainConcat`:
+  $`\rho_{\gamma \star \delta}(\sigma \star \tau) = \rho_{\gamma}(\sigma \cdot \rho_{\delta}(\tau))`.
+* {forward}`TauCeti.isQuasiIso_tensorPathChainConcat`: if $`a` and $`b` are joined by a Moore path,
+  the composite change of basepoint is a quasi-isomorphism.
+* {forward}`TauCeti.BimoduleContinuationCocycle.continuationHom_map_pathChainConcat_comp`: two
+  continuation cocycles through the path chains from $`a` to $`b` and from $`b` to $`c` compose to
+  one through the path chains from $`a` to $`c`, whose continuation map is the composite of the two
+  followed by {forward}`TauCeti.tensorPathChainConcat`.
 
 ## References
 
@@ -82,9 +90,10 @@ section Concatenation
 
 variable {a b c : B}
 
-/-- **Appending the reversal of a concatenation**: `ρ_{γ ⋆ δ}(σ ⋆ τ)` is `ρ_γ(σ · ρ_δ(τ))`, for the
-maps `ρ` of `TauCeti.pathChainToLoopChain` and the loops at `b` acting on `σ` from behind. On
-paths both sides append `δ⁻¹` and then `γ⁻¹` to `σ ⋆ τ`. -/
+/-- *Appending the reversal of a concatenation*: $`\rho_{\gamma \star \delta}(\sigma \star \tau)` is
+$`\rho_{\gamma}(\sigma \cdot \rho_{\delta}(\tau))`, for the maps $`\rho` of
+{name}`TauCeti.pathChainToLoopChain` and the loops at {lean}`b` acting on $`\sigma` from behind. On
+paths both sides append $`\delta^{-1}` and then $`\gamma^{-1}` to $`\sigma \star \tau`. -/
 theorem pathChainToLoopChain_trans_pathChainConcat (γ : MoorePathBetween B a b)
     (δ : MoorePathBetween B b c)
     (x : cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R)
@@ -116,11 +125,13 @@ attribute [local instance 100] BalancedTensorProduct.rightModule
 
 variable {a : B} (M : DGRightModuleCat.{w, max u w, v} (loopChain_isDGAlgebra B a R))
 
-/-- **Changing the basepoint twice**: the morphism
-`(M ⊗ C_*(P_{a→b} B)) ⊗ C_*(P_{b→c} B) ⟶ M ⊗ C_*(P_{a→c} B)` of DG local systems at `c`,
-`(m ⊗ σ) ⊗ τ ↦ m ⊗ (σ ⋆ τ)`, from the change of basepoint of `M` along the paths from `a` to `b`
-and then along the paths from `b` to `c`, to its change along the paths from `a` to `c`. It is
-the reassociation of the tensor products followed by the concatenation of path chains. -/
+/-- *Changing the basepoint twice*: the morphism
+$`(M \otimes C_*(P_{a \to b} B)) \otimes C_*(P_{b \to c} B) \longrightarrow M \otimes C_*(P_{a \to c} B)`
+of DG local systems at {lean}`c`,
+$`(m \otimes \sigma) \otimes \tau \mapsto m \otimes (\sigma \star \tau)`, from the change of
+basepoint of {lean}`M` along the paths from {lean}`a` to {lean}`b` and then along the paths from
+{lean}`b` to {lean}`c`, to its change along the paths from {lean}`a` to {lean}`c`. It is the
+reassociation of the tensor products followed by the concatenation of path chains. -/
 def tensorPathChainConcat (b c : B) :
     tensorBimoduleObj (tensorBimoduleObj M (pathChainBimodule B a b R))
         (pathChainBimodule B b c R) ⟶
@@ -145,7 +156,7 @@ theorem tensorPathChainConcat_tmul {b c : B} (m : M)
   refine (DGBimoduleCat.comp_apply _ _ _).trans ?_
   rw [DGBimoduleCat.tensorAssoc_hom_tmul, DGBimoduleCat.tensorMap_tmul, DGBimoduleCat.id_apply]
 
-/-- **Composing changes of basepoint is natural** in the DG local system. -/
+/-- *Composing changes of basepoint is natural* in the DG local system. -/
 theorem tensorPathChainConcat_naturality {N : DGRightModuleCat.{w, max u w, v}
     (loopChain_isDGAlgebra B a R)} (f : M ⟶ N) (b c : B) :
     tensorBimoduleMap (tensorBimoduleMap f (𝟙 (pathChainBimodule B a b R)))
@@ -162,9 +173,10 @@ theorem tensorPathChainConcat_naturality {N : DGRightModuleCat.{w, max u w, v}
 
 variable {M} {b c : B}
 
-/-- Following the composite change of basepoint by `m ⊗ σ ↦ m · ρ_{γ ⋆ δ}(σ)` is the map
-`n ⊗ τ ↦ n · ρ_δ(τ)` of the change along `δ`, followed by the map `m ⊗ σ ↦ m · ρ_γ(σ)` of the
-change along `γ`. -/
+/-- Following the composite change of basepoint by
+$`m \otimes \sigma \mapsto m \cdot \rho_{\gamma \star \delta}(\sigma)` is the map
+$`n \otimes \tau \mapsto n \cdot \rho_{\delta}(\tau)` of the change along {lean}`δ`, followed by the
+map $`m \otimes \sigma \mapsto m \cdot \rho_{\gamma}(\sigma)` of the change along {lean}`γ`. -/
 theorem tensorPathChainAct_trans_tensorPathChainConcat (γ : MoorePathBetween B a b)
     (δ : MoorePathBetween B b c)
     (z : tensorBimoduleObj (tensorBimoduleObj M (pathChainBimodule B a b R))
@@ -181,7 +193,8 @@ theorem tensorPathChainAct_trans_tensorPathChainConcat (γ : MoorePathBetween B 
       rw [tensorPathChainConcat_tmul, tensorPathChainAct_tmul, tensorPathChainAct_tmul,
         smul_tmul_right, tensorPathChainAct_tmul, pathChainToLoopChain_trans_pathChainConcat]
 
-/-- The composite change of basepoint sends `(m ⊗ [γ]) ⊗ [δ]` to `m ⊗ [γ ⋆ δ]`. -/
+/-- The composite change of basepoint sends $`(m \otimes [\gamma]) \otimes [\delta]` to
+$`m \otimes [\gamma \star \delta]`. -/
 theorem tensorPathChainConcat_tensorPathChainPoint (γ : MoorePathBetween B a b)
     (δ : MoorePathBetween B b c) (m : M) :
     tensorPathChainConcat M b c
@@ -196,10 +209,11 @@ theorem tensorPathChainConcat_tensorPathChainPoint (γ : MoorePathBetween B a b)
   ext1
   simp
 
-/-- The two changes of basepoint, along `γ` and then along `δ`, make
-`(M ⊗ C_*(P_{a→b} B)) ⊗ C_*(P_{b→c} B)` a homotopy retract of `M`: following
-`z ↦ ρ_γ(ρ_δ(z))` by `m ↦ (m ⊗ [γ]) ⊗ [δ]` is homotopic to the identity, through the homotopy
-of the second change and the first homotopy carried along the second change. -/
+/-- The two changes of basepoint, along {lean}`γ` and then along {lean}`δ`, make
+$`(M \otimes C_*(P_{a \to b} B)) \otimes C_*(P_{b \to c} B)` a homotopy retract of {lean}`M`:
+following $`z \mapsto \rho_{\gamma}(\rho_{\delta}(z))` by
+$`m \mapsto (m \otimes [\gamma]) \otimes [\delta]` is homotopic to the identity, through the
+homotopy of the second change and the first homotopy carried along the second change. -/
 private theorem tensorPathChainPoint_tensorPathChainAct_trans (γ : MoorePathBetween B a b)
     (δ : MoorePathBetween B b c)
     (z : tensorBimoduleObj (tensorBimoduleObj M (pathChainBimodule B a b R))
@@ -220,11 +234,11 @@ private theorem tensorPathChainPoint_tensorPathChainAct_trans (γ : MoorePathBet
   abel
 
 variable (M) in
-/-- **Changing the basepoint twice is changing it once**: if `a` and `b` are joined by a Moore
-path, the composite change of basepoint
-`(M ⊗ C_*(P_{a→b} B)) ⊗ C_*(P_{b→c} B) → M ⊗ C_*(P_{a→c} B)` is a quasi-isomorphism of DG local
-systems at `c`. The hypothesis cannot be dropped: without a path from `a` to `b` the source
-vanishes, while the target need not. -/
+/-- *Changing the basepoint twice is changing it once*: if {lean}`a` and {lean}`b` are joined by a
+Moore path, the composite change of basepoint
+$`(M \otimes C_*(P_{a \to b} B)) \otimes C_*(P_{b \to c} B) \to M \otimes C_*(P_{a \to c} B)` is a
+quasi-isomorphism of DG local systems at {lean}`c`. The hypothesis cannot be dropped: without a path
+from {lean}`a` to {lean}`b` the source vanishes, while the target need not. -/
 theorem isQuasiIso_tensorPathChainConcat (h : Nonempty (MoorePathBetween B a b)) :
     IsQuasiIso (tensorPathChainConcat M b c) := by
   obtain ⟨γ⟩ := h
@@ -267,9 +281,10 @@ variable {a : B}
 
 variable (B R)
 
-/-- **The composite change of basepoint as a natural transformation**: changing the basepoint of
-DG local systems along the paths from `a` to `b` and then along the paths from `b` to `c` maps to
-changing it along the paths from `a` to `c`, by `(m ⊗ σ) ⊗ τ ↦ m ⊗ (σ ⋆ τ)`. -/
+/-- *The composite change of basepoint as a natural transformation*: changing the basepoint of DG
+local systems along the paths from {lean}`a` to {lean}`b` and then along the paths from {lean}`b` to
+{lean}`c` maps to changing it along the paths from {lean}`a` to {lean}`c`, by
+$`(m \otimes \sigma) \otimes \tau \mapsto m \otimes (\sigma \star \tau)`. -/
 def tensorPathChainConcatNatTrans (a b c : B) :
     tensorBimoduleFunctor.{w, max u w, max u w, max u w v, max u w}.flip.obj
           (pathChainBimodule B a b R) ⋙
@@ -278,8 +293,8 @@ def tensorPathChainConcatNatTrans (a b c : B) :
   app M := tensorPathChainConcat M b c
   naturality _ _ f := tensorPathChainConcat_naturality _ f b c
 
-/-- The components of `TauCeti.tensorPathChainConcatNatTrans` are
-`TauCeti.tensorPathChainConcat`. -/
+/-- The components of {name}`TauCeti.tensorPathChainConcatNatTrans` are
+{name}`TauCeti.tensorPathChainConcat`. -/
 @[simp]
 theorem tensorPathChainConcatNatTrans_app (a b c : B)
     (M : DGRightModuleCat.{w, max u w, max u w v} (loopChain_isDGAlgebra B a R)) :
@@ -304,12 +319,12 @@ variable {a b c : B} {P Q S : Type uP} [Fintype P] [Fintype Q] [Fintype S]
     (cubicalChainGrading (MooreLoopSpace B c) R) (cubicalChainDifferential (MooreLoopSpace B c) R)
     S indS}
 
-/-- **Two changes of basepoint by continuation cocycles compose**: for continuation cocycles `ν₁`
-through the chains on the Moore paths from `a` to `b` and `ν₂` through those from `b` to `c`, the
-composite cocycle with the path chains concatenated is a continuation cocycle through the chains on
-the Moore paths from `a` to `c`. Its continuation map is the continuation map of `ν₁`, followed by
-that of `ν₂`, followed by the composite change of basepoint `TauCeti.tensorPathChainConcat` in the
-coefficients. -/
+/-- *Two changes of basepoint by continuation cocycles compose*: for continuation cocycles
+{lean}`ν₁` through the chains on the Moore paths from {lean}`a` to {lean}`b` and {lean}`ν₂` through
+those from {lean}`b` to {lean}`c`, the composite cocycle with the path chains concatenated is a
+continuation cocycle through the chains on the Moore paths from {lean}`a` to {lean}`c`. Its
+continuation map is the continuation map of {lean}`ν₁`, followed by that of {lean}`ν₂`, followed by
+the composite change of basepoint {name}`TauCeti.tensorPathChainConcat` in the coefficients. -/
 theorem BimoduleContinuationCocycle.continuationHom_map_pathChainConcat_comp
     (ν₁ : BimoduleContinuationCocycle mP mQ (pathChainBimodule B a b R))
     (ν₂ : BimoduleContinuationCocycle mQ mS (pathChainBimodule B b c R))

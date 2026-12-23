@@ -9,23 +9,26 @@ public import TauCeti.AlgebraicTopology.Cohomology.GroupCohomology
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.GroupCohomology
 import TauCeti.CategoryTheory.Monoidal.Closed.Unit
 
+set_option doc.verso true
+
 /-!
 # Trivial coefficients in the cohomology comparison for a quotient cover
 
-For a quotient covering map `p : E ⟶ B` with contractible total space, the ordinary and twisted
-comparisons with group cohomology agree when the twisting representation is the trivial module
-`k`. On the base, the associated local system is canonically constant. On the group side,
-`MonoidalClosed.unitIsoSelf` identifies `Homₖ(k, N)` with `N` by evaluation at one.
+For a quotient covering map $`p : E \longrightarrow B` with contractible total space, the ordinary
+and twisted comparisons with group cohomology agree when the twisting representation is the trivial
+module $`k`. On the base, the associated local system is canonically constant. On the group side,
+{name (full := CategoryTheory.MonoidalClosed.unitIsoSelf)}`MonoidalClosed.unitIsoSelf` identifies
+$`\operatorname{Hom}_k(k, N)` with $`N` by evaluation at one.
 
 Already on cochains, currying a functional on tensor coinvariants and evaluating at one amounts
-to pulling a cochain back along `p`. This uses the chain comparison
-`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_hom_eq_twisted` and the tensor
-adjunction `Rep.coinvariantsTensorHomLinearEquiv`.
+to pulling a cochain back along $`p`. This uses the chain comparison
+{name}`IsQuotientCoveringMap.singularChainsRepCoinvariantsTensorIso_hom_eq_twisted` and the tensor
+adjunction {name}`Rep.coinvariantsTensorHomLinearEquiv`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H, Example 3H.1.
-* K. S. Brown, *Cohomology of Groups*, Chapter III, Section 1.
+* A. Hatcher, _Algebraic Topology_, Section 3.H, Example 3H.1.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, Section 1.
 -/
 
 public section
@@ -75,7 +78,7 @@ theorem singularCochainComplexIsoLinearYonedaObj_hom_eq_coinvariantsTensor :
 
 /-- For a contractible free cover, ordinary cohomology compares to group cohomology by passing
 to the associated system of the trivial representation, applying the twisted comparison and
-evaluating `Homₖ(k, N)` at one. -/
+evaluating $`\operatorname{Hom}_k(k, N)` at one. -/
 theorem singularCohomologyIsoGroupCohomology_hom_eq_twisted [ContractibleSpace E] (n : ℕ) :
     (hG.singularCohomologyIsoGroupCohomology k N n).hom =
       (twistedCohomologyConstantIso k (ModuleCat.of k N) B (ModuleCat.of k k) n).inv ≫

@@ -9,64 +9,69 @@ public import TauCeti.Algebra.Homology.DG.Module.Filtration
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Filtration
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Fibration
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Skeleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The skeletal filtrations of the fibration comparison of a Brown model
 
-Let `B` be a space with a point `b`, `C ⊆ B` a CW complex, `p : E → B` a continuous map, and
-`M` a Brown model at `b` (`TauCeti.BrownModel`): a semi-free twisting cocycle `m` over the chains
-`C_*(Ω_b B)` on the Moore loops at `b`, on generators `P` graded by `ind`, with a
-quasi-isomorphism `g : K_m → C_*(P_b B)` onto the chains on the Moore paths from `b`. Its fibration
-comparison (`TauCeti.BrownModel.fibrationComparison`)
+Let $`B` be a space with a point $`b`, $`C \subseteq B` a CW complex, $`p : E \to B` a continuous
+map, and $`M` a Brown model at $`b` ({name}`TauCeti.BrownModel`): a semi-free twisting cocycle $`m`
+over the chains $`C_*(\Omega_b B)` on the Moore loops at $`b`, on generators $`P` graded by
+$`\operatorname{ind}`, with a quasi-isomorphism $`g : K_m \to C_*(P_b B)` onto the chains on the
+Moore paths from $`b`. Its fibration comparison ({name}`TauCeti.BrownModel.fibrationComparison`)
 
-`Ψ : C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m → C_*(E')`,  `σ ⊗ x ↦ append_*(σ × g(x))`,
+$`\Psi : C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m \to C_*(E')`,
+$`\sigma \otimes x \mapsto \operatorname{append}_*(\sigma \times g(x))`,
 
-goes from the twisted complex of `m` with coefficients in the DG local system of `p` to the chains
-on the total space `E'` of the Moore-path replacement of `p`. Both sides are filtered by the
-skeleta of `C`:
+goes from the twisted complex of $`m` with coefficients in the DG local system of $`p` to the chains
+on the total space $`E'` of the Moore-path replacement of $`p`. Both sides are filtered by the
+skeleta of $`C`:
 
 * the twisted complex by the indices of the generators, the cell filtration
-  `TauCeti.rowFiniteIndexFiltration`, which is exhaustive and, for generators of nonnegative index,
-  zero in degree `-1`;
-* the chains on `E'` by the chains supported over the preimages of the skeleta under the end point
-  map `E' → B`, the filtration whose spectral sequence is the Serre spectral sequence of the
-  fibration `E' → B`. It is exhaustive when the end points lie in `C`, since a cube of `E'` has
-  compact image, and zero in degree `-1` for an absolute CW complex.
+  {name}`TauCeti.rowFiniteIndexFiltration`, which is exhaustive and, for generators of nonnegative
+  index, zero in degree $`-1`;
+* the chains on $`E'` by the chains supported over the preimages of the skeleta under the end point
+  map $`E' \to B`, the filtration whose spectral sequence is the Serre spectral sequence of the
+  fibration $`E' \to B`. It is exhaustive when the end points lie in $`C`, since a cube of $`E'` has
+  compact image, and zero in degree $`-1` for an absolute CW complex.
 
-When the image `g(x)` of every generator lies over the `(ind x)`-skeleton of `C`, as for Brown's
-model of a CW complex (`TauCeti.brownModel_comparison_mem_pathFromChainSkeleton`), the comparison
-preserves these filtrations
-(`TauCeti.BrownModel.fibrationComparison_mem_cubicalChainModuleSupportedIn`): appending a path does
-not move its end point.
+When the image $`g(x)` of every generator lies over the $`(\operatorname{ind}(x))`-skeleton of $`C`,
+as for Brown's model of a CW complex
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.SemifreeModel")}`TauCeti.brownModel_comparison_mem_pathFromChainSkeleton`),
+the comparison preserves these filtrations
+({forward}`TauCeti.BrownModel.fibrationComparison_mem_cubicalChainModuleSupportedIn`): appending a
+path does not move its end point.
 
 The comparison theorem for filtered complexes
-(`TauCeti.exists_differential_eq_and_add_eq_of_iSup_eq_top`) then reduces Brown's theorem, that
-the fibration comparison is a quasi-isomorphism, to its graded pieces: if for every `q ≥ 0` the
-comparison is a quasi-isomorphism from the generators of index `q` to the chains over the
-`q`-skeleton of `C` modulo the `(q - 1)`-skeleton, it is a quasi-isomorphism
-(`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`
-in the namespace `TauCeti`). All quasi-isomorphisms are written on elements: every relative cycle
-is a relative boundary, the form of the case of the inclusion of a point,
-`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_subtypeVal_add_eq`.
-The graded pieces form the zeroth page of the index spectral sequence of the twisted complex and
-of the Serre spectral sequence of `E' → B`, so a quasi-isomorphism on them is an isomorphism on the
+({name}`TauCeti.exists_differential_eq_and_add_eq_of_iSup_eq_top`) then reduces Brown's theorem,
+that the fibration comparison is a quasi-isomorphism, to its graded pieces: if for every $`q \ge 0`
+the comparison is a quasi-isomorphism from the generators of index $`q` to the chains over the
+$`q`-skeleton of $`C` modulo the $`(q - 1)`-skeleton, it is a quasi-isomorphism
+({forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists)}`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`
+in the namespace TauCeti). All quasi-isomorphisms are written on elements: every relative cycle is a
+relative boundary, the form of the case of the inclusion of a point,
+{name (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_subtypeVal_add_eq)}`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_subtypeVal_add_eq`.
+The graded pieces form the zeroth page of the index spectral sequence of the twisted complex and of
+the Serre spectral sequence of $`E' \to B`, so a quasi-isomorphism on them is an isomorphism on the
 first pages. The comparison on them is the cell-by-cell computation of the relative homology of
-`E'` over the cells of `C`.
+$`E'` over the cells of $`C`.
 
 ## Main results
 
-* `TauCeti.BrownModel.fibrationComparison_mem_cubicalChainModuleSupportedIn`: the fibration
+* {forward}`TauCeti.BrownModel.fibrationComparison_mem_cubicalChainModuleSupportedIn`: the fibration
   comparison preserves the skeletal filtrations.
-* `BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`:
+* {forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists)}`BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists`:
   the fibration comparison is a quasi-isomorphism as soon as it is one on the graded pieces of the
   skeletal filtrations.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (Theorem 7.2.1).
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 -/
 
@@ -85,12 +90,13 @@ universe u
 variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {b : B}
   {H : Type*} {R : Type*} [CommRing R] {P : Type*} {ind : P → ℤ}
 
-/-- **The fibration comparison preserves the skeletal filtrations.** Let `φ : P → ℤ` assign a
-filtration index to the generators, for instance their index `ind`. If the image of every
-generator `x` of a Brown model `M` lies over the `(φ x)`-skeleton of the relative CW complex
-`C ⊆ B`, then the fibration comparison of `M` sends the coefficient vectors carried by generators
-of filtration index at most `q` to chains of the total space of the Moore-path replacement of `p`
-supported over the preimage of the `q`-skeleton of `C` under its end point map. -/
+/-- *The fibration comparison preserves the skeletal filtrations.* Let $`\varphi : P \to \mathbb{Z}`
+assign a filtration index to the generators, for instance their index {lean}`ind`. If the image of
+every generator $`x` of a Brown model {lean}`M` lies over the $`(\varphi x)`-skeleton of the
+relative CW complex $`C \subseteq B`, then the fibration comparison of {lean}`M` sends the
+coefficient vectors carried by generators of filtration index at most {lean}`q` to chains of the
+total space of the Moore-path replacement of {lean}`p` supported over the preimage of the
+{lean}`q`-skeleton of {lean}`C` under its end point map. -/
 theorem fibrationComparison_mem_cubicalChainModuleSupportedIn {C D : Set B} [RelCWComplex C D]
     (M : BrownModel B b H R P ind) (p : C(E, B)) {φ : P → ℤ}
     (hM : ∀ x, M.comparison x ∈ pathFromChainSkeleton b C H R (φ x)) {q : ℤ}
@@ -107,15 +113,15 @@ theorem fibrationComparison_mem_cubicalChainModuleSupportedIn {C D : Set B} [Rel
       Finsupp.mem_support_iff.1 hx ((mem_rowFiniteIndexFiltration_iff φ).1 hf x h)
     exact mem_pathFromChainSkeleton.1 (monotone_pathFromChainSkeleton b C H R hx' (hM x))
 
-/-- **Brown's theorem reduces to the graded pieces of the skeletal filtrations.** Let `C ⊆ B`
-be a CW complex containing the end points of the Moore-path replacement of `p`, and `M` a Brown
-model at `b` with generators of nonnegative index. Suppose that for every `q ≥ 0` the fibration
-comparison is a quasi-isomorphism from the coefficient vectors carried by generators of index at
-most `q` to the chains over the `q`-skeleton of `C`, modulo those carried by generators of index at
-most `q - 1` and the chains over the `(q - 1)`-skeleton of `C`: every relative cycle of this
-graded piece is a relative boundary there. Then the fibration comparison is a quasi-isomorphism:
-every relative cycle `(u, w)`, with `D u = 0` and `Ψ u = ∂ w`, is a relative boundary
-`(D u', Ψ u' + ∂ w')`. -/
+/-- *Brown's theorem reduces to the graded pieces of the skeletal filtrations.* Let $`C \subseteq B`
+be a CW complex containing the end points of the Moore-path replacement of {lean}`p`, and {lean}`M`
+a Brown model at {lean}`b` with generators of nonnegative index. Suppose that for every $`q \ge 0`
+the fibration comparison is a quasi-isomorphism from the coefficient vectors carried by generators
+of index at most $`q` to the chains over the $`q`-skeleton of {lean}`C`, modulo those carried by
+generators of index at most $`q - 1` and the chains over the $`(q - 1)`-skeleton of {lean}`C`: every
+relative cycle of this graded piece is a relative boundary there. Then the fibration comparison is a
+quasi-isomorphism: every relative cycle $`(u, w)`, with $`D u = 0` and $`\Psi u = \partial w`, is a
+relative boundary $`(D u', \Psi u' + \partial w')`. -/
 theorem exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_forall_exists
     {C : Set B} [CWComplex C] (M : BrownModel B b H R P ind) (p : C(E, B))
     (hind : ∀ x, 0 ≤ ind x) (hC : range (MooreReplacement.endpoint p) ⊆ C)

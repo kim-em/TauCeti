@@ -11,11 +11,14 @@ public import TauCeti.AlgebraicTopology.FundamentalGroupoid.BasepointSet
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue
 
 import TauCeti.CategoryTheory.InducedCategory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-set Seifert--van Kampen theorem for fundamental groupoids
 
-Suppose that the interiors of two sets `A` and `B` cover a space `X`. This file proves that the
+Suppose that the interiors of two sets $`A` and $`B` cover a space $`X`. This file proves that the
 square of fundamental groupoids induced by the inclusions
 
 ```
@@ -24,35 +27,37 @@ square of fundamental groupoids induced by the inclusions
   Π(B)   ⟶  Π(X)
 ```
 
-is a pushout in the category of groupoids, with no connectedness assumption on `A`, `B` or
-`A ∩ B`. More usefully for calculations, the same holds for the fundamental groupoids on a set
-`S` of basepoints, provided that `S` meets every path component of `A`, of `B` and of `A ∩ B`:
-the full subgroupoids on `S` of the four fundamental groupoids again form a pushout square. For
-the circle covered by two arcs, whose intersection has two path components, this requires two
-basepoints; with a single basepoint, it recovers the hypotheses of the based theorem
-`TauCeti.isPushout_fundamentalGroup`.
+is a pushout in the category of groupoids, with no connectedness assumption on $`A`, $`B` or
+$`A \cap B`. More usefully for calculations, the same holds for the fundamental groupoids on a set
+$`S` of basepoints, provided that $`S` meets every path component of $`A`, of $`B` and of
+$`A \cap B`: the full subgroupoids on $`S` of the four fundamental groupoids again form a pushout
+square. For the circle covered by two arcs, whose intersection has two path components, this
+requires two basepoints; with a single basepoint, it recovers the hypotheses of the based theorem
+{name (scope := "TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic")}`TauCeti.isPushout_fundamentalGroup`.
 
-The first statement is the gluing theorem `TauCeti.FundamentalGroupoid.glue` for the cover of
-`X` by `A` and `B`, packaged as `TauCeti.FundamentalGroupoid.glueTwo`. For the second, choose for
-every point `x` a point `r x` of `S` together with a homotopy class of paths from `x` to `r x`,
-inside `A ∩ B` if `x ∈ A ∩ B`, inside `A` or `B` otherwise, and trivial if `x ∈ S`. Conjugating by
-these classes retracts each of the four fundamental groupoids onto its full subgroupoid on `S`,
-compatibly with the inclusions (`TauCeti.InducedCategory.retraction`). A cocone over the square on
-`S` then becomes a cocone over the full square, to which the first statement applies.
+The first statement is the gluing theorem {name}`TauCeti.FundamentalGroupoid.glue` for the cover of
+$`X` by $`A` and $`B`, packaged as {forward}`TauCeti.FundamentalGroupoid.glueTwo`. For the second,
+choose for every point $`x` a point $`r(x)` of $`S` together with a homotopy class of paths from
+$`x` to $`r(x)`, inside $`A \cap B` if $`x \in A \cap B`, inside $`A` or $`B` otherwise, and trivial
+if $`x \in S`. Conjugating by these classes retracts each of the four fundamental groupoids onto its
+full subgroupoid on $`S`, compatibly with the inclusions
+({name}`TauCeti.InducedCategory.retraction`). A cocone over the square on $`S` then becomes a cocone
+over the full square, to which the first statement applies.
 
 ## Main declarations
 
-* `TauCeti.FundamentalGroupoid.glueTwo`: the functor out of the fundamental groupoid of `X`
-  glued from functors out of the fundamental groupoids of `A` and `B` which agree on `A ∩ B`.
-* `TauCeti.isPushout_fundamentalGroupoid`: **the two-set van Kampen theorem for fundamental
-  groupoids**.
-* `TauCeti.isPushout_fundamentalGroupoidOn`: **the two-set van Kampen theorem for fundamental
-  groupoids on a set of basepoints**.
+* {forward}`TauCeti.FundamentalGroupoid.glueTwo`: the functor out of the fundamental groupoid of
+  $`X` glued from functors out of the fundamental groupoids of $`A` and $`B` which agree on
+  $`A \cap B`.
+* {forward}`TauCeti.isPushout_fundamentalGroupoid`: *the two-set van Kampen theorem for fundamental
+  groupoids*.
+* {forward}`TauCeti.isPushout_fundamentalGroupoidOn`: *the two-set van Kampen theorem for
+  fundamental groupoids on a set of basepoints*.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, 3rd ed., Section 6.7.
-* R. Brown, *Groupoids and van Kampen's theorem*, Proc. London Math. Soc. (3) 17 (1967), 385--401.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Section 6.7.
+* R. Brown, _Groupoids and van Kampen's theorem_, Proc. London Math. Soc. (3) 17 (1967), 385--401.
 -/
 
 public section
@@ -73,7 +78,7 @@ open _root_.FundamentalGroupoid
 
 section Glue
 
-/-- The cover of `X` by `A` and `B`, indexed by `Bool`. -/
+/-- The cover of {lean}`X` by {lean}`A` and {lean}`B`, indexed by {name}`Bool`. -/
 private abbrev twoCover (A B : Set X) : Bool → Set X := fun b ↦ Bool.rec B A b
 
 private theorem exists_twoCover_mem_nhds (hCover : interior A ∪ interior B = univ) (y : X) :
@@ -88,8 +93,9 @@ private def swapInter : C(↥(B ∩ A), ↥(A ∩ B)) where
 
 variable {D : Type*} [Category D]
 
-/-- Functors out of the fundamental groupoids of `A` and `B` which agree on `A ∩ B`, as a family
-indexed by `twoCover A B`, satisfy the compatibility hypothesis of the gluing theorem. -/
+/-- Functors out of the fundamental groupoids of {lean}`A` and {lean}`B` which agree on $`A \cap B`,
+as a family indexed by {lean}`twoCover A B`, satisfy the compatibility hypothesis of the gluing
+theorem. -/
 private theorem twoCover_compatibility (FA : FundamentalGroupoid A ⥤ D)
     (FB : FundamentalGroupoid B ⥤ D)
     (h : map (ContinuousMap.inclusion inter_subset_left) ⋙ FA =
@@ -123,32 +129,33 @@ variable (hCover : interior A ∪ interior B = univ) (FA : FundamentalGroupoid A
   (h : map (ContinuousMap.inclusion inter_subset_left) ⋙ FA =
     map (ContinuousMap.inclusion inter_subset_right) ⋙ FB)
 
-/-- **Gluing two functors out of fundamental groupoids.** If the interiors of `A` and `B` cover
-`X`, and `FA` and `FB` are functors out of the fundamental groupoids of `A` and `B` which agree
-on the fundamental groupoid of `A ∩ B`, this is the functor out of the fundamental groupoid of
-`X` which restricts to `FA` and to `FB` (`map_subtypeVal_comp_glueTwo_left`,
-`map_subtypeVal_comp_glueTwo_right`); it is the unique such functor (`eq_glueTwo`). -/
+/-- *Gluing two functors out of fundamental groupoids.* If the interiors of {lean}`A` and {lean}`B`
+cover {lean}`X`, and {lean}`FA` and {lean}`FB` are functors out of the fundamental groupoids of
+{lean}`A` and {lean}`B` which agree on the fundamental groupoid of $`A \cap B`, this is the functor
+out of the fundamental groupoid of {lean}`X` which restricts to {lean}`FA` and to {lean}`FB`
+({forward}`map_subtypeVal_comp_glueTwo_left`, {forward}`map_subtypeVal_comp_glueTwo_right`); it is
+the unique such functor ({forward}`eq_glueTwo`). -/
 def glueTwo : FundamentalGroupoid X ⥤ D :=
   glue (exists_twoCover_mem_nhds hCover)
     (fun b ↦ (Bool.rec FB FA b : FundamentalGroupoid (twoCover A B b) ⥤ D))
     (twoCover_compatibility FA FB h)
 
-/-- The glued functor restricts to `FA` on the fundamental groupoid of `A`. -/
+/-- The glued functor restricts to {lean}`FA` on the fundamental groupoid of {lean}`A`. -/
 @[simp]
 theorem map_subtypeVal_comp_glueTwo_left :
     map (ContinuousMap.subtypeVal A) ⋙ glueTwo hCover FA FB h = FA :=
   map_subtypeVal_comp_glue (exists_twoCover_mem_nhds hCover) _ (twoCover_compatibility FA FB h)
     true
 
-/-- The glued functor restricts to `FB` on the fundamental groupoid of `B`. -/
+/-- The glued functor restricts to {lean}`FB` on the fundamental groupoid of {lean}`B`. -/
 @[simp]
 theorem map_subtypeVal_comp_glueTwo_right :
     map (ContinuousMap.subtypeVal B) ⋙ glueTwo hCover FA FB h = FB :=
   map_subtypeVal_comp_glue (exists_twoCover_mem_nhds hCover) _ (twoCover_compatibility FA FB h)
     false
 
-/-- A functor out of the fundamental groupoid of `X` which restricts to `FA` and to `FB` is the
-glued functor. -/
+/-- A functor out of the fundamental groupoid of {lean}`X` which restricts to {lean}`FA` and to
+{lean}`FB` is the glued functor. -/
 theorem eq_glueTwo {G : FundamentalGroupoid X ⥤ D} (hA : map (ContinuousMap.subtypeVal A) ⋙ G = FA)
     (hB : map (ContinuousMap.subtypeVal B) ⋙ G = FB) : G = glueTwo hCover FA FB h :=
   eq_glue _ _ _ fun b ↦ by cases b <;> assumption
@@ -159,9 +166,10 @@ end FundamentalGroupoid
 
 open _root_.FundamentalGroupoid
 
-/-- **The two-set van Kampen theorem for fundamental groupoids.** If the interiors of `A` and `B`
-cover `X`, the square of fundamental groupoids induced by the inclusions of `A ∩ B` into `A` and
-`B` and of `A` and `B` into `X` is a pushout in the category of groupoids. -/
+/-- *The two-set van Kampen theorem for fundamental groupoids.* If the interiors of {lean}`A` and
+{lean}`B` cover {lean}`X`, the square of fundamental groupoids induced by the inclusions of
+$`A \cap B` into {lean}`A` and {lean}`B` and of {lean}`A` and {lean}`B` into {lean}`X` is a pushout
+in the category of groupoids. -/
 theorem isPushout_fundamentalGroupoid (hCover : interior A ∪ interior B = univ) :
     IsPushout (C := Grpd.{u, u}) (Z := Grpd.of (FundamentalGroupoid ↥(A ∩ B)))
       (X := Grpd.of (FundamentalGroupoid A)) (Y := Grpd.of (FundamentalGroupoid B))
@@ -185,9 +193,11 @@ section Basepoints
 
 variable (S : Set X)
 
-/-- For a map `r` which is the identity on `S` and joins every point `x` of `T` to `r x` by a path
-in `T`, a morphism of the fundamental groupoid of `T` from `z` to `r z`: the identity if `z ∈ S`,
-and the class of a chosen path in `T` otherwise. -/
+/-- For a map {lean}`r` which is the identity on {lean}`S` and joins every point $`x` of {lean}`T`
+to $`r(x)` by a path in {lean}`T`, a morphism of the fundamental groupoid of {lean}`T` from
+{lean}`z` to {lean}`r z`: the identity if $`z \in S`, and the class of a chosen path in {lean}`T`
+otherwise.
+-/
 private def conn (r : X → X) (hrS : ∀ x ∈ S, r x = x) (T : Set X)
     (hT : ∀ x ∈ T, JoinedIn T x (r x)) (z : T) :
     mk z ⟶ mk (⟨r z, (hT z z.property).target_mem⟩ : T) := by
@@ -195,8 +205,8 @@ private def conn (r : X → X) (hrS : ∀ x ∈ S, r x = x) (T : Set X)
   exact if hz : (z : X) ∈ S then eqToHom (congrArg mk (Subtype.ext (hrS z hz).symm))
     else Path.Homotopic.Quotient.mk (hT z z.property).joined_subtype.somePath
 
-/-- For `T ⊆ U`, the morphisms `conn` of `U`, replaced on the points of `T` by the images of the
-morphisms `conn` of `T`. -/
+/-- For $`T \subseteq U`, the morphisms {name}`conn` of {lean}`U`, replaced on the points of
+{lean}`T` by the images of the morphisms {name}`conn` of {lean}`T`. -/
 private def connExt (r : X → X) (hrS : ∀ x ∈ S, r x = x) {T U : Set X} (hTU : T ⊆ U)
     (hT : ∀ x ∈ T, JoinedIn T x (r x)) (hU : ∀ x ∈ U, JoinedIn U x (r x)) (z : U) :
     mk z ⟶ mk (⟨r z, (hU z z.property).target_mem⟩ : U) := by
@@ -211,7 +221,7 @@ private theorem connExt_of_mem (r : X → X) (hrS : ∀ x ∈ S, r x = x) {T U :
       (map (ContinuousMap.inclusion hTU)).map (conn S r hrS T hT ⟨z, hz⟩) :=
   dite_eq_left hz
 
-/-- On the points of `S`, the morphisms `connExt` are identities. -/
+/-- On the points of {lean}`S`, the morphisms {name}`connExt` are identities. -/
 private theorem connExt_of_mem_basepoints (r : X → X) (hrS : ∀ x ∈ S, r x = x) {T U : Set X}
     (hTU : T ⊆ U) (hT : ∀ x ∈ T, JoinedIn T x (r x)) (hU : ∀ x ∈ U, JoinedIn U x (r x)) (z : U)
     (hz : (z : X) ∈ S) :
@@ -225,21 +235,22 @@ private theorem connExt_of_mem_basepoints (r : X → X) (hrS : ∀ x ∈ S, r x 
     unfold conn
     exact dite_eq_left hz
 
-/-- Conjugation by morphisms `c z` from every point `z` of `U` to `r z ∈ S`, as a retraction of
-the fundamental groupoid of `U` onto its full subgroupoid on `S`. -/
+/-- Conjugation by morphisms $`c(z)` from every point $`z` of {lean}`U` to $`r z \in S`, as a
+retraction of the fundamental groupoid of {lean}`U` onto its full subgroupoid on {lean}`S`. -/
 private def retractionOn (r : X → X) (hrS : ∀ x, r x ∈ S) (U : Set X) (hU : ∀ x ∈ U, r x ∈ U)
     (c : ∀ z : U, mk z ⟶ mk (⟨r z, hU z z.property⟩ : U)) :
     FundamentalGroupoid U ⥤ FundamentalGroupoidOn (Subtype.val ⁻¹' S : Set U) :=
   InducedCategory.retraction _ (fun z ↦ ⟨⟨r z.as, hU _ z.as.property⟩, hrS _⟩) fun z ↦ asIso
       (c z.as)
 
-/-- Conjugation by morphisms `c x` from every point `x` of `X` to `r x ∈ S`, as a retraction of
-the fundamental groupoid of `X` onto its full subgroupoid on `S`. -/
+/-- Conjugation by morphisms $`c(x)` from every point $`x` of {lean}`X` to $`r x \in S`, as a
+retraction of the fundamental groupoid of {lean}`X` onto its full subgroupoid on {lean}`S`. -/
 private def retraction (r : X → X) (hrS : ∀ x, r x ∈ S) (c : ∀ x : X, mk x ⟶ mk (r x)) :
     FundamentalGroupoid X ⥤ FundamentalGroupoidOn S :=
   InducedCategory.retraction _ (fun z ↦ ⟨r z.as, hrS _⟩) fun z ↦ asIso (c z.as)
 
-/-- The retractions of `T ⊆ U` commute with the inclusions if their connecting morphisms do. -/
+/-- The retractions of $`T \subseteq U` commute with the inclusions if their connecting morphisms
+do. -/
 private theorem map_inclusion_comp_retractionOn (r : X → X) (hrS : ∀ x, r x ∈ S) {T U : Set X}
     (hTU : T ⊆ U) (hT : ∀ x ∈ T, r x ∈ T) (hU : ∀ x ∈ U, r x ∈ U)
     (cT : ∀ z : T, mk z ⟶ mk (⟨r z, hT z z.property⟩ : T)) (cU : ∀ z : U, mk z ⟶ mk (⟨r z,
@@ -261,8 +272,8 @@ private theorem map_inclusion_comp_retractionOn (r : X → X) (hrS : ∀ x, r x 
   -- The two sides differ only in how the endpoints of the morphisms are written.
   rfl
 
-/-- The retraction of `X` restricts to the retraction of `U` if their connecting morphisms
-agree. -/
+/-- The retraction of {lean}`X` restricts to the retraction of {lean}`U` if their connecting
+morphisms agree. -/
 private theorem map_subtypeVal_comp_retraction (r : X → X) (hrS : ∀ x, r x ∈ S) {U : Set X}
     (hU : ∀ x ∈ U, r x ∈ U) (cU : ∀ z : U, mk z ⟶ mk (⟨r z, hU z z.property⟩ : U))
     (c : ∀ x : X, mk x ⟶ mk (r x))
@@ -281,8 +292,8 @@ private theorem map_subtypeVal_comp_retraction (r : X → X) (hrS : ∀ x, r x �
   -- The two sides differ only in how the endpoints of the morphisms are written.
   rfl
 
-/-- The retraction of `U` restricts to the identity on the full subgroupoid on `S` if its
-connecting morphisms are identities on `S`. -/
+/-- The retraction of {lean}`U` restricts to the identity on the full subgroupoid on {lean}`S` if
+its connecting morphisms are identities on {lean}`S`. -/
 private theorem incl_comp_retractionOn (r : X → X) (hrS : ∀ x, r x ∈ S) (hrS' : ∀ x ∈ S, r x = x)
     {U : Set X} (hU : ∀ x ∈ U, r x ∈ U) (cU : ∀ z : U, mk z ⟶ mk (⟨r z, hU z z.property⟩ : U))
     (hc : ∀ (z : U) (hz : (z : X) ∈ S),
@@ -291,8 +302,8 @@ private theorem incl_comp_retractionOn (r : X → X) (hrS : ∀ x, r x ∈ S) (h
   InducedCategory.inducedFunctor_comp_retraction _ _ _
     (fun s ↦ Subtype.ext (Subtype.ext (hrS' _ s.property))) fun s ↦ hc s.val s.property
 
-/-- The retraction of `X` restricts to the identity on the full subgroupoid on `S` if its
-connecting morphisms are identities on `S`. -/
+/-- The retraction of {lean}`X` restricts to the identity on the full subgroupoid on {lean}`S` if
+its connecting morphisms are identities on {lean}`S`. -/
 private theorem incl_comp_retraction (r : X → X) (hrS : ∀ x, r x ∈ S) (hrS' : ∀ x ∈ S, r x = x)
     (c : ∀ x : X, mk x ⟶ mk (r x))
     (hc : ∀ (x : X) (hx : x ∈ S), c x = eqToHom (congrArg mk (hrS' x hx).symm)) :
@@ -304,8 +315,9 @@ variable {S} (hSA : ∀ x ∈ A, ∃ y ∈ S, JoinedIn A x y) (hSB : ∀ x ∈ B
   (hSAB : ∀ x ∈ A ∩ B, ∃ y ∈ S, JoinedIn (A ∩ B) x y)
 
 open Classical in
-/-- A point of `S` joined to `x`: `x` itself if `x ∈ S`, and otherwise a point joined to `x`
-inside `A ∩ B`, `A` or `B`, the first of these sets which contains `x`. -/
+/-- A point of {lean}`S` joined to {lean}`x`: {lean}`x` itself if $`x \in S`, and otherwise a point
+joined to {lean}`x` inside $`A \cap B`, {lean}`A` or {lean}`B`, the first of these sets which
+contains {lean}`x`. -/
 private def retr (x : X) : X :=
   if x ∈ S then x else if hx : x ∈ A ∩ B then (hSAB x hx).choose
     else if hx : x ∈ A then (hSA x hx).choose else if hx : x ∈ B then (hSB x hx).choose else x
@@ -340,9 +352,9 @@ private theorem joinedIn_retr_right {x : X} (hx : x ∈ B) : JoinedIn B x (retr 
     absurd ⟨h₃, hx⟩ h₂, (hSB x hx).choose_spec.2]
 
 include hSA hSB hSAB in
-/-- If `S` meets every path component of `A`, of `B` and of `A ∩ B`, the fundamental groupoids
-of `A ∩ B`, `A`, `B` and `X` retract onto their full subgroupoids on `S`, compatibly with the
-inclusions. -/
+/-- If {lean}`S` meets every path component of {lean}`A`, of {lean}`B` and of $`A \cap B`, the
+fundamental groupoids of $`A \cap B`, {lean}`A`, {lean}`B` and {lean}`X` retract onto their full
+subgroupoids on {lean}`S`, compatibly with the inclusions. -/
 private theorem exists_retractions (hCover : interior A ∪ interior B = univ) :
     ∃ (RAB : FundamentalGroupoid ↥(A ∩ B) ⥤
         FundamentalGroupoidOn (Subtype.val ⁻¹' S : Set ↥(A ∩ B)))
@@ -413,10 +425,11 @@ private theorem exists_retractions (hCover : interior A ∪ interior B = univ) :
     incl_comp_retraction S r hrmem hrS c hc⟩
 
 include hSA hSB hSAB in
-/-- **The two-set van Kampen theorem for fundamental groupoids on a set of basepoints.** If the
-interiors of `A` and `B` cover `X` and the set `S` meets every path component of `A`, of `B`
-and of `A ∩ B`, then the square of fundamental groupoids on `S` induced by the inclusions of
-`A ∩ B` into `A` and `B` and of `A` and `B` into `X` is a pushout in the category of groupoids. -/
+/-- *The two-set van Kampen theorem for fundamental groupoids on a set of basepoints.* If the
+interiors of {lean}`A` and {lean}`B` cover {lean}`X` and the set {lean}`S` meets every path
+component of {lean}`A`, of {lean}`B` and of $`A \cap B`, then the square of fundamental groupoids on
+{lean}`S` induced by the inclusions of $`A \cap B` into {lean}`A` and {lean}`B` and of {lean}`A` and
+{lean}`B` into {lean}`X` is a pushout in the category of groupoids. -/
 theorem isPushout_fundamentalGroupoidOn (hCover : interior A ∪ interior B = univ) :
     IsPushout (C := Grpd.{u, u})
       (Z := Grpd.of (FundamentalGroupoidOn (Subtype.val ⁻¹' S : Set ↥(A ∩ B))))

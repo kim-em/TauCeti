@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.Disk.Annulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The disc-to-cylinder map of a cell reattachment
 
-Comparing two attachments of a cell along homotopic attaching maps uses a map from the disc
-`D^k` to the cylinder `I × D^k` (Milnor, *Morse Theory*, Lemma 3.6). Its time coordinate
-`TauCeti.TopCat.reattachmentTime` is `1` on the disc of radius `1/2` and `2 - 2‖x‖` on the annulus
-`1/2 ≤ ‖x‖`, and its radial coordinate `TauCeti.TopCat.reattachmentRadial` is `2x` on the disc of
-radius `1/2` and `x / ‖x‖` on the annulus. Reading a homotopy `K : I × D^k → Y` of characteristic
-maps along `x ↦ (reattachmentTime x, reattachmentRadial x)` gives the composite of a reattachment
-map with the comparison map of the target attachment.
+Comparing two attachments of a cell along homotopic attaching maps uses a map from the disc $`D^k`
+to the cylinder $`I \times D^k` (Milnor, _Morse Theory_, Lemma 3.6). Its time coordinate
+{forward}`TauCeti.TopCat.reattachmentTime` is $`1` on the disc of radius $`1/2` and $`2 - 2\|x\|` on
+the annulus $`1/2 \le \|x\|`, and its radial coordinate {forward}`TauCeti.TopCat.reattachmentRadial`
+is $`2x` on the disc of radius $`1/2` and $`x / \|x\|` on the annulus. Reading a homotopy
+$`K : I \times D^k \to Y` of characteristic maps along
+$`x \mapsto (\operatorname{reattachmentTime}(x), \operatorname{reattachmentRadial}(x))` gives the
+composite of a reattachment map with the comparison map of the target attachment.
 
-The straight-line homotopy `TauCeti.TopCat.reattachmentPath` in the convex cylinder joins this map
-to `x ↦ (0, x)` and fixes the boundary sphere, where both maps are `x ↦ (0, x)`. Read through `K`,
-it is the homotopy relative to the attached base from that composite to the comparison map of the
-source attachment.
+The straight-line homotopy {forward}`TauCeti.TopCat.reattachmentPath` in the convex cylinder joins
+this map to $`x \mapsto (0, x)` and fixes the boundary sphere, where both maps are
+$`x \mapsto (0, x)`. Read through $`K`, it is the homotopy relative to the attached base from that
+composite to the comparison map of the source attachment.
 
 Composing two reattachment maps reparametrizes the disc radially. The straight-line homotopy
-`TauCeti.TopCat.composeRadialHomotopy` joins the radial map sending the radii `1/4` and `1/2` to
-`1/2` and `3/4` to the identity and fixes the boundary sphere.
+{forward}`TauCeti.TopCat.composeRadialHomotopy` joins the radial map sending the radii $`1/4` and
+$`1/2` to $`1/2` and $`3/4` to the identity and fixes the boundary sphere.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Annals of Mathematics Studies 51, Princeton University Press, 1963,
+* J. Milnor, _Morse Theory_, Annals of Mathematics Studies 51, Princeton University Press, 1963,
   Lemma 3.6.
 -/
 
@@ -45,9 +49,9 @@ namespace TauCeti.TopCat
 
 variable {k : ℕ}
 
-/-- The radial part `x ↦ x / max(1/2, ‖x‖)` of the disc-to-cylinder map of a reattachment: it is
-`2x` on the disc of radius `1/2` and `x / ‖x‖` outside it. It is the end of the radial push
-`TauCeti.TopCat.diskRadialPush` with radius `1/2`. -/
+/-- The radial part $`x \mapsto x / \max(1/2, \|x\|)` of the disc-to-cylinder map of a reattachment:
+it is $`2x` on the disc of radius $`1/2` and $`x / \|x\|` outside it. It is the end of the radial
+push {name}`TauCeti.TopCat.diskRadialPush` with radius $`1/2`. -/
 def reattachmentRadial (w : TopCat.disk.{u} k) : TopCat.disk.{u} k :=
   diskRadialPush k (by norm_num : (0 : ℝ) ≤ 1 / 2) (1, w)
 
@@ -67,13 +71,14 @@ theorem coe_reattachmentRadial_of_le_norm {w : TopCat.disk.{u} k} (hw : 1 / 2 �
     (reattachmentRadial w).down.val = ‖w.down.val‖⁻¹ • w.down.val :=
   coe_diskRadialPush_one_of_le_norm (by norm_num) hw
 
-/-- On the annulus `1/2 ≤ ‖x‖`, the radial part of `x` is its direction `x / ‖x‖` on the boundary
-sphere. -/
+/-- On the annulus $`1/2 \le \|x\|`, the radial part of $`x` is its direction $`x / \|x\|` on the
+boundary sphere. -/
 theorem reattachmentRadial_of_le_norm {w : TopCat.disk.{u} k} (hw : 1 / 2 ≤ ‖w.down.val‖) :
     reattachmentRadial w = TopCat.diskBoundaryInclusion k (annulusDir (by norm_num) ⟨w, hw⟩) :=
   (diskBoundaryInclusion_annulusDir _ ⟨w, hw⟩).symm
 
-/-- The point `(1/2) • θ` of the disc, for `θ` on the boundary sphere, has radial part `θ`. -/
+/-- The point $`(1/2) \cdot \theta` of the disc, for {lean}`θ` on the boundary sphere, has radial
+part {lean}`θ`. -/
 theorem reattachmentRadial_half_smul (θ : TopCat.diskBoundary.{u} k)
     (hθ : (1 / 2 : ℝ) • θ.down.val ∈ closedBall (0 : EuclideanSpace ℝ (Fin k)) 1) :
     reattachmentRadial (ULift.up ⟨(1 / 2 : ℝ) • θ.down.val, hθ⟩) =
@@ -85,9 +90,9 @@ theorem reattachmentRadial_half_smul (θ : TopCat.diskBoundary.{u} k)
     smul_smul, mul_one_div_cancel two_ne_zero, one_smul]
   exact (TopCat.coe_diskBoundaryInclusion_apply_down _ _).symm
 
-/-- The time part `x ↦ 2 - 2‖x‖`, clamped to `[0, 1]`, of the disc-to-cylinder map of a
-reattachment: the reversed radial parameter of the annulus `1/2 ≤ ‖x‖`. It is `1` on the disc of
-radius `1/2` and `0` on the boundary sphere. -/
+/-- The time part $`x \mapsto 2 - 2\|x\|`, clamped to $`[0, 1]`, of the disc-to-cylinder map of a
+reattachment: the reversed radial parameter of the annulus $`1/2 \le \|x\|`. It is $`1` on the disc
+of radius $`1/2` and $`0` on the boundary sphere. -/
 def reattachmentTime (w : TopCat.disk.{u} k) : I :=
   σ (annulusParam (1 / 2) w)
 
@@ -114,9 +119,10 @@ theorem reattachmentTime_diskBoundaryInclusion (s : TopCat.diskBoundary.{u} k) :
   rw [reattachmentTime, annulusParam_of_norm_eq_one (by norm_num) (norm_diskBoundaryInclusion s),
     symm_one]
 
-/-- The straight-line homotopy in the cylinder `I × D^k` from
-`x ↦ (reattachmentTime x, reattachmentRadial x)` at time `0` to `x ↦ (0, x)` at time `1`. Its disc
-coordinate is the radial push `TauCeti.TopCat.diskRadialPush` with radius `1/2`, run backwards. -/
+/-- The straight-line homotopy in the cylinder $`I \times D^k` from
+$`x \mapsto (\operatorname{reattachmentTime}(x), \operatorname{reattachmentRadial}(x))` at time $`0`
+to $`x \mapsto (0, x)` at time $`1`. Its disc coordinate is the radial push
+{name}`TauCeti.TopCat.diskRadialPush` with radius $`1/2`, run backwards. -/
 def reattachmentPath (p : TopCat.disk.{u} k × I) : I × TopCat.disk.{u} k :=
   (⟨(1 - (p.2 : ℝ)) * reattachmentTime p.1, mul_mem (symm p.2).property
       (reattachmentTime p.1).property⟩,
@@ -158,9 +164,10 @@ theorem reattachmentPath_diskBoundaryInclusion (s : TopCat.diskBoundary.{u} k) (
 /-! ### The radial reparametrization for composing two reattachments -/
 
 /-- The radial factor of the reparametrization of the disc used to compare a composite of two
-reattachment maps with a single one: with `m = max r (1/4)`, it is `min (m + 1/4) ((m + 1)/2) / m`.
-A vector of norm `r` is scaled by `2` when `r ≤ 1/4`, to norm `r + 1/4` when `1/4 ≤ r ≤ 1/2`, and
-to norm `(r + 1)/2` when `1/2 ≤ r`. -/
+reattachment maps with a single one: with {forward_lean}`m = max r (1/4)`, it is
+{forward_lean}`min (m + 1/4) ((m + 1)/2) / m`. A vector of norm {lean}`r` is scaled by $`2` when
+$`r \le 1/4`, to norm $`r + 1/4` when $`1/4 \le r \le 1/2`, and to norm $`(r + 1)/2` when
+$`1/2 \le r`. -/
 def composeRadialFactor (r : ℝ) : ℝ :=
   min (max r (1 / 4) + 1 / 4) ((max r (1 / 4) + 1) / 2) / max r (1 / 4)
 
@@ -226,10 +233,10 @@ private theorem norm_composeRadialHomotopy_le (t : I) (x : TopCat.disk.{u} k) :
   nlinarith
 
 variable (k) in
-/-- The straight-line homotopy `(t, x) ↦ ((1 - t) c(‖x‖) + t) • x` of the disc, for the radial
-factor `c` of `TauCeti.TopCat.composeRadialFactor`: it starts at the radial reparametrization
-sending the radii `1/4` and `1/2` to `1/2` and `3/4`, ends at the identity, and fixes the boundary
-sphere. -/
+/-- The straight-line homotopy $`(t, x) \mapsto ((1 - t) c(\|x\|) + t) \cdot x` of the disc, for the
+radial factor $`c` of {name}`TauCeti.TopCat.composeRadialFactor`: it starts at the radial
+reparametrization sending the radii $`1/4` and $`1/2` to $`1/2` and $`3/4`, ends at the identity,
+and fixes the boundary sphere. -/
 def composeRadialHomotopy : C(I × TopCat.disk.{u} k, TopCat.disk.{u} k) where
   toFun q := ULift.up ⟨((1 - (q.1 : ℝ)) * composeRadialFactor ‖q.2.down.val‖ + q.1) • q.2.down.val,
     mem_closedBall_zero_iff.2 (norm_composeRadialHomotopy_le q.1 q.2)⟩

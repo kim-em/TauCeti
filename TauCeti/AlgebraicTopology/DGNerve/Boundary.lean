@@ -7,28 +7,32 @@ module
 
 public import TauCeti.AlgebraicTopology.DGNerve.Quasicategory
 public import TauCeti.AlgebraicTopology.SimplicialSet.BoundaryColimits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps out of a boundary into the differential graded nerve
 
-The faces of a map `∂Δ[n + 2] ⟶ N_dg(C)` into the differential graded nerve of a dg category have
-the objects of its vertices and agree on common faces. Conversely, coherences satisfying the dg
-nerve equation on the boundary give a map out of it whose faces are
-`TauCeti.DGNerve.Coherences.boundaryFace`.
+The faces of a map $`\partial\Delta[n + 2] \to N_{dg}(C)` into the differential graded nerve of a dg
+category have the objects of its vertices and agree on common faces. Conversely, coherences
+satisfying the dg nerve equation on the boundary give a map out of it whose faces are
+{name}`TauCeti.DGNerve.Coherences.boundaryFace`.
 
 ## Main results
 
-* `TauCeti.dgNerve.obj_yonedaEquiv_ι_comp` and `TauCeti.dgNerve.map_yonedaEquiv_ι_comp`: the faces
-  of a map `∂Δ[n + 2] ⟶ N_dg(C)` have the objects of its vertices and agree on common faces.
-* `TauCeti.dgNerve.exists_extension_of_exactAt`: exactness of the Hom complex between the
+* {forward}`TauCeti.dgNerve.obj_yonedaEquiv_ι_comp` and
+  {forward}`TauCeti.dgNerve.map_yonedaEquiv_ι_comp`: the faces of a map
+  $`\partial\Delta[n + 2] \to N_{dg}(C)` have the objects of its vertices and agree on common faces.
+* {forward}`TauCeti.dgNerve.exists_extension_of_exactAt`: exactness of the Hom complex between the
   endpoints kills the obstruction to extending a boundary.
-* `TauCeti.DGNerve.Coherences.boundaryHom`: the map `∂Δ[n + 2] ⟶ N_dg(C)` with faces
-  `TauCeti.DGNerve.Coherences.boundaryFace`, characterised by
-  `TauCeti.DGNerve.Coherences.ι_boundaryHom`.
+* {forward}`TauCeti.DGNerve.Coherences.boundaryHom`: the map $`\partial\Delta[n + 2] \to N_{dg}(C)`
+  with faces {name}`TauCeti.DGNerve.Coherences.boundaryFace`, characterised by
+  {forward}`TauCeti.DGNerve.Coherences.ι_boundaryHom`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6.
 -/
 
 public section
@@ -45,8 +49,8 @@ namespace dgNerve
 
 variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C] {n : ℕ}
 
-/-- The objects of a face of a map `∂Δ[n + 1] ⟶ N_dg(C)` are its objects at the vertices other than
-the omitted one. -/
+/-- The objects of a face of a map $`\partial\Delta[n + 1] \to N_{dg}(C)` are its objects at the
+vertices other than the omitted one. -/
 theorem obj_yonedaEquiv_ι_comp (σ₀ : (∂Δ[n + 1] : SSet) ⟶ dgNerve R C) (l : Fin (n + 2))
     (p : Fin (n + 1)) :
     Simplex.obj (R := R) (SSet.yonedaEquiv (boundary.ι l ≫ σ₀)) p =
@@ -58,7 +62,7 @@ theorem obj_yonedaEquiv_ι_comp (σ₀ : (∂Δ[n + 1] : SSet) ⟶ dgNerve R C) 
   -- A simplicial operator acts on objects by precomposition, by definition of `Simplex.map`.
   rfl
 
-/-- The faces of a map `∂Δ[n + 2] ⟶ N_dg(C)` agree on their common faces. -/
+/-- The faces of a map $`\partial\Delta[n + 2] \to N_{dg}(C)` agree on their common faces. -/
 theorem map_yonedaEquiv_ι_comp (σ₀ : (∂Δ[n + 2] : SSet) ⟶ dgNerve R C) {a b : Fin (n + 3)}
     (hab : a < b) :
     Simplex.map (SSet.yonedaEquiv (boundary.ι a ≫ σ₀))
@@ -112,8 +116,8 @@ namespace DGNerve
 
 variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C] {n : ℕ} {Y : Fin (n + 3) → C}
 
-/-- The faces `TauCeti.DGNerve.Coherences.boundaryFace` of coherences satisfying the dg nerve
-equation on the boundary `∂Δ[n + 2]` form a compatible family of faces. -/
+/-- The faces {name}`TauCeti.DGNerve.Coherences.boundaryFace` of coherences satisfying the dg nerve
+equation on the boundary $`\partial\Delta[n + 2]` form a compatible family of faces. -/
 theorem Coherences.isCompatible_boundaryFace (f : Coherences R Y)
     (hself : ∀ i, f i i ∅ 0 le_rfl (empty_subset _) (by simp) = dgId R (Y i))
     (heq : ∀ i j S d hij hS hd, (∃ l, l ≠ i ∧ l ≠ j ∧ l ∉ S) →
@@ -126,8 +130,9 @@ theorem Coherences.isCompatible_boundaryFace (f : Coherences R Y)
   exact (stdSimplex.δ_comp_yonedaEquiv_symm _ _).trans ((congrArg SSet.yonedaEquiv.symm
     (f.boundaryFace_map_δ hself heq hab)).trans (stdSimplex.δ_comp_yonedaEquiv_symm _ _).symm)
 
-/-- The map `∂Δ[n + 2] ⟶ N_dg(C)` glued from the faces `TauCeti.DGNerve.Coherences.boundaryFace`
-of coherences satisfying the dg nerve equation on the boundary. -/
+/-- The map $`\partial\Delta[n + 2] \to N_{dg}(C)` glued from the faces
+{name}`TauCeti.DGNerve.Coherences.boundaryFace` of coherences satisfying the dg nerve equation on
+the boundary. -/
 noncomputable def Coherences.boundaryHom (f : Coherences R Y)
     (hself : ∀ i, f i i ∅ 0 le_rfl (empty_subset _) (by simp) = dgId R (Y i))
     (heq : ∀ i j S d hij hS hd, (∃ l, l ≠ i ∧ l ≠ j ∧ l ∉ S) →
@@ -135,8 +140,8 @@ noncomputable def Coherences.boundaryHom (f : Coherences R Y)
     (∂Δ[n + 2] : SSet) ⟶ dgNerve R C :=
   (f.isCompatible_boundaryFace hself heq).desc
 
-/-- The face of `TauCeti.DGNerve.Coherences.boundaryHom` opposite to `l` is
-`TauCeti.DGNerve.Coherences.boundaryFace`. -/
+/-- The face of {name}`TauCeti.DGNerve.Coherences.boundaryHom` opposite to {lean}`l` is
+{name}`TauCeti.DGNerve.Coherences.boundaryFace`. -/
 @[simp]
 theorem Coherences.ι_boundaryHom (f : Coherences R Y)
     (hself : ∀ i, f i i ∅ 0 le_rfl (empty_subset _) (by simp) = dgId R (Y i))

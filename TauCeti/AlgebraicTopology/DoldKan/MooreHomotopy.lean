@@ -8,21 +8,26 @@ module
 public import TauCeti.AlgebraicTopology.DoldKan.Normalized
 public import TauCeti.AlgebraicTopology.DoldKan.SimplicialHomotopy
 import TauCeti.Algebra.Homology.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial homotopies and normalized Moore complexes
 
-In an abelian category `A`, this file transports Dold–Puppe Satz 3.31 from the pseudoabelian
-normalized chain complex `Idempotents.DoldKan.N`
-(`TauCeti.AlgebraicTopology.DoldKan.SimplicialHomotopy`) to the normalized Moore complex
-`AlgebraicTopology.normalizedMooreComplex A` across `Abelian.DoldKan.comparisonN`.
+In an abelian category $`A`, this file transports Dold–Puppe Satz 3.31 from the pseudoabelian
+normalized chain complex
+{name (full := CategoryTheory.Idempotents.DoldKan.N)}`Idempotents.DoldKan.N`
+({module}`TauCeti.AlgebraicTopology.DoldKan.SimplicialHomotopy`) to the normalized Moore complex
+{name}`AlgebraicTopology.normalizedMooreComplex` applied to $`A` across
+{name (full := CategoryTheory.Abelian.DoldKan.comparisonN)}`Abelian.DoldKan.comparisonN`.
 
 ## Main definitions and results
 
-* `CategoryTheory.SimplicialObject.Homotopy.toNormalizedMooreComplexHomotopy`,
-  `CategoryTheory.SimplicialObject.Homotopy.ofNormalizedMooreComplexHomotopy`:
+* {forward}`CategoryTheory.SimplicialObject.Homotopy.toNormalizedMooreComplexHomotopy`,
+  {forward}`CategoryTheory.SimplicialObject.Homotopy.ofNormalizedMooreComplexHomotopy`:
   transporting homotopies between simplicial objects and normalized Moore complexes.
-* `CategoryTheory.SimplicialObject.nonempty_homotopy_iff_normalizedMooreComplex`:
+* {forward}`CategoryTheory.SimplicialObject.nonempty_homotopy_iff_normalizedMooreComplex`:
   Dold–Puppe, Satz 3.31 (abelian normalized Moore complex form).
 -/
 
@@ -38,7 +43,7 @@ variable {A : Type u} [Category.{v} A] [Abelian A]
 
 namespace Homotopy
 
-/-- A simplicial homotopy `Homotopy f g` in an abelian category induces a chain homotopy on
+/-- A simplicial homotopy {lean}`Homotopy f g` in an abelian category induces a chain homotopy on
 normalized Moore complexes. -/
 def toNormalizedMooreComplexHomotopy {X Y : SimplicialObject A} {f g : X ⟶ Y} (h : Homotopy f g) :
     _root_.Homotopy ((normalizedMooreComplex A).map f) ((normalizedMooreComplex A).map g) :=
@@ -47,8 +52,11 @@ def toNormalizedMooreComplexHomotopy {X Y : SimplicialObject A} {f g : X ⟶ Y} 
     (NatIso.naturality_2 Abelian.DoldKan.comparisonN f).symm
     (NatIso.naturality_2 Abelian.DoldKan.comparisonN g).symm
 
-/-- The components of `Homotopy.toNormalizedMooreComplexHomotopy` are obtained by precomposing
-with `comparisonN.hom` and postcomposing with `comparisonN.inv` around `toNHomotopy`. -/
+/-- The components of {name}`Homotopy.toNormalizedMooreComplexHomotopy` are obtained by precomposing
+with {name (full := CategoryTheory.Abelian.DoldKan.comparisonN)}`comparisonN`'s
+{name}`CategoryTheory.Iso.hom` and postcomposing with
+{name (full := CategoryTheory.Abelian.DoldKan.comparisonN)}`comparisonN`'s
+{name}`CategoryTheory.Iso.inv` around {name}`toNHomotopy`. -/
 @[simp]
 lemma toNormalizedMooreComplexHomotopy_hom {X Y : SimplicialObject A} {f g : X ⟶ Y}
     (h : Homotopy f g) (p q : ℕ) :
@@ -57,7 +65,8 @@ lemma toNormalizedMooreComplexHomotopy_hom {X Y : SimplicialObject A} {f g : X �
         h.toNHomotopy.hom p q ≫ (Abelian.DoldKan.comparisonN.inv.app Y).f q :=
   _root_.Homotopy.compLeftRightOfEq_hom _ _ _ _ _ p q
 
-/-- A chain homotopy on normalized Moore complexes lifts to a simplicial homotopy `Homotopy f g`. -/
+/-- A chain homotopy on normalized Moore complexes lifts to a simplicial homotopy
+{lean}`Homotopy f g`. -/
 def ofNormalizedMooreComplexHomotopy {X Y : SimplicialObject A} {f g : X ⟶ Y}
     (H : _root_.Homotopy ((normalizedMooreComplex A).map f) ((normalizedMooreComplex A).map g)) :
     Homotopy f g :=
@@ -68,7 +77,7 @@ def ofNormalizedMooreComplexHomotopy {X Y : SimplicialObject A} {f g : X ⟶ Y}
 
 end Homotopy
 
-/-- **Dold–Puppe, Satz 3.31** (abelian normalized Moore complex form): two morphisms of simplicial
+/-- *Dold–Puppe, Satz 3.31* (abelian normalized Moore complex form): two morphisms of simplicial
 objects in an abelian category are simplicially homotopic if and only if their normalized Moore
 complex morphisms are chain homotopic. -/
 theorem nonempty_homotopy_iff_normalizedMooreComplex {X Y : SimplicialObject A} (f g : X ⟶ Y) :

@@ -7,23 +7,26 @@ module
 
 public import TauCeti.AlgebraicTopology.DGNerve.Basic
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filling inner horns and boundaries of coherences in the differential graded nerve
 
-An `n`-simplex of the differential graded nerve is a string of objects with coherences satisfying
-the dg nerve equation `d f = TauCeti.DGNerve.boundary f` (`TauCeti.DGNerve.Simplex`). This file
-shows that coherences satisfying the equation on an inner horn `Λ[n, k]`, `0 < k < n`, are the
-coherences on the horn of an `n`-simplex. This is the algebraic content of the statement that the
-differential graded nerve is a quasicategory.
+An $`n`-simplex of the differential graded nerve is a string of objects with coherences satisfying
+the dg nerve equation $`d f = \operatorname{boundary}(f)` (see {name}`TauCeti.DGNerve.boundary`)
+({name}`TauCeti.DGNerve.Simplex`). This file shows that coherences satisfying the equation on an
+inner horn $`\Lambda[n, k]`, $`0 < k < n`, are the coherences on the horn of an $`n`-simplex. This
+is the algebraic content of the statement that the differential graded nerve is a quasicategory.
 
-On the boundary `∂Δ[n + 1]` only the coherence through all interior vertices is missing. The
-right-hand side of the equation for it is then a cycle, and the coherences on the boundary are
-those of a simplex exactly when this cycle is a boundary. This computes the obstruction to
-extending maps out of `∂Δ[n + 1]`, as needed for terminal vertices.
+On the boundary $`\partial\Delta[n + 1]` only the coherence through all interior vertices is
+missing. The right-hand side of the equation for it is then a cycle, and the coherences on the
+boundary are those of a simplex exactly when this cycle is a boundary. This computes the obstruction
+to extending maps out of $`\partial\Delta[n + 1]`, as needed for terminal vertices.
 
 Only two coherences do not belong to the horn: the one through all interior vertices, which is
-taken to be zero, and the one omitting `k`, which is then chosen so that the equation holds on the
+taken to be zero, and the one omitting $`k`, which is then chosen so that the equation holds on the
 full set of interior vertices. The equation for the latter follows from the fact that the boundary
 of the boundary vanishes: for an arbitrary family of morphisms, the differential of the right-hand
 side of the dg nerve equation is a combination of the defects of the equation on smaller sets of
@@ -32,18 +35,19 @@ ordered pairs of interior vertices, using the Leibniz rule and associativity.
 
 ## Main results
 
-* `TauCeti.DGNerve.Coherences.exists_simplex_of_horn`: coherences satisfying the dg nerve equation
-  on an inner horn are those of a simplex.
-* `TauCeti.DGNerve.Coherences.dgDifferential_boundary_eq_zero`: for coherences satisfying the dg
-  nerve equation on the boundary, the obstruction to filling is a cycle.
-* `TauCeti.DGNerve.Coherences.exists_simplex_iff_of_boundary`: such coherences are those of a
-  simplex if and only if this cycle is a boundary.
-* `TauCeti.DGNerve.Coherences.boundaryFace` and `TauCeti.DGNerve.Coherences.boundaryFace_map_δ`:
-  the faces of such coherences, which agree on their common faces.
+* {forward}`TauCeti.DGNerve.Coherences.exists_simplex_of_horn`: coherences satisfying the dg nerve
+  equation on an inner horn are those of a simplex.
+* {forward}`TauCeti.DGNerve.Coherences.dgDifferential_boundary_eq_zero`: for coherences satisfying
+  the dg nerve equation on the boundary, the obstruction to filling is a cycle.
+* {forward}`TauCeti.DGNerve.Coherences.exists_simplex_iff_of_boundary`: such coherences are those of
+  a simplex if and only if this cycle is a boundary.
+* {forward}`TauCeti.DGNerve.Coherences.boundaryFace` and
+  {forward}`TauCeti.DGNerve.Coherences.boundaryFace_map_δ`: the faces of such coherences, which
+  agree on their common faces.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Proposition 1.3.1.10.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Proposition 1.3.1.10.
 -/
 
 public section
@@ -61,18 +65,19 @@ variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C] {n : ℕ}
 
 /-! ### The boundary of an arbitrary family of morphisms -/
 
-/-- The sign `(-1) ^ #{s ∈ S | t ≤ s}` of the face term at `t` in the dg nerve equation. -/
+/-- The sign {lean}`(-1) ^ #{s ∈ S | t ≤ s}` of the face term at {lean}`t` in the dg nerve equation.
+-/
 private noncomputable abbrev faceSign (S : Finset (Fin (n + 1))) (t : Fin (n + 1)) : ℤˣ :=
   (#{s ∈ S | t ≤ s} : ℤ).negOnePow
 
-/-- The Koszul sign `(-1) ^ (#{s ∈ S | s < t} * #{s ∈ S | t < s})` of the composite term at `t`
-in the dg nerve equation. -/
+/-- The Koszul sign {lean}`(-1) ^ (#{s ∈ S | s < t} * #{s ∈ S | t < s})` of the composite term at
+{lean}`t` in the dg nerve equation. -/
 private noncomputable abbrev compSign (S : Finset (Fin (n + 1))) (t : Fin (n + 1)) : ℤˣ :=
   (#{s ∈ S | s < t} * #{s ∈ S | t < s} : ℤ).negOnePow
 
 variable (F : ∀ (i j : Fin (n + 1)), Finset (Fin (n + 1)) → ∀ p : ℤ, DGHom R p (X i) (X j))
 
-/-- The right-hand side of the dg nerve equation, evaluated on an arbitrary family `F` of
+/-- The right-hand side of the dg nerve equation, evaluated on an arbitrary family {lean}`F` of
 morphisms indexed by all pairs of vertices, sets of interior vertices and degrees. -/
 private noncomputable def bd (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ) :
     DGHom R e (X i) (X j) :=
@@ -80,27 +85,27 @@ private noncomputable def bd (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e :
     dgComp R (F i t {s ∈ S | s < t} (-#{s ∈ S | s < t}))
       (F t j {s ∈ S | t < s} (e + #{s ∈ S | s < t})) (by omega))
 
-/-- The face term indexed by an ordered pair `(t, u)` of the double expansion of the boundary of
+/-- The face term indexed by an ordered pair $`(t, u)` of the double expansion of the boundary of
 the boundary. -/
 private noncomputable def pFace (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ)
     (t u : Fin (n + 1)) : DGHom R (e + 1) (X i) (X j) :=
   (faceSign S t * faceSign (S.erase t) u) • F i j ((S.erase t).erase u) (e + 1)
 
-/-- The composite term at `u` of the face at `t`. -/
+/-- The composite term at {lean}`u` of the face at {lean}`t`. -/
 private noncomputable def pComp (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ)
     (t u : Fin (n + 1)) : DGHom R (e + 1) (X i) (X j) :=
   (faceSign S t * faceSign (S.erase t) u * compSign (S.erase t) u) •
     dgComp R (F i u {s ∈ S.erase t | s < u} (-#{s ∈ S.erase t | s < u}))
       (F u j {s ∈ S.erase t | u < s} (e + 1 + #{s ∈ S.erase t | s < u})) (by omega)
 
-/-- The face at `u < t` of the first factor of the composite term at `t`. -/
+/-- The face at $`u < t` of the first factor of the composite term at {lean}`t`. -/
 private noncomputable def lFace (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ)
     (t u : Fin (n + 1)) : DGHom R (e + 1) (X i) (X j) :=
   (faceSign S t * compSign S t * faceSign {s ∈ S | s < t} u) •
     dgComp R (F i t ({s ∈ S | s < t}.erase u) (-#{s ∈ S | s < t} + 1))
       (F t j {s ∈ S | t < s} (e + #{s ∈ S | s < t})) (by omega)
 
-/-- The composite at `u < t` of the first factor of the composite term at `t`. -/
+/-- The composite at $`u < t` of the first factor of the composite term at {lean}`t`. -/
 private noncomputable def lComp (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ)
     (t u : Fin (n + 1)) : DGHom R (e + 1) (X i) (X j) :=
   (faceSign S t * compSign S t * faceSign {s ∈ S | s < t} u *
@@ -112,7 +117,7 @@ private noncomputable def lComp (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (
           (-#{s ∈ S | s < t} + 1 + #{s ∈ {s ∈ S | s < t} | s < u})) (by omega))
       (F t j {s ∈ S | t < s} (e + #{s ∈ S | s < t})) (by omega)
 
-/-- The face at `u > t` of the second factor of the composite term at `t`. -/
+/-- The face at $`u > t` of the second factor of the composite term at {lean}`t`. -/
 private noncomputable def rFace (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ)
     (t u : Fin (n + 1)) : DGHom R (e + 1) (X i) (X j) :=
   (faceSign S t * compSign S t * (-#{s ∈ S | s < t} : ℤ).negOnePow *
@@ -120,7 +125,7 @@ private noncomputable def rFace (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (
     dgComp R (F i t {s ∈ S | s < t} (-#{s ∈ S | s < t}))
       (F t j ({s ∈ S | t < s}.erase u) (e + #{s ∈ S | s < t} + 1)) (by omega)
 
-/-- The composite at `u > t` of the second factor of the composite term at `t`. -/
+/-- The composite at $`u > t` of the second factor of the composite term at {lean}`t`. -/
 private noncomputable def rComp (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ)
     (t u : Fin (n + 1)) : DGHom R (e + 1) (X i) (X j) :=
   (faceSign S t * compSign S t * (-#{s ∈ S | s < t} : ℤ).negOnePow *
@@ -132,7 +137,7 @@ private noncomputable def rComp (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (
           (e + #{s ∈ S | s < t} + 1 + #{s ∈ {s ∈ S | t < s} | s < u})) (by omega))
       (by omega)
 
-/-- The term indexed by an ordered pair `(t, u)` of the double expansion of the boundary of the
+/-- The term indexed by an ordered pair $`(t, u)` of the double expansion of the boundary of the
 boundary. -/
 private noncomputable def pairTerm (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ)
     (t u : Fin (n + 1)) : DGHom R (e + 1) (X i) (X j) :=
@@ -141,7 +146,7 @@ private noncomputable def pairTerm (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))
     (if t < u then rFace F i j S e t u - rComp F i j S e t u else 0)
 
 /-- The face part of the boundary of the boundary is the sum of the face and composite terms
-indexed by the pairs `(t, u)` with `u ≠ t`. -/
+indexed by the pairs $`(t, u)` with $`u \ne t`. -/
 private lemma faceSign_smul_bd_erase (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ)
     (t : Fin (n + 1)) :
     faceSign S t • bd F i j (S.erase t) (e + 1) =
@@ -174,8 +179,8 @@ private lemma smul_dgComp_bd_right (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))
   simp only [rFace, rComp, dgComp_units_smul, sub_eq_add_neg, dgComp_add, dgComp_neg,
     smul_add, smul_neg, smul_smul, mul_assoc]
 
-/-- The term at `t` of the boundary of the boundary is the sum of the terms indexed by the pairs
-`(t, u)`. -/
+/-- The term at {lean}`t` of the boundary of the boundary is the sum of the terms indexed by the
+pairs $`(t, u)`. -/
 private lemma smul_bd_sub_eq_sum_pairTerm (i j : Fin (n + 1)) (S : Finset (Fin (n + 1)))
     (e : ℤ) (t : Fin (n + 1)) :
     faceSign S t • (bd F i j (S.erase t) (e + 1) - compSign S t •
@@ -192,9 +197,10 @@ private lemma smul_bd_sub_eq_sum_pairTerm (i j : Fin (n + 1)) (S : Finset (Fin (
 
 /-! ### Cancellation of the terms of the boundary of the boundary -/
 
-/-- The numbers of elements of `S` on either side of two elements `t < u` of `S`, also with `t` or
-`u` removed or inside one of the halves, in terms of the numbers of elements before `t`, between
-`t` and `u`, and after `u`. These are the counts behind the signs of the cancellation lemmas. -/
+/-- The numbers of elements of {lean}`S` on either side of two elements $`t < u` of {lean}`S`, also
+with {lean}`t` or {lean}`u` removed or inside one of the halves, in terms of the numbers of elements
+before {lean}`t`, between {lean}`t` and {lean}`u`, and after {lean}`u`. These are the counts behind
+the signs of the cancellation lemmas. -/
 private lemma card_filter_of_lt {S : Finset (Fin (n + 1))} {t u : Fin (n + 1)} (ht : t ∈ S)
     (hu : u ∈ S) (htu : t < u) :
     #{s ∈ S | t ≤ s} = #{s ∈ S | t < s ∧ s < u} + #{s ∈ S | u < s} + 2 ∧
@@ -247,7 +253,7 @@ private lemma dgComp_congr {i t j : Fin (n + 1)} {A A' B B' : Finset (Fin (n + 1
   subst hA hB hp hq
   rfl
 
-/-- The two face terms indexed by `(t, u)` and `(u, t)` cancel. -/
+/-- The two face terms indexed by $`(t, u)` and $`(u, t)` cancel. -/
 private lemma pFace_add_pFace {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e : ℤ)
     {t u : Fin (n + 1)} (ht : t ∈ S) (hu : u ∈ S) (htu : t < u) :
     pFace F i j S e t u + pFace F i j S e u t = 0 := by
@@ -262,8 +268,8 @@ private lemma pFace_add_pFace {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e 
     omega
   rw [pFace, pFace, erase_right_comm, hs, Units.neg_smul, add_neg_cancel]
 
-/-- The composite term at `u` of the face at `t < u` cancels the face at `t` of the first factor
-of the composite term at `u`. -/
+/-- The composite term at {lean}`u` of the face at $`t < u` cancels the face at {lean}`t` of the
+first factor of the composite term at {lean}`u`. -/
 private lemma pComp_add_lFace {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e : ℤ)
     {t u : Fin (n + 1)} (ht : t ∈ S) (hu : u ∈ S) (htu : t < u) :
     pComp F i j S e t u + lFace F i j S e u t = 0 := by
@@ -291,8 +297,8 @@ private lemma pComp_add_lFace {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e 
       ring
   rw [lFace, hs, hv, pComp, Units.neg_smul, add_neg_cancel]
 
-/-- The composite term at `t` of the face at `u > t` cancels the face at `u` of the second factor
-of the composite term at `t`. -/
+/-- The composite term at {lean}`t` of the face at $`u > t` cancels the face at {lean}`u` of the
+second factor of the composite term at {lean}`t`. -/
 private lemma pComp_add_rFace {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e : ℤ)
     {t u : Fin (n + 1)} (ht : t ∈ S) (hu : u ∈ S) (htu : t < u) :
     pComp F i j S e u t + rFace F i j S e t u = 0 := by
@@ -328,7 +334,7 @@ private lemma dgComp_dgComp_congr {i t u j : Fin (n + 1)} {A A' B B' D D' : Fins
   subst hA hB hD hp hq hr h₁ h₃
   exact dgComp_assoc R _ _ _ rfl rfl (by omega)
 
-/-- The triple composites indexed by `(u, t)` and `(t, u)` cancel. -/
+/-- The triple composites indexed by $`(u, t)` and $`(t, u)` cancel. -/
 private lemma lComp_add_rComp {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e : ℤ)
     {t u : Fin (n + 1)} (ht : t ∈ S) (hu : u ∈ S) (htu : t < u) :
     lComp F i j S e u t + rComp F i j S e t u = 0 := by
@@ -377,7 +383,7 @@ private lemma lComp_add_rComp {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e 
       ring
   rw [rComp, hs, hv, lComp, Units.neg_smul, add_neg_cancel]
 
-/-- The terms indexed by `(t, u)` and `(u, t)` cancel. -/
+/-- The terms indexed by $`(t, u)` and $`(u, t)` cancel. -/
 private lemma pairTerm_add_pairTerm (i j : Fin (n + 1)) {S : Finset (Fin (n + 1))} (e : ℤ)
     {t u : Fin (n + 1)} (ht : t ∈ S) (hu : u ∈ S) :
     pairTerm F i j S e t u + pairTerm F i j S e u t = 0 := by
@@ -399,7 +405,7 @@ private lemma pairTerm_add_pairTerm (i j : Fin (n + 1)) {S : Finset (Fin (n + 1)
     pComp_add_rFace F e ht hu htu, lComp_add_rComp F e ht hu htu]
   simp
 
-/-- **The boundary of the boundary vanishes**: substituting the right-hand side of the dg nerve
+/-- *The boundary of the boundary vanishes*: substituting the right-hand side of the dg nerve
 equation into the differential of its own right-hand side gives zero, for an arbitrary family. -/
 private lemma sum_smul_bd_sub_eq_zero (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ) :
     ∑ t ∈ S, faceSign S t • (bd F i j (S.erase t) (e + 1) - compSign S t •
@@ -416,13 +422,13 @@ private lemma sum_smul_bd_sub_eq_zero (i j : Fin (n + 1)) (S : Finset (Fin (n + 
     obtain rfl : u = t := (Prod.ext_iff.1 h').1
     simp [pairTerm] at h
 
-/-- The defect of the dg nerve equation for an arbitrary family `F`: the differential of a member
-minus the right-hand side of the equation. -/
+/-- The defect of the dg nerve equation for an arbitrary family {lean}`F`: the differential of a
+member minus the right-hand side of the equation. -/
 private noncomputable def defect (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (p : ℤ) :
     DGHom R (p + 1) (X i) (X j) :=
   dgDifferential R p (F i j S p) - bd F i j S (p + 1)
 
-/-- **The differential of the boundary**: for an arbitrary family `F`, the differential of the
+/-- *The differential of the boundary*: for an arbitrary family {lean}`F`, the differential of the
 right-hand side of the dg nerve equation is expressed through the defects of the dg nerve equation
 on the smaller sets of interior vertices. -/
 private lemma dgDifferential_bd (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (e : ℤ) :
@@ -452,8 +458,8 @@ private lemma Coherences.get_eq (f : Coherences R X) {i j : Fin (n + 1)}
     f.get i j S p = f i j S p hij hS hp :=
   dite_eq_left ⟨hij, hS, hp⟩
 
-/-- The right-hand side of the dg nerve equation is `TauCeti.DGNerve.bd` of any family extending
-the coherences. -/
+/-- The right-hand side of the dg nerve equation is {name}`TauCeti.DGNerve.bd` of any family
+extending the coherences. -/
 private lemma boundary_eq_bd (f : Coherences R X)
     (hF : ∀ i j S d hij hS hd, f i j S d hij hS hd = F i j S d) {i j : Fin (n + 1)}
     {S : Finset (Fin (n + 1))} {d : ℤ} (hij : i ≤ j) (hS : S ⊆ Ioo i j) (hd : d + #S = 0) :
@@ -472,15 +478,16 @@ private lemma defect_get_eq_zero {f : Coherences R X} {i j : Fin (n + 1)}
   rw [defect, sub_eq_zero, f.get_eq hij hS hp, h,
     boundary_eq_bd f.get f (fun _ _ _ _ _ _ _ ↦ (f.get_eq _ _ _).symm)]
 
-/-- The coherence indexed by `i`, `S` and `j` misses a vertex satisfying `P`: some vertex `l` with
-`P l` does not belong to `{i} ∪ S ∪ {j}`. The coherences of the horn `Λ[n, k]` are those missing a
-vertex other than `k`, and the coherences of the boundary `∂Δ[n]` are those missing some vertex. -/
+/-- The coherence indexed by {lean}`i`, {lean}`S` and {lean}`j` misses a vertex satisfying
+{lean}`P`: some vertex $`l` with $`P(l)` does not belong to {lean}`{i} ∪ S ∪ {j}`. The coherences of
+the horn $`\Lambda[n, k]` are those missing a vertex other than $`k`, and the coherences of the
+boundary $`\partial\Delta[n]` are those missing some vertex. -/
 private def MissesVertex (P : Fin (n + 1) → Prop) (i j : Fin (n + 1))
     (S : Finset (Fin (n + 1))) : Prop :=
   ∃ l, P l ∧ l ≠ i ∧ l ≠ j ∧ l ∉ S
 
-/-- The coherences involved in the boundary of a coherence missing a vertex satisfying `P` miss
-such a vertex too. -/
+/-- The coherences involved in the boundary of a coherence missing a vertex satisfying {lean}`P`
+miss such a vertex too. -/
 private lemma MissesVertex.bd {P : Fin (n + 1) → Prop} {i j : Fin (n + 1)}
     {S : Finset (Fin (n + 1))} (h : MissesVertex P i j S) :
     ∀ t ∈ S, MissesVertex P i j (S.erase t) ∧ MissesVertex P i t {s ∈ S | s < t} ∧
@@ -495,13 +502,13 @@ private lemma MissesVertex.bd {P : Fin (n + 1) → Prop} {i j : Fin (n + 1)}
 
 variable (k : Fin (n + 1))
 
-/-- The coherence indexed by `i`, `S` and `j` belongs to the horn `Λ[n, k]`: some vertex other
-than `k` is missing from `{i} ∪ S ∪ {j}`. -/
+/-- The coherence indexed by {lean}`i`, {lean}`S` and {lean}`j` belongs to the horn
+$`\Lambda[n, k]`: some vertex other than {lean}`k` is missing from {lean}`{i} ∪ S ∪ {j}`. -/
 private abbrev IsHornFace (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) : Prop :=
   MissesVertex (· ≠ k) i j S
 
 /-- A coherence outside an inner horn joins the first vertex to the last one through all interior
-vertices except possibly `k`. -/
+vertices except possibly {lean}`k`. -/
 private lemma eq_zero_and_eq_last_of_not_isHornFace {k : Fin (n + 1)} (hk₀ : 0 < k)
     (hkn : k < Fin.last n) {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (hij : i ≤ j)
     (hS : S ⊆ Ioo i j) (h : ¬ IsHornFace k i j S) :
@@ -519,9 +526,9 @@ private lemma eq_zero_and_eq_last_of_not_isHornFace {k : Fin (n + 1)} (hk₀ : 0
   exact ⟨hi, hj, fun l hl hlk ↦ h l hlk (mem_Ioo.1 hl).1.ne' (mem_Ioo.1 hl).2.ne⟩
 
 open Classical in
-/-- The family filling the horn `Λ[n, k]`: on the coherences of the horn it is `F`; the coherence
-through all interior vertices is zero, and the coherence omitting `k` is chosen to solve the dg
-nerve equation on the full set of interior vertices. -/
+/-- The family filling the horn $`\Lambda[n, k]`: on the coherences of the horn it is {lean}`F`; the
+coherence through all interior vertices is zero, and the coherence omitting {lean}`k` is chosen to
+solve the dg nerve equation on the full set of interior vertices. -/
 private noncomputable def fill (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (p : ℤ) :
     DGHom R p (X i) (X j) :=
   if IsHornFace k i j S then F i j S p
@@ -532,8 +539,8 @@ private lemma fill_of_isHornFace {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} 
     (h : IsHornFace k i j S) : fill F k i j S p = F i j S p := by
   rw [fill, ite_eq_left h]
 
-/-- The boundary of the filling family agrees with that of `F` when every coherence it involves
-belongs to the horn. -/
+/-- The boundary of the filling family agrees with that of {lean}`F` when every coherence it
+involves belongs to the horn. -/
 private lemma bd_fill {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e : ℤ)
     (h : ∀ t ∈ S, IsHornFace k i j (S.erase t) ∧ IsHornFace k i t {s ∈ S | s < t} ∧
       IsHornFace k t j {s ∈ S | t < s}) :
@@ -545,7 +552,7 @@ private lemma bd_fill {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} (e : ℤ)
 variable {k}
 
 /-- On the full set of interior vertices, the boundary of the filling family vanishes: the
-coherence omitting `k` was chosen to cancel the boundary of `F`. -/
+coherence omitting {lean}`k` was chosen to cancel the boundary of {lean}`F`. -/
 private lemma bd_fill_Ioo (hk₀ : 0 < k) (hkn : k < Fin.last n) (e : ℤ) :
     bd (fill F k) 0 (Fin.last n) (Ioo 0 (Fin.last n)) e = 0 := by
   have hk : k ∈ Ioo 0 (Fin.last n) := mem_Ioo.2 ⟨hk₀, hkn⟩
@@ -625,8 +632,9 @@ private lemma dgDifferential_fill (hk₀ : 0 < k) (hkn : k < Fin.last n) {f : Co
     simp
 
 variable (k) in
-/-- **Filling an inner horn of coherences**: coherences on the objects `X` that are normalized and
-satisfy the dg nerve equation on the inner horn `Λ[n, k]` are those of an `n`-simplex. -/
+/-- *Filling an inner horn of coherences*: coherences on the objects {lean}`X` that are normalized
+and satisfy the dg nerve equation on the inner horn $`\Lambda[n, k]` are those of an
+{lean}`n`-simplex. -/
 private noncomputable def hornExtension (hk₀ : 0 < k) (hkn : k < Fin.last n) (f : Coherences R X)
     (hself : ∀ i, f i i ∅ 0 le_rfl (empty_subset _) (by simp) = dgId R (X i))
     (heq : ∀ i j S d hij hS hd, IsHornFace k i j S →
@@ -658,11 +666,12 @@ private lemma hornExtension_coh (hk₀ : 0 < k) (hkn : k < Fin.last n) (f : Cohe
 
 /-! ### Inner horn filling -/
 
-/-- **Inner horn filling for coherences**: normalized coherences on the objects `X` satisfying the
-dg nerve equation for every coherence of the inner horn `Λ[n, k]`, that is, every coherence missing
-some vertex other than `k`, are the coherences on the horn of an `n`-simplex. The two remaining
-coherences are the one through all interior vertices, which can be taken to be zero, and the one
-omitting `k`, which is then determined by the equation on the full set of interior vertices. -/
+/-- *Inner horn filling for coherences*: normalized coherences on the objects {lean}`X` satisfying
+the dg nerve equation for every coherence of the inner horn $`\Lambda[n, k]`, that is, every
+coherence missing some vertex other than {lean}`k`, are the coherences on the horn of an
+{lean}`n`-simplex. The two remaining coherences are the one through all interior vertices, which can
+be taken to be zero, and the one omitting {lean}`k`, which is then determined by the equation on the
+full set of interior vertices. -/
 theorem Coherences.exists_simplex_of_horn (f : Coherences R X) {k : Fin (n + 1)} (hk₀ : 0 < k)
     (hkn : k < Fin.last n) (hself : ∀ i, f i i ∅ 0 le_rfl (empty_subset _) (by simp) = dgId R (X i))
     (heq : ∀ i j S d hij hS hd, (∃ l, l ≠ k ∧ l ≠ i ∧ l ≠ j ∧ l ∉ S) →
@@ -678,8 +687,8 @@ section Boundary
 
 variable {Y : Fin (n + 2) → C}
 
-/-- The coherence indexed by `i`, `S` and `j` belongs to the boundary `∂Δ[n]`: some vertex is
-missing from `{i} ∪ S ∪ {j}`. -/
+/-- The coherence indexed by {lean}`i`, {lean}`S` and {lean}`j` belongs to the boundary
+$`\partial\Delta[n]`: some vertex is missing from {lean}`{i} ∪ S ∪ {j}`. -/
 private abbrev IsBoundaryFace (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) : Prop :=
   MissesVertex (fun _ ↦ True) i j S
 
@@ -687,8 +696,8 @@ private lemma isBoundaryFace_iff {i j : Fin (n + 1)} {S : Finset (Fin (n + 1))} 
     IsBoundaryFace i j S ↔ ∃ l, l ≠ i ∧ l ≠ j ∧ l ∉ S :=
   ⟨fun ⟨l, _, hl⟩ ↦ ⟨l, hl⟩, fun ⟨l, hl⟩ ↦ ⟨l, trivial, hl⟩⟩
 
-/-- The only coherence outside the boundary `∂Δ[n + 1]` joins the first vertex to the last one
-through all interior vertices. -/
+/-- The only coherence outside the boundary $`\partial\Delta[n + 1]` joins the first vertex to the
+last one through all interior vertices. -/
 private lemma eq_top_of_not_isBoundaryFace {i j : Fin (n + 2)} {S : Finset (Fin (n + 2))}
     (hij : i ≤ j) (hS : S ⊆ Ioo i j) (h : ¬ IsBoundaryFace i j S) :
     i = 0 ∧ j = Fin.last (n + 1) ∧ S = Ioo i j := by
@@ -705,7 +714,7 @@ private lemma eq_top_of_not_isBoundaryFace {i j : Fin (n + 2)} {S : Finset (Fin 
   exact ⟨hi, hj, subset_antisymm hS fun l hl ↦ h l (mem_Ioo.1 hl).1.ne' (mem_Ioo.1 hl).2.ne⟩
 
 /-- The coherences involved in the boundary of the coherence through all interior vertices belong
-to the boundary `∂Δ[n + 1]`. -/
+to the boundary $`\partial\Delta[n + 1]`. -/
 private lemma isBoundaryFace_of_mem_Ioo {t : Fin (n + 2)} (ht : t ∈ Ioo 0 (Fin.last (n + 1))) :
     IsBoundaryFace 0 (Fin.last (n + 1)) ((Ioo 0 (Fin.last (n + 1))).erase t) ∧
       IsBoundaryFace 0 t {s ∈ Ioo 0 (Fin.last (n + 1)) | s < t} ∧
@@ -715,7 +724,7 @@ private lemma isBoundaryFace_of_mem_Ioo {t : Fin (n + 2)} (ht : t ∈ Ioo 0 (Fin
     ⟨0, trivial, (mem_Ioo.1 ht).1.ne, Fin.last_pos.ne, by simp⟩⟩
 
 /-- The boundary of the coherence through all interior vertices only involves coherences of the
-boundary `∂Δ[n + 1]`. -/
+boundary $`\partial\Delta[n + 1]`. -/
 private lemma bd_top_congr {G G' : ∀ i j : Fin (n + 2), Finset (Fin (n + 2)) → ∀ p : ℤ,
       DGHom R p (Y i) (Y j)}
     (h : ∀ i j S p, IsBoundaryFace i j S → G i j S p = G' i j S p) (e : ℤ) :
@@ -725,9 +734,9 @@ private lemma bd_top_congr {G G' : ∀ i j : Fin (n + 2), Finset (Fin (n + 2)) �
   obtain ⟨h₁, h₂, h₃⟩ := isBoundaryFace_of_mem_Ioo ht
   rw [h _ _ _ _ h₁, h _ _ _ _ h₂, h _ _ _ _ h₃]
 
-/-- **The obstruction to filling a boundary is closed**: for coherences satisfying the dg nerve
-equation on the boundary `∂Δ[n + 1]`, the right-hand side of the equation for the coherence through
-all interior vertices is a cycle. -/
+/-- *The obstruction to filling a boundary is closed*: for coherences satisfying the dg nerve
+equation on the boundary $`\partial\Delta[n + 1]`, the right-hand side of the equation for the
+coherence through all interior vertices is a cycle. -/
 theorem Coherences.dgDifferential_boundary_eq_zero (f : Coherences R Y)
     (heq : ∀ i j S d hij hS hd, (∃ l, l ≠ i ∧ l ≠ j ∧ l ∉ S) →
       dgDifferential R d (f i j S d hij hS hd) = boundary R f i j S d hij hS hd)
@@ -748,8 +757,8 @@ theorem Coherences.dgDifferential_boundary_eq_zero (f : Coherences R Y)
   simp
 
 open Classical in
-/-- The family agreeing with `G` except for the coherence through all interior vertices in degree
-`d`, which is replaced by `g`. -/
+/-- The family agreeing with {lean}`G` except for the coherence through all interior vertices in
+degree {lean}`d`, which is replaced by {lean}`g`. -/
 private noncomputable def cap
     (G : ∀ i j : Fin (n + 2), Finset (Fin (n + 2)) → ∀ p : ℤ, DGHom R p (Y i) (Y j)) {d : ℤ}
     (g : DGHom R d (Y 0) (Y (Fin.last (n + 1)))) (i j : Fin (n + 2)) (S : Finset (Fin (n + 2)))
@@ -773,9 +782,9 @@ private lemma cap_top
     cap G g 0 (Fin.last (n + 1)) (Ioo 0 (Fin.last (n + 1))) d = g := by
   rw [cap, dite_eq_left ⟨rfl, rfl, rfl, rfl⟩, cast_eq]
 
-/-- **Filling a boundary of coherences**: normalized coherences satisfying the dg nerve equation on
-the boundary `∂Δ[n + 1]` and a solution `g` of the equation for the coherence through all interior
-vertices form an `(n + 1)`-simplex. -/
+/-- *Filling a boundary of coherences*: normalized coherences satisfying the dg nerve equation on
+the boundary $`\partial\Delta[n + 1]` and a solution {lean}`g` of the equation for the coherence
+through all interior vertices form an $`(n + 1)`-simplex. -/
 private noncomputable def boundaryExtension (f : Coherences R Y)
     (hself : ∀ i, f i i ∅ 0 le_rfl (empty_subset _) (by simp) = dgId R (Y i))
     (heq : ∀ i j S d hij hS hd, (∃ l, l ≠ i ∧ l ≠ j ∧ l ∉ S) →
@@ -818,11 +827,11 @@ private lemma boundaryExtension_coh (f : Coherences R Y)
   dsimp only [boundaryExtension]
   rw [cap_of_isBoundaryFace _ _ h, f.get_eq hij hS hp]
 
-/-- **Boundary filling for coherences**: normalized coherences satisfying the dg nerve equation on
-the boundary `∂Δ[n + 1]`, that is, for every coherence missing some vertex, are the coherences on
-the boundary of an `(n + 1)`-simplex if and only if the right-hand side of the equation for the
-coherence through all interior vertices, which is always a cycle
-(`TauCeti.DGNerve.Coherences.dgDifferential_boundary_eq_zero`), is a boundary. -/
+/-- *Boundary filling for coherences*: normalized coherences satisfying the dg nerve equation on the
+boundary $`\partial\Delta[n + 1]`, that is, for every coherence missing some vertex, are the
+coherences on the boundary of an $`(n + 1)`-simplex if and only if the right-hand side of the
+equation for the coherence through all interior vertices, which is always a cycle
+({name}`TauCeti.DGNerve.Coherences.dgDifferential_boundary_eq_zero`), is a boundary. -/
 theorem Coherences.exists_simplex_iff_of_boundary (f : Coherences R Y)
     (hself : ∀ i, f i i ∅ 0 le_rfl (empty_subset _) (by simp) = dgId R (Y i))
     (heq : ∀ i j S d hij hS hd, (∃ l, l ≠ i ∧ l ≠ j ∧ l ∉ S) →
@@ -856,10 +865,10 @@ section Faces
 
 variable {Y : Fin (n + 3) → C}
 
-/-- The face opposite to the vertex `l` of normalized coherences satisfying the dg nerve equation
-on the boundary `∂Δ[n + 2]`, that is, for every coherence missing some vertex: the
-`(n + 1)`-simplex on the objects `Y ∘ l.succAbove` whose coherences are pulled back along
-`l.succAbove`. -/
+/-- The face opposite to the vertex {lean}`l` of normalized coherences satisfying the dg nerve
+equation on the boundary $`\partial\Delta[n + 2]`, that is, for every coherence missing some vertex:
+the $`(n + 1)`-simplex on the objects {lean}`Y ∘ l.succAbove` whose coherences are pulled back along
+{lean}`l.succAbove`. -/
 noncomputable def Coherences.boundaryFace (f : Coherences R Y)
     (hself : ∀ i, f i i ∅ 0 le_rfl (empty_subset _) (by simp) = dgId R (Y i))
     (heq : ∀ i j S d hij hS hd, (∃ l, l ≠ i ∧ l ≠ j ∧ l ∉ S) →
@@ -886,14 +895,14 @@ variable (f : Coherences R Y)
   (heq : ∀ i j S d hij hS hd, (∃ l, l ≠ i ∧ l ≠ j ∧ l ∉ S) →
     dgDifferential R d (f i j S d hij hS hd) = boundary R f i j S d hij hS hd)
 
-/-- The objects of the face opposite to `l` are those at the vertices other than `l`. -/
+/-- The objects of the face opposite to {lean}`l` are those at the vertices other than {lean}`l`. -/
 @[simp]
 theorem Coherences.boundaryFace_obj (l : Fin (n + 3)) :
     (f.boundaryFace hself heq l).obj = Y ∘ l.succAbove :=
   (rfl)
 
-/-- The coherence of the face opposite to `l` indexed by `i`, `S` and `j` is the coherence of `f`
-indexed by their images under `l.succAbove`. -/
+/-- The coherence of the face opposite to {lean}`l` indexed by {lean}`i`, {lean}`S` and {lean}`j` is
+the coherence of {lean}`f` indexed by their images under {lean}`l.succAbove`. -/
 theorem Coherences.boundaryFace_coh (l : Fin (n + 3)) {i j : Fin (n + 2)}
     {S : Finset (Fin (n + 2))} {d : ℤ} (hij : i ≤ j) (hS : S ⊆ Ioo i j) (hd : d + #S = 0)
     (h₁ : l.succAbove i ≤ l.succAbove j)
@@ -903,8 +912,8 @@ theorem Coherences.boundaryFace_coh (l : Fin (n + 3)) {i j : Fin (n + 2)}
       f (l.succAbove i) (l.succAbove j) (S.image l.succAbove) d h₁ h₂ h₃ :=
   heq_of_eq (Coherences.comap_apply f _ hij hS hd h₁ h₂ h₃)
 
-/-- The faces `TauCeti.DGNerve.Coherences.boundaryFace` agree on their common faces, so they form
-a map out of the boundary `∂Δ[n + 2]`. -/
+/-- The faces {name}`TauCeti.DGNerve.Coherences.boundaryFace` agree on their common faces, so they
+form a map out of the boundary $`\partial\Delta[n + 2]`. -/
 theorem Coherences.boundaryFace_map_δ {a b : Fin (n + 3)} (hab : a < b) :
     (f.boundaryFace hself heq a).map
         (SimplexCategory.δ (b.pred (Fin.ne_zero_of_lt hab))).toOrderHom =

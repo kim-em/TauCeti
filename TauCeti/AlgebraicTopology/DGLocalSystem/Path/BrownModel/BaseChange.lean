@@ -12,117 +12,126 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Independen
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Map
 public import TauCeti.Topology.Homotopy.SerreFibration.WeakHomotopyEquivalence
 import TauCeti.AlgebraicTopology.Singular.Cubical.Comparison.MooreReplacement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's theorem over a path-connected base and over the path component of the base point
 
-Let `p : E → B` be a continuous map, `b` a point of `B` and `M` a Brown model at `b`
-(`TauCeti.BrownModel`). Brown's theorem says that the fibration comparison
-(`TauCeti.BrownModel.fibrationComparison`)
+Let $`p : E \to B` be a continuous map, $`b` a point of $`B` and $`M` a Brown model at $`b`
+({name}`TauCeti.BrownModel`). Brown's theorem says that the fibration comparison
+({name}`TauCeti.BrownModel.fibrationComparison`)
 
-`Ψ_M : C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m → C_*(E')`,
+$`\Psi_M : C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m \to C_*(E')`,
 
-from the twisted complex of `M` with coefficients in the DG local system of `p` to the chains on
-the total space of the Moore-path replacement of `p`, is a quasi-isomorphism. It is known when `B`
-has a CW subcomplex containing the path component of `b`
-(`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`). This file
-proves it for every Hurewicz fibration over a path-connected base, such as a closed connected
-manifold, with no CW structure on the base (in the namespace `TauCeti.BrownModel`,
-`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_isHurewiczFibration`).
+from the twisted complex of $`M` with coefficients in the DG local system of $`p` to the chains on
+the total space of the Moore-path replacement of $`p`, is a quasi-isomorphism. It is known when $`B`
+has a CW subcomplex containing the path component of $`b`
+({name}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq`). This
+file proves it for every Hurewicz fibration over a path-connected base, such as a closed connected
+manifold, with no CW structure on the base (in the namespace {name}`TauCeti.BrownModel`,
+{forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_isHurewiczFibration)}`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_isHurewiczFibration`).
 
-The proof transfers Brown's theorem along a map of bases. Let `φ : W → B` be a map whose Moore loop
-map is a weak homotopy equivalence, and `p ∘ h = φ ∘ p'` a commutative square from `p' : E' → W` to
-`p`. A Brown model `M` at `w` pushes forward to a Brown model `φ_* M` at `φ w`, on the same
-generators (`TauCeti.BrownModel.map`).
+The proof transfers Brown's theorem along a map of bases. Let $`\varphi : W \to B` be a map whose
+Moore loop map is a weak homotopy equivalence, and $`p \circ h = \varphi \circ p'` a commutative
+square from $`p' : E' \to W` to $`p`. A Brown model $`M` at $`w` pushes forward to a Brown model
+$`\varphi_* M` at $`\varphi w`, on the same generators ({name}`TauCeti.BrownModel.map`).
 
-* Pushing coefficients forward along the map of fibres `F'_{p'} → F'_p` of the square commutes with
-  the twisted differentials of `M` and `φ_* M`
-  (`TauCeti.BrownModel.coefficientDifferential_map_mapRange_squareMap`). When the morphism
-  `C_*(F'_{p'}) → φ^* C_*(F'_p)` of DG local systems induced by the square
-  (`TauCeti.fibrationLocalSystemSquareMap`) is a quasi-isomorphism, so is this push-forward,
+* Pushing coefficients forward along the map of fibres $`F'_{p'} \to F'_p` of the square commutes
+  with the twisted differentials of $`M` and $`\varphi_* M`
+  ({forward}`TauCeti.BrownModel.coefficientDifferential_map_mapRange_squareMap`). When the morphism
+  $`C_*(F'_{p'}) \to \varphi^* C_*(F'_p)` of DG local systems induced by the square
+  ({name}`TauCeti.fibrationLocalSystemSquareMap`) is a quasi-isomorphism, so is this push-forward,
   because the free module of a Brown model is K-flat
-  (`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_mapRange_squareMap_add_eq`).
-* Followed by the projections to `E` and `E'`, the fibration comparisons of `φ_* M` and of `M`
-  form a commutative square with these push-forwards and with `h`
-  (`TauCeti.BrownModel.cubicalChainModuleLinearMap_proj_fibrationComparison_map_mapRange`).
+  ({forward}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_mapRange_squareMap_add_eq`).
+* Followed by the projections to $`E` and $`E'`, the fibration comparisons of $`\varphi_* M` and of
+  $`M` form a commutative square with these push-forwards and with $`h`
+  ({forward}`TauCeti.BrownModel.cubicalChainModuleLinearMap_proj_fibrationComparison_map_mapRange`).
 
-So if `h` is a weak homotopy equivalence and Brown's theorem holds for `M` and `p'`, it holds for
-`φ_* M` and `p`, by two out of three
-(`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_map_add_eq`).
+So if $`h` is a weak homotopy equivalence and Brown's theorem holds for $`M` and $`p'`, it holds for
+$`\varphi_* M` and $`p`, by two out of three
+({forward}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_map_add_eq`).
 
-For a Hurewicz fibration `p` over a path-connected space `B`, take for `φ` the CW approximation
-`W → B` (`TauCeti.cwApproximationMap`), a weak homotopy equivalence from a CW complex, and for `p'`
-the base change of `p` along `φ`. Its DG local system is quasi-isomorphic to the pullback of that
-of `p` (`TauCeti.isQuasiIso_fibrationLocalSystemPullbackSndMap`), and the projection
-`W ×_B E → E` is a weak homotopy equivalence
-(`TauCeti.TopCat.isWeakHomotopyEquivalence_pullbackSnd`).
-Brown's theorem for Brown's model of `W` therefore gives it for the push-forward of that model to
-`B`, and so for every Brown model at `b`, since any two are homologous
-(`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel`, in the namespace
-`TauCeti.BrownModel`).
+For a Hurewicz fibration $`p` over a path-connected space $`B`, take for $`\varphi` the CW
+approximation $`W \to B` ({name}`TauCeti.cwApproximationMap`), a weak homotopy equivalence from a CW
+complex, and for $`p'` the base change of $`p` along $`\varphi`. Its DG local system is
+quasi-isomorphic to the pullback of that of $`p`
+({name}`TauCeti.isQuasiIso_fibrationLocalSystemPullbackSndMap`), and the projection
+$`W \times_B E \to E` is a weak homotopy equivalence
+({name}`TauCeti.TopCat.isWeakHomotopyEquivalence_pullbackSnd`). Brown's theorem for Brown's model of
+$`W` therefore gives it for the push-forward of that model to $`B`, and so for every Brown model at
+$`b`, since any two are homologous
+({name (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel)}`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_brownModel`,
+in the namespace {name}`TauCeti.BrownModel`).
 
-A Brown model only sees the path component `B₀` of its base point: its loops and its paths from `b`
-stay there. So Brown's theorem holds with no connectivity hypothesis on `B`, for every Hurewicz
-fibration whose range lies in `B₀` (in the namespace `TauCeti.BrownModel`,
-`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_pathComponent`). The
-corestriction `p₀ : E → B₀` of `p` is a Hurewicz fibration
-(`TauCeti.IsHurewiczFibration.codRestrict`) with the same fibre over `b`, to which the
-path-connected case applies. The Moore loop map of the
-inclusion `ι : B₀ → B` at `b` is a weak homotopy equivalence
-(`TauCeti.MooreLoopSpace.isWeakHomotopyEquivalence_map_pathComponent`), although `ι` is not one when
-`B` is not path connected, so Brown's theorem transfers along the square `p = ι ∘ p₀` to the
-push-forward along `ι` of a Brown model of `B₀`, and from there to every Brown model at `b`. The
-quasi-isomorphism statements over a path-connected base are the case `B₀ = B`.
+A Brown model only sees the path component $`B_0` of its base point: its loops and its paths from
+$`b` stay there. So Brown's theorem holds with no connectivity hypothesis on $`B`, for every
+Hurewicz fibration whose range lies in $`B_0` (in the namespace {name}`TauCeti.BrownModel`,
+{forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_pathComponent)}`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_pathComponent`).
+The corestriction $`p_0 : E \to B_0` of $`p` is a Hurewicz fibration
+({name}`TauCeti.IsHurewiczFibration.codRestrict`) with the same fibre over $`b`, to which the
+path-connected case applies. The Moore loop map of the inclusion $`\iota : B_0 \to B` at $`b` is a
+weak homotopy equivalence
+({name}`TauCeti.MooreLoopSpace.isWeakHomotopyEquivalence_map_pathComponent`), although $`\iota` is
+not one when $`B` is not path connected, so Brown's theorem transfers along the square
+$`p = \iota \circ p_0` to the push-forward along $`\iota` of a Brown model of $`B_0`, and from there
+to every Brown model at $`b`. The quasi-isomorphism statements over a path-connected base are the
+case $`B_0 = B`.
 
-No fibration hypothesis is needed for the statement in homology. For every map `p : E → B` whose
-range lies in the path component of `b`, for instance to a path-connected space, the inclusion
-`E → E'` into the Moore-path replacement, whose endpoint map is a Hurewicz fibration, is a map over
-`B` and a homotopy equivalence, which induces a quasi-isomorphism of DG local systems
-(`TauCeti.isQuasiIso_fibrationLocalSystemMap_incl`), and the fibration comparison is natural in it.
-So the fibration comparison followed by the projection `E' → E` is a quasi-isomorphism
-(`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`, an instance
-over a path-connected base:
-`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_pathConnectedSpace`), and the
-homology of `B` with coefficients in the DG local system of `p` is the homology of `E`
-(`TauCeti.BrownModel.fibrationHomologyIso`). For the inclusion of the point `b`, whose Moore-path
-replacement is the contractible space `P_b B` of Moore paths from `b`, this reads
-`H^{-n}(C_*(Ω_b B) ⊗ K_m) ≅ H_n(P_b B; R)` in singular homology
-(`TauCeti.BrownModel.moorePathFromSingularHomologyIso`).
+No fibration hypothesis is needed for the statement in homology. For every map $`p : E \to B` whose
+range lies in the path component of $`b`, for instance to a path-connected space, the inclusion
+$`E \to E'` into the Moore-path replacement, whose endpoint map is a Hurewicz fibration, is a map
+over $`B` and a homotopy equivalence, which induces a quasi-isomorphism of DG local systems
+({name}`TauCeti.isQuasiIso_fibrationLocalSystemMap_incl`), and the fibration comparison is natural
+in it. So the fibration comparison followed by the projection $`E' \to E` is a quasi-isomorphism
+({forward}`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`, an
+instance over a path-connected base:
+{forward}`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_pathConnectedSpace`), and
+the homology of $`B` with coefficients in the DG local system of $`p` is the homology of $`E`
+({name}`TauCeti.BrownModel.fibrationHomologyIso`). For the inclusion of the point $`b`, whose
+Moore-path replacement is the contractible space $`P_b B` of Moore paths from $`b`, this reads
+$`H^{-n}(C_*(\Omega_b B) \otimes K_m) \cong H_n(P_b B; R)` in singular homology
+({forward}`TauCeti.BrownModel.moorePathFromSingularHomologyIso`).
 
 ## Main definitions
 
-* `TauCeti.BrownModel.moorePathFromSingularHomologyIso`: `H^{-n}(C_*(Ω_b B) ⊗ K_m) ≅ H_n(P_b B; R)`
-  for a Brown model of a path-connected space `B` at `b`.
+* {forward}`TauCeti.BrownModel.moorePathFromSingularHomologyIso`:
+  $`H^{-n}(C_*(\Omega_b B) \otimes K_m) \cong H_n(P_b B; R)` for a Brown model of a path-connected
+  space $`B` at $`b`.
 
 ## Main results
 
-In the namespace `TauCeti.BrownModel`:
+In the namespace {name}`TauCeti.BrownModel`:
 
-* `cubicalChainModuleLinearMap_proj_fibrationComparison_map_mapRange`: the fibration comparison is
-  natural in commutative squares over a map of bases.
-* `exists_coefficientDifferential_eq_and_fibrationComparison_map_add_eq`: Brown's theorem transfers
-  along a map of bases.
-* `exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_isHurewiczFibration`:
+* {forward (full := TauCeti.BrownModel.cubicalChainModuleLinearMap_proj_fibrationComparison_map_mapRange)}`cubicalChainModuleLinearMap_proj_fibrationComparison_map_mapRange`:
+  the fibration comparison is natural in commutative squares over a map of bases.
+* {forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_map_add_eq)}`exists_coefficientDifferential_eq_and_fibrationComparison_map_add_eq`:
+  Brown's theorem transfers along a map of bases.
+* {forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_isHurewiczFibration)}`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_isHurewiczFibration`:
   Brown's theorem for every Brown model of a Hurewicz fibration over a path-connected base.
-* `exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_pathComponent`,
-  `quasiIso_fibrationComparisonCochainMap_of_mem_pathComponent`: Brown's theorem for a Hurewicz
-  fibration whose range lies in the path component of the base point, over any base.
-* `quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`: for every map whose range lies
-  in the path component of the base point, the fibration comparison to the chains on the total
-  space is a quasi-isomorphism.
-* `quasiIso_fibrationComparisonCochainMap_of_isHurewiczFibration`: Brown's theorem for a Hurewicz
-  fibration over a path-connected base, as a quasi-isomorphism.
-* `quasiIso_projFibrationComparisonCochainMap_of_pathConnectedSpace`: for every map to a
-  path-connected base, the fibration comparison to the chains on the total space is a
-  quasi-isomorphism, so Brown's theorem in homology `TauCeti.BrownModel.fibrationHomologyIso`,
-  `H^{-n}(C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m) ≅ H_n(E)`, holds over every path-connected base.
+* {forward (full := TauCeti.BrownModel.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_pathComponent)}`exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_pathComponent`,
+  {forward (full := TauCeti.BrownModel.quasiIso_fibrationComparisonCochainMap_of_mem_pathComponent)}`quasiIso_fibrationComparisonCochainMap_of_mem_pathComponent`:
+  Brown's theorem for a Hurewicz fibration whose range lies in the path component of the base point,
+  over any base.
+* {forward (full := TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent)}`quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`:
+  for every map whose range lies in the path component of the base point, the fibration comparison
+  to the chains on the total space is a quasi-isomorphism.
+* {forward (full := TauCeti.BrownModel.quasiIso_fibrationComparisonCochainMap_of_isHurewiczFibration)}`quasiIso_fibrationComparisonCochainMap_of_isHurewiczFibration`:
+  Brown's theorem for a Hurewicz fibration over a path-connected base, as a quasi-isomorphism.
+* {forward (full := TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_pathConnectedSpace)}`quasiIso_projFibrationComparisonCochainMap_of_pathConnectedSpace`:
+  for every map to a path-connected base, the fibration comparison to the chains on the total space
+  is a quasi-isomorphism, so Brown's theorem in homology
+  {name}`TauCeti.BrownModel.fibrationHomologyIso`,
+  $`H^{-n}(C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m) \cong H_n(E)`, holds over every path-connected
+  base.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (Theorem 7.2.1).
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Proposition 4.13 (CW approximation).
 -/
 
@@ -144,11 +153,12 @@ variable {W B E' E : Type u} [TopologicalSpace W] [TopologicalSpace B] [Topologi
   [TopologicalSpace E] {w : W} {b : B} {H : Type*} {R : Type u} [CommRing R] {P : Type*}
   {ind : P → ℤ}
 
-/-- **Naturality of the fibration comparison in maps of bases.** Let `p ∘ h = φ ∘ p'` be a
-commutative square from `p' : E' → W` to `p : E → B`, with `φ w = b`. Followed by the projection of
-the Moore-path replacement to `E`, the comparison of the push-forward `φ_* M` for `p`, on the
-coefficients pushed forward along the map of fibres of the square, is the push-forward along `h`
-of the comparison of `M` for `p'` followed by the projection to `E'`. -/
+/-- *Naturality of the fibration comparison in maps of bases.* Let $`p \circ h = \varphi \circ p'`
+be a commutative square from $`p' : E' \to W` to $`p : E \to B`, with {lean}`φ w = b`. Followed by
+the projection of the Moore-path replacement to {lean}`E`, the comparison of the push-forward
+$`\varphi_* M` for {lean}`p`, on the coefficients pushed forward along the map of fibres of the
+square, is the push-forward along {lean}`h` of the comparison of {lean}`M` for {lean}`p'` followed
+by the projection to {lean}`E'`. -/
 theorem cubicalChainModuleLinearMap_proj_fibrationComparison_map_mapRange
     (M : BrownModel W w H R P ind) (φ : C(W, B)) (hb : φ w = b)
     (hφ : (MooreLoopSpace.map φ hb).toContinuousMap.IsWeakHomotopyEquivalence)
@@ -174,7 +184,7 @@ theorem cubicalChainModuleLinearMap_proj_fibrationComparison_map_mapRange
         (h' := MoorePathFrom.map φ hb) (fun _ _ ↦ by simp)]
 
 /-- The morphism of DG local systems induced by a square, read as a morphism into the unbundled
-restriction of scalars of the DG local system of `p`. -/
+restriction of scalars of the DG local system of {lean}`p`. -/
 private def squareMapRestrict (φ : C(W, B)) (hb : φ w = b) {p' : C(E', W)} {p : C(E, B)}
     (h : C(E', E)) (hsq : p.comp h = φ.comp p') :
     DGRightModuleHom (cubicalChainModule_isDGRightModule (Fiber p' w) (MooreLoopSpace W w) R)
@@ -183,7 +193,8 @@ private def squareMapRestrict (φ : C(W, B)) (hb : φ w = b) {p' : C(E', W)} {p 
   fibrationLocalSystemSquareMap R h φ hsq hb ≫
     (DGRightModuleCat.restrictScalarsObjIso (loopChainMap R φ hb) (fibrationLocalSystem R p b)).hom
 
-/-- On underlying elements, `squareMapRestrict` is the push-forward along the map of fibres. -/
+/-- On underlying elements, {name}`squareMapRestrict` is the push-forward along the map of fibres.
+-/
 private theorem val_squareMapRestrict_apply (φ : C(W, B)) (hb : φ w = b) {p' : C(E', W)}
     {p : C(E, B)} (h : C(E', E)) (hsq : p.comp h = φ.comp p')
     (x : cubicalChainModule (Fiber p' w) (MooreLoopSpace W w) R) :
@@ -193,8 +204,9 @@ private theorem val_squareMapRestrict_apply (φ : C(W, B)) (hb : φ w = b) {p' :
   rw [DGRightModuleCat.comp_apply, DGRightModuleCat.restrictScalarsObjIso_hom_apply]
   exact restrictScalarsEquiv_fibrationLocalSystemSquareMap_apply R h φ hsq hb x
 
-/-- Under the identification of `P →₀ φ^* C_*(F'_p)` with `P →₀ C_*(F'_p)`, the coefficientwise
-image under `squareMapRestrict` is the push-forward along the map of fibres. -/
+/-- Under the identification of $`P \to_0 \varphi^* C_*(F'_p)` with $`P \to_0 C_*(F'_p)`, the
+coefficientwise image under {name}`squareMapRestrict` is the push-forward along the map of fibres.
+-/
 private theorem mapRange_linearEquiv_mapRange_squareMapRestrict (φ : C(W, B)) (hb : φ w = b)
     {p' : C(E', W)} {p : C(E, B)} (h : C(E', E)) (hsq : p.comp h = φ.comp p')
     (u : P →₀ cubicalChainModule (Fiber p' w) (MooreLoopSpace W w) R) :
@@ -228,7 +240,7 @@ theorem coefficientDifferential_map_mapRange_squareMap (M : BrownModel W w H R P
     ← M.cocycle.coefficientDifferential_mapRange, map_cocycle,
     RowFiniteTwistingCocycle.mapRange_linearEquiv_coefficientDifferential_restrictScalars]
 
-/-- **The coefficientwise push-forward along the map of fibres is a quasi-isomorphism**, on
+/-- *The coefficientwise push-forward along the map of fibres is a quasi-isomorphism*, on
 elements, when the morphism of DG local systems induced by the square is one: the free module of
 a Brown model is K-flat. -/
 theorem exists_coefficientDifferential_eq_and_mapRange_squareMap_add_eq
@@ -279,14 +291,14 @@ theorem exists_coefficientDifferential_eq_and_mapRange_squareMap_add_eq
   rw [← hD, ← mapRange_linearEquiv_mapRange_squareMapRestrict, ← map_add, huv',
     LinearEquiv.apply_symm_apply]
 
-/-- **Brown's theorem along a map of bases.** Let `φ : W → B` be a map whose Moore loop map
-`Ω_w W → Ω_b B` is a weak homotopy equivalence, `M` a Brown model at `w` and
-`p ∘ h = φ ∘ p'` a commutative square from `p' : E' → W` to `p : E → B`. Suppose that the square
-induces a quasi-isomorphism `C_*(F'_{p'}) → φ^* C_*(F'_p)` of DG local systems and that
-`h : E' → E` is a weak homotopy equivalence. If the fibration comparison of `M` for `p'` is a
-quasi-isomorphism, then so is the fibration comparison of the push-forward `φ_* M` of `M` for `p`:
-every relative cycle `(u, v)`, with `D u = 0` and `Ψ u = ∂ v`, is a relative boundary
-`(D u', Ψ u' + ∂ v')`. -/
+/-- *Brown's theorem along a map of bases.* Let $`\varphi : W \to B` be a map whose Moore loop map
+$`\Omega_w W \to \Omega_b B` is a weak homotopy equivalence, {lean}`M` a Brown model at {lean}`w`
+and $`p \circ h = \varphi \circ p'` a commutative square from $`p' : E' \to W` to $`p : E \to B`.
+Suppose that the square induces a quasi-isomorphism $`C_*(F'_{p'}) \to \varphi^* C_*(F'_p)` of DG
+local systems and that $`h : E' \to E` is a weak homotopy equivalence. If the fibration comparison
+of {lean}`M` for {lean}`p'` is a quasi-isomorphism, then so is the fibration comparison of the
+push-forward $`\varphi_* M` of {lean}`M` for {lean}`p`: every relative cycle $`(u, v)`, with
+$`D u = 0` and $`\Psi u = \partial v`, is a relative boundary $`(D u', \Psi u' + \partial v')`. -/
 theorem exists_coefficientDifferential_eq_and_fibrationComparison_map_add_eq
     (M : BrownModel W w H R P ind) (φ : C(W, B)) (hb : φ w = b)
     (hφ : (MooreLoopSpace.map φ hb).toContinuousMap.IsWeakHomotopyEquivalence)
@@ -363,12 +375,13 @@ section PathConnected
 variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [PathConnectedSpace B] {b : B}
   {H : Type*} {R : Type} [CommRing R] {P : Type} {ind : P → ℤ}
 
-/-- **Brown's theorem over a path-connected base.** Let `p : E → B` be a Hurewicz fibration over a
-path-connected space `B`, for instance a closed connected manifold, and `M` a Brown model at `b`.
-The fibration comparison of `M` is a quasi-isomorphism: every relative cycle `(u, v)`, with
-`D u = 0` and `Ψ_M u = ∂ v`, is a relative boundary `(D u', Ψ_M u' + ∂ v')`. So the twisted complex
-of `M` with coefficients in the DG local system `C_*(F'_b)` of `p` computes the homology of the
-total space `E'` of the Moore-path replacement of `p`, which is homotopy equivalent to `E`. -/
+/-- *Brown's theorem over a path-connected base.* Let $`p : E \to B` be a Hurewicz fibration over a
+path-connected space {lean}`B`, for instance a closed connected manifold, and {lean}`M` a Brown
+model at {lean}`b`. The fibration comparison of {lean}`M` is a quasi-isomorphism: every relative
+cycle $`(u, v)`, with $`D u = 0` and $`\Psi_M u = \partial v`, is a relative boundary
+$`(D u', \Psi_M u' + \partial v')`. So the twisted complex of {lean}`M` with coefficients in the DG
+local system $`C_*(F'_b)` of {lean}`p` computes the homology of the total space $`E'` of the
+Moore-path replacement of {lean}`p`, which is homotopy equivalent to {lean}`E`. -/
 theorem exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_isHurewiczFibration
     (M : BrownModel B b H R P ind) {p : C(E, B)} (hp : IsHurewiczFibration.{0} p)
     (u : P →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R)
@@ -415,10 +428,11 @@ section PathComponent
 variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] {b : B}
   {H : Type*} {R : Type} [CommRing R]
 
-/-- **Brown's theorem over the path component of the base point.** Let `p : E → B` be a Hurewicz
-fibration whose range lies in the path component of `b`, and `M` a Brown model at `b`; the base `B`
-need not be path connected. The fibration comparison of `M` is a quasi-isomorphism: every relative
-cycle `(u, v)`, with `D u = 0` and `Ψ_M u = ∂ v`, is a relative boundary `(D u', Ψ_M u' + ∂ v')`. -/
+/-- *Brown's theorem over the path component of the base point.* Let $`p : E \to B` be a Hurewicz
+fibration whose range lies in the path component of {lean}`b`, and {lean}`M` a Brown model at
+{lean}`b`; the base {lean}`B` need not be path connected. The fibration comparison of {lean}`M` is a
+quasi-isomorphism: every relative cycle $`(u, v)`, with $`D u = 0` and $`\Psi_M u = \partial v`, is
+a relative boundary $`(D u', \Psi_M u' + \partial v')`. -/
 theorem exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_pathComponent
     {P : Type*} {ind : P → ℤ} (M : BrownModel B b H R P ind) {p : C(E, B)}
     (hp : IsHurewiczFibration.{0} p)
@@ -456,11 +470,11 @@ theorem exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_
     (M₀.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_isHurewiczFibration
       hp₀) u v hu hv
 
-/-- **Brown's theorem over the path component of the base point, as a quasi-isomorphism.** For a
-Hurewicz fibration `p : E → B` whose range lies in the path component of `b` and every Brown model
-`M` at `b`, the fibration comparison is a quasi-isomorphism from the twisted complex of `M` with
-coefficients in the DG local system `C_*(F'_b)` of `p` to the chains on the total space `E'` of the
-Moore-path replacement. -/
+/-- *Brown's theorem over the path component of the base point, as a quasi-isomorphism.* For a
+Hurewicz fibration $`p : E \to B` whose range lies in the path component of {lean}`b` and every
+Brown model {lean}`M` at {lean}`b`, the fibration comparison is a quasi-isomorphism from the twisted
+complex of {lean}`M` with coefficients in the DG local system $`C_*(F'_b)` of {lean}`p` to the
+chains on the total space $`E'` of the Moore-path replacement. -/
 theorem quasiIso_fibrationComparisonCochainMap_of_mem_pathComponent
     {P : Type} {ind : P → ℤ} (M : BrownModel B b H R P ind) {p : C(E, B)}
     (hp : IsHurewiczFibration.{0} p)
@@ -470,12 +484,13 @@ theorem quasiIso_fibrationComparisonCochainMap_of_mem_pathComponent
     M.exists_coefficientDifferential_eq_and_fibrationComparison_add_eq_of_mem_pathComponent hp hpb
       u w hu hw
 
-/-- **Brown's theorem over the path component of the base point, to the chains on `E`.** For every
-map `p : E → B` whose range lies in the path component of `b` and every Brown model `M` at `b`, the
-fibration comparison followed by the projection `E' → E` is a quasi-isomorphism from the twisted
-complex of `M` with coefficients in the DG local system `C_*(F'_b)` of `p` to the chains on `E`. No
-fibration hypothesis on `p` and no connectivity hypothesis on `B` are needed. So Brown's theorem in
-homology, `TauCeti.BrownModel.fibrationHomologyIso`, holds for `p`. -/
+/-- *Brown's theorem over the path component of the base point, to the chains on {lean}`E`.* For
+every map $`p : E \to B` whose range lies in the path component of {lean}`b` and every Brown model
+{lean}`M` at {lean}`b`, the fibration comparison followed by the projection $`E' \to E` is a
+quasi-isomorphism from the twisted complex of {lean}`M` with coefficients in the DG local system
+$`C_*(F'_b)` of {lean}`p` to the chains on {lean}`E`. No fibration hypothesis on {lean}`p` and no
+connectivity hypothesis on {lean}`B` are needed. So Brown's theorem in homology,
+{name}`TauCeti.BrownModel.fibrationHomologyIso`, holds for {lean}`p`. -/
 theorem quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent
     {P : Type} {ind : P → ℤ} (M : BrownModel B b H R P ind) {p : C(E, B)}
     (hpb : ∀ e, p e ∈ pathComponent b) :
@@ -503,37 +518,39 @@ section PathConnected
 variable {E B : Type} [TopologicalSpace E] [TopologicalSpace B] [PathConnectedSpace B] {b : B}
   {H : Type*} {R : Type} [CommRing R] {P : Type} {ind : P → ℤ}
 
-/-- **Brown's theorem for a Hurewicz fibration over a path-connected base, as a
-quasi-isomorphism.** For a Hurewicz fibration `p : E → B` to a path-connected space and every Brown
-model `M` at `b`, the fibration comparison is a quasi-isomorphism from the twisted complex of `M`
-with coefficients in the DG local system `C_*(F'_b)` of `p` to the chains on the total space `E'`
-of the Moore-path replacement. It is the case of a base equal to the path component of `b`
-(`TauCeti.BrownModel.quasiIso_fibrationComparisonCochainMap_of_mem_pathComponent`). -/
+/-- *Brown's theorem for a Hurewicz fibration over a path-connected base, as a quasi-isomorphism.*
+For a Hurewicz fibration $`p : E \to B` to a path-connected space and every Brown model {lean}`M` at
+{lean}`b`, the fibration comparison is a quasi-isomorphism from the twisted complex of {lean}`M`
+with coefficients in the DG local system $`C_*(F'_b)` of {lean}`p` to the chains on the total space
+$`E'` of the Moore-path replacement. It is the case of a base equal to the path component of
+{lean}`b` ({name}`TauCeti.BrownModel.quasiIso_fibrationComparisonCochainMap_of_mem_pathComponent`).
+-/
 theorem quasiIso_fibrationComparisonCochainMap_of_isHurewiczFibration
     (M : BrownModel B b H R P ind) {p : C(E, B)} (hp : IsHurewiczFibration.{0} p) :
     QuasiIso (M.fibrationComparisonCochainMap p) :=
   M.quasiIso_fibrationComparisonCochainMap_of_mem_pathComponent hp fun _ ↦
     mem_pathComponent_iff.2 (PathConnectedSpace.joined _ _)
 
-/-- **Brown's theorem over a path-connected base, to the chains on `E`.** For every map
-`p : E → B` to a path-connected space and every Brown model `M` at `b`, the fibration comparison
-followed by the projection `E' → E` is a quasi-isomorphism from the twisted complex of `M` with
-coefficients in the DG local system `C_*(F'_b)` of `p` to the chains on `E`. No fibration
-hypothesis on `p` is needed. It is the case of a base equal to the path component of `b`
-(`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`). -/
+/-- *Brown's theorem over a path-connected base, to the chains on {lean}`E`.* For every map
+$`p : E \to B` to a path-connected space and every Brown model {lean}`M` at {lean}`b`, the fibration
+comparison followed by the projection $`E' \to E` is a quasi-isomorphism from the twisted complex of
+{lean}`M` with coefficients in the DG local system $`C_*(F'_b)` of {lean}`p` to the chains on
+{lean}`E`. No fibration hypothesis on {lean}`p` is needed. It is the case of a base equal to the
+path component of {lean}`b`
+({name}`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`). -/
 instance quasiIso_projFibrationComparisonCochainMap_of_pathConnectedSpace
     (M : BrownModel B b H R P ind) (p : C(E, B)) :
     QuasiIso (M.projFibrationComparisonCochainMap p) :=
   M.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent fun _ ↦
     mem_pathComponent_iff.2 (PathConnectedSpace.joined _ _)
 
-/-- **The homology of a space with coefficients in its loop chains is that of its based paths.**
-For a Brown model `M` of a path-connected space `B` at `b`, the homology in degree `-n` of the
-twisted complex of `M` with coefficients in the DG local system `C_*(Ω_b B)` of the inclusion of
-`b` (`TauCeti.fibrationLocalSystem`) is isomorphic to the singular homology `H_n(P_b B; R)` of the
-contractible space of Moore paths from `b`. It is Brown's theorem
-(`TauCeti.BrownModel.fibrationHomologyIso`), which gives the homology of a point, followed by the
-cubical–simplicial comparison and the contraction of `P_b B`. -/
+/-- *The homology of a space with coefficients in its loop chains is that of its based paths.* For a
+Brown model {lean}`M` of a path-connected space {lean}`B` at {lean}`b`, the homology in degree $`-n`
+of the twisted complex of {lean}`M` with coefficients in the DG local system $`C_*(\Omega_b B)` of
+the inclusion of {lean}`b` ({name}`TauCeti.fibrationLocalSystem`) is isomorphic to the singular
+homology $`H_n(P_b B; R)` of the contractible space of Moore paths from {lean}`b`. It is Brown's
+theorem ({name}`TauCeti.BrownModel.fibrationHomologyIso`), which gives the homology of a point,
+followed by the cubical–simplicial comparison and the contraction of $`P_b B`. -/
 def moorePathFromSingularHomologyIso (M : BrownModel B b H R P ind) (n : ℕ) :
     (M.cocycle.coefficientCochainComplex
         (fibrationLocalSystem R (ContinuousMap.const Unit b) b).isDGRightModule).homology (-n) ≅
@@ -543,8 +560,8 @@ def moorePathFromSingularHomologyIso (M : BrownModel B b H R P ind) (n : ℕ) :
       (ContractibleSpace.hequiv_unit (MoorePathFrom B b)).some.symm).toHomologyIso n ≪≫
     (singularCubicalHomologyIso R (TopCat.of (MoorePathFrom B b)) n).symm
 
-/-- Followed by the map to a point, `TauCeti.BrownModel.moorePathFromSingularHomologyIso` is
-Brown's theorem `TauCeti.BrownModel.fibrationHomologyIso` followed by the cubical–simplicial
+/-- Followed by the map to a point, {name}`TauCeti.BrownModel.moorePathFromSingularHomologyIso` is
+Brown's theorem {name}`TauCeti.BrownModel.fibrationHomologyIso` followed by the cubical–simplicial
 comparison of the point. -/
 theorem moorePathFromSingularHomologyIso_hom_comp_map (M : BrownModel B b H R P ind) (n : ℕ)
     (f : C(MoorePathFrom B b, Unit)) :

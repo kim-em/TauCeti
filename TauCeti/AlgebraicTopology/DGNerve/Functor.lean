@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicTopology.DGNerve.HomotopyCategory
 public import TauCeti.CategoryTheory.DG.Functor.Basic
 import TauCeti.CategoryTheory.EqToHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the differential graded nerve
@@ -24,14 +27,14 @@ This is needed when transporting functors between dg models to their enhancement
 
 ## Main declarations
 
-* `CategoryTheory.EnrichedFunctor.mapDGNerveSimplex`: the image of a dg simplex.
-* `CategoryTheory.EnrichedFunctor.mapDGNerve`: the induced map of simplicial sets.
-* `CategoryTheory.EnrichedFunctor.mapDGNerve_comp_fromHomotopyCategory`: compatibility with
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGNerveSimplex`: the image of a dg simplex.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGNerve`: the induced map of simplicial sets.
+* {forward}`CategoryTheory.EnrichedFunctor.mapDGNerve_comp_fromHomotopyCategory`: compatibility with
   the comparison to the degree-zero homology category.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Remark 1.3.1.11.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Remark 1.3.1.11.
 -/
 
 public section
@@ -71,7 +74,7 @@ theorem mapDGNerveSimplex_obj {n : ℕ} (x : Simplex R C n) (i : Fin (n + 1)) :
     (F.mapDGNerveSimplex x).obj i = F.obj (x.obj i) :=
   (rfl)
 
-/-- A DG functor applies its degree-`d` map to every degree-`d` coherence. -/
+/-- A DG functor applies its degree-{lean}`d` map to every degree-{lean}`d` coherence. -/
 @[simp]
 theorem mapDGNerveSimplex_coh {n : ℕ} (x : Simplex R C n) (i j : Fin (n + 1))
     (S : Finset (Fin (n + 1))) (d : ℤ) (hij : i ≤ j) (hS : S ⊆ Ioo i j)
@@ -163,8 +166,8 @@ theorem comp_mapDGNerve :
   ext Δ x
   exact F.comp_mapDGNerveSimplex G x
 
-/-- The comparison from the homotopy category of the dg nerve to `H⁰` commutes with
-DG functors. In particular, the functor induced by the enhanced map is the usual `H⁰(F)`. -/
+/-- The comparison from the homotopy category of the dg nerve to $`H^0` commutes with
+DG functors. In particular, the functor induced by the enhanced map is the usual $`H^0(F)`. -/
 theorem mapDGNerve_comp_fromHomotopyCategory :
     SSet.mapHomotopyCategory F.mapDGNerve ⋙ dgNerve.fromHomotopyCategory R D =
       dgNerve.fromHomotopyCategory R C ⋙ F.mapDGHomotopyCategory := by

@@ -8,41 +8,48 @@ module
 public import Mathlib.LinearAlgebra.BilinearForm.TensorProduct
 public import TauCeti.AlgebraicTopology.Cohomology.Cap.Kronecker
 public import TauCeti.AlgebraicTopology.Cohomology.UniversalCoefficient.Divisible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of coefficients and the cup product
 
-Let `k` be a commutative ring and `A` a `k`-algebra, for instance `ℝ` over `k = ℤ`. Write
-`Hⁿ(X; R, M)` for the singular cohomology of a space `X` with chains over `R` and values in `M`.
-Extension of coefficients `Hⁿ(X; R, k) ⊗[k] A → Hⁿ(X; R, A)`, `c ⊗ a ↦ c · a`
-(`TopCat.singularCohomologyTensorMap`), is a bijection for `A = ℝ` and `k = ℤ` when the integral
-homology is finitely generated (`TopCat.singularCohomologyTensorMap_bijective`). This file shows
-that it is compatible with cup products and with evaluation on homology classes, so that the
-`A`-valued cup pairing of extended classes is the scalar extension of the cup pairing with values
-in `k`. The cup product with values in `A` is taken along the multiplication `A ⊗[k] A → A`.
+Let $`k` be a commutative ring and $`A` a $`k`-algebra, for instance $`\mathbb{R}` over
+$`k = \mathbb{Z}`. Write $`H^n(X; R, M)` for the singular cohomology of a space $`X` with chains
+over $`R` and values in $`M`. Extension of coefficients
+$`H^n(X; R, k) \otimes_{k} A \to H^n(X; R, A)`, $`c \otimes a \mapsto c \cdot a`
+({name}`TopCat.singularCohomologyTensorMap`), is a bijection for $`A = \mathbb{R}` and
+$`k = \mathbb{Z}` when the integral homology is finitely generated
+({name}`TopCat.singularCohomologyTensorMap_bijective`). This file shows that it is compatible with
+cup products and with evaluation on homology classes, so that the $`A`-valued cup pairing of
+extended classes is the scalar extension of the cup pairing with values in $`k`. The cup product
+with values in $`A` is taken along the multiplication $`A \otimes_{k} A \to A`.
 
-* **Cup products.** `(c · a) ⌣ (d · b) = (c ⌣ d) · (a b)`
-  (`TopCat.singularCup_singularCohomologyTensorMap_tmul`), for any diagonal `u : T ⟶ R ⊗ S` of the
-  chain coefficients.
-* **Evaluation.** `⟨c · v, x⟩ = ⟨c, x⟩ v` for `v` in any `k`-module
-  (`TopCat.singularKronecker_singularCohomologyTensorMap_tmul`).
-* **The cup pairing.** On a homology class `x`, `⟨(c · a) ⌣ (d · b), x⟩ = ⟨c ⌣ d, x⟩ a b`
-  (`TopCat.singularKronecker_singularCup_singularCohomologyTensorMap_tmul`). In degrees `p + p = n`
-  this says that the `A`-valued cup pairing of the classes extended from `A ⊗[k] Hᵖ(X; k)` is the
-  base change `LinearMap.BilinForm.baseChange A` of the cup pairing `TopCat.singularCupPairing`
-  with values in `k`
-  (`TopCat.singularKronecker_singularCup_singularCohomologyTensorMap_comm_eq_baseChange`).
+* *Cup products.* $`(c \cdot a) \smile (d \cdot b) = (c \smile d) \cdot (a b)`
+  ({forward}`TopCat.singularCup_singularCohomologyTensorMap_tmul`), for any diagonal
+  $`u : T \longrightarrow R \otimes S` of the chain coefficients.
+* *Evaluation.* $`\langle c \cdot v, x\rangle = \langle c, x\rangle v` for $`v` in any $`k`-module
+  ({forward}`TopCat.singularKronecker_singularCohomologyTensorMap_tmul`).
+* *The cup pairing.* On a homology class $`x`,
+  $`\langle (c \cdot a) \smile (d \cdot b), x\rangle = \langle c \smile d, x\rangle a b`
+  ({forward}`TopCat.singularKronecker_singularCup_singularCohomologyTensorMap_tmul`). In degrees
+  $`p + p = n` this says that the $`A`-valued cup pairing of the classes extended from
+  $`A \otimes_{k} H^p(X; k)` is the base change {name}`LinearMap.BilinForm.baseChange` to $`A` of
+  the cup pairing {name}`TopCat.singularCupPairing` with values in $`k`
+  ({forward}`TopCat.singularKronecker_singularCup_singularCohomologyTensorMap_comm_eq_baseChange`).
 
-For `k = ℤ`, `A = ℝ` and `x` a fundamental class of a closed oriented four-manifold, the last
-statement says that the real cup pairing on the classes extended from `ℝ ⊗[ℤ] H²(X; ℤ)` is the real
-extension of the integral intersection form. When the integral homology of `X` is finitely
-generated these extended classes are all of `H²(X; ℝ)`, computed from integral chains
-(`TopCat.singularCohomologyTensorEquiv`), so the real cup pairing read through that equivalence is
-the real extension of the integral form and has its indices of inertia.
+For $`k = \mathbb{Z}`, $`A = \mathbb{R}` and $`x` a fundamental class of a closed oriented
+four-manifold, the last statement says that the real cup pairing on the classes extended from
+$`\mathbb{R} \otimes_{\mathbb{Z}} H^2(X; \mathbb{Z})` is the real extension of the integral
+intersection form. When the integral homology of $`X` is finitely generated these extended classes
+are all of $`H^2(X; \mathbb{R})`, computed from integral chains
+({name}`TopCat.singularCohomologyTensorEquiv`), so the real cup pairing read through that
+equivalence is the real extension of the integral form and has its indices of inertia.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.1 (Theorem 3.2 and Corollary 3.3) and Section 3.2 (the cup product).
 -/
 
@@ -58,8 +65,8 @@ namespace TopCat
 
 variable {k : Type w} [CommRing k] (X : TopCat.{w})
 
-/-- **Evaluation of an extended class**: on a homology class `x`, the class `c · v` extended from
-`c ∈ Hⁿ(X; R, k)` and `v ∈ V` evaluates to `⟨c, x⟩ v`. -/
+/-- *Evaluation of an extended class*: on a homology class {lean}`x`, the class $`c \cdot v`
+extended from $`c \in H^n(X; R, k)` and $`v \in V` evaluates to $`\langle c, x\rangle v`. -/
 theorem singularKronecker_singularCohomologyTensorMap_tmul {R V : ModuleCat.{w} k} {n : ℕ}
     (c : X.singularCohomology R k (ModuleCat.of k k) n) (v : V)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) n).obj R).obj X) :
@@ -73,10 +80,10 @@ section Ring
 
 variable {A : Type w} [Ring A] [Algebra k A]
 
-/-- **Extension of coefficients is multiplicative**: for classes `c ∈ Hᵖ(X; R, k)`,
-`d ∈ H^q(X; S, k)` and `a, b ∈ A`, the cup product of `c · a` and `d · b`, with values multiplied
-in `A`, is `(c ⌣ d) · (a b)`. Both cup products are taken along the same diagonal
-`u : T ⟶ R ⊗ S` of the chain coefficients. -/
+/-- *Extension of coefficients is multiplicative*: for classes $`c \in H^p(X; R, k)`,
+$`d \in H^q(X; S, k)` and $`a, b \in A`, the cup product of $`c \cdot a` and $`d \cdot b`, with
+values multiplied in {lean}`A`, is $`(c \smile d) \cdot (a b)`. Both cup products are taken along
+the same diagonal $`u : T \longrightarrow R \otimes S` of the chain coefficients. -/
 theorem singularCup_singularCohomologyTensorMap_tmul {R S T : ModuleCat.{w} k}
     (u : T ⟶ R ⊗ S) {p q n : ℕ} (h : p + q = n)
     (c : X.singularCohomology R k (ModuleCat.of k k) p)
@@ -108,9 +115,10 @@ theorem singularCup_singularCohomologyTensorMap_tmul {R S T : ModuleCat.{w} k}
     exact smul_mul_smul_comm x a y b
   rw [hμ]
 
-/-- **The cup pairing of extended classes**: on a homology class `x ∈ Hₙ(X; k)`, the `A`-valued cup
-pairing of `c · a` and `d · b` is `⟨c ⌣ d, x⟩ a b`, where `⟨c ⌣ d, x⟩` is the cup pairing
-`TopCat.singularCupPairing` with values in `k`. -/
+/-- *The cup pairing of extended classes*: on a homology class $`x \in H_n(X; k)`, the
+{lean}`A`-valued cup pairing of $`c \cdot a` and $`d \cdot b` is
+$`\langle c \smile d, x\rangle a b`, where $`\langle c \smile d, x\rangle` is the cup pairing
+{name}`TopCat.singularCupPairing` with values in {lean}`k`. -/
 theorem singularKronecker_singularCup_singularCohomologyTensorMap_tmul {p q n : ℕ}
     (h : p + q = n)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) n).obj (𝟙_ (ModuleCat.{w} k))).obj X)
@@ -128,11 +136,12 @@ end Ring
 
 variable {A : Type w} [CommRing A] [Algebra k A]
 
-/-- **The cup pairing with values in `A` is the base change of the cup pairing with values in
-`k`**: for `p + p = n` and a homology class `x ∈ Hₙ(X; k)`, evaluating on `x` the `A`-valued cup
-product of the classes extended from `y, z ∈ A ⊗[k] Hᵖ(X; k)` gives the base change to `A` of the
-cup pairing `(c, d) ↦ ⟨c ⌣ d, x⟩` on `Hᵖ(X; k)`. For `k = ℤ` and `A = ℝ` this carries the real
-extension of an integral intersection form to the real cup pairing. -/
+/-- *The cup pairing with values in {lean}`A` is the base change of the cup pairing with values in
+{lean}`k`*: for $`p + p = n` and a homology class $`x \in H_n(X; k)`, evaluating on {lean}`x` the
+{lean}`A`-valued cup product of the classes extended from $`y, z \in A \otimes_{k} H^p(X; k)` gives
+the base change to {lean}`A` of the cup pairing $`(c, d) \mapsto \langle c \smile d, x\rangle` on
+$`H^p(X; k)`. For $`k = \mathbb{Z}` and $`A = \mathbb{R}` this carries the real extension of an
+integral intersection form to the real cup pairing. -/
 theorem singularKronecker_singularCup_singularCohomologyTensorMap_comm_eq_baseChange {p n : ℕ}
     (h : p + p = n)
     (x : ((singularHomologyFunctor (ModuleCat.{w} k) n).obj (𝟙_ (ModuleCat.{w} k))).obj X)

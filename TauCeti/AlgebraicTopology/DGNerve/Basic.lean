@@ -9,66 +9,75 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.CompStruct
 public import TauCeti.CategoryTheory.DG.HomotopyCategory
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differential graded nerve
 
-The differential graded nerve `N_dg(C)` of a differential graded category `C` is the simplicial
-set through which `C` is regarded as an `∞`-category. An `n`-simplex is a string of objects
-`X 0, …, X n` together with, for all vertices `i ≤ j` and every set `S` of vertices strictly
-between them, a morphism `f i S j : X i ⟶ X j` of cohomological degree `-#S`, such that
-`f i ∅ i` is the identity and
+The differential graded nerve $`N_{\mathrm{dg}}(C)` of a differential graded category $`C` is the
+simplicial set through which $`C` is regarded as an $`\infty`-category. An $`n`-simplex is a string
+of objects $`X 0, \ldots, X n` together with, for all vertices $`i \le j` and every set $`S` of
+vertices strictly between them, a morphism $`f i S j : X i \longrightarrow X j` of cohomological
+degree $`-\#S`, such that $`f i \emptyset i` is the identity and
 
-`d (f i S j) = ∑_{t ∈ S} (-1) ^ #{s ∈ S | t ≤ s} • (f i (S \ {t}) j - f t S₊ j ∘ f i S₋ t)`,
+$`d(f(i, S, j)) = \sum_{t \in S} (-1)^{\#\{s \in S \mid t \le s\}} \cdot (f(i, S \setminus \{t\}, j) - f(t, S_+, j) \circ f(i, S_-, t))`,
 
-where `S₋` and `S₊` are the vertices of `S` before and after `t`. Thus the edges are closed
-degree-zero morphisms, and a `2`-simplex records a homotopy `d η = g ∘ f - h` between a composite
-and a third edge. A monotone map `α` acts by taking the coherence of the images when `α` is
-injective on the interior vertices and maps them strictly between the images of the endpoints, and
-zero otherwise; in particular a collapsed edge becomes an identity and a larger collapsed coherence
-becomes zero.
+where $`S_-` and $`S_+` are the vertices of $`S` before and after $`t`. Thus the edges are closed
+degree-zero morphisms, and a $`2`-simplex records a homotopy $`d \eta = g \circ f - h` between a
+composite and a third edge. A monotone map $`\alpha` acts by taking the coherence of the images when
+$`\alpha` is injective on the interior vertices and maps them strictly between the images of the
+endpoints, and zero otherwise; in particular a collapsed edge becomes an identity and a larger
+collapsed coherence becomes zero.
 
-This is Lurie's construction, transported to the conventions of `TauCeti.DGCategory`. Lurie works
-with homological grading; here the morphisms of homological degree `m` are those of cohomological
-degree `-m`, so `f i S j` has homological degree `#S`, which is Lurie's `|I| - 2` for
-`I = {i} ∪ S ∪ {j}`. Lurie composes in the order `g ∘ f`, whereas `TauCeti.dgComp f g` is `f`
-followed by `g`; the two are related by the Koszul sign, `g ∘ f = (-1) ^ (|f| * |g|) • dgComp f g`,
-under which the Leibniz rules agree. Including the coherences `f i ∅ i` as identities lets
-degenerate edges be treated uniformly with the others.
+This is Lurie's construction, transported to the conventions of {name}`TauCeti.DGCategory`. Lurie
+works with homological grading; here the morphisms of homological degree $`m` are those of
+cohomological degree $`-m`, so $`f(i, S, j)` has homological degree $`\#S`, which is Lurie's
+$`|I| - 2` for $`I = \{i\} \cup S \cup \{j\}`. Lurie composes in the order $`g \circ f`, whereas
+{name}`TauCeti.dgComp` applied to $`f` and $`g` is $`f` followed by $`g`; the two are related by the
+Koszul sign, $`g \circ f = (-1)^{|f| \cdot |g|} \cdot \operatorname{dgComp}(f, g)`, under which the
+Leibniz rules agree. Including the coherences $`f i \emptyset i` as identities lets degenerate edges
+be treated uniformly with the others.
 
 The main result is that the action of a monotone map preserves the defining equation.
 
 ## Main definitions
 
-* `TauCeti.DGNerve.Simplex`: the `n`-simplices of the differential graded nerve.
-* `TauCeti.DGNerve.Simplex.map`: the pullback of a simplex along a monotone map.
-* `TauCeti.DGNerve.Coherences.comap`: coherences pulled back along a strictly monotone map,
-  functorially (`Coherences.comap_id`, `Coherences.comap_comap`) and compatibly with the boundary
-  (`TauCeti.DGNerve.boundary_comap`).
-* `TauCeti.dgNerve`: the differential graded nerve, a simplicial set.
-* `TauCeti.dgNerveEquiv`: its vertices are the objects of `C`.
-* `TauCeti.dgNerve.edgeEquiv`: its edges from `X` to `Y` are the closed degree-zero morphisms.
-* `TauCeti.DGNerve.Simplex.mk₂`: the `2`-simplex with closed edges `f`, `g`, `h` and a homotopy
-  `η` with `d η = g ∘ f - h`.
+* {forward}`TauCeti.DGNerve.Simplex`: the $`n`-simplices of the differential graded nerve.
+* {forward}`TauCeti.DGNerve.Simplex.map`: the pullback of a simplex along a monotone map.
+* {forward}`TauCeti.DGNerve.Coherences.comap`: coherences pulled back along a strictly monotone map,
+  functorially ({forward (full := TauCeti.DGNerve.Coherences.comap_id)}`Coherences.comap_id`,
+  {forward (full := TauCeti.DGNerve.Coherences.comap_comap)}`Coherences.comap_comap`) and compatibly
+  with the boundary ({forward}`TauCeti.DGNerve.boundary_comap`).
+* {forward}`TauCeti.dgNerve`: the differential graded nerve, a simplicial set.
+* {forward}`TauCeti.dgNerveEquiv`: its vertices are the objects of $`C`.
+* {forward}`TauCeti.dgNerve.edgeEquiv`: its edges from $`X` to $`Y` are the closed degree-zero
+  morphisms.
+* {forward}`TauCeti.DGNerve.Simplex.mk₂`: the $`2`-simplex with closed edges $`f`, $`g`, $`h` and a
+  homotopy $`\eta` with $`d \eta = g \circ f - h`.
 
 ## Main results
 
-* `TauCeti.DGNerve.Simplex.dgDifferential_mapCoh`: the pullback of a simplex satisfies the
+* {forward}`TauCeti.DGNerve.Simplex.dgDifferential_mapCoh`: the pullback of a simplex satisfies the
   defining equation.
-* `TauCeti.DGNerve.Simplex.mapCoh_eq_zero_of_collapse`: a coherence collapsed by a monotone map
-  vanishes, while `TauCeti.dgNerve.coh_σ_vertex` shows that the degenerate edge at a vertex is its
-  identity, and `TauCeti.dgNerve.edgeMk_dgId` that the edge of an identity is degenerate.
-* `TauCeti.DGNerve.Simplex.dgDifferential_coh_two`: a `2`-simplex carries a homotopy between the
-  composite of two of its edges and the third. Conversely, `TauCeti.DGNerve.Simplex.mk₂` has the
-  prescribed faces (`TauCeti.DGNerve.Simplex.mk₂_map_δ_two`,
-  `TauCeti.DGNerve.Simplex.mk₂_map_δ_zero` and `TauCeti.DGNerve.Simplex.mk₂_map_δ_one`) and the
-  prescribed homotopy as its coherence (`TauCeti.DGNerve.Simplex.mk₂_coh_zero_two_singleton_heq`).
-* `TauCeti.DGNerve.Simplex.coh_eq_dgComp_of_coh_eq_zero`: if the homotopy carried by a `2`-face of
-  a simplex vanishes, its long edge is the composite of its two short edges.
+* {forward}`TauCeti.DGNerve.Simplex.mapCoh_eq_zero_of_collapse`: a coherence collapsed by a monotone
+  map vanishes, while {forward}`TauCeti.dgNerve.coh_σ_vertex` shows that the degenerate edge at a
+  vertex is its identity, and {forward}`TauCeti.dgNerve.edgeMk_dgId` that the edge of an identity is
+  degenerate.
+* {forward}`TauCeti.DGNerve.Simplex.dgDifferential_coh_two`: a $`2`-simplex carries a homotopy
+  between the composite of two of its edges and the third. Conversely,
+  {forward}`TauCeti.DGNerve.Simplex.mk₂` has the prescribed faces
+  ({forward}`TauCeti.DGNerve.Simplex.mk₂_map_δ_two`,
+  {forward}`TauCeti.DGNerve.Simplex.mk₂_map_δ_zero` and
+  {forward}`TauCeti.DGNerve.Simplex.mk₂_map_δ_one`) and the prescribed homotopy as its coherence
+  ({forward}`TauCeti.DGNerve.Simplex.mk₂_coh_zero_two_singleton_heq`).
+* {forward}`TauCeti.DGNerve.Simplex.coh_eq_dgComp_of_coh_eq_zero`: if the homotopy carried by a
+  $`2`-face of a simplex vanishes, its long edge is the composite of its two short edges.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Example 1.3.1.8.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Example 1.3.1.8.
 -/
 
 public section
@@ -83,10 +92,11 @@ namespace DGNerve
 
 variable (R : Type v) [CommRing R] {C : Type u} [DGCategory R C] {n : ℕ}
 
-/-- Coherence data on a string of objects `X 0, …, X n` of a differential graded category: for
-`i ≤ j` and a set `S` of vertices strictly between `i` and `j`, a morphism `X i ⟶ X j` of
-cohomological degree `d = -#S`. The degree is an argument constrained by the last hypothesis,
-so that coherences indexed by equal sets can be compared without degree casts. -/
+/-- Coherence data on a string of objects $`X 0, \ldots, X n` of a differential graded category: for
+$`i \le j` and a set $`S` of vertices strictly between $`i` and $`j`, a morphism
+$`X i \longrightarrow X j` of cohomological degree $`d = -\#S`. The degree is an argument
+constrained by the last hypothesis, so that coherences indexed by equal sets can be compared without
+degree casts. -/
 abbrev Coherences (X : Fin (n + 1) → C) : Type v :=
   ∀ (i j : Fin (n + 1)) (S : Finset (Fin (n + 1))) (d : ℤ), i ≤ j → S ⊆ Ioo i j →
     d + #S = 0 → DGHom R d (X i) (X j)
@@ -116,10 +126,12 @@ theorem Coherences.dgComp_congr {X : Fin (n + 1) → C} (f : Coherences R X)
   rfl
 
 variable (R) in
-/-- The right-hand side of the equation defining the simplices of the differential graded
-nerve. For `i ≤ j` and interior vertices `S`, writing `σ t = (-1) ^ #{s ∈ S | t ≤ s}`, it is
-`∑_{t ∈ S} σ t • (f_{S \ {t}} - f_{S>t} ∘ f_{S<t})`, where
-`g ∘ f = (-1) ^ (|f| * |g|) • dgComp f g` is composition in Keller's order. -/
+/-- The right-hand side of the equation defining the simplices of the differential graded nerve. For
+$`i \le j` and interior vertices {lean}`S`, writing
+$`\sigma(t) = (-1)^{\#\{s \in S \mid t \le s\}}`, it is
+$`\sum_{t \in S} \sigma(t) \cdot (f_{S \setminus \{t\}} - f_{S>t} \circ f_{S<t})`, where
+$`g \circ f = (-1)^{|f| \cdot |g|} \cdot \operatorname{dgComp}(f, g)` is composition in Keller's
+order. -/
 noncomputable def boundary {X : Fin (n + 1) → C} (f : Coherences R X) (i j : Fin (n + 1))
     (S : Finset (Fin (n + 1))) (d : ℤ) (hij : i ≤ j) (hS : S ⊆ Ioo i j) (hd : d + #S = 0) :
     DGHom R (d + 1) (X i) (X j) :=
@@ -134,7 +146,7 @@ noncomputable def boundary {X : Fin (n + 1) → C} (f : Coherences R X) (i j : F
             (neg_add_cancel _))
           (neg_card_filter_lt_add_neg_card_filter_gt t.property hd))
 
-/-- The defining formula of `TauCeti.DGNerve.boundary`. -/
+/-- The defining formula of {name}`TauCeti.DGNerve.boundary`. -/
 -- The degree and subset proofs are `by` blocks because the lemmas they cite are not part of this
 -- module's public interface.
 theorem boundary_def {X : Fin (n + 1) → C} (f : Coherences R X) (i j : Fin (n + 1))
@@ -161,7 +173,7 @@ theorem boundary_empty {X : Fin (n + 1) → C} (f : Coherences R X) (i j : Fin (
   simp [boundary]
 
 /-- On a string of three objects, the right-hand side of the dg nerve equation for the coherence
-from `0` to `2` through `1` is the composite of the two short coherences minus the long one. -/
+from $`0` to $`2` through $`1` is the composite of the two short coherences minus the long one. -/
 theorem boundary_two {X : Fin 3 → C} (f : Coherences R X) :
     boundary R f 0 2 {1} (-1) (by decide) (by decide) (by simp) =
       dgComp R (f 0 1 ∅ 0 (by decide) (empty_subset _) (by simp))
@@ -177,15 +189,15 @@ theorem boundary_two {X : Fin 3 → C} (f : Coherences R X) :
   exact congrArg₂ (· - ·) (Coherences.dgComp_congr _ (by decide) (by decide))
     (Coherences.congr _ (by decide))
 
-/-- Coherences pulled back along a strictly monotone map `e`: the coherence indexed by `i`, `S`
-and `j` is the one indexed by their images under `e`. -/
+/-- Coherences pulled back along a strictly monotone map {lean}`e`: the coherence indexed by
+{lean}`i`, {lean}`S` and {lean}`j` is the one indexed by their images under {lean}`e`. -/
 noncomputable def Coherences.comap {m : ℕ} {X : Fin (n + 1) → C} (f : Coherences R X)
     {e : Fin (m + 1) → Fin (n + 1)} (he : StrictMono e) : Coherences R (X ∘ e) :=
   fun i j S d hij hS hd ↦ f (e i) (e j) (S.image e) d (he.monotone hij) (he.image_subset_Ioo hS)
     (by rwa [card_image_of_injective _ he.injective])
 
-/-- The coherence of the pullback indexed by `i`, `S` and `j` is the coherence indexed by their
-images. -/
+/-- The coherence of the pullback indexed by {lean}`i`, {lean}`S` and {lean}`j` is the coherence
+indexed by their images. -/
 theorem Coherences.comap_apply {m : ℕ} {X : Fin (n + 1) → C} (f : Coherences R X)
     {e : Fin (m + 1) → Fin (n + 1)} (he : StrictMono e) {i j : Fin (m + 1)}
     {S : Finset (Fin (m + 1))} {d : ℤ} (hij : i ≤ j) (hS : S ⊆ Ioo i j) (hd : d + #S = 0)
@@ -248,10 +260,10 @@ theorem boundary_comap {m : ℕ} {X : Fin (n + 1) → C} (f : Coherences R X)
   · exact Coherences.dgComp_congr f e₁ e₂
 
 variable (R C) in
-/-- An `n`-simplex of the differential graded nerve: objects `X 0, …, X n` with coherences
-`f i S j : X i ⟶ X j` of cohomological degree `-#S` for the sets `S` of vertices strictly between
-`i ≤ j`, such that `f i ∅ i` is the identity and the differential of each coherence is given by
-`TauCeti.DGNerve.boundary`. -/
+/-- An {lean}`n`-simplex of the differential graded nerve: objects $`X 0, \ldots, X n` with
+coherences $`f i S j : X i \longrightarrow X j` of cohomological degree $`-\#S` for the sets $`S` of
+vertices strictly between $`i \le j`, such that $`f i \emptyset i` is the identity and the
+differential of each coherence is given by {name}`TauCeti.DGNerve.boundary`. -/
 structure Simplex (n : ℕ) : Type (max u v) where
   /-- The objects at the vertices. -/
   obj : Fin (n + 1) → C
@@ -301,16 +313,16 @@ theorem dgComp_coh_of_eq_right {i t j : Fin (n + 1)} {S₁ S₂ : Finset (Fin (n
 
 variable {m : ℕ} (α : Fin (m + 1) →o Fin (n + 1))
 
-/-- The coherences of the pullback of a simplex along a monotone map `α`: on interior vertices
-on which `α` is injective, with image strictly between the images of the endpoints, the
+/-- The coherences of the pullback of a simplex along a monotone map {lean}`α`: on interior vertices
+on which {lean}`α` is injective, with image strictly between the images of the endpoints, the
 coherence of the image; otherwise zero. -/
 noncomputable def mapCoh : Coherences R (x.obj ∘ α) := fun i j S d hij _ hd ↦
   if h : #(S.image α) = #S ∧ S.image α ⊆ Ioo (α i) (α j) then
     x.coh (α i) (α j) (S.image α) d (α.monotone hij) h.2 (by rw [h.1]; exact hd)
   else 0
 
-/-- Where `α` is injective on the interior vertices with image strictly between the images of the
-endpoints, the pulled-back coherence is the coherence of the images. -/
+/-- Where {lean}`α` is injective on the interior vertices with image strictly between the images of
+the endpoints, the pulled-back coherence is the coherence of the images. -/
 theorem mapCoh_eq_coh {i j : Fin (m + 1)} {S : Finset (Fin (m + 1))} {d : ℤ} {hij : i ≤ j}
     {hS : S ⊆ Ioo i j} {hd : d + #S = 0}
     (h : #(S.image α) = #S ∧ S.image α ⊆ Ioo (α i) (α j)) :
@@ -325,8 +337,8 @@ theorem mapCoh_eq_zero {i j : Fin (m + 1)} {S : Finset (Fin (m + 1))} {d : ℤ}
     x.mapCoh α i j S d hij hS hd = 0 :=
   dite_eq_right h
 
-/-- A coherence of the pullback vanishes when `α` collapses two of its vertices `u ≠ v`, at least
-one of which is interior. -/
+/-- A coherence of the pullback vanishes when {lean}`α` collapses two of its vertices $`u \ne v`, at
+least one of which is interior. -/
 theorem mapCoh_eq_zero_of_collapse {i j u v : Fin (m + 1)} {S : Finset (Fin (m + 1))} {d : ℤ}
     {hij : i ≤ j} {hS : S ⊆ Ioo i j} {hd : d + #S = 0} (hu : u = i ∨ u ∈ S)
     (hv : v = j ∨ v ∈ S) (huv' : u ∈ S ∨ v ∈ S) (huv : u ≠ v) (h : α u = α v) :
@@ -423,8 +435,8 @@ theorem mapCoh_erase_eq_mapCoh_erase {i j u v : Fin (m + 1)} {S : Finset (Fin (m
         (S.erase v).image α ⊆ Ioo (α i) (α j)) := by rwa [← himage, ← hcard]
     rw [x.mapCoh_eq_zero α hc, x.mapCoh_eq_zero α hc']
 
-/-- The pullback of a simplex satisfies the dg nerve equation on interior vertices where `α` is
-injective with image strictly between the endpoints. -/
+/-- The pullback of a simplex satisfies the dg nerve equation on interior vertices where {lean}`α`
+is injective with image strictly between the endpoints. -/
 private lemma dgDifferential_mapCoh_eq_coh {a b : Fin (m + 1)} {T : Finset (Fin (m + 1))}
     {d : ℤ} (hab : a ≤ b) (hT : T ⊆ Ioo a b) (hd : d + #T = 0)
     (h : #(T.image α) = #T ∧ T.image α ⊆ Ioo (α a) (α b)) :
@@ -478,8 +490,9 @@ private lemma dgDifferential_mapCoh_eq_coh {a b : Fin (m + 1)} {T : Finset (Fin 
   · rw [← e₂, ← e₃, hcard, hcard]
   · exact Coherences.dgComp_congr _ e₂ e₃
 
-/-- Removing an interior vertex `t` other than two collapsed vertices `u < v` leaves a collapsed
-pair, so the corresponding face term of the dg nerve equation for the pullback vanishes. -/
+/-- Removing an interior vertex {lean}`t` other than two collapsed vertices $`u < v` leaves a
+collapsed pair, so the corresponding face term of the dg nerve equation for the pullback vanishes.
+-/
 private lemma mapCoh_erase_eq_zero_of_collapse {a b u v t : Fin (m + 1)}
     {T : Finset (Fin (m + 1))} {d : ℤ} (hab : a ≤ b) (hT : T ⊆ Ioo a b) (hd : d + #T = 0)
     (ht : t ∈ T) (hu : u = a ∨ u ∈ T) (hv : v = b ∨ v ∈ T) (huvT : u ∈ T ∨ v ∈ T) (huv : u < v)
@@ -497,9 +510,9 @@ private lemma mapCoh_erase_eq_zero_of_collapse {a b u v t : Fin (m + 1)}
     · exact Or.inl (mem_erase.2 ⟨htu.symm, huT⟩)
     · exact Or.inr (mem_erase.2 ⟨htv.symm, hvT⟩)
 
-/-- For an interior vertex `t` other than two adjacent collapsed vertices `u < v`, the collapsed
-pair lies on one side of `t`, so the corresponding composite term of the dg nerve equation for the
-pullback vanishes. -/
+/-- For an interior vertex {lean}`t` other than two adjacent collapsed vertices $`u < v`, the
+collapsed pair lies on one side of {lean}`t`, so the corresponding composite term of the dg nerve
+equation for the pullback vanishes. -/
 private lemma dgComp_mapCoh_eq_zero_of_collapse {a b u v t : Fin (m + 1)}
     {T : Finset (Fin (m + 1))} {d : ℤ} (hT : T ⊆ Ioo a b) (hd : d + #T = 0) (ht : t ∈ T)
     (hu : u = a ∨ u ∈ T) (hv : v = b ∨ v ∈ T) (huv : u < v) (hα : α u = α v)
@@ -531,9 +544,9 @@ private lemma dgComp_mapCoh_eq_zero_of_collapse {a b u v t : Fin (m + 1)}
     · exact Or.inl hu
     · exact Or.inr (mem_filter.2 ⟨hu, huv.trans hvt⟩)
 
-/-- If `α` identifies an interior vertex `t` with an endpoint and no interior vertex lies between
-them, the face and composite parts of the term at `t` of the dg nerve equation for the pullback
-cancel. -/
+/-- If {lean}`α` identifies an interior vertex {lean}`t` with an endpoint and no interior vertex
+lies between them, the face and composite parts of the term at {lean}`t` of the dg nerve equation
+for the pullback cancel. -/
 private lemma mapCoh_erase_sub_dgComp_eq_zero {a b t : Fin (m + 1)} {T : Finset (Fin (m + 1))}
     {d : ℤ} (hab : a ≤ b) (hT : T ⊆ Ioo a b) (hd : d + #T = 0) (ht : t ∈ T)
     (h : ({s ∈ T | s < t} = ∅ ∧ α a = α t) ∨ ({s ∈ T | t < s} = ∅ ∧ α t = α b)) :
@@ -559,8 +572,8 @@ private lemma mapCoh_erase_sub_dgComp_eq_zero {a b t : Fin (m + 1)} {T : Finset 
   · rw [x.dgComp_mapCoh_of_eq_right α hα hgt]
     exact Coherences.congr _ (by rw [hsplit, hgt, union_empty])
 
-/-- Away from two adjacent collapsed vertices `u < v`, the term at an interior vertex `t` of the dg
-nerve equation for the pullback vanishes. -/
+/-- Away from two adjacent collapsed vertices $`u < v`, the term at an interior vertex {lean}`t` of
+the dg nerve equation for the pullback vanishes. -/
 private lemma mapCoh_erase_sub_dgComp_eq_zero_of_collapse {a b u v t : Fin (m + 1)}
     {T : Finset (Fin (m + 1))} {d : ℤ} (hab : a ≤ b) (hT : T ⊆ Ioo a b) (hd : d + #T = 0)
     (ht : t ∈ T) (hu : u = a ∨ u ∈ T) (hv : v = b ∨ v ∈ T) (huvT : u ∈ T ∨ v ∈ T) (huv : u < v)
@@ -578,9 +591,9 @@ private lemma mapCoh_erase_sub_dgComp_eq_zero_of_collapse {a b u v t : Fin (m + 
     x.dgComp_mapCoh_eq_zero_of_collapse α hT hd ht hu hv huv hα hcons htu htv, smul_zero,
     sub_zero]
 
-/-- If `α` collapses two adjacent vertices `u < v`, one of which is an endpoint and the other the
-interior vertex `w`, then the right-hand side of the dg nerve equation for the pullback vanishes:
-the two parts of the term at `w` cancel, and every other term vanishes. -/
+/-- If {lean}`α` collapses two adjacent vertices $`u < v`, one of which is an endpoint and the other
+the interior vertex {lean}`w`, then the right-hand side of the dg nerve equation for the pullback
+vanishes: the two parts of the term at {lean}`w` cancel, and every other term vanishes. -/
 private lemma boundary_mapCoh_eq_zero_of_endpoint {a b u v w : Fin (m + 1)}
     {T : Finset (Fin (m + 1))} {d : ℤ} (hab : a ≤ b) (hT : T ⊆ Ioo a b) (hd : d + #T = 0)
     (hu : u = a ∨ u ∈ T) (hv : v = b ∨ v ∈ T) (huvT : u ∈ T ∨ v ∈ T) (huv : u < v)
@@ -598,8 +611,8 @@ private lemma boundary_mapCoh_eq_zero_of_endpoint {a b u v w : Fin (m + 1)}
     rw [x.mapCoh_erase_sub_dgComp_eq_zero_of_collapse α hab hT hd ht hu hv huvT huv hα hcons htu
       htv, smul_zero]
 
-/-- When `α` collapses two vertices of `a < T < b`, the right-hand side of the dg nerve equation
-for the pullback vanishes. -/
+/-- When {lean}`α` collapses two vertices of $`a < T < b`, the right-hand side of the dg nerve
+equation for the pullback vanishes. -/
 private lemma boundary_mapCoh_eq_zero {a b : Fin (m + 1)} {T : Finset (Fin (m + 1))} {d : ℤ}
     (hab : a ≤ b) (hT : T ⊆ Ioo a b) (hd : d + #T = 0)
     (h : ¬ (#(T.image α) = #T ∧ T.image α ⊆ Ioo (α a) (α b))) :
@@ -705,7 +718,8 @@ theorem map_id : x.map OrderHom.id = x := by
   rw [map_coh, x.mapCoh_eq_coh _ (by simpa using hS)]
   exact Coherences.congr _ (by simp)
 
-/-- Pulling back along `α` and then along `β` is pulling back along `α ∘ β`. -/
+/-- Pulling back along {lean}`α` and then along {lean}`β` is pulling back along
+$`\alpha \circ \beta`. -/
 @[simp]
 theorem map_map {k : ℕ} (β : Fin (k + 1) →o Fin (m + 1)) :
     (x.map α).map β = x.map (α.comp β) := by
@@ -788,8 +802,8 @@ theorem copy_eq (X' : Fin (n + 1) → C) (h : x.obj = X') : x.copy X' h = x := b
 
 /-! ### Vertices and low-dimensional simplices -/
 
-/-- The vertex of the differential graded nerve at an object `X`: its only coherence is the
-identity of `X`. -/
+/-- The vertex of the differential graded nerve at an object {lean}`X`: its only coherence is the
+identity of {lean}`X`. -/
 -- Exposed so that the objects of a vertex reduce to `X`.
 @[expose] noncomputable def vertex (X : C) : Simplex R C 0 where
   obj _ := X
@@ -802,11 +816,11 @@ identity of `X`. -/
     obtain rfl : d = 0 := by simpa using hd
     simpa [boundary] using dgDifferential_dgId R X
 
-/-- The object of the vertex at `X` is `X`. -/
+/-- The object of the vertex at {lean}`X` is {lean}`X`. -/
 @[simp]
 theorem vertex_obj (X : C) (i : Fin 1) : (vertex X : Simplex R C 0).obj i = X := rfl
 
-/-- A `0`-simplex is determined by its object. -/
+/-- A $`0`-simplex is determined by its object. -/
 theorem ext_zero {x y : Simplex R C 0} (h : x.obj 0 = y.obj 0) : x = y := by
   have hobj : x.obj = y.obj := funext fun i ↦ by rwa [Fin.eq_zero i]
   refine ext hobj fun i j S d hij hS hd ↦ ?_
@@ -823,9 +837,10 @@ theorem coh_map_σ_zero (x : Simplex R C 0) :
   rw [map_coh, x.mapCoh_eq_coh _ (by simp)]
   exact (Coherences.congr _ (image_empty _)).trans (x.coh_self 0)
 
-/-- **The 2-simplex check**: a `2`-simplex with edges `f : X 0 ⟶ X 1`, `g : X 1 ⟶ X 2` and
-`h : X 0 ⟶ X 2` carries a degree `-1` morphism `η : X 0 ⟶ X 2` with `d η = g ∘ f - h`, a homotopy
-between the composite and `h` rather than an equality. -/
+/-- *The 2-simplex check*: a $`2`-simplex with edges $`f : X 0 \longrightarrow X 1`,
+$`g : X 1 \longrightarrow X 2` and $`h : X 0 \longrightarrow X 2` carries a degree $`-1` morphism
+$`\eta : X 0 \longrightarrow X 2` with $`d \eta = g \circ f - h`, a homotopy between the composite
+and $`h` rather than an equality. -/
 theorem dgDifferential_coh_two (x : Simplex R C 2) :
     dgDifferential R (-1) (x.coh 0 2 {1} (-1) (by decide) (by decide) (by simp)) =
       dgComp R (x.coh 0 1 ∅ 0 (by decide) (empty_subset _) (by simp))
@@ -833,8 +848,9 @@ theorem dgDifferential_coh_two (x : Simplex R C 2) :
         x.coh 0 2 ∅ (-1 + 1) (by decide) (empty_subset _) (by simp) := by
   rw [x.dgDifferential_coh, boundary_two]
 
-/-- If the homotopy carried by the `2`-face `{i, t, j}` of a simplex vanishes, the edge from `i` to
-`j` is the composite of the edges from `i` to `t` and from `t` to `j`. -/
+/-- If the homotopy carried by the $`2`-face {lean}`({i, t, j} : Finset (Fin (n + 1)))` of a simplex
+vanishes, the edge from {lean}`i` to {lean}`j` is the composite of the edges from {lean}`i` to
+{lean}`t` and from {lean}`t` to {lean}`j`. -/
 theorem coh_eq_dgComp_of_coh_eq_zero (x : Simplex R C n) {i t j : Fin (n + 1)} (hit : i < t)
     (htj : t < j)
     (h : x.coh i j {t} (-1) (hit.le.trans htj.le) (by simp [hit, htj]) (by simp) = 0) :
@@ -856,8 +872,9 @@ theorem coh_eq_dgComp_of_coh_eq_zero (x : Simplex R C n) {i t j : Fin (n + 1)} (
   exact (Coherences.congr _ (by simp)).trans (key.trans
     (Coherences.dgComp_congr _ (by simp) (by simp)))
 
-/-- When the Hom complexes vanish in degree `-1`, the edge from `i` to `j` of a simplex is the
-composite of the edges from `i` to `t` and from `t` to `j`, for all `i ≤ t ≤ j`. -/
+/-- When the Hom complexes vanish in degree $`-1`, the edge from {lean}`i` to {lean}`j` of a simplex
+is the composite of the edges from {lean}`i` to {lean}`t` and from {lean}`t` to {lean}`j`, for all
+$`i \le t \le j`. -/
 theorem coh_eq_dgComp (h₁ : ∀ X Y : C, Subsingleton (DGHom R (-1) X Y)) (x : Simplex R C n)
     {i t j : Fin (n + 1)} (hit : i ≤ t) (htj : t ≤ j) :
     x.coh i j ∅ 0 (hit.trans htj) (empty_subset _) (by simp) =
@@ -870,7 +887,7 @@ theorem coh_eq_dgComp (h₁ : ∀ X Y : C, Subsingleton (DGHom R (-1) X Y)) (x :
   · exact (x.dgComp_coh_of_eq_left rfl).symm
 
 /-- The edge of the differential graded nerve given by a closed degree-zero morphism
-`f : X ⟶ Y`. -/
+$`f : X \longrightarrow Y`. -/
 -- Exposed so that the objects of the edge reduce to `X` and `Y`.
 @[expose] noncomputable def edge {X Y : C} (f : dgCycles R X Y) : Simplex R C 1 where
   obj := ![X, Y]
@@ -892,11 +909,11 @@ theorem coh_eq_dgComp (h₁ : ∀ X Y : C, Subsingleton (DGHom R (-1) X Y)) (x :
     · exact absurd hij (by decide)
     · exact dgDifferential_dgId R Y
 
-/-- The objects of the edge at `f : X ⟶ Y` are `X` and `Y`. -/
+/-- The objects of the edge at $`f : X \longrightarrow Y` are {lean}`X` and {lean}`Y`. -/
 @[simp]
 theorem edge_obj {X Y : C} (f : dgCycles R X Y) : (edge f).obj = ![X, Y] := rfl
 
-/-- The coherence of the edge at a closed morphism `f` is `f`. -/
+/-- The coherence of the edge at a closed morphism {lean}`f` is {lean}`f`. -/
 @[simp]
 theorem edge_coh_zero_one {X Y : C} (f : dgCycles R X Y) :
     (edge f).coh 0 1 ∅ 0 (by decide) (empty_subset _) (by simp) = f.val :=
@@ -907,12 +924,12 @@ theorem coh_empty_mem_dgCycles (i j : Fin (n + 1)) (hij : i ≤ j) :
     x.coh i j ∅ 0 hij (empty_subset _) (by simp) ∈ dgCycles R (x.obj i) (x.obj j) := by
   rw [mem_dgCycles, x.dgDifferential_coh, boundary_empty]
 
-/-- The coherence of a `1`-simplex is a closed degree-zero morphism. -/
+/-- The coherence of a $`1`-simplex is a closed degree-zero morphism. -/
 theorem coh_zero_one_mem_dgCycles (x : Simplex R C 1) :
     x.coh 0 1 ∅ 0 (by decide) (empty_subset _) (by simp) ∈ dgCycles R (x.obj 0) (x.obj 1) :=
   x.coh_empty_mem_dgCycles 0 1 (by decide)
 
-/-- A `1`-simplex is the edge given by its coherence. -/
+/-- A $`1`-simplex is the edge given by its coherence. -/
 theorem eq_edge (x : Simplex R C 1) : x = edge ⟨_, x.coh_zero_one_mem_dgCycles⟩ := by
   have hobj : x.obj = ![x.obj 0, x.obj 1] := by
     ext i
@@ -937,7 +954,8 @@ theorem edge_injective {X Y : C} : Function.Injective (edge : dgCycles R X Y →
   rw [edge_coh_zero_one, edge_coh_zero_one] at this
   exact Subtype.ext this
 
-/-- A `1`-simplex from `X` to `Y` is the edge of a closed degree-zero morphism `X ⟶ Y`. -/
+/-- A $`1`-simplex from {lean}`X` to {lean}`Y` is the edge of a closed degree-zero morphism
+$`X \longrightarrow Y`. -/
 theorem exists_edge_eq (x : Simplex R C 1) {X Y : C} (hX : x.obj 0 = X) (hY : x.obj 1 = Y) :
     ∃ f : dgCycles R X Y, edge f = x := by
   subst hX hY
@@ -954,7 +972,7 @@ private lemma dgDifferential_eq_boundary_of_Ioo_eq_empty {X : Fin (n + 1) → C}
   obtain rfl : d = 0 := by simpa using hd
   rw [boundary_empty, hf, hφ]
 
-/-- The coherences of `TauCeti.DGNerve.Simplex.mk₂`. -/
+/-- The coherences of {forward}`TauCeti.DGNerve.Simplex.mk₂`. -/
 private noncomputable def mk₂Coh {X₀ X₁ X₂ : C} (f : DGHom R 0 X₀ X₁) (g : DGHom R 0 X₁ X₂)
     (h : DGHom R 0 X₀ X₂) (η : DGHom R (-1) X₀ X₂) : Coherences R ![X₀, X₁, X₂] :=
   fun i j S d hij hS hd ↦
@@ -971,36 +989,37 @@ private noncomputable def mk₂Coh {X₀ X₁ X₂ : C} (f : DGHom R 0 X₀ X₁
     | 1, 2, _ => castDeg R (hd₀ (by decide)) g
     | 2, 2, _ => castDeg R (hd₀ (by decide)) (dgId R X₂)
 
-/-- The coherence of `TauCeti.DGNerve.Simplex.mk₂` from `0` to `1` is `f`. -/
+/-- The coherence of {forward}`TauCeti.DGNerve.Simplex.mk₂` from $`0` to $`1` is {lean}`f`. -/
 private lemma mk₂Coh_zero_one {X₀ X₁ X₂ : C} (f : DGHom R 0 X₀ X₁) (g : DGHom R 0 X₁ X₂)
     (h : DGHom R 0 X₀ X₂) (η : DGHom R (-1) X₀ X₂) {hij hS hd} :
     mk₂Coh f g h η 0 1 ∅ 0 hij hS hd = f :=
   castDeg_self R _ f
 
-/-- The coherence of `TauCeti.DGNerve.Simplex.mk₂` from `1` to `2` is `g`. -/
+/-- The coherence of {forward}`TauCeti.DGNerve.Simplex.mk₂` from $`1` to $`2` is {lean}`g`. -/
 private lemma mk₂Coh_one_two {X₀ X₁ X₂ : C} (f : DGHom R 0 X₀ X₁) (g : DGHom R 0 X₁ X₂)
     (h : DGHom R 0 X₀ X₂) (η : DGHom R (-1) X₀ X₂) {hij hS hd} :
     mk₂Coh f g h η 1 2 ∅ 0 hij hS hd = g :=
   castDeg_self R _ g
 
-/-- The coherence of `TauCeti.DGNerve.Simplex.mk₂` from `0` to `2` without interior vertices is
-`h`. -/
+/-- The coherence of {forward}`TauCeti.DGNerve.Simplex.mk₂` from $`0` to $`2` without interior
+vertices is {lean}`h`. -/
 private lemma mk₂Coh_zero_two_empty {X₀ X₁ X₂ : C} (f : DGHom R 0 X₀ X₁) (g : DGHom R 0 X₁ X₂)
     (h : DGHom R 0 X₀ X₂) (η : DGHom R (-1) X₀ X₂) {hij hS hd} :
     mk₂Coh f g h η 0 2 ∅ 0 hij hS hd = h := by
   simp only [mk₂Coh, dite_true]
   exact castDeg_self R _ h
 
-/-- The coherence of `TauCeti.DGNerve.Simplex.mk₂` from `0` to `2` through `1` is `η`. -/
+/-- The coherence of {forward}`TauCeti.DGNerve.Simplex.mk₂` from $`0` to $`2` through $`1` is
+{lean}`η`. -/
 private lemma mk₂Coh_zero_two_singleton {X₀ X₁ X₂ : C} (f : DGHom R 0 X₀ X₁) (g : DGHom R 0 X₁ X₂)
     (h : DGHom R 0 X₀ X₂) (η : DGHom R (-1) X₀ X₂) {hij hS hd} :
     mk₂Coh f g h η 0 2 {1} (-1) hij hS hd = η := by
   simp only [mk₂Coh, (singleton_nonempty _).ne_empty, dite_false]
   exact castDeg_self R _ η
 
-/-- The `2`-simplex of the differential graded nerve with edges `f : X₀ ⟶ X₁`, `g : X₁ ⟶ X₂` and
-`h : X₀ ⟶ X₂` and with the homotopy `η` from the composite of `f` and `g` to `h`, that is
-`d η = g ∘ f - h`. -/
+/-- The $`2`-simplex of the differential graded nerve with edges $`f : X_0 \longrightarrow X_1`,
+$`g : X_1 \longrightarrow X_2` and $`h : X_0 \longrightarrow X_2` and with the homotopy {lean}`η`
+from the composite of {lean}`f` and {lean}`g` to {lean}`h`, that is $`d \eta = g \circ f - h`. -/
 noncomputable def mk₂ {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : dgCycles R X₁ X₂)
     (h : dgCycles R X₀ X₂) (η : DGHom R (-1) X₀ X₂)
     (hη : dgDifferential R (-1) η = dgCompZero R f.val g.val - h.val) : Simplex R C 2 where
@@ -1033,7 +1052,7 @@ noncomputable def mk₂ {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : dgC
     | 2, 2, _ => dgDifferential_eq_boundary_of_Ioo_eq_empty _ (by decide) (dgId R X₂)
       (dgDifferential_dgId R X₂) fun _ _ _ ↦ castDeg_self R _ _
 
-/-- The objects of `TauCeti.DGNerve.Simplex.mk₂`. -/
+/-- The objects of {name}`TauCeti.DGNerve.Simplex.mk₂`. -/
 @[simp]
 theorem mk₂_obj {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : dgCycles R X₁ X₂)
     (h : dgCycles R X₀ X₂) (η : DGHom R (-1) X₀ X₂)
@@ -1041,7 +1060,8 @@ theorem mk₂_obj {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : dgCycles 
     (mk₂ f g h η hη).obj = ![X₀, X₁, X₂] :=
   (rfl)
 
-/-- The coherence of `TauCeti.DGNerve.Simplex.mk₂` through the vertex `1` is the homotopy `η`. -/
+/-- The coherence of {name}`TauCeti.DGNerve.Simplex.mk₂` through the vertex $`1` is the homotopy
+{lean}`η`. -/
 @[simp]
 theorem mk₂_coh_zero_two_singleton_heq {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁)
     (g : dgCycles R X₁ X₂) (h : dgCycles R X₀ X₂) (η : DGHom R (-1) X₀ X₂)
@@ -1050,7 +1070,7 @@ theorem mk₂_coh_zero_two_singleton_heq {X₀ X₁ X₂ : C} (f : dgCycles R X�
   heq_of_eq (mk₂Coh_zero_two_singleton f.val g.val h.val η (hij := by decide) (hS := by decide)
     (hd := by simp))
 
-/-- The edge of a `2`-simplex opposite the vertex `2` carries its coherence from `0` to `1`. -/
+/-- The edge of a $`2`-simplex opposite the vertex $`2` carries its coherence from $`0` to $`1`. -/
 @[simp]
 theorem coh_map_δ_two (x : Simplex R C 2) :
     (x.map (SimplexCategory.δ 2).toOrderHom).coh 0 1 ∅ 0 (by decide) (empty_subset _) (by simp) =
@@ -1058,7 +1078,7 @@ theorem coh_map_δ_two (x : Simplex R C 2) :
   rw [map_coh, x.mapCoh_eq_coh _ (by simp)]
   exact Coherences.congr _ (image_empty _)
 
-/-- The edge of a `2`-simplex opposite the vertex `0` carries its coherence from `1` to `2`. -/
+/-- The edge of a $`2`-simplex opposite the vertex $`0` carries its coherence from $`1` to $`2`. -/
 @[simp]
 theorem coh_map_δ_zero (x : Simplex R C 2) :
     (x.map (SimplexCategory.δ 0).toOrderHom).coh 0 1 ∅ 0 (by decide) (empty_subset _) (by simp) =
@@ -1066,7 +1086,7 @@ theorem coh_map_δ_zero (x : Simplex R C 2) :
   rw [map_coh, x.mapCoh_eq_coh _ (by simp)]
   exact Coherences.congr _ (image_empty _)
 
-/-- The edge of a `2`-simplex opposite the vertex `1` carries its coherence from `0` to `2`
+/-- The edge of a $`2`-simplex opposite the vertex $`1` carries its coherence from $`0` to $`2`
 without interior vertices. -/
 @[simp]
 theorem coh_map_δ_one (x : Simplex R C 2) :
@@ -1075,7 +1095,8 @@ theorem coh_map_δ_one (x : Simplex R C 2) :
   rw [map_coh, x.mapCoh_eq_coh _ (by simp)]
   exact Coherences.congr _ (image_empty _)
 
-/-- The face of `TauCeti.DGNerve.Simplex.mk₂` opposite the vertex `2` is the edge `f`. -/
+/-- The face of {name}`TauCeti.DGNerve.Simplex.mk₂` opposite the vertex $`2` is the edge {lean}`f`.
+-/
 @[simp]
 theorem mk₂_map_δ_two {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : dgCycles R X₁ X₂)
     (h : dgCycles R X₀ X₂) (η : DGHom R (-1) X₀ X₂)
@@ -1085,7 +1106,8 @@ theorem mk₂_map_δ_two {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : dg
     (mk₂Coh_zero_one f.val g.val h.val η (hij := by decide) (hS := empty_subset _) (hd
         := by simp)))))
 
-/-- The face of `TauCeti.DGNerve.Simplex.mk₂` opposite the vertex `0` is the edge `g`. -/
+/-- The face of {name}`TauCeti.DGNerve.Simplex.mk₂` opposite the vertex $`0` is the edge {lean}`g`.
+-/
 @[simp]
 theorem mk₂_map_δ_zero {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : dgCycles R X₁ X₂)
     (h : dgCycles R X₀ X₂) (η : DGHom R (-1) X₀ X₂)
@@ -1095,7 +1117,8 @@ theorem mk₂_map_δ_zero {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : d
     (mk₂Coh_one_two f.val g.val h.val η (hij := by decide) (hS := empty_subset _) (hd
         := by simp)))))
 
-/-- The face of `TauCeti.DGNerve.Simplex.mk₂` opposite the vertex `1` is the edge `h`. -/
+/-- The face of {name}`TauCeti.DGNerve.Simplex.mk₂` opposite the vertex $`1` is the edge {lean}`h`.
+-/
 @[simp]
 theorem mk₂_map_δ_one {X₀ X₁ X₂ : C} (f : dgCycles R X₀ X₁) (g : dgCycles R X₁ X₂)
     (h : dgCycles R X₀ X₂) (η : DGHom R (-1) X₀ X₂)
@@ -1114,9 +1137,10 @@ open DGNerve
 
 variable (R : Type v) [CommRing R] (C : Type u) [DGCategory R C]
 
-/-- The **differential graded nerve** of a differential graded category `C` over `R`: its
-`n`-simplices are the strings of objects `X 0, …, X n` with compatible coherences
-(`TauCeti.DGNerve.Simplex`), and a monotone map acts by `TauCeti.DGNerve.Simplex.map`. -/
+/-- The *differential graded nerve* of a differential graded category {lean}`C` over {lean}`R`: its
+$`n`-simplices are the strings of objects $`X 0, \ldots, X n` with compatible coherences
+({name}`TauCeti.DGNerve.Simplex`), and a monotone map acts by {name}`TauCeti.DGNerve.Simplex.map`.
+-/
 @[expose] noncomputable def dgNerve : SSet.{max u v} where
   obj Δ := Simplex R C Δ.unop.len
   map f := ↾fun x ↦ x.map f.unop.toOrderHom
@@ -1127,7 +1151,8 @@ variable (R : Type v) [CommRing R] (C : Type u) [DGCategory R C]
     ext x
     exact (x.map_map _ _).symm
 
-/-- A simplicial operator acts on the differential graded nerve by `TauCeti.DGNerve.Simplex.map`. -/
+/-- A simplicial operator acts on the differential graded nerve by
+{name}`TauCeti.DGNerve.Simplex.map`. -/
 @[simp]
 theorem dgNerve_map_apply {Δ Δ' : SimplexCategoryᵒᵖ} (f : Δ ⟶ Δ') (x : (dgNerve R C).obj Δ) :
     (dgNerve R C).map f x = Simplex.map x f.unop.toOrderHom :=
@@ -1140,14 +1165,14 @@ theorem dgNerve_δ_obj {n : ℕ} (i : Fin (n + 2)) (x : (dgNerve R C) _⦋n + 1�
     Simplex.obj ((dgNerve R C).δ i x) j = Simplex.obj x (i.succAbove j) :=
   rfl
 
-/-- A face of a simplex of the differential graded nerve is `TauCeti.DGNerve.Simplex.map` along
-the coface map. -/
+/-- A face of a simplex of the differential graded nerve is {name}`TauCeti.DGNerve.Simplex.map`
+along the coface map. -/
 theorem dgNerve_δ {n : ℕ} (i : Fin (n + 2)) (x : (dgNerve R C) _⦋n + 1⦌) :
     (dgNerve R C).δ i x = Simplex.map x (SimplexCategory.δ i).toOrderHom :=
   rfl
 
-/-- A degeneracy of a simplex of the differential graded nerve is `TauCeti.DGNerve.Simplex.map`
-along the codegeneracy map. -/
+/-- A degeneracy of a simplex of the differential graded nerve is
+{name}`TauCeti.DGNerve.Simplex.map` along the codegeneracy map. -/
 theorem dgNerve_σ {n : ℕ} (i : Fin (n + 1)) (x : (dgNerve R C) _⦋n⦌) :
     (dgNerve R C).σ i x = Simplex.map x (SimplexCategory.σ i).toOrderHom :=
   rfl
@@ -1178,14 +1203,14 @@ noncomputable def edgeMk {X Y : C} (f : dgCycles R X Y) :
     (dgNerve R C).Edge ((dgNerveEquiv R C).symm X) ((dgNerveEquiv R C).symm Y) :=
   SSet.Edge.mk (Simplex.edge f) (Simplex.ext_zero rfl) (Simplex.ext_zero rfl)
 
-/-- The underlying `1`-simplex of `TauCeti.dgNerve.edgeMk f` is the edge of `f`. -/
+/-- The underlying $`1`-simplex of {lean}`TauCeti.dgNerve.edgeMk R C f` is the edge of {lean}`f`. -/
 @[simp]
 theorem edgeMk_edge {X Y : C} (f : dgCycles R X Y) :
     (edgeMk R C f).edge = Simplex.edge f :=
   (rfl)
 
-/-- Every edge between the vertices at `X` and `Y` is the edge of a unique closed degree-zero
-morphism `X ⟶ Y`. -/
+/-- Every edge between the vertices at {lean}`X` and {lean}`Y` is the edge of a unique closed
+degree-zero morphism $`X \longrightarrow Y`. -/
 theorem edgeMk_bijective (X Y : C) : Function.Bijective (edgeMk R C : dgCycles R X Y → _) := by
   refine ⟨fun f g h ↦ Simplex.edge_injective (congrArg SSet.Edge.edge h), fun e ↦ ?_⟩
   obtain ⟨f, hf⟩ := Simplex.exists_edge_eq (R := R) e.edge
@@ -1193,13 +1218,13 @@ theorem edgeMk_bijective (X Y : C) : Function.Bijective (edgeMk R C : dgCycles R
     (congrArg (fun x : Simplex R C 0 ↦ x.obj 0) e.tgt_eq)
   exact ⟨f, SSet.Edge.ext hf⟩
 
-/-- **Edges of the differential graded nerve**: the edges from `X` to `Y` are the closed
-degree-zero morphisms `X ⟶ Y`. -/
+/-- *Edges of the differential graded nerve*: the edges from {lean}`X` to {lean}`Y` are the closed
+degree-zero morphisms $`X \longrightarrow Y`. -/
 noncomputable def edgeEquiv (X Y : C) :
     dgCycles R X Y ≃ (dgNerve R C).Edge ((dgNerveEquiv R C).symm X) ((dgNerveEquiv R C).symm Y) :=
   Equiv.ofBijective _ (edgeMk_bijective R C X Y)
 
-/-- The edge equivalence is `TauCeti.dgNerve.edgeMk`. -/
+/-- The edge equivalence is {name}`TauCeti.dgNerve.edgeMk`. -/
 @[simp]
 theorem edgeEquiv_apply {X Y : C} (f : dgCycles R X Y) : edgeEquiv R C X Y f = edgeMk R C f :=
   (rfl)
@@ -1211,8 +1236,8 @@ theorem edgeEquiv_symm_edgeMk {X Y : C} (f : dgCycles R X Y) :
   (edgeEquiv R C X Y).symm_apply_apply f
 
 /-- The inverse of the edge equivalence reads the closed morphism off the coherence of the
-underlying `1`-simplex. The two sides are heterogeneously equal because the endpoints of that
-coherence are `X` and `Y` only propositionally. -/
+underlying $`1`-simplex. The two sides are heterogeneously equal because the endpoints of that
+coherence are {lean}`X` and {lean}`Y` only propositionally. -/
 theorem edgeEquiv_symm_apply_heq {X Y : C}
     (e : (dgNerve R C).Edge ((dgNerveEquiv R C).symm X) ((dgNerveEquiv R C).symm Y)) :
     ((edgeEquiv R C X Y).symm e).val ≍
@@ -1221,8 +1246,8 @@ theorem edgeEquiv_symm_apply_heq {X Y : C}
   rw [Equiv.symm_apply_apply, edgeEquiv_apply, edgeMk_edge, Simplex.edge_coh_zero_one]
   exact HEq.rfl
 
-/-- **Degeneracy of a vertex**: the degenerate edge at an object `X` is the identity of `X`, not
-zero. -/
+/-- *Degeneracy of a vertex*: the degenerate edge at an object {lean}`X` is the identity of
+{lean}`X`, not zero. -/
 theorem coh_σ_vertex (X : C) :
     ((dgNerve R C).σ 0 (Simplex.vertex X : Simplex R C 0)).coh 0 1 ∅ 0 (by decide)
       (empty_subset _) (by simp) = dgId R X :=

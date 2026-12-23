@@ -13,69 +13,79 @@ import Mathlib.Topology.CompactOpen
 import TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration
 import TauCeti.Topology.Homotopy.Path
 import TauCeti.Topology.UnitInterval.OpenSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attaching 2-cells along loops
 
-Let `γ : ι → Path x x` be a family of loops at a point `x` of a space `X`. The space
-`TauCeti.TwoCellAttachment γ` is obtained from `X` by attaching one 2-cell along each loop `γ i`.
-The 2-cell is the square `I × I`, attached along its boundary: the edge `{0} × I` is glued to `X`
-along `γ i`, and the other three edges are collapsed to `x`. A map of the square into a space `Y`
-with this boundary behaviour is exactly a homotopy, relative to the endpoints, from the image of
-`γ i` to the constant path, so the square is a 2-cell bounding the loop `γ i`.
+Let $`\gamma : \iota \to \operatorname{Path}(x, x)` be a family of loops at a point $`x` of a space
+$`X`. The space {forward}`TauCeti.TwoCellAttachment` γ is obtained from $`X` by attaching one 2-cell
+along each loop $`\gamma i`. The 2-cell is the square $`I \times I`, attached along its boundary:
+the edge $`\{0\} \times I` is glued to $`X` along $`\gamma i`, and the other three edges are
+collapsed to $`x`. A map of the square into a space $`Y` with this boundary behaviour is exactly a
+homotopy, relative to the endpoints, from the image of $`\gamma i` to the constant path, so the
+square is a 2-cell bounding the loop $`\gamma i`.
 
-This is the operation that builds the presentation complex of a group presentation from a wedge
-of circles, and it is how the relators of a presentation are realized topologically: the loops
-`γ i` become nullhomotopic, and a map out of `X` extends over the attached cells exactly when it
-makes every loop `γ i` nullhomotopic.
+This is the operation that builds the presentation complex of a group presentation from a wedge of
+circles, and it is how the relators of a presentation are realized topologically: the loops
+$`\gamma i` become nullhomotopic, and a map out of $`X` extends over the attached cells exactly when
+it makes every loop $`\gamma i` nullhomotopic.
 
-The space is the quotient of `X ⊕ Σ _ : ι, I × I` which glues the boundary of each square to
-`X`; the quotient presentation is private, and the space is used through the inclusion `incl γ`
-of `X`, the characteristic maps `cell γ i` of the cells, and the universal property `lift`.
+The space is the quotient of {forward_lean}`X ⊕ Σ _ : ι, I × I` which glues the boundary of each
+square to $`X`; the quotient presentation is private, and the space is used through the inclusion
+{forward (full := TauCeti.TwoCellAttachment.incl)}`incl` γ of $`X`, the characteristic maps
+{forward (full := TauCeti.TwoCellAttachment.cell)}`cell` γ i of the cells, and the universal
+property {forward (full := TauCeti.TwoCellAttachment.lift)}`lift`.
 
-Attaching 2-cells does not create new loops: the inclusion of `X` induces a surjection on
+Attaching 2-cells does not create new loops: the inclusion of $`X` induces a surjection on
 fundamental groups. The open square of each cell is embedded as an open, simply connected subset,
-the open cell, and `X` is embedded as a closed subspace. Every loop is first pushed off the
-centres of the cells through the open cells (`Path.exists_range_subset_homotopic`), and then
-retracted onto `X` along the radial deformation of each punctured cell onto its boundary
-(`unitInterval.radialPush`).
+the open cell, and $`X` is embedded as a closed subspace. Every loop is first pushed off the
+centres of the cells through the open cells ({name}`Path.exists_range_subset_homotopic`), and then
+retracted onto $`X` along the radial deformation of each punctured cell onto its boundary
+({name}`unitInterval.radialPush`).
 
 ## Main definitions
 
-* `TauCeti.TwoCellAttachment γ`: the space obtained from `X` by attaching a 2-cell along each
-  loop `γ i`.
-* `TauCeti.TwoCellAttachment.incl`: the inclusion of `X`.
-* `TauCeti.TwoCellAttachment.cell`: the characteristic map of the `i`-th cell.
-* `TauCeti.TwoCellAttachment.cellHomotopy`: the `i`-th cell, as a nullhomotopy of the image of
-  `γ i`.
-* `TauCeti.TwoCellAttachment.lift`: the universal property, which extends a map out of `X`
+* {forward}`TauCeti.TwoCellAttachment` γ: the space obtained from $`X` by attaching a 2-cell along
+  each loop $`\gamma i`.
+* {forward}`TauCeti.TwoCellAttachment.incl`: the inclusion of $`X`.
+* {forward}`TauCeti.TwoCellAttachment.cell`: the characteristic map of the $`i`-th cell.
+* {forward}`TauCeti.TwoCellAttachment.cellHomotopy`: the $`i`-th cell, as a nullhomotopy of the
+  image of $`\gamma i`.
+* {forward}`TauCeti.TwoCellAttachment.lift`: the universal property, which extends a map out of $`X`
   together with nullhomotopies of the images of the loops.
-* `TauCeti.TwoCellAttachment.inclHomeomorphOfIsEmpty`: with no loops, the inclusion of `X` is a
-  homeomorphism.
+* {forward}`TauCeti.TwoCellAttachment.inclHomeomorphOfIsEmpty`: with no loops, the inclusion of $`X`
+  is a homeomorphism.
 
 ## Main results
 
-* `TauCeti.TwoCellAttachment.isQuotientMap_sumElim`: the space is a quotient of
-  `X ⊕ Σ _ : ι, I × I`.
-* `TauCeti.TwoCellAttachment.instPathConnectedSpace`: the space is path connected when `X` is.
-* `TauCeti.TwoCellAttachment.hom_ext`: maps out of the space are determined on `X` and the cells.
-* `TauCeti.TwoCellAttachment.exists_comp_incl_eq_iff`: a map out of `X` extends over the attached
-  cells exactly when it makes every loop `γ i` nullhomotopic.
-* `TauCeti.TwoCellAttachment.map_incl_fromPath`: the inclusion kills the class of every loop
-  `γ i` in the fundamental group.
-* `TauCeti.TwoCellAttachment.cell_eq_cell_iff`, `TauCeti.TwoCellAttachment.incl_ne_cell`: a point
-  of the open square of a cell is identified with no other point.
-* `TauCeti.TwoCellAttachment.isOpenEmbedding_restrict_cell`,
-  `TauCeti.TwoCellAttachment.isSimplyConnected_image_cell`: the open cells are open, embedded and
-  simply connected.
-* `TauCeti.TwoCellAttachment.cell_eq_incl_iff`: the points of a cell which are points of `X`.
-* `TauCeti.TwoCellAttachment.isClosedEmbedding_incl`: `X` is a closed subspace.
-* `TauCeti.TwoCellAttachment.surjective_map_incl`: the inclusion of `X` induces a surjection on
-  fundamental groups.
+* {forward}`TauCeti.TwoCellAttachment.isQuotientMap_sumElim`: the space is a quotient of
+  {forward_lean}`X ⊕ Σ _ : ι, I × I`.
+* {forward}`TauCeti.TwoCellAttachment.instPathConnectedSpace`: the space is path connected when $`X`
+  is.
+* {forward}`TauCeti.TwoCellAttachment.hom_ext`: maps out of the space are determined on $`X` and the
+  cells.
+* {forward}`TauCeti.TwoCellAttachment.exists_comp_incl_eq_iff`: a map out of $`X` extends over the
+  attached cells exactly when it makes every loop $`\gamma i` nullhomotopic.
+* {forward}`TauCeti.TwoCellAttachment.map_incl_fromPath`: the inclusion kills the class of every
+  loop $`\gamma i` in the fundamental group.
+* {forward}`TauCeti.TwoCellAttachment.cell_eq_cell_iff`,
+  {forward}`TauCeti.TwoCellAttachment.incl_ne_cell`: a point of the open square of a cell is
+  identified with no other point.
+* {forward}`TauCeti.TwoCellAttachment.isOpenEmbedding_restrict_cell`,
+  {forward}`TauCeti.TwoCellAttachment.isSimplyConnected_image_cell`: the open cells are open,
+  embedded and simply connected.
+* {forward}`TauCeti.TwoCellAttachment.cell_eq_incl_iff`: the points of a cell which are points of
+  $`X`.
+* {forward}`TauCeti.TwoCellAttachment.isClosedEmbedding_incl`: $`X` is a closed subspace.
+* {forward}`TauCeti.TwoCellAttachment.surjective_map_incl`: the inclusion of $`X` induces a
+  surjection on fundamental groups.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Chapter 0 for attaching cells, and Section 1.2, Proposition 1.26 for the effect of attaching
   2-cells on the fundamental group.
 -/
@@ -92,10 +102,11 @@ universe u v w
 
 variable {X : Type u} [TopologicalSpace X] {x : X} {ι : Type v}
 
-/-- The normal form of a point of `X ⊕ Σ _ : ι, I × I` for attaching 2-cells along the loops `γ`:
-a point `(s, t)` on the boundary of the `i`-th square is sent to the point of `X` it is glued to,
-which is `γ i t` on the edge `s = 0` and `x` on the other three edges, and every other point to
-itself. Two points have the same normal form exactly when the attachment identifies them. -/
+/-- The normal form of a point of {lean}`X ⊕ Σ _ : ι, I × I` for attaching 2-cells along the loops
+{lean}`γ`: a point $`(s, t)` on the boundary of the $`i`-th square is sent to the point of {lean}`X`
+it is glued to, which is $`\gamma i t` on the edge $`s = 0` and {lean}`x` on the other three edges,
+and every other point to itself. Two points have the same normal form exactly when the attachment
+identifies them. -/
 private def cellNormalize (γ : ι → Path x x) (a : X ⊕ Σ _ : ι, I × I) : X ⊕ Σ _ : ι, I × I :=
   open Classical in
   a.elim .inl fun q =>
@@ -110,14 +121,14 @@ private lemma cellNormalize_cellNormalize (γ : ι → Path x x) (a : X ⊕ Σ _
   · simp only [cellNormalize, Sum.elim_inr]
     split_ifs with h₀ h₁ <;> simp_all
 
-/-- The space obtained from `X` by attaching a 2-cell along each loop `γ i`: the square `I × I`,
-with the edge `{0} × I` glued to `X` along `γ i` and the other three edges collapsed to `x`. It
-carries the quotient topology.
+/-- The space obtained from {lean}`X` by attaching a 2-cell along each loop $`\gamma i`: the square
+$`I \times I`, with the edge $`\{0\} \times I` glued to {lean}`X` along $`\gamma i` and the other
+three edges collapsed to {lean}`x`. It carries the quotient topology.
 
-The presentation as a quotient is private: points come from `TauCeti.TwoCellAttachment.incl`
-and `TauCeti.TwoCellAttachment.cell`, maps out of the space from
-`TauCeti.TwoCellAttachment.lift`, and statements about all of its points from
-`TauCeti.TwoCellAttachment.ind`. -/
+The presentation as a quotient is private: points come from
+{forward}`TauCeti.TwoCellAttachment.incl` and {forward}`TauCeti.TwoCellAttachment.cell`, maps out of
+the space from {forward}`TauCeti.TwoCellAttachment.lift`, and statements about all of its points
+from {forward}`TauCeti.TwoCellAttachment.ind`. -/
 def TwoCellAttachment (γ : ι → Path x x) : Type max u v :=
   Quotient (Setoid.ker (cellNormalize γ))
 
@@ -125,17 +136,17 @@ namespace TwoCellAttachment
 
 variable (γ : ι → Path x x)
 
-/-! The topology is transported from the private quotient; the instance is `@[no_expose]`, which
-is what lets its body name the private constant. -/
+/-! The topology is transported from the private quotient; the instance is {attr}`@[no_expose]`,
+which is what lets its body name the private constant. -/
 
 @[no_expose] instance : TopologicalSpace (TwoCellAttachment γ) :=
   inferInstanceAs (TopologicalSpace (Quotient (Setoid.ker (cellNormalize γ))))
 
-/-- The inclusion of `X` into the space with the 2-cells attached. -/
+/-- The inclusion of {lean}`X` into the space with the 2-cells attached. -/
 def incl : C(X, TwoCellAttachment γ) :=
   ⟨fun y => Quotient.mk _ (.inl y), continuous_quot_mk.comp continuous_inl⟩
 
-/-- The characteristic map of the `i`-th attached cell, the square `I × I`. -/
+/-- The characteristic map of the {lean}`i`-th attached cell, the square $`I \times I`. -/
 def cell (i : ι) : C(I × I, TwoCellAttachment γ) :=
   ⟨fun p => Quotient.mk _ (.inr ⟨i, p⟩),
     continuous_quot_mk.comp (continuous_inr.comp continuous_sigmaMk)⟩
@@ -156,19 +167,20 @@ private lemma mk_inl (y : X) : mk γ (.inl y) = incl γ y :=
 private lemma mk_inr (i : ι) (q : I × I) : mk γ (.inr ⟨i, q⟩) = cell γ i q :=
   (rfl)
 
-/-- The edge `{0} × I` of the `i`-th cell is glued to `X` along the loop `γ i`. -/
+/-- The edge $`\{0\} \times I` of the {lean}`i`-th cell is glued to {lean}`X` along the loop
+{lean}`γ i`. -/
 @[simp]
 lemma cell_apply_zero (i : ι) (t : I) : cell γ i (0, t) = incl γ (γ i t) := by
   rw [← mk_inr, ← mk_cellNormalize]
   simp [cellNormalize, mk_inl]
 
-/-- The edge `{1} × I` of the `i`-th cell is collapsed to the base point. -/
+/-- The edge $`\{1\} \times I` of the {lean}`i`-th cell is collapsed to the base point. -/
 @[simp]
 lemma cell_apply_one (i : ι) (t : I) : cell γ i (1, t) = incl γ x := by
   rw [← mk_inr, ← mk_cellNormalize]
   simp [cellNormalize, mk_inl]
 
-/-- The edge `I × {0}` of the `i`-th cell is collapsed to the base point. -/
+/-- The edge $`I \times \{0\}` of the {lean}`i`-th cell is collapsed to the base point. -/
 @[simp]
 lemma cell_source (i : ι) (s : I) : cell γ i (s, 0) = incl γ x := by
   rw [← mk_inr, ← mk_cellNormalize]
@@ -176,7 +188,7 @@ lemma cell_source (i : ι) (s : I) : cell γ i (s, 0) = incl γ x := by
   · simp [cellNormalize, mk_inl, hs]
   · simp [cellNormalize, mk_inl, hs]
 
-/-- The edge `I × {1}` of the `i`-th cell is collapsed to the base point. -/
+/-- The edge $`I \times \{1\}` of the {lean}`i`-th cell is collapsed to the base point. -/
 @[simp]
 lemma cell_target (i : ι) (s : I) : cell γ i (s, 1) = incl γ x := by
   rw [← mk_inr, ← mk_cellNormalize]
@@ -184,7 +196,7 @@ lemma cell_target (i : ι) (s : I) : cell γ i (s, 1) = incl γ x := by
   · simp [cellNormalize, mk_inl, hs]
   · simp [cellNormalize, mk_inl, hs]
 
-/-- Every point of the space comes from `X` or from one of the attached cells. -/
+/-- Every point of the space comes from {lean}`X` or from one of the attached cells. -/
 @[elab_as_elim]
 lemma ind {p : TwoCellAttachment γ → Prop} (incl : ∀ y, p (incl γ y))
     (cell : ∀ i q, p (cell γ i q)) (z : TwoCellAttachment γ) : p z := by
@@ -193,7 +205,7 @@ lemma ind {p : TwoCellAttachment γ → Prop} (incl : ∀ y, p (incl γ y))
     | inl y => exact incl y
     | inr q => exact cell q.1 q.2
 
-/-- **The space is a quotient of `X ⊕ Σ _ : ι, I × I`**, by the inclusion of `X` and the
+/-- *The space is a quotient of {lean}`X ⊕ Σ _ : ι, I × I`*, by the inclusion of {lean}`X` and the
 characteristic maps of the cells. -/
 theorem isQuotientMap_sumElim :
     IsQuotientMap (Sum.elim (incl γ) fun q : Σ _ : ι, I × I => cell γ q.1 q.2) := by
@@ -204,8 +216,9 @@ theorem isQuotientMap_sumElim :
   rw [h]
   exact isQuotientMap_quot_mk
 
-/-- **Attaching 2-cells to a path-connected space gives a path-connected space**: every point of
-a cell is joined inside the cell to its edge `{1} × I`, which is collapsed to the base point. -/
+/-- *Attaching 2-cells to a path-connected space gives a path-connected space*: every point of a
+cell is joined inside the cell to its edge $`\{1\} \times I`, which is collapsed to the base point.
+-/
 instance instPathConnectedSpace [PathConnectedSpace X] :
     PathConnectedSpace (TwoCellAttachment γ) := by
   have h (z : TwoCellAttachment γ) : Joined (incl γ x) z := by
@@ -226,9 +239,9 @@ section Lift
 
 variable {Y : Type w} [TopologicalSpace Y]
 
-/-- **The universal property of attaching 2-cells.** A map `f` out of `X`, together with a
-nullhomotopy `H i` of the image under `f` of each loop `γ i`, extends over the attached cells: the
-`i`-th cell is sent to `Y` by `H i`. -/
+/-- *The universal property of attaching 2-cells.* A map {lean}`f` out of {lean}`X`, together with a
+nullhomotopy $`H(i)` of the image under {lean}`f` of each loop $`\gamma i`, extends over the
+attached cells: the $`i`-th cell is sent to {lean}`Y` by $`H(i)`. -/
 def lift (f : C(X, Y)) (H : ∀ i, Path.Homotopy ((γ i).map f.continuous) (Path.refl (f x))) :
     C(TwoCellAttachment γ, Y) :=
   ⟨Quotient.lift (Sum.elim f fun q => H q.1 q.2) fun a b hab => by
@@ -260,7 +273,7 @@ lemma lift_comp_incl (f : C(X, Y))
     (H : ∀ i, Path.Homotopy ((γ i).map f.continuous) (Path.refl (f x))) :
     (lift f H).comp (incl γ) = f := (rfl)
 
-/-- **Extensionality for maps out of the space.** Two maps which agree on `X` and on every
+/-- *Extensionality for maps out of the space.* Two maps which agree on {lean}`X` and on every
 attached cell are equal. -/
 @[ext]
 theorem hom_ext {f g : C(TwoCellAttachment γ, Y)} (h : f.comp (incl γ) = g.comp (incl γ))
@@ -274,8 +287,8 @@ end Lift
 
 /-! ### The attached cells as nullhomotopies -/
 
-/-- The `i`-th attached cell is a nullhomotopy, relative to the endpoints, of the image of the
-loop `γ i` in the space. -/
+/-- The {lean}`i`-th attached cell is a nullhomotopy, relative to the endpoints, of the image of the
+loop {lean}`γ i` in the space. -/
 def cellHomotopy (i : ι) :
     Path.Homotopy ((γ i).map (incl γ).continuous) (Path.refl (incl γ x)) where
   toContinuousMap := cell γ i
@@ -287,12 +300,12 @@ def cellHomotopy (i : ι) :
 @[simp]
 lemma cellHomotopy_apply (i : ι) (q : I × I) : cellHomotopy (γ := γ) i q = cell γ i q := (rfl)
 
-/-- Every loop `γ i` becomes nullhomotopic in the space with the 2-cells attached. -/
+/-- Every loop {lean}`γ i` becomes nullhomotopic in the space with the 2-cells attached. -/
 theorem homotopic_map_incl (i : ι) :
     ((γ i).map (incl γ).continuous).Homotopic (Path.refl (incl γ x)) :=
   ⟨cellHomotopy i⟩
 
-/-- **The attached cells kill the loops.** The class of every loop `γ i` is sent to `1` in the
+/-- *The attached cells kill the loops.* The class of every loop {lean}`γ i` is sent to $`1` in the
 fundamental group of the space with the 2-cells attached. -/
 @[simp]
 theorem map_incl_fromPath (i : ι) :
@@ -303,9 +316,9 @@ theorem map_incl_fromPath (i : ι) :
 
 variable {Y : Type w} [TopologicalSpace Y]
 
-/-- **Maps extend over the attached cells exactly when they kill the loops.** A map out of `X`
+/-- *Maps extend over the attached cells exactly when they kill the loops.* A map out of {lean}`X`
 is the restriction of a map out of the space with the 2-cells attached if and only if the image
-of every loop `γ i` is nullhomotopic relative to its endpoints. -/
+of every loop $`\gamma i` is nullhomotopic relative to its endpoints. -/
 theorem exists_comp_incl_eq_iff (f : C(X, Y)) :
     (∃ g : C(TwoCellAttachment γ, Y), g.comp (incl γ) = f) ↔
       ∀ i, ((γ i).map f.continuous).Homotopic (Path.refl (f x)) := by
@@ -353,7 +366,7 @@ private lemma sumElim_eq_mk (a : X ⊕ Σ _ : ι, I × I) :
     Sum.elim (incl γ) (fun q : Σ _ : ι, I × I => cell γ q.1 q.2) a = mk γ a := by
   rcases a with _ | _ <;> rfl
 
-/-- A point of `X` is not a point of the open square of a cell. -/
+/-- A point of {lean}`X` is not a point of the open square of a cell. -/
 theorem incl_ne_cell (hq : q ∈ Ioo 0 1 ×ˢ Ioo 0 1) (y : X) : incl γ y ≠ cell γ i q := by
   rw [← mk_inl, Ne, mk_eq_cell_iff hq]
   simp
@@ -381,7 +394,7 @@ theorem isOpen_image_cell {V : Set (I × I)} (hV : IsOpen V) (hVq : V ⊆ Ioo 0 
   rw [h]
   exact isOpenMap_inr _ (isOpenMap_sigmaMk _ hV)
 
-/-- **The open cells.** The characteristic map of a cell restricts to an open embedding of the
+/-- *The open cells.* The characteristic map of a cell restricts to an open embedding of the
 open square. -/
 theorem isOpenEmbedding_restrict_cell :
     IsOpenEmbedding ((Ioo 0 1 ×ˢ Ioo 0 1 : Set (I × I)).domRestrict (cell γ i)) := by
@@ -399,7 +412,7 @@ theorem isSimplyConnected_image_cell :
     ← IsEmbedding.subtypeVal.isSimplyConnected_image, Subtype.coe_image_univ]
   exact unitInterval.isSimplyConnected_Ioo_prod_Ioo
 
-/-- A point on an edge of a square is a point of `X`. -/
+/-- A point on an edge of a square is a point of {lean}`X`. -/
 theorem cell_mem_range_incl (hq : q ∉ Ioo 0 1 ×ˢ Ioo 0 1) : cell γ i q ∈ range (incl γ) := by
   obtain ⟨s, t⟩ := q
   rcases unitInterval.notMem_Ioo_prod_Ioo_iff.1 hq with rfl | rfl | rfl | rfl
@@ -408,14 +421,14 @@ theorem cell_mem_range_incl (hq : q ∉ Ioo 0 1 ×ˢ Ioo 0 1) : cell γ i q ∈ 
 
 end OpenCell
 
-/-! ### `X` is a closed subspace -/
+/-! ### $`X` is a closed subspace -/
 
-/-- The inclusion of `X` is injective. -/
+/-- The inclusion of {lean}`X` is injective. -/
 theorem incl_injective : Function.Injective (incl γ) := fun _ _ h =>
   Sum.inl_injective (Quotient.exact h)
 
-/-- A point of a cell is the point `y` of `X` exactly when it lies on the edge `{0} × I` over
-`γ i ⁻¹' {y}`, or on one of the other three edges and `y = x`. -/
+/-- A point of a cell is the point {lean}`y` of {lean}`X` exactly when it lies on the edge
+$`\{0\} \times I` over {lean}`γ i ⁻¹' {y}`, or on one of the other three edges and $`y = x`. -/
 theorem cell_eq_incl_iff {i : ι} {q : I × I} {y : X} :
     cell γ i q = incl γ y ↔ (q.1 = 0 ∧ γ i q.2 = y) ∨ (y = x ∧ (q.1 = 1 ∨ q.2 = 0 ∨ q.2 = 1)) := by
   obtain ⟨s, t⟩ := q
@@ -428,8 +441,8 @@ theorem cell_eq_incl_iff {i : ι} {q : I × I} {y : X} :
     all_goals exact .inr ⟨incl_injective (h.symm.trans (by simp)), by simp⟩
   · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl | rfl | rfl⟩) <;> simp
 
-/-- **`X` is a closed subspace.** The inclusion of `X` into the space with the 2-cells attached is
-a closed embedding. -/
+/-- *{lean}`X` is a closed subspace.* The inclusion of {lean}`X` into the space with the 2-cells
+attached is a closed embedding. -/
 theorem isClosedEmbedding_incl : IsClosedEmbedding (incl γ) := by
   refine .of_continuous_injective_isClosedMap (incl γ).continuous incl_injective fun A hA => ?_
   rw [← isQuotientMap_sumElim.isClosed_preimage, isClosed_sum_iff, isClosed_sigma_iff]
@@ -466,7 +479,7 @@ section IsEmpty
 
 variable [IsEmpty ι]
 
-/-- With no cells attached, every point comes from `X`. -/
+/-- With no cells attached, every point comes from {lean}`X`. -/
 theorem incl_surjective : Function.Surjective (incl γ) := by
   intro z
   induction z using ind with
@@ -474,8 +487,8 @@ theorem incl_surjective : Function.Surjective (incl γ) := by
   | cell i => exact isEmptyElim i
 
 variable (γ) in
-/-- **Attaching no 2-cells changes nothing.** When the family of loops is empty, the inclusion of
-`X` is a homeomorphism onto the space with the 2-cells attached. -/
+/-- *Attaching no 2-cells changes nothing.* When the family of loops is empty, the inclusion of
+{lean}`X` is a homeomorphism onto the space with the 2-cells attached. -/
 def inclHomeomorphOfIsEmpty : X ≃ₜ TwoCellAttachment γ :=
   isClosedEmbedding_incl.isEmbedding.toHomeomorphOfSurjective incl_surjective
 
@@ -511,7 +524,7 @@ private lemma isClosed_centres : IsClosed (centres γ) := by
     · rintro rfl
       exact ⟨j, rfl⟩
 
-/-- The radial deformation of the cells, at time `t`, on `X ⊕ Σ _ : ι, I × I`. -/
+/-- The radial deformation of the cells, at time {lean}`t`, on {lean}`X ⊕ Σ _ : ι, I × I`. -/
 private def deformSum (t : I) : X ⊕ (Σ _ : ι, I × I) → X ⊕ (Σ _ : ι, I × I) :=
   Sum.map id fun q => ⟨q.1, radialPush t q.2⟩
 
@@ -528,8 +541,8 @@ private lemma mk_deformSum_cellNormalize (t : I) (a : X ⊕ Σ _ : ι, I × I) :
     rw [h, mk_cellNormalize]
     simp [deformSum, radialPush_of_notMem hq]
 
-/-- The radial deformation of the cells, at time `t`: points of `X` are fixed, and each cell is
-deformed by `unitInterval.radialPush t`. -/
+/-- The radial deformation of the cells, at time {lean}`t`: points of {lean}`X` are fixed, and each
+cell is deformed by {lean}`unitInterval.radialPush t`. -/
 private def deform (t : I) : TwoCellAttachment γ → TwoCellAttachment γ :=
   Quotient.lift (fun a => mk γ (deformSum t a)) fun a b hab => by
     rw [← mk_deformSum_cellNormalize, ← mk_deformSum_cellNormalize t b]
@@ -548,7 +561,7 @@ private lemma deform_zero (z : TwoCellAttachment γ) : deform 0 z = z := by
   | incl y => rfl
   | cell i q => rw [deform_cell, radialPush_zero]
 
-/-- At time `1` the radial deformation sends every point other than the centres into `X`. -/
+/-- At time $`1` the radial deformation sends every point other than the centres into {lean}`X`. -/
 private lemma deform_one_mem_range_incl {z : TwoCellAttachment γ} (hz : z ∉ centres γ) :
     deform 1 z ∈ range (incl γ) := by
   induction z using ind with
@@ -588,7 +601,7 @@ private lemma continuous_deform :
   exact hcont.comp_continuous (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))
     fun p => ⟨trivial, p.2.property⟩
 
-/-- At time `1` the radial deformation retracts the complement of the centres onto `X`. -/
+/-- At time $`1` the radial deformation retracts the complement of the centres onto {lean}`X`. -/
 private def retraction : C(↥(centres γ)ᶜ, X) :=
   ⟨fun z => isClosedEmbedding_incl.isEmbedding.toHomeomorph.symm
       ⟨deform 1 z.val, deform_one_mem_range_incl z.property⟩,
@@ -616,8 +629,8 @@ private lemma image_cell_inter_compl_centres (i : ι) :
     rintro ⟨j, h⟩
     exact hqc ((cell_eq_cell_iff hq).1 h).2.symm
 
-/-- **Attaching 2-cells induces a surjection on fundamental groups.** Every loop in the space with
-the 2-cells attached is homotopic to a loop in `X`. -/
+/-- *Attaching 2-cells induces a surjection on fundamental groups.* Every loop in the space with
+the 2-cells attached is homotopic to a loop in {lean}`X`. -/
 theorem surjective_map_incl : Function.Surjective (FundamentalGroup.map (incl γ) x) := by
   have hT : IsOpen (Ioo 0 1 ×ˢ Ioo 0 1 : Set (I × I)) := isOpen_Ioo.prod isOpen_Ioo
   have hxU : incl γ x ∈ (centres γ)ᶜ := fun ⟨i, h⟩ =>

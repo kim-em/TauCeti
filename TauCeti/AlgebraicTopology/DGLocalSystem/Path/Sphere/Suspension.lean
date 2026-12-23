@@ -9,60 +9,67 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.CellularComparison
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Sphere.Basic
 public import TauCeti.AlgebraicTopology.Homotopy.LoopSpace.Suspension
 import TauCeti.Algebra.Module.Equiv.SpanSingleton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The homology suspension of the loops of a sphere
 
-Let `Sⁿ`, `n = m + 2`, be the unit sphere of a Euclidean space, with its CW structure of one
-`0`-cell, the pole `b`, and one `n`-cell, whose characteristic map read on the cube is
-`TauCeti.sphereCubeMap`. It collapses the boundary of the cube to `b`, so it is a relative cycle
-of `(Sⁿ, {b})` (`TauCeti.sphereCubeCycle`), and its class generates:
-`r ↦ r • [χ]` is a bijection from `k` onto `Hₙ(Sⁿ, {b}; k)`
-(`TauCeti.bijective_smul_homologyπ_sphereCubeCycle`). This is the basis of the cubical cellular
-chains by characteristic cubes (`TauCeti.cellCubeBasis`), for the single top cell, read through the
-identification of the pair of skeleta `(Xⁿ, Xⁿ⁻¹)` with `(Sⁿ, {b})`.
+Let $`S^n`, $`n = m + 2`, be the unit sphere of a Euclidean space, with its CW structure of one
+$`0`-cell, the pole $`b`, and one $`n`-cell, whose characteristic map read on the cube is
+{name}`TauCeti.sphereCubeMap`. It collapses the boundary of the cube to $`b`, so it is a relative
+cycle of $`(S^n, \{b\})` ({forward}`TauCeti.sphereCubeCycle`), and its class generates:
+$`r \mapsto r \cdot [\chi]` is a bijection from $`k` onto $`H_n(S^n, \{b\}; k)`
+({forward}`TauCeti.bijective_smul_homologyπ_sphereCubeCycle`). This is the basis of the cubical
+cellular chains by characteristic cubes ({name}`TauCeti.cellCubeBasis`), for the single top cell,
+read through the identification of the pair of skeleta $`(X^n, X^{n-1})` with $`(S^n, \{b\})`.
 
-The attaching cycle `x` of the top cell (`TauCeti.sphereAttachingCycle`) is the boundary of the
-path cube `σ` of Moore paths from `b` along the characteristic map, whose end points are the
-characteristic cube. So the homology suspension
-`s : H_{n-1}(Ω_b Sⁿ; k) ⟶ Hₙ(Sⁿ, {b}; k)` of the based path fibration
-(`TauCeti.MoorePathFrom.cubicalHomologySuspension`) sends `[x]` to `[χ]`
-(`TauCeti.cubicalHomologySuspension_homologyπ_sphereAttachingCycle`). Since `H_{n-1}(Ω_b Sⁿ; k)` is
-free of rank one on `[x]` (`TauCeti.bijective_smul_homologyπ_sphereAttachingCycle`), the suspension
-is bijective in this degree (`TauCeti.bijective_cubicalHomologySuspension_sphere`).
+The attaching cycle $`x` of the top cell ({name}`TauCeti.sphereAttachingCycle`) is the boundary of
+the path cube $`\sigma` of Moore paths from $`b` along the characteristic map, whose end points are
+the characteristic cube. So the homology suspension
+$`s : H_{n-1}(\Omega_b S^n; k) \longrightarrow H_n(S^n, \{b\}; k)` of the based path fibration
+({name}`TauCeti.MoorePathFrom.cubicalHomologySuspension`) sends $`[x]` to $`[\chi]`
+({forward}`TauCeti.cubicalHomologySuspension_homologyπ_sphereAttachingCycle`). Since
+$`H_{n-1}(\Omega_b S^n; k)` is free of rank one on $`[x]`
+({name}`TauCeti.bijective_smul_homologyπ_sphereAttachingCycle`), the suspension is bijective in this
+degree ({forward}`TauCeti.bijective_cubicalHomologySuspension_sphere`).
 
-Every `(n - 1)`-cycle `z` of the loops is homologous to a multiple `a x` of the attaching cycle
-(`TauCeti.exists_smul_sphereAttachingChain_add_cubicalChainDifferential_eq`). The suspension
-computes the coefficient `a` geometrically: `[z] = a [x]` exactly when `s[z] = a [χ]`
-(`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff`), exactly when minus the sweep of
-`z`, the chain of the points `ω d (t · length (ω d))` of the loops `ω d` of `z`, represents `a [χ]`
-(`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative`). So `a` is
-a unit of `k` exactly when the sweep of `z` represents a generator of `Hₙ(Sⁿ, {b}; k)`: a statement
-about chains of the sphere alone, with no loops left in it.
+Every $`(n - 1)`-cycle $`z` of the loops is homologous to a multiple $`a x` of the attaching cycle
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.SphereResolution")}`TauCeti.exists_smul_sphereAttachingChain_add_cubicalChainDifferential_eq`).
+The suspension computes the coefficient $`a` geometrically: $`[z] = a [x]` exactly when
+$`s[z] = a [\chi]` ({forward}`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff`),
+exactly when minus the sweep of $`z`, the chain of the points
+$`\omega(d)(t \cdot \operatorname{length}(\omega(d)))` of the loops $`\omega d` of $`z`, represents
+$`a [\chi]`
+({forward}`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative`).
+So $`a` is a unit of $`k` exactly when the sweep of $`z` represents a generator of
+$`H_n(S^n, \{b\}; k)`: a statement about chains of the sphere alone, with no loops left in it.
 
-For instance, the entry of the Barraud–Cornea cocycle of the height function on `Sⁿ`, evaluated
-into the loops at the pole, is an `(n - 1)`-cycle of loops, and these results reduce the question
+For instance, the entry of the Barraud–Cornea cocycle of the height function on $`S^n`, evaluated
+into the loops at the pole, is an $`(n - 1)`-cycle of loops, and these results reduce the question
 whether its coefficient on the attaching cycle is a unit to the class of its sweep in
-`Hₙ(Sⁿ, {b}; k)`.
+$`H_n(S^n, \{b\}; k)`.
 
 ## Main definitions
 
-* `TauCeti.sphereCubeCycle h k`: the relative cycle of the characteristic cube in `(Sⁿ, {b})`.
+* {forward}`TauCeti.sphereCubeCycle` applied to $`h` and $`k`: the relative cycle of the
+  characteristic cube in $`(S^n, \{b\})`.
 
 ## Main results
 
-* `TauCeti.bijective_smul_homologyπ_sphereCubeCycle`: `Hₙ(Sⁿ, {b}; k)` is free of rank one on the
-  class of the characteristic cube.
-* `TauCeti.cubicalHomologySuspension_homologyπ_sphereAttachingCycle`: the suspension of the
+* {forward}`TauCeti.bijective_smul_homologyπ_sphereCubeCycle`: $`H_n(S^n, \{b\}; k)` is free of rank
+  one on the class of the characteristic cube.
+* {forward}`TauCeti.cubicalHomologySuspension_homologyπ_sphereAttachingCycle`: the suspension of the
   attaching cycle is the class of the characteristic cube.
-* `TauCeti.bijective_cubicalHomologySuspension_sphere`: the suspension
-  `H_{n-1}(Ω_b Sⁿ; k) ⟶ Hₙ(Sⁿ, {b}; k)` is bijective.
-* `TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative`: the
-  coefficient of a cycle of loops on the attaching cycle is minus the coordinate of its sweep.
+* {forward}`TauCeti.bijective_cubicalHomologySuspension_sphere`: the suspension
+  $`H_{n-1}(\Omega_b S^n; k) \longrightarrow H_n(S^n, \{b\}; k)` is bijective.
+* {forward}`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative`:
+  the coefficient of a cycle of loops on the attaching cycle is minus the coordinate of its sweep.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   Chapter IV.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4 (the path-loop fibration of the
@@ -90,15 +97,15 @@ theorem mapsTo_sphereCubeMap :
 
 variable (k : Type) [CommRing k]
 
-/-- The relative cycle of the characteristic cube of the top cell of `Sⁿ` in the pair
-`(Sⁿ, {b})`. -/
+/-- The relative cycle of the characteristic cube of the top cell of $`S^n` in the pair
+$`(S^n, \{b\})`. -/
 def sphereCubeCycle :
     ((TopPair.ofSubset ({spherePolePoint h} : Set (TopCat.of Sph))).cubicalChainComplex k).cycles
       (m + 2) :=
   TopPair.cubicalCycleOfCube k (P := TopPair.ofSubset ({spherePolePoint h} : Set (TopCat.of Sph)))
     (sphereCubeMap h) (mapsTo_sphereCubeMap h)
 
-/-- The underlying chain of `TauCeti.sphereCubeCycle` is the characteristic cube. -/
+/-- The underlying chain of {name}`TauCeti.sphereCubeCycle` is the characteristic cube. -/
 @[simp]
 theorem iCycles_sphereCubeCycle :
     (((TopPair.ofSubset ({spherePolePoint h} : Set (TopCat.of Sph))).cubicalChainComplex
@@ -106,7 +113,7 @@ theorem iCycles_sphereCubeCycle :
       TopPair.cubicalChainOfCube k (sphereCubeMap h) :=
   TopPair.iCycles_cubicalCycleOfCube ..
 
-/-- The characteristic cube represents the class of `TauCeti.sphereCubeCycle`. -/
+/-- The characteristic cube represents the class of {name}`TauCeti.sphereCubeCycle`. -/
 theorem isCubicalRepresentative_ofCube_sphereCubeMap :
     (TopPair.ofSubset ({spherePolePoint h} : Set (TopCat.of Sph))).IsCubicalRepresentative k
       (NormalizedCubicalChain.ofCube Sph k (sphereCubeMap h))
@@ -117,7 +124,8 @@ theorem isCubicalRepresentative_ofCube_sphereCubeMap :
       Set (TopCat.of Sph))) (sphereCubeMap h)).trans
         (TopPair.iCycles_cubicalCycleOfCube k _ (mapsTo_sphereCubeMap h)).symm, rfl⟩
 
-/-- The pair `(Xⁿ, Xⁿ⁻¹)` of the two skeleta of the CW structure of `Sⁿ` is the pair `(Sⁿ, {b})`. -/
+/-- The pair $`(X^n, X^{n-1})` of the two skeleta of the CW structure of $`S^n` is the pair
+$`(S^n, \{b\})`. -/
 private def sphereSkeletonPairIso :
     letI := TopCat.sphereRelCWComplex h
     skeletonPair (univ : Set Sph) (m + 2) ≅
@@ -130,7 +138,7 @@ private def sphereSkeletonPairIso :
     (fun x ↦ by rw [TopCat.skeletonLT_sphereRelCWComplex (n := m + 2) h (by omega) le_rfl])
 
 /-- The characteristic cube of the top cell, as a cube of the CW complex, is
-`TauCeti.sphereCubeMap`. -/
+{name}`TauCeti.sphereCubeMap`. -/
 private theorem cellCube_eq_sphereCubeMap :
     letI := TopCat.sphereRelCWComplex h
     letI := TopCat.uniqueCellSphereRelCWComplex h (n := m + 2) (by omega)
@@ -140,8 +148,8 @@ private theorem cellCube_eq_sphereCubeMap :
   ext d
   rw [cellCube_apply, sphereCubeMap_apply, sigmaCellMap_apply]
 
-/-- The map of pairs `(Xⁿ, Xⁿ⁻¹) ≅ (Sⁿ, {b})` carries the basis vector of the top cell to the class
-of the characteristic cube. -/
+/-- The map of pairs $`(X^n, X^{n-1}) \cong (S^n, \{b\})` carries the basis vector of the top cell
+to the class of the characteristic cube. -/
 private theorem homologyMap_sphereSkeletonPairIso_cellCubeBasis :
     letI := TopCat.sphereRelCWComplex h
     letI := TopCat.uniqueCellSphereRelCWComplex h (n := m + 2) (by omega)
@@ -162,10 +170,11 @@ private theorem homologyMap_sphereSkeletonPairIso_cellCubeBasis :
   rw [NormalizedCubicalChain.map_ofCube, hcube]
   exact isCubicalRepresentative_ofCube_sphereCubeMap h k
 
-/-- **The relative homology `Hₙ(Sⁿ, {b}; k)` is free of rank one on the class of the characteristic
-cube.** For the sphere `Sⁿ`, `n = m + 2`, and a commutative ring `k`, `r ↦ r • [χ]` is a bijection
-from `k` onto the relative normalized cubical homology of `(Sⁿ, {b})`, where `χ` is the
-characteristic cube of the top cell (`TauCeti.sphereCubeCycle`). -/
+/-- *The relative homology $`H_n(S^n, \{b\}; k)` is free of rank one on the class of the
+characteristic cube.* For the sphere $`S^n`, $`n = m + 2`, and a commutative ring {lean}`k`,
+$`r \mapsto r \cdot [\chi]` is a bijection from {lean}`k` onto the relative normalized cubical
+homology of $`(S^n, \{b\})`, where $`\chi` is the characteristic cube of the top cell
+({name}`TauCeti.sphereCubeCycle`). -/
 theorem bijective_smul_homologyπ_sphereCubeCycle :
     Function.Bijective fun r : k ↦ r • (((TopPair.ofSubset ({spherePolePoint h} :
       Set (TopCat.of Sph))).cubicalChainComplex k).homologyπ (m + 2)).hom
@@ -187,11 +196,12 @@ theorem bijective_smul_homologyπ_sphereCubeCycle :
   rw [hfun]
   exact e.bijective.comp hB
 
-/-- **The suspension of the attaching cycle is the class of the characteristic cube.** For the
-sphere `Sⁿ`, `n = m + 2`, the homology suspension `H_{n-1}(Ω_b Sⁿ; k) ⟶ Hₙ(Sⁿ, {b}; k)` sends the
-class of the attaching cycle `x` of the top cell (`TauCeti.sphereAttachingCycle`) to the class of
-the characteristic cube (`TauCeti.sphereCubeCycle`): `x` bounds the path cube, whose end points are
-the characteristic cube. -/
+/-- *The suspension of the attaching cycle is the class of the characteristic cube.* For the sphere
+$`S^n`, $`n = m + 2`, the homology suspension
+$`H_{n-1}(\Omega_b S^n; k) \longrightarrow H_n(S^n, \{b\}; k)` sends the class of the attaching
+cycle $`x` of the top cell ({name}`TauCeti.sphereAttachingCycle`) to the class of the characteristic
+cube ({name}`TauCeti.sphereCubeCycle`): $`x` bounds the path cube, whose end points are the
+characteristic cube. -/
 @[simp]
 theorem cubicalHomologySuspension_homologyπ_sphereAttachingCycle :
     (MoorePathFrom.cubicalHomologySuspension Sph (spherePolePoint h) k m).hom
@@ -213,10 +223,11 @@ theorem cubicalHomologySuspension_homologyπ_sphereAttachingCycle :
     (spherePathCube h)).trans (congrArg (NormalizedCubicalChain.ofCube Sph k) hcube)
   exact heq ▸ isCubicalRepresentative_ofCube_sphereCubeMap h k
 
-/-- **The homology suspension of the loops of a sphere is bijective in degree `n - 1`.** For the
-sphere `Sⁿ`, `n = m + 2`, the homology suspension `H_{n-1}(Ω_b Sⁿ; k) ⟶ Hₙ(Sⁿ, {b}; k)` is a
-bijection: both sides are free of rank one, on the class of the attaching cycle and on the class of
-the characteristic cube, and the suspension matches the two generators. -/
+/-- *The homology suspension of the loops of a sphere is bijective in degree $`n - 1`.* For the
+sphere $`S^n`, $`n = m + 2`, the homology suspension
+$`H_{n-1}(\Omega_b S^n; k) \longrightarrow H_n(S^n, \{b\}; k)` is a bijection: both sides are free
+of rank one, on the class of the attaching cycle and on the class of the characteristic cube, and
+the suspension matches the two generators. -/
 theorem bijective_cubicalHomologySuspension_sphere :
     Function.Bijective
       (MoorePathFrom.cubicalHomologySuspension Sph (spherePolePoint h) k m).hom := by
@@ -233,10 +244,10 @@ theorem bijective_cubicalHomologySuspension_sphere :
   rw [hcomp] at h₂
   exact (Function.Bijective.of_comp_iff _ h₁).1 h₂
 
-/-- **The coefficient on the attaching cycle is read off by the suspension.** For an
-`(n - 1)`-cycle `z` of the Moore loops of `Sⁿ` at the pole and a scalar `a`, the class of `z` is `a`
-times the class of the attaching cycle exactly when its suspension is `a` times the class of the
-characteristic cube. -/
+/-- *The coefficient on the attaching cycle is read off by the suspension.* For an $`(n - 1)`-cycle
+{lean}`z` of the Moore loops of $`S^n` at the pole and a scalar {lean}`a`, the class of {lean}`z` is
+{lean}`a` times the class of the attaching cycle exactly when its suspension is {lean}`a` times the
+class of the characteristic cube. -/
 theorem homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff
     (z : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).cycles (m + 1)) (a : k) :
@@ -254,11 +265,12 @@ theorem homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff
     ← map_smul (MoorePathFrom.cubicalHomologySuspension Sph (spherePolePoint h) k m).hom]
   exact (bijective_cubicalHomologySuspension_sphere h k).1.eq_iff.symm
 
-/-- **The coefficient on the attaching cycle is the coordinate of the sweep.** For an
-`(n - 1)`-cycle `z` of the Moore loops of `Sⁿ` at the pole and a scalar `a`, the class of `z` is `a`
-times the class of the attaching cycle exactly when minus the sweep of `z`, the end points of the
-cone on `z` along the truncation of Moore paths (`TauCeti.MoorePathFrom.endpoint_cone_apply`),
-represents `a` times the class of the characteristic cube in `Hₙ(Sⁿ, {b}; k)`. -/
+/-- *The coefficient on the attaching cycle is the coordinate of the sweep.* For an $`(n - 1)`-cycle
+{lean}`z` of the Moore loops of $`S^n` at the pole and a scalar {lean}`a`, the class of {lean}`z` is
+{lean}`a` times the class of the attaching cycle exactly when minus the sweep of {lean}`z`, the end
+points of the cone on {lean}`z` along the truncation of Moore paths
+({name}`TauCeti.MoorePathFrom.endpoint_cone_apply`), represents {lean}`a` times the class of the
+characteristic cube in $`H_n(S^n, \{b\}; k)`. -/
 theorem homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_isCubicalRepresentative
     (z : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).cycles (m + 1)) (a : k) :

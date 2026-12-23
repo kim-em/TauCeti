@@ -8,14 +8,17 @@ module
 public import TauCeti.AlgebraicTopology.DoldKan.SimplexChainMap.Basic
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.SimplicialGroup.Basic
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplicial module of simplex chain maps
 
 The normalized-chain description of Dold–Kan carries a module structure: add chain maps
 and multiply them by scalars pointwise. Pullback along simplicial operators is linear.
-We bundle these operations into `CochainComplex.simplexChainModule`, whose underlying
-simplicial set is the existing `CochainComplex.simplexChainMaps`.
+We bundle these operations into {forward}`CochainComplex.simplexChainModule`, whose underlying
+simplicial set is the existing {name}`CochainComplex.simplexChainMaps`.
 
 In particular the explicit chain-map model is a Kan complex, by the theorem that the
 underlying simplicial set of a simplicial module is Kan. The coface-vanishing criterion
@@ -24,8 +27,8 @@ it allows normalization calculations without unfolding the simplicial module.
 
 ## References
 
-* P. Goerss and J. Jardine, *Simplicial Homotopy Theory*, Chapter III, §2.
-* J. Lurie, *Higher Algebra*, §1.2.3 and Remark 1.3.1.12.
+* P. Goerss and J. Jardine, _Simplicial Homotopy Theory_, Chapter III, §2.
+* J. Lurie, _Higher Algebra_, §1.2.3 and Remark 1.3.1.12.
 -/
 
 public noncomputable section

@@ -9,16 +9,19 @@ public import Mathlib.AlgebraicTopology.DoldKan.Equivalence
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.MooreComplex
 public import TauCeti.Algebra.Homology.Embedding.TruncLE
 
+set_option doc.verso true
+
 /-!
 # Homotopy groups under Dold–Kan
 
-The underlying Kan complex of the Dold–Kan simplicial module associated to a chain complex
-has the homology of that complex as its homotopy groups. The comparisons are natural in
-chain maps, including the bijection between path components and degree-zero homology.
-For a cochain complex `K`, good truncation gives the corresponding formula
-`πₙ(Γ(τ≥0 K), 0) ≃ H⁻ⁿ(K)`. Degree zero uses cycles rather than all of `K.X 0`.
-For commutative rings this is the mapping object of `TauCeti.cochainToSSet` and the
-simplicial enrichment of a differential graded category.
+The underlying Kan complex of the Dold–Kan simplicial module associated to a chain complex has the
+homology of that complex as its homotopy groups. The comparisons are natural in chain maps,
+including the bijection between path components and degree-zero homology. For a cochain complex
+$`K`, good truncation gives the corresponding formula
+$`\pi_n(\Gamma(\tau\ge0 K), 0) \simeq H^{-n}(K)`. Degree zero uses cycles rather than all of
+{name}`HomologicalComplex.X` applied to $`K` and $`0`. For commutative rings this is the mapping
+object of {name (scope := "TauCeti.AlgebraicTopology.DoldKan.Cochain")}`TauCeti.cochainToSSet` and
+the simplicial enrichment of a differential graded category.
 
 The construction combines the simplicial-module Moore comparison with the counit of
 Joël Riou's abelian Dold–Kan equivalence in Mathlib. This identifies homotopy groups with
@@ -26,8 +29,8 @@ the original complex, rather than the normalized Moore complex of its denormaliz
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Chapter III, §2.
-* J. Lurie, *Higher Algebra*, Remark 1.3.1.12.
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Chapter III, §2.
+* J. Lurie, _Higher Algebra_, Remark 1.3.1.12.
 -/
 
 public noncomputable section
@@ -154,7 +157,7 @@ namespace CochainComplex
 variable {R : Type*} [Ring R] (K : CochainComplex (ModuleCat.{u} R) ℤ)
 
 /-- Positive homotopy groups of the Dold–Kan good truncation of a cochain complex are
-its negative cohomology groups. Chain degree `n + 1` corresponds to cochain degree `-(n + 1)`. -/
+its negative cohomology groups. Chain degree $`n + 1` corresponds to cochain degree $`-(n + 1)`. -/
 def doldKanPiAddEquivHomology (n : ℕ) :
     Additive (SSet.KanComplex.π (n + 1)
       (Idempotents.DoldKan.Γ.obj (K.truncLE' ComplexShape.embeddingDownNat) ⋙

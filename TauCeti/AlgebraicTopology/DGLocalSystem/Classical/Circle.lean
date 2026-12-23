@@ -10,42 +10,46 @@ public import Mathlib.Topology.Covering.FundamentalGroupCircle
 public import TauCeti.Algebra.Polynomial.Laurent.MonoidAlgebra
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.GroupRing
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # DG local systems on the circle with homology in degree zero
 
-Let `S¹ = AddCircle p` with a basepoint `a`, and let `R` be a commutative ring. The fundamental
-group `π₁(S¹, a)` is infinite cyclic, through the winding number (`AddCircle.windingNumberIso`),
-so its group ring is the ring of Laurent polynomials `R[T;T⁻¹]`, the class of winding number `n`
-going to `T ^ n` (`TauCeti.monoidAlgebraRingEquivLaurentPolynomial`). Hence:
+Let $`S^1 = \operatorname{AddCircle}(p)` with a basepoint $`a`, and let $`R` be a commutative ring.
+The fundamental group $`\pi_1(S^1, a)` is infinite cyclic, through the winding number
+({name}`AddCircle.windingNumberIso`), so its group ring is the ring of Laurent polynomials
+$`R[T;T^{-1}]`, the class of winding number $`n` going to $`T^n`
+({name}`TauCeti.monoidAlgebraRingEquivLaurentPolynomial`). Hence:
 
-* the DG local systems on the circle over `C_*(Ω_a S¹; R)` whose homology is concentrated in
-  degree zero, in the derived category, are the modules over `R[T;T⁻¹]`
-  (`AddCircle.dgLocalSystemDerivedEquivalenceModuleCat`); the module of a DG local system
-  is its homology `H^0` in degree zero
-  (`AddCircle.dgLocalSystemDerivedEquivalenceModuleCatObjIso`), on which `T ^ n` acts
-  through the monodromy representation `cohomologyGradingRepresentation 0` as the class of winding
-  number `n` (`TauCeti.T_smul_eq_asModuleEquiv_symm_rho` with `e = AddCircle.windingNumberIso a`),
-  that is, as right multiplication by the class in `H₀(Ω_a S¹; R)` of a loop of winding number
-  `-n`;
-* the DG local system of the path fibration `P_a S¹ → S¹`, the chains on the Moore loops at `a`
-  acted on by concatenation, gives the regular module `R[T;T⁻¹]`
-  (`AddCircle.dgLocalSystemDerivedEquivalenceModuleCatPathFibrationIso`), `T ^ n` corresponding to
-  the homology class of a loop of winding number `-n`
-  (`AddCircle.coe_dgLocalSystemDerivedEquivalenceModuleCatObjIso_hom_pathFibrationIso_inv_T`).
+* the DG local systems on the circle over $`C_*(\Omega_a S^1; R)` whose homology is concentrated in
+  degree zero, in the derived category, are the modules over $`R[T;T^{-1}]`
+  ({forward}`AddCircle.dgLocalSystemDerivedEquivalenceModuleCat`); the module of a DG local system
+  is its homology $`H^0` in degree zero
+  ({forward}`AddCircle.dgLocalSystemDerivedEquivalenceModuleCatObjIso`), on which $`T^n` acts
+  through the monodromy representation $`\operatorname{cohomologyGradingRepresentation}(0)` as the
+  class of winding number $`n` ({name}`TauCeti.T_smul_eq_asModuleEquiv_symm_rho` with $`e` taken to
+  be {name}`AddCircle.windingNumberIso` at $`a`), that is, as right multiplication by the class in
+  $`H_0(\Omega_a S^1; R)` of a loop of winding number $`-n`;
+* the DG local system of the path fibration $`P_a S^1 \to S^1`, the chains on the Moore loops at
+  $`a` acted on by concatenation, gives the regular module $`R[T;T^{-1}]`
+  ({forward}`AddCircle.dgLocalSystemDerivedEquivalenceModuleCatPathFibrationIso`), $`T^n`
+  corresponding to the homology class of a loop of winding number $`-n`
+  ({forward}`AddCircle.coe_dgLocalSystemDerivedEquivalenceModuleCatObjIso_hom_pathFibrationIso_inv_T`).
 
 This is the general statement for path-connected spaces
-(`TauCeti.dgLocalSystemDerivedEquivalenceModuleCat`) and for aspherical ones
-(`TauCeti.dgLocalSystemDerivedEquivalenceModuleCatPathFibrationIso`), read through the winding
+({name}`TauCeti.dgLocalSystemDerivedEquivalenceModuleCat`) and for aspherical ones
+({name}`TauCeti.dgLocalSystemDerivedEquivalenceModuleCatPathFibrationIso`), read through the winding
 number. The circle is aspherical, so the loop chains have no homology outside degree zero.
 
 ## Main definitions
 
-* `AddCircle.dgLocalSystemDerivedEquivalenceModuleCat`: DG local systems on the circle with
-  homology in degree zero are modules over `R[T;T⁻¹]`.
-* `AddCircle.dgLocalSystemDerivedEquivalenceModuleCatObjIso`: the module of a DG local
+* {forward}`AddCircle.dgLocalSystemDerivedEquivalenceModuleCat`: DG local systems on the circle with
+  homology in degree zero are modules over $`R[T;T^{-1}]`.
+* {forward}`AddCircle.dgLocalSystemDerivedEquivalenceModuleCatObjIso`: the module of a DG local
   system is its homology in degree zero.
-* `AddCircle.dgLocalSystemDerivedEquivalenceModuleCatPathFibrationIso`: the path fibration
+* {forward}`AddCircle.dgLocalSystemDerivedEquivalenceModuleCatPathFibrationIso`: the path fibration
   gives the regular module.
 
 ## References
@@ -67,14 +71,14 @@ universe w
 
 variable {p : ℝ} [Fact (0 < p)] (R : Type) [CommRing R] (a : AddCircle p)
 
-/-- **DG local systems on the circle with homology in degree zero are modules over the Laurent
-polynomials**: the full subcategory of the derived category of DG local systems over
-`C_*(Ω_a S¹; R)` whose homology is concentrated in degree zero is equivalent to the category of
-modules over `R[T;T⁻¹]`. On the module `H^0(𝓕)` of a DG local system `𝓕`, `T ^ n` acts through
-the monodromy representation as the class of winding number `n`, that is, as right multiplication
-by the class of a loop of winding number `-n`
-(`AddCircle.dgLocalSystemDerivedEquivalenceModuleCatObjIso`,
-`TauCeti.T_smul_eq_asModuleEquiv_symm_rho`). -/
+/-- *DG local systems on the circle with homology in degree zero are modules over the Laurent
+polynomials*: the full subcategory of the derived category of DG local systems over
+$`C_*(\Omega_a S^1; R)` whose homology is concentrated in degree zero is equivalent to the category
+of modules over {lean}`R[T;T⁻¹]`. On the module $`H^0(\mathcal{F})` of a DG local system
+$`\mathcal{F}`, $`T^n` acts through the monodromy representation as the class of winding number
+$`n`, that is, as right multiplication by the class of a loop of winding number $`-n`
+({forward}`AddCircle.dgLocalSystemDerivedEquivalenceModuleCatObjIso`,
+{name}`TauCeti.T_smul_eq_asModuleEquiv_symm_rho`). -/
 def dgLocalSystemDerivedEquivalenceModuleCat :
     (HasCohomologyConcentratedInDegreeZero.{0, w} R (X := TopCat.of (AddCircle p)) a
       ).FullSubcategory ≌
@@ -84,7 +88,8 @@ def dgLocalSystemDerivedEquivalenceModuleCat :
       (monoidAlgebraRingEquivLaurentPolynomial R (AddCircle.windingNumberIso a)).symm)
 
 /-- The functor of the equivalence on the circle is the one for path-connected spaces followed by
-restriction of scalars along the identification of `R[T;T⁻¹]` with the group ring of `π₁(S¹, a)`. -/
+restriction of scalars along the identification of {lean}`R[T;T⁻¹]` with the group ring of
+$`\pi_1(S^1, a)`. -/
 theorem dgLocalSystemDerivedEquivalenceModuleCat_functor :
     (dgLocalSystemDerivedEquivalenceModuleCat.{w} R a).functor =
       (TauCeti.dgLocalSystemDerivedEquivalenceModuleCat.{0, w} R _).functor ⋙
@@ -93,12 +98,12 @@ theorem dgLocalSystemDerivedEquivalenceModuleCat_functor :
   Equivalence.trans_functor _ _
 
 variable {R a} in
-/-- **The module of a DG local system on the circle is its homology in degree zero**: for a DG
-local system `𝓕` with homology concentrated in degree zero, the module over `R[T;T⁻¹]` it
-corresponds to is the homology `H^0(𝓕)`, a module over the group ring of `π₁(S¹, a)` through the
-monodromy representation (`TauCeti.dgLocalSystemDerivedEquivalenceModuleCatObjIso`), on which
-`T ^ n` acts as the class of winding number `n`
-(`TauCeti.T_smul_eq_asModuleEquiv_symm_rho`). -/
+/-- *The module of a DG local system on the circle is its homology in degree zero*: for a DG local
+system $`\mathcal{F}` with homology concentrated in degree zero, the module over {lean}`R[T;T⁻¹]` it
+corresponds to is the homology $`H^0(\mathcal{F})`, a module over the group ring of $`\pi_1(S^1, a)`
+through the monodromy representation
+({name}`TauCeti.dgLocalSystemDerivedEquivalenceModuleCatObjIso`), on which $`T^n` acts as the class
+of winding number $`n` ({name}`TauCeti.T_smul_eq_asModuleEquiv_symm_rho`). -/
 def dgLocalSystemDerivedEquivalenceModuleCatObjIso
     (M : DGLocalSystem.{w} (TopCat.of (AddCircle p)) a R)
     (hM : HasCohomologyConcentratedInDegreeZero R (X := TopCat.of (AddCircle p)) a
@@ -110,11 +115,12 @@ def dgLocalSystemDerivedEquivalenceModuleCatObjIso
           (Rep.of (M.isDGRightModule.cohomologyGradingRepresentation 0))) :=
   (ModuleCat.restrictScalars _).mapIso (TauCeti.dgLocalSystemDerivedEquivalenceModuleCatObjIso M hM)
 
-/-- **The path fibration of the circle gives the regular module**: the DG local system at `a` of
-the inclusion of `a`, the chains on the fibre of the path fibration `P_a S¹ → S¹`, corresponds to
-the module `R[T;T⁻¹]` over itself. `T ^ n` corresponds to the homology class of a loop of winding
-number `-n`
-(`AddCircle.coe_dgLocalSystemDerivedEquivalenceModuleCatObjIso_hom_pathFibrationIso_inv_T`). -/
+/-- *The path fibration of the circle gives the regular module*: the DG local system at {lean}`a` of
+the inclusion of {lean}`a`, the chains on the fibre of the path fibration $`P_a S^1 \to S^1`,
+corresponds to the module {lean}`R[T;T⁻¹]` over itself. $`T^n` corresponds to the homology class of
+a loop of winding number $`-n`
+({forward}`AddCircle.coe_dgLocalSystemDerivedEquivalenceModuleCatObjIso_hom_pathFibrationIso_inv_T`).
+-/
 def dgLocalSystemDerivedEquivalenceModuleCatPathFibrationIso :
     (dgLocalSystemDerivedEquivalenceModuleCat R a).functor.obj
         ⟨_, hasCohomologyConcentratedInDegreeZero_Q_obj_pathFibration
@@ -129,8 +135,8 @@ def dgLocalSystemDerivedEquivalenceModuleCatPathFibrationIso :
     ModuleCat.restrictScalarsIsoOfEquiv
       (monoidAlgebraRingEquivLaurentPolynomial R (AddCircle.windingNumberIso a)).symm
 
-/-- `T ^ n` corresponds to the image under `TauCeti.fibrationLocalSystemSubtypeValSelfIso` of the
-homology class of a loop of winding number `-n`. -/
+/-- $`T^n` corresponds to the image under {name}`TauCeti.fibrationLocalSystemSubtypeValSelfIso` of
+the homology class of a loop of winding number $`-n`. -/
 theorem coe_dgLocalSystemDerivedEquivalenceModuleCatObjIso_hom_pathFibrationIso_inv_T (n : ℤ) :
     (((fibrationLocalSystem R (ContinuousMap.subtypeVal ({a} : Set (TopCat.of (AddCircle p))))
           a).isDGRightModule.cohomologyGradingRepresentation 0).asModuleEquiv

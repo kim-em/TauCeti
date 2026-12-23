@@ -16,41 +16,49 @@ import TauCeti.AlgebraicTopology.SimplicialSet.Cochains.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.Homology.Basic
 import TauCeti.AlgebraicTopology.SimplicialSet.StdSimplex
 import TauCeti.Data.Finset.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The simplices of the Dold–Kan construction
 
-Let `L` be a chain complex in an abelian category `C` with coproducts, and `R` an object of `C`.
-Maps `R ⟶ (Γ L) _⦋n⦌` into the `n`-simplices of the Dold–Kan simplicial object `Γ L` are the chain
-maps from the simplicial chains `Δ[n].chainComplex R` of the standard simplex to `L` that vanish
-on degeneracies, that is, the chain maps out of the normalized chains of `Δ[n]` with coefficients
-in `R`. This follows from the Yoneda lemma, the adjunction between `[n] ↦ ∐_{X _⦋n⦌} R` and
-`Hom(R, -)`, the Dold–Kan equivalence and the description of the normalized Moore complex as a
-retract of the alternating face map complex.
+Let $`L` be a chain complex in an abelian category $`C` with coproducts, and $`R` an object of $`C`.
+Maps $`R \longrightarrow (\Gamma L)_{[n]}` into the $`n`-simplices of the Dold–Kan simplicial object
+$`\Gamma L` are the chain maps from the simplicial chains
+$`\operatorname{chainComplex}(\Delta[n], R)` of the standard simplex to $`L` that vanish on
+degeneracies, that is, the chain maps out of the normalized chains of $`\Delta[n]` with coefficients
+in $`R`. This follows from the Yoneda lemma, the adjunction between
+$`[n] \mapsto \coprod_{X_{[n]}} R` and $`\operatorname{Hom}(R, -)`, the Dold–Kan equivalence and the
+description of the normalized Moore complex as a retract of the alternating face map complex.
 
-For modules over a ring `R`, in the universe of `R`, and `L = τ_{≥ 0} K` the good truncation of a
-cochain complex `K`, take `R` itself as coefficient object. A chain map out of the simplicial
-chains of `Δ[n]` is then a family of elements of `K` indexed by the simplices of `Δ[n]`, and
-vanishing on degeneracies means vanishing on the simplices that are not injective. The injective
-simplices are the increasing enumerations of the nonempty sets `J` of vertices, so these chain
-maps are the families `K.SimplexChainMap n`. Hence the simplicial set `K.simplexChainMaps` of
-chain maps from the normalized chains of the standard simplices to `τ_{≥ 0} K` is the underlying
-simplicial set of `Γ (τ_{≥ 0} K)`: it is the normalized-chain description of the Dold–Kan
-construction on the good truncation.
+For modules over a ring $`R`, in the universe of $`R`, and $`L = \tau_{\ge 0} K` the good truncation
+of a cochain complex $`K`, take $`R` itself as coefficient object. A chain map out of the simplicial
+chains of $`\Delta[n]` is then a family of elements of $`K` indexed by the simplices of
+$`\Delta[n]`, and vanishing on degeneracies means vanishing on the simplices that are not injective.
+The injective simplices are the increasing enumerations of the nonempty sets $`J` of vertices, so
+these chain maps are the families {name}`CochainComplex.SimplexChainMap` of $`K` and $`n`. Hence the
+simplicial set $`\operatorname{simplexChainMaps}(K)` of chain maps from the normalized chains of the
+standard simplices to $`\tau_{\ge 0} K` is the underlying simplicial set of
+$`\Gamma (\tau_{\ge 0} K)`: it is the normalized-chain description of the Dold–Kan construction on
+the good truncation.
 
 ## Main definitions
 
-* `CategoryTheory.Abelian.DoldKan.homΓObjEquiv`: maps `R ⟶ (Γ L) _⦋n⦌` are the chain maps
-  `Δ[n].chainComplex R ⟶ L` vanishing on degeneracies.
-* `CochainComplex.SimplexChainMap.chainComplexHomEquiv`: the families `K.SimplexChainMap n` are
-  the chain maps from the simplicial chains of `Δ[n]` to `τ_{≥ 0} K` vanishing on degeneracies.
-* `CochainComplex.simplexChainMapsIso`: the simplicial set `K.simplexChainMaps` is isomorphic to
-  the underlying simplicial set of `Γ (τ_{≥ 0} K)`.
+* {forward}`CategoryTheory.Abelian.DoldKan.homΓObjEquiv`: maps $`R \longrightarrow (\Gamma L)_{[n]}`
+  are the chain maps $`\operatorname{chainComplex}(\Delta[n], R) \longrightarrow L` vanishing on
+  degeneracies.
+* {forward}`CochainComplex.SimplexChainMap.chainComplexHomEquiv`: the families
+  {name}`CochainComplex.SimplexChainMap` of $`K` and $`n` are the chain maps from the simplicial
+  chains of $`\Delta[n]` to $`\tau_{\ge 0} K` vanishing on degeneracies.
+* {forward}`CochainComplex.simplexChainMapsIso`: the simplicial set
+  {name}`CochainComplex.simplexChainMaps` of $`K` is isomorphic to the underlying simplicial set of
+  $`\Gamma (\tau_{\ge 0} K)`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Section 1.2.3 and Remark 1.3.1.12.
-* P. Goerss and J. Jardine, *Simplicial homotopy theory*, Section III.2.
+* J. Lurie, _Higher Algebra_, Section 1.2.3 and Remark 1.3.1.12.
+* P. Goerss and J. Jardine, _Simplicial homotopy theory_, Section III.2.
 -/
 
 public section
@@ -63,9 +71,10 @@ universe v u
 
 variable {C : Type u} [Category.{v} C] [Abelian C] [HasCoproducts.{v} C]
 
-/-- Maps `R ⟶ (Γ L) _⦋n⦌` into the `n`-simplices of the Dold–Kan construction are the chain maps
-from the simplicial chains of `Δ[n]` with coefficients in `R` to `L` that vanish on
-degeneracies, that is, the chain maps from the normalized chains of `Δ[n]` to `L`. -/
+/-- Maps $`R \longrightarrow (\Gamma L)_{[n]}` into the {lean}`n`-simplices of the Dold–Kan
+construction are the chain maps from the simplicial chains of $`\Delta[n]` with coefficients in
+{lean}`R` to {lean}`L` that vanish on degeneracies, that is, the chain maps from the normalized
+chains of $`\Delta[n]` to {lean}`L`. -/
 noncomputable def homΓObjEquiv (R : C) (L : ChainComplex C ℕ) (n : ℕ) :
     (R ⟶ (Idempotents.DoldKan.Γ.obj L) _⦋n⦌) ≃
       {f : Δ[n].chainComplex R ⟶ L // ∀ m, DegeneraciesVanish
@@ -75,9 +84,9 @@ noncomputable def homΓObjEquiv (R : C) (L : ChainComplex C ℕ) (n : ℕ) :
       (equivalence.toAdjunction.homEquiv _ _).symm.trans <|
         normalizedMooreComplexHomEquiv _ _
 
-/-- `CategoryTheory.Abelian.DoldKan.homΓObjEquiv` is natural: restricting a simplex of `Γ L`
-along `θ : ⦋m⦌ ⟶ ⦋n⦌` corresponds to precomposing its chain map with the chain map induced by
-`Δ[m] ⟶ Δ[n]`. -/
+/-- {name}`CategoryTheory.Abelian.DoldKan.homΓObjEquiv` is natural: restricting a simplex of
+$`\Gamma L` along {lean}`θ : ⦋m⦌ ⟶ ⦋n⦌` corresponds to precomposing its chain map with the chain map
+induced by $`\Delta[m] \longrightarrow \Delta[n]`. -/
 lemma homΓObjEquiv_naturality (R : C) (L : ChainComplex C ℕ) {m n : ℕ} (θ : ⦋m⦌ ⟶ ⦋n⦌)
     (x : R ⟶ (Idempotents.DoldKan.Γ.obj L) _⦋n⦌) :
     (homΓObjEquiv R L m (x ≫ (Idempotents.DoldKan.Γ.obj L).map θ.op)).val =
@@ -111,8 +120,8 @@ variable {R : Type u} [Ring R] {K : CochainComplex (ModuleCat.{u} R) ℤ} {n : �
 
 /-! ### Chain maps out of the simplicial chains of a standard simplex -/
 
-/-- The value of a chain map from the simplicial chains of `Δ[n]` to `τ_{≥ 0} K` on the
-`m`-simplex `α`, as an element of `K` in degree `-m`. -/
+/-- The value of a chain map from the simplicial chains of $`\Delta[n]` to $`\tau_{\ge 0} K` on the
+{lean}`m`-simplex {lean}`α`, as an element of {lean}`K` in degree $`-m`. -/
 private noncomputable def coeff
     (f : Δ[n].chainComplex (ModuleCat.of R R) ⟶ K.truncLE' embeddingDownNat) (m : ℕ)
     (α : Δ[n] _⦋m⦌) : K.X (-(m : ℤ)) :=
@@ -166,8 +175,8 @@ namespace SimplexChainMap
 
 /-! ### From simplex chain maps to chain maps -/
 
-/-- The value of a simplex chain map on an `m`-simplex `α` of `Δ[n]`: its value on the image of
-`α` when `α` is injective, and zero otherwise. -/
+/-- The value of a simplex chain map on an {lean}`m`-simplex {lean}`α` of $`\Delta[n]`: its value on
+the image of {lean}`α` when {lean}`α` is injective, and zero otherwise. -/
 private noncomputable def simplexVal (g : K.SimplexChainMap n) {m : ℕ} (α : Δ[n] _⦋m⦌) :
     K.X (-(m : ℤ)) :=
   (g.map (SSet.stdSimplex.asOrderHom α)).val univ (-(m : ℤ))
@@ -200,8 +209,8 @@ private lemma d_simplexVal (g : K.SimplexChainMap n) {m : ℕ} (α : Δ[n] _⦋m
   refine sum_congr rfl fun i _ ↦ ?_
   rw [simplexVal_δ, filter_gt_eq_Iio, Fin.card_Iio]
 
-/-- The map from the `m`-chains of `Δ[n]` to `K` in degree `-m` sending the generator of the
-`m`-simplex `α` to `g.simplexVal α`. -/
+/-- The map from the {lean}`m`-chains of $`\Delta[n]` to {lean}`K` in degree $`-m` sending the
+generator of the {lean}`m`-simplex $`\alpha` to {lean}`fun α => g.simplexVal α`. -/
 private noncomputable def toX (g : K.SimplexChainMap n) (m : ℕ) :
     (Δ[n].chainComplex (ModuleCat.of R R)).X m ⟶ K.X (-(m : ℤ)) :=
   (TauCeti.cochainValuesEquiv R (K.X (-(m : ℤ))) Δ[n] m).symm g.simplexVal
@@ -216,8 +225,8 @@ private lemma ι_toX_comp_apply (g : K.SimplexChainMap n) {m : ℕ} (α : Δ[n] 
     (Δ[n].ιChainComplex α ≫ g.toX m ≫ φ).hom (1 : R) = φ.hom (g.simplexVal α) := by
   rw [← Category.assoc, ModuleCat.hom_comp, LinearMap.comp_apply, ι_toX_apply]
 
-/-- The chain map to the restriction of `K` sending the generator of the `m`-simplex `α` to
-`g.simplexVal α`. -/
+/-- The chain map to the restriction of {lean}`K` sending the generator of the $`m`-simplex
+$`\alpha` to {lean}`fun α => g.simplexVal α`. -/
 private noncomputable def toRestriction (g : K.SimplexChainMap n) :
     Δ[n].chainComplex (ModuleCat.of R R) ⟶ K.restriction embeddingDownNat where
   f m := g.toX m ≫ (K.restrictionXIso embeddingDownNat (embeddingDownNat_f m)).inv
@@ -253,8 +262,8 @@ private lemma toRestriction_comp_d (g : K.SimplexChainMap n) (i : ℕ)
   · rw [K.shape _ _ hj]
     simp
 
-/-- The chain map from the simplicial chains of `Δ[n]` to `τ_{≥ 0} K` attached to a simplex
-chain map. -/
+/-- The chain map from the simplicial chains of $`\Delta[n]` to $`\tau_{\ge 0} K` attached to a
+simplex chain map. -/
 private noncomputable def toChainComplexHom (g : K.SimplexChainMap n) :
     Δ[n].chainComplex (ModuleCat.of R R) ⟶ K.truncLE' embeddingDownNat :=
   liftTruncLE' g.toRestriction g.toRestriction_comp_d
@@ -352,8 +361,8 @@ private lemma d_ofChainComplexHomVal
     have := card_pos.2 ⟨j, hj⟩
     omega
 
-/-- The simplex chain map attached to a chain map from the simplicial chains of `Δ[n]` to
-`τ_{≥ 0} K`. -/
+/-- The simplex chain map attached to a chain map from the simplicial chains of $`\Delta[n]` to
+$`\tau_{\ge 0} K`. -/
 private noncomputable def ofChainComplexHom
     (f : Δ[n].chainComplex (ModuleCat.of R R) ⟶ K.truncLE' embeddingDownNat) :
     K.SimplexChainMap n where
@@ -364,11 +373,12 @@ private noncomputable def ofChainComplexHom
 
 /-! ### The comparison -/
 
-/-- The simplex chain maps `K.SimplexChainMap n` are the chain maps from the simplicial chains of
-`Δ[n]` to the good truncation `τ_{≥ 0} K` that vanish on degeneracies, that is, the chain maps
-from the normalized chains of `Δ[n]` to `τ_{≥ 0} K`. The generator of an injective simplex is sent
-to the value of the simplex chain map on its set of vertices, and degenerate simplices to zero
-(`CochainComplex.SimplexChainMap.ιChainComplex_chainComplexHomEquiv_f`). -/
+/-- The simplex chain maps {lean}`K.SimplexChainMap n` are the chain maps from the simplicial chains
+of $`\Delta[n]` to the good truncation $`\tau_{\ge 0} K` that vanish on degeneracies, that is, the
+chain maps from the normalized chains of $`\Delta[n]` to $`\tau_{\ge 0} K`. The generator of an
+injective simplex is sent to the value of the simplex chain map on its set of vertices, and
+degenerate simplices to zero
+({forward}`CochainComplex.SimplexChainMap.ιChainComplex_chainComplexHomEquiv_f`). -/
 noncomputable def chainComplexHomEquiv :
     K.SimplexChainMap n ≃
       {f : Δ[n].chainComplex (ModuleCat.of R R) ⟶ K.truncLE' embeddingDownNat // ∀ m,
@@ -399,9 +409,10 @@ noncomputable def chainComplexHomEquiv :
         (congrArg _ (SSet.stdSimplex.objMk_orderEmbOfFin_image α hα))
     · rw [ite_eq_right (fun h ↦ hα (h.trans (by simp))), coeff_eq_zero f.val f.property α hα]
 
-/-- The chain map attached to a simplex chain map `g` sends the generator of an `m`-simplex `α`
-of `Δ[n]` to the value of `g` pulled back along `α` on all of `Fin (m + 1)`: the value of `g` on
-the vertices of `α` if `α` is injective, and zero otherwise. -/
+/-- The chain map attached to a simplex chain map {lean}`g` sends the generator of an
+{lean}`m`-simplex {lean}`α` of $`\Delta[n]` to the value of {lean}`g` pulled back along {lean}`α` on
+all of {lean}`Fin (m + 1)`: the value of {lean}`g` on the vertices of {lean}`α` if {lean}`α` is
+injective, and zero otherwise. -/
 lemma ιChainComplex_chainComplexHomEquiv_f (g : K.SimplexChainMap n) {m : ℕ}
     (α : Δ[n] _⦋m⦌) :
     Δ[n].ιChainComplex α ≫ (chainComplexHomEquiv g).val.f m ≫ K.truncLE'ToX m =
@@ -410,9 +421,9 @@ lemma ιChainComplex_chainComplexHomEquiv_f (g : K.SimplexChainMap n) {m : ℕ}
   ext
   exact (coeff_toChainComplexHom g α).trans (LinearMap.toSpanSingleton_apply_one R _ _).symm
 
-/-- `CochainComplex.SimplexChainMap.chainComplexHomEquiv` is natural: pulling a simplex chain map
-back along `θ : ⦋m⦌ ⟶ ⦋n⦌` corresponds to precomposing its chain map with the chain map induced
-by `Δ[m] ⟶ Δ[n]`. -/
+/-- {name}`CochainComplex.SimplexChainMap.chainComplexHomEquiv` is natural: pulling a simplex chain
+map back along {lean}`θ : ⦋m⦌ ⟶ ⦋n⦌` corresponds to precomposing its chain map with the chain map
+induced by $`\Delta[m] \longrightarrow \Delta[n]`. -/
 lemma chainComplexHomEquiv_map (g : K.SimplexChainMap n) {m : ℕ} (θ : ⦋m⦌ ⟶ ⦋n⦌) :
     (chainComplexHomEquiv (g.map θ.toOrderHom)).val =
       SSet.chainComplexMap (SSet.stdSimplex.map θ) _ ≫ (chainComplexHomEquiv g).val :=
@@ -430,23 +441,23 @@ end SimplexChainMap
 /-! ### The simplicial set of simplex chain maps -/
 
 variable (K) in
-/-- The `n`-simplices of the Dold–Kan construction `Γ (τ_{≥ 0} K)` on the good truncation of `K`
-are the simplex chain maps `K.SimplexChainMap n`. -/
+/-- The {lean}`n`-simplices of the Dold–Kan construction $`\Gamma (\tau_{\ge 0} K)` on the good
+truncation of {lean}`K` are the simplex chain maps {lean}`K.SimplexChainMap n`. -/
 noncomputable def simplexChainMapEquiv (n : ℕ) :
     K.SimplexChainMap n ≃ (Idempotents.DoldKan.Γ.obj (K.truncLE' embeddingDownNat)) _⦋n⦌ :=
   SimplexChainMap.chainComplexHomEquiv.trans <|
     (CategoryTheory.Abelian.DoldKan.homΓObjEquiv _ _ n).symm.trans <|
       ModuleCat.homEquiv.trans (LinearMap.ringLmapEquivSelf R ℕ _).toEquiv
 
-/-- The simplex of `Γ (τ_{≥ 0} K)` attached to a simplex chain map is the image of `1` under the
-map `R ⟶ Γ (τ_{≥ 0} K) _⦋n⦌` corresponding to its chain map. -/
+/-- The simplex of $`\Gamma (\tau_{\ge 0} K)` attached to a simplex chain map is the image of $`1`
+under the map $`R \longrightarrow \Gamma(\tau_{\ge 0} K)_{[n]}` corresponding to its chain map. -/
 lemma simplexChainMapEquiv_apply (g : K.SimplexChainMap n) :
     K.simplexChainMapEquiv n g =
       ((CategoryTheory.Abelian.DoldKan.homΓObjEquiv _ _ n).symm
         (SimplexChainMap.chainComplexHomEquiv g)).hom (1 : R) :=
   (rfl)
 
-/-- `CochainComplex.simplexChainMapEquiv` is compatible with the simplicial operators. -/
+/-- {name}`CochainComplex.simplexChainMapEquiv` is compatible with the simplicial operators. -/
 lemma simplexChainMapEquiv_map (g : K.SimplexChainMap n) {m : ℕ} (θ : ⦋m⦌ ⟶ ⦋n⦌) :
     K.simplexChainMapEquiv m (g.map θ.toOrderHom) =
       ((Idempotents.DoldKan.Γ.obj (K.truncLE' embeddingDownNat)).map θ.op).hom
@@ -464,9 +475,10 @@ lemma simplexChainMapEquiv_map (g : K.SimplexChainMap n) {m : ℕ} (θ : ⦋m⦌
     LinearMap.comp_apply]
 
 variable (K) in
-/-- **The normalized-chain description of the Dold–Kan construction.** The simplicial set
-`K.simplexChainMaps` of chain maps from the normalized chains of the standard simplices to the
-good truncation `τ_{≥ 0} K` is isomorphic to the underlying simplicial set of `Γ (τ_{≥ 0} K)`. -/
+/-- *The normalized-chain description of the Dold–Kan construction.* The simplicial set
+{lean}`K.simplexChainMaps` of chain maps from the normalized chains of the standard simplices to the
+good truncation $`\tau_{\ge 0} K` is isomorphic to the underlying simplicial set of
+$`\Gamma (\tau_{\ge 0} K)`. -/
 noncomputable def simplexChainMapsIso :
     K.simplexChainMaps ≅
       Idempotents.DoldKan.Γ.obj (K.truncLE' embeddingDownNat) ⋙ forget (ModuleCat R) :=
@@ -474,8 +486,8 @@ noncomputable def simplexChainMapsIso :
     ext g
     exact K.simplexChainMapEquiv_map g f.unop
 
-/-- The isomorphism `CochainComplex.simplexChainMapsIso` sends an `n`-simplex to its image under
-`CochainComplex.simplexChainMapEquiv`. -/
+/-- The isomorphism {name}`CochainComplex.simplexChainMapsIso` sends an $`n`-simplex to its image
+under {name}`CochainComplex.simplexChainMapEquiv`. -/
 @[simp]
 lemma simplexChainMapsIso_hom_app_apply (Δ : SimplexCategoryᵒᵖ)
     (g : K.simplexChainMaps.obj Δ) :
@@ -484,8 +496,8 @@ lemma simplexChainMapsIso_hom_app_apply (Δ : SimplexCategoryᵒᵖ)
         K.simplexChainMapEquiv Δ.unop.len g :=
   (rfl)
 
-/-- The inverse of `CochainComplex.simplexChainMapsIso` is the inverse of
-`CochainComplex.simplexChainMapEquiv`. -/
+/-- The inverse of {name}`CochainComplex.simplexChainMapsIso` is the inverse of
+{name}`CochainComplex.simplexChainMapEquiv`. -/
 @[simp]
 lemma simplexChainMapsIso_inv_app_apply (Δ : SimplexCategoryᵒᵖ)
     (x : ToType ((Idempotents.DoldKan.Γ.obj (K.truncLE' embeddingDownNat)).obj Δ)) :

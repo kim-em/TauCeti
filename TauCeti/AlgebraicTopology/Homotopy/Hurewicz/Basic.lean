@@ -12,86 +12,98 @@ public import TauCeti.AlgebraicTopology.Singular.Homotopy.Invariance
 public import TauCeti.Topology.Category.TopPair
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Map
 public import TauCeti.Topology.Homotopy.HomotopyGroup.TransAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hurewicz map
 
-For a space `X` with a base point `x` and a coefficient object `R` of an abelian category with
+For a space $`X` with a base point $`x` and a coefficient object $`R` of an abelian category with
 coproducts, this file constructs the Hurewicz map
 
-`HomotopyGroup.hurewicz R n : π_{n+1}(X, x) → (R ⟶ Hₙ₊₁(X; R))`
+{forward}`HomotopyGroup.hurewicz` $`R\ n : \pi_{n+1}(X, x) \to (R \longrightarrow H_{n+1}(X; R))`
 
-on Mathlib's cubical homotopy groups `HomotopyGroup (Fin (n + 1)) X x`.  It sends the class of a
-generalized loop `p : Iⁿ⁺¹ → X`, which maps the boundary `∂Iⁿ⁺¹` of the cube to `x`, to the image
-of the generator of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R) ≅ R` under the map of pairs
-`p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, {x})`, read in `Hₙ₊₁(X; R)` through the isomorphism
-`Hₙ₊₁(X; R) ≅ Hₙ₊₁(X, {x}; R)`.  With `C = ModuleCat ℤ` and `R = ℤ`, evaluating the resulting
-morphism at `1` gives the classical Hurewicz map `π_{n+1}(X, x) → Hₙ₊₁(X; ℤ)`,
-`[p] ↦ p_*[Iⁿ⁺¹]`.
+on Mathlib's cubical homotopy groups {name}`HomotopyGroup` with index type
+$`\operatorname{Fin}(n + 1)`, space $`X` and base point $`x`. It sends the class of a generalized
+loop $`p : I^{n+1} \to X`, which maps the boundary $`\partial I^{n+1}` of the cube to $`x`, to the
+image of the generator of $`H_{n+1}(I^{n+1}, \partial I^{n+1}; R) \cong R` under the map of pairs
+$`p : (I^{n+1}, \partial I^{n+1}) \longrightarrow (X, \{x\})`, read in $`H_{n+1}(X; R)` through the
+isomorphism $`H_{n+1}(X; R) \cong H_{n+1}(X, \{x\}; R)`. With {forward_lean}`C = ModuleCat ℤ` and
+$`R = \mathbb{Z}`, evaluating the resulting morphism at $`1` gives the classical Hurewicz map
+$`\pi_{n+1}(X, x) \to H_{n+1}(X; \mathbb{Z})`, $`[p] \mapsto p_*[I^{n+1}]`.
 
 The ingredients are the following.
 
-* The cube pair `TauCeti.cubeBoundaryPair n = (Iⁿ, ∂Iⁿ)` is isomorphic to the Euclidean disk pair
-  `TauCeti.diskBoundaryPair n = (Dⁿ, Sⁿ⁻¹)` (`TauCeti.diskBoundaryPairIsoCube`), through the affine
-  homeomorphism of the cube onto the closed unit ball of the sup norm and the radial rescaling of
-  that ball onto the Euclidean disk.  Hence `Hₙ(Iⁿ, ∂Iⁿ; R) ≅ R`
-  (`TauCeti.singularHomologyCubeBoundaryPairIso`), transported from
-  `TauCeti.singularHomologyDiskBoundaryPairIso`.  No choices enter: the disk generator comes from
-  the standard generator of the homology of the boundary sphere, and the homeomorphisms are
-  explicit.  These are proved in `TauCeti/AlgebraicTopology/Disk.lean` and
-  `TauCeti/AlgebraicTopology/Singular/DiskSphere.lean`.
-* A generalized loop `p : Ω^ (Fin n) X x` is a map of pairs `(Iⁿ, ∂Iⁿ) ⟶ (X, {x})`
-  (`GenLoop.toCubeBoundaryPairHom`), and homotopic generalized loops induce homotopic maps of pairs,
-  hence the same map on relative homology (`GenLoop.singularHomologyMap_toCubeBoundaryPairHom_eq`).
-* Since a point is contractible, `Hₖ₊₁(X) ⟶ Hₖ₊₁(X, {x})` is an isomorphism
-  (`TauCeti.singularHomologyIsoOfSubsetSingleton`, from
-  `TopPair.isIso_singularHomologyπ_of_contractibleSpace`).
+* The cube pair {name}`TauCeti.cubeBoundaryPair`, $`(I^n, \partial I^n)`, is isomorphic to the
+  Euclidean disk pair {name}`TauCeti.diskBoundaryPair`, $`(D^n, S^{n-1})`
+  ({name}`TauCeti.diskBoundaryPairIsoCube`), through the
+  affine homeomorphism of the cube onto the closed unit ball of the sup norm and the radial
+  rescaling of that ball onto the Euclidean disk. Hence $`H_n(I^n, \partial I^n; R) \cong R`
+  ({name}`TauCeti.singularHomologyCubeBoundaryPairIso`), transported from
+  {name}`TauCeti.singularHomologyDiskBoundaryPairIso`. No choices enter: the disk generator comes
+  from the standard generator of the homology of the boundary sphere, and the homeomorphisms are
+  explicit. These are proved in {module}`TauCeti.AlgebraicTopology.Disk` and
+  {module}`TauCeti.AlgebraicTopology.Singular.DiskSphere`.
+* A generalized loop $`p` in {name}`GenLoop` $`(\operatorname{Fin}(n), X, x)` is a map of pairs
+  $`(I^n, \partial I^n) \longrightarrow (X, \{x\})` ({forward}`GenLoop.toCubeBoundaryPairHom`), and
+  homotopic generalized loops induce homotopic maps of pairs, hence the same map on relative
+  homology ({forward}`GenLoop.singularHomologyMap_toCubeBoundaryPairHom_eq`).
+* Since a point is contractible, $`H_{k+1}(X) \longrightarrow H_{k+1}(X, \{x\})` is an isomorphism
+  ({name}`TauCeti.singularHomologyIsoOfSubsetSingleton`, from
+  {name}`TopPair.isIso_singularHomologyπ_of_contractibleSpace`).
 
-The Hurewicz map is natural in based maps (`HomotopyGroup.hurewicz_map`) and sends the identity
-class to zero (`HomotopyGroup.hurewicz_one`).
+The Hurewicz map is natural in based maps ({forward}`HomotopyGroup.hurewicz_map`) and sends the
+identity class to zero ({forward}`HomotopyGroup.hurewicz_one`).
 
-It is moreover a group homomorphism (`HomotopyGroup.hurewicz_mul`), bundled as
-`HomotopyGroup.hurewiczHom`.  The product `[q] * [p]` is represented by a concatenation of `p` and
-`q` along the first direction of the cube, with a slab `1/4 ≤ z₀ ≤ 1/2` between them sent to the
-base point.  This concatenation is a map of pairs out of `(Iⁿ⁺¹, A)`, where `A` is the union of
-`∂Iⁿ⁺¹` and the slab, and its restrictions to the two halves `z₀ ≤ 1/4` and `z₀ ≥ 1/2` are
-reparametrisations of `p` and `q`.  So additivity reduces to a *pinch identity* in `Hₖ(Iⁿ⁺¹, A)`:
-the inclusion of `(Iⁿ⁺¹, ∂Iⁿ⁺¹)` induces the sum of the maps induced by the two halves.  Write
-`A = U ∩ V` with `U = ∂Iⁿ⁺¹ ∪ {z₀ ≥ 1/4}` and `V = ∂Iⁿ⁺¹ ∪ {z₀ ≤ 1/2}`.  Their interiors cover the
-cube, so by excision and the long exact sequence of the triple `(Iⁿ⁺¹, U, A)` a map into
-`Hₖ(Iⁿ⁺¹, A)` is determined by its images in `Hₖ(Iⁿ⁺¹, U)` and `Hₖ(Iⁿ⁺¹, V)`
-(`TopPair.singularHomology_inter_hom_ext`).  In `(Iⁿ⁺¹, U)` the inclusion is homotopic to the
-left half, while the right half lands in `U` and induces zero; symmetrically in `(Iⁿ⁺¹, V)`.
-The pinch identity is stated for any map of pairs out of `(Iⁿ⁺¹, ∂Iⁿ⁺¹)` sending the slab into the
-subspace (`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add`), so it applies to relative cubes
-as well.
+It is moreover a group homomorphism ({forward}`HomotopyGroup.hurewicz_mul`), bundled as
+{forward}`HomotopyGroup.hurewiczHom`. The product $`[q] \cdot [p]` is represented by a concatenation
+of $`p` and $`q` along the first direction of the cube, with a slab $`1/4 \le z_0 \le 1/2` between
+them sent to the base point. This concatenation is a map of pairs out of $`(I^{n+1}, A)`, where $`A`
+is the union of $`\partial I^{n+1}` and the slab, and its restrictions to the two halves
+$`z_0 \le 1/4` and $`z_0 \ge 1/2` are reparametrisations of $`p` and $`q`. So additivity reduces to
+a _pinch identity_ in $`H_k(I^{n+1}, A)`: the inclusion of $`(I^{n+1}, \partial I^{n+1})` induces
+the sum of the maps induced by the two halves. Write $`A = U \cap V` with
+$`U = \partial I^{n+1} \cup \{z_0 \ge 1/4\}` and $`V = \partial I^{n+1} \cup \{z_0 \le 1/2\}`. Their
+interiors cover the cube, so by excision and the long exact sequence of the triple
+$`(I^{n+1}, U, A)` a map into $`H_k(I^{n+1}, A)` is determined by its images in $`H_k(I^{n+1}, U)`
+and $`H_k(I^{n+1}, V)` ({name}`TopPair.singularHomology_inter_hom_ext`). In $`(I^{n+1}, U)` the
+inclusion is homotopic to the left half, while the right half lands in $`U` and induces zero;
+symmetrically in $`(I^{n+1}, V)`. The pinch identity is stated for any map of pairs out of
+$`(I^{n+1}, \partial I^{n+1})` sending the slab into the subspace
+({forward}`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add`), so it applies to relative cubes as
+well.
 
 ## Main declarations
 
-* `GenLoop.toCubeBoundaryPairHom`: a generalized loop as a map of pairs `(Iⁿ, ∂Iⁿ) ⟶ (X, {x})`,
-  the map of pairs `TauCeti.cubeBoundaryPairHom` of its underlying cube
-  (`GenLoop.toCubeBoundaryPairHom_eq_cubeBoundaryPairHom`).
-* `GenLoop.hurewicz`: the Hurewicz class of a generalized loop, characterized by
-  `GenLoop.hurewicz_comp_singularHomologyIsoOfSubsetSingleton_hom`.
-* `GenLoop.zmultiples_hurewicz_of_isIso`: a generalized loop whose integral Hurewicz class is an
-  isomorphism generates the integral homology.
-* `HomotopyGroup.hurewicz`: the Hurewicz map on homotopy classes.
-* `TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add`: the pinch identity for maps of pairs out
-  of the cube.
-* `HomotopyGroup.hurewicz_mul`, `HomotopyGroup.hurewiczHom`: the Hurewicz map is a homomorphism
-  from `π_{n+1}(X, x)`, written additively, to the group of morphisms `R ⟶ Hₙ₊₁(X; R)`.
-* `HomotopyGroup.hurewiczIntHom`, `HomotopyGroup.hurewiczUliftIntHom`: the integral Hurewicz
-  homomorphism `πₙ₊₁(X, x) → Hₙ₊₁(X; ℤ)`, in `Type 0` and in an arbitrary universe `w`, natural in
-  the space (`HomotopyGroup.hurewiczIntHom_map`, `HomotopyGroup.hurewiczUliftIntHom_map`).
-* `HomotopyGroup.hurewiczModuleCatHom`: the integral Hurewicz homomorphism in degree `n + 2` as a
-  morphism of `ModuleCat ℤ`, natural in the space (`HomotopyGroup.hurewiczModuleCatHom_naturality`,
-  `HomotopyGroup.singularHomologyMap_comp_hurewiczModuleCatHom`).
+* {forward}`GenLoop.toCubeBoundaryPairHom`: a generalized loop as a map of pairs
+  $`(I^n, \partial I^n) \longrightarrow (X, \{x\})`, the map of pairs
+  {name}`TauCeti.cubeBoundaryPairHom` of its underlying cube
+  ({forward}`GenLoop.toCubeBoundaryPairHom_eq_cubeBoundaryPairHom`).
+* {forward}`GenLoop.hurewicz`: the Hurewicz class of a generalized loop, characterized by
+  {forward}`GenLoop.hurewicz_comp_singularHomologyIsoOfSubsetSingleton_hom`.
+* {forward}`GenLoop.zmultiples_hurewicz_of_isIso`: a generalized loop whose integral Hurewicz class
+  is an isomorphism generates the integral homology.
+* {forward}`HomotopyGroup.hurewicz`: the Hurewicz map on homotopy classes.
+* {forward}`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add`: the pinch identity for maps of
+  pairs out of the cube.
+* {forward}`HomotopyGroup.hurewicz_mul`, {forward}`HomotopyGroup.hurewiczHom`: the Hurewicz map is a
+  homomorphism from $`\pi_{n+1}(X, x)`, written additively, to the group of morphisms
+  $`R \longrightarrow H_{n+1}(X; R)`.
+* {forward}`HomotopyGroup.hurewiczIntHom`, {forward}`HomotopyGroup.hurewiczUliftIntHom`: the
+  integral Hurewicz homomorphism $`\pi_{n+1}(X, x) \to H_{n+1}(X; \mathbb{Z})`, in {lean}`Type 0`
+  and in an arbitrary universe $`w`, natural in the space
+  ({forward}`HomotopyGroup.hurewiczIntHom_map`, {forward}`HomotopyGroup.hurewiczUliftIntHom_map`).
+* {forward}`HomotopyGroup.hurewiczModuleCatHom`: the integral Hurewicz homomorphism in degree
+  $`n + 2` as a morphism of {lean}`ModuleCat ℤ`, natural in the space
+  ({forward}`HomotopyGroup.hurewiczModuleCatHom_naturality`,
+  {forward}`HomotopyGroup.singularHomologyMap_comp_hurewiczModuleCatHom`).
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
-  Section 4.2, the Hurewicz maps `πₙ(X, x₀) → Hₙ(X)` and `πₙ(X, A, x₀) → Hₙ(X, A)`, defined by
-  pushing forward a generator of `Hₙ(Dⁿ, ∂Dⁿ)`.
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf), Section 4.2,
+  the Hurewicz maps $`\pi_n(X, x_0) \to H_n(X)` and $`\pi_n(X, A, x_0) \to H_n(X, A)`, defined by
+  pushing forward a generator of $`H_n(D^n, \partial D^n)`.
 -/
 
 public section
@@ -109,8 +121,8 @@ open TauCeti
 
 variable {n : ℕ} {X Y : Type w} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y}
 
-/-- A generalized loop `p : Ω^ (Fin n) X x`, a map `Iⁿ → X` sending the boundary of the cube to
-`x`, as a map of pairs `(Iⁿ, ∂Iⁿ) ⟶ (X, {x})`. -/
+/-- A generalized loop {lean}`p : Ω^ (Fin n) X x`, a map $`I^n \to X` sending the boundary of the
+cube to {lean}`x`, as a map of pairs $`(I^n, \partial I^n) \longrightarrow (X, \{x\})`. -/
 def toCubeBoundaryPairHom (p : Ω^ (Fin n) X x) :
     cubeBoundaryPair.{w} n ⟶ TopPair.ofSubset ({x} : Set (TopCat.of X)) :=
   TopPair.ofSubsetMap (TopCat.ofHom (p.val.comp ⟨ULift.down, continuous_uliftDown⟩))
@@ -121,15 +133,15 @@ lemma toCubeBoundaryPairHom_fst_apply (p : Ω^ (Fin n) X x) (z : (cubeBoundaryPa
     TopPair.Hom.fst (toCubeBoundaryPairHom p) z = p (ULift.down z) :=
   TopPair.ofSubsetMap_fst_apply _ _ z
 
-/-- A generalized loop at `x` sends the boundary of the cube into the subspace `{x}` of the pair
-`(X, {x})`. -/
+/-- A generalized loop at {lean}`x` sends the boundary of the cube into the subspace $`\{x\}` of the
+pair $`(X, \{x\})`. -/
 lemma mapsTo_boundary_range_ofSubset (p : Ω^ (Fin n) X x) :
     Set.MapsTo (p.val : C(I^(Fin n), (TopPair.ofSubset ({x} : Set (TopCat.of X))).fst))
       (Cube.boundary (Fin n)) (Set.range (TopPair.ofSubset ({x} : Set (TopCat.of X))).map) :=
   fun y hy ↦ ⟨⟨_, _root_.GenLoop.boundary p y hy⟩, rfl⟩
 
-/-- The map of pairs of a generalized loop is the map of pairs `TauCeti.cubeBoundaryPairHom` of its
-underlying cube. -/
+/-- The map of pairs of a generalized loop is the map of pairs {name}`TauCeti.cubeBoundaryPairHom`
+of its underlying cube. -/
 lemma toCubeBoundaryPairHom_eq_cubeBoundaryPairHom (p : Ω^ (Fin n) X x) :
     toCubeBoundaryPairHom.{w} p = cubeBoundaryPairHom _ (mapsTo_boundary_range_ofSubset p) := by
   apply TopPair.hom_ext_of_fst
@@ -138,7 +150,7 @@ lemma toCubeBoundaryPairHom_eq_cubeBoundaryPairHom (p : Ω^ (Fin n) X x) :
     (cubeBoundaryPairHom_fst_apply _ (mapsTo_boundary_range_ofSubset p) z).symm
 
 /-- Postcomposing a generalized loop with a based map postcomposes its map of pairs with the
-induced map `(X, {x}) ⟶ (Y, {y})`. -/
+induced map $`(X, \{x\}) \longrightarrow (Y, \{y\})`. -/
 lemma toCubeBoundaryPairHom_map (f : C(X, Y)) (hf : f x = y) (p : Ω^ (Fin n) X x) :
     toCubeBoundaryPairHom (GenLoop.map f hf p) =
       toCubeBoundaryPairHom p ≫ TopPair.ofSubsetMap (TopCat.ofHom f)
@@ -153,8 +165,9 @@ lemma toCubeBoundaryPairHom_map (f : C(X, Y)) (hf : f x = y) (p : Ω^ (Fin n) X 
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- **Homotopic generalized loops induce the same map on relative homology**: a homotopy relative
-to the boundary of the cube is a homotopy of the maps of pairs `(Iⁿ, ∂Iⁿ) ⟶ (X, {x})`. -/
+/-- *Homotopic generalized loops induce the same map on relative homology*: a homotopy relative to
+the boundary of the cube is a homotopy of the maps of pairs
+$`(I^n, \partial I^n) \longrightarrow (X, \{x\})`. -/
 theorem singularHomologyMap_toCubeBoundaryPairHom_eq {p q : Ω^ (Fin n) X x}
     (h : _root_.GenLoop.Homotopic p q) (k : ℕ) :
     TopPair.singularHomologyMap (toCubeBoundaryPairHom p) R k =
@@ -175,11 +188,11 @@ open TauCeti
 variable {X Y : Type w} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y}
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) {n : ℕ}
 
-/-- **The Hurewicz class of a generalized loop** `p : Iⁿ⁺¹ → X`: the image of the generator
-`TauCeti.singularHomologyCubeBoundaryPairIso` of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R)` under the map of pairs
-`p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, {x})`, read in `Hₙ₊₁(X; R)` through the isomorphism
-`TauCeti.singularHomologyIsoOfSubsetSingleton`
-(`GenLoop.hurewicz_comp_singularHomologyIsoOfSubsetSingleton_hom`). -/
+/-- *The Hurewicz class of a generalized loop* $`p : I^{n+1} \to X`: the image of the generator
+{name}`TauCeti.singularHomologyCubeBoundaryPairIso` of $`H_{n+1}(I^{n+1}, \partial I^{n+1}; R)`
+under the map of pairs $`p : (I^{n+1}, \partial I^{n+1}) \longrightarrow (X, \{x\})`, read in
+$`H_{n+1}(X; R)` through the isomorphism {name}`TauCeti.singularHomologyIsoOfSubsetSingleton`
+({forward}`GenLoop.hurewicz_comp_singularHomologyIsoOfSubsetSingleton_hom`). -/
 def hurewicz (p : Ω^ (Fin (n + 1)) X x) :
     R ⟶ ((singularHomologyFunctor C (n + 1)).obj R).obj (TopCat.of X) :=
   (singularHomologyCubeBoundaryPairIso R (n + 1)).inv ≫
@@ -187,8 +200,8 @@ def hurewicz (p : Ω^ (Fin (n + 1)) X x) :
       (singularHomologyIsoOfSubsetSingleton R n x).inv
 
 /-- The Hurewicz class of a generalized loop, followed by the isomorphism
-`Hₙ₊₁(X; R) ≅ Hₙ₊₁(X, {x}; R)`, is the image of the generator of `Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R)` under the
-loop viewed as a map of pairs. -/
+$`H_{n+1}(X; R) \cong H_{n+1}(X, \{x\}; R)`, is the image of the generator of
+$`H_{n+1}(I^{n+1}, \partial I^{n+1}; R)` under the loop viewed as a map of pairs. -/
 @[reassoc (attr := simp)]
 lemma hurewicz_comp_singularHomologyIsoOfSubsetSingleton_hom (p : Ω^ (Fin (n + 1)) X x) :
     hurewicz R p ≫ (singularHomologyIsoOfSubsetSingleton R n x).hom =
@@ -201,8 +214,9 @@ theorem hurewicz_eq_of_homotopic {p q : Ω^ (Fin (n + 1)) X x}
     (h : _root_.GenLoop.Homotopic p q) : hurewicz R p = hurewicz R q := by
   rw [hurewicz, hurewicz, singularHomologyMap_toCubeBoundaryPairHom_eq R h]
 
-/-- **Naturality of the Hurewicz class**: for a based map `f : (X, x) → (Y, y)`, the Hurewicz
-class of `f ∘ p` is the image of that of `p` under `f_* : Hₙ₊₁(X; R) ⟶ Hₙ₊₁(Y; R)`. -/
+/-- *Naturality of the Hurewicz class*: for a based map $`f : (X, x) \to (Y, y)`, the Hurewicz class
+of $`f \circ p` is the image of that of {lean}`p` under
+$`f_* : H_{n+1}(X; R) \longrightarrow H_{n+1}(Y; R)`. -/
 theorem hurewicz_map (f : C(X, Y)) (hf : f x = y) (p : Ω^ (Fin (n + 1)) X x) :
     hurewicz R (GenLoop.map f hf p) =
       hurewicz R p ≫ ((singularHomologyFunctor C (n + 1)).obj R).map (TopCat.ofHom f) := by
@@ -212,9 +226,9 @@ theorem hurewicz_map (f : C(X, Y)) (hf : f x = y) (p : Ω^ (Fin (n + 1)) X x) :
     hurewicz_comp_singularHomologyIsoOfSubsetSingleton_hom_assoc, toCubeBoundaryPairHom_map,
     TopPair.singularHomologyMap_comp]
 
-/-- **An invertible integral Hurewicz class generates**: if the integral Hurewicz class of a
-generalized loop `p` is an isomorphism `ℤ ≅ Hₘ₊₁(X; ℤ)`, then every class in `Hₘ₊₁(X; ℤ)` is an
-integer multiple of the Hurewicz class of `p`. -/
+/-- *An invertible integral Hurewicz class generates*: if the integral Hurewicz class of a
+generalized loop {lean}`p` is an isomorphism $`\mathbb{Z} \cong H_{m+1}(X; \mathbb{Z})`, then every
+class in $`H_{m+1}(X; \mathbb{Z})` is an integer multiple of the Hurewicz class of {lean}`p`. -/
 theorem zmultiples_hurewicz_of_isIso {X : Type} [TopologicalSpace X] {x : X}
     {m : ℕ} (p : Ω^ (Fin (m + 1)) X x) [IsIso (GenLoop.hurewicz (ModuleCat.of ℤ ℤ) p)] :
     AddSubgroup.zmultiples ((GenLoop.hurewicz (ModuleCat.of ℤ ℤ) p).hom 1) = ⊤ := by
@@ -233,9 +247,10 @@ open TauCeti
 variable {X Y : Type w} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y}
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
 
-/-- **The Hurewicz map** `π_{n+1}(X, x) → (R ⟶ Hₙ₊₁(X; R))`, sending the class of a generalized
-loop `p` to its Hurewicz class `GenLoop.hurewicz R p`: the image of the generator of
-`Hₙ₊₁(Iⁿ⁺¹, ∂Iⁿ⁺¹; R) ≅ R` under `p : (Iⁿ⁺¹, ∂Iⁿ⁺¹) ⟶ (X, {x})`, read in `Hₙ₊₁(X; R)`. -/
+/-- *The Hurewicz map* $`\pi_{n+1}(X, x) \to (R \longrightarrow H_{n+1}(X; R))`, sending the class
+of a generalized loop $`p` to its Hurewicz class {name}`GenLoop.hurewicz` applied to {lean}`R` and
+$`p`: the image of the generator of $`H_{n+1}(I^{n+1}, \partial I^{n+1}; R) \cong R` under
+$`p : (I^{n+1}, \partial I^{n+1}) \longrightarrow (X, \{x\})`, read in $`H_{n+1}(X; R)`. -/
 def hurewicz :
     HomotopyGroup (Fin (n + 1)) X x →
       (R ⟶ ((singularHomologyFunctor C (n + 1)).obj R).obj (TopCat.of X)) :=
@@ -246,8 +261,9 @@ lemma hurewicz_mk (p : Ω^ (Fin (n + 1)) X x) :
     hurewicz R n (⟦p⟧ : HomotopyGroup (Fin (n + 1)) X x) = GenLoop.hurewicz R p :=
   (rfl)
 
-/-- **Naturality of the Hurewicz map**: for a based map `f : (X, x) → (Y, y)`, the Hurewicz class
-of `f_* a` is the image of the Hurewicz class of `a` under `f_* : Hₙ₊₁(X; R) ⟶ Hₙ₊₁(Y; R)`. -/
+/-- *Naturality of the Hurewicz map*: for a based map $`f : (X, x) \to (Y, y)`, the Hurewicz class
+of $`f_* a` is the image of the Hurewicz class of {lean}`a` under
+$`f_* : H_{n+1}(X; R) \longrightarrow H_{n+1}(Y; R)`. -/
 theorem hurewicz_map (f : C(X, Y)) (hf : f x = y) (a : HomotopyGroup (Fin (n + 1)) X x) :
     hurewicz R n (HomotopyGroup.map f hf a) =
       hurewicz R n a ≫ ((singularHomologyFunctor C (n + 1)).obj R).map (TopCat.ofHom f) :=
@@ -279,18 +295,21 @@ open TopPair
 
 variable {m : ℕ} (i : Fin m)
 
-/-- The cube `Iᵐ`, lifted to the universe `w`: the ambient space of `TauCeti.cubeBoundaryPair m`. -/
+/-- The cube $`I^m`, lifted to the universe $`w`: the ambient space of
+{lean}`TauCeti.cubeBoundaryPair m`. -/
 private abbrev cubeSpace (m : ℕ) : TopCat.{w} := TopCat.of (ULift.{w} (I^(Fin m)))
 
-/-- The boundary of the cube, together with the points whose `i`-th coordinate is at least `1/4`. -/
+/-- The boundary of the cube, together with the points whose {lean}`i`-th coordinate is at least
+$`1/4`. -/
 private abbrev upperSet : Set (cubeSpace.{w} m) :=
   ULift.down ⁻¹' Cube.boundary (Fin m) ∪ {z | (1 / 4 : ℝ) ≤ z.down i}
 
-/-- The boundary of the cube, together with the points whose `i`-th coordinate is at most `1/2`. -/
+/-- The boundary of the cube, together with the points whose {lean}`i`-th coordinate is at most
+$`1/2`. -/
 private abbrev lowerSet : Set (cubeSpace.{w} m) :=
   ULift.down ⁻¹' Cube.boundary (Fin m) ∪ {z | (z.down i : ℝ) ≤ 1 / 2}
 
-/-- The interiors of `upperSet i` and `lowerSet i` cover the cube. -/
+/-- The interiors of {lean}`upperSet i` and {lean}`lowerSet i` cover the cube. -/
 private lemma interior_upperSet_union_interior_lowerSet :
     interior (upperSet.{w} i) ∪ interior (lowerSet.{w} i) = Set.univ := by
   have hc : Continuous fun z : cubeSpace.{w} m ↦ (z.down i : ℝ) :=
@@ -303,7 +322,7 @@ private lemma interior_upperSet_union_interior_lowerSet :
       (isOpen_lt hc continuous_const) (?_ : (z.down i : ℝ) < 1 / 2))
     linarith
 
-/-- Reparametrise the `i`-th coordinate of the cube by `φ`. -/
+/-- Reparametrise the {lean}`i`-th coordinate of the cube by {lean}`φ`. -/
 private def stretch (φ : C(I, I)) : cubeSpace.{w} m ⟶ cubeSpace.{w} m :=
   TopCat.ofHom ⟨fun z ↦ ⟨Function.update z.down i (φ (z.down i))⟩,
     continuous_uliftUp.comp (continuous_uliftDown.update i
@@ -317,7 +336,8 @@ private lemma stretch_apply_self (φ : C(I, I)) (z : cubeSpace.{w} m) :
     (stretch i φ z).down i = φ (z.down i) := by
   rw [stretch_apply, Function.update_self]
 
-/-- The straight-line homotopy, in the `i`-th coordinate, from the identity to `stretch i φ`. -/
+/-- The straight-line homotopy, in the {lean}`i`-th coordinate, from the identity to
+{lean}`stretch i φ`. -/
 private def stretchHomotopy (φ : C(I, I)) :
     (TopCat.Hom.hom (𝟙 (cubeSpace.{w} m))).Homotopy (TopCat.Hom.hom (stretch i φ)) where
   toFun p := ⟨Function.update p.2.down i (Set.Icc.convexComb (p.2.down i) (φ (p.2.down i)) p.1)⟩
@@ -336,8 +356,8 @@ private lemma stretchHomotopy_apply (φ : C(I, I)) (τ : I) (z : cubeSpace.{w} m
       Function.update z.down i (Set.Icc.convexComb (z.down i) (φ (z.down i)) τ) :=
   (rfl)
 
-/-- Updating the `i`-th coordinate of a boundary point of the cube gives a boundary point, unless
-that coordinate was `0` or `1`. -/
+/-- Updating the {lean}`i`-th coordinate of a boundary point of the cube gives a boundary point,
+unless that coordinate was $`0` or $`1`. -/
 private lemma update_mem_boundary_or {z : I^(Fin m)} (hz : z ∈ Cube.boundary (Fin m)) (a : I) :
     Function.update z i a ∈ Cube.boundary (Fin m) ∨ z i = 0 ∨ z i = 1 := by
   obtain ⟨j, hj⟩ := hz
@@ -349,11 +369,11 @@ private lemma update_mem_boundary_of {z : I^(Fin m)} {a : I} (ha : a = 0 ∨ a =
     Function.update z i a ∈ Cube.boundary (Fin m) :=
   ⟨i, by rwa [Function.update_self]⟩
 
-/-- `s ↦ s / 4`, onto the first quarter of the unit interval. -/
+/-- $`s \mapsto s / 4`, onto the first quarter of the unit interval. -/
 private def quarter : C(I, I) :=
   ⟨fun s ↦ ⟨s / 4, by constructor <;> linarith [s.property.1, s.property.2]⟩, by fun_prop⟩
 
-/-- `s ↦ (s + 1) / 2`, onto the second half of the unit interval. -/
+/-- $`s \mapsto (s + 1) / 2`, onto the second half of the unit interval. -/
 private def upperHalf : C(I, I) :=
   ⟨fun s ↦ ⟨(s + 1) / 2, by constructor <;> linarith [s.property.1, s.property.2]⟩, by fun_prop⟩
 
@@ -361,23 +381,23 @@ private def upperHalf : C(I, I) :=
 
 @[simp] private lemma coe_upperHalf (s : I) : (upperHalf s : ℝ) = (s + 1) / 2 := (rfl)
 
-/-- The quarter stretch, written with `Set.projIcc`. -/
+/-- The quarter stretch, written with {name}`Set.projIcc`. -/
 private lemma stretch_quarter_eq (z : cubeSpace.{w} m) :
     stretch i quarter z = ⟨Function.update z.down i (Set.projIcc 0 1 zero_le_one (z.down i / 4))⟩ :=
   ULift.ext (congrArg (Function.update z.down i) (Set.projIcc_of_mem zero_le_one
     ⟨by linarith [(z.down i).property.1], by linarith [(z.down i).property.2]⟩).symm)
 
-/-- The upper half stretch, written with `Set.projIcc`. -/
+/-- The upper half stretch, written with {name}`Set.projIcc`. -/
 private lemma stretch_upperHalf_eq (z : cubeSpace.{w} m) :
     stretch i upperHalf z =
       ⟨Function.update z.down i (Set.projIcc 0 1 zero_le_one ((z.down i + 1) / 2))⟩ :=
   ULift.ext (congrArg (Function.update z.down i) (Set.projIcc_of_mem zero_le_one
     ⟨by linarith [(z.down i).property.1], by linarith [(z.down i).property.2]⟩).symm)
 
-/-- The cube relative to its boundary and the slab `1/4 ≤ zᵢ ≤ 1/2`. -/
+/-- The cube relative to its boundary and the slab $`1/4 \le z_i \le 1/2`. -/
 private abbrev slabPair : TopPair.{w} := ofSubset (upperSet.{w} i ∩ lowerSet.{w} i)
 
-/-- The identity of the cube carries `s` into any `t ⊇ s`. -/
+/-- The identity of the cube carries {lean}`s` into any $`t \supseteq s`. -/
 private lemma mapsTo_id {s t : Set (cubeSpace.{w} m)} (h : s ⊆ t) :
     Set.MapsTo (𝟙 (cubeSpace.{w} m)) s t :=
   fun _ hz ↦ h hz
@@ -412,7 +432,7 @@ private lemma mapsTo_stretch_upperHalf :
       Or.inl (update_mem_boundary_of i (Or.inr (Subtype.ext (by simp [h]))))⟩
 
 /-- The straight-line homotopy from the identity to the quarter stretch keeps the boundary of the
-cube inside `upperSet i`. -/
+cube inside {lean}`upperSet i`. -/
 private lemma stretchHomotopy_quarter_mem_upperSet (τ : I) (z : cubeSpace.{w} m)
     (hz : z ∈ ULift.down ⁻¹' Cube.boundary (Fin m)) :
     stretchHomotopy i quarter (τ, z) ∈ upperSet i := by
@@ -427,7 +447,7 @@ private lemma stretchHomotopy_quarter_mem_upperSet (τ : I) (z : cubeSpace.{w} m
     linarith [τ.property.2]
 
 /-- The straight-line homotopy from the identity to the upper half stretch keeps the boundary of
-the cube inside `lowerSet i`. -/
+the cube inside {lean}`lowerSet i`. -/
 private lemma stretchHomotopy_upperHalf_mem_lowerSet (τ : I) (z : cubeSpace.{w} m)
     (hz : z ∈ ULift.down ⁻¹' Cube.boundary (Fin m)) :
     stretchHomotopy i upperHalf (τ, z) ∈ lowerSet i := by
@@ -441,14 +461,14 @@ private lemma stretchHomotopy_upperHalf_mem_lowerSet (τ : I) (z : cubeSpace.{w}
   · refine Or.inl (update_mem_boundary_of i (Or.inr (Subtype.ext ?_)))
     simp [h]
 
-/-- The upper half stretch lands in `upperSet i`. -/
+/-- The upper half stretch lands in {lean}`upperSet i`. -/
 private lemma stretch_upperHalf_mem_upperSet (z : cubeSpace.{w} m) :
     stretch i upperHalf z ∈ upperSet i := by
   refine Or.inr ?_
   rw [Set.mem_ofPred_eq, stretch_apply_self, coe_upperHalf]
   linarith [(z.down i).property.1]
 
-/-- The quarter stretch lands in `lowerSet i`. -/
+/-- The quarter stretch lands in {lean}`lowerSet i`. -/
 private lemma stretch_quarter_mem_lowerSet (z : cubeSpace.{w} m) :
     stretch i quarter z ∈ lowerSet i := by
   refine Or.inr ?_
@@ -459,8 +479,8 @@ section Pinch
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C)
 
-/-- A map of pairs from the cube pair to `(Iᵐ, B)` whose image lies in `B` induces zero on relative
-homology. -/
+/-- A map of pairs from the cube pair to $`(I^m, B)` whose image lies in {lean}`B` induces zero on
+relative homology. -/
 private lemma singularHomologyMap_ofSubsetMap_eq_zero {B : Set (cubeSpace.{w} m)}
     (g : cubeSpace.{w} m ⟶ cubeSpace.{w} m)
     (hB : Set.MapsTo g (ULift.down ⁻¹' Cube.boundary (Fin m)) B) (hg : ∀ z, g z ∈ B) (k : ℕ) :
@@ -470,7 +490,7 @@ private lemma singularHomologyMap_ofSubsetMap_eq_zero {B : Set (cubeSpace.{w} m)
     (by rw [ofSubsetMap_fst]; rfl) k
 
 /-- Following the map induced by a map of pairs out of the cube pair by the map induced by an
-enlargement `B ⊆ B'` of the target subspace. -/
+enlargement $`B \subseteq B'` of the target subspace. -/
 private lemma singularHomologyMap_ofSubsetMap_comp_id {B B' : Set (cubeSpace.{w} m)}
     (g : cubeSpace.{w} m ⟶ cubeSpace.{w} m)
     (hB : Set.MapsTo g (ULift.down ⁻¹' Cube.boundary (Fin m)) B)
@@ -481,9 +501,9 @@ private lemma singularHomologyMap_ofSubsetMap_comp_id {B B' : Set (cubeSpace.{w}
   rw [← singularHomologyMap_comp, ← ofSubsetMap_comp]
   rfl
 
-/-- **The pinch identity.** On `Hₖ(Iᵐ, ∂Iᵐ)`, the map to the relative homology of the cube modulo
-its boundary and the slab `1/4 ≤ zᵢ ≤ 1/2` is the sum of the maps induced by the two halves of the
-complement of the slab, each parametrised by `stretch`. -/
+/-- *The pinch identity.* On $`H_k(I^m, \partial I^m)`, the map to the relative homology of the cube
+modulo its boundary and the slab $`1/4 \le z_i \le 1/2` is the sum of the maps induced by the two
+halves of the complement of the slab, each parametrised by {name}`stretch`. -/
 private theorem singularHomologyMap_inclusion_eq_add (k : ℕ) :
     (cubeBoundaryPair.{w} m).singularHomologyMap
         (ofSubsetMap (𝟙 _) (boundary_subset_inter i) : _ ⟶ slabPair i) R k =
@@ -516,9 +536,9 @@ section FatConcatenation
 
 variable {X : Type w} [TopologicalSpace X] {x : X}
 
-/-- The concatenation of `p`, a constant piece and `q` along the `i`-th direction: `p` is run on
-`zᵢ ≤ 1/4`, the slab `1/4 ≤ zᵢ ≤ 1/2` goes to the base point, and `q` is run on `zᵢ ≥ 1/2`.  It
-represents the product `[q] * [p]`. -/
+/-- The concatenation of {lean}`p`, a constant piece and {lean}`q` along the {lean}`i`-th direction:
+{lean}`p` is run on $`z_i \le 1/4`, the slab $`1/4 \le z_i \le 1/2` goes to the base point, and
+{lean}`q` is run on $`z_i \ge 1/2`. It represents the product $`[q] \cdot [p]`. -/
 private def fatTrans (p q : Ω^ (Fin m) X x) : Ω^ (Fin m) X x :=
   GenLoop.transAt i (GenLoop.transAt i p GenLoop.const) q
 
@@ -540,7 +560,8 @@ private lemma fatTrans_apply_of_mem (p q : Ω^ (Fin m) X x) {z : cubeSpace.{w} m
       (a := ⟨4 * z.down i - 1, by constructor <;> linarith⟩) (by simp; ring)]
     exact GenLoop.const_apply
 
-/-- On the first quarter, read through `stretch i quarter`, the fat concatenation is `p`. -/
+/-- On the first quarter, read through {lean}`stretch i quarter`, the fat concatenation is
+{lean}`p`. -/
 private lemma fatTrans_stretch_quarter (p q : Ω^ (Fin m) X x) (z : cubeSpace.{w} m) :
     fatTrans i p q (stretch i quarter z).down = p z.down := by
   have hs := (z.down i).property
@@ -552,7 +573,8 @@ private lemma fatTrans_stretch_quarter (p q : Ω^ (Fin m) X x) (z : cubeSpace.{w
     GenLoop.transAt_apply_of_le i _ _ (a := z.down i) (by simp; linarith [hs.2]) (by simp; ring),
     Function.update_idem, Function.update_eq_self]
 
-/-- On the upper half, read through `stretch i upperHalf`, the fat concatenation is `q`. -/
+/-- On the upper half, read through {lean}`stretch i upperHalf`, the fat concatenation is {lean}`q`.
+-/
 private lemma fatTrans_stretch_upperHalf (p q : Ω^ (Fin m) X x) (z : cubeSpace.{w} m) :
     fatTrans i p q (stretch i upperHalf z).down = q z.down := by
   have hs := (z.down i).property
@@ -580,11 +602,12 @@ open Hurewicz TopPair
 
 variable {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C]
 
-/-- **The pinch identity for maps of pairs out of the cube.** Let `f : (Iᵐ, ∂Iᵐ) ⟶ (Y, B)` send
-the slab `1/4 ≤ zᵢ ≤ 1/2` into `B`, and let `g` and `h` be its restrictions to the two halves
-`zᵢ ≤ 1/4` and `zᵢ ≥ 1/2` of the complement of the slab, reparametrised along the `i`-th
-coordinate by `zᵢ ↦ zᵢ / 4` and `zᵢ ↦ (zᵢ + 1) / 2`.  Then `f_* = g_* + h_*` on relative singular
-homology.  This is what makes Hurewicz maps additive. -/
+/-- *The pinch identity for maps of pairs out of the cube.* Let
+$`f : (I^m, \partial I^m) \longrightarrow (Y, B)` send the slab $`1/4 \le z_i \le 1/2` into $`B`,
+and let {lean}`g` and {lean}`h` be its restrictions to the two halves $`z_i \le 1/4` and
+$`z_i \ge 1/2` of the complement of the slab, reparametrised along the {lean}`i`-th coordinate by
+$`z_i \mapsto z_i / 4` and $`z_i \mapsto (z_i + 1) / 2`. Then $`f_* = g_* + h_*` on relative
+singular homology. This is what makes Hurewicz maps additive. -/
 theorem singularHomologyMap_cubeBoundaryPair_eq_add (R : C) {m : ℕ} (i : Fin m) {Y : TopPair.{w}}
     {f g h : cubeBoundaryPair.{w} m ⟶ Y}
     (hf : ∀ z : (cubeBoundaryPair.{w} m).fst, (1 / 4 : ℝ) ≤ z.down i → (z.down i : ℝ) ≤ 1 / 2 →
@@ -635,10 +658,10 @@ open TauCeti TauCeti.Hurewicz TopPair
 variable {X : Type w} [TopologicalSpace X] {x : X}
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) {n : ℕ}
 
-/-- The Hurewicz class of the fat concatenation of `p` and `q` is the sum of their Hurewicz
-classes: the fat concatenation sends the slab to the base point and restricts to `p` and `q` on
-the two halves, so this is the pinch identity
-`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add` pushed forward to `X`. -/
+/-- The Hurewicz class of the fat concatenation of {lean}`p` and {lean}`q` is the sum of their
+Hurewicz classes: the fat concatenation sends the slab to the base point and restricts to {lean}`p`
+and {lean}`q` on the two halves, so this is the pinch identity
+{name}`TauCeti.singularHomologyMap_cubeBoundaryPair_eq_add` pushed forward to {lean}`X`. -/
 private lemma hurewicz_fatTrans (p q : Ω^ (Fin (n + 1)) X x) :
     hurewicz R (fatTrans 0 p q) = hurewicz R p + hurewicz R q := by
   have h := singularHomologyMap_cubeBoundaryPair_eq_add R 0
@@ -666,7 +689,7 @@ open TauCeti
 variable {X : Type w} [TopologicalSpace X] {x : X}
   {C : Type u} [Category.{v} C] [HasCoproducts.{w} C] [Abelian C] (R : C) (n : ℕ)
 
-/-- **The Hurewicz map is additive**: it sends a product of homotopy classes to the sum of their
+/-- *The Hurewicz map is additive*: it sends a product of homotopy classes to the sum of their
 Hurewicz classes. -/
 @[simp]
 theorem hurewicz_mul (a b : HomotopyGroup (Fin (n + 1)) X x) :
@@ -685,8 +708,9 @@ theorem hurewicz_inv (a : HomotopyGroup (Fin (n + 1)) X x) :
     hurewicz R n a⁻¹ = -hurewicz R n a :=
   eq_neg_of_add_eq_zero_left (by rw [← hurewicz_mul, inv_mul_cancel, hurewicz_one])
 
-/-- **The Hurewicz homomorphism** `π_{n+1}(X, x) → (R ⟶ Hₙ₊₁(X; R))`, from the homotopy group,
-written additively, to the group of morphisms from `R` to singular homology. -/
+/-- *The Hurewicz homomorphism* $`\pi_{n+1}(X, x) \to (R \longrightarrow H_{n+1}(X; R))`, from the
+homotopy group, written additively, to the group of morphisms from {lean}`R` to singular homology.
+-/
 def hurewiczHom :
     Additive (HomotopyGroup (Fin (n + 1)) X x) →+
       (R ⟶ ((singularHomologyFunctor C (n + 1)).obj R).obj (TopCat.of X)) where
@@ -699,15 +723,16 @@ lemma hurewiczHom_apply (a : Additive (HomotopyGroup (Fin (n + 1)) X x)) :
     hurewiczHom R n a = hurewicz R n a.toMul :=
   (rfl)
 
-/-- The Hurewicz map sends the `k`-th power of a class to `k` times its Hurewicz class. -/
+/-- The Hurewicz map sends the {lean}`k`-th power of a class to {lean}`k` times its Hurewicz class.
+-/
 @[simp]
 theorem hurewicz_pow (a : HomotopyGroup (Fin (n + 1)) X x) (k : ℕ) :
     hurewicz R n (a ^ k) = k • hurewicz R n a := by
   simpa using map_nsmul (hurewiczHom R n) k (Additive.ofMul a)
 
-/-- **The integral Hurewicz homomorphism** `πₙ₊₁(X, x) → Hₙ₊₁(X; ℤ)`, `[p] ↦ p_*[Iⁿ⁺¹]`: the
-Hurewicz homomorphism `HomotopyGroup.hurewiczHom` with integer coefficients, evaluated at
-`1 : ℤ`. -/
+/-- *The integral Hurewicz homomorphism* $`\pi_{n+1}(X, x) \to H_{n+1}(X; \mathbb{Z})`,
+$`[p] \mapsto p_*[I^{n+1}]`: the Hurewicz homomorphism {name}`HomotopyGroup.hurewiczHom` with
+integer coefficients, evaluated at $`1 : \mathbb{Z}`. -/
 def hurewiczIntHom (X : Type) [TopologicalSpace X] (x : X) (n : ℕ) :
     Additive (HomotopyGroup (Fin (n + 1)) X x) →+
       ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 1)).obj (ModuleCat.of ℤ ℤ)).obj
@@ -721,8 +746,8 @@ lemma hurewiczIntHom_apply (X : Type) [TopologicalSpace X] (x : X) (n : ℕ)
     hurewiczIntHom X x n a = (hurewicz (ModuleCat.of ℤ ℤ) n a.toMul).hom 1 :=
   congrArg (fun f ↦ ModuleCat.Hom.hom f 1) (hurewiczHom_apply _ n a)
 
-/-- The integral Hurewicz class of the class of a generalized loop `p` is `p_*[Iⁿ⁺¹]`, the value at
-`1` of `GenLoop.hurewicz`. -/
+/-- The integral Hurewicz class of the class of a generalized loop {lean}`p` is $`p_*[I^{n+1}]`, the
+value at $`1` of {name}`GenLoop.hurewicz`. -/
 @[simp]
 lemma hurewiczIntHom_mk {X : Type} [TopologicalSpace X] {x : X} {n : ℕ}
     (p : Ω^ (Fin (n + 1)) X x) :
@@ -731,9 +756,9 @@ lemma hurewiczIntHom_mk {X : Type} [TopologicalSpace X] {x : X} {n : ℕ}
   (hurewiczIntHom_apply X x n _).trans
     (congrArg (fun f ↦ ModuleCat.Hom.hom f 1) (hurewicz_mk (ModuleCat.of ℤ ℤ) n p))
 
-/-- **Naturality of the integral Hurewicz homomorphism**: for a based map `f : (X, x) → (Y, y)`,
-the Hurewicz class of `f_* a` is the image of the Hurewicz class of `a` under
-`f_* : Hₙ₊₁(X; ℤ) → Hₙ₊₁(Y; ℤ)`. -/
+/-- *Naturality of the integral Hurewicz homomorphism*: for a based map $`f : (X, x) \to (Y, y)`,
+the Hurewicz class of $`f_* a` is the image of the Hurewicz class of {lean}`a` under
+$`f_* : H_{n+1}(X; \mathbb{Z}) \to H_{n+1}(Y; \mathbb{Z})`. -/
 theorem hurewiczIntHom_map {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {x : X} {y : Y}
     (f : C(X, Y)) (hf : f x = y) {n : ℕ} (a : HomotopyGroup (Fin (n + 1)) X x) :
     hurewiczIntHom Y y n (Additive.ofMul (map f hf a)) =
@@ -742,9 +767,10 @@ theorem hurewiczIntHom_map {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y
   rw [hurewiczIntHom_apply, hurewiczIntHom_apply, toMul_ofMul, toMul_ofMul, hurewicz_map,
     ModuleCat.hom_comp, LinearMap.comp_apply]
 
-/-- **The integral Hurewicz homomorphism as a morphism of `ModuleCat ℤ`**,
-`πₙ₊₂(X, x) → Hₙ₊₂(X; ℤ)`, for the `ℤ`-module structure of the homology object. In this form one
-can say that the Hurewicz map is an isomorphism modulo a Serre class of `ℤ`-modules. -/
+/-- *The integral Hurewicz homomorphism as a morphism of {lean}`ModuleCat ℤ`*,
+$`\pi_{n+2}(X, x) \to H_{n+2}(X; \mathbb{Z})`, for the $`\mathbb{Z}`-module structure of the
+homology object. In this form one can say that the Hurewicz map is an isomorphism modulo a Serre
+class of $`\mathbb{Z}`-modules. -/
 def hurewiczModuleCatHom (X : Type) [TopologicalSpace X] (x : X) (n : ℕ) :
     ModuleCat.of ℤ (Additive (HomotopyGroup (Fin (n + 2)) X x)) ⟶
       ((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj (ModuleCat.of ℤ ℤ)).obj
@@ -761,9 +787,10 @@ lemma hurewiczModuleCatHom_apply (X : Type) [TopologicalSpace X] (x : X) (n : �
     (hurewiczModuleCatHom X x n).hom a = hurewiczIntHom X x (n + 1) a :=
   (rfl)
 
-/-- **Naturality of the Hurewicz morphism**: for a based map `f : (X, x) → (Y, y)`, the square
-formed by `f_* : πₙ₊₂(X, x) → πₙ₊₂(Y, y)`, `f_* : Hₙ₊₂(X; ℤ) → Hₙ₊₂(Y; ℤ)` and the two Hurewicz
-morphisms commutes. -/
+/-- *Naturality of the Hurewicz morphism*: for a based map $`f : (X, x) \to (Y, y)`, the square
+formed by $`f_* : \pi_{n+2}(X, x) \to \pi_{n+2}(Y, y)`,
+$`f_* : H_{n+2}(X; \mathbb{Z}) \to H_{n+2}(Y; \mathbb{Z})` and the two Hurewicz morphisms commutes.
+-/
 @[reassoc]
 theorem hurewiczModuleCatHom_naturality {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     {x : X} {y : Y} (f : C(X, Y)) (hf : f x = y) (n : ℕ) :
@@ -780,8 +807,8 @@ theorem hurewiczModuleCatHom_naturality {X Y : Type} [TopologicalSpace X] [Topol
   -- `ModuleCat.of`.
   exact hurewiczIntHom_map f hf a.toMul
 
-/-- Naturality of the underlying `ℤ`-linear map `(HomotopyGroup.hurewiczModuleCatHom _ _ _).hom`
-with respect to based continuous maps. -/
+/-- Naturality of the underlying $`\mathbb{Z}`-linear map ({name}`ModuleCat.Hom.hom`) of
+{name}`HomotopyGroup.hurewiczModuleCatHom` with respect to based continuous maps. -/
 theorem singularHomologyMap_comp_hurewiczModuleCatHom {X Y : Type} [TopologicalSpace X]
     [TopologicalSpace Y] {x : X} {y : Y} (f : C(X, Y)) (hf : f x = y) (n : ℕ) :
     (HomologicalComplex.homologyMap ((singularChains ℤ).map (TopCat.ofHom f)) (n + 2)).hom.comp
@@ -792,10 +819,11 @@ theorem singularHomologyMap_comp_hurewiczModuleCatHom {X Y : Type} [TopologicalS
   rwa [ModuleCat.hom_comp, ModuleCat.hom_comp, ModuleCat.hom_ofHom,
     singularHomologyFunctor_obj_map] at h
 
-/-- **The integral Hurewicz homomorphism in an arbitrary universe** `w`,
-`πₙ₊₁(X, x) → Hₙ₊₁(X; ULift.{w} ℤ)`, `[p] ↦ p_*[Iⁿ⁺¹]`: the Hurewicz homomorphism
-`HomotopyGroup.hurewiczHom` with universe-lifted integer coefficients
-`ModuleCat.of ℤ (ULift.{w} ℤ)`, evaluated at `1 : ULift.{w} ℤ`. -/
+/-- *The integral Hurewicz homomorphism in an arbitrary universe* $`w`,
+$`\pi_{n+1}(X, x) \to H_{n+1}(X; \operatorname{ULift}_{w}(\mathbb{Z}))`,
+$`[p] \mapsto p_*[I^{n+1}]`: the Hurewicz homomorphism {name}`HomotopyGroup.hurewiczHom` with
+universe-lifted integer coefficients {lean}`ModuleCat.of ℤ (ULift.{w} ℤ)`, evaluated at
+{lean}`1 : ULift.{w} ℤ`. -/
 def hurewiczUliftIntHom (X : Type w) [TopologicalSpace X] (x : X) (n : ℕ) :
     Additive (HomotopyGroup (Fin (n + 1)) X x) →+
       ((singularHomologyFunctor (ModuleCat.{w} ℤ) (n + 1)).obj
@@ -804,14 +832,15 @@ def hurewiczUliftIntHom (X : Type w) [TopologicalSpace X] (x : X) (n : ℕ) :
   map_zero' := by simp
   map_add' a b := by simp
 
-/-- Evaluating `HomotopyGroup.hurewiczUliftIntHom` applies `hurewicz` at `1 : ULift.{w} ℤ`. -/
+/-- Evaluating {name}`HomotopyGroup.hurewiczUliftIntHom` applies {name}`hurewicz` at
+{lean}`1 : ULift.{w} ℤ`. -/
 lemma hurewiczUliftIntHom_apply (X : Type w) [TopologicalSpace X] (x : X) (n : ℕ)
     (a : Additive (HomotopyGroup (Fin (n + 1)) X x)) :
     hurewiczUliftIntHom X x n a = (hurewicz (ModuleCat.of ℤ (ULift.{w} ℤ)) n a.toMul).hom 1 :=
   congrArg (fun f ↦ ModuleCat.Hom.hom f 1) (hurewiczHom_apply _ n a)
 
-/-- The universe-polymorphic integral Hurewicz class of the class of a generalized loop `p` is
-`p_*[Iⁿ⁺¹]`, the value at `1 : ULift.{w} ℤ` of `GenLoop.hurewicz`. -/
+/-- The universe-polymorphic integral Hurewicz class of the class of a generalized loop {lean}`p` is
+$`p_*[I^{n+1}]`, the value at {lean}`1 : ULift.{w} ℤ` of {name}`GenLoop.hurewicz`. -/
 @[simp]
 lemma hurewiczUliftIntHom_mk {X : Type w} [TopologicalSpace X] {x : X} {n : ℕ}
     (p : Ω^ (Fin (n + 1)) X x) :
@@ -820,9 +849,11 @@ lemma hurewiczUliftIntHom_mk {X : Type w} [TopologicalSpace X] {x : X} {n : ℕ}
   (hurewiczUliftIntHom_apply X x n _).trans
     (congrArg (fun f ↦ ModuleCat.Hom.hom f 1) (hurewicz_mk (ModuleCat.of ℤ (ULift.{w} ℤ)) n p))
 
-/-- **Naturality of the universe-polymorphic integral Hurewicz homomorphism**: for a based map
-`f : (X, x) → (Y, y)` in universe `w`, the Hurewicz class of `f_* a` is the image of the Hurewicz
-class of `a` under `f_* : Hₙ₊₁(X; ULift.{w} ℤ) → Hₙ₊₁(Y; ULift.{w} ℤ)`. -/
+/-- *Naturality of the universe-polymorphic integral Hurewicz homomorphism*: for a based map
+$`f : (X, x) \to (Y, y)` in universe $`w`, the Hurewicz class of $`f_* a` is the image of the
+Hurewicz class of {lean}`a` under
+$`f_* : H_{n+1}(X; \operatorname{ULift}_{w}(\mathbb{Z})) \to H_{n+1}(Y; \operatorname{ULift}_{w}(\mathbb{Z}))`.
+-/
 theorem hurewiczUliftIntHom_map {X Y : Type w} [TopologicalSpace X] [TopologicalSpace Y]
     {x : X} {y : Y} (f : C(X, Y)) (hf : f x = y) {n : ℕ}
     (a : HomotopyGroup (Fin (n + 1)) X x) :

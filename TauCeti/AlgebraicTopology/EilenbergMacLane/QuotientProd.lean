@@ -10,34 +10,39 @@ public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
 public import TauCeti.Topology.Homotopy.HomotopyGroup.WeakHomotopyEquivalence
 import TauCeti.Topology.Homotopy.HomotopyEquiv.Basic
 import TauCeti.Topology.Homotopy.HomotopyGroup.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Homotopy groups of a quotient of `A × K` with contractible `A`
+# Homotopy groups of a quotient of $`A \times K` with contractible $`A`
 
-Let `A` and `K` be topological groups with `A` contractible, such as a real vector space, and let
-`Γ` be a discrete subgroup of `A × K`. The canonical map `k ↦ [(1, k)]` from `K` to `(A × K) ⧸ Γ`
-induces a bijection on every homotopy group of dimension at least two
-(`Subgroup.bijective_homotopyGroupMap_quotientMk_inr`): the inclusion of `K` into `A × K` is a
-section of the second projection, which is a homotopy equivalence because `A` is contractible,
-and the projection `A × K → (A × K) ⧸ Γ` is a covering map, bijective on these homotopy groups.
+Let $`A` and $`K` be topological groups with $`A` contractible, such as a real vector space, and let
+$`\Gamma` be a discrete subgroup of $`A \times K`. The canonical map $`k \mapsto [(1, k)]` from $`K`
+to $`(A \times K) / \Gamma` induces a bijection on every homotopy group of dimension at least two
+({forward}`Subgroup.bijective_homotopyGroupMap_quotientMk_inr`): the inclusion of $`K` into
+$`A \times K` is a section of the second projection, which is a homotopy equivalence because $`A` is
+contractible, and the projection $`A \times K \to (A \times K) / \Gamma` is a covering map,
+bijective on these homotopy groups.
 
-So `(A × K) ⧸ Γ` is aspherical exactly when it is path connected and every homotopy group of `K`
-of dimension at least two is trivial (`Subgroup.isAspherical_quotient_iff`). For a compact
-connected Lie group `G = (ℝʳ × K) ⧸ Γ`, with `K` compact, simply connected and semisimple, this
-reduces the question whether `G` is a `K(π, 1)` to the higher homotopy groups of `K`.
+So $`(A \times K) / \Gamma` is aspherical exactly when it is path connected and every homotopy group
+of $`K` of dimension at least two is trivial ({forward}`Subgroup.isAspherical_quotient_iff`). For a
+compact connected Lie group $`G = (\mathbb{R}^r \times K) / \Gamma`, with $`K` compact, simply
+connected and semisimple, this reduces the question whether $`G` is a $`K(\pi, 1)` to the higher
+homotopy groups of $`K`.
 
 ## Main results
 
-* `Subgroup.bijective_homotopyGroupMap_quotientMk_inr`: the canonical map from `K` is bijective
-  on `π_(n + 2)`.
-* `Subgroup.isAspherical_quotient_iff`: asphericity of `(A × K) ⧸ Γ`.
+* {forward}`Subgroup.bijective_homotopyGroupMap_quotientMk_inr`: the canonical map from $`K` is
+  bijective on $`\pi_{n + 2}`.
+* {forward}`Subgroup.isAspherical_quotient_iff`: asphericity of $`(A \times K) / \Gamma`.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §6.4 (Example 6.30 and
   Proposition 6.31).
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Proposition 4.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Proposition 4.1.
 -/
 
 public section
@@ -50,9 +55,10 @@ namespace Subgroup
 variable {A K : Type*} [Group A] [Group K] [TopologicalSpace A] [TopologicalSpace K]
   [IsTopologicalGroup A] [IsTopologicalGroup K] (Γ : Subgroup (A × K))
 
-/-- **The higher homotopy groups of `K` are those of `(A × K) ⧸ Γ` for contractible `A`.** For a
-discrete subgroup `Γ` of `A × K`, the canonical map `k ↦ [(1, k)]` induces a bijection
-`π_(n + 2)(K, k) → π_(n + 2)((A × K) ⧸ Γ, [(1, k)])`. -/
+/-- *The higher homotopy groups of {lean}`K` are those of $`(A \times K) / \Gamma` for contractible
+{lean}`A`.* For a discrete subgroup {lean}`Γ` of $`A \times K`, the canonical map
+$`k \mapsto [(1, k)]` induces a bijection
+$`\pi_{n + 2}(K, k) \to \pi_{n + 2}((A \times K) / \Gamma, [(1, k)])`. -/
 theorem bijective_homotopyGroupMap_quotientMk_inr [ContractibleSpace A]
     [DiscreteTopology Γ] (k : K) (n : ℕ) :
     Function.Bijective (HomotopyGroup.map (N := Fin (n + 2))
@@ -74,9 +80,9 @@ theorem bijective_homotopyGroupMap_quotientMk_inr [ContractibleSpace A]
   exact (Γ.isQuotientCoveringMap (isDiscrete_iff_discreteTopology.2 ‹_›)).isCoveringMap
     |>.bijective_homotopyGroupMap_comp hinr (fun _ ↦ rfl) k
 
-/-- **Asphericity of `(A × K) ⧸ Γ` for contractible `A`.** For a discrete subgroup `Γ` of `A × K`,
-the quotient is aspherical exactly when it is path connected and every homotopy group of `K` of
-dimension at least two is trivial. -/
+/-- *Asphericity of $`(A \times K) / \Gamma` for contractible {lean}`A`.* For a discrete subgroup
+{lean}`Γ` of $`A \times K`, the quotient is aspherical exactly when it is path connected and every
+homotopy group of {lean}`K` of dimension at least two is trivial. -/
 theorem isAspherical_quotient_iff [ContractibleSpace A] [DiscreteTopology Γ]
     (x : (A × K) ⧸ Γ) :
     IsAspherical ((A × K) ⧸ Γ) x ↔

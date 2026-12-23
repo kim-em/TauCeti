@@ -8,48 +8,52 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange
 public import TauCeti.Topology.PathSpace.Moore.Comparison.Between
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basepoint change and the pullback of DG local systems along arbitrary maps
 
-For points `a` and `b` of a space `B`, a DG local system `𝓕` at `a` changes basepoint to `b` by
-tensoring with the chain bimodule of Moore paths from `a` to `b`,
-`𝓕 ↦ 𝓕 ⊗_{C_*(Ω_a B)} C_*(P_{a→b} B)` (`TauCeti.DGLocalSystem.basepointChange`, in
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange`). When `a` and `b` are joined by a
-path, this ordinary tensor product preserves and reflects quasi-isomorphisms
-(`TauCeti.DGLocalSystem.isQuasiIso_basepointChange_map_iff`).
+For points $`a` and $`b` of a space $`B`, a DG local system $`\mathcal{F}` at $`a` changes basepoint
+to $`b` by tensoring with the chain bimodule of Moore paths from $`a` to $`b`,
+$`\mathcal{F} \mapsto \mathcal{F} \otimes_{C_*(\Omega_a B)} C_*(P_{a \to b} B)`
+({name}`TauCeti.DGLocalSystem.basepointChange`, in
+{module}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange`). When $`a` and $`b` are
+joined by a path, this ordinary tensor product preserves and reflects quasi-isomorphisms
+({name}`TauCeti.DGLocalSystem.isQuasiIso_basepointChange_map_iff`).
 
-On a space with a chosen basepoint `b_c` in each path component `c`, a DG local system is a family
-`(𝓕_c)` of DG local systems at the chosen basepoints (`TauCeti.DGLocalSystemFamily`). Along a map
-`f : B' → B`, the path component `c'` of `B'` with chosen basepoint `b'_{c'}` lies over the path
-component `f(c')` of `B`, which contains both `f(b'_{c'})` and its own chosen basepoint
-`b_{f(c')}`. The **pullback** of `(𝓕_c)` along `f`
-(`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`) changes the basepoint of `𝓕_{f(c')}`
-from `b_{f(c')}` to `f(b'_{c'})`, and then restricts scalars along
-`C_*(Ωf) : C_*(Ω_{b'_{c'}} B') → C_*(Ω_{f(b'_{c'})} B)`. Unlike the strict pullback
-`TauCeti.DGLocalSystemFamily.pullback`, it needs no compatibility of `f` with the chosen
-basepoints. It preserves componentwise quasi-isomorphisms, and reflects them at the path
-components of `B` met by `f`; so when `f` is surjective on path components it reflects them
-everywhere. For `f` the identity, it changes the chosen basepoints of a space
-(`TauCeti.DGLocalSystemFamily.changeBasepoints`), which therefore preserves and reflects
+On a space with a chosen basepoint $`b_c` in each path component $`c`, a DG local system is a family
+$`(\mathcal{F}_c)` of DG local systems at the chosen basepoints
+({name}`TauCeti.DGLocalSystemFamily`). Along a map $`f : B' \to B`, the path component $`c'` of
+$`B'` with chosen basepoint $`b'_{c'}` lies over the path component $`f(c')` of $`B`, which contains
+both $`f(b'_{c'})` and its own chosen basepoint $`b_{f(c')}`. The *pullback* of $`(\mathcal{F}_c)`
+along $`f` ({forward}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`) changes the basepoint of
+$`\mathcal{F}_{f(c')}` from $`b_{f(c')}` to $`f(b'_{c'})`, and then restricts scalars along
+$`C_*(\Omega f) : C_*(\Omega_{b'_{c'}} B') \to C_*(\Omega_{f(b'_{c'})} B)`. Unlike the strict
+pullback {name}`TauCeti.DGLocalSystemFamily.pullback`, it needs no compatibility of $`f` with the
+chosen basepoints. It preserves componentwise quasi-isomorphisms, and reflects them at the path
+components of $`B` met by $`f`; so when $`f` is surjective on path components it reflects them
+everywhere. For $`f` the identity, it changes the chosen basepoints of a space
+({forward}`TauCeti.DGLocalSystemFamily.changeBasepoints`), which therefore preserves and reflects
 componentwise quasi-isomorphisms.
 
 ## Main definitions
 
-* `TauCeti.DGLocalSystemFamily.pullbackBasepointChange R f β'`: the pullback of DG local systems
-  on spaces with chosen basepoints along an arbitrary map.
-* `TauCeti.DGLocalSystemFamily.changeBasepoints R β β'`: the change between two choices of
-  basepoints.
+* {forward}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange` (applied to $`R`, $`f`, $`β'`):
+  the pullback of DG local systems on spaces with chosen basepoints along an arbitrary map.
+* {forward}`TauCeti.DGLocalSystemFamily.changeBasepoints` (applied to $`R`, $`β`, $`β'`): the
+  change between two choices of basepoints.
 
 ## Main results
 
-* `TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChange_map_app_iff`: a component of the
-  pullback of a morphism is a quasi-isomorphism exactly when the corresponding component of the
-  morphism is one.
-* `TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChange_map_iff`: the pullback of a
-  morphism of families is a componentwise quasi-isomorphism exactly when the morphism is one at
-  every path component met by `f`.
-* `TauCeti.DGLocalSystemFamily.isQuasiIso_changeBasepoints_map_iff`: changing the chosen
+* {forward}`TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChange_map_app_iff`: a component
+  of the pullback of a morphism is a quasi-isomorphism exactly when the corresponding component of
+  the morphism is one.
+* {forward}`TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChange_map_iff`: the pullback of
+  a morphism of families is a componentwise quasi-isomorphism exactly when the morphism is one at
+  every path component met by $`f`.
+* {forward}`TauCeti.DGLocalSystemFamily.isQuasiIso_changeBasepoints_map_iff`: changing the chosen
   basepoints preserves and reflects componentwise quasi-isomorphisms.
 
 ## References
@@ -74,10 +78,10 @@ namespace DGLocalSystemFamily
 variable {B : Type u} [TopologicalSpace B] {B' : Type u'} [TopologicalSpace B'] (R : Type w)
   [CommRing R] {β : PathComponentBasepoints B}
 
-/-- The **pullback** of DG local systems on spaces with chosen basepoints along an arbitrary map
-`f : B' → B`. At the path component `c'` of `B'`, it changes the basepoint of `𝓕_{f(c')}` from
-the chosen basepoint `b_{f(c')}` to `f(b'_{c'})`, and then restricts scalars along `C_*(Ωf)` at
-`b'_{c'}`. -/
+/-- The *pullback* of DG local systems on spaces with chosen basepoints along an arbitrary map
+$`f : B' \to B`. At the path component $`c'` of {lean}`B'`, it changes the basepoint of
+$`\mathcal{F}_{f(c')}` from the chosen basepoint $`b_{f(c')}` to $`f(b'_{c'})`, and then restricts
+scalars along $`C_*(\Omega f)` at $`b'_{c'}`. -/
 def pullbackBasepointChange (f : C(B', B)) (β' : PathComponentBasepoints B') :
     DGLocalSystemFamily.{v} β R ⥤ DGLocalSystemFamily.{max v u w} β' R :=
   @Functor.pi' _ (fun c' ↦ DGLocalSystem.{max v u w} B' (β'.point c') R)
@@ -88,8 +92,8 @@ def pullbackBasepointChange (f : C(B', B)) (β' : PathComponentBasepoints B') :
           (f (β'.point c')) ⋙
         DGLocalSystem.pullback R f rfl
 
-/-- The component of the pullback of a family at `c'`: the component at the path component of
-`f (b'_{c'})`, moved to the basepoint `f (b'_{c'})` and restricted along `f`. -/
+/-- The component of the pullback of a family at {lean}`c'`: the component at the path component of
+$`f (b'_{c'})`, moved to the basepoint $`f (b'_{c'})` and restricted along {lean}`f`. -/
 @[simp]
 theorem pullbackBasepointChange_obj (f : C(B', B)) (β' : PathComponentBasepoints B')
     (𝓕 : DGLocalSystemFamily.{v} β R) (c' : ZerothHomotopy B') :
@@ -99,7 +103,7 @@ theorem pullbackBasepointChange_obj (f : C(B', B)) (β' : PathComponentBasepoint
           (𝓕 (ZerothHomotopy.mk (f (β'.point c'))))) :=
   (rfl)
 
-/-- The component of the pullback of a morphism of families at `c'`. -/
+/-- The component of the pullback of a morphism of families at {lean}`c'`. -/
 @[simp]
 theorem pullbackBasepointChange_map (f : C(B', B)) (β' : PathComponentBasepoints B')
     {𝓕 𝓖 : DGLocalSystemFamily.{v} β R} (φ : 𝓕 ⟶ 𝓖) (c' : ZerothHomotopy B') :
@@ -113,9 +117,9 @@ theorem pullbackBasepointChange_map (f : C(B', B)) (β' : PathComponentBasepoint
 
 variable {R}
 
-/-- **The pullback preserves and reflects quasi-isomorphisms**: its component at `c'` is a
+/-- *The pullback preserves and reflects quasi-isomorphisms*: its component at {lean}`c'` is a
 quasi-isomorphism exactly when the component of the morphism at the path component of
-`f (b'_{c'})` is one. -/
+$`f (b'_{c'})` is one. -/
 theorem isQuasiIso_pullbackBasepointChange_map_app_iff (f : C(B', B))
     (β' : PathComponentBasepoints B') {𝓕 𝓖 : DGLocalSystemFamily.{v} β R} (φ : 𝓕 ⟶ 𝓖)
     (c' : ZerothHomotopy B') :
@@ -126,8 +130,8 @@ theorem isQuasiIso_pullbackBasepointChange_map_app_iff (f : C(B', B))
       -- The chosen basepoint lies in the path component of `f (b'_{c'})`.
       (nonempty_moorePathBetween_iff.2 (β.joined_point_mk (f (β'.point c')))) _)
 
-/-- **The pullback of a morphism of families is a componentwise quasi-isomorphism** exactly when
-the morphism is a quasi-isomorphism at every path component of `B` met by `f`. -/
+/-- *The pullback of a morphism of families is a componentwise quasi-isomorphism* exactly when
+the morphism is a quasi-isomorphism at every path component of {lean}`B` met by {lean}`f`. -/
 theorem isQuasiIso_pullbackBasepointChange_map_iff (f : C(B', B))
     (β' : PathComponentBasepoints B') {𝓕 𝓖 : DGLocalSystemFamily.{v} β R} (φ : 𝓕 ⟶ 𝓖) :
     (∀ c', DGRightModuleCat.IsQuasiIso ((pullbackBasepointChange R f β').map φ c')) ↔
@@ -137,13 +141,14 @@ theorem isQuasiIso_pullbackBasepointChange_map_iff (f : C(B', B))
   exact β'.mk_apply_point_mk f.continuous x ▸ h (ZerothHomotopy.mk x)
 
 variable (R) in
-/-- The **change of chosen basepoints** from `β` to `β'` on the same space: the pullback along the
-identity, which at the path component `c` changes the basepoint from `b_c` to `b'_c`. -/
+/-- The *change of chosen basepoints* from {lean}`β` to {lean}`β'` on the same space: the pullback
+along the identity, which at the path component $`c` changes the basepoint from $`b_c` to $`b'_c`.
+-/
 abbrev changeBasepoints (β β' : PathComponentBasepoints B) :
     DGLocalSystemFamily.{v} β R ⥤ DGLocalSystemFamily.{max v u w} β' R :=
   pullbackBasepointChange (β := β) R (.id B) β'
 
-/-- **Changing the chosen basepoints preserves and reflects quasi-isomorphisms of families.** -/
+/-- *Changing the chosen basepoints preserves and reflects quasi-isomorphisms of families.* -/
 theorem isQuasiIso_changeBasepoints_map_iff (β β' : PathComponentBasepoints B)
     {𝓕 𝓖 : DGLocalSystemFamily.{v} β R} (φ : 𝓕 ⟶ 𝓖) :
     (∀ c, DGRightModuleCat.IsQuasiIso ((changeBasepoints R β β').map φ c)) ↔

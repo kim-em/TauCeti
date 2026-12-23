@@ -8,42 +8,51 @@ module
 public import Mathlib.CategoryTheory.Abelian.Refinements
 public import TauCeti.AlgebraicTopology.EilenbergSteenrod
 public import TauCeti.Topology.Category.TopTriple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of a triple for a homology pretheory
 
-Let `HP` be a homology pretheory (`TopPair.HomologyPretheory`) with the long exact sequence of
-pairs (`TopPair.HomologyPretheory.HasPairSequence`). For a triple `B ⊆ A ⊆ X` of topological
-spaces (`TauCeti.TopTriple`), the relative groups of the three pairs `(A, B)`, `(X, B)` and
-`(X, A)` form the long exact sequence of the triple
+Let $`HP` be a homology pretheory ({name}`TopPair.HomologyPretheory`) with the long exact sequence
+of pairs ({name}`TopPair.HomologyPretheory.HasPairSequence`). For a triple
+$`B \subseteq A \subseteq X` of topological spaces ({name}`TauCeti.TopTriple`), the relative groups
+of the three pairs $`(A, B)`, $`(X, B)` and $`(X, A)` form the long exact sequence of the triple
 
-`⋯ ⟶ Hᵢ(A, B) ⟶ Hᵢ(X, B) ⟶ Hᵢ(X, A) ⟶ Hⱼ(A, B) ⟶ Hⱼ(X, B) ⟶ ⋯` (for `c.Rel i j`).
+$`\cdots \longrightarrow H_i(A, B) \longrightarrow H_i(X, B) \longrightarrow H_i(X, A) \longrightarrow H_j(A, B) \longrightarrow H_j(X, B) \longrightarrow \cdots`
+(for {forward_lean}`ComplexShape.Rel c i j`).
 
-The first two maps are induced by the maps of pairs `(A, B) ⟶ (X, B) ⟶ (X, A)`. The connecting
-morphism `HP.tripleδ i j` is the boundary `Hᵢ(X, A) ⟶ Hⱼ(A)` of the pair `(X, A)` followed by
-the map `Hⱼ(A) ⟶ Hⱼ(A, B)`; it is natural in the triple, and morphisms of homology pretheories
-commute with it.
+The first two maps are induced by the maps of pairs
+$`(A, B) \longrightarrow (X, B) \longrightarrow (X, A)`. The connecting morphism
+{forward}`TopPair.HomologyPretheory.tripleδ` of $`HP` at $`i` and $`j` is the boundary
+$`H_i(X, A) \longrightarrow H_j(A)` of the pair $`(X, A)` followed by the map
+$`H_j(A) \longrightarrow H_j(A, B)`; it is natural in the triple, and morphisms of homology
+pretheories commute with it.
 
 Exactness is derived from the exactness axiom for the three pairs, in any abelian coefficient
-category. When `i` has no successor in the complex shape, the sequence ends with the epimorphism
-`Hᵢ(X, B) ⟶ Hᵢ(X, A)`. Since the coefficient category is arbitrary, the results also apply to a
-pretheory valued in an opposite category `Dᵒᵖ`, whose functors are contravariant in the pair:
-read in `D`, they give the long exact sequence of a triple in cohomology.
+category. When $`i` has no successor in the complex shape, the sequence ends with the epimorphism
+$`H_i(X, B) \longrightarrow H_i(X, A)`. Since the coefficient category is arbitrary, the results
+also apply to a pretheory valued in an opposite category $`D^{\mathrm{op}}`, whose functors are
+contravariant in the pair: read in $`D`, they give the long exact sequence of a triple in
+cohomology.
 
 ## Main declarations
 
-* `TopPair.HomologyPretheory.tripleδ`: the connecting morphism `Hᵢ(X, A) ⟶ Hⱼ(A, B)` of a
-  triple, as a natural transformation.
-* `TopPair.HomologyPretheory.Hom.tripleδ_comm`: morphisms of homology pretheories commute with
-  the connecting morphisms of triples.
-* `TopPair.HomologyPretheory.exact_triple_total`, `exact_triple_outer`, `exact_triple_inner`:
-  exactness of the sequence of a triple at `Hᵢ(X, B)`, at `Hᵢ(X, A)` and at `Hⱼ(A, B)`.
-* `TopPair.HomologyPretheory.epi_map_totalToOuter_of_not_rel`: the sequence ends with an
+* {forward}`TopPair.HomologyPretheory.tripleδ`: the connecting morphism
+  $`H_i(X, A) \longrightarrow H_j(A, B)` of a triple, as a natural transformation.
+* {forward}`TopPair.HomologyPretheory.Hom.tripleδ_comm`: morphisms of homology pretheories commute
+  with the connecting morphisms of triples.
+* {forward}`TopPair.HomologyPretheory.exact_triple_total`,
+  {forward (full := TopPair.HomologyPretheory.exact_triple_outer)}`exact_triple_outer`,
+  {forward (full := TopPair.HomologyPretheory.exact_triple_inner)}`exact_triple_inner`: exactness of
+  the sequence of a triple at $`H_i(X, B)`, at $`H_i(X, A)` and at $`H_j(A, B)`.
+* {forward}`TopPair.HomologyPretheory.epi_map_totalToOuter_of_not_rel`: the sequence ends with an
   epimorphism.
 
 ## References
 
-* S. Eilenberg and N. Steenrod, *Foundations of Algebraic Topology*, Chapter I, Section 10.
+* S. Eilenberg and N. Steenrod, _Foundations of Algebraic Topology_, Chapter I, Section 10.
 -/
 
 public section
@@ -60,8 +69,9 @@ section HasZeroMorphisms
 
 variable [HasZeroMorphisms C] (HP : HomologyPretheory.{u} C c)
 
-/-- The boundary `Hᵢ(X, A) ⟶ Hⱼ(A)` of a pair, with its target written as the homology of the
-subspace `X.snd`, so that it composes with maps out of `Hⱼ(A)` up to reducible unfolding. -/
+/-- The boundary $`H_i(X, A) \longrightarrow H_j(A)` of a pair, with its target written as the
+homology of the subspace {lean}`X.snd`, so that it composes with maps out of $`H_j(A)` up to
+reducible unfolding. -/
 private def pairδ (i j : ι) (X : TopPair.{u}) : (HP.Hₚ i).obj X ⟶ (HP.H j).obj X.snd :=
   (HP.δ i j).app X
 
@@ -70,9 +80,9 @@ private lemma map_comp_pairδ (i j : ι) {X Y : TopPair.{u}} (f : X ⟶ Y) :
     (HP.Hₚ i).map f ≫ HP.pairδ i j Y = HP.pairδ i j X ≫ (HP.H j).map (Hom.snd f) :=
   (HP.δ i j).naturality f
 
-/-- The connecting morphism `Hᵢ(X, A) ⟶ Hⱼ(A, B)` of the long exact sequence of a triple
-`(X, A, B)`: the boundary `Hᵢ(X, A) ⟶ Hⱼ(A)` of the pair `(X, A)` followed by the map
-`Hⱼ(A) ⟶ Hⱼ(A, B)`. -/
+/-- The connecting morphism $`H_i(X, A) \longrightarrow H_j(A, B)` of the long exact sequence of a
+triple $`(X, A, B)`: the boundary $`H_i(X, A) \longrightarrow H_j(A)` of the pair $`(X, A)` followed
+by the map $`H_j(A) \longrightarrow H_j(A, B)`. -/
 def tripleδ (i j : ι) : outerPair ⋙ HP.Hₚ i ⟶ innerPair ⋙ HP.Hₚ j where
   app T := HP.pairδ i j (outerPair.obj T) ≫ HP.hFstToHₚ j (innerPair.obj T)
   naturality T T' φ := by
@@ -88,14 +98,14 @@ private lemma tripleδ_app' (i j : ι) (T : TopTriple.{u}) :
     (HP.tripleδ i j).app T = HP.pairδ i j (outerPair.obj T) ≫ HP.hFstToHₚ j (innerPair.obj T) := by
   rw [tripleδ.eq_def]
 
-/-- The connecting morphism of a triple is the boundary of the pair `(X, A)` followed by the map
-`Hⱼ(A) ⟶ Hⱼ(A, B)`. -/
+/-- The connecting morphism of a triple is the boundary of the pair $`(X, A)` followed by the map
+$`H_j(A) \longrightarrow H_j(A, B)`. -/
 lemma tripleδ_app (i j : ι) (T : TopTriple.{u}) :
     (HP.tripleδ i j).app T =
       (HP.δ i j).app (outerPair.obj T) ≫ HP.hFstToHₚ j (innerPair.obj T) :=
   HP.tripleδ_app' i j T
 
-/-- The connecting morphism of a triple vanishes unless `c.Rel i j`. -/
+/-- The connecting morphism of a triple vanishes unless {lean}`c.Rel i j`. -/
 lemma shape_tripleδ (i j : ι) (h : ¬ c.Rel i j) : HP.tripleδ i j = 0 := by
   ext T
   have : HP.pairδ i j (outerPair.obj T) = 0 := by
@@ -117,7 +127,8 @@ lemma Hom.tripleδ_comm {HP' : HomologyPretheory.{u} C c} (f : HP ⟶ HP') (i j 
 
 variable [HP.HasPairSequence]
 
-/-- The maps `Hᵢ(X, B) ⟶ Hᵢ(X, A) ⟶ Hⱼ(A, B)` of a triple compose to zero. -/
+/-- The maps $`H_i(X, B) \longrightarrow H_i(X, A) \longrightarrow H_j(A, B)` of a triple compose to
+zero. -/
 @[reassoc (attr := simp)]
 lemma map_totalToOuter_comp_tripleδ (i j : ι) (T : TopTriple.{u}) :
     (HP.Hₚ i).map (totalToOuter.app T) ≫ (HP.tripleδ i j).app T = 0 := by
@@ -125,7 +136,8 @@ lemma map_totalToOuter_comp_tripleδ (i j : ι) (T : TopTriple.{u}) :
     (HP.exact_fst (innerPair.obj T) j).toIsComplex.zero 0
   rw [tripleδ_app', map_comp_pairδ_assoc, totalToOuter_app_snd, h, comp_zero]
 
-/-- The maps `Hᵢ(X, A) ⟶ Hⱼ(A, B) ⟶ Hⱼ(X, B)` of a triple compose to zero. -/
+/-- The maps $`H_i(X, A) \longrightarrow H_j(A, B) \longrightarrow H_j(X, B)` of a triple compose to
+zero. -/
 @[reassoc (attr := simp)]
 lemma tripleδ_comp_map_innerToTotal (i j : ι) (T : TopTriple.{u}) :
     (HP.tripleδ i j).app T ≫ (HP.Hₚ j).map (innerToTotal.app T) = 0 := by
@@ -136,8 +148,8 @@ lemma tripleδ_comp_map_innerToTotal (i j : ι) (T : TopTriple.{u}) :
       ← Category.assoc, h, zero_comp]
   · simp [HP.shape_tripleδ i j hij]
 
-/-- When `i` has no successor in the complex shape, the sequence of a triple ends with the
-epimorphism `Hᵢ(X, B) ⟶ Hᵢ(X, A)`. -/
+/-- When {lean}`i` has no successor in the complex shape, the sequence of a triple ends with the
+epimorphism $`H_i(X, B) \longrightarrow H_i(X, A)`. -/
 theorem epi_map_totalToOuter_of_not_rel (i : ι) (hi : ∀ j, ¬ c.Rel i j) (T : TopTriple.{u}) :
     Epi ((HP.Hₚ i).map (totalToOuter.app T)) := by
   have := HP.epi_hFstToHₚ_of_not_rel i hi (outerPair.obj T)
@@ -151,8 +163,8 @@ section Preadditive
 
 variable [Preadditive C] (HP : HomologyPretheory.{u} C c) [HP.HasPairSequence]
 
-/-- The maps `Hᵢ(A, B) ⟶ Hᵢ(X, B) ⟶ Hᵢ(X, A)` of a triple compose to zero: their composite
-factors through the relative group `Hᵢ(A, A)`, which vanishes. -/
+/-- The maps $`H_i(A, B) \longrightarrow H_i(X, B) \longrightarrow H_i(X, A)` of a triple compose to
+zero: their composite factors through the relative group $`H_i(A, A)`, which vanishes. -/
 @[reassoc (attr := simp)]
 lemma map_innerToTotal_comp_map_totalToOuter (i : ι) (T : TopTriple.{u}) :
     (HP.Hₚ i).map (innerToTotal.app T) ≫ (HP.Hₚ i).map (totalToOuter.app T) = 0 := by
@@ -172,8 +184,8 @@ section Abelian
 
 variable [Abelian C] (HP : HomologyPretheory.{u} C c) [HP.HasPairSequence]
 
-/-- Exactness of the sequence of a triple at `Hᵢ(X, B)`:
-`Hᵢ(A, B) ⟶ Hᵢ(X, B) ⟶ Hᵢ(X, A)` is exact. -/
+/-- Exactness of the sequence of a triple at $`H_i(X, B)`:
+$`H_i(A, B) \longrightarrow H_i(X, B) \longrightarrow H_i(X, A)` is exact. -/
 theorem exact_triple_total (i : ι) (T : TopTriple.{u}) :
     (ComposableArrows.mk₂ ((HP.Hₚ i).map (innerToTotal.app T))
       ((HP.Hₚ i).map (totalToOuter.app T))).Exact := by
@@ -226,8 +238,8 @@ theorem exact_triple_total (i : ι) (T : TopTriple.{u}) :
   rw [Category.assoc, hzw, Preadditive.comp_add, Preadditive.add_comp, Category.assoc,
     Category.assoc, reassoc_of% hv, hFstToHₚ_naturality, innerToTotal_app_fst]
 
-/-- Exactness of the sequence of a triple at `Hᵢ(X, A)`:
-`Hᵢ(X, B) ⟶ Hᵢ(X, A) ⟶ Hⱼ(A, B)` is exact for `c.Rel i j`. -/
+/-- Exactness of the sequence of a triple at $`H_i(X, A)`:
+$`H_i(X, B) \longrightarrow H_i(X, A) \longrightarrow H_j(A, B)` is exact for {lean}`c.Rel i j`. -/
 theorem exact_triple_outer (i j : ι) (hij : c.Rel i j) (T : TopTriple.{u}) :
     (ComposableArrows.mk₂ ((HP.Hₚ i).map (totalToOuter.app T)) ((HP.tripleδ i j).app T)).Exact := by
   suffices h : ∀ ⦃W : C⦄ (x : W ⟶ (HP.Hₚ i).obj (outerPair.obj T)),
@@ -266,8 +278,8 @@ theorem exact_triple_outer (i j : ι) (hij : c.Rel i j) (T : TopTriple.{u}) :
     Category.assoc]
   abel
 
-/-- Exactness of the sequence of a triple at `Hⱼ(A, B)`:
-`Hᵢ(X, A) ⟶ Hⱼ(A, B) ⟶ Hⱼ(X, B)` is exact for `c.Rel i j`. -/
+/-- Exactness of the sequence of a triple at $`H_j(A, B)`:
+$`H_i(X, A) \longrightarrow H_j(A, B) \longrightarrow H_j(X, B)` is exact for {lean}`c.Rel i j`. -/
 theorem exact_triple_inner (i j : ι) (hij : c.Rel i j) (T : TopTriple.{u}) :
     (ComposableArrows.mk₂ ((HP.tripleδ i j).app T) ((HP.Hₚ j).map (innerToTotal.app T))).Exact := by
   suffices h : ∀ ⦃W : C⦄ (z : W ⟶ (HP.Hₚ j).obj (innerPair.obj T)),

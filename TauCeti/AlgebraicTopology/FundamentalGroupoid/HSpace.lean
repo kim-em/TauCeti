@@ -8,58 +8,69 @@ module
 public import Mathlib.Topology.Homotopy.HSpaces
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 public import TauCeti.Topology.PathSpace.Prepend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of path classes in an H-space
 
-An H-space `Y` carries a continuous multiplication `hmul : Y × Y → Y`, written `y₁ ⋀ y₂`, with a
-neutral element `e` up to homotopies `eHmul` and `hmulE` relative to `e`
-(`HSpace` in Mathlib). Multiplying two paths pointwise gives a path between the products of their
-endpoints, and this descends to homotopy classes: for morphisms `p : a₁ ⟶ b₁` and `q : a₂ ⟶ b₂`
-of the fundamental groupoid of `Y`, `HSpace.pathHmul p q : a₁ ⋀ a₂ ⟶ b₁ ⋀ b₂` is the class of
-`t ↦ p t ⋀ q t`. It is functorial (`HSpace.pathHmul_id`, `HSpace.pathHmul_comp`).
+An H-space $`Y` carries a continuous multiplication {name (full := HSpace.hmul)}`hmul` :
+$`Y \times Y \to Y`, written $`y_1 \wedge y_2`, with a neutral element $`e` up to homotopies
+{name (full := HSpace.eHmul)}`eHmul` and {name (full := HSpace.hmulE)}`hmulE` relative to $`e`
+({name}`HSpace` in Mathlib). Multiplying two paths pointwise gives a path between the products of
+their endpoints, and this descends to homotopy classes: for morphisms $`p : a_1 \longrightarrow b_1`
+and $`q : a_2 \longrightarrow b_2` of the fundamental groupoid of $`Y`,
+$`\operatorname{pathHmul}(p, q) : a_1 \wedge a_2 \longrightarrow b_1 \wedge b_2` is the class of
+$`t \mapsto p(t) \wedge q(t)`. It is functorial ({forward}`HSpace.pathHmul_id`,
+{forward}`HSpace.pathHmul_comp`).
 
-Multiplying by the identity of `e` is conjugation by the traces of the unit homotopies
-(`HSpace.pathHmul_id_left_comp_evalAt_eHmul`, `HSpace.pathHmul_id_right_comp_evalAt_hmulE`):
-this is the naturality of the isomorphism of induced functors given by a homotopy
-(`FundamentalGroupoidFunctor.homotopicMapsNatIso`). Since the unit homotopies are relative to
-`e`, their traces at `e` are constant, so on loops at `e` the product with the identity of `e` is
-the loop itself, transported along `e ⋀ e = e`
-(`HSpace.pathHmul_id_left_comp_eqToHom`, `HSpace.pathHmul_id_right_comp_eqToHom`).
+Multiplying by the identity of $`e` is conjugation by the traces of the unit homotopies
+({forward}`HSpace.pathHmul_id_left_comp_evalAt_eHmul`,
+{forward}`HSpace.pathHmul_id_right_comp_evalAt_hmulE`): this is the naturality of the isomorphism of
+induced functors given by a homotopy ({name}`FundamentalGroupoidFunctor.homotopicMapsNatIso`). Since
+the unit homotopies are relative to $`e`, their traces at $`e` are constant, so on loops at $`e` the
+product with the identity of $`e` is the loop itself, transported along $`e \wedge e = e`
+({forward}`HSpace.pathHmul_id_left_comp_eqToHom`, {forward}`HSpace.pathHmul_id_right_comp_eqToHom`).
 
-Multiplying a path class `p : a ⟶ b` on the left by a loop class `ℓ` at `e`, and reading the
-product `ℓ ⋀ p : e ⋀ a ⟶ e ⋀ b` back through the traces of `eHmul`, gives a path class
-`HSpace.loopHmul ℓ p : a ⟶ b` with the same endpoints. This is a left action of the loops at `e`
-on the path classes between any two points (`HSpace.loopHmul_id`, `HSpace.loopHmul_loopHmul`),
-commuting with composition on both sides (`HSpace.loopHmul_comp`, `HSpace.comp_loopHmul`). On a
-path class `D` from `a` to `e` it is postcomposition with `ℓ` (`HSpace.loopHmul_eq_comp_loop`),
-and in general it is precomposition with the loop `D ≫ ℓ ≫ D⁻¹` at `a`, for any such `D`
-(`HSpace.loopHmul_eq_comp_comp_inv_comp`).
+Multiplying a path class $`p : a \longrightarrow b` on the left by a loop class $`\mathcal{l}` at
+$`e`, and reading the product $`\ell \wedge p : e \wedge a \longrightarrow e \wedge b` back through
+the traces of {name (full := HSpace.eHmul)}`eHmul`, gives a path class
+$`\operatorname{loopHmul}(\ell, p) : a \longrightarrow b` with the same endpoints. This is a left
+action of the loops at $`e` on the path classes between any two points
+({forward}`HSpace.loopHmul_id`, {forward}`HSpace.loopHmul_loopHmul`), commuting with composition on
+both sides ({forward}`HSpace.loopHmul_comp`, {forward}`HSpace.comp_loopHmul`). On a path class $`D`
+from $`a` to $`e` it is postcomposition with $`\mathcal{l}`
+({forward}`HSpace.loopHmul_eq_comp_loop`), and in general it is precomposition with the loop
+$`D \gg \mathcal{l} \gg D^{-1}` at $`a`, for any such $`D`
+({forward}`HSpace.loopHmul_eq_comp_comp_inv_comp`).
 
-The main example is the loop space `Ω X x = Path x x`, with concatenation of loops and the
-constant loop. A path in `Ω X x` from a loop `γ` to the constant loop is a disc bounding `γ`, and
-`pathHmul` places two such discs side by side; the unit laws say that placing the constant disc
-beside a sphere at the constant loop does not change the sphere. For a loop class `ℓ` at the
-constant loop, that is a sphere, `loopHmul ℓ p` places the sphere beside a homotopy of loops `p`:
-it glues the sphere to the cylinder `p`.
+The main example is the loop space $`\Omega X x = \operatorname{Path}(x, x)`, with concatenation of
+loops and the constant loop. A path in $`\Omega X x` from a loop $`\gamma` to the constant loop is a
+disc bounding $`\gamma`, and {forward (full := HSpace.pathHmul)}`pathHmul` places two such discs
+side by side; the unit laws say that placing the constant disc beside a sphere at the constant loop
+does not change the sphere. For a loop class $`\mathcal{l}` at the constant loop, that is a sphere,
+$`\operatorname{loopHmul}(\ell, p)` places the sphere beside a homotopy of loops $`p`: it glues the
+sphere to the cylinder $`p`.
 
-The H-space structure of `Mathlib` records no associativity, but concatenation in the loop space is
-associative up to a reparametrization that is the same for all loops. The straight-line homotopy
-to this reparametrization (`Path.transAssocHomotopy`) is therefore continuous in all three
-loops, and its trace at `(γ₁, γ₂, γ₃)` is a path class
-`Path.loopTransAssoc γ₁ γ₂ γ₃ : γ₁ ⬝ (γ₂ ⬝ γ₃) ⟶ (γ₁ ⬝ γ₂) ⬝ γ₃`. As for the unit laws, the
-naturality of the isomorphism of induced functors given by a homotopy makes it natural for
-products of path classes (`Path.pathHmul_pathHmul_comp_loopTransAssoc`). It is the identity at
-three constant loops (`Path.loopTransAssoc_refl`), since every reparametrization fixes the
-constant loop. For discs bounding three loops, that is, path classes from the loops to the
-constant loop, this says that placing three discs side by side does not depend on the order in
-which the first two or the last two are placed together first.
+The H-space structure of Mathlib records no associativity, but concatenation in the loop space is
+associative up to a reparametrization that is the same for all loops. The straight-line homotopy to
+this reparametrization ({name}`Path.transAssocHomotopy`) is therefore continuous in all three loops,
+and its trace at $`(\gamma_1, \gamma_2, \gamma_3)` is a path class
+$`\operatorname{loopTransAssoc}(\gamma_1, \gamma_2, \gamma_3) : \gamma_1 \cdot (\gamma_2 \cdot \gamma_3) \longrightarrow (\gamma_1 \cdot \gamma_2) \cdot \gamma_3`.
+As for the unit laws, the naturality of the isomorphism of induced functors given by a homotopy
+makes it natural for products of path classes
+({forward}`Path.pathHmul_pathHmul_comp_loopTransAssoc`). It is the identity at three constant loops
+({forward}`Path.loopTransAssoc_refl`), since every reparametrization fixes the constant loop. For
+discs bounding three loops, that is, path classes from the loops to the constant loop, this says
+that placing three discs side by side does not depend on the order in which the first two or the
+last two are placed together first.
 
 ## References
 
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. (2) **54**
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. (2) *54*
   (1951), 425–505, on H-spaces and the loop space.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.C, on H-spaces.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.C, on H-spaces.
 -/
 
 public section
@@ -74,7 +85,7 @@ namespace HSpace
 variable {Y : Type*} [TopologicalSpace Y] [HSpace Y]
 
 /-- The product of two path classes in an H-space: the class of the pointwise product
-`t ↦ p t ⋀ q t` of representatives, a path from `a₁ ⋀ a₂` to `b₁ ⋀ b₂`. -/
+$`t \mapsto p(t) \wedge q(t)` of representatives, a path from {lean}`a₁ ⋀ a₂` to {lean}`b₁ ⋀ b₂`. -/
 def pathHmul {a₁ b₁ a₂ b₂ : Y} (p : (⟨a₁⟩ : FundamentalGroupoid Y) ⟶ ⟨b₁⟩)
     (q : (⟨a₂⟩ : FundamentalGroupoid Y) ⟶ ⟨b₂⟩) :
     (⟨a₁ ⋀ a₂⟩ : FundamentalGroupoid Y) ⟶ ⟨b₁ ⋀ b₂⟩ :=
@@ -95,7 +106,7 @@ theorem pathHmul_id (a b : Y) :
     FundamentalGroupoid.id_eq_path_refl]
   exact congrArg Path.Homotopic.Quotient.mk (Path.ext rfl)
 
-/-- **The product of path classes is functorial**: the product of two composites is the composite
+/-- *The product of path classes is functorial*: the product of two composites is the composite
 of the products. -/
 @[reassoc]
 theorem pathHmul_comp {a₁ b₁ c₁ a₂ b₂ c₂ : Y} (p : (⟨a₁⟩ : FundamentalGroupoid Y) ⟶ ⟨b₁⟩)
@@ -132,9 +143,11 @@ theorem pathHmul_id_eqToHom (a : Y) {b b' : Y} (hb : (⟨b⟩ : FundamentalGroup
   cases hb
   exact pathHmul_id a b
 
-/-- **Left multiplication by the neutral element, on path classes.** For a path class
-`p : a ⟶ b`, the product `𝟙 e ⋀ p : e ⋀ a ⟶ e ⋀ b` is `p` conjugated by the traces at `a` and `b`
-of the left unit homotopy `eHmul` from `y ↦ e ⋀ y` to the identity. -/
+/-- *Left multiplication by the neutral element, on path classes.* For a path class
+$`p : a \longrightarrow b`, the product
+$`\mathbb{1}_e \wedge p : e \wedge a \longrightarrow e \wedge b` is {lean}`p` conjugated by the
+traces at {lean}`a` and {lean}`b` of the left unit homotopy {name}`eHmul` from
+$`y \mapsto e \wedge y` to the identity. -/
 theorem pathHmul_id_left_comp_evalAt_eHmul {a b : Y} (p : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) :
     pathHmul (𝟙 (⟨e⟩ : FundamentalGroupoid Y)) p ≫
         (⟦eHmul.evalAt b⟧ : (⟨e ⋀ b⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) =
@@ -149,9 +162,11 @@ theorem pathHmul_id_left_comp_evalAt_eHmul {a b : Y} (p : (⟨a⟩ : Fundamental
   induction p using Path.Homotopic.Quotient.ind with
   | mk p => exact h
 
-/-- **Right multiplication by the neutral element, on path classes.** For a path class
-`p : a ⟶ b`, the product `p ⋀ 𝟙 e : a ⋀ e ⟶ b ⋀ e` is `p` conjugated by the traces at `a` and `b`
-of the right unit homotopy `hmulE` from `y ↦ y ⋀ e` to the identity. -/
+/-- *Right multiplication by the neutral element, on path classes.* For a path class
+$`p : a \longrightarrow b`, the product
+$`p \wedge \mathbb{1}_e : a \wedge e \longrightarrow b \wedge e` is {lean}`p` conjugated by the
+traces at {lean}`a` and {lean}`b` of the right unit homotopy {name}`hmulE` from
+$`y \mapsto y \wedge e` to the identity. -/
 theorem pathHmul_id_right_comp_evalAt_hmulE {a b : Y} (p : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) :
     pathHmul p (𝟙 (⟨e⟩ : FundamentalGroupoid Y)) ≫
         (⟦hmulE.evalAt b⟧ : (⟨b ⋀ e⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) =
@@ -164,8 +179,8 @@ theorem pathHmul_id_right_comp_evalAt_hmulE {a b : Y} (p : (⟨a⟩ : Fundamenta
   induction p using Path.Homotopic.Quotient.ind with
   | mk p => exact h
 
-/-- The trace at `e` of the left unit homotopy is the constant path, transported along
-`e ⋀ e = e`, since the homotopy is relative to `e`. -/
+/-- The trace at {name}`e` of the left unit homotopy is the constant path, transported along
+$`e \wedge e = e`, since the homotopy is relative to {name}`e`. -/
 theorem mk_evalAt_eHmul_e :
     FundamentalGroupoid.fromPath ⟦(eHmul (X := Y)).evalAt e⟧ =
       eqToHom (congrArg FundamentalGroupoid.mk (hmul_e_e (X := Y))) := by
@@ -173,8 +188,8 @@ theorem mk_evalAt_eHmul_e :
   refine congrArg Path.Homotopic.Quotient.mk (Path.ext (funext fun t => ?_))
   exact (eHmul.eq_fst t rfl).trans hmul_e_e
 
-/-- The trace at `e` of the right unit homotopy is the constant path, transported along
-`e ⋀ e = e`, since the homotopy is relative to `e`. -/
+/-- The trace at {name}`e` of the right unit homotopy is the constant path, transported along
+$`e \wedge e = e`, since the homotopy is relative to {name}`e`. -/
 theorem mk_evalAt_hmulE_e :
     FundamentalGroupoid.fromPath ⟦(hmulE (X := Y)).evalAt e⟧ =
       eqToHom (congrArg FundamentalGroupoid.mk (hmul_e_e (X := Y))) := by
@@ -182,8 +197,9 @@ theorem mk_evalAt_hmulE_e :
   refine congrArg Path.Homotopic.Quotient.mk (Path.ext (funext fun t => ?_))
   exact (hmulE.eq_fst t rfl).trans hmul_e_e
 
-/-- **The identity of `e` is a left unit for loops at `e`**: for a loop class `p` at `e`, the
-product `𝟙 e ⋀ p` is `p`, transported along `e ⋀ e = e`. -/
+/-- *The identity of {name}`e` is a left unit for loops at {name}`e`*: for a loop class {lean}`p` at
+{name}`e`, the product $`\mathbb{1}_e \wedge p` is {lean}`p`, transported along $`e \wedge e = e`.
+-/
 @[reassoc]
 theorem pathHmul_id_left_comp_eqToHom (p : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) :
     pathHmul (𝟙 (⟨e⟩ : FundamentalGroupoid Y)) p ≫
@@ -192,8 +208,9 @@ theorem pathHmul_id_left_comp_eqToHom (p : (⟨e⟩ : FundamentalGroupoid Y) ⟶
   rw [← mk_evalAt_eHmul_e]
   exact pathHmul_id_left_comp_evalAt_eHmul p
 
-/-- **The identity of `e` is a right unit for loops at `e`**: for a loop class `p` at `e`, the
-product `p ⋀ 𝟙 e` is `p`, transported along `e ⋀ e = e`. -/
+/-- *The identity of {name}`e` is a right unit for loops at {name}`e`*: for a loop class {lean}`p`
+at {name}`e`, the product $`p \wedge \mathbb{1}_e` is {lean}`p`, transported along
+$`e \wedge e = e`. -/
 @[reassoc]
 theorem pathHmul_id_right_comp_eqToHom (p : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) :
     pathHmul p (𝟙 (⟨e⟩ : FundamentalGroupoid Y)) ≫
@@ -204,7 +221,8 @@ theorem pathHmul_id_right_comp_eqToHom (p : (⟨e⟩ : FundamentalGroupoid Y) �
 
 /-! ### Left multiplication by loops at the neutral element -/
 
-/-- The trace at `a` of the left unit homotopy `eHmul`, a path class from `e ⋀ a` to `a`. -/
+/-- The trace at {lean}`a` of the left unit homotopy {name}`eHmul`, a path class from {lean}`e ⋀ a`
+to {lean}`a`. -/
 private def eHmulTrace (a : Y) : (⟨e ⋀ a⟩ : FundamentalGroupoid Y) ⟶ ⟨a⟩ :=
   ⟦eHmul.evalAt a⟧
 
@@ -222,12 +240,14 @@ private theorem inv_eHmulTrace_comp_pathHmul_id_left {a b : Y}
     inv (eHmulTrace a) ≫ pathHmul (𝟙 (⟨e⟩ : FundamentalGroupoid Y)) p = p ≫ inv (eHmulTrace b) := by
   rw [IsIso.inv_comp_eq, ← Category.assoc, IsIso.eq_comp_inv, pathHmul_id_left_comp_eHmulTrace]
 
-/-- **Left multiplication of a path class by a loop at the neutral element.** For a loop class
-`ℓ` at `e` and a path class `p : a ⟶ b`, the product `ℓ ⋀ p : e ⋀ a ⟶ e ⋀ b`, read back as a path
-class from `a` to `b` through the traces at `a` and `b` of the left unit homotopy `eHmul`. For the
-identity of `e` it is `p` itself (`HSpace.loopHmul_id`); it is a left action of the loops at `e`
-on the path classes between any two points (`HSpace.loopHmul_loopHmul`), commuting with
-composition on either side (`HSpace.loopHmul_comp`, `HSpace.comp_loopHmul`). -/
+/-- *Left multiplication of a path class by a loop at the neutral element.* For a loop class
+{lean}`ℓ` at {name}`e` and a path class $`p : a \longrightarrow b`, the product
+$`\ell \wedge p : e \wedge a \longrightarrow e \wedge b`, read back as a path class from {lean}`a`
+to {lean}`b` through the traces at {lean}`a` and {lean}`b` of the left unit homotopy {name}`eHmul`.
+For the identity of {name}`e` it is {lean}`p` itself ({forward}`HSpace.loopHmul_id`); it is a left
+action of the loops at {name}`e` on the path classes between any two points
+({forward}`HSpace.loopHmul_loopHmul`), commuting with composition on either side
+({forward}`HSpace.loopHmul_comp`, {forward}`HSpace.comp_loopHmul`). -/
 def loopHmul (ℓ : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) {a b : Y}
     (p : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩ :=
   inv (eHmulTrace a) ≫ pathHmul ℓ p ≫ eHmulTrace b
@@ -238,7 +258,7 @@ theorem loopHmul_def (ℓ : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) {a b 
       FundamentalGroupoid.fromPath ⟦eHmul.evalAt b⟧ :=
   (rfl)
 
-/-- Left multiplication by the identity of `e` does not change a path class. -/
+/-- Left multiplication by the identity of {name}`e` does not change a path class. -/
 @[simp]
 theorem loopHmul_id {a b : Y} (p : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) :
     loopHmul (𝟙 _) p = p := by
@@ -262,7 +282,8 @@ theorem comp_loopHmul (ℓ : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) {a b
   rw [Category.id_comp] at h
   simp only [loopHmul, h, ← Category.assoc, inv_eHmulTrace_comp_pathHmul_id_left]
 
-/-- Left multiplication by a loop `ℓ` of a path class ending at `e` is postcomposition with `ℓ`. -/
+/-- Left multiplication by a loop {lean}`ℓ` of a path class ending at {name}`e` is postcomposition
+with {lean}`ℓ`. -/
 @[reassoc]
 theorem loopHmul_eq_comp_loop (ℓ : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) {a : Y}
     (p : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) : loopHmul ℓ p = p ≫ ℓ := by
@@ -271,16 +292,16 @@ theorem loopHmul_eq_comp_loop (ℓ : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e�
     exact pathHmul_id_right_comp_eqToHom ℓ
   rw [← Category.comp_id p, ← comp_loopHmul, h₁, Category.comp_id]
 
-/-- Left multiplication by a loop `ℓ` of a path class starting at `e` is precomposition with
-`ℓ`. -/
+/-- Left multiplication by a loop {lean}`ℓ` of a path class starting at {name}`e` is precomposition
+with {lean}`ℓ`. -/
 @[reassoc]
 theorem loopHmul_eq_loop_comp (ℓ : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) {b : Y}
     (p : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) : loopHmul ℓ p = ℓ ≫ p := by
   rw [← Category.id_comp p, loopHmul_comp, loopHmul_eq_comp_loop, Category.id_comp,
     Category.id_comp]
 
-/-- **Left multiplication by loops is an action**: multiplying by `ℓ'` and then by `ℓ` is
-multiplying by the composite loop `ℓ' ≫ ℓ`. -/
+/-- *Left multiplication by loops is an action*: multiplying by {lean}`ℓ'` and then by {lean}`ℓ` is
+multiplying by the composite loop $`\mathcal{l}' \gg \mathcal{l}`. -/
 theorem loopHmul_loopHmul (ℓ ℓ' : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) {a b : Y}
     (p : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) :
     loopHmul ℓ (loopHmul ℓ' p) = loopHmul (ℓ' ≫ ℓ) p := by
@@ -289,9 +310,10 @@ theorem loopHmul_loopHmul (ℓ ℓ' : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e
   rw [← Category.comp_id (loopHmul ℓ' p), ← comp_loopHmul]
   simp only [loopHmul, h, Category.assoc, IsIso.hom_inv_id_assoc]
 
-/-- **Left multiplication by a loop is conjugation along any path to `e`.** If `D` is a path class
-from `a` to `e`, then multiplying a path class `p` starting at `a` by the loop `ℓ` is precomposing
-`p` with the loop `D ≫ ℓ ≫ D⁻¹` at `a`. -/
+/-- *Left multiplication by a loop is conjugation along any path to {name}`e`.* If {lean}`D` is a
+path class from {lean}`a` to {name}`e`, then multiplying a path class {lean}`p` starting at
+{lean}`a` by the loop {lean}`ℓ` is precomposing {lean}`p` with the loop
+$`D \gg \mathcal{l} \gg D^{-1}` at {lean}`a`. -/
 @[reassoc]
 theorem loopHmul_eq_comp_comp_inv_comp (ℓ : (⟨e⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) {a b : Y}
     (D : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨e⟩) (p : (⟨a⟩ : FundamentalGroupoid Y) ⟶ ⟨b⟩) :
@@ -307,9 +329,9 @@ namespace Path
 
 variable {X : Type*} [TopologicalSpace X] {x : X}
 
-/-- **The associator of the loop space**: the path class from `γ₁ ⬝ (γ₂ ⬝ γ₃)` to
-`(γ₁ ⬝ γ₂) ⬝ γ₃` in `Ω X x` traced by the associativity homotopy
-`Path.transAssocHomotopy`. -/
+/-- *The associator of the loop space*: the path class from
+$`\gamma_1 \cdot (\gamma_2 \cdot \gamma_3)` to $`(\gamma_1 \cdot \gamma_2) \cdot \gamma_3` in
+$`\Omega X x` traced by the associativity homotopy {name}`Path.transAssocHomotopy`. -/
 def loopTransAssoc (γ₁ γ₂ γ₃ : Path x x) :
     (⟨γ₁.trans (γ₂.trans γ₃)⟩ : FundamentalGroupoid (Path x x)) ⟶
       ⟨(γ₁.trans γ₂).trans γ₃⟩ :=
@@ -319,9 +341,9 @@ theorem loopTransAssoc_def (γ₁ γ₂ γ₃ : Path x x) :
     loopTransAssoc γ₁ γ₂ γ₃ = ⟦(transAssocHomotopy x x x x).evalAt (γ₁, γ₂, γ₃)⟧ :=
   (rfl)
 
-/-- **The associator is natural**: for path classes `p₁`, `p₂`, `p₃` in the loop space, the
-products `p₁ ⋀ (p₂ ⋀ p₃)` and `(p₁ ⋀ p₂) ⋀ p₃` correspond under the associators at their
-endpoints. -/
+/-- *The associator is natural*: for path classes {lean}`p₁`, {lean}`p₂`, {lean}`p₃` in the loop
+space, the products $`p_1 \wedge (p_2 \wedge p_3)` and $`(p_1 \wedge p_2) \wedge p_3` correspond
+under the associators at their endpoints. -/
 @[reassoc]
 theorem pathHmul_pathHmul_comp_loopTransAssoc {γ₁ γ₂ γ₃ δ₁ δ₂ δ₃ : Path x x}
     (p₁ : (⟨γ₁⟩ : FundamentalGroupoid (Path x x)) ⟶ ⟨δ₁⟩)
@@ -341,7 +363,7 @@ theorem pathHmul_pathHmul_comp_loopTransAssoc {γ₁ γ₂ γ₃ δ₁ δ₂ δ�
   induction p₃ using Path.Homotopic.Quotient.ind with | mk p₃ =>
   exact h
 
-/-- **The associator is trivial at the constant loops**: every reparametrization fixes the
+/-- *The associator is trivial at the constant loops*: every reparametrization fixes the
 constant loop, so the associativity homotopy is constant there. -/
 @[simp]
 theorem loopTransAssoc_refl :

@@ -10,61 +10,68 @@ public import TauCeti.AlgebraicTopology.CosimplicialObject.Homotopy
 public import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
 import TauCeti.CategoryTheory.EpiMono
 import TauCeti.CategoryTheory.Iso.HEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of singular cohomology with values in a local system
 
-Let `H` be a homotopy from `f : X ⟶ Y` to `g : X ⟶ Y` and let `L` be a local coefficient system
-on `Y`. Pulling back singular cochains with values in `L` (`LocalCoefficientSystem.cochains`,
-whose value on a simplex lies in the fibre of `L` at its initial vertex) along `f` and along `g`
-gives cochains with values in the two pullback systems `f⁎L` and `g⁎L`, which
-`LocalCoefficientSystem.pullbackHomotopyIso` identifies by transport along the paths
-`t ↦ H (t, x)`. This file shows that after this identification the two cochain maps are cochain
-homotopic (`TopCat.Homotopy.cochainComplexHomotopy`), so that they agree on cohomology with values
-in `L` (`TopCat.Homotopy.cohomologyPullback_eq_comp`). Consequently a homotopy equivalence
-`e : X ≃ₕ Y` induces isomorphisms `Hⁿ(Y; L) ≅ Hⁿ(X; e⁎L)` for every local coefficient system `L`
-on `Y` (`ContinuousMap.HomotopyEquiv.isIso_cohomologyPullback`). No hypothesis is made on the
-fibres of `L`: unlike `TopCat.Homotopy.twistedCochainComplexHomotopy`, which applies a `Hom`
-functor to twisted chains and so concerns the dual system, these are cochains with values in `L`
-itself.
+Let $`H` be a homotopy from $`f : X \longrightarrow Y` to $`g : X \longrightarrow Y` and let $`L` be
+a local coefficient system on $`Y`. Pulling back singular cochains with values in $`L`
+({name (full := TauCeti.LocalCoefficientSystem.cochains)}`LocalCoefficientSystem.cochains`, whose
+value on a simplex lies in the fibre of $`L` at its initial vertex) along $`f` and along $`g` gives
+cochains with values in the two pullback systems $`f^{*}L` and $`g^{*}L`, which
+{name (full := TauCeti.LocalCoefficientSystem.pullbackHomotopyIso)}`LocalCoefficientSystem.pullbackHomotopyIso`
+identifies by transport along the paths $`t \mapsto H (t, x)`. This file shows that after this
+identification the two cochain maps are cochain homotopic
+({forward}`TopCat.Homotopy.cochainComplexHomotopy`), so that they agree on cohomology with values in
+$`L` ({forward}`TopCat.Homotopy.cohomologyPullback_eq_comp`). Consequently a homotopy equivalence
+$`e : X \simeq_{h} Y` induces isomorphisms $`H^{n}(Y; L) \cong H^{n}(X; e^{*}L)` for every local
+coefficient system $`L` on $`Y` ({forward}`ContinuousMap.HomotopyEquiv.isIso_cohomologyPullback`).
+No hypothesis is made on the fibres of $`L`: unlike
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.HomotopyInvariance")}`TopCat.Homotopy.twistedCochainComplexHomotopy`,
+which applies a $`\operatorname{Hom}` functor to twisted chains and so concerns the dual system,
+these are cochains with values in $`L` itself.
 
 ## Main declarations
 
-* `TopCat.Homotopy.cochainsHomotopy`: the simplicial homotopy of cosimplicial cochains with values
-  in a local system, in the opposite category of modules.
-* `TopCat.Homotopy.cochainComplexHomotopy`: the cochain homotopy of cochain complexes with values
-  in a local system.
-* `TopCat.Homotopy.cohomologyPullback_eq_comp`: homotopic maps induce the same map on cohomology
-  with values in a local system, up to the identification of the two pullback systems.
-* `ContinuousMap.HomotopyEquiv.isIso_cohomologyPullback`: a homotopy equivalence induces
+* {forward}`TopCat.Homotopy.cochainsHomotopy`: the simplicial homotopy of cosimplicial cochains with
+  values in a local system, in the opposite category of modules.
+* {forward}`TopCat.Homotopy.cochainComplexHomotopy`: the cochain homotopy of cochain complexes with
+  values in a local system.
+* {forward}`TopCat.Homotopy.cohomologyPullback_eq_comp`: homotopic maps induce the same map on
+  cohomology with values in a local system, up to the identification of the two pullback systems.
+* {forward}`ContinuousMap.HomotopyEquiv.isIso_cohomologyPullback`: a homotopy equivalence induces
   isomorphisms on cohomology with values in a local system.
-* `ContinuousMap.HomotopyEquiv.quasiIso_cochainComplexPullback`: the same on cochains, as a
+* {forward}`ContinuousMap.HomotopyEquiv.quasiIso_cochainComplexPullback`: the same on cochains, as a
   quasi-isomorphism.
 
 ## Implementation notes
 
 The cochain homotopy is dual to the chain homotopy of twisted chains
-`TopCat.Homotopy.twistedChainComplexHomotopy` and is built from the same combinatorial homotopy
-`H.toSSet.toSimplicialObjectHomotopy` of singular simplicial sets, obtained from
-`TopCat.Homotopy.toSSet` by Mathlib's `SSet.Homotopy.toSimplicialObjectHomotopy` (J. Riou). Its
-simplices `h i σ` start at the image under `f` of the initial vertex of `σ`, so the value of a
-cochain on `h i σ` lies in the fibre of `f⁎L` at the initial vertex of `σ` without transport. These
-maps form a simplicial homotopy of the cosimplicial cochains, read as simplicial objects of the
-opposite category, and `CategoryTheory.SimplicialObject.Homotopy.toCochainHomotopy` turns it into
-a cochain homotopy, through Mathlib's `CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy`
-(F. Odermatt). The simplicial identities reduce to those of the combinatorial homotopy, except
-where the zeroth face moves the initial vertex. There the values are transported back along the
-first edge of `h i σ`, which for `i ≥ 1` is the image under `f` of the first edge of `σ`
-(`TopCat.Homotopy.vertexTransport_δ_zero_toSimplicialObjectHomotopy_h_succ_heq`) and for `i = 0`
-is the path traced by `H`
-(`TopCat.Homotopy.vertexTransport_δ_zero_toSimplicialObjectHomotopy_h_zero_heq`), whose reversal
-defines the identification of `g⁎L` with `f⁎L`.
+{name}`TopCat.Homotopy.twistedChainComplexHomotopy` and is built from the same combinatorial
+homotopy of singular simplicial sets, obtained from {name}`TopCat.Homotopy.toSSet` by Mathlib's
+{name}`SSet.Homotopy.toSimplicialObjectHomotopy` (J. Riou). Its simplices $`h i \sigma` start at
+the image under $`f` of the initial vertex of $`\sigma`,
+so the value of a cochain on $`h i \sigma` lies in the fibre of $`f^{*}L` at the initial vertex of
+$`\sigma` without transport. These maps form a simplicial homotopy of the cosimplicial cochains,
+read as simplicial objects of the opposite category, and
+{name}`CategoryTheory.SimplicialObject.Homotopy.toCochainHomotopy` turns it into a cochain homotopy,
+through Mathlib's {name}`CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy` (F. Odermatt).
+The simplicial identities reduce to those of the combinatorial homotopy, except where the zeroth
+face moves the initial vertex. There the values are transported back along the first edge of
+$`h i \sigma`, which for $`i \ge 1` is the image under $`f` of the first edge of $`\sigma`
+({name}`TopCat.Homotopy.vertexTransport_δ_zero_toSimplicialObjectHomotopy_h_succ_heq`) and for
+$`i = 0` is the path traced by $`H`
+({name}`TopCat.Homotopy.vertexTransport_δ_zero_toSimplicialObjectHomotopy_h_zero_heq`), whose
+reversal defines the identification of $`g^{*}L` with $`f^{*}L`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H, for homotopy invariance of cohomology with local coefficients.
-* J. P. May, *Simplicial Objects in Algebraic Topology*, Chapter I, for simplicial homotopies.
+* J. P. May, _Simplicial Objects in Algebraic Topology_, Chapter I, for simplicial homotopies.
 -/
 
 public section
@@ -92,13 +99,13 @@ private lemma map_cochainsEval_eq_of_heq {n : SimplexCategory} (c : (cochains L)
   rfl
 
 /-- Inverses of heterogeneously equal path classes are heterogeneously equal: the case of a single
-groupoid of `CategoryTheory.Iso.inv_heq_of_hom_heq`. -/
+groupoid of {name}`CategoryTheory.Iso.inv_heq_of_hom_heq`. -/
 private lemma inv_heq_inv {a b a' b' : FundamentalGroupoid Y} {p : a ⟶ b} {q : a' ⟶ b'}
     (ha : a = a') (hb : b = b') (h : p ≍ q) : inv p ≍ inv q :=
   Iso.inv_heq_of_hom_heq (D := fun _ : Unit ↦ FundamentalGroupoid Y) (i := ()) (asIso p) (asIso q)
     rfl (heq_of_eq ha) (heq_of_eq hb) h
 
-/-- Transporting back along a reindexing which fixes `0`, followed by an identification of
+/-- Transporting back along a reindexing which fixes $`0`, followed by an identification of
 fibres, is an identity up to heterogeneous equality. -/
 private lemma inv_vertexTransport_comp_eqToHom_heq_id {Z : TopCat.{v}} {m k : SimplexCategoryᵒᵖ}
     (α : m ⟶ k) (τ : (TopCat.toSSet.obj Z).obj m) (hα : α.unop.toOrderHom 0 = 0)
@@ -107,8 +114,8 @@ private lemma inv_vertexTransport_comp_eqToHom_heq_id {Z : TopCat.{v}} {m k : Si
   rw [vertexTransport_eq_eqToHom α τ hα, inv_eqToHom, eqToHom_trans]
   exact eqToHom_heq_id_cod _ _ _
 
-/-- The image under `f` of the transport back along a reindexing which fixes `0`, preceded by an
-identification of fibres, is an identity up to heterogeneous equality. -/
+/-- The image under {lean}`f` of the transport back along a reindexing which fixes $`0`, preceded by
+an identification of fibres, is an identity up to heterogeneous equality. -/
 private lemma eqToHom_comp_map_inv_vertexTransport_heq_id {m k : SimplexCategoryᵒᵖ} (α : m ⟶ k)
     (σ : (TopCat.toSSet.obj X).obj m) (hα : α.unop.toOrderHom 0 = 0) {a : FundamentalGroupoid Y}
     (e : a = (FundamentalGroupoid.map f.hom).obj (initialVertex ((TopCat.toSSet.obj X).map α σ))) :
@@ -117,9 +124,9 @@ private lemma eqToHom_comp_map_inv_vertexTransport_heq_id {m k : SimplexCategory
   rw [vertexTransport_eq_eqToHom α σ hα, inv_eqToHom, eqToHom_map, eqToHom_trans]
   exact eqToHom_heq_id_cod _ _ _
 
-/-- The components of the simplicial homotopy of direct cochains induced by a homotopy: the value
-on a simplex `σ` is the value on the simplex `h i σ` of the combinatorial homotopy, which starts
-at the image under `f` of the initial vertex of `σ`. -/
+/-- The components of the simplicial homotopy of direct cochains induced by a homotopy: the value on
+a simplex {name}`σ` is the value on the simplex $`h i \sigma` of the combinatorial homotopy, which
+starts at the image under {lean}`f` of the initial vertex of {name}`σ`. -/
 private def cochainsHomotopyApp {n : ℕ} (i : Fin (n + 1)) :
     (cochains L).obj ⦋n + 1⦌ ⟶ (cochains ((pullback f.hom).obj L)).obj ⦋n⦌ :=
   ModuleCat.ofHom (R := R) (Y := cochainsAt ((pullback f.hom).obj L) ⦋n⦌) (LinearMap.pi fun σ ↦
@@ -127,7 +134,7 @@ private def cochainsHomotopyApp {n : ℕ} (i : Fin (n + 1)) :
       (cochainsEval L (H.toSSet.toSimplicialObjectHomotopy.h i σ))) ≫
     eqToHom (cochains_obj ((pullback f.hom).obj L) ⦋n⦌).symm
 
-/-- The components of the simplicial homotopy of cochains evaluate on `h i σ`. -/
+/-- The components of the simplicial homotopy of cochains evaluate on $`h i \sigma`. -/
 private lemma cochainsEval_cochainsHomotopyApp {n : ℕ} (i : Fin (n + 1))
     (c : (cochains L).obj ⦋n + 1⦌) (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
     cochainsEval ((pullback f.hom).obj L) σ (cochainsHomotopyApp H L i c) =
@@ -135,8 +142,9 @@ private lemma cochainsEval_cochainsHomotopyApp {n : ℕ} (i : Fin (n + 1))
         (cochainsEval L (H.toSSet.toSimplicialObjectHomotopy.h i σ) c) :=
   cochainsEval_eqToHom_cochains_obj_symm _ _ σ
 
-/-- The identity `h 0 ≫ δ 0 = g` of the simplicial homotopy of cochains: the zeroth face of
-`h 0 σ` is `g ∘ σ`, and the transport along its first edge is the path traced by `H`. -/
+/-- The identity $`h 0 \gg \delta 0 = g` of the simplicial homotopy of cochains: the zeroth face of
+$`h 0 \sigma` is $`g \circ \sigma`, and the transport along its first edge is the path traced by
+{lean}`H`. -/
 private lemma δ_zero_comp_cochainsHomotopyApp_zero (n : ℕ) :
     (cochains L).δ 0 ≫ cochainsHomotopyApp H L (n := n) 0 =
       (cochainsPullback g L ≫
@@ -154,8 +162,8 @@ private lemma δ_zero_comp_cochainsHomotopyApp_zero (n : ℕ) :
       (vertexTransport_δ_zero_toSimplicialObjectHomotopy_h_zero_heq H σ)).trans
         (heq_of_eq (Groupoid.inv_eq_inv _).symm)))
 
-/-- The identity `h n ≫ δ (n + 1) = f` of the simplicial homotopy of cochains: the last face
-of `h n σ` is `f ∘ σ`. -/
+/-- The identity $`h n \gg \delta (n + 1) = f` of the simplicial homotopy of cochains: the last face
+of $`h n \sigma` is $`f \circ \sigma`. -/
 private lemma δ_last_comp_cochainsHomotopyApp_last (n : ℕ) :
     (cochains L).δ (Fin.last (n + 1)) ≫ cochainsHomotopyApp H L (Fin.last n) =
       (cochainsPullback f L).app ⦋n⦌ := by
@@ -166,8 +174,8 @@ private lemma δ_last_comp_cochainsHomotopyApp_last (n : ℕ) :
   exact (map_cochainsEval_eq_of_heq L c hτ (inv_vertexTransport_comp_eqToHom_heq_id _ _
     (δ_toOrderHom_zero Fin.last_pos.ne') _)).trans (by simp)
 
-/-- The identity of the simplicial homotopy of cochains for a face `i ≤ j` and `h (j + 1)`;
-the zeroth face transports along the image under `f` of the first edge of `σ`. -/
+/-- The identity of the simplicial homotopy of cochains for a face $`i \le j` and $`h(j + 1)`;
+the zeroth face transports along the image under {lean}`f` of the first edge of {name}`σ`. -/
 private lemma δ_castSucc_comp_cochainsHomotopyApp_succ {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1))
     (hij : i ≤ j.castSucc) :
     (cochains L).δ i.castSucc ≫ cochainsHomotopyApp H L j.succ =
@@ -191,8 +199,8 @@ private lemma δ_castSucc_comp_cochainsHomotopyApp_succ {n : ℕ} (i : Fin (n + 
       (δ_toOrderHom_zero (Fin.castSucc_ne_zero_iff.mpr hi)) _).trans
         (eqToHom_comp_map_inv_vertexTransport_heq_id _ _ (δ_toOrderHom_zero hi) _).symm
 
-/-- The identity of the simplicial homotopy of cochains comparing `h (j + 1)` and `h j` on the face
-`j + 1`. -/
+/-- The identity of the simplicial homotopy of cochains comparing $`h(j + 1)` and
+{forward_lean}`h j` on the face $`j + 1`. -/
 private lemma δ_castSucc_succ_comp_cochainsHomotopyApp_succ {n : ℕ} (j : Fin (n + 1)) :
     (cochains L).δ j.castSucc.succ ≫ cochainsHomotopyApp H L j.succ =
       (cochains L).δ j.castSucc.succ ≫ cochainsHomotopyApp H L j.castSucc := by
@@ -205,7 +213,8 @@ private lemma δ_castSucc_succ_comp_cochainsHomotopyApp_succ {n : ℕ} (j : Fin 
     ((inv_vertexTransport_comp_eqToHom_heq_id _ _ (δ_toOrderHom_zero (Fin.succ_ne_zero _)) _).trans
       (inv_vertexTransport_comp_eqToHom_heq_id _ _ (δ_toOrderHom_zero (Fin.succ_ne_zero _)) _).symm)
 
-/-- The identity of the simplicial homotopy of cochains for a face `i > j` and `h j`. -/
+/-- The identity of the simplicial homotopy of cochains for a face $`i > j` and {forward_lean}`h j`.
+-/
 private lemma δ_succ_comp_cochainsHomotopyApp_castSucc {n : ℕ} (i : Fin (n + 2)) (j : Fin (n + 1))
     (hji : j.castSucc < i) :
     (cochains L).δ i.succ ≫ cochainsHomotopyApp H L j.castSucc =
@@ -220,7 +229,7 @@ private lemma δ_succ_comp_cochainsHomotopyApp_castSucc {n : ℕ} (i : Fin (n + 
       (eqToHom_comp_map_inv_vertexTransport_heq_id _ _
         (δ_toOrderHom_zero (Fin.ne_zero_of_lt hji)) _).symm)).trans (L.map_comp_apply _ _ _)
 
-/-- The identity of the simplicial homotopy of cochains for a degeneracy `i ≤ j`. -/
+/-- The identity of the simplicial homotopy of cochains for a degeneracy $`i \le j`. -/
 private lemma σ_castSucc_comp_cochainsHomotopyApp {n : ℕ} (i j : Fin (n + 1)) (hij : i ≤ j) :
     (cochains L).σ i.castSucc ≫ cochainsHomotopyApp H L j =
       cochainsHomotopyApp H L j.succ ≫ (cochains ((pullback f.hom).obj L)).σ i := by
@@ -234,7 +243,7 @@ private lemma σ_castSucc_comp_cochainsHomotopyApp {n : ℕ} (i j : Fin (n + 1))
       (eqToHom_comp_map_inv_vertexTransport_heq_id _ _ (σ_toOrderHom_zero _) _).symm)).trans
         (L.map_comp_apply _ _ _)
 
-/-- The identity of the simplicial homotopy of cochains for a degeneracy `j ≤ i`. -/
+/-- The identity of the simplicial homotopy of cochains for a degeneracy $`j \le i`. -/
 private lemma σ_succ_comp_cochainsHomotopyApp {n : ℕ} (i j : Fin (n + 1)) (hji : j ≤ i) :
     (cochains L).σ i.succ ≫ cochainsHomotopyApp H L j =
       cochainsHomotopyApp H L j.castSucc ≫ (cochains ((pullback f.hom).obj L)).σ i := by
@@ -248,11 +257,12 @@ private lemma σ_succ_comp_cochainsHomotopyApp {n : ℕ} (i j : Fin (n + 1)) (hj
       (eqToHom_comp_map_inv_vertexTransport_heq_id _ _ (σ_toOrderHom_zero _) _).symm)).trans
         (L.map_comp_apply _ _ _)
 
-/-- A homotopy `H` from `f` to `g` induces a simplicial homotopy, in the opposite category of
-modules, between the morphisms of cosimplicial cochains with values in `L` induced by `f` and by
-`g`, the latter followed by the identification of `g⁎L` with `f⁎L` along `H`. Its components send
-a cochain to its values on the simplices `h i σ` of the combinatorial homotopy, which start at the
-image under `f` of the initial vertex of `σ` (`TopCat.Homotopy.cochainsEval_cochainsHomotopy_h`). -/
+/-- A homotopy {lean}`H` from {lean}`f` to {lean}`g` induces a simplicial homotopy, in the opposite
+category of modules, between the morphisms of cosimplicial cochains with values in {lean}`L` induced
+by {lean}`f` and by {lean}`g`, the latter followed by the identification of $`g^{*}L` with $`f^{*}L`
+along {lean}`H`. Its components send a cochain to its values on the simplices $`h i \sigma` of the
+combinatorial homotopy, which start at the image under {lean}`f` of the initial vertex of {name}`σ`
+({forward}`TopCat.Homotopy.cochainsEval_cochainsHomotopy_h`). -/
 def cochainsHomotopy :
     SimplicialObject.Homotopy (NatTrans.op (cochainsPullback f L))
       (NatTrans.op (cochainsPullback g L ≫
@@ -274,8 +284,8 @@ def cochainsHomotopy :
   h_comp_σ_succ_of_lt i j hji := Quiver.Hom.unop_inj (σ_succ_comp_cochainsHomotopyApp H L i j hji)
 
 /-- The components of the simplicial homotopy of direct cochains evaluate a cochain on the simplex
-`h i σ` of the combinatorial homotopy and identify the fibre at its initial vertex with the fibre
-of `f⁎L` at the initial vertex of `σ`. -/
+$`h i \sigma` of the combinatorial homotopy and identify the fibre at its initial vertex with the
+fibre of $`f^{*}L` at the initial vertex of {name}`σ`. -/
 @[simp↓]
 lemma cochainsEval_cochainsHomotopy_h {n : ℕ} (i : Fin (n + 1)) (c : (cochains L).obj ⦋n + 1⦌)
     (σ : (TopCat.toSSet.obj X) _⦋n⦌) :
@@ -284,9 +294,9 @@ lemma cochainsEval_cochainsHomotopy_h {n : ℕ} (i : Fin (n + 1)) (c : (cochains
         (cochainsEval L (H.toSSet.toSimplicialObjectHomotopy.h i σ) c) :=
   cochainsEval_cochainsHomotopyApp H L i c σ
 
-/-- A homotopy `H` from `f` to `g` induces a cochain homotopy from the pullback of cochains with
-values in `L` along `f` to the pullback along `g`, followed by the identification of `g⁎L` with
-`f⁎L` by transport along `H`. -/
+/-- A homotopy {lean}`H` from {lean}`f` to {lean}`g` induces a cochain homotopy from the pullback of
+cochains with values in {lean}`L` along {lean}`f` to the pullback along {lean}`g`, followed by the
+identification of $`g^{*}L` with $`f^{*}L` by transport along {lean}`H`. -/
 def cochainComplexHomotopy :
     _root_.Homotopy (cochainComplexPullback f L)
       (cochainComplexPullback g L ≫
@@ -300,8 +310,8 @@ def cochainComplexHomotopy :
         simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp])))
 
 /-- The cochain homotopy of direct cochains is the cochain homotopy
-`CategoryTheory.SimplicialObject.Homotopy.toCochainHomotopy` of the simplicial homotopy
-`TopCat.Homotopy.cochainsHomotopy`, read on the alternating coface map complexes. -/
+{name}`CategoryTheory.SimplicialObject.Homotopy.toCochainHomotopy` of the simplicial homotopy
+{name}`TopCat.Homotopy.cochainsHomotopy`, read on the alternating coface map complexes. -/
 lemma cochainComplexHomotopy_hom (i j : ℕ) :
     (H.cochainComplexHomotopy L).hom i j =
       eqToHom (congrArg (·.X i) (cochainComplex_eq L)) ≫
@@ -309,9 +319,9 @@ lemma cochainComplexHomotopy_hom (i j : ℕ) :
           eqToHom (congrArg (·.X j) (cochainComplex_eq ((pullback f.hom).obj L))).symm := by
   simp [cochainComplexHomotopy]
 
-/-- **Homotopy invariance of cohomology with values in a local system**: homotopic maps induce the
-same map on singular cohomology with values in `L`, after the identification of the two pullback
-systems by transport along the homotopy. -/
+/-- *Homotopy invariance of cohomology with values in a local system*: homotopic maps induce the
+same map on singular cohomology with values in {lean}`L`, after the identification of the two
+pullback systems by transport along the homotopy. -/
 lemma cohomologyPullback_eq_comp (n : ℕ) :
     cohomologyPullback f L n =
       cohomologyPullback g L n ≫
@@ -326,8 +336,8 @@ namespace TopCat.Homotopy
 
 variable {R : Type u} [Ring R] {X Y : TopCat.{v}} {a : X ⟶ Y} {b : Y ⟶ X}
 
-/-- If `a ≫ b` is homotopic to the identity, then the composite of the maps induced by `b` and `a`
-on cohomology with values in a local system is an isomorphism. -/
+/-- If $`a \gg b` is homotopic to the identity, then the composite of the maps induced by {lean}`b`
+and {lean}`a` on cohomology with values in a local system is an isomorphism. -/
 private lemma isIso_cohomologyPullback_comp (H : TopCat.Homotopy (a ≫ b) (𝟙 X))
     (L : TauCeti.LocalCoefficientSystem.{u, v, w} R X) (n : ℕ) :
     IsIso (cohomologyPullback b L n ≫ cohomologyPullback a ((pullback b.hom).obj L) n) := by
@@ -341,9 +351,9 @@ namespace ContinuousMap.HomotopyEquiv
 
 variable {R : Type u} [Ring R] {X Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-- **A homotopy equivalence induces isomorphisms on cohomology with values in a local system**:
-for a homotopy equivalence `e : X ≃ₕ Y` and a local coefficient system `L` on `Y`, the pullback
-`Hⁿ(Y; L) ⟶ Hⁿ(X; e⁎L)` is an isomorphism. -/
+/-- *A homotopy equivalence induces isomorphisms on cohomology with values in a local system*: for a
+homotopy equivalence {lean}`e : X ≃ₕ Y` and a local coefficient system {lean}`L` on {lean}`Y`, the
+pullback $`H^{n}(Y; L) \longrightarrow H^{n}(X; e^{*}L)` is an isomorphism. -/
 theorem isIso_cohomologyPullback (e : X ≃ₕ Y)
     (L : TauCeti.LocalCoefficientSystem.{u, v, w} R (TopCat.of Y)) (n : ℕ) :
     IsIso (cohomologyPullback (TopCat.ofHom e.toFun) L n) := by
@@ -358,9 +368,9 @@ theorem isIso_cohomologyPullback (e : X ≃ₕ Y)
   have := IsIso.of_isIso_comp_of_isIso_comp h₁ h₂
   exact IsIso.of_isIso_comp_right _ (cohomologyPullback g ((pullback f.hom).obj L) n)
 
-/-- **A homotopy equivalence induces a quasi-isomorphism of cochains with values in a local
-system**: for a homotopy equivalence `e : X ≃ₕ Y` and a local coefficient system `L` on `Y`, the
-pullback of cochains with values in `L` along `e` is a quasi-isomorphism. -/
+/-- *A homotopy equivalence induces a quasi-isomorphism of cochains with values in a local system*:
+for a homotopy equivalence {lean}`e : X ≃ₕ Y` and a local coefficient system {lean}`L` on {lean}`Y`,
+the pullback of cochains with values in {lean}`L` along {lean}`e` is a quasi-isomorphism. -/
 theorem quasiIso_cochainComplexPullback (e : X ≃ₕ Y)
     (L : TauCeti.LocalCoefficientSystem.{u, v, w} R (TopCat.of Y)) :
     QuasiIso (cochainComplexPullback (TopCat.ofHom e.toFun) L) :=

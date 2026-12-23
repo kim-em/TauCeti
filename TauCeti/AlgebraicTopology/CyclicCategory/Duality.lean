@@ -9,35 +9,47 @@ public import TauCeti.AlgebraicTopology.CyclicCategory.Basic
 public import Mathlib.Order.GaloisConnection.Defs
 import Mathlib.Order.Int.LeastGreatest
 import Mathlib.Tactic.Linarith
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connes' self-duality of the cyclic category
 
-A morphism `f : [m] ⟶ [n]` of the paracyclic category `Λ_∞` is a monotone map `ℤ → ℤ` with
-`f (x + (m + 1)) = f x + (n + 1)`. Such a map has a left adjoint `y ↦ min {x | y ≤ f x}` and a
-right adjoint `y ↦ max {x | f x ≤ y}` in the sense of Galois connections, and both are again
-morphisms `[n] ⟶ [m]` of `Λ_∞` (`TauCeti.ParacyclicCategory.leftAdjoint`,
-`TauCeti.ParacyclicCategory.rightAdjoint`). Taking left adjoints is a functor `Λ_∞ ⥤ Λ_∞ᵒᵖ`, the
-identity on objects, with inverse given by right adjoints, so `Λ_∞ ≌ Λ_∞ᵒᵖ`. Translating the
-target of `f` by `k (n + 1)` translates the target of its adjoints by `-k (m + 1)`, so the
-equivalence descends to Connes' self-duality `Λ ≌ Λᵒᵖ` of the cyclic category [Connes1983].
-The adjoint construction of the duality is Elmendorf's formula [Elmendorf1993].
+A morphism $`f : [m] \longrightarrow [n]` of the paracyclic category $`\Lambda_{\infty}` is a
+monotone map $`\mathbb{Z} \to \mathbb{Z}` with $`f(x + (m + 1)) = f(x) + (n + 1)`. Such a map has a
+left adjoint $`y \mapsto \min \{x \mid y \le f(x)\}` and a right adjoint
+$`y \mapsto \max \{x \mid f(x) \le y\}` in the sense of Galois connections, and both are again
+morphisms $`[n] \longrightarrow [m]` of $`\Lambda_{\infty}`
+({forward}`TauCeti.ParacyclicCategory.leftAdjoint`,
+{forward}`TauCeti.ParacyclicCategory.rightAdjoint`). Taking left adjoints is a functor
+$`\Lambda_{\infty} \to \Lambda_{\infty}^{\mathrm{op}}`, the identity on objects, with inverse given
+by right adjoints, so $`\Lambda_{\infty} \simeq \Lambda_{\infty}^{\mathrm{op}}`. Translating the
+target of $`f` by $`k(n + 1)` translates the target of its adjoints by $`-k(m + 1)`, so the
+equivalence descends to Connes' self-duality $`\Lambda \simeq \Lambda^{\mathrm{op}}` of the cyclic
+category \[Connes1983\]. The adjoint construction of the duality is Elmendorf's formula
+\[Elmendorf1993\].
 
 ## Main definitions
 
-* `TauCeti.ParacyclicCategory.leftAdjoint`, `TauCeti.ParacyclicCategory.rightAdjoint`: the
-  adjoints of a morphism of `Λ_∞`, with `gc_leftAdjoint : GaloisConnection (leftAdjoint f) f` and
-  `gc_rightAdjoint : GaloisConnection f (rightAdjoint f)`.
-* `TauCeti.ParacyclicCategory.dualEquiv : ParacyclicCategory ≌ ParacyclicCategoryᵒᵖ`.
-* `TauCeti.CyclicCategory.dualEquiv : CyclicCategory ≌ CyclicCategoryᵒᵖ`: Connes' self-duality.
+* {forward}`TauCeti.ParacyclicCategory.leftAdjoint`,
+  {forward}`TauCeti.ParacyclicCategory.rightAdjoint`: the adjoints of a morphism of
+  $`\Lambda_{\infty}`, with {forward}`TauCeti.ParacyclicCategory.gc_leftAdjoint` :
+  {forward_lean (ns := TauCeti.ParacyclicCategory)}`GaloisConnection (leftAdjoint f) f` and
+  {forward}`TauCeti.ParacyclicCategory.gc_rightAdjoint` :
+  {forward_lean (ns := TauCeti.ParacyclicCategory)}`GaloisConnection f (rightAdjoint f)`.
+* {forward}`TauCeti.ParacyclicCategory.dualEquiv` :
+  {lean}`TauCeti.ParacyclicCategory ≌ TauCeti.ParacyclicCategoryᵒᵖ`.
+* {forward}`TauCeti.CyclicCategory.dualEquiv` :
+  {lean}`TauCeti.CyclicCategory ≌ TauCeti.CyclicCategoryᵒᵖ`: Connes' self-duality.
 
 ## References
 
-* [Connes1983] A. Connes, *Cohomologie cyclique et foncteurs Ext^n*, C. R. Acad. Sci. Paris
+* \[Connes1983\] A. Connes, _Cohomologie cyclique et foncteurs Ext^n_, C. R. Acad. Sci. Paris
   Sér. I Math. 296 (1983) 953-958.
-* [Elmendorf1993] A. D. Elmendorf, *A simple formula for cyclic duality*, Proc. Amer. Math. Soc.
+* \[Elmendorf1993\] A. D. Elmendorf, _A simple formula for cyclic duality_, Proc. Amer. Math. Soc.
   118 (1993) 709-711.
-* T. Nikolaus and P. Scholze, *On topological cyclic homology*, Acta Math. 221 (2018) 203-409,
+* T. Nikolaus and P. Scholze, _On topological cyclic homology_, Acta Math. 221 (2018) 203-409,
   Appendix B.
 -/
 
@@ -51,7 +63,7 @@ namespace ParacyclicCategory
 
 variable {a b c : ParacyclicCategory}
 
-/-- The constant `|f 0| + |y| + 1` bounding the adjoints of `f` at `y`. -/
+/-- The constant {lean}`|f 0| + |y| + 1` bounding the adjoints of {lean}`f` at {lean}`y`. -/
 private abbrev bound (f : a ⟶ b) (y : ℤ) : ℤ := |f 0| + |y| + 1
 
 private lemma apply_neg_bound (f : a ⟶ b) (y : ℤ) :
@@ -90,11 +102,11 @@ private lemma rightAdjoint_bdd (f : a ⟶ b) (y : ℤ) :
   have := lt_apply_bound f y
   omega
 
-/-- The underlying map `y ↦ min {x | y ≤ f x}` of the left adjoint of `f`. -/
+/-- The underlying map $`y \mapsto \min \{x \mid y \le f(x)\}` of the left adjoint of {lean}`f`. -/
 private def leftAdjointFun (f : a ⟶ b) (y : ℤ) : ℤ :=
   Int.leastOfBdd _ (leftAdjoint_bdd f y) ⟨_, (lt_apply_bound f y).le⟩
 
-/-- The underlying map `y ↦ max {x | f x ≤ y}` of the right adjoint of `f`. -/
+/-- The underlying map $`y \mapsto \max \{x \mid f(x) \le y\}` of the right adjoint of {lean}`f`. -/
 private def rightAdjointFun (f : a ⟶ b) (y : ℤ) : ℤ :=
   Int.greatestOfBdd _ (rightAdjoint_bdd f y) ⟨_, (apply_neg_bound f y).le⟩
 
@@ -126,32 +138,36 @@ private lemma rightAdjointFun_add (f : a ⟶ b) (y : ℤ) :
   · rw [AddConstMapClass.map_add_const]
     exact add_le_add_left (gc.l_u_le y) _
 
-/-- The left adjoint `y ↦ min {x | y ≤ f x}` of a morphism `f : [m] ⟶ [n]` of `Λ_∞`, a morphism
-`[n] ⟶ [m]`. -/
+/-- The left adjoint $`y \mapsto \min \{x \mid y \le f(x)\}` of a morphism
+$`f : [m] \longrightarrow [n]` of $`\Lambda_{\infty}`, a morphism $`[n] \longrightarrow [m]`. -/
 def leftAdjoint (f : a ⟶ b) : b ⟶ a where
   toAddConstMap := ⟨leftAdjointFun f, leftAdjointFun_add f⟩
   monotone := (gc_leftAdjointFun f).monotone_l
 
-/-- The right adjoint `y ↦ max {x | f x ≤ y}` of a morphism `f : [m] ⟶ [n]` of `Λ_∞`, a morphism
-`[n] ⟶ [m]`. -/
+/-- The right adjoint $`y \mapsto \max \{x \mid f(x) \le y\}` of a morphism
+$`f : [m] \longrightarrow [n]` of $`\Lambda_{\infty}`, a morphism $`[n] \longrightarrow [m]`. -/
 def rightAdjoint (f : a ⟶ b) : b ⟶ a where
   toAddConstMap := ⟨rightAdjointFun f, rightAdjointFun_add f⟩
   monotone := (gc_rightAdjointFun f).monotone_u
 
-/-- `leftAdjoint f` is left adjoint to `f`: `leftAdjoint f y ≤ x ↔ y ≤ f x`. -/
+/-- {lean}`leftAdjoint f` is left adjoint to {lean}`f`:
+{forward_lean}`leftAdjoint f y ≤ x ↔ y ≤ f x`. -/
 lemma gc_leftAdjoint (f : a ⟶ b) : GaloisConnection (leftAdjoint f) f :=
   gc_leftAdjointFun f
 
-/-- `rightAdjoint f` is right adjoint to `f`: `f x ≤ y ↔ x ≤ rightAdjoint f y`. -/
+/-- {lean}`rightAdjoint f` is right adjoint to {lean}`f`:
+{forward_lean}`f x ≤ y ↔ x ≤ rightAdjoint f y`. -/
 lemma gc_rightAdjoint (f : a ⟶ b) : GaloisConnection f (rightAdjoint f) :=
   gc_rightAdjointFun f
 
-/-- A morphism `g` of `Λ_∞` left adjoint to `f` is `leftAdjoint f`. -/
+/-- A morphism {lean}`g` of $`\Lambda_{\infty}` left adjoint to {lean}`f` is {lean}`leftAdjoint f`.
+-/
 lemma leftAdjoint_eq_of_gc {f : a ⟶ b} {g : b ⟶ a} (h : GaloisConnection g f) :
     leftAdjoint f = g :=
   hom_ext fun _ ↦ (gc_leftAdjoint f).l_unique h fun _ ↦ rfl
 
-/-- A morphism `g` of `Λ_∞` right adjoint to `f` is `rightAdjoint f`. -/
+/-- A morphism {lean}`g` of $`\Lambda_{\infty}` right adjoint to {lean}`f` is
+{lean}`rightAdjoint f`. -/
 lemma rightAdjoint_eq_of_gc {f : a ⟶ b} {g : b ⟶ a} (h : GaloisConnection f g) :
     rightAdjoint f = g :=
   hom_ext fun _ ↦ (gc_rightAdjoint f).u_unique h fun _ ↦ rfl
@@ -178,23 +194,24 @@ lemma leftAdjoint_rightAdjoint (f : a ⟶ b) : leftAdjoint (rightAdjoint f) = f 
 lemma rightAdjoint_leftAdjoint (f : a ⟶ b) : rightAdjoint (leftAdjoint f) = f :=
   rightAdjoint_eq_of_gc (gc_leftAdjoint f)
 
-/-- The inverse of an isomorphism `f` of `Λ_∞` is left adjoint to `f`. -/
+/-- The inverse of an isomorphism {lean}`f` of $`\Lambda_{\infty}` is left adjoint to {lean}`f`. -/
 lemma gc_inv (f : a ⟶ b) [IsIso f] : GaloisConnection (inv f) f := fun y x ↦ by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
   · simpa [← comp_apply] using f.monotone_coe h
   · simpa [← comp_apply] using (inv f).monotone_coe h
 
-/-- The left adjoint of an isomorphism of `Λ_∞` is its inverse. -/
+/-- The left adjoint of an isomorphism of $`\Lambda_{\infty}` is its inverse. -/
 @[simp]
 lemma leftAdjoint_eq_inv (f : a ⟶ b) [IsIso f] : leftAdjoint f = inv f :=
   leftAdjoint_eq_of_gc (gc_inv f)
 
-/-- The right adjoint of an isomorphism of `Λ_∞` is its inverse. -/
+/-- The right adjoint of an isomorphism of $`\Lambda_{\infty}` is its inverse. -/
 @[simp]
 lemma rightAdjoint_eq_inv (f : a ⟶ b) [IsIso f] : rightAdjoint f = inv f := by
   simpa using rightAdjoint_leftAdjoint (inv f)
 
-/-- Taking left adjoints, the functor `Λ_∞ ⥤ Λ_∞ᵒᵖ` underlying the self-duality of `Λ_∞`. -/
+/-- Taking left adjoints, the functor $`\Lambda_{\infty} \to \Lambda_{\infty}^{\mathrm{op}}`
+underlying the self-duality of $`\Lambda_{\infty}`. -/
 @[expose, simps]
 def leftAdjointFunctor : ParacyclicCategory ⥤ ParacyclicCategoryᵒᵖ where
   obj a := op a
@@ -202,8 +219,9 @@ def leftAdjointFunctor : ParacyclicCategory ⥤ ParacyclicCategoryᵒᵖ where
   map_id a := by rw [leftAdjoint_id]; rfl
   map_comp f g := by rw [leftAdjoint_comp]; rfl
 
-/-- Taking right adjoints, a functor `Λ_∞ ⥤ Λ_∞ᵒᵖ`; its `leftOp` is the inverse of
-`leftAdjointFunctor`. -/
+/-- Taking right adjoints, a functor $`\Lambda_{\infty} \to \Lambda_{\infty}^{\mathrm{op}}`; its
+{name (full := CategoryTheory.Functor.leftOp)}`leftOp` is the inverse of {name}`leftAdjointFunctor`.
+-/
 @[expose, simps]
 def rightAdjointFunctor : ParacyclicCategory ⥤ ParacyclicCategoryᵒᵖ where
   obj a := op a
@@ -211,8 +229,9 @@ def rightAdjointFunctor : ParacyclicCategory ⥤ ParacyclicCategoryᵒᵖ where
   map_id a := by rw [rightAdjoint_id]; rfl
   map_comp f g := by rw [rightAdjoint_comp]; rfl
 
-/-- **The self-duality `Λ_∞ ≌ Λ_∞ᵒᵖ` of the paracyclic category**, sending a morphism to its
-left adjoint, with inverse sending a morphism to its right adjoint. -/
+/-- *The self-duality $`\Lambda_{\infty} \simeq \Lambda_{\infty}^{\mathrm{op}}` of the paracyclic
+category*, sending a morphism to its left adjoint, with inverse sending a morphism to its right
+adjoint. -/
 @[expose]
 def dualEquiv : ParacyclicCategory ≌ ParacyclicCategoryᵒᵖ :=
   .mk leftAdjointFunctor rightAdjointFunctor.leftOp
@@ -230,16 +249,16 @@ lemma dualEquiv_functor : dualEquiv.functor = leftAdjointFunctor :=
 lemma dualEquiv_inverse : dualEquiv.inverse = rightAdjointFunctor.leftOp :=
   rfl
 
-/-- Translating the target of `f` by `k (n + 1)` translates the target of `leftAdjoint f` by
-`-k (m + 1)`. -/
+/-- Translating the target of {lean}`f` by $`k(n + 1)` translates the target of
+{lean}`leftAdjoint f` by $`-k(m + 1)`. -/
 lemma homRel_leftAdjoint {f g : a ⟶ b} (h : homRel f g) :
     homRel (leftAdjoint f) (leftAdjoint g) := by
   obtain ⟨k, hk⟩ := (homRel_iff f g).1 h
   refine (homRel_iff _ _).2 ⟨-k, fun y ↦ eq_of_forall_ge_iff fun x ↦ ?_⟩
   rw [gc_leftAdjoint, hk, ← map_add_mul_len, ← gc_leftAdjoint, neg_mul, add_neg_le_iff_le_add]
 
-/-- Translating the target of `f` by `k (n + 1)` translates the target of `rightAdjoint f` by
-`-k (m + 1)`. -/
+/-- Translating the target of {lean}`f` by $`k(n + 1)` translates the target of
+{lean}`rightAdjoint f` by $`-k(m + 1)`. -/
 lemma homRel_rightAdjoint {f g : a ⟶ b} (h : homRel f g) :
     homRel (rightAdjoint f) (rightAdjoint g) := by
   obtain ⟨k, hk⟩ := (homRel_iff f g).1 h
@@ -252,15 +271,17 @@ namespace CyclicCategory
 
 open ParacyclicCategory (leftAdjoint rightAdjoint toCyclic)
 
-/-- Taking left adjoints, the functor `Λ ⥤ Λᵒᵖ` underlying Connes' self-duality. -/
+/-- Taking left adjoints, the functor $`\Lambda \to \Lambda^{\mathrm{op}}` underlying Connes'
+self-duality. -/
 @[expose]
 def leftAdjointFunctor : CyclicCategory ⥤ CyclicCategoryᵒᵖ :=
   CategoryTheory.Quotient.lift _ (ParacyclicCategory.leftAdjointFunctor ⋙ toCyclic.op)
     fun _ _ _ _ h ↦ congrArg Quiver.Hom.op
       (CategoryTheory.Quotient.sound _ (ParacyclicCategory.homRel_leftAdjoint h))
 
-/-- Taking right adjoints, a functor `Λ ⥤ Λᵒᵖ`; its `leftOp` is the inverse of
-`leftAdjointFunctor`. -/
+/-- Taking right adjoints, a functor $`\Lambda \to \Lambda^{\mathrm{op}}`; its
+{name (full := CategoryTheory.Functor.leftOp)}`leftOp` is the inverse of {name}`leftAdjointFunctor`.
+-/
 @[expose]
 def rightAdjointFunctor : CyclicCategory ⥤ CyclicCategoryᵒᵖ :=
   CategoryTheory.Quotient.lift _ (ParacyclicCategory.rightAdjointFunctor ⋙ toCyclic.op)
@@ -285,7 +306,7 @@ lemma rightAdjointFunctor_map_toCyclic_map {a b : ParacyclicCategory} (f : a ⟶
     rightAdjointFunctor.map (toCyclic.map f) = (toCyclic.map (rightAdjoint f)).op :=
   rfl
 
-/-- Connes' self-duality sends the cyclic operator `τ_n` to its inverse. -/
+/-- Connes' self-duality sends the cyclic operator $`\tau_n` to its inverse. -/
 @[simp]
 lemma leftAdjointFunctor_map_τ (n : ℕ) : leftAdjointFunctor.map (τ n) = (inv (τ n)).op :=
   (leftAdjointFunctor_map_toCyclic_map (ParacyclicCategory.τ n)).trans <| by
@@ -294,7 +315,7 @@ lemma leftAdjointFunctor_map_τ (n : ℕ) : leftAdjointFunctor.map (τ n) = (inv
     -- The sides now differ only in writing `[n]` as `toCyclic.obj (mk n)` or `mk n`.
     rfl
 
-/-- The right-adjoint functor also sends the cyclic operator `τ_n` to its inverse. -/
+/-- The right-adjoint functor also sends the cyclic operator $`\tau_n` to its inverse. -/
 @[simp]
 lemma rightAdjointFunctor_map_τ (n : ℕ) : rightAdjointFunctor.map (τ n) = (inv (τ n)).op :=
   (rightAdjointFunctor_map_toCyclic_map (ParacyclicCategory.τ n)).trans <| by
@@ -303,20 +324,20 @@ lemma rightAdjointFunctor_map_τ (n : ℕ) : rightAdjointFunctor.map (τ n) = (i
     -- The sides now differ only in writing `[n]` as `toCyclic.obj (mk n)` or `mk n`.
     rfl
 
-/-- Right adjoints undo left adjoints in `Λ`. -/
+/-- Right adjoints undo left adjoints in $`\Lambda`. -/
 lemma rightAdjointFunctor_map_leftAdjointFunctor_map {X Y : CyclicCategory} (f : X ⟶ Y) :
     (rightAdjointFunctor.map (leftAdjointFunctor.map f).unop).unop = f := by
   induction f using CategoryTheory.Quotient.induction with
   | h f => exact congrArg toCyclic.map (ParacyclicCategory.rightAdjoint_leftAdjoint f)
 
-/-- Left adjoints undo right adjoints in `Λ`. -/
+/-- Left adjoints undo right adjoints in $`\Lambda`. -/
 lemma leftAdjointFunctor_map_rightAdjointFunctor_map {X Y : CyclicCategory} (f : X ⟶ Y) :
     (leftAdjointFunctor.map (rightAdjointFunctor.map f).unop).unop = f := by
   induction f using CategoryTheory.Quotient.induction with
   | h f => exact congrArg toCyclic.map (ParacyclicCategory.leftAdjoint_rightAdjoint f)
 
-/-- **Connes' self-duality `Λ ≌ Λᵒᵖ` of the cyclic category**, sending a morphism to its left
-adjoint, with inverse sending a morphism to its right adjoint. -/
+/-- *Connes' self-duality $`\Lambda \simeq \Lambda^{\mathrm{op}}` of the cyclic category*, sending a
+morphism to its left adjoint, with inverse sending a morphism to its right adjoint. -/
 @[expose]
 def dualEquiv : CyclicCategory ≌ CyclicCategoryᵒᵖ :=
   .mk leftAdjointFunctor rightAdjointFunctor.leftOp

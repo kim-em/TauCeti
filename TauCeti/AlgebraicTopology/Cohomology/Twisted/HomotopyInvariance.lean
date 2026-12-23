@@ -8,35 +8,39 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.HomotopyInvariance.Basic
 import TauCeti.CategoryTheory.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homotopy invariance of singular cohomology with local coefficients
 
-Let `H` be a homotopy from `f : X ⟶ Y` to `g : X ⟶ Y` and let `L` be a local coefficient system
-on `Y`. The maps induced by `f` and `g` on twisted singular cochains land in the cochains twisted
-by the two pullback systems `f⁎L` and `g⁎L`, which `LocalCoefficientSystem.pullbackHomotopyIso`
-identifies by transport along the homotopy. Applying `Hom(-, M)` to the chain homotopy
-`TopCat.Homotopy.twistedChainComplexHomotopy` of twisted chains shows that after this
-identification the two cochain maps are cochain homotopic, so that they agree on twisted
-cohomology.
+Let $`H` be a homotopy from $`f : X \longrightarrow Y` to $`g : X \longrightarrow Y` and let $`L` be
+a local coefficient system on $`Y`. The maps induced by $`f` and $`g` on twisted singular cochains
+land in the cochains twisted by the two pullback systems $`f^{*}L` and $`g^{*}L`, which
+{name (full := TauCeti.LocalCoefficientSystem.pullbackHomotopyIso)}`LocalCoefficientSystem.pullbackHomotopyIso`
+identifies by transport along the homotopy. Applying $`\operatorname{Hom}(-, M)` to the chain
+homotopy {name}`TopCat.Homotopy.twistedChainComplexHomotopy` of twisted chains shows that after this
+identification the two cochain maps are cochain homotopic, so that they agree on twisted cohomology.
 
 Consequently a homotopy equivalence induces isomorphisms on twisted cohomology, for every local
-coefficient system and every module of values. Unlike the comparison for weak homotopy
-equivalences, `ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedCohomologyMap`, this needs no
-projectivity of the fibres of the system: the cochain homotopies come from actual homotopies.
+coefficient system and every module of values. Unlike the comparison for weak homotopy equivalences,
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.WeakHomotopyEquivalence")}`ContinuousMap.IsWeakHomotopyEquivalence.isIso_twistedCohomologyMap`,
+this needs no projectivity of the fibres of the system: the cochain homotopies come from actual
+homotopies.
 
 ## Main declarations
 
-* `TopCat.Homotopy.twistedCochainComplexHomotopy`: the cochain homotopy of twisted cochain
+* {forward}`TopCat.Homotopy.twistedCochainComplexHomotopy`: the cochain homotopy of twisted cochain
   complexes.
-* `TopCat.Homotopy.twistedCohomologyMap_eq_comp`: homotopic maps induce the same map on twisted
-  cohomology, up to the identification of the two pullback systems.
-* `ContinuousMap.HomotopyEquiv.isIso_twistedCohomologyMap`: a homotopy equivalence induces
+* {forward}`TopCat.Homotopy.twistedCohomologyMap_eq_comp`: homotopic maps induce the same map on
+  twisted cohomology, up to the identification of the two pullback systems.
+* {forward}`ContinuousMap.HomotopyEquiv.isIso_twistedCohomologyMap`: a homotopy equivalence induces
   isomorphisms on twisted cohomology.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.H.
 -/
 
@@ -54,9 +58,9 @@ variable {R : Type u} [Ring R] {X Y : TopCat.{v}} {f g : X ⟶ Y} (H : TopCat.Ho
   (k : Type*) [Ring k] [Linear k (ModuleCat.{max v w} R)] (M : ModuleCat.{max v w} R)
   (L : TauCeti.LocalCoefficientSystem.{u, v, max v w} R Y)
 
-/-- A homotopy `H` from `f` to `g` induces a cochain homotopy from the map of twisted cochain
-complexes induced by `f` to the map induced by `g`, followed by the identification of the pullback
-systems along `H`. -/
+/-- A homotopy {lean}`H` from {lean}`f` to {lean}`g` induces a cochain homotopy from the map of
+twisted cochain complexes induced by {lean}`f` to the map induced by {lean}`g`, followed by the
+identification of the pullback systems along {lean}`H`. -/
 def twistedCochainComplexHomotopy :
     _root_.Homotopy (twistedCochainComplexMap k M f L)
       (twistedCochainComplexMap k M g L ≫
@@ -68,7 +72,7 @@ def twistedCochainComplexHomotopy :
       -- `twistedCochainComplexMap` and `twistedCochainComplexCoefficientMap`.
       rfl))
 
-/-- **Homotopy invariance of cohomology with local coefficients**: homotopic maps induce the same
+/-- *Homotopy invariance of cohomology with local coefficients*: homotopic maps induce the same
 map on twisted singular cohomology, after the identification of the two pullback systems by
 transport along the homotopy. -/
 lemma twistedCohomologyMap_eq_comp (n : ℕ) :
@@ -85,9 +89,9 @@ namespace TopCat.Homotopy
 variable {R : Type u} [Ring R] {X Y : TopCat.{v}} {a : X ⟶ Y} {b : Y ⟶ X}
   (k : Type*) [Ring k] [Linear k (ModuleCat.{max v w} R)] (M : ModuleCat.{max v w} R)
 
-/-- If `a ≫ b` is homotopic to the identity, then the composite of the maps induced by `b` and `a`
-on twisted cohomology, followed by the identification of `a⁎(b⁎L)` with `(a ≫ b)⁎L`, is an
-isomorphism. -/
+/-- If $`a \gg b` is homotopic to the identity, then the composite of the maps induced by {lean}`b`
+and {lean}`a` on twisted cohomology, followed by the identification of $`a^{*}(b^{*}L)` with
+$`(a \gg b)^{*}L`, is an isomorphism. -/
 private lemma isIso_twistedCohomologyMap_comp (H : TopCat.Homotopy (a ≫ b) (𝟙 X))
     (L : TauCeti.LocalCoefficientSystem.{u, v, max v w} R X) (n : ℕ) :
     IsIso (twistedCohomologyMap k M b L n ≫ twistedCohomologyMap k M a ((pullback b.hom).obj L) n ≫
@@ -102,9 +106,10 @@ namespace ContinuousMap.HomotopyEquiv
 variable {R : Type u} [Ring R] {X Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
   (k : Type*) [Ring k] [Linear k (ModuleCat.{max v w} R)] (M : ModuleCat.{max v w} R)
 
-/-- **A homotopy equivalence induces isomorphisms on singular cohomology with local
-coefficients**: for a homotopy equivalence `e : X ≃ₕ Y`, a local coefficient system `L` on `Y`
-and a module of values `M`, the map `Hⁿ(Y; L, M) ⟶ Hⁿ(X; e⁎L, M)` is an isomorphism. -/
+/-- *A homotopy equivalence induces isomorphisms on singular cohomology with local coefficients*:
+for a homotopy equivalence {lean}`e : X ≃ₕ Y`, a local coefficient system {lean}`L` on {lean}`Y` and
+a module of values {lean}`M`, the map $`H^n(Y; L, M) \longrightarrow H^n(X; e^{*}L, M)` is an
+isomorphism. -/
 theorem isIso_twistedCohomologyMap (e : X ≃ₕ Y)
     (L : TauCeti.LocalCoefficientSystem.{u, v, max v w} R (TopCat.of Y)) (n : ℕ) :
     IsIso (twistedCohomologyMap k M (TopCat.ofHom e.toFun) L n) := by

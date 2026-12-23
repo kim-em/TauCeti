@@ -7,90 +7,103 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Lifting
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.From
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown models of the chains on the based path space
 
-Let `R` be a commutative ring and `B` a space with a point `b`. The normalized cubical chains
-`C_*(P_b B; R)` on the Moore paths starting at `b` form a differential graded left module over the
-chain algebra `C_*(Ω_b B; R)` of the Moore loops at `b`, which act by concatenation in front
-(`TauCeti.pathFromChain_isDGLeftModule`). Brown's twisted tensor products model this module by a
-semi-free one. A **Brown model** (`TauCeti.BrownModel`) packages such a model:
+Let $`R` be a commutative ring and $`B` a space with a point $`b`. The normalized cubical chains
+$`C_*(P_b B; R)` on the Moore paths starting at $`b` form a differential graded left module over the
+chain algebra $`C_*(\Omega_b B; R)` of the Moore loops at $`b`, which act by concatenation in front
+({name}`TauCeti.pathFromChain_isDGLeftModule`). Brown's twisted tensor products model this module by
+a semi-free one. A *Brown model* ({forward}`TauCeti.BrownModel`) packages such a model:
 
-* a row-finite twisting cocycle `m` over `C_*(Ω_b B; R)` on a graded set of generators `P`, whose
-  row relation is well-founded, so that its free module `K_m = P →₀ C_*(Ω_b B; R)` is semi-free;
-* the images in `C_*(P_b B; R)` of the generators, a generator of index `n` going to a chain of
-  dimension `n`, such that the induced map `K_m → C_*(P_b B; R)`, linear over the loop chains,
-  commutes with the differentials (`TauCeti.BrownModel.linearCombination_differential`);
+* a row-finite twisting cocycle $`m` over $`C_*(\Omega_b B; R)` on a graded set of generators $`P`,
+  whose row relation is well-founded, so that its free module $`K_m`, the finitely supported
+  functions from $`P` to $`C_*(\Omega_b B; R)` is semi-free;
+* the images in $`C_*(P_b B; R)` of the generators, a generator of index $`n` going to a chain of
+  dimension $`n`, such that the induced map $`K_m \to C_*(P_b B; R)`, linear over the loop chains,
+  commutes with the differentials ({forward}`TauCeti.BrownModel.linearCombination_differential`);
 * the statement that this map is a quasi-isomorphism, written on elements: every relative cycle is
   a relative boundary.
 
 For a CW complex, Brown's construction gives a model with one generator for each cell
-(`TauCeti.brownModel`), and for the circle the two-cell resolution `TauCeti.loopCellCocycle` is one
-(`TauCeti.loopCellBrownModel`). This file shows that a Brown model does not depend on the choices
-made to build it: any two Brown models of the same space at the same point, for instance those of
-two CW structures or of two choices of paths to the cells, are homologous
-(`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy`), even when their generators live in
-different universes. When the generators share a universe (after relabelling both models along
-`Equiv.ulift.symm` into the larger of the two universes with
-`TauCeti.RowFiniteHomologous.reindex` if needed), their twisted complexes with
-coefficients in every DG right module are therefore homotopy equivalent. The homology is
-compatible with the comparisons with `C_*(P_b B; R)`, up to a specified homotopy, and conversely
-every continuation cocycle compatible with the comparisons up to homotopy is part of a homology
-(`TauCeti.BrownModel.exists_rowFiniteHomologous_ν_eq_of_homotopy`).
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.SemifreeModel")}`TauCeti.brownModel`),
+and for the circle the two-cell resolution
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.CircleResolution")}`TauCeti.loopCellCocycle`
+is one
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.Circle")}`TauCeti.loopCellBrownModel`).
+This file shows that a Brown model does not depend on the choices made to build it: any two Brown
+models of the same space at the same point, for instance those of two CW structures or of two
+choices of paths to the cells, are homologous
+({forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy`), even when their generators live
+in different universes. When the generators share a universe (after relabelling both models along
+{lean}`Equiv.ulift.symm` into the larger of the two universes with
+{name}`TauCeti.RowFiniteHomologous.reindex` if needed), their twisted complexes with coefficients in
+every DG right module are therefore homotopy equivalent. The homology is compatible with the
+comparisons with $`C_*(P_b B; R)`, up to a specified homotopy, and conversely every continuation
+cocycle compatible with the comparisons up to homotopy is part of a homology
+({forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_ν_eq_of_homotopy`).
 
-The comparison holds for pairs. Let `Z ⊆ B`, and let the generators of `M` and `M'` contain sets
-closed under the row relations which span semi-free models of the chains on the paths from `b`
-ending in `Z`, as Brown's model of a subcomplex sits inside the model of the ambient CW complex
-(`TauCeti.exists_brownModel_subcomplex`). Then the homology can be chosen to restrict to these
-sub-models: its continuation cocycles and homotopies carry each set of generators to vectors
-carried by the corresponding set, and the homotopy compatible with the comparisons sends them to
-chains on the paths ending in `Z` (`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_rel`,
-and `TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_inl` for models on generators
-`P₀ ⊕ P₁` extending models on `P₀`). Two compatible choices of Brown models of a CW pair are
-therefore homotopy equivalent compatibly with the inclusion. A Brown model
-can be moved to any other phantom parameter `H` of the chains on the path space
-(`TauCeti.BrownModel.changePhantom`), so the models built with two phantom parameters are
-homologous too. Every Brown model computes the
-derived tensor product with the ground ring
-(`TauCeti.BrownModel.nonempty_localizedFunctor_iso_derivedTensor`, in
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.DerivedTensor`).
+The comparison holds for pairs. Let $`Z \subseteq B`, and let the generators of $`M` and $`M'`
+contain sets closed under the row relations which span semi-free models of the chains on the paths
+from $`b` ending in $`Z`, as Brown's model of a subcomplex sits inside the model of the ambient CW
+complex
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Subcomplex")}`TauCeti.exists_brownModel_subcomplex`).
+Then the homology can be chosen to restrict to these sub-models: its continuation cocycles and
+homotopies carry each set of generators to vectors carried by the corresponding set, and the
+homotopy compatible with the comparisons sends them to chains on the paths ending in $`Z`
+({forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_rel`, and
+{forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_inl` for models on generators
+$`P_0 \oplus P_1` extending models on $`P_0`). Two compatible choices of Brown models of a CW pair
+are therefore homotopy equivalent compatibly with the inclusion. A Brown model can be moved to any
+other phantom parameter $`H` of the chains on the path space
+({forward}`TauCeti.BrownModel.changePhantom`), so the models built with two phantom parameters are
+homologous too. Every Brown model computes the derived tensor product with the ground ring
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.DerivedTensor")}`TauCeti.BrownModel.nonempty_localizedFunctor_iso_derivedTensor`,
+in {module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.DerivedTensor`).
 
-The **base chain** of a generator `x` (`TauCeti.BrownModel.baseChain`) is the push-forward `e_x`
-to `B` of its image, along the end point map `P_b B → B`. The end point does not see a loop
-concatenated in front, so this push-forward is linear over the augmentation `ε` of the loop chains
-(`TauCeti.cubicalChainModuleLinearMap_endpoint_smul`), and the equation `g(m_x) = ∂ (g x)` of the
-model gives `∂ e_x = ∑_y ε(m_{x,y}) e_y`
-(`TauCeti.BrownModel.cubicalChainModuleDifferential_baseChain`). So `x ↦ e_x` is a chain map to
-`C_*(B; R)` from the twisted complex `R ⊗_{C_*(Ω_b B; R)} K_m` of the ground ring.
+The *base chain* of a generator $`x` ({forward}`TauCeti.BrownModel.baseChain`) is the push-forward
+$`e_x` to $`B` of its image, along the end point map $`P_b B \to B`. The end point does not see a
+loop concatenated in front, so this push-forward is linear over the augmentation $`\varepsilon` of
+the loop chains ({name}`TauCeti.cubicalChainModuleLinearMap_endpoint_smul`), and the equation
+$`g(m_x) = \partial (g x)` of the model gives $`\partial e_x = \sum_y \varepsilon(m_{x,y}) e_y`
+({forward}`TauCeti.BrownModel.cubicalChainModuleDifferential_baseChain`). So $`x \mapsto e_x` is a
+chain map to $`C_*(B; R)` from the twisted complex $`R \otimes_{C_*(\Omega_b B; R)} K_m` of the
+ground ring.
 
 ## Main definitions
 
-* `TauCeti.BrownModel B b H R P ind`: a semi-free model of `C_*(P_b B; R)` over `C_*(Ω_b B; R)` on
-  the generators `P` with indices `ind`.
-* `TauCeti.BrownModel.changePhantom H M`: the Brown model `M` moved to the phantom parameter `H`.
-* `TauCeti.BrownModel.baseChain M x`: the base chain of the generator `x` of `M`.
+* {forward}`TauCeti.BrownModel` applied to $`B`, $`b`, $`H`, $`R`, $`P` and $`\operatorname{ind}`: a
+  semi-free model of $`C_*(P_b B; R)` over $`C_*(\Omega_b B; R)` on the generators $`P` with indices
+  $`\operatorname{ind}`.
+* {forward}`TauCeti.BrownModel.changePhantom` applied to $`H` and $`M`: the Brown model $`M` moved
+  to the phantom parameter $`H`.
+* {forward}`TauCeti.BrownModel.baseChain` applied to $`M` and $`x`: the base chain of the generator
+  $`x` of $`M`.
 
 ## Main results
 
-* `TauCeti.BrownModel.linearCombination_differential`: the comparison of a Brown model commutes with
-  the differentials.
-* `TauCeti.BrownModel.cocycle_m_eq_zero_of_le`: the cocycle of a Brown model is one-sided.
-* `TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy`: two Brown models are homologous,
-  compatibly with their comparisons.
-* `TauCeti.BrownModel.exists_rowFiniteHomologous_ν_eq_of_homotopy`: a continuation cocycle
+* {forward}`TauCeti.BrownModel.linearCombination_differential`: the comparison of a Brown model
+  commutes with the differentials.
+* {forward}`TauCeti.BrownModel.cocycle_m_eq_zero_of_le`: the cocycle of a Brown model is one-sided.
+* {forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy`: two Brown models are
+  homologous, compatibly with their comparisons.
+* {forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_ν_eq_of_homotopy`: a continuation cocycle
   compatible with the comparisons of two Brown models is part of a homology.
-* `TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_rel`: two Brown models containing
+* {forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_rel`: two Brown models containing
   semi-free models of the chains on the paths ending in a subset are homologous compatibly with
   these sub-models.
-* `TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_inl`: the same for Brown models on
-  generators `P₀ ⊕ P₁` extending models on `P₀`, the shape of the models of a CW pair.
-* `TauCeti.BrownModel.cubicalChainModuleDifferential_baseChain`: `∂ e_x = ∑_y ε(m_{x,y}) e_y` for
-  the base chains `e_x`.
+* {forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_inl`: the same for Brown models
+  on generators $`P_0 \oplus P_1` extending models on $`P_0`, the shape of the models of a CW pair.
+* {forward}`TauCeti.BrownModel.cubicalChainModuleDifferential_baseChain`:
+  $`\partial e_x = \sum_y \varepsilon(m_{x,y}) e_y` for the base chains $`e_x`.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
@@ -110,12 +123,12 @@ namespace TauCeti
 variable (B : Type uB) [TopologicalSpace B] (b : B) (H : Type uH) (R : Type uR) [CommRing R]
   (P : Type uP) (ind : P → ℤ)
 
-/-- A **Brown model** of the chains `C_*(P_b B; R)` on the Moore paths starting at `b`, over the
-chains `C_*(Ω_b B; R)` on the Moore loops at `b`: a semi-free row-finite twisting cocycle `m` on
-the generators `P`, and a quasi-isomorphism from its free module `K_m` to `C_*(P_b B; R)`, linear
-over the loop chains and given by the images of the generators. The quasi-isomorphism is stated on
-elements: every relative cycle `(u, w)`, with `D u = 0` and `g(u) = d w`, is a relative boundary
-`(D u', g(u') + d w')`. -/
+/-- A *Brown model* of the chains $`C_*(P_b B; R)` on the Moore paths starting at {lean}`b`, over
+the chains $`C_*(\Omega_b B; R)` on the Moore loops at {lean}`b`: a semi-free row-finite twisting
+cocycle $`m` on the generators {lean}`P`, and a quasi-isomorphism from its free module $`K_m` to
+$`C_*(P_b B; R)`, linear over the loop chains and given by the images of the generators. The
+quasi-isomorphism is stated on elements: every relative cycle $`(u, w)`, with $`D u = 0` and
+$`g(u) = d w`, is a relative boundary $`(D u', g(u') + d w')`. -/
 @[ext]
 structure BrownModel where
   /-- The twisting cocycle, whose free module models the chains on the based path space. -/
@@ -126,7 +139,7 @@ structure BrownModel where
   wellFounded : WellFounded fun y x ↦ y ∈ (cocycle.m x).support
   /-- The images of the generators in the chains on the based path space. -/
   comparison : P → cubicalChainModule (MoorePathFrom B b) H R
-  /-- A generator of index `n` goes to a chain of dimension `n`. -/
+  /-- A generator of index $`n` goes to a chain of dimension $`n`. -/
   comparison_mem : ∀ x, comparison x ∈ cubicalChainModuleGrading (MoorePathFrom B b) H R (-ind x)
   /-- The comparison sends the row of a generator to the boundary of its image. -/
   linearCombination_comparison_m : ∀ x,
@@ -149,8 +162,9 @@ namespace BrownModel
 
 variable {B b H R P ind}
 
-/-- **The comparison of a Brown model commutes with the differentials**: it sends the twisted
-differential `D f` of every element `f` of the free module to the boundary of the image of `f`. -/
+/-- *The comparison of a Brown model commutes with the differentials*: it sends the twisted
+differential $`D f` of every element {lean}`f` of the free module to the boundary of the image of
+{lean}`f`. -/
 theorem linearCombination_differential (M : BrownModel B b H R P ind)
     (f : P →₀ loopChainAlgebra B b R) :
     linearCombination (loopChainAlgebra B b R) M.comparison
@@ -162,18 +176,18 @@ theorem linearCombination_differential (M : BrownModel B b H R P ind)
   linearCombination_rowFiniteTwistedDifferential (pathFromChain_isDGLeftModule B b H R)
     M.cocycle.m M.linearCombination_comparison_m f
 
-/-- **The cocycle of a Brown model is one-sided**: its entry `m x y` vanishes when
-`ind x ≤ ind y`, since it has cohomological degree `ind y - ind x + 1 > 0` and the loop chains
-have no elements of positive degree. -/
+/-- *The cocycle of a Brown model is one-sided*: its entry {lean}`M.cocycle.m x y` vanishes when
+{lean}`ind x ≤ ind y`, since it has cohomological degree {lean}`ind y - ind x + 1 > 0` and the loop
+chains have no elements of positive degree. -/
 theorem cocycle_m_eq_zero_of_le (M : BrownModel B b H R P ind) {x y : P} (h : ind x ≤ ind y) :
     M.cocycle.m x y = 0 :=
   TwistingCocycle.one_sided_of_nonpos _ M.cocycle.mem_graded
     (fun _ hi ↦ cubicalChainGrading_eq_bot (MooreLoopSpace B b) R hi) x y h
 
 variable (H) in
-/-- **Changing the phantom parameter of a Brown model.** The same cocycle, with the comparison
-composed with the change of phantom monoid `TauCeti.cubicalChainModuleLeftPhantomEquiv` of the
-chains on the based path space, is a Brown model for the phantom parameter `H`. -/
+/-- *Changing the phantom parameter of a Brown model.* The same cocycle, with the comparison
+composed with the change of phantom monoid {name}`TauCeti.cubicalChainModuleLeftPhantomEquiv` of the
+chains on the based path space, is a Brown model for the phantom parameter {lean}`H`. -/
 def changePhantom {H' : Type uH'} (M : BrownModel B b H' R P ind) : BrownModel B b H R P ind where
   cocycle := M.cocycle
   wellFounded := M.wellFounded
@@ -212,17 +226,17 @@ theorem changePhantom_comparison {H' : Type uH'} (M : BrownModel B b H' R P ind)
         (M.comparison x) :=
   (rfl)
 
-/-- **Brown models are unique up to homotopy.** Two Brown models `M` and `M'` of the chains on the
-based path space, with generators in any two universes, are homologous: there are continuation
-cocycles in both directions whose composites are homotopic to the identities. When the generators
-share a universe (otherwise first relabel both models along `Equiv.ulift.symm` into
-`Type (max uP uQ)` with `TauCeti.RowFiniteHomologous.reindex`),
-the twisted complexes of `M` and `M'` with coefficients in every DG right module are therefore
-homotopy equivalent (`TauCeti.RowFiniteHomologous.homotopyEquiv`). The continuation cocycle `ν`
-from `M` to `M'` is compatible with the comparisons: a homotopy `k`, of degree `-1` and given on
-the generators, joins the comparison of `M` to the comparison of `M'` composed with `ν`. This
-applies to the models of two CW structures on the same space, or of two choices of paths to the
-cells. -/
+/-- *Brown models are unique up to homotopy.* Two Brown models {lean}`M` and {lean}`M'` of the
+chains on the based path space, with generators in any two universes, are homologous: there are
+continuation cocycles in both directions whose composites are homotopic to the identities. When the
+generators share a universe (otherwise first relabel both models along {lean}`Equiv.ulift.symm` into
+{lean}`Type (max uP uQ)` with {name}`TauCeti.RowFiniteHomologous.reindex`), the twisted complexes of
+{lean}`M` and {lean}`M'` with coefficients in every DG right module are therefore homotopy
+equivalent ({name}`TauCeti.RowFiniteHomologous.homotopyEquiv`). The continuation cocycle $`\nu` from
+{lean}`M` to {lean}`M'` is compatible with the comparisons: a homotopy $`k`, of degree $`-1` and
+given on the generators, joins the comparison of {lean}`M` to the comparison of {lean}`M'` composed
+with $`\nu`. This applies to the models of two CW structures on the same space, or of two choices of
+paths to the cells. -/
 theorem exists_rowFiniteHomologous_homotopy {Q : Type uQ} {indQ : Q → ℤ}
     (M : BrownModel B b H R P ind) (M' : BrownModel B b H R Q indQ) :
     ∃ (E : RowFiniteHomologous (loopChain_isDGAlgebra B b R) M.cocycle M'.cocycle)
@@ -238,14 +252,14 @@ theorem exists_rowFiniteHomologous_homotopy {Q : Type uQ} {indQ : Q → ℤ}
     M.exists_differential_eq_and_linearCombination_add_eq
     M'.exists_differential_eq_and_linearCombination_add_eq
 
-/-- **A continuation cocycle compatible with the comparisons of two Brown models is a homotopy
-equivalence.** For Brown models `M` and `M'` at `b` and a continuation cocycle `ν` from the cocycle
-of `M` to that of `M'` such that a homotopy `k`, of degree `-1` and given on the generators, joins
-the comparison of `M` to the comparison of `M'` composed with `ν`, the cocycles are homologous
-through `ν`: there is a continuation cocycle back with both composites homotopic to the
-identities. So when the generators share a universe, the coefficient maps of `ν` are homotopy
-equivalences of twisted complexes with coefficients in every DG right module
-(`TauCeti.RowFiniteHomologous.homotopyEquiv`). -/
+/-- *A continuation cocycle compatible with the comparisons of two Brown models is a homotopy
+equivalence.* For Brown models {lean}`M` and {lean}`M'` at {lean}`b` and a continuation cocycle
+{lean}`ν` from the cocycle of {lean}`M` to that of {lean}`M'` such that a homotopy {lean}`k`, of
+degree $`-1` and given on the generators, joins the comparison of {lean}`M` to the comparison of
+{lean}`M'` composed with {lean}`ν`, the cocycles are homologous through {lean}`ν`: there is a
+continuation cocycle back with both composites homotopic to the identities. So when the generators
+share a universe, the coefficient maps of {lean}`ν` are homotopy equivalences of twisted complexes
+with coefficients in every DG right module ({name}`TauCeti.RowFiniteHomologous.homotopyEquiv`). -/
 theorem exists_rowFiniteHomologous_ν_eq_of_homotopy {Q : Type uQ} {indQ : Q → ℤ}
     (M : BrownModel B b H R P ind) (M' : BrownModel B b H R Q indQ)
     (ν : RowFiniteContinuationCocycle M.cocycle M'.cocycle)
@@ -261,23 +275,25 @@ theorem exists_rowFiniteHomologous_ν_eq_of_homotopy {Q : Type uQ} {indQ : Q →
     M'.linearCombination_comparison_m M.exists_differential_eq_and_linearCombination_add_eq
     M'.exists_differential_eq_and_linearCombination_add_eq hk_mem hk
 
-/-- **Brown models of a pair are unique up to homotopy of pairs.** Let `M` and `M'` be Brown models
-at `b`, let `Z` be a subset of `B`, and let `s` and `t` be sets of generators of `M` and `M'`,
-closed under the row relations, whose images are chains on the Moore paths from `b` ending in `Z`,
-and on which the comparisons are quasi-isomorphisms onto those chains: every relative cycle
-`(u, w)` with `u` carried by `s` and `w` a chain on the paths ending in `Z` is a relative boundary
-`(D u', g(u') + d w')` with `u'` carried by `s` and `w'` a chain on the paths ending in `Z`, and
-likewise for `t`. So the generators in `s` and in `t` span semi-free models of the chains on the
-paths from `b` ending in `Z`, inside the models `M` and `M'` of all the chains on the paths from
-`b`; Brown's model of a subcomplex inside the model of the ambient CW complex is one
-(`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_inl`).
+/-- *Brown models of a pair are unique up to homotopy of pairs.* Let {lean}`M` and {lean}`M'` be
+Brown models at {lean}`b`, let {lean}`Z` be a subset of {lean}`B`, and let {lean}`s` and {lean}`t`
+be sets of generators of {lean}`M` and {lean}`M'`, closed under the row relations, whose images are
+chains on the Moore paths from {lean}`b` ending in {lean}`Z`, and on which the comparisons are
+quasi-isomorphisms onto those chains: every relative cycle $`(u, w)` with $`u` carried by {lean}`s`
+and $`w` a chain on the paths ending in {lean}`Z` is a relative boundary $`(D u', g(u') + d w')`
+with $`u'` carried by {lean}`s` and $`w'` a chain on the paths ending in {lean}`Z`, and likewise for
+{lean}`t`. So the generators in {lean}`s` and in {lean}`t` span semi-free models of the chains on
+the paths from {lean}`b` ending in {lean}`Z`, inside the models {lean}`M` and {lean}`M'` of all the
+chains on the paths from {lean}`b`; Brown's model of a subcomplex inside the model of the ambient CW
+complex is one ({forward}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_inl`).
 
-Then `M` and `M'` are homologous compatibly with these sub-models, as in
-`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy`: the continuation cocycles `ν` and `ν'` in
-both directions carry `s` to vectors carried by `t` and `t` to vectors carried by `s`, the
-homotopies joining their composites to the identities carry `s` and `t` to vectors carried by `s`
-and `t`, and the homotopy `k` joining the comparison of `M` to the comparison of `M'` composed with
-`ν` sends `s` to chains on the paths ending in `Z`. -/
+Then {lean}`M` and {lean}`M'` are homologous compatibly with these sub-models, as in
+{name}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy`: the continuation cocycles $`\nu` and
+$`\nu'` in both directions carry {lean}`s` to vectors carried by {lean}`t` and {lean}`t` to vectors
+carried by {lean}`s`, the homotopies joining their composites to the identities carry {lean}`s` and
+{lean}`t` to vectors carried by {lean}`s` and {lean}`t`, and the homotopy $`k` joining the
+comparison of {lean}`M` to the comparison of {lean}`M'` composed with $`\nu` sends {lean}`s` to
+chains on the paths ending in {lean}`Z`. -/
 theorem exists_rowFiniteHomologous_homotopy_rel {Q : Type uQ} {indQ : Q → ℤ}
     (M : BrownModel B b H R P ind) (M' : BrownModel B b H R Q indQ) {Z : Set B} {s : Set P}
     {t : Set Q} (hs : ∀ x ∈ s, ∀ y ∈ (M.cocycle.m x).support, y ∈ s)
@@ -350,29 +366,33 @@ theorem exists_rowFiniteHomologous_homotopy_rel {Q : Type uQ} {indQ : Q → ℤ}
       ⟨u', w', hu', (hN₀ w').2 hw', hDu', huw'⟩
   exact ⟨E, k, hk, hkd, fun x hx ↦ ⟨(hνk x hx).1, (hN₀ _).1 (hνk x hx).2⟩, hν', hP, hQ⟩
 
-/-- **Brown models extending models of a subspace are homologous under the inclusion.** Let `M` and
-`M'` be Brown models at `b` on the generators `P₀ ⊕ P₁` and `Q₀ ⊕ Q₁`, extending semi-free models
-of the chains on the Moore paths from `b` ending in a subset `Z` of `B`, on the generators `P₀` and
-`Q₀`: along `Sum.inl` the rows of `M` and `M'` are the rows `m₀` and `m₀'` relabelled and their
-comparisons are `g₀` and `g₀'`, these are chains on the paths ending in `Z`, and every relative
-cycle `(u, w)` of `g₀` or `g₀'` with `w` a chain on those paths is a relative boundary
-`(D u', g₀(u') + d w')` with `w'` a chain on those paths. This is the shape of the models given by
-`TauCeti.exists_brownModel_subcomplex` for a subcomplex `Z` of a CW complex, with `P₀` the cells
-of `Z` and `P₁` the other cells, so it applies to the models built from any two choices of paths
-to the cells, or from two CW structures on the pair.
+/-- *Brown models extending models of a subspace are homologous under the inclusion.* Let {lean}`M`
+and {lean}`M'` be Brown models at {lean}`b` on the generators $`P_0 \oplus P_1` and
+$`Q_0 \oplus Q_1`, extending semi-free models of the chains on the Moore paths from {lean}`b` ending
+in a subset {lean}`Z` of {lean}`B`, on the generators {lean}`P₀` and {lean}`Q₀`: along
+{name}`Sum.inl` the rows of {lean}`M` and {lean}`M'` are the rows {lean}`m₀` and {lean}`m₀'`
+relabelled and their comparisons are {lean}`g₀` and {lean}`g₀'`, these are chains on the paths
+ending in {lean}`Z`, and every relative cycle $`(u, w)` of {lean}`g₀` or {lean}`g₀'` with $`w` a
+chain on those paths is a relative boundary $`(D u', g_0(u') + d w')` with $`w'` a chain on those
+paths. This is the shape of the models given by
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Subcomplex")}`TauCeti.exists_brownModel_subcomplex`
+for a subcomplex {lean}`Z` of a CW complex, with {lean}`P₀` the cells of {lean}`Z` and {lean}`P₁`
+the other cells, so it applies to the models built from any two choices of paths to the cells, or
+from two CW structures on the pair.
 
-Then `M` and `M'` are homologous compatibly with the sub-models, as in
-`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_rel` for the generators in the range of
-`Sum.inl`: the continuation cocycles in both directions and the homotopies joining their
-composites to the identities carry the generators `Sum.inl x` to vectors carried by the range of
-`Sum.inl`, and the homotopy `k` joining the comparison of `M` to the comparison of `M'` composed
-with `ν` sends them to chains on the paths ending in `Z`. So for every DG right module the
-coefficient vectors carried by the range of `Sum.inl` form a subcomplex of each twisted complex
-(`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_mem_supported`), and the coefficient
-maps and coefficient homotopies making up the homotopy equivalence of the twisted complexes
-(`TauCeti.RowFiniteHomologous.homotopyEquiv`) carry these subcomplexes to each other
-(`TauCeti.RowFiniteContinuationCocycle.coefficientMap_mem_supported`,
-`TauCeti.RowFiniteParametrizedCocycle.coefficientHomotopy_mem_supported`). -/
+Then {lean}`M` and {lean}`M'` are homologous compatibly with the sub-models, as in
+{name}`TauCeti.BrownModel.exists_rowFiniteHomologous_homotopy_rel` for the generators in the range
+of {name}`Sum.inl`: the continuation cocycles in both directions and the homotopies joining their
+composites to the identities carry the generators {forward_lean}`Sum.inl x` to vectors carried by
+the range of {name}`Sum.inl`, and the homotopy $`k` joining the comparison of {lean}`M` to the
+comparison of {lean}`M'` composed with $`\nu` sends them to chains on the paths ending in {lean}`Z`.
+So for every DG right module the coefficient vectors carried by the range of {name}`Sum.inl` form a
+subcomplex of each twisted complex
+({name}`TauCeti.RowFiniteTwistingCocycle.coefficientDifferential_mem_supported`), and the
+coefficient maps and coefficient homotopies making up the homotopy equivalence of the twisted
+complexes ({name}`TauCeti.RowFiniteHomologous.homotopyEquiv`) carry these subcomplexes to each other
+({name}`TauCeti.RowFiniteContinuationCocycle.coefficientMap_mem_supported`,
+{name}`TauCeti.RowFiniteParametrizedCocycle.coefficientHomotopy_mem_supported`). -/
 theorem exists_rowFiniteHomologous_homotopy_inl {P₀ P₁ Q₀ Q₁ : Type*} {indP : P₀ ⊕ P₁ → ℤ}
     {indQ : Q₀ ⊕ Q₁ → ℤ} (M : BrownModel B b H R (P₀ ⊕ P₁) indP)
     (M' : BrownModel B b H R (Q₀ ⊕ Q₁) indQ) {Z : Set B}
@@ -464,8 +484,9 @@ theorem exists_rowFiniteHomologous_homotopy_inl {P₀ P₁ Q₀ Q₁ : Type*} {i
   exact ⟨E, k, hk, hkd, fun x ↦ hνk _ ⟨x, rfl⟩, fun y ↦ hν' _ ⟨y, rfl⟩, fun x ↦ hP _ ⟨x, rfl⟩,
     fun y ↦ hQ _ ⟨y, rfl⟩⟩
 
-/-- The **base chain** of a generator `x` of a Brown model: the push-forward to `B`, along the end
-point map `P_b B → B`, of the image of `x` in the chains on the based path space. -/
+/-- The *base chain* of a generator {lean}`x` of a Brown model: the push-forward to {lean}`B`, along
+the end point map $`P_b B \to B`, of the image of {lean}`x` in the chains on the based path space.
+-/
 def baseChain (M : BrownModel B b H R P ind) (x : P) : cubicalChainModule B H R :=
   cubicalChainModuleLinearMap R (MoorePathFrom.endpoint B b) (M.comparison x)
 
@@ -473,14 +494,14 @@ theorem baseChain_def (M : BrownModel B b H R P ind) (x : P) :
     M.baseChain x = cubicalChainModuleLinearMap R (MoorePathFrom.endpoint B b) (M.comparison x) :=
   (rfl)
 
-/-- The base chain of a generator of index `n` has dimension `n`. -/
+/-- The base chain of a generator of index $`n` has dimension $`n`. -/
 theorem baseChain_mem_cubicalChainModuleGrading (M : BrownModel B b H R P ind) (x : P) :
     M.baseChain x ∈ cubicalChainModuleGrading B H R (-ind x) :=
   cubicalChainModuleLinearMap_mem _ (M.comparison_mem x)
 
-/-- **The augmented rows of a Brown model are the boundary coefficients of its base chains**:
-`∂ e_x = ∑_y ε(m_{x,y}) e_y`, where `e_x` is the base chain of `x` and `ε` the augmentation of the
-loop chains. -/
+/-- *The augmented rows of a Brown model are the boundary coefficients of its base chains*:
+$`\partial e_x = \sum_y \varepsilon(m_{x,y}) e_y`, where $`e_x` is the base chain of {lean}`x` and
+$`\varepsilon` the augmentation of the loop chains. -/
 theorem cubicalChainModuleDifferential_baseChain (M : BrownModel B b H R P ind) (x : P) :
     cubicalChainModuleDifferential B H R (M.baseChain x) =
       (M.cocycle.m x).sum fun y a ↦ loopChainAugmentation B b R a • M.baseChain y := by

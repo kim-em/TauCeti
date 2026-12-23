@@ -8,43 +8,51 @@ module
 public import Mathlib.Analysis.Normed.Module.Ball.Homeomorph
 public import TauCeti.AlgebraicTopology.ConfigurationSpace.Plane
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Configuration spaces of the open unit disc
 
-The configuration spaces of `n` points of the open unit disc `D = {w ∈ ℂ | ‖w‖ < 1}` are
-`TauCeti.OrderedConfiguration (Fin n) (Metric.ball (0 : ℂ) 1)` and
-`TauCeti.UnorderedConfiguration (Fin n) (Metric.ball (0 : ℂ) 1)`. This file compares them with the
-configuration spaces of the plane and fixes their basepoints.
+The configuration spaces of $`n` points of the open unit disc
+$`D = \{w \in \mathbb{C} \mid \|w\| < 1\}` are
+{forward_lean}`TauCeti.OrderedConfiguration (Fin n) (Metric.ball (0 : ℂ) 1)` and
+{forward_lean}`TauCeti.UnorderedConfiguration (Fin n) (Metric.ball (0 : ℂ) 1)`. This file compares
+them with the configuration spaces of the plane and fixes their basepoints.
 
-Mathlib's `Homeomorph.unitBall` is the homeomorphism `z ↦ z / √(1 + ‖z‖²)` of `ℂ` onto `D`, with
-inverse `w ↦ w / √(1 - ‖w‖²)`. Moving every point of a configuration by it gives the homeomorphism
-`Homeomorph.unitBall.orderedConfigurationCongr` of ordered configuration spaces, which commutes with
-relabelling by `Equiv.Perm (Fin n)`, and the homeomorphism
-`Homeomorph.unitBall.unorderedConfigurationCongr` of unordered configuration spaces, which commutes
-with the order-forgetting projections. Their inverses are induced by `Homeomorph.unitBall.symm`.
-In particular the configuration spaces of the disc are path connected, as those of the plane are.
+Mathlib's {name}`Homeomorph.unitBall` is the homeomorphism $`z \mapsto z / \sqrt{1 + \|z\|^2}` of
+$`\mathbb{C}` onto $`D`, with inverse $`w \mapsto w / \sqrt{1 - \|w\|^2}`. Moving every point of a
+configuration by it gives the homeomorphism
+{lean}`(Homeomorph.unitBall (E := ℂ)).orderedConfigurationCongr` of ordered configuration spaces,
+which commutes with relabelling by {forward_lean}`Equiv.Perm (Fin n)`, and the homeomorphism
+{lean}`(Homeomorph.unitBall (E := ℂ)).unorderedConfigurationCongr` of unordered configuration
+spaces, which commutes with the order-forgetting projections. Their inverses are induced by
+{lean}`(Homeomorph.unitBall (E := ℂ)).symm`. In particular the configuration spaces of the disc are
+path connected, as those of the plane are.
 
-The basepoint `TauCeti.OrderedConfiguration.discBase n` is the image of the plane basepoint
-`(0, 1, …, n - 1)`: the points `k / √(1 + k²)` of the horizontal diameter of `D`, which increase
-with `k`. The unordered basepoint `TauCeti.UnorderedConfiguration.discBase n` is its image, and it
-is the image of the unordered plane basepoint.
+The basepoint {forward_lean}`TauCeti.OrderedConfiguration.discBase n` is the image of the plane
+basepoint $`(0, 1, \ldots, n - 1)`: the points $`k / \sqrt{1 + k^2}` of the horizontal diameter of
+$`D`, which increase with $`k`. The unordered basepoint
+{forward_lean}`TauCeti.UnorderedConfiguration.discBase n` is its image, and it is the image of the
+unordered plane basepoint.
 
 ## Main declarations
 
-* `TauCeti.OrderedConfiguration.instPathConnectedSpaceBall`: the ordered configuration space of the
-  open unit disc is path connected.
-* `TauCeti.OrderedConfiguration.discBase`, `TauCeti.UnorderedConfiguration.discBase`: the
-  basepoints of the configuration spaces of the disc.
-* `TauCeti.OrderedConfiguration.coe_discBase_apply`: the points of the basepoint are the real
-  numbers `k / √(1 + k²)`.
-* `TauCeti.OrderedConfiguration.strictMono_re_discBase`: they increase with their labels.
-* `TauCeti.UnorderedConfiguration.unitBall_unorderedConfigurationCongr_planeBase`: the
+* {forward}`TauCeti.OrderedConfiguration.instPathConnectedSpaceBall`: the ordered configuration
+  space of the open unit disc is path connected.
+* {forward}`TauCeti.OrderedConfiguration.discBase`,
+  {forward}`TauCeti.UnorderedConfiguration.discBase`: the basepoints of the configuration spaces of
+  the disc.
+* {forward}`TauCeti.OrderedConfiguration.coe_discBase_apply`: the points of the basepoint are the
+  real numbers $`k / \sqrt{1 + k^2}`.
+* {forward}`TauCeti.OrderedConfiguration.strictMono_re_discBase`: they increase with their labels.
+* {forward}`TauCeti.UnorderedConfiguration.unitBall_unorderedConfigurationCongr_planeBase`: the
   homeomorphism of unordered configuration spaces sends the plane basepoint to the disc basepoint.
 
 ## References
 
-* J. S. Birman and T. E. Brendle, *Braids: a survey*, arXiv:math/0409205, §1.1, for the
+* J. S. Birman and T. E. Brendle, _Braids: a survey_, arXiv:math/0409205, §1.1, for the
   configuration spaces of the plane and of the disc.
 -/
 
@@ -65,8 +73,8 @@ instance instPathConnectedSpaceBall {ι : Type*} [Countable ι] :
   Homeomorph.unitBall.orderedConfigurationCongr.pathConnectedSpace
 
 /-- The standard basepoint of the ordered configuration space of the open unit disc: the image of
-the plane basepoint `(0, 1, …, n - 1)` under `z ↦ z / √(1 + ‖z‖²)`, that is, the points
-`k / √(1 + k²)` of the horizontal diameter, in this order. -/
+the plane basepoint $`(0, 1, \ldots, n - 1)` under $`z \mapsto z / \sqrt{1 + \|z\|^2}`, that is, the
+points $`k / \sqrt{1 + k^2}` of the horizontal diameter, in this order. -/
 noncomputable def discBase (n : ℕ) : OrderedConfiguration (Fin n) (ball (0 : ℂ) 1) :=
   Homeomorph.unitBall.orderedConfigurationCongr (planeBase n)
 
@@ -75,7 +83,7 @@ theorem unitBall_orderedConfigurationCongr_planeBase :
     Homeomorph.unitBall.orderedConfigurationCongr (planeBase n) = discBase n :=
   (rfl)
 
-/-- The `k`-th point of the disc basepoint is the real number `k / √(1 + k²)`. -/
+/-- The {lean}`k`-th point of the disc basepoint is the real number $`k / \sqrt{1 + k^2}`. -/
 @[simp]
 theorem coe_discBase_apply (k : Fin n) :
     ((discBase n).val k : ℂ) = (((k : ℕ) : ℝ) / √(1 + ((k : ℕ) : ℝ) ^ 2) : ℝ) := by
@@ -97,7 +105,7 @@ end OrderedConfiguration
 namespace UnorderedConfiguration
 
 /-- The standard basepoint of the unordered configuration space of the open unit disc: the set of
-points `k / √(1 + k²)` of the horizontal diameter, for `k < n`. -/
+points $`k / \sqrt{1 + k^2}` of the horizontal diameter, for $`k < n`. -/
 noncomputable def discBase (n : ℕ) : UnorderedConfiguration (Fin n) (ball (0 : ℂ) 1) :=
   mk (OrderedConfiguration.discBase n)
 
@@ -105,8 +113,8 @@ noncomputable def discBase (n : ℕ) : UnorderedConfiguration (Fin n) (ball (0 :
 theorem mk_discBase (n : ℕ) : mk (OrderedConfiguration.discBase n) = discBase n :=
   (rfl)
 
-/-- The homeomorphism of unordered configuration spaces induced by `z ↦ z / √(1 + ‖z‖²)` sends the
-plane basepoint to the disc basepoint. -/
+/-- The homeomorphism of unordered configuration spaces induced by
+$`z \mapsto z / \sqrt{1 + \|z\|^2}` sends the plane basepoint to the disc basepoint. -/
 @[simp]
 theorem unitBall_unorderedConfigurationCongr_planeBase :
     Homeomorph.unitBall.unorderedConfigurationCongr (planeBase n) = discBase n := by

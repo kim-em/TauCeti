@@ -10,6 +10,8 @@ public import TauCeti.GroupTheory.Automorphism.Outer.Basic
 public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup
 public import TauCeti.Topology.Homotopy.Isotopy.MappingClassGroup.Ambient
 
+set_option doc.verso true
+
 /-!
 # Outer action of the topological mapping class group
 
@@ -21,7 +23,7 @@ basepoint.
 
 ## References
 
-* B. Farb and D. Margalit, *A Primer on Mapping Class Groups*, §8.1.
+* B. Farb and D. Margalit, _A Primer on Mapping Class Groups_, §8.1.
 -/
 
 public section
@@ -153,8 +155,10 @@ theorem _root_.TauCeti.mappingClassOuterAction_mk_eq_homeomorphOuterAction (x : 
       TauCeti.homeomorphOuterAction x f := by
   rw [TauCeti.mappingClassOuterAction, MappingClassGroupFull.lift_mk]
 
-/-- The action of ambient isotopy classes of homeomorphisms on outer automorphisms,
-`Ψ_x : Mod^±(X) →* Out(π₁(X, x))`, through ordinary isotopy classes. -/
+/-- The action of ambient isotopy classes of homeomorphisms on outer automorphisms, $`\Psi_x`, a
+monoid homomorphism {lean}`AmbientMappingClassGroup X →* OuterAut (FundamentalGroup X x)` from
+$`\operatorname{Mod}^{\pm}(X)` to $`\operatorname{Out}(\pi_1(X, x))`, through ordinary isotopy
+classes. -/
 noncomputable def _root_.TauCeti.ambientMappingClassOuterAction (x : X) :
     AmbientMappingClassGroup X →* OuterAut (FundamentalGroup X x) :=
   (TauCeti.mappingClassOuterAction x).comp (AmbientMappingClassGroup.toMappingClassGroupFull X)

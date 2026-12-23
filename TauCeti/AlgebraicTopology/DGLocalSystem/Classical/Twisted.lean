@@ -8,55 +8,63 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.RankOne
 public import TauCeti.Algebra.Homology.DG.Twisted.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted complexes of classical local systems
 
-Let `L` be a classical local system on a pointed space `(X, x)` and `L_x` its fiber.  The DG
-local system `classicalDGLocalSystem x L` is `L_x` in degree zero with the zero differential, and
-a chain of `C_*(Ω_x X; R)` acts on it through its degree-zero part in the group ring
-`R[π₁(X, x)]`.  This file records that its twisted complexes only see this degree-zero
+Let $`L` be a classical local system on a pointed space $`(X, x)` and $`L_x` its fiber. The DG local
+system $`\operatorname{classicalDGLocalSystem}(x, L)` is $`L_x` in degree zero with the zero
+differential, and a chain of $`C_*(\Omega_x X; R)` acts on it through its degree-zero part in the
+group ring $`R[\pi_1(X, x)]`. This file records that its twisted complexes only see this degree-zero
 truncation.
 
-The truncation `loopChainToGroupAlgebra` is a morphism of DG algebras from `C_*(Ω_x X; R)` to the
-group ring, trivially graded with the zero differential
-(`TauCeti.loopChainToGroupAlgebraDGAlgHom`).  The fiber `L_x` is a right module over the group
-ring, a class acting by the monodromy of its inverse (`TauCeti.classicalGroupAlgebraAction`), and
-the action of a chain is the action of its truncation (`TauCeti.op_loopChainToGroupAlgebra_smul`).
-So for a twisting cocycle `m` with values in `C_*(Ω_x X; R)`, the twisted complex of
-`classicalDGLocalSystem x L` with `m` is the twisted complex of `L_x` over `R[π₁(X, x)]` with the
-truncated cocycle (`TauCeti.classicalTwistedCochainComplexIso`), through the identity of the
-underlying modules, and likewise for their homology (`TauCeti.classicalTwistedHomologyIso`).
-When the twisting cocycle comes from Morse or Floer trajectory data, as in the source, the
-complex over the group ring is the Morse or Floer complex with coefficients in `L`. This file
-works with an arbitrary twisting cocycle and does not construct that data. It also does not
-compare these complexes with cubical chains with local coefficients.
+The truncation {forward_lean (ns := TauCeti.ContinuationCocycle)}`loopChainToGroupAlgebra` is a
+morphism of DG algebras from $`C_*(\Omega_x X; R)` to the group ring, trivially graded with the zero
+differential ({name}`TauCeti.loopChainToGroupAlgebraDGAlgHom`). The fiber $`L_x` is a right module
+over the group ring, a class acting by the monodromy of its inverse
+({name}`TauCeti.classicalGroupAlgebraAction`), and the action of a chain is the action of its
+truncation ({name}`TauCeti.op_loopChainToGroupAlgebra_smul`). So for a twisting cocycle $`m` with
+values in $`C_*(\Omega_x X; R)`, the twisted complex of
+$`\operatorname{classicalDGLocalSystem}(x, L)` with $`m` is the twisted complex of $`L_x` over
+$`R[\pi_1(X, x)]` with the truncated cocycle ({forward}`TauCeti.classicalTwistedCochainComplexIso`),
+through the identity of the underlying modules, and likewise for their homology
+({forward}`TauCeti.classicalTwistedHomologyIso`). When the twisting cocycle comes from Morse or
+Floer trajectory data, as in the source, the complex over the group ring is the Morse or Floer
+complex with coefficients in $`L`. This file works with an arbitrary twisting cocycle and does not
+construct that data. It also does not compare these complexes with cubical chains with local
+coefficients.
 
-The identification is natural in the choices. Two twisting cocycles built from different data
-are compared by continuation cocycles, and two continuation cocycles by parametrized cocycles.
-Through `classicalTwistedCochainComplexIso`, the continuation map of a continuation cocycle `ν`
-with values in `C_*(Ω_x X; R)` is the continuation map over the group ring of its degree-zero
-truncation
-(`TauCeti.ContinuationCocycle.continuationHom_comp_classicalTwistedCochainComplexIso_hom`), on
-homology as well
-(`TauCeti.ContinuationCocycle.homologyMap_continuationHom_comp_classicalTwistedHomologyIso_hom`),
+The identification is natural in the choices. Two twisting cocycles built from different data are
+compared by continuation cocycles, and two continuation cocycles by parametrized cocycles. Through
+{forward (full := TauCeti.classicalTwistedCochainComplexIso)}`classicalTwistedCochainComplexIso`,
+the continuation map of a continuation cocycle $`\nu` with values in $`C_*(\Omega_x X; R)` is the
+continuation map over the group ring of its degree-zero truncation
+({forward}`TauCeti.ContinuationCocycle.continuationHom_comp_classicalTwistedCochainComplexIso_hom`),
+on homology as well
+({forward}`TauCeti.ContinuationCocycle.homologyMap_continuationHom_comp_classicalTwistedHomologyIso_hom`),
 and the homotopy of a parametrized cocycle is the homotopy of its truncation
-(`TauCeti.ParametrizedCocycle.homotopy_hom_comp_classicalTwistedCochainComplexIso_hom_f`).
+({forward}`TauCeti.ParametrizedCocycle.homotopy_hom_comp_classicalTwistedCochainComplexIso_hom_f`).
 
 ## Main definitions
 
-The truncation `loopChainToGroupAlgebraDGAlgHom` lives in `DGLocalSystem/LoopAlgebra.lean`, and
-the action `classicalGroupAlgebraAction` in `DGLocalSystem/Classical/Basic.lean`.
+The truncation {forward_lean (ns := TauCeti.ContinuationCocycle)}`loopChainToGroupAlgebraDGAlgHom`
+lives in {module}`TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra`, and the action
+{name}`TauCeti.classicalGroupAlgebraAction` in
+{module}`TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Basic`.
 
-* `TauCeti.classicalTwistedCochainComplexIso`: the twisted complex of a classical local system is
-  isomorphic to the twisted complex of its fiber over the group ring with the truncated cocycle.
+* {forward}`TauCeti.classicalTwistedCochainComplexIso`: the twisted complex of a classical local
+  system is isomorphic to the twisted complex of its fiber over the group ring with the truncated
+  cocycle.
 
 ## Main results
 
-* `TauCeti.ContinuationCocycle.continuationHom_comp_classicalTwistedCochainComplexIso_hom`,
-  `TauCeti.ContinuationCocycle.homologyMap_continuationHom_comp_classicalTwistedHomologyIso_hom`,
-  `TauCeti.ParametrizedCocycle.homotopy_hom_comp_classicalTwistedCochainComplexIso_hom_f`: the
-  identification commutes with continuation maps, on complexes and on homology, and with their
+* {forward}`TauCeti.ContinuationCocycle.continuationHom_comp_classicalTwistedCochainComplexIso_hom`,
+  {forward}`TauCeti.ContinuationCocycle.homologyMap_continuationHom_comp_classicalTwistedHomologyIso_hom`,
+  {forward}`TauCeti.ParametrizedCocycle.homotopy_hom_comp_classicalTwistedCochainComplexIso_hom_f`:
+  the identification commutes with continuation maps, on complexes and on homology, and with their
   homotopies.
 
 ## References
@@ -65,7 +73,7 @@ the action `classicalGroupAlgebraAction` in `DGLocalSystem/Classical/Basic.lean`
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4 and §2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 2 and 7.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer,
+* G. W. Whitehead, _Elements of Homotopy Theory_, Graduate Texts in Mathematics 61, Springer,
   1978, Chapter VI, §1.
 -/
 
@@ -124,7 +132,7 @@ variable {R : Type u} [CommRing R] {X : TopCat.{u}} {x : X}
   (L : LocalCoefficientSystem.{u, u, w} R X) {P : Type*} [Fintype P] {ind : P → ℤ}
   (m : LoopTwistingCocycle X x R P ind)
 
-/-- The degree-`n` part of `classicalTwistedCochainComplexIso`. -/
+/-- The degree-{lean}`n` part of {forward}`classicalTwistedCochainComplexIso`. -/
 def classicalTwistedCochainComplexXEquiv (n : ℤ) :
     (m.twistedCochainComplex 0 (isDGRightModule_fiber L)).X n ≃ₗ[R]
       ((m.map (loopChainToGroupAlgebraDGAlgHom X x R)).twistedCochainComplex 0
@@ -134,7 +142,8 @@ def classicalTwistedCochainComplexXEquiv (n : ℤ) :
       (m.map (loopChainToGroupAlgebraDGAlgHom X x R)).twisting
       (isDGRightModule_fiber_groupAlgebra L) n).symm
 
-/-- The degree-`n` identification is the identity of the underlying elements of `P → L_x`. -/
+/-- The degree-{lean}`n` identification is the identity of the underlying elements of $`P \to L_x`.
+-/
 @[simp]
 theorem twistedCochainComplexXEquiv_classicalTwistedCochainComplexXEquiv (n : ℤ)
     (g : (m.twistedCochainComplex 0 (isDGRightModule_fiber L)).X n) :
@@ -145,10 +154,10 @@ theorem twistedCochainComplexXEquiv_classicalTwistedCochainComplexXEquiv (n : �
       twistedCochainComplexXEquiv m.mem_graded m.twisting (isDGRightModule_fiber L) n g := by
   simp [classicalTwistedCochainComplexXEquiv]
 
-/-- **The twisted complex of a classical local system**: for a twisting cocycle `m` with values
-in `C_*(Ω_x X; R)`, the twisted complex of `classicalDGLocalSystem x L` with `m` is the twisted
-complex of the fiber `L_x`, as a module over `R[π₁(X, x)]`, with the cocycle truncated to degree
-zero, through the identity of the underlying modules. -/
+/-- *The twisted complex of a classical local system*: for a twisting cocycle {lean}`m` with values
+in $`C_*(\Omega_x X; R)`, the twisted complex of {lean}`classicalDGLocalSystem x L` with {lean}`m`
+is the twisted complex of the fiber $`L_x`, as a module over $`R[\pi_1(X, x)]`, with the cocycle
+truncated to degree zero, through the identity of the underlying modules. -/
 def classicalTwistedCochainComplexIso :
     m.twistedCochainComplex 0 (isDGRightModule_fiber L) ≅
       (m.map (loopChainToGroupAlgebraDGAlgHom X x R)).twistedCochainComplex 0
@@ -212,11 +221,11 @@ variable {R : Type u} [CommRing R] {X : TopCat.{u}} {x : X}
 
 namespace ContinuationCocycle
 
-/-- **The classical recovery is natural in the choices**: through the identifications
-`classicalTwistedCochainComplexIso` of the twisted complexes of `classicalDGLocalSystem x L` with
-the twisted complexes of the fiber `L_x` over the group ring, the continuation map of a
-continuation cocycle `ν` with values in `C_*(Ω_x X; R)` is the continuation map of its degree-zero
-truncation. -/
+/-- *The classical recovery is natural in the choices*: through the identifications
+{name}`classicalTwistedCochainComplexIso` of the twisted complexes of
+{lean}`classicalDGLocalSystem x L` with the twisted complexes of the fiber $`L_x` over the group
+ring, the continuation map of a continuation cocycle {name}`ν` with values in $`C_*(\Omega_x X; R)`
+is the continuation map of its degree-zero truncation. -/
 @[reassoc]
 theorem continuationHom_comp_classicalTwistedCochainComplexIso_hom
     (ν : ContinuationCocycle mP mQ) :
@@ -237,8 +246,8 @@ theorem continuationHom_comp_classicalTwistedCochainComplexIso_hom
   funext p q
   rw [map_ν, loopChainToGroupAlgebraDGAlgHom_apply]
 
-/-- The identification `classicalTwistedHomologyIso` of the homology of the twisted complexes of a
-classical local system commutes with the maps induced by a continuation cocycle and by its
+/-- The identification {name}`classicalTwistedHomologyIso` of the homology of the twisted complexes
+of a classical local system commutes with the maps induced by a continuation cocycle and by its
 degree-zero truncation. -/
 @[reassoc]
 theorem homologyMap_continuationHom_comp_classicalTwistedHomologyIso_hom
@@ -259,9 +268,9 @@ namespace ParametrizedCocycle
 
 variable {ν₀ ν₁ : ContinuationCocycle mP mQ}
 
-/-- Through the identifications `classicalTwistedCochainComplexIso`, the homotopy of a
-parametrized cocycle `η` with values in `C_*(Ω_x X; R)` between continuation maps of
-`classicalDGLocalSystem x L` is the homotopy of its degree-zero truncation. -/
+/-- Through the identifications {name}`classicalTwistedCochainComplexIso`, the homotopy of a
+parametrized cocycle {lean}`η` with values in $`C_*(\Omega_x X; R)` between continuation maps of
+{lean}`classicalDGLocalSystem x L` is the homotopy of its degree-zero truncation. -/
 @[reassoc]
 theorem homotopy_hom_comp_classicalTwistedCochainComplexIso_hom_f
     (η : ParametrizedCocycle ν₀ ν₁) (i j : ℤ) :

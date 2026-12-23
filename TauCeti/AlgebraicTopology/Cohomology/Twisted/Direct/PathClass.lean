@@ -11,29 +11,33 @@ public import Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono
 public import TauCeti.Algebra.Homology.Functor.AsFunctor
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic
 public import TauCeti.AlgebraicTopology.Singular.Twisted.Coefficients
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochains with values in a local system as maps out of path-class chains
 
-For a point `x` of a space `X`, the local system of path classes ending at `x`
-(`TauCeti.LocalCoefficientSystem.pathClassSystem`) has as fibre at `y` the free `R`-module on the
-homotopy classes of paths from `y` to `x`. For a functor `F` from the fundamental groupoid of a
-space `Y` to that of `X`, such as the functor induced by a continuous map, the twisted chains of
-`Y` with coefficients in `F ⋙ pathClassSystem.obj x` depend functorially on `x`. They form a
-complex of functors on the fundamental groupoid of `X`, the path-class chains
-`TauCeti.LocalCoefficientSystem.pathChainComplex F`.
+For a point $`x` of a space $`X`, the local system of path classes ending at $`x`
+({forward}`TauCeti.LocalCoefficientSystem.pathClassSystem`) has as fibre at $`y` the free
+$`R`-module on the homotopy classes of paths from $`y` to $`x`. For a functor $`F` from the
+fundamental groupoid of a space $`Y` to that of $`X`, such as the functor induced by a continuous
+map, the twisted chains of $`Y` with coefficients in $`F \ggg \operatorname{pathClassSystem}(x)`
+depend functorially on $`x`. They form a complex of functors on the fundamental groupoid of $`X`,
+the path-class chains {forward}`TauCeti.LocalCoefficientSystem.pathChainComplex` of $`F`.
 
-The terms of this complex behave like representable functors. In degree `n`, a map from the
-path-class chains to a functor `M` is determined by its values on the generators
-`TauCeti.LocalCoefficientSystem.pathChainGen F σ` of the singular `n`-simplices `σ` of `Y` (the
-summand of `σ` with coefficient the constant path class), and these values are arbitrary elements
-of `M` at the images of the initial vertices
-(`TauCeti.LocalCoefficientSystem.pathChainHomEquiv`). So every term is projective
-(`TauCeti.LocalCoefficientSystem.projective_pathChainComplex_X`), and maps from the path-class
-chains to a local system `L` of `X` are the cochains of `Y` with values in `F ⋙ L`: the complex
-of abelian groups `Hom(pathChainComplex F, L)` is the direct cochain complex `C*(Y; F ⋙ L)`
-(`TauCeti.LocalCoefficientSystem.pathChainLinearYonedaObjIso`), a map corresponding to its values
-on generators.
+The terms of this complex behave like representable functors. In degree $`n`, a map from the
+path-class chains to a functor $`M` is determined by its values on the generators
+$`\operatorname{pathChainGen}(F, \sigma)` of the singular $`n`-simplices $`\sigma` of $`Y` (the
+summand of $`\sigma` with coefficient the constant path class), and these values are arbitrary
+elements of $`M` at the images of the initial vertices
+({forward}`TauCeti.LocalCoefficientSystem.pathChainHomEquiv`). So every term is projective
+({forward}`TauCeti.LocalCoefficientSystem.projective_pathChainComplex_X`), and maps from the
+path-class chains to a local system $`L` of $`X` are the cochains of $`Y` with values in
+$`F \ggg L`: the complex of abelian groups
+$`\operatorname{Hom}(\operatorname{pathChainComplex}(F), L)` is the direct cochain complex
+$`C^*(Y; F \ggg L)` ({forward}`TauCeti.LocalCoefficientSystem.pathChainLinearYonedaObjIso`), a map
+corresponding to its values on generators.
 
 This plays the role of the description of cohomology with local coefficients through the chains
 of a universal cover (Hatcher, Section 3.H), with no universal cover: the path-class systems
@@ -41,23 +45,25 @@ replace its fibres. It transports homological statements about twisted chains, s
 small-chain theorem, to cohomology with values in an arbitrary local system, since a
 quasi-isomorphism of complexes of projectives is a homotopy equivalence.
 
-The fibres of the path-class systems are free modules over `R` on path classes in `X`, so the
-comparison concerns local systems whose fibres lie in a universe containing those of `R` and of
-`X`.
+The fibres of the path-class systems are free modules over $`R` on path classes in $`X`, so the
+comparison concerns local systems whose fibres lie in a universe containing those of $`R` and of
+$`X`.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.pathClassSystem`: the local systems of path classes ending at
-  the points of `X`.
-* `TauCeti.LocalCoefficientSystem.pathChainComplex`: the path-class chains of `Y` over `X`.
-* `TauCeti.LocalCoefficientSystem.pathChainHomEquiv`: maps out of a term of the path-class chains
-  are families of elements indexed by the singular simplices.
-* `TauCeti.LocalCoefficientSystem.pathChainLinearYonedaObjIso`: `Hom(pathChainComplex F, L)` is
-  `C*(Y; F ⋙ L)`, as a complex of abelian groups.
+* {forward}`TauCeti.LocalCoefficientSystem.pathClassSystem`: the local systems of path classes
+  ending at the points of $`X`.
+* {forward}`TauCeti.LocalCoefficientSystem.pathChainComplex`: the path-class chains of $`Y` over
+  $`X`.
+* {forward}`TauCeti.LocalCoefficientSystem.pathChainHomEquiv`: maps out of a term of the path-class
+  chains are families of elements indexed by the singular simplices.
+* {forward}`TauCeti.LocalCoefficientSystem.pathChainLinearYonedaObjIso`:
+  $`\operatorname{Hom}(\operatorname{pathChainComplex}(F), L)` is $`C^*(Y; F \ggg L)`, as a complex
+  of abelian groups.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H.
 -/
 
 public section
@@ -73,9 +79,10 @@ namespace TauCeti.LocalCoefficientSystem
 
 variable {R : Type u} [Ring R] {X : TopCat.{v}}
 
-/-- **The local system of path classes ending at `x`**: its fibre at `y` is the free `R`-module on
-the homotopy classes of paths from `y` to `x`, on which a path class `p : y ⟶ y'` acts by
-`γ ↦ p⁻¹ ≫ γ`. A path class `g : x ⟶ x'` acts on these systems by `γ ↦ γ ≫ g`. -/
+/-- *The local system of path classes ending at $`x`*: its fibre at $`y` is the free
+{lean}`R`-module on the homotopy classes of paths from $`y` to $`x`, on which a path class
+$`p : y \longrightarrow y'` acts by $`\gamma \mapsto p^{-1} \gg \gamma`. A path class
+$`g : x \longrightarrow x'` acts on these systems by $`\gamma \mapsto \gamma \gg g`. -/
 -- Exposed: its fibres are, by definition, the free modules on path classes, whose elements the
 -- generators below are written in.
 @[expose] def pathClassSystem :
@@ -103,8 +110,8 @@ the homotopy classes of paths from `y` to `x`, on which a path class `p : y ⟶ 
     refine ModuleCat.hom_ext (Finsupp.lhom_ext fun γ r ↦ ?_)
     simp
 
-/-- A path class `p : y ⟶ y'` sends the generator of a path class `γ` from `y` to the generator of
-`p⁻¹ ≫ γ`. -/
+/-- A path class $`p : y \longrightarrow y'` sends the generator of a path class {lean}`γ` from
+{lean}`y` to the generator of $`p^{-1} \gg \gamma`. -/
 @[simp]
 lemma pathClassSystem_obj_map_single (x : FundamentalGroupoid X) {y y' : FundamentalGroupoid X}
     (p : y ⟶ y') (γ : y ⟶ x) (r : R) :
@@ -113,8 +120,8 @@ lemma pathClassSystem_obj_map_single (x : FundamentalGroupoid X) {y y' : Fundame
   simp only [pathClassSystem, ModuleCat.hom_ofHom]
   exact Finsupp.mapDomain_single
 
-/-- A path class `g : x ⟶ x'` sends the generator of a path class `γ` ending at `x` to the
-generator of `γ ≫ g`. -/
+/-- A path class $`g : x \longrightarrow x'` sends the generator of a path class {lean}`γ` ending at
+{lean}`x` to the generator of $`\gamma \gg g`. -/
 @[simp]
 lemma pathClassSystem_map_app_single {x x' : FundamentalGroupoid X} (g : x ⟶ x')
     (y : FundamentalGroupoid X) (γ : y ⟶ x) (r : R) :
@@ -125,34 +132,38 @@ lemma pathClassSystem_map_app_single {x x' : FundamentalGroupoid X} (g : x ⟶ x
 
 variable {Y : TopCat.{v}} (F : FundamentalGroupoid Y ⥤ FundamentalGroupoid X)
 
-/-- The twisted chains of `Y` with coefficients in the path-class systems of `X`, pulled back along
-`F`, as a functor of the end point `x`. -/
+/-- The twisted chains of {lean}`Y` with coefficients in the path-class systems of {lean}`X`, pulled
+back along {lean}`F`, as a functor of the end point $`x`. -/
 abbrev pathChainFunctor : FundamentalGroupoid X ⥤ ChainComplex (ModuleCat.{max u v w} R) ℕ :=
   pathClassSystem.{u, v, w} ⋙ (Functor.whiskeringLeft _ _ _).obj F ⋙
     twistedChainComplexFunctor.{u, v, max u w} R Y
 
-/-- **The path-class chains** of `Y` over `X`, along a functor `F` between fundamental groupoids:
-the complex of functors on the fundamental groupoid of `X` whose value at `x` is the complex of
-twisted chains of `Y` with coefficients in the local system of path classes from `F y` to `x`. -/
+/-- *The path-class chains* of {lean}`Y` over {lean}`X`, along a functor {lean}`F` between
+fundamental groupoids: the complex of functors on the fundamental groupoid of {lean}`X` whose value
+at $`x` is the complex of twisted chains of {lean}`Y` with coefficients in the local system of path
+classes from $`F(y)` to $`x`. -/
 abbrev pathChainComplex :
     ChainComplex (FundamentalGroupoid X ⥤ ModuleCat.{max u v w} R) ℕ :=
   (pathChainFunctor.{u, v, w} (R := R) F).asHomologicalComplex
 
-/-- The generator of the path-class chains attached to a singular simplex `σ` of `Y`: the summand of
-`σ` with coefficient the constant path class at the image of its initial vertex. -/
+/-- The generator of the path-class chains attached to a singular simplex {lean}`σ` of {lean}`Y`:
+the summand of {lean}`σ` with coefficient the constant path class at the image of its initial
+vertex. -/
 def pathChainGen {n : ℕ} (σ : (TopCat.toSSet.obj Y) _⦋n⦌) :
     ((pathChainComplex.{u, v, w} (R := R) F).X n).obj (F.obj (initialVertex σ)) :=
   ιTwistedChainComplex (F ⋙ (pathClassSystem.{u, v, w} (R := R)).obj (F.obj (initialVertex σ)))
     n σ (Finsupp.single (ULift.up (𝟙 _)) 1)
 
-/-- The generator of `σ` is the summand of `σ` with coefficient the constant path class. -/
+/-- The generator of {lean}`σ` is the summand of {lean}`σ` with coefficient the constant path class.
+-/
 lemma pathChainGen_def {n : ℕ} (σ : (TopCat.toSSet.obj Y) _⦋n⦌) :
     pathChainGen.{u, v, w} (R := R) F σ =
       ιTwistedChainComplex (F ⋙ (pathClassSystem.{u, v, w} (R := R)).obj (F.obj (initialVertex σ)))
         n σ (Finsupp.single (ULift.up (𝟙 _)) 1) := (rfl)
 
-/-- A path class `g : x ⟶ x'` sends the summand of a simplex `σ` with coefficient the path class `γ`
-to the summand of `σ` with coefficient `γ ≫ g`. -/
+/-- A path class $`g : x \longrightarrow x'` sends the summand of a simplex {lean}`σ` with
+coefficient the path class {lean}`γ` to the summand of {lean}`σ` with coefficient $`\gamma \gg g`.
+-/
 lemma pathChainComplex_X_map_ι {n : ℕ} {x x' : FundamentalGroupoid X} (g : x ⟶ x')
     (σ : (TopCat.toSSet.obj Y) _⦋n⦌) (γ : F.obj (initialVertex σ) ⟶ x) (r : R) :
     ((pathChainComplex.{u, v, w} (R := R) F).X n).map g
@@ -164,8 +175,8 @@ lemma pathChainComplex_X_map_ι {n : ℕ} {x x' : FundamentalGroupoid X} (g : x 
     (Functor.whiskerLeft F ((pathClassSystem.{u, v, w} (R := R)).map g)) n σ _).trans
       (congrArg (ιTwistedChainComplex _ n σ).hom (pathClassSystem_map_app_single g _ γ r))
 
-/-- The summand of a simplex `σ` with coefficient a path class `γ` is the image of the generator of
-`σ` under `γ`. -/
+/-- The summand of a simplex {lean}`σ` with coefficient a path class {lean}`γ` is the image of the
+generator of {lean}`σ` under {lean}`γ`. -/
 lemma ιTwistedChainComplex_single_eq_map_pathChainGen {n : ℕ} {x : FundamentalGroupoid X}
     (σ : (TopCat.toSSet.obj Y) _⦋n⦌) (γ : F.obj (initialVertex σ) ⟶ x) (r : R) :
     ιTwistedChainComplex (F ⋙ (pathClassSystem.{u, v, w} (R := R)).obj x) n σ
@@ -180,8 +191,8 @@ lemma ιTwistedChainComplex_single_eq_map_pathChainGen {n : ℕ} {x : Fundamenta
 
 variable {F}
 
-/-- Two maps out of the path-class chains in degree `n` agree as soon as they agree on the generator
-of every singular `n`-simplex. -/
+/-- Two maps out of the path-class chains in degree {lean}`n` agree as soon as they agree on the
+generator of every singular {lean}`n`-simplex. -/
 lemma pathChainComplex_X_hom_ext {n : ℕ} {M : FundamentalGroupoid X ⥤ ModuleCat.{max u v w} R}
     {φ ψ : (pathChainComplex.{u, v, w} (R := R) F).X n ⟶ M}
     (h : ∀ σ : (TopCat.toSSet.obj Y) _⦋n⦌,
@@ -199,7 +210,7 @@ lemma pathChainComplex_X_hom_ext {n : ℕ} {M : FundamentalGroupoid X ⥤ Module
 
 variable (F)
 
-/-- The components of `TauCeti.LocalCoefficientSystem.pathChainDesc`. -/
+/-- The components of {forward}`TauCeti.LocalCoefficientSystem.pathChainDesc`. -/
 private def pathChainDescApp {n : ℕ} (M : FundamentalGroupoid X ⥤ ModuleCat.{max u v w} R)
     (c : ∀ σ : (TopCat.toSSet.obj Y) _⦋n⦌, M.obj (F.obj (initialVertex σ)))
     (x : FundamentalGroupoid X) :
@@ -219,8 +230,9 @@ private lemma pathChainDescApp_ι {n : ℕ} (M : FundamentalGroupoid X ⥤ Modul
     (ιTwistedChainComplex_twistedChainComplexDesc _ _ σ)) _).trans
       (Finsupp.linearCombination_single _ _ _)
 
-/-- The map out of the path-class chains in degree `n` taking the generator of each singular
-`n`-simplex `σ` to a prescribed element `c σ` of `M` at the image of the initial vertex of `σ`. -/
+/-- The map out of the path-class chains in degree {lean}`n` taking the generator of each singular
+{lean}`n`-simplex $`\sigma` to a prescribed element $`c \sigma` of {lean}`M` at the image of the
+initial vertex of $`\sigma`. -/
 def pathChainDesc {n : ℕ} (M : FundamentalGroupoid X ⥤ ModuleCat.{max u v w} R)
     (c : ∀ σ : (TopCat.toSSet.obj Y) _⦋n⦌, M.obj (F.obj (initialVertex σ))) :
     (pathChainComplex.{u, v, w} (R := R) F).X n ⟶ M where
@@ -244,8 +256,8 @@ private lemma pathChainDesc_app {n : ℕ} (M : FundamentalGroupoid X ⥤ ModuleC
     (c : ∀ σ : (TopCat.toSSet.obj Y) _⦋n⦌, M.obj (F.obj (initialVertex σ)))
     (x : FundamentalGroupoid X) : (pathChainDesc F M c).app x = pathChainDescApp F M c x := (rfl)
 
-/-- The map `TauCeti.LocalCoefficientSystem.pathChainDesc` takes the summand of `σ` with coefficient
-a path class `γ` to the image of `c σ` under `γ`. -/
+/-- The map {name}`TauCeti.LocalCoefficientSystem.pathChainDesc` takes the summand of {lean}`σ` with
+coefficient a path class {lean}`γ` to the image of {lean}`c σ` under {lean}`γ`. -/
 lemma pathChainDesc_app_ι {n : ℕ} (M : FundamentalGroupoid X ⥤ ModuleCat.{max u v w} R)
     (c : ∀ σ : (TopCat.toSSet.obj Y) _⦋n⦌, M.obj (F.obj (initialVertex σ)))
     {x : FundamentalGroupoid X} (σ : (TopCat.toSSet.obj Y) _⦋n⦌)
@@ -256,7 +268,8 @@ lemma pathChainDesc_app_ι {n : ℕ} (M : FundamentalGroupoid X ⥤ ModuleCat.{m
       r • M.map γ (c σ) := by
   rw [pathChainDesc_app, pathChainDescApp_ι]
 
-/-- The map `TauCeti.LocalCoefficientSystem.pathChainDesc` takes the generator of `σ` to `c σ`. -/
+/-- The map {name}`TauCeti.LocalCoefficientSystem.pathChainDesc` takes the generator of {lean}`σ` to
+{lean}`c σ`. -/
 @[simp]
 lemma pathChainDesc_app_pathChainGen {n : ℕ} (M : FundamentalGroupoid X ⥤ ModuleCat.{max u v w} R)
     (c : ∀ σ : (TopCat.toSSet.obj Y) _⦋n⦌, M.obj (F.obj (initialVertex σ)))
@@ -264,9 +277,10 @@ lemma pathChainDesc_app_pathChainGen {n : ℕ} (M : FundamentalGroupoid X ⥤ Mo
     (pathChainDesc F M c).app _ (pathChainGen F σ) = c σ := by
   rw [pathChainDesc_app, pathChainGen, pathChainDescApp_ι, M.map_id, ModuleCat.id_apply, one_smul]
 
-/-- **Maps out of the path-class chains are families of elements**: a map out of the path-class
-chains of `Y` in degree `n` is determined by its values on the generators of the singular
-`n`-simplices `σ`, which are arbitrary elements of `M` at the images of their initial vertices. -/
+/-- *Maps out of the path-class chains are families of elements*: a map out of the path-class chains
+of {lean}`Y` in degree {lean}`n` is determined by its values on the generators of the singular
+{lean}`n`-simplices $`\sigma`, which are arbitrary elements of {lean}`M` at the images of their
+initial vertices. -/
 def pathChainHomEquiv (n : ℕ) (M : FundamentalGroupoid X ⥤ ModuleCat.{max u v w} R) :
     ((pathChainComplex.{u, v, w} (R := R) F).X n ⟶ M) ≃+
       ∀ σ : (TopCat.toSSet.obj Y) _⦋n⦌, M.obj (F.obj (initialVertex σ)) where
@@ -297,9 +311,9 @@ instance projective_pathChainComplex_X (n : ℕ) :
     rw [NatTrans.comp_app, ModuleCat.comp_apply, pathChainDesc_app_pathChainGen]
     exact (he _ _).choose_spec
 
-/-- The differential of the path-class chains on the generator of a singular `(n + 1)`-simplex `σ`:
-the alternating sum over the faces of `σ` of their generators, moved back to the initial vertex of
-`σ` along the inverse vertex transports. -/
+/-- The differential of the path-class chains on the generator of a singular $`(n + 1)`-simplex
+{lean}`σ`: the alternating sum over the faces of {lean}`σ` of their generators, moved back to the
+initial vertex of {lean}`σ` along the inverse vertex transports. -/
 lemma pathChainComplex_d_app_pathChainGen {n : ℕ} (σ : (TopCat.toSSet.obj Y) _⦋n + 1⦌) :
     ((pathChainComplex.{u, v, w} (R := R) F).d (n + 1) n).app _ (pathChainGen F σ) =
       ∑ i : Fin (n + 2), (-1 : ℤ) ^ (i : ℕ) •
@@ -317,8 +331,9 @@ section Cochains
 
 variable (L : LocalCoefficientSystem.{u, v, max u v w} R X)
 
-/-- The direct cochain of `Y` with values in `F ⋙ L` given by a map from the path-class chains to
-`L`: its value on a singular simplex is the value of the map on the generator of the simplex. -/
+/-- The direct cochain of {lean}`Y` with values in {lean}`F ⋙ L` given by a map from the path-class
+chains to {lean}`L`: its value on a singular simplex is the value of the map on the generator of the
+simplex. -/
 def pathChainHomCochain {n : ℕ} (φ : (pathChainComplex.{u, v, w} (R := R) F).X n ⟶ L) :
     (cochainComplex (F ⋙ L)).X n :=
   (cochainComplexXIso (F ⋙ L) n).inv (pathChainHomEquiv F n L φ)
@@ -331,8 +346,8 @@ lemma cochainComplexEval_pathChainHomCochain {n : ℕ}
     cochainComplexEval (F ⋙ L) n σ (pathChainHomCochain F L φ) = φ.app _ (pathChainGen F σ) :=
   cochainComplexXIso_inv_eval _ n _ σ
 
-/-- In degree `n`, maps from the path-class chains of `Y` to `L` are the direct cochains of `Y` with
-values in `F ⋙ L`, as abelian groups. -/
+/-- In degree {lean}`n`, maps from the path-class chains of {lean}`Y` to {lean}`L` are the direct
+cochains of {lean}`Y` with values in {lean}`F ⋙ L`, as abelian groups. -/
 def pathChainHomLinearEquiv (n : ℕ) :
     ((pathChainComplex.{u, v, w} (R := R) F).linearYonedaObj ℤ L).X n ≃ₗ[ℤ]
       (ModuleCat.restrictScalars (algebraMap ℤ R)).obj ((cochainComplex (F ⋙ L)).X n) where
@@ -360,10 +375,10 @@ lemma cochainComplexEval_pathChainHomLinearEquiv (n : ℕ)
       φ.app _ (pathChainGen F σ) :=
   cochainComplexXIso_inv_eval _ n _ σ
 
-/-- **Cochains with values in a local system are maps out of the path-class chains**: maps of
-complexes of functors from the path-class chains of `Y` over `X` to `L` are the direct cochains of
-`Y` with values in `F ⋙ L`, as a complex of abelian groups. A map corresponds to its values on the
-generators of the singular simplices. -/
+/-- *Cochains with values in a local system are maps out of the path-class chains*: maps of
+complexes of functors from the path-class chains of {lean}`Y` over {lean}`X` to {lean}`L` are the
+direct cochains of {lean}`Y` with values in {lean}`F ⋙ L`, as a complex of abelian groups. A map
+corresponds to its values on the generators of the singular simplices. -/
 def pathChainLinearYonedaObjIso :
     (pathChainComplex.{u, v, w} (R := R) F).linearYonedaObj ℤ L ≅
       ((ModuleCat.restrictScalars (algebraMap ℤ R)).mapHomologicalComplex _).obj
@@ -385,8 +400,8 @@ def pathChainLinearYonedaObjIso :
       rw [map_zsmul, NatTrans.naturality_apply, cochainComplexEval_pathChainHomCochain]
       rfl)
 
-/-- The comparison `TauCeti.LocalCoefficientSystem.pathChainLinearYonedaObjIso` sends a map to its
-cochain of values on generators. -/
+/-- The comparison {name}`TauCeti.LocalCoefficientSystem.pathChainLinearYonedaObjIso` sends a map to
+its cochain of values on generators. -/
 lemma pathChainLinearYonedaObjIso_hom_f_apply (n : ℕ)
     (φ : ((pathChainComplex.{u, v, w} (R := R) F).linearYonedaObj ℤ L).X n) :
     (pathChainLinearYonedaObjIso F L).hom.f n φ = pathChainHomCochain F L φ := (rfl)

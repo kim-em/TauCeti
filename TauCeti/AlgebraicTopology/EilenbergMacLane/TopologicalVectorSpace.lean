@@ -8,31 +8,35 @@ module
 public import Mathlib.Analysis.Convex.Contractible
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Covering
 public import TauCeti.Topology.Homotopy.HomotopyGroup.TopologicalVectorSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of a real topological vector space are Eilenberg--Mac Lane spaces
 
 A real topological vector space is contractible, hence simply connected, and all of its
 homotopy groups vanish. Feeding this into
-`IsQuotientCoveringMap.isEilenbergMacLaneSpaceOne` gives the classical source of
-`K(G, 1)` spaces: whenever a group `G` acts on a real topological vector space so that the
+{name}`IsQuotientCoveringMap.isEilenbergMacLaneSpaceOne` gives the classical source of
+$`K(G, 1)` spaces: whenever a group $`G` acts on a real topological vector space so that the
 orbit map is a quotient covering map — freely, with the orbits locally separated — the orbit
-space is a `K(G, 1)`.
+space is a $`K(G, 1)`.
 
-The two inputs are Mathlib's `RealTopologicalVectorSpace.contractibleSpace` and
-`HomotopyGroup.subsingleton_of_topologicalVectorSpace`; both are instances, so the
+The two inputs are Mathlib's {name}`RealTopologicalVectorSpace.contractibleSpace` and
+{name}`HomotopyGroup.subsingleton_of_topologicalVectorSpace`; both are instances, so the
 statement carries no hypothesis beyond the quotient covering map itself.
 
-The circle and tori are shown to be `K(ℤ, 1)` and `K(Π i, ℤ, 1)` spaces by direct computation
-of their homotopy groups, in `TauCeti.AlgebraicTopology.UniversalCover.Circle.EilenbergMacLane`
-and `TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane`; this file states the
-general principle behind those examples.
+The circle and tori are shown to be $`K(\mathbb{Z}, 1)` and $`K(\Pi i, \mathbb{Z}, 1)` spaces by
+direct computation of their homotopy groups, in
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Circle.EilenbergMacLane` and
+{module -checked}`TauCeti.AlgebraicTopology.UniversalCover.Torus.EilenbergMacLane`; this file states
+the general principle behind those examples.
 
 ## Main declarations
 
-* `IsQuotientCoveringMap.isEilenbergMacLaneSpaceOne_realTopologicalVectorSpace`:
-  **the orbit space of a free, properly discontinuous action of `G` on a real topological
-  vector space is a `K(G, 1)`**.
+* {forward}`IsQuotientCoveringMap.isEilenbergMacLaneSpaceOne_realTopologicalVectorSpace`:
+  *the orbit space of a free, properly discontinuous action of $`G` on a real topological
+  vector space is a $`K(G, 1)`*.
 -/
 
 public section
@@ -46,11 +50,11 @@ variable {V X G : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [TopologicalSpace X] [Group G] [MulAction G V]
   {f : V → X} {v : V} {x : X}
 
-/-- **The orbit space of a free, properly discontinuous action of `G` on a real topological
-vector space is a `K(G, 1)`.**
+/-- *The orbit space of a free, properly discontinuous action of {lean}`G` on a real topological
+vector space is a $`K(G, 1)`.*
 
-The hypothesis is exactly that the orbit map `f` is a quotient covering map for `G`; the
-asphericity and the identification of the fundamental group with `G` are then automatic. -/
+The hypothesis is exactly that the orbit map {lean}`f` is a quotient covering map for {lean}`G`; the
+asphericity and the identification of the fundamental group with {lean}`G` are then automatic. -/
 theorem isEilenbergMacLaneSpaceOne_realTopologicalVectorSpace
     (hf : IsQuotientCoveringMap f G) (hv : f v = x) :
     IsEilenbergMacLaneSpaceOne G X x :=

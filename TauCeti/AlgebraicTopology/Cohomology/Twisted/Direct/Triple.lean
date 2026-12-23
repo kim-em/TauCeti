@@ -7,61 +7,68 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Functoriality
 public import TauCeti.Topology.Category.TopTriple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The long exact sequence of a triple for cohomology with values in a local system
 
-For a triple `B ⊆ A ⊆ X` and a local coefficient system `L` on `X`, the relative cochains with
-values in `L` (`TopPair.directCochainComplex`) form a sequence
+For a triple $`B \subseteq A \subseteq X` and a local coefficient system $`L` on $`X`, the relative
+cochains with values in $`L` ({name}`TopPair.directCochainComplex`) form a sequence
 
-`0 ⟶ C*(X, A; L) ⟶ C*(X, B; L) ⟶ C*(A, B; L|A) ⟶ 0`.
+$`0 \longrightarrow C^*(X, A; L) \longrightarrow C^*(X, B; L) \longrightarrow C^*(A, B; L|_A) \longrightarrow 0`.
 
-The first map is the inclusion of the cochains vanishing on `A` among those vanishing on `B`
-(`TauCeti.TopTriple.directCochainComplexTotalToOuter`), the second the restriction of cochains
-along the map of pairs `(A, B) ⟶ (X, B)` (`TopPair.directCochainComplexMap`). The sequence is short
-exact (`TauCeti.TopTriple.shortExact_directCochainComplexShortComplex`), with no hypothesis on the
-fibres of `L`: a cochain of `(X, B)` restricting to zero on `A` vanishes on `A`, and a cochain of
-`(A, B)` extends to a cochain of `X`, which then vanishes on `B`.
+The first map is the inclusion of the cochains vanishing on $`A` among those vanishing on $`B`
+({forward}`TauCeti.TopTriple.directCochainComplexTotalToOuter`), the second the restriction of
+cochains along the map of pairs $`(A, B) \longrightarrow (X, B)`
+({name}`TopPair.directCochainComplexMap`). The sequence is short exact
+({forward}`TauCeti.TopTriple.shortExact_directCochainComplexShortComplex`), with no hypothesis on
+the fibres of $`L`: a cochain of $`(X, B)` restricting to zero on $`A` vanishes on $`A`, and a
+cochain of $`(A, B)` extends to a cochain of $`X`, which then vanishes on $`B`.
 
 Its long exact cohomology sequence is the long exact sequence of the triple,
 
-`⋯ ⟶ Hⁿ(X, A; L) ⟶ Hⁿ(X, B; L) ⟶ Hⁿ(A, B; L|A) ⟶ Hⁿ⁺¹(X, A; L) ⟶ ⋯`
+$`\cdots \longrightarrow H^n(X, A; L) \longrightarrow H^n(X, B; L) \longrightarrow H^n(A, B; L|_A) \longrightarrow H^{n+1}(X, A; L) \longrightarrow \cdots`
 
-(`TauCeti.TopTriple.directCohomologyδ` and the three exactness statements), natural in the local
-coefficient system. Its connecting morphism is the map `Hⁿ(A, B; L|A) ⟶ Hⁿ(A; L|A)` followed by the
-connecting morphism of the pair `(X, A)`
-(`TauCeti.TopTriple.directCohomologyδ_eq_directCohomologyπ_comp_directCohomologyδ`). For the
-triples of consecutive skeleta `(Xⁿ⁺¹, Xⁿ, Xⁿ⁻¹)` of a CW complex the triple connecting morphism
-is therefore the cellular coboundary with values in a local system, up to the identification of
-the coefficients
-(`TauCeti.directCellularCoboundary_eq_directCohomologyCoefficientMap_comp_directCohomologyδ`).
+({forward}`TauCeti.TopTriple.directCohomologyδ` and the three exactness statements), natural in the
+local coefficient system. Its connecting morphism is the map
+$`H^n(A, B; L|_A) \longrightarrow H^n(A; L|_A)` followed by the connecting morphism of the pair
+$`(X, A)`
+({forward}`TauCeti.TopTriple.directCohomologyδ_eq_directCohomologyπ_comp_directCohomologyδ`). For
+the triples of consecutive skeleta $`(X^{n+1}, X^n, X^{n-1})` of a CW complex the triple connecting
+morphism is therefore the cellular coboundary with values in a local system, up to the
+identification of the coefficients
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Cochains")}`TauCeti.directCellularCoboundary_eq_directCohomologyCoefficientMap_comp_directCohomologyδ`).
 The criteria at the end of the file, under which a map of the triple sequence is an isomorphism
 because the adjacent groups vanish
-(`TauCeti.TopTriple.isIso_directCohomologyMap_innerToTotal_of_isZero`,
-`TauCeti.TopTriple.isIso_directCohomologyTotalToOuter_of_isZero`), are the form in which the
-sequence is used along a skeletal filtration, where the relative groups of consecutive skeleta
+({forward}`TauCeti.TopTriple.isIso_directCohomologyMap_innerToTotal_of_isZero`,
+{forward}`TauCeti.TopTriple.isIso_directCohomologyTotalToOuter_of_isZero`), are the form in which
+the sequence is used along a skeletal filtration, where the relative groups of consecutive skeleta
 vanish outside one degree.
 
 This is the cohomological counterpart of the triple sequence of twisted homology
-(`TauCeti.TopTriple.shortExact_twistedChainComplexShortComplex`).
+({name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.Triple")}`TauCeti.TopTriple.shortExact_twistedChainComplexShortComplex`).
 
 ## Main declarations
 
-* `TauCeti.TopTriple.directCochainComplexTotalToOuter`: the inclusion
-  `C*(X, A; L) ⟶ C*(X, B; L)`.
-* `TauCeti.TopTriple.shortExact_directCochainComplexShortComplex`: the cochain sequence of a
-  triple is short exact.
-* `TauCeti.TopTriple.directCohomologyδ`: the connecting morphism `Hⁿ(A, B; L|A) ⟶ Hᵐ(X, A; L)`.
-* `TauCeti.TopTriple.directCohomology_exact_outer`, `TauCeti.TopTriple.directCohomology_exact_total`
-  and `TauCeti.TopTriple.directCohomology_exact_inner`: exactness of the triple sequence.
-* `TauCeti.TopTriple.directCohomologyδ_eq_directCohomologyπ_comp_directCohomologyδ`: the triple
-  connecting morphism through the pair connecting morphism of `(X, A)`.
+* {forward}`TauCeti.TopTriple.directCochainComplexTotalToOuter`: the inclusion
+  $`C^*(X, A; L) \longrightarrow C^*(X, B; L)`.
+* {forward}`TauCeti.TopTriple.shortExact_directCochainComplexShortComplex`: the cochain sequence of
+  a triple is short exact.
+* {forward}`TauCeti.TopTriple.directCohomologyδ`: the connecting morphism
+  $`H^n(A, B; L|_A) \longrightarrow H^m(X, A; L)`.
+* {forward}`TauCeti.TopTriple.directCohomology_exact_outer`,
+  {forward}`TauCeti.TopTriple.directCohomology_exact_total` and
+  {forward}`TauCeti.TopTriple.directCohomology_exact_inner`: exactness of the triple sequence.
+* {forward}`TauCeti.TopTriple.directCohomologyδ_eq_directCohomologyπ_comp_directCohomologyδ`: the
+  triple connecting morphism through the pair connecting morphism of $`(X, A)`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.1 (the long exact sequence of a triple) and
+* A. Hatcher, _Algebraic Topology_, Section 3.1 (the long exact sequence of a triple) and
   Section 3.H (cohomology with local coefficients).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -84,15 +91,16 @@ variable {R : Type u} [Ring R] (T : TopTriple.{v})
 -- the coefficient systems pulled back along them. Rewriting cannot see through these wrappers
 -- inside the dependent cochain types, so several steps below close goals with `exact` instead.
 
-/-- The inclusion `C*(X, A; L) ⟶ C*(X, B; L)` of the cochains vanishing on `A` among the cochains
-vanishing on `B`: restriction along the map of pairs `(X, B) ⟶ (X, A)` given by the identity of
-`X`. -/
+/-- The inclusion $`C^*(X, A; L) \longrightarrow C^*(X, B; L)` of the cochains vanishing on $`A`
+among the cochains vanishing on $`B`: restriction along the map of pairs
+$`(X, B) \longrightarrow (X, A)` given by the identity of $`X`. -/
 def directCochainComplexTotalToOuter :
     (outerPair.obj T).directCochainComplex L ⟶ (totalPair.obj T).directCochainComplex L :=
   TopPair.directCochainComplexMap (totalToOuter.app T) L ≫
     (totalPair.obj T).directCochainComplexCoefficientMap ((pullbackIdIso T.fst).hom.app L)
 
-/-- The inclusion `C*(X, A; L) ⟶ C*(X, B; L)` is the identity on the underlying cochains of `X`. -/
+/-- The inclusion $`C^*(X, A; L) \longrightarrow C^*(X, B; L)` is the identity on the underlying
+cochains of $`X`. -/
 @[reassoc (attr := simp)]
 lemma directCochainComplexTotalToOuter_comp_directCochainComplexι :
     T.directCochainComplexTotalToOuter L ≫ (totalPair.obj T).directCochainComplexι L =
@@ -113,7 +121,7 @@ lemma directCochainComplexTotalToOuter_comp_directCochainComplexι :
 instance mono_directCochainComplexTotalToOuter : Mono (T.directCochainComplexTotalToOuter L) :=
   mono_of_mono_fac (T.directCochainComplexTotalToOuter_comp_directCochainComplexι L)
 
-/-- A cochain vanishing on `A` restricts to zero on `A`. -/
+/-- A cochain vanishing on $`A` restricts to zero on $`A`. -/
 @[reassoc (attr := simp)]
 lemma directCochainComplexTotalToOuter_comp_directCochainComplexMap_innerToTotal :
     T.directCochainComplexTotalToOuter L ≫
@@ -123,13 +131,15 @@ lemma directCochainComplexTotalToOuter_comp_directCochainComplexMap_innerToTotal
     directCochainComplexTotalToOuter_comp_directCochainComplexι_assoc, zero_comp]
   exact (outerPair.obj T).directCochainComplexι_comp_cochainComplexPullback L
 
-/-- The cochain sequence `C*(X, A; L) ⟶ C*(X, B; L) ⟶ C*(A, B; L|A)` of a triple `(X, A, B)`. -/
+/-- The cochain sequence
+$`C^*(X, A; L) \longrightarrow C^*(X, B; L) \longrightarrow C^*(A, B; L|_A)` of a triple
+$`(X, A, B)`. -/
 abbrev directCochainComplexShortComplex :
     ShortComplex (CochainComplex (ModuleCat.{max v w} R) ℕ) :=
   ShortComplex.mk _ _
     (T.directCochainComplexTotalToOuter_comp_directCochainComplexMap_innerToTotal L)
 
-/-- A cochain of `(X, B)` restricting to zero on `A` vanishes on `A`. -/
+/-- A cochain of $`(X, B)` restricting to zero on $`A` vanishes on $`A`. -/
 private def isLimitDirectCochainComplexTotalToOuter :
     IsLimit (KernelFork.ofι _
       (T.directCochainComplexTotalToOuter_comp_directCochainComplexMap_innerToTotal L)) :=
@@ -146,8 +156,8 @@ private def isLimitDirectCochainComplexTotalToOuter :
         directCochainComplexTotalToOuter_comp_directCochainComplexι]
       exact l.property⟩
 
-/-- Restriction `C*(X, B; L) ⟶ C*(A, B; L|A)` is surjective in every degree: a cochain of `A`
-vanishing on `B` extends to a cochain of `X`, which then vanishes on `B`. -/
+/-- Restriction $`C^*(X, B; L) \longrightarrow C^*(A, B; L|_A)` is surjective in every degree: a
+cochain of $`A` vanishing on $`B` extends to a cochain of $`X`, which then vanishes on $`B`. -/
 instance epi_directCochainComplexMap_innerToTotal :
     Epi (TopPair.directCochainComplexMap (innerToTotal.app T) L) := by
   have : Mono T.outerMap := (TopCat.mono_iff_injective _).2 T.isEmbedding_outerMap.injective
@@ -172,8 +182,9 @@ instance epi_directCochainComplexMap_innerToTotal :
   exact (congrArg (fun g ↦ (g.f n).hom e)
     (TopPair.directCochainComplexMap_comp_directCochainComplexι (innerToTotal.app T) L)).trans hd
 
-/-- The cochain sequence `0 ⟶ C*(X, A; L) ⟶ C*(X, B; L) ⟶ C*(A, B; L|A) ⟶ 0` of a triple is short
-exact. -/
+/-- The cochain sequence
+$`0 \longrightarrow C^*(X, A; L) \longrightarrow C^*(X, B; L) \longrightarrow C^*(A, B; L|_A) \longrightarrow 0`
+of a triple is short exact. -/
 lemma shortExact_directCochainComplexShortComplex :
     (T.directCochainComplexShortComplex L).ShortExact where
   exact := ShortComplex.exact_of_f_is_kernel _ (T.isLimitDirectCochainComplexTotalToOuter L)
@@ -182,8 +193,8 @@ section Coefficients
 
 variable {L} {K : LocalCoefficientSystem.{u, v, max v w} R T.fst} (η : L ⟶ K)
 
-/-- The inclusion `C*(X, A; L) ⟶ C*(X, B; L)` commutes with morphisms of local coefficient
-systems. -/
+/-- The inclusion $`C^*(X, A; L) \longrightarrow C^*(X, B; L)` commutes with morphisms of local
+coefficient systems. -/
 @[reassoc]
 lemma directCochainComplexTotalToOuter_naturality :
     (outerPair.obj T).directCochainComplexCoefficientMap η ≫ T.directCochainComplexTotalToOuter K =
@@ -229,12 +240,13 @@ lemma directCochainComplexShortComplexCoefficientMap_τ₃ :
 
 end Coefficients
 
-/-- The map `Hᵏ(X, A; L) ⟶ Hᵏ(X, B; L)` of a triple `(X, A, B)`. -/
+/-- The map $`H^k(X, A; L) \longrightarrow H^k(X, B; L)` of a triple $`(X, A, B)`. -/
 abbrev directCohomologyTotalToOuter (k : ℕ) :
     (outerPair.obj T).directCohomology L k ⟶ (totalPair.obj T).directCohomology L k :=
   HomologicalComplex.homologyMap (T.directCochainComplexTotalToOuter L) k
 
-/-- The map `Hᵏ(X, A; L) ⟶ Hᵏ(X, B; L)` is compatible with the maps to the cohomology of `X`. -/
+/-- The map $`H^k(X, A; L) \longrightarrow H^k(X, B; L)` is compatible with the maps to the
+cohomology of $`X`. -/
 @[reassoc (attr := simp)]
 lemma directCohomologyTotalToOuter_comp_directCohomologyπ (k : ℕ) :
     T.directCohomologyTotalToOuter L k ≫ (totalPair.obj T).directCohomologyπ L k =
@@ -242,7 +254,8 @@ lemma directCohomologyTotalToOuter_comp_directCohomologyπ (k : ℕ) :
   rw [← HomologicalComplex.homologyMap_comp,
     directCochainComplexTotalToOuter_comp_directCochainComplexι]
 
-/-- The map `Hᵏ(X, A; L) ⟶ Hᵏ(X, B; L)` commutes with morphisms of local coefficient systems. -/
+/-- The map $`H^k(X, A; L) \longrightarrow H^k(X, B; L)` commutes with morphisms of local
+coefficient systems. -/
 @[reassoc]
 lemma directCohomologyTotalToOuter_naturality_coefficient
     {K : LocalCoefficientSystem.{u, v, max v w} R T.fst} (η : L ⟶ K) (k : ℕ) :
@@ -252,14 +265,15 @@ lemma directCohomologyTotalToOuter_naturality_coefficient
   rw [← HomologicalComplex.homologyMap_comp, ← HomologicalComplex.homologyMap_comp,
     directCochainComplexTotalToOuter_naturality]
 
-/-- The map `H⁰(X, A; L) ⟶ H⁰(X, B; L)` is a monomorphism: the triple sequence starts with `0`. -/
+/-- The map $`H^0(X, A; L) \longrightarrow H^0(X, B; L)` is a monomorphism: the triple sequence
+starts with $`0`. -/
 instance mono_directCohomologyTotalToOuter_zero : Mono (T.directCohomologyTotalToOuter L 0) :=
   HomologicalComplex.mono_homologyMap_of_mono_of_not_rel _ 0 fun i h ↦ by
     rw [ComplexShape.up_Rel] at h
     omega
 
-/-- The connecting morphism `Hⁿ(A, B; L|A) ⟶ Hᵐ(X, A; L)` of the long exact sequence of a triple
-`(X, A, B)`, where `n + 1 = m`. -/
+/-- The connecting morphism $`H^n(A, B; L|_A) \longrightarrow H^m(X, A; L)` of the long exact
+sequence of a triple $`(X, A, B)`, where $`n + 1 = m`. -/
 def directCohomologyδ (n m : ℕ) (h : n + 1 = m := by lia) :
     (innerPair.obj T).directCohomology ((outerPair.obj T).subspaceSystem L) n ⟶
       (outerPair.obj T).directCohomology L m :=
@@ -271,7 +285,8 @@ lemma directCohomologyδ_def (n m : ℕ) (h : n + 1 = m := by lia) :
     T.directCohomologyδ L n m h =
       (T.shortExact_directCochainComplexShortComplex L).δ n m (by simpa) := (rfl)
 
-/-- The maps `Hⁿ(X, A; L) ⟶ Hⁿ(X, B; L) ⟶ Hⁿ(A, B; L|A)` of a triple compose to zero. -/
+/-- The maps $`H^n(X, A; L) \longrightarrow H^n(X, B; L) \longrightarrow H^n(A, B; L|_A)` of a
+triple compose to zero. -/
 @[reassoc (attr := simp)]
 lemma directCohomologyTotalToOuter_comp_directCohomologyMap_innerToTotal (n : ℕ) :
     T.directCohomologyTotalToOuter L n ≫
@@ -280,7 +295,8 @@ lemma directCohomologyTotalToOuter_comp_directCohomologyMap_innerToTotal (n : �
     directCochainComplexTotalToOuter_comp_directCochainComplexMap_innerToTotal,
     HomologicalComplex.homologyMap_zero]
 
-/-- The restriction `Hⁿ(X, B; L) ⟶ Hⁿ(A, B; L|A)` followed by the connecting morphism is zero. -/
+/-- The restriction $`H^n(X, B; L) \longrightarrow H^n(A, B; L|_A)` followed by the connecting
+morphism is zero. -/
 @[simp]
 lemma directCohomologyMap_innerToTotal_comp_directCohomologyδ (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -290,8 +306,8 @@ lemma directCohomologyMap_innerToTotal_comp_directCohomologyδ (n m : ℕ)
 -- Stated by hand rather than with `reassoc`: the target of the restriction and the source of the
 -- connecting morphism agree only up to unfolding the coefficient system on `A`, so `reassoc`
 -- cannot reassociate the composite and would produce a left-associated lemma.
-/-- The restriction `Hⁿ(X, B; L) ⟶ Hⁿ(A, B; L|A)` followed by the connecting morphism and any
-further morphism is zero. -/
+/-- The restriction $`H^n(X, B; L) \longrightarrow H^n(A, B; L|_A)` followed by the connecting
+morphism and any further morphism is zero. -/
 @[simp]
 lemma directCohomologyMap_innerToTotal_comp_directCohomologyδ_assoc (n m : ℕ)
     (h : n + 1 = m := by lia) {Z : ModuleCat.{max v w} R}
@@ -301,33 +317,36 @@ lemma directCohomologyMap_innerToTotal_comp_directCohomologyδ_assoc (n m : ℕ)
     (congrArg (· ≫ g) (T.directCohomologyMap_innerToTotal_comp_directCohomologyδ L n m h)).trans
       zero_comp
 
-/-- The connecting morphism followed by `Hᵐ(X, A; L) ⟶ Hᵐ(X, B; L)` is zero. -/
+/-- The connecting morphism followed by $`H^m(X, A; L) \longrightarrow H^m(X, B; L)` is zero. -/
 @[reassoc (attr := simp)]
 lemma directCohomologyδ_comp_directCohomologyTotalToOuter (n m : ℕ) (h : n + 1 = m := by lia) :
     T.directCohomologyδ L n m h ≫ T.directCohomologyTotalToOuter L m = 0 :=
   (T.shortExact_directCochainComplexShortComplex L).δ_comp n m (by simpa)
 
-/-- Exactness at `Hᵐ(X, A; L)`: `Hⁿ(A, B; L|A) ⟶ Hᵐ(X, A; L) ⟶ Hᵐ(X, B; L)` is exact for
-`n + 1 = m`. -/
+/-- Exactness at $`H^m(X, A; L)`:
+$`H^n(A, B; L|_A) \longrightarrow H^m(X, A; L) \longrightarrow H^m(X, B; L)` is exact for
+$`n + 1 = m`. -/
 lemma directCohomology_exact_outer (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _ (T.directCohomologyδ_comp_directCohomologyTotalToOuter L n m h)).Exact :=
   (T.shortExact_directCochainComplexShortComplex L).homology_exact₁ n m (by simpa)
 
-/-- Exactness at `Hⁿ(X, B; L)`: `Hⁿ(X, A; L) ⟶ Hⁿ(X, B; L) ⟶ Hⁿ(A, B; L|A)` is exact. -/
+/-- Exactness at $`H^n(X, B; L)`:
+$`H^n(X, A; L) \longrightarrow H^n(X, B; L) \longrightarrow H^n(A, B; L|_A)` is exact. -/
 lemma directCohomology_exact_total (n : ℕ) :
     (ShortComplex.mk _ _
       (T.directCohomologyTotalToOuter_comp_directCohomologyMap_innerToTotal L n)).Exact :=
   (T.shortExact_directCochainComplexShortComplex L).homology_exact₂ n
 
-/-- Exactness at `Hⁿ(A, B; L|A)`: `Hⁿ(X, B; L) ⟶ Hⁿ(A, B; L|A) ⟶ Hᵐ(X, A; L)` is exact for
-`n + 1 = m`. -/
+/-- Exactness at $`H^n(A, B; L|_A)`:
+$`H^n(X, B; L) \longrightarrow H^n(A, B; L|_A) \longrightarrow H^m(X, A; L)` is exact for
+$`n + 1 = m`. -/
 lemma directCohomology_exact_inner (n m : ℕ) (h : n + 1 = m := by lia) :
     (ShortComplex.mk _ _
       (T.directCohomologyMap_innerToTotal_comp_directCohomologyδ L n m h)).Exact :=
   (T.shortExact_directCochainComplexShortComplex L).homology_exact₃ n m (by simpa)
 
-/-- The morphism from the cochain sequence of a triple `(X, A, B)` to that of the pair `(X, A)`,
-forgetting that the cochains vanish on `B`. -/
+/-- The morphism from the cochain sequence of a triple $`(X, A, B)` to that of the pair $`(X, A)`,
+forgetting that the cochains vanish on $`B`. -/
 private def directCochainComplexShortComplexToOuterPair :
     T.directCochainComplexShortComplex L ⟶
       (outerPair.obj T).directCochainComplexShortComplex L where
@@ -339,9 +358,10 @@ private def directCochainComplexShortComplexToOuterPair :
     exact (T.directCochainComplexTotalToOuter_comp_directCochainComplexι L).symm
   comm₂₃ := (TopPair.directCochainComplexMap_comp_directCochainComplexι (innerToTotal.app T) L).symm
 
-/-- **The triple connecting morphism through the pair connecting morphism.** The connecting
-morphism `Hⁿ(A, B; L|A) ⟶ Hᵐ(X, A; L)` of a triple `(X, A, B)` is the map
-`Hⁿ(A, B; L|A) ⟶ Hⁿ(A; L|A)` followed by the connecting morphism of the pair `(X, A)`. -/
+/-- *The triple connecting morphism through the pair connecting morphism.* The connecting morphism
+$`H^n(A, B; L|_A) \longrightarrow H^m(X, A; L)` of a triple $`(X, A, B)` is the map
+$`H^n(A, B; L|_A) \longrightarrow H^n(A; L|_A)` followed by the connecting morphism of the pair
+$`(X, A)`. -/
 @[reassoc]
 lemma directCohomologyδ_eq_directCohomologyπ_comp_directCohomologyδ (n m : ℕ)
     (h : n + 1 = m := by lia) :
@@ -371,15 +391,15 @@ lemma directCohomologyδ_naturality_coefficient
     (T.shortExact_directCochainComplexShortComplex K) n m (by simpa)
 
 /-- The triple connecting morphism is an isomorphism when the two adjacent relative groups of the
-total pair `(X, B)` vanish. -/
+total pair $`(X, B)` vanish. -/
 theorem isIso_directCohomologyδ_of_isZero (n m : ℕ)
     (hn : IsZero ((totalPair.obj T).directCohomology L n))
     (hm : IsZero ((totalPair.obj T).directCohomology L m)) (h : n + 1 = m := by lia) :
     IsIso (T.directCohomologyδ L n m h) :=
   (T.shortExact_directCochainComplexShortComplex L).isIso_δ n m (by simpa) hn hm
 
-/-- The restriction `Hⁿ(X, B; L) ⟶ Hⁿ(A, B; L|A)` is an isomorphism when the outer pair `(X, A)`
-has vanishing cohomology in degrees `n` and `n + 1`. -/
+/-- The restriction $`H^n(X, B; L) \longrightarrow H^n(A, B; L|_A)` is an isomorphism when the outer
+pair $`(X, A)` has vanishing cohomology in degrees {lean}`n` and $`n + 1`. -/
 theorem isIso_directCohomologyMap_innerToTotal_of_isZero (n : ℕ)
     (hn : IsZero ((outerPair.obj T).directCohomology L n))
     (hn₁ : IsZero ((outerPair.obj T).directCohomology L (n + 1))) :
@@ -390,8 +410,8 @@ theorem isIso_directCohomologyMap_innerToTotal_of_isZero (n : ℕ)
     (T.directCohomology_exact_inner L n (n + 1)).epi_f (hn₁.eq_of_tgt _ _)
   exact isIso_of_mono_of_epi _
 
-/-- The map `Hᵏ(X, A; L) ⟶ Hᵏ(X, B; L)` is an isomorphism when the inner relative groups
-`Hᵏ(A, B; L|A)` and, for `k > 0`, `Hᵏ⁻¹(A, B; L|A)` vanish. -/
+/-- The map $`H^k(X, A; L) \longrightarrow H^k(X, B; L)` is an isomorphism when the inner relative
+groups $`H^k(A, B; L|_A)` and, for $`k > 0`, $`H^{k-1}(A, B; L|_A)` vanish. -/
 theorem isIso_directCohomologyTotalToOuter_of_isZero (k : ℕ)
     (hk : IsZero ((innerPair.obj T).directCohomology ((outerPair.obj T).subspaceSystem L) k))
     (hk' : ∀ m, m + 1 = k →

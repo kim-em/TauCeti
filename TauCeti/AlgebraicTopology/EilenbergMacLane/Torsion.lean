@@ -11,55 +11,59 @@ public import TauCeti.AlgebraicTopology.EilenbergMacLane.SerreClass
 public import TauCeti.AlgebraicTopology.SerreClass.SubmonoidTorsion
 import TauCeti.AlgebraicTopology.EilenbergMacLane.Homology
 import TauCeti.AlgebraicTopology.Singular.Coefficients.FlatBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eilenberg--Mac Lane spaces of torsion groups
 
-Let `k` be a commutative ring and let `A` be an abelian group the order of each of whose elements
-is a unit of `k`. Then every Eilenberg--Mac Lane space of type `K(A, n)`, `n ≥ 1`, has the
-`k`-homology of a point
-(`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_forall_isUnit_addOrderOf`).
-The main example: `A` is `S`-torsion for a submonoid `S` of `ℤ`, every element being killed by an
-element of `S`, and `k` is a ring in which the elements of `S` are units, for instance the
-localization `S⁻¹ℤ` (`Module.IsTorsion'.isUnit_addOrderOf`). For `k = ℚ`: every `K(A, n)` space of
-a torsion abelian group has the rational homology of a point. No hypothesis of CW type is made on
-the space.
+Let $`k` be a commutative ring and let $`A` be an abelian group the order of each of whose elements
+is a unit of $`k`. Then every Eilenberg--Mac Lane space of type $`K(A, n)`, $`n \ge 1`, has the
+$`k`-homology of a point
+({forward}`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_forall_isUnit_addOrderOf`).
+The main example: $`A` is $`S`-torsion for a submonoid $`S` of $`\mathbb{Z}`, every element being
+killed by an element of $`S`, and $`k` is a ring in which the elements of $`S` are units, for
+instance the localization $`S^{-1}\mathbb{Z}` ({name}`Module.IsTorsion'.isUnit_addOrderOf`). For
+$`k = \mathbb{Q}`: every $`K(A, n)` space of a torsion abelian group has the rational homology of a
+point. No hypothesis of CW type is made on the space.
 
-The case `n = 1` is group homology: the positive-degree group homology of `A` with coefficients
-in `k` vanishes (`TauCeti.subsingleton_groupHomology_of_forall_isUnit_addOrderOf`). The higher
+The case $`n = 1` is group homology: the positive-degree group homology of $`A` with coefficients in
+$`k` vanishes ({name}`TauCeti.subsingleton_groupHomology_of_forall_isUnit_addOrderOf`). The higher
 cases follow through the based path fibration
-(`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne`).
+({name}`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne`).
 
-Combining this with flat base change to a localization of `ℤ` at `S` verifies Serre's `K(A, n)`
-property for `S`-torsion (`TauCeti.IsEilenbergMacLaneSpace.isTorsion'_singularHomology`,
-`TauCeti.satisfiesEilenbergMacLaneAxiom_isSubmonoidTorsion`) and for torsion abelian groups
-(`TauCeti.IsEilenbergMacLaneSpace.isAddTorsion_singularHomology`).
+Combining this with flat base change to a localization of $`\mathbb{Z}` at $`S` verifies Serre's
+$`K(A, n)` property for $`S`-torsion
+({forward}`TauCeti.IsEilenbergMacLaneSpace.isTorsion'_singularHomology`,
+{forward}`TauCeti.satisfiesEilenbergMacLaneAxiom_isSubmonoidTorsion`) and for torsion abelian groups
+({forward}`TauCeti.IsEilenbergMacLaneSpace.isAddTorsion_singularHomology`).
 
 These are the inputs on Eilenberg--Mac Lane spaces of Serre's theorem that a simply connected
-space with `S`-torsion homology has `S`-torsion homotopy groups.
+space with $`S`-torsion homology has $`S`-torsion homotopy groups.
 
 ## Main results
 
-* `TauCeti.IsEilenbergMacLaneSpaceOne.subsingleton_singularHomology_of_forall_isUnit_addOrderOf`:
-  a `K(A, 1)` space is `k`-acyclic when the order of every element of `A` is a unit of `k`.
-* `TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_forall_isUnit_addOrderOf`:
-  the same for `K(A, n)` spaces, `n ≥ 1`.
-* `TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_isTorsion'`:
-  `H_{i + 1}(K(A, n); R) = 0` for an `S`-torsion abelian group `A` and a localization `R` of `ℤ`
-  at `S`.
-* `TauCeti.IsEilenbergMacLaneSpace.isTorsion'_singularHomology`,
-  `TauCeti.satisfiesEilenbergMacLaneAxiom_isSubmonoidTorsion`:
-  if `A` is `S`-torsion, then `H_{i + 1}(K(A, n); ℤ)` is `S`-torsion, verifying
-  `CategoryTheory.ObjectProperty.SatisfiesEilenbergMacLaneAxiom` for `S`-torsion.
-* `TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_rat`,
-  `TauCeti.IsEilenbergMacLaneSpace.isAddTorsion_singularHomology`:
-  if `A` is torsion, then `H_{i + 1}(K(A, n); ℚ) = 0` and `H_{i + 1}(K(A, n); ℤ)` is torsion.
+* {forward}`TauCeti.IsEilenbergMacLaneSpaceOne.subsingleton_singularHomology_of_forall_isUnit_addOrderOf`:
+  a $`K(A, 1)` space is $`k`-acyclic when the order of every element of $`A` is a unit of $`k`.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_forall_isUnit_addOrderOf`:
+  the same for $`K(A, n)` spaces, $`n \ge 1`.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_isTorsion'`:
+  $`H_{i + 1}(K(A, n); R) = 0` for an $`S`-torsion abelian group $`A` and a localization $`R` of
+  $`\mathbb{Z}` at $`S`.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.isTorsion'_singularHomology`,
+  {forward}`TauCeti.satisfiesEilenbergMacLaneAxiom_isSubmonoidTorsion`:
+  if $`A` is $`S`-torsion, then $`H_{i + 1}(K(A, n); \mathbb{Z})` is $`S`-torsion, verifying
+  {name}`CategoryTheory.ObjectProperty.SatisfiesEilenbergMacLaneAxiom` for $`S`-torsion.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_rat`,
+  {forward}`TauCeti.IsEilenbergMacLaneSpace.isAddTorsion_singularHomology`: if $`A` is torsion, then
+  $`H_{i + 1}(K(A, n); \mathbb{Q}) = 0` and $`H_{i + 1}(K(A, n); \mathbb{Z})` is torsion.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294.
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Chapter III, Section 10.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Chapter III, Section 10.
 -/
 
 public section
@@ -72,9 +76,9 @@ namespace TauCeti
 
 variable (k : Type) [CommRing k] {A : Type} [AddCommGroup A]
 
-/-- **`K(A, 1)` spaces of torsion groups are acyclic.** If the order of every element of the
-abelian group `A` is a unit of the commutative ring `k`, then every `K(A, 1)` space has no homology
-in positive degrees with coefficients in `k`. -/
+/-- *$`K(A, 1)` spaces of torsion groups are acyclic.* If the order of every element of the abelian
+group {lean}`A` is a unit of the commutative ring {lean}`k`, then every $`K(A, 1)` space has no
+homology in positive degrees with coefficients in {lean}`k`. -/
 theorem IsEilenbergMacLaneSpaceOne.subsingleton_singularHomology_of_forall_isUnit_addOrderOf
     (hA : ∀ a : A, IsUnit (addOrderOf a : k)) {X : Type} [TopologicalSpace X] {x : X}
     (hX : IsEilenbergMacLaneSpaceOne (Multiplicative A) X x) (n : ℕ) :
@@ -82,10 +86,11 @@ theorem IsEilenbergMacLaneSpaceOne.subsingleton_singularHomology_of_forall_isUni
   have := subsingleton_groupHomology_of_forall_isUnit_addOrderOf k hA n
   (hX.nonempty_singularHomologyIsoGroupHomology k (n + 1)).some.toLinearEquiv.toEquiv.subsingleton
 
-/-- **`K(A, n)` spaces of torsion groups are acyclic.** If the order of every element of the
-abelian group `A` is a unit of the commutative ring `k`, then every `K(A, n)` space, `n ≥ 1`, has
-no homology in positive degrees with coefficients in `k`. For `k = ℚ`: a `K(A, n)` space of a
-torsion abelian group has the rational homology of a point. -/
+/-- *$`K(A, n)` spaces of torsion groups are acyclic.* If the order of every element of the abelian
+group {lean}`A` is a unit of the commutative ring {lean}`k`, then every $`K(A, n)` space,
+$`n \ge 1`, has no homology in positive degrees with coefficients in {lean}`k`. For
+$`k = \mathbb{Q}`: a $`K(A, n)` space of a torsion abelian group has the rational homology of a
+point. -/
 theorem IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_forall_isUnit_addOrderOf
     (hA : ∀ a : A, IsUnit (addOrderOf a : k)) {n : ℕ} [NeZero n] {X : Type} [TopologicalSpace X]
     {x : X} (hX : IsEilenbergMacLaneSpace (Multiplicative A) n X x) (i : ℕ) :
@@ -96,7 +101,8 @@ theorem IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_forall_isUnit_a
 
 namespace IsEilenbergMacLaneSpace
 
-/-- **Acyclicity of `K(A, n)` over a localization `R` of `ℤ` at `S` when `A` is `S`-torsion.** -/
+/-- *Acyclicity of $`K(A, n)` over a localization {lean}`R` of $`\mathbb{Z}` at {lean}`S` when
+{lean}`A` is {lean}`S`-torsion.* -/
 theorem subsingleton_singularHomology_of_isTorsion'
     {A : Type} [AddCommGroup A] {n : ℕ} [NeZero n] {X : Type} [TopologicalSpace X] {x : X}
     (hX : IsEilenbergMacLaneSpace (Multiplicative A) n X x)
@@ -106,8 +112,8 @@ theorem subsingleton_singularHomology_of_isTorsion'
   hX.subsingleton_singularHomology_of_forall_isUnit_addOrderOf R
     (hA.isUnit_addOrderOf fun s hs ↦ by simpa using IsLocalization.map_units R ⟨s, hs⟩) i
 
-/-- **Integral positive-degree homology of `K(A, n)` is `S`-torsion when `A` is `S`-torsion.**
-This verifies Serre's `K(A, n)` property for every submonoid-torsion class. -/
+/-- *Integral positive-degree homology of $`K(A, n)` is {lean}`S`-torsion when {lean}`A` is
+{lean}`S`-torsion.* This verifies Serre's $`K(A, n)` property for every submonoid-torsion class. -/
 theorem isTorsion'_singularHomology
     {A : Type} [AddCommGroup A] {n : ℕ} [NeZero n] {X : Type} [TopologicalSpace X] {x : X}
     (hX : IsEilenbergMacLaneSpace (Multiplicative A) n X x)
@@ -117,8 +123,8 @@ theorem isTorsion'_singularHomology
   (isTorsion'_singularChains_int_homology_iff S (Localization S) (TopCat.of X) (i + 1)).2
     (hX.subsingleton_singularHomology_of_isTorsion' hA (Localization S) i)
 
-/-- **Rational acyclicity of `K(A, n)` for a torsion abelian group `A`**:
-`H_{i + 1}(K(A, n); ℚ) = 0` for `n ≥ 1` and `i : ℕ`. -/
+/-- *Rational acyclicity of $`K(A, n)` for a torsion abelian group {lean}`A`*:
+$`H_{i + 1}(K(A, n); \mathbb{Q}) = 0` for $`n \ge 1` and $`i : \mathbb{N}`. -/
 theorem subsingleton_singularHomology_rat
     {A : Type} [AddCommGroup A] {n : ℕ} [NeZero n] {X : Type} [TopologicalSpace X] {x : X}
     (hX : IsEilenbergMacLaneSpace (Multiplicative A) n X x)
@@ -127,7 +133,7 @@ theorem subsingleton_singularHomology_rat
   hX.subsingleton_singularHomology_of_isTorsion' (S := nonZeroDivisors ℤ)
     (isAddTorsion_iff_isTorsion_int.1 hA) ℚ i
 
-/-- **Integral positive-degree homology of `K(A, n)` is torsion when `A` is torsion.** -/
+/-- *Integral positive-degree homology of $`K(A, n)` is torsion when {lean}`A` is torsion.* -/
 theorem isAddTorsion_singularHomology
     {A : Type} [AddCommGroup A] {n : ℕ} [NeZero n] {X : Type} [TopologicalSpace X] {x : X}
     (hX : IsEilenbergMacLaneSpace (Multiplicative A) n X x)
@@ -138,9 +144,10 @@ theorem isAddTorsion_singularHomology
 
 end IsEilenbergMacLaneSpace
 
-/-- **Serre's axiom on Eilenberg--Mac Lane spaces for `S`-torsion.** For every submonoid `S` of
-`ℤ` and every degree `k`, the class of `S`-torsion `ℤ`-modules satisfies
-`CategoryTheory.ObjectProperty.SatisfiesEilenbergMacLaneAxiom`. -/
+/-- *Serre's axiom on Eilenberg--Mac Lane spaces for {lean}`S`-torsion.* For every submonoid
+{lean}`S` of $`\mathbb{Z}` and every degree {lean}`k`, the class of {lean}`S`-torsion
+$`\mathbb{Z}`-modules satisfies
+{name}`CategoryTheory.ObjectProperty.SatisfiesEilenbergMacLaneAxiom`. -/
 theorem satisfiesEilenbergMacLaneAxiom_isSubmonoidTorsion (S : Submonoid ℤ) (k : ℕ) :
     ((AddCommGrpCat.isSubmonoidTorsion S).inverseImage (CategoryTheory.forget₂ (ModuleCat.{0} ℤ)
       AddCommGrpCat)).SatisfiesEilenbergMacLaneAxiom k := by

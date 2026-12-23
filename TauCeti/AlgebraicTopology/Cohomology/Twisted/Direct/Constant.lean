@@ -18,18 +18,18 @@ set_option doc.verso true
 
 Let $`M` be a module over a commutative ring $`R`. A singular $`n`-cochain of a space $`X` with
 values in the constant local system with fibre $`M`
-({name}`TauCeti.LocalCoefficientSystem.cochainComplex` of `(constantFunctor X).obj M`) assigns to
-every singular $`n`-simplex an element of $`M`, and since transport in a constant system is the
-identity, its coboundary is the alternating sum of its values on the faces
+({name}`TauCeti.LocalCoefficientSystem.cochainComplex` of $`\operatorname{constantFunctor}(X)(M)`)
+assigns to every singular $`n`-simplex an element of $`M`, and since transport in a constant system
+is the identity, its coboundary is the alternating sum of its values on the faces
 ({name}`TauCeti.LocalCoefficientSystem.cochainComplex_d_eval_constant`). Such a family is the same
 as an $`R`-linear map to $`M` from the singular $`n`-chains with coefficients in $`R`, the free
 module on the singular $`n`-simplices
 ({forward}`TauCeti.LocalCoefficientSystem.cochainComplexConstantXEquiv`). So the cochains with
-values in the constant system are the singular cochain complex `Hom_R(C_*(X; R), M)` of
-{name}`TopCat.singularCochainComplex`
+values in the constant system are the singular cochain complex $`\operatorname{Hom}_R(C_*(X; R), M)`
+of {name}`TopCat.singularCochainComplex`
 ({forward}`TauCeti.LocalCoefficientSystem.cochainComplexConstantIso`), and
 
-`Hⁿ(X; M) ≅ Hⁿ(X; R, M)`
+$`H^n(X; M) \cong H^n(X; R, M)`
 
 ({forward}`TauCeti.LocalCoefficientSystem.cohomologyConstantIso`): cohomology with values in a
 constant system is ordinary singular cohomology. The comparison is natural in the space, after
@@ -41,15 +41,15 @@ fibre, which acts on singular cochains by postcomposition
 {forward}`TauCeti.LocalCoefficientSystem.cohomologyConstantIso_hom_coefficient_naturality`).
 
 This is the counterpart, for cochains with values in the local system itself, of
-`TauCeti.LocalCoefficientSystem.twistedCohomologyConstantIso`, which compares the complexes of
-homomorphisms out of twisted chains.
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Basic")}`TauCeti.LocalCoefficientSystem.twistedCohomologyConstantIso`,
+which compares the complexes of homomorphisms out of twisted chains.
 
 ## Main definitions
 
 * {forward}`TauCeti.LocalCoefficientSystem.cochainComplexConstantXEquiv`: the degreewise
   identification.
 * {forward}`TauCeti.LocalCoefficientSystem.cochainComplexConstantIso`: the isomorphism of cochain
-  complexes `C^*(X; M) ≅ Hom_R(C_*(X; R), M)`.
+  complexes $`C^*(X; M) \cong \operatorname{Hom}_R(C_*(X; R), M)`.
 * {forward}`TauCeti.LocalCoefficientSystem.cohomologyConstantIso`: the induced isomorphism on
   cohomology.
 
@@ -134,7 +134,8 @@ lemma cochainComplexConstantXEquiv_d (n : ℕ)
   exact cochainComplex_d_eval_constant M n c σ
 
 /-- *The constant-system comparison.* The singular cochains of {lean}`X` with values in the constant
-local system with fibre {lean}`M` form the singular cochain complex `Hom_R(C_*(X; R), M)`. -/
+local system with fibre {lean}`M` form the singular cochain complex
+$`\operatorname{Hom}_R(C_*(X; R), M)`. -/
 def cochainComplexConstantIso :
     ((constantFunctor X).obj M).cochainComplex ≅ X.singularCochainComplex (ModuleCat.of R R) R M :=
   HomologicalComplex.Hom.isoOfComponents (fun n ↦ (cochainComplexConstantXEquiv X M n).toModuleIso)
@@ -142,16 +143,16 @@ def cochainComplexConstantIso :
       rintro n _ rfl
       exact ModuleCat.hom_ext (LinearMap.ext fun c ↦ (cochainComplexConstantXEquiv_d X M n c).symm)
 
-/-- In each degree, the isomorphism `C^*(X; M) ≅ Hom_R(C_*(X; R), M)` is the degreewise
-identification. -/
+/-- In each degree, the isomorphism $`C^*(X; M) \cong \operatorname{Hom}_R(C_*(X; R), M)` is the
+degreewise identification. -/
 -- Not `@[simp]`: `ChainComplex.linearYonedaObj_X` first rewrites the type of the cochain module.
 lemma cochainComplexConstantIso_hom_f_apply (n : ℕ)
     (c : ((constantFunctor X).obj M).cochainComplex.X n) :
     (cochainComplexConstantIso X M).hom.f n c = cochainComplexConstantXEquiv X M n c :=
   (rfl)
 
-/-- In each degree, the inverse of `C^*(X; M) ≅ Hom_R(C_*(X; R), M)` is the inverse of the
-degreewise identification. -/
+/-- In each degree, the inverse of $`C^*(X; M) \cong \operatorname{Hom}_R(C_*(X; R), M)` is the
+inverse of the degreewise identification. -/
 -- Not `@[simp]`: `ChainComplex.linearYonedaObj_X` first rewrites the type of the cochain module.
 lemma cochainComplexConstantIso_inv_f_apply (n : ℕ)
     (g : (X.singularCochainComplex (ModuleCat.of R R) R M).X n) :
@@ -159,7 +160,7 @@ lemma cochainComplexConstantIso_inv_f_apply (n : ℕ)
   (rfl)
 
 /-- *Cohomology with values in a constant system is singular cohomology*:
-`Hⁿ(X; M) ≅ Hⁿ(X; R, M)` for the constant local system with fibre {lean}`M`. -/
+$`H^n(X; M) \cong H^n(X; R, M)` for the constant local system with fibre {lean}`M`. -/
 def cohomologyConstantIso (n : ℕ) :
     ((constantFunctor X).obj M).cohomology n ≅ X.singularCohomology (ModuleCat.of R R) R M n :=
   (HomologicalComplex.homologyFunctor _ _ n).mapIso (cochainComplexConstantIso X M)

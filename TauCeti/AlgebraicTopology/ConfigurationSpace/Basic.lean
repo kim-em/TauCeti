@@ -8,69 +8,82 @@ module
 public import TauCeti.Topology.Covering.Quotient
 public import TauCeti.Topology.Constructions.Pi
 public import Mathlib.Topology.Homeomorph.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered and unordered configuration spaces
 
-For an index type `ι` and a topological space `X`, the *ordered configuration space*
-`TauCeti.OrderedConfiguration ι X` is the space of injective maps `ι → X`, that is, of `ι`-labelled
-families of pairwise distinct points of `X`, with the topology induced from the product `ι → X`.
-The group `Equiv.Perm ι` acts on it by relabelling, `(σ • z) i = z (σ⁻¹ i)`, and the *unordered
-configuration space* `TauCeti.UnorderedConfiguration ι X` is the orbit space of this action with
-the quotient topology. For `ι = Fin n` and `X = ℂ` these are the spaces `PConf_n(ℂ)` and
-`Conf_n(ℂ)` whose fundamental groups are the pure braid group and the braid group on `n` strands.
+For an index type $`\iota` and a topological space $`X`, the _ordered configuration space_
+{forward_lean}`TauCeti.OrderedConfiguration ι X` is the space of injective maps $`\iota \to X`, that
+is, of $`\iota`-labelled families of pairwise distinct points of $`X`, with the topology induced
+from the product $`\iota \to X`. The group {forward_lean}`Equiv.Perm ι` acts on it by relabelling,
+$`(\sigma \cdot z)(i) = z(\sigma^{-1}(i))`, and the *unordered configuration space*
+{forward_lean}`TauCeti.UnorderedConfiguration ι X` is the orbit space of this action with the
+quotient topology. For {forward_lean}`ι = Fin n` and $`X = \mathbb{C}` these are the spaces
+$`\operatorname{PConf}_n(\mathbb{C})` and $`\operatorname{Conf}_n(\mathbb{C})` whose fundamental
+groups are the pure braid group and the braid group on $`n` strands.
 
-The relabelling action is free, because a configuration is injective, and two ordered
-configurations have the same image in the unordered configuration space exactly when they have the
-same set of points. When `ι` is finite and `X` is Hausdorff, the ordered configuration space is
-open in `ι → X`, and the order-forgetting projection is a covering map: around a configuration
-`z`, pairwise disjoint open neighbourhoods `U i` of the points `z i` give the box
-`{w | ∀ i, w i ∈ U i}`, which is disjoint from its translates by the nontrivial permutations. Thus
-the projection is a quotient covering map for `Equiv.Perm ι`, and in particular a finite cover.
-No local compactness of `X` is needed.
+The relabelling action is free, because a configuration is injective, and two ordered configurations
+have the same image in the unordered configuration space exactly when they have the same set of
+points. When $`\iota` is finite and $`X` is Hausdorff, the ordered configuration space is open in
+$`\iota \to X`, and the order-forgetting projection is a covering map: around a configuration $`z`,
+pairwise disjoint open neighbourhoods $`U(i)` of the points $`z(i)` give the box
+$`\{w \mid \forall i,\ w(i) \in U(i)\}`, which is disjoint from its translates by the nontrivial
+permutations. Thus the projection is a quotient covering map for {forward_lean}`Equiv.Perm ι`, and
+in particular a finite cover. No local compactness of $`X` is needed.
 
-For `ι = Fin n` the ordered configurations are the points of the open set
-`TauCeti.injectiveTupleOpens X n` of the product, which `TauCeti.ofFnNodup` maps onto the open set
-`TauCeti.nodupSymOpens X n` of tuples without repeated points in the symmetric power `Sym X n`,
-with the orbits of the relabelling action as fibres. The orbit space is used here because the
-covering by the ordered configuration space, and with it the permutation attached to a loop of
-unordered configurations, is part of its construction.
+For {forward_lean}`ι = Fin n` the ordered configurations are the points of the open set
+$`\operatorname{injectiveTupleOpens}(X, n)` of the product, which
+{name (scope := "TauCeti.Topology.Sym.Incidence")}`TauCeti.ofFnNodup` maps onto the open set
+$`\operatorname{nodupSymOpens}(X, n)` of tuples without repeated points in the symmetric power
+{forward_lean}`Sym X n`, with the orbits of the relabelling action as fibres. The orbit space is
+used here because the covering by the ordered configuration space, and with it the permutation
+attached to a loop of unordered configurations, is part of its construction.
 
-A homeomorphism `e : X ≃ₜ Y` moves every point of a configuration, which keeps the points pairwise
-distinct. This gives a homeomorphism `Homeomorph.orderedConfigurationCongr e` of ordered
-configuration spaces commuting with relabelling, and hence a homeomorphism
-`Homeomorph.unorderedConfigurationCongr e` of unordered configuration spaces commuting with the
-order-forgetting projections. Their inverses are induced by `e.symm`.
+A homeomorphism $`e \colon X \simeq_t Y` moves every point of a configuration, which keeps the
+points pairwise distinct. This gives a homeomorphism
+{forward_lean (ns := TauCeti)}`Homeomorph.orderedConfigurationCongr e` of ordered configuration
+spaces commuting with relabelling, and hence a homeomorphism
+{forward_lean (ns := TauCeti)}`Homeomorph.unorderedConfigurationCongr e` of unordered configuration
+spaces commuting with the order-forgetting projections. Their inverses are induced by
+{name}`Homeomorph.symm` of $`e`.
 
 ## Main definitions
 
-* `TauCeti.OrderedConfiguration ι X`: injective maps `ι → X`, with the subspace topology.
-* `TauCeti.OrderedConfiguration.instMulAction`: the relabelling action of `Equiv.Perm ι`.
-* `TauCeti.UnorderedConfiguration ι X`: the orbit space of the relabelling action.
-* `TauCeti.UnorderedConfiguration.mk`: the order-forgetting projection.
-* `Homeomorph.orderedConfigurationCongr e`, `Homeomorph.unorderedConfigurationCongr e`: the
-  homeomorphisms of configuration spaces induced by a homeomorphism `e : X ≃ₜ Y`.
+* {forward_lean}`TauCeti.OrderedConfiguration ι X`: injective maps $`\iota \to X`, with the subspace
+  topology.
+* {forward}`TauCeti.OrderedConfiguration.instMulAction`: the relabelling action of
+  {forward_lean}`Equiv.Perm ι`.
+* {forward_lean}`TauCeti.UnorderedConfiguration ι X`: the orbit space of the relabelling action.
+* {forward}`TauCeti.UnorderedConfiguration.mk`: the order-forgetting projection.
+* {forward}`Homeomorph.orderedConfigurationCongr` of $`e`,
+  {forward}`Homeomorph.unorderedConfigurationCongr` of $`e`: the homeomorphisms of configuration
+  spaces induced by a homeomorphism $`e \colon X \simeq_t Y`.
 
 ## Main results
 
-* `TauCeti.OrderedConfiguration.instIsCancelSMul`: the relabelling action is free.
-* `TauCeti.OrderedConfiguration.isOpenEmbedding_val`: for finite `ι` and Hausdorff `X`, the
-  ordered configuration space is an open subspace of `ι → X`.
-* `TauCeti.UnorderedConfiguration.mk_eq_mk_iff_range_eq`: two ordered configurations define the
-  same unordered configuration exactly when they have the same set of points.
-* `TauCeti.UnorderedConfiguration.isQuotientCoveringMap_mk`: for finite `ι` and Hausdorff `X`, the
-  order-forgetting projection is a quotient covering map for `Equiv.Perm ι`.
-* `TauCeti.UnorderedConfiguration.isFiniteCover_mk`: it is a finite cover.
-* `Homeomorph.orderedConfigurationCongr_smul`: the induced homeomorphism of ordered configuration
-  spaces is equivariant for relabelling.
-* `Homeomorph.unorderedConfigurationCongr_mk`: the induced homeomorphisms commute with the
+* {forward}`TauCeti.OrderedConfiguration.instIsCancelSMul`: the relabelling action is free.
+* {forward}`TauCeti.OrderedConfiguration.isOpenEmbedding_val`: for finite $`\iota` and Hausdorff
+  $`X`, the ordered configuration space is an open subspace of $`\iota \to X`.
+* {forward}`TauCeti.UnorderedConfiguration.mk_eq_mk_iff_range_eq`: two ordered configurations define
+  the same unordered configuration exactly when they have the same set of points.
+* {forward}`TauCeti.UnorderedConfiguration.isQuotientCoveringMap_mk`: for finite $`\iota` and
+  Hausdorff $`X`, the order-forgetting projection is a quotient covering map for
+  {forward_lean}`Equiv.Perm ι`.
+* {forward}`TauCeti.UnorderedConfiguration.isFiniteCover_mk`: it is a finite cover.
+* {forward}`Homeomorph.orderedConfigurationCongr_smul`: the induced homeomorphism of ordered
+  configuration spaces is equivariant for relabelling.
+* {forward}`Homeomorph.unorderedConfigurationCongr_mk`: the induced homeomorphisms commute with the
   order-forgetting projections.
 
 ## References
 
-* E. Fadell and L. Neuwirth, *Configuration spaces*, Math. Scand. 10 (1962), 111–118.
-* J. S. Birman and T. E. Brendle, *Braids: a survey*, arXiv:math/0409205, §1.1, for the
-  configuration spaces of the plane and the covering `PConf_n(ℂ) → Conf_n(ℂ)`.
+* E. Fadell and L. Neuwirth, _Configuration spaces_, Math. Scand. 10 (1962), 111–118.
+* J. S. Birman and T. E. Brendle, _Braids: a survey_, arXiv:math/0409205, §1.1, for the
+  configuration spaces of the plane and the covering
+  $`\operatorname{PConf}_n(\mathbb{C}) \to \operatorname{Conf}_n(\mathbb{C})`.
 -/
 
 public section
@@ -81,15 +94,16 @@ namespace TauCeti
 
 variable {ι X : Type*}
 
-/-- The ordered configuration space of `ι`-labelled pairwise distinct points of `X`: the injective
-maps `ι → X`, with the topology induced from the product `ι → X`. -/
+/-- The ordered configuration space of {lean}`ι`-labelled pairwise distinct points of {lean}`X`: the
+injective maps $`\iota \to X`, with the topology induced from the product $`\iota \to X`. -/
 abbrev OrderedConfiguration (ι X : Type*) : Type _ :=
   {z : ι → X // Injective z}
 
 namespace OrderedConfiguration
 
 /-- Permutations of the labels act on ordered configurations by relabelling:
-`(σ • z) i = z (σ⁻¹ i)`, so that the point labelled `i` receives the label `σ i`. -/
+$`(\sigma \cdot z)(i) = z(\sigma^{-1}(i))`, so that the point labelled $`i` receives the label
+$`\sigma i`. -/
 instance instMulAction : MulAction (Equiv.Perm ι) (OrderedConfiguration ι X) where
   smul σ z := ⟨fun i ↦ z.val (σ⁻¹ i), z.property.comp σ⁻¹.injective⟩
   one_smul _ := rfl
@@ -118,15 +132,15 @@ instance instContinuousConstSMul :
     Continuous.subtype_mk (f := fun z : OrderedConfiguration ι X ↦ fun i ↦ z.val (σ⁻¹ i))
       (continuous_pi fun i ↦ (continuous_apply (σ⁻¹ i)).comp continuous_subtypeVal) _
 
-/-- For finitely many labels and a Hausdorff space `X`, the ordered configuration space is an open
-subspace of the product `ι → X`. -/
+/-- For finitely many labels and a Hausdorff space {lean}`X`, the ordered configuration space is an
+open subspace of the product $`\iota \to X`. -/
 theorem isOpenEmbedding_val [Finite ι] [T2Space X] :
     IsOpenEmbedding (Subtype.val : OrderedConfiguration ι X → ι → X) :=
   isOpen_setOf_injective.isOpenEmbedding_subtypeVal
 
-/-- **Evenly covered boxes.** For finitely many labels and a Hausdorff space `X`, every ordered
-configuration `z` has a neighbourhood that is moved off itself by every nontrivial relabelling:
-a box of pairwise disjoint open neighbourhoods of the points of `z`. -/
+/-- *Evenly covered boxes.* For finitely many labels and a Hausdorff space {lean}`X`, every ordered
+configuration {lean}`z` has a neighbourhood that is moved off itself by every nontrivial
+relabelling: a box of pairwise disjoint open neighbourhoods of the points of {lean}`z`. -/
 theorem exists_nhds_image_smul_inter_nonempty_imp_eq_one [Finite ι] [T2Space X]
     (z : OrderedConfiguration ι X) :
     ∃ U ∈ 𝓝 z, ∀ σ : Equiv.Perm ι, ((σ • ·) '' U ∩ U).Nonempty → σ = 1 := by
@@ -144,10 +158,10 @@ theorem exists_nhds_image_smul_inter_nonempty_imp_eq_one [Finite ι] [T2Space X]
 
 end OrderedConfiguration
 
-/-- The unordered configuration space of `X`: the orbit space of the ordered configuration space
-under relabelling, with the quotient topology. Two ordered configurations give the same point of
-it exactly when they consist of the same points of `X`
-(`UnorderedConfiguration.mk_eq_mk_iff_range_eq`). -/
+/-- The unordered configuration space of {lean}`X`: the orbit space of the ordered configuration
+space under relabelling, with the quotient topology. Two ordered configurations give the same point
+of it exactly when they consist of the same points of {lean}`X`
+({forward}`UnorderedConfiguration.mk_eq_mk_iff_range_eq`). -/
 abbrev UnorderedConfiguration (ι X : Type*) : Type _ :=
   MulAction.orbitRel.Quotient (Equiv.Perm ι) (OrderedConfiguration ι X)
 
@@ -175,8 +189,8 @@ theorem mk_eq_mk_iff_range_eq {z w : OrderedConfiguration ι X} :
 
 variable [TopologicalSpace X]
 
-/-- For finitely many labels and a Hausdorff space `X`, forgetting the order of a configuration is
-a quotient covering map for the relabelling action of `Equiv.Perm ι`. -/
+/-- For finitely many labels and a Hausdorff space {lean}`X`, forgetting the order of a
+configuration is a quotient covering map for the relabelling action of {lean}`Equiv.Perm ι`. -/
 theorem isQuotientCoveringMap_mk [Finite ι] [T2Space X] :
     IsQuotientCoveringMap (mk : OrderedConfiguration ι X → UnorderedConfiguration ι X)
       (Equiv.Perm ι) where
@@ -185,8 +199,8 @@ theorem isQuotientCoveringMap_mk [Finite ι] [T2Space X] :
   apply_eq_iff_mem_orbit := Quotient.eq''
   disjoint := OrderedConfiguration.exists_nhds_image_smul_inter_nonempty_imp_eq_one
 
-/-- For finitely many labels and a Hausdorff space `X`, forgetting the order of a configuration is
-a finite cover. -/
+/-- For finitely many labels and a Hausdorff space {lean}`X`, forgetting the order of a
+configuration is a finite cover. -/
 theorem isFiniteCover_mk [Finite ι] [T2Space X] :
     IsFiniteCover (mk : OrderedConfiguration ι X → UnorderedConfiguration ι X) :=
   isQuotientCoveringMap_mk.isFiniteCover
@@ -201,9 +215,9 @@ open TauCeti
 
 variable {ι X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- A homeomorphism `e : X ≃ₜ Y` induces a homeomorphism of ordered configuration spaces, moving
-every point of a configuration by `e`. Since `e` is injective, the moved points stay pairwise
-distinct. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` induces a homeomorphism of ordered configuration spaces,
+moving every point of a configuration by {lean}`e`. Since {lean}`e` is injective, the moved points
+stay pairwise distinct. -/
 def orderedConfigurationCongr (e : X ≃ₜ Y) :
     OrderedConfiguration ι X ≃ₜ OrderedConfiguration ι Y :=
   (Homeomorph.piCongrRight fun _ ↦ e).subtype fun z ↦ (e.injective.of_comp_iff z).symm
@@ -240,16 +254,16 @@ theorem orderedConfigurationCongr_smul (e : X ≃ₜ Y) (σ : Equiv.Perm ι)
     e.orderedConfigurationCongr (σ • z) = σ • e.orderedConfigurationCongr z :=
   (rfl)
 
-/-- A homeomorphism `e : X ≃ₜ Y` induces a homeomorphism of unordered configuration spaces, moving
-every point of a configuration by `e`. It is the homeomorphism of orbit spaces induced by the
-equivariant homeomorphism `Homeomorph.orderedConfigurationCongr e`. -/
+/-- A homeomorphism {lean}`e : X ≃ₜ Y` induces a homeomorphism of unordered configuration spaces,
+moving every point of a configuration by {lean}`e`. It is the homeomorphism of orbit spaces induced
+by the equivariant homeomorphism {lean}`Homeomorph.orderedConfigurationCongr e`. -/
 def unorderedConfigurationCongr (e : X ≃ₜ Y) :
     UnorderedConfiguration ι X ≃ₜ UnorderedConfiguration ι Y :=
   Homeomorph.Quotient.congr e.orderedConfigurationCongr fun z w ↦ by
     simp only [MulAction.orbitRel_apply, MulAction.mem_orbit_iff, ← orderedConfigurationCongr_smul,
       e.orderedConfigurationCongr.injective.eq_iff]
 
-/-- **Cover equation.** The homeomorphisms of configuration spaces induced by a homeomorphism of
+/-- *Cover equation.* The homeomorphisms of configuration spaces induced by a homeomorphism of
 the underlying spaces commute with the order-forgetting projections. -/
 @[simp]
 theorem unorderedConfigurationCongr_mk (e : X ≃ₜ Y) (z : OrderedConfiguration ι X) :

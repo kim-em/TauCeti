@@ -8,26 +8,32 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.Invertible
 public import TauCeti.Algebra.Homology.DG.Twisted.RestrictedCoefficients
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted complexes with coefficients pulled back along the identity
 
-Let `m` be a twisting cocycle over the chain algebra `C_*(Ω_{y₀} Y)` of the Moore loops. Its image
-`m.map C_*(Ω id)` under the morphism of chain algebras induced by the identity of `Y` is `m` itself
-(`TauCeti.loopChainMap_id`, `TauCeti.TwistingCocycle.map_id`), but only propositionally, so the two
-are compared by the Kronecker continuation cocycle between equal cocycles
-(`TauCeti.ContinuationCocycle.ofEq`). For a DG local system `𝓕` on `(Y, y₀)`, its continuation
-map, followed by the identification of the twisted complex of `m.map C_*(Ω id)` with coefficients
-in `𝓕` and that of `m` with coefficients in `id^* 𝓕`
-(`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`), is the morphism of twisted
-complexes induced by the identification `𝓕 ≅ id^* 𝓕` of `TauCeti.DGLocalSystem.pullbackId`.
+Let $`m` be a twisting cocycle over the chain algebra $`C_*(\Omega_{y_0} Y)` of the Moore loops. Its
+image $`\operatorname{map}_{C_*(\Omega\,\mathrm{id})}(m)` under the morphism of chain algebras
+induced by the identity of $`Y` is $`m` itself ({name}`TauCeti.loopChainMap_id`,
+{name}`TauCeti.TwistingCocycle.map_id`), but only propositionally, so the two are compared by the
+Kronecker continuation cocycle between equal cocycles ({name}`TauCeti.ContinuationCocycle.ofEq`).
+For a DG local system $`\mathcal{F}` on $`(Y, y_0)`, its continuation map, followed by the
+identification of the twisted complex of $`\operatorname{map}_{C_*(\Omega\,\mathrm{id})}(m)` with
+coefficients in $`\mathcal{F}` and that of $`m` with coefficients in $`\mathrm{id}^* \mathcal{F}`
+({name}`TauCeti.TwistingCocycle.twistedCochainComplexRestrictScalarsObjIso`), is the morphism of
+twisted complexes induced by the identification $`\mathcal{F} \cong \mathrm{id}^* \mathcal{F}` of
+{name}`TauCeti.DGLocalSystem.pullbackId`.
 
 ## Main results
 
-In the namespace `TauCeti.ContinuationCocycle`:
+In the namespace {name}`TauCeti.ContinuationCocycle`:
 
-* `continuationHom_ofEq_comp_twistedCochainComplexRestrictScalarsObjIso_inv`: the continuation
-  map from `m` to `m.map C_*(Ω id)`, read on `id^* 𝓕`, is induced by `𝓕 ≅ id^* 𝓕`.
+* {forward (full := TauCeti.ContinuationCocycle.continuationHom_ofEq_comp_twistedCochainComplexRestrictScalarsObjIso_inv)}`continuationHom_ofEq_comp_twistedCochainComplexRestrictScalarsObjIso_inv`:
+  the continuation map from $`m` to $`\operatorname{map}_{C_*(\Omega\,\mathrm{id})}(m)`, read on
+  $`\mathrm{id}^* \mathcal{F}`, is induced by $`\mathcal{F} \cong \mathrm{id}^* \mathcal{F}`.
 
 ## References
 
@@ -46,12 +52,14 @@ namespace ContinuationCocycle
 variable {Y : Type*} [TopologicalSpace Y] {y₀ : Y} {R : Type*} [CommRing R]
   {P : Type*} [Fintype P] [DecidableEq P] {ind : P → ℤ}
 
-/-- **The continuation map along `C_*(Ω id)` is induced by `𝓕 ≅ id^* 𝓕`.** For a twisting cocycle
-`m` over the loop chains and a DG local system `𝓕` on `(Y, y₀)`, the continuation map of the
-Kronecker continuation cocycle from `m` to its image under `C_*(Ω id)`, followed by the
-identification of the twisted complexes of `m.map C_*(Ω id)` with coefficients in `𝓕` and of `m`
-with coefficients in `id^* 𝓕`, is the morphism of twisted complexes of `m` induced by the
-identification `𝓕 ≅ id^* 𝓕` of `TauCeti.DGLocalSystem.pullbackId`. -/
+/-- *The continuation map along $`C_*(\Omega\,\mathrm{id})` is induced by
+$`\mathcal{F} \cong \mathrm{id}^* \mathcal{F}`.* For a twisting cocycle {lean}`m` over the loop
+chains and a DG local system {lean}`𝓕` on $`(Y, y_0)`, the continuation map of the Kronecker
+continuation cocycle from {lean}`m` to its image under $`C_*(\Omega\,\mathrm{id})`, followed by the
+identification of the twisted complexes of $`\operatorname{map}_{C_*(\Omega\,\mathrm{id})}(m)` with
+coefficients in {lean}`𝓕` and of {lean}`m` with coefficients in $`\mathrm{id}^* \mathcal{F}`, is the
+morphism of twisted complexes of {lean}`m` induced by the identification
+$`\mathcal{F} \cong \mathrm{id}^* \mathcal{F}` of {name}`TauCeti.DGLocalSystem.pullbackId`. -/
 theorem continuationHom_ofEq_comp_twistedCochainComplexRestrictScalarsObjIso_inv
     (m : TwistingCocycle (R := R) (A := loopChainAlgebra Y y₀ R)
       (cubicalChainGrading (MooreLoopSpace Y y₀) R)

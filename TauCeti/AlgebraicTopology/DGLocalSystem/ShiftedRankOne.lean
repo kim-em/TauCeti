@@ -7,60 +7,75 @@ module
 
 public import TauCeti.Algebra.Homology.DG.Module.Right.Shift
 public import TauCeti.AlgebraicTopology.DGLocalSystem.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring with a rank-one local system placed in a nonzero degree
 
-A rank-one local system `L` on a pointed space `(B, b)` is the free module `R` in degree `0` on
-which a loop `γ` acts by a unit `ρ(γ)`, and the tensor product `𝓕 ⊗ L` of a DG local system with
-it is `TauCeti.RankOneLocalSystem.tensor`. Placing the generator of `L` in homological degree
-`-n` instead gives the shifted local system `L[n]`, with `C[n]_j = C_{j+n}`, and the tensor product
-`𝓕 ⊗ L[n]` (`TauCeti.RankOneLocalSystem.shiftedTensor`). An element `α ⊗ ℓ` with `α` of
-homological degree `p` has degree `p - n`; the differential is that of `𝓕`, since `L[n]` has none;
-and a cube `σ` of dimension `k` has to pass the generator of `L[n]` to act, so it acts by the
-Koszul sign `(-1)^(n k)` times its action `ρ(σ 0) σ` on `𝓕 ⊗ L`
-(`TauCeti.RankOneLocalSystem.shiftedTensorEquiv_op_smul_lof_ofCube`).
+A rank-one local system $`L` on a pointed space $`(B, b)` is the free module $`R` in degree $`0` on
+which a loop $`\gamma` acts by a unit $`\rho(\gamma)`, and the tensor product
+$`\mathcal{F} \otimes L` of a DG local system with it is {name}`TauCeti.RankOneLocalSystem.tensor`.
+Placing the generator of $`L` in homological degree $`-n` instead gives the shifted local system
+$`L[n]`, with $`C[n]_j = C_{j+n}`, and the tensor product $`\mathcal{F} \otimes L[n]`
+({forward}`TauCeti.RankOneLocalSystem.shiftedTensor`). An element $`\alpha \otimes \mathcal{l}` with
+$`\alpha` of homological degree $`p` has degree $`p - n`; the differential is that of
+$`\mathcal{F}`, since $`L[n]` has none; and a cube $`\sigma` of dimension $`k` has to pass the
+generator of $`L[n]` to act, so it acts by the Koszul sign $`(-1)^{n k}` times its action
+$`\rho(\sigma 0) \sigma` on $`\mathcal{F} \otimes L`
+({forward}`TauCeti.RankOneLocalSystem.shiftedTensorEquiv_op_smul_lof_ofCube`).
 
-This is the right shift `(𝓕 ⊗ L) ⊗ R[-n]` of `TauCeti.DGRightModuleCat.rightShift`, read in the
-cohomological grading `C^{-j} = C_j` of DG local systems. Exchanging the two suspensions compares
-it with the shift `(𝓕 ⊗ L)[n]`, whose differential is `(-1)^n d`
-(`TauCeti.RankOneLocalSystem.shiftedTensorIsoShift`): on `α ⊗ ℓ` with `α` of homological degree
-`p` the comparison is multiplication by `(-1)^(n p)`
-(`TauCeti.RankOneLocalSystem.shiftEquiv_shiftedTensorIsoShift_hom_app_of_mem`), natural in `𝓕`.
+This is the right shift $`(\mathcal{F} \otimes L) \otimes R[-n]` of
+{name}`TauCeti.DGRightModuleCat.rightShift`, read in the cohomological grading $`C^{-j} = C_j` of DG
+local systems. Exchanging the two suspensions compares it with the shift
+$`(\mathcal{F} \otimes L)[n]`, whose differential is $`(-1)^n d`
+({forward}`TauCeti.RankOneLocalSystem.shiftedTensorIsoShift`): on $`\alpha \otimes \mathcal{l}` with
+$`\alpha` of homological degree $`p` the comparison is multiplication by $`(-1)^{n p}`
+({forward}`TauCeti.RankOneLocalSystem.shiftEquiv_shiftedTensorIsoShift_hom_app_of_mem`), natural in
+$`\mathcal{F}`.
 
-For odd `n` the Koszul factor cannot be dropped in general. The identity `α ⊗ ℓ ↦ α ⊗ ℓ` is a
-morphism of DG local systems `𝓕 ⊗ L[n] ⟶ (𝓕 ⊗ L)[n]` exactly when `(-1)^n d = d` on `𝓕` and
-every cube `σ` of dimension `k` acts on `𝓕` as `(-1)^(n k) σ` does
-(`TauCeti.RankOneLocalSystem.exists_hom_eq_shiftedTensorEquiv_iff`). For odd `n`, over a ground
-ring with `2 ≠ 0`, this fails already for the regular DG local system `C_*(Ω_b B; R)`
-(`TauCeti.RankOneLocalSystem.not_exists_hom_eq_shiftedTensorEquiv_regular`): the `1`-chain of the
-constant loops of durations in `[0, 1]` has homological degree `1`, where the Koszul factor
-`(-1)^n` is `-1`, and its boundary is not killed by `2`, so the identity does not commute with the
-differentials.
+For odd $`n` the Koszul factor cannot be dropped in general. The identity
+$`\alpha \otimes \mathcal{l} \mapsto \alpha \otimes \mathcal{l}` is a morphism of DG local systems
+$`\mathcal{F} \otimes L[n] \longrightarrow (\mathcal{F} \otimes L)[n]` exactly when $`(-1)^n d = d`
+on $`\mathcal{F}` and every cube $`\sigma` of dimension $`k` acts on $`\mathcal{F}` as
+$`(-1)^{n k} \sigma` does
+({forward}`TauCeti.RankOneLocalSystem.exists_hom_eq_shiftedTensorEquiv_iff`). For odd $`n`, over a
+ground ring with $`2 \ne 0`, this fails already for the regular DG local system
+$`C_*(\Omega_b B; R)`
+({forward}`TauCeti.RankOneLocalSystem.not_exists_hom_eq_shiftedTensorEquiv_regular`): the $`1`-chain
+of the constant loops of durations in $`[0, 1]` has homological degree $`1`, where the Koszul factor
+$`(-1)^n` is $`-1`, and its boundary is not killed by $`2`, so the identity does not commute with
+the differentials.
 
-In the Viterbo isomorphism of Barraud–Damian–Humilière–Oancea for a closed `n`-manifold `Q`, the
-graded twist is `η_gr = η₀[n]` for a degree-zero twist `η₀` on the free loop space, and this
-comparison is the identification `𝓕 ⊗ η_gr ≅ (𝓕 ⊗ η₀)[n]`, with its Koszul factor, between the
-twisted coefficients written with the graded twist and the shifted ones written with `η₀`.
+In the Viterbo isomorphism of Barraud–Damian–Humilière–Oancea for a closed $`n`-manifold $`Q`, the
+graded twist is $`\eta_{gr} = \eta_0[n]` for a degree-zero twist $`\eta_0` on the free loop space,
+and this comparison is the identification
+$`\mathcal{F} \otimes \eta_{gr} \cong (\mathcal{F} \otimes \eta_0)[n]`, with its Koszul factor,
+between the twisted coefficients written with the graded twist and the shifted ones written with
+$`\eta_0`.
 
 ## Main definitions
 
-* `TauCeti.RankOneLocalSystem.shiftedTensor`: `𝓕 ⊗ L[n]`.
-* `TauCeti.RankOneLocalSystem.shiftedTensorEquiv`: its underlying module is that of `𝓕`.
-* `TauCeti.RankOneLocalSystem.shiftedTensorIsoShift`: `𝓕 ⊗ L[n] ≅ (𝓕 ⊗ L)[n]`, natural in `𝓕`.
+* {forward}`TauCeti.RankOneLocalSystem.shiftedTensor`: $`\mathcal{F} \otimes L[n]`.
+* {forward}`TauCeti.RankOneLocalSystem.shiftedTensorEquiv`: its underlying module is that of
+  $`\mathcal{F}`.
+* {forward}`TauCeti.RankOneLocalSystem.shiftedTensorIsoShift`:
+  $`\mathcal{F} \otimes L[n] \cong (\mathcal{F} \otimes L)[n]`, natural in $`\mathcal{F}`.
 
 ## Main results
 
-* `TauCeti.RankOneLocalSystem.shiftedTensorEquiv_op_smul_lof_ofCube`: a cube of dimension `k`
-  acts on `𝓕 ⊗ L[n]` by `(-1)^(n k) ρ(σ 0) σ`.
-* `TauCeti.RankOneLocalSystem.shiftEquiv_shiftedTensorIsoShift_hom_app_of_mem`: on an element of
-  homological degree `p` of `𝓕`, the comparison is multiplication by `(-1)^(n p)`, and
-  `TauCeti.RankOneLocalSystem.shiftedTensorEquiv_shiftedTensorIsoShift_inv_app_of_mem`, the same
-  for its inverse.
-* `TauCeti.RankOneLocalSystem.exists_hom_eq_shiftedTensorEquiv_iff`: the comparison without the
-  Koszul factor is a morphism only when the Koszul signs act trivially on `𝓕`.
-* `TauCeti.RankOneLocalSystem.not_exists_hom_eq_shiftedTensorEquiv_regular`: for odd `n` and
-  `2 ≠ 0` it is not a morphism on the regular DG local system.
+* {forward}`TauCeti.RankOneLocalSystem.shiftedTensorEquiv_op_smul_lof_ofCube`: a cube of dimension
+  $`k` acts on $`\mathcal{F} \otimes L[n]` by $`(-1)^{n k} \rho(\sigma 0) \sigma`.
+* {forward}`TauCeti.RankOneLocalSystem.shiftEquiv_shiftedTensorIsoShift_hom_app_of_mem`: on an
+  element of homological degree $`p` of $`\mathcal{F}`, the comparison is multiplication by
+  $`(-1)^{n p}`, and
+  {forward}`TauCeti.RankOneLocalSystem.shiftedTensorEquiv_shiftedTensorIsoShift_inv_app_of_mem`, the
+  same for its inverse.
+* {forward}`TauCeti.RankOneLocalSystem.exists_hom_eq_shiftedTensorEquiv_iff`: the comparison without
+  the Koszul factor is a morphism only when the Koszul signs act trivially on $`\mathcal{F}`.
+* {forward}`TauCeti.RankOneLocalSystem.not_exists_hom_eq_shiftedTensorEquiv_regular`: for odd $`n`
+  and $`2 \ne 0` it is not a morphism on the regular DG local system.
 
 ## References
 
@@ -81,36 +96,37 @@ universe uM
 variable {B : Type*} [TopologicalSpace B] {b : B} {R : Type*} [CommRing R]
   (L : RankOneLocalSystem B b R)
 
-/-- **The tensor product with a shifted rank-one local system** `𝓕 ⊗ L[n]`, with the generator of
-`L` in homological degree `-n`: the right shift by `-n` of `𝓕 ⊗ L` in the cohomological grading. -/
+/-- *The tensor product with a shifted rank-one local system* $`\mathcal{F} \otimes L[n]`, with the
+generator of {lean}`L` in homological degree $`-n`: the right shift by $`-n` of
+$`\mathcal{F} \otimes L` in the cohomological grading. -/
 abbrev shiftedTensor (n : ℤ) : DGLocalSystem.{uM} B b R ⥤ DGLocalSystem.{uM} B b R :=
   L.tensor ⋙ DGRightModuleCat.rightShiftFunctor (-n)
 
-/-- The underlying module of `𝓕 ⊗ L[n]` over the ground ring is that of `𝓕`, through
-`α ⊗ ℓ ↦ α`. -/
+/-- The underlying module of $`\mathcal{F} \otimes L[n]` over the ground ring is that of {lean}`𝓕`,
+through $`\alpha \otimes \mathcal{l} \mapsto \alpha`. -/
 -- The source is `(L.shiftedTensor n).obj 𝓕` in simp-normal form, so that the characteristic
 -- lemmas below can be simp lemmas.
 def shiftedTensorEquiv (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R) :
     (L.tensor.obj 𝓕).rightShift (-n) ≃ₗ[R] 𝓕 :=
   ((L.tensor.obj 𝓕).rightShiftEquiv (-n)).trans (DGRightModuleCat.restrictScalarsEquiv L.twist 𝓕)
 
-/-- `shiftedTensorEquiv` first forgets the right shift of `𝓕 ⊗ L`, then the restriction of
-scalars along the twist. -/
+/-- {name}`shiftedTensorEquiv` first forgets the right shift of $`\mathcal{F} \otimes L`, then the
+restriction of scalars along the twist. -/
 theorem shiftedTensorEquiv_apply (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R)
     (x : (L.tensor.obj 𝓕).rightShift (-n)) :
     L.shiftedTensorEquiv n 𝓕 x =
       DGRightModuleCat.restrictScalarsEquiv L.twist 𝓕 ((L.tensor.obj 𝓕).rightShiftEquiv (-n) x) :=
   (rfl)
 
-/-- The inverse of `shiftedTensorEquiv` composes the inverses in the opposite order. -/
+/-- The inverse of {name}`shiftedTensorEquiv` composes the inverses in the opposite order. -/
 theorem shiftedTensorEquiv_symm_apply (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R) (y : 𝓕) :
     (L.shiftedTensorEquiv n 𝓕).symm y =
       ((L.tensor.obj 𝓕).rightShiftEquiv (-n)).symm
         ((DGRightModuleCat.restrictScalarsEquiv L.twist 𝓕).symm y) :=
   (rfl)
 
-/-- An element of `𝓕 ⊗ L[n]` has cohomological degree `q` exactly when the corresponding element
-of `𝓕` has degree `q - n`. -/
+/-- An element of $`\mathcal{F} \otimes L[n]` has cohomological degree {lean}`q` exactly when the
+corresponding element of {lean}`𝓕` has degree $`q - n`. -/
 @[simp]
 theorem shiftedTensorEquiv_mem_grading_iff (n q : ℤ) (𝓕 : DGLocalSystem.{uM} B b R)
     (x : (L.tensor.obj 𝓕).rightShift (-n)) :
@@ -120,7 +136,7 @@ theorem shiftedTensorEquiv_mem_grading_iff (n q : ℤ) (𝓕 : DGLocalSystem.{uM
   rw [DGRightModuleCat.mem_restrictScalars_obj_grading, ← sub_eq_add_neg] at hx
   rwa [shiftedTensorEquiv_apply]
 
-/-- The differential of `𝓕 ⊗ L[n]` is that of `𝓕`, with no sign. -/
+/-- The differential of $`\mathcal{F} \otimes L[n]` is that of {lean}`𝓕`, with no sign. -/
 @[simp]
 theorem shiftedTensorEquiv_differential (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R)
     (x : (L.tensor.obj 𝓕).rightShift (-n)) :
@@ -130,8 +146,8 @@ theorem shiftedTensorEquiv_differential (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b
   exact (congrArg _ ((L.tensor.obj 𝓕).rightShiftEquiv_differential (-n) x)).trans
     (DGRightModuleCat.restrictScalarsEquiv_differential L.twist 𝓕 _)
 
-/-- **The action on `𝓕 ⊗ L[n]`**: a cube `σ` of dimension `k` acts by the Koszul sign
-`(-1)^(n k)` times `ρ(σ 0)` times its action on `𝓕`. -/
+/-- *The action on $`\mathcal{F} \otimes L[n]`*: a cube {lean}`σ` of dimension {lean}`k` acts by the
+Koszul sign $`(-1)^{n k}` times $`\rho(\sigma 0)` times its action on {lean}`𝓕`. -/
 theorem shiftedTensorEquiv_op_smul_lof_ofCube (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R) {k : ℕ}
     (σ : SingularCube (MooreLoopSpace B b) k) (x : (L.shiftedTensor n).obj 𝓕) :
     L.shiftedTensorEquiv n 𝓕 (op (cubicalChainLof (MooreLoopSpace B b) R k
@@ -143,30 +159,32 @@ theorem shiftedTensorEquiv_op_smul_lof_ofCube (n : ℤ) (𝓕 : DGLocalSystem.{u
     DGRightModuleCat.rightShiftEquiv_op_smul_of_mem _ _ (cubicalChainLof_mem _ _ _),
     map_zsmul_unit, tensor_smul_lof_ofCube, neg_mul_neg]
 
-/-- **Exchanging the suspensions** `𝓕 ⊗ L[n] ≅ (𝓕 ⊗ L)[n]`, natural in `𝓕`: on `α ⊗ ℓ` with `α`
-of homological degree `p` it is multiplication by the Koszul sign `(-1)^(n p)`. -/
+/-- *Exchanging the suspensions* $`\mathcal{F} \otimes L[n] \cong (\mathcal{F} \otimes L)[n]`,
+natural in $`\mathcal{F}`: on $`\alpha \otimes \mathcal{l}` with $`\alpha` of homological degree
+$`p` it is multiplication by the Koszul sign $`(-1)^{n p}`. -/
 def shiftedTensorIsoShift (n : ℤ) :
     L.shiftedTensor.{uM} n ≅ L.tensor ⋙ DGRightModuleCat.shiftFunctor (-n) :=
   Functor.isoWhiskerLeft L.tensor (DGRightModuleCat.rightShiftFunctorIsoShiftFunctor (-n))
 
-/-- The component of `shiftedTensorIsoShift` at `𝓕` is the exchange of the suspensions of
-`𝓕 ⊗ L`. -/
+/-- The component of {name}`shiftedTensorIsoShift` at {lean}`𝓕` is the exchange of the suspensions
+of $`\mathcal{F} \otimes L`. -/
 @[simp]
 theorem shiftedTensorIsoShift_hom_app (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R) :
     (L.shiftedTensorIsoShift n).hom.app 𝓕 = ((L.tensor.obj 𝓕).rightShiftIsoShift (-n)).hom := by
   rw [shiftedTensorIsoShift, Functor.isoWhiskerLeft_hom, Functor.whiskerLeft_app,
     DGRightModuleCat.rightShiftFunctorIsoShiftFunctor_hom_app]
 
-/-- The inverse component of `shiftedTensorIsoShift` at `𝓕` is the inverse exchange of the
-suspensions of `𝓕 ⊗ L`. -/
+/-- The inverse component of {name}`shiftedTensorIsoShift` at {lean}`𝓕` is the inverse exchange of
+the suspensions of $`\mathcal{F} \otimes L`. -/
 @[simp]
 theorem shiftedTensorIsoShift_inv_app (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R) :
     (L.shiftedTensorIsoShift n).inv.app 𝓕 = ((L.tensor.obj 𝓕).rightShiftIsoShift (-n)).inv := by
   rw [shiftedTensorIsoShift, Functor.isoWhiskerLeft_inv, Functor.whiskerLeft_app,
     DGRightModuleCat.rightShiftFunctorIsoShiftFunctor_inv_app]
 
-/-- **The Koszul factor** of `𝓕 ⊗ L[n] ≅ (𝓕 ⊗ L)[n]`: on `α ⊗ ℓ` with `α` of homological degree
-`p`, that is of cohomological degree `-p`, it is multiplication by `(-1)^(n p)`. -/
+/-- *The Koszul factor* of $`\mathcal{F} \otimes L[n] \cong (\mathcal{F} \otimes L)[n]`: on
+$`\alpha \otimes \mathcal{l}` with $`\alpha` of homological degree {lean}`p`, that is of
+cohomological degree $`-p`, it is multiplication by $`(-1)^{n p}`. -/
 theorem shiftEquiv_shiftedTensorIsoShift_hom_app_of_mem (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R)
     {p : ℤ} {x : (L.shiftedTensor n).obj 𝓕} (hx : L.shiftedTensorEquiv n 𝓕 x ∈ 𝓕.grading (-p)) :
     DGRightModuleCat.restrictScalarsEquiv L.twist 𝓕
@@ -179,8 +197,9 @@ theorem shiftEquiv_shiftedTensorIsoShift_hom_app_of_mem (n : ℤ) (𝓕 : DGLoca
     DGRightModuleCat.shiftEquiv_rightShiftIsoShift_hom_apply_of_mem _ _ hx', map_zsmul_unit,
     neg_mul_neg, shiftedTensorEquiv_apply]
 
-/-- The Koszul factor of the inverse `(𝓕 ⊗ L)[n] ≅ 𝓕 ⊗ L[n]`: on `α ⊗ ℓ` with `α` of homological
-degree `p`, it is again multiplication by `(-1)^(n p)`. -/
+/-- The Koszul factor of the inverse $`(\mathcal{F} \otimes L)[n] \cong \mathcal{F} \otimes L[n]`:
+on $`\alpha \otimes \mathcal{l}` with $`\alpha` of homological degree {lean}`p`, it is again
+multiplication by $`(-1)^{n p}`. -/
 theorem shiftedTensorEquiv_shiftedTensorIsoShift_inv_app_of_mem (n : ℤ)
     (𝓕 : DGLocalSystem.{uM} B b R) {p : ℤ}
     {x : (L.tensor ⋙ DGRightModuleCat.shiftFunctor (-n)).obj 𝓕}
@@ -195,8 +214,9 @@ theorem shiftedTensorEquiv_shiftedTensorIsoShift_inv_app_of_mem (n : ℤ)
     DGRightModuleCat.rightShiftEquiv_rightShiftIsoShift_inv_apply_of_mem _ _ hx', map_zsmul_unit,
     neg_mul_neg]
 
-/-- Read in `𝓕`, the Koszul twist by `-n` of a cube `σ` of dimension `k` acts on `𝓕 ⊗ L` by the
-sign `(-1)^(n k)` times `ρ(σ 0)` times the action of `σ` on `𝓕`. -/
+/-- Read in {lean}`𝓕`, the Koszul twist by $`-n` of a cube {lean}`σ` of dimension {lean}`k` acts on
+$`\mathcal{F} \otimes L` by the sign $`(-1)^{n k}` times $`\rho(\sigma 0)` times the action of
+{lean}`σ` on {lean}`𝓕`. -/
 private theorem restrictScalarsEquiv_koszulTwist_smul (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R)
     {k : ℕ} (σ : SingularCube (MooreLoopSpace B b) k) (y : L.tensor.obj 𝓕) :
     DGRightModuleCat.restrictScalarsEquiv L.twist 𝓕
@@ -210,10 +230,12 @@ private theorem restrictScalarsEquiv_koszulTwist_smul (n : ℤ) (𝓕 : DGLocalS
   rw [InternalGrading.koszulTwistAlgEquiv_apply_of_mem _ _ (cubicalChainLof_mem _ _ _),
     neg_mul_neg, op_smul, smul_assoc, map_zsmul_unit, tensor_smul_lof_ofCube, smul_comm]
 
-/-- **When the Koszul factor of `𝓕 ⊗ L[n] ≅ (𝓕 ⊗ L)[n]` can be dropped**: the identity
-`α ⊗ ℓ ↦ α ⊗ ℓ` is a morphism of DG local systems from `𝓕 ⊗ L[n]` to `(𝓕 ⊗ L)[n]` exactly when
-`(-1)^n d = d` on `𝓕` and every cube `σ` of dimension `k` acts on `𝓕` as `(-1)^(n k) σ` does. For
-odd `n` the first condition says that `2 d = 0` on `𝓕`. -/
+/-- *When the Koszul factor of $`\mathcal{F} \otimes L[n] \cong (\mathcal{F} \otimes L)[n]` can be
+dropped*: the identity $`\alpha \otimes \mathcal{l} \mapsto \alpha \otimes \mathcal{l}` is a
+morphism of DG local systems from $`\mathcal{F} \otimes L[n]` to $`(\mathcal{F} \otimes L)[n]`
+exactly when $`(-1)^n d = d` on {lean}`𝓕` and every cube $`\sigma` of dimension $`k` acts on
+{lean}`𝓕` as $`(-1)^{n k} \sigma` does. For odd {lean}`n` the first condition says that $`2 d = 0`
+on {lean}`𝓕`. -/
 theorem exists_hom_eq_shiftedTensorEquiv_iff (n : ℤ) (𝓕 : DGLocalSystem.{uM} B b R) :
     (∃ f : (L.shiftedTensor n).obj 𝓕 ⟶ (L.tensor ⋙ DGRightModuleCat.shiftFunctor (-n)).obj 𝓕,
         ∀ x, DGRightModuleCat.restrictScalarsEquiv L.twist 𝓕
@@ -246,7 +268,7 @@ theorem exists_hom_eq_shiftedTensorEquiv_iff (n : ℤ) (𝓕 : DGLocalSystem.{uM
     refine e.injective ?_
     rw [restrictScalarsEquiv_koszulTwist_smul, tensor_smul_lof_ofCube, hs]
 
-/-- The `1`-cube of the constant loops of durations `t ∈ [0, 1]`. -/
+/-- The $`1`-cube of the constant loops of durations $`t \in [0, 1]`. -/
 private def constLoopCube : SingularCube (MooreLoopSpace B b) 1 :=
   ⟨fun t ↦ MooreLoopSpace.constOfLength b (unitInterval.toNNReal (t 0)), by fun_prop⟩
 
@@ -254,8 +276,8 @@ private theorem constLoopCube_apply (t : Fin 1 → unitInterval) :
     constLoopCube (b := b) t = MooreLoopSpace.constOfLength b (unitInterval.toNNReal (t 0)) :=
   (rfl)
 
-/-- The boundary of the constant-loop `1`-cube is `[const₀] - [const₁]`, where `const₀` is the
-unit loop, written as a formal combination of points. -/
+/-- The boundary of the constant-loop $`1`-cube is $`[\mathrm{const}_0] - [\mathrm{const}_1]`, where
+$`\mathrm{const}_0` is the unit loop, written as a formal combination of points. -/
 private theorem zeroEquiv_boundary_ofCube_constLoopCube :
     NormalizedCubicalChain.zeroEquiv (MooreLoopSpace B b) R
         (NormalizedCubicalChain.boundary (MooreLoopSpace B b) R 0
@@ -263,11 +285,12 @@ private theorem zeroEquiv_boundary_ofCube_constLoopCube :
       Finsupp.single 1 1 - Finsupp.single (MooreLoopSpace.constOfLength b 1) 1 := by
   simp [NormalizedCubicalChain.boundary_ofCube, SingularCube.face_eq_point, constLoopCube_apply]
 
-/-- **On the loop chains the identity is not a comparison.** For odd `n`, over a ground ring in
-which `2 ≠ 0`, the identity `α ⊗ ℓ ↦ α ⊗ ℓ` is not a morphism of DG local systems from
-`𝓕 ⊗ L[n]` to `(𝓕 ⊗ L)[n]` for the regular DG local system `𝓕 = C_*(Ω_b B; R)`: the `1`-chain
-of the constant loops of durations `t ∈ [0, 1]` has homological degree `1`, where the Koszul
-factor is `-1`, and its boundary `[const₀] - [const₁]` is not fixed by `(-1)^n = -1`. -/
+/-- *On the loop chains the identity is not a comparison.* For odd {lean}`n`, over a ground ring in
+which $`2 \ne 0`, the identity $`\alpha \otimes \mathcal{l} \mapsto \alpha \otimes \mathcal{l}` is
+not a morphism of DG local systems from $`\mathcal{F} \otimes L[n]` to $`(\mathcal{F} \otimes L)[n]`
+for the regular DG local system $`\mathcal{F} = C_*(\Omega_b B; R)`: the $`1`-chain of the constant
+loops of durations $`t \in [0, 1]` has homological degree $`1`, where the Koszul factor is $`-1`,
+and its boundary $`[\mathrm{const}_0] - [\mathrm{const}_1]` is not fixed by $`(-1)^n = -1`. -/
 theorem not_exists_hom_eq_shiftedTensorEquiv_regular {n : ℤ} (hn : Odd n) (h2 : (2 : R) ≠ 0) :
     ¬ ∃ f : (L.shiftedTensor n).obj
           (DGRightModuleCat.of (loopChain_isDGAlgebra B b R).isDGRightModule) ⟶

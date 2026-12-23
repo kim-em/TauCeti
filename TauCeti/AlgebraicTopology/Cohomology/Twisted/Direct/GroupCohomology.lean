@@ -11,68 +11,77 @@ public import TauCeti.AlgebraicTopology.Singular.Coinvariants
 public import TauCeti.AlgebraicTopology.Singular.ModuleChains.Resolution
 public import TauCeti.AlgebraicTopology.Singular.Transfer.PermutationLocalSystem
 public import TauCeti.RepresentationTheory.Homological.GroupCohomology.Resolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local-coefficient cohomology of the base of a contractible free cover is group cohomology
 
-Let `p : E ⟶ B` be the quotient covering map of an action of a group `G` on `E`, in the sense of
-Mathlib's `IsQuotientCoveringMap`, let `k` be a commutative ring, and let `A` be a `k`-linear
-representation of `G`. The direct singular cochain complex
-`TauCeti.LocalCoefficientSystem.cochainComplex` of `B` with coefficients in the associated local
-system `L_A = hG.associatedLocalSystem k A` assigns to each singular `n`-simplex of `B` an element
-of the fibre of `L_A` at its initial vertex, without dualizing `A`.
+Let $`p : E \longrightarrow B` be the quotient covering map of an action of a group $`G` on $`E`, in
+the sense of Mathlib's {name}`IsQuotientCoveringMap`, let $`k` be a commutative ring, and let $`A`
+be a $`k`-linear representation of $`G`. The direct singular cochain complex
+{name}`TauCeti.LocalCoefficientSystem.cochainComplex` of $`B` with coefficients in the associated
+local system $`L_A` given by {name}`IsQuotientCoveringMap.associatedLocalSystem` for the covering
+hG, $`k` and $`A` assigns to each singular $`n`-simplex of $`B` an element of the fibre of $`L_A` at
+its initial vertex, without dualizing $`A`.
 
-Pulling a direct cochain of `B` back along `p` and applying the canonical trivialization
-`IsQuotientCoveringMap.associatedLocalSystemPullbackIso` on `E` assigns to each singular
-`n`-simplex `τ` of `E` an element of `A`, namely the coordinate of `c (p ∘ τ)` in the initial sheet
-of `τ`. Translating `τ` by `g : G` leaves `p ∘ τ` fixed and multiplies the sheet coordinate by
-`A.ρ g` (`IsQuotientCoveringMap.associatedLocalSystemFiberIso_hom_smul`), so the linear extension to
-singular chains of `E` is a morphism of representations `Cₙ(E; k) ⟶ A`. Conversely, every singular
-simplex of `B` lifts to `E` and any two lifts differ by an element of `G`, so every `G`-equivariant
-cochain on `E` descends uniquely to a direct cochain of `B` valued in `L_A`. This gives an
-isomorphism of cochain complexes (`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`):
+Pulling a direct cochain of $`B` back along $`p` and applying the canonical trivialization
+{name}`IsQuotientCoveringMap.associatedLocalSystemPullbackIso` on $`E` assigns to each singular
+$`n`-simplex $`\tau` of $`E` an element of $`A`, namely the coordinate of $`c (p \circ \tau)` in the
+initial sheet of $`\tau`. Translating $`\tau` by $`g : G` leaves $`p \circ \tau` fixed and
+multiplies the sheet coordinate by {name}`Rep.ρ` of $`A` at $`g`
+({name}`IsQuotientCoveringMap.associatedLocalSystemFiberIso_hom_smul`), so the linear extension to
+singular chains of $`E` is a morphism of representations $`C_n(E; k) \longrightarrow A`. Conversely,
+every singular simplex of $`B` lifts to $`E` and any two lifts differ by an element of $`G`, so
+every $`G`-equivariant cochain on $`E` descends uniquely to a direct cochain of $`B` valued in
+$`L_A`. This gives an isomorphism of cochain complexes
+({forward}`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`):
 
-`C•(B; L_A) ≅ Hom_G(C•(E; k), A)`.
+$`C^\bullet(B; L_A) \cong \operatorname{Hom}_G(C_\bullet(E; k), A)`.
 
-When `E` is contractible, its singular chains form a projective resolution of the trivial
-representation (`TauCeti.singularChainsResolution`), and composing with `groupCohomologyIso`
-identifies the direct local-coefficient cohomology of `B` with Mathlib's group cohomology of `A`
-(`IsQuotientCoveringMap.cohomologyIsoGroupCohomology`):
+When $`E` is contractible, its singular chains form a projective resolution of the trivial
+representation ({name}`TauCeti.singularChainsResolution`), and composing with
+{name}`groupCohomologyIso` identifies the direct local-coefficient cohomology of $`B` with Mathlib's
+group cohomology of $`A` ({forward}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology`):
 
-`Hⁿ(B; L_A) ≅ Hⁿ(G, A)`.
+$`H^n(B; L_A) \cong H^n(G, A)`.
 
-Unlike the fixed-value dual comparison `IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology`,
-this identification takes values in `A` itself rather than `Homₖ(A, N)`, and its compatibility with
-coefficient long exact sequences requires no projectivity or flatness assumption on the
-representations (`IsQuotientCoveringMap.cohomologyδ_comp_cohomologyIsoGroupCohomology_hom`).
+Unlike the fixed-value dual comparison
+{name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.GroupCohomology")}`IsQuotientCoveringMap.twistedCohomologyIsoGroupCohomology`,
+this identification takes values in $`A` itself rather than $`\operatorname{Hom}_k(A, N)`, and its
+compatibility with coefficient long exact sequences requires no projectivity or flatness assumption
+on the representations
+({forward}`IsQuotientCoveringMap.cohomologyδ_comp_cohomologyIsoGroupCohomology_hom`).
 
-Both the cochain isomorphism and the cohomology isomorphism are natural in the representation `A`.
+Both the cochain isomorphism and the cohomology isomorphism are natural in the representation $`A`.
 Contravariant functoriality and naturality along equivariant maps of quotient covers and arbitrary
-group homomorphisms are developed in `Cohomology/Twisted/Direct/EquivariantMap`.
+group homomorphisms are developed in the companion file on equivariant maps for direct twisted
+cohomology.
 
 ## Main definitions
 
-* `IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`: direct cochains of `B` valued in `L_A`
-  are isomorphic to `Hom_G(C•(E; k), A)`.
-* `IsQuotientCoveringMap.cohomologyIsoGroupCohomology`: for contractible `E`, the cohomology
-  `Hⁿ(B; L_A)` is Mathlib's `groupCohomology A n`.
+* {forward}`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj`: direct cochains of $`B` valued
+  in $`L_A` are isomorphic to $`\operatorname{Hom}_G(C_\bullet(E; k), A)`.
+* {forward}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology`: for contractible $`E`, the
+  cohomology $`H^n(B; L_A)` is Mathlib's $`\operatorname{groupCohomology}(A, n)`.
 
 ## Main results
 
-* `IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj_hom_f_simplexChain`,
-  `IsQuotientCoveringMap.cochainComplexEval_cochainComplexIsoLinearYonedaObj_inv_f`: explicit
-  sheet-coordinate formulas for the forward and inverse cochain comparisons.
-* `IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj_hom_naturality`,
-  `IsQuotientCoveringMap.cohomologyIsoGroupCohomology_hom_naturality`: naturality in the
+* {forward}`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj_hom_f_simplexChain`,
+  {forward}`IsQuotientCoveringMap.cochainComplexEval_cochainComplexIsoLinearYonedaObj_inv_f`:
+  explicit sheet-coordinate formulas for the forward and inverse cochain comparisons.
+* {forward}`IsQuotientCoveringMap.cochainComplexIsoLinearYonedaObj_hom_naturality`,
+  {forward}`IsQuotientCoveringMap.cohomologyIsoGroupCohomology_hom_naturality`: naturality in the
   coefficient representation.
-* `IsQuotientCoveringMap.cohomologyδ_comp_cohomologyIsoGroupCohomology_hom`,
-  `IsQuotientCoveringMap.groupCohomology_δ_comp_cohomologyIsoGroupCohomology_inv`: compatibility
-  with the coefficient connecting maps, with no projectivity hypothesis.
+* {forward}`IsQuotientCoveringMap.cohomologyδ_comp_cohomologyIsoGroupCohomology_hom`,
+  {forward}`IsQuotientCoveringMap.groupCohomology_δ_comp_cohomologyIsoGroupCohomology_inv`:
+  compatibility with the coefficient connecting maps, with no projectivity hypothesis.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, GTM 87, Springer, 1982, Sections II.4 and III.1.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, GTM 87, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H.
 -/
 
 public section
@@ -90,15 +99,15 @@ variable {E B : _root_.TopCat.{u}} {p : E ⟶ B} {G : Type u} [Group G] [MulActi
   (hG : IsQuotientCoveringMap p G) (k : Type u) [CommRing k] (A : Rep.{u} k G)
 
 /-- Pullback of direct cochains to the covering space followed by the canonical sheet
-trivialization into the constant coefficient system with fibre `A`. -/
+trivialization into the constant coefficient system with fibre {lean}`A`. -/
 private def pullbackTrivialize :
     (hG.associatedLocalSystem k A).cochainComplex ⟶
       ((constantFunctor E).obj (ModuleCat.of k A)).cochainComplex :=
   cochainComplexPullback p (hG.associatedLocalSystem k A) ≫
     cochainComplexCoefficientMap (hG.associatedLocalSystemPullbackIso k A).hom
 
-/-- Evaluating a pulled-back and trivialized cochain on a simplex `τ` of `E`, typed directly in the
-underlying module `A`. -/
+/-- Evaluating a pulled-back and trivialized cochain on a simplex {lean}`τ` of {lean}`E`, typed
+directly in the underlying module {lean}`A`. -/
 private def pullbackTrivializeAt (n : ℕ) (τ : (_root_.TopCat.toSSet.obj E) _⦋n⦌) :
     (hG.associatedLocalSystem k A).cochainComplex.X n →ₗ[k] A where
   toFun c := cochainComplexEval ((constantFunctor E).obj (ModuleCat.of k A)) n τ
@@ -113,8 +122,8 @@ private def pullbackTrivializeAt (n : ℕ) (τ : (_root_.TopCat.toSSet.obj E) _�
     -- multiplication on `A` by definition.
     rfl
 
-/-- Evaluating a pulled-back and trivialized cochain on a simplex `τ` of `E` reads the coordinate
-of `c (p ∘ τ)` in the initial sheet of `τ`. -/
+/-- Evaluating a pulled-back and trivialized cochain on a simplex {lean}`τ` of {lean}`E` reads the
+coordinate of $`c (p \circ \tau)` in the initial sheet of {lean}`τ`. -/
 private lemma pullbackTrivializeAt_apply (n : ℕ)
     (c : (hG.associatedLocalSystem k A).cochainComplex.X n)
     (τ : (_root_.TopCat.toSSet.obj E) _⦋n⦌) :
@@ -129,8 +138,8 @@ private lemma pullbackTrivializeAt_apply (n : ℕ)
   -- definition.
   rfl
 
-/-- Sheet coordinates on equal base simplices transform by `A.ρ g` when the sheet is translated
-by `g`. -/
+/-- Sheet coordinates on equal base simplices transform by {lean}`A.ρ g` when the sheet is
+translated by {lean}`g`. -/
 private lemma fiberIso_hom_eval_smul {n : ℕ}
     {σ₁ σ₀ : (_root_.TopCat.toSSet.obj B) _⦋n⦌} (hσ : σ₁ = σ₀)
     (e₁ : p ⁻¹' {(initialVertex σ₁).as}) (e₀ : p ⁻¹' {(initialVertex σ₀).as})
@@ -147,7 +156,8 @@ private lemma fiberIso_hom_eval_smul {n : ℕ}
     (congrArg ModuleCat.Hom.hom
       (hG.associatedLocalSystemFiberIso_hom_smul k A (x := initialVertex σ₁) e₀ g)) _
 
-/-- Translating a simplex `τ` of `E` by `g` multiplies its trivialized cochain value by `A.ρ g`. -/
+/-- Translating a simplex {lean}`τ` of {lean}`E` by {lean}`g` multiplies its trivialized cochain
+value by {lean}`A.ρ g`. -/
 private lemma pullbackTrivializeAt_smul_simplex (n : ℕ)
     (c : (hG.associatedLocalSystem k A).cochainComplex.X n) (g : G)
     (τ : (_root_.TopCat.toSSet.obj E) _⦋n⦌) :
@@ -160,7 +170,8 @@ private lemma pullbackTrivializeAt_smul_simplex (n : ℕ)
     (initialSheet (g • τ)) (initialSheet τ) g ?_ c
   simp [toSSetObj_smul_def, simplexMap_app]
 
-/-- The `G`-equivariant cochain `Cₙ(E; k) ⟶ A` associated to a direct cochain `c` of `B`. -/
+/-- The {lean}`G`-equivariant cochain $`C_n(E; k) \longrightarrow A` associated to a direct cochain
+{lean}`c` of {lean}`B`. -/
 private def cochainToRepHom (n : ℕ)
     (c : (hG.associatedLocalSystem k A).cochainComplex.X n) :
     haveI := hG.toContinuousConstSMul
@@ -173,8 +184,8 @@ private def cochainToRepHom (n : ℕ)
           chainsDesc_simplexChain, one_smul]
         exact pullbackTrivializeAt_smul_simplex hG k A n c g τ }
 
-/-- The forward degree-`n` linear map from direct cochains of `B` to `G`-equivariant cochains of
-`E`. -/
+/-- The forward degree-{lean}`n` linear map from direct cochains of {lean}`B` to
+{lean}`G`-equivariant cochains of {lean}`E`. -/
 private def cochainToRepLinearMap (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     (hG.associatedLocalSystem k A).cochainComplex.X n →ₗ[k]
@@ -191,7 +202,7 @@ private def cochainToRepLinearMap (n : ℕ) :
       singularChains_linearMap_ext fun τ ↦ ?_
     simp [cochainToRepHom, Rep.smul_hom]
 
-/-- Evaluating `cochainToRepLinearMap` on a simplex chain reads the sheet coordinate at the
+/-- Evaluating {name}`cochainToRepLinearMap` on a simplex chain reads the sheet coordinate at the
 initial vertex. -/
 private lemma cochainToRepLinearMap_simplexChain (n : ℕ)
     (c : (hG.associatedLocalSystem k A).cochainComplex.X n)
@@ -206,16 +217,17 @@ private lemma cochainToRepLinearMap_simplexChain (n : ℕ)
     Rep.hom_ofHom, Representation.IntertwiningMap.coe_mk, chainsDesc_simplexChain,
     pullbackTrivializeAt_apply]
 
-/-- The initial sheet of the chosen lift of a base simplex `σ` lies in the fibre over the initial
-vertex of `σ`. -/
+/-- The initial sheet of the chosen lift of a base simplex {name}`σ` lies in the fibre over the
+initial vertex of {name}`σ`. -/
 private def chosenLiftSheet (n : ℕ) (σ : (_root_.TopCat.toSSet.obj B) _⦋n⦌) :
     p ⁻¹' {(initialVertex σ).as} :=
   ⟨(initialVertex (hG.toSSet_map_app_surjective _ σ).choose).as,
     congrArg (fun ρ ↦ (initialVertex ρ).as)
       (hG.toSSet_map_app_surjective (Opposite.op ⦋n⦌) σ).choose_spec⟩
 
-/-- Descending a `G`-equivariant cochain `u : Cₙ(E; k) ⟶ A` to a direct cochain of `B` by
-evaluating `u` on a chosen lift of each base simplex and inserting into its initial sheet. -/
+/-- Descending a {lean}`G`-equivariant cochain $`u : C_n(E; k) \longrightarrow A` to a direct
+cochain of {lean}`B` by evaluating $`u` on a chosen lift of each base simplex and inserting into its
+initial sheet. -/
 private def repHomToCochain (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     (Rep.of (singularChainsRepresentation k E G n) ⟶ A) →ₗ[k]
@@ -240,8 +252,9 @@ private def repHomToCochain (n : ℕ) :
       RingHom.id_apply, Rep.smul_hom, Representation.IntertwiningMap.coe_smul, Pi.smul_apply,
       map_smul]
 
-/-- On the image `p ∘ τ` of any simplex `τ` of `E`, the descended cochain takes the value of `u`
-on `τ` inserted into the initial sheet of `τ`, independently of the chosen lift. -/
+/-- On the image $`p \circ \tau` of any simplex {lean}`τ` of {lean}`E`, the descended cochain takes
+the value of {lean}`u` on {lean}`τ` inserted into the initial sheet of {lean}`τ`, independently of
+the chosen lift. -/
 private lemma repHomToCochain_eval_map_p (n : ℕ)
     (u : haveI := hG.toContinuousConstSMul; Rep.of (singularChainsRepresentation k E G n) ⟶ A)
     (τ : (_root_.TopCat.toSSet.obj E) _⦋n⦌) :
@@ -276,8 +289,8 @@ private lemma repHomToCochain_eval_map_p (n : ℕ)
     (A.ρ g (u.hom (simplexChain τ 1)))
   exact hinv.trans (by rw [ModuleCat.comp_apply, ModuleCat.ofHom_apply, A.ρ.inv_self_apply])
 
-/-- The degree-`n` linear equivalence between direct cochains of `B` valued in `L_A` and
-`G`-equivariant cochains of `E` valued in `A`. -/
+/-- The degree-{lean}`n` linear equivalence between direct cochains of {lean}`B` valued in $`L_A`
+and {lean}`G`-equivariant cochains of {lean}`E` valued in {lean}`A`. -/
 private def cochainLinearEquiv (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     (hG.associatedLocalSystem k A).cochainComplex.X n ≃ₗ[k]
@@ -296,8 +309,9 @@ private def cochainLinearEquiv (n : ℕ) :
       rw [repHomToCochain_eval_map_p, cochainToRepLinearMap_simplexChain, one_smul]
       exact ModuleCat.inv_hom_apply (hG.associatedLocalSystemFiberIso k A (initialSheet τ)) _)
 
-/-- Evaluating `cochainToRepLinearMap` on the coboundary `d c` at a simplex `τ` agrees with
-evaluating `cochainToRepLinearMap` on `c` at the singular chain boundary of `τ`. -/
+/-- Evaluating {name}`cochainToRepLinearMap` on the coboundary $`d(c)` at a simplex {lean}`τ` agrees
+with evaluating {name}`cochainToRepLinearMap` on {lean}`c` at the singular chain boundary of
+{lean}`τ`. -/
 private lemma cochainToRepLinearMap_d_simplexChain (i : ℕ)
     (c : (hG.associatedLocalSystem k A).cochainComplex.X i)
     (τ : (_root_.TopCat.toSSet.obj E) _⦋i + 1⦌) :
@@ -325,8 +339,8 @@ private lemma cochainToRepLinearMap_d_simplexChain (i : ℕ)
   -- `(-1 : ℤ) ^ m • ·` on `A` and on the constant fibre `ModuleCat.of k A` agree by definition.
   rfl
 
-/-- The degreewise equivalences `cochainLinearEquiv` commute with the coboundary maps of
-`cochainComplex` and `linearYonedaObj`. -/
+/-- The degreewise equivalences {name}`cochainLinearEquiv` commute with the coboundary maps of
+{name}`cochainComplex` and {name}`ChainComplex.linearYonedaObj`. -/
 private lemma cochainLinearEquiv_comm_d (i : ℕ) :
     haveI := hG.toContinuousConstSMul
     -- `((singularChainsRep k E G).linearYonedaObj k A).X n` unfolds to
@@ -370,10 +384,10 @@ private lemma cochainLinearEquiv_comm_d (i : ℕ) :
     simp [cochainLinearEquiv, LinearEquiv.toModuleIso_hom]
   exact hleft.trans ((cochainToRepLinearMap_d_simplexChain hG k A i c τ).symm.trans hright.symm)
 
-/-- **Direct local-coefficient cochains of a quotient covering are equivariant cochains of the
-total space**: for a quotient covering map `p : E ⟶ B` by `G` and a representation `A` of `G`,
-pulling cochains back along `p` and reading coordinates in the initial sheet is an isomorphism
-from `C•(B; L_A)` to `Hom_G(C•(E; k), A)`. -/
+/-- *Direct local-coefficient cochains of a quotient covering are equivariant cochains of the total
+space*: for a quotient covering map $`p : E \longrightarrow B` by {lean}`G` and a representation
+{lean}`A` of {lean}`G`, pulling cochains back along {lean}`p` and reading coordinates in the initial
+sheet is an isomorphism from $`C^\bullet(B; L_A)` to $`\operatorname{Hom}_G(C_\bullet(E; k), A)`. -/
 def cochainComplexIsoLinearYonedaObj :
     haveI := hG.toContinuousConstSMul
     (hG.associatedLocalSystem k A).cochainComplex ≅
@@ -388,8 +402,8 @@ def cochainComplexIsoLinearYonedaObj :
       subst h
       exact cochainLinearEquiv_comm_d hG k A i
 
-/-- The forward cochain comparison evaluates on `simplexChain τ r` by reading the coordinate of
-`c (p ∘ τ)` in the initial sheet of `τ` and scaling by `r`. -/
+/-- The forward cochain comparison evaluates on {lean}`simplexChain τ r` by reading the coordinate
+of $`c (p \circ \tau)` in the initial sheet of {lean}`τ` and scaling by {lean}`r`. -/
 -- Match before `singularChainsRep_X` rewrites the representation carrier in the morphism type.
 @[simp↓]
 theorem cochainComplexIsoLinearYonedaObj_hom_f_simplexChain (n : ℕ)
@@ -407,8 +421,9 @@ theorem cochainComplexIsoLinearYonedaObj_hom_f_simplexChain (n : ℕ)
   -- definition, so term mode avoids transparency mismatches in `rw`/`simp`.
   cochainToRepLinearMap_simplexChain hG k A n c τ r
 
-/-- Evaluating the inverse cochain comparison on the image `p ∘ τ` of a simplex `τ` of `E` inserts
-the value of the equivariant cochain on `τ` into the initial sheet of `τ`. -/
+/-- Evaluating the inverse cochain comparison on the image $`p \circ \tau` of a simplex {lean}`τ` of
+{lean}`E` inserts the value of the equivariant cochain on {lean}`τ` into the initial sheet of
+{lean}`τ`. -/
 -- Match before `singularChainsRep_X` rewrites the representation carrier in the morphism type.
 @[simp↓]
 theorem cochainComplexEval_cochainComplexIsoLinearYonedaObj_inv_f (n : ℕ)
@@ -425,8 +440,9 @@ theorem cochainComplexEval_cochainComplexIsoLinearYonedaObj_inv_f (n : ℕ)
 
 variable {A} {A' : Rep.{u} k G}
 
-/-- **The direct cochain comparison is natural in the representation**: changing local
-coefficients along `f : A ⟶ A'` commutes with postcomposing equivariant cochains on `E` by `f`. -/
+/-- *The direct cochain comparison is natural in the representation*: changing local coefficients
+along $`f : A \longrightarrow A'` commutes with postcomposing equivariant cochains on {lean}`E` by
+{lean}`f`. -/
 @[reassoc]
 theorem cochainComplexIsoLinearYonedaObj_hom_naturality (f : A ⟶ A') :
     haveI := hG.toContinuousConstSMul
@@ -488,10 +504,10 @@ theorem cochainComplexIsoLinearYonedaObj_inv_naturality (f : A ⟶ A') :
 
 variable (A)
 
-/-- **The local-coefficient cohomology of the base of a contractible free cover is group
-cohomology**: for the quotient covering map `p : E ⟶ B` of an action of `G` with contractible total
-space and a representation `A` of `G`, the direct cohomology `Hⁿ(B; L_A)` with values in the
-associated local system is Mathlib's `groupCohomology A n`. -/
+/-- *The local-coefficient cohomology of the base of a contractible free cover is group cohomology*:
+for the quotient covering map $`p : E \longrightarrow B` of an action of {lean}`G` with contractible
+total space and a representation {lean}`A` of {lean}`G`, the direct cohomology $`H^n(B; L_A)` with
+values in the associated local system is Mathlib's {lean}`groupCohomology A n`. -/
 def cohomologyIsoGroupCohomology [ContractibleSpace E] (n : ℕ) :
     (hG.associatedLocalSystem k A).cohomology n ≅ groupCohomology A n :=
   haveI := hG.toContinuousConstSMul
@@ -500,9 +516,9 @@ def cohomologyIsoGroupCohomology [ContractibleSpace E] (n : ℕ) :
       (hG.cochainComplexIsoLinearYonedaObj k A) ≪≫
     (groupCohomologyIso A n (singularChainsResolution k E G)).symm
 
-/-- `cohomologyIsoGroupCohomology` is the map on cohomology induced by
-`cochainComplexIsoLinearYonedaObj` followed by the inverse of `groupCohomologyIso` for the singular
-chain resolution of `E`. -/
+/-- {name}`cohomologyIsoGroupCohomology` is the map on cohomology induced by
+{name}`cochainComplexIsoLinearYonedaObj` followed by the inverse of {name}`groupCohomologyIso` for
+the singular chain resolution of {lean}`E`. -/
 theorem cohomologyIsoGroupCohomology_hom_eq [ContractibleSpace E] (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     haveI := hG.isCancelSMul
@@ -511,9 +527,9 @@ theorem cohomologyIsoGroupCohomology_hom_eq [ContractibleSpace E] (n : ℕ) :
         (groupCohomologyIso A n (singularChainsResolution k E G)).inv :=
   Iso.trans_hom _ _
 
-/-- The inverse of `cohomologyIsoGroupCohomology` is `groupCohomologyIso` for the singular chain
-resolution of `E` followed by the map on cohomology induced by the inverse of
-`cochainComplexIsoLinearYonedaObj`. -/
+/-- The inverse of {name}`cohomologyIsoGroupCohomology` is {name}`groupCohomologyIso` for the
+singular chain resolution of {lean}`E` followed by the map on cohomology induced by the inverse of
+{name}`cochainComplexIsoLinearYonedaObj`. -/
 theorem cohomologyIsoGroupCohomology_inv_eq [ContractibleSpace E] (n : ℕ) :
     haveI := hG.toContinuousConstSMul
     haveI := hG.isCancelSMul
@@ -524,10 +540,11 @@ theorem cohomologyIsoGroupCohomology_inv_eq [ContractibleSpace E] (n : ℕ) :
 
 variable {A}
 
-/-- **The local-coefficient cohomology of the base of a contractible free cover is naturally group
-cohomology, in the representation**: for `f : A ⟶ A'`, the identifications `Hⁿ(B; L_A) ≅ Hⁿ(G, A)`
-and `Hⁿ(B; L_A') ≅ Hⁿ(G, A')` carry `cohomologyCoefficientMap (hG.associatedLocalSystemMap k f) n`
-to `groupCohomology.map (MonoidHom.id G) f n`. -/
+/-- *The local-coefficient cohomology of the base of a contractible free cover is naturally group
+cohomology, in the representation*: for $`f : A \longrightarrow A'`, the identifications
+$`H^n(B; L_A) \cong H^n(G, A)` and $`H^n(B; L_{A'}) \cong H^n(G, A')` carry
+{lean}`cohomologyCoefficientMap (hG.associatedLocalSystemMap k f) n` to
+{lean}`groupCohomology.map (MonoidHom.id G) f n`. -/
 @[reassoc]
 theorem cohomologyIsoGroupCohomology_hom_naturality [ContractibleSpace E] (f : A ⟶ A') (n : ℕ) :
     cohomologyCoefficientMap (hG.associatedLocalSystemMap k f) n ≫
@@ -563,11 +580,13 @@ theorem cohomologyIsoGroupCohomology_inv_naturality [ContractibleSpace E] (f : A
 
 section LongExactSequence
 
-/-- **The local-coefficient cohomology of the base of a contractible free cover respects the
-coefficient long exact sequences**: for any short exact sequence `0 ⟶ S₁ ⟶ S₂ ⟶ S₃ ⟶ 0` of
-representations of `G` (with no projectivity or flatness assumption), the identifications
-`Hⁿ(B; L_{Sᵢ}) ≅ Hⁿ(G, Sᵢ)` carry the geometric connecting map `cohomologyδ` of the associated
-short exact sequence of local systems to Mathlib's `groupCohomology.δ`. -/
+/-- *The local-coefficient cohomology of the base of a contractible free cover respects the
+coefficient long exact sequences*: for any short exact sequence
+$`0 \longrightarrow S_1 \longrightarrow S_2 \longrightarrow S_3 \longrightarrow 0` of
+representations of {lean}`G` (with no projectivity or flatness assumption), the identifications
+$`H^n(B; L_{S_i}) \cong H^n(G, S_i)` carry the geometric connecting map
+{name (full := CategoryTheory.ShortComplex.ShortExact.cohomologyδ)}`cohomologyδ` of the associated
+short exact sequence of local systems to Mathlib's {name}`groupCohomology.δ`. -/
 @[reassoc]
 theorem cohomologyδ_comp_cohomologyIsoGroupCohomology_hom [ContractibleSpace E]
     {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (n m : ℕ) (h : n + 1 = m := by lia) :
@@ -595,8 +614,9 @@ theorem cohomologyδ_comp_cohomologyIsoGroupCohomology_hom [ContractibleSpace E]
       (TauCeti.Rep.δ_comp_groupCohomologyIso_inv hS (singularChainsResolution k E G) n m h)).trans
     (Category.assoc _ _ _).symm
 
-/-- Inverse form of `cohomologyδ_comp_cohomologyIsoGroupCohomology_hom`: the inverse
-identifications carry `groupCohomology.δ` to the geometric connecting map `cohomologyδ`. -/
+/-- Inverse form of {name}`cohomologyδ_comp_cohomologyIsoGroupCohomology_hom`: the inverse
+identifications carry {name}`groupCohomology.δ` to the geometric connecting map
+{name (full := CategoryTheory.ShortComplex.ShortExact.cohomologyδ)}`cohomologyδ`. -/
 @[reassoc]
 theorem groupCohomology_δ_comp_cohomologyIsoGroupCohomology_inv [ContractibleSpace E]
     {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (n m : ℕ) (h : n + 1 = m := by lia) :

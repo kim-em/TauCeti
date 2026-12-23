@@ -10,6 +10,8 @@ public import TauCeti.Topology.Connected.PathConnected
 public import Mathlib.Topology.Sets.Opens
 import Mathlib.Order.SuccPred.Nat
 
+set_option doc.verso true
+
 /-!
 # Successive van Kampen pushouts
 
@@ -18,23 +20,26 @@ of fundamental groups, and adjoining a path-connected open member along a path-c
 overlap gives a pushout in groups. The overlap is with the entire preceding union, so no
 common overlap or path-connected triple intersections are required.
 
-The partial unions use Mathlib's `partialSups`. The binary union theorem keeps all four
-maps as inclusion-induced maps. Applying `TauCeti.isPushout_fundamentalGroup_union` to
+The partial unions use Mathlib's {name}`partialSups`. The binary union theorem keeps all four
+maps as inclusion-induced maps. Applying {name}`TauCeti.isPushout_fundamentalGroup_union` to
 partial unions describes the actual successive amalgamations. Each step assumes path
 connectedness of the preceding union, new member, and overlap, with the basepoint in the
 overlap. Path connectedness of the preceding union can be obtained from
-`TauCeti.isPathConnected_partialSups`, using `map_partialSups Opens.frameHom` to pass
-between partial unions of subsets and of opens.
+{name}`TauCeti.isPathConnected_partialSups`, using {name}`map_partialSups` applied to
+{name (full := TopologicalSpace.Opens.frameHom)}`Opens.frameHom` to pass between partial unions
+of subsets and of opens.
 
-When `partialSups U (n + 1) = ⊤`, apply `TauCeti.isPushout_fundamentalGroup` directly
-to `partialSups U n` and `U (n + 1)` to identify the ambient fundamental group as the
-last pushout vertex. Obtain its interior-cover hypothesis from `partialSups_succ`,
-`Opens.coe_sup`, `Opens.coe_top`, and `IsOpen.interior_eq`.
+When $`\operatorname{partialSups}(U, n + 1) = \top`, apply
+{name}`TauCeti.isPushout_fundamentalGroup` directly to $`\operatorname{partialSups}(U, n)` and
+$`U(n + 1)` to identify the ambient fundamental group as the last pushout vertex. Obtain its
+interior-cover hypothesis from {name}`partialSups_succ`,
+{name (full := TopologicalSpace.Opens.coe_sup)}`Opens.coe_sup`,
+{name (full := TopologicalSpace.Opens.coe_top)}`Opens.coe_top`, and {name}`IsOpen.interior_eq`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.2, Theorem 1.20.
-* R. Brown, *Topology and Groupoids*, Chapters 6–7.
+* A. Hatcher, _Algebraic Topology_, Section 1.2, Theorem 1.20.
+* R. Brown, _Topology and Groupoids_, Chapters 6–7.
 -/
 
 public section
@@ -47,7 +52,7 @@ namespace TauCeti
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- **Successive amalgamation for an ordered open cover.** At each step the fundamental
+/-- *Successive amalgamation for an ordered open cover.* At each step the fundamental
 group of the next partial union is the pushout of the preceding group's inclusion and
 the new member's inclusion over their actual overlap. The preceding union, new member, and
 overlap must be path connected, and the overlap must contain the basepoint. No triple-overlap

@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Defs
 
 import TauCeti.Topology.Connected.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free-product presentation in van Kampen's theorem
@@ -18,23 +21,23 @@ path connected, the fundamental group is the free product of the two subspace gr
 the normal closure of the intersection relations. Each relation identifies the two images
 of one loop in the intersection. No injectivity of either intersection homomorphism is needed.
 
-`TauCeti.ker_vanKampenLift` identifies the kernel of the inclusion-induced free-product map.
-`TauCeti.vanKampenQuotientEquiv` gives the resulting quotient isomorphism, with formulas on
-both factors. These formulas permit group presentations of the cover members to be combined
-by adjoining the intersection relations.
+{forward}`TauCeti.ker_vanKampenLift` identifies the kernel of the inclusion-induced free-product
+map. {forward}`TauCeti.vanKampenQuotientEquiv` gives the resulting quotient isomorphism, with
+formulas on both factors. These formulas permit group presentations of the cover members to be
+combined by adjoining the intersection relations.
 
-For an indexed family with a common pairwise intersection, `TauCeti.ker_vanKampenWideLift` and
-`TauCeti.vanKampenWideQuotientEquiv` give the corresponding presentation. Its relators identify
-the images of each loop in the common intersection in every pair of factors.
+For an indexed family with a common pairwise intersection, {forward}`TauCeti.ker_vanKampenWideLift`
+and {forward}`TauCeti.vanKampenWideQuotientEquiv` give the corresponding presentation. Its relators
+identify the images of each loop in the common intersection in every pair of factors.
 
 The proof uses the universal property of the based van Kampen theorem in
-`TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic` and Mathlib's normal closure and
-quotient-group constructions.
+{module}`TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Basic` and Mathlib's normal closure
+and quotient-group constructions.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.2, Theorem 1.20.
-* R. Brown, *Topology and Groupoids*, 3rd ed., Chapters 6–7.
+* A. Hatcher, _Algebraic Topology_, Section 1.2, Theorem 1.20.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Chapters 6–7.
 -/
 
 public section
@@ -99,7 +102,7 @@ lemma vanKampenRelations_le_ker :
 
 variable {A B x}
 
-/-- **The relations half of the based van Kampen theorem.** The kernel of the canonical
+/-- *The relations half of the based van Kampen theorem.* The kernel of the canonical
 map from the free product is exactly the normal closure of the intersection relators. -/
 theorem ker_vanKampenLift (hCover : interior A ∪ interior B = univ)
     (hA : IsPathConnected A) (hB : IsPathConnected B) (hAB : IsPathConnected (A ∩ B)) :
@@ -133,7 +136,7 @@ theorem ker_vanKampenLift (hCover : interior A ∪ interior B = univ)
   exact (DFunLike.congr_fun hfac g).symm.trans (by
     rw [MonoidHom.comp_apply, MonoidHom.mem_ker.mp hg, map_one])
 
-/-- **The free-product quotient presentation of the fundamental group.** For a cover by
+/-- *The free-product quotient presentation of the fundamental group.* For a cover by
 two path-connected sets with path-connected intersection containing the basepoint, the
 inclusion-induced map identifies the fundamental group with the free product modulo the
 normal closure of the intersection relations. -/
@@ -238,7 +241,7 @@ lemma vanKampenWideRelations_le_ker :
 
 variable {C} {hCU} {hx}
 
-/-- **The relations half of van Kampen's theorem for a family.** The kernel of the canonical map
+/-- *The relations half of van Kampen's theorem for a family.* The kernel of the canonical map
 from the indexed free product is exactly the normal closure of the common-intersection
 relators. -/
 theorem ker_vanKampenWideLift (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)
@@ -271,7 +274,7 @@ theorem ker_vanKampenWideLift (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)
   exact (DFunLike.congr_fun hfac g).symm.trans (by
     rw [MonoidHom.comp_apply, MonoidHom.mem_ker.mp hg, map_one])
 
-/-- **The free-product quotient presentation of the fundamental group for a family.** For a
+/-- *The free-product quotient presentation of the fundamental group for a family.* For a
 cover by path-connected sets with a common path-connected pairwise intersection containing the
 basepoint, the fundamental group is the indexed free product modulo the overlap relations. -/
 def vanKampenWideQuotientEquiv (hU : ∀ y, ∃ i, U i ∈ 𝓝 y)

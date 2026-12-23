@@ -10,70 +10,78 @@ public import Mathlib.CategoryTheory.Localization.LocalizerMorphism
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.CompositeChange
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Unit
 public import TauCeti.CategoryTheory.Localization.LocalizerMorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the basepoint is an equivalence of derived categories
 
-A DG local system at a point `a` of a space `B` is a right DG module over the chain algebra
-`C_*(Ω_a B)` of Moore loops, and tensoring with the chain bimodule `C_*(P_{a→b} B)` of Moore paths
-from `a` to `b` changes its basepoint to `b`. This functor preserves quasi-isomorphisms
-(`TauCeti.isQuasiIso_tensorBimoduleMap_pathChainBimodule`), so it is a morphism of localizers
-(`TauCeti.tensorPathChainLocalizerMorphism`) and induces a functor between the localizations of
-the two categories of DG local systems at their quasi-isomorphisms, the derived categories of DG
-local systems at `a` and at `b`. Mathlib's `CategoryTheory.LocalizerMorphism.localizedFunctor`
-is this induced functor, for any choice of localization functors.
+A DG local system at a point $`a` of a space $`B` is a right DG module over the chain algebra
+$`C_*(\Omega_a B)` of Moore loops, and tensoring with the chain bimodule $`C_*(P_{a\to b} B)` of
+Moore paths from $`a` to $`b` changes its basepoint to $`b`. This functor preserves
+quasi-isomorphisms ({name}`TauCeti.isQuasiIso_tensorBimoduleMap_pathChainBimodule`), so it is a
+morphism of localizers ({forward}`TauCeti.tensorPathChainLocalizerMorphism`) and induces a functor
+between the localizations of the two categories of DG local systems at their quasi-isomorphisms, the
+derived categories of DG local systems at $`a` and at $`b`. Mathlib's
+{name}`CategoryTheory.LocalizerMorphism.localizedFunctor` is this induced functor, for any choice of
+localization functors.
 
 This file shows that these induced functors compose like the path spaces they come from. With
-`D_a` a localization at `a`:
+$`D_a` a localization at $`a`:
 
-* changing the basepoint along the paths from `a` to `b` and then along those from `b` to `c` is
-  isomorphic, on derived categories, to changing it along the paths from `a` to `c`, as soon as
-  `a` and `b` are joined by a Moore path (`TauCeti.tensorPathChainLocalizedFunctorCompIso`). The
-  isomorphism is induced by the natural quasi-isomorphism `(m ⊗ σ) ⊗ τ ↦ m ⊗ (σ ⋆ τ)` that
-  concatenates the paths (`TauCeti.tensorPathChainConcatNatTrans`);
-* changing the basepoint along the paths from `a` to itself is isomorphic to the identity of
-  `D_a` (`TauCeti.tensorPathChainLocalizedFunctorSelfIso`), through
-  `TauCeti.tensorPathChainOneNatIso`.
+* changing the basepoint along the paths from $`a` to $`b` and then along those from $`b` to $`c` is
+  isomorphic, on derived categories, to changing it along the paths from $`a` to $`c`, as soon as
+  $`a` and $`b` are joined by a Moore path
+  ({forward}`TauCeti.tensorPathChainLocalizedFunctorCompIso`). The isomorphism is induced by the
+  natural quasi-isomorphism $`(m \otimes \sigma) \otimes \tau \mapsto m \otimes (\sigma \star \tau)`
+  that concatenates the paths ({name}`TauCeti.tensorPathChainConcatNatTrans`);
+* changing the basepoint along the paths from $`a` to itself is isomorphic to the identity of
+  $`D_a` ({forward}`TauCeti.tensorPathChainLocalizedFunctorSelfIso`), through
+  {name}`TauCeti.tensorPathChainOneNatIso`.
 
-So if `a` and `b` lie in the same path component of `B`, the changes of basepoint along the paths
-from `a` to `b` and from `b` to `a` are mutually inverse equivalences of derived categories
-(`TauCeti.tensorPathChainLocalizedEquivalence`), and the localizer morphism is a localized
-equivalence (`TauCeti.isLocalizedEquivalence_tensorPathChainLocalizerMorphism`). The comparison
-does not conjugate by a single path, which would not be a map of DG algebras: it uses all the
-paths from `a` to `b` at once, and the quasi-isomorphisms come from concatenation and its
+So if $`a` and $`b` lie in the same path component of $`B`, the changes of basepoint along the paths
+from $`a` to $`b` and from $`b` to $`a` are mutually inverse equivalences of derived categories
+({forward}`TauCeti.tensorPathChainLocalizedEquivalence`), and the localizer morphism is a localized
+equivalence ({forward}`TauCeti.isLocalizedEquivalence_tensorPathChainLocalizerMorphism`). The
+comparison does not conjugate by a single path, which would not be a map of DG algebras: it uses all
+the paths from $`a` to $`b` at once, and the quasi-isomorphisms come from concatenation and its
 reverse.
 
-The categories of DG local systems are taken with carriers in a universe containing those of `B`
-and the ground ring, so that changing the basepoint is a functor from such a category to another
-one of the same kind. The localization functors are arbitrary, so the statements apply to every
-model of the derived categories, for instance `MorphismProperty.Localization`.
+The categories of DG local systems are taken with carriers in a universe containing those of $`B`
+and the ground ring, so that changing the basepoint is a functor from such a category to another one
+of the same kind. The localization functors are arbitrary, so the statements apply to every model of
+the derived categories, for instance
+{name (full := CategoryTheory.MorphismProperty.Localization)}`MorphismProperty.Localization`.
 
 ## Main definitions
 
-* `TauCeti.tensorPathChainLocalizerMorphism`: changing the basepoint, as a morphism of localizers
-  for the quasi-isomorphisms.
-* `TauCeti.tensorPathChainLocalizedFunctorCompIso`: the derived changes of basepoint compose.
-* `TauCeti.tensorPathChainLocalizedFunctorSelfIso`: the derived change of basepoint along the
-  paths from a point to itself is the identity.
-* `TauCeti.tensorPathChainLocalizedEquivalence`: changing the basepoint within a path component
-  is an equivalence of derived categories.
+* {forward}`TauCeti.tensorPathChainLocalizerMorphism`: changing the basepoint, as a morphism of
+  localizers for the quasi-isomorphisms.
+* {forward}`TauCeti.tensorPathChainLocalizedFunctorCompIso`: the derived changes of basepoint
+  compose.
+* {forward}`TauCeti.tensorPathChainLocalizedFunctorSelfIso`: the derived change of basepoint along
+  the paths from a point to itself is the identity.
+* {forward}`TauCeti.tensorPathChainLocalizedEquivalence`: changing the basepoint within a path
+  component is an equivalence of derived categories.
 
 ## Main results
 
-* `TauCeti.tensorPathChainLocalizedFunctorCompIso_hom_app`,
-  `TauCeti.tensorPathChainLocalizedFunctorSelfIso_hom_app`: on the image of a DG local system,
-  these isomorphisms are the images of concatenation and of `M ⊗ C_*(P_{a→a} B) ≅ M`.
-* `TauCeti.tensorPathChainLocalizedEquivalence_counitIso_hom_app`: on the image of a DG local
-  system at `b`, the counit of the equivalence is the image of concatenation followed by
-  `M ⊗ C_*(P_{b→b} B) ≅ M`.
-* `TauCeti.isLocalizedEquivalence_tensorPathChainLocalizerMorphism`: changing the basepoint
+* {forward}`TauCeti.tensorPathChainLocalizedFunctorCompIso_hom_app`,
+  {forward}`TauCeti.tensorPathChainLocalizedFunctorSelfIso_hom_app`: on the image of a DG local
+  system, these isomorphisms are the images of concatenation and of
+  $`M \otimes C_*(P_{a\to a} B) \cong M`.
+* {forward}`TauCeti.tensorPathChainLocalizedEquivalence_counitIso_hom_app`: on the image of a DG
+  local system at $`b`, the counit of the equivalence is the image of concatenation followed by
+  $`M \otimes C_*(P_{b\to b} B) \cong M`.
+* {forward}`TauCeti.isLocalizedEquivalence_tensorPathChainLocalizerMorphism`: changing the basepoint
   within a path component is a localized equivalence.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 2 and §7.1.
-* B. Keller, *Deriving DG categories*, Ann. Sci. École Norm. Sup. (4) 27 (1994), Sections 4
+* B. Keller, _Deriving DG categories_, Ann. Sci. École Norm. Sup. (4) 27 (1994), Sections 4
   and 6.
 -/
 
@@ -95,9 +103,9 @@ variable (B R)
 
 -- The body is exposed so that the objects and morphisms of its functor remain those of the
 -- tensor product, as consumers of the induced functors on localizations need.
-/-- **Changing the basepoint as a morphism of localizers**: tensoring with the chain bimodule
-`C_*(P_{a→b} B)` of Moore paths from `a` to `b` sends quasi-isomorphisms of DG local systems at `a`
-to quasi-isomorphisms of DG local systems at `b`. -/
+/-- *Changing the basepoint as a morphism of localizers*: tensoring with the chain bimodule
+$`C_*(P_{a\to b} B)` of Moore paths from {lean}`a` to {lean}`b` sends quasi-isomorphisms of DG local
+systems at {lean}`a` to quasi-isomorphisms of DG local systems at {lean}`b`. -/
 @[expose]
 def tensorPathChainLocalizerMorphism (a b : B) :
     LocalizerMorphism
@@ -109,7 +117,7 @@ def tensorPathChainLocalizerMorphism (a b : B) :
   map _ _ _ hf := (quasiIsos_iff _).2
     (isQuasiIso_tensorBimoduleMap_pathChainBimodule ((quasiIsos_iff _).1 hf))
 
-/-- The functor of `TauCeti.tensorPathChainLocalizerMorphism` is the change of basepoint. -/
+/-- The functor of {name}`TauCeti.tensorPathChainLocalizerMorphism` is the change of basepoint. -/
 @[simp]
 theorem tensorPathChainLocalizerMorphism_functor (a b : B) :
     (tensorPathChainLocalizerMorphism.{u, w, v} B R a b).functor =
@@ -129,8 +137,8 @@ variable {a b c : B}
   (Lc : DGRightModuleCat.{w, max u w, max u v w} (loopChain_isDGAlgebra B c R) ⥤ Dc)
   [Lc.IsLocalization (quasiIsos _)]
 
-/-- On localizations, the composite change of basepoint becomes an isomorphism when `a` and `b`
-are joined by a Moore path. -/
+/-- On localizations, the composite change of basepoint becomes an isomorphism when {lean}`a` and
+{lean}`b` are joined by a Moore path. -/
 theorem isIso_whiskerRight_tensorPathChainConcatNatTrans (h : Nonempty (MoorePathBetween B a b)) :
     IsIso (Functor.whiskerRight (tensorPathChainConcatNatTrans.{u, w, v} B R a b c) Lc) := by
   rw [NatTrans.isIso_iff_isIso_app]
@@ -138,11 +146,11 @@ theorem isIso_whiskerRight_tensorPathChainConcatNatTrans (h : Nonempty (MoorePat
   rw [Functor.whiskerRight_app, tensorPathChainConcatNatTrans_app]
   exact Localization.inverts Lc _ _ ((quasiIsos_iff _).2 (isQuasiIso_tensorPathChainConcat M h))
 
-/-- **The derived changes of basepoint compose**: if `a` and `b` are joined by a Moore path, the
-functor induced on derived categories by changing the basepoint along the paths from `a` to `b`
-and then along the paths from `b` to `c` is isomorphic to the one induced by changing it along
-the paths from `a` to `c`. The isomorphism is induced by concatenation of paths
-(`TauCeti.tensorPathChainConcatNatTrans`). -/
+/-- *The derived changes of basepoint compose*: if {lean}`a` and {lean}`b` are joined by a Moore
+path, the functor induced on derived categories by changing the basepoint along the paths from
+{lean}`a` to {lean}`b` and then along the paths from {lean}`b` to {lean}`c` is isomorphic to the one
+induced by changing it along the paths from {lean}`a` to {lean}`c`. The isomorphism is induced by
+concatenation of paths ({name}`TauCeti.tensorPathChainConcatNatTrans`). -/
 def tensorPathChainLocalizedFunctorCompIso (h : Nonempty (MoorePathBetween B a b)) :
     (tensorPathChainLocalizerMorphism.{u, w, v} B R a b).localizedFunctor La Lb ⋙
         (tensorPathChainLocalizerMorphism.{u, w, v} B R b c).localizedFunctor Lb Lc ≅
@@ -154,10 +162,11 @@ def tensorPathChainLocalizedFunctorCompIso (h : Nonempty (MoorePathBetween B a b
     ((tensorPathChainLocalizerMorphism.{u, w, v} B R a c).functor ⋙ Lc) _ _
     (asIso (Functor.whiskerRight (tensorPathChainConcatNatTrans.{u, w, v} B R a b c) Lc) :)
 
-/-- On the image of a DG local system `M`, the isomorphism
-`TauCeti.tensorPathChainLocalizedFunctorCompIso` is the image under `Lc` of the composite change
-of basepoint `(M ⊗ C_*(P_{a→b} B)) ⊗ C_*(P_{b→c} B) ⟶ M ⊗ C_*(P_{a→c} B)`, up to the
-identifications of the induced functors on `La.obj M`. -/
+/-- On the image of a DG local system {lean}`M`, the isomorphism
+{name}`TauCeti.tensorPathChainLocalizedFunctorCompIso` is the image under {lean}`Lc` of the
+composite change of basepoint
+$`(M \otimes C_*(P_{a\to b} B)) \otimes C_*(P_{b\to c} B) \longrightarrow M \otimes C_*(P_{a\to c} B)`,
+up to the identifications of the induced functors on {lean}`La.obj M`. -/
 theorem tensorPathChainLocalizedFunctorCompIso_hom_app (h : Nonempty (MoorePathBetween B a b))
     (M : DGRightModuleCat.{w, max u w, max u v w} (loopChain_isDGAlgebra B a R)) :
     (tensorPathChainLocalizedFunctorCompIso.{u, w, v} La Lb Lc h).hom.app (La.obj M) =
@@ -176,15 +185,15 @@ theorem tensorPathChainLocalizedFunctorCompIso_hom_app (h : Nonempty (MoorePathB
   rw [asIso_hom, Functor.whiskerRight_app, tensorPathChainConcatNatTrans_app]
   rfl
 
-/-- The change of basepoint along the paths from `a` to itself, followed by `La`, is isomorphic
-to `La`, through `TauCeti.tensorPathChainOneNatIso`. -/
+/-- The change of basepoint along the paths from {lean}`a` to itself, followed by {lean}`La`, is
+isomorphic to {lean}`La`, through {name}`TauCeti.tensorPathChainOneNatIso`. -/
 def tensorPathChainSelfCompIso :
     (tensorPathChainLocalizerMorphism.{u, w, v} B R a a).functor ⋙ La ≅ La :=
   Functor.isoWhiskerRight (tensorPathChainOneNatIso.{u, w, v} B a R) La ≪≫ Functor.leftUnitor La
 
 omit [La.IsLocalization (quasiIsos _)] in
-/-- The components of `TauCeti.tensorPathChainSelfCompIso` are the images under `La` of
-`M ⊗ C_*(P_{a→a} B) ≅ M`. -/
+/-- The components of {name}`TauCeti.tensorPathChainSelfCompIso` are the images under {lean}`La` of
+$`M \otimes C_*(P_{a\to a} B) \cong M`. -/
 @[simp]
 theorem tensorPathChainSelfCompIso_hom_app
     (M : DGRightModuleCat.{w, max u w, max u v w} (loopChain_isDGAlgebra B a R)) :
@@ -193,17 +202,19 @@ theorem tensorPathChainSelfCompIso_hom_app
   rw [← tensorPathChainOneNatIso_app, Iso.app_hom]
   exact Category.comp_id _
 
-/-- **The derived change of basepoint along the paths from a point to itself is the identity**:
-the functor it induces on the derived category of DG local systems at `a` is isomorphic to the
-identity, through `m ⊗ c ↦ m · ρ(c)` (`TauCeti.tensorPathChainOneNatIso`). -/
+/-- *The derived change of basepoint along the paths from a point to itself is the identity*: the
+functor it induces on the derived category of DG local systems at {lean}`a` is isomorphic to the
+identity, through $`m \otimes c \mapsto m \cdot \rho(c)` ({name}`TauCeti.tensorPathChainOneNatIso`).
+-/
 def tensorPathChainLocalizedFunctorSelfIso :
     (tensorPathChainLocalizerMorphism.{u, w, v} B R a a).localizedFunctor La La ≅ 𝟭 Da :=
   liftNatIso La (quasiIsos _) ((tensorPathChainLocalizerMorphism.{u, w, v} B R a a).functor ⋙ La)
     La _ _ (tensorPathChainSelfCompIso.{u, w, v} La)
 
-/-- On the image of a DG local system `M`, the isomorphism
-`TauCeti.tensorPathChainLocalizedFunctorSelfIso` is the image under `La` of
-`M ⊗ C_*(P_{a→a} B) ≅ M`, up to the identification of the induced functor on `La.obj M`. -/
+/-- On the image of a DG local system {lean}`M`, the isomorphism
+{name}`TauCeti.tensorPathChainLocalizedFunctorSelfIso` is the image under {lean}`La` of
+$`M \otimes C_*(P_{a\to a} B) \cong M`, up to the identification of the induced functor on
+{lean}`La.obj M`. -/
 theorem tensorPathChainLocalizedFunctorSelfIso_hom_app
     (M : DGRightModuleCat.{w, max u w, max u v w} (loopChain_isDGAlgebra B a R)) :
     (tensorPathChainLocalizedFunctorSelfIso.{u, w, v} La).hom.app (La.obj M) =
@@ -216,8 +227,8 @@ theorem tensorPathChainLocalizedFunctorSelfIso_hom_app
   rw [tensorPathChainSelfCompIso_hom_app]
   exact congrArg _ (Category.comp_id _)
 
-/-- The change of basepoint along `a → b` and back along `b → a`, followed by `La`, is
-isomorphic to `La` when `a` and `b` are joined by a Moore path. -/
+/-- The change of basepoint along $`a \to b` and back along $`b \to a`, followed by {lean}`La`, is
+isomorphic to {lean}`La` when {lean}`a` and {lean}`b` are joined by a Moore path. -/
 def tensorPathChainRoundTripIso (h : Nonempty (MoorePathBetween B a b)) :
     (tensorPathChainLocalizerMorphism.{u, w, v} B R a b).functor ⋙
         ((tensorPathChainLocalizerMorphism.{u, w, v} B R b a).functor ⋙ La) ≅ La :=
@@ -226,9 +237,10 @@ def tensorPathChainRoundTripIso (h : Nonempty (MoorePathBetween B a b)) :
     (asIso (Functor.whiskerRight (tensorPathChainConcatNatTrans.{u, w, v} B R a b a) La) :) ≪≫
     tensorPathChainSelfCompIso.{u, w, v} La
 
-/-- The components of `TauCeti.tensorPathChainRoundTripIso` are the images under `La` of the
-composite change of basepoint `(M ⊗ C_*(P_{a→b} B)) ⊗ C_*(P_{b→a} B) ⟶ M ⊗ C_*(P_{a→a} B)`
-followed by `M ⊗ C_*(P_{a→a} B) ≅ M`. -/
+/-- The components of {name}`TauCeti.tensorPathChainRoundTripIso` are the images under {lean}`La` of
+the composite change of basepoint
+$`(M \otimes C_*(P_{a\to b} B)) \otimes C_*(P_{b\to a} B) \longrightarrow M \otimes C_*(P_{a\to a} B)`
+followed by $`M \otimes C_*(P_{a\to a} B) \cong M`. -/
 @[simp]
 theorem tensorPathChainRoundTripIso_hom_app (h : Nonempty (MoorePathBetween B a b))
     (M : DGRightModuleCat.{w, max u w, max u v w} (loopChain_isDGAlgebra B a R)) :
@@ -247,13 +259,14 @@ theorem tensorPathChainRoundTripIso_hom_app (h : Nonempty (MoorePathBetween B a 
   rfl
 
 -- The body is exposed so that the counit can be described on the images of DG local systems.
-/-- **Changing the basepoint is an equivalence of derived categories.** If `a` and `b` are joined
-by a Moore path, the functors induced on derived categories by tensoring with the path chain
-bimodules `C_*(P_{a→b} B)` and `C_*(P_{b→a} B)` are mutually inverse equivalences. The counit
-comes from concatenation of paths, `M ⊗ C_*(P_{b→a} B) ⊗ C_*(P_{a→b} B) → M ⊗ C_*(P_{b→b} B)`,
-followed by `M ⊗ C_*(P_{b→b} B) ≅ M`
-(`TauCeti.tensorPathChainLocalizedEquivalence_counitIso_hom_app`). The unit is built from the
-same maps at `a`, adjusted so that the equivalence is adjoint. -/
+/-- *Changing the basepoint is an equivalence of derived categories.* If {lean}`a` and {lean}`b` are
+joined by a Moore path, the functors induced on derived categories by tensoring with the path chain
+bimodules $`C_*(P_{a\to b} B)` and $`C_*(P_{b\to a} B)` are mutually inverse equivalences. The
+counit comes from concatenation of paths,
+$`M \otimes C_*(P_{b\to a} B) \otimes C_*(P_{a\to b} B) \to M \otimes C_*(P_{b\to b} B)`, followed
+by $`M \otimes C_*(P_{b\to b} B) \cong M`
+({forward}`TauCeti.tensorPathChainLocalizedEquivalence_counitIso_hom_app`). The unit is built from
+the same maps at {lean}`a`, adjusted so that the equivalence is adjoint. -/
 @[expose]
 def tensorPathChainLocalizedEquivalence (h : Nonempty (MoorePathBetween B a b)) : Da ≌ Db :=
   Localization.equivalence La (quasiIsos _) Lb (quasiIsos _)
@@ -268,16 +281,16 @@ def tensorPathChainLocalizedEquivalence (h : Nonempty (MoorePathBetween B a b)) 
       Functor.isoWhiskerLeft _ (CatCommSq.iso _ La Lb _).symm ≪≫
         tensorPathChainRoundTripIso.{u, w, v} Lb (h.map MoorePathBetween.symm))
 
-/-- The functor of `TauCeti.tensorPathChainLocalizedEquivalence` is the change of basepoint along
-the paths from `a` to `b`, induced on derived categories. -/
+/-- The functor of {name}`TauCeti.tensorPathChainLocalizedEquivalence` is the change of basepoint
+along the paths from {lean}`a` to {lean}`b`, induced on derived categories. -/
 @[simp]
 theorem tensorPathChainLocalizedEquivalence_functor (h : Nonempty (MoorePathBetween B a b)) :
     (tensorPathChainLocalizedEquivalence.{u, w, v} La Lb h).functor =
       (tensorPathChainLocalizerMorphism.{u, w, v} B R a b).localizedFunctor La Lb :=
   (rfl)
 
-/-- The inverse of `TauCeti.tensorPathChainLocalizedEquivalence` is the change of basepoint along
-the paths from `b` to `a`, induced on derived categories. -/
+/-- The inverse of {name}`TauCeti.tensorPathChainLocalizedEquivalence` is the change of basepoint
+along the paths from {lean}`b` to {lean}`a`, induced on derived categories. -/
 @[simp]
 theorem tensorPathChainLocalizedEquivalence_inverse (h : Nonempty (MoorePathBetween B a b)) :
     (tensorPathChainLocalizedEquivalence.{u, w, v} La Lb h).inverse =
@@ -285,18 +298,19 @@ theorem tensorPathChainLocalizedEquivalence_inverse (h : Nonempty (MoorePathBetw
   (rfl)
 
 variable (B R) in
-/-- **Changing the basepoint within a path component is a localized equivalence**: if `a` and `b`
-are joined by a Moore path, tensoring with `C_*(P_{a→b} B)` induces an equivalence between the
-localizations of DG local systems at `a` and at `b` at their quasi-isomorphisms. -/
+/-- *Changing the basepoint within a path component is a localized equivalence*: if {lean}`a` and
+{lean}`b` are joined by a Moore path, tensoring with $`C_*(P_{a\to b} B)` induces an equivalence
+between the localizations of DG local systems at {lean}`a` and at {lean}`b` at their
+quasi-isomorphisms. -/
 theorem isLocalizedEquivalence_tensorPathChainLocalizerMorphism
     (h : Nonempty (MoorePathBetween B a b)) :
     (tensorPathChainLocalizerMorphism.{u, w, v} B R a b).IsLocalizedEquivalence :=
   ⟨(tensorPathChainLocalizedEquivalence.{u, w, v} _ _ h).isEquivalence_functor⟩
 
-/-- On the image of a DG local system `M` at `b`, the counit of
-`TauCeti.tensorPathChainLocalizedEquivalence` is the image under `Lb` of concatenation followed by
-`M ⊗ C_*(P_{b→b} B) ≅ M` (`TauCeti.tensorPathChainRoundTripIso`), up to the identifications of
-the induced functors on `Lb.obj M`. -/
+/-- On the image of a DG local system {lean}`M` at {lean}`b`, the counit of
+{name}`TauCeti.tensorPathChainLocalizedEquivalence` is the image under {lean}`Lb` of concatenation
+followed by $`M \otimes C_*(P_{b\to b} B) \cong M` ({name}`TauCeti.tensorPathChainRoundTripIso`), up
+to the identifications of the induced functors on {lean}`Lb.obj M`. -/
 theorem tensorPathChainLocalizedEquivalence_counitIso_hom_app
     (h : Nonempty (MoorePathBetween B a b))
     (M : DGRightModuleCat.{w, max u w, max u v w} (loopChain_isDGAlgebra B b R)) :

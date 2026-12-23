@@ -11,69 +11,75 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.TwistedBaseChain
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Relative.Representative
 public import TauCeti.AlgebraicTopology.Singular.Cubical.LocalCoefficients.Zero.Comparison
 import TauCeti.CategoryTheory.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisted cellular boundary of Brown's model of a CW complex
 
-Let `L` be a classical local system on a space `X`, `C ⊆ X` a CW complex containing the path
-component of `b`, with Moore paths `τ n j` from `b` to the centres of the cells, and `L|_C` the
-restriction of `L` to `C`. The cellular chains of `C` with coefficients in `L|_C`
-(`TauCeti.twistedCellularChainComplex`) have one copy of the fibre of `L` over the centre of each
-cell in each degree (`TauCeti.twistedCellularChainGroupIso`). This file computes their cellular
-differential from the entries `m_{x,y}` of Brown's twisting cocycle (`TauCeti.brownModel`): for an
-`(m + 1)`-cell `x` and a coefficient `a ∈ L_b`,
+Let $`L` be a classical local system on a space $`X`, $`C \subseteq X` a CW complex containing the
+path component of $`b`, with Moore paths $`\tau n j` from $`b` to the centres of the cells, and
+$`L|_C` the restriction of $`L` to $`C`. The cellular chains of $`C` with coefficients in $`L|_C`
+({name}`TauCeti.twistedCellularChainComplex`) have one copy of the fibre of $`L` over the centre of
+each cell in each degree ({name}`TauCeti.twistedCellularChainGroupIso`). This file computes their
+cellular differential from the entries $`m_{x,y}` of Brown's twisting cocycle
+({name}`TauCeti.brownModel`): for an $`(m + 1)`-cell $`x` and a coefficient $`a \in L_b`,
 
-`d [x, T_x a] = (-1) ^ m ∑_y [y, T_y (a · m_{x,y})]`
+$`d [x, T_x a] = (-1)^m \sum_y [y, T_y (a \cdot m_{x,y})]`
 
-(`TauCeti.twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι`), the sum running over
-the `m`-cells `y` in the row of `x`. Here `[j, c]` is the coefficient `c` in the summand of
-the cell `j`, `T_j` is the transport of the coefficient from `b` to the centre of `j`
-(`TauCeti.cellCenterTransport`), and `m_{x,y}` acts on `L_b` through its degree-zero part, by
-monodromy. So the entries of Brown's twisting cocycle, truncated to the group ring of
-`π₁(X, b)`, are the incidence coefficients of the cellular chains with local coefficients. With
+({forward}`TauCeti.twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι`), the sum running
+over the $`m`-cells $`y` in the row of $`x`. Here $`[j, c]` is the coefficient $`c` in the summand
+of the cell $`j`, $`T_j` is the transport of the coefficient from $`b` to the centre of $`j`
+({forward}`TauCeti.cellCenterTransport`), and $`m_{x,y}` acts on $`L_b` through its degree-zero
+part, by monodromy. So the entries of Brown's twisting cocycle, truncated to the group ring of
+$`\pi_1(X, b)`, are the incidence coefficients of the cellular chains with local coefficients. With
 coefficients in the ground ring, where the entries act through their augmentations, this is
-`TauCeti.cellCubeBasis_repr_homologyMap_cubicalHomologyδ`.
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.CellularComparison")}`TauCeti.cellCubeBasis_repr_homologyMap_cubicalHomologyδ`.
 
-The proof reads the congruences of the twisted base chains `e_x^a` of Brown's model modulo the
-skeleta (`TauCeti.brownModel_twistedBaseChain_sub_ofCube_mem_supportedIn` and
-`TauCeti.brownModel_boundary_twistedBaseChain_sub_mem_supportedIn`) in relative cubical homology
-with local coefficients. The chain `e_x^a` lies over the `(m + 1)`-skeleton and represents the
-class of the characteristic cube of `x` with the transported coefficient; its boundary lies over
-the `m`-skeleton and is, modulo the `(m - 1)`-skeleton, the combination of the characteristic cubes
-of the cells `y` with the coefficients `a · m_{x,y}`. The cubical connecting morphism of the
-skeletal pairs is computed on these representatives
-(`TopPair.twistedCubicalHomologyδ_homologyπ`), carried to singular homology through the
+The proof reads the congruences of the twisted base chains $`e_x^a` of Brown's model modulo the
+skeleta ({name}`TauCeti.brownModel_twistedBaseChain_sub_ofCube_mem_supportedIn` and
+{name}`TauCeti.brownModel_boundary_twistedBaseChain_sub_mem_supportedIn`) in relative cubical
+homology with local coefficients. The chain $`e_x^a` lies over the $`(m + 1)`-skeleton and
+represents the class of the characteristic cube of $`x` with the transported coefficient; its
+boundary lies over the $`m`-skeleton and is, modulo the $`(m - 1)`-skeleton, the combination of the
+characteristic cubes of the cells $`y` with the coefficients $`a \cdot m_{x,y}`. The cubical
+connecting morphism of the skeletal pairs is computed on these representatives
+({name}`TopPair.twistedCubicalHomologyδ_homologyπ`), carried to singular homology through the
 comparison isomorphisms, and the classes of the characteristic cubes are identified with the
 summands of the cellular chain groups by
-`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_characteristicCube`, whose signs
-`(-1) ^ (n choose 2)` in consecutive degrees combine to `(-1) ^ m`.
+{name}`TauCeti.twistedCubicalSingularHomologyIso_hom_homologyπ_characteristicCube`, whose signs
+$`(-1)^{\binom{n}{2}}` in consecutive degrees combine to $`(-1)^m`.
 
-For a `1`-cell `x` the target is the degree-zero group `H₀(X⁰, X⁻¹; L)`, where there are no
-relative cycles of cubes to compare. There the `(-1)`-skeleton is empty, so the boundary of `e_x^a`
-is exactly the combination of the points of the `0`-cells `y` with the transported coefficients
-`a · m_{x,y}`. Its class is read through the comparison of cubical and singular homology in degree
-zero, which sends the class of a coefficient at a point to the class of the same coefficient
-(`ιNormalizedTwistedCubicalHomology₀_comp_homologyMap_twistedCubicalToSingularMap`, assembled in
-`TauCeti.twistedHomologyCoefficientMap_twistedHomologyπ_zero_eq_sum_twistedZeroCellChain`), and the
-classes of coefficients over the centres of the `0`-cells are the summands of the cellular
-chains in degree zero (`TauCeti.ι_twistedCellularChainGroupIso_zero_inv`).
+For a $`1`-cell $`x` the target is the degree-zero group $`H_0(X^0, X^{-1}; L)`, where there are no
+relative cycles of cubes to compare. There the $`(-1)`-skeleton is empty, so the boundary of
+$`e_x^a` is exactly the combination of the points of the $`0`-cells $`y` with the transported
+coefficients $`a \cdot m_{x,y}`. Its class is read through the comparison of cubical and singular
+homology in degree zero, which sends the class of a coefficient at a point to the class of the same
+coefficient
+({name (full := TauCeti.LocalCoefficientSystem.ιNormalizedTwistedCubicalHomology₀_comp_homologyMap_twistedCubicalToSingularMap)}`ιNormalizedTwistedCubicalHomology₀_comp_homologyMap_twistedCubicalToSingularMap`,
+assembled in
+{name}`TauCeti.twistedHomologyCoefficientMap_twistedHomologyπ_zero_eq_sum_twistedZeroCellChain`),
+and the classes of coefficients over the centres of the $`0`-cells are the summands of the cellular
+chains in degree zero ({name}`TauCeti.ι_twistedCellularChainGroupIso_zero_inv`).
 
 ## Main definitions
 
-* `TauCeti.cellCenterTransport τ k j`: the transport from `b` to the centre of the cell `j`.
+* {forward}`TauCeti.cellCenterTransport`: given $`\tau`, a dimension $`k` and a cell $`j` of
+  dimension $`k`, the transport from $`b` to the centre of the cell $`j`.
 
 ## Main results
 
-* `TauCeti.twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι`: the cellular
+* {forward}`TauCeti.twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι`: the cellular
   differential with local coefficients, in the summands of the cells, is given by the entries of
   Brown's twisting cocycle.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 3 (Theorem 3.3.5).
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI (cellular
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI (cellular
   chains with local coefficients).
 -/
 
@@ -92,12 +98,13 @@ section Skeleton
 variable {X : TopCat.{0}} [T2Space X] {C : Set X} [CWComplex C] {R : Type} [CommRing R]
   (L : LocalCoefficientSystem.{0, 0, 0} R X)
 
-/-- The restriction of a local system on `X` to the CW complex `C`. -/
+/-- The restriction of a local system on {lean}`X` to the CW complex {lean}`C`. -/
 private abbrev restrictSystem : LocalCoefficientSystem.{0, 0, 0} R (TopCat.of C) :=
   (LocalCoefficientSystem.pullback (X := TopCat.of C) (ContinuousMap.subtypeVal C)).obj L
 
-/-- The chains of the stage `skeletonLT C k` of the skeletal filtration of `C`, with coefficients in
-the restriction of `L`, pushed forward to the chains of `X` with coefficients in `L`. -/
+/-- The chains of the stage {lean}`skeletonLT C k` of the skeletal filtration of {lean}`C`, with
+coefficients in the restriction of {lean}`L`, pushed forward to the chains of {lean}`X` with
+coefficients in {lean}`L`. -/
 private def skeletonChainMap (k d : ℕ) :
     (skeletonSystem C (restrictSystem L) k).NormalizedTwistedCubicalChain d →ₗ[R]
       L.NormalizedTwistedCubicalChain d :=
@@ -182,8 +189,8 @@ variable {X : TopCat.{0}} [T2Space X] {b : X} {C : Set X} [CWComplex C]
   {R : Type} [CommRing R] {L : LocalCoefficientSystem.{0, 0, 0} R X} {H : Type*}
   (hC : pathComponent b ⊆ C)
 
-/-- A coefficient at `b`, transported to the origin of the characteristic cube of `j` along
-`TauCeti.cellTransport`, as a coefficient of the characteristic cube in the skeleton. -/
+/-- A coefficient at {lean}`b`, transported to the origin of the characteristic cube of {name}`j`
+along {name}`TauCeti.cellTransport`, as a coefficient of the characteristic cube in the skeleton. -/
 private def cubeCoefficient (k : ℕ) (j : cell C k) (a : L.obj (FundamentalGroupoid.mk b)) :
     (skeletonSystem C (restrictSystem L) (k + 1)).obj
       (FundamentalGroupoid.mk (characteristicCube C k j 0)) :=
@@ -210,8 +217,9 @@ private theorem brownModel_boundary_twistedBaseChain_mem_supportedIn (m : ℕ)
   rintro _ ⟨d, rfl⟩
   exact cellCube_mem_skeletonLT_succ C m y d
 
-/-- The twisted base chain `e_x^a` of an `(m + 1)`-cell `x` is the push-forward of a chain `c₁` of
-the `(m + 1)`-skeleton, whose boundary is the image of a chain `w₀` of the `m`-skeleton. -/
+/-- The twisted base chain $`e_x^a` of an $`(m + 1)`-cell {lean}`x` is the push-forward of a chain
+$`c_1` of the $`(m + 1)`-skeleton, whose boundary is the image of a chain $`w_0` of the
+{lean}`m`-skeleton. -/
 private theorem exists_skeletonChainMap_eq_twistedBaseChain (m : ℕ) (x : cell C (m + 1))
     (a : L.obj (FundamentalGroupoid.mk b)) :
     ∃ (c₁ : (skeletonSystem C (restrictSystem L) (m + 1 + 1)).NormalizedTwistedCubicalChain
@@ -229,10 +237,10 @@ private theorem exists_skeletonChainMap_eq_twistedBaseChain (m : ℕ) (x : cell 
       exact brownModel_boundary_twistedBaseChain_mem_supportedIn τ hC m x a)
   exact ⟨c₁, w₀, hc₁, hw₀⟩
 
-/-- In the situation of `exists_skeletonChainMap_eq_twistedBaseChain`, `w₀` is a cycle `z` of the
-`m`-skeleton, and the cubical connecting morphism of the pair `(Xᵐ⁺¹, Xᵐ)` sends the class of the
-characteristic cube of `x`, with the coefficient `a` transported to its origin, to the class of
-`z`. -/
+/-- In the situation of {name}`exists_skeletonChainMap_eq_twistedBaseChain`, {lean}`w₀` is a cycle
+$`z` of the {lean}`m`-skeleton, and the cubical connecting morphism of the pair $`(X^{m+1}, X^m)`
+sends the class of the characteristic cube of {lean}`x`, with the coefficient {lean}`a` transported
+to its origin, to the class of $`z`. -/
 private theorem exists_twistedCubicalHomologyδ_eq (m : ℕ) (x : cell C (m + 1))
     (a : L.obj (FundamentalGroupoid.mk b))
     (c₁ : (skeletonSystem C (restrictSystem L) (m + 1 + 1)).NormalizedTwistedCubicalChain (m + 1))
@@ -284,10 +292,10 @@ private theorem exists_twistedCubicalHomologyδ_eq (m : ℕ) (x : cell C (m + 1)
   refine (map_sub _ _ _).trans ?_
   rw [hc₁, skeletonChainMap_ofCube_characteristicCube]
 
-/-- In the situation of `exists_skeletonChainMap_eq_twistedBaseChain`, the chain `w₀` of the
-`(m + 1)`-skeleton is, modulo the `m`-skeleton, the combination of the characteristic cubes of the
-`(m + 1)`-cells `y` in the row of `x`, with the coefficients `a · m_{x,y}` transported to their
-origins: their relative chains agree. -/
+/-- In the situation of {name}`exists_skeletonChainMap_eq_twistedBaseChain`, the chain {lean}`w₀` of
+the $`(m + 1)`-skeleton is, modulo the {lean}`m`-skeleton, the combination of the characteristic
+cubes of the $`(m + 1)`-cells $`y` in the row of {lean}`x`, with the coefficients $`a \cdot m_{x,y}`
+transported to their origins: their relative chains agree. -/
 private theorem twistedCubicalChainComplexπ_f_coefficientMap_eq_sum (m : ℕ)
     (x : cell C (m + 1 + 1)) (a : L.obj (FundamentalGroupoid.mk b))
     (c₁ : (skeletonSystem C (restrictSystem L) (m + 1 + 1 + 1)).NormalizedTwistedCubicalChain
@@ -321,11 +329,11 @@ private theorem twistedCubicalChainComplexπ_f_coefficientMap_eq_sum (m : ℕ)
   refine congrArg (· - _) ((map_sum _ _ _).trans (Finset.sum_congr rfl fun y _ ↦ ?_))
   exact skeletonChainMap_ofCube_characteristicCube τ _ y _
 
-/-- **The twisted cellular boundary of Brown's model, on characteristic cubes.** The cellular
-differential with coefficients in the restriction of `L` sends the class of the characteristic cube
-of an `(m + 2)`-cell `x`, with a coefficient `a` at `b` transported to its origin, to the sum of the
-classes of the characteristic cubes of the `(m + 1)`-cells `y` in the row of `x`, with the
-coefficients `a · m_{x,y}` transported to their origins. -/
+/-- *The twisted cellular boundary of Brown's model, on characteristic cubes.* The cellular
+differential with coefficients in the restriction of {lean}`L` sends the class of the characteristic
+cube of an $`(m + 2)`-cell {lean}`x`, with a coefficient {lean}`a` at {lean}`b` transported to its
+origin, to the sum of the classes of the characteristic cubes of the $`(m + 1)`-cells $`y` in the
+row of {lean}`x`, with the coefficients $`a \cdot m_{x,y}` transported to their origins. -/
 private theorem twistedCellularDifferential_twistedCubicalCycleOfCube (m : ℕ)
     (x : cell C (m + 1 + 1)) (a : L.obj (FundamentalGroupoid.mk b)) :
     twistedCellularDifferential C (restrictSystem L) (m + 1)
@@ -374,10 +382,11 @@ private theorem twistedCellularDifferential_twistedCubicalCycleOfCube (m : ℕ)
       ((twistedCubicalChainComplexπ_f_coefficientMap_eq_sum τ hC m x a c₁ w₀ hc₁ hw₀).trans
         (congrArg _ (congrArg _ hz.symm))))
 
-/-- For a `1`-cell `x`, in the situation of `exists_skeletonChainMap_eq_twistedBaseChain`, the chain
-`w₀` of the `0`-skeleton is the combination of the characteristic points of the `0`-cells `y` in
-the row of `x`, with the coefficients `a · m_{x,y}` transported to them. There is nothing to work
-modulo, since the `0`-skeleton has no lower skeleton. -/
+/-- For a $`1`-cell {lean}`x`, in the situation of
+{name}`exists_skeletonChainMap_eq_twistedBaseChain`, the chain {lean}`w₀` of the $`0`-skeleton is
+the combination of the characteristic points of the $`0`-cells $`y` in the row of {lean}`x`, with
+the coefficients $`a \cdot m_{x,y}` transported to them. There is nothing to work modulo, since the
+$`0`-skeleton has no lower skeleton. -/
 private theorem coefficientMap_eq_sum_ofCube_characteristicCube_zero (x : cell C (0 + 1))
     (a : L.obj (FundamentalGroupoid.mk b))
     (c₁ : (skeletonSystem C (restrictSystem L) (0 + 1 + 1)).NormalizedTwistedCubicalChain (0 + 1))
@@ -406,11 +415,11 @@ private theorem coefficientMap_eq_sum_ofCube_characteristicCube_zero (x : cell C
   exact (congrArg (_ - ·) ((map_sum _ _ _).trans (Finset.sum_congr rfl fun y _ ↦
     skeletonChainMap_ofCube_characteristicCube τ 0 y _))).trans h
 
-/-- **The twisted cellular boundary of Brown's model out of a `1`-cell, on characteristic cubes.**
-The cellular differential with coefficients in the restriction of `L` sends the class of the
-characteristic cube of a `1`-cell `x`, with a coefficient `a` at `b` transported to its origin, to
-the sum of the classes of the characteristic points of the `0`-cells `y` in the row of `x`, with the
-coefficients `a · m_{x,y}` transported to them. -/
+/-- *The twisted cellular boundary of Brown's model out of a $`1`-cell, on characteristic cubes.*
+The cellular differential with coefficients in the restriction of {lean}`L` sends the class of the
+characteristic cube of a $`1`-cell {lean}`x`, with a coefficient {lean}`a` at {lean}`b` transported
+to its origin, to the sum of the classes of the characteristic points of the $`0`-cells $`y` in the
+row of {lean}`x`, with the coefficients $`a \cdot m_{x,y}` transported to them. -/
 private theorem twistedCellularDifferential_zero_twistedCubicalCycleOfCube (x : cell C (0 + 1))
     (a : L.obj (FundamentalGroupoid.mk b)) :
     twistedCellularDifferential C (restrictSystem L) 0
@@ -436,12 +445,13 @@ private theorem twistedCellularDifferential_zero_twistedCubicalCycleOfCube (x : 
   exact twistedHomologyCoefficientMap_twistedHomologyπ_zero_eq_sum_twistedZeroCellChain _ _ z
     ((congrArg _ hz).trans hw)
 
-/-- The **transport from the base point to the centre of a cell**: the transport
-`TauCeti.cellTransport` from `b` to the origin of the characteristic cube of the `k`-cell `j`,
-followed by the image in `X` of the path class `TauCeti.characteristicCubeCenterPath` inside the
-characteristic cube from its origin to the centre `map k j 0` of the cell. It moves a coefficient at
-`b` to the fibre over the centre of `j`, where `TauCeti.twistedCellularChainGroupIso` reads the
-cellular chains with local coefficients. -/
+/-- The *transport from the base point to the centre of a cell*: the transport
+{name}`TauCeti.cellTransport` from {lean}`b` to the origin of the characteristic cube of the
+{lean}`k`-cell {name}`j`, followed by the image in {lean}`X` of the path class
+{name}`TauCeti.characteristicCubeCenterPath` inside the characteristic cube from its origin to the
+centre {lean}`map k j 0` of the cell. It moves a coefficient at {lean}`b` to the fibre over the
+centre of {name}`j`, where {name}`TauCeti.twistedCellularChainGroupIso` reads the cellular chains
+with local coefficients. -/
 def cellCenterTransport (k : ℕ) (j : cell C k) :
     FundamentalGroupoid.mk b ⟶ FundamentalGroupoid.mk (map k j 0 : X) :=
   cellTransport τ k j ≫ (eqToHom (congrArg FundamentalGroupoid.mk
@@ -453,8 +463,9 @@ def cellCenterTransport (k : ℕ) (j : cell C k) :
           (FundamentalGroupoid.mk (characteristicCube C k j 0)))) ≫
     (FundamentalGroupoid.map (ContinuousMap.subtypeVal C)).map (characteristicCubeCenterPath C k j)
 
-/-- The transport `TauCeti.cellCenterTransport` is `TauCeti.cellTransport`, followed by the path
-class inside the characteristic cube from its origin to the centre of the cell, read in `X`. -/
+/-- The transport {name}`TauCeti.cellCenterTransport` is {name}`TauCeti.cellTransport`, followed by
+the path class inside the characteristic cube from its origin to the centre of the cell, read in
+{lean}`X`. -/
 theorem cellCenterTransport_def (k : ℕ) (j : cell C k) :
     cellCenterTransport τ k j =
       cellTransport τ k j ≫ (eqToHom (congrArg FundamentalGroupoid.mk
@@ -477,7 +488,7 @@ private theorem restrictSystem_map_characteristicCubeCenterPath_cubeCoefficient 
   exact (ConcreteCategory.comp_apply _ _ _).symm.trans (ConcreteCategory.congr_hom
     ((L.map_comp _ _).symm.trans (congrArg L.map (Category.assoc _ _ _))) a)
 
-/-- The twisted cellular boundary of Brown's model out of a cell of dimension at least `2`. -/
+/-- The twisted cellular boundary of Brown's model out of a cell of dimension at least $`2`. -/
 private theorem twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι_succ (m : ℕ)
     (x : cell C (m + 1 + 1)) (a : L.obj (FundamentalGroupoid.mk b)) :
     twistedCellularDifferential C
@@ -513,9 +524,9 @@ private theorem twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι_
   -- The two sides differ only in how the fibres of the restriction of `L` are written.
   rfl
 
-/-- The coefficient of a `0`-cell `y` transported to its characteristic point has the same class in
-`H₀(X⁰, X⁻¹; L)` as the coefficient transported to the centre of `y` by
-`TauCeti.cellCenterTransport`. -/
+/-- The coefficient of a $`0`-cell {lean}`y` transported to its characteristic point has the same
+class in $`H_0(X^0, X^{-1}; L)` as the coefficient transported to the centre of {lean}`y` by
+{name}`TauCeti.cellCenterTransport`. -/
 private theorem twistedZeroCellChain_characteristicCube_zero (y : cell C 0)
     (a : L.obj (FundamentalGroupoid.mk b)) :
     twistedZeroCellChain C (restrictSystem L) (characteristicCube C 0 y 0)
@@ -550,7 +561,7 @@ private theorem twistedZeroCellChain_characteristicCube_zero (y : cell C 0)
       _).symm.trans (congrArg _ hq))).trans ((ConcreteCategory.comp_apply _ _ _).symm.trans
         (ConcreteCategory.congr_hom (twistedZeroCellChain_def C (restrictSystem L) _) _).symm)))
 
-/-- The twisted cellular boundary of Brown's model out of a `1`-cell. -/
+/-- The twisted cellular boundary of Brown's model out of a $`1`-cell. -/
 private theorem twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι_zero
     (x : cell C (0 + 1)) (a : L.obj (FundamentalGroupoid.mk b)) :
     twistedCellularDifferential C
@@ -576,13 +587,15 @@ private theorem twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι_
   exact key.trans (Finset.sum_congr rfl fun y _ ↦
     twistedZeroCellChain_characteristicCube_zero τ y _)
 
-/-- **The twisted cellular boundary of Brown's model.** Let `L` be a local system on `X` and `C` a
-CW complex containing the path component of `b`. In the summands of the cellular chains of `C` with
-coefficients in the restriction of `L` (`TauCeti.twistedCellularChainGroupIso`), the cellular
-differential sends the coefficient `a ∈ L_b`, transported to the centre of an `(m + 1)`-cell `x`
-by `TauCeti.cellCenterTransport`, to `(-1) ^ m` times the sum, over the `m`-cells `y` in the row of
-`x` of Brown's twisting cocycle, of the coefficients `a · m_{x,y}` transported to the centres of the
-cells `y`. The entry `m_{x,y}` acts on `L_b` through its degree-zero part, by monodromy. -/
+/-- *The twisted cellular boundary of Brown's model.* Let {lean}`L` be a local system on {lean}`X`
+and {lean}`C` a CW complex containing the path component of {lean}`b`. In the summands of the
+cellular chains of {lean}`C` with coefficients in the restriction of {lean}`L`
+({name}`TauCeti.twistedCellularChainGroupIso`), the cellular differential sends the coefficient
+$`a \in L_b`, transported to the centre of an $`(m + 1)`-cell {lean}`x` by
+{name}`TauCeti.cellCenterTransport`, to $`(-1)^m` times the sum, over the {lean}`m`-cells $`y` in
+the row of {lean}`x` of Brown's twisting cocycle, of the coefficients $`a \cdot m_{x,y}` transported
+to the centres of the cells $`y`. The entry $`m_{x,y}` acts on $`L_b` through its degree-zero part,
+by monodromy. -/
 theorem twistedCellularDifferential_twistedCellularChainGroupIso_inv_ι (m : ℕ)
     (x : cell C (m + 1)) (a : L.obj (FundamentalGroupoid.mk b)) :
     twistedCellularDifferential C

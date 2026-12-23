@@ -10,27 +10,30 @@ public import Mathlib.AlgebraicTopology.SimplicialSet.Op
 import Mathlib.Data.Nat.Choose.Basic
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversal of simplex chain maps
 
 Reversing the vertices of a simplex reverses the orientation of each of its faces.
-For a face with vertex set `J`, the orientation sign is `(-1)^(#J * (#J - 1) / 2)`.
+For a face with vertex set $`J`, the orientation sign is $`(-1)^{\#J (\#J - 1) / 2}`.
 With this sign, reversal preserves the chain-map equation and commutes with all
 simplicial operators, including those that collapse vertices.
 
-The resulting isomorphism `CochainComplex.simplexChainMapsOpIso` identifies the
+The resulting isomorphism {forward}`CochainComplex.simplexChainMapsOpIso` identifies the
 simplicial opposite of the normalized-chain model of Dold–Kan with the same model.
 This is the chain-level reversal used when comparing left and right mapping spaces
 of differential graded nerves.
 
-We use the normalized-chain description `CochainComplex.SimplexChainMap` and
-Mathlib's simplex reversal `SimplexCategory.rev` (Joël Riou).
+We use the normalized-chain description {name}`CochainComplex.SimplexChainMap` and
+Mathlib's simplex reversal {name}`SimplexCategory.rev` (Joël Riou).
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Remark 1.3.1.12.
-* P. Goerss and J. Jardine, *Simplicial Homotopy Theory*, Chapter III, §2.
+* J. Lurie, _Higher Algebra_, Remark 1.3.1.12.
+* P. Goerss and J. Jardine, _Simplicial Homotopy Theory_, Chapter III, §2.
 -/
 
 public noncomputable section
@@ -220,18 +223,18 @@ def simplexChainMapsOpNatIso :
         ((simplexChainMapsFunctor R).map f) (simplexChainMapsFunctor_obj_obj K)
         (simplexChainMapsFunctor_obj_obj L) (simplexChainMapsFunctor_map_app_apply f)
 
-/-- The forward component of the natural opposite comparison is `simplexChainMapsOpIso`, transported
-along the canonical object identifications. The simp normal form is the simplex-level formula
-`simplexChainMapsOpNatIso_hom_app_app_apply`. -/
+/-- The forward component of the natural opposite comparison is {name}`simplexChainMapsOpIso`,
+transported along the canonical object identifications. The simp normal form is the simplex-level
+formula {forward}`simplexChainMapsOpNatIso_hom_app_app_apply`. -/
 lemma simplexChainMapsOpNatIso_hom_app :
     (simplexChainMapsOpNatIso R).hom.app K =
       (SSet.opFunctor.mapIso (eqToIso (simplexChainMapsFunctor_obj K)) ≪≫
         K.simplexChainMapsOpIso ≪≫ (eqToIso (simplexChainMapsFunctor_obj K)).symm).hom :=
   (rfl)
 
-/-- The inverse component of the natural opposite comparison is `simplexChainMapsOpIso`, transported
-along the canonical object identifications. The simp normal form is the simplex-level formula
-`simplexChainMapsOpNatIso_inv_app_app_apply`. -/
+/-- The inverse component of the natural opposite comparison is {name}`simplexChainMapsOpIso`,
+transported along the canonical object identifications. The simp normal form is the simplex-level
+formula {forward}`simplexChainMapsOpNatIso_inv_app_app_apply`. -/
 lemma simplexChainMapsOpNatIso_inv_app :
     (simplexChainMapsOpNatIso R).inv.app K =
       (SSet.opFunctor.mapIso (eqToIso (simplexChainMapsFunctor_obj K)) ≪≫

@@ -3181,3 +3181,26 @@
 2026-12-23 05:21:27 pause: avail 29 GB, swap free 16 GB, load 400
 2026-12-23 05:21:29 pause: avail 29 GB, swap free 15 GB, load 400
 2026-12-23 05:21:41 pause: avail 36 GB, swap free 18 GB, load 392
+2026-12-23 05:42:22 start parallel=8 chunks=all
+2026-12-23 05:42:23 chunk 1: 500 files from TauCeti/AlgebraicTopology/CosimplicialObject/Op.lean to TauCeti/AlgebraicTopology/Quasicategory/MappingSpace/LeftComparison.lean
+2026-12-23 05:59:42 pause: avail 31 GB, swap free 19 GB, load 375
+2026-12-23 05:59:46 pause: avail 31 GB, swap free 18 GB, load 373
+2026-12-23 05:59:53 pause: avail 32 GB, swap free 16 GB, load 370
+2026-12-23 06:00:02 pause: avail 32 GB, swap free 16 GB, load 374
+2026-12-23 06:00:18 pause: avail 34 GB, swap free 17 GB, load 357
+2026-12-23 06:00:21 pause: avail 34 GB, swap free 17 GB, load 364
+2026-12-23 06:00:45 pause: avail 27 GB, swap free 18 GB, load 337
+2026-12-23 06:01:01 pause: avail 32 GB, swap free 17 GB, load 340
+2026-12-23 06:01:02 pause: avail 32 GB, swap free 17 GB, load 340
+2026-12-23 06:02:33 pause: avail 35 GB, swap free 19 GB, load 368
+2026-12-23 06:02:34 pause: avail 36 GB, swap free 19 GB, load 368
+2026-12-23 06:02:39 pause: avail 36 GB, swap free 19 GB, load 370
+2026-12-23 06:02:40 pause: avail 36 GB, swap free 19 GB, load 370
+2026-12-23 06:04:20 pause: avail 33 GB, swap free 18 GB, load 397
+2026-12-23 06:04:47 pause: avail 35 GB, swap free 15 GB, load 395
+2026-12-23 06:04:56 pause: avail 33 GB, swap free 16 GB, load 393
+2026-12-23 06:05:04 pause: avail 35 GB, swap free 17 GB, load 401
+2026-12-23 06:05:05 pause: avail 36 GB, swap free 17 GB, load 401
+2026-12-23 06:05:14 pause: avail 35 GB, swap free 17 GB, load 400
+2026-12-23 06:05:48 pause: avail 36 GB, swap free 19 GB, load 369
+2026-12-23 06:07:49 pause: avail 36 GB, swap free 14 GB, load 368

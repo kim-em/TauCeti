@@ -10,45 +10,54 @@ public import TauCeti.AlgebraicTopology.DoldKan.Cochain
 public import TauCeti.AlgebraicTopology.DoldKan.Simplices
 public import TauCeti.AlgebraicTopology.Quasicategory.RightMappingSpace
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Right mapping spaces of the differential graded nerve
 
-For objects `X` and `Y` of a differential graded category `C`, the right mapping space
-`Hom^R_{N_dg(C)}(X, Y)` is computed by the Hom complex `Hom_C(X, Y)`: it is isomorphic to the
-simplicial set `(dgHomComplex R X Y).simplexChainMaps` of chain maps from the normalized chains of
-the standard simplices to the good truncation `τ_{≥ 0} Hom_C(X, Y)`. Such chain maps are the
-simplices of the Dold–Kan construction on `τ_{≥ 0} Hom_C(X, Y)` in its normalized-chain
-description (`CochainComplex.simplexChainMapsIso`), so `Hom^R_{N_dg(C)}(X, Y)` is isomorphic to
-`(cochainToSSet R).obj (dgHomComplex R X Y)`, the underlying simplicial set of
-`Γ (τ_{≥ 0} Hom_C(X, Y))`. This identifies the mapping spaces of the differential graded nerve,
-and not just its homotopy category, in terms of the Hom complexes.
+For objects $`X` and $`Y` of a differential graded category $`C`, the right mapping space
+$`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` is computed by the Hom complex
+$`\operatorname{Hom}_C(X, Y)` ({name}`TauCeti.dgHomComplex`): it is isomorphic to the simplicial
+set {name}`CochainComplex.simplexChainMaps` of $`\operatorname{Hom}_C(X, Y)`, of chain maps from the
+normalized chains of the standard simplices to the good truncation
+$`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`. Such chain maps are the simplices of the Dold–Kan
+construction on $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)` in its normalized-chain
+description ({name}`CochainComplex.simplexChainMapsIso`), so
+$`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` is isomorphic to the image of
+$`\operatorname{Hom}_C(X, Y)` under {name}`TauCeti.cochainToSSet`, the underlying simplicial set of
+$`\Gamma (\tau_{\ge 0} \operatorname{Hom}_C(X, Y))`. This identifies the mapping spaces of the
+differential graded nerve, and not just its homotopy category, in terms of the Hom complexes.
 
-An `n`-simplex of `Hom^R_{N_dg(C)}(X, Y)` is an `(n + 1)`-simplex of `N_dg(C)` whose first `n + 1`
-vertices span the constant simplex at `X` and whose last vertex is `Y`
-(`TauCeti.dgNerve.mem_rightMappingSpace_iff`): its coherences between the first `n + 1` vertices
-are identities and zeros. Its remaining coherences `f_{J ∪ {n + 1}}`, for nonempty `J ⊆ [n]`, have
-degree `1 - #J`, and the dg nerve equation for them reduces to
+An $`n`-simplex of $`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` is an $`(n + 1)`-simplex of
+$`N_{dg}(C)` whose first $`n + 1` vertices span the constant simplex at $`X` and whose last vertex
+is $`Y` ({forward}`TauCeti.dgNerve.mem_rightMappingSpace_iff`): its coherences between the first
+$`n + 1` vertices are identities and zeros. Its remaining coherences $`f_{J \cup \{n + 1\}}`, for
+nonempty $`J \subseteq [n]`, have degree $`1 - \#J`, and the dg nerve equation for them reduces to
 
-`d f_{J ∪ {n + 1}} = (-1) ^ #J • ∑_{j ∈ J} (-1) ^ #{s ∈ J | s < j} • f_{J \ {j} ∪ {n + 1}}`,
+$`d f_{J \cup \{n + 1\}} = (-1)^{\#J} \cdot \sum_{j \in J} (-1)^{\#\{s \in J \mid s < j\}} \cdot f_{J \setminus \{j\} \cup \{n + 1\}}`,
 
-since all composites through the first `n + 1` vertices vanish except the one through the first
-vertex of `J`, which composes with an identity. Multiplying `f_{J ∪ {n + 1}}` by the sign
-`(-1) ^ (#J - 1 choose 2)` removes the factor `(-1) ^ #J`, giving exactly the equation of a chain
-map from the normalized chains of `Δ[n]`.
+since all composites through the first $`n + 1` vertices vanish except the one through the first
+vertex of $`J`, which composes with an identity. Multiplying $`f_{J \cup \{n + 1\}}` by the sign
+$`(-1)^{\binom{\#J - 1}{2}}` removes the factor $`(-1)^{\#J}`, giving exactly the equation of a
+chain map from the normalized chains of $`\Delta[n]`.
 
 ## Main definitions and results
 
-* `TauCeti.dgNerve.mem_rightMappingSpace_iff`: the simplices of `Hom^R_{N_dg(C)}(X, Y)`.
-* `TauCeti.dgNerve.rightMappingSpaceEquiv`: the `n`-simplices of `Hom^R_{N_dg(C)}(X, Y)` are the
-  chain maps from the normalized chains of `Δ[n]` to `τ_{≥ 0} Hom_C(X, Y)`.
-* `TauCeti.dgNerve.rightMappingSpaceIso`: the resulting isomorphism of simplicial sets.
-* `TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet`: `Hom^R_{N_dg(C)}(X, Y)` is isomorphic to
-  the Dold–Kan construction on `τ_{≥ 0} Hom_C(X, Y)`.
+* {forward}`TauCeti.dgNerve.mem_rightMappingSpace_iff`: the simplices of
+  $`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)`.
+* {forward}`TauCeti.dgNerve.rightMappingSpaceEquiv`: the $`n`-simplices of
+  $`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` are the chain maps from the normalized chains of
+  $`\Delta[n]` to $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`.
+* {forward}`TauCeti.dgNerve.rightMappingSpaceIso`: the resulting isomorphism of simplicial sets.
+* {forward}`TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet`:
+  $`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` is isomorphic to the Dold–Kan construction on
+  $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Remark 1.3.1.12.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Remark 1.3.1.12.
 -/
 
 public section
@@ -127,7 +136,8 @@ private theorem dgComp_heq_dgId {A B Z X : C} {p q r : ℤ} {a : DGHom R p A B}
   rw [eq_of_heq ha, eq_of_heq hb]
   exact heq_of_eq (dgId_dgComp R _)
 
-/-- A zero morphism between objects equal to `X` and `X'` is heterogeneously equal to zero. -/
+/-- A zero morphism between objects equal to {lean}`X` and {lean}`X'` is heterogeneously equal to
+zero. -/
 private theorem zero_heq_zero {X X' Y Y' : C} {d : ℤ} (hX : X = X') (hY : Y = Y') :
     (0 : DGHom R d X Y) ≍ (0 : DGHom R d X' Y') := by
   subst hX hY
@@ -145,7 +155,7 @@ private theorem dgCast_dgComp_of_heq_dgId {A B Z X Z' : C} {p q r r' : ℤ}
 
 /-! ### Last-column coherences -/
 
-/-- The sign `(-1) ^ (r choose 2)` by which the last-column coherences of a simplex of a right
+/-- The sign $`(-1)^{\binom{r}{2}}` by which the last-column coherences of a simplex of a right
 mapping space differ from the values of the corresponding chain map. -/
 private noncomputable abbrev twist (r : ℕ) : ℤˣ := ((r.choose 2 : ℕ) : ℤ).negOnePow
 
@@ -167,9 +177,10 @@ private theorem twist_eq_neg (r : ℕ) :
   rw [twist_succ, mul_assoc, ← Int.negOnePow_add, ← mul_neg, ← Int.negOnePow_succ,
     Int.negOnePow_even _ ⟨r + 1, by push_cast; ring⟩, mul_one]
 
-/-- The alternating sum over the faces of `insert i S`, for `S` above `i`, of values `v` that are
-twisted last-column values `G`: the face omitting `i` contributes the term through the first
-vertex of `S`, and the other faces the terms omitting a vertex of `S`. -/
+/-- The alternating sum over the faces of {lean}`insert i S`, for {lean}`S` above {lean}`i`, of
+values {lean}`v` that are twisted last-column values {lean}`G`: the face omitting {lean}`i`
+contributes the term through the first vertex of {lean}`S`, and the other faces the terms omitting a
+vertex of {lean}`S`. -/
 private theorem sum_faces_insert {n : ℕ} {M : Type*} [AddCommGroup M]
     (v : Finset (Fin (n + 1)) → M) (G : Fin (n + 1) → Finset (Fin (n + 1)) → M) (hv₀ : v ∅ = 0)
     (hvG : ∀ a T, T ⊆ Ioi a → v (insert a T) = twist #T • G a T) {i : Fin (n + 1)}
@@ -217,8 +228,8 @@ private theorem subset_Ioi_of_map_castSucc {n : ℕ} {i : Fin (n + 1)} {j : Fin 
   rw [← map_subset_map (f := Fin.castSuccEmb), Fin.map_castSuccEmb_Ioi]
   exact hS.trans (Ioo_subset_Ioo_right (Fin.le_last j))
 
-/-- A set of vertices of `[n + 1]` strictly below a vertex consists of images of vertices of
-`[n]`. -/
+/-- A set of vertices of $`[n + 1]` strictly below a vertex consists of images of vertices of
+$`[n]`. -/
 private theorem exists_map_castSucc_eq {n : ℕ} {S : Finset (Fin (n + 2))} {i j : Fin (n + 2)}
     (hS : S ⊆ Ioo i j) : ∃ S₀ : Finset (Fin (n + 1)), S₀.map Fin.castSuccEmb = S := by
   obtain ⟨S₀, -, h⟩ := subset_map_iff.1 (hS.trans (Ioo_subset_Iio_self.trans
@@ -228,8 +239,9 @@ private theorem exists_map_castSucc_eq {n : ℕ} {S : Finset (Fin (n + 2))} {i j
 variable {n : ℕ} {obj : Fin (n + 2) → C} {X Y : C}
   (hX : ∀ i : Fin (n + 1), obj i.castSucc = X) (hY : obj (Fin.last (n + 1)) = Y)
 
-/-- The coherence from the vertex `i` through the vertices `S` to the last vertex, transported to
-a morphism `X ⟶ Y`; zero when `S` is not above `i` or the degree is not `-#S`. -/
+/-- The coherence from the vertex {lean}`i` through the vertices {lean}`S` to the last vertex,
+transported to a morphism $`X \longrightarrow Y`; zero when {lean}`S` is not above {lean}`i` or the
+degree is not {lean}`-(#S : ℤ)`. -/
 private noncomputable def lastCol (f : Coherences R obj) (i : Fin (n + 1))
     (S : Finset (Fin (n + 1))) (d : ℤ) : DGHom R d X Y :=
   if h : S ⊆ Ioi i ∧ d + #S = 0 then
@@ -250,13 +262,13 @@ private theorem lastCol_eq_zero (f : Coherences R obj) {i : Fin (n + 1)}
     {S : Finset (Fin (n + 1))} {d : ℤ} (h : d + #S ≠ 0) : lastCol hX hY f i S d = 0 :=
   dite_eq_right fun h' ↦ h h'.2
 
-/-- The hypotheses on coherences `f` on `obj` saying that their restriction to the first `n + 1`
-vertices is that of the constant simplex at `X`: identities and zeros. -/
+/-- The hypotheses on coherences {lean}`f` on {lean}`obj` saying that their restriction to the first
+$`n + 1` vertices is that of the constant simplex at {lean}`X`: identities and zeros. -/
 private def IsConstInit (f : Coherences R obj) (X : C) : Prop :=
   (∀ i j S d hij hS hd, j ≠ Fin.last (n + 1) → S.Nonempty → f i j S d hij hS hd = 0) ∧
     ∀ i j d hij hS hd, j ≠ Fin.last (n + 1) → f i j ∅ d hij hS hd ≍ dgId R X
 
-/-- The term at a vertex `t` of the right-hand side of the dg nerve equation for a last-column
+/-- The term at a vertex {lean}`t` of the right-hand side of the dg nerve equation for a last-column
 coherence. -/
 private theorem dgCast_boundary_term (f : Coherences R obj) (hf : IsConstInit f X)
     {i : Fin (n + 1)} {S : Finset (Fin (n + 1))} (hS : S ⊆ Ioi i) {d : ℤ}
@@ -328,10 +340,10 @@ private theorem dgCast_boundary_term (f : Coherences R obj) (hf : IsConstInit f 
       exact (ne_empty_iff_nonempty.1 hmin).map
     rw [hf.1 _ _ _ _ _ _ _ (Fin.castSucc_ne_last t) hne, zero_dgComp, smul_zero, map_zero]
 
-/-- For coherences whose restriction to the first `n + 1` vertices is that of a constant simplex,
+/-- For coherences whose restriction to the first $`n + 1` vertices is that of a constant simplex,
 the right-hand side of the dg nerve equation for a last-column coherence is a combination of
-last-column coherences: the composites through the first `n + 1` vertices vanish, except the one
-through the first vertex of `S`, which composes with an identity. -/
+last-column coherences: the composites through the first $`n + 1` vertices vanish, except the one
+through the first vertex of {lean}`S`, which composes with an identity. -/
 private theorem dgCast_boundary_last (f : Coherences R obj) (hf : IsConstInit f X)
     {i : Fin (n + 1)} {S : Finset (Fin (n + 1))} (hS : S ⊆ Ioi i) {d : ℤ}
     (hij : i.castSucc ≤ Fin.last (n + 1))
@@ -377,7 +389,7 @@ private theorem obj_eq_of_ne_last {i : Fin (n + 2)} (hi : i ≠ Fin.last (n + 1)
   exact hX i
 
 include hX in
-/-- The right-hand side of the dg nerve equation between two of the first `n + 1` vertices
+/-- The right-hand side of the dg nerve equation between two of the first $`n + 1` vertices
 vanishes for coherences of a constant simplex. -/
 private theorem boundary_eq_zero_of_ne_last {f : Coherences R obj} (hf : IsConstInit f X)
     {i j : Fin (n + 2)} {S : Finset (Fin (n + 2))} {d : ℤ} (hij : i ≤ j) (hS : S ⊆ Ioo i j)
@@ -430,8 +442,8 @@ private theorem boundary_eq_zero_of_ne_last {f : Coherences R obj} (hf : IsConst
     · rw [hf.1 _ _ _ _ _ _ _ htj ⟨s, hs⟩, zero_dgComp, smul_zero, sub_zero, smul_zero]
     · rw [hf.1 _ _ _ _ _ _ _ hj ⟨s, hs⟩, dgComp_zero, smul_zero, sub_zero, smul_zero]
 
-/-- The values of the simplex chain map attached to last-column coherences: the value on a
-nonempty `J` is the twisted coherence from the first vertex of `J` through the others to the last
+/-- The values of the simplex chain map attached to last-column coherences: the value on a nonempty
+{lean}`J` is the twisted coherence from the first vertex of {lean}`J` through the others to the last
 vertex. -/
 private noncomputable def chainVal (f : Coherences R obj) (J : Finset (Fin (n + 1))) (d : ℤ) :
     DGHom R d X Y :=
@@ -459,9 +471,9 @@ private theorem chainVal_eq_zero_of_ne (f : Coherences R obj) {J : Finset (Fin (
     rw [chainVal_insert hX hY f hS, lastCol_eq_zero hX hY f (by
       rw [card_insert_of_notMem hi] at h; push_cast at h; omega), smul_zero]
 
-/-- The alternating sum over the faces of `insert i S` of the values `chainVal` is the twisted
-transport of the right-hand side of the dg nerve equation for the last-column coherence through
-`S`. -/
+/-- The alternating sum over the faces of {lean}`insert i S` of the values {name}`chainVal` is the
+twisted transport of the right-hand side of the dg nerve equation for the last-column coherence
+through {lean}`S`. -/
 private theorem sum_faces_chainVal (f : Coherences R obj) (hf : IsConstInit f X)
     {i : Fin (n + 1)} {S : Finset (Fin (n + 1))} (hS : S ⊆ Ioi i) {d : ℤ}
     (hij : i.castSucc ≤ Fin.last (n + 1))
@@ -476,9 +488,9 @@ private theorem sum_faces_chainVal (f : Coherences R obj) (hf : IsConstInit f X)
     (fun a T ↦ lastCol hX hY f a T (d + 1)) (chainVal_empty hX hY f _)
     (fun _ _ hT ↦ chainVal_insert hX hY f hT _) hS
 
-/-- The simplex chain map attached to an `(n + 1)`-simplex of the differential graded nerve
-whose restriction to the first `n + 1` vertices is the constant simplex at `X` and whose last
-object is `Y`. -/
+/-- The simplex chain map attached to an $`(n + 1)`-simplex of the differential graded nerve
+whose restriction to the first $`n + 1` vertices is the constant simplex at {lean}`X` and whose last
+object is {lean}`Y`. -/
 private noncomputable def toChainMap (σ : Simplex R C (n + 1))
     (hX : ∀ i : Fin (n + 1), σ.obj i.castSucc = X) (hY : σ.obj (Fin.last (n + 1)) = Y)
     (hσ : IsConstInit σ.coh X) : (dgHomComplex R X Y).SimplexChainMap n where
@@ -516,8 +528,8 @@ private theorem toChainMap_val (σ : Simplex R C (n + 1))
 omit hX hY
 
 variable (X Y) in
-/-- The objects of the simplex attached to a chain map: `X` at the first `n + 1` vertices and `Y`
-at the last one. -/
+/-- The objects of the simplex attached to a chain map: {lean}`X` at the first $`n + 1` vertices and
+{lean}`Y` at the last one. -/
 private def psiObj (i : Fin (n + 2)) : C := if i = Fin.last (n + 1) then Y else X
 
 private theorem psiObj_of_ne {i : Fin (n + 2)} (hi : i ≠ Fin.last (n + 1)) : psiObj X Y i = X :=
@@ -538,9 +550,9 @@ private theorem eq_zero_of_subset_Ioo_last {S : Finset (Fin (n + 2))} {i : Fin (
     (hi : i = Fin.last (n + 1)) (hS : S ⊆ Ioo i (Fin.last (n + 1))) : S = ∅ := by
   rwa [hi, Ioo_self, subset_empty] at hS
 
-/-- The coherences of the simplex attached to a chain map `g`: on the first `n + 1` vertices those
-of the constant simplex at `X`, the identity of `Y` at the last vertex, and the twisted values of
-`g` from a vertex `i` through `S` to the last vertex. -/
+/-- The coherences of the simplex attached to a chain map {lean}`g`: on the first $`n + 1` vertices
+those of the constant simplex at {lean}`X`, the identity of {lean}`Y` at the last vertex, and the
+twisted values of {lean}`g` from a vertex {lean}`i` through {lean}`S` to the last vertex. -/
 private noncomputable def psiCoh (g : (dgHomComplex R X Y).SimplexChainMap n) :
     Coherences R (psiObj (n := n) X Y) := fun i j S d _ hS hd ↦
   if hj : j = Fin.last (n + 1) then
@@ -616,7 +628,7 @@ private theorem chainVal_psiCoh (g : (dgHomComplex R X Y).SimplexChainMap n)
   · rw [lastCol_eq_zero _ _ _ hd, smul_zero, g.val_eq_zero_of_ne _ _ (by
       rw [card_insert_of_notMem hi]; push_cast; omega)]
 
-/-- The `(n + 1)`-simplex of the differential graded nerve attached to a simplex chain map. -/
+/-- The $`(n + 1)`-simplex of the differential graded nerve attached to a simplex chain map. -/
 private noncomputable def ofChainMap (g : (dgHomComplex R X Y).SimplexChainMap n) :
     Simplex R C (n + 1) where
   obj := psiObj X Y
@@ -661,7 +673,7 @@ private theorem ofChainMap_coh (g : (dgHomComplex R X Y).SimplexChainMap n) :
     (ofChainMap g).coh = psiCoh g :=
   rfl
 
-/-- A simplex whose restriction to the first `n + 1` vertices is constant is recovered from its
+/-- A simplex whose restriction to the first $`n + 1` vertices is constant is recovered from its
 simplex chain map. -/
 private theorem ofChainMap_toChainMap (σ : Simplex R C (n + 1))
     (hX : ∀ i : Fin (n + 1), σ.obj i.castSucc = X) (hY : σ.obj (Fin.last (n + 1)) = Y)
@@ -696,7 +708,8 @@ private theorem ofChainMap_toChainMap (σ : Simplex R C (n + 1))
       exact zero_heq_zero (hobj i) (hobj j)
 
 /-- Pulling back along a simplicial operator of the right mapping space, which acts on the first
-`n + 1` vertices by `α` and fixes the last one, pulls back the simplex chain map along `α`. -/
+$`n + 1` vertices by {lean}`α` and fixes the last one, pulls back the simplex chain map along
+{lean}`α`. -/
 private theorem chainVal_map {m : ℕ} (σ : Simplex R C (n + 1))
     (hX : ∀ i : Fin (n + 1), σ.obj i.castSucc = X) (hY : σ.obj (Fin.last (n + 1)) = Y)
     (hσ : IsConstInit σ.coh X) (α : Fin (m + 1) →o Fin (n + 1)) (β : Fin (m + 2) →o Fin (n + 2))
@@ -811,10 +824,11 @@ namespace dgNerve
 
 variable {R : Type v} [CommRing R] {C : Type u} [DGCategory R C]
 
-/-- The simplices of the right mapping space `Hom^R_{N_dg(C)}(X, Y)`: an `(n + 1)`-simplex of the
-differential graded nerve is an `n`-simplex of `Hom^R_{N_dg(C)}(X, Y)` exactly when its first
-`n + 1` objects are `X`, its last object is `Y`, and its coherences between the first `n + 1`
-vertices are identities without interior vertices and zero otherwise. -/
+/-- The simplices of the right mapping space $`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)`: an
+$`(n + 1)`-simplex of the differential graded nerve is an {lean}`n`-simplex of
+$`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` exactly when its first $`n + 1` objects are {lean}`X`, its
+last object is {lean}`Y`, and its coherences between the first $`n + 1` vertices are identities
+without interior vertices and zero otherwise. -/
 theorem mem_rightMappingSpace_iff {X Y : C} {n : ℕ} (σ : Simplex R C (n + 1)) :
     σ ∈ ((dgNerve R C).rightMappingSpace ((dgNerveEquiv R C).symm X)
         ((dgNerveEquiv R C).symm Y)).obj (op ⦋n⦌) ↔
@@ -874,10 +888,11 @@ theorem mem_rightMappingSpace_iff {X Y : C} {n : ℕ} (σ : Simplex R C (n + 1))
         coh_map_vertex_of_nonempty X _ _ _ _ hne]
       exact zero_heq_zero (hX i) (hX j)
 
-/-- The `n`-simplices of the right mapping space `Hom^R_{N_dg(C)}(X, Y)` are the chain maps from
-the normalized chains of `Δ[n]` to the good truncation `τ_{≥ 0} Hom_C(X, Y)`. An `n`-simplex goes to
-its coherences from the first `n + 1` vertices to the last one, multiplied by the signs
-`(-1) ^ (r choose 2)` (`TauCeti.dgNerve.rightMappingSpaceEquiv_apply_val_insert_heq`). -/
+/-- The {lean}`n`-simplices of the right mapping space $`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` are
+the chain maps from the normalized chains of $`\Delta[n]` to the good truncation
+$`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`. An {lean}`n`-simplex goes to its coherences from the
+first $`n + 1` vertices to the last one, multiplied by the signs $`(-1)^{\binom{r}{2}}`
+({forward}`TauCeti.dgNerve.rightMappingSpaceEquiv_apply_val_insert_heq`). -/
 noncomputable def rightMappingSpaceEquiv (X Y : C) (n : ℕ) :
     ((dgNerve R C).rightMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) _⦋n⦌ ≃ (dgHomComplex R X Y).SimplexChainMap n where
@@ -889,9 +904,11 @@ noncomputable def rightMappingSpaceEquiv (X Y : C) (n : ℕ) :
   left_inv _ := Subtype.ext (ofChainMap_toChainMap _ _ _ _)
   right_inv g := CochainComplex.SimplexChainMap.ext (funext₂ (chainVal_psiCoh g))
 
-/-- The value of the chain map attached to an `n`-simplex `σ` of `Hom^R_{N_dg(C)}(X, Y)` on
-`insert i S`, for a set `S` of vertices above `i`, is the coherence of `σ` from `i` through `S` to
-the last vertex, multiplied by `(-1) ^ (#S choose 2)`. -/
+/-- The value of the chain map attached to an {lean}`n`-simplex {lean}`σ` of
+$`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` on {lean}`insert i S`, for a set {lean}`S` of vertices
+above {lean}`i`, is the coherence of {lean}`σ` from {lean}`i` through {lean}`S` to the last vertex,
+multiplied by {lean}`(-1 : ℤ) ^ ((#S).choose 2)`.
+-/
 theorem rightMappingSpaceEquiv_apply_val_insert_heq {X Y : C} {n : ℕ} (σ : Simplex R C (n + 1))
     (hσ : σ ∈ ((dgNerve R C).rightMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y)).obj (op ⦋n⦌)) {i : Fin (n + 1)} {S : Finset (Fin (n + 1))}
@@ -907,10 +924,10 @@ theorem rightMappingSpaceEquiv_apply_val_insert_heq {X Y : C} {n : ℕ} (σ : Si
     rfl (Fin.castSucc_lt_last i).le (map_castSucc_subset_Ioo hS) (by rwa [card_map]) rfl]
   exact dgCast_heq _ _ _ _
 
-/-- **The right mapping spaces of the differential graded nerve.** For objects `X` and `Y` of a
-differential graded category, `Hom^R_{N_dg(C)}(X, Y)` is isomorphic to the simplicial set of chain
-maps from the normalized chains of the standard simplices to the good truncation
-`τ_{≥ 0} Hom_C(X, Y)`. -/
+/-- *The right mapping spaces of the differential graded nerve.* For objects {lean}`X` and {lean}`Y`
+of a differential graded category, $`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` is isomorphic to the
+simplicial set of chain maps from the normalized chains of the standard simplices to the good
+truncation $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`. -/
 noncomputable def rightMappingSpaceIso (X Y : C) :
     ((dgNerve R C).rightMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) ≅
@@ -926,25 +943,26 @@ noncomputable def rightMappingSpaceIso (X Y : C) :
         (SimplexCategory.joinVertex_map_castSucc f.unop)
         (SimplexCategory.joinVertex_map_last f.unop) _ _ J d
 
-/-- The isomorphism `rightMappingSpaceIso` sends an `n`-simplex to its simplex chain map
-`rightMappingSpaceEquiv`. -/
+/-- The isomorphism {name}`rightMappingSpaceIso` sends an $`n`-simplex to its simplex chain map
+{name}`rightMappingSpaceEquiv`. -/
 theorem rightMappingSpaceIso_hom_app_apply (X Y : C) (Δ : SimplexCategoryᵒᵖ)
     (s : ((dgNerve R C).rightMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet).obj Δ) :
     (rightMappingSpaceIso X Y).hom.app Δ s = ULift.up (rightMappingSpaceEquiv X Y Δ.unop.len s) :=
   (rfl)
 
-/-- The inverse of `rightMappingSpaceIso` sends a simplex chain map to its `n`-simplex under
-`rightMappingSpaceEquiv`. -/
+/-- The inverse of {name}`rightMappingSpaceIso` sends a simplex chain map to its $`n`-simplex under
+{name}`rightMappingSpaceEquiv`. -/
 theorem rightMappingSpaceIso_inv_app_apply (X Y : C) (Δ : SimplexCategoryᵒᵖ)
     (g : (SSet.uliftFunctor.{u, v}.obj (dgHomComplex R X Y).simplexChainMaps).obj Δ) :
     (rightMappingSpaceIso X Y).inv.app Δ g = (rightMappingSpaceEquiv X Y Δ.unop.len).symm g.down :=
   (rfl)
 
-/-- **The Dold–Kan description of the right mapping spaces of the differential graded nerve.**
-For objects `X` and `Y` of a differential graded category, `Hom^R_{N_dg(C)}(X, Y)` is isomorphic
-to `(cochainToSSet R).obj (dgHomComplex R X Y)`, the underlying simplicial set of the Dold–Kan
-construction on the good truncation `τ_{≥ 0} Hom_C(X, Y)`. -/
+/-- *The Dold–Kan description of the right mapping spaces of the differential graded nerve.* For
+objects {lean}`X` and {lean}`Y` of a differential graded category,
+$`\operatorname{Hom}^R_{N_{dg}(C)}(X, Y)` is isomorphic to
+{lean}`(cochainToSSet R).obj (dgHomComplex R X Y)`, the underlying simplicial set of the Dold–Kan
+construction on the good truncation $`\tau_{\ge 0} \operatorname{Hom}_C(X, Y)`. -/
 noncomputable def rightMappingSpaceIsoCochainToSSet (X Y : C) :
     ((dgNerve R C).rightMappingSpace ((dgNerveEquiv R C).symm X)
       ((dgNerveEquiv R C).symm Y) : SSet) ≅
@@ -952,8 +970,9 @@ noncomputable def rightMappingSpaceIsoCochainToSSet (X Y : C) :
   rightMappingSpaceIso X Y ≪≫ SSet.uliftFunctor.mapIso
     ((dgHomComplex R X Y).simplexChainMapsIso ≪≫ eqToIso (cochainToSSet_obj R _).symm)
 
-/-- `TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet` composes `rightMappingSpaceIso` with the
-normalized-chain description `CochainComplex.simplexChainMapsIso` of the Dold–Kan construction. -/
+/-- {name}`TauCeti.dgNerve.rightMappingSpaceIsoCochainToSSet` composes {name}`rightMappingSpaceIso`
+with the normalized-chain description {name}`CochainComplex.simplexChainMapsIso` of the Dold–Kan
+construction. -/
 theorem rightMappingSpaceIsoCochainToSSet_def (X Y : C) :
     rightMappingSpaceIsoCochainToSSet X Y = rightMappingSpaceIso X Y ≪≫ SSet.uliftFunctor.mapIso
       ((dgHomComplex R X Y).simplexChainMapsIso ≪≫ eqToIso (cochainToSSet_obj R _).symm) :=

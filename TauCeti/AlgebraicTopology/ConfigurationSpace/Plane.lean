@@ -11,68 +11,76 @@ public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import Mathlib.Topology.Path
 public import TauCeti.AlgebraicTopology.ConfigurationSpace.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path connectedness, basepoints and half-twists in the configuration spaces of the plane
 
-The configuration spaces of `n` points of the plane are
-`TauCeti.OrderedConfiguration (Fin n) ℂ` and `TauCeti.UnorderedConfiguration (Fin n) ℂ`. This file
-proves that they are path connected, fixes their basepoints and constructs the loops that
-represent the standard generators of the braid group.
+The configuration spaces of $`n` points of the plane are
+{forward_lean}`TauCeti.OrderedConfiguration (Fin n) ℂ` and
+{forward_lean}`TauCeti.UnorderedConfiguration (Fin n) ℂ`. This file proves that they are path
+connected, fixes their basepoints and constructs the loops that represent the standard generators of
+the braid group.
 
-Two ordered configurations `z` and `w` of the plane are joined inside the complex line
-`c ↦ z + c (w - z)` through them: two distinct labels collide for at most one parameter `c`, so
-the line leaves the configuration space at countably many parameters, and the complement of a
-countable subset of `ℂ` is path connected. Hence the ordered configuration space is path
+Two ordered configurations $`z` and $`w` of the plane are joined inside the complex line
+$`c \mapsto z + c (w - z)` through them: two distinct labels collide for at most one parameter $`c`,
+so the line leaves the configuration space at countably many parameters, and the complement of a
+countable subset of $`\mathbb{C}` is path connected. Hence the ordered configuration space is path
 connected, and so is its quotient, the unordered configuration space, by Mathlib's
-`Quotient.instPathConnectedSpace`.
+{name}`Quotient.instPathConnectedSpace`.
 
-The ordered basepoint `TauCeti.OrderedConfiguration.planeBase n` is the configuration
-`(0, 1, …, n - 1)` of integer points on the real axis, and the unordered basepoint
-`TauCeti.UnorderedConfiguration.planeBase n` is its image.
+The ordered basepoint {forward_lean}`TauCeti.OrderedConfiguration.planeBase n` is the configuration
+$`(0, 1, \ldots, n - 1)` of integer points on the real axis, and the unordered basepoint
+{forward_lean}`TauCeti.UnorderedConfiguration.planeBase n` is its image.
 
-For `i : Fin (n - 1)` and a real time `t`, the *half-twist* configuration
-`TauCeti.OrderedConfiguration.halfTwist i t` is obtained from the basepoint by turning the points
-`i` and `i + 1` through the angle `π t` counterclockwise about their midpoint `i + 1/2`, the other
-points staying fixed: its `i`-th point is `i + 1/2 - exp (π t I) / 2` and its `(i + 1)`-st point is
-`i + 1/2 + exp (π t I) / 2`. The two moving points stay at distance `1/2` from the midpoint, on
-opposite sides, while every other point is an integer at distance at least `3/2` from it, so the
-points remain pairwise distinct. At time `0` this is the basepoint, and advancing the time by `1`
-exchanges the labels of the two moving points; in particular at time `1` it is the basepoint
-relabelled by the transposition of `i` and `i + 1`.
+For {forward_lean}`(i : Fin (n - 1))` and a real time $`t`, the _half-twist_ configuration
+{forward_lean}`TauCeti.OrderedConfiguration.halfTwist i t` is obtained from the basepoint by turning
+the points $`i` and $`i + 1` through the angle $`\pi t` counterclockwise about their midpoint
+$`i + 1/2`, the other points staying fixed: its $`i`-th point is $`i + 1/2 - \exp(\pi(t, I)) / 2`
+and its $`(i + 1)`-st point is $`i + 1/2 + \exp(\pi(t, I)) / 2`. The two moving points stay at
+distance $`1/2` from the midpoint, on opposite sides, while every other point is an integer at
+distance at least $`3/2` from it, so the points remain pairwise distinct. At time $`0` this is the
+basepoint, and advancing the time by $`1` exchanges the labels of the two moving points; in
+particular at time $`1` it is the basepoint relabelled by the transposition of $`i` and $`i + 1`.
 
 Hence the half-twist is a path of ordered configurations from the basepoint to its relabelling,
-`TauCeti.OrderedConfiguration.halfTwistPath i`, and its image is a loop of unordered
-configurations, `TauCeti.UnorderedConfiguration.halfTwistLoop i`, based at the unordered
-basepoint. The class of this loop is the geometric counterpart of the generator
-`TauCeti.BraidGroup.sigma i`, and the ordered path is its lift through the order-forgetting
-covering map, ending at the transposition of the two crossed strands.
+{forward_lean}`TauCeti.OrderedConfiguration.halfTwistPath i`, and its image is a loop of unordered
+configurations, {forward_lean}`TauCeti.UnorderedConfiguration.halfTwistLoop i`, based at the
+unordered basepoint. The class of this loop is the geometric counterpart of the generator
+{forward_lean}`TauCeti.BraidGroup.sigma i`, and the ordered path is its lift through the
+order-forgetting covering map, ending at the transposition of the two crossed strands.
 
 ## Main definitions
 
-* `TauCeti.OrderedConfiguration.planeBase`, `TauCeti.UnorderedConfiguration.planeBase`: the
-  basepoints of the configuration spaces of the plane.
-* `TauCeti.OrderedConfiguration.halfTwist`: the half-twist configurations.
-* `TauCeti.OrderedConfiguration.halfTwistPath`: the path of ordered configurations traced by a
-  half-twist.
-* `TauCeti.UnorderedConfiguration.halfTwistLoop`: the loop of unordered configurations traced by a
-  half-twist.
+* {forward}`TauCeti.OrderedConfiguration.planeBase`,
+  {forward}`TauCeti.UnorderedConfiguration.planeBase`: the basepoints of the configuration spaces of
+  the plane.
+* {forward}`TauCeti.OrderedConfiguration.halfTwist`: the half-twist configurations.
+* {forward}`TauCeti.OrderedConfiguration.halfTwistPath`: the path of ordered configurations traced
+  by a half-twist.
+* {forward}`TauCeti.UnorderedConfiguration.halfTwistLoop`: the loop of unordered configurations
+  traced by a half-twist.
 
 ## Main results
 
-* `TauCeti.OrderedConfiguration.joined`, `TauCeti.OrderedConfiguration.instPathConnectedSpace`:
-  the ordered configuration space of countably many points of the plane is path connected.
-* `TauCeti.OrderedConfiguration.halfTwist_zero`, `TauCeti.OrderedConfiguration.halfTwist_one`: the
-  half-twist starts at the basepoint and ends at its relabelling by the transposition.
-* `TauCeti.OrderedConfiguration.halfTwist_add_one`: advancing the time by `1` exchanges the labels
-  of the two moving points.
-* `TauCeti.OrderedConfiguration.continuous_halfTwist`: the half-twist is continuous in the time.
+* {forward}`TauCeti.OrderedConfiguration.joined`,
+  {forward}`TauCeti.OrderedConfiguration.instPathConnectedSpace`: the ordered configuration space of
+  countably many points of the plane is path connected.
+* {forward}`TauCeti.OrderedConfiguration.halfTwist_zero`,
+  {forward}`TauCeti.OrderedConfiguration.halfTwist_one`: the half-twist starts at the basepoint and
+  ends at its relabelling by the transposition.
+* {forward}`TauCeti.OrderedConfiguration.halfTwist_add_one`: advancing the time by $`1` exchanges
+  the labels of the two moving points.
+* {forward}`TauCeti.OrderedConfiguration.continuous_halfTwist`: the half-twist is continuous in the
+  time.
 
 ## References
 
-* J. S. Birman and T. E. Brendle, *Braids: a survey*, arXiv:math/0409205, §1.1–§1.2, for the
+* J. S. Birman and T. E. Brendle, _Braids: a survey_, arXiv:math/0409205, §1.1–§1.2, for the
   configuration spaces of the plane and the elementary braids as loops of configurations.
-* R. Fox and L. Neuwirth, *The braid groups*, Math. Scand. 10 (1962), 119–126.
+* R. Fox and L. Neuwirth, _The braid groups_, Math. Scand. 10 (1962), 119–126.
 -/
 
 public section
@@ -93,7 +101,7 @@ variable {ι : Type*} [Countable ι]
 /-- Any two ordered configurations of countably many points of the plane are joined by a path of
 configurations: the complex line through them leaves the configuration space at countably many
 parameters only, at most one for each pair of labels, and the complement of a countable subset of
-`ℂ` is path connected. -/
+$`\mathbb{C}` is path connected. -/
 theorem joined (z w : OrderedConfiguration ι ℂ) : Joined z w := by
   -- The complex line through `z` and `w`, and the parameters at which it is a configuration.
   let p : ℂ → ι → ℂ := fun c i ↦ z.val i + c * (w.val i - z.val i)
@@ -131,7 +139,7 @@ instance instPathConnectedSpace : PathConnectedSpace (OrderedConfiguration ι �
 end PathConnected
 
 /-- The standard basepoint of the ordered configuration space of the plane: the points
-`0, 1, …, n - 1` of the real axis, in this order. -/
+$`0, 1, \ldots, n - 1` of the real axis, in this order. -/
 def planeBase (n : ℕ) : OrderedConfiguration (Fin n) ℂ :=
   ⟨fun k ↦ ((k : ℕ) : ℂ), fun _ _ h ↦ Fin.ext (Nat.cast_injective h)⟩
 
@@ -139,7 +147,7 @@ def planeBase (n : ℕ) : OrderedConfiguration (Fin n) ℂ :=
 theorem planeBase_apply (k : Fin n) : (planeBase n).val k = ((k : ℕ) : ℂ) :=
   (rfl)
 
-/-- A natural number other than `i` and `i + 1` is not at distance `1/2` from `i + 1/2`. -/
+/-- A natural number other than {lean}`i` and $`i + 1` is not at distance $`1/2` from $`i + 1/2`. -/
 private theorem natCast_ne_add_half_add {i k : ℕ} (hk : k ≠ i) (hk' : k ≠ i + 1) {w : ℂ}
     (hw : ‖w‖ = 1) : (k : ℂ) ≠ (i : ℂ) + 1 / 2 + w / 2 := by
   intro h
@@ -190,15 +198,15 @@ private theorem injective_halfTwistAux (i : Fin (n - 1)) (t : ℝ) :
   · exact absurd hab (hfar a ha ha' hE1)
   · exact Fin.ext (Nat.cast_injective hab)
 
-/-- The half-twist configuration at time `t`: the points `i` and `i + 1` of the basepoint have
-turned through the angle `π t` counterclockwise about their midpoint `i + 1/2`, and the other
-points have stayed fixed. -/
+/-- The half-twist configuration at time {lean}`t`: the points {lean}`i` and $`i + 1` of the
+basepoint have turned through the angle $`\pi t` counterclockwise about their midpoint $`i + 1/2`,
+and the other points have stayed fixed. -/
 noncomputable def halfTwist (i : Fin (n - 1)) (t : ℝ) : OrderedConfiguration (Fin n) ℂ :=
   ⟨halfTwistAux i t, injective_halfTwistAux i t⟩
 
-/-- The points of the half-twist configuration: the `i`-th and `(i + 1)`-st are the two ends of
-the diameter at angle `π t` of the circle of radius `1/2` about `i + 1/2`, and the others are the
-points of the basepoint. -/
+/-- The points of the half-twist configuration: the {lean}`i`-th and $`(i + 1)`-st are the two ends
+of the diameter at angle $`\pi t` of the circle of radius $`1/2` about $`i + 1/2`, and the others
+are the points of the basepoint. -/
 theorem halfTwist_apply (i : Fin (n - 1)) (t : ℝ) (k : Fin n) :
     (halfTwist i t).val k =
       if k = strand i then ((i : ℕ) : ℂ) + 1 / 2 - exp ((Real.pi * t : ℝ) * I) / 2
@@ -235,7 +243,7 @@ theorem halfTwist_zero (i : Fin (n - 1)) : halfTwist i 0 = planeBase n := by
     ring
   · rw [halfTwist_apply_of_ne i _ h h', planeBase_apply]
 
-/-- Advancing the time of a half-twist by `1` exchanges the labels of its two moving points. -/
+/-- Advancing the time of a half-twist by $`1` exchanges the labels of its two moving points. -/
 theorem halfTwist_add_one (i : Fin (n - 1)) (t : ℝ) :
     halfTwist i (t + 1) = Equiv.swap (strand i) (strandSucc i) • halfTwist i t := by
   have hexp : exp ((Real.pi * (t + 1) : ℝ) * I) = -exp ((Real.pi * t : ℝ) * I) := by
@@ -268,8 +276,9 @@ theorem continuous_halfTwist (i : Fin (n - 1)) :
   simp only [comp_apply, halfTwist_apply]
   split_ifs <;> fun_prop
 
-/-- The path of ordered configurations traced by the half-twist of the points `i` and `i + 1`:
-it runs from the basepoint to the basepoint relabelled by the transposition of the two points. -/
+/-- The path of ordered configurations traced by the half-twist of the points {lean}`i` and
+$`i + 1`: it runs from the basepoint to the basepoint relabelled by the transposition of the two
+points. -/
 noncomputable def halfTwistPath (i : Fin (n - 1)) :
     Path (planeBase n) (Equiv.swap (strand i) (strandSucc i) • planeBase n) where
   toFun t := halfTwist i t
@@ -287,7 +296,7 @@ end OrderedConfiguration
 namespace UnorderedConfiguration
 
 /-- The standard basepoint of the unordered configuration space of the plane: the set of points
-`0, 1, …, n - 1` of the real axis. -/
+$`0, 1, \ldots, n - 1` of the real axis. -/
 def planeBase (n : ℕ) : UnorderedConfiguration (Fin n) ℂ :=
   mk (OrderedConfiguration.planeBase n)
 
@@ -295,9 +304,9 @@ def planeBase (n : ℕ) : UnorderedConfiguration (Fin n) ℂ :=
 theorem mk_planeBase (n : ℕ) : mk (OrderedConfiguration.planeBase n) = planeBase n :=
   (rfl)
 
-/-- The loop of unordered configurations traced by the half-twist of the points `i` and `i + 1`,
-based at the unordered basepoint: the two points exchange places by a counterclockwise half-turn
-about their midpoint, so the path of ordered configurations closes up after forgetting the
+/-- The loop of unordered configurations traced by the half-twist of the points {lean}`i` and
+$`i + 1`, based at the unordered basepoint: the two points exchange places by a counterclockwise
+half-turn about their midpoint, so the path of ordered configurations closes up after forgetting the
 order. -/
 noncomputable def halfTwistLoop (i : Fin (n - 1)) : Path (planeBase n) (planeBase n) :=
   ((OrderedConfiguration.halfTwistPath i).map continuous_quotient_mk').cast (mk_planeBase n).symm

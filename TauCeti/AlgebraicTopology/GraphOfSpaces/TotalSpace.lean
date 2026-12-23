@@ -10,6 +10,8 @@ public import Mathlib.Topology.UnitInterval
 import Mathlib.Topology.CompactOpen
 import Mathlib.Topology.Homeomorph.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The total space of a graph of spaces
 
@@ -23,11 +25,12 @@ maps induced by morphisms of graphs of spaces. A product version of the continui
 allows homotopies to be checked on the same pieces. A normal form distinguishes vertex points
 from interior cylinder points and identifies interior points only through reversal.
 
-The construction follows Leary–Stancu, *Realising fusion systems*, arXiv:math/0701892v1,
-§6.1, with both directions of each geometric edge represented before taking the quotient.
-The normal-form argument extends the one for `TauCeti.MappingCylinder` in
-`TauCeti.Topology.Homotopy.MappingCylinder` at revision
-`012350b5bfd4ca782f9615a05268d708bc6d45c1`.
+The construction follows Leary–Stancu, _Realising fusion systems_, arXiv:math/0701892v1, §6.1, with
+both directions of each geometric edge represented before taking the quotient. The normal-form
+argument extends the one for
+{name (scope := "TauCeti.Topology.Homotopy.MappingCylinder")}`TauCeti.MappingCylinder` in
+{module -checked}`TauCeti.Topology.Homotopy.MappingCylinder` at revision
+012350b5bfd4ca782f9615a05268d708bc6d45c1.
 -/
 
 public section
@@ -287,8 +290,8 @@ def lift : C(X.TotalSpace, Z) :=
 @[simp] theorem lift_cylinder (e : Γ.E) (p : X.edgeSpace (Γ.toGeomEdge e) × I) :
     lift g h h₀ h₁ hrev (X.cylinder e p) = h e p := (rfl)
 
-/-- Maps out of the total space are determined by their values on the vertex spaces and
-cylinders. In particular `lift` is the unique continuous map with its prescribed restrictions. -/
+/-- Maps out of the total space are determined by their values on the vertex spaces and cylinders.
+In particular {name}`lift` is the unique continuous map with its prescribed restrictions. -/
 @[ext] theorem hom_ext {F G : C(X.TotalSpace, Z)}
     (vertex : ∀ a p, F (X.vertexIncl a p) = G (X.vertexIncl a p))
     (edge : ∀ e p, F (X.cylinder e p) = G (X.cylinder e p)) : F = G :=

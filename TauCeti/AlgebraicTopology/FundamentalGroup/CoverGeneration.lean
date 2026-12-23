@@ -7,28 +7,32 @@ module
 
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.CoverGeneration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covers with path-connected overlaps generate the fundamental group
 
-Let `U : ι → Set X` be a family of sets containing `x` whose interiors cover `X`. If `U i ∩ U j` is
-path connected whenever `i ≠ j`, the images of the groups `π₁(U i, x)` generate `π₁(X, x)`. This is
-the surjectivity half of the Seifert--van Kampen theorem. The individual sets `U i` can be
-disconnected.
+Let $`U : \iota \to \operatorname{Set}(X)` be a family of sets containing $`x` whose interiors cover
+$`X`. If $`U i \cap U j` is path connected whenever $`i \ne j`, the images of the groups
+$`\pi_1(U i, x)` generate $`\pi_1(X, x)`. This is the surjectivity half of the Seifert--van Kampen
+theorem. The individual sets $`U i` can be disconnected.
 
 The overlap hypothesis is essential. The circle is the union of two simply connected open arcs
 whose intersection has two components.
 
 ## Main results
 
-* `TauCeti.FundamentalGroup.iSup_range_map_subtypeVal_eq_top` gives the result for a family.
-* `TauCeti.FundamentalGroup.range_map_subtypeVal_sup_eq_top` specializes it to two sets.
+* {forward}`TauCeti.FundamentalGroup.iSup_range_map_subtypeVal_eq_top` gives the result for a
+  family.
+* {forward}`TauCeti.FundamentalGroup.range_map_subtypeVal_sup_eq_top` specializes it to two sets.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Theorem 1.20, the proof that
-  the map `Φ` is surjective.
-* R. Brown, *Topology and Groupoids*, Section 6.7.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Theorem 1.20, the proof that
+  the map $`\Phi` is surjective.
+* R. Brown, _Topology and Groupoids_, Section 6.7.
 -/
 
 public section
@@ -58,7 +62,7 @@ private theorem fromPath_mem_iSup_range {i : ι} (γ : Path x x) (hγ : range γ
   exact congrArg (fun q ↦ FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk q))
     (Path.map_codRestrict (x := ⟨x, hx i⟩) (y := ⟨x, hx i⟩) γ _)
 
-/-- A path class from `x` factors as a loop in the generated subgroup followed by a path in
+/-- A path class from {lean}`x` factors as a loop in the generated subgroup followed by a path in
 one member of the family. -/
 private def HasFactorization {c : FundamentalGroupoid X} (f : mk x ⟶ c) : Prop :=
   ∃ (i : ι) (α : Path x c.as), range α ⊆ U i ∧
@@ -96,9 +100,9 @@ private theorem HasFactorization.comp_path {a b : X} {f : mk x ⟶ mk a}
 variable (hx)
 
 include hU hpc in
-/-- **Generation half of the Seifert--van Kampen theorem.** If the interiors of the sets `U i`
-cover `X`, every `U i` contains `x`, and the intersections of distinct members are path connected,
-then the inclusion images of the groups `π₁(U i, x)` generate `π₁(X, x)`. -/
+/-- *Generation half of the Seifert--van Kampen theorem.* If the interiors of the sets $`U i` cover
+{lean}`X`, every $`U i` contains {lean}`x`, and the intersections of distinct members are path
+connected, then the inclusion images of the groups $`\pi_1(U i, x)` generate $`\pi_1(X, x)`. -/
 @[simp]
 theorem iSup_range_map_subtypeVal_eq_top :
     (⨆ i, (FundamentalGroup.map (ContinuousMap.subtypeVal (U i)) ⟨x, hx i⟩).range :
@@ -135,9 +139,9 @@ theorem iSup_range_map_subtypeVal_eq_top :
 
 end Family
 
-/-- **Generation half of the Seifert--van Kampen theorem for two sets.** If the interiors of
-`A` and `B` cover `X` and their intersection is path connected and contains `x`, the inclusion
-images of `π₁(A, x)` and `π₁(B, x)` generate `π₁(X, x)`. -/
+/-- *Generation half of the Seifert--van Kampen theorem for two sets.* If the interiors of {lean}`A`
+and {lean}`B` cover {lean}`X` and their intersection is path connected and contains {lean}`x`, the
+inclusion images of $`\pi_1(A, x)` and $`\pi_1(B, x)` generate $`\pi_1(X, x)`. -/
 @[simp]
 theorem range_map_subtypeVal_sup_eq_top {A B : Set X} (hAB : interior A ∪ interior B = univ)
     (hAB' : IsPathConnected (A ∩ B)) (hxA : x ∈ A) (hxB : x ∈ B) :

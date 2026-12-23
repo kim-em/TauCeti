@@ -12,49 +12,54 @@ public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ZeroSkele
 public import TauCeti.Topology.CWComplex.Classical.Skeleton.Basic
 public import TauCeti.Topology.CWComplex.Classical.Zero
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Append
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chains on the Moore-path replacement over the zero-skeleton
 
-Let `p : E → B` be a continuous map, `E'` the total space of its Moore-path replacement and `F'_x`
-its fibre over `x`, the pairs `(e, γ)` of a point `e ∈ E` and a Moore path `γ` from `p e` to `x`.
-Let `C ⊆ B` be a CW complex relative to a base `D`, and `b ∈ B`. The chains on `E'` are filtered by
-the chains supported over the preimages of the skeleta of `C` under the end point map `E' → B`,
-starting with the chains over `D`. This file computes the first stage, over the zero-skeleton,
-modulo the chains over `D`, in terms of the chains on the fibre `F'_b`, one copy for each
-zero-cell.
+Let $`p : E \to B` be a continuous map, $`E'` the total space of its Moore-path replacement and
+$`F'_x` its fibre over $`x`, the pairs $`(e, \gamma)` of a point $`e \in E` and a Moore path
+$`\gamma` from $`p(e)` to $`x`. Let $`C \subseteq B` be a CW complex relative to a base $`D`, and
+$`b \in B`. The chains on $`E'` are filtered by the chains supported over the preimages of the
+skeleta of $`C` under the end point map $`E' \to B`, starting with the chains over $`D`. This file
+computes the first stage, over the zero-skeleton, modulo the chains over $`D`, in terms of the
+chains on the fibre $`F'_b`, one copy for each zero-cell.
 
-For each zero-cell `q`, with point `x_q`, choose a Moore path `τ q` from `b` to `x_q`. Pair the
-coefficient `σ_q` of `q`, a chain of `F'_b`, with the `0`-chain `[τ q]` of the path along the append
-map `F'_b × P_b B → E'`. The resulting map `(σ_q)_q ↦ ∑_q append_*(σ_q × [τ q])` is a
-quasi-isomorphism onto the chains over the zero-skeleton modulo those over `D`
-(`exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero`, in
-the namespace `TauCeti`), written on chains as in
-`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.PositiveCell`: every relative cycle is a
-relative boundary, modulo the stage below the zero-skeleton, the chains over `D`, which are zero
-for an absolute CW complex.
+For each zero-cell $`q`, with point $`x_q`, choose a Moore path $`\tau q` from $`b` to $`x_q`. Pair
+the coefficient $`\sigma_q` of $`q`, a chain of $`F'_b`, with the $`0`-chain $`[\tau q]` of the path
+along the append map $`F'_b \times P_b B \to E'`. The resulting map
+$`(\sigma_q)_q \mapsto \sum_q \operatorname{append}_*(\sigma_q \times [\tau q])` is a
+quasi-isomorphism onto the chains over the zero-skeleton modulo those over $`D`
+({forward (full := TauCeti.exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero)}`exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero`,
+in the namespace TauCeti), written on chains as in
+{module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.PositiveCell`: every
+relative cycle is a relative boundary, modulo the stage below the zero-skeleton, the chains over
+$`D`, which are zero for an absolute CW complex.
 
-The chains over the zero-skeleton split over the base and the zero-cells, as a chain over `D` plus
-finite sums of chains of the fibres over the points of the zero-cells, independent of each other
-and of the base
-(`TauCeti.exists_eq_add_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_zero`,
-`TauCeti.eq_zero_of_sum_cubicalChainModuleLinearMap_mem_preimage_base_of_range_subset`), as for the
-based path space in `TauCeti.AlgebraicTopology.DGLocalSystem.Path.ZeroCell`.
-Over a single zero-cell, `append_*(σ × [τ q])` is the push-forward of `σ` along appending `τ q`,
-`F'_b → F'_{x_q}`, a homotopy equivalence (`TauCeti.MooreReplacement.Fiber.appendHomotopyEquiv`),
-hence a weak homotopy equivalence and a quasi-isomorphism on chains (in the namespace
-`ContinuousMap.IsWeakHomotopyEquivalence`,
-`exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq`).
+The chains over the zero-skeleton split over the base and the zero-cells, as a chain over $`D` plus
+finite sums of chains of the fibres over the points of the zero-cells, independent of each other and
+of the base
+({name}`TauCeti.exists_eq_add_sum_cubicalChainModuleLinearMap_of_mem_preimageSkeleton_zero`,
+{name}`TauCeti.eq_zero_of_sum_cubicalChainModuleLinearMap_mem_preimage_base_of_range_subset`), as
+for the based path space in
+{module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.ZeroCell`. Over a single zero-cell,
+$`\operatorname{append}_*(\sigma \times [\tau q])` is the push-forward of $`\sigma` along appending
+$`\tau q`, $`F'_b \to F'_{x_q}`, a homotopy equivalence
+({name}`TauCeti.MooreReplacement.Fiber.appendHomotopyEquiv`), hence a weak homotopy equivalence and
+a quasi-isomorphism on chains (in the namespace {name}`ContinuousMap.IsWeakHomotopyEquivalence`,
+{name (full := ContinuousMap.IsWeakHomotopyEquivalence.exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq)}`exists_cubicalChainModuleDifferential_eq_and_linearMap_add_eq`).
 
 ## Main results
 
-* `exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero`: the
-  coefficient vectors on the zero-cells are quasi-isomorphic to the chains on `E'` over the
+* {forward (full := TauCeti.exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero)}`exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero`:
+  the coefficient vectors on the zero-cells are quasi-isomorphic to the chains on $`E'` over the
   zero-skeleton, modulo the chains over the base.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (Theorem 7.2.1).
 -/
@@ -74,13 +79,13 @@ universe u
 variable {E B : Type u} [TopologicalSpace E] [TopologicalSpace B] [T2Space B] {p : C(E, B)}
   {b : B} {C D : Set B} [RelCWComplex C D] {H : Type*} {R : Type u} [CommRing R]
 
-/-- The inclusion of the fibre `F'_x` into the total space `E'` of the Moore-path replacement. -/
+/-- The inclusion of the fibre $`F'_x` into the total space $`E'` of the Moore-path replacement. -/
 private abbrev fiberVal (x : B) : C(Fiber p x, MooreReplacement p) :=
   ⟨Fiber.val, Fiber.continuous_val⟩
 
 omit [T2Space B] in
-/-- Pairing a coefficient with the point chain of a path `δ` from `b` along the append map
-`F'_b × P_b B → E'` is the push-forward along appending `δ` to the fibre. -/
+/-- Pairing a coefficient with the point chain of a path {lean}`δ` from {lean}`b` along the append
+map $`F'_b \times P_b B \to E'` is the push-forward along appending {lean}`δ` to the fibre. -/
 private theorem cubicalChainPairing_appendFromMap_pathChainPoint {x : B}
     (δ : MoorePathBetween B b x) (c : cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R) :
     cubicalChainPairing (MooreLoopSpace B b) H R (Fiber.appendFromMap p b) c
@@ -101,8 +106,8 @@ private theorem cubicalChainPairing_appendFromMap_pathChainPoint {x : B}
     ContinuousMap.ext fun y ↦ MooreReplacement.ext (by simp) (by simp)
   rw [hmap]
 
-/-- On a single zero-cell `q`, pairing with the point chain of `τ q` is the push-forward along
-appending `τ q` to the fibre, read in the total space. -/
+/-- On a single zero-cell {lean}`q`, pairing with the point chain of {lean}`τ q` is the push-forward
+along appending {lean}`τ q` to the fibre, read in the total space. -/
 private theorem coefficientPairing_pathChainPoint_single
     (τ : ∀ q : cell C 0, MoorePathBetween B b (zeroCellCenter C q)) (q : cell C 0)
     (x : cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R) :
@@ -114,11 +119,12 @@ private theorem coefficientPairing_pathChainPoint_single
           (Fiber.appendHomotopyEquiv (τ q)).toFun x) := by
   rw [coefficientPairing_single, cubicalChainPairing_appendFromMap_pathChainPoint]
 
-/-- **A relative cycle over the zero-skeleton splits over the base and the zero-cells.** If the
-pairing of `c` with the point chains of the paths `τ q` bounds a chain `w` over the zero-skeleton,
-modulo the chains over the base `D`, then `w` is a chain `w₀` over `D` plus a finite sum of chains
-`W q` of the fibres over the zero-cells, on a finite set `s` containing the support of `c`, and over
-each zero-cell appending `τ q` to `c q` bounds `W q`. -/
+/-- *A relative cycle over the zero-skeleton splits over the base and the zero-cells.* If the
+pairing of {lean}`c` with the point chains of the paths $`\tau q` bounds a chain {lean}`w` over the
+zero-skeleton, modulo the chains over the base {lean}`D`, then {lean}`w` is a chain $`w_0` over
+{lean}`D` plus a finite sum of chains $`W(q)` of the fibres over the zero-cells, on a finite set
+$`s` containing the support of {lean}`c`, and over each zero-cell appending $`\tau q` to $`c(q)`
+bounds $`W(q)`. -/
 private theorem exists_eq_add_sum_and_forall_cubicalChainModuleLinearMap_eq
     (τ : ∀ q : cell C 0, MoorePathBetween B b (zeroCellCenter C q))
     {c : cell C 0 →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R}
@@ -174,15 +180,17 @@ private theorem exists_eq_add_sum_and_forall_cubicalChainModuleLinearMap_eq
     ← cubicalChainModuleDifferential_linearMap, ← map_sum, ← hws, map_add]
   abel
 
-/-- **The coefficients on the zero-cells are quasi-isomorphic to the chains on the Moore-path
-replacement over the zero-skeleton, modulo the base.** Let `C ⊆ B` be a CW complex relative to a
-base `D`. Choose a Moore path `τ q` from `b` to each zero-cell `q`, and pair the coefficient
-`σ_q ∈ C_*(F'_b)` of `q` with the `0`-chain `[τ q]`, read in `C_*(P_b B)`, along the append map
-`F'_b × P_b B → E'`. Every relative cycle `(σ, w)` of the resulting map
-`(σ_q)_q ↦ ∑_q append_*(σ_q × [τ q])`, with `w` over the zero-skeleton, is a relative boundary
-`(d σ', ∑_q append_*(σ'_q × [τ q]) + d w')` with `w'` over the zero-skeleton, modulo the chains
-over the stage `-1` of the skeletal filtration, the chains over `D`, which are zero for an absolute
-CW complex. -/
+/-- *The coefficients on the zero-cells are quasi-isomorphic to the chains on the Moore-path
+replacement over the zero-skeleton, modulo the base.* Let $`C \subseteq B` be a CW complex relative
+to a base {lean}`D`. Choose a Moore path $`\tau q` from {lean}`b` to each zero-cell $`q`, and pair
+the coefficient $`\sigma_q \in C_*(F'_b)` of $`q` with the $`0`-chain $`[\tau q]`, read in
+$`C_*(P_b B)`, along the append map $`F'_b \times P_b B \to E'`. Every relative cycle $`(\sigma, w)`
+of the resulting map
+$`(\sigma_q)_q \mapsto \sum_q \operatorname{append}_*(\sigma_q \times [\tau q])`, with {lean}`w`
+over the zero-skeleton, is a relative boundary
+$`(d \sigma', \sum_q \operatorname{append}_*(\sigma'_q \times [\tau q]) + d w')` with $`w'` over the
+zero-skeleton, modulo the chains over the stage $`-1` of the skeletal filtration, the chains over
+{lean}`D`, which are zero for an absolute CW complex. -/
 theorem exists_mapRange_eq_and_coefficientPairing_add_differential_sub_mem_preimageSkeleton_zero
     (τ : ∀ q : cell C 0, MoorePathBetween B b (zeroCellCenter C q))
     (c : cell C 0 →₀ cubicalChainModule (Fiber p b) (MooreLoopSpace B b) R)

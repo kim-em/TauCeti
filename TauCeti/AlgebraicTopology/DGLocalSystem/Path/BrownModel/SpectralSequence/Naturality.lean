@@ -9,63 +9,68 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Homology
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence.Fibration
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence.SecondPage
 public import TauCeti.AlgebraicTopology.Singular.Fibration.Cubical.Serre
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of Brown's theorem on spectral sequences
 
-Let `C ⊆ B` be a CW complex containing the path component of `b`, and `h : E → E''` a map over
-`B`, from `p : E → B` to `p'' : E'' → B`. On the side of the twisted complexes, `h` acts on the
-coefficients through the map `C_*(F'_b) → C_*(F''_b)` of DG local systems induced by the map of
-fibres (`TauCeti.fibrationLocalSystemMap`), and so on the index spectral sequences
-(`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap`). On the side of the
+Let $`C \subseteq B` be a CW complex containing the path component of $`b`, and $`h : E \to E''` a
+map over $`B`, from $`p : E \to B` to $`p'' : E'' \to B`. On the side of the twisted complexes, $`h`
+acts on the coefficients through the map $`C_*(F'_b) \to C_*(F''_b)` of DG local systems induced by
+the map of fibres ({name}`TauCeti.fibrationLocalSystemMap`), and so on the index spectral sequences
+({name}`TauCeti.RowFiniteTwistingCocycle.indexSpectralSequenceCoefficientMap`). On the side of the
 total spaces it acts on the Serre spectral sequences by push-forward of chains. This file shows that
 Brown's comparison of spectral sequences intertwines the two actions:
 
 * for any Brown model, the morphism from the index spectral sequence to the Serre spectral sequence
-  on cubical chains of the Moore-path replacement `E' → B`
-  (`TauCeti.BrownModel.serreSpectralSequenceMap`) commutes with the actions of `h`, which acts on
-  the replacements by `(e, γ) ↦ (h e, γ)` (`TauCeti.MooreReplacement.mapOver`)
-  (`TauCeti.BrownModel.serreSpectralSequenceMap_comp_cubicalSerreSpectralSequenceMapOver`);
-* for Brown's model of `C` and Serre fibrations `p` and `p''`, the isomorphism from the index
-  spectral sequence to the Serre spectral sequence of `p` on singular chains
-  (`TauCeti.brownModelFibrationSerreSpectralSequenceIso`) is natural in `h`
-  (`TauCeti.brownModelFibrationSerreSpectralSequenceIso_hom_naturality`).
+  on cubical chains of the Moore-path replacement $`E' \to B`
+  ({name}`TauCeti.BrownModel.serreSpectralSequenceMap`) commutes with the actions of $`h`, which
+  acts on the replacements by $`(e, \gamma) \mapsto (h e, \gamma)`
+  ({name}`TauCeti.MooreReplacement.mapOver`)
+  ({forward}`TauCeti.BrownModel.serreSpectralSequenceMap_comp_cubicalSerreSpectralSequenceMapOver`);
+* for Brown's model of $`C` and Serre fibrations $`p` and $`p''`, the isomorphism from the index
+  spectral sequence to the Serre spectral sequence of $`p` on singular chains
+  ({name}`TauCeti.brownModelFibrationSerreSpectralSequenceIso`) is natural in $`h`
+  ({forward}`TauCeti.brownModelFibrationSerreSpectralSequenceIso_hom_naturality`).
 
-So the action of a map over `B` on the Serre spectral sequence, on every page from the first one
+So the action of a map over $`B` on the Serre spectral sequence, on every page from the first one
 on, is read off from its action on the DG local systems of fibre chains. On the second page this
-identifies the action of `h` with a change of coefficients, in every row `q`:
+identifies the action of $`h` with a change of coefficients, in every row $`q`:
 
-* through Brown's model, the map induced by `h` on the second page is the map induced on the
+* through Brown's model, the map induced by $`h` on the second page is the map induced on the
   homology of the classical complex of Brown's cocycle by the map of fibre chains, applied to every
-  coefficient (`TauCeti.brownModelSerreSecondPageXIso_hom_naturality`);
-* let `η : L ⟶ K` be a morphism of local systems on `B` matching the identifications of the fibres
-  `L_b` and `K_b` with the homology `H_q(F'_b)` and `H_q(F''_b)` of the fibres with the map induced
-  by `h`. Under the identifications `E²_{n,q} ≅ H_n(C; L|_C)` and `E²_{n,q} ≅ H_n(C; K|_C)` of
-  `TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology`, the map induced by `h` on
-  the second page is the change of coefficients along `η`
-  (`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`). This
-  combines the first statement with the naturality in the coefficients of the identification of
+  coefficient ({forward}`TauCeti.brownModelSerreSecondPageXIso_hom_naturality`);
+* let $`\eta : L \longrightarrow K` be a morphism of local systems on $`B` matching the
+  identifications of the fibres $`L_b` and $`K_b` with the homology $`H_q(F'_b)` and $`H_q(F''_b)`
+  of the fibres with the map induced by $`h`. Under the identifications
+  $`E^2_{n,q} \cong H_n(C; L|_C)` and $`E^2_{n,q} \cong H_n(C; K|_C)` of
+  {name}`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology`, the map induced by $`h`
+  on the second page is the change of coefficients along $`\eta`
+  ({forward}`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`).
+  This combines the first statement with the naturality in the coefficients of the identification of
   the classical complex with the cellular chains
-  (`TauCeti.brownModelTwistedCellularHomologyIso_hom_naturality`).
+  ({name}`TauCeti.brownModelTwistedCellularHomologyIso_hom_naturality`).
 
-On Serre spectral sequences, a map over `B` commutes with the inclusions of `p` and `p''` into
-their Moore-path replacements, where it acts by `TauCeti.MooreReplacement.mapOver`
-(`TauCeti.TopCat.serreSpectralSequenceMapOver_comp_serreSpectralSequenceMapOver_incl`, in
-`TauCeti.AlgebraicTopology.Singular.Fibration.MooreReplacement`). This carries
-statements about the replacements to the Serre spectral sequences of `p` and `p''` themselves, on
-singular chains: so the naturality of
-`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology` is carried to the identification
-of the whole second page of a Serre fibration
-(`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`). For the row
-`q = 0` the corresponding statement is
-`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality`.
+On Serre spectral sequences, a map over $`B` commutes with the inclusions of $`p` and $`p''` into
+their Moore-path replacements, where it acts by {name}`TauCeti.MooreReplacement.mapOver`
+({name}`TauCeti.TopCat.serreSpectralSequenceMapOver_comp_serreSpectralSequenceMapOver_incl`, in
+{module}`TauCeti.AlgebraicTopology.Singular.Fibration.MooreReplacement`). This carries statements
+about the replacements to the Serre spectral sequences of $`p` and $`p''` themselves, on singular
+chains: so the naturality of
+{name}`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology` is carried to the
+identification of the whole second page of a Serre fibration
+({name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.SpectralSequence.FiberHomology")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality`).
+For the row $`q = 0` the corresponding statement is
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Fibration.FiberComponents.Naturality")}`TauCeti.TopCat.serreSpectralSequenceSecondPageXRowZeroIsoTwistedHomology_hom_naturality`.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (Theorem 7.2.1).
-* J.-P. Serre, *Homologie singulière des espaces fibrés. Applications*, Ann. of Math. 54 (1951),
+* J.-P. Serre, _Homologie singulière des espaces fibrés. Applications_, Ann. of Math. 54 (1951),
   425–505, Chapter II.
 -/
 
@@ -89,11 +94,12 @@ variable {E E'' B : Type u} [TopologicalSpace E] [TopologicalSpace E''] [Topolog
   (hM : ∀ x, M.comparison x ∈ pathFromChainSkeleton b C H R (ind x))
   (hm : ∀ x y, ind x ≤ ind y → M.cocycle.m x y = 0)
 
-/-- **Brown's comparison of spectral sequences is natural in maps over `B`.** Let `h : E → E''`
-be a map over `B`, from `p` to `p''`. The morphism of index spectral sequences induced by the map
-of DG local systems `TauCeti.fibrationLocalSystemMap`, followed by the comparison of `p''`, is the
-comparison of `p` followed by the morphism of Serre spectral sequences on cubical chains induced by
-the map `TauCeti.MooreReplacement.mapOver h hh` of the Moore-path replacements. -/
+/-- *Brown's comparison of spectral sequences is natural in maps over {lean}`B`.* Let
+$`h : E \to E''` be a map over {lean}`B`, from {lean}`p` to {lean}`p''`. The morphism of index
+spectral sequences induced by the map of DG local systems {name}`TauCeti.fibrationLocalSystemMap`,
+followed by the comparison of {lean}`p''`, is the comparison of {lean}`p` followed by the morphism
+of Serre spectral sequences on cubical chains induced by the map
+{lean}`TauCeti.MooreReplacement.mapOver h hh` of the Moore-path replacements. -/
 @[reassoc]
 theorem serreSpectralSequenceMap_comp_cubicalSerreSpectralSequenceMapOver {p : C(E, B)}
     {p'' : C(E'', B)} (h : C(E, E'')) (hh : p''.comp h = p) :
@@ -129,14 +135,14 @@ variable {E E'' B : Type} [TopologicalSpace E] [TopologicalSpace E''] [Topologic
   [T2Space B] {b : B} {C : Set B} [CWComplex C] {H : Type*} {R : Type} [CommRing R]
   (τ : ∀ (n : ℕ) (j : cell C n), MoorePathBetween B b (map n j 0)) (hC : pathComponent b ⊆ C)
 
-/-- **Brown's theorem on spectral sequences for a Serre fibration is natural in maps over `B`.**
-Let `C ⊆ B` be a CW complex containing the path component of `b` and `h : E → E''` a map over `B`
-between Serre fibrations `p` and `p''`. The isomorphism of
-`TauCeti.brownModelFibrationSerreSpectralSequenceIso` from the index spectral sequence of Brown's
-model of `C`, with coefficients in the chains on the fibre of the Moore-path replacement, to the
-Serre spectral sequence on singular chains carries the morphism of index spectral sequences induced
-by the map of DG local systems `TauCeti.fibrationLocalSystemMap` to the morphism of Serre spectral
-sequences induced by `h`. -/
+/-- *Brown's theorem on spectral sequences for a Serre fibration is natural in maps over {lean}`B`.*
+Let $`C \subseteq B` be a CW complex containing the path component of {lean}`b` and $`h : E \to E''`
+a map over {lean}`B` between Serre fibrations {lean}`p` and {lean}`p''`. The isomorphism of
+{name}`TauCeti.brownModelFibrationSerreSpectralSequenceIso` from the index spectral sequence of
+Brown's model of {lean}`C`, with coefficients in the chains on the fibre of the Moore-path
+replacement, to the Serre spectral sequence on singular chains carries the morphism of index
+spectral sequences induced by the map of DG local systems {name}`TauCeti.fibrationLocalSystemMap` to
+the morphism of Serre spectral sequences induced by {lean}`h`. -/
 @[reassoc]
 theorem brownModelFibrationSerreSpectralSequenceIso_hom_naturality {p : C(E, B)}
     {p'' : C(E'', B)} (hp : TopCat.serreFibrations (TopCat.ofHom p))
@@ -162,14 +168,15 @@ theorem brownModelFibrationSerreSpectralSequenceIso_hom_naturality {p : C(E, B)}
 
 
 open RowFiniteTwistingCocycle in
-/-- **The second page through Brown's model is natural in maps over `B`.** Let `C ⊆ B` be a CW
-complex containing the path component of `b` and `h : E → E''` a map over `B`, from `p` to `p''`.
-Under the identifications `TauCeti.brownModelSerreSecondPageXIso` of the second page of the Serre
-spectral sequences on cubical chains of the Moore-path replacements with the homology of the
-classical complexes of Brown's cocycle on the cohomology of the fibre chains, the map induced by `h`
-on the second page is the map induced on homology by the map of fibre chains
-`TauCeti.fibrationLocalSystemMap`, applied to every coefficient
-(`TauCeti.RowFiniteTwistingCocycle.indexCohomologyComplexMap`). -/
+/-- *The second page through Brown's model is natural in maps over {lean}`B`.* Let $`C \subseteq B`
+be a CW complex containing the path component of {lean}`b` and $`h : E \to E''` a map over
+{lean}`B`, from {lean}`p` to {lean}`p''`. Under the identifications
+{name}`TauCeti.brownModelSerreSecondPageXIso` of the second page of the Serre spectral sequences on
+cubical chains of the Moore-path replacements with the homology of the classical complexes of
+Brown's cocycle on the cohomology of the fibre chains, the map induced by {lean}`h` on the second
+page is the map induced on homology by the map of fibre chains
+{name}`TauCeti.fibrationLocalSystemMap`, applied to every coefficient
+({name}`TauCeti.RowFiniteTwistingCocycle.indexCohomologyComplexMap`). -/
 @[reassoc]
 theorem brownModelSerreSecondPageXIso_hom_naturality {p : C(E, B)} {p'' : C(E'', B)}
     (h : C(E, E'')) (hh : p''.comp h = p) (i j : ℤ) :
@@ -202,16 +209,17 @@ theorem brownModelSerreSecondPageXIso_hom_naturality {p : C(E, B)} {p'' : C(E'',
     SpectralSequence.pageFunctor_map, HomologicalComplex.eval_map]
   rw [reassoc_of% key3]
 
-/-- **The second page of the Serre spectral sequence is homology with local coefficients, naturally
-in maps over `B`.** Let `C ⊆ B` be a CW complex containing the path component of `b` and
-`h : E → E''` a map over `B`, from `p` to `p''`. Let `η : L ⟶ K` be a morphism of local systems on
-`B` matching the identifications `e` of `L_b` with the homology `H_q(F'_b)` of the fibre of the
-Moore-path replacement of `p` and `e''` of `K_b` with `H_q(F''_b)` with the map induced by `h` on
-the homology of the fibres: `η_b ∘ e⁻¹ = e''⁻¹ ∘ H_q(h)`. Then under the identifications
-`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology` of `E²_{n,q}` with
-`H_n(C; L|_C)` and with `H_n(C; K|_C)`, the map induced by `h` on the second page of the Serre
-spectral sequences on cubical chains of the Moore-path replacements is the change of coefficients
-along `η`. -/
+/-- *The second page of the Serre spectral sequence is homology with local coefficients, naturally
+in maps over {lean}`B`.* Let $`C \subseteq B` be a CW complex containing the path component of
+{lean}`b` and $`h : E \to E''` a map over {lean}`B`, from {lean}`p` to {lean}`p''`. Let
+$`\eta : L \longrightarrow K` be a morphism of local systems on {lean}`B` matching the
+identifications {lean}`e` of $`L_b` with the homology $`H_q(F'_b)` of the fibre of the Moore-path
+replacement of {lean}`p` and {lean}`e''` of $`K_b` with $`H_q(F''_b)` with the map induced by
+{lean}`h` on the homology of the fibres: $`\eta_b \circ e^{-1} = e''^{-1} \circ H_q(h)`. Then under
+the identifications {name}`TauCeti.cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology` of
+$`E^2_{n,q}` with $`H_n(C; L|_C)` and with $`H_n(C; K|_C)`, the map induced by {lean}`h` on the
+second page of the Serre spectral sequences on cubical chains of the Moore-path replacements is the
+change of coefficients along {lean}`η`. -/
 @[reassoc]
 theorem cubicalSerreSpectralSequenceSecondPageXIsoTwistedHomology_hom_naturality
     {p : C(E, B)} {p'' : C(E'', B)} (h : C(E, E'')) (hh : p''.comp h = p)

@@ -11,16 +11,18 @@ import TauCeti.RingTheory.PowerSeries.Binomial.Basic
 import TauCeti.RingTheory.PowerSeries.InvOneSubPow
 import TauCeti.RingTheory.PowerSeries.Rescale
 
+set_option doc.verso true
+
 /-!
 # The squarefree Euler product in terms of signed Euler exponents
 
-For a finite field of cardinality `q`, the series weighting monic squarefree polynomials
-by `(-(-1)^n N)^k`, where `k` counts irreducible factors, equals the coefficientwise product
-of `(1 - q X^r)^(-e_r(n,N))`. In each degree this gives a polynomial in the field cardinality,
+For a finite field of cardinality $`q`, the series weighting monic squarefree polynomials
+by $`(-(-1)^n N)^k`, where $`k` counts irreducible factors, equals the coefficientwise product
+of $`(1 - q X^r)^{-e_r(n,N)}`. In each degree this gives a polynomial in the field cardinality,
 whose coefficients are sums over assignments of exponents to the Euler factors; its degree in the
-field cardinality is at most the polynomial degree, since every factor `q X^r` has `r ≥ 1`.
+field cardinality is at most the polynomial degree, since every factor $`q X^r` has $`r \ge 1`.
 The product is the arithmetic input to the configuration space calculation in Lemma 7.4 of
-T. Browning and W. Sawin, *A geometric version of the circle method*, Ann. of Math. 191 (2020).
+T. Browning and W. Sawin, _A geometric version of the circle method_, Ann. of Math. 191 (2020).
 -/
 
 public section
@@ -30,8 +32,8 @@ open scoped PowerSeries.WithPiTopology
 
 namespace TauCeti
 
-/-- For a field of cardinality `q`, the generating series with weight `-(-1)^n N`
-per irreducible factor is the coefficientwise product of `(1 - q X^r)^(-e_r(n,N))`. -/
+/-- For a field of cardinality $`q`, the generating series with weight $`-(-1)^n N`
+per irreducible factor is the coefficientwise product of $`(1 - q X^r)^{-e_r(n,N)}`. -/
 theorem hasProd_eulerExponent_weightedSquarefreeSeries
     (F : Type*) [Field F] [Finite F] (n N : ℕ) :
     HasProd (fun r : ℕ+ ↦ expand r r.ne_zero
@@ -89,14 +91,15 @@ theorem hasProd_eulerExponent_weightedSquarefreeSeries
   rw [← hmain]
   exact hswapProd.prod_fiberwise hcol
 
-/-- The coefficient of degree `m` in the squarefree Euler product with indeterminate field
-cardinality `Q`. This is a polynomial in `Q` over the integers. -/
+/-- The coefficient of degree {lean}`m` in the squarefree Euler product with indeterminate field
+cardinality $`Q`. This is a polynomial in $`Q` over the integers. -/
 noncomputable def weightedSquarefreeCountPolynomial (n N m : ℕ) : Polynomial ℤ :=
   coeff m (∏ k ∈ range m, expand (k + 1) k.succ_ne_zero
     (rescale Polynomial.X (PowerSeries.map (Int.castRingHom (Polynomial ℤ))
       ↑(invOneSubPow ℤ 1 ^ eulerExponent n N (k + 1)))))
 
-/-- The degree-`m` count polynomial uses the Euler factors of indices `1` through `m`. -/
+/-- The degree-{lean}`m` count polynomial uses the Euler factors of indices $`1` through {lean}`m`.
+-/
 theorem weightedSquarefreeCountPolynomial_eq_coeff_prod (n N m : ℕ) :
     weightedSquarefreeCountPolynomial n N m =
       coeff m (∏ k ∈ range m, expand (k + 1) k.succ_ne_zero
@@ -104,7 +107,7 @@ theorem weightedSquarefreeCountPolynomial_eq_coeff_prod (n N m : ℕ) :
           ↑(invOneSubPow ℤ 1 ^ eulerExponent n N (k + 1))))) :=
   (rfl)
 
-/-- In degree zero the squarefree count polynomial is `1`. -/
+/-- In degree zero the squarefree count polynomial is $`1`. -/
 @[simp]
 theorem weightedSquarefreeCountPolynomial_zero (n N : ℕ) :
     weightedSquarefreeCountPolynomial n N 0 = 1 := by
@@ -146,10 +149,11 @@ theorem eval_weightedSquarefreeCountPolynomial
   rw [h_eval, weightedSquarefreeCountPolynomial_eq_coeff_prod, ← coeff_map, map_prod]
   simp only [hmap]
 
-/-- The coefficient of `Q ^ i` in the degree-`m` squarefree count polynomial: a sum over the
-exponent assignments `l` of the factors `(1 - Q X^(k+1))^(-e_(k+1)(n,N))`, `k ∈ s`, of total
-degree `∑ (k + 1) l k = m` using `∑ l k = i` factors, of the products of the coefficients of
-`(1 - X)^(-e_(k+1)(n,N))`. Any index set `s` containing `0, …, m - 1` gives the same sum. -/
+/-- The coefficient of $`Q^i` in the degree-{lean}`m` squarefree count polynomial: a sum over the
+exponent assignments $`l` of the factors $`(1 - Q X^{k+1})^{-e_{k+1}(n,N)}`, $`k \in s`, of total
+degree $`\sum_k (k + 1) l(k) = m` using $`\sum_k l(k) = i` factors, of the products of the
+coefficients of $`(1 - X)^{-e_{k+1}(n,N)}`. Any index set {lean}`s` containing $`0, \ldots, m - 1`
+gives the same sum. -/
 theorem coeff_weightedSquarefreeCountPolynomial (n N : ℕ) {m : ℕ} {s : Finset ℕ}
     (hs : range m ⊆ s) (i : ℕ) :
     (weightedSquarefreeCountPolynomial n N m).coeff i =
@@ -173,7 +177,7 @@ theorem coeff_weightedSquarefreeCountPolynomial (n N : ℕ) {m : ℕ} {s : Finse
     Polynomial.coeff_C_mul_X_pow]
   simp only [g, eq_comm]
 
-/-- The degree-`m` squarefree count polynomial has degree at most `m` in the field
+/-- The degree-{lean}`m` squarefree count polynomial has degree at most {lean}`m` in the field
 cardinality. -/
 theorem natDegree_weightedSquarefreeCountPolynomial_le (n N m : ℕ) :
     (weightedSquarefreeCountPolynomial n N m).natDegree ≤ m := by

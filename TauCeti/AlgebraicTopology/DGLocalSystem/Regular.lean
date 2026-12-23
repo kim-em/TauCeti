@@ -10,21 +10,24 @@ public import TauCeti.Algebra.Homology.DG.Module.Right.Regular
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Aspherical
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Homology
 public import Mathlib.RepresentationTheory.Intertwining
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regular DG local system of an aspherical space
 
-The chains `C_*(Ω_a B; R)` on the Moore loops at `a` are a right DG module over themselves, the
-regular DG local system at `a`. When `B` is aspherical at `a`, its homology is the group ring
-`R[π₁(B, a)]` (`TauCeti.groupAlgebraLoopChainCohomologyAlgEquiv`), and the action of the
+The chains $`C_*(\Omega_a B; R)` on the Moore loops at $`a` are a right DG module over themselves,
+the regular DG local system at $`a`. When $`B` is aspherical at $`a`, its homology is the group ring
+$`R[\pi_1(B, a)]` ({name}`TauCeti.groupAlgebraLoopChainCohomologyAlgEquiv`), and the action of the
 fundamental group on it is the left regular representation
-(`TauCeti.regularCohomologyRepresentationEquiv`): the right action of a loop of class `g⁻¹`
-becomes left multiplication by `g` after inverting the group elements.
+({forward}`TauCeti.regularCohomologyRepresentationEquiv`): the right action of a loop of class
+$`g^{-1}` becomes left multiplication by $`g` after inverting the group elements.
 
 ## Main definitions
 
-* `TauCeti.regularCohomologyRepresentationEquiv`: the homology of the regular DG local system of
-  an aspherical space is the left regular representation.
+* {forward}`TauCeti.regularCohomologyRepresentationEquiv`: the homology of the regular DG local
+  system of an aspherical space is the left regular representation.
 
 ## References
 
@@ -45,11 +48,11 @@ universe u
 
 variable {B : Type u} [TopologicalSpace B] (R : Type u) [CommRing R]
 
-/-- **The regular DG local system of an aspherical space.** If `π_(n + 2)(B, a)` vanishes for
-every `n`, the homology of the chains `C_*(Ω_a B; R)` on the Moore loops, a right DG module over
-themselves, is the group ring `R[π₁(B, a)]` with the left regular representation of the
-fundamental group. The monomial at `g` corresponds to the class of a loop of class `g⁻¹`
-(`TauCeti.regularCohomologyRepresentationEquiv_single`). -/
+/-- *The regular DG local system of an aspherical space.* If $`\pi_{n + 2}(B, a)` vanishes for every
+$`n`, the homology of the chains $`C_*(\Omega_a B; R)` on the Moore loops, a right DG module over
+themselves, is the group ring $`R[\pi_1(B, a)]` with the left regular representation of the
+fundamental group. The monomial at $`g` corresponds to the class of a loop of class $`g^{-1}`
+({forward}`TauCeti.regularCohomologyRepresentationEquiv_single`). -/
 def regularCohomologyRepresentationEquiv {a : B}
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B a)) :
     (Representation.leftRegular R (FundamentalGroup B a)).Equiv
@@ -71,7 +74,7 @@ def regularCohomologyRepresentationEquiv {a : B}
         groupAlgebraLoopChainCohomologyAlgEquiv_apply, ← map_mul]
       simp [single_mul_single, mul_inv_rev]
 
-/-- The monomial at `g` corresponds to the class of `g⁻¹` in `H(Ω_a B; R)`. -/
+/-- The monomial at {lean}`g` corresponds to the class of $`g^{-1}` in $`H(\Omega_a B; R)`. -/
 @[simp]
 theorem regularCohomologyRepresentationEquiv_single {a : B}
     (hB : ∀ n : ℕ, Subsingleton (π_ (n + 2) B a)) (g : FundamentalGroup B a) (r : R) :

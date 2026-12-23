@@ -7,24 +7,30 @@ module
 
 public import Mathlib.CategoryTheory.Sigma.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Glue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Čech relations for the fundamental groupoid
 
-A word is a finite string of composable arrows, each taken from the fundamental groupoid
-of one member of a family of subsets. It is a morphism in the free category
-`Paths (CechVertex U)`. Its endpoints are points of the ambient space, so adjacent arrows
-can have different labels.
+A word is a finite string of composable arrows, each taken from the fundamental groupoid of one
+member of a family of subsets. It is a morphism in the free category
+$`\operatorname{Paths}(\operatorname{CechVertex}(U))`. Its endpoints are points of the ambient
+space, so adjacent arrows can have different labels.
 
-Each elementary move preserves evaluation (`CechVertex.Rel.eval_map_eq`).
-When the interiors cover, `CechVertex.eval` is full and `CechVertex.eval_map_eq_iff`
-characterizes equality of evaluated words. One may insert or remove local identities,
-compose or split inside one member, and switch labels on a path class from an overlap.
-These moves in arbitrary contexts suffice even when the overlaps are disconnected.
+Each elementary move preserves evaluation
+({forward (full := TauCeti.FundamentalGroupoid.CechVertex.Rel.eval_map_eq)}`CechVertex.Rel.eval_map_eq`).
+When the interiors cover,
+{forward (full := TauCeti.FundamentalGroupoid.CechVertex.eval)}`CechVertex.eval` is full and
+{forward (full := TauCeti.FundamentalGroupoid.CechVertex.eval_map_eq_iff)}`CechVertex.eval_map_eq_iff`
+characterizes equality of evaluated words. One may insert or remove local identities, compose or
+split inside one member, and switch labels on a path class from an overlap. These moves in arbitrary
+contexts suffice even when the overlaps are disconnected.
 
 This is the generators and relations form of the groupoid van Kampen theorem
-(Brown, *Topology and Groupoids*, §6.7). The proof applies the gluing property
-`TauCeti.FundamentalGroupoid.glue` underlying the Čech colimit to Mathlib's quotient
+(Brown, _Topology and Groupoids_, §6.7). The proof applies the gluing property
+{name}`TauCeti.FundamentalGroupoid.glue` underlying the Čech colimit to Mathlib's quotient
 of the free category by these moves.
 -/
 
@@ -81,7 +87,7 @@ The object map is exposed so that the endpoints of the result compute. -/
   rfl
 
 /-- The evaluation of a single letter is the image under the inclusion functor.
-Use `simp only [eval_map_letter, Functor.map_comp]` to keep the inclusion functor visible
+Use {tactic}`simp only [eval_map_letter, Functor.map_comp]` to keep the inclusion functor visible
 when evaluating a composite. -/
 @[simp] theorem eval_map_letter (i : ι) {x y : _root_.FundamentalGroupoid (U i)} (f : x ⟶ y) :
     (eval U).map (letter U i f) = (map (ContinuousMap.subtypeVal (U i))).map f := by

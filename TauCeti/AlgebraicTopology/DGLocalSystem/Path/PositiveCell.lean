@@ -9,60 +9,65 @@ public import TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Cell
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Excision
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Relative.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chains on the based path space over the cells of positive dimension
 
-Let `C` be a relative CW complex in a space `B`, and `b ∈ B`. Brown's semi-free model of the chains
-`C_*(P_b B; R)` on the based Moore path space, over the chains `C_*(Ω_b B; R)` on the Moore loops,
-is built along the filtration of `C_*(P_b B; R)` by the chains over the skeleta
-(`TauCeti.pathFromChainSkeleton`), with one free generator for each cell. The zero-cells are
-treated in `TauCeti.AlgebraicTopology.DGLocalSystem.Path.ZeroCell`; this file treats the
-`(m + 1)`-cells, the step from the stage `m` to the stage `m + 1`.
+Let $`C` be a relative CW complex in a space $`B`, and $`b \in B`. Brown's semi-free model of the
+chains $`C_*(P_b B; R)` on the based Moore path space, over the chains $`C_*(\Omega_b B; R)` on the
+Moore loops, is built along the filtration of $`C_*(P_b B; R)` by the chains over the skeleta
+({name}`TauCeti.pathFromChainSkeleton`), with one free generator for each cell. The zero-cells are
+treated in {module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.ZeroCell`; this file
+treats the $`(m + 1)`-cells, the step from the stage $`m` to the stage $`m + 1`.
 
-Choose a Moore path from `b` to the centre of each `(m + 1)`-cell `j`. Followed by the images of
-the radial segments of the disk of `j`, it gives a family of Moore paths from `b` to the points of
-the disk, an `(m + 1)`-cube of paths `cⱼ` whose end points lie in the closed cell and whose faces
-end in its boundary (`TauCeti.cellSectionPathChain`). The free generator of `j` is sent to `cⱼ`,
-so the free module on the `(m + 1)`-cells maps to the chains over the `(m + 1)`-skeleton by
-`(α_j)_j ↦ ∑_j α_j · cⱼ`, linearly over `C_*(Ω_b B; R)`. This map is a quasi-isomorphism onto the
-quotient of the `(m + 1)`-th stage by the `m`-th
-(`exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ`),
+Choose a Moore path from $`b` to the centre of each $`(m + 1)`-cell $`j`. Followed by the images of
+the radial segments of the disk of $`j`, it gives a family of Moore paths from $`b` to the points of
+the disk, an $`(m + 1)`-cube of paths $`c_j` whose end points lie in the closed cell and whose faces
+end in its boundary ({forward}`TauCeti.cellSectionPathChain`). The free generator of $`j` is sent to
+$`c_j`, so the free module on the $`(m + 1)`-cells maps to the chains over the $`(m + 1)`-skeleton
+by $`(\alpha_j)_j \mapsto \sum_j \alpha_j \cdot c_j`, linearly over $`C_*(\Omega_b B; R)`. This map
+is a quasi-isomorphism onto the quotient of the $`(m + 1)`-th stage by the $`m`-th
+({forward (full := TauCeti.exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ)}`exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ`),
 written as the relative cycles of the map being relative boundaries: the form of the hypothesis on
 the new generators of the cell attachment step
-`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`.
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.QuasiIso")}`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`.
 
-The proof goes through the pullback `P` of the based path fibration to the disks of the cells, and
-its part `∂P` over the boundary spheres. The relative chains of `(P, ∂P)` map quasi-isomorphically
-onto the quotient of the two stages
-(`TauCeti.exists_add_differential_sub_mem_pathFromChainSkeleton`).
-Their relative homology vanishes below degree `m + 1`
-(`TauCeti.isZero_homology_cubicalChainComplex_ofSubset_sigmaCellMap`), and above it is a direct sum
-of copies of the homology of the loop space, one for each cell, through the action on the section
-cubes (`TauCeti.cellPathPullbackHomologyEquiv`). Read on chains, these say that a cycle of the free
-module whose action on the section cubes bounds modulo `∂P` is itself a boundary, and that every
-relative cycle of `(P, ∂P)` is, up to a relative boundary, the action of a cycle of the free module
-(`TauCeti.exists_d_eq_of_cubicalChainModuleLof_sum_sub_differential_mem`,
-`TauCeti.exists_sub_cubicalChainModuleLof_sum_sub_differential_mem`).
-`TauCeti.exists_relative_boundary_of_comp` combines them with the quasi-isomorphism onto the
+The proof goes through the pullback $`P` of the based path fibration to the disks of the cells, and
+its part $`\partial P` over the boundary spheres. The relative chains of $`(P, \partial P)` map
+quasi-isomorphically onto the quotient of the two stages
+({name}`TauCeti.exists_add_differential_sub_mem_pathFromChainSkeleton`). Their relative homology
+vanishes below degree $`m + 1`
+({name}`TauCeti.isZero_homology_cubicalChainComplex_ofSubset_sigmaCellMap`), and above it is a
+direct sum of copies of the homology of the loop space, one for each cell, through the action on the
+section cubes ({name}`TauCeti.cellPathPullbackHomologyEquiv`). Read on chains, these say that a
+cycle of the free module whose action on the section cubes bounds modulo $`\partial P` is itself a
+boundary, and that every relative cycle of $`(P, \partial P)` is, up to a relative boundary, the
+action of a cycle of the free module
+({name}`TauCeti.exists_d_eq_of_cubicalChainModuleLof_sum_sub_differential_mem`,
+{name}`TauCeti.exists_sub_cubicalChainModuleLof_sum_sub_differential_mem`).
+{name}`TauCeti.exists_relative_boundary_of_comp` combines them with the quasi-isomorphism onto the
 quotient of the two stages.
 
 ## Main definitions
 
-* `TauCeti.cellSectionPathChain γ j`: the chain of the `(m + 1)`-cell `j` in the based path space.
+* {forward}`TauCeti.cellSectionPathChain` applied to the radial paths $`\gamma` and a cell $`j`: the
+  chain of the $`(m + 1)`-cell $`j` in the based path space.
 
 ## Main results
 
-* `TauCeti.cellSectionPathChain_mem_pathFromChainSkeleton`,
-  `TauCeti.cubicalChainModuleDifferential_cellSectionPathChain_mem_pathFromChainSkeleton`: the chain
-  of a cell lies over the `(m + 1)`-skeleton, and its boundary over the `m`-skeleton.
-* `exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ`:
-  the free module on the `(m + 1)`-cells is quasi-isomorphic to the quotient of the `(m + 1)`-th
-  stage of the skeletal filtration by the `m`-th.
+* {forward}`TauCeti.cellSectionPathChain_mem_pathFromChainSkeleton`,
+  {forward}`TauCeti.cubicalChainModuleDifferential_cellSectionPathChain_mem_pathFromChainSkeleton`:
+  the chain of a cell lies over the $`(m + 1)`-skeleton, and its boundary over the $`m`-skeleton.
+* {forward (full := TauCeti.exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ)}`exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ`:
+  the free module on the $`(m + 1)`-cells is quasi-isomorphic to the quotient of the $`(m + 1)`-th
+  stage of the skeletal filtration by the $`m`-th.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3--4 and §7.1.
 -/
@@ -84,18 +89,19 @@ open Finsupp
 
 variable {m : ℕ} (γ : ∀ j : cell C (m + 1), MoorePathBetween B b (map (m + 1) j 0)) {H : Type*}
 
-/-- The **chain of the `(m + 1)`-cell `j` in the based path space**: the section cube
-`TauCeti.cellSectionCube`, the radial Moore paths from `b` to the points of the disk of `j`, read
-as an `(m + 1)`-chain of `P_b B`. In Brown's semi-free model of `C_*(P_b B; R)` over the chains on
-the Moore loops, the free generator of `j` is sent to this chain
-(`exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ`). -/
+/-- The *chain of the $`(m + 1)`-cell {lean}`j` in the based path space*: the section cube
+{name}`TauCeti.cellSectionCube`, the radial Moore paths from {lean}`b` to the points of the disk of
+{lean}`j`, read as an $`(m + 1)`-chain of $`P_b B`. In Brown's semi-free model of $`C_*(P_b B; R)`
+over the chains on the Moore loops, the free generator of {lean}`j` is sent to this chain
+({forward}`exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ`).
+-/
 def cellSectionPathChain (j : cell C (m + 1)) : cubicalChainModule (MoorePathFrom B b) H R :=
   cubicalChainModuleLinearMap (G' := H) R MoorePathPullback.toMoorePathFrom
     (cubicalChainModuleLof (MoorePathPullback (sigmaCellMap C (m + 1)) b) H R (m + 1)
       (NormalizedCubicalChain.ofCube _ R (cellSectionCube C (m + 1) γ j)))
 
 omit [T2Space B] in
-/-- The chain of the `(m + 1)`-cell `j` is the push-forward of its section cube. -/
+/-- The chain of the $`(m + 1)`-cell {lean}`j` is the push-forward of its section cube. -/
 theorem cellSectionPathChain_def (j : cell C (m + 1)) :
     cellSectionPathChain (H := H) (R := R) γ j =
       cubicalChainModuleLinearMap (G' := H) R MoorePathPullback.toMoorePathFrom
@@ -104,14 +110,14 @@ theorem cellSectionPathChain_def (j : cell C (m + 1)) :
   (rfl)
 
 omit [T2Space B] in
-/-- The chain of an `(m + 1)`-cell has dimension `m + 1`. -/
+/-- The chain of an $`(m + 1)`-cell has dimension $`m + 1`. -/
 theorem cellSectionPathChain_mem_cubicalChainModuleGrading (j : cell C (m + 1)) :
     cellSectionPathChain (H := H) (R := R) γ j ∈
       cubicalChainModuleGrading (MoorePathFrom B b) H R (-((m + 1 : ℕ) : ℤ)) :=
   cubicalChainModuleLinearMap_mem _ (cubicalChainModuleLof_mem _)
 
-/-- The chains of the pullback over the disks of the `(m + 1)`-cells lie over the
-`(m + 1)`-skeleton. -/
+/-- The chains of the pullback over the disks of the $`(m + 1)`-cells lie over the
+$`(m + 1)`-skeleton. -/
 private theorem cubicalChainModuleLinearMap_mem_pathFromChainSkeleton_succ
     (x : cubicalChainModule (MoorePathPullback (sigmaCellMap C (m + 1)) b) H R) :
     cubicalChainModuleLinearMap (G' := H) R MoorePathPullback.toMoorePathFrom x ∈
@@ -122,8 +128,8 @@ private theorem cubicalChainModuleLinearMap_mem_pathFromChainSkeleton_succ
     sigmaCellMap_apply]
   exact map_mem_skeletonLT_succ d.1 (mem_closedBall_zero_iff.1 d.2.property)
 
-/-- The chains of the pullback over the boundary spheres of the `(m + 1)`-cells lie over the
-`m`-skeleton. -/
+/-- The chains of the pullback over the boundary spheres of the $`(m + 1)`-cells lie over the
+{lean}`m`-skeleton. -/
 private theorem cubicalChainModuleLinearMap_mem_pathFromChainSkeleton_of_mem
     {x : cubicalChainModule (MoorePathPullback (sigmaCellMap C (m + 1)) b) H R}
     (hx : x ∈ cubicalChainModuleSupportedIn H R (MoorePathPullback.proj (sigmaCellMap C (m + 1))
@@ -135,13 +141,13 @@ private theorem cubicalChainModuleLinearMap_mem_pathFromChainSkeleton_of_mem
   exact cellFrontier_subset_skeletonLT (m + 1) d.1
     ⟨_, mem_sphere_zero_iff_norm.2 hd, rfl⟩
 
-/-- The chain of an `(m + 1)`-cell lies over the `(m + 1)`-skeleton. -/
+/-- The chain of an $`(m + 1)`-cell lies over the $`(m + 1)`-skeleton. -/
 theorem cellSectionPathChain_mem_pathFromChainSkeleton (j : cell C (m + 1)) :
     cellSectionPathChain (H := H) (R := R) γ j ∈ pathFromChainSkeleton b C H R (m + 1 : ℕ) :=
   cubicalChainModuleLinearMap_mem_pathFromChainSkeleton_succ _
 
 omit [T2Space B] in
-/-- The section cubes of the `(m + 1)`-cells, as chains of the pullback over their disks. -/
+/-- The section cubes of the $`(m + 1)`-cells, as chains of the pullback over their disks. -/
 private def cellSectionChain (j : cell C (m + 1)) :
     cubicalChainModule (MoorePathPullback (sigmaCellMap C (m + 1)) b) H R :=
   cubicalChainModuleLof (MoorePathPullback (sigmaCellMap C (m + 1)) b) H R (m + 1)
@@ -185,8 +191,8 @@ private theorem boundary_ofCube_cellSectionCube_mem (j : cell C (m + 1)) :
   rw [TopPair.range_ofSubset_map] at h
   exact h
 
-/-- The boundary of the chain of an `(m + 1)`-cell lies over the `m`-skeleton: it is the chain of
-the radial paths to the points of the boundary sphere of the cell. -/
+/-- The boundary of the chain of an $`(m + 1)`-cell lies over the {lean}`m`-skeleton: it is the
+chain of the radial paths to the points of the boundary sphere of the cell. -/
 theorem cubicalChainModuleDifferential_cellSectionPathChain_mem_pathFromChainSkeleton
     (j : cell C (m + 1)) :
     cubicalChainModuleDifferential (MoorePathFrom B b) H R
@@ -199,9 +205,9 @@ theorem cubicalChainModuleDifferential_cellSectionPathChain_mem_pathFromChainSke
       (boundary_ofCube_cellSectionCube_mem γ j))
 
 omit [T2Space B] in
-/-- On a finite sum of generators with coefficients of a single dimension `q`, acting on the
+/-- On a finite sum of generators with coefficients of a single dimension {lean}`q`, acting on the
 section cubes is the left action of the coefficients on the section cubes, in dimension
-`q + (m + 1)`. -/
+$`q + (m + 1)`. -/
 private theorem linearCombination_sum_single {q : ℕ} (s : Finset (cell C (m + 1)))
     (a : cell C (m + 1) → NormalizedCubicalChain (MooreLoopSpace B b) R q) :
     linearCombination (loopChainAlgebra B b R)
@@ -267,9 +273,9 @@ private theorem cubicalChainModuleLinearMap_linearCombination
   exact MoorePathPullback.toMoorePathFrom_leftAct ω x
 
 omit [T2Space B] in
-/-- **Injectivity on the free module over the loop algebra.** If acting on the section cubes with
-a cycle `y` of the free module on the `(m + 1)`-cells gives a relative boundary of the pullback over
-the cells, then `y` is a boundary. -/
+/-- *Injectivity on the free module over the loop algebra.* If acting on the section cubes with a
+cycle {lean}`y` of the free module on the $`(m + 1)`-cells gives a relative boundary of the pullback
+over the cells, then {lean}`y` is a boundary. -/
 private theorem exists_mapRange_eq_of_linearCombination_sub_differential_mem {i : ℤ}
     {y : cell C (m + 1) →₀ loopChainAlgebra B b R}
     (hy : ∀ j, y j ∈ cubicalChainGrading (MooreLoopSpace B b) R (i + (m + 1 : ℕ)))
@@ -328,8 +334,8 @@ private theorem exists_mapRange_eq_of_linearCombination_sub_differential_mem {i 
     refine Finset.sum_congr rfl fun j hj ↦ ?_
     rw [mapRange.linearMap_apply, mapRange_single, cubicalChainDifferential_lof_succ, hc j hj]
 
-/-- **Surjectivity onto the relative cycles of the pullback over the cells.** Every relative cycle
-of the pullback over the `(m + 1)`-cells is, up to a relative boundary, the action of a cycle of
+/-- *Surjectivity onto the relative cycles of the pullback over the cells.* Every relative cycle
+of the pullback over the $`(m + 1)`-cells is, up to a relative boundary, the action of a cycle of
 the free module on the cells on the section cubes. -/
 private theorem exists_sub_linearCombination_sub_differential_mem {i : ℤ}
     {r : cubicalChainModule (MoorePathPullback (sigmaCellMap C (m + 1)) b) H R}
@@ -370,18 +376,21 @@ open Finsupp
 
 variable {m : ℕ} (γ : ∀ j : cell C (m + 1), MoorePathBetween B b (map (m + 1) j 0)) {H : Type*}
 
-/-- **The free module on the `(m + 1)`-cells is quasi-isomorphic to the `(m + 1)`-th quotient of
-the skeletal filtration of the chains on the based path space.** Choose a Moore path from `b` to
-the centre of each `(m + 1)`-cell, and send the free generator of the cell `j` to the chain `cⱼ` of
-the radial paths to the points of its disk (`TauCeti.cellSectionPathChain`). Every relative cycle
-`(y, w)` of the resulting map `(α_j)_j ↦ ∑_j α_j · cⱼ`, with `w` over the `(m + 1)`-skeleton, is a
-relative boundary `(d y', ∑_j y'_j · cⱼ + d w')` with `w'` over the `(m + 1)`-skeleton, modulo the
-chains over the `m`-skeleton.
+/-- *The free module on the $`(m + 1)`-cells is quasi-isomorphic to the $`(m + 1)`-th quotient of
+the skeletal filtration of the chains on the based path space.* Choose a Moore path from {lean}`b`
+to the centre of each $`(m + 1)`-cell, and send the free generator of the cell $`j` to the chain
+$`c_j` of the radial paths to the points of its disk ({name}`TauCeti.cellSectionPathChain`). Every
+relative cycle $`(y, w)` of the resulting map $`(\alpha_j)_j \mapsto \sum_j \alpha_j \cdot c_j`,
+with {lean}`w` over the $`(m + 1)`-skeleton, is a relative boundary
+$`(d y', \sum_j y'_j \cdot c_j + d w')` with $`w'` over the $`(m + 1)`-skeleton, modulo the chains
+over the {lean}`m`-skeleton.
 
 This is the hypothesis on the new generators in
-`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists` for the `(m + 1)`-cells, with
-the stages `m` and `m + 1` of `TauCeti.pathFromChainSkeleton`. For the zero-cells it is
-`exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton`. -/
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.QuasiIso")}`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`
+for the $`(m + 1)`-cells, with the stages {lean}`m` and $`m + 1` of
+{name}`TauCeti.pathFromChainSkeleton`. For the zero-cells it is
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Path.ZeroCell")}`TauCeti.exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton`.
+-/
 theorem exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton_succ
     (y : cell C (m + 1) →₀ loopChainAlgebra B b R) (w : cubicalChainModule (MoorePathFrom B b) H R)
     (hy : mapRange.linearMap (cubicalChainDifferential (MooreLoopSpace B b) R) y = 0)

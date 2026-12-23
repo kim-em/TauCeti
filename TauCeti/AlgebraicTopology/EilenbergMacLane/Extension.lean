@@ -6,55 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps out of the presentation model of `K(A, n + 2)`
+# Maps out of the presentation model of $`K(A, n + 2)`
 
-Let `W = TauCeti.sphereWedge A (n + 2)` be the wedge of `(n + 2)`-spheres indexed by an
-abelian group `A`, let `ψ : Hₙ₊₂(W; ℤ) → A` be linear, and let
-`Y = TauCeti.EilenbergMacLane.presentation A n ψ` be the presentation complex, obtained by
-attaching an `(n + 3)`-cell along every map `g : Sⁿ⁺² → W` whose class `g_*[Sⁿ⁺²]` lies in the
-kernel of `ψ`. Killing the homotopy groups of `Y` above dimension `n + 2` gives a
-`K(im ψ, n + 2)`, since `πₙ₊₂(Y) ≅ Hₙ₊₂(W; ℤ) ⧸ ker ψ`; when `ψ` is surjective this is the model
-`K(A, n + 2)` (`TauCeti.EilenbergMacLane.isEilenbergMacLaneSpace_killHomotopyGroups_presentation`).
-This file proves the extension half of Hatcher's Lemma 4.31 and Proposition 4.30 for this model,
-without assuming that `ψ` is surjective.
+Let {forward_lean}`W = TauCeti.sphereWedge A (n + 2)` be the wedge of $`(n + 2)`-spheres indexed by
+an abelian group $`A`, let $`\psi : H_{n+2}(W; \mathbb{Z}) \to A` be linear, and let
+$`Y = \operatorname{presentation}(A, n, \psi)` be the presentation complex, obtained by attaching an
+$`(n + 3)`-cell along every map $`g : S^{n+2} \to W` whose class $`g_*[S^{n+2}]` lies in the kernel
+of $`\psi`. Killing the homotopy groups of $`Y` above dimension $`n + 2` gives a
+$`K(im \psi, n + 2)`, since $`\pi_{n+2}(Y) \cong H_{n+2}(W; \mathbb{Z}) / \ker \psi`; when $`\psi`
+is surjective this is the model $`K(A, n + 2)`
+({name}`TauCeti.EilenbergMacLane.isEilenbergMacLaneSpace_killHomotopyGroups_presentation`). This
+file proves the extension half of Hatcher's Lemma 4.31 and Proposition 4.30 for this model, without
+assuming that $`\psi` is surjective.
 
-* **Extension over the relation cells.** A map `f : W → Z` into a space whose homotopy groups
-  vanish below dimension `n + 2` extends over `Y` exactly when the induced map
-  `f_* : Hₙ₊₂(W; ℤ) → Hₙ₊₂(Z; ℤ)` kills the kernel of `ψ`
-  (`TauCeti.EilenbergMacLane.exists_cellAttachmentIncl_comp_eq_iff`). Indeed, `f_*` then kills
-  the class `g_*[Sⁿ⁺²]` of every relation `g`, so `f ∘ g` is null-homologous, hence null-homotopic
-  (`TopCat.Hom.nullhomotopic_iff_singularHomologyMap_eq_zero`), and extends over the disk.
-  Conversely the kernel of `ψ` dies in `Hₙ₊₂(Y; ℤ)`
-  (`TauCeti.EilenbergMacLane.ker_singularHomologyMap_presentation`).
-* **Extension to a weak equivalence.** If moreover `Z` is a `K(G, n + 2)` space and `f_*` is
-  surjective with kernel exactly the kernel of `ψ`, then the extension induces a bijection on
-  `πₙ₊₂`, by the Hurewicz theorem in `Y` and in `Z`. Since `Z` has no homotopy above dimension
-  `n + 2`, it then extends further, over the cells killing the higher homotopy groups of `Y`, to a
-  weak homotopy equivalence from `killHomotopyGroups (n + 3) Y`, the model `K(A, n + 2)` when `ψ`
-  is surjective
-  (`TauCeti.EilenbergMacLane.exists_killHomotopyGroupsIncl_comp_eq_and_isWeakHomotopyEquivalence`).
+* *Extension over the relation cells.* A map $`f : W \to Z` into a space whose homotopy groups
+  vanish below dimension $`n + 2` extends over $`Y` exactly when the induced map
+  $`f_* : H_{n+2}(W; \mathbb{Z}) \to H_{n+2}(Z; \mathbb{Z})` kills the kernel of $`\psi`
+  ({forward}`TauCeti.EilenbergMacLane.exists_cellAttachmentIncl_comp_eq_iff`). Indeed, $`f_*` then
+  kills the class $`g_*[S^{n+2}]` of every relation $`g`, so $`f \circ g` is null-homologous, hence
+  null-homotopic ({name}`TopCat.Hom.nullhomotopic_iff_singularHomologyMap_eq_zero`), and extends
+  over the disk. Conversely the kernel of $`\psi` dies in $`H_{n+2}(Y; \mathbb{Z})`
+  ({name}`TauCeti.EilenbergMacLane.ker_singularHomologyMap_presentation`).
+* *Extension to a weak equivalence.* If moreover $`Z` is a $`K(G, n + 2)` space and $`f_*` is
+  surjective with kernel exactly the kernel of $`\psi`, then the extension induces a bijection on
+  $`\pi_{n+2}`, by the Hurewicz theorem in $`Y` and in $`Z`. Since $`Z` has no homotopy above
+  dimension $`n + 2`, it then extends further, over the cells killing the higher homotopy groups of
+  $`Y`, to a weak homotopy equivalence from
+  {forward_lean (ns := TauCeti.EilenbergMacLane)}`killHomotopyGroups (n + 3) Y`, the model
+  $`K(A, n + 2)` when $`\psi` is surjective
+  ({forward}`TauCeti.EilenbergMacLane.exists_killHomotopyGroupsIncl_comp_eq_and_isWeakHomotopyEquivalence`).
 
-So every `K(G, n + 2)` space receiving such a map from the wedge is weakly equivalent to the
-model. These statements extend a prescribed map `f`; the uniqueness theorems of
-`TauCeti.AlgebraicTopology.EilenbergMacLane.Uniqueness` apply them to a map on the wedge that they
-construct.
+So every $`K(G, n + 2)` space receiving such a map from the wedge is weakly equivalent to the model.
+These statements extend a prescribed map $`f`; the uniqueness theorems of
+{module -checked}`TauCeti.AlgebraicTopology.EilenbergMacLane.Uniqueness` apply them to a map on the
+wedge that they construct.
 
 ## Main results
 
-* `TauCeti.EilenbergMacLane.nullhomotopic_relationAttach_comp`: a map whose homology kills the
-  kernel of `ψ` makes every relation sphere null-homotopic.
-* `TauCeti.EilenbergMacLane.exists_cellAttachmentIncl_comp_eq_iff`: a map from the wedge extends
-  over the presentation complex exactly when its homology kills the kernel of `ψ`.
-* `TauCeti.EilenbergMacLane.bijective_homotopyGroupMap_of_ker_eq`: an extension whose homology on
-  the wedge is surjective with kernel the kernel of `ψ` is bijective on `πₙ₊₂`.
-* `TauCeti.EilenbergMacLane.exists_killHomotopyGroupsIncl_comp_eq_and_isWeakHomotopyEquivalence`:
-  such a map into a `K(G, n + 2)` extends to a weak homotopy equivalence out of the model.
+* {forward}`TauCeti.EilenbergMacLane.nullhomotopic_relationAttach_comp`: a map whose homology kills
+  the kernel of $`\psi` makes every relation sphere null-homotopic.
+* {forward}`TauCeti.EilenbergMacLane.exists_cellAttachmentIncl_comp_eq_iff`: a map from the wedge
+  extends over the presentation complex exactly when its homology kills the kernel of $`\psi`.
+* {forward}`TauCeti.EilenbergMacLane.bijective_homotopyGroupMap_of_ker_eq`: an extension whose
+  homology on the wedge is surjective with kernel the kernel of $`\psi` is bijective on
+  $`\pi_{n+2}`.
+* {forward}`TauCeti.EilenbergMacLane.exists_killHomotopyGroupsIncl_comp_eq_and_isWeakHomotopyEquivalence`:
+  such a map into a $`K(G, n + 2)` extends to a weak homotopy equivalence out of the model.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 4.2, Lemma 4.31 and Proposition 4.30.
 -/
 
@@ -74,10 +80,10 @@ variable {A : Type} [AddCommGroup A] {n : ℕ}
     (sphereWedge A (n + 2)) →ₗ[ℤ] A}
   {Z : TopCat.{0}}
 
-/-- **The relation spheres die under a map killing the kernel of `ψ`.** If the homotopy groups
-`πₖ(Z, z)` vanish for every `k < n + 2` and `f : W → Z` induces on `Hₙ₊₂(-; ℤ)` a map vanishing on
-the kernel of `ψ`, then `f` composed with the attaching map of every relation cell of the
-presentation complex is null-homotopic. -/
+/-- *The relation spheres die under a map killing the kernel of {lean}`ψ`.* If the homotopy groups
+$`\pi_k(Z, z)` vanish for every $`k < n + 2` and $`f : W \to Z` induces on $`H_{n+2}(-; \mathbb{Z})`
+a map vanishing on the kernel of {lean}`ψ`, then {lean}`f` composed with the attaching map of every
+relation cell of the presentation complex is null-homotopic. -/
 theorem nullhomotopic_relationAttach_comp {z : Z}
     (hZ : ∀ k < n + 2, Subsingleton (π_ k Z z)) (f : sphereWedge A (n + 2) ⟶ Z)
     (hf : ∀ h ∈ LinearMap.ker ψ, (((singularHomologyFunctor (ModuleCat.{0} ℤ) (n + 2)).obj
@@ -88,9 +94,11 @@ theorem nullhomotopic_relationAttach_comp {z : Z}
     rw [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply]
     exact hf _ (LinearMap.mem_ker.2 r.property)
 
-/-- **Extension over the presentation complex.** If the homotopy groups `πₖ(Z, z)` vanish for every
-`k < n + 2`, a map `f : W → Z` from the wedge of spheres extends over the presentation complex
-exactly when the induced map `Hₙ₊₂(W; ℤ) → Hₙ₊₂(Z; ℤ)` vanishes on the kernel of `ψ`. -/
+/-- *Extension over the presentation complex.* If the homotopy groups $`\pi_k(Z, z)` vanish for
+every $`k < n + 2`, a map $`f : W \to Z` from the wedge of spheres extends over the presentation
+complex exactly when the induced map $`H_{n+2}(W; \mathbb{Z}) \to H_{n+2}(Z; \mathbb{Z})` vanishes
+on the kernel of {lean}`ψ`.
+-/
 theorem exists_cellAttachmentIncl_comp_eq_iff {z : Z}
     (hZ : ∀ k < n + 2, Subsingleton (π_ k Z z)) (f : sphereWedge A (n + 2) ⟶ Z) :
     (∃ F : presentation A n ψ ⟶ Z, cellAttachmentIncl (relationAttach A n ψ) ≫ F = f) ↔
@@ -104,11 +112,11 @@ theorem exists_cellAttachmentIncl_comp_eq_iff {z : Z}
   rw [Functor.map_comp, ModuleCat.hom_comp, LinearMap.comp_apply, LinearMap.mem_ker.1 hh,
     map_zero]
 
-/-- **The extension is bijective on `πₙ₊₂`.** Let `F : Y → Z` extend `f : W → Z` over the
-presentation complex, where the homotopy groups of `Z` at the image `z` of the base point vanish
-below dimension `n + 2`. If
-the map `Hₙ₊₂(W; ℤ) → Hₙ₊₂(Z; ℤ)` induced by `f` is surjective with kernel the kernel of `ψ`, then
-`F` induces a bijection `πₙ₊₂(Y) → πₙ₊₂(Z)`. -/
+/-- *The extension is bijective on $`\pi_{n+2}`.* Let $`F : Y \to Z` extend $`f : W \to Z` over the
+presentation complex, where the homotopy groups of {lean}`Z` at the image {lean}`z` of the base
+point vanish below dimension $`n + 2`. If the map
+$`H_{n+2}(W; \mathbb{Z}) \to H_{n+2}(Z; \mathbb{Z})` induced by $`f` is surjective with kernel the
+kernel of {lean}`ψ`, then {lean}`F` induces a bijection $`\pi_{n+2}(Y) \to \pi_{n+2}(Z)`. -/
 theorem bijective_homotopyGroupMap_of_ker_eq {z : Z}
     (hZ : ∀ k < n + 2, Subsingleton (π_ k Z z)) (F : presentation A n ψ ⟶ Z)
     (hFz : F (presentationBase A n ψ) = z)
@@ -145,13 +153,13 @@ theorem bijective_homotopyGroupMap_of_ker_eq {z : Z}
   rw [← hcomm] at h
   exact (Function.Bijective.of_comp_iff' (hZ'.bijective.comp Additive.ofMul.bijective) _).1 h
 
-/-- **Maps out of the wedge into a `K(G, n + 2)` extend to weak equivalences out of the model.**
-Let `f : W → Z` be a map from the wedge of `(n + 2)`-spheres to an Eilenberg--Mac Lane space `Z` of
-type `K(G, n + 2)`, based at the image of the base point of the wedge. If the induced map
-`Hₙ₊₂(W; ℤ) → Hₙ₊₂(Z; ℤ)` is surjective with kernel the kernel of `ψ`, then `f` extends to a weak
-homotopy equivalence from the presentation complex with its homotopy groups above dimension `n + 2`
-killed. In general this source is a `K(im ψ, n + 2)`; it is the model `K(A, n + 2)` when `ψ` is
-surjective. -/
+/-- *Maps out of the wedge into a $`K(G, n + 2)` extend to weak equivalences out of the model.* Let
+$`f : W \to Z` be a map from the wedge of $`(n + 2)`-spheres to an Eilenberg--Mac Lane space
+{lean}`Z` of type $`K(G, n + 2)`, based at the image of the base point of the wedge. If the induced
+map $`H_{n+2}(W; \mathbb{Z}) \to H_{n+2}(Z; \mathbb{Z})` is surjective with kernel the kernel of
+{lean}`ψ`, then {lean}`f` extends to a weak homotopy equivalence from the presentation complex with
+its homotopy groups above dimension $`n + 2` killed. In general this source is a
+$`K(im \psi, n + 2)`; it is the model $`K(A, n + 2)` when {lean}`ψ` is surjective. -/
 theorem exists_killHomotopyGroupsIncl_comp_eq_and_isWeakHomotopyEquivalence {G : Type*} [Group G]
     (f : sphereWedge A (n + 2) ⟶ Z)
     (hZ : IsEilenbergMacLaneSpace G (n + 2) Z (f (sphereWedgeBase A (n + 2))))

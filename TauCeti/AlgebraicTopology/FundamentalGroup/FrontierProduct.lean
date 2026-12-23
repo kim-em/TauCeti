@@ -9,12 +9,14 @@ public import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 public import Mathlib.Topology.Order.DenselyOrdered
 
+set_option doc.verso true
+
 /-!
 # Loops on the boundary of a cylinder
 
-For a closed subset `S` of an arbitrary space, the frontier inclusion of `S × [a, b]`
+For a closed subset $`S` of an arbitrary space, the frontier inclusion of $`S \times [a, b]`
 is surjective on fundamental groups at every boundary basepoint. No connectedness,
-local connectedness, compactness or manifold assumption on `S` is needed.
+local connectedness, compactness or manifold assumption on $`S` is needed.
 
 Loops based on an end face are moved vertically into that face. A point on the side
 boundary can first be joined vertically to an end face, and basepoint change transports
@@ -23,7 +25,7 @@ used in the van Kampen argument for Heegaard splittings.
 
 ## References
 
-* J. Hempel, *3-Manifolds*, Chapter 2 (handlebodies and their boundary inclusions).
+* J. Hempel, _3-Manifolds_, Chapter 2 (handlebodies and their boundary inclusions).
 -/
 
 public section

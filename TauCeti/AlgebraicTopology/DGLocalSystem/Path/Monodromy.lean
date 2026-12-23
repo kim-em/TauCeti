@@ -11,87 +11,99 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Augmentation
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import TauCeti.Topology.PathSpace.Moore.Between.FundamentalGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the basepoint conjugates the monodromy
 
-A DG local system at a point `a` of a space `B` is a right DG module `M` over the chain algebra
-`C_*(Ω_a B)` of Moore loops, and the fundamental group `π₁(B, a)` acts on its homology `H(M)`
-(`TauCeti.IsDGRightModule.cohomologyRepresentation`). Tensoring with the chain bimodule
-`C_*(P_{a→b} B)` of Moore paths from `a` to `b` changes its basepoint to `b`. This file computes
-the homology of the result as a representation of `π₁(B, b)`.
+A DG local system at a point $`a` of a space $`B` is a right DG module $`M` over the chain algebra
+$`C_*(\Omega_a B)` of Moore loops, and the fundamental group $`\pi_1(B, a)` acts on its homology
+$`H(M)` ({name}`TauCeti.IsDGRightModule.cohomologyRepresentation`). Tensoring with the chain
+bimodule $`C_*(P_{a \to b} B)` of Moore paths from $`a` to $`b` changes its basepoint to $`b`. This
+file computes the homology of the result as a representation of $`\pi_1(B, b)`.
 
-Fix a Moore path `δ` from `a` to `b`. Tensoring with the `0`-chain of `δ`, `m ↦ m ⊗ [δ]`, is a
-homotopy equivalence of chain complexes `M → M ⊗ C_*(P_{a→b} B)`
-(`TauCeti.tensorPathChainPoint_tensorPathChainAct`,
-`TauCeti.exists_tensorPathChainAct_tensorPathChainPoint`), linear over the ground ring but not
+Fix a Moore path $`\delta` from $`a` to $`b`. Tensoring with the $`0`-chain of $`\delta`,
+$`m \mapsto m \otimes [\delta]`, is a homotopy equivalence of chain complexes
+$`M \to M \otimes C_*(P_{a \to b} B)` ({name}`TauCeti.tensorPathChainPoint_tensorPathChainAct`,
+{name}`TauCeti.exists_tensorPathChainAct_tensorPathChainPoint`), linear over the ground ring but not
 over the loops. So it induces an isomorphism on homology
-(`TauCeti.tensorPathChainPointCohomologyEquiv`, built from `LinearMap.homologyEquivOfHomotopy`
-through the identification `TauCeti.IsDGRightModule.cohomologyEquivHomology` of `H(M)` with the
-homology of the differential):
+({forward}`TauCeti.tensorPathChainPointCohomologyEquiv`, built from
+{name}`LinearMap.homologyEquivOfHomotopy` through the identification
+{name}`TauCeti.IsDGRightModule.cohomologyEquivHomology` of $`H(M)` with the homology of the
+differential):
 
-`H(M) ≅ H(M ⊗ C_*(P_{a→b} B))`.
+$`H(M) \cong H(M \otimes C_*(P_{a \to b} B))`.
 
-It intertwines the two actions of the fundamental groups through conjugation by `δ`. For a Moore
-loop `λ` at `b`, the loop `δ ⋆ λ ⋆ δ⁻¹` at `a` is
-`(MoorePathBetween.loopAppendHomotopyEquiv δ).symm (op λ • δ)`: `λ` acts on `δ` from the right,
-and the reversal of `δ` is appended. On homology,
+It intertwines the two actions of the fundamental groups through conjugation by $`\delta`. For a
+Moore loop $`\lambda` at $`b`, the loop $`\delta \star \lambda \star \delta^{-1}` at $`a` is the
+inverse of {name}`TauCeti.MoorePathBetween.loopAppendHomotopyEquiv` of $`\delta` applied to
+$`\operatorname{op}(\lambda) \cdot \delta`: $`\lambda` acts on $`\delta` from the right, and the
+reversal of $`\delta` is appended. On homology,
 
-`[m · (δ ⋆ λ ⋆ δ⁻¹)] ↦ [(m ⊗ [δ]) · λ]`
+$`[m \cdot (\delta \star \lambda \star \delta^{-1})] \mapsto [(m \otimes [\delta]) \cdot \lambda]`
 
-(`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation`). At the chain level,
-`m · (δ ⋆ λ ⋆ δ⁻¹) ⊗ [δ] = m ⊗ [δ ⋆ λ ⋆ δ⁻¹ ⋆ δ]` and `(m ⊗ [δ]) · λ = m ⊗ [δ ⋆ λ]`, and the two
-paths `δ ⋆ λ ⋆ δ⁻¹ ⋆ δ` and `δ ⋆ λ` are joined by retracting the suffix `δ⁻¹ ⋆ δ`; for a cycle
-`m` the two tensors differ by a boundary
-(`TauCeti.tensorPathChainPoint_op_smul_eq_op_smul_add_differential`).
+({forward}`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation`). At the chain
+level,
+$`m \cdot (\delta \star \lambda \star \delta^{-1}) \otimes [\delta] = m \otimes [\delta \star \lambda \star \delta^{-1} \star \delta]`
+and $`(m \otimes [\delta]) \cdot \lambda = m \otimes [\delta \star \lambda]`, and the two paths
+$`\delta \star \lambda \star \delta^{-1} \star \delta` and $`\delta \star \lambda` are joined by
+retracting the suffix $`\delta^{-1} \star \delta`; for a cycle $`m` the two tensors differ by a
+boundary ({forward}`TauCeti.tensorPathChainPoint_op_smul_eq_op_smul_add_differential`).
 
-So changing the basepoint along `δ` turns a local system with monodromy `ρ` at `a` into one whose
-homology has the monodromy `λ ↦ ρ(δ ⋆ λ ⋆ δ⁻¹)` at `b`. On classes, conjugation by `δ` is the
-inverse of Mathlib's change of basepoint `FundamentalGroup.fundamentalGroupMulEquivOfPath` along
-the reparametrization `δ.toPath` of `δ` (`TauCeti.MoorePathBetween`'s
-`fundamentalGroupMulEquivOfPath_fundamentalGroupHom_loopAppendHomotopyEquiv_symm_op_smul`). So the
-isomorphism carries the action of `g ∈ π₁(B, a)` to the action of its image in `π₁(B, b)`
-(`tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamentalGroupMulEquivOfPath`).
+So changing the basepoint along $`\delta` turns a local system with monodromy $`\rho` at $`a` into
+one whose homology has the monodromy $`\lambda \mapsto \rho(\delta \star \lambda \star \delta^{-1})`
+at $`b`. On classes, conjugation by $`\delta` is the inverse of Mathlib's change of basepoint
+{name}`FundamentalGroup.fundamentalGroupMulEquivOfPath` along the reparametrization
+$`\operatorname{toPath}(\delta)` of $`\delta` ({name}`TauCeti.MoorePathBetween`'s
+{name (full := TauCeti.MoorePathBetween.fundamentalGroupMulEquivOfPath_fundamentalGroupHom_loopAppendHomotopyEquiv_symm_op_smul)}`fundamentalGroupMulEquivOfPath_fundamentalGroupHom_loopAppendHomotopyEquiv_symm_op_smul`).
+So the isomorphism carries the action of $`g \in \pi_1(B, a)` to the action of its image in
+$`\pi_1(B, b)`
+({forward (full := TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamentalGroupMulEquivOfPath)}`tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamentalGroupMulEquivOfPath`).
 
-When `b = a` and `π₁(B, a)` is commutative, conjugation is trivial
-(`TauCeti.MoorePathBetween.fundamentalGroupHom_loopAppendHomotopyEquiv_symm_op_smul`) and the
+When $`b = a` and $`\pi_1(B, a)` is commutative, conjugation is trivial
+({name}`TauCeti.MoorePathBetween.fundamentalGroupHom_loopAppendHomotopyEquiv_symm_op_smul`) and the
 change of basepoint along a loop does not change the monodromy on homology
-(`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_of_commute`). On the circle
-the same holds along every path, between any two points, once both fundamental groups are read as
-`ℤ` through the winding number: changing the basepoint preserves winding numbers
-(`AddCircle.windingNumberIso_fundamentalGroupMulEquivOfPath`), so the isomorphism carries the
-action of the class of winding number `n` to the action of the class of winding number `n`
-(`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_windingNumberIso_symm`). So,
-for coefficients in a commutative ring `S`, the `S`-linear isomorphism of homologies intertwines the
-actions of `π₁(S¹)`, identified with `ℤ` at both basepoints through the winding number.
+({forward}`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_of_commute`). On the
+circle the same holds along every path, between any two points, once both fundamental groups are
+read as $`\mathbb{Z}` through the winding number: changing the basepoint preserves winding numbers
+({name}`AddCircle.windingNumberIso_fundamentalGroupMulEquivOfPath`), so the isomorphism carries the
+action of the class of winding number $`n` to the action of the class of winding number $`n`
+({forward}`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_windingNumberIso_symm`).
+So, for coefficients in a commutative ring $`S`, the $`S`-linear isomorphism of homologies
+intertwines the actions of $`\pi_1(S^1)`, identified with $`\mathbb{Z}` at both basepoints through
+the winding number.
 
 ## Main definitions
 
-* `TauCeti.tensorPathChainPointCohomologyEquiv`: the isomorphism `H(M) ≅ H(M ⊗ C_*(P_{a→b} B))`
-  induced by `m ↦ m ⊗ [δ]`.
+* {forward}`TauCeti.tensorPathChainPointCohomologyEquiv`: the isomorphism
+  $`H(M) \cong H(M \otimes C_*(P_{a \to b} B))` induced by $`m \mapsto m \otimes [\delta]`.
 
 ## Main results
 
-* `TauCeti.tensorPathChainPoint_op_smul_eq_op_smul_add_differential`: the chain-level comparison of
-  the two actions.
-* `TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation`: the isomorphism carries
-  the action of `δ ⋆ λ ⋆ δ⁻¹` to the action of `λ`.
-* `tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamentalGroupMulEquivOfPath`:
-  the isomorphism carries the action of `g` to the action of its change of basepoint along `δ`.
-* `TauCeti.tensorPathChainPointCohomologyEquiv_symm_cohomologyRepresentation`: its inverse carries
-  the action of `g` back to the action of its change of basepoint along the reverse of `δ`.
-* `TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_of_commute`: along a loop
-  whose class is central the isomorphism intertwines the actions of the fundamental group.
-* `TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_windingNumberIso_symm`: on
-  the circle, along any path, the isomorphism intertwines the actions of the classes of equal
+* {forward}`TauCeti.tensorPathChainPoint_op_smul_eq_op_smul_add_differential`: the chain-level
+  comparison of the two actions.
+* {forward}`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation`: the isomorphism
+  carries the action of $`\delta \star \lambda \star \delta^{-1}` to the action of $`\lambda`.
+* {forward (full := TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamentalGroupMulEquivOfPath)}`tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamentalGroupMulEquivOfPath`:
+  the isomorphism carries the action of $`g` to the action of its change of basepoint along
+  $`\delta`.
+* {forward}`TauCeti.tensorPathChainPointCohomologyEquiv_symm_cohomologyRepresentation`: its inverse
+  carries the action of $`g` back to the action of its change of basepoint along the reverse of
+  $`\delta`.
+* {forward}`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_of_commute`: along
+  a loop whose class is central the isomorphism intertwines the actions of the fundamental group.
+* {forward}`TauCeti.tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_windingNumberIso_symm`:
+  on the circle, along any path, the isomorphism intertwines the actions of the classes of equal
   winding number.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 2 and §6.4.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 1.1, Proposition 1.5
-  (the change-of-basepoint isomorphism `β_h` of the fundamental group).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 1.1, Proposition 1.5
+  (the change-of-basepoint isomorphism $`\beta_h` of the fundamental group).
 -/
 
 public section
@@ -113,10 +125,11 @@ section Equiv
 variable {R : Type w} [CommRing R]
   (M : DGRightModuleCat.{w, max u w, v} (loopChain_isDGAlgebra B a R)) (δ : MoorePathBetween B a b)
 
-/-- **The two actions on `M ⊗ C_*(P_{a→b} B)` agree up to a boundary.** For a cycle `m` of `M`
-and a Moore loop `λ` at `b`, tensoring with `[δ]` carries the action of the loop
-`δ ⋆ λ ⋆ δ⁻¹` at `a` on `m` to the action of `λ` on `m ⊗ [δ]`, up to the boundary of the
-retracting homotopy `TauCeti.tensorPathChainHomotopy`. -/
+/-- *The two actions on $`M \otimes C_*(P_{a \to b} B)` agree up to a boundary.* For a cycle
+{lean}`m` of {lean}`M` and a Moore loop $`\lambda` at {lean}`b`, tensoring with $`[\delta]` carries
+the action of the loop $`\delta \star \lambda \star \delta^{-1}` at {lean}`a` on {lean}`m` to the
+action of $`\lambda` on $`m \otimes [\delta]`, up to the boundary of the retracting homotopy
+{name}`TauCeti.tensorPathChainHomotopy`. -/
 theorem tensorPathChainPoint_op_smul_eq_op_smul_add_differential (l : MooreLoopSpace B b)
     {m : M} (hm : M.differential m = 0) :
     tensorPathChainPoint M δ
@@ -144,10 +157,10 @@ theorem tensorPathChainPoint_op_smul_eq_op_smul_add_differential (l : MooreLoopS
   rw [hdz, map_zero, add_zero] at h
   rw [← h, hz, tensorPathChainAct_tmul, pathChainToLoopChain_pathChainPoint]
 
-/-- **Changing the basepoint along a path, on homology**: tensoring with the `0`-chain of a Moore
-path `δ` from `a` to `b`, `m ↦ m ⊗ [δ]`, induces an isomorphism
-`H(M) ≅ H(M ⊗ C_*(P_{a→b} B))`, linear over the ground ring. Its inverse is induced by
-`m ⊗ c ↦ m · ρ(c)`, where `ρ` appends the reversal of `δ`. -/
+/-- *Changing the basepoint along a path, on homology*: tensoring with the $`0`-chain of a Moore
+path {lean}`δ` from {lean}`a` to {lean}`b`, $`m \mapsto m \otimes [\delta]`, induces an isomorphism
+$`H(M) \cong H(M \otimes C_*(P_{a \to b} B))`, linear over the ground ring. Its inverse is induced
+by $`m \otimes c \mapsto m \cdot \rho(c)`, where $`\rho` appends the reversal of {lean}`δ`. -/
 def tensorPathChainPointCohomologyEquiv :
     M.isDGRightModule.Cohomology ≃ₗ[R]
       (tensorBimoduleObj M (pathChainBimodule B a b R)).isDGRightModule.Cohomology :=
@@ -165,7 +178,7 @@ def tensorPathChainPointCohomologyEquiv :
         simp [add_assoc]⟩ ≪≫ₗ
     (tensorBimoduleObj M (pathChainBimodule B a b R)).isDGRightModule.cohomologyEquivHomology.symm
 
-/-- The isomorphism sends the class of a cycle `m` to the class of `m ⊗ [δ]`. -/
+/-- The isomorphism sends the class of a cycle $`m` to the class of $`m \otimes [\delta]`. -/
 @[simp]
 theorem tensorPathChainPointCohomologyEquiv_mk (z : M.isDGRightModule.cycles) :
     tensorPathChainPointCohomologyEquiv M δ (Submodule.Quotient.mk z) =
@@ -176,8 +189,8 @@ theorem tensorPathChainPointCohomologyEquiv_mk (z : M.isDGRightModule.cycles) :
     IsDGRightModule.cohomologyEquivHomology_mk, LinearMap.homologyEquivOfHomotopy_apply,
     LinearMap.homologyMap_mk, IsDGRightModule.cohomologyEquivHomology_symm_mk]
 
-/-- The inverse isomorphism sends the class of a cycle `z` of `M ⊗ C_*(P_{a→b} B)` to the class
-of its image under `m ⊗ c ↦ m · ρ(c)`. -/
+/-- The inverse isomorphism sends the class of a cycle {lean}`z` of $`M \otimes C_*(P_{a \to b} B)`
+to the class of its image under $`m \otimes c \mapsto m \cdot \rho(c)`. -/
 @[simp]
 theorem tensorPathChainPointCohomologyEquiv_symm_mk
     (z : (tensorBimoduleObj M (pathChainBimodule B a b R)).isDGRightModule.cycles) :
@@ -198,13 +211,15 @@ section Representation
 variable {R : Type u} [CommRing R] (M : DGRightModuleCat.{u, u, v} (loopChain_isDGAlgebra B a R))
   (δ : MoorePathBetween B a b)
 
-/-- **Changing the basepoint conjugates the monodromy.** Along a Moore path `δ` from `a` to `b`,
-the isomorphism `H(M) ≅ H(M ⊗ C_*(P_{a→b} B))` induced by `m ↦ m ⊗ [δ]` carries the action of
-the loop `δ ⋆ λ ⋆ δ⁻¹` at `a` to the action of the loop `λ` at `b`, for every Moore loop `λ` at
-`b`. In the convention of `TauCeti.IsDGRightModule.cohomologyRepresentation`, a loop acts through
-the inverse of its class. As the classes of Moore loops exhaust the fundamental group
-(`TauCeti.MooreLoopSpace.fundamentalGroupHom_surjective`), this determines the representation
-of `π₁(B, b)` on `H(M ⊗ C_*(P_{a→b} B))`. -/
+/-- *Changing the basepoint conjugates the monodromy.* Along a Moore path {lean}`δ` from {lean}`a`
+to {lean}`b`, the isomorphism $`H(M) \cong H(M \otimes C_*(P_{a \to b} B))` induced by
+$`m \mapsto m \otimes [\delta]` carries the action of the loop
+$`\delta \star \lambda \star \delta^{-1}` at {lean}`a` to the action of the loop $`\lambda` at
+{lean}`b`, for every Moore loop $`\lambda` at {lean}`b`. In the convention of
+{name}`TauCeti.IsDGRightModule.cohomologyRepresentation`, a loop acts through the inverse of its
+class. As the classes of Moore loops exhaust the fundamental group
+({name}`TauCeti.MooreLoopSpace.fundamentalGroupHom_surjective`), this determines the representation
+of $`\pi_1(B, b)` on $`H(M \otimes C_*(P_{a \to b} B))`. -/
 theorem tensorPathChainPointCohomologyEquiv_cohomologyRepresentation (l : MooreLoopSpace B b)
     (x : M.isDGRightModule.Cohomology) :
     tensorPathChainPointCohomologyEquiv M δ
@@ -228,11 +243,12 @@ theorem tensorPathChainPointCohomologyEquiv_cohomologyRepresentation (l : MooreL
       (M.isDGRightModule.mem_cycles.mp z.property)).symm
 
 open MoorePathBetween in
-/-- **Changing the basepoint along a path transports the monodromy.** Along a Moore path `δ` from
-`a` to `b`, the isomorphism `H(M) ≅ H(M ⊗ C_*(P_{a→b} B))` induced by `m ↦ m ⊗ [δ]` carries the
-action of each class `g` of `π₁(B, a)` to the action of its image in `π₁(B, b)` under Mathlib's
-change of basepoint `FundamentalGroup.fundamentalGroupMulEquivOfPath` along the reparametrization
-`δ.toPath` of `δ`. -/
+/-- *Changing the basepoint along a path transports the monodromy.* Along a Moore path {lean}`δ`
+from {lean}`a` to {lean}`b`, the isomorphism $`H(M) \cong H(M \otimes C_*(P_{a \to b} B))` induced
+by $`m \mapsto m \otimes [\delta]` carries the action of each class {lean}`g` of $`\pi_1(B, a)` to
+the action of its image in $`\pi_1(B, b)` under Mathlib's change of basepoint
+{name}`FundamentalGroup.fundamentalGroupMulEquivOfPath` along the reparametrization {lean}`δ.toPath`
+of {lean}`δ`. -/
 theorem tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamentalGroupMulEquivOfPath
     (g : FundamentalGroup B a) (x : M.isDGRightModule.Cohomology) :
     tensorPathChainPointCohomologyEquiv M δ (M.isDGRightModule.cohomologyRepresentation g x) =
@@ -250,10 +266,11 @@ theorem tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamental
   have h := tensorPathChainPointCohomologyEquiv_cohomologyRepresentation M δ l x
   rwa [hc, hl, inv_inv, inv_inv] at h
 
-/-- **Changing the basepoint back along a path transports the monodromy back.** The inverse of the
-isomorphism `H(M) ≅ H(M ⊗ C_*(P_{a→b} B))` induced by `m ↦ m ⊗ [δ]` carries the action of each
-class `g` of `π₁(B, b)` to the action of its change of basepoint to `a` along the reverse of `δ`,
-the inverse of `FundamentalGroup.fundamentalGroupMulEquivOfPath` along `δ.toPath`. -/
+/-- *Changing the basepoint back along a path transports the monodromy back.* The inverse of the
+isomorphism $`H(M) \cong H(M \otimes C_*(P_{a \to b} B))` induced by $`m \mapsto m \otimes [\delta]`
+carries the action of each class {lean}`g` of $`\pi_1(B, b)` to the action of its change of
+basepoint to {lean}`a` along the reverse of {lean}`δ`, the inverse of
+{name}`FundamentalGroup.fundamentalGroupMulEquivOfPath` along {lean}`δ.toPath`. -/
 theorem tensorPathChainPointCohomologyEquiv_symm_cohomologyRepresentation
     (g : FundamentalGroup B b)
     (x : (tensorBimoduleObj M (pathChainBimodule B a b R)).isDGRightModule.Cohomology) :
@@ -268,11 +285,12 @@ theorem tensorPathChainPointCohomologyEquiv_symm_cohomologyRepresentation
     tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_fundamentalGroupMulEquivOfPath,
     MulEquiv.apply_symm_apply]
 
-/-- **Changing the basepoint along a loop whose class is central does not change the monodromy.**
-For a Moore loop `γ` at `a`, read as a Moore path from `a` to itself, and a class `g` of
-`π₁(B, a)` commuting with the class of `γ`, the isomorphism `H(M) ≅ H(M ⊗ C_*(P_{a→a} B))`
-induced by `m ↦ m ⊗ [γ]` intertwines the actions of `g`. This applies to every `g` when the
-fundamental group is commutative, as for the circle. -/
+/-- *Changing the basepoint along a loop whose class is central does not change the monodromy.* For
+a Moore loop {lean}`γ` at {lean}`a`, read as a Moore path from {lean}`a` to itself, and a class
+{lean}`g` of $`\pi_1(B, a)` commuting with the class of {lean}`γ`, the isomorphism
+$`H(M) \cong H(M \otimes C_*(P_{a \to a} B))` induced by $`m \mapsto m \otimes [\gamma]` intertwines
+the actions of {lean}`g`. This applies to every {lean}`g` when the fundamental group is commutative,
+as for the circle. -/
 theorem tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_of_commute
     (γ : MoorePathBetween B a a) {g : FundamentalGroup B a}
     (hg : Commute
@@ -295,11 +313,12 @@ section Circle
 
 variable {p : ℝ} [Fact (0 < p)] {x₀ x₁ : AddCircle p} {S : Type} [CommRing S]
 
-/-- **On the circle, changing the basepoint does not change the monodromy.** Read the
-fundamental groups of the circle at both ends as `ℤ` through the winding number
-(`AddCircle.windingNumberIso`). Then for every Moore path `δ` from `x₀` to `x₁`, the isomorphism
-`H(M) ≅ H(M ⊗ C_*(P_{x₀→x₁} S¹))` induced by `m ↦ m ⊗ [δ]` carries the action of the class of
-winding number `n` at `x₀` to the action of the class of winding number `n` at `x₁`. -/
+/-- *On the circle, changing the basepoint does not change the monodromy.* Read the fundamental
+groups of the circle at both ends as $`\mathbb{Z}` through the winding number
+({name}`AddCircle.windingNumberIso`). Then for every Moore path {lean}`δ` from {lean}`x₀` to
+{lean}`x₁`, the isomorphism $`H(M) \cong H(M \otimes C_*(P_{x_0 \to x_1} S^1))` induced by
+$`m \mapsto m \otimes [\delta]` carries the action of the class of winding number {lean}`n` at
+{lean}`x₀` to the action of the class of winding number {lean}`n` at {lean}`x₁`. -/
 theorem tensorPathChainPointCohomologyEquiv_cohomologyRepresentation_windingNumberIso_symm
     (M : DGRightModuleCat.{0, 0, v} (loopChain_isDGAlgebra (AddCircle p) x₀ S))
     (δ : MoorePathBetween (AddCircle p) x₀ x₁) (n : Multiplicative ℤ)

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicTopology.DGNerve.RightMappingSpace
 public import TauCeti.AlgebraicTopology.DoldKan.HomotopyGroups
 public import TauCeti.AlgebraicTopology.SimplicialSet.KanComplex.ULift
 
+set_option doc.verso true
+
 /-!
 # Homotopy groups of mapping spaces in the differential graded nerve
 
@@ -26,8 +28,8 @@ mapping-space isomorphism.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Remark 1.3.1.12.
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Chapter III, §2.
+* J. Lurie, _Higher Algebra_, Remark 1.3.1.12.
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Chapter III, §2.
 -/
 
 public noncomputable section
@@ -60,8 +62,8 @@ def rightMappingSpaceZero (X Y : C) :
       ((dgNerveEquiv R C).symm Y) : SSet) _⦋0⦌ :=
   (mappingDoldKanIso (R := R) X Y).inv.app _ (ULift.up 0)
 
-/-- The mapping-space comparison sends the zero base point to the zero vertex.
-This explicitly transports through `cochainToSSet_obj` to access the simplicial module's zero. -/
+/-- The mapping-space comparison sends the zero base point to the zero vertex. This explicitly
+transports through {name}`cochainToSSet_obj` to access the simplicial module's zero. -/
 lemma rightMappingSpaceZero_doldKan (X Y : C) :
     (SSet.uliftFunctor.mapIso (eqToIso (cochainToSSet_obj R (dgHomComplex R X Y)))).hom.app _
       ((rightMappingSpaceIsoCochainToSSet (R := R) X Y).hom.app _
@@ -70,7 +72,7 @@ lemma rightMappingSpaceZero_doldKan (X Y : C) :
 
 /-- Positive homotopy groups of the right mapping space in the DG nerve are the
 negative cohomology groups of the Hom complex. The base point is zero, and
-homotopy degree `n + 1` corresponds to cochain degree `-(n + 1)`. -/
+homotopy degree $`n + 1` corresponds to cochain degree $`-(n + 1)`. -/
 def rightMappingSpacePiAddEquivHomology (X Y : C) (n : ℕ) :
     Additive (SSet.KanComplex.π (n + 1)
       ((dgNerve R C).rightMappingSpace ((dgNerveEquiv R C).symm X)

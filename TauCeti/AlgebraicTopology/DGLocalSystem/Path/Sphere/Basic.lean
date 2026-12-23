@@ -13,104 +13,113 @@ public import TauCeti.Topology.PathSpace.Moore.Replacement.Equiv
 import TauCeti.AlgebraicTopology.DGLocalSystem.Path.CellularComparison
 import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.HomologyZero
 import TauCeti.AlgebraicTopology.Sphere.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by the attaching class on the homology of the loops of a sphere
 
-Let `Sⁿ`, `n ≥ 2`, be the unit sphere of a Euclidean space, with its CW structure of one `0`-cell,
-the pole `b`, and one `n`-cell (`TauCeti.TopCat.sphereRelCWComplex`). Its characteristic map, read
-on the cube `Iⁿ` (`TauCeti.sphereCubeMap`), collapses the boundary of the cube to `b`. Following
-the image of the straight segment from the corner `0` of the cube to `d` gives a continuous family
-of Moore paths `τ d` from `b` to the image of `d` (`TauCeti.sphereCubePaths`), that is a singular
-`n`-cube `σ` of the based path space `P_b Sⁿ` (`TauCeti.spherePathCube`). Its faces are paths
-ending at `b`, that is Moore loops, and the signed sum of its faces is an `(n - 1)`-cycle `x` of
-the Moore loops at `b`, the **attaching cycle** of the top cell (`TauCeti.sphereAttachingCycle`):
-its image in `P_b Sⁿ` is the boundary of `σ` (`TauCeti.boundary_ofCube_spherePathCube`).
+Let $`S^n`, $`n \ge 2`, be the unit sphere of a Euclidean space, with its CW structure of one
+$`0`-cell, the pole $`b`, and one $`n`-cell ({name}`TauCeti.TopCat.sphereRelCWComplex`). Its
+characteristic map, read on the cube $`I^n` ({forward}`TauCeti.sphereCubeMap`), collapses the
+boundary of the cube to $`b`. Following the image of the straight segment from the corner $`0` of
+the cube to $`d` gives a continuous family of Moore paths $`\tau d` from $`b` to the image of $`d`
+({forward}`TauCeti.sphereCubePaths`), that is a singular $`n`-cube $`\sigma` of the based path space
+$`P_b S^n` ({forward}`TauCeti.spherePathCube`). Its faces are paths ending at $`b`, that is Moore
+loops, and the signed sum of its faces is an $`(n - 1)`-cycle $`x` of the Moore loops at $`b`, the
+*attaching cycle* of the top cell ({forward}`TauCeti.sphereAttachingCycle`): its image in $`P_b S^n`
+is the boundary of $`\sigma` ({forward}`TauCeti.boundary_ofCube_spherePathCube`).
 
-The main result is that the right Pontryagin product with `x` is an isomorphism
+The main result is that the right Pontryagin product with $`x` is an isomorphism
 
-`H_q(Ω_b Sⁿ; k) ≃ₗ[k] H_{q+n-1}(Ω_b Sⁿ; k)`, `[z] ↦ [z · x]`,
+$`H_q(\Omega_b S^n; k) \simeq_{k} H_{q+n-1}(\Omega_b S^n; k)`, $`[z] \mapsto [z \cdot x]`,
 
-in every degree `q`, on the normalized cubical homology of the Moore loops with coefficients in a
-commutative ring `k` (`TauCeti.sphereLoopHomologyMulRightEquiv` and
-`TauCeti.sphereLoopHomologyMulRightEquiv_homologyπ`). The product is the strict concatenation of
-Moore loops, `TauCeti.NormalizedCubicalChain.mul`. This is the inductive step of the theorem of
-Bott and Samelson that the Pontryagin ring `H_*(Ω_b Sⁿ; k)` is the polynomial ring on the class of
-`x`: starting from the class of the constant loop in `H_0`, the product with `x` reaches every
-degree divisible by `n - 1` and kills no class, so for instance the class of `x · x` has the order
-of the class of the constant loop.
+in every degree $`q`, on the normalized cubical homology of the Moore loops with coefficients in a
+commutative ring $`k` ({forward}`TauCeti.sphereLoopHomologyMulRightEquiv` and
+{forward}`TauCeti.sphereLoopHomologyMulRightEquiv_homologyπ`). The product is the strict
+concatenation of Moore loops, {name}`TauCeti.NormalizedCubicalChain.mul`. This is the inductive step
+of the theorem of Bott and Samelson that the Pontryagin ring $`H_*(\Omega_b S^n; k)` is the
+polynomial ring on the class of $`x`: starting from the class of the constant loop in $`H_0`, the
+product with $`x` reaches every degree divisible by $`n - 1` and kills no class, so for instance the
+class of $`x \cdot x` has the order of the class of the constant loop.
 
 ## The argument
 
-This is Brown's computation of a semi-free model of the chains on `P_b Sⁿ` over the chains on
-`Ω_b Sⁿ`, for a CW complex with a single cell of positive dimension. The isomorphism is the
+This is Brown's computation of a semi-free model of the chains on $`P_b S^n` over the chains on
+$`\Omega_b S^n`, for a CW complex with a single cell of positive dimension. The isomorphism is the
 composite of three isomorphisms.
 
-* **The cell.** Pull the based path fibration `P_b Sⁿ → Sⁿ` back along the cube map. Acting on the
-  section cube `d ↦ (d, τ d)` identifies `H_q(Ω_b Sⁿ)` with the homology of the pullback relative to
-  its part over the boundary of the cube, in degree `q + n`
-  (`TauCeti.MoorePathPullback.cubicalHomologyCubeBoundaryEquiv`).
-* **Excision.** The projection of the pullback to `P_b Sⁿ` is a map of pairs onto
-  `(P_b Sⁿ, Ω_b Sⁿ)`, the pair of the two stages of the skeletal filtration of the based path space,
-  and it induces isomorphisms on relative homology
-  (`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`).
-* **The contraction.** The based path space is contractible, so the connecting morphism of the pair
-  `(P_b Sⁿ, Ω_b Sⁿ)` is an isomorphism in positive degrees
-  (`TopPair.isIso_cubicalHomologyδ_of_contractibleSpace`).
+* *The cell.* Pull the based path fibration $`P_b S^n \to S^n` back along the cube map. Acting on
+  the section cube $`d \mapsto (d, \tau d)` identifies $`H_q(\Omega_b S^n)` with the homology of the
+  pullback relative to its part over the boundary of the cube, in degree $`q + n`
+  ({name}`TauCeti.MoorePathPullback.cubicalHomologyCubeBoundaryEquiv`).
+* *Excision.* The projection of the pullback to $`P_b S^n` is a map of pairs onto
+  $`(P_b S^n, \Omega_b S^n)`, the pair of the two stages of the skeletal filtration of the based
+  path space, and it induces isomorphisms on relative homology
+  ({name}`TauCeti.TopCat.isIso_singularHomologyMap_cellPullbackPairMap`).
+* *The contraction.* The based path space is contractible, so the connecting morphism of the pair
+  $`(P_b S^n, \Omega_b S^n)` is an isomorphism in positive degrees
+  ({name}`TopPair.isIso_cubicalHomologyδ_of_contractibleSpace`).
 
-On a `q`-cycle `z` of the loops the composite is computed on representatives: the relative cycle
-`z · σ` has boundary `(-1) ^ q • z · ∂σ` by the Leibniz rule
-(`TauCeti.NormalizedCubicalChain.boundary_leftAct_of_boundary_eq_zero`), and `∂σ` is the image of
-`x`, so the connecting morphism sends the class of `z · σ` to `(-1) ^ q` times the class of the
-product `z · x`. The sign is absorbed in `TauCeti.sphereLoopHomologyMulRightEquiv`.
+On a $`q`-cycle $`z` of the loops the composite is computed on representatives: the relative cycle
+$`z \cdot \sigma` has boundary $`(-1)^q \cdot z \cdot \partial\sigma` by the Leibniz rule
+({name}`TauCeti.NormalizedCubicalChain.boundary_leftAct_of_boundary_eq_zero`), and $`\partial\sigma`
+is the image of $`x`, so the connecting morphism sends the class of $`z \cdot \sigma` to $`(-1)^q`
+times the class of the product $`z \cdot x`. The sign is absorbed in
+{forward}`TauCeti.sphereLoopHomologyMulRightEquiv`.
 
 ## The end point criterion
 
-The class of an `(n - 1)`-cycle `c` of the loops is read off at the end points of the paths
-(`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_exists_endpoint`). Let `C` be an
-`n`-chain of the based path space whose boundary is `c`; it exists since `P_b Sⁿ` is contractible.
-Then `c` is homologous to `u x` exactly when the push-forward of `C` along the end point
-`P_b Sⁿ → Sⁿ` is homologous to `u` times the characteristic map of the top cell. The chain
-`C - u σ` is a relative cycle of `(P_b Sⁿ, Ω_b Sⁿ)` whose connecting class is that of `c - u x`.
-By the cell isomorphism and excision, every relative class of degree `n` is represented by `z · σ`
-for a `0`-cycle `z` of the loops, and the end point sends `z · σ` to `ε(z)` times the characteristic
-cube, a basis vector of the cellular chains `H_n(Sⁿ, {b}; k)` (`TauCeti.cellCubeBasis`). So the end
-point is injective on relative homology in degree `n`, the loops being path connected. This compares
-the attaching cycle with any other cycle given by a family of paths sweeping the sphere, such as the
-evaluation of the trajectory space of the height function in DG Morse homology.
+The class of an $`(n - 1)`-cycle $`c` of the loops is read off at the end points of the paths
+({forward}`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_exists_endpoint`). Let $`C`
+be an $`n`-chain of the based path space whose boundary is $`c`; it exists since $`P_b S^n` is
+contractible. Then $`c` is homologous to $`u x` exactly when the push-forward of $`C` along the end
+point $`P_b S^n \to S^n` is homologous to $`u` times the characteristic map of the top cell. The
+chain $`C - u \sigma` is a relative cycle of $`(P_b S^n, \Omega_b S^n)` whose connecting class is
+that of $`c - u x`. By the cell isomorphism and excision, every relative class of degree $`n` is
+represented by $`z \cdot \sigma` for a $`0`-cycle $`z` of the loops, and the end point sends
+$`z \cdot \sigma` to $`\varepsilon(z)` times the characteristic cube, a basis vector of the cellular
+chains $`H_n(S^n, \{b\}; k)` ({name}`TauCeti.cellCubeBasis`). So the end point is injective on
+relative homology in degree $`n`, the loops being path connected. This compares the attaching cycle
+with any other cycle given by a family of paths sweeping the sphere, such as the evaluation of the
+trajectory space of the height function in DG Morse homology.
 
 ## Main definitions
 
-* `TauCeti.sphereBallMap h`: the characteristic map of the top cell of `Sⁿ`, on the closed unit
-  ball of the sup norm.
-* `TauCeti.sphereCubeMap h`: the characteristic map of the top cell of `Sⁿ`, read on the cube.
-* `TauCeti.sphereCubePaths h`: the Moore paths from the pole along the images of straight segments.
-* `TauCeti.spherePathCube h`: the singular `n`-cube `d ↦ τ d` of `P_b Sⁿ`.
-* `TauCeti.sphereAttachingCycle h k`: the attaching cycle `x`, the signed sum of the faces of the
-  path cube, read in the Moore loops.
-* `TauCeti.sphereLoopHomologyMulRightEquiv h k q`: the isomorphism
-  `H_q(Ω_b Sⁿ; k) ≃ₗ[k] H_{q+n-1}(Ω_b Sⁿ; k)`.
+* {forward}`TauCeti.sphereBallMap` of $`h`: the characteristic map of the top cell of $`S^n`, on the
+  closed unit ball of the sup norm.
+* {forward}`TauCeti.sphereCubeMap` of $`h`: the characteristic map of the top cell of $`S^n`, read
+  on the cube.
+* {forward}`TauCeti.sphereCubePaths` of $`h`: the Moore paths from the pole along the images of
+  straight segments.
+* {forward}`TauCeti.spherePathCube` of $`h`: the singular $`n`-cube $`d \mapsto \tau d` of
+  $`P_b S^n`.
+* {forward}`TauCeti.sphereAttachingCycle` of $`h` and $`k`: the attaching cycle $`x`, the signed
+  sum of the faces of the path cube, read in the Moore loops.
+* {forward}`TauCeti.sphereLoopHomologyMulRightEquiv` of $`h`, $`k` and $`q`: the isomorphism
+  $`H_q(\Omega_b S^n; k) \simeq_{k} H_{q+n-1}(\Omega_b S^n; k)`.
 
 ## Main results
 
-* `TauCeti.endpoint_comp_spherePathCube`: the end point of the path cube is the characteristic map
-  of the top cell.
-* `TauCeti.boundary_ofCube_spherePathCube`: the boundary of the path cube is the image of the
-  attaching cycle.
-* `TauCeti.sphereLoopHomologyMulRightEquiv_homologyπ`: the isomorphism sends the class of a cycle
-  `z` to the class of the product `z · x`.
-* `TauCeti.bijective_smul_homologyπ_sphereAttachingCycle`: `H_{n-1}(Ω_b Sⁿ; k)` is free of rank
-  one on the class of `x`.
-* `TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_exists_endpoint`: an
-  `(n - 1)`-cycle of the loops is homologous to `u x` exactly when the end point of a chain of
-  paths bounding it is homologous to `u` times the characteristic map of the top cell.
+* {forward}`TauCeti.endpoint_comp_spherePathCube`: the end point of the path cube is the
+  characteristic map of the top cell.
+* {forward}`TauCeti.boundary_ofCube_spherePathCube`: the boundary of the path cube is the image of
+  the attaching cycle.
+* {forward}`TauCeti.sphereLoopHomologyMulRightEquiv_homologyπ`: the isomorphism sends the class of a
+  cycle $`z` to the class of the product $`z \cdot x`.
+* {forward}`TauCeti.bijective_smul_homologyπ_sphereAttachingCycle`: $`H_{n-1}(\Omega_b S^n; k)` is
+  free of rank one on the class of $`x`.
+* {forward}`TauCeti.homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_exists_endpoint`: an
+  $`(n - 1)`-cycle of the loops is homologous to $`u x` exactly when the end point of a chain of
+  paths bounding it is homologous to $`u` times the characteristic map of the top cell.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
-* R. Bott and H. Samelson, *On the Pontryagin product in spaces of paths*, Comment. Math. Helv. 27
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
+* R. Bott and H. Samelson, _On the Pontryagin product in spaces of paths_, Comment. Math. Helv. 27
   (1953), 320–337.
-* H.-C. Wang, *The homology groups of the fibre bundles over a sphere*, Duke Math. J. 16 (1949),
+* H.-C. Wang, _The homology groups of the fibre bundles over a sphere_, Duke Math. J. 16 (1949),
   33–38.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3–4 and §7.1.
@@ -158,7 +167,7 @@ theorem sphereBallMap_of_norm_eq_one {v : closedBall (0 : Fin (m + 2) → ℝ) 1
   rw [TopCat.skeletonLT_sphereRelCWComplex h (by omega) le_rfl] at this
   simpa [sphereBallMap] using this
 
-/-- The corner `0` of the cube, as a point of the closed unit ball of the sup norm. -/
+/-- The corner $`0` of the cube, as a point of the closed unit ball of the sup norm. -/
 private def ballCorner : closedBall (0 : Fin (m + 2) → ℝ) 1 :=
   cubeHomeomorphClosedBall (Fin (m + 2)) 0
 
@@ -166,15 +175,15 @@ private theorem norm_ballCorner :
     ‖((ballCorner : closedBall (0 : Fin (m + 2) → ℝ) 1) : Fin (m + 2) → ℝ)‖ = 1 :=
   (norm_cubeHomeomorphClosedBall_eq_one_iff _).2 ⟨0, Or.inl rfl⟩
 
-/-- The **characteristic map of the top cell** of the sphere `Sⁿ`, `n = m + 2`, read on the cube
-`Iⁿ` through the affine homeomorphism `TauCeti.cubeHomeomorphClosedBall` of the cube onto the
-closed unit ball of the sup norm. It collapses the boundary of the cube to the pole
-(`TauCeti.sphereCubeMap_of_mem_boundary`). -/
+/-- The *characteristic map of the top cell* of the sphere $`S^n`, $`n = m + 2`, read on the cube
+$`I^n` through the affine homeomorphism {name}`TauCeti.cubeHomeomorphClosedBall` of the cube onto
+the closed unit ball of the sup norm. It collapses the boundary of the cube to the pole
+({forward}`TauCeti.sphereCubeMap_of_mem_boundary`). -/
 def sphereCubeMap : C(Fin (m + 2) → I, Sph) :=
   (sphereBallMap h).comp (cubeHomeomorphClosedBall (Fin (m + 2))).toContinuousMap
 
 /-- The cube map is the characteristic map of the single top cell, read through
-`TauCeti.cubeHomeomorphClosedBall`. -/
+{name}`TauCeti.cubeHomeomorphClosedBall`. -/
 theorem sphereCubeMap_apply (d : Fin (m + 2) → I) :
     letI := TopCat.sphereRelCWComplex h
     letI := TopCat.uniqueCellSphereRelCWComplex h (n := m + 2) (by omega)
@@ -182,7 +191,7 @@ theorem sphereCubeMap_apply (d : Fin (m + 2) → I) :
       ⟨default, cubeHomeomorphClosedBall (Fin (m + 2)) d⟩ :=
   (rfl)
 
-/-- The cube map is the map on the ball, read through `TauCeti.cubeHomeomorphClosedBall`. -/
+/-- The cube map is the map on the ball, read through {name}`TauCeti.cubeHomeomorphClosedBall`. -/
 theorem sphereCubeMap_eq_sphereBallMap (d : Fin (m + 2) → I) :
     sphereCubeMap h d = sphereBallMap h (cubeHomeomorphClosedBall (Fin (m + 2)) d) :=
   (rfl)
@@ -192,9 +201,10 @@ theorem sphereCubeMap_of_mem_boundary {d : Fin (m + 2) → I}
     (hd : d ∈ Cube.boundary (Fin (m + 2))) : sphereCubeMap h d = spherePolePoint h :=
   sphereBallMap_of_norm_eq_one h ((norm_cubeHomeomorphClosedBall_eq_one_iff d).2 hd)
 
-/-- The **Moore paths from the pole over the top cell**: for `d` in the cube, the image under
-`TauCeti.sphereCubeMap` of the straight segment from the corner `0` of the cube to `d`, a path from
-the pole to `sphereCubeMap h d`, continuous in `d`. -/
+/-- The *Moore paths from the pole over the top cell*: for {name}`d` in the cube, the image under
+{name}`TauCeti.sphereCubeMap` of the straight segment from the corner $`0` of the cube to {name}`d`,
+a path from the pole to {name (full := TauCeti.sphereCubeMap)}`sphereCubeMap` of {lean}`h` at $`d`,
+continuous in {name}`d`. -/
 def sphereCubePaths : C(Fin (m + 2) → I, MoorePath Sph) :=
   (MoorePathPullback.radialPaths
     ((convex_closedBall (0 : Fin (m + 2) → ℝ) 1).starConvex ballCorner.property)
@@ -203,8 +213,9 @@ def sphereCubePaths : C(Fin (m + 2) → I, MoorePath Sph) :=
       (MoorePath.target_refl _).trans (sphereBallMap_of_norm_eq_one h norm_ballCorner).symm⟩).comp
     (cubeHomeomorphClosedBall (Fin (m + 2))).toContinuousMap
 
-/-- The Moore paths from the pole are the radial paths of `TauCeti.sphereBallMap` from the image
-of the corner `0` of the cube, starting with the constant path at the pole, read on the cube. -/
+/-- The Moore paths from the pole are the radial paths of {name}`TauCeti.sphereBallMap` from the
+image of the corner $`0` of the cube, starting with the constant path at the pole, read on the cube.
+-/
 theorem sphereCubePaths_apply (d : Fin (m + 2) → I) :
     sphereCubePaths h d = MoorePathPullback.radialPaths
       ((convex_closedBall (0 : Fin (m + 2) → ℝ) 1).starConvex
@@ -234,8 +245,8 @@ private abbrev sphereCubePair : TopPair :=
   TopPair.ofSubset (X := TopCat.of (MoorePathPullback (sphereCubeMap h) (spherePolePoint h)))
     (MoorePathPullback.proj (sphereCubeMap h) (spherePolePoint h) ⁻¹' Cube.boundary (Fin (m + 2)))
 
-/-- The projection `(d, γ) ↦ γ` of the pullback to the based path space, as a map of pairs to the
-pair of the based paths and the loops. -/
+/-- The projection $`(d, \gamma) \mapsto \gamma` of the pullback to the based path space, as a map
+of pairs to the pair of the based paths and the loops. -/
 private def sphereCubePairToLoopPair :
     sphereCubePair h ⟶ MoorePathFrom.loopPair Sph (spherePolePoint h) :=
   TopPair.ofHom (TopCat.ofHom MoorePathPullback.toMoorePathFrom)
@@ -289,7 +300,7 @@ private def sphereCubePullbackHomeomorph :
           (continuous_fst.comp continuous_subtypeVal))).prodMk
             (continuous_snd.comp continuous_subtypeVal)).subtype_mk hinv }
 
-/-- **Excision over the top cell**: the projection of the pullback over the cube, relative to its
+/-- *Excision over the top cell*: the projection of the pullback over the cube, relative to its
 part over the boundary, to the pair of the based paths and the loops induces isomorphisms on
 relative cubical homology. -/
 private theorem isIso_homologyMap_sphereCubePairToLoopPair (k : Type) [CommRing k] (n : ℕ) :
@@ -340,8 +351,8 @@ private theorem isIso_homologyMap_sphereCubePairToLoopPair (k : Type) [CommRing 
 
 /-! ### The path cube and the attaching cycle -/
 
-/-- The **path cube** of the top cell: the singular cube `d ↦ τ d` of the based path space of the
-sphere, for the Moore paths `τ = TauCeti.sphereCubePaths h` from the pole. -/
+/-- The *path cube* of the top cell: the singular cube $`d \mapsto \tau d` of the based path space
+of the sphere, for the Moore paths $`\tau` = {lean}`TauCeti.sphereCubePaths h` from the pole. -/
 def spherePathCube :
     SingularCube (MoorePathFrom.loopPair Sph (spherePolePoint h)).fst (m + 1 + 1) :=
   ⟨fun d ↦ ⟨sphereCubePaths h d, source_sphereCubePaths h d⟩,
@@ -371,15 +382,15 @@ theorem endpoint_comp_spherePathCube :
 
 variable (k : Type) [CommRing k]
 
-/-- The **attaching cycle** of the top cell of the sphere `Sⁿ`, `n = m + 2`: the signed sum of the
-faces of the path cube, an `(n - 1)`-cycle of the Moore loops at the pole. -/
+/-- The *attaching cycle* of the top cell of the sphere $`S^n`, $`n = m + 2`: the signed sum of the
+faces of the path cube, an $`(n - 1)`-cycle of the Moore loops at the pole. -/
 def sphereAttachingCycle :
     ((normalizedCubicalChainComplex k).obj
       (MoorePathFrom.loopPair Sph (spherePolePoint h)).snd).cycles (m + 1) :=
   TopPair.cubicalBoundaryCycleOfCube k (spherePathCube h) (mapsTo_spherePathCube h)
 
 /-- The underlying chain of the attaching cycle is the signed sum of the faces of the path cube,
-`TopPair.cubicalBoundaryChainOfCube`. -/
+{name}`TopPair.cubicalBoundaryChainOfCube`. -/
 theorem iCycles_sphereAttachingCycle :
     (((normalizedCubicalChainComplex k).obj
       (MoorePathFrom.loopPair Sph (spherePolePoint h)).snd).iCycles (m + 1)).hom
@@ -408,9 +419,9 @@ theorem map_endpoint_ofCube_spherePathCube :
       NormalizedCubicalChain.ofCube Sph k (sphereCubeMap h) :=
   (NormalizedCubicalChain.map_ofCube _ _ _).trans (congrArg _ (endpoint_comp_spherePathCube h))
 
-/-- **The Leibniz rule for the product with the path cube**: for a `q`-cycle `z` of the Moore
-loops, the boundary of `z · σ`, for the path cube `σ`, is `(-1) ^ q` times the image of the product
-`z · x` with the attaching cycle `x`. -/
+/-- *The Leibniz rule for the product with the path cube*: for a {lean}`q`-cycle {lean}`z` of the
+Moore loops, the boundary of $`z \cdot \sigma`, for the path cube $`\sigma`, is $`(-1)^q` times the
+image of the product $`z \cdot x` with the attaching cycle $`x`. -/
 private theorem boundary_leftAct_sphereAttachingCycle {q : ℕ}
     (z : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).cycles q) :
@@ -439,11 +450,11 @@ private theorem boundary_leftAct_sphereAttachingCycle {q : ℕ}
 
 /-! ### The isomorphism -/
 
-/-- **Multiplication by the attaching class on the homology of the loops of a sphere.** For the
-sphere `Sⁿ`, `n = m + 2`, the isomorphism `H_q(Ω_b Sⁿ; k) ≃ₗ[k] H_{q+n-1}(Ω_b Sⁿ; k)` of the
-normalized cubical homology of the Moore loops at the pole which sends the class of a cycle `z` to
-the class of its Pontryagin product `z · x` with the attaching cycle `x`
-(`TauCeti.sphereLoopHomologyMulRightEquiv_homologyπ`). -/
+/-- *Multiplication by the attaching class on the homology of the loops of a sphere.* For the sphere
+$`S^n`, $`n = m + 2`, the isomorphism $`H_q(\Omega_b S^n; k) \simeq_{k} H_{q+n-1}(\Omega_b S^n; k)`
+of the normalized cubical homology of the Moore loops at the pole which sends the class of a cycle
+$`z` to the class of its Pontryagin product $`z \cdot x` with the attaching cycle $`x`
+({forward}`TauCeti.sphereLoopHomologyMulRightEquiv_homologyπ`). -/
 def sphereLoopHomologyMulRightEquiv (q : ℕ) :
     ((normalizedCubicalChainComplex k).obj
         (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).homology q ≃ₗ[k]
@@ -461,8 +472,8 @@ def sphereLoopHomologyMulRightEquiv (q : ℕ) :
       (q + (m + 1) + 1) (q + (m + 1)) rfl)).toLinearEquiv ≪≫ₗ
     LinearEquiv.smulOfUnit ((-1 : kˣ) ^ q)
 
-/-- The value of `TauCeti.sphereLoopHomologyMulRightEquiv` on a class: the image under the cell
-isomorphism, excision and the connecting morphism, times the sign `(-1) ^ q`. -/
+/-- The value of {name}`TauCeti.sphereLoopHomologyMulRightEquiv` on a class: the image under the
+cell isomorphism, excision and the connecting morphism, times the sign $`(-1)^q`. -/
 private theorem sphereLoopHomologyMulRightEquiv_apply (q : ℕ)
     (μ : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).homology q) :
@@ -484,9 +495,9 @@ private theorem map_sectionCube :
     ((MoorePathPullback.toMoorePathFrom_toMoorePath _).trans
       (MoorePathPullback.path_sectionCube _ _ _ d)).trans (toMoorePath_spherePathCube h d).symm
 
-/-- **The class of `z · σ`**: for a `q`-cycle `z` of the Moore loops, the chain `z · σ` of the based
-path space, for the path cube `σ`, represents the image under the cell isomorphism and excision of
-the class of `z`. -/
+/-- *The class of $`z \cdot \sigma`*: for a {lean}`q`-cycle {lean}`z` of the Moore loops, the chain
+$`z \cdot \sigma` of the based path space, for the path cube $`\sigma`, represents the image under
+the cell isomorphism and excision of the class of {lean}`z`. -/
 private theorem isCubicalRepresentative_leftAct_spherePathCube (q : ℕ)
     (z : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).cycles q) :
@@ -531,10 +542,10 @@ private theorem isCubicalRepresentative_leftAct_spherePathCube (q : ℕ)
       (MoorePathFrom.loopPair Sph (spherePolePoint h)).map)).f (q + (m + 1 + 1))).hom x)
         key).symm.trans hr, hμ⟩
 
-/-- **The isomorphism `TauCeti.sphereLoopHomologyMulRightEquiv` is the product with the attaching
-cycle**: it sends the class of a `q`-cycle `z` of the Moore loops at the pole to the class of the
-Pontryagin product `z · x` of `z` with the attaching cycle `x` (`TauCeti.sphereAttachingCycle`),
-given as any cycle `w` with the chain `z · x`. -/
+/-- *The isomorphism {name}`TauCeti.sphereLoopHomologyMulRightEquiv` is the product with the
+attaching cycle*: it sends the class of a {lean}`q`-cycle {lean}`z` of the Moore loops at the pole
+to the class of the Pontryagin product $`z \cdot x` of {lean}`z` with the attaching cycle $`x`
+({name}`TauCeti.sphereAttachingCycle`), given as any cycle {lean}`w` with the chain $`z \cdot x`. -/
 theorem sphereLoopHomologyMulRightEquiv_homologyπ (q : ℕ)
     (z : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).cycles q)
@@ -575,11 +586,11 @@ theorem sphereLoopHomologyMulRightEquiv_homologyπ (q : ℕ)
   rw [smul_smul, ← mul_pow]
   simp
 
-/-- **The loops of `Sⁿ` have no homology in the degrees not divisible by `n - 1`.** For the
-sphere `Sⁿ`, `n = m + 2`, the normalized cubical homology of the Moore loops at the pole vanishes
-in every degree `j` not divisible by `m + 1`, with coefficients in any commutative ring `k`; in
-particular in the degrees `1, …, n - 2`. It is the singular homology, which vanishes in these
-degrees (`TauCeti.isZero_singularHomology_mooreLoopSpace_sphere`). -/
+/-- *The loops of $`S^n` have no homology in the degrees not divisible by $`n - 1`.* For the sphere
+$`S^n`, $`n = m + 2`, the normalized cubical homology of the Moore loops at the pole vanishes in
+every degree {lean}`j` not divisible by $`m + 1`, with coefficients in any commutative ring
+{lean}`k`; in particular in the degrees $`1, \ldots, n - 2`. It is the singular homology, which
+vanishes in these degrees ({name}`TauCeti.isZero_singularHomology_mooreLoopSpace_sphere`). -/
 theorem isZero_homology_sphereLoop {j : ℕ} (hj : ¬ (m + 1) ∣ j) :
     IsZero (((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).homology j) :=
@@ -587,11 +598,12 @@ theorem isZero_homology_sphereLoop {j : ℕ} (hj : ¬ (m + 1) ∣ j) :
     (by simp [finrank_euclideanSpace, h]) (by omega) (spherePolePoint h) k hj).of_iso
     (singularCubicalHomologyIso k _ j).symm
 
-/-- **`H_{n-1}(Ω_b Sⁿ; k)` is free of rank one on the class of the attaching cycle.** For the
-sphere `Sⁿ`, `n = m + 2`, `r ↦ r • [x]` is a bijection `k ≃ H_{n-1}(Ω_b Sⁿ; k)`, where `x` is the
-attaching cycle. The sphere is simply connected, so `H₀(Ω_b Sⁿ; k)` is free of rank one on the
-class of the constant loop (`TauCeti.bijective_smul_one_loopHomologyZero`), and the product with
-`x` carries this class to `[x]` (`TauCeti.sphereLoopHomologyMulRightEquiv_homologyπ`). -/
+/-- *$`H_{n-1}(\Omega_b S^n; k)` is free of rank one on the class of the attaching cycle.* For the
+sphere $`S^n`, $`n = m + 2`, $`r \mapsto r \cdot [x]` is a bijection
+$`k \simeq H_{n-1}(\Omega_b S^n; k)`, where $`x` is the attaching cycle. The sphere is simply
+connected, so $`H_0(\Omega_b S^n; k)` is free of rank one on the class of the constant loop
+({name}`TauCeti.bijective_smul_one_loopHomologyZero`), and the product with $`x` carries this class
+to $`[x]` ({name}`TauCeti.sphereLoopHomologyMulRightEquiv_homologyπ`). -/
 theorem bijective_smul_homologyπ_sphereAttachingCycle :
     Function.Bijective fun r : k ↦ r • (((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).homologyπ (m + 1)).hom
@@ -630,7 +642,7 @@ theorem bijective_smul_homologyπ_sphereAttachingCycle :
 
 section Endpoint
 
-/-- Every point of the sphere `Sⁿ` lies in its `n`-skeleton. -/
+/-- Every point of the sphere $`S^n` lies in its $`n`-skeleton. -/
 private theorem mem_skeletonLT_sphere (x : Sph) :
     letI := TopCat.sphereRelCWComplex h
     x ∈ (skeletonLT (univ : Set Sph) ((m + 2 + 1 : ℕ) : ℕ∞) : Set Sph) := by
@@ -638,15 +650,15 @@ private theorem mem_skeletonLT_sphere (x : Sph) :
   rw [TopCat.skeletonLT_sphereRelCWComplex_of_lt h (k := m + 2 + 1) (by omega)]
   exact mem_univ x
 
-/-- The `n`-skeleton of the CW structure of the sphere `Sⁿ` is the whole sphere: the inclusion of
-`Sⁿ` into it. -/
+/-- The $`n`-skeleton of the CW structure of the sphere $`S^n` is the whole sphere: the inclusion of
+$`S^n` into it. -/
 private def sphereToTopSkeleton :
     letI := TopCat.sphereRelCWComplex h
     C(Sph, skeletonLT (univ : Set Sph) ((m + 2 + 1 : ℕ) : ℕ∞)) :=
   letI := TopCat.sphereRelCWComplex h
   ⟨fun x ↦ ⟨x, mem_skeletonLT_sphere h x⟩, continuous_id.subtype_mk _⟩
 
-/-- The pole lies in the `(n - 1)`-skeleton of the CW structure of the sphere `Sⁿ`. -/
+/-- The pole lies in the $`(n - 1)`-skeleton of the CW structure of the sphere $`S^n`. -/
 private theorem spherePolePoint_mem_skeletonLT :
     letI := TopCat.sphereRelCWComplex h
     spherePolePoint h ∈ (skeletonLT (univ : Set Sph) ((m + 2 : ℕ) : ℕ∞) : Set Sph) := by
@@ -654,8 +666,9 @@ private theorem spherePolePoint_mem_skeletonLT :
   rw [TopCat.skeletonLT_sphereRelCWComplex h (k := m + 2) (by omega) le_rfl]
   exact mem_singleton _
 
-/-- The end point of a Moore path from the pole, as a map from the pair `(P_b Sⁿ, Ω_b Sⁿ)` of the
-based paths and the loops to the pair `(Sⁿ, {b})` of the last two skeleta of the sphere. -/
+/-- The end point of a Moore path from the pole, as a map from the pair $`(P_b S^n, \Omega_b S^n)`
+of the based paths and the loops to the pair $`(S^n, \{b\})` of the last two skeleta of the sphere.
+-/
 private def sphereEndpointPairMap :
     letI := TopCat.sphereRelCWComplex h
     MoorePathFrom.loopPair Sph (spherePolePoint h) ⟶ skeletonPair (univ : Set Sph) (m + 2) :=
@@ -667,8 +680,8 @@ private def sphereEndpointPairMap :
       ext ω
       exact Subtype.ext (MooreLoopSpace.endpoint_toMoorePathFrom ω).symm)
 
-/-- The ambient map of `sphereEndpointPairMap` is the end point followed by the inclusion of the
-sphere into its `n`-skeleton. -/
+/-- The ambient map of {name}`sphereEndpointPairMap` is the end point followed by the inclusion of
+the sphere into its $`n`-skeleton. -/
 @[simp]
 private theorem hom_fst_sphereEndpointPairMap :
     letI := TopCat.sphereRelCWComplex h
@@ -676,7 +689,7 @@ private theorem hom_fst_sphereEndpointPairMap :
       (sphereToTopSkeleton h).comp (MoorePathFrom.endpoint Sph (spherePolePoint h)) :=
   rfl
 
-/-- The characteristic map of the top cell, read in the `n`-skeleton, is its characteristic
+/-- The characteristic map of the top cell, read in the $`n`-skeleton, is its characteristic
 cube. -/
 private theorem sphereToTopSkeleton_comp_sphereCubeMap :
     letI := TopCat.sphereRelCWComplex h
@@ -693,7 +706,7 @@ private theorem sphereToTopSkeleton_comp_sphereCubeMap :
   exact (congrFun (congrArg DFunLike.coe key) d).symm
 
 /-- The end point of the path cube of the top cell is its characteristic cube, read in the
-`n`-skeleton. -/
+$`n`-skeleton. -/
 private theorem sphereToTopSkeleton_comp_endpoint_comp_spherePathCube :
     letI := TopCat.sphereRelCWComplex h
     letI := TopCat.uniqueCellSphereRelCWComplex h (n := m + 2) (by omega)
@@ -705,9 +718,9 @@ private theorem sphereToTopSkeleton_comp_endpoint_comp_spherePathCube :
   exact (ContinuousMap.comp_assoc _ _ _).trans ((congrArg _ (endpoint_comp_spherePathCube h)).trans
     (sphereToTopSkeleton_comp_sphereCubeMap h))
 
-/-- The characteristic cube of the top cell, reindexed to degree `0 + n`, represents a class `ν` of
-`H_n(Sⁿ, {b}; k)` with `r • ν = 0` only for `r = 0`: before reindexing, its class is the basis
-vector of the top cell (`TauCeti.cellCubeBasis`). -/
+/-- The characteristic cube of the top cell, reindexed to degree $`0 + n`, represents a class $`\nu`
+of $`H_n(S^n, \{b\}; k)` with $`r \cdot \nu = 0` only for $`r = 0`: before reindexing, its class is
+the basis vector of the top cell ({name}`TauCeti.cellCubeBasis`). -/
 private theorem exists_isCubicalRepresentative_cast_ofCube_skeletonCellCube :
     letI := TopCat.sphereRelCWComplex h
     letI := TopCat.uniqueCellSphereRelCWComplex h (n := m + 2) (by omega)
@@ -731,8 +744,9 @@ private theorem exists_isCubicalRepresentative_cast_ofCube_skeletonCellCube :
   exact ⟨_, hrep, fun r hr ↦ (cellCubeBasis (univ : Set Sph) k (m + 1)).linearIndependent
     |>.smul_left_injective default (hr.trans (zero_smul k _).symm)⟩
 
-/-- The end point does not see the loops: it sends `a · σ`, for a `0`-chain `a` of the loops and
-the path cube `σ`, to `ε(a)` times the characteristic cube of the top cell. -/
+/-- The end point does not see the loops: it sends $`a \cdot \sigma`, for a $`0`-chain {lean}`a` of
+the loops and the path cube $`\sigma`, to $`\varepsilon(a)` times the characteristic cube of the top
+cell. -/
 private theorem map_endpoint_leftAct_spherePathCube
     (a : NormalizedCubicalChain (MooreLoopSpace Sph (spherePolePoint h)) k 0) :
     letI := TopCat.sphereRelCWComplex h
@@ -760,11 +774,12 @@ private theorem map_endpoint_leftAct_spherePathCube
   exact (NormalizedCubicalChain.map_ofCube _ _ _).trans
     (congrArg _ (sphereToTopSkeleton_comp_endpoint_comp_spherePathCube h))
 
-/-- **The end point detects the top relative homology of the based paths of the sphere.** The map
-`H_n(P_b Sⁿ, Ω_b Sⁿ; k) → H_n(Sⁿ, {b}; k)` induced by the end point is injective. A relative class
-comes from a class `[z]` of `H_0(Ω_b Sⁿ; k)` through the cell isomorphism and excision, represented
-by `z · σ` for the path cube `σ`; its end point is `ε(z)` times the characteristic cube of the top
-cell, a basis vector of `H_n(Sⁿ, {b}; k)`, and `ε(z) = 0` forces `[z] = 0` since the loops are path
+/-- *The end point detects the top relative homology of the based paths of the sphere.* The map
+$`H_n(P_b S^n, \Omega_b S^n; k) \to H_n(S^n, \{b\}; k)` induced by the end point is injective. A
+relative class comes from a class $`[z]` of $`H_0(\Omega_b S^n; k)` through the cell isomorphism and
+excision, represented by $`z \cdot \sigma` for the path cube $`\sigma`; its end point is
+$`\varepsilon(z)` times the characteristic cube of the top cell, a basis vector of
+$`H_n(S^n, \{b\}; k)`, and $`\varepsilon(z) = 0` forces $`[z] = 0` since the loops are path
 connected. -/
 private theorem injective_homologyMap_sphereEndpointPairMap :
     letI := TopCat.sphereRelCWComplex h
@@ -814,8 +829,9 @@ private theorem injective_homologyMap_sphereEndpointPairMap :
   rw [hμa, (loopHomologyZeroπ_eq_zero_iff a).2
     (loopZeroChain_mem_range_boundary_of_augment_eq_zero hε), map_zero]
 
-/-- For a chain `C` of paths bounding an `(n - 1)`-cycle `c` of the loops, `C - u σ`, for the path
-cube `σ`, is a relative cycle of `(P_b Sⁿ, Ω_b Sⁿ)` whose connecting class is that of `c - u x`. -/
+/-- For a chain {lean}`C` of paths bounding an $`(n - 1)`-cycle {lean}`c` of the loops,
+$`C - u \sigma`, for the path cube $`\sigma`, is a relative cycle of $`(P_b S^n, \Omega_b S^n)`
+whose connecting class is that of $`c - u x`. -/
 private theorem exists_isCubicalRepresentative_sub_smul_spherePathCube
     (c : ((normalizedCubicalChainComplex k).obj
       (MoorePathFrom.loopPair Sph (spherePolePoint h)).snd).cycles (m + 1))
@@ -854,9 +870,9 @@ private theorem exists_isCubicalRepresentative_sub_smul_spherePathCube
         (hD.trans (normalizedCubicalChainComplex_obj_d_apply _ _ _).symm)⟩
   exact ⟨μ, hμ, (hμ.cubicalHomologyδ_eq (c - u • x) hD).trans (by rw [map_sub, map_smul])⟩
 
-/-- If the end point of a chain `C` of paths is `u` times the characteristic map of the top cell up
-to a boundary `∂ E`, then the end point of `C - u σ`, for the path cube `σ`, is the boundary of
-the push-forward of `E`, read in the `n`-skeleton. -/
+/-- If the end point of a chain {lean}`C` of paths is {lean}`u` times the characteristic map of the
+top cell up to a boundary $`\partial E`, then the end point of $`C - u \sigma`, for the path cube
+$`\sigma`, is the boundary of the push-forward of {lean}`E`, read in the $`n`-skeleton. -/
 private theorem map_endpoint_sub_smul_spherePathCube
     (C : NormalizedCubicalChain (MoorePathFrom.loopPair Sph (spherePolePoint h)).fst k (m + 1 + 1))
     (u : k) (E : NormalizedCubicalChain Sph k (m + 1 + 1 + 1))
@@ -889,9 +905,10 @@ private theorem map_endpoint_sub_smul_spherePathCube
   rw [map_sub, map_smul, hfC, hfs, map_add, map_smul]
   exact (add_sub_cancel_left _ _).trans (NormalizedCubicalChain.map_boundary_apply _ _ _)
 
-/-- If the end point of a chain of paths bounding `c` is homologous to `u` times the characteristic
-cube, then `c` is homologous to `u` times the attaching cycle: the end point detects the relative
-class of `C - u σ`, for the path cube `σ`, which therefore vanishes. -/
+/-- If the end point of a chain of paths bounding {lean}`c` is homologous to {lean}`u` times the
+characteristic cube, then {lean}`c` is homologous to {lean}`u` times the attaching cycle: the end
+point detects the relative class of $`C - u \sigma`, for the path cube $`\sigma`, which therefore
+vanishes. -/
 private theorem homologyπ_eq_smul_homologyπ_sphereAttachingCycle_of_endpoint
     (c : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).cycles (m + 1))
@@ -927,10 +944,10 @@ private theorem homologyπ_eq_smul_homologyπ_sphereAttachingCycle_of_endpoint
   rw [hμ0, map_zero] at hδ
   exact sub_eq_zero.1 hδ.symm
 
-/-- If a chain `F` of paths bounds `C - u σ - y`, for the path cube `σ` and a chain `y` of the
-loops, then the end point of `C` is `u` times the characteristic map of the top cell up to the
-boundary of the end point of `F`: the end point sends `σ` to the characteristic map and the loops of
-positive dimension to degenerate cubes. -/
+/-- If a chain {lean}`F` of paths bounds $`C - u \sigma - y`, for the path cube $`\sigma` and a
+chain {lean}`y` of the loops, then the end point of {lean}`C` is {lean}`u` times the characteristic
+map of the top cell up to the boundary of the end point of {lean}`F`: the end point sends $`\sigma`
+to the characteristic map and the loops of positive dimension to degenerate cubes. -/
 private theorem map_endpoint_eq_of_boundary_eq
     (C : NormalizedCubicalChain (MoorePathFrom.loopPair Sph (spherePolePoint h)).fst k (m + 1 + 1))
     (u : k)
@@ -974,10 +991,11 @@ private theorem map_endpoint_eq_of_boundary_eq
   simp only [e1, hσ, hy0, add_zero]
   exact add_comm _ _
 
-/-- If `c` is homologous to `u` times the attaching cycle, then the end point of any chain of paths
-bounding `c` is homologous to `u` times the characteristic cube: with `c - u x = ∂ y`, the chain
-`C - u σ - y` is a cycle of the contractible based path space, hence a boundary `∂ F`, and the end
-point sends `σ` to the characteristic cube and the loops `y` to degenerate cubes. -/
+/-- If {lean}`c` is homologous to {lean}`u` times the attaching cycle, then the end point of any
+chain of paths bounding {lean}`c` is homologous to {lean}`u` times the characteristic cube: with
+$`c - u x = \partial y`, the chain $`C - u \sigma - y` is a cycle of the contractible based path
+space, hence a boundary $`\partial F`, and the end point sends $`\sigma` to the characteristic cube
+and the loops $`y` to degenerate cubes. -/
 private theorem exists_endpoint_eq_of_homologyπ_eq_smul
     (c : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).cycles (m + 1))
@@ -1029,13 +1047,13 @@ private theorem exists_endpoint_eq_of_homologyπ_eq_smul
   -- Its end point is the boundary of the end point of `F`.
   exact ⟨_, map_endpoint_eq_of_boundary_eq h k C u y' F hF⟩
 
-/-- **The end point criterion for the attaching class of the sphere.** Let `c` be an
-`(n - 1)`-cycle of the Moore loops at the pole of the sphere `Sⁿ`, `n = m + 2`, and `C` an `n`-chain
-of the Moore paths from the pole whose boundary is `c`, read in the paths; such a chain always
-exists, since the based path space is contractible. Then `c` is homologous to `u` times the
-attaching cycle (`TauCeti.sphereAttachingCycle`) exactly when the push-forward of `C` along the end
-point is homologous in `Sⁿ` to `u` times the characteristic map of the top cell
-(`TauCeti.sphereCubeMap`). -/
+/-- *The end point criterion for the attaching class of the sphere.* Let {lean}`c` be an
+$`(n - 1)`-cycle of the Moore loops at the pole of the sphere $`S^n`, $`n = m + 2`, and {lean}`C` an
+$`n`-chain of the Moore paths from the pole whose boundary is {lean}`c`, read in the paths; such a
+chain always exists, since the based path space is contractible. Then {lean}`c` is homologous to
+{lean}`u` times the attaching cycle ({name}`TauCeti.sphereAttachingCycle`) exactly when the
+push-forward of {lean}`C` along the end point is homologous in $`S^n` to {lean}`u` times the
+characteristic map of the top cell ({name}`TauCeti.sphereCubeMap`). -/
 theorem homologyπ_eq_smul_homologyπ_sphereAttachingCycle_iff_exists_endpoint
     (c : ((normalizedCubicalChainComplex k).obj
       (TopCat.of (MooreLoopSpace Sph (spherePolePoint h)))).cycles (m + 1))

@@ -8,32 +8,46 @@ module
 public import Mathlib.AlgebraicTopology.SimplexCategory.Rev
 public import Mathlib.AlgebraicTopology.SimplicialObject.Basic
 public import TauCeti.AlgebraicTopology.SimplicialObject.Op
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reversing cosimplicial objects
 
-Precomposing with the covariant involution `SimplexCategory.rev` reverses a cosimplicial object:
-its `i`th coface and codegeneracy become the original ones at the reversed index `i.rev`. This is
-`CosimplicialObject.opFunctor`, the cosimplicial counterpart of Mathlib's
-`SimplicialObject.opFunctor` (due to Joël Riou), whose conventions it follows. As there, the
-terms of the reversed object are compared with the original ones through the identity
-isomorphism `CosimplicialObject.opObjIso`, rather than by unfolding.
+Precomposing with the covariant involution {name}`SimplexCategory.rev` reverses a cosimplicial
+object: its $`i`th coface and codegeneracy become the original ones at the reversed index
+$`\operatorname{rev}(i)`. This is
+{forward (full := CategoryTheory.CosimplicialObject.opFunctor)}`CosimplicialObject.opFunctor`, the
+cosimplicial counterpart of Mathlib's {name}`SimplicialObject.opFunctor` (due to Joël Riou), whose
+conventions it follows. As there, the terms of the reversed object are compared with the original
+ones through the identity isomorphism
+{forward (full := CategoryTheory.CosimplicialObject.opObjIso)}`CosimplicialObject.opObjIso`, rather
+than by unfolding.
 
-Reversal is an involution: `CosimplicialObject.opFunctorCompOpFunctorIso` identifies reversing
-twice with the identity, and `CosimplicialObject.opEquivalence` is reversal as a self-equivalence.
+Reversal is an involution:
+{forward (full := CategoryTheory.CosimplicialObject.opFunctorCompOpFunctorIso)}`CosimplicialObject.opFunctorCompOpFunctorIso`
+identifies reversing twice with the identity, and
+{forward (full := CategoryTheory.CosimplicialObject.opEquivalence)}`CosimplicialObject.opEquivalence`
+is reversal as a self-equivalence.
 
-Since `SimplexCategory.rev` fixes every object, an augmentation can be kept unchanged; this gives
-the reversal `CosimplicialObject.Augmented.opFunctor` of augmented cosimplicial objects, again an
-involution (`CosimplicialObject.Augmented.opFunctorCompOpFunctorIso`). Reversal commutes with
-passing from an (augmented) simplicial object to the opposite (augmented) cosimplicial object
-(`SimplicialObject.opFunctorObjRightOpIso`, `SimplicialObject.Augmented.opFunctorObjRightOpIso`),
-so a reversed extra degeneracy can be moved to the cosimplicial side. It also commutes with
-applying a functor (`CosimplicialObject.Augmented.whiskeringObjObjOpFunctorObjIso`), so an extra
-codegeneracy of a reversal stays one after applying a functor such as a `Hom` functor. Reversal
-turns a family of maps splitting the *last* cofaces into one splitting the zeroth ones; when the
-reversed family, together with a retraction of the augmentation, satisfies all the identities of
-an extra codegeneracy of the reversal, that extra codegeneracy contracts the alternating coface
-map complex onto the augmentation.
+Since {name}`SimplexCategory.rev` fixes every object, an augmentation can be kept unchanged; this
+gives the reversal
+{forward (full := CategoryTheory.CosimplicialObject.Augmented.opFunctor)}`CosimplicialObject.Augmented.opFunctor`
+of augmented cosimplicial objects, again an involution
+({forward (full := CategoryTheory.CosimplicialObject.Augmented.opFunctorCompOpFunctorIso)}`CosimplicialObject.Augmented.opFunctorCompOpFunctorIso`).
+Reversal commutes with passing from an (augmented) simplicial object to the opposite (augmented)
+cosimplicial object
+({forward (full := CategoryTheory.SimplicialObject.opFunctorObjRightOpIso)}`SimplicialObject.opFunctorObjRightOpIso`,
+{forward (full := CategoryTheory.SimplicialObject.Augmented.opFunctorObjRightOpIso)}`SimplicialObject.Augmented.opFunctorObjRightOpIso`),
+so a reversed extra degeneracy can be moved to the cosimplicial side. It also commutes with applying
+a functor
+({forward (full := CategoryTheory.CosimplicialObject.Augmented.whiskeringObjObjOpFunctorObjIso)}`CosimplicialObject.Augmented.whiskeringObjObjOpFunctorObjIso`),
+so an extra codegeneracy of a reversal stays one after applying a functor such as a
+$`\operatorname{Hom}` functor. Reversal turns a family of maps splitting the _last_ cofaces into one
+splitting the zeroth ones; when the reversed family, together with a retraction of the augmentation,
+satisfies all the identities of an extra codegeneracy of the reversal, that extra codegeneracy
+contracts the alternating coface map complex onto the augmentation.
 -/
 
 public section
@@ -47,13 +61,14 @@ namespace CategoryTheory.CosimplicialObject
 variable {C : Type u} [Category.{v} C]
 
 /-- The covariant involution of the category of cosimplicial objects that is induced by the
-involution `SimplexCategory.rev : SimplexCategory ⥤ SimplexCategory`.
-As for `SimplicialObject.opFunctor`, use the isomorphism `opObjIso` to compare
-`(opFunctor.obj X).obj n` with `X.obj n`. -/
+involution {lean}`SimplexCategory.rev : SimplexCategory ⥤ SimplexCategory`.
+As for {name}`SimplicialObject.opFunctor`, use the isomorphism {forward}`opObjIso` to compare
+$`(\operatorname{opFunctor}(X))(n)` with $`X(n)`. -/
 def opFunctor : CosimplicialObject C ⥤ CosimplicialObject C :=
   (Functor.whiskeringLeft _ _ _).obj SimplexCategory.rev
 
-/-- The isomorphism `(opFunctor.obj X).obj n ≅ X.obj n` when `X` is a cosimplicial object. -/
+/-- The isomorphism {lean}`(opFunctor.obj X).obj n ≅ X.obj n` when {lean}`X` is a cosimplicial
+object. -/
 def opObjIso {X : CosimplicialObject C} {n : SimplexCategory} :
     (opFunctor.obj X).obj n ≅ X.obj n := Iso.refl _
 
@@ -81,7 +96,7 @@ lemma opFunctor_obj_σ (X : CosimplicialObject C) {n : ℕ} (i : Fin (n + 1)) :
     (opFunctor.obj X).σ i = opObjIso.hom ≫ X.σ i.rev ≫ opObjIso.inv := by
   simp [CosimplicialObject.σ, SimplexCategory.rev_map_σ]
 
-/-- The functor `opFunctor : CosimplicialObject C ⥤ CosimplicialObject C` is a covariant
+/-- The functor {lean}`opFunctor : CosimplicialObject C ⥤ CosimplicialObject C` is a covariant
 involution. -/
 def opFunctorCompOpFunctorIso : opFunctor (C := C) ⋙ opFunctor ≅ 𝟭 _ :=
   (Functor.whiskeringLeftObjCompIso _ _).symm ≪≫
@@ -98,10 +113,10 @@ lemma opFunctorCompOpFunctorIso_inv_app_app (X : CosimplicialObject C) (n : Simp
     (opFunctorCompOpFunctorIso.inv.app X).app n = opObjIso.inv ≫ opObjIso.inv := by
   simp [opFunctorCompOpFunctorIso, opObjIso, opFunctor]
 
-/-- The functor `opFunctor : CosimplicialObject C ⥤ CosimplicialObject C` as an equivalence of
+/-- The functor {lean}`opFunctor : CosimplicialObject C ⥤ CosimplicialObject C` as an equivalence of
 categories. Its body is exposed because the types of its unit and counit mention its functor and
-inverse, so the projection lemmas identifying them with `opFunctorCompOpFunctorIso` only typecheck
-when the functor and inverse reduce to `opFunctor`. -/
+inverse, so the projection lemmas identifying them with {name}`opFunctorCompOpFunctorIso` only
+typecheck when the functor and inverse reduce to {name}`opFunctor`. -/
 @[expose, simps]
 def opEquivalence : CosimplicialObject C ≌ CosimplicialObject C where
   functor := opFunctor
@@ -112,9 +127,10 @@ def opEquivalence : CosimplicialObject C ≌ CosimplicialObject C where
 namespace Augmented
 
 /-- The reversal of augmented cosimplicial objects: precompose the cosimplicial part with
-`SimplexCategory.rev`, keeping the augmentation object and the augmentation maps. Its body is
+{name}`SimplexCategory.rev`, keeping the augmentation object and the augmentation maps. Its body is
 exposed, so that the augmentation object and the cosimplicial part of a reversed object are
-definitionally `X.left` and `CosimplicialObject.opFunctor.obj X.right`. -/
+definitionally {name}`CategoryTheory.Comma.left` of $`X` and the image under
+{name}`CosimplicialObject.opFunctor` of {name}`CategoryTheory.Comma.right` of $`X`. -/
 @[expose]
 def opFunctor : Augmented C ⥤ Augmented C where
   obj X :=
@@ -187,8 +203,8 @@ section whiskering
 
 variable {D : Type*} [Category* D]
 
-/-- Reversing an augmented cosimplicial object and then applying a functor `F` agrees with
-applying `F` and then reversing. Both components are identities. -/
+/-- Reversing an augmented cosimplicial object and then applying a functor {lean}`F` agrees with
+applying {lean}`F` and then reversing. Both components are identities. -/
 def whiskeringObjObjOpFunctorObjIso (F : C ⥤ D) (X : Augmented C) :
     ((whiskering C D).obj F).obj (opFunctor.obj X) ≅
       opFunctor.obj (((whiskering C D).obj F).obj X) :=
@@ -208,7 +224,8 @@ lemma whiskeringObjObjOpFunctorObjIso_hom_left (F : C ⥤ D) (X : Augmented C) :
 lemma whiskeringObjObjOpFunctorObjIso_inv_left (F : C ⥤ D) (X : Augmented C) :
     (whiskeringObjObjOpFunctorObjIso F X).inv.left = 𝟙 _ := (rfl)
 
-/-- On cosimplicial parts, the comparison is `F` applied to `opObjIso`, followed by `opObjIso`. -/
+/-- On cosimplicial parts, the comparison is {lean}`F` applied to {name}`opObjIso`, followed by
+{name}`opObjIso`. -/
 @[simp]
 lemma whiskeringObjObjOpFunctorObjIso_hom_right_app (F : C ⥤ D) (X : Augmented C)
     (n : SimplexCategory) :
@@ -218,8 +235,8 @@ lemma whiskeringObjObjOpFunctorObjIso_hom_right_app (F : C ⥤ D) (X : Augmented
   change 𝟙 _ = F.map (𝟙 _) ≫ 𝟙 _
   simp
 
-/-- On cosimplicial parts, the inverse comparison is `opObjIso`, followed by `F` applied to
-`opObjIso`. -/
+/-- On cosimplicial parts, the inverse comparison is {name}`opObjIso`, followed by {lean}`F` applied
+to {name}`opObjIso`. -/
 @[simp]
 lemma whiskeringObjObjOpFunctorObjIso_inv_right_app (F : C ⥤ D) (X : Augmented C)
     (n : SimplexCategory) :

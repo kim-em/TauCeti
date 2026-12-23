@@ -9,22 +9,24 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.HomotopyInvariance
 public import TauCeti.Topology.PathSpace.Moore.Between.Equiv
 
+set_option doc.verso true
+
 /-!
 # The right DG module of chains on paths between basepoints
 
-Normalized cubical chains on Moore paths from `a` to `b` form a right DG module over the
-chains on loops at `b`, using concatenation at the target. Prepending a chosen path gives
+Normalized cubical chains on Moore paths from $`a` to $`b` form a right DG module over the
+chains on loops at $`b`, using concatenation at the target. Prepending a chosen path gives
 strict morphisms of these modules, and each is a quasi-isomorphism. In particular, prepending
-a path from `a` to `b` gives a quasi-isomorphism from the chains on loops at `b` to the chains
-on paths from `a` to `b`.
+a path from $`a` to $`b` gives a quasi-isomorphism from the chains on loops at $`b` to the chains
+on paths from $`a` to $`b`.
 
-This identifies the right-module homology of the path carrier used for basepoint change. The
-left loop-chain action is in `TauCeti.AlgebraicTopology.DGLocalSystem.Path.Bimodule`, and
-basepoint change itself in `TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange`. For
-points in the same path component, the functor it induces on derived categories is an
-equivalence, shown in `TauCeti.AlgebraicTopology.DGLocalSystem.Path.Equivalence`. Homotopy
-invariance is the existing cubical-chain comparison theorem; no homology calculation is repeated
-here.
+This identifies the right-module homology of the path carrier used for basepoint change. The left
+loop-chain action is in {module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Bimodule`,
+and basepoint change itself in
+{module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange`. For points in the
+same path component, the functor it induces on derived categories is an equivalence, shown in
+{module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.Equivalence`. Homotopy invariance is
+the existing cubical-chain comparison theorem; no homology calculation is repeated here.
 
 The chain objects and maps allow independent universes for the space and coefficient ring.
 The quasi-isomorphism statements require a shared universe, as in the cubical-chain
@@ -46,8 +48,8 @@ universe u v
 
 variable {B : Type u} [TopologicalSpace B] (R : Type v) [CommRing R] {a b c : B}
 
-/-- Chains on Moore paths from `a` to `b`, as a DG local system based at `b` through
-concatenation on the right. -/
+/-- Chains on Moore paths from {lean}`a` to {lean}`b`, as a DG local system based at {lean}`b`
+through concatenation on the right. -/
 abbrev pathChainLocalSystem (a b : B) : DGLocalSystem B b R :=
   cubicalChainModuleDG (MoorePathBetween B a b) (MooreLoopSpace B b) R
 

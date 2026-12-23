@@ -8,54 +8,59 @@ module
 public import TauCeti.Algebra.Homology.DG.Twisted.Map
 public import TauCeti.AlgebraicTopology.DGLocalSystem.LoopAlgebra
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ChainSystem.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating twisting chain systems into Moore loops
 
-Let `P` be a set of indices, and let `M x y` be spaces indexed by pairs of elements of `P`, with
-composition maps `ι x z y : M x z × M z y → M x y`. The basic example is the family of compactified
-spaces of connecting trajectories of a Morse function on a space `B`, where `ι x z y` includes the
-broken trajectories through `z` into the boundary of `M x y`.
+Let $`P` be a set of indices, and let $`M x y` be spaces indexed by pairs of elements of $`P`, with
+composition maps $`\iota x z y : M x z \times M z y \to M x y`. The basic example is the family of
+compactified spaces of connecting trajectories of a Morse function on a space $`B`, where
+$`\iota x z y` includes the broken trajectories through $`z` into the boundary of $`M x y`.
 
-Let each `x ∈ P` sit at a point `c x` of `B`, for instance the critical points. A broken trajectory
-runs along a path from `c x` to `c y`: this gives evaluation maps `e x y : M x y → P_{c x → c y} B`
-into Moore paths, and since trajectories are parametrized by length, concatenating at a breaking
-point is concatenation of Moore paths,
+Let each $`x \in P` sit at a point $`c x` of $`B`, for instance the critical points. A broken
+trajectory runs along a path from $`c x` to $`c y`: this gives evaluation maps
+$`e x y : M x y \to P_{c x \to c y} B` into Moore paths, and since trajectories are parametrized by
+length, concatenating at a breaking point is concatenation of Moore paths,
 
-`e x y (ι x z y (u, v)) = e x z u · e z y v`.
+$`e x y (\iota x z y (u, v)) = e x z u \cdot e z y v`.
 
-To obtain loops, compose with a map `θ : B → X` sending every `c x` to one point `x₀`, such as the
-collapse of a tree in `B` through the critical points. The images `θ ∘ e x y` are Moore loops at
-`x₀` (`TauCeti.mooreLoopEvaluation`), and they are multiplicative along the composition maps
-(`TauCeti.mooreLoopEvaluation_mul`). So every twisting chain system on the `M x y` gives a twisting
-cocycle over the chains `C^□_*(Ω_{x₀} X; R)` on the Moore loop space
-(`TauCeti.TwistingChainSystem.mooreTwistingCocycle`). All of this is natural in the target: for a
-based map `g : (X, x₀) → (X', x₁)`, collapsing through `g ∘ θ` is collapsing through `θ` and then
-applying `Ωg`, so the cocycle for `g ∘ θ` is the image of the one for `θ` under the morphism
-`C_*(Ωg)` of chain algebras. Applied to a representing chain system, with
-`e` the trajectory evaluation and `θ` the collapse of a tree through the critical points, this is
-the Barraud–Cornea cocycle: evaluate into Moore paths, then into `C_*(Ω X)`.
+To obtain loops, compose with a map $`\theta : B \to X` sending every $`c x` to one point $`x_0`,
+such as the collapse of a tree in $`B` through the critical points. The images $`\theta \circ e x y`
+are Moore loops at $`x_0` ({forward}`TauCeti.mooreLoopEvaluation`), and they are multiplicative
+along the composition maps ({forward}`TauCeti.mooreLoopEvaluation_mul`). So every twisting chain
+system on the $`M x y` gives a twisting cocycle over the chains $`C^{\square}_*(\Omega_{x_0} X; R)`
+on the Moore loop space ({forward}`TauCeti.TwistingChainSystem.mooreTwistingCocycle`). All of this
+is natural in the target: for a based map $`g : (X, x_0) \to (X', x_1)`, collapsing through
+$`g \circ \theta` is collapsing through $`\theta` and then applying $`\Omega g`, so the cocycle for
+$`g \circ \theta` is the image of the one for $`\theta` under the morphism $`C_*(\Omega g)` of chain
+algebras. Applied to a representing chain system, with $`e` the trajectory evaluation and $`\theta`
+the collapse of a tree through the critical points, this is the Barraud–Cornea cocycle: evaluate
+into Moore paths, then into $`C_*(\Omega X)`.
 
 ## Main definitions
 
-* `TauCeti.mooreLoopEvaluation`: the evaluation `M x y → Ω_{x₀} X`, `u ↦ θ ∘ e x y u`.
-* `TauCeti.TwistingChainSystem.mooreTwistingCocycle`: the twisting cocycle over
-  `C^□_*(Ω_{x₀} X; R)` of a twisting chain system.
+* {forward}`TauCeti.mooreLoopEvaluation`: the evaluation $`M x y \to \Omega_{x_0} X`,
+  $`u \mapsto \theta \circ e x y u`.
+* {forward}`TauCeti.TwistingChainSystem.mooreTwistingCocycle`: the twisting cocycle over
+  $`C^{\square}_*(\Omega_{x_0} X; R)` of a twisting chain system.
 
 ## Main results
 
-* `TauCeti.mooreLoopEvaluation_mul`: the evaluation into Moore loops is multiplicative along the
-  composition maps.
-* `TauCeti.TwistingChainSystem.mooreTwistingCocycle_m`: the entries of the cocycle over the Moore
-  loops.
-* `TauCeti.mooreLoopEvaluation_comp`,
-  `TauCeti.TwistingChainSystem.map_loopChainMap_mooreTwistingCocycle` and
-  `TauCeti.TwistingChainSystem.Homotopy.loopChainMap_continuationCocycle_mooreLoopEvaluation_ν`:
+* {forward}`TauCeti.mooreLoopEvaluation_mul`: the evaluation into Moore loops is multiplicative
+  along the composition maps.
+* {forward}`TauCeti.TwistingChainSystem.mooreTwistingCocycle_m`: the entries of the cocycle over the
+  Moore loops.
+* {forward}`TauCeti.mooreLoopEvaluation_comp`,
+  {forward}`TauCeti.TwistingChainSystem.map_loopChainMap_mooreTwistingCocycle` and
+  {forward}`TauCeti.TwistingChainSystem.Homotopy.loopChainMap_continuationCocycle_mooreLoopEvaluation_ν`:
   the evaluation, the cocycle and the continuation cocycles of homotopies are natural in the target.
 
 ## References
 
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, §2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 3.
@@ -75,20 +80,21 @@ variable {R : Type*} [CommRing R] {P : Type*} {ind : P → ℤ} {M : P → P →
   (he₀ : ∀ x y u, (e x y u).source = c x) (he₁ : ∀ x y u, (e x y u).target = c y)
   {θ : C(B, X)} (hθ : ∀ x, θ (c x) = x₀)
 
-/-- The **evaluation of `M x y` into Moore loops**: the Moore path `e x y u` from `c x` to `c y`,
-mapped along `θ : B → X`, which sends every `c x` to `x₀`. -/
+/-- The *evaluation of {lean}`M x y` into Moore loops*: the Moore path {lean}`e x y` applied to $`u`
+from {lean}`c x` to {lean}`c y`, mapped along $`\theta : B \to X`, which sends every {lean}`c x` to
+{lean}`x₀`. -/
 def mooreLoopEvaluation (x y : P) : C(M x y, MooreLoopSpace X x₀) where
   toFun u := ⟨(e x y u).map θ, by simp [he₀, hθ], by simp [he₁, hθ]⟩
   continuous_toFun := MooreLoopSpace.isEmbedding_toMoorePath.continuous_iff.2 <|
     (MoorePath.continuous_map θ).comp (e x y).continuous
 
-/-- The Moore path underlying the evaluation of a point of `M x y`. -/
+/-- The Moore path underlying the evaluation of a point of {lean}`M x y`. -/
 @[simp]
 theorem toMoorePath_mooreLoopEvaluation (x y : P) (u : M x y) :
     (mooreLoopEvaluation he₀ he₁ hθ x y u).toMoorePath = (e x y u).map θ :=
   (rfl)
 
-/-- **The evaluation into Moore loops is multiplicative along the composition maps**, as soon as
+/-- *The evaluation into Moore loops is multiplicative along the composition maps*, as soon as
 the evaluation into Moore paths takes the composition maps to concatenations. -/
 theorem mooreLoopEvaluation_mul {ι : ∀ x y z, C(M x y × M y z, M x z)}
     (he : ∀ x z y u v, e x y (ι x z y (u, v)) =
@@ -104,11 +110,12 @@ variable [Fintype P] {ι : ∀ x y z, C(M x y × M y z, M x z)}
   (he : ∀ x z y u v, e x y (ι x z y (u, v)) =
     (e x z u).trans (e z y v) ((he₁ x z u).trans (he₀ z y v).symm))
 
-/-- **The twisting cocycle over the Moore loops of a twisting chain system** whose spaces are
+/-- *The twisting cocycle over the Moore loops of a twisting chain system* whose spaces are
 evaluated into Moore paths, concatenating along the composition maps, and then collapsed to loops at
-`x₀` by `θ`. When `S` is a representing chain system on the trajectory spaces of a Morse function,
-`e` is the evaluation of trajectories into Moore paths, and `θ` is the collapse of a tree through
-the critical points, this is the Barraud–Cornea cocycle with values in `C^□_*(Ω_{x₀} X; R)`. -/
+{lean}`x₀` by {lean}`θ`. When {lean}`S` is a representing chain system on the trajectory spaces of a
+Morse function, {lean}`e` is the evaluation of trajectories into Moore paths, and {lean}`θ` is the
+collapse of a tree through the critical points, this is the Barraud–Cornea cocycle with values in
+$`C^{\square}_*(\Omega_{x_0} X; R)`. -/
 @[expose] def mooreTwistingCocycle (S : TwistingChainSystem ind ι R) :
     TwistingCocycle (R := R) (A := loopChainAlgebra X x₀ R)
       (cubicalChainGrading (MooreLoopSpace X x₀) R)
@@ -132,8 +139,8 @@ section Target
 variable {X' : Type*} [TopologicalSpace X'] {x₁ : X'} (g : C(X, X')) (hg : g x₀ = x₁)
   (hgθ : ∀ x, g.comp θ (c x) = x₁)
 
-/-- **The evaluation into Moore loops is natural in the target**: evaluating through `g ∘ θ` is
-evaluating through `θ` and then applying `Ωg`. -/
+/-- *The evaluation into Moore loops is natural in the target*: evaluating through $`g \circ \theta`
+is evaluating through {lean}`θ` and then applying $`\Omega g`. -/
 theorem mooreLoopEvaluation_comp (x y : P) :
     mooreLoopEvaluation he₀ he₁ hgθ x y =
       (MooreLoopSpace.map g hg).toContinuousMap.comp (mooreLoopEvaluation he₀ he₁ hθ x y) :=
@@ -145,8 +152,9 @@ variable [Fintype P] {ι : ∀ x y z, C(M x y × M y z, M x z)}
   (he : ∀ x z y u v, e x y (ι x z y (u, v)) =
     (e x z u).trans (e z y v) ((he₁ x z u).trans (he₀ z y v).symm))
 
-/-- **The twisting cocycle over the Moore loops is natural in the target**: the cocycle of `S` for
-`g ∘ θ` is the image of the cocycle for `θ` under the morphism `C_*(Ωg)` of chain algebras. -/
+/-- *The twisting cocycle over the Moore loops is natural in the target*: the cocycle of {lean}`S`
+for $`g \circ \theta` is the image of the cocycle for {lean}`θ` under the morphism $`C_*(\Omega g)`
+of chain algebras. -/
 @[simp]
 theorem map_loopChainMap_mooreTwistingCocycle (S : TwistingChainSystem ind ι R) :
     (S.mooreTwistingCocycle he₀ he₁ hθ he).map (loopChainMap R g hg) =
@@ -155,9 +163,9 @@ theorem map_loopChainMap_mooreTwistingCocycle (S : TwistingChainSystem ind ι R)
     rw [TwistingCocycle.map_m, mooreTwistingCocycle_m, mooreTwistingCocycle_m,
       loopChainMap_cubicalChainSumMap, mooreLoopEvaluation_comp he₀ he₁ hθ g hg]
 
-/-- **The continuation cocycle of a homotopy is natural in the target**: its entries for the
-evaluation through `g ∘ θ` are the images under `C_*(Ωg)` of its entries for the evaluation
-through `θ`. -/
+/-- *The continuation cocycle of a homotopy is natural in the target*: its entries for the
+evaluation through $`g \circ \theta` are the images under $`C_*(\Omega g)` of its entries for the
+evaluation through {lean}`θ`. -/
 theorem Homotopy.loopChainMap_continuationCocycle_mooreLoopEvaluation_ν [DecidableEq P]
     {S S' : TwistingChainSystem ind ι R} (T : S.Homotopy S') (x y : P) :
     loopChainMap R g hg ((T.continuationCocycle (mooreLoopEvaluation he₀ he₁ hθ)

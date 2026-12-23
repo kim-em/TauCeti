@@ -7,29 +7,35 @@ module
 
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fundamental groupoid on a set of basepoints
 
-For a set `S` of points of a topological space `X`, the fundamental groupoid of `X` on `S` is the
-full subgroupoid of the fundamental groupoid of `X` whose objects are the points of `S`: its
-morphisms from `s` to `t` are the homotopy classes of paths in `X` from `s` to `t`. Choosing `S`
-to meet every path component of the spaces involved keeps the groupoid small while losing no
+For a set $`S` of points of a topological space $`X`, the fundamental groupoid of $`X` on $`S` is
+the full subgroupoid of the fundamental groupoid of $`X` whose objects are the points of $`S`: its
+morphisms from $`s` to $`t` are the homotopy classes of paths in $`X` from $`s` to $`t`. Choosing
+$`S` to meet every path component of the spaces involved keeps the groupoid small while losing no
 information, which is what makes the groupoid Seifert--van Kampen theorem a practical tool for
 calculations, for instance on the circle covered by two arcs, where two basepoints are needed.
 
 ## Main declarations
 
-* `TauCeti.FundamentalGroupoidOn`: the fundamental groupoid of `X` on a set of basepoints.
-* `TauCeti.FundamentalGroupoidOn.incl`: its inclusion into the fundamental groupoid of `X`.
-* `TauCeti.FundamentalGroupoidOn.map`: the functor induced by a continuous map sending one set of
-  basepoints into another, with `map_id` and `map_comp`.
-* `TauCeti.FundamentalGroupoidOn.instSubsingletonHom`: on a simply connected space, there is at
-  most one morphism between two basepoints.
+* {forward}`TauCeti.FundamentalGroupoidOn`: the fundamental groupoid of $`X` on a set of basepoints.
+* {forward}`TauCeti.FundamentalGroupoidOn.incl`: its inclusion into the fundamental groupoid of
+  $`X`.
+* {forward}`TauCeti.FundamentalGroupoidOn.map`: the functor induced by a continuous map sending one
+  set of basepoints into another, with
+  {forward (full := TauCeti.FundamentalGroupoidOn.map_id)}`map_id` and
+  {forward (full := TauCeti.FundamentalGroupoidOn.map_comp)}`map_comp`.
+* {forward}`TauCeti.FundamentalGroupoidOn.instSubsingletonHom`: on a simply connected space, there
+  is at most one morphism between two basepoints.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, 3rd ed., Section 6.7.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Section 6.7.
 -/
 
 public section
@@ -42,8 +48,8 @@ namespace TauCeti
 
 variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z]
 
-/-- The fundamental groupoid of `X` on a set `S` of basepoints: the full subgroupoid of the
-fundamental groupoid of `X` whose objects are the points of `S`. -/
+/-- The fundamental groupoid of {lean}`X` on a set {lean}`S` of basepoints: the full subgroupoid of
+the fundamental groupoid of {lean}`X` whose objects are the points of {lean}`S`. -/
 abbrev FundamentalGroupoidOn (S : Set X) : Type _ :=
   InducedCategory (FundamentalGroupoid X) fun s : S ↦ FundamentalGroupoid.mk (s : X)
 
@@ -52,12 +58,13 @@ namespace FundamentalGroupoidOn
 variable {S : Set X} {T : Set Y} {U : Set Z}
 
 variable (S) in
-/-- The inclusion of the fundamental groupoid on `S` into the fundamental groupoid of `X`. -/
+/-- The inclusion of the fundamental groupoid on {lean}`S` into the fundamental groupoid of
+{lean}`X`. -/
 abbrev incl : FundamentalGroupoidOn S ⥤ FundamentalGroupoid X :=
   inducedFunctor _
 
 /-- The functor between fundamental groupoids on sets of basepoints induced by a continuous map
-`f` sending `S` into `T`. -/
+{lean}`f` sending {lean}`S` into {lean}`T`. -/
 @[expose]
 def map (f : C(X, Y)) (hf : MapsTo f S T) : FundamentalGroupoidOn S ⥤ FundamentalGroupoidOn T where
   obj s := ⟨f s.val, hf s.property⟩
@@ -75,7 +82,7 @@ theorem map_map_hom (f : C(X, Y)) (hf : MapsTo f S T) {s t : FundamentalGroupoid
     (g : s ⟶ t) : ((map f hf).map g).hom = (FundamentalGroupoid.map f).map g.hom :=
   (rfl)
 
-/-- The functor induced by `f` is compatible with the inclusions. -/
+/-- The functor induced by {lean}`f` is compatible with the inclusions. -/
 @[simp]
 theorem map_comp_incl (f : C(X, Y)) (hf : MapsTo f S T) :
     map f hf ⋙ incl T = incl S ⋙ FundamentalGroupoid.map f :=

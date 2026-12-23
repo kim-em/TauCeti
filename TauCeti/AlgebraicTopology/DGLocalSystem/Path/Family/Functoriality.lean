@@ -9,63 +9,70 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Pullback
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.CompositeChange
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Unit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Identity and composition laws of the pullback of DG local systems
 
-On a space with a chosen basepoint `b_c` in each path component `c`, a DG local system is a family
-`(𝓕_c)` of DG local systems at the chosen basepoints, and along a map `f : B' → B` it pulls back by
-changing the basepoint of `𝓕_{f(c')}` from `b_{f(c')}` to `f(b'_{c'})` and then restricting scalars
-along `C_*(Ωf)` (`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`). This file proves that this
-pullback is functorial up to natural quasi-isomorphisms, and deduces that DG local systems on a
-space do not depend on the chosen basepoints.
+On a space with a chosen basepoint $`b_c` in each path component $`c`, a DG local system is a family
+$`(\mathcal{F}_c)` of DG local systems at the chosen basepoints, and along a map $`f : B' \to B` it
+pulls back by changing the basepoint of $`\mathcal{F}_{f(c')}` from $`b_{f(c')}` to $`f(b'_{c'})`
+and then restricting scalars along $`C_*(\Omega f)`
+({name}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`). This file proves that this pullback
+is functorial up to natural quasi-isomorphisms, and deduces that DG local systems on a space do not
+depend on the chosen basepoints.
 
-* **Composition law.** For `f : B' → B` and `g : B'' → B'`, the pullback along `f` followed by
-  the pullback along `g` compares to the pullback along `f ∘ g` by a natural transformation
-  (`TauCeti.DGLocalSystemFamily.pullbackBasepointChangeComp`) which is a quasi-isomorphism at
-  every family and path component
-  (`TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChangeComp_app`). For a single DG local
-  system `M` at `x ∈ B` and points `y ∈ B'`, `z ∈ B''`, it is the composite
-  `g^*((f^*(M ⊗ C_*(P_{x→f y} B))) ⊗ C_*(P_{y→g z} B'))`
-  `→ g^*f^*((M ⊗ C_*(P_{x→f y} B)) ⊗ C_*(P_{f y→f g z} B))`
-  `→ g^*f^*(M ⊗ C_*(P_{x→f g z} B)) ≅ (f ∘ g)^*(M ⊗ C_*(P_{x→f g z} B))`
-  (`TauCeti.DGLocalSystem.pullbackBasepointChangeCompHom`) of the commutation of basepoint change
-  with pullback (`TauCeti.DGLocalSystem.changeBasepointPullbackHom`), the composite change of
-  basepoint (`TauCeti.tensorPathChainConcat`) and the composition isomorphism of restriction of
-  scalars (`TauCeti.DGLocalSystem.pullbackComp`). The first two are quasi-isomorphisms when the
-  basepoints involved are joined by paths, which holds for chosen basepoints of path components.
-* **Identity law.** Changing the chosen basepoints `β` to themselves, the pullback along the
+* *Composition law.* For $`f : B' \to B` and $`g : B'' \to B'`, the pullback along $`f` followed by
+  the pullback along $`g` compares to the pullback along $`f \circ g` by a natural transformation
+  ({forward}`TauCeti.DGLocalSystemFamily.pullbackBasepointChangeComp`) which is a quasi-isomorphism
+  at every family and path component
+  ({forward}`TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChangeComp_app`). For a single
+  DG local system $`M` at $`x \in B` and points $`y \in B'`, $`z \in B''`, it is the composite
+  $`g^*((f^*(M \otimes C_*(P_{x\to f(y)} B))) \otimes C_*(P_{y\to g(z)} B'))`
+  $`\to g^*f^*((M \otimes C_*(P_{x\to f(y)} B)) \otimes C_*(P_{f(y)\to f(g(z))} B))`
+  $`\to g^*f^*(M \otimes C_*(P_{x\to f(g(z))} B)) \cong (f \circ g)^*(M \otimes C_*(P_{x\to f(g(z))} B))`
+  ({forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeCompHom`) of the commutation of basepoint
+  change with pullback ({name}`TauCeti.DGLocalSystem.changeBasepointPullbackHom`), the composite
+  change of basepoint ({name}`TauCeti.tensorPathChainConcat`) and the composition isomorphism of
+  restriction of scalars ({name}`TauCeti.DGLocalSystem.pullbackComp`). The first two are
+  quasi-isomorphisms when the basepoints involved are joined by paths, which holds for chosen
+  basepoints of path components.
+* *Identity law.* Changing the chosen basepoints $`\beta` to themselves, the pullback along the
   identity, is naturally isomorphic to the identity functor
-  (`TauCeti.DGLocalSystemFamily.pullbackBasepointChangeId`), through the identification
-  `𝓕_c ⊗ C_*(P_{b_c→b_c} B) ≅ 𝓕_c` (`TauCeti.tensorPathChainOneIso`).
-* **Independence of the chosen basepoints.** Changing the chosen basepoints from `β` to `β'` and
-  back to `β` compares to the identity by a natural transformation
-  (`TauCeti.DGLocalSystemFamily.changeBasepointsRoundTrip`) which is a quasi-isomorphism at every
-  family and path component
-  (`TauCeti.DGLocalSystemFamily.isQuasiIso_changeBasepointsRoundTrip_app`). Applied to `β, β'` and
-  to `β', β`, the changes of chosen basepoints `TauCeti.DGLocalSystemFamily.changeBasepoints` in
-  both directions are mutually inverse up to natural componentwise quasi-isomorphisms.
+  ({forward}`TauCeti.DGLocalSystemFamily.pullbackBasepointChangeId`), through the identification
+  $`\mathcal{F}_c \otimes C_*(P_{b_c\to b_c} B) \cong \mathcal{F}_c`
+  ({name}`TauCeti.tensorPathChainOneIso`).
+* *Independence of the chosen basepoints.* Changing the chosen basepoints from $`\beta` to $`\beta'`
+  and back to $`\beta` compares to the identity by a natural transformation
+  ({forward}`TauCeti.DGLocalSystemFamily.changeBasepointsRoundTrip`) which is a quasi-isomorphism at
+  every family and path component
+  ({forward}`TauCeti.DGLocalSystemFamily.isQuasiIso_changeBasepointsRoundTrip_app`). Applied to
+  $`\beta, \beta'` and to $`\beta', \beta`, the changes of chosen basepoints
+  {name}`TauCeti.DGLocalSystemFamily.changeBasepoints` in both directions are mutually inverse up to
+  natural componentwise quasi-isomorphisms.
 
 The families of DG local systems in the identity law have carriers in a universe containing those
 of the space and of the ring, as do all pullbacks of families.
 
 ## Main definitions
 
-* `TauCeti.DGLocalSystem.pullbackBasepointChangeCompHom`: the composition law for a single DG
-  local system.
-* `TauCeti.DGLocalSystemFamily.pullbackBasepointChangeComp`: the composition law of the pullback
+* {forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeCompHom`: the composition law for a single
+  DG local system.
+* {forward}`TauCeti.DGLocalSystemFamily.pullbackBasepointChangeComp`: the composition law of the
+  pullback of families.
+* {forward}`TauCeti.DGLocalSystemFamily.pullbackBasepointChangeId`: the identity law of the pullback
   of families.
-* `TauCeti.DGLocalSystemFamily.pullbackBasepointChangeId`: the identity law of the pullback of
-  families.
-* `TauCeti.DGLocalSystemFamily.changeBasepointsRoundTrip`: changing the chosen basepoints and
-  back compares to the identity.
+* {forward}`TauCeti.DGLocalSystemFamily.changeBasepointsRoundTrip`: changing the chosen basepoints
+  and back compares to the identity.
 
 ## Main results
 
-* `TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChangeComp_app`: the composition law
-  is a quasi-isomorphism.
-* `TauCeti.DGLocalSystemFamily.isQuasiIso_changeBasepointsRoundTrip_app`: independence of the
-  chosen basepoints up to quasi-isomorphism.
+* {forward}`TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChangeComp_app`: the composition
+  law is a quasi-isomorphism.
+* {forward}`TauCeti.DGLocalSystemFamily.isQuasiIso_changeBasepointsRoundTrip_app`: independence of
+  the chosen basepoints up to quasi-isomorphism.
 
 ## References
 
@@ -92,14 +99,15 @@ open DGRightModuleCat
 variable {B B' B'' : Type u} [TopologicalSpace B] [TopologicalSpace B'] [TopologicalSpace B'']
   {R : Type w} [CommRing R] (f : C(B', B)) (g : C(B'', B')) {x : B} (y : B') (z : B'')
 
-/-- **The composition law of the pullback, for a single DG local system.** For maps
-`f : B' → B`, `g : B'' → B'`, points `x ∈ B`, `y ∈ B'`, `z ∈ B''` and a DG local system `M` at
-`x`, the morphism of DG local systems at `z`
+/-- *The composition law of the pullback, for a single DG local system.* For maps $`f : B' \to B`,
+$`g : B'' \to B'`, points $`x \in B`, $`y \in B'`, $`z \in B''` and a DG local system {lean}`M` at
+{lean}`x`, the morphism of DG local systems at {lean}`z`
 
-`g^*((f^*(M ⊗ C_*(P_{x→f y} B))) ⊗ C_*(P_{y→g z} B')) ⟶ (f ∘ g)^*(M ⊗ C_*(P_{x→f g z} B))`,
+$`g^*((f^*(M \otimes C_*(P_{x\to f(y)} B))) \otimes C_*(P_{y\to g(z)} B')) \longrightarrow (f \circ g)^*(M \otimes C_*(P_{x\to f(g(z))} B))`,
 
-`(m ⊗ σ) ⊗ τ ↦ m ⊗ (σ ⋆ f_* τ)`: the commutation of basepoint change with `f^*`, followed by the
-composite change of basepoint and the identification `g^* f^* ≅ (f ∘ g)^*`. -/
+$`(m \otimes \sigma) \otimes \tau \mapsto m \otimes (\sigma \star f_* \tau)`: the commutation of
+basepoint change with $`f^*`, followed by the composite change of basepoint and the identification
+$`g^* f^* \cong (f \circ g)^*`. -/
 def pullbackBasepointChangeCompHom (M : DGLocalSystem.{v} B x R) :
     (pullback R g rfl).obj ((basepointChange R y (g z)).obj
       ((pullback R f rfl).obj ((basepointChange R x (f y)).obj M))) ⟶
@@ -133,8 +141,8 @@ theorem pullbackBasepointChangeCompHom_naturality {M N : DGLocalSystem.{v} B x R
         (pullback R f rfl)).map (pullback R g rfl)).vert_comp
           (CommSq.mk ((pullbackComp R f g rfl rfl).inv.naturality _))) |>.w
 
-/-- **The composition law is a quasi-isomorphism** when `x` is joined to `f y` and `y` to `g z` by
-Moore paths. -/
+/-- *The composition law is a quasi-isomorphism* when {lean}`x` is joined to {lean}`f y` and
+{lean}`y` to {lean}`g z` by Moore paths. -/
 theorem isQuasiIso_pullbackBasepointChangeCompHom (M : DGLocalSystem.{v} B x R)
     (hx : Nonempty (MoorePathBetween B x (f y))) (hy : Nonempty (MoorePathBetween B' y (g z))) :
     IsQuasiIso (pullbackBasepointChangeCompHom f g y z M) :=
@@ -153,7 +161,7 @@ open DGRightModuleCat
 variable {B B' B'' : Type u} [TopologicalSpace B] [TopologicalSpace B'] [TopologicalSpace B'']
   (R : Type w) [CommRing R] {β : PathComponentBasepoints B}
 
-/-- The component of `pullbackBasepointChangeComp` at a family and a path component. -/
+/-- The component of {forward}`pullbackBasepointChangeComp` at a family and a path component. -/
 def pullbackBasepointChangeCompApp (f : C(B', B)) (g : C(B'', B'))
     (β' : PathComponentBasepoints B') (β'' : PathComponentBasepoints B'')
     (𝓕 : DGLocalSystemFamily.{v} β R) (c'' : ZerothHomotopy B'') :
@@ -167,7 +175,7 @@ def pullbackBasepointChangeCompApp (f : C(B', B)) (g : C(B'', B'))
       (β'.mk_apply_point_mk f.continuous (g (β''.point c'')))).trans
         (pullbackBasepointChange_obj R (f.comp g) β'' 𝓕 c'').symm)
 
-/-- The component of `pullbackBasepointChangeComp`, as a composite. -/
+/-- The component of {forward}`pullbackBasepointChangeComp`, as a composite. -/
 theorem pullbackBasepointChangeCompApp_def (f : C(B', B)) (g : C(B'', B'))
     (β' : PathComponentBasepoints B') (β'' : PathComponentBasepoints B'')
     (𝓕 : DGLocalSystemFamily.{v} β R) (c'' : ZerothHomotopy B'') :
@@ -182,12 +190,12 @@ theorem pullbackBasepointChangeCompApp_def (f : C(B', B)) (g : C(B'', B'))
           (pullbackBasepointChange_obj R (f.comp g) β'' 𝓕 c'').symm) :=
   (rfl)
 
-/-- **The composition law of the pullback** of families: the pullback along `f` followed by the
-pullback along `g` compares to the pullback along `f ∘ g`. At the path component `c''` of `B''`
-it is `TauCeti.DGLocalSystem.pullbackBasepointChangeCompHom`, followed by the identification of
-the path component of `f(b'_{g(c'')})` with that of `f(g(b''_{c''}))`. It is a quasi-isomorphism
-at every family and path component
-(`TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChangeComp_app`). -/
+/-- *The composition law of the pullback* of families: the pullback along {lean}`f` followed by the
+pullback along {lean}`g` compares to the pullback along $`f \circ g`. At the path component $`c''`
+of {lean}`B''` it is {name}`TauCeti.DGLocalSystem.pullbackBasepointChangeCompHom`, followed by the
+identification of the path component of $`f(b'_{g(c'')})` with that of $`f(g(b''_{c''}))`. It is a
+quasi-isomorphism at every family and path component
+({forward}`TauCeti.DGLocalSystemFamily.isQuasiIso_pullbackBasepointChangeComp_app`). -/
 def pullbackBasepointChangeComp (f : C(B', B)) (g : C(B'', B'))
     (β' : PathComponentBasepoints B') (β'' : PathComponentBasepoints B'') :
     pullbackBasepointChange.{u, u, w, v} (β := β) R f β' ⋙ pullbackBasepointChange R g β'' ⟶
@@ -205,7 +213,8 @@ def pullbackBasepointChangeComp (f : C(B', B)) (g : C(B'', B'))
         ((DGLocalSystem.basepointChange R (β.point c) (f (g (β''.point c'')))).map (φ c)))
         (β'.mk_apply_point_mk f.continuous (g (β''.point c''))) _
 
-/-- The components of `pullbackBasepointChangeComp` are `pullbackBasepointChangeCompApp`. -/
+/-- The components of {name}`pullbackBasepointChangeComp` are
+{name}`pullbackBasepointChangeCompApp`. -/
 @[simp]
 theorem pullbackBasepointChangeComp_app (f : C(B', B)) (g : C(B'', B'))
     (β' : PathComponentBasepoints B') (β'' : PathComponentBasepoints B'')
@@ -214,7 +223,7 @@ theorem pullbackBasepointChangeComp_app (f : C(B', B)) (g : C(B'', B'))
       pullbackBasepointChangeCompApp R f g β' β'' 𝓕 c'' :=
   (rfl)
 
-/-- **The composition law of the pullback is a quasi-isomorphism** at every family and every path
+/-- *The composition law of the pullback is a quasi-isomorphism* at every family and every path
 component. -/
 theorem isQuasiIso_pullbackBasepointChangeComp_app (f : C(B', B)) (g : C(B'', B'))
     (β' : PathComponentBasepoints B') (β'' : PathComponentBasepoints B'')
@@ -226,15 +235,16 @@ theorem isQuasiIso_pullbackBasepointChangeComp_app (f : C(B', B)) (g : C(B'', B'
       (nonempty_moorePathBetween_iff.2 (β'.joined_point_mk _)))
     (isQuasiIso_of_isIso _)
 
-/-- The identification `𝓕_{c₁} ⊗ C_*(P_{b_{c₁}→b_c} B) ≅ 𝓕_c` for an index `c₁` equal to `c`
-(transport along `h`). -/
+/-- The identification $`\mathcal{F}_{c_1} \otimes C_*(P_{b_{c_1}\to b_c} B) \cong \mathcal{F}_c`
+for an index {lean}`c₁` equal to {lean}`c` (transport along {lean}`h`). -/
 def changeBasepointsSelfApp {c₁ c : ZerothHomotopy B} (h : c₁ = c)
     (𝓕 : DGLocalSystemFamily.{max u w v} β R) :
     (DGLocalSystem.basepointChange R (β.point c₁) (β.point c)).obj (𝓕 c₁) ≅ 𝓕 c := by
   subst h
   exact tensorPathChainOneIso.{u, w, v} B (β.point c₁) R (𝓕 c₁)
 
-/-- For the index `c` itself, `changeBasepointsSelfApp` is `TauCeti.tensorPathChainOneIso`. -/
+/-- For the index {lean}`c` itself, {name}`changeBasepointsSelfApp` is
+{name}`TauCeti.tensorPathChainOneIso`. -/
 @[simp]
 theorem changeBasepointsSelfApp_rfl (c : ZerothHomotopy B)
     (𝓕 : DGLocalSystemFamily.{max u w v} β R) :
@@ -242,7 +252,7 @@ theorem changeBasepointsSelfApp_rfl (c : ZerothHomotopy B)
       tensorPathChainOneIso.{u, w, v} B (β.point c) R (𝓕 c) :=
   (rfl)
 
-/-- Naturality of `changeBasepointsSelfApp` in the family. -/
+/-- Naturality of {name}`changeBasepointsSelfApp` in the family. -/
 @[reassoc]
 theorem changeBasepointsSelfApp_naturality {c₁ c : ZerothHomotopy B} (h : c₁ = c)
     {𝓕 𝓖 : DGLocalSystemFamily.{max u w v} β R} (φ : 𝓕 ⟶ 𝓖) :
@@ -252,13 +262,13 @@ theorem changeBasepointsSelfApp_naturality {c₁ c : ZerothHomotopy B} (h : c₁
   subst h
   exact tensorPathChainOneIso_hom_naturality (φ c₁)
 
-/-- The component of `pullbackBasepointChangeId` at a family and a path component. -/
+/-- The component of {forward}`pullbackBasepointChangeId` at a family and a path component. -/
 def pullbackBasepointChangeIdApp (𝓕 : DGLocalSystemFamily.{max u w v} β R)
     (c : ZerothHomotopy B) : (changeBasepoints R β β).obj 𝓕 c ≅ 𝓕 c :=
   eqToIso (pullbackBasepointChange_obj R (.id B) β 𝓕 c) ≪≫
     (DGLocalSystem.pullbackId R).app _ ≪≫ changeBasepointsSelfApp.{u, w, v} R (β.mk_point c) 𝓕
 
-/-- The component of `pullbackBasepointChangeId`, as a composite. -/
+/-- The component of {forward}`pullbackBasepointChangeId`, as a composite. -/
 theorem pullbackBasepointChangeIdApp_hom (𝓕 : DGLocalSystemFamily.{max u w v} β R)
     (c : ZerothHomotopy B) :
     (pullbackBasepointChangeIdApp.{u, w, v} R 𝓕 c).hom =
@@ -267,9 +277,10 @@ theorem pullbackBasepointChangeIdApp_hom (𝓕 : DGLocalSystemFamily.{max u w v}
           (changeBasepointsSelfApp.{u, w, v} R (β.mk_point c) 𝓕).hom :=
   (rfl)
 
-/-- **Identity law of the pullback**: changing the chosen basepoints `β` of a space to themselves,
-the pullback along the identity, is naturally isomorphic to the identity functor. At the path
-component `c` it is the identification `𝓕_c ⊗ C_*(P_{b_c→b_c} B) ≅ 𝓕_c`. -/
+/-- *Identity law of the pullback*: changing the chosen basepoints {lean}`β` of a space to
+themselves, the pullback along the identity, is naturally isomorphic to the identity functor. At the
+path component $`c` it is the identification
+$`\mathcal{F}_c \otimes C_*(P_{b_c\to b_c} B) \cong \mathcal{F}_c`. -/
 def pullbackBasepointChangeId :
     changeBasepoints R β β ≅ 𝟭 (DGLocalSystemFamily.{max u w v} β R) :=
   NatIso.ofComponents
@@ -282,7 +293,7 @@ def pullbackBasepointChangeId :
       exact whisker_eq _ ((CommSq.mk ((DGLocalSystem.pullbackId R).hom.naturality _)).vert_comp
         (CommSq.mk (changeBasepointsSelfApp_naturality R (β.mk_point c) φ))).w)
 
-/-- The components of `pullbackBasepointChangeId` are `pullbackBasepointChangeIdApp`. -/
+/-- The components of {name}`pullbackBasepointChangeId` are {name}`pullbackBasepointChangeIdApp`. -/
 @[simp]
 theorem pullbackBasepointChangeId_hom_app (𝓕 : DGLocalSystemFamily.{max u w v} β R)
     (c : ZerothHomotopy B) :
@@ -290,9 +301,9 @@ theorem pullbackBasepointChangeId_hom_app (𝓕 : DGLocalSystemFamily.{max u w v
       (pullbackBasepointChangeIdApp.{u, w, v} R 𝓕 c).hom :=
   (rfl)
 
-/-- **Independence of the chosen basepoints**: changing the chosen basepoints of a space from `β`
-to `β'` and back to `β` compares naturally to the identity, through the composition law and the
-identity law of the pullback. -/
+/-- *Independence of the chosen basepoints*: changing the chosen basepoints of a space from
+{lean}`β` to {lean}`β'` and back to {lean}`β` compares naturally to the identity, through the
+composition law and the identity law of the pullback. -/
 def changeBasepointsRoundTrip (β β' : PathComponentBasepoints B) :
     changeBasepoints R β β' ⋙ changeBasepoints R β' β ⟶
       𝟭 (DGLocalSystemFamily.{max u w v} β R) :=
@@ -301,8 +312,8 @@ def changeBasepointsRoundTrip (β β' : PathComponentBasepoints B) :
   -- so it is the source `changeBasepoints R β β` of the identity law.
   pullbackBasepointChangeComp R (.id B) (.id B) β' β ≫ (pullbackBasepointChangeId.{u, w, v} R).hom
 
-/-- The components of `changeBasepointsRoundTrip`: the composition law followed by the identity
-law. -/
+/-- The components of {name}`changeBasepointsRoundTrip`: the composition law followed by the
+identity law. -/
 @[simp]
 theorem changeBasepointsRoundTrip_app (β β' : PathComponentBasepoints B)
     (𝓕 : DGLocalSystemFamily.{max u w v} β R) (c : ZerothHomotopy B) :
@@ -311,7 +322,7 @@ theorem changeBasepointsRoundTrip_app (β β' : PathComponentBasepoints B)
         (pullbackBasepointChangeIdApp.{u, w, v} R 𝓕 c).hom :=
   (rfl)
 
-/-- **Independence of the chosen basepoints**: the round trip of the change of chosen basepoints is
+/-- *Independence of the chosen basepoints*: the round trip of the change of chosen basepoints is
 a quasi-isomorphism at every family and every path component. -/
 theorem isQuasiIso_changeBasepointsRoundTrip_app (β β' : PathComponentBasepoints B)
     (𝓕 : DGLocalSystemFamily.{max u w v} β R) (c : ZerothHomotopy B) :

@@ -14,52 +14,64 @@ public import TauCeti.AlgebraicTopology.TopologicalSimplex
 
 import TauCeti.Data.Set.Function
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fat realization of a semi-simplicial space
 
-A semi-simplicial space is a functor `X : SemiSimplexCategoryᵒᵖ ⥤ TopCat`: a space `Xₙ` for each
-`n` with face maps along the order embeddings `⦋m⦌ₛ ⟶ ⦋n⦌ₛ`, but no degeneracies. Its fat
-realization `‖X‖` is the quotient of the disjoint union `Σ n, Xₙ × Δⁿ` by the identifications
-`(X(f) x, t) ∼ (x, f_* t)` for every order embedding `f : ⦋m⦌ₛ ⟶ ⦋n⦌ₛ`, where `f_*` is the induced
-face inclusion of topological simplices (`SemiSimplexCategory.toTop`). This is a concrete model of
-the coend of `Xₘ × Δⁿ` over the semi-simplex category: `TauCeti.fatRealization.desc` and
-`TauCeti.fatRealization.hom_ext` are its universal property. A simplicial space has a fat
-realization through `SemiSimplexCategory.toSimplexCategory`, which forgets its degeneracies; this
-is the model of the classifying space of a topological groupoid built from the topological nerve.
+A semi-simplicial space is a functor
+$`X : \mathrm{SemiSimplexCategory}^{\mathrm{op}} \longrightarrow \mathrm{TopCat}`: a space $`X_n`
+for each $`n` with face maps along the order embeddings $`[m]_s \longrightarrow [n]_s`, but no
+degeneracies. Its fat realization $`\|X\|` is the quotient of the disjoint union
+$`\Sigma n, X_n \times \Delta^n` by the identifications $`(X(f)(x), t) \sim (x, f_*(t))` for every
+order embedding $`f : [m]_s \longrightarrow [n]_s`, where $`f_*` is the induced face inclusion of
+topological simplices ({forward}`SemiSimplexCategory.toTop`). This is a concrete model of the coend
+of $`X_m \times \Delta^n` over the semi-simplex category: {forward}`TauCeti.fatRealization.desc` and
+{forward}`TauCeti.fatRealization.hom_ext` are its universal property. A simplicial space has a fat
+realization through {name}`SemiSimplexCategory.toSimplexCategory`, which forgets its degeneracies;
+this is the model of the classifying space of a topological groupoid built from the topological
+nerve.
 
-This file constructs `TauCeti.fatRealization X` with its characteristic maps
-`TauCeti.fatRealization.ι X n : C(Xₙ × Δⁿ, ‖X‖)`, its universal property
-(`TauCeti.fatRealization.desc`, and `TauCeti.fatRealization.lift` for its underlying set), its
-quotient topology (`TauCeti.fatRealization.isOpen_iff`, `TauCeti.fatRealization.continuous_iff`)
-and its functoriality (`TauCeti.fatRealizationFunctor`). An augmentation `ε : X ⟶ const Z`
-induces the map `TauCeti.fatRealization.augment ε : ‖X‖ ⟶ Z` sending `[x, t]` to `ε x`. A family
-of maps `φ s : X ⟶ Y`, `s ∈ [0, 1]`, depending continuously on `s` in each level, induces a
-homotopy `TauCeti.fatRealization.homotopy` from `‖φ 0‖` to `‖φ 1‖`: since `[0, 1]` is locally
-compact, the product of `‖X‖` with `[0, 1]` is still a quotient of `Σ n, Xₙ × Δⁿ × [0, 1]`.
+This file constructs {forward_lean}`TauCeti.fatRealization X` with its characteristic maps
+$`\iota(X, n) : C(X_n \times \Delta^n, \|X\|)` ({forward}`TauCeti.fatRealization.ι`), its universal
+property ({forward}`TauCeti.fatRealization.desc`, and {forward}`TauCeti.fatRealization.lift` for its
+underlying set), its quotient topology ({forward}`TauCeti.fatRealization.isOpen_iff`,
+{forward}`TauCeti.fatRealization.continuous_iff`) and its functoriality
+({forward}`TauCeti.fatRealizationFunctor`). An augmentation
+$`\varepsilon : X \longrightarrow \operatorname{const}(Z)` induces the map
+$`\operatorname{augment}(\varepsilon) : \|X\| \longrightarrow Z`
+({forward}`TauCeti.fatRealization.augment`) sending $`[x, t]` to $`\varepsilon x`. A family of maps
+$`\varphi s : X \longrightarrow Y`, $`s \in [0, 1]`, depending continuously on $`s` in each level,
+induces a homotopy {forward}`TauCeti.fatRealization.homotopy` from $`\|\varphi 0\|` to
+$`\|\varphi 1\|`: since $`[0, 1]` is locally compact, the product of $`\|X\|` with $`[0, 1]` is
+still a quotient of $`\Sigma n, X_n \times \Delta^n \times [0, 1]`.
 
-For the topological simplices `SemiSimplexCategory.toTop.obj n`, the file also provides the
-barycentric coordinates (`SemiSimplexCategory.toTopWeights`), the boundary `∂Δⁿ`
-(`SemiSimplexCategory.toTopBoundary`) and carrier faces: every point of `Δⁿ` is the image under a
-unique face inclusion of a point off the boundary of that face
-(`SemiSimplexCategory.exists_toTop_map_eq`, `SemiSimplexCategory.eq_and_eq_of_toTop_map_eq`).
+For the topological simplices {forward_lean}`SemiSimplexCategory.toTop.obj n`, the file also
+provides the barycentric coordinates ({forward}`SemiSimplexCategory.toTopWeights`), the boundary
+$`\partial\Delta^n` ({forward}`SemiSimplexCategory.toTopBoundary`) and carrier faces: every point of
+$`\Delta^n` is the image under a unique face inclusion of a point off the boundary of that face
+({forward}`SemiSimplexCategory.exists_toTop_map_eq`,
+{forward}`SemiSimplexCategory.eq_and_eq_of_toTop_map_eq`).
 
-The main results are the open and closed restriction theorems. If `φ : Y ⟶ X` is levelwise an
-open (respectively closed) embedding and its image is closed under passing from a face back to the
-simplex, then `‖φ‖ : ‖Y‖ ⟶ ‖X‖` is an open (respectively closed) embedding
-(`TauCeti.fatRealization.isOpenEmbedding_map`, `TauCeti.fatRealization.isClosedEmbedding_map`).
-In particular, if the image of `φ` in each level is the preimage of a set `V ⊆ Z` under an
-augmentation, then `‖Y‖` is homeomorphic, through `‖φ‖`, to the subspace of `‖X‖` lying over `V`
-(`TauCeti.fatRealization.preimage_augment_eq_range_map`,
-`TauCeti.fatRealization.isOpenEmbedding_map_of_range_eq_preimage` and
-`TauCeti.fatRealization.isClosedEmbedding_map_of_range_eq_preimage`). For the nerve of a groupoid
-augmented by the orbit map to its coarse space, this identifies the preimage of a saturated open
-or closed set with the fat realization of the nerve of the restricted groupoid.
+The main results are the open and closed restriction theorems. If $`\varphi : Y \longrightarrow X`
+is levelwise an open (respectively closed) embedding and its image is closed under passing from a
+face back to the simplex, then $`\|\varphi\| : \|Y\| \longrightarrow \|X\|` is an open (respectively
+closed) embedding ({forward}`TauCeti.fatRealization.isOpenEmbedding_map`,
+{forward}`TauCeti.fatRealization.isClosedEmbedding_map`). In particular, if the image of $`\varphi`
+in each level is the preimage of a set $`V \subseteq Z` under an augmentation, then $`\|Y\|` is
+homeomorphic, through $`\|\varphi\|`, to the subspace of $`\|X\|` lying over $`V`
+({forward}`TauCeti.fatRealization.preimage_augment_eq_range_map`,
+{forward}`TauCeti.fatRealization.isOpenEmbedding_map_of_range_eq_preimage` and
+{forward}`TauCeti.fatRealization.isClosedEmbedding_map_of_range_eq_preimage`). For the nerve of a
+groupoid augmented by the orbit map to its coarse space, this identifies the preimage of a saturated
+open or closed set with the fat realization of the nerve of the restricted groupoid.
 
 ## References
 
-* G. Segal, *Categories and cohomology theories*, Topology **13** (1974), 293–312, Appendix A.
-* J. Ebert and O. Randal-Williams, *Semi-simplicial spaces*, Algebraic & Geometric Topology **19**
+* G. Segal, _Categories and cohomology theories_, Topology *13* (1974), 293–312, Appendix A.
+* J. Ebert and O. Randal-Williams, _Semi-simplicial spaces_, Algebraic & Geometric Topology *19*
   (2019), 2099–2150, §1.2.
 -/
 
@@ -71,12 +83,12 @@ universe u
 
 namespace SemiSimplexCategory
 
-/-- The functor sending `⦋n⦌ₛ` to the topological `n`-simplex and an order embedding to the
+/-- The functor sending $`[n]_s` to the topological $`n`-simplex and an order embedding to the
 induced face inclusion of topological simplices. -/
 @[expose] def toTop : SemiSimplexCategory ⥤ TopCat.{u} :=
   toSimplexCategory ⋙ SimplexCategory.toTop
 
-/-- The topological simplex of `⦋n⦌ₛ` is that of `⦋n⦌`. -/
+/-- The topological simplex of $`[n]_s` is that of $`[n]`. -/
 theorem toTop_obj (n : SemiSimplexCategory) :
     toTop.{u}.obj n = SimplexCategory.toTop.obj (toSimplexCategory.obj n) :=
   (rfl)
@@ -115,12 +127,12 @@ theorem toTop_map_down (f : m ⟶ n) (t : toTop.{u}.obj m) :
   -- `toTop` is `SimplexCategory.toTop`, the universe lift of `StdSimplex.map`.
   (rfl)
 
-/-- The barycentric coordinates of a point of the topological simplex `Δⁿ`, indexed by its
-`n + 1` vertices. -/
+/-- The barycentric coordinates of a point of the topological simplex $`\Delta^n`, indexed by its
+$`n + 1` vertices. -/
 def toTopWeights (t : toTop.{u}.obj n) : Fin (n.len + 1) →₀ ℝ :=
   t.down.weights
 
-/-- The barycentric coordinates of a point of `Δⁿ` are those of the underlying point of the
+/-- The barycentric coordinates of a point of $`\Delta^n` are those of the underlying point of the
 standard simplex. -/
 theorem toTopWeights_def (t : toTop.{u}.obj n) : toTopWeights t = t.down.weights :=
   (rfl)
@@ -146,12 +158,12 @@ theorem toTopWeights_toTop_map (f : m ⟶ n) (t : toTop.{u}.obj m) :
     toTopWeights (toTop.map f t) = (toTopWeights t).mapDomain (homEquiv f) :=
   (congrArg StdSimplex.weights (toTop_map_down f t)).trans (StdSimplex.weights_map _ _)
 
-/-- The boundary `∂Δⁿ` of the topological simplex `Δⁿ`: the points with a vanishing barycentric
-coordinate, that is, the union of the proper faces of `Δⁿ`. -/
+/-- The boundary $`\partial\Delta^n` of the topological simplex $`\Delta^n`: the points with a
+vanishing barycentric coordinate, that is, the union of the proper faces of $`\Delta^n`. -/
 def toTopBoundary (n : SemiSimplexCategory) : Set (toTop.{u}.obj n) :=
   {t | ∃ i, toTopWeights t i = 0}
 
-/-- A point lies on `∂Δⁿ` exactly when one of its barycentric coordinates vanishes. -/
+/-- A point lies on $`\partial\Delta^n` exactly when one of its barycentric coordinates vanishes. -/
 theorem mem_toTopBoundary_iff {t : toTop.{u}.obj n} :
     t ∈ toTopBoundary n ↔ ∃ i, toTopWeights t i = 0 :=
   Iff.rfl
@@ -164,8 +176,8 @@ theorem isClosed_toTopBoundary (n : SemiSimplexCategory) : IsClosed (toTopBounda
   exact isClosed_iUnion_of_finite fun i ↦ isClosed_eq (continuous_toTopWeights_apply i)
     continuous_const
 
-/-- A point of `Δⁿ` lies off the boundary exactly when all `n + 1` of its barycentric coordinates
-are nonzero. -/
+/-- A point of $`\Delta^n` lies off the boundary exactly when all $`n + 1` of its barycentric
+coordinates are nonzero. -/
 theorem notMem_toTopBoundary_iff {t : toTop.{u}.obj n} :
     t ∉ toTopBoundary n ↔ #(toTopWeights t).support = n.len + 1 := by
   have := Finset.card_eq_iff_eq_univ (toTopWeights t).support
@@ -173,12 +185,12 @@ theorem notMem_toTopBoundary_iff {t : toTop.{u}.obj n} :
   rw [this, Finset.eq_univ_iff_forall]
   simp [toTopBoundary]
 
-/-- A point of `Δⁿ` has at most `n + 1` nonzero barycentric coordinates. -/
+/-- A point of $`\Delta^n` has at most $`n + 1` nonzero barycentric coordinates. -/
 theorem card_support_toTopWeights_le (t : toTop.{u}.obj n) :
     #(toTopWeights t).support ≤ n.len + 1 :=
   (Finset.card_le_univ _).trans (by simp)
 
-/-- A point of `Δⁿ` lies on the boundary exactly when fewer than `n + 1` of its barycentric
+/-- A point of $`\Delta^n` lies on the boundary exactly when fewer than $`n + 1` of its barycentric
 coordinates are nonzero. -/
 theorem mem_toTopBoundary_iff_card_lt {t : toTop.{u}.obj n} :
     t ∈ toTopBoundary n ↔ #(toTopWeights t).support < n.len + 1 := by
@@ -202,7 +214,7 @@ theorem isClosedEmbedding_toTop_map (f : m ⟶ n) : IsClosedEmbedding (toTop.{u}
   (toTop.map f).hom.continuous.isClosedEmbedding (toTop_map_injective f)
 
 open scoped Simplicial in
-/-- **Carrier faces.** Every point of a topological simplex is the image, under a face inclusion,
+/-- *Carrier faces.* Every point of a topological simplex is the image, under a face inclusion,
 of a point off the boundary of that face: the face spanned by its nonzero barycentric
 coordinates. -/
 theorem exists_toTop_map_eq (t : toTop.{u}.obj n) :
@@ -220,8 +232,8 @@ theorem exists_toTop_map_eq (t : toTop.{u}.obj n) :
   exact Finsupp.mem_support_iff.1 ((toTopWeights t).support.orderEmbOfFin_mem hk i)
     ((StdSimplex.weights_comap_apply t.down he i).symm.trans hi)
 
-/-- **Uniqueness of carrier faces, dimension.** If a point of `Δⁿ` is the image of points off the
-boundaries of two faces, the two faces have the same dimension. -/
+/-- *Uniqueness of carrier faces, dimension.* If a point of $`\Delta^n` is the image of points off
+the boundaries of two faces, the two faces have the same dimension. -/
 theorem eq_of_toTop_map_eq {a b : SemiSimplexCategory} {f : a ⟶ n} {g : b ⟶ n}
     {s : toTop.{u}.obj a} {s' : toTop.{u}.obj b} (hs : s ∉ toTopBoundary a)
     (hs' : s' ∉ toTopBoundary b) (h : toTop.map f s = toTop.map g s') : a = b := by
@@ -230,8 +242,8 @@ theorem eq_of_toTop_map_eq {a b : SemiSimplexCategory} {f : a ⟶ n} {g : b ⟶ 
     notMem_toTopBoundary_iff.1 hs'] at this
   exact SemiSimplexCategory.ext (by omega)
 
-/-- **Uniqueness of carrier faces.** If a point of `Δⁿ` is the image of points off the boundary of
-`Δᵐ` under two face inclusions, the face inclusions and the points coincide. -/
+/-- *Uniqueness of carrier faces.* If a point of $`\Delta^n` is the image of points off the boundary
+of $`\Delta^m` under two face inclusions, the face inclusions and the points coincide. -/
 theorem eq_and_eq_of_toTop_map_eq {f g : m ⟶ n} {s s' : toTop.{u}.obj m}
     (hs : s ∉ toTopBoundary m) (hs' : s' ∉ toTopBoundary m) (h : toTop.map f s = toTop.map g s') :
     f = g ∧ s = s' := by
@@ -255,21 +267,24 @@ open SemiSimplexCategory (toTop)
 
 variable (X : SemiSimplexCategoryᵒᵖ ⥤ TopCat.{u})
 
-/-- The face identifications `(X(f) x, t) ∼ (x, f_* t)` on `Σ n, Xₙ × Δⁿ`. -/
+/-- The face identifications $`(X(f)(x), t) \sim (x, f_*(t))` on $`\Sigma n, X_n \times \Delta^n`.
+-/
 private inductive FatRealizationRel :
     (Σ n : SemiSimplexCategory, X.obj (op n) × toTop.{u}.obj n) →
       (Σ n : SemiSimplexCategory, X.obj (op n) × toTop.{u}.obj n) → Prop
   | mk {m n : SemiSimplexCategory} (f : m ⟶ n) (x : X.obj (op n)) (t : toTop.{u}.obj m) :
       FatRealizationRel ⟨m, X.map f.op x, t⟩ ⟨n, x, toTop.map f t⟩
 
-/-- The fat realization `‖X‖` of a semi-simplicial space `X`: the quotient of `Σ n, Xₙ × Δⁿ` by
-the identifications `(X(f) x, t) ∼ (x, f_* t)` along the face maps, with the quotient topology. -/
+/-- The fat realization $`\|X\|` of a semi-simplicial space {lean}`X`: the quotient of
+$`\Sigma n, X_n \times \Delta^n` by the identifications $`(X(f)(x), t) \sim (x, f_*(t))` along the
+face maps, with the quotient topology. -/
 def fatRealization : TopCat.{u} :=
   TopCat.of (Quot (FatRealizationRel X))
 
 namespace fatRealization
 
-/-- The characteristic map `Xₙ × Δⁿ → ‖X‖` of level `n` of the fat realization. -/
+/-- The characteristic map $`X_n \times \Delta^n \to \|X\|` of level {lean}`n` of the fat
+realization. -/
 def ι (n : SemiSimplexCategory) : C(X.obj (op n) × toTop.{u}.obj n, fatRealization X) :=
   ⟨fun p ↦ Quot.mk (FatRealizationRel X) ⟨n, p⟩, continuous_quot_mk.comp continuous_sigmaMk⟩
 
@@ -284,7 +299,7 @@ theorem ι_jointly_surjective (p : fatRealization X) : ∃ n x t, ι X n (x, t) 
   induction p using Quot.ind with
   | mk p => exact ⟨p.1, p.2.1, p.2.2, rfl⟩
 
-/-- The fat realization carries the quotient topology of `Σ n, Xₙ × Δⁿ`. -/
+/-- The fat realization carries the quotient topology of $`\Sigma n, X_n \times \Delta^n`. -/
 theorem isQuotientMap_sigma :
     IsQuotientMap fun p : Σ n : SemiSimplexCategory, X.obj (op n) × toTop.{u}.obj n ↦
       ι X p.1 p.2 :=
@@ -325,7 +340,8 @@ variable {X} {Z : Sort*} (g : ∀ n, X.obj (op n) × toTop.{u}.obj n → Z)
     g m (X.map f.op x, t) = g n (x, toTop.map f t))
 
 /-- The universal property of the underlying set of the fat realization: functions on the sets
-`Xₙ × Δⁿ` compatible with the face identifications descend to a function on `‖X‖`. -/
+$`X_n \times \Delta^n` compatible with the face identifications descend to a function on $`\|X\|`.
+-/
 def lift : fatRealization X → Z :=
   Quot.lift (fun p ↦ g p.1 p.2) (by rintro _ _ ⟨f, x, t⟩; exact hg f x t)
 
@@ -342,8 +358,8 @@ variable {X} {Z : Type*} [TopologicalSpace Z] (g : ∀ n, C(X.obj (op n) × toTo
   (hg : ∀ ⦃m n : SemiSimplexCategory⦄ (f : m ⟶ n) (x : X.obj (op n)) (t : toTop.{u}.obj m),
     g m (X.map f.op x, t) = g n (x, toTop.map f t))
 
-/-- The universal property of the fat realization: continuous maps `Xₙ × Δⁿ → Z` compatible with
-the face identifications descend to a continuous map `‖X‖ → Z`. -/
+/-- The universal property of the fat realization: continuous maps $`X_n \times \Delta^n \to Z`
+compatible with the face identifications descend to a continuous map $`\|X\| \to Z`. -/
 def desc : C(fatRealization X, Z) where
   toFun := lift (fun n ↦ g n) hg
   continuous_toFun := continuous_quot_lift _ (continuous_sigma fun n ↦ (g n).continuous)
@@ -396,7 +412,9 @@ section Augment
 
 variable {X} {Z : TopCat.{u}}
 
-/-- The map `‖X‖ ⟶ Z` induced by an augmentation `ε : X ⟶ const Z`, sending `[x, t]` to `ε x`. -/
+/-- The map $`\|X\| \longrightarrow Z` induced by an augmentation
+$`\varepsilon : X \longrightarrow \operatorname{const}(Z)`, sending $`[x, t]` to $`\varepsilon x`.
+-/
 def augment (ε : X ⟶ (Functor.const _).obj Z) : fatRealization X ⟶ Z :=
   TopCat.ofHom <| desc (Z := Z) (fun n ↦ (ε.app (op n)).hom.comp ContinuousMap.fst) <| by
     intro m n f x t
@@ -419,8 +437,8 @@ theorem isQuotientMap_augment (ε : X ⟶ (Functor.const _).obj Z) (n : SemiSimp
     funext fun x ↦ augment_ι ε n x t
   exact IsQuotientMap.of_comp hj (augment ε).hom.continuous (heq.symm ▸ hε)
 
-/-- The augmentation of `‖X‖` induced by `ε` restricts along `‖φ‖` to the augmentation of `‖Y‖`
-induced by `φ ≫ ε`. -/
+/-- The augmentation of $`\|X\|` induced by {lean}`ε` restricts along $`\|\varphi\|` to the
+augmentation of $`\|Y\|` induced by $`\varphi \gg \varepsilon`. -/
 @[reassoc (attr := simp)]
 theorem map_comp_augment {Y : SemiSimplexCategoryᵒᵖ ⥤ TopCat.{u}} (φ : Y ⟶ X)
     (ε : X ⟶ (Functor.const _).obj Z) : map φ ≫ augment ε = augment (φ ≫ ε) := by
@@ -432,9 +450,9 @@ section Homotopy
 
 variable {X} {Y : SemiSimplexCategoryᵒᵖ ⥤ TopCat.{u}}
 
-/-- A family `φ s : X ⟶ Y` of maps of semi-simplicial spaces, indexed by `s ∈ [0, 1]` and
-continuous jointly in `s` and the point in each level, induces the homotopy
-`(s, [x, t]) ↦ [φ s x, t]` from `‖φ 0‖` to `‖φ 1‖`. -/
+/-- A family $`\varphi s : X \longrightarrow Y` of maps of semi-simplicial spaces, indexed by
+$`s \in [0, 1]` and continuous jointly in $`s` and the point in each level, induces the homotopy
+$`(s, [x, t]) \mapsto [\varphi s x, t]` from $`\|\varphi 0\|` to $`\|\varphi 1\|`. -/
 def homotopy (φ : unitInterval → (X ⟶ Y))
     (hφ : ∀ n : SemiSimplexCategory,
       Continuous fun p : unitInterval × X.obj (op n) ↦ (φ p.1).app (op n) p.2) :
@@ -467,7 +485,8 @@ section Restriction
 
 variable {X} {Y : SemiSimplexCategoryᵒᵖ ⥤ TopCat.{u}} (φ : Y ⟶ X)
 
-/-- The points of `‖X‖` in the image of `‖φ‖` are those of the form `[φ y, t]`. -/
+/-- The points of $`\|X\|` in the image of $`\|\varphi\|` are those of the form $`[\varphi y, t]`.
+-/
 theorem range_map :
     range (map φ) = {p | ∃ n y t, ι X n (φ.app (op n) y, t) = p} := by
   ext p
@@ -478,7 +497,7 @@ theorem range_map :
   · rintro ⟨n, y, t, rfl⟩
     exact ⟨ι Y n (y, t), rfl⟩
 
-/-- If a simplex of `X` lies in the image of `φ`, so does each of its faces. -/
+/-- If a simplex of {lean}`X` lies in the image of {lean}`φ`, so does each of its faces. -/
 private theorem map_mem_range {m n : SemiSimplexCategoryᵒᵖ} (f : m ⟶ n) {x : X.obj m}
     (hx : x ∈ range (φ.app m)) : X.map f x ∈ range (φ.app n) := by
   obtain ⟨y, rfl⟩ := hx
@@ -493,7 +512,7 @@ variable {φ} (hinj : ∀ n, Function.Injective (φ.app n))
 include hinj hsat
 
 open scoped Classical in
-/-- A partial inverse of `‖φ‖`, defined on the points `[φ y, t]`. -/
+/-- A partial inverse of $`\|\varphi\|`, defined on the points $`[\varphi y, t]`. -/
 private def partialInv : fatRealization X → Option (fatRealization Y) :=
   Quot.lift
     (fun p ↦ if hx : p.2.1 ∈ range (φ.app (op p.1)) then some (ι Y p.1 (hx.choose, p.2.2))
@@ -532,13 +551,14 @@ private theorem exists_eq_of_partialInv_eq_some {n : SemiSimplexCategory} {x : X
   split_ifs at h with hx
   exact ⟨hx.choose, hx.choose_spec, Option.some.inj h⟩
 
-/-- If `φ : Y ⟶ X` is levelwise injective and a simplex of `X` lies in the image of `φ` whenever
-one of its faces does, then `‖φ‖ : ‖Y‖ ⟶ ‖X‖` is injective. -/
+/-- If $`\varphi : Y \longrightarrow X` is levelwise injective and a simplex of {lean}`X` lies in
+the image of {lean}`φ` whenever one of its faces does, then
+$`\|\varphi\| : \|Y\| \longrightarrow \|X\|` is injective. -/
 theorem map_injective : Function.Injective (map φ) := fun q q' h ↦ Option.some.inj <| by
   rw [← partialInv_map hinj hsat q, ← partialInv_map hinj hsat q', h]
 
-/-- Under the same hypotheses, the preimage in level `n` of the image of `W ⊆ ‖Y‖` under `‖φ‖`
-is the image under `φ × id` of the preimage of `W`. -/
+/-- Under the same hypotheses, the preimage in level {lean}`n` of the image of $`W \subseteq \|Y\|`
+under $`\|\varphi\|` is the image under $`\varphi \times id` of the preimage of {lean}`W`. -/
 private theorem preimage_ι_image_map (W : Set (fatRealization Y)) (n : SemiSimplexCategory) :
     ι X n ⁻¹' (map φ '' W) = Prod.map (φ.app (op n)) id '' (ι Y n ⁻¹' W) := by
   ext ⟨x, t⟩
@@ -557,9 +577,10 @@ end PartialInv
 
 variable {φ}
 
-/-- **Open restriction.** If `φ : Y ⟶ X` is levelwise an open embedding and a simplex of `X` lies
-in the image of `φ` whenever one of its faces does, then `‖φ‖ : ‖Y‖ ⟶ ‖X‖` is an open embedding:
-`‖Y‖` is an open subspace of `‖X‖`, with the quotient topology of its own fat realization. -/
+/-- *Open restriction.* If $`\varphi : Y \longrightarrow X` is levelwise an open embedding and a
+simplex of {lean}`X` lies in the image of {lean}`φ` whenever one of its faces does, then
+$`\|\varphi\| : \|Y\| \longrightarrow \|X\|` is an open embedding: $`\|Y\|` is an open subspace of
+$`\|X\|`, with the quotient topology of its own fat realization. -/
 theorem isOpenEmbedding_map (hφ : ∀ n, IsOpenEmbedding (φ.app n))
     (hsat : ∀ ⦃m n : SemiSimplexCategoryᵒᵖ⦄ (f : m ⟶ n) (x : X.obj m),
       X.map f x ∈ range (φ.app n) → x ∈ range (φ.app m)) :
@@ -572,10 +593,10 @@ theorem isOpenEmbedding_map (hφ : ∀ n, IsOpenEmbedding (φ.app n))
   rw [preimage_ι_image_map hinj hsat]
   exact ((hφ (op n)).prodMap .id).isOpenMap _ (hW n)
 
-/-- **Closed restriction.** If `φ : Y ⟶ X` is levelwise a closed embedding and a simplex of `X`
-lies in the image of `φ` whenever one of its faces does, then `‖φ‖ : ‖Y‖ ⟶ ‖X‖` is a closed
-embedding: `‖Y‖` is a closed subspace of `‖X‖`, with the quotient topology of its own fat
-realization. -/
+/-- *Closed restriction.* If $`\varphi : Y \longrightarrow X` is levelwise a closed embedding and a
+simplex of {lean}`X` lies in the image of {lean}`φ` whenever one of its faces does, then
+$`\|\varphi\| : \|Y\| \longrightarrow \|X\|` is a closed embedding: $`\|Y\|` is a closed subspace of
+$`\|X\|`, with the quotient topology of its own fat realization. -/
 theorem isClosedEmbedding_map (hφ : ∀ n, IsClosedEmbedding (φ.app n))
     (hsat : ∀ ⦃m n : SemiSimplexCategoryᵒᵖ⦄ (f : m ⟶ n) (x : X.obj m),
       X.map f x ∈ range (φ.app n) → x ∈ range (φ.app m)) :
@@ -590,8 +611,8 @@ theorem isClosedEmbedding_map (hφ : ∀ n, IsClosedEmbedding (φ.app n))
 
 variable {Z : TopCat.{u}} (ε : X ⟶ (Functor.const _).obj Z) {V : Set Z}
 
-/-- If the image of `φ` in every level is the preimage of `V` under an augmentation `ε`, then the
-part of `‖X‖` lying over `V` is exactly the image of `‖Y‖`. -/
+/-- If the image of {lean}`φ` in every level is the preimage of {lean}`V` under an augmentation
+{lean}`ε`, then the part of $`\|X\|` lying over {lean}`V` is exactly the image of $`\|Y\|`. -/
 theorem preimage_augment_eq_range_map (hrange : ∀ n, range (φ.app n) = ε.app n ⁻¹' V) :
     augment ε ⁻¹' V = range (map φ) := by
   ext p
@@ -605,8 +626,8 @@ theorem preimage_augment_eq_range_map (hrange : ∀ n, range (φ.app n) = ε.app
     rw [mem_preimage, ← ConcreteCategory.comp_apply, map_comp_augment, augment_ι]
     exact (hrange (op n)).subset ⟨y, rfl⟩
 
-/-- If the image of `φ` in every level is the preimage of a set under an augmentation, then a
-simplex lies in the image of `φ` whenever one of its faces does. -/
+/-- If the image of {lean}`φ` in every level is the preimage of a set under an augmentation, then a
+simplex lies in the image of {lean}`φ` whenever one of its faces does. -/
 private theorem mem_range_of_map_mem_range (hrange : ∀ n, range (φ.app n) = ε.app n ⁻¹' V)
     ⦃m n : SemiSimplexCategoryᵒᵖ⦄ (f : m ⟶ n) (x : X.obj m)
     (hx : X.map f x ∈ range (φ.app n)) : x ∈ range (φ.app m) := by
@@ -614,16 +635,16 @@ private theorem mem_range_of_map_mem_range (hrange : ∀ n, range (φ.app n) = �
   rw [hrange]
   simpa using hx
 
-/-- If `φ` is levelwise an open embedding whose image is the preimage of `V` under an augmentation
-`ε`, then `‖φ‖` is an open embedding; by `preimage_augment_eq_range_map` its image is the part of
-`‖X‖` lying over `V`. -/
+/-- If {lean}`φ` is levelwise an open embedding whose image is the preimage of {lean}`V` under an
+augmentation {lean}`ε`, then $`\|\varphi\|` is an open embedding; by
+{name}`preimage_augment_eq_range_map` its image is the part of $`\|X\|` lying over {lean}`V`. -/
 theorem isOpenEmbedding_map_of_range_eq_preimage (hφ : ∀ n, IsOpenEmbedding (φ.app n))
     (hrange : ∀ n, range (φ.app n) = ε.app n ⁻¹' V) : IsOpenEmbedding (map φ) :=
   isOpenEmbedding_map hφ (mem_range_of_map_mem_range ε hrange)
 
-/-- If `φ` is levelwise a closed embedding whose image is the preimage of `V` under an
-augmentation `ε`, then `‖φ‖` is a closed embedding; by `preimage_augment_eq_range_map` its image
-is the part of `‖X‖` lying over `V`. -/
+/-- If {lean}`φ` is levelwise a closed embedding whose image is the preimage of {lean}`V` under an
+augmentation {lean}`ε`, then $`\|\varphi\|` is a closed embedding; by
+{name}`preimage_augment_eq_range_map` its image is the part of $`\|X\|` lying over {lean}`V`. -/
 theorem isClosedEmbedding_map_of_range_eq_preimage (hφ : ∀ n, IsClosedEmbedding (φ.app n))
     (hrange : ∀ n, range (φ.app n) = ε.app n ⁻¹' V) : IsClosedEmbedding (map φ) :=
   isClosedEmbedding_map hφ (mem_range_of_map_mem_range ε hrange)

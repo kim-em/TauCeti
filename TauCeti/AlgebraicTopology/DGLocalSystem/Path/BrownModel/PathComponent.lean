@@ -6,45 +6,51 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's theorem over a path component of an arbitrary base
 
-Let `M` be a Brown model at a point `b` of a space `B` (`TauCeti.BrownModel`) and `p : E → B` a
-map. Brown's theorem says that the fibration comparison followed by the projection `E' → E`,
+Let $`M` be a Brown model at a point $`b` of a space $`B` ({name}`TauCeti.BrownModel`) and
+$`p : E \to B` a map. Brown's theorem says that the fibration comparison followed by the projection
+$`E' \to E`,
 
-`C_*(F'_b) ⊗_{C_*(Ω_b B)} K_m → C_*(E') → C_*(E)`,
+$`C_*(F'_b) \otimes_{C_*(\Omega_b B)} K_m \to C_*(E') \to C_*(E)`,
 
-from the twisted complex of `M` with coefficients in the DG local system of `p` to the chains on
-`E`, is a quasi-isomorphism. A Brown model only sees the path component of its base point, and
-Brown's theorem holds with no connectivity hypothesis on `B` for every map whose range lies in the
-path component of `b`
-(`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`).
+from the twisted complex of $`M` with coefficients in the DG local system of $`p` to the chains on
+$`E`, is a quasi-isomorphism. A Brown model only sees the path component of its base point, and
+Brown's theorem holds with no connectivity hypothesis on $`B` for every map whose range lies in the
+path component of $`b`
+({name}`TauCeti.BrownModel.quasiIso_projFibrationComparisonCochainMap_of_mem_pathComponent`).
 
 For a base that is not path connected, this is Brown's theorem one path component at a time, with a
-Brown model at a base point of each component. For an arbitrary map `p : E → B`, every point of the
-fibre `F'_b` lies over the path component of `b`, so `F'_b` is also the fibre of the restriction of
-`p` to the part `p ⁻¹' pathComponent b` of the total space over that component
-(`TauCeti.MooreReplacement.Fiber.preimagePathComponentHomeomorph`). Hence the twisted complex of a
-Brown model at `b`, with coefficients in the DG local system of `p`, computes the homology of that
-part (`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent`), and the isomorphism is
-induced by the fibration comparison of `p` itself
-(`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap`). Neither `B`
-nor `E` need be path connected.
+Brown model at a base point of each component. For an arbitrary map $`p : E \to B`, every point of
+the fibre $`F'_b` lies over the path component of $`b`, so $`F'_b` is also the fibre of the
+restriction of $`p` to the part $`p^{-1}(\operatorname{pathComponent}(b))` of the total space over
+that component ({name}`TauCeti.MooreReplacement.Fiber.preimagePathComponentHomeomorph`). Hence the
+twisted complex of a Brown model at $`b`, with coefficients in the DG local system of $`p`, computes
+the homology of that part ({forward}`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent`),
+and the isomorphism is induced by the fibration comparison of $`p` itself
+({forward}`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap`).
+Neither $`B` nor $`E` need be path connected.
 
 ## Main results
 
-In the namespace `TauCeti.BrownModel`:
+In the namespace {name}`TauCeti.BrownModel`:
 
-* `fibrationHomologyIsoPreimagePathComponent`: for every map `p : E → B`, the homology of the
-  twisted complex of a Brown model at `b` with coefficients in the DG local system of `p` is the
-  homology of `p ⁻¹' pathComponent b`.
-* `fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap`: read in `E`, that isomorphism is
-  induced by the fibration comparison of `p` followed by the projection `E' → E`.
+* {forward (full := TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent)}`fibrationHomologyIsoPreimagePathComponent`:
+  for every map $`p : E \to B`, the homology of the twisted complex of a Brown model at $`b` with
+  coefficients in the DG local system of $`p` is the homology of
+  $`p^{-1}(\operatorname{pathComponent}(b))`.
+* {forward (full := TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap)}`fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap`:
+  read in $`E`, that isomorphism is induced by the fibration comparison of $`p` followed by the
+  projection $`E' \to E`.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2 (Theorem 7.2.1).
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
@@ -68,13 +74,13 @@ section Preimage
 
 variable (p : C(E, B))
 
-/-- The inclusion into `E` of the part `p ⁻¹' pathComponent b` of the total space over the path
-component of `b`. -/
+/-- The inclusion into {lean}`E` of the part {lean}`p ⁻¹' pathComponent b` of the total space over
+the path component of {lean}`b`. -/
 private abbrev preimageIncl : C(p ⁻¹' pathComponent b, E) :=
   ⟨Subtype.val, continuous_subtypeVal⟩
 
-/-- The restriction of `p` to the part of `E` over the path component of `b` has a DG local system
-at `b` quasi-isomorphic to that of `p`, by the inclusion. -/
+/-- The restriction of {lean}`p` to the part of {lean}`E` over the path component of {lean}`b` has a
+DG local system at {lean}`b` quasi-isomorphic to that of {lean}`p`, by the inclusion. -/
 private theorem quasiIso_coefficientCochainComplexMap_preimageIncl {P : Type} {ind : P → ℤ}
     (M : BrownModel B b H R P ind) :
     QuasiIso (M.cocycle.coefficientCochainComplexMap _ _
@@ -85,8 +91,8 @@ private theorem quasiIso_coefficientCochainComplexMap_preimageIncl {P : Type} {i
         (fibrationLocalSystemMap_apply R _ rfl x).trans
           (by rw [← Fiber.toContinuousMap_preimagePathComponentHomeomorph]; rfl))
 
-/-- The restriction of `p` to the part of `E` over the path component of `b` satisfies Brown's
-theorem. -/
+/-- The restriction of {lean}`p` to the part of {lean}`E` over the path component of {lean}`b`
+satisfies Brown's theorem. -/
 private theorem quasiIso_projFibrationComparisonCochainMap_preimageIncl {P : Type}
     {ind : P → ℤ} (M : BrownModel B b H R P ind) :
     QuasiIso (M.projFibrationComparisonCochainMap (p.comp (preimageIncl p (b := b)))) :=
@@ -94,13 +100,14 @@ private theorem quasiIso_projFibrationComparisonCochainMap_preimageIncl {P : Typ
 
 variable {P : Type} {ind : P → ℤ} (M : BrownModel B b H R P ind)
 
-/-- **Brown's theorem over a path component of an arbitrary base.** For every map `p : E → B` and
-every Brown model `M` at `b`, the homology in degree `-n` of the twisted complex of `M` with
-coefficients in the DG local system `C_*(F'_b)` of `p` is the cubical singular homology `H_n` of
-the part `p ⁻¹' pathComponent b` of the total space over the path component of `b`. Neither `B`
-nor `E` need be path connected. Through the inclusion of that part into `E`, it is induced by the
-fibration comparison of `p` followed by the projection `E' → E`
-(`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap`). -/
+/-- *Brown's theorem over a path component of an arbitrary base.* For every map $`p : E \to B` and
+every Brown model {lean}`M` at {lean}`b`, the homology in degree $`-n` of the twisted complex of
+{lean}`M` with coefficients in the DG local system $`C_*(F'_b)` of {lean}`p` is the cubical singular
+homology $`H_n` of the part {lean}`p ⁻¹' pathComponent b` of the total space over the path component
+of {lean}`b`. Neither {lean}`B` nor {lean}`E` need be path connected. Through the inclusion of that
+part into {lean}`E`, it is induced by the fibration comparison of {lean}`p` followed by the
+projection $`E' \to E`
+({forward}`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap`). -/
 def fibrationHomologyIsoPreimagePathComponent (n : ℕ) :
     (M.cocycle.coefficientCochainComplex
         (cubicalChainModule_isDGRightModule (Fiber p b) (MooreLoopSpace B b) R)).homology (-n) ≅
@@ -111,10 +118,10 @@ def fibrationHomologyIsoPreimagePathComponent (n : ℕ) :
     (fibrationLocalSystemMap R (b := b) (p' := p) (preimageIncl p (b := b)) rfl)) (-n)).symm ≪≫
       M.fibrationHomologyIso (p.comp (preimageIncl p (b := b))) n
 
-/-- **The isomorphism of Brown's theorem over a path component, read in `E`.** Followed by the map
-in homology induced by the inclusion of `p ⁻¹' pathComponent b` into `E`, the isomorphism
-`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent` is the map induced by the fibration
-comparison of `p` followed by the projection `E' → E`. -/
+/-- *The isomorphism of Brown's theorem over a path component, read in {lean}`E`.* Followed by the
+map in homology induced by the inclusion of {lean}`p ⁻¹' pathComponent b` into {lean}`E`, the
+isomorphism {name}`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent` is the map induced
+by the fibration comparison of {lean}`p` followed by the projection $`E' \to E`. -/
 theorem fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap (n : ℕ) :
     (M.fibrationHomologyIsoPreimagePathComponent p n).hom ≫
         homologyMap ((normalizedCubicalChainComplex R).map

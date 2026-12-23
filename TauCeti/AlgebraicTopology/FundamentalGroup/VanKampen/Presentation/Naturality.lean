@@ -6,30 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Presentation.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of van Kampen cover presentations
 
 A continuous map carrying each member of one based family into a specified member of another,
-and the basepoint `x` to a point `y` common to the target members, induces a homomorphism
+and the basepoint $`x` to a point $`y` common to the target members, induces a homomorphism
 between the free products of their fundamental groups, built factorwise from
-`FundamentalGroup.mapOfEq`. This map preserves the overlap relations and hence descends to the
+{name}`FundamentalGroup.mapOfEq`. This map preserves the overlap relations and hence descends to the
 van Kampen presentation quotients, without cover or connectedness assumptions. Identity and
 composition laws make these quotient maps functorial, and they depend only on the restrictions
 of the map to the source members.
 
-For neighborhood covers with path-connected triple intersections, the presentation
-isomorphisms `TauCeti.vanKampenCoverQuotientEquiv` of
-`TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Presentation.Cover`, derived from the
-fundamental-groupoid gluing in `TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Cover`,
-commute with the induced map of ambient fundamental groups, in both directions. In particular,
-a refinement of such covers induces a bijective homomorphism of presentations, independent of
-the chosen index assignment, bundled as the isomorphism `TauCeti.vanKampenCoverRefinementEquiv`.
+For neighborhood covers with path-connected triple intersections, the presentation isomorphisms
+{name}`TauCeti.vanKampenCoverQuotientEquiv` of
+{module}`TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Presentation.Cover`, derived from the
+fundamental-groupoid gluing in {module}`TauCeti.AlgebraicTopology.FundamentalGroup.VanKampen.Cover`,
+commute with the induced map of ambient fundamental groups, in both directions. In particular, a
+refinement of such covers induces a bijective homomorphism of presentations, independent of the
+chosen index assignment, bundled as the isomorphism
+{forward}`TauCeti.vanKampenCoverRefinementEquiv`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 1.2, Theorem 1.20.
-* R. Brown, *Topology and Groupoids*, 3rd ed., Section 6.7.
+* A. Hatcher, _Algebraic Topology_, Section 1.2, Theorem 1.20.
+* R. Brown, _Topology and Groupoids_, 3rd ed., Section 6.7.
 -/
 
 public section
@@ -45,8 +49,8 @@ variable {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalS
   {x : X} {y : Y} (hx : ∀ i, x ∈ U i) (f : C(X, Y)) (r : ι → κ)
   (hf : ∀ i, MapsTo f (U i) (V (r i))) (hy : ∀ j, y ∈ V j) (hxy : f x = y)
 
-/-- The free-product map induced by a continuous map sending the basepoint `x` to `y` and an
-assignment of target members. -/
+/-- The free-product map induced by a continuous map sending the basepoint {lean}`x` to {lean}`y`
+and an assignment of target members. -/
 def vanKampenCoverFreeMap :
     Monoid.CoprodI (fun i ↦ FundamentalGroup (U i) ⟨x, hx i⟩) →*
       Monoid.CoprodI (fun j ↦ FundamentalGroup (V j) ⟨y, hy j⟩) :=
@@ -80,7 +84,7 @@ lemma vanKampenWideLift_comp_vanKampenCoverFreeMap :
   -- Both sides map the loop into `Y` by the restriction of `f` to `U i`.
   exact FundamentalGroup.mapOfEq_mapOfEq_eq_mapOfEq_mapOfEq (by ext; rfl) _ _ _ _ a
 
-/-- Pointwise form of `vanKampenWideLift_comp_vanKampenCoverFreeMap`. -/
+/-- Pointwise form of {name}`vanKampenWideLift_comp_vanKampenCoverFreeMap`. -/
 @[simp]
 lemma vanKampenWideLift_vanKampenCoverFreeMap
     (a : Monoid.CoprodI fun i ↦ FundamentalGroup (U i) ⟨x, hx i⟩) :
@@ -165,7 +169,7 @@ lemma vanKampenCoverFreeMap_comp :
   exact congrArg Monoid.CoprodI.of
     (FundamentalGroup.mapOfEq_mapOfEq_eq_mapOfEq (by ext; rfl) _ _ _ a)
 
-/-- Pointwise form of `vanKampenCoverFreeMap_comp`. -/
+/-- Pointwise form of {name}`vanKampenCoverFreeMap_comp`. -/
 @[simp]
 lemma vanKampenCoverFreeMap_vanKampenCoverFreeMap
     (a : Monoid.CoprodI fun i ↦ FundamentalGroup (U i) ⟨x, hx i⟩) :
@@ -231,7 +235,7 @@ lemma vanKampenCoverQuotientMap_comp :
   congr 1
   exact vanKampenCoverFreeMap_comp hx f r hf hy hxy g s hg hz hyz
 
-/-- Pointwise form of `vanKampenCoverQuotientMap_comp`. -/
+/-- Pointwise form of {name}`vanKampenCoverQuotientMap_comp`. -/
 @[simp]
 lemma vanKampenCoverQuotientMap_vanKampenCoverQuotientMap
     (a : (Monoid.CoprodI fun i ↦ FundamentalGroup (U i) ⟨x, hx i⟩) ⧸
@@ -260,7 +264,7 @@ lemma vanKampenCoverQuotientEquiv_naturality :
     MulEquiv.coe_toMonoidHom, vanKampenCoverQuotientEquiv_mk,
     vanKampenWideLift_vanKampenCoverFreeMap]
 
-/-- Pointwise form of `vanKampenCoverQuotientEquiv_naturality`. -/
+/-- Pointwise form of {name}`vanKampenCoverQuotientEquiv_naturality`. -/
 lemma vanKampenCoverQuotientEquiv_vanKampenCoverQuotientMap
     (a : (Monoid.CoprodI fun i ↦ FundamentalGroup (U i) ⟨x, hx i⟩) ⧸
       vanKampenCoverRelations U x hx) :
@@ -276,7 +280,7 @@ lemma vanKampenCoverQuotientMap_vanKampenCoverQuotientEquiv_symm (a : Fundamenta
   rw [MulEquiv.eq_symm_apply, vanKampenCoverQuotientEquiv_vanKampenCoverQuotientMap hx f r hf hy
     hxy hU hUt, MulEquiv.apply_symm_apply]
 
-/-- Homomorphism form of `vanKampenCoverQuotientMap_vanKampenCoverQuotientEquiv_symm`. -/
+/-- Homomorphism form of {name}`vanKampenCoverQuotientMap_vanKampenCoverQuotientEquiv_symm`. -/
 lemma vanKampenCoverQuotientEquiv_symm_naturality :
     (vanKampenCoverQuotientMap hx f r hf hy hxy).comp
         (vanKampenCoverQuotientEquiv (hx := hx) hU hUt).symm.toMonoidHom =
@@ -333,7 +337,7 @@ lemma vanKampenCoverRefinementEquiv_apply
   rw [vanKampenCoverRefinementEquiv, MulEquiv.ofBijective_apply]
 
 /-- The refinement isomorphism is the composite of the presentation isomorphisms of the two
-covers, so its inverse is the reverse composite. Any proof `hV` that the coarser family is a
+covers, so its inverse is the reverse composite. Any proof {lean}`hV` that the coarser family is a
 neighborhood cover may be used, since one always follows from the refinement. -/
 lemma vanKampenCoverRefinementEquiv_eq_trans
     {V : κ → Set X} (hy : ∀ j, x ∈ V j) (r : ι → κ) (hf : ∀ i, U i ⊆ V (r i))

@@ -7,49 +7,58 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Functoriality
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.HomotopyInvariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cohomology with values in a local system and homotopy equivalences of pairs
 
-A map of topological pairs `f : (X, A) ⟶ (Y, B)` whose ambient and subspace components are
-homotopy equivalences induces a quasi-isomorphism of relative singular cochains with values in a
-local system `L` on `Y` (`TopPair.quasiIso_directCochainComplexMap_of_homotopyEquiv`), hence
-isomorphisms `Hⁿ(Y, B; L) ≅ Hⁿ(X, A; f*L)` on relative cohomology in every degree
-(`TopPair.isIso_directCohomologyMap_of_homotopyEquiv`). The two homotopy inverses need not commute
-with the inclusions. In particular a homotopy inverse in the category of pairs suffices
-(`TopPair.isIso_directCohomologyMap_of_homotopyInverse`), and an isomorphism of pairs induces
-isomorphisms on relative cohomology (`TopPair.isIso_directCohomologyMap`). Neither
-pair needs to be a cofibration or to have the homotopy type of a CW pair, and no hypothesis is
-made on the fibres of `L`.
+A map of topological pairs $`f : (X, A) \longrightarrow (Y, B)` whose ambient and subspace
+components are homotopy equivalences induces a quasi-isomorphism of relative singular cochains with
+values in a local system $`L` on $`Y`
+({forward}`TopPair.quasiIso_directCochainComplexMap_of_homotopyEquiv`), hence isomorphisms
+$`H^n(Y, B; L) \cong H^n(X, A; f^*L)` on relative cohomology in every degree
+({forward}`TopPair.isIso_directCohomologyMap_of_homotopyEquiv`). The two homotopy inverses need not
+commute with the inclusions. In particular a homotopy inverse in the category of pairs suffices
+({forward}`TopPair.isIso_directCohomologyMap_of_homotopyInverse`), and an isomorphism of pairs
+induces isomorphisms on relative cohomology ({forward}`TopPair.isIso_directCohomologyMap`). Neither
+pair needs to be a cofibration or to have the homotopy type of a CW pair, and no hypothesis is made
+on the fibres of $`L`.
 
 The proof is the five lemma for relative cochains
-(`TopPair.quasiIso_directCochainComplexMap_of_quasiIso`), whose two inputs are absolute homotopy
-invariance (`ContinuousMap.HomotopyEquiv.isIso_cohomologyPullback`) for the ambient spaces, with
-values in `L`, and for the subspaces, with values in the restriction `L|B`. This is the
-cohomological counterpart of `TauCeti.LocalCoefficientSystem.isIso_relativeTwistedHomologyMap`,
-with values in `L` itself rather than in its dual.
+({name}`TopPair.quasiIso_directCochainComplexMap_of_quasiIso`), whose two inputs are absolute
+homotopy invariance ({name}`ContinuousMap.HomotopyEquiv.isIso_cohomologyPullback`) for the ambient
+spaces, with values in $`L`, and for the subspaces, with values in the restriction $`L|B`. This is
+the cohomological counterpart of
+{name (scope := "TauCeti.AlgebraicTopology.Singular.Twisted.Equivalence")}`TauCeti.LocalCoefficientSystem.isIso_relativeTwistedHomologyMap`,
+with values in $`L` itself rather than in its dual.
 
 It is one of the two inputs, with excision, of the comparison of the cellular cochain groups
-`Hⁿ(Xⁿ, Xⁿ⁻¹; L)` (`TauCeti.directCellularCochainGroup`) with the cohomology of the disks of the
-cells: a skeletal pair is first thickened, and the thickening is a homotopy equivalence of pairs
-(`TauCeti.isIso_directCohomologyMap_skeletonPairToNeighborhood`).
+$`H^n(X^n, X^{n-1}; L)`
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Cochains")}`TauCeti.directCellularCochainGroup`)
+with the cohomology of the disks of the cells: a skeletal pair is first thickened, and the
+thickening is a homotopy equivalence of pairs
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.SkeletonNeighborhood")}`TauCeti.isIso_directCohomologyMap_skeletonPairToNeighborhood`).
 
 ## Main results
 
-In the namespace `TopPair`:
+In the namespace {name}`TopPair`:
 
-* `quasiIso_directCochainComplexMap_of_homotopyEquiv`: a map of pairs whose components are homotopy
-  equivalences induces a quasi-isomorphism of relative cochains with values in a local system.
-* `isIso_directCohomologyMap_of_homotopyEquiv`: the same on relative cohomology.
-* `isIso_directCohomologyMap_of_homotopyInverse`: a homotopy inverse in the category of pairs
-  suffices.
-* `isIso_directCohomologyMap`: an isomorphism of pairs induces isomorphisms on
-  relative cohomology.
+* {forward (full := TopPair.quasiIso_directCochainComplexMap_of_homotopyEquiv)}`quasiIso_directCochainComplexMap_of_homotopyEquiv`:
+  a map of pairs whose components are homotopy equivalences induces a quasi-isomorphism of relative
+  cochains with values in a local system.
+* {forward (full := TopPair.isIso_directCohomologyMap_of_homotopyEquiv)}`isIso_directCohomologyMap_of_homotopyEquiv`:
+  the same on relative cohomology.
+* {forward (full := TopPair.isIso_directCohomologyMap_of_homotopyInverse)}`isIso_directCohomologyMap_of_homotopyInverse`:
+  a homotopy inverse in the category of pairs suffices.
+* {forward (full := TopPair.isIso_directCohomologyMap)}`isIso_directCohomologyMap`: an isomorphism
+  of pairs induces isomorphisms on relative cohomology.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H.
-* G. W. Whitehead, *Elements of Homotopy Theory*, GTM 61, Springer, 1978, Chapter VI.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H.
+* G. W. Whitehead, _Elements of Homotopy Theory_, GTM 61, Springer, 1978, Chapter VI.
 -/
 
 public section
@@ -65,9 +74,9 @@ namespace TopPair
 variable {R : Type u} [Ring R] {P Q : TopPair.{v}} (f : P ⟶ Q)
   (L : LocalCoefficientSystem.{u, v, max v w} R Q.fst)
 
-/-- **Relative cochains with values in a local system are invariant under homotopy equivalences
-of pairs.** A map of pairs whose ambient and subspace components are homotopy equivalences induces
-a quasi-isomorphism of relative cochains with values in `L`. No compatibility of the homotopy
+/-- *Relative cochains with values in a local system are invariant under homotopy equivalences
+of pairs.* A map of pairs whose ambient and subspace components are homotopy equivalences induces
+a quasi-isomorphism of relative cochains with values in {lean}`L`. No compatibility of the homotopy
 inverses with the inclusions is needed. -/
 theorem quasiIso_directCochainComplexMap_of_homotopyEquiv
     (e : ContinuousMap.HomotopyEquiv P.fst Q.fst) (eSub : ContinuousMap.HomotopyEquiv P.snd Q.snd)
@@ -79,9 +88,10 @@ theorem quasiIso_directCochainComplexMap_of_homotopyEquiv
   rw [heSub, TopCat.ofHom_hom] at hSub
   exact quasiIso_directCochainComplexMap_of_quasiIso f L
 
-/-- **Relative cohomology with values in a local system is invariant under homotopy equivalences
-of pairs.** A map of pairs `f : (X, A) ⟶ (Y, B)` whose ambient and subspace components are homotopy
-equivalences induces isomorphisms `Hⁿ(Y, B; L) ≅ Hⁿ(X, A; f*L)` in every degree. -/
+/-- *Relative cohomology with values in a local system is invariant under homotopy equivalences of
+pairs.* A map of pairs $`f : (X, A) \longrightarrow (Y, B)` whose ambient and subspace components
+are homotopy equivalences induces isomorphisms $`H^n(Y, B; L) \cong H^n(X, A; f^*L)` in every
+degree. -/
 theorem isIso_directCohomologyMap_of_homotopyEquiv
     (e : ContinuousMap.HomotopyEquiv P.fst Q.fst) (eSub : ContinuousMap.HomotopyEquiv P.snd Q.snd)
     (he : e.toFun = (Hom.fst f).hom) (heSub : eSub.toFun = (Hom.snd f).hom) (n : ℕ) :
@@ -89,9 +99,9 @@ theorem isIso_directCohomologyMap_of_homotopyEquiv
   have := quasiIso_directCochainComplexMap_of_homotopyEquiv f L e eSub he heSub
   exact (quasiIsoAt_iff_isIso_homologyMap _ n).1 inferInstance
 
-/-- A homotopy inverse of a map of pairs `f : (X, A) ⟶ (Y, B)` makes the induced map
-`Hⁿ(Y, B; L) ⟶ Hⁿ(X, A; f*L)` on relative cohomology with values in a local system an
-isomorphism. -/
+/-- A homotopy inverse of a map of pairs $`f : (X, A) \longrightarrow (Y, B)` makes the induced map
+$`H^n(Y, B; L) \longrightarrow H^n(X, A; f^*L)` on relative cohomology with values in a local system
+an isomorphism. -/
 theorem isIso_directCohomologyMap_of_homotopyInverse (g : Q ⟶ P)
     (H : TopPair.Homotopic (f ≫ g) (𝟙 P)) (K : TopPair.Homotopic (g ≫ f) (𝟙 Q)) (n : ℕ) :
     IsIso (directCohomologyMap f L n) :=

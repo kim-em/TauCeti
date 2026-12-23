@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the basepoint along the paths from a point to itself
 
-A DG local system at a point `a` of a space `B` is a right DG module `M` over the chain algebra
-`C_*(Ω_a B)` of Moore loops, and tensoring with the chain bimodule `C_*(P_{a→b} B)` of Moore paths
-from `a` to `b` changes its basepoint to `b`. This file shows that for `b = a` the change of
-basepoint is isomorphic to the identity, as a functor of DG local systems at `a`
-(`TauCeti.tensorPathChainOneNatIso`).
+A DG local system at a point $`a` of a space $`B` is a right DG module $`M` over the chain algebra
+$`C_*(\Omega_a B)` of Moore loops, and tensoring with the chain bimodule $`C_*(P_{a\to b} B)` of
+Moore paths from $`a` to $`b` changes its basepoint to $`b`. This file shows that for $`b = a` the
+change of basepoint is isomorphic to the identity, as a functor of DG local systems at $`a`
+({forward}`TauCeti.tensorPathChainOneNatIso`).
 
-The isomorphism `M ⊗ C_*(P_{a→a} B) ≅ M` is `m ⊗ c ↦ m · ρ(c)`, where `ρ` reads a chain of paths
-from `a` to itself as a chain of loops at `a`. This is the map `TauCeti.tensorPathChainAct` of
-the general change of basepoint for the constant path of length zero, along which appending the
-reversed path changes nothing. Since Moore concatenation is strictly unital, `ρ` is then linear for
-the loops at `a` acting on both sides (`TauCeti.pathChainToLoopChain_one_op_smul`), so the map is
-a morphism of DG local systems at `a`, and it is inverse to `m ↦ m ⊗ [1]`, tensoring with the
-`0`-chain of the constant path. For a general path `δ` from `a` to `b`, the source
-`M ⊗ C_*(P_{a→b} B)` is a module over `C_*(Ω_b B)` while `M` is a module over `C_*(Ω_a B)`, so
-the map `m ⊗ c ↦ m · ρ_δ(c)` is only `R`-linear: it is the inclusion of the homotopy retract
-`M ⊗ C_*(P_{a→b} B)` into `M`, with `m ↦ m ⊗ [δ]` as the retraction back.
+The isomorphism $`M \otimes C_*(P_{a\to a} B) \cong M` is $`m \otimes c \mapsto m \cdot \rho(c)`,
+where $`\rho` reads a chain of paths from $`a` to itself as a chain of loops at $`a`. This is the
+map {name}`TauCeti.tensorPathChainAct` of the general change of basepoint for the constant path of
+length zero, along which appending the reversed path changes nothing. Since Moore concatenation is
+strictly unital, $`\rho` is then linear for the loops at $`a` acting on both sides
+({forward}`TauCeti.pathChainToLoopChain_one_op_smul`), so the map is a morphism of DG local systems
+at $`a`, and it is inverse to $`m \mapsto m \otimes [1]`, tensoring with the $`0`-chain of the
+constant path. For a general path $`\delta` from $`a` to $`b`, the source
+$`M \otimes C_*(P_{a\to b} B)` is a module over $`C_*(\Omega_b B)` while $`M` is a module over
+$`C_*(\Omega_a B)`, so the map $`m \otimes c \mapsto m \cdot \rho_{\delta}(c)` is only $`R`-linear:
+it is the inclusion of the homotopy retract $`M \otimes C_*(P_{a\to b} B)` into $`M`, with
+$`m \mapsto m \otimes [\delta]` as the retraction back.
 
-This is the unit law for changes of basepoint. Composing the change along the paths from `a` to
-`b` with the change along the paths from `b` back to `a` is quasi-isomorphic to the change along
-the paths from `a` to itself, and this file identifies the latter with the identity.
+This is the unit law for changes of basepoint. Composing the change along the paths from $`a` to
+$`b` with the change along the paths from $`b` back to $`a` is quasi-isomorphic to the change along
+the paths from $`a` to itself, and this file identifies the latter with the identity.
 
 ## Main definitions
 
-* `TauCeti.tensorPathChainOneIso`: `M ⊗ C_*(P_{a→a} B) ≅ M`, as DG local systems at `a`.
-* `TauCeti.tensorPathChainOneNatIso`: the change of basepoint along the paths from `a` to itself
-  is naturally isomorphic to the identity functor.
+* {forward}`TauCeti.tensorPathChainOneIso`: $`M \otimes C_*(P_{a\to a} B) \cong M`, as DG local
+  systems at $`a`.
+* {forward}`TauCeti.tensorPathChainOneNatIso`: the change of basepoint along the paths from $`a` to
+  itself is naturally isomorphic to the identity functor.
 
 ## Main results
 
-* `TauCeti.pathChainToLoopChain_one_op_smul`: for the constant path, `ρ` is linear for the right
-  action of the loops at `a`.
-* `TauCeti.pathChainToLoopChain_one_smul_pathChainPoint`: acting on the `0`-chain of the constant
-  path inverts `ρ`.
+* {forward}`TauCeti.pathChainToLoopChain_one_op_smul`: for the constant path, $`\rho` is linear for
+  the right action of the loops at $`a`.
+* {forward}`TauCeti.pathChainToLoopChain_one_smul_pathChainPoint`: acting on the $`0`-chain of the
+  constant path inverts $`\rho`.
 
 ## References
 
@@ -60,8 +66,8 @@ universe u w v
 
 variable {B : Type u} [TopologicalSpace B] {a : B} {R : Type w} [CommRing R]
 
-/-- For the constant path of length zero, `ρ` is the push-forward along the identification of
-paths from `a` to itself with loops at `a`. -/
+/-- For the constant path of length zero, $`\rho` is the push-forward along the identification of
+paths from {lean}`a` to itself with loops at {lean}`a`. -/
 theorem pathChainToLoopChain_one_lof {n : ℕ}
     (c : NormalizedCubicalChain (MoorePathBetween B a a) R n) :
     pathChainToLoopChain R (MoorePathBetween.loopHomeomorph a 1)
@@ -76,8 +82,8 @@ theorem pathChainToLoopChain_one_lof {n : ℕ}
       MoorePathBetween.loopAppendHomotopyEquiv_loopHomeomorph_one_symm_apply δ
   rw [pathChainToLoopChain_lof, h]
 
-/-- For the constant path of length zero, `ρ : C_*(P_{a→a} B) → C_*(Ω_a B)` is linear for the
-loops at `a` acting behind. -/
+/-- For the constant path of length zero, $`\rho : C_*(P_{a\to a} B) \to C_*(\Omega_a B)` is linear
+for the loops at {lean}`a` acting behind. -/
 theorem pathChainToLoopChain_one_op_smul (α : loopChainAlgebra B a R)
     (x : cubicalChainModule (MoorePathBetween B a a) (MooreLoopSpace B a) R) :
     pathChainToLoopChain R (MoorePathBetween.loopHomeomorph a 1) (op α • x) =
@@ -94,7 +100,8 @@ theorem pathChainToLoopChain_one_op_smul (α : loopChainAlgebra B a R)
           (fun ω γ ↦ MoorePathBetween.loopHomeomorph_symm_op_smul γ ω),
         NormalizedCubicalChain.act_eq_mul]
 
-/-- `ρ` sends the `0`-chain of the constant path of length zero to the unit of `C_*(Ω_a B)`. -/
+/-- $`\rho` sends the $`0`-chain of the constant path of length zero to the unit of
+$`C_*(\Omega_a B)`. -/
 @[simp]
 theorem pathChainToLoopChain_one_pathChainPoint :
     pathChainToLoopChain R (MoorePathBetween.loopHomeomorph a 1)
@@ -106,8 +113,8 @@ theorem pathChainToLoopChain_one_pathChainPoint :
   rw [pathChainPoint_def, pathChainToLoopChain_one_lof, NormalizedCubicalChain.map_ofCube, h,
     ← NormalizedCubicalChain.one_def, cubicalChainLof_one]
 
-/-- Acting on the `0`-chain of the constant path of length zero inverts `ρ`: the chain of loops
-`ρ(x)` acts on it by concatenation in front, which recovers `x`. -/
+/-- Acting on the $`0`-chain of the constant path of length zero inverts $`\rho`: the chain of loops
+$`\rho(x)` acts on it by concatenation in front, which recovers {lean}`x`. -/
 @[simp]
 theorem pathChainToLoopChain_one_smul_pathChainPoint
     (x : cubicalChainModule (MoorePathBetween B a a) (MooreLoopSpace B a) R) :
@@ -126,16 +133,16 @@ open BalancedTensorProduct DGRightModuleCat
 
 variable (M : DGRightModuleCat.{w, max u w, v} (loopChain_isDGAlgebra B a R))
 
-/-- Tensoring with the `0`-chain of the constant path of length zero is a right inverse of
-`m ⊗ c ↦ m · ρ(c)`. -/
+/-- Tensoring with the $`0`-chain of the constant path of length zero is a right inverse of
+$`m \otimes c \mapsto m \cdot \rho(c)`. -/
 theorem tensorPathChainAct_one_tensorPathChainPoint (m : M) :
     tensorPathChainAct M (MoorePathBetween.loopHomeomorph a 1)
         (tensorPathChainPoint M (MoorePathBetween.loopHomeomorph a 1) m) = m := by
   rw [tensorPathChainPoint_apply, tensorPathChainAct_tmul,
     pathChainToLoopChain_one_pathChainPoint, op_one, one_smul]
 
-/-- Tensoring with the `0`-chain of the constant path of length zero is a left inverse of
-`m ⊗ c ↦ m · ρ(c)`. -/
+/-- Tensoring with the $`0`-chain of the constant path of length zero is a left inverse of
+$`m \otimes c \mapsto m \cdot \rho(c)`. -/
 theorem tensorPathChainPoint_one_tensorPathChainAct
     (z : tensorBimoduleObj M (pathChainBimodule B a a R)) :
     tensorPathChainPoint M (MoorePathBetween.loopHomeomorph a 1)
@@ -146,8 +153,8 @@ theorem tensorPathChainPoint_one_tensorPathChainAct
     rw [tensorPathChainAct_tmul, tensorPathChainPoint_apply, balance,
       pathChainToLoopChain_one_smul_pathChainPoint]
 
-/-- For the constant path of length zero, `m ⊗ c ↦ m · ρ(c)` is linear for the loops at `a`
-acting behind. -/
+/-- For the constant path of length zero, $`m \otimes c \mapsto m \cdot \rho(c)` is linear for the
+loops at {lean}`a` acting behind. -/
 theorem tensorPathChainAct_one_op_smul (α : loopChainAlgebra B a R)
     (z : tensorBimoduleObj M (pathChainBimodule B a a R)) :
     tensorPathChainAct M (MoorePathBetween.loopHomeomorph a 1) (op α • z) =
@@ -160,10 +167,11 @@ theorem tensorPathChainAct_one_op_smul (α : loopChainAlgebra B a R)
 
 variable (B a R)
 
-/-- **Changing the basepoint along the paths from a point to itself does nothing**: for a DG local
-system `M` at `a`, the map `m ⊗ c ↦ m · ρ(c)` is an isomorphism `M ⊗ C_*(P_{a→a} B) ≅ M` of DG
-local systems at `a`, with inverse `m ↦ m ⊗ [1]`. Here `ρ` reads a chain of paths from `a` to
-itself as a chain of loops at `a`. -/
+/-- *Changing the basepoint along the paths from a point to itself does nothing*: for a DG local
+system {lean}`M` at {lean}`a`, the map $`m \otimes c \mapsto m \cdot \rho(c)` is an isomorphism
+$`M \otimes C_*(P_{a\to a} B) \cong M` of DG local systems at {lean}`a`, with inverse
+$`m \mapsto m \otimes [1]`. Here $`\rho` reads a chain of paths from {lean}`a` to itself as a chain
+of loops at {lean}`a`. -/
 def tensorPathChainOneIso
     (M : DGRightModuleCat.{w, max u w, max u w v} (loopChain_isDGAlgebra B a R)) :
     tensorBimoduleObj M (pathChainBimodule B a a R) ≅ M :=
@@ -183,8 +191,8 @@ def tensorPathChainOneIso
 
 variable {B a R}
 
-/-- The isomorphism `M ⊗ C_*(P_{a→a} B) ≅ M` is the map `TauCeti.tensorPathChainAct` for the
-constant path of length zero. -/
+/-- The isomorphism $`M \otimes C_*(P_{a\to a} B) \cong M` is the map
+{name}`TauCeti.tensorPathChainAct` for the constant path of length zero. -/
 theorem tensorPathChainOneIso_hom_apply
     (M : DGRightModuleCat.{w, max u w, max u w v} (loopChain_isDGAlgebra B a R))
     (z : tensorBimoduleObj M (pathChainBimodule B a a R)) :
@@ -193,7 +201,8 @@ theorem tensorPathChainOneIso_hom_apply
   rw [tensorPathChainOneIso, isoMk_hom_apply, LinearEquiv.coe_mk, LinearMap.coe_mk,
     AddHom.coe_mk]
 
-/-- The isomorphism `M ⊗ C_*(P_{a→a} B) ≅ M` is `m ⊗ c ↦ m · ρ(c)`. -/
+/-- The isomorphism $`M \otimes C_*(P_{a\to a} B) \cong M` is
+$`m \otimes c \mapsto m \cdot \rho(c)`. -/
 @[simp]
 theorem tensorPathChainOneIso_hom_tmul
     (M : DGRightModuleCat.{w, max u w, max u w v} (loopChain_isDGAlgebra B a R)) (m : M)
@@ -203,7 +212,8 @@ theorem tensorPathChainOneIso_hom_tmul
       op (pathChainToLoopChain R (MoorePathBetween.loopHomeomorph a 1) c) • m := by
   rw [tensorPathChainOneIso_hom_apply, tensorPathChainAct_tmul]
 
-/-- The inverse of the isomorphism `M ⊗ C_*(P_{a→a} B) ≅ M` is `m ↦ m ⊗ [1]`. -/
+/-- The inverse of the isomorphism $`M \otimes C_*(P_{a\to a} B) \cong M` is
+$`m \mapsto m \otimes [1]`. -/
 @[simp]
 theorem tensorPathChainOneIso_inv_apply
     (M : DGRightModuleCat.{w, max u w, max u w v} (loopChain_isDGAlgebra B a R)) (m : M) :
@@ -213,7 +223,7 @@ theorem tensorPathChainOneIso_inv_apply
   rw [tensorPathChainOneIso, isoMk_inv_apply, LinearEquiv.coe_symm_mk,
     tensorPathChainPoint_apply]
 
-/-- The isomorphism `M ⊗ C_*(P_{a→a} B) ≅ M` is natural in `M`. -/
+/-- The isomorphism $`M \otimes C_*(P_{a\to a} B) \cong M` is natural in {lean}`M`. -/
 @[reassoc]
 theorem tensorPathChainOneIso_hom_naturality
     {M N : DGRightModuleCat.{w, max u w, max u w v} (loopChain_isDGAlgebra B a R)} (f : M ⟶ N) :
@@ -227,16 +237,16 @@ theorem tensorPathChainOneIso_hom_naturality
 
 variable (B a R)
 
-/-- **Changing the basepoint along the paths from a point to itself is naturally isomorphic to the
-identity**: the functor `M ↦ M ⊗ C_*(P_{a→a} B)` on DG local systems at `a` is isomorphic to the
-identity functor, through `m ⊗ c ↦ m · ρ(c)`. -/
+/-- *Changing the basepoint along the paths from a point to itself is naturally isomorphic to the
+identity*: the functor $`M \mapsto M \otimes C_*(P_{a\to a} B)` on DG local systems at {lean}`a` is
+isomorphic to the identity functor, through $`m \otimes c \mapsto m \cdot \rho(c)`. -/
 def tensorPathChainOneNatIso :
     tensorBimoduleFunctor.flip.obj (pathChainBimodule B a a R) ≅
       𝟭 (DGRightModuleCat.{w, max u w, max u w v} (loopChain_isDGAlgebra B a R)) :=
   NatIso.ofComponents (tensorPathChainOneIso.{u, w, v} B a R) fun f ↦
     tensorPathChainOneIso_hom_naturality f
 
-/-- The components of `tensorPathChainOneNatIso` are `tensorPathChainOneIso`. -/
+/-- The components of {name}`tensorPathChainOneNatIso` are {name}`tensorPathChainOneIso`. -/
 @[simp]
 theorem tensorPathChainOneNatIso_app
     (M : DGRightModuleCat.{w, max u w, max u w v} (loopChain_isDGAlgebra B a R)) :

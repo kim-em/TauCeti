@@ -9,42 +9,50 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.TrivialAction
 public import TauCeti.Topology.PathSpace.Moore.Replacement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The DG local system of a fibration
 
-For a continuous map `p : E → B` and a point `b ∈ B`, the fibre `F'` over `b` of the Moore-path
-replacement of `p` carries a strict continuous right action of the Moore loops `Ω_b B`,
-`(e, γ) · ω = (e, γ · ω)`.  By `TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`,
-its normalized cubical chains `C_*(F')` form a right DG module over `C_*(Ω_b B)`: this is the
-**DG local system of `p`** at `b` (BDHO §7.1).  It involves no choice of lifting function, and it
-is natural in maps over `B`.
+For a continuous map $`p : E \to B` and a point $`b \in B`, the fibre $`F'` over $`b` of the
+Moore-path replacement of $`p` carries a strict continuous right action of the Moore loops
+$`\Omega_b B`, $`(e, \gamma) \cdot \omega = (e, \gamma \cdot \omega)`. By
+{module}`TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Action`, its normalized cubical
+chains $`C_*(F')` form a right DG module over $`C_*(\Omega_b B)`: this is the *DG local system of
+$`p`* at $`b` (BDHO §7.1). It involves no choice of lifting function, and it is natural in maps over
+$`B`.
 
-When `p` comes with a transitive lifting function `Φ`, the Moore loops act strictly on the fibre
-`F = p⁻¹(b)` itself, `f · ω = Φ (f, ω)(end)`, which gives a second DG local system `C_*(F)_Φ`, and
-transport `F' → F`, `(e, γ) ↦ Φ (e, γ)(end)`, is strictly equivariant, so it induces a **strict**
-morphism of DG local systems `C_*(F') → C_*(F)_Φ`.
+When $`p` comes with a transitive lifting function $`\Phi`, the Moore loops act strictly on the
+fibre $`F = p^{-1}(b)` itself, $`f \cdot \omega = \Phi(f, \omega)(\mathrm{end})`, which gives a
+second DG local system $`C_*(F)_\Phi`, and transport $`F' \to F`,
+$`(e, \gamma) \mapsto \Phi(e, \gamma)(\mathrm{end})`, is strictly equivariant, so it induces a
+*strict* morphism of DG local systems $`C_*(F') \to C_*(F)_\Phi`.
 
-For the projection `B × F → B` of a trivial fibration, with the lifting function pairing a path
-with a constant path (`TauCeti.MooreLiftingFunction.fst`), the loops act trivially on the fibre, so
-the chains on the loops act on `C_*(F)_Φ` through their augmentation
-(`TauCeti.op_smul_liftingLocalSystem_fst`). Through transport, the DG local system of a trivial
-fibration is therefore quasi-isomorphic to the chains on the fibre acted on trivially.
+For the projection $`B \times F \to B` of a trivial fibration, with the lifting function pairing a
+path with a constant path ({name}`TauCeti.MooreLiftingFunction.fst`), the loops act trivially on the
+fibre, so the chains on the loops act on $`C_*(F)_\Phi` through their augmentation
+({forward}`TauCeti.op_smul_liftingLocalSystem_fst`). Through transport, the DG local system of a
+trivial fibration is therefore quasi-isomorphic to the chains on the fibre acted on trivially.
 
 ## Main definitions
 
-* `TauCeti.fibrationLocalSystem R p b`: the DG local system `C_*(F')` on `(B, b)`.
-* `TauCeti.fibrationLocalSystemMap R h hh`: its naturality along a map `h` over `B`.
-* `TauCeti.liftingLocalSystem R hΦ b`: the DG local system `C_*(F)_Φ` of a transitive lifting
-  function.
-* `TauCeti.transportLocalSystemHom R hΦ b`: the strict morphism `C_*(F') → C_*(F)_Φ` induced by
-  transport.
+* {forward}`TauCeti.fibrationLocalSystem` applied to $`R`, $`p` and $`b`: the DG local system
+  $`C_*(F')` on $`(B, b)`.
+* {forward}`TauCeti.fibrationLocalSystemMap` applied to $`R`, $`h` and hh: its naturality along a
+  map $`h` over $`B`.
+* {forward}`TauCeti.liftingLocalSystem` applied to $`R`, hΦ and $`b`: the DG local system
+  $`C_*(F)_\Phi` of a transitive lifting function.
+* {forward}`TauCeti.transportLocalSystemHom` applied to $`R`, hΦ and $`b`: the strict morphism
+  $`C_*(F') \to C_*(F)_\Phi` induced by transport.
 
 ## Main results
 
-* `TauCeti.fibrationLocalSystemMap_id`, `TauCeti.fibrationLocalSystemMap_comp`: functoriality.
-* `TauCeti.op_smul_liftingLocalSystem_fst`: the chains on the loops act on the DG local system of
-  the lifting function of a product projection through their augmentation.
+* {forward}`TauCeti.fibrationLocalSystemMap_id`, {forward}`TauCeti.fibrationLocalSystemMap_comp`:
+  functoriality.
+* {forward}`TauCeti.op_smul_liftingLocalSystem_fst`: the chains on the loops act on the DG local
+  system of the lifting function of a product projection through their augmentation.
 
 ## References
 
@@ -69,13 +77,13 @@ section LocalSystem
 variable {E E' E'' B : Type u} [TopologicalSpace E] [TopologicalSpace E'] [TopologicalSpace E'']
   [TopologicalSpace B] (R : Type*) [CommRing R]
 
-/-- The **DG local system of a map** `p : E → B` at `b`: the normalized cubical chains of the fibre
-`F'` of the Moore-path replacement, a right DG module over `C_*(Ω_b B; R)` through the strict
-action of the Moore loops. -/
+/-- The *DG local system of a map* $`p : E \to B` at {lean}`b`: the normalized cubical chains of the
+fibre $`F'` of the Moore-path replacement, a right DG module over $`C_*(\Omega_b B; R)` through the
+strict action of the Moore loops. -/
 abbrev fibrationLocalSystem (p : C(E, B)) (b : B) : DGLocalSystem B b R :=
   cubicalChainModuleDG (MooreReplacement.Fiber p b) (MooreLoopSpace B b) R
 
-/-- The morphism of DG local systems induced by a map `h : E → E'` over `B`. -/
+/-- The morphism of DG local systems induced by a map $`h : E \to E'` over {lean}`B`. -/
 def fibrationLocalSystemMap {p : C(E, B)} {p' : C(E', B)} {b : B} (h : C(E, E'))
     (hh : p'.comp h = p) : fibrationLocalSystem R p b ⟶ fibrationLocalSystem R p' b :=
   cubicalChainModuleMap R (MooreReplacement.Fiber.map h hh) fun ω x ↦
@@ -98,7 +106,7 @@ theorem fibrationLocalSystemMap_id (p : C(E, B)) (b : B) :
   rw [fibrationLocalSystemMap_apply, MooreReplacement.Fiber.map_id, cubicalChainModuleLinearMap_id,
     LinearMap.id_apply]
 
-/-- A composite of maps over `B` induces the composite of the induced morphisms. -/
+/-- A composite of maps over {lean}`B` induces the composite of the induced morphisms. -/
 theorem fibrationLocalSystemMap_comp {p : C(E, B)} {p' : C(E', B)} {p'' : C(E'', B)} {b : B}
     (h : C(E, E')) (h' : C(E', E'')) (hh : p'.comp h = p) (hh' : p''.comp h' = p') :
     fibrationLocalSystemMap R (b := b) (h'.comp h) (by rw [← ContinuousMap.comp_assoc, hh', hh]) =
@@ -111,18 +119,19 @@ theorem fibrationLocalSystemMap_comp {p : C(E, B)} {p' : C(E', B)} {p'' : C(E'',
 
 variable {R}
 
-/-- The **DG local system `C_*(F)_Φ` of a transitive lifting function** `Φ` for `p` at `b`: the
-normalized cubical chains of the fibre `F = p⁻¹(b)`, with the strict action of the Moore loops
-`f · ω = Φ (f, ω)(end)`. -/
+/-- The *DG local system $`C_*(F)_\Phi` of a transitive lifting function* {lean}`Φ` for {lean}`p` at
+{lean}`b`: the normalized cubical chains of the fibre $`F = p^{-1}(b)`, with the strict action of
+the Moore loops $`f \cdot \omega = \Phi(f, \omega)(\mathrm{end})`. -/
 abbrev liftingLocalSystem {p : C(E, B)} {Φ : MooreLiftingFunction p} (hΦ : Φ.IsTransitive) (b : B) :
     DGLocalSystem B b R :=
   letI := hΦ.mulAction b
   letI := hΦ.continuousSMul b
   cubicalChainModuleDG {e // p e = b} (MooreLoopSpace B b) R
 
-/-- **Transport as a strict morphism of DG local systems**: transport `F' → F`,
-`(e, γ) ↦ Φ (e, γ)(end)`, along a transitive lifting function is strictly equivariant, so it
-induces a morphism `C_*(F') → C_*(F)_Φ` of right DG modules over `C_*(Ω_b B)`. -/
+/-- *Transport as a strict morphism of DG local systems*: transport $`F' \to F`,
+$`(e, \gamma) \mapsto \Phi(e, \gamma)(\mathrm{end})`, along a transitive lifting function is
+strictly equivariant, so it induces a morphism $`C_*(F') \to C_*(F)_\Phi` of right DG modules over
+$`C_*(\Omega_b B)`. -/
 def transportLocalSystemHom {p : C(E, B)} {Φ : MooreLiftingFunction p} (hΦ : Φ.IsTransitive)
     (b : B) : fibrationLocalSystem R p b ⟶ liftingLocalSystem hΦ b :=
   letI := hΦ.mulAction b
@@ -138,9 +147,9 @@ theorem transportLocalSystemHom_apply {p : C(E, B)} {Φ : MooreLiftingFunction p
   letI := hΦ.continuousSMul b
   cubicalChainModuleMap_apply (Φ.transport b) (fun ω x ↦ hΦ.transport_act b x ω) x
 
-/-- **The DG local system of a product projection is acted on trivially**: for the lifting function
-of `B × F → B`, which pairs a path with a constant path, a chain `a` on the Moore loops acts on the
-chains of the fibre as multiplication by its augmentation `ε(a)`. -/
+/-- *The DG local system of a product projection is acted on trivially*: for the lifting function of
+$`B \times F \to B`, which pairs a path with a constant path, a chain {lean}`a` on the Moore loops
+acts on the chains of the fibre as multiplication by its augmentation $`\varepsilon(a)`. -/
 theorem op_smul_liftingLocalSystem_fst {F : Type u} [TopologicalSpace F] (b : B)
     (a : loopChainAlgebra B b R)
     (x : cubicalChainModule {e // (ContinuousMap.fst : C(B × F, B)) e = b} (MooreLoopSpace B b) R) :

@@ -7,34 +7,38 @@ module
 
 public import TauCeti.AlgebraicTopology.GeneralizedCohomology.Reduced.CohomologyTheory
 public import TauCeti.AlgebraicTopology.Homotopy.PointedHomotopyCat.Sphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reduced cohomology of spheres
 
-Let `E` be a reduced cohomology theory on pointed CW complexes. Since the reduced suspension of the
-pointed sphere `Sʳ` is `Sʳ⁺¹` (`TauCeti.PointedCWHomotopyCat.sphereReducedSuspensionIso`), the
-suspension isomorphism of `E` at `Sʳ` is an isomorphism `Eᵐ(Sʳ) ≅ Eᵐ⁺¹(Sʳ⁺¹)`
-(`TauCeti.ReducedCohomologyTheory.sphereSuspensionIso`). Applying it `r` times identifies
+Let $`E` be a reduced cohomology theory on pointed CW complexes. Since the reduced suspension of the
+pointed sphere $`S^r` is $`S^{r+1}`
+({name}`TauCeti.PointedCWHomotopyCat.sphereReducedSuspensionIso`), the suspension isomorphism of
+$`E` at $`S^r` is an isomorphism $`E^m(S^r) \cong E^{m+1}(S^{r+1})`
+({forward}`TauCeti.ReducedCohomologyTheory.sphereSuspensionIso`). Applying it $`r` times identifies
 
-`Eⁿ(Sʳ) ≅ Eⁿ⁻ʳ(S⁰)`
+$`E^n(S^r) \cong E^{n-r}(S^0)`
 
-for every integer `n` and every `r ≥ 0` (`TauCeti.ReducedCohomologyTheory.sphereIso`). Since `S⁰`
-is a point with a disjoint basepoint added, `Eᵐ(S⁰)` is the coefficient group of the theory: the
-value at a point of the corresponding unreduced theory. (The value of the reduced theory itself at
-a point vanishes, `TauCeti.ReducedCohomologyTheory.isZero_obj_of_subsingleton`.)
+for every integer $`n` and every $`r \ge 0` ({forward}`TauCeti.ReducedCohomologyTheory.sphereIso`).
+Since $`S^0` is a point with a disjoint basepoint added, $`E^m(S^0)` is the coefficient group of the
+theory: the value at a point of the corresponding unreduced theory. (The value of the reduced theory
+itself at a point vanishes, {name}`TauCeti.ReducedCohomologyTheory.isZero_obj_of_subsingleton`.)
 
-A morphism of reduced cohomology theories commutes with the suspension isomorphisms, so it
-commutes with these identifications
-(`TauCeti.ReducedCohomologyTheory.Hom.app_sphere_comp_sphereIso_hom`). In particular it is an
-isomorphism on `Eⁿ(Sʳ)` exactly when it is one on `Eⁿ⁻ʳ(S⁰)`
-(`TauCeti.ReducedCohomologyTheory.Hom.isIso_app_sphere_iff`), so a morphism that is an isomorphism
-on `S⁰` in every degree is an isomorphism on every sphere in every degree. This is where the
-comparison of theories by their coefficients starts.
+A morphism of reduced cohomology theories commutes with the suspension isomorphisms, so it commutes
+with these identifications
+({forward}`TauCeti.ReducedCohomologyTheory.Hom.app_sphere_comp_sphereIso_hom`). In particular it is
+an isomorphism on $`E^n(S^r)` exactly when it is one on $`E^{n-r}(S^0)`
+({forward}`TauCeti.ReducedCohomologyTheory.Hom.isIso_app_sphere_iff`), so a morphism that is an
+isomorphism on $`S^0` in every degree is an isomorphism on every sphere in every degree. This is
+where the comparison of theories by their coefficients starts.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.E, p. 448
-  (the reduced groups of `Sʳ` are those of a point shifted by `r`, by iterated suspension).
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.E, p. 448
+  (the reduced groups of $`S^r` are those of a point shifted by $`r`, by iterated suspension).
 -/
 
 public section
@@ -51,41 +55,43 @@ open PointedCWHomotopyCat
 
 variable {C : Type*} [Category* C] [HasZeroMorphisms C] (E : ReducedCohomologyTheory.{u} C)
 
-/-- **The suspension isomorphism on spheres** `Eᵐ(Sʳ) ≅ Eᵐ⁺¹(Sʳ⁺¹)`: the suspension isomorphism
-of `E` at `Sʳ`, followed by the isomorphism `ΣSʳ ≅ Sʳ⁺¹`. -/
+/-- *The suspension isomorphism on spheres* $`E^m(S^r) \cong E^{m+1}(S^{r+1})`: the suspension
+isomorphism of {name}`E` at $`S^r`, followed by the isomorphism $`\Sigma S^r \cong S^{r+1}`. -/
 def sphereSuspensionIso (m : ℤ) (r : ℕ) :
     (E.E m).obj (op (sphere r)) ≅ (E.E (m + 1)).obj (op (sphere (r + 1))) :=
   (E.suspensionIso m).app (op (sphere r)) ≪≫
     (E.E (m + 1)).mapIso (sphereReducedSuspensionIso r).symm.op
 
-/-- The forward map of `TauCeti.ReducedCohomologyTheory.sphereSuspensionIso`. -/
+/-- The forward map of {name}`TauCeti.ReducedCohomologyTheory.sphereSuspensionIso`. -/
 lemma sphereSuspensionIso_hom (m : ℤ) (r : ℕ) :
     (E.sphereSuspensionIso m r).hom = (E.suspensionIso m).hom.app (op (sphere r)) ≫
       (E.E (m + 1)).map (sphereReducedSuspensionIso r).inv.op :=
   (rfl)
 
-/-- The inverse map of `TauCeti.ReducedCohomologyTheory.sphereSuspensionIso`. -/
+/-- The inverse map of {name}`TauCeti.ReducedCohomologyTheory.sphereSuspensionIso`. -/
 lemma sphereSuspensionIso_inv (m : ℤ) (r : ℕ) :
     (E.sphereSuspensionIso m r).inv = (E.E (m + 1)).map (sphereReducedSuspensionIso r).hom.op ≫
       (E.suspensionIso m).inv.app (op (sphere r)) :=
   (rfl)
 
-/-- **Suspension identifies the reduced cohomology of spheres.** For integers `n` and `m` with
-`m + r = n`, applying the suspension isomorphism `r` times identifies `Eⁿ(Sʳ)` with `Eᵐ(S⁰)`. -/
+/-- *Suspension identifies the reduced cohomology of spheres.* For integers {lean}`n` and {lean}`m`
+with $`m + r = n`, applying the suspension isomorphism {lean}`r` times identifies $`E^n(S^r)` with
+$`E^m(S^0)`. -/
 def sphereIso : (r : ℕ) → {n m : ℤ} → m + r = n →
     ((E.E n).obj (op (sphere r)) ≅ (E.E m).obj (op (sphere 0)))
   | 0, _, _, h => eqToIso (by rw [← h, Nat.cast_zero, add_zero])
   | r + 1, _, m, h => eqToIso (by rw [← h, Nat.cast_succ, add_assoc]) ≪≫
       (E.sphereSuspensionIso (m + r) r).symm ≪≫ sphereIso r rfl
 
-/-- On `S⁰` the identification `TauCeti.ReducedCohomologyTheory.sphereIso` is the identity. -/
+/-- On $`S^0` the identification {name}`TauCeti.ReducedCohomologyTheory.sphereIso` is the identity.
+-/
 @[simp]
 lemma sphereIso_zero (n : ℤ) :
     E.sphereIso 0 (n := n) (m := n) (by rw [Nat.cast_zero, add_zero]) = Iso.refl _ := by
   rw [sphereIso, eqToIso_refl]
 
-/-- The identification of `Eᵐ⁺ʳ⁺¹(Sʳ⁺¹)` with `Eᵐ(S⁰)` desuspends once to `Eᵐ⁺ʳ(Sʳ)` and then
-applies the identification for `Sʳ`. -/
+/-- The identification of $`E^{m+r+1}(S^{r+1})` with $`E^m(S^0)` desuspends once to $`E^{m+r}(S^r)`
+and then applies the identification for $`S^r`. -/
 lemma sphereIso_succ (r : ℕ) (m : ℤ) :
     E.sphereIso (r + 1) (n := m + r + 1) (m := m) (by rw [Nat.cast_succ, add_assoc]) =
       (E.sphereSuspensionIso (m + r) r).symm ≪≫ E.sphereIso r rfl := by
@@ -104,8 +110,8 @@ lemma Hom.app_sphere_comp_sphereSuspensionIso_hom (f : E ⟶ F) (m : ℤ) (r : �
   -- The two sides differ only by `(op X).unop = X`, which holds by definition.
   rfl
 
-/-- **A morphism of reduced cohomology theories commutes with the identifications
-`Eⁿ(Sʳ) ≅ Eᵐ(S⁰)`.** -/
+/-- *A morphism of reduced cohomology theories commutes with the identifications
+$`E^n(S^r) \cong E^m(S^0)`.* -/
 @[reassoc]
 lemma Hom.app_sphere_comp_sphereIso_hom (f : E ⟶ F) (r : ℕ) {n m : ℤ} (h : m + r = n) :
     (f.hom n).app (op (sphere r)) ≫ (F.sphereIso r h).hom =
@@ -123,9 +129,9 @@ lemma Hom.app_sphere_comp_sphereIso_hom (f : E ⟶ F) (r : ℕ) {n m : ℤ} (h :
     rw [Iso.comp_inv_eq, Category.assoc, app_sphere_comp_sphereSuspensionIso_hom]
     simp
 
-/-- **A morphism of reduced cohomology theories is an isomorphism on `Eⁿ(Sʳ)` exactly when it is
-an isomorphism on `Eᵐ(S⁰)`**, for `m + r = n`. In particular a morphism that is an isomorphism on
-`S⁰` in every degree is an isomorphism on every sphere in every degree. -/
+/-- *A morphism of reduced cohomology theories is an isomorphism on $`E^n(S^r)` exactly when it is
+an isomorphism on $`E^m(S^0)`*, for $`m + r = n`. In particular a morphism that is an isomorphism on
+$`S^0` in every degree is an isomorphism on every sphere in every degree. -/
 lemma Hom.isIso_app_sphere_iff (f : E ⟶ F) (r : ℕ) {n m : ℤ} (h : m + r = n) :
     IsIso ((f.hom n).app (op (sphere r))) ↔ IsIso ((f.hom m).app (op (sphere 0))) := by
   have key := f.app_sphere_comp_sphereIso_hom r h

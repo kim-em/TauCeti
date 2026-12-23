@@ -8,54 +8,59 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Basic
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic
 public import TauCeti.AlgebraicTopology.LocalCoefficient.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct cochains with values in a Hom system are cochains on twisted chains
 
-Let `L` be a local coefficient system of modules over a commutative ring `R` on a space `X`, and
-`M` an `R`-module. There are two cochain complexes of `X` built from `L` and `M`.
+Let $`L` be a local coefficient system of modules over a commutative ring $`R` on a space $`X`, and
+$`M` an $`R`-module. There are two cochain complexes of $`X` built from $`L` and $`M`.
 
-* The **direct** singular cochains with values in a local system `K`
-  (`TauCeti.LocalCoefficientSystem.cochainComplex`) assign to every singular simplex `σ` an element
-  of the fibre of `K` at the initial vertex of `σ`.
-* The **twisted** singular cochains (`TauCeti.LocalCoefficientSystem.twistedCochainComplex`) are the
-  morphisms from the singular chains twisted by `L` into `M`.
+* The *direct* singular cochains with values in a local system $`K`
+  ({name}`TauCeti.LocalCoefficientSystem.cochainComplex`) assign to every singular simplex $`\sigma`
+  an element of the fibre of $`K` at the initial vertex of $`\sigma`.
+* The *twisted* singular cochains ({name}`TauCeti.LocalCoefficientSystem.twistedCochainComplex`) are
+  the morphisms from the singular chains twisted by $`L` into $`M`.
 
-The twisted chains of degree `n` are the coproduct, over the singular `n`-simplices `σ`, of the
-fibres `L(σ(0))`. So a twisted cochain is a family of morphisms `L(σ(0)) ⟶ M`, that is, a direct
-cochain with values in the Hom system `Hom_R(L, M)` (`TauCeti.LocalCoefficientSystem.homSystem`),
-whose fibre at `x` is the module of morphisms `L(x) ⟶ M`. The two differentials agree: the twisted
+The twisted chains of degree $`n` are the coproduct, over the singular $`n`-simplices $`\sigma`, of
+the fibres $`L(\sigma(0))`. So a twisted cochain is a family of morphisms
+$`L(\sigma(0)) \longrightarrow M`, that is, a direct cochain with values in the Hom system
+$`\operatorname{Hom}_R(L, M)` ({name}`TauCeti.LocalCoefficientSystem.homSystem`), whose fibre at
+$`x` is the module of morphisms $`L(x) \longrightarrow M`. The two differentials agree: the twisted
 boundary transports a coefficient from the initial vertex of a simplex to that of its zeroth face,
-and the direct coboundary transports the value on the face back along the inverse path, which in
-the Hom system is precomposition with the forward transport in `L`. This identifies the two
-complexes (`TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso`), naturally in `L`
-(`TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso_hom_coefficient_naturality`), and
-hence their cohomology (`TauCeti.LocalCoefficientSystem.cohomologyHomSystemIso`). When the fibres
-of `L` live in the universe of `R`, the Hom system with values in `R` is the dual system of `L`,
-and this comparison specializes to the identification of cochains with values in the dual system
-with linear forms on twisted chains (`TauCeti.LocalCoefficientSystem.cochainComplexDualIso`), as
-in Hatcher §3.H. Cochains with values in `L` itself, with no reflexivity hypothesis on its fibres,
-are not of this form.
+and the direct coboundary transports the value on the face back along the inverse path, which in the
+Hom system is precomposition with the forward transport in $`L`. This identifies the two complexes
+({forward}`TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso`), naturally in $`L`
+({forward}`TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso_hom_coefficient_naturality`),
+and hence their cohomology ({forward}`TauCeti.LocalCoefficientSystem.cohomologyHomSystemIso`). When
+the fibres of $`L` live in the universe of $`R`, the Hom system with values in $`R` is the dual
+system of $`L`, and this comparison specializes to the identification of cochains with values in the
+dual system with linear forms on twisted chains
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Dual")}`TauCeti.LocalCoefficientSystem.cochainComplexDualIso`),
+as in Hatcher §3.H. Cochains with values in $`L` itself, with no reflexivity hypothesis on its
+fibres, are not of this form.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso`: direct cochains with values in
-  `Hom_R(L, M)` are the twisted cochains `Hom(C_*(X; L), M)`.
+* {forward}`TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso`: direct cochains with values
+  in $`\operatorname{Hom}_R(L, M)` are the twisted cochains $`\operatorname{Hom}(C_*(X; L), M)`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.ιTwistedChainComplex_cochainComplexHomSystemIso_hom_f_apply`,
-  `TauCeti.LocalCoefficientSystem.cochainComplexEval_cochainComplexHomSystemIso_inv_f_apply`: the
-  comparison on the summand of a simplex.
-* `TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso_hom_coefficient_naturality`: the
-  comparison is natural in the local coefficient system.
-* `TauCeti.LocalCoefficientSystem.cochainComplexPullback_comp_cochainComplexHomSystemIso_hom`:
+* {forward}`TauCeti.LocalCoefficientSystem.ιTwistedChainComplex_cochainComplexHomSystemIso_hom_f_apply`,
+  {forward}`TauCeti.LocalCoefficientSystem.cochainComplexEval_cochainComplexHomSystemIso_inv_f_apply`:
+  the comparison on the summand of a simplex.
+* {forward}`TauCeti.LocalCoefficientSystem.cochainComplexHomSystemIso_hom_coefficient_naturality`:
+  the comparison is natural in the local coefficient system.
+* {forward}`TauCeti.LocalCoefficientSystem.cochainComplexPullback_comp_cochainComplexHomSystemIso_hom`:
   the comparison carries pullback of direct cochains along a continuous map to the map of twisted
   cochains it induces.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 3.H (cohomology with
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 3.H (cohomology with
   local coefficients, as cochains with values in the coefficient system).
 -/
 
@@ -75,13 +80,14 @@ section HomSystem
 
 variable (L : LocalCoefficientSystem.{u, v, max v w} R X) (M : ModuleCat.{max v w} R)
 
-/-- An element of a fibre of the Hom system is a morphism out of the fibre of `L`. -/
+/-- An element of a fibre of the Hom system is a morphism out of the fibre of {lean}`L`. -/
 private def homSystemObjEquiv (x : FundamentalGroupoid X) :
     (L.homSystem M).obj x ≃ₗ[R] (L.obj x ⟶ M) :=
   LinearEquiv.refl R (L.obj x ⟶ M)
 
-/-- In each degree, a direct cochain with values in `Hom_R(L, M)` is the morphism out of the
-twisted chains whose restriction to the summand of each simplex is its value at that simplex. -/
+/-- In each degree, a direct cochain with values in $`\operatorname{Hom}_R(L, M)` is the morphism
+out of the twisted chains whose restriction to the summand of each simplex is its value at that
+simplex. -/
 private def cochainComplexHomSystemLinearEquiv (n : ℕ) :
     (L.homSystem M).cochainComplex.X n ≃ₗ[R] (L.twistedCochainComplex R M).X n where
   toFun c := (twistedChainComplexDesc L fun σ ↦
@@ -108,9 +114,9 @@ private lemma ιTwistedChainComplex_cochainComplexHomSystemLinearEquiv_apply (n 
       cochainComplexEval (L.homSystem M) n σ c :=
   ιTwistedChainComplex_twistedChainComplexDesc L _ σ
 
-/-- **Direct cochains with values in a Hom system are cochains on twisted chains.** The direct
-singular cochains of `X` with values in `Hom_R(L, M)` are the twisted singular cochains, the
-morphisms from the singular chains twisted by `L` into `M`. -/
+/-- *Direct cochains with values in a Hom system are cochains on twisted chains.* The direct
+singular cochains of {lean}`X` with values in $`\operatorname{Hom}_R(L, M)` are the twisted singular
+cochains, the morphisms from the singular chains twisted by {lean}`L` into {lean}`M`. -/
 def cochainComplexHomSystemIso :
     (L.homSystem M).cochainComplex ≅ L.twistedCochainComplex R M :=
   HomologicalComplex.Hom.isoOfComponents
@@ -132,8 +138,8 @@ def cochainComplexHomSystemIso :
     rw [homSystem_map_hom_apply, IsIso.inv_inv]
     rfl
 
-/-- The comparison sends a direct cochain `c` to the morphism out of the twisted chains whose
-restriction to the summand of a simplex `σ` is the value of `c` at `σ`. -/
+/-- The comparison sends a direct cochain {lean}`c` to the morphism out of the twisted chains whose
+restriction to the summand of a simplex {lean}`σ` is the value of {lean}`c` at {lean}`σ`. -/
 -- Not `@[simp]`: the left-hand side applies a morphism of `ModuleCat` whose source and target are
 -- only definitionally the modules of morphisms, which `simp` re-elaborates, so it is not in simp
 -- normal form; use `rw` or apply it as a term.
@@ -144,8 +150,9 @@ lemma ιTwistedChainComplex_cochainComplexHomSystemIso_hom_f_apply (n : ℕ)
       cochainComplexEval (L.homSystem M) n σ c :=
   ιTwistedChainComplex_cochainComplexHomSystemLinearEquiv_apply L M n c σ
 
-/-- The inverse comparison sends a morphism `f` out of the twisted chains to the direct cochain
-whose value at a simplex `σ` is the restriction of `f` to the summand of `σ`. -/
+/-- The inverse comparison sends a morphism {lean}`f` out of the twisted chains to the direct
+cochain whose value at a simplex {lean}`σ` is the restriction of {lean}`f` to the summand of
+{lean}`σ`. -/
 -- Not `@[simp]`, for the same reason as
 -- `ιTwistedChainComplex_cochainComplexHomSystemIso_hom_f_apply`.
 lemma cochainComplexEval_cochainComplexHomSystemIso_inv_f_apply (n : ℕ)
@@ -155,8 +162,8 @@ lemma cochainComplexEval_cochainComplexHomSystemIso_inv_f_apply (n : ℕ)
       (ιTwistedChainComplex L n σ ≫ f : L.obj (initialVertex σ) ⟶ M) :=
   cochainComplexXIso_inv_eval (L.homSystem M) n _ σ
 
-/-- The cohomology of `X` with values in `Hom_R(L, M)` is the twisted cohomology of `X` with
-coefficients in `L` and values in `M`. -/
+/-- The cohomology of {lean}`X` with values in $`\operatorname{Hom}_R(L, M)` is the twisted
+cohomology of {lean}`X` with coefficients in {lean}`L` and values in {lean}`M`. -/
 def cohomologyHomSystemIso (n : ℕ) :
     (L.homSystem M).cohomology n ≅ L.twistedCohomology R M n :=
   (HomologicalComplex.homologyFunctor _ _ n).mapIso (L.cochainComplexHomSystemIso M)
@@ -173,9 +180,9 @@ lemma cohomologyHomSystemIso_inv (n : ℕ) :
 
 variable {L} {K : LocalCoefficientSystem.{u, v, max v w} R X}
 
-/-- **Naturality in the local coefficient system.** For `η : L ⟶ K`, the comparison carries the
-map of direct cochains induced by precomposition with `η` on the Hom systems to the map of twisted
-cochains induced by `η`. -/
+/-- *Naturality in the local coefficient system.* For $`\eta : L \longrightarrow K`, the comparison
+carries the map of direct cochains induced by precomposition with {lean}`η` on the Hom systems to
+the map of twisted cochains induced by {lean}`η`. -/
 @[reassoc]
 lemma cochainComplexHomSystemIso_hom_coefficient_naturality (η : L ⟶ K) :
     cochainComplexCoefficientMap (homSystemMap M η) ≫ (L.cochainComplexHomSystemIso M).hom =
@@ -196,9 +203,10 @@ section Pullback
 variable {Y : TopCat.{v}} (f : X ⟶ Y) (L : LocalCoefficientSystem.{u, v, max v w} R Y)
   (M : ModuleCat.{max v w} R)
 
-/-- **Pullback of cochains with values in a Hom system is pullback of twisted cochains.** Under the
-identification of cochains with values in `Hom_R(L, M)` with the cochains `Hom(C_*(Y; L), M)`,
-pullback along `f` is precomposition with the map of twisted chains induced by `f`. -/
+/-- *Pullback of cochains with values in a Hom system is pullback of twisted cochains.* Under the
+identification of cochains with values in $`\operatorname{Hom}_R(L, M)` with the cochains
+$`\operatorname{Hom}(C_*(Y; L), M)`, pullback along {lean}`f` is precomposition with the map of
+twisted chains induced by {lean}`f`. -/
 @[reassoc]
 lemma cochainComplexPullback_comp_cochainComplexHomSystemIso_hom :
     cochainComplexPullback f (L.homSystem M) ≫

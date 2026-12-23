@@ -14,114 +14,132 @@ public import TauCeti.Algebra.Ring.Int.Units
 public import TauCeti.Algebra.Homology.DG.Twisted.Map
 public import Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting by a rank-one local system
 
-A **rank-one local system** `L` on a pointed space `(B, b)`, with coefficients in a commutative
-ring `R`, is the free module `R` in degree `0` on which a loop acts by a unit: here a monoid
-homomorphism `ρ : Ω_b B →* Rˣ` on the Moore loops which is constant along paths, that is, a
-character of `π₀(Ω_b B) = π₁(B, b)`.
+A *rank-one local system* $`L` on a pointed space $`(B, b)`, with coefficients in a commutative ring
+$`R`, is the free module $`R` in degree $`0` on which a loop acts by a unit: here a monoid
+homomorphism $`\rho` from $`\Omega_b B` to $`R^\times` on the Moore loops which is constant along
+paths, that is, a character of $`\pi_0(\Omega_b B) = \pi_1(B, b)`.
 
-Following the source's §2.3, `L` defines the map `Φ^L : C_*(Ω_b B) → C_*(Ω_b B)`,
-`σ ↦ ρ(σ 0) • σ` on cubes, which is a morphism of DG algebras
-(`TauCeti.RankOneLocalSystem.twist`, an instance of `TauCeti.cubicalChainTwist`).  It is an
-automorphism, with inverse the twist by the inverse character.  The tensor product `𝓕 ⊗ L` of a
-DG local system with `L`, on which a cube `σ` acts by `(α ⊗ ℓ) · σ = (α · ρ(σ 0) σ) ⊗ ℓ`, is the
-pullback of `𝓕` along `Φ^L` (`TauCeti.RankOneLocalSystem.tensor`; its action is
-`TauCeti.RankOneLocalSystem.tensor_smul_lof_ofCube`).
+Following the source's §2.3, $`L` defines the map $`\Phi^L : C_*(\Omega_b B) \to C_*(\Omega_b B)`,
+$`\sigma \mapsto \rho(\sigma 0) \cdot \sigma` on cubes, which is a morphism of DG algebras
+({forward}`TauCeti.RankOneLocalSystem.twist`, an instance of {name}`TauCeti.cubicalChainTwist`). It
+is an automorphism, with inverse the twist by the inverse character. The tensor product
+$`\mathcal{F} \otimes L` of a DG local system with $`L`, on which a cube $`\sigma` acts by
+$`(\alpha \otimes \mathcal{l}) \cdot \sigma = (\alpha \cdot \rho(\sigma 0) \sigma) \otimes \mathcal{l}`,
+is the pullback of $`\mathcal{F}` along $`\Phi^L` ({forward}`TauCeti.RankOneLocalSystem.tensor`; its
+action is {forward}`TauCeti.RankOneLocalSystem.tensor_smul_lof_ofCube`).
 
-For a twisting cocycle `m` with values in `C_*(Ω_b B)`, the twisted cocycle `m^L = Φ^L ∘ m` is a
-twisting cocycle, and the twisted complex of `𝓕 ⊗ L` with the cocycle `m` is isomorphic to the
-twisted complex of `𝓕` with the cocycle `m^L`
-(`TauCeti.RankOneLocalSystem.twistedCochainComplexIso`, the source's Proposition
-`prop:FotimesL-mL`), so the two have isomorphic homology.
+For a twisting cocycle $`m` with values in $`C_*(\Omega_b B)`, the twisted cocycle
+$`m^L = \Phi^L \circ m` is a twisting cocycle, and the twisted complex of $`\mathcal{F} \otimes L`
+with the cocycle $`m` is isomorphic to the twisted complex of $`\mathcal{F}` with the cocycle $`m^L`
+({forward}`TauCeti.RankOneLocalSystem.twistedCochainComplexIso`, the source's Proposition
+prop:FotimesL-mL), so the two have isomorphic homology.
 
-As a classical local system, `L` is the representation of `π₁(B, b)` on `R` through its monodromy
-`TauCeti.RankOneLocalSystem.monodromy`, the character sending the inverse of the class of a Moore
-loop `γ` to `ρ γ`. On homology, twisting by `L` tensors with this representation:
-`H(𝓕 ⊗ L) ≅ H(𝓕) ⊗ L` as representations of the fundamental group
-(`TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivTprod`), through the identification of
-the homology of the restriction of `𝓕` along `Φ^L` with that of `𝓕`. Equivalently, the
-representation on `H(𝓕 ⊗ L)` is the one on `H(𝓕)` rescaled by the monodromy
-(`TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivCharTwist`). The point is that the class
-of the point chain of `γ` in `H(C_*(Ω_b B))` is scaled by `ρ γ` under `Φ^L`. These statements
-concern the total homology `H(𝓕)`, the direct sum of the `H_q(𝓕)`. The identification preserves
-degrees, so they restrict to each degree: `H_q(𝓕 ⊗ L) ≅ H_q(𝓕) ⊗ L`
-(`TauCeti.RankOneLocalSystem.cohomologyGradingRepresentationEquivTprod`), stated in the
-cohomological degree `p = -q`.
+As a classical local system, $`L` is the representation of $`\pi_1(B, b)` on $`R` through its
+monodromy {forward}`TauCeti.RankOneLocalSystem.monodromy`, the character sending the inverse of the
+class of a Moore loop $`\gamma` to $`\rho \gamma`. On homology, twisting by $`L` tensors with this
+representation: $`H(\mathcal{F} \otimes L) \cong H(\mathcal{F}) \otimes L` as representations of the
+fundamental group ({forward}`TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivTprod`),
+through the identification of the homology of the restriction of $`\mathcal{F}` along $`\Phi^L` with
+that of $`\mathcal{F}`. Equivalently, the representation on $`H(\mathcal{F} \otimes L)` is the one
+on $`H(\mathcal{F})` rescaled by the monodromy
+({forward}`TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivCharTwist`). The point is that
+the class of the point chain of $`\gamma` in $`H(C_*(\Omega_b B))` is scaled by $`\rho \gamma` under
+$`\Phi^L`. These statements concern the total homology $`H(\mathcal{F})`, the direct sum of the
+$`H_q(\mathcal{F})`. The identification preserves degrees, so they restrict to each degree:
+$`H_q(\mathcal{F} \otimes L) \cong H_q(\mathcal{F}) \otimes L`
+({forward}`TauCeti.RankOneLocalSystem.cohomologyGradingRepresentationEquivTprod`), stated in the
+cohomological degree $`p = -q`.
 
-Rank-one local systems form a commutative group under the tensor product, on which loops act by
-the product of the units. Twisting turns products into composites, `Φ^{L L'} = Φ^L ∘ Φ^{L'}`
-(`TauCeti.RankOneLocalSystem.twist_mul`), so `𝓕 ⊗ (L L') ≅ (𝓕 ⊗ L) ⊗ L'`
-(`TauCeti.RankOneLocalSystem.tensorMulIso`) and `m^{L L'} = (m^{L'})^L`, and tensoring with `L` is
-an autoequivalence of DG local systems with inverse tensoring with `L⁻¹`
-(`TauCeti.RankOneLocalSystem.tensorEquivalence`). The monodromy is an
-isomorphism of groups onto the characters `π₁(B, b) →* Rˣ`
-(`TauCeti.RankOneLocalSystem.monodromyEquiv`), with inverse
-`TauCeti.RankOneLocalSystem.ofMonodromy`, so a rank-one local system is a classical local system of
-rank one. A character with values in `ℤˣ = {±1}`, read in `Rˣ`, gives a rank-one local system which
-is its own inverse (`TauCeti.RankOneLocalSystem.inv_ofMonodromy_unitsMap_comp`) and which is
-trivial exactly when the character is trivial or `2 = 0` in `R`
-(`TauCeti.RankOneLocalSystem.ofMonodromy_unitsMap_comp_eq_one_iff`).
+Rank-one local systems form a commutative group under the tensor product, on which loops act by the
+product of the units. Twisting turns products into composites,
+$`\Phi^{L L'} = \Phi^L \circ \Phi^{L'}` ({forward}`TauCeti.RankOneLocalSystem.twist_mul`), so
+$`\mathcal{F} \otimes (L L') \cong (\mathcal{F} \otimes L) \otimes L'`
+({forward}`TauCeti.RankOneLocalSystem.tensorMulIso`) and $`m^{L L'} = (m^{L'})^L`, and tensoring
+with $`L` is an autoequivalence of DG local systems with inverse tensoring with $`L^{-1}`
+({forward}`TauCeti.RankOneLocalSystem.tensorEquivalence`). The monodromy is an isomorphism of groups
+onto the characters of $`\pi_1(B, b)` into $`R^\times`
+({forward}`TauCeti.RankOneLocalSystem.monodromyEquiv`), with inverse
+{forward}`TauCeti.RankOneLocalSystem.ofMonodromy`, so a rank-one local system is a classical local
+system of rank one. A character with values in $`\mathbb{Z}^\times = \{\pm 1\}`, read in $`R^x`,
+gives a rank-one local system which is its own inverse
+({forward}`TauCeti.RankOneLocalSystem.inv_ofMonodromy_unitsMap_comp`) and which is trivial exactly
+when the character is trivial or $`2 = 0` in $`R`
+({forward}`TauCeti.RankOneLocalSystem.ofMonodromy_unitsMap_comp_eq_one_iff`).
 
-Along a based map `f : (B, b) → (B', b')`, rank-one local systems pull back by letting a loop act
-through its image (`TauCeti.RankOneLocalSystem.pullback`), a group homomorphism, functorial in `f`,
-whose monodromy is the monodromy composed with `π₁(f)`. Twisting is natural in the space,
-`C_*(Ωf) ∘ Φ^{f^* L} = Φ^L ∘ C_*(Ωf)`
-(`TauCeti.RankOneLocalSystem.loopChainMap_comp_twist_pullback`), so pulling back DG local
-systems commutes with tensoring, `f^*(𝓕 ⊗ L) ≅ f^* 𝓕 ⊗ f^* L`
-(`TauCeti.RankOneLocalSystem.tensorPullbackIso`), and pushing a twisting cocycle forward along
-`C_*(Ωf)` commutes with twisting. These are the operations by which twisting local systems such as
-the orientation local system of a manifold, pulled back along the evaluation of free loops, are
-combined.
+Along a based map $`f : (B, b) \to (B', b')`, rank-one local systems pull back by letting a loop act
+through its image ({forward}`TauCeti.RankOneLocalSystem.pullback`), a group homomorphism, functorial
+in $`f`, whose monodromy is the monodromy composed with $`\pi_1(f)`. Twisting is natural in the
+space, $`C_*(\Omega f) \circ \Phi^{f^* L} = \Phi^L \circ C_*(\Omega f)`
+({forward}`TauCeti.RankOneLocalSystem.loopChainMap_comp_twist_pullback`), so pulling back DG local
+systems commutes with tensoring, $`f^*(\mathcal{F} \otimes L) \cong f^* \mathcal{F} \otimes f^* L`
+({forward}`TauCeti.RankOneLocalSystem.tensorPullbackIso`), and pushing a twisting cocycle forward
+along $`C_*(\Omega f)` commutes with twisting. These are the operations by which twisting local
+systems such as the orientation local system of a manifold, pulled back along the evaluation of free
+loops, are combined.
 
-Along a ring homomorphism `φ : R →+* R'`, rank-one local systems extend their coefficients by
-letting a loop act through the image of its unit (`TauCeti.RankOneLocalSystem.mapRingHom`), a group
-homomorphism, functorial in `φ` and commuting with pullback, whose monodromy is the monodromy
-followed by `φ`. A local system whose monodromy takes values in `ℤˣ = {±1}` is defined over `ℤ`:
-its extension along `φ` is the same character read in `R'ˣ`
-(`TauCeti.RankOneLocalSystem.mapRingHom_ofMonodromy_unitsMap_comp`). On chains, extending the
-coefficients carries `Φ^L` to `Φ^{φ_* L}`
-(`TauCeti.RankOneLocalSystem.mapRingHom_twist_character`).
+Along a ring homomorphism $`\varphi` from $`R` to $`R'`, rank-one local systems extend their
+coefficients by letting a loop act through the image of its unit
+({forward}`TauCeti.RankOneLocalSystem.mapRingHom`), a group homomorphism, functorial in $`\varphi`
+and commuting with pullback, whose monodromy is the monodromy followed by $`\varphi`. A local system
+whose monodromy takes values in $`\mathbb{Z}^\times = \{\pm 1\}` is defined over $`\mathbb{Z}`: its
+extension along $`\varphi` is the same character read in $`R'^x`
+({forward}`TauCeti.RankOneLocalSystem.mapRingHom_ofMonodromy_unitsMap_comp`). On chains, extending
+the coefficients carries $`\Phi^L` to $`\Phi^{\varphi_* L}`
+({forward}`TauCeti.RankOneLocalSystem.mapRingHom_twist_character`).
 
 ## Main definitions
 
-* `TauCeti.RankOneLocalSystem B b R`: rank-one local systems on `(B, b)`.
-* `TauCeti.RankOneLocalSystem.twist L`: the DG algebra automorphism `Φ^L` of `C_*(Ω_b B)`.
-* `TauCeti.RankOneLocalSystem.tensor L`: the functor `𝓕 ↦ 𝓕 ⊗ L` on DG local systems.
-* `TauCeti.RankOneLocalSystem.twistCocycle L m`: the twisted cocycle `m^L`.
-* `TauCeti.RankOneLocalSystem.monodromy L`: the monodromy character `π₁(B, b) →* Rˣ`.
-* `TauCeti.RankOneLocalSystem.monodromyEquiv`: rank-one local systems are the characters of
-  `π₁(B, b)`, with inverse `TauCeti.RankOneLocalSystem.ofMonodromy`.
-* `TauCeti.RankOneLocalSystem.pullback f hf`: the pullback along a based map.
-* `TauCeti.RankOneLocalSystem.mapRingHom φ`: the extension of coefficients along a ring
-  homomorphism `φ : R →+* R'`.
-* `TauCeti.RankOneLocalSystem.tensorOneIso`, `TauCeti.RankOneLocalSystem.tensorMulIso`:
-  `𝓕 ⊗ 1 ≅ 𝓕` and `𝓕 ⊗ (L L') ≅ (𝓕 ⊗ L) ⊗ L'`.
-* `TauCeti.RankOneLocalSystem.tensorEquivalence L`: the autoequivalence `𝓕 ↦ 𝓕 ⊗ L`.
-* `TauCeti.RankOneLocalSystem.tensorPullbackIso`: `f^*(𝓕 ⊗ L) ≅ f^* 𝓕 ⊗ f^* L`.
-* `TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivTprod`: `H(𝓕 ⊗ L) ≅ H(𝓕) ⊗ L`.
-* `TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivCharTwist`: the same, with `L` absorbed
-  into the twist of the representation on `H(𝓕)` by the monodromy.
-* `TauCeti.RankOneLocalSystem.cohomologyGradingRepresentationEquivTprod`: `H_q(𝓕 ⊗ L) ≅ H_q(𝓕) ⊗ L`
-  in each degree.
-* `TauCeti.RankOneLocalSystem.cohomologyGradingRepresentationEquivCharTwist`: the same, with `L`
-  absorbed into the twist.
+* {forward}`TauCeti.RankOneLocalSystem` $`B` $`b` $`R`: rank-one local systems on $`(B, b)`.
+* {forward}`TauCeti.RankOneLocalSystem.twist` $`L`: the DG algebra automorphism $`\Phi^L` of
+  $`C_*(\Omega_b B)`.
+* {forward}`TauCeti.RankOneLocalSystem.tensor` $`L`: the functor
+  $`\mathcal{F} \mapsto \mathcal{F} \otimes L` on DG local systems.
+* {forward}`TauCeti.RankOneLocalSystem.twistCocycle` $`L` $`m`: the twisted cocycle $`m^L`.
+* {forward}`TauCeti.RankOneLocalSystem.monodromy` $`L`: the monodromy character of $`\pi_1(B, b)`
+  into $`R^\times`.
+* {forward}`TauCeti.RankOneLocalSystem.monodromyEquiv`: rank-one local systems are the characters of
+  $`\pi_1(B, b)`, with inverse {forward}`TauCeti.RankOneLocalSystem.ofMonodromy`.
+* {forward}`TauCeti.RankOneLocalSystem.pullback` $`f` $`hf`: the pullback along a based map.
+* {forward}`TauCeti.RankOneLocalSystem.mapRingHom` φ: the extension of coefficients along a ring
+  homomorphism $`\varphi` from $`R` to $`R'`.
+* {forward}`TauCeti.RankOneLocalSystem.tensorOneIso`,
+  {forward}`TauCeti.RankOneLocalSystem.tensorMulIso`: $`\mathcal{F} \otimes 1 \cong \mathcal{F}` and
+  $`\mathcal{F} \otimes (L L') \cong (\mathcal{F} \otimes L) \otimes L'`.
+* {forward}`TauCeti.RankOneLocalSystem.tensorEquivalence` $`L`: the autoequivalence
+  $`\mathcal{F} \mapsto \mathcal{F} \otimes L`.
+* {forward}`TauCeti.RankOneLocalSystem.tensorPullbackIso`:
+  $`f^*(\mathcal{F} \otimes L) \cong f^* \mathcal{F} \otimes f^* L`.
+* {forward}`TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivTprod`:
+  $`H(\mathcal{F} \otimes L) \cong H(\mathcal{F}) \otimes L`.
+* {forward}`TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivCharTwist`: the same, with $`L`
+  absorbed into the twist of the representation on $`H(\mathcal{F})` by the monodromy.
+* {forward}`TauCeti.RankOneLocalSystem.cohomologyGradingRepresentationEquivTprod`:
+  $`H_q(\mathcal{F} \otimes L) \cong H_q(\mathcal{F}) \otimes L` in each degree.
+* {forward}`TauCeti.RankOneLocalSystem.cohomologyGradingRepresentationEquivCharTwist`: the same,
+  with $`L` absorbed into the twist.
 
 ## Main results
 
-* `TauCeti.RankOneLocalSystem.twist_comp_twist_inv`: `Φ^L` is invertible.
-* `TauCeti.RankOneLocalSystem.twist_mul`: `Φ^{L L'} = Φ^L ∘ Φ^{L'}`.
-* `TauCeti.RankOneLocalSystem.loopChainMap_comp_twist_pullback`: twisting is natural in the space.
-* `TauCeti.RankOneLocalSystem.mapRingHom_ofMonodromy_unitsMap_comp`,
-  `TauCeti.RankOneLocalSystem.mapRingHom_twist_character`: a local system with `ℤˣ`-valued
-  monodromy is defined over `ℤ`, and twisting commutes with extension of coefficients.
-* `TauCeti.RankOneLocalSystem.twistCocycle_mul`,
-  `TauCeti.RankOneLocalSystem.twistCocycle_map_loopChainMap`: `m^{L L'} = (m^{L'})^L`, and
+* {forward}`TauCeti.RankOneLocalSystem.twist_comp_twist_inv`: $`\Phi^L` is invertible.
+* {forward}`TauCeti.RankOneLocalSystem.twist_mul`: $`\Phi^{L L'} = \Phi^L \circ \Phi^{L'}`.
+* {forward}`TauCeti.RankOneLocalSystem.loopChainMap_comp_twist_pullback`: twisting is natural in the
+  space.
+* {forward}`TauCeti.RankOneLocalSystem.mapRingHom_ofMonodromy_unitsMap_comp`,
+  {forward}`TauCeti.RankOneLocalSystem.mapRingHom_twist_character`: a local system with
+  $`\mathbb{Z}^x`-valued monodromy is defined over $`\mathbb{Z}`, and twisting commutes with
+  extension of coefficients.
+* {forward}`TauCeti.RankOneLocalSystem.twistCocycle_mul`,
+  {forward}`TauCeti.RankOneLocalSystem.twistCocycle_map_loopChainMap`: $`m^{L L'} = (m^{L'})^L`, and
   twisting commutes with pushing cocycles forward.
-* `TauCeti.RankOneLocalSystem.twistedCochainComplexIso`: the twisted complex of `𝓕 ⊗ L` is the
-  twisted complex of `𝓕` with the cocycle `m^L`.
+* {forward}`TauCeti.RankOneLocalSystem.twistedCochainComplexIso`: the twisted complex of
+  $`\mathcal{F} \otimes L` is the twisted complex of $`\mathcal{F}` with the cocycle $`m^L`.
 
 ## References
 
@@ -143,11 +161,11 @@ universe uM
 
 variable (B : Type*) [TopologicalSpace B] (b : B) (R : Type*) [CommRing R]
 
-/-- A **rank-one local system** on the pointed space `(B, b)`: a character of the Moore loops at
-`b` with values in the units of `R`, constant along paths of loops. -/
+/-- A *rank-one local system* on the pointed space $`(B, b)`: a character of the Moore loops at
+{lean}`b` with values in the units of {lean}`R`, constant along paths of loops. -/
 @[ext]
 structure RankOneLocalSystem where
-  /-- The action of a loop on the free module `R` of rank one. -/
+  /-- The action of a loop on the free module {lean}`R` of rank one. -/
   ρ : MooreLoopSpace B b →* Rˣ
   /-- The action depends only on the path component of the loop. -/
   eq_of_joined : ∀ ⦃γ δ : MooreLoopSpace B b⦄, Joined γ δ → ρ γ = ρ δ
@@ -156,7 +174,7 @@ namespace RankOneLocalSystem
 
 variable {B b R} (L : RankOneLocalSystem B b R)
 
-/-- The character `Ω_b B → R` of a rank-one local system, with values in `R`. -/
+/-- The character $`\Omega_b B \to R` of a rank-one local system, with values in {lean}`R`. -/
 def character : MooreLoopSpace B b →* R :=
   (Units.coeHom R).comp L.ρ
 
@@ -168,12 +186,12 @@ theorem character_eq_of_joined ⦃γ δ : MooreLoopSpace B b⦄ (h : Joined γ �
     L.character γ = L.character δ := by
   rw [character_apply, character_apply, L.eq_of_joined h]
 
-/-- The **twist `Φ^L`** of a rank-one local system: the DG algebra endomorphism of
-`C_*(Ω_b B; R)` scaling a cube `σ` by `ρ (σ 0)`. -/
+/-- The *twist $`\Phi^L`* of a rank-one local system: the DG algebra endomorphism of
+$`C_*(\Omega_b B; R)` scaling a cube $`\sigma` by $`\rho (\sigma 0)`. -/
 def twist : DGAlgHom (loopChain_isDGAlgebra B b R) (loopChain_isDGAlgebra B b R) :=
   cubicalChainTwist R L.character L.character_eq_of_joined
 
-/-- `Φ^L` on a cube: `Φ^L σ = ρ (σ 0) • σ`. -/
+/-- $`\Phi^L` on a cube: $`\Phi^L \sigma = \rho (\sigma 0) \cdot \sigma`. -/
 @[simp]
 theorem twist_lof_ofCube {n : ℕ} (σ : SingularCube (MooreLoopSpace B b) n) :
     L.twist (cubicalChainLof (MooreLoopSpace B b) R n
@@ -204,15 +222,15 @@ instance : One (RankOneLocalSystem B b R) where
 theorem one_ρ : (1 : RankOneLocalSystem B b R).ρ = 1 :=
   rfl
 
-/-- The **product** of rank-one local systems, their tensor product over `R`: a loop acts on
-`R ⊗ R = R` by the product of the units by which it acts on the factors. -/
+/-- The *product* of rank-one local systems, their tensor product over {lean}`R`: a loop acts on
+$`R \otimes R = R` by the product of the units by which it acts on the factors. -/
 instance : Mul (RankOneLocalSystem B b R) where
   mul L L' :=
     { ρ := L.ρ * L'.ρ
       eq_of_joined := fun _ _ h ↦ by
         rw [MonoidHom.mul_apply, MonoidHom.mul_apply, L.eq_of_joined h, L'.eq_of_joined h] }
 
-/-- The quotient of rank-one local systems, `L ⊗ L'⁻¹`. -/
+/-- The quotient of rank-one local systems, $`L \otimes L'^{-1}`. -/
 instance : Div (RankOneLocalSystem B b R) where
   div L L' :=
     { ρ := L.ρ / L'.ρ
@@ -264,7 +282,8 @@ theorem twist_one :
   rw [twist, ← cubicalChainTwist_one (G := MooreLoopSpace B b) (R := R)]
   congr
 
-/-- **The twist of a product is the composite of the twists**, `Φ^{L L'} = Φ^L ∘ Φ^{L'}`. -/
+/-- *The twist of a product is the composite of the twists*,
+$`\Phi^{L L'} = \Phi^L \circ \Phi^{L'}`. -/
 theorem twist_mul (L L' : RankOneLocalSystem B b R) : (L * L').twist = L.twist.comp L'.twist := by
   have h : (L * L').character = L.character * L'.character := by
     ext γ
@@ -272,22 +291,23 @@ theorem twist_mul (L L' : RankOneLocalSystem B b R) : (L * L').twist = L.twist.c
   rw [twist, twist, twist, cubicalChainTwist_mul]
   congr
 
-/-- **`Φ^L` is an automorphism**: its inverse is the twist of the inverse local system. -/
+/-- *$`\Phi^L` is an automorphism*: its inverse is the twist of the inverse local system. -/
 theorem twist_comp_twist_inv :
     L.twist.comp L⁻¹.twist = DGAlgHom.id (loopChain_isDGAlgebra B b R) := by
   rw [← twist_mul, mul_inv_cancel, twist_one]
 
-/-- `Φ^L` is an automorphism: the twist of the inverse local system is a left inverse. -/
+/-- $`\Phi^L` is an automorphism: the twist of the inverse local system is a left inverse. -/
 theorem twist_inv_comp_twist :
     L⁻¹.twist.comp L.twist = DGAlgHom.id (loopChain_isDGAlgebra B b R) := by
   rw [← twist_mul, inv_mul_cancel, twist_one]
 
-/-- The **tensor product `𝓕 ⊗ L`** of a DG local system with a rank-one local system: the
-pullback of `𝓕` along `Φ^L`. -/
+/-- The *tensor product $`\mathcal{F} \otimes L`* of a DG local system with a rank-one local system:
+the pullback of $`\mathcal{F}` along $`\Phi^L`. -/
 abbrev tensor : DGLocalSystem.{uM} B b R ⥤ DGLocalSystem.{uM} B b R :=
   DGRightModuleCat.restrictScalars L.twist
 
-/-- **The action on `𝓕 ⊗ L`**: a cube `σ` acts on `α ⊗ ℓ` by `ρ (σ 0)` times its action on `α`. -/
+/-- *The action on $`\mathcal{F} \otimes L`*: a cube {lean}`σ` acts on $`\alpha \otimes \mathcal{l}`
+by $`\rho (\sigma 0)` times its action on $`\alpha`. -/
 theorem tensor_smul_lof_ofCube (𝓕 : DGLocalSystem.{uM} B b R) {n : ℕ}
     (σ : SingularCube (MooreLoopSpace B b) n) (x : (L.tensor.obj 𝓕 : Type uM)) :
     DGRightModuleCat.restrictScalarsEquiv L.twist 𝓕
@@ -298,30 +318,32 @@ theorem tensor_smul_lof_ofCube (𝓕 : DGLocalSystem.{uM} B b R) {n : ℕ}
         DGRightModuleCat.restrictScalarsEquiv L.twist 𝓕 x) := by
   rw [DGRightModuleCat.restrictScalarsEquiv_smul, unop_op, twist_lof_ofCube, op_smul, smul_assoc]
 
-/-- **Tensoring with the trivial local system** is isomorphic to the identity, `𝓕 ⊗ 1 ≅ 𝓕`. -/
+/-- *Tensoring with the trivial local system* is isomorphic to the identity,
+$`\mathcal{F} \otimes 1 \cong \mathcal{F}`. -/
 def tensorOneIso : tensor.{uM} (1 : RankOneLocalSystem B b R) ≅ 𝟭 _ :=
   eqToIso (by rw [tensor, twist_one]) ≪≫ DGRightModuleCat.restrictScalarsId
 
-/-- The component of `tensorOneIso` at `𝓕`. -/
+/-- The component of {name}`tensorOneIso` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorOneIso_hom_app (𝓕 : DGLocalSystem.{uM} B b R) :
     tensorOneIso.hom.app 𝓕 =
       eqToHom (by rw [tensor, twist_one]) ≫ (DGRightModuleCat.restrictScalarsIdApp 𝓕).hom := by
   simp [tensorOneIso, ← Iso.app_hom, DGRightModuleCat.restrictScalarsId_app]
 
-/-- The component of the inverse of `tensorOneIso` at `𝓕`. -/
+/-- The component of the inverse of {name}`tensorOneIso` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorOneIso_inv_app (𝓕 : DGLocalSystem.{uM} B b R) :
     tensorOneIso.inv.app 𝓕 =
       (DGRightModuleCat.restrictScalarsIdApp 𝓕).inv ≫ eqToHom (by rw [tensor, twist_one]) := by
   simp [tensorOneIso, ← Iso.app_inv, DGRightModuleCat.restrictScalarsId_app]
 
-/-- **Tensoring with a product is tensoring twice**, `𝓕 ⊗ (L L') ≅ (𝓕 ⊗ L) ⊗ L'`. -/
+/-- *Tensoring with a product is tensoring twice*,
+$`\mathcal{F} \otimes (L L') \cong (\mathcal{F} \otimes L) \otimes L'`. -/
 def tensorMulIso (L L' : RankOneLocalSystem B b R) :
     tensor.{uM} (L * L') ≅ L.tensor ⋙ L'.tensor :=
   eqToIso (by rw [tensor, twist_mul]) ≪≫ DGRightModuleCat.restrictScalarsComp _ _
 
-/-- The component of `tensorMulIso` at `𝓕`. -/
+/-- The component of {name}`tensorMulIso` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorMulIso_hom_app (L L' : RankOneLocalSystem B b R) (𝓕 : DGLocalSystem.{uM} B b R) :
     (tensorMulIso L L').hom.app 𝓕 =
@@ -329,7 +351,7 @@ theorem tensorMulIso_hom_app (L L' : RankOneLocalSystem B b R) (𝓕 : DGLocalSy
         (DGRightModuleCat.restrictScalarsCompApp L'.twist L.twist 𝓕).hom := by
   simp [tensorMulIso, ← Iso.app_hom, DGRightModuleCat.restrictScalarsComp_app]
 
-/-- The component of the inverse of `tensorMulIso` at `𝓕`. -/
+/-- The component of the inverse of {name}`tensorMulIso` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorMulIso_inv_app (L L' : RankOneLocalSystem B b R) (𝓕 : DGLocalSystem.{uM} B b R) :
     (tensorMulIso L L').inv.app 𝓕 =
@@ -337,9 +359,9 @@ theorem tensorMulIso_inv_app (L L' : RankOneLocalSystem B b R) (𝓕 : DGLocalSy
         eqToHom (by rw [tensor, twist_mul]) := by
   simp [tensorMulIso, ← Iso.app_inv, DGRightModuleCat.restrictScalarsComp_app]
 
-/-- **Tensoring with `L` is an autoequivalence** of DG local systems, with inverse tensoring with
-`L⁻¹`. This is restriction of scalars along the automorphism `Φ^L`
-(`TauCeti.DGRightModuleCat.restrictScalarsEquivalence`). -/
+/-- *Tensoring with {lean}`L` is an autoequivalence* of DG local systems, with inverse tensoring
+with $`L^{-1}`. This is restriction of scalars along the automorphism $`\Phi^L`
+({name}`TauCeti.DGRightModuleCat.restrictScalarsEquivalence`). -/
 @[expose]
 def tensorEquivalence : DGLocalSystem.{uM} B b R ≌ DGLocalSystem.{uM} B b R :=
   DGRightModuleCat.restrictScalarsEquivalence L.twist L⁻¹.twist (twist_comp_twist_inv L)
@@ -353,8 +375,9 @@ theorem tensorEquivalence_functor : L.tensorEquivalence.{uM}.functor = L.tensor 
 theorem tensorEquivalence_inverse : L.tensorEquivalence.{uM}.inverse = L⁻¹.tensor :=
   (rfl)
 
-/-- The component of the unit of `tensorEquivalence` at `𝓕`: `𝓕 ≅ 𝓕 ⊗ 1 = 𝓕 ⊗ (L L⁻¹) ≅
-(𝓕 ⊗ L) ⊗ L⁻¹`. -/
+/-- The component of the unit of {name}`tensorEquivalence` at {lean}`𝓕`:
+$`\mathcal{F} \cong \mathcal{F} \otimes 1 = \mathcal{F} \otimes (L L^{-1}) \cong (\mathcal{F} \otimes L) \otimes L^{-1}`.
+-/
 @[simp]
 theorem tensorEquivalence_unitIso_hom_app (𝓕 : DGLocalSystem.{uM} B b R) :
     L.tensorEquivalence.unitIso.hom.app 𝓕 =
@@ -364,7 +387,7 @@ theorem tensorEquivalence_unitIso_hom_app (𝓕 : DGLocalSystem.{uM} B b R) :
   -- The two remaining `eqToHom`s have definitionally equal endpoints.
   rfl
 
-/-- The component of the inverse of the unit of `tensorEquivalence` at `𝓕`. -/
+/-- The component of the inverse of the unit of {name}`tensorEquivalence` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorEquivalence_unitIso_inv_app (𝓕 : DGLocalSystem.{uM} B b R) :
     L.tensorEquivalence.unitIso.inv.app 𝓕 =
@@ -374,8 +397,9 @@ theorem tensorEquivalence_unitIso_inv_app (𝓕 : DGLocalSystem.{uM} B b R) :
   -- The two remaining `eqToHom`s have definitionally equal endpoints.
   rfl
 
-/-- The component of the counit of `tensorEquivalence` at `𝓕`: `(𝓕 ⊗ L⁻¹) ⊗ L ≅
-𝓕 ⊗ (L⁻¹ L) = 𝓕 ⊗ 1 ≅ 𝓕`. -/
+/-- The component of the counit of {name}`tensorEquivalence` at {lean}`𝓕`:
+$`(\mathcal{F} \otimes L^{-1}) \otimes L \cong \mathcal{F} \otimes (L^{-1} L) = \mathcal{F} \otimes 1 \cong \mathcal{F}`.
+-/
 @[simp]
 theorem tensorEquivalence_counitIso_hom_app (𝓕 : DGLocalSystem.{uM} B b R) :
     L.tensorEquivalence.counitIso.hom.app 𝓕 =
@@ -385,7 +409,7 @@ theorem tensorEquivalence_counitIso_hom_app (𝓕 : DGLocalSystem.{uM} B b R) :
   -- The two remaining `eqToHom`s have definitionally equal endpoints.
   rfl
 
-/-- The component of the inverse of the counit of `tensorEquivalence` at `𝓕`. -/
+/-- The component of the inverse of the counit of {name}`tensorEquivalence` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorEquivalence_counitIso_inv_app (𝓕 : DGLocalSystem.{uM} B b R) :
     L.tensorEquivalence.counitIso.inv.app 𝓕 =
@@ -401,11 +425,13 @@ theorem ρ_eq_of_fundamentalGroupHom_eq {γ δ : MooreLoopSpace B b}
     L.ρ γ = L.ρ δ :=
   L.eq_of_joined (MooreLoopSpace.fundamentalGroupHom_eq_iff_joined.1 h)
 
-/-- **The monodromy of a rank-one local system**: the character of the fundamental group by
-which it is a classical local system, sending the inverse of the class
-`MooreLoopSpace.fundamentalGroupHom b γ` of a Moore loop to the unit `ρ γ` by which `γ` acts
-(`TauCeti.RankOneLocalSystem.monodromy_fundamentalGroupHom_inv`). This is the convention of
-`TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.representation`. -/
+/-- *The monodromy of a rank-one local system*: the character of the fundamental group by which it
+is a classical local system, sending the inverse of the class
+{name}`MooreLoopSpace.fundamentalGroupHom` $`b` γ of a Moore loop to the unit $`\rho \gamma` by
+which $`\gamma` acts ({forward}`TauCeti.RankOneLocalSystem.monodromy_fundamentalGroupHom_inv`). This
+is the convention of
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.Classical.EssImage")}`TauCeti.DGRightModuleCat.IsConcentratedInDegreeZero.representation`.
+-/
 def monodromy : FundamentalGroup B b →* Rˣ where
   toFun g := L.ρ (Function.surjInv (MooreLoopSpace.fundamentalGroupHom_surjective b) g⁻¹)
   map_one' := by
@@ -419,20 +445,22 @@ def monodromy : FundamentalGroup B b →* Rˣ where
         Function.surjInv_eq (MooreLoopSpace.fundamentalGroupHom_surjective b),
         Function.surjInv_eq (MooreLoopSpace.fundamentalGroupHom_surjective b), mul_inv_rev])
 
-/-- The monodromy of the inverse of the class of a Moore loop `γ` is the unit by which `γ`
-acts. -/
+/-- The monodromy of the inverse of the class of a Moore loop {lean}`γ` is the unit by which
+{lean}`γ` acts. -/
 theorem monodromy_fundamentalGroupHom_inv (γ : MooreLoopSpace B b) :
     L.monodromy (MooreLoopSpace.fundamentalGroupHom b γ)⁻¹ = L.ρ γ :=
   L.ρ_eq_of_fundamentalGroupHom_eq (by
     rw [Function.surjInv_eq (MooreLoopSpace.fundamentalGroupHom_surjective b), inv_inv])
 
-/-- The monodromy of the class of a Moore loop `γ` is the inverse of the unit by which `γ` acts. -/
+/-- The monodromy of the class of a Moore loop {lean}`γ` is the inverse of the unit by which
+{lean}`γ` acts. -/
 theorem monodromy_fundamentalGroupHom (γ : MooreLoopSpace B b) :
     L.monodromy (MooreLoopSpace.fundamentalGroupHom b γ) = (L.ρ γ)⁻¹ := by
   rw [← monodromy_fundamentalGroupHom_inv, map_inv, inv_inv]
 
-/-- The monodromy of the fundamental-group class of the path underlying a Moore loop `γ` is the
-unit by which `γ` acts. This is `monodromy_fundamentalGroupHom_inv` in simp normal form. -/
+/-- The monodromy of the fundamental-group class of the path underlying a Moore loop {lean}`γ` is
+the unit by which {lean}`γ` acts. This is {name}`monodromy_fundamentalGroupHom_inv` in simp normal
+form. -/
 @[simp]
 theorem monodromy_fromPath_mk_toPath (γ : MooreLoopSpace B b) :
     L.monodromy (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ.toPath)) = L.ρ γ := by
@@ -451,8 +479,8 @@ theorem monodromy_one : (1 : RankOneLocalSystem B b R).monodromy = 1 :=
   MooreLoopSpace.fundamentalGroup_hom_ext fun γ ↦ by
     simp only [monodromy_fundamentalGroupHom, one_ρ, MonoidHom.one_apply, inv_one]
 
-/-- The rank-one local system with a given monodromy `χ`: the Moore loop `γ` acts by the value of
-`χ` on the inverse of its class. -/
+/-- The rank-one local system with a given monodromy {lean}`χ`: the Moore loop $`\gamma` acts by the
+value of {lean}`χ` on the inverse of its class. -/
 def ofMonodromy (χ : FundamentalGroup B b →* Rˣ) : RankOneLocalSystem B b R where
   ρ := (χ.comp (MooreLoopSpace.fundamentalGroupHom b))⁻¹
   eq_of_joined _ _ h := by
@@ -474,8 +502,8 @@ theorem ofMonodromy_monodromy : ofMonodromy L.monodromy = L :=
   RankOneLocalSystem.ext <| MonoidHom.ext fun γ ↦ by
     rw [ofMonodromy_ρ_apply, monodromy_fundamentalGroupHom, inv_inv]
 
-/-- **Rank-one local systems are the characters of the fundamental group**: the monodromy is an
-isomorphism of groups onto `FundamentalGroup B b →* Rˣ`, with inverse `ofMonodromy`. -/
+/-- *Rank-one local systems are the characters of the fundamental group*: the monodromy is an
+isomorphism of groups onto {lean}`FundamentalGroup B b →* Rˣ`, with inverse {name}`ofMonodromy`. -/
 def monodromyEquiv : RankOneLocalSystem B b R ≃* (FundamentalGroup B b →* Rˣ) where
   toFun L := L.monodromy
   invFun := ofMonodromy
@@ -501,19 +529,19 @@ theorem monodromy_inv : L⁻¹.monodromy = L.monodromy⁻¹ :=
 theorem monodromy_injective : Function.Injective (monodromy : RankOneLocalSystem B b R → _) :=
   monodromyEquiv.injective
 
-/-! ### Characters with values in `ℤˣ` -/
+/-! ### Characters with values in $`\mathbb{Z}^x` -/
 
-/-- A Moore loop acts on the rank-one local system whose monodromy is a `ℤˣ`-valued character `χ`,
-read in `Rˣ`, by the value of `χ` on its class: the inverse in `ofMonodromy` disappears, since `χ`
-takes only the values `±1`. -/
+/-- A Moore loop acts on the rank-one local system whose monodromy is a $`\mathbb{Z}^x`-valued
+character {lean}`χ`, read in $`R^x`, by the value of {lean}`χ` on its class: the inverse in
+{name}`ofMonodromy` disappears, since {lean}`χ` takes only the values $`\pm1`. -/
 theorem ofMonodromy_unitsMap_comp_ρ_apply (χ : FundamentalGroup B b →* ℤˣ)
     (γ : MooreLoopSpace B b) :
     (ofMonodromy ((Units.map (Int.castRingHom R).toMonoidHom).comp χ)).ρ γ =
       Units.map (Int.castRingHom R).toMonoidHom (χ (MooreLoopSpace.fundamentalGroupHom b γ)) := by
   rw [ofMonodromy_ρ_apply, MonoidHom.comp_apply, ← map_inv, Int.units_inv_eq_self]
 
-/-- The rank-one local system whose monodromy is a `ℤˣ`-valued character `χ`, read in `Rˣ`, is
-trivial exactly when `χ` is trivial or `2 = 0` in `R`. -/
+/-- The rank-one local system whose monodromy is a $`\mathbb{Z}^x`-valued character {lean}`χ`, read
+in $`R^x`, is trivial exactly when {lean}`χ` is trivial or $`2 = 0` in {lean}`R`. -/
 theorem ofMonodromy_unitsMap_comp_eq_one_iff (χ : FundamentalGroup B b →* ℤˣ) :
     ofMonodromy ((Units.map (Int.castRingHom R).toMonoidHom).comp χ) = 1 ↔
       χ = 1 ∨ (2 : R) = 0 := by
@@ -522,8 +550,8 @@ theorem ofMonodromy_unitsMap_comp_eq_one_iff (χ : FundamentalGroup B b →* ℤ
   simp only [MonoidHom.comp_apply, MonoidHom.one_apply, Int.unitsMap_castRingHom_eq_one_iff,
     forall_or_right]
 
-/-- The rank-one local system whose monodromy is a `ℤˣ`-valued character, read in `Rˣ`, is its own
-inverse, since the character takes only the values `±1`. -/
+/-- The rank-one local system whose monodromy is a $`\mathbb{Z}^x`-valued character, read in $`R^x`,
+is its own inverse, since the character takes only the values $`\pm1`. -/
 theorem inv_ofMonodromy_unitsMap_comp (χ : FundamentalGroup B b →* ℤˣ) :
     (ofMonodromy ((Units.map (Int.castRingHom R).toMonoidHom).comp χ))⁻¹ =
       ofMonodromy ((Units.map (Int.castRingHom R).toMonoidHom).comp χ) :=
@@ -537,8 +565,8 @@ section Pullback
 
 variable {B' B'' : Type*} [TopologicalSpace B'] [TopologicalSpace B''] {b' : B'} {b'' : B''}
 
-/-- The **pullback** of rank-one local systems along a based map `f : (B, b) → (B', b')`, as a
-group homomorphism: a loop acts through its image under `f`. -/
+/-- The *pullback* of rank-one local systems along a based map $`f : (B, b) \to (B', b')`, as a
+group homomorphism: a loop acts through its image under {lean}`f`. -/
 def pullback (f : C(B, B')) (hf : f b = b') :
     RankOneLocalSystem B' b' R →* RankOneLocalSystem B b R where
   toFun L :=
@@ -579,7 +607,8 @@ theorem monodromy_pullback (f : C(B, B')) (hf : f b = b') (L : RankOneLocalSyste
     simp only [monodromy_fundamentalGroupHom, pullback_ρ_apply, MonoidHom.comp_apply,
       ← MooreLoopSpace.fundamentalGroupHom_map]
 
-/-- **The twist is natural in the space**: `C_*(Ωf) ∘ Φ^{f^* L} = Φ^L ∘ C_*(Ωf)`. -/
+/-- *The twist is natural in the space*:
+$`C_*(\Omega f) \circ \Phi^{f^* L} = \Phi^L \circ C_*(\Omega f)`. -/
 theorem loopChainMap_comp_twist_pullback (f : C(B, B')) (hf : f b = b')
     (L : RankOneLocalSystem B' b' R) :
     (loopChainMap R f hf).comp (pullback f hf L).twist = L.twist.comp (loopChainMap R f hf) := by
@@ -587,7 +616,8 @@ theorem loopChainMap_comp_twist_pullback (f : C(B, B')) (hf : f b = b')
   exact cubicalChainDGAlgHom_comp_cubicalChainTwist (MooreLoopSpace.map f hf)
     L.character_eq_of_joined
 
-/-- **Pulling back commutes with tensoring**: `f^*(𝓕 ⊗ L) ≅ f^* 𝓕 ⊗ f^* L`. -/
+/-- *Pulling back commutes with tensoring*:
+$`f^*(\mathcal{F} \otimes L) \cong f^* \mathcal{F} \otimes f^* L`. -/
 def tensorPullbackIso (f : C(B, B')) (hf : f b = b') (L : RankOneLocalSystem B' b' R) :
     tensor.{uM} L ⋙ DGLocalSystem.pullback R f hf ≅
       DGLocalSystem.pullback R f hf ⋙ (pullback f hf L).tensor :=
@@ -595,7 +625,7 @@ def tensorPullbackIso (f : C(B, B')) (hf : f b = b') (L : RankOneLocalSystem B' 
     eqToIso (by rw [loopChainMap_comp_twist_pullback]) ≪≫
       DGRightModuleCat.restrictScalarsComp _ _
 
-/-- The component of `tensorPullbackIso` at `𝓕`. -/
+/-- The component of {name}`tensorPullbackIso` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorPullbackIso_hom_app (f : C(B, B')) (hf : f b = b') (L : RankOneLocalSystem B' b' R)
     (𝓕 : DGLocalSystem.{uM} B' b' R) :
@@ -606,7 +636,7 @@ theorem tensorPullbackIso_hom_app (f : C(B, B')) (hf : f b = b') (L : RankOneLoc
             (loopChainMap R f hf) 𝓕).hom := by
   simp [tensorPullbackIso, ← Iso.app_hom, ← Iso.app_inv, DGRightModuleCat.restrictScalarsComp_app]
 
-/-- The component of the inverse of `tensorPullbackIso` at `𝓕`. -/
+/-- The component of the inverse of {name}`tensorPullbackIso` at {lean}`𝓕`. -/
 @[simp]
 theorem tensorPullbackIso_inv_app (f : C(B, B')) (hf : f b = b') (L : RankOneLocalSystem B' b' R)
     (𝓕 : DGLocalSystem.{uM} B' b' R) :
@@ -625,9 +655,9 @@ section MapRingHom
 
 variable {R' R'' : Type*} [CommRing R'] [CommRing R'']
 
-/-- **Extension of coefficients** of rank-one local systems along a ring homomorphism
-`φ : R →+* R'`, as a group homomorphism: a loop acts on `R'` by the image under `φ` of the unit by
-which it acts on `R`. -/
+/-- *Extension of coefficients* of rank-one local systems along a ring homomorphism
+{lean}`φ : R →+* R'`, as a group homomorphism: a loop acts on {lean}`R'` by the image under
+{lean}`φ` of the unit by which it acts on {lean}`R`. -/
 def mapRingHom (φ : R →+* R') : RankOneLocalSystem B b R →* RankOneLocalSystem B b R' where
   toFun L :=
     { ρ := (Units.map (φ : R →* R')).comp L.ρ
@@ -637,20 +667,21 @@ def mapRingHom (φ : R →+* R') : RankOneLocalSystem B b R →* RankOneLocalSys
   map_mul' L L' := RankOneLocalSystem.ext <| MonoidHom.ext fun γ ↦
     map_mul (Units.map (φ : R →* R')) (L.ρ γ) (L'.ρ γ)
 
-/-- A loop acts on the extension of coefficients by the image under `φ` of the unit by which it
-acts on `L`. -/
+/-- A loop acts on the extension of coefficients by the image under {lean}`φ` of the unit by which
+it acts on {lean}`L`. -/
 @[simp]
 theorem mapRingHom_ρ_apply (φ : R →+* R') (L : RankOneLocalSystem B b R) (γ : MooreLoopSpace B b) :
     (mapRingHom φ L).ρ γ = Units.map (φ : R →* R') (L.ρ γ) :=
   (rfl)
 
-/-- The character of the extension of coefficients is the character followed by `φ`. -/
+/-- The character of the extension of coefficients is the character followed by {lean}`φ`. -/
 @[simp]
 theorem mapRingHom_character (φ : R →+* R') (L : RankOneLocalSystem B b R) :
     (mapRingHom φ L).character = (φ : R →* R').comp L.character :=
   MonoidHom.ext fun _ ↦ by simp
 
-/-- The character of the extension of coefficients is the character followed by `φ`, pointwise. -/
+/-- The character of the extension of coefficients is the character followed by {lean}`φ`,
+pointwise. -/
 theorem mapRingHom_character_apply (φ : R →+* R') (L : RankOneLocalSystem B b R)
     (γ : MooreLoopSpace B b) : (mapRingHom φ L).character γ = φ (L.character γ) := by
   rw [mapRingHom_character, MonoidHom.comp_apply, MonoidHom.coe_ofClass]
@@ -665,7 +696,7 @@ theorem mapRingHom_comp (ψ : R' →+* R'') (φ : R →+* R') :
     mapRingHom (B := B) (b := b) (ψ.comp φ) = (mapRingHom ψ).comp (mapRingHom φ) :=
   MonoidHom.ext fun _ ↦ RankOneLocalSystem.ext <| MonoidHom.ext fun _ ↦ Units.ext (by simp)
 
-/-- The monodromy of the extension of coefficients is the monodromy followed by `φ`. -/
+/-- The monodromy of the extension of coefficients is the monodromy followed by {lean}`φ`. -/
 @[simp]
 theorem monodromy_mapRingHom (φ : R →+* R') (L : RankOneLocalSystem B b R) :
     (mapRingHom φ L).monodromy = (Units.map (φ : R →* R')).comp L.monodromy :=
@@ -673,14 +704,15 @@ theorem monodromy_mapRingHom (φ : R →+* R') (L : RankOneLocalSystem B b R) :
     rw [monodromy_fundamentalGroupHom, mapRingHom_ρ_apply, MonoidHom.comp_apply,
       monodromy_fundamentalGroupHom, map_inv]
 
-/-- The extension of coefficients of the rank-one local system with monodromy `χ` is the rank-one
-local system with monodromy `χ` followed by `φ`. -/
+/-- The extension of coefficients of the rank-one local system with monodromy {lean}`χ` is the
+rank-one local system with monodromy {lean}`χ` followed by {lean}`φ`. -/
 theorem mapRingHom_ofMonodromy (φ : R →+* R') (χ : FundamentalGroup B b →* Rˣ) :
     mapRingHom φ (ofMonodromy χ) = ofMonodromy ((Units.map (φ : R →* R')).comp χ) :=
   monodromy_injective <| by rw [monodromy_mapRingHom, monodromy_ofMonodromy, monodromy_ofMonodromy]
 
-/-- **A rank-one local system with `ℤˣ`-valued monodromy is defined over `ℤ`**: read in `Rˣ`, its
-extension of coefficients along any `φ : R →+* R'` is the same character read in `R'ˣ`. -/
+/-- *A rank-one local system with $`\mathbb{Z}^x`-valued monodromy is defined over $`\mathbb{Z}`*:
+read in $`R^x`, its extension of coefficients along any {lean}`φ : R →+* R'` is the same character
+read in $`R'^x`. -/
 @[simp]
 theorem mapRingHom_ofMonodromy_unitsMap_comp (φ : R →+* R') (χ : FundamentalGroup B b →* ℤˣ) :
     mapRingHom φ (ofMonodromy ((Units.map (Int.castRingHom R : ℤ →* R)).comp χ)) =
@@ -689,7 +721,7 @@ theorem mapRingHom_ofMonodromy_unitsMap_comp (φ : R →+* R') (χ : Fundamental
   refine congrArg ofMonodromy (MonoidHom.ext fun g ↦ Units.ext ?_)
   simp
 
-/-- **Extension of coefficients commutes with pullback** along a based map. -/
+/-- *Extension of coefficients commutes with pullback* along a based map. -/
 @[simp]
 theorem mapRingHom_pullback {B' : Type*} [TopologicalSpace B'] {b' : B'} (φ : R →+* R')
     (f : C(B, B')) (hf : f b = b') (L : RankOneLocalSystem B' b' R) :
@@ -697,16 +729,17 @@ theorem mapRingHom_pullback {B' : Type*} [TopologicalSpace B'] {b' : B'} (φ : R
   (rfl)
 
 /-- Extension of coefficients along an injective ring homomorphism is injective: a rank-one local
-system over `R` is determined by its extension of coefficients. -/
+system over {lean}`R` is determined by its extension of coefficients. -/
 theorem mapRingHom_injective {φ : R →+* R'} (hφ : Function.Injective φ) :
     Function.Injective (mapRingHom φ : RankOneLocalSystem B b R → RankOneLocalSystem B b R') :=
   fun L L' h ↦ RankOneLocalSystem.ext <| MonoidHom.ext fun γ ↦
     Units.map_injective (f := (φ : R →* R')) hφ <| by
       rw [← mapRingHom_ρ_apply, ← mapRingHom_ρ_apply, h]
 
-/-- **The twist commutes with extension of coefficients**: in each degree, extending the
-coefficients of the chains on the Moore loops along `φ` carries the twist `Φ^L` to the twist
-`Φ^{φ_* L}` of the extended local system, `φ_* ∘ Φ^L = Φ^{φ_* L} ∘ φ_*`. -/
+/-- *The twist commutes with extension of coefficients*: in each degree, extending the coefficients
+of the chains on the Moore loops along {lean}`φ` carries the twist $`\Phi^L` to the twist
+$`\Phi^{\varphi_* L}` of the extended local system,
+$`\varphi_* \circ \Phi^L = \Phi^{\varphi_* L} \circ \varphi_*`. -/
 theorem mapRingHom_twist_character (φ : R →+* R') (L : RankOneLocalSystem B b R) {n : ℕ}
     (y : NormalizedCubicalChain (MooreLoopSpace B b) R n) :
     NormalizedCubicalChain.mapRingHom _ φ n (NormalizedCubicalChain.twist L.character n y) =
@@ -719,7 +752,8 @@ end MapRingHom
 
 end RankOneLocalSystem
 
-/-- A **twisting cocycle with values in `C_*(Ω_b B; R)`**, on the generators `P` graded by `ind`. -/
+/-- A *twisting cocycle with values in $`C_*(\Omega_b B; R)`*, on the generators {lean}`P` graded by
+{lean}`ind`. -/
 abbrev LoopTwistingCocycle (P : Type*) [Fintype P] (ind : P → ℤ) : Type _ :=
   TwistingCocycle (R := R) (A := loopChainAlgebra B b R)
     (cubicalChainGrading (MooreLoopSpace B b) R) (cubicalChainDifferential (MooreLoopSpace B b) R)
@@ -729,12 +763,14 @@ namespace RankOneLocalSystem
 
 variable {B b R} (L : RankOneLocalSystem B b R) {P : Type*} [Fintype P] {ind : P → ℤ}
 
-/-- The **twisted cocycle `m^L = Φ^L ∘ m`** of a twisting cocycle with values in `C_*(Ω_b B)`. -/
+/-- The *twisted cocycle $`m^L = \Phi^L \circ m`* of a twisting cocycle with values in
+$`C_*(\Omega_b B)`.
+-/
 abbrev twistCocycle
     (m : LoopTwistingCocycle B b R P ind) : LoopTwistingCocycle B b R P ind :=
   m.map L.twist
 
-/-- Twisting a cocycle by a product twists it successively, `m^{L L'} = (m^{L'})^L`. -/
+/-- Twisting a cocycle by a product twists it successively, $`m^{L L'} = (m^{L'})^L`. -/
 theorem twistCocycle_mul (L L' : RankOneLocalSystem B b R) (m : LoopTwistingCocycle B b R P ind) :
     (L * L').twistCocycle m = L.twistCocycle (L'.twistCocycle m) := by
   rw [twistCocycle, twistCocycle, twistCocycle, TwistingCocycle.map_map, twist_mul]
@@ -745,8 +781,8 @@ theorem twistCocycle_one (m : LoopTwistingCocycle B b R P ind) :
     (1 : RankOneLocalSystem B b R).twistCocycle m = m := by
   rw [twistCocycle, twist_one, TwistingCocycle.map_id]
 
-/-- Twisting commutes with pushing cocycles forward along a based map `f`: the image of `m^{f^* L}`
-under `C_*(Ωf)` is the twist by `L` of the image of `m`. -/
+/-- Twisting commutes with pushing cocycles forward along a based map {lean}`f`: the image of
+$`m^{f^* L}` under $`C_*(\Omega f)` is the twist by {lean}`L` of the image of {lean}`m`. -/
 theorem twistCocycle_map_loopChainMap {B' : Type*} [TopologicalSpace B'] {b' : B'}
     (f : C(B, B')) (hf : f b = b') (L : RankOneLocalSystem B' b' R)
     (m : LoopTwistingCocycle B b R P ind) :
@@ -762,9 +798,10 @@ variable {M : Type uM} [AddCommGroup M] [Module R M] [Module (loopChainAlgebra B
     (InternalGrading.ofDecomposition (cubicalChainGrading (MooreLoopSpace B b) R)).opposite.piece ℳ]
   {dM : M →ₗ[R] M}
 
-/-- **The twisted complex of `𝓕 ⊗ L`** with a twisting cocycle `m` is isomorphic to the twisted
-complex of `𝓕` with the twisted cocycle `m^L` (the source's Proposition `prop:FotimesL-mL`).
-Here `𝓕 = (ℳ, dM)` and `𝓕 ⊗ L` is its restriction of scalars along `Φ^L`. -/
+/-- *The twisted complex of $`\mathcal{F} \otimes L`* with a twisting cocycle {lean}`m` is
+isomorphic to the twisted complex of $`\mathcal{F}` with the twisted cocycle $`m^L` (the source's
+Proposition prop:FotimesL-mL). Here $`\mathcal{F}` = ({lean}`ℳ`, {lean}`dM`) and
+$`\mathcal{F} \otimes L` is its restriction of scalars along $`\Phi^L`. -/
 def twistedCochainComplexIso (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM)
     (m : LoopTwistingCocycle B b R P ind) :
     m.twistedCochainComplex (IsDGRightModule.restrictScalarsDifferential (dM := dM) L.twist)
@@ -772,8 +809,8 @@ def twistedCochainComplexIso (hM : IsDGRightModule (loopChain_isDGAlgebra B b R)
       (L.twistCocycle m).twistedCochainComplex dM hM :=
   m.twistedCochainComplexRestrictScalarsIso L.twist hM
 
-/-- The homology of the twisted complex of `𝓕 ⊗ L` with the cocycle `m` is the homology of the
-twisted complex of `𝓕` with the cocycle `m^L`. -/
+/-- The homology of the twisted complex of $`\mathcal{F} \otimes L` with the cocycle {lean}`m` is
+the homology of the twisted complex of $`\mathcal{F}` with the cocycle $`m^L`. -/
 def twistedHomologyIso (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM)
     (m : LoopTwistingCocycle B b R P ind) (q : ℤ) :
     (m.twistedCochainComplex (IsDGRightModule.restrictScalarsDifferential (dM := dM) L.twist)
@@ -798,7 +835,8 @@ variable {B : Type u} [TopologicalSpace B] {b : B} {R : Type u} [CommRing R]
     (InternalGrading.ofDecomposition (cubicalChainGrading (MooreLoopSpace B b) R)).opposite.piece ℳ]
   {dM : M →ₗ[R] M}
 
-/-- On cohomology, `Φ^L` scales the class of the point chain of a Moore loop `γ` by `ρ γ`. -/
+/-- On cohomology, $`\Phi^L` scales the class of the point chain of a Moore loop {lean}`γ` by
+$`\rho \gamma`. -/
 private theorem cohomologyMap_twist_groupAlgebraToLoopChainCohomology (γ : MooreLoopSpace B b) :
     L.twist.cohomologyMap (groupAlgebraToLoopChainCohomology B b R
         (MonoidAlgebra.of R _ (MooreLoopSpace.fundamentalGroupHom b γ))) =
@@ -811,7 +849,8 @@ private theorem cohomologyMap_twist_groupAlgebraToLoopChainCohomology (γ : Moor
   simp only [DGAlgHom.cyclesMap_apply_coe, SetLike.val_smul, cubicalChainPoint_def,
     twist_lof_ofCube, SingularCube.point_apply]
 
-/-- The class of `Φ^L` applied to the point chain of `γ` acts as `ρ γ` times the point chain. -/
+/-- The class of $`\Phi^L` applied to the point chain of {lean}`γ` acts as $`\rho \gamma` times the
+point chain. -/
 private theorem cohomologyAction_cohomologyMap_twist
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) (γ : MooreLoopSpace B b)
     (y : hM.Cohomology) :
@@ -825,8 +864,8 @@ private theorem cohomologyAction_cohomologyMap_twist
 /- The steps below are explicit equations rather than one chain of rewrites: rewriting inside these
 terms makes the unifier compare instance arguments of `H(𝓕 ⊗ L)` and `H(𝓕)` elaborated in
 different contexts, which exhausts the heartbeat budget. -/
-/-- On homology, the inverse of the class of a Moore loop `γ` acts on `H(𝓕 ⊗ L)` as `ρ γ` times
-its action on `H(𝓕)`. -/
+/-- On homology, the inverse of the class of a Moore loop {lean}`γ` acts on
+$`H(\mathcal{F} \otimes L)` as $`\rho \gamma` times its action on $`H(\mathcal{F})`. -/
 private theorem restrictScalarsCohomologyEquiv_cohomologyRepresentation
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) (γ : MooreLoopSpace B b)
     (x : (hM.restrictScalars L.twist).Cohomology) :
@@ -855,10 +894,11 @@ private theorem restrictScalarsCohomologyEquiv_cohomologyRepresentation
           (L.ρ γ : R) • φ (hM.restrictScalarsCohomologyEquiv L.twist x))
         (hM.cohomologyRepresentation_fundamentalGroupHom_inv γ).symm
 
-/-- **The homology of `𝓕 ⊗ L` is the homology of `𝓕` twisted by the monodromy of `L`**: the
-identification of the homology of the restriction of `𝓕` along `Φ^L` with that of `𝓕` is an
-equivalence from the representation of the fundamental group on `H(𝓕 ⊗ L)` to the representation
-on `H(𝓕)` rescaled by the monodromy of `L`. Here `𝓕 = (ℳ, dM)`. -/
+/-- *The homology of $`\mathcal{F} \otimes L` is the homology of $`\mathcal{F}` twisted by the
+monodromy of {lean}`L`*: the identification of the homology of the restriction of $`\mathcal{F}`
+along $`\Phi^L` with that of $`\mathcal{F}` is an equivalence from the representation of the
+fundamental group on $`H(\mathcal{F} \otimes L)` to the representation on $`H(\mathcal{F})` rescaled
+by the monodromy of {lean}`L`. Here $`\mathcal{F}` = ({lean}`ℳ`, {lean}`dM`). -/
 noncomputable def cohomologyRepresentationEquivCharTwist
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) :
     (hM.restrictScalars L.twist).cohomologyRepresentation.Equiv
@@ -873,7 +913,8 @@ noncomputable def cohomologyRepresentationEquivCharTwist
         (MooreLoopSpace.fundamentalGroupHom b γ)⁻¹ (hM.restrictScalarsCohomologyEquiv L.twist x))
         hr).trans (Representation.charTwist_apply_apply _ _ _ _).symm)
 
-/-- The equivalence `H(𝓕 ⊗ L) ≅ H(𝓕)` sends a class to the class of the same cycle. -/
+/-- The equivalence $`H(\mathcal{F} \otimes L) \cong H(\mathcal{F})` sends a class to the class of
+the same cycle. -/
 @[simp]
 theorem cohomologyRepresentationEquivCharTwist_apply
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM)
@@ -881,11 +922,12 @@ theorem cohomologyRepresentationEquivCharTwist_apply
     L.cohomologyRepresentationEquivCharTwist hM x = hM.restrictScalarsCohomologyEquiv L.twist x :=
   (rfl)
 
-/-- **The homology of `𝓕 ⊗ L` is the homology of `𝓕` tensored with `L`**, `H(𝓕 ⊗ L) ≅ H(𝓕) ⊗ L`
-as representations of the fundamental group (the source's §2.3), where `L` is the free module `R`
-on which the fundamental group acts through the monodromy of `L`. A class is sent to the class of
-the same cycle, tensored with `1`
-(`TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivTprod_apply`). -/
+/-- *The homology of $`\mathcal{F} \otimes L` is the homology of $`\mathcal{F}` tensored with
+{lean}`L`*, $`H(\mathcal{F} \otimes L) \cong H(\mathcal{F}) \otimes L` as representations of the
+fundamental group (the source's §2.3), where {lean}`L` is the free module {lean}`R` on which the
+fundamental group acts through the monodromy of {lean}`L`. A class is sent to the class of the same
+cycle, tensored with $`1`
+({forward}`TauCeti.RankOneLocalSystem.cohomologyRepresentationEquivTprod_apply`). -/
 noncomputable def cohomologyRepresentationEquivTprod
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) :
     (hM.restrictScalars L.twist).cohomologyRepresentation.Equiv
@@ -893,8 +935,8 @@ noncomputable def cohomologyRepresentationEquivTprod
   (L.cohomologyRepresentationEquivCharTwist hM).trans
     (Representation.tprodOfLinearCharacterEquivCharTwist _ _).symm
 
-/-- The equivalence `H(𝓕 ⊗ L) ≅ H(𝓕) ⊗ L` sends a class to the class of the same cycle, tensored
-with `1`. -/
+/-- The equivalence $`H(\mathcal{F} \otimes L) \cong H(\mathcal{F}) \otimes L` sends a class to the
+class of the same cycle, tensored with $`1`. -/
 @[simp]
 theorem cohomologyRepresentationEquivTprod_apply
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM)
@@ -904,8 +946,8 @@ theorem cohomologyRepresentationEquivTprod_apply
   Representation.tprodOfLinearCharacterEquivCharTwist_symm_apply L.monodromy
     hM.cohomologyRepresentation _
 
-/-- On a class of degree `p`, a class `g` of the fundamental group acts on `H^p(𝓕 ⊗ L)` as
-`L.monodromy g` times its action on `H^p(𝓕)`. -/
+/-- On a class of degree {lean}`p`, a class {lean}`g` of the fundamental group acts on
+$`H^p(\mathcal{F} \otimes L)` as {lean}`L.monodromy g` times its action on $`H^p(\mathcal{F})`. -/
 private theorem coe_restrictScalarsCohomologyGradingEquiv_cohomologyGradingRepresentation
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) (p : ℤ) (g : FundamentalGroup B b)
     (x : (hM.restrictScalars L.twist).cohomologyGrading p) :
@@ -930,10 +972,11 @@ private theorem coe_restrictScalarsCohomologyGradingEquiv_cohomologyGradingRepre
             (hM.coe_restrictScalarsCohomologyGradingEquiv_apply L.twist p x).symm).trans
           (hM.coe_cohomologyGradingRepresentation_apply p g _).symm)
 
-/-- **The homology of `𝓕 ⊗ L` in a single degree is that of `𝓕` twisted by the monodromy of `L`**:
-`cohomologyRepresentationEquivCharTwist` restricts to an equivalence from the representation on
-the classes of `H(𝓕 ⊗ L)` of cohomological degree `p` to the representation on those of `H(𝓕)`,
-rescaled by the monodromy of `L`. -/
+/-- *The homology of $`\mathcal{F} \otimes L` in a single degree is that of $`\mathcal{F}` twisted
+by the monodromy of {lean}`L`*: {name}`cohomologyRepresentationEquivCharTwist` restricts to an
+equivalence from the representation on the classes of $`H(\mathcal{F} \otimes L)` of cohomological
+degree {lean}`p` to the representation on those of $`H(\mathcal{F})`, rescaled by the monodromy of
+{lean}`L`. -/
 noncomputable def cohomologyGradingRepresentationEquivCharTwist
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) (p : ℤ) :
     ((hM.restrictScalars L.twist).cohomologyGradingRepresentation p).Equiv
@@ -945,7 +988,8 @@ noncomputable def cohomologyGradingRepresentationEquivCharTwist
           (Representation.charTwist_apply_apply L.monodromy (hM.cohomologyGradingRepresentation p)
             g _).symm))
 
-/-- The equivalence `H^p(𝓕 ⊗ L) ≅ H^p(𝓕)` sends a class to the class of the same cycle. -/
+/-- The equivalence $`H^p(\mathcal{F} \otimes L) \cong H^p(\mathcal{F})` sends a class to the class
+of the same cycle. -/
 @[simp]
 theorem cohomologyGradingRepresentationEquivCharTwist_apply
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) (p : ℤ)
@@ -954,10 +998,12 @@ theorem cohomologyGradingRepresentationEquivCharTwist_apply
       hM.restrictScalarsCohomologyGradingEquiv L.twist p x :=
   (rfl)
 
-/-- **The homology of `𝓕 ⊗ L` in a single degree is the homology of `𝓕` in that degree tensored
-with `L`**: `H_q(𝓕 ⊗ L) ≅ H_q(𝓕) ⊗ L` as representations of the fundamental group (the source's
-§2.3), stated in the cohomological degree `p = -q`. A class is sent to the class of the same cycle,
-tensored with `1` (`TauCeti.RankOneLocalSystem.cohomologyGradingRepresentationEquivTprod_apply`). -/
+/-- *The homology of $`\mathcal{F} \otimes L` in a single degree is the homology of $`\mathcal{F}`
+in that degree tensored with {lean}`L`*:
+$`H_q(\mathcal{F} \otimes L) \cong H_q(\mathcal{F}) \otimes L` as representations of the fundamental
+group (the source's §2.3), stated in the cohomological degree $`p = -q`. A class is sent to the
+class of the same cycle, tensored with $`1`
+({forward}`TauCeti.RankOneLocalSystem.cohomologyGradingRepresentationEquivTprod_apply`). -/
 noncomputable def cohomologyGradingRepresentationEquivTprod
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) (p : ℤ) :
     ((hM.restrictScalars L.twist).cohomologyGradingRepresentation p).Equiv
@@ -966,8 +1012,8 @@ noncomputable def cohomologyGradingRepresentationEquivTprod
   (L.cohomologyGradingRepresentationEquivCharTwist hM p).trans
     (Representation.tprodOfLinearCharacterEquivCharTwist _ _).symm
 
-/-- The equivalence `H^p(𝓕 ⊗ L) ≅ H^p(𝓕) ⊗ L` sends a class to the class of the same cycle,
-tensored with `1`. -/
+/-- The equivalence $`H^p(\mathcal{F} \otimes L) \cong H^p(\mathcal{F}) \otimes L` sends a class to
+the class of the same cycle, tensored with $`1`. -/
 @[simp]
 theorem cohomologyGradingRepresentationEquivTprod_apply
     (hM : IsDGRightModule (loopChain_isDGAlgebra B b R) ℳ dM) (p : ℤ)

@@ -14,70 +14,81 @@ public import TauCeti.Topology.PathSpace.Moore.Comparison.FundamentalGroup
 import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 import TauCeti.Topology.Homotopy.HomotopyGroup.LoopSpace
 import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Path components of the free loop space
 
-The path components of the free loop space `𝓛X = C(S¹, X)`, with the compact-open topology, are
-the free homotopy classes of loops in `X`. For a point `x` of `X`, reading a loop at `x` as a map
-from the circle (`Path.toCircle`) identifies these classes with the conjugacy classes of
-`π₁(X, x)`, as soon as `X` is path connected:
+The path components of the free loop space $`\mathcal{L}X = C(S^1, X)`, with the compact-open
+topology, are the free homotopy classes of loops in $`X`. For a point $`x` of $`X`, reading a loop
+at $`x` as a map from the circle ({name}`Path.toCircle`) identifies these classes with the conjugacy
+classes of $`\pi_1(X, x)`, as soon as $`X` is path connected:
 
-`π₀(𝓛X) ≃ ConjClasses π₁(X, x)`.
+$`\pi_0(\mathcal{L}X) \simeq \operatorname{ConjClasses}(\pi_1(X, x))`.
 
-Two loops `γ₀`, `γ₁` at `x` lie in one path component of `𝓛X` exactly when their classes are
-conjugate in `π₁(X, x)` (`Path.joined_toCircle_iff_isConj`). In one direction, a path from
-`γ₀.toCircle` to `γ₁.toCircle` is a homotopy through closed paths
-(`Path.joined_toCircle_iff_homotopicWith`), and its track `δ` at the base point is a loop with
-`γ₀ · δ ≃ δ · γ₁`. In the other direction, a conjugate `χ · ℓ · χ⁻¹` of a loop `ℓ` is homotopic to
-`ℓ` through closed paths (`Path.homotopicWith_trans_trans_symm`). The same conjugation moves the
-loop `t ↦ f(e^{2πit})` of any free loop `f` (`ContinuousMap.toBasedLoop`) to a loop at `x` freely
-homotopic to `f` (`ContinuousMap.joined_toCircle_trans_trans_symm_toBasedLoop`), which gives
-surjectivity onto `π₀(𝓛X)` for path-connected `X`.
+Two loops $`\gamma_0`, $`\gamma_1` at $`x` lie in one path component of $`\mathcal{L}X` exactly when
+their classes are conjugate in $`\pi_1(X, x)` ({forward}`Path.joined_toCircle_iff_isConj`). In one
+direction, a path from $`\operatorname{toCircle}(\gamma_0)` to $`\operatorname{toCircle}(\gamma_1)`
+is a homotopy through closed paths
+({name}`Path.joined_toCircle_iff_homotopicWith`), and its track $`\delta` at the base point is a
+loop with $`\gamma_0 \cdot \delta \simeq \delta \cdot \gamma_1`. In the other direction, a conjugate
+$`\chi \cdot \mathcal{l} \cdot \chi^{-1}` of a loop $`\mathcal{l}` is homotopic to $`\mathcal{l}`
+through closed paths ({name}`Path.homotopicWith_trans_trans_symm`). The same conjugation moves the
+loop $`t \mapsto f(e^{2\pi i t})` of any free loop $`f` ({name}`ContinuousMap.toBasedLoop`) to a
+loop at $`x` freely homotopic to $`f`
+({forward}`ContinuousMap.joined_toCircle_trans_trans_symm_toBasedLoop`), which gives surjectivity
+onto $`\pi_0(\mathcal{L}X)` for path-connected $`X`.
 
 For a space that is not path connected, choose a basepoint in each path component
-(`TauCeti.PathComponentBasepoints`). Evaluation at `1 ∈ S¹` sends each path component of `𝓛X` to
-a path component of `X`, and over the component of a chosen basepoint `b` the path components of
-`𝓛X` are the conjugacy classes of `π₁(X, b)`:
+({name}`TauCeti.PathComponentBasepoints`). Evaluation at $`1 \in S^1` sends each path component of
+$`\mathcal{L}X` to a path component of $`X`, and over the component of a chosen basepoint $`b` the
+path components of $`\mathcal{L}X` are the conjugacy classes of $`\pi_1(X, b)`:
 
-`π₀(𝓛X) ≃ Σ (c : π₀(X)), ConjClasses π₁(X, b_c)`.
+$`\pi_0(\mathcal{L}X) \simeq \Sigma_{c \in \pi_0(X)} \operatorname{ConjClasses}(\pi_1(X, b_c))`.
 
-The Moore free loop space `MooreFreeLoopSpace X` is homotopy equivalent to `C(S¹, X)`
-(`TauCeti.MooreFreeLoopSpace.homotopyEquivCircleMap`), so both descriptions hold for it as well.
+The Moore free loop space {name}`TauCeti.MooreFreeLoopSpace` of $`X` is homotopy equivalent to
+$`C(S^1, X)` ({name}`TauCeti.MooreFreeLoopSpace.homotopyEquivCircleMap`), so both descriptions hold
+for it as well.
 
 ## Main declarations
 
-* `Path.joined_toCircle_trans_trans_symm`: a conjugate `χ · ℓ · χ⁻¹` of a loop `ℓ` is joined to
-  `ℓ` in `C(S¹, X)`.
-* `ContinuousMap.joined_toCircle_trans_trans_symm_toBasedLoop`: every free loop is joined to a
-  loop at any point of the path component of its base point.
-* `Path.joined_toCircle_iff_isConj`: two loops at `x` are joined in `C(S¹, X)` exactly when their
-  classes are conjugate in `π₁(X, x)`.
-* `TauCeti.apply_fromPath_eq_of_joined_toCircle`: a family of characters of the fundamental groups
-  invariant under change of base point takes equal values on freely homotopic loops.
-* `TauCeti.freeLoopComponentOfConjClass`: the injective map `ConjClasses π₁(X, x) → π₀(C(S¹, X))`,
-  whose range is the set of components of free loops based in the path component of `x`.
-* `TauCeti.conjClassesEquivFreeLoopComponents`: `ConjClasses π₁(X, x) ≃ π₀(C(S¹, X))` for
-  path-connected `X`.
-* `TauCeti.freeLoopComponentsEquivSigma`: `π₀(C(S¹, X)) ≃ Σ c, ConjClasses π₁(X, b_c)`.
-* `TauCeti.MooreFreeLoopSpace.conjClassesEquivZerothHomotopy`,
-  `TauCeti.MooreFreeLoopSpace.zerothHomotopyEquivSigma`: the same on the Moore free loop space.
-* `TauCeti.MooreFreeLoopSpace.apply_fundamentalGroupHom_toMooreLoop_eq_of_joined`: a family of
-  characters invariant under change of base point is constant on the path components of the
-  Moore free loop space.
-* `TauCeti.MooreFreeLoopSpace.signExponent`: for a family of characters with values in `ℤˣ`, the
-  exponent `0` or `-1` of a free Moore loop, constant on path components
-  (`TauCeti.MooreFreeLoopSpace.signExponent_eq_of_joined`).
-* `TauCeti.MooreFreeLoopSpace.apply_fundamentalGroupHom_toMooreLoop_map`,
-  `TauCeti.MooreFreeLoopSpace.signExponent_map`: characters of free Moore loops and their sign
-  exponents are natural under free loop maps, for the family of characters pulled back along the
-  map.
+* {forward}`Path.joined_toCircle_trans_trans_symm`: a conjugate
+  $`\chi \cdot \mathcal{l} \cdot \chi^{-1}` of a loop $`\mathcal{l}` is joined to $`\mathcal{l}` in
+  $`C(S^1, X)`.
+* {forward}`ContinuousMap.joined_toCircle_trans_trans_symm_toBasedLoop`: every free loop is joined
+  to a loop at any point of the path component of its base point.
+* {forward}`Path.joined_toCircle_iff_isConj`: two loops at $`x` are joined in $`C(S^1, X)` exactly
+  when their classes are conjugate in $`\pi_1(X, x)`.
+* {forward}`TauCeti.apply_fromPath_eq_of_joined_toCircle`: a family of characters of the fundamental
+  groups invariant under change of base point takes equal values on freely homotopic loops.
+* {forward}`TauCeti.freeLoopComponentOfConjClass`: the injective map
+  $`\operatorname{ConjClasses}(\pi_1(X, x)) \to \pi_0(C(S^1, X))`, whose range is the set of
+  components of free loops based in the path component of $`x`.
+* {forward}`TauCeti.conjClassesEquivFreeLoopComponents`:
+  $`\operatorname{ConjClasses}(\pi_1(X, x)) \simeq \pi_0(C(S^1, X))` for path-connected $`X`.
+* {forward}`TauCeti.freeLoopComponentsEquivSigma`:
+  $`\pi_0(C(S^1, X)) \simeq \Sigma_c \operatorname{ConjClasses}(\pi_1(X, b_c))`.
+* {forward}`TauCeti.MooreFreeLoopSpace.conjClassesEquivZerothHomotopy`,
+  {forward}`TauCeti.MooreFreeLoopSpace.zerothHomotopyEquivSigma`: the same on the Moore free loop
+  space.
+* {forward}`TauCeti.MooreFreeLoopSpace.apply_fundamentalGroupHom_toMooreLoop_eq_of_joined`: a family
+  of characters invariant under change of base point is constant on the path components of the Moore
+  free loop space.
+* {forward}`TauCeti.MooreFreeLoopSpace.signExponent`: for a family of characters with values in
+  $`\mathbb{Z}^x`, the exponent $`0` or $`-1` of a free Moore loop, constant on path components
+  ({forward}`TauCeti.MooreFreeLoopSpace.signExponent_eq_of_joined`).
+* {forward}`TauCeti.MooreFreeLoopSpace.apply_fundamentalGroupHom_toMooreLoop_map`,
+  {forward}`TauCeti.MooreFreeLoopSpace.signExponent_map`: characters of free Moore loops and their
+  sign exponents are natural under free loop maps, for the family of characters pulled back along
+  the map.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §1.1, Exercise 1.1.2.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §1.1, Exercise 1.1.2.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
-  Applications to cotangent bundles*, arXiv:2404.07953, §1.4 (local systems on `𝓛X`, one
+  Applications to cotangent bundles*, arXiv:2404.07953, §1.4 (local systems on $`\mathcal{L}X`, one
   basepoint in each free homotopy class).
 -/
 
@@ -98,14 +109,15 @@ theorem Homotopic.joined_toCircle {γ γ' : Path x x} (h : γ.Homotopic γ') :
     Joined γ.toCircle γ'.toCircle :=
   (Path.joined_iff_homotopic.2 h).map (continuous_toCircle x)
 
-/-- A conjugate `χ · ℓ · χ⁻¹` of a loop `ℓ` is joined to `ℓ` in the free loop space. -/
+/-- A conjugate $`\chi \cdot \mathcal{l} \cdot \chi^{-1}` of a loop {lean}`ℓ` is joined to {lean}`ℓ`
+in the free loop space. -/
 theorem joined_toCircle_trans_trans_symm (χ : Path x y) (ℓ : Path y y) :
     Joined ((χ.trans ℓ).trans χ.symm).toCircle ℓ.toCircle :=
   (joined_toCircle_iff_homotopicWith _ _).2 (homotopicWith_trans_trans_symm χ ℓ)
 
-/-- **Free homotopy classes of loops at a point are conjugacy classes.** Two loops at `x` are
-joined by a path in the free loop space `C(S¹, X)` exactly when their classes are conjugate in
-`π₁(X, x)`. -/
+/-- *Free homotopy classes of loops at a point are conjugacy classes.* Two loops at {lean}`x` are
+joined by a path in the free loop space $`C(S^1, X)` exactly when their classes are conjugate in
+$`\pi_1(X, x)`. -/
 theorem joined_toCircle_iff_isConj {γ₀ γ₁ : Path x x} :
     Joined γ₀.toCircle γ₁.toCircle ↔
       IsConj (FundamentalGroup.fromPath (Path.Homotopic.Quotient.mk γ₀))
@@ -144,9 +156,9 @@ namespace ContinuousMap
 
 variable {x : X}
 
-/-- **Every free loop is freely homotopic to a loop at a given point.** If `χ` is a path from `x`
-to the base point `f 1` of a free loop `f`, then the loop `χ · f · χ⁻¹` at `x` is joined to `f` in
-the free loop space. -/
+/-- *Every free loop is freely homotopic to a loop at a given point.* If {lean}`χ` is a path from
+{lean}`x` to the base point {lean}`f 1` of a free loop {lean}`f`, then the loop
+$`\chi \cdot f \cdot \chi^{-1}` at {lean}`x` is joined to {lean}`f` in the free loop space. -/
 theorem joined_toCircle_trans_trans_symm_toBasedLoop (f : C(Circle, X)) (χ : Path x (f 1)) :
     Joined ((χ.trans f.toBasedLoop).trans χ.symm).toCircle f := by
   simpa using Path.joined_toCircle_trans_trans_symm χ f.toBasedLoop
@@ -155,12 +167,12 @@ end ContinuousMap
 
 namespace TauCeti
 
-/-- **Characters invariant under change of base point are free homotopy invariants.** Let `χ` be
-a family of homomorphisms from the fundamental groups of `X` to a commutative monoid, unchanged by
-transport along paths. If two loops `ℓ₀` at `x` and `ℓ₁` at `y` are joined in the free loop space
-`C(S¹, X)`, then `χ x` and `χ y` agree on their classes: after transport along the track of the
-base point the loops are conjugate, and a homomorphism to a commutative monoid is constant on
-conjugacy classes. -/
+/-- *Characters invariant under change of base point are free homotopy invariants.* Let {lean}`χ` be
+a family of homomorphisms from the fundamental groups of {lean}`X` to a commutative monoid,
+unchanged by transport along paths. If two loops {lean}`ℓ₀` at {lean}`x` and {lean}`ℓ₁` at {lean}`y`
+are joined in the free loop space $`C(S^1, X)`, then {lean}`χ x` and {lean}`χ y` agree on their
+classes: after transport along the track of the base point the loops are conjugate, and a
+homomorphism to a commutative monoid is constant on conjugacy classes. -/
 theorem apply_fromPath_eq_of_joined_toCircle {G : Type*} [CommMonoid G]
     (χ : ∀ x : X, FundamentalGroup X x →* G)
     (hχ : ∀ {x y : X} (p : Path x y) (g : FundamentalGroup X x),
@@ -188,10 +200,10 @@ theorem apply_fromPath_eq_of_joined_toCircle {G : Type*} [CommMonoid G]
 variable {x : X}
 
 variable (x) in
-/-- The path component of the free loop space `C(S¹, X)` of the free homotopy class of loops at
-`x` with a given conjugacy class in `π₁(X, x)`. It is injective
-(`TauCeti.injective_freeLoopComponentOfConjClass`), and for path-connected `X` a bijection
-(`TauCeti.conjClassesEquivFreeLoopComponents`). -/
+/-- The path component of the free loop space $`C(S^1, X)` of the free homotopy class of loops at
+{lean}`x` with a given conjugacy class in $`\pi_1(X, x)`. It is injective
+({forward}`TauCeti.injective_freeLoopComponentOfConjClass`), and for path-connected {lean}`X` a
+bijection ({forward}`TauCeti.conjClassesEquivFreeLoopComponents`). -/
 def freeLoopComponentOfConjClass :
     ConjClasses (FundamentalGroup X x) → ZerothHomotopy C(Circle, X) :=
   Quotient.lift
@@ -225,7 +237,7 @@ theorem injective_freeLoopComponentOfConjClass :
 
 variable (X) in
 /-- The path component of the base points of the free loops in a path component of the free loop
-space `C(S¹, X)`: evaluation at `1 ∈ S¹` on path components. -/
+space $`C(S^1, X)`: evaluation at $`1 \in S^1` on path components. -/
 def freeLoopComponentBase : ZerothHomotopy C(Circle, X) → ZerothHomotopy X :=
   Quotient.map (fun f ↦ f 1) fun _ _ h ↦ h.map (continuous_eval_const 1)
 
@@ -242,8 +254,8 @@ theorem freeLoopComponentBase_freeLoopComponentOfConjClass
   induction g using Path.Homotopic.Quotient.ind with | mk γ => ?_
   rw [freeLoopComponentOfConjClass_mk_fromPath, freeLoopComponentBase_mk, Path.toCircle_one]
 
-/-- The free homotopy classes of loops at `x` are the path components of the free loop space whose
-loops are based in the path component of `x`. -/
+/-- The free homotopy classes of loops at {lean}`x` are the path components of the free loop space
+whose loops are based in the path component of {lean}`x`. -/
 theorem range_freeLoopComponentOfConjClass :
     Set.range (freeLoopComponentOfConjClass x) =
       freeLoopComponentBase X ⁻¹' {ZerothHomotopy.mk x} := by
@@ -258,9 +270,10 @@ theorem range_freeLoopComponentOfConjClass :
       Quotient.sound (f.joined_toCircle_trans_trans_symm_toBasedLoop h.somePath)⟩
 
 variable (x) in
-/-- **The path components of the free loop space of a path-connected space are the conjugacy
-classes of its fundamental group:** `ConjClasses π₁(X, x) ≃ π₀(C(S¹, X))`, sending the class of a
-loop `γ` at `x` to the path component of `γ.toCircle`. -/
+/-- *The path components of the free loop space of a path-connected space are the conjugacy classes
+of its fundamental group:* $`\operatorname{ConjClasses}(\pi_1(X, x)) \simeq \pi_0(C(S^1, X))`,
+sending the class of a loop $`\gamma` at {lean}`x` to the path component of
+$`\operatorname{toCircle}(\gamma)`. -/
 def conjClassesEquivFreeLoopComponents [PathConnectedSpace X] :
     ConjClasses (FundamentalGroup X x) ≃ ZerothHomotopy C(Circle, X) :=
   Equiv.ofBijective (freeLoopComponentOfConjClass x)
@@ -284,9 +297,10 @@ theorem conjClassesEquivFreeLoopComponents_symm_mk_toCircle [PathConnectedSpace 
   rw [Equiv.symm_apply_eq, conjClassesEquivFreeLoopComponents_apply,
     freeLoopComponentOfConjClass_mk_fromPath]
 
-/-- **The path components of the free loop space of any space.** Given a basepoint `b_c` in each
-path component `c` of `X`, the path components of `C(S¹, X)` lying over `c` are the conjugacy
-classes of `π₁(X, b_c)`: `π₀(C(S¹, X)) ≃ Σ c, ConjClasses π₁(X, b_c)`. -/
+/-- *The path components of the free loop space of any space.* Given a basepoint $`b_c` in each path
+component $`c` of {lean}`X`, the path components of $`C(S^1, X)` lying over $`c` are the conjugacy
+classes of $`\pi_1(X, b_c)`:
+$`\pi_0(C(S^1, X)) \simeq \Sigma_c \operatorname{ConjClasses}(\pi_1(X, b_c))`. -/
 def freeLoopComponentsEquivSigma (B : PathComponentBasepoints X) :
     ZerothHomotopy C(Circle, X) ≃
       Σ c : ZerothHomotopy X, ConjClasses (FundamentalGroup X (B.point c)) :=
@@ -322,7 +336,7 @@ namespace MooreFreeLoopSpace
 
 variable (x) in
 /-- The path components of the Moore free loop space of a path-connected space are the conjugacy
-classes of its fundamental group, through the homotopy equivalence with `C(S¹, X)`. -/
+classes of its fundamental group, through the homotopy equivalence with $`C(S^1, X)`. -/
 def conjClassesEquivZerothHomotopy [PathConnectedSpace X] :
     ConjClasses (FundamentalGroup X x) ≃ ZerothHomotopy (MooreFreeLoopSpace X) :=
   (conjClassesEquivFreeLoopComponents x).trans (homotopyEquivCircleMap X).zerothHomotopyCongr.symm
@@ -333,8 +347,9 @@ theorem conjClassesEquivZerothHomotopy_symm_mk [PathConnectedSpace X] (γ : Moor
       (conjClassesEquivFreeLoopComponents x).symm (.mk (toCircleMap γ)) := by
   simp [conjClassesEquivZerothHomotopy]
 
-/-- The path components of the Moore free loop space of any space, given a basepoint `b_c` in each
-path component `c`: `π₀(𝓛X) ≃ Σ c, ConjClasses π₁(X, b_c)`. -/
+/-- The path components of the Moore free loop space of any space, given a basepoint $`b_c` in each
+path component $`c`:
+$`\pi_0(\mathcal{L}X) \simeq \Sigma_c \operatorname{ConjClasses}(\pi_1(X, b_c))`. -/
 def zerothHomotopyEquivSigma (B : PathComponentBasepoints X) :
     ZerothHomotopy (MooreFreeLoopSpace X) ≃
       Σ c : ZerothHomotopy X, ConjClasses (FundamentalGroup X (B.point c)) :=
@@ -347,10 +362,11 @@ theorem zerothHomotopyEquivSigma_mk (B : PathComponentBasepoints X) (γ : MooreF
 
 /-! ### Characters of free Moore loops -/
 
-/-- **Characters invariant under change of base point are constant on the path components of the
-Moore free loop space.** Let `χ` be a family of homomorphisms from the fundamental groups of `X` to
-a commutative group, unchanged by transport along paths. Joined free Moore loops `γ` and `γ'`,
-each read as a loop at its own base point, have the same value under `χ`. -/
+/-- *Characters invariant under change of base point are constant on the path components of the
+Moore free loop space.* Let {lean}`χ` be a family of homomorphisms from the fundamental groups of
+{lean}`X` to a commutative group, unchanged by transport along paths. Joined free Moore loops
+{lean}`γ` and {lean}`γ'`, each read as a loop at its own base point, have the same value under
+{lean}`χ`. -/
 theorem apply_fundamentalGroupHom_toMooreLoop_eq_of_joined {G : Type*} [CommGroup G]
     (χ : ∀ x : X, FundamentalGroup X x →* G)
     (hχ : ∀ {x y : X} (p : Path x y) (g : FundamentalGroup X x),
@@ -363,10 +379,10 @@ theorem apply_fundamentalGroupHom_toMooreLoop_eq_of_joined {G : Type*} [CommGrou
   rw [MooreLoopSpace.fundamentalGroupHom_apply, MooreLoopSpace.fundamentalGroupHom_apply, map_inv,
     map_inv, apply_fromPath_eq_of_joined_toCircle χ hχ h']
 
-/-- **Characters of free Moore loops are natural under free loop maps.** For a family `χ` of
-homomorphisms out of the fundamental groups of `Y` and a map `f : X → Y`, the value of `χ` on the
-image of a free loop `γ` under the free loop map of `f` is the value on `γ` of the pulled-back
-family `χ (f x) ∘ f_*`. -/
+/-- *Characters of free Moore loops are natural under free loop maps.* For a family {lean}`χ` of
+homomorphisms out of the fundamental groups of {lean}`Y` and a map $`f : X \to Y`, the value of
+{lean}`χ` on the image of a free loop {lean}`γ` under the free loop map of {lean}`f` is the value on
+{lean}`γ` of the pulled-back family $`\chi(f(x)) \circ f_*`. -/
 theorem apply_fundamentalGroupHom_toMooreLoop_map {Y : Type*} [TopologicalSpace Y] {G : Type*}
     [MulOneClass G] (χ : ∀ y : Y, FundamentalGroup Y y →* G) (f : C(X, Y))
     (γ : MooreFreeLoopSpace X) :
@@ -377,16 +393,18 @@ theorem apply_fundamentalGroupHom_toMooreLoop_map {Y : Type*} [TopologicalSpace 
 
 variable (χ : ∀ x : X, FundamentalGroup X x →* ℤˣ)
 
-/-- The **sign exponent** `w(γ)` of a free Moore loop `γ` for a family `χ` of characters of the
-fundamental groups with values in `ℤˣ`: `0` when `χ` at the base point of `γ` takes the value `1`
-on `γ`, read as a loop there, and `-1` otherwise. It is the exponent `w` of the twists
-`ev₀^*(o⁻¹) ⊗ ev₀^*(o^{-w})` on the free loop space of Barraud–Damian–Humilière–Oancea (§4.1),
-where `o` is the rank-one local system with monodromy `χ`. -/
+/-- The *sign exponent* $`w(\gamma)` of a free Moore loop {lean}`γ` for a family {lean}`χ` of
+characters of the fundamental groups with values in $`\mathbb{Z}^x`: $`0` when {lean}`χ` at the base
+point of {lean}`γ` takes the value $`1` on {lean}`γ`, read as a loop there, and $`-1` otherwise. It
+is the exponent $`w` of the twists
+$`\operatorname{ev}_0^*(o^{-1}) \otimes \operatorname{ev}_0^*(o^{-w})` on the free loop space of
+Barraud–Damian–Humilière–Oancea (§4.1), where $`o` is the rank-one local system with monodromy
+{lean}`χ`. -/
 def signExponent (γ : MooreFreeLoopSpace X) : ℤ :=
   if χ γ.basepoint (MooreLoopSpace.fundamentalGroupHom γ.basepoint γ.toMooreLoop) = 1 then 0
   else -1
 
-/-- The sign exponent of a free loop is `0` exactly when `χ` takes the value `1` on it. -/
+/-- The sign exponent of a free loop is $`0` exactly when {lean}`χ` takes the value $`1` on it. -/
 @[simp]
 theorem signExponent_eq_zero_iff (γ : MooreFreeLoopSpace X) :
     signExponent χ γ = 0 ↔
@@ -396,7 +414,7 @@ theorem signExponent_eq_zero_iff (γ : MooreFreeLoopSpace X) :
   · exact iff_of_true rfl h
   · exact iff_of_false (by decide) h
 
-/-- The sign exponent of a free loop is `-1` exactly when `χ` takes the value `-1` on it. -/
+/-- The sign exponent of a free loop is $`-1` exactly when {lean}`χ` takes the value $`-1` on it. -/
 @[simp]
 theorem signExponent_eq_neg_one_iff (γ : MooreFreeLoopSpace X) :
     signExponent χ γ = -1 ↔
@@ -414,14 +432,14 @@ theorem signExponent_eq_of_joined
     {γ γ' : MooreFreeLoopSpace X} (h : Joined γ γ') : signExponent χ γ = signExponent χ γ' := by
   rw [signExponent, signExponent, apply_fundamentalGroupHom_toMooreLoop_eq_of_joined χ hχ h]
 
-/-- Constant loops have sign exponent `0`. -/
+/-- Constant loops have sign exponent $`0`. -/
 @[simp]
 theorem signExponent_const (x : X) : signExponent χ (const x) = 0 := by
   rw [signExponent_eq_zero_iff, toMooreLoop_const, map_one, map_one]
 
-/-- **The sign exponent is natural under free loop maps**: the sign exponent of `χ` at the image of
-`γ` under the free loop map of `f : X → Y` is the sign exponent at `γ` of the pulled-back family
-`χ (f x) ∘ f_*`. -/
+/-- *The sign exponent is natural under free loop maps*: the sign exponent of {lean}`χ` at the image
+of {lean}`γ` under the free loop map of $`f : X \to Y` is the sign exponent at {lean}`γ` of the
+pulled-back family $`\chi(f(x)) \circ f_*`. -/
 @[simp]
 theorem signExponent_map {Y : Type*} [TopologicalSpace Y] (χ : ∀ y : Y, FundamentalGroup Y y →* ℤˣ)
     (f : C(X, Y)) (γ : MooreFreeLoopSpace X) :

@@ -8,79 +8,89 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 public import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Algebra.BigOperators.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pham's retraction of a Fermat fibre onto its skeleton
 
-For a family of exponents `k : Fin n → ℕ`, the *Fermat fibre*
-`X = {z ∈ ℂⁿ | ∑ᵢ zᵢ ^ kᵢ = 1}` contains the *Pham skeleton* `S`, the points of `X` all of whose
-coordinate powers `zᵢ ^ kᵢ` are real and nonnegative. Pham showed that, when every exponent is
-positive, `S` is a strong deformation retract of `X`, equivariantly for the group
-`∏ᵢ μ_{kᵢ}` multiplying each coordinate by a `kᵢ`-th root of unity. For `n ≥ 2` the skeleton is
-homeomorphic to the join of the finite sets `μ_{kᵢ}`, which is how one sees that `X` has the
-homotopy type of a bouquet of `∏ᵢ (kᵢ - 1)` spheres of dimension `n - 1`; that identification is
-not part of this file.
+For a family of exponents $`k \colon \operatorname{Fin}(n) \to \mathbb{N}`, the _Fermat fibre_
+$`X = \{z \in \mathbb{C}^n \mid \sum_i z_i^{k_i} = 1\}` contains the _Pham skeleton_ $`S`, the
+points of $`X` all of whose coordinate powers $`z_i^{k_i}` are real and nonnegative. Pham showed
+that, when every exponent is positive, $`S` is a strong deformation retract of $`X`, equivariantly
+for the group $`\prod_i \mu_{k_i}` multiplying each coordinate by a $`k_i`-th root of unity. For
+$`n \ge 2` the skeleton is homeomorphic to the join of the finite sets $`\mu_{k_i}`, which is how
+one sees that $`X` has the homotopy type of a bouquet of $`\prod_i (k_i - 1)` spheres of dimension
+$`n - 1`; that identification is not part of this file.
 
 ## The deformation
 
-Write `uᵢ = zᵢ ^ kᵢ`, so that `∑ᵢ uᵢ = 1`, and let `m = ∑ᵢ max (re uᵢ) 0`, the total positive
-part of the real parts; it is at least `∑ᵢ re uᵢ = 1`. The weights `pᵢ = max (re uᵢ) 0 / m` are
-nonnegative and sum to `1`. The deformation moves each power along the segment from `uᵢ` to `pᵢ`,
-`uᵢ(t) = (1 - t) uᵢ + t pᵢ`, which keeps the sum equal to `1`, and lifts it to the coordinates by
-`zᵢ(t) = zᵢ · ρᵢ(t) ^ (1 / kᵢ)` with `ρᵢ(t) = (1 - t) + t pᵢ / uᵢ`. Two estimates make this lift
-continuous, including at the branch point `zᵢ = 0`:
+Write $`u_i = z_i^{k_i}`, so that $`\sum_i u_i = 1`, and let
+$`m = \sum_i \max(\operatorname{re}(u_i), 0)`, the total positive part of the real parts; it is at
+least $`\sum_i \operatorname{re}(u_i) = 1`. The weights $`p_i = \max(re(u_i), 0) / m` are
+nonnegative and sum to $`1`. The deformation moves each power along the segment from $`u_i` to
+$`p_i`, $`u_i(t) = (1 - t) u_i + t p_i`, which keeps the sum equal to $`1`, and lifts it to the
+coordinates by $`z_i(t) = z_i \cdot \rho_i(t)^{1 / k_i}` with $`\rho_i(t) = (1 - t) + t p_i / u_i`.
+Two estimates make this lift continuous, including at the branch point $`z_i = 0`:
 
-* `re ρᵢ(t) ≥ 0`, because `pᵢ · re uᵢ ≥ 0`; the principal power `w ↦ w ^ (1 / kᵢ)` is continuous
-  on the closed right half-plane, including at `0`;
-* `‖ρᵢ(t)‖ ≤ 1`, because `pᵢ ≤ |re uᵢ| ≤ ‖uᵢ‖` (as `m ≥ 1`), so `‖zᵢ(t)‖ ≤ ‖zᵢ‖` and the lift
-  tends to `0` with `zᵢ`.
+* $`re \rho_i(t) \ge 0`, because $`p_i \cdot re u_i \ge 0`; the principal power
+  $`w \mapsto w^{1 / k_i}` is continuous on the closed right half-plane, including at $`0`;
+* $`\|\rho_i(t)\| \le 1`, because $`p_i \le |re u_i| \le \|u_i\|` (as $`m \ge 1`), so
+  $`\|z_i(t)\| \le \|z_i\|` and the lift tends to $`0` with $`z_i`.
 
-On the skeleton `m = 1` and `pᵢ = uᵢ`, so `ρᵢ(t) = 1` and the deformation fixes every point. At
-`t = 1` the powers are the weights `pᵢ`, so the deformation ends in the skeleton. Since `ρᵢ`
-depends on `z` only through the powers `uᵢ`, multiplying `zᵢ` by a `kᵢ`-th root of unity commutes
-with the deformation.
+On the skeleton $`m = 1` and $`p_i = u_i`, so $`\rho_i(t) = 1` and the deformation fixes every
+point. At $`t = 1` the powers are the weights $`p_i`, so the deformation ends in the skeleton. Since
+$`\rho_i` depends on $`z` only through the powers $`u_i`, multiplying $`z_i` by a $`k_i`-th root of
+unity commutes with the deformation.
 
 ## Main definitions
 
-* `TauCeti.fermatFiber k`: the level-one fibre of `z ↦ ∑ᵢ zᵢ ^ kᵢ` on `Fin n → ℂ`.
-* `TauCeti.phamSkeleton k`: its subspace of points whose coordinate powers are real and
-  nonnegative.
-* `TauCeti.phamInclusion k`: the inclusion of the skeleton into the fibre.
-* `TauCeti.fermatFiber.mulRoots` and `TauCeti.phamSkeleton.mulRoots`: multiplying each coordinate
-  of a point of the fibre or of the skeleton by a root of unity of its exponent.
-* `TauCeti.phamRetraction k hk`: the retraction of the fibre onto the skeleton.
-* `TauCeti.phamHomotopy k hk`: the homotopy from the identity of the fibre to the retraction
-  followed by the inclusion, fixing the skeleton.
-* `TauCeti.fermatPositiveLevels k`: the points at which `∑ᵢ zᵢ ^ kᵢ` is real and positive.
-* `TauCeti.fermatPositiveLevelsHomeomorph k hk`: the homeomorphism of the positive levels with
-  the product of the Fermat fibre and the positive reals.
+* {forward_lean}`TauCeti.fermatFiber k`: the level-one fibre of $`z \mapsto \sum_i z_i^{k_i}` on
+  {forward_lean}`Fin n → ℂ`.
+* {forward_lean}`TauCeti.phamSkeleton k`: its subspace of points whose coordinate powers are real
+  and nonnegative.
+* {forward_lean}`TauCeti.phamInclusion k`: the inclusion of the skeleton into the fibre.
+* {forward}`TauCeti.fermatFiber.mulRoots` and {forward}`TauCeti.phamSkeleton.mulRoots`: multiplying
+  each coordinate of a point of the fibre or of the skeleton by a root of unity of its exponent.
+* {forward}`TauCeti.phamRetraction` (applied to $`k` and a positivity hypothesis hk): the retraction
+  of the fibre onto the skeleton.
+* {forward}`TauCeti.phamHomotopy` (applied to $`k` and a positivity hypothesis hk): the homotopy
+  from the identity of the fibre to the retraction followed by the inclusion, fixing the skeleton.
+* {forward_lean}`TauCeti.fermatPositiveLevels k`: the points at which $`\sum_i z_i^{k_i}` is real
+  and positive.
+* {forward}`TauCeti.fermatPositiveLevelsHomeomorph` (applied to $`k` and a positivity hypothesis
+  hk): the homeomorphism of the positive levels with the product of the Fermat fibre and the
+  positive reals.
 
 ## Main results
 
-* `TauCeti.fermatFiber.mulRoots_one`, `TauCeti.fermatFiber.mulRoots_mulRoots` and
-  `TauCeti.fermatFiber.continuous_mulRoots`, with their skeleton versions: multiplying by roots of
-  unity is an action by continuous maps.
-* `TauCeti.phamRetraction_coe` and `TauCeti.phamHomotopy_apply_coe`: the retraction and the
-  homotopy fix the skeleton.
-* `TauCeti.phamRetraction_comp_phamInclusion`: the retraction is a left inverse of the inclusion.
-* `TauCeti.phamHomotopy_apply_pow`: the deformation moves each coordinate power along a segment.
-* `TauCeti.phamHomotopy_apply_mulRoots` and `TauCeti.phamRetraction_mulRoots`: the homotopy and
-  the retraction commute with multiplying the coordinates by roots of unity.
-* `TauCeti.phamStrongRetraction`: **Pham's equivariant strong deformation retraction** of the
+* {forward}`TauCeti.fermatFiber.mulRoots_one`, {forward}`TauCeti.fermatFiber.mulRoots_mulRoots` and
+  {forward}`TauCeti.fermatFiber.continuous_mulRoots`, with their skeleton versions: multiplying by
+  roots of unity is an action by continuous maps.
+* {forward}`TauCeti.phamRetraction_coe` and {forward}`TauCeti.phamHomotopy_apply_coe`: the
+  retraction and the homotopy fix the skeleton.
+* {forward}`TauCeti.phamRetraction_comp_phamInclusion`: the retraction is a left inverse of the
+  inclusion.
+* {forward}`TauCeti.phamHomotopy_apply_pow`: the deformation moves each coordinate power along a
+  segment.
+* {forward}`TauCeti.phamHomotopy_apply_mulRoots` and {forward}`TauCeti.phamRetraction_mulRoots`: the
+  homotopy and the retraction commute with multiplying the coordinates by roots of unity.
+* {forward}`TauCeti.phamStrongRetraction`: *Pham's equivariant strong deformation retraction* of the
   Fermat fibre onto its skeleton, for every positive exponent family.
 
 ## Positive levels
 
-Positive real scaling `zᵢ ↦ t ^ (1 / kᵢ) zᵢ` multiplies every power `zᵢ ^ kᵢ` by `t`, so it
-identifies the Fermat fibre with the level `t` for every `t > 0`. Using the positive real root
-of `t`, rather than a complex branch, these identifications assemble into a homeomorphism between
-the set where `∑ᵢ zᵢ ^ kᵢ` is real and positive and the product of the Fermat fibre with the
+Positive real scaling $`z_i \mapsto t^{1 / k_i} z_i` multiplies every power $`z_i^{k_i}` by $`t`, so
+it identifies the Fermat fibre with the level $`t` for every $`t > 0`. Using the positive real root
+of $`t`, rather than a complex branch, these identifications assemble into a homeomorphism between
+the set where $`\sum_i z_i^{k_i}` is real and positive and the product of the Fermat fibre with the
 positive reals.
 
 ## References
 
-* F. Pham, *Formules de Picard–Lefschetz généralisées et ramification des intégrales*,
-  Bull. Soc. Math. France **93** (1965), 333–367, Part I, §§1–2.
+* F. Pham, _Formules de Picard–Lefschetz généralisées et ramification des intégrales_,
+  Bull. Soc. Math. France *93* (1965), 333–367, Part I, §§1–2.
 -/
 
 public section
@@ -92,13 +102,13 @@ namespace TauCeti
 
 variable {n : ℕ} (k : Fin n → ℕ)
 
-/-- The **Fermat fibre** `{z ∈ ℂⁿ | ∑ᵢ zᵢ ^ kᵢ = 1}` of an exponent family `k`, with the subspace
-topology of `Fin n → ℂ`. -/
+/-- The *Fermat fibre* $`\{z \in \mathbb{C}^n \mid \sum_i z_i^{k_i} = 1\}` of an exponent family
+{lean}`k`, with the subspace topology of {lean}`Fin n → ℂ`. -/
 abbrev fermatFiber :=
   {z : Fin n → ℂ // ∑ i, z i ^ k i = 1}
 
-/-- The **Pham skeleton** of the Fermat fibre: the points all of whose coordinate powers
-`zᵢ ^ kᵢ` are real and nonnegative. -/
+/-- The *Pham skeleton* of the Fermat fibre: the points all of whose coordinate powers
+$`z_i^{k_i}` are real and nonnegative. -/
 abbrev phamSkeleton :=
   {z : fermatFiber k // ∀ i, (z.val i ^ k i).im = 0 ∧ 0 ≤ (z.val i ^ k i).re}
 
@@ -111,27 +121,27 @@ theorem phamInclusion_apply (s : phamSkeleton k) : phamInclusion k s = s.val :=
   (rfl)
 
 variable {k} in
-/-- Multiplying each coordinate `zᵢ` of a point of the Fermat fibre by a `kᵢ`-th root of unity
-`uᵢ`; this leaves every power `zᵢ ^ kᵢ` unchanged. -/
+/-- Multiplying each coordinate $`z_i` of a point of the Fermat fibre by a $`k_i`-th root of unity
+$`u_i`; this leaves every power $`z_i^{k_i}` unchanged. -/
 def fermatFiber.mulRoots (z : fermatFiber k) (u : Fin n → ℂ) (hu : ∀ i, u i ^ k i = 1) :
     fermatFiber k :=
   ⟨fun i => u i * z.val i, by simpa [mul_pow, hu] using z.property⟩
 
 variable {k} in
-/-- The coordinates of `z.mulRoots u hu` are `uᵢ zᵢ`. -/
+/-- The coordinates of {lean}`z.mulRoots u hu` are $`u_i z_i`. -/
 @[simp]
 theorem fermatFiber.mulRoots_val (z : fermatFiber k) (u : Fin n → ℂ) (hu : ∀ i, u i ^ k i = 1) :
     (z.mulRoots u hu).val = fun i => u i * z.val i :=
   (rfl)
 
 variable {k} in
-/-- Multiplying every coordinate by `1` is the identity of the Fermat fibre. -/
+/-- Multiplying every coordinate by $`1` is the identity of the Fermat fibre. -/
 @[simp]
 theorem fermatFiber.mulRoots_one (z : fermatFiber k) : z.mulRoots 1 (fun _ => one_pow _) = z :=
   Subtype.ext <| funext fun _ => one_mul _
 
 variable {k} in
-/-- Multiplying the coordinates by `uᵢ` and then by `vᵢ` is multiplying them by `vᵢ uᵢ`. -/
+/-- Multiplying the coordinates by $`u_i` and then by $`v_i` is multiplying them by $`v_i u_i`. -/
 theorem fermatFiber.mulRoots_mulRoots (z : fermatFiber k) {u v : Fin n → ℂ}
     (hu : ∀ i, u i ^ k i = 1) (hv : ∀ i, v i ^ k i = 1) :
     (z.mulRoots u hu).mulRoots v hv =
@@ -147,8 +157,8 @@ theorem fermatFiber.continuous_mulRoots {u : Fin n → ℂ} (hu : ∀ i, u i ^ k
   exact h.subtype_mk _
 
 variable {k} in
-/-- Multiplying each coordinate `zᵢ` of a point of the Pham skeleton by a `kᵢ`-th root of unity
-`uᵢ`; this leaves every power `zᵢ ^ kᵢ` unchanged, so the skeleton is preserved. -/
+/-- Multiplying each coordinate $`z_i` of a point of the Pham skeleton by a $`k_i`-th root of unity
+$`u_i`; this leaves every power $`z_i^{k_i}` unchanged, so the skeleton is preserved. -/
 def phamSkeleton.mulRoots (s : phamSkeleton k) (u : Fin n → ℂ) (hu : ∀ i, u i ^ k i = 1) :
     phamSkeleton k :=
   ⟨s.val.mulRoots u hu, fun i => by simpa [mul_pow, hu] using s.property i⟩
@@ -161,13 +171,13 @@ theorem phamSkeleton.mulRoots_val (s : phamSkeleton k) (u : Fin n → ℂ)
   (rfl)
 
 variable {k} in
-/-- Multiplying every coordinate by `1` is the identity of the Pham skeleton. -/
+/-- Multiplying every coordinate by $`1` is the identity of the Pham skeleton. -/
 @[simp]
 theorem phamSkeleton.mulRoots_one (s : phamSkeleton k) : s.mulRoots 1 (fun _ => one_pow _) = s :=
   Subtype.ext s.val.mulRoots_one
 
 variable {k} in
-/-- Multiplying the coordinates by `uᵢ` and then by `vᵢ` is multiplying them by `vᵢ uᵢ`. -/
+/-- Multiplying the coordinates by $`u_i` and then by $`v_i` is multiplying them by $`v_i u_i`. -/
 theorem phamSkeleton.mulRoots_mulRoots (s : phamSkeleton k) {u v : Fin n → ℂ}
     (hu : ∀ i, u i ^ k i = 1) (hv : ∀ i, v i ^ k i = 1) :
     (s.mulRoots u hu).mulRoots v hv =
@@ -185,25 +195,28 @@ theorem phamInclusion_mulRoots (s : phamSkeleton k) {u : Fin n → ℂ} (hu : �
     phamInclusion k (s.mulRoots u hu) = (phamInclusion k s).mulRoots u hu :=
   (rfl)
 
-/-! ### The deformation on `Fin n → ℂ` -/
+/-! ### The deformation on {forward_lean}`Fin n → ℂ` -/
 
-/-- The total positive part `∑ᵢ max (re uᵢ) 0` of a family of complex numbers. -/
+/-- The total positive part $`\sum_i \max(\operatorname{re}(u_i), 0)` of a family of complex
+numbers. -/
 private noncomputable def posMass (u : Fin n → ℂ) : ℝ :=
   ∑ i, max (u i).re 0
 
-/-- The endpoint weight `max (re uᵢ) 0 / ∑ⱼ max (re uⱼ) 0`. -/
+/-- The endpoint weight $`\max(\operatorname{re}(u_i), 0) / \sum_j \max(\operatorname{re}(u_j), 0)`.
+-/
 private noncomputable def weight (u : Fin n → ℂ) (i : Fin n) : ℝ :=
   max (u i).re 0 / posMass u
 
-/-- The factor `ρᵢ(t) = (1 - t) + t pᵢ / uᵢ` by which the deformation scales the `i`-th power. -/
+/-- The factor $`\rho_i(t) = (1 - t) + t p_i / u_i` by which the deformation scales the {lean}`i`-th
+power. -/
 private noncomputable def ratio (t : ℝ) (u : Fin n → ℂ) (i : Fin n) : ℂ :=
   ((1 - t : ℝ) : ℂ) + t * ((weight u i : ℂ) / u i)
 
-/-- The coordinate powers `zᵢ ^ kᵢ`. -/
+/-- The coordinate powers $`z_i^{k_i}`. -/
 private def powers (z : Fin n → ℂ) : Fin n → ℂ :=
   fun i => z i ^ k i
 
-/-- Pham's deformation `zᵢ(t) = zᵢ · ρᵢ(t) ^ (1 / kᵢ)`. -/
+/-- Pham's deformation $`z_i(t) = z_i \cdot \rho_i(t)^{1 / k_i}`. -/
 private noncomputable def deform (t : ℝ) (z : Fin n → ℂ) : Fin n → ℂ :=
   fun i => z i * ratio t (powers k z) i ^ ((k i : ℂ)⁻¹)
 
@@ -258,8 +271,8 @@ private theorem norm_ratio_le_one {u : Fin n → ℂ} (hu : ∑ i, u i = 1) {t :
         exact ht.1
     _ = 1 := by ring
 
-/-- Scaling the `i`-th power by `ρᵢ(t)` moves it to the point at time `t` of the segment from `uᵢ`
-to its weight. -/
+/-- Scaling the {lean}`i`-th power by $`\rho_i(t)` moves it to the point at time {lean}`t` of the
+segment from $`u_i` to its weight. -/
 private theorem mul_ratio (t : ℝ) (u : Fin n → ℂ) (i : Fin n) :
     u i * ratio t u i = (1 - t) * u i + t * weight u i := by
   by_cases h : u i = 0
@@ -329,7 +342,7 @@ private theorem deform_of_mul {u : Fin n → ℂ} (hu : ∀ i, u i ^ k i = 1) (t
 
 /-! ### The homotopy on the Fermat fibre -/
 
-/-- Away from the branch point `uᵢ = 0`, the factor `ρᵢ` is continuous on `I × X`. -/
+/-- Away from the branch point $`u_i = 0`, the factor $`\rho_i` is continuous on $`I \times X`. -/
 private theorem continuousAt_ratio {t : I} {z : fermatFiber k} {i : Fin n}
     (hu : z.val i ^ k i ≠ 0) :
     ContinuousAt (fun q : I × fermatFiber k => ratio q.1 (powers k q.2.val) i) (t, z) := by
@@ -339,7 +352,7 @@ private theorem continuousAt_ratio {t : I} {z : fermatFiber k} {i : Fin n}
   simp only [ratio, weight, posMass, powers] at hm ⊢
   fun_prop (disch := dsimp only; assumption)
 
-/-- Each coordinate of the deformation is continuous on `I × X`. -/
+/-- Each coordinate of the deformation is continuous on $`I \times X`. -/
 private theorem continuous_deform_apply (hk : ∀ i, k i ≠ 0) (i : Fin n) :
     Continuous fun q : I × fermatFiber k => deform k q.1 q.2.val i := by
   have hz : Continuous fun q : I × fermatFiber k => q.2.val i :=
@@ -370,13 +383,13 @@ private noncomputable def deformFiber (hk : ∀ i, k i ≠ 0) : C(I × fermatFib
   ⟨fun q => ⟨deform k q.1 q.2.val, sum_deform_pow k hk q.1 q.2.property⟩,
     (continuous_pi fun i => continuous_deform_apply k hk i).subtype_mk _⟩
 
-/-- **Pham's retraction** of the Fermat fibre onto its skeleton, the time-one map of the
+/-- *Pham's retraction* of the Fermat fibre onto its skeleton, the time-one map of the
 deformation. -/
 noncomputable def phamRetraction (hk : ∀ i, k i ≠ 0) : C(fermatFiber k, phamSkeleton k) :=
   ⟨fun z => ⟨deformFiber k hk (1, z), deform_one_mem_skeleton k hk z.property⟩,
     ((deformFiber k hk).continuous.comp (continuous_const.prodMk continuous_id)).subtype_mk _⟩
 
-/-- **Pham's homotopy** from the identity of the Fermat fibre to the retraction onto the skeleton
+/-- *Pham's homotopy* from the identity of the Fermat fibre to the retraction onto the skeleton
 followed by the inclusion; it fixes the skeleton at all times. -/
 noncomputable def phamHomotopy (hk : ∀ i, k i ≠ 0) :
     (ContinuousMap.id (fermatFiber k)).HomotopyRel
@@ -413,24 +426,25 @@ theorem phamHomotopy_apply_coe (hk : ∀ i, k i ≠ 0) (t : I) (s : phamSkeleton
     phamHomotopy k hk (t, s.val) = s.val :=
   (phamHomotopy k hk).eq_fst t (mem_range_self s)
 
-/-- **The deformation moves each coordinate power along a segment**: at time `t`, the power
-`zᵢ ^ kᵢ` has moved to `(1 - t) zᵢ ^ kᵢ + t pᵢ`, where `pᵢ = max (re (zᵢ ^ kᵢ)) 0 / m` with
-`m = ∑ⱼ max (re (zⱼ ^ kⱼ)) 0`. -/
+/-- *The deformation moves each coordinate power along a segment*: at time {lean}`t`, the power
+$`z_i^{k_i}` has moved to $`(1 - t) z_i^{k_i} + t p_i`, where
+{forward_lean}`pᵢ = max (re (zᵢ ^ kᵢ)) 0 / m` with
+$`m = \sum_j \max(\operatorname{re}(z_j^{k_j}), 0)`. -/
 theorem phamHomotopy_apply_pow (hk : ∀ i, k i ≠ 0) (t : I) (z : fermatFiber k) (i : Fin n) :
     (phamHomotopy k hk (t, z)).val i ^ k i =
       (1 - t) * z.val i ^ k i +
         t * ((max (z.val i ^ k i).re 0 / ∑ j, max (z.val j ^ k j).re 0 : ℝ) : ℂ) :=
   by rw [phamHomotopy_apply_val, deform_pow k hk]; simp [weight, posMass, powers]
 
-/-- The retraction sends the coordinate powers `zᵢ ^ kᵢ` to the weights
-`max (re (zᵢ ^ kᵢ)) 0 / ∑ⱼ max (re (zⱼ ^ kⱼ)) 0`. -/
+/-- The retraction sends the coordinate powers $`z_i^{k_i}` to the weights
+$`\max(\operatorname{re}(z_i^{k_i}), 0) / \sum_j \max(\operatorname{re}(z_j^{k_j}), 0)`. -/
 theorem phamRetraction_apply_pow (hk : ∀ i, k i ≠ 0) (z : fermatFiber k) (i : Fin n) :
     (phamRetraction k hk z).val.val i ^ k i =
       ((max (z.val i ^ k i).re 0 / ∑ j, max (z.val j ^ k j).re 0 : ℝ) : ℂ) := by
   rw [phamRetraction_apply_val, deform_pow k hk]
   simp [weight, posMass, powers]
 
-/-- **Equivariance of the homotopy**: multiplying each coordinate by a root of unity of its
+/-- *Equivariance of the homotopy*: multiplying each coordinate by a root of unity of its
 exponent commutes with Pham's homotopy at every time. -/
 theorem phamHomotopy_apply_mulRoots (hk : ∀ i, k i ≠ 0) {u : Fin n → ℂ}
     (hu : ∀ i, u i ^ k i = 1) (t : I) (z : fermatFiber k) :
@@ -439,7 +453,7 @@ theorem phamHomotopy_apply_mulRoots (hk : ∀ i, k i ≠ 0) {u : Fin n → ℂ}
     simp only [phamHomotopy_apply_val, fermatFiber.mulRoots_val]
     exact funext (deform_of_mul k hu t z.val)
 
-/-- **Equivariance of the retraction**: multiplying each coordinate by a root of unity of its
+/-- *Equivariance of the retraction*: multiplying each coordinate by a root of unity of its
 exponent commutes with Pham's retraction. -/
 theorem phamRetraction_mulRoots (hk : ∀ i, k i ≠ 0) {u : Fin n → ℂ}
     (hu : ∀ i, u i ^ k i = 1) (z : fermatFiber k) :
@@ -448,11 +462,12 @@ theorem phamRetraction_mulRoots (hk : ∀ i, k i ≠ 0) {u : Fin n → ℂ}
     simp only [phamRetraction_apply_val, phamSkeleton.mulRoots_val, fermatFiber.mulRoots_val]
     exact funext (deform_of_mul k hu 1 z.val)
 
-/-- **Pham's equivariant strong deformation retraction.** For every positive exponent family
-`k`, the Pham skeleton is a strong deformation retract of the Fermat fibre
-`{z ∈ ℂⁿ | ∑ᵢ zᵢ ^ kᵢ = 1}`: there is a retraction `r` with `r ∘ ι = id` and a homotopy from the
-identity to `ι ∘ r` fixing the skeleton at all times. The homotopy commutes with multiplying the
-coordinates by roots of unity of their exponents. -/
+/-- *Pham's equivariant strong deformation retraction.* For every positive exponent family
+{lean}`k`, the Pham skeleton is a strong deformation retract of the Fermat fibre
+$`\{z \in \mathbb{C}^n \mid \sum_i z_i^{k_i} = 1\}`: there is a retraction $`r` with
+$`r \circ \iota = id` and a homotopy from the identity to $`\iota \circ r` fixing the skeleton at
+all times. The homotopy commutes with multiplying the coordinates by roots of unity of their
+exponents. -/
 theorem phamStrongRetraction (n : ℕ) (k : Fin n → ℕ) (hk : ∀ i, 1 ≤ k i) :
     ∃ r : C(fermatFiber k, phamSkeleton k),
       r.comp (phamInclusion k) = ContinuousMap.id (phamSkeleton k) ∧
@@ -471,12 +486,13 @@ theorem phamStrongRetraction (n : ℕ) (k : Fin n → ℕ) (hk : ∀ i, 1 ≤ k 
 
 /-! ### Positive levels -/
 
-/-- The points of `ℂⁿ` at which the Fermat polynomial `∑ᵢ zᵢ ^ kᵢ` takes a real positive value,
-with the subspace topology of `Fin n → ℂ`. -/
+/-- The points of $`\mathbb{C}^n` at which the Fermat polynomial $`\sum_i z_i^{k_i}` takes a real
+positive value, with the subspace topology of {lean}`Fin n → ℂ`. -/
 abbrev fermatPositiveLevels :=
   {z : Fin n → ℂ // (∑ i, z i ^ k i).im = 0 ∧ 0 < (∑ i, z i ^ k i).re}
 
-/-- Weighted scaling `zᵢ ↦ s ^ (1 / kᵢ) zᵢ`, which multiplies every power `zᵢ ^ kᵢ` by `s`. -/
+/-- Weighted scaling $`z_i \mapsto s^{1 / k_i} z_i`, which multiplies every power $`z_i^{k_i}` by
+{lean}`s`. -/
 private noncomputable def weightedScale (s : ℝ) (z : Fin n → ℂ) : Fin n → ℂ :=
   fun i => ((s ^ ((k i : ℝ)⁻¹) : ℝ) : ℂ) * z i
 
@@ -500,12 +516,12 @@ private theorem continuous_weightedScale {X : Type*} [TopologicalSpace X] {s : X
   unfold weightedScale
   fun_prop
 
-/-- The value `∑ᵢ zᵢ ^ kᵢ` of the Fermat polynomial at a point of a positive level. -/
+/-- The value $`\sum_i z_i^{k_i}` of the Fermat polynomial at a point of a positive level. -/
 private theorem sum_pow_eq_ofReal (z : fermatPositiveLevels k) :
     ∑ i, z.val i ^ k i = ((∑ i, z.val i ^ k i).re : ℂ) :=
   Complex.ext (by simp) (by simp [z.property.1])
 
-/-- Rescaling a point of the positive level `t` by `t⁻¹` lands in the Fermat fibre. -/
+/-- Rescaling a point of the positive level $`t` by $`t^{-1}` lands in the Fermat fibre. -/
 private theorem sum_weightedScale_inv_pow (hk : ∀ i, k i ≠ 0) (z : fermatPositiveLevels k) :
     ∑ i, weightedScale k (∑ i, z.val i ^ k i).re⁻¹ z.val i ^ k i = 1 := by
   have h := sum_pow_eq_ofReal k z
@@ -514,7 +530,8 @@ private theorem sum_weightedScale_inv_pow (hk : ∀ i, k i ≠ 0) (z : fermatPos
   rw [sum_weightedScale_pow k hk (inv_nonneg.2 hpos.le), h, ← ofReal_mul,
     inv_mul_cancel₀ hpos.ne', ofReal_one]
 
-/-- Rescaling a point of the Fermat fibre by a positive `t` lands in the positive level `t`. -/
+/-- Rescaling a point of the Fermat fibre by a positive {lean}`t` lands in the positive level
+{lean}`t`. -/
 private theorem sum_weightedScale_fiber_pow (hk : ∀ i, k i ≠ 0) {t : ℝ} (ht : 0 ≤ t)
     (x : fermatFiber k) : ∑ i, weightedScale k t x.val i ^ k i = t := by
   rw [sum_weightedScale_pow k hk ht, x.property, mul_one]
@@ -527,12 +544,12 @@ private theorem continuous_positiveLevel : Continuous (positiveLevel k) := by
   have h : Continuous fun z : Fin n → ℂ => (∑ i, z i ^ k i).re := by fun_prop
   exact (h.comp continuous_subtypeVal).subtype_mk _
 
-/-- Rescaling a point at the positive level `t` by `t⁻¹`, a point of the Fermat fibre. -/
+/-- Rescaling a point at the positive level $`t` by $`t^{-1}`, a point of the Fermat fibre. -/
 private noncomputable def toFermatFiber (hk : ∀ i, k i ≠ 0) (z : fermatPositiveLevels k) :
     fermatFiber k :=
   ⟨weightedScale k (positiveLevel k z : ℝ)⁻¹ z.val, sum_weightedScale_inv_pow k hk z⟩
 
-/-- Rescaling a point of the Fermat fibre by a positive `t`, a point at the level `t`. -/
+/-- Rescaling a point of the Fermat fibre by a positive $`t`, a point at the level $`t`. -/
 private noncomputable def ofFermatFiber (hk : ∀ i, k i ≠ 0) (p : fermatFiber k × Ioi (0 : ℝ)) :
     fermatPositiveLevels k :=
   ⟨weightedScale k p.2 p.1.val, by
@@ -545,10 +562,10 @@ private theorem positiveLevel_ofFermatFiber (hk : ∀ i, k i ≠ 0)
     simp only [positiveLevel, ofFermatFiber]
     rw [sum_weightedScale_fiber_pow k hk (le_of_lt p.2.property) p.1, ofReal_re]
 
-/-- **The positive levels of the Fermat polynomial form a product.** For a positive exponent
-family, the points where `t = ∑ᵢ zᵢ ^ kᵢ` is real and positive are homeomorphic to the product
-of the Fermat fibre with the positive reals, by `z ↦ ((t ^ (-1 / kᵢ) zᵢ)ᵢ, t)` with inverse
-`(x, t) ↦ (t ^ (1 / kᵢ) xᵢ)ᵢ`. -/
+/-- *The positive levels of the Fermat polynomial form a product.* For a positive exponent family,
+the points where $`t = \sum_i z_i^{k_i}` is real and positive are homeomorphic to the product of the
+Fermat fibre with the positive reals, by $`z \mapsto ((t^{-1 / k_i} z_i)_i, t)` with inverse
+$`(x, t) \mapsto (t^{1 / k_i} x_i)_i`. -/
 noncomputable def fermatPositiveLevelsHomeomorph (hk : ∀ i, k i ≠ 0) :
     fermatPositiveLevels k ≃ₜ fermatFiber k × Ioi (0 : ℝ) where
   toFun z := (toFermatFiber k hk z, positiveLevel k z)
@@ -574,16 +591,16 @@ noncomputable def fermatPositiveLevelsHomeomorph (hk : ∀ i, k i ≠ 0) :
     (continuous_weightedScale k (continuous_subtypeVal.comp continuous_snd)
       (continuous_subtypeVal.comp continuous_fst)).subtype_mk _
 
-/-- The second component of `TauCeti.fermatPositiveLevelsHomeomorph` is the level
-`∑ᵢ zᵢ ^ kᵢ`. -/
+/-- The second component of {name}`TauCeti.fermatPositiveLevelsHomeomorph` is the level
+$`\sum_i z_i^{k_i}`. -/
 @[simp]
 theorem fermatPositiveLevelsHomeomorph_apply_snd (hk : ∀ i, k i ≠ 0)
     (z : fermatPositiveLevels k) :
     ((fermatPositiveLevelsHomeomorph k hk z).2 : ℝ) = (∑ i, z.val i ^ k i).re :=
   (rfl)
 
-/-- The first component of `TauCeti.fermatPositiveLevelsHomeomorph` rescales the `i`-th
-coordinate by `t ^ (-1 / kᵢ)`, where `t = ∑ᵢ zᵢ ^ kᵢ`. -/
+/-- The first component of {name}`TauCeti.fermatPositiveLevelsHomeomorph` rescales the {lean}`i`-th
+coordinate by $`t^{-1 / k_i}`, where $`t = \sum_i z_i^{k_i}`. -/
 @[simp]
 theorem fermatPositiveLevelsHomeomorph_apply_fst (hk : ∀ i, k i ≠ 0)
     (z : fermatPositiveLevels k) (i : Fin n) :
@@ -591,8 +608,8 @@ theorem fermatPositiveLevelsHomeomorph_apply_fst (hk : ∀ i, k i ≠ 0)
       (((∑ j, z.val j ^ k j).re⁻¹ ^ ((k i : ℝ)⁻¹) : ℝ) : ℂ) * z.val i :=
   (rfl)
 
-/-- The inverse of `TauCeti.fermatPositiveLevelsHomeomorph` rescales the `i`-th coordinate of a
-fibre point by `t ^ (1 / kᵢ)`. -/
+/-- The inverse of {name}`TauCeti.fermatPositiveLevelsHomeomorph` rescales the {lean}`i`-th
+coordinate of a fibre point by $`t^{1 / k_i}`. -/
 @[simp]
 theorem fermatPositiveLevelsHomeomorph_symm_apply (hk : ∀ i, k i ≠ 0)
     (p : fermatFiber k × Ioi (0 : ℝ)) (i : Fin n) :

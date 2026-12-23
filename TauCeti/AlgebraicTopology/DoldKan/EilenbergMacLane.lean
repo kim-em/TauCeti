@@ -9,16 +9,19 @@ public import Mathlib.Algebra.Homology.SingleHomology
 public import TauCeti.AlgebraicTopology.DoldKan.HomotopyGroups
 import TauCeti.Algebra.Homology.ModuleCat.Single
 import TauCeti.AlgebraicTopology.DoldKan.FunctorGamma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicial Eilenberg–MacLane modules
 
-The Dold–Kan image of the complex with a module `A` in degree `n` and zero elsewhere
+The Dold–Kan image of the complex with a module $`A` in degree $`n` and zero elsewhere
 is a functorial simplicial Eilenberg–MacLane module. Its normalized Moore complex is
-canonically `A[n]`. At the zero vertex every `πₖ` with `k ≠ n` is a singleton; in
-particular the module is connected when `n` is positive. For positive `n`, the group
-`πₙ` is identified with `A`, naturally in coefficient maps, and for `n = 0` so is the set
-`π₀` of path components.
+canonically $`A[n]`. At the zero vertex every $`\pi_k` with $`k \ne n` is a singleton; in
+particular the module is connected when $`n` is positive. For positive $`n`, the group
+$`\pi_n` is identified with $`A`, naturally in coefficient maps, and for $`n = 0` so is the set
+$`\pi_0` of path components.
 
 The coefficient identification uses the native Dold–Kan counit, followed by the
 canonical homology identification for a single complex. Thus it fixes a specific
@@ -29,33 +32,35 @@ complex; no comparison with topological homotopy groups is asserted.
 The functor preserves monomorphisms, so the model of a submodule is a simplicial submodule of
 the model of the ambient module, and for a directed family of submodules exhausting a module the
 models of the members exhaust its model. The simplices are the finite sums over the summands of
-the splitting of `Γ(A[n])`, on each of which the map induced by `A → B` is the map itself
-(`AlgebraicTopology.DoldKan.Γ₀.map_app_on_summand`).
+the splitting of $`\Gamma(A[n])`, on each of which the map induced by $`A \to B` is the map itself
+({name}`AlgebraicTopology.DoldKan.Γ₀.map_app_on_summand`).
 
 ## Main definitions
 
-* `TauCeti.doldKanEilenbergMacLane`: the coefficient functor `A ↦ Γ(A[n])`.
-* `TauCeti.DoldKanEilenbergMacLane.simplicialSet`: its underlying Kan complex.
-* `TauCeti.DoldKanEilenbergMacLane.normalizationIso`: the natural counit `NΓ(A[n]) ≅ A[n]`.
-* `TauCeti.DoldKanEilenbergMacLane.piAddEquiv`: the coefficient-normalized identification
-  `πₙ₊₁(Γ(A[n+1]), 0) ≃+ A`.
-* `TauCeti.DoldKanEilenbergMacLane.piZeroEquiv`: the coefficient-normalized identification
-  `π₀(Γ(A[0]), 0) ≃ A`.
+* {forward}`TauCeti.doldKanEilenbergMacLane`: the coefficient functor $`A \mapsto \Gamma(A[n])`.
+* {forward}`TauCeti.DoldKanEilenbergMacLane.simplicialSet`: its underlying Kan complex.
+* {forward}`TauCeti.DoldKanEilenbergMacLane.normalizationIso`: the natural counit
+  $`N\Gamma(A[n]) \cong A[n]`.
+* {forward}`TauCeti.DoldKanEilenbergMacLane.piAddEquiv`: the coefficient-normalized identification
+  $`\pi_{n+1}(\Gamma(A[n+1]), 0) \simeq_{+} A`.
+* {forward}`TauCeti.DoldKanEilenbergMacLane.piZeroEquiv`: the coefficient-normalized identification
+  $`\pi_0(\Gamma(A[0]), 0) \simeq A`.
 
 ## Main statements
 
-* `TauCeti.DoldKanEilenbergMacLane.subsingleton_pi`: the homotopy sets outside degree `n` vanish.
-* `TauCeti.DoldKanEilenbergMacLane.injective_map_app`: injective coefficient maps induce
+* {forward}`TauCeti.DoldKanEilenbergMacLane.subsingleton_pi`: the homotopy sets outside degree $`n`
+  vanish.
+* {forward}`TauCeti.DoldKanEilenbergMacLane.injective_map_app`: injective coefficient maps induce
   injective maps of simplices.
-* `TauCeti.DoldKanEilenbergMacLane.exists_mem_range_map_app`: the model of a module is the union
-  of the models of a directed family of submodules exhausting it.
+* {forward}`TauCeti.DoldKanEilenbergMacLane.exists_mem_range_map_app`: the model of a module is the
+  union of the models of a directed family of submodules exhausting it.
 
 ## References
 
-* P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*, Chapter III, §2.
-* A. Dold, *Homology of symmetric products and other functors of complexes*, Ann. of Math. 68
+* P. G. Goerss and J. F. Jardine, _Simplicial Homotopy Theory_, Chapter III, §2.
+* A. Dold, _Homology of symmetric products and other functors of complexes_, Ann. of Math. 68
   (1958), 54–80.
-* J. P. May, *Simplicial Objects in Algebraic Topology*, §17, for the Moore-complex
+* J. P. May, _Simplicial Objects in Algebraic Topology_, §17, for the Moore-complex
   homotopy comparison used here, and §23.
 -/
 
@@ -69,7 +74,7 @@ universe u v
 namespace TauCeti
 
 /-- The simplicial Eilenberg–MacLane module functor, obtained by denormalizing
-the chain complex concentrated in degree `n`. -/
+the chain complex concentrated in degree {lean}`n`. -/
 abbrev doldKanEilenbergMacLane (R : Type u) [Ring R] (n : ℕ) :
     ModuleCat.{v} R ⥤ SimplicialObject (ModuleCat.{v} R) :=
   single (ModuleCat R) (ComplexShape.down ℕ) n ⋙ Idempotents.DoldKan.Γ
@@ -78,7 +83,7 @@ namespace DoldKanEilenbergMacLane
 
 variable {R : Type u} [Ring R]
 
-/-- The underlying simplicial set of the Eilenberg–MacLane module `Γ(A[n])`. -/
+/-- The underlying simplicial set of the Eilenberg–MacLane module $`\Gamma(A[n])`. -/
 abbrev simplicialSet (A : ModuleCat.{v} R) (n : ℕ) : SSet.{v} :=
   (doldKanEilenbergMacLane R n).obj A ⋙ forget (ModuleCat R)
 
@@ -91,14 +96,14 @@ def map {A B : ModuleCat.{v} R} (f : A ⟶ B) (n : ℕ) :
     simplicialSet A n ⟶ simplicialSet B n :=
   Functor.whiskerRight ((doldKanEilenbergMacLane R n).map f) (forget (ModuleCat R))
 
-/-- The induced map is the whiskered coefficient map of `Γ(A[n])`. -/
+/-- The induced map is the whiskered coefficient map of $`\Gamma(A[n])`. -/
 lemma map_def {A B : ModuleCat.{v} R} (f : A ⟶ B) (n : ℕ) :
     map f n = Functor.whiskerRight ((doldKanEilenbergMacLane R n).map f) (forget (ModuleCat R)) :=
   (rfl)
 
-/-- The induced map acts on simplices by the coefficient map of `Γ(A[n])`.
-Not `@[simp]`: `simp` rewrites the carrier type of its left-hand side by `Functor.comp_obj`,
-so the `simpNF` linter rejects it. -/
+/-- The induced map acts on simplices by the coefficient map of $`\Gamma(A[n])`. Not
+{attr}`@[simp]`: {tactic}`simp` rewrites the carrier type of its left-hand side by
+{name}`Functor.comp_obj`, so the {name}`Batteries.Linter.simpNF` linter rejects it. -/
 lemma map_app_apply {A B : ModuleCat.{v} R} (f : A ⟶ B) (n : ℕ) (X : SimplexCategoryᵒᵖ)
     (x : (simplicialSet A n).obj X) :
     (map f n).app X x = ((doldKanEilenbergMacLane R n).map f).app X x :=
@@ -120,7 +125,7 @@ lemma map_comp {A B C : ModuleCat.{v} R} (f : A ⟶ B) (g : B ⟶ C) (n : ℕ) :
     map (f ≫ g) n = map f n ≫ map g n := by
   simp [map, simplicialSet]
 
-/-- The normalized Moore complex of `Γ(A[n])` is naturally the single complex `A[n]`,
+/-- The normalized Moore complex of $`\Gamma(A[n])` is naturally the single complex $`A[n]`,
 through Mathlib's abelian Dold–Kan counit. -/
 def normalizationIso (n : ℕ) :
     doldKanEilenbergMacLane.{u, v} R n ⋙ AlgebraicTopology.normalizedMooreComplex (ModuleCat R) ≅
@@ -179,7 +184,7 @@ lemma piAddEquiv_apply (A : ModuleCat.{v} R) (n : ℕ)
   erw [Iso.toLinearEquiv_apply]
 
 /-- On a pointed simplex represented by a normalized cycle, the coefficient is obtained by
-applying the counit to that cycle and reading its value in `A[n+1]`. This pins the
+applying the counit to that cycle and reading its value in $`A[n+1]`. This pins the
 representative normalization as well as the abstract homotopy-group identification. -/
 lemma piAddEquiv_mk (A : ModuleCat.{v} R) (n : ℕ)
     (p : SSet.PtSimplex (simplicialSet A (n + 1)) (n + 1) (basepoint A (n + 1)))
@@ -228,7 +233,7 @@ theorem subsingleton_pi (A : ModuleCat.{v} R) (n k : ℕ) (h : k ≠ n) :
     exact (Additive.ofMul.trans (ChainComplex.doldKanPiAddEquivHomology
       ((single (ModuleCat R) (ComplexShape.down ℕ) n).obj A) k).toEquiv).subsingleton
 
-/-- The set of path components `π₀(Γ(A[0]), 0)` is the coefficient module, using the Moore
+/-- The set of path components $`\pi_0(\Gamma(A[0]), 0)` is the coefficient module, using the Moore
 comparison and the Dold–Kan counit. -/
 def piZeroEquiv (A : ModuleCat.{v} R) :
     SSet.KanComplex.π 0 (simplicialSet A 0) (basepoint A 0) ≃ A :=
@@ -249,7 +254,8 @@ lemma piZeroEquiv_apply (A : ModuleCat.{v} R)
   -- `erw`: the two sides elaborate `ComplexShape.down ℕ` with different `Add ℕ` instances
   erw [Iso.toLinearEquiv_apply]
 
-/-- The identification `π₀(Γ(A[0]), 0) ≃ A` sends the component of the zero vertex to `0`. -/
+/-- The identification $`\pi_0(\Gamma(A[0]), 0) \simeq A` sends the component of the zero vertex to
+$`0`. -/
 @[simp]
 lemma piZeroEquiv_one (A : ModuleCat.{v} R) : piZeroEquiv A 1 = 0 :=
   (congrArg (singleObjHomologySelfIso (ComplexShape.down ℕ) 0 A).hom
@@ -271,8 +277,8 @@ lemma piZeroEquiv_map {A B : ModuleCat.{v} R} (f : A ⟶ B)
 
 end DoldKanEilenbergMacLane
 
-/-- The simplicial Eilenberg–MacLane module functor preserves monomorphisms: `A ↦ A[n]`
-preserves finite limits, and `Γ` is an equivalence. -/
+/-- The simplicial Eilenberg–MacLane module functor preserves monomorphisms: $`A \mapsto A[n]`
+preserves finite limits, and $`\Gamma` is an equivalence. -/
 instance preservesMonomorphisms_doldKanEilenbergMacLane (R : Type u) [Ring R] (n : ℕ) :
     (doldKanEilenbergMacLane.{u, v} R n).PreservesMonomorphisms := by
   have : (Idempotents.DoldKan.Γ : ChainComplex (ModuleCat.{v} R) ℕ ⥤ _).PreservesMonomorphisms :=
@@ -298,8 +304,8 @@ section DirectedUnion
 variable {ι : Type*} [Nonempty ι] {B : ModuleCat.{v} R} (N : ι → Submodule R B)
 
 open AlgebraicTopology.DoldKan in
-/-- The simplicial Eilenberg–MacLane module of `B` is the union of those of the members of a
-directed family of submodules exhausting `B`: every simplex comes from some member. -/
+/-- The simplicial Eilenberg–MacLane module of {lean}`B` is the union of those of the members of a
+directed family of submodules exhausting {lean}`B`: every simplex comes from some member. -/
 theorem exists_mem_range_map_app (n : ℕ) (hN : Directed (· ≤ ·) N)
     (htop : ⨆ i, N i = ⊤) (Δ : SimplexCategoryᵒᵖ)
     (x : ((doldKanEilenbergMacLane R n).obj B).obj Δ) :

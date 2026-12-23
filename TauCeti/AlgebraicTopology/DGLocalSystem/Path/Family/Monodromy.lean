@@ -8,38 +8,42 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Monodromy
 public import TauCeti.AlgebraicTopology.DGLocalSystem.PullbackHomology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monodromy of the pullback of a DG local system along a map moving the basepoint
 
 The fundamental group acts on the homology of a DG local system
-(`TauCeti.IsDGRightModule.cohomologyRepresentation`). Along a based map, the action on the homology
-of a pullback is the action through `f_*`
-(`TauCeti.DGLocalSystem.pullbackCohomologyRepresentationEquiv`). This file computes the action on
-the pullback along a map that does not preserve the chosen basepoints,
-`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`.
+({name}`TauCeti.IsDGRightModule.cohomologyRepresentation`). Along a based map, the action on the
+homology of a pullback is the action through $`f_*`
+({name}`TauCeti.DGLocalSystem.pullbackCohomologyRepresentationEquiv`). This file computes the action
+on the pullback along a map that does not preserve the chosen basepoints,
+{name}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`.
 
-Let `M` be a DG local system at `a`, `f : B' → B` a map, `y` a point of `B'` and `δ` a Moore path
-from `a` to `f y`. Changing the basepoint of `M` to `f y` and pulling back along `f` gives a DG
-local system at `y`. Its homology is `H(M)`, on which a class `g` of `π₁(B', y)` acts as the class
-of `δ ⋆ f(g) ⋆ δ⁻¹` in `π₁(B, a)`: the image of `g` under `f_*`, moved back to `a` along `δ`
-(`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv`). The
+Let $`M` be a DG local system at $`a`, $`f : B' \to B` a map, $`y` a point of $`B'` and $`\delta` a
+Moore path from $`a` to $`f(y)`. Changing the basepoint of $`M` to $`f(y)` and pulling back along
+$`f` gives a DG local system at $`y`. Its homology is $`H(M)`, on which a class $`g` of
+$`\pi_1(B', y)` acts as the class of $`\delta \star f(g) \star \delta^{-1}` in $`\pi_1(B, a)`: the
+image of $`g` under $`f_*`, moved back to $`a` along $`\delta`
+({forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv`). The
 identification is the composite of the one for based maps,
-`TauCeti.DGRightModuleCat.restrictScalarsCohomologyEquiv`, with the inverse of the change of
-basepoint on homology, `TauCeti.tensorPathChainPointCohomologyEquiv`, which sends the class of a
-cycle `m` to the class of `m ⊗ [δ]`.
+{name}`TauCeti.DGRightModuleCat.restrictScalarsCohomologyEquiv`, with the inverse of the change of
+basepoint on homology, {name}`TauCeti.tensorPathChainPointCohomologyEquiv`, which sends the class of
+a cycle $`m` to the class of $`m \otimes [\delta]`.
 
-When `y` is the chosen basepoint of its path component and `a` the chosen basepoint of the path
-component of `f y`, the pulled-back system is the component at the path component of `y` of
-`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`
-(`TauCeti.DGLocalSystemFamily.pullbackBasepointChange_obj`). So the pullback of DG local systems
-along an arbitrary map is, on homology, the pullback of representations of the fundamental group
-along `f_*`, read through a choice of path between the basepoints.
+When $`y` is the chosen basepoint of its path component and $`a` the chosen basepoint of the path
+component of $`f(y)`, the pulled-back system is the component at the path component of $`y` of
+{name}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange`
+({name}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange_obj`). So the pullback of DG local
+systems along an arbitrary map is, on homology, the pullback of representations of the fundamental
+group along $`f_*`, read through a choice of path between the basepoints.
 
 ## Main definitions
 
-* `TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv`: the homology of
-  the pullback along a map moving the basepoint, as a representation.
+* {forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv`: the
+  homology of the pullback along a map moving the basepoint, as a representation.
 
 ## References
 
@@ -63,13 +67,14 @@ namespace DGLocalSystem
 
 variable {B B' : Type u} [TopologicalSpace B] [TopologicalSpace B'] {R : Type u} [CommRing R]
 
-/-- **The monodromy of the pullback along a map moving the basepoint.** Let `M` be a DG local
-system at `a`, `f : B' → B` a map, `y` a point of `B'` and `δ` a Moore path from `a` to `f y`.
-Changing the basepoint of `M` to `f y` and pulling back along `f` gives a DG local system at `y`
-whose homology is that of `M`, on which a class `g` of `π₁(B', y)` acts as the class
-`δ ⋆ f(g) ⋆ δ⁻¹` of `π₁(B, a)`: its image under `f_*`, moved back to `a` along `δ`. The inverse
-isomorphism sends the class of a cycle `m` of `M` to the class of `m ⊗ [δ]`
-(`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv_apply`). -/
+/-- *The monodromy of the pullback along a map moving the basepoint.* Let {lean}`M` be a DG local
+system at {lean}`a`, $`f : B' \to B` a map, {lean}`y` a point of {lean}`B'` and {lean}`δ` a Moore
+path from {lean}`a` to {lean}`f y`. Changing the basepoint of {lean}`M` to {lean}`f y` and pulling
+back along {lean}`f` gives a DG local system at {lean}`y` whose homology is that of {lean}`M`, on
+which a class $`g` of $`\pi_1(B', y)` acts as the class $`\delta \star f(g) \star \delta^{-1}` of
+$`\pi_1(B, a)`: its image under $`f_*`, moved back to {lean}`a` along {lean}`δ`. The inverse
+isomorphism sends the class of a cycle $`m` of {lean}`M` to the class of $`m \otimes [\delta]`
+({forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeCohomologyRepresentationEquiv_apply`). -/
 def pullbackBasepointChangeCohomologyRepresentationEquiv (f : C(B', B)) (y : B') {a : B}
     (M : DGRightModuleCat.{u, u, v} (loopChain_isDGAlgebra B a R))
     (δ : MoorePathBetween B a (f y)) :
@@ -91,7 +96,7 @@ def pullbackBasepointChangeCohomologyRepresentationEquiv (f : C(B', B)) (y : B')
     exact (congrArg (tensorPathChainPointCohomologyEquiv M δ).symm h1).trans h2
 
 /-- The equivalence is the identification of the homology of the pullback with that of the
-basepoint change, followed by the inverse of `TauCeti.tensorPathChainPointCohomologyEquiv`. -/
+basepoint change, followed by the inverse of {name}`TauCeti.tensorPathChainPointCohomologyEquiv`. -/
 @[simp]
 theorem pullbackBasepointChangeCohomologyRepresentationEquiv_apply (f : C(B', B)) (y : B')
     {a : B} (M : DGRightModuleCat.{u, u, v} (loopChain_isDGAlgebra B a R))

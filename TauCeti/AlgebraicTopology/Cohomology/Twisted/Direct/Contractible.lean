@@ -17,18 +17,18 @@ set_option doc.verso true
 
 Let $`(X, A)` be a pair whose ambient space $`X` is contractible, and $`L` a local coefficient
 system on $`X`. A contraction $`H` of $`X` onto a point $`x` identifies $`L` with the constant
-system at its fibre `L x` ({name}`TauCeti.LocalCoefficientSystem.isoConstantOfHomotopy`). So
+system at its fibre $`L(x)` ({name}`TauCeti.LocalCoefficientSystem.isoConstantOfHomotopy`). So
 relative cohomology with values in $`L` ({name}`TopPair.directCohomology`) is ordinary relative
-singular cohomology with values in `L x` ({forward}`TopPair.directCohomologyIsoOfHomotopy`), through
-the relative constant-system comparison {name}`TopPair.directCohomologyConstantIso`.
+singular cohomology with values in $`L(x)` ({forward}`TopPair.directCohomologyIsoOfHomotopy`),
+through the relative constant-system comparison {name}`TopPair.directCohomologyConstantIso`.
 
 For the disk pair $`(D^n, S^{n-1})` this carries over the computation of its relative singular
 cohomology ({name}`TauCeti.isZero_singularCohomology_diskBoundaryPair_of_ne`,
 {name}`TauCeti.singularCohomologyDiskBoundaryPairIso`):
 
-* `Hʲ(Dⁿ, Sⁿ⁻¹; L) = 0` for $`j \ne n`
+* $`H^j(D^n, S^{n-1}; L) = 0` for $`j \ne n`
   ({forward}`TopPair.isZero_directCohomology_diskBoundaryPair_of_ne`);
-* `Hⁿ(Dⁿ, Sⁿ⁻¹; L) ≅ L(0)`, by transport along the straight-line contraction
+* $`H^n(D^n, S^{n-1}; L) \cong L(0)`, by transport along the straight-line contraction
   {name}`TauCeti.diskContraction` onto the centre
   ({forward}`TauCeti.directCohomologyDiskBoundaryPairIso`), naturally in $`L`
   ({forward}`TauCeti.directCohomologyDiskBoundaryPairIso_hom_naturality`).
@@ -36,19 +36,21 @@ cohomology ({name}`TauCeti.isZero_singularCohomology_diskBoundaryPair_of_ne`,
 This is the cohomological counterpart of
 {module -checked}`TauCeti.AlgebraicTopology.Singular.Twisted.Contractible`, with cochains valued in
 $`L` itself rather than in its dual. It is the disk computation behind the cellular cochains with
-values in a local system (`TauCeti.directCellularCochainComplex`), whose groups are the relative
-cohomology `Hⁿ(Xⁿ, Xⁿ⁻¹; L)` of consecutive skeleta: the characteristic maps of the $`n`-cells
-compare them with the relative cohomology of a disjoint union of disk pairs.
+values in a local system
+({name (scope := "TauCeti.AlgebraicTopology.Cellular.LocalCoefficients.Cochains")}`TauCeti.directCellularCochainComplex`),
+whose groups are the relative cohomology $`H^n(X^n, X^{n-1}; L)` of consecutive skeleta: the
+characteristic maps of the $`n`-cells compare them with the relative cohomology of a disjoint union
+of disk pairs.
 
 ## Main results
 
-* {forward}`TopPair.directCohomologyIsoOfHomotopy`: `Hʲ(X, A; L) ≅ Hʲ(X, A; L x)` for a contraction
-  of $`X` onto $`x`, natural in $`L`
+* {forward}`TopPair.directCohomologyIsoOfHomotopy`: $`H^j(X, A; L) \cong H^j(X, A; L(x))` for a
+  contraction of $`X` onto $`x`, natural in $`L`
   ({forward}`TopPair.directCohomologyIsoOfHomotopy_hom_naturality`).
-* {forward}`TopPair.isZero_directCohomology_diskBoundaryPair_of_ne`: `Hʲ(Dⁿ, Sⁿ⁻¹; L) = 0` for
+* {forward}`TopPair.isZero_directCohomology_diskBoundaryPair_of_ne`: $`H^j(D^n, S^{n-1}; L) = 0` for
   $`j \ne n`.
-* {forward}`TauCeti.directCohomologyDiskBoundaryPairIso`: `Hⁿ(Dⁿ, Sⁿ⁻¹; L) ≅ L(0)`, natural in $`L`
-  ({forward}`TauCeti.directCohomologyDiskBoundaryPairIso_hom_naturality`,
+* {forward}`TauCeti.directCohomologyDiskBoundaryPairIso`: $`H^n(D^n, S^{n-1}; L) \cong L(0)`,
+  natural in $`L` ({forward}`TauCeti.directCohomologyDiskBoundaryPairIso_hom_naturality`,
   {forward}`TauCeti.directCohomologyDiskBoundaryPairIso_inv_naturality`); elementwise, this is
   {forward}`TauCeti.directCohomologyCoefficientMap_directCohomologyDiskBoundaryPairIso_inv_apply`.
 * {forward}`TauCeti.directCohomologyDiskBoundaryPairIso_constantFunctor_hom`: on a constant system
@@ -74,9 +76,9 @@ variable {R : Type u} [CommRing R]
 
 /-- *Relative cohomology with values in a local system of a pair with contractible ambient space*: a
 homotopy {lean}`H` from the identity of the ambient space $`X` to the constant map at {lean}`x`
-identifies `Hʲ(X, A; L)` with the ordinary relative singular cohomology `Hʲ(X, A; L x)`, through the
-identification of {lean}`L` with the constant system at `L x` by transport along the paths traced by
-{lean}`H`. -/
+identifies $`H^j(X, A; L)` with the ordinary relative singular cohomology $`H^j(X, A; L(x))`,
+through the identification of {lean}`L` with the constant system at $`L(x)` by transport along the
+paths traced by {lean}`H`. -/
 def directCohomologyIsoOfHomotopy (P : TopPair.{u}) {x : P.fst}
     (H : (ContinuousMap.id P.fst).Homotopy (ContinuousMap.const P.fst x))
     (L : LocalCoefficientSystem.{u, u, u} R P.fst) (j : ℕ) :
@@ -111,7 +113,7 @@ lemma directCohomologyIsoOfHomotopy_inv (P : TopPair.{u}) {x : P.fst}
 
 /-- *The identification of the relative cohomology of a pair with contractible ambient space is
 natural in the local system.* For a null-homotopy {lean}`H` of the identity of the ambient space
-onto {lean}`x`, the identifications `Hʲ(X, A; L) ≅ Hʲ(X, A; L x)` of
+onto {lean}`x`, the identifications $`H^j(X, A; L) \cong H^j(X, A; L(x))` of
 {name}`TopPair.directCohomologyIsoOfHomotopy` carry the map induced by a morphism
 $`\eta : L \longrightarrow L'` of local coefficient systems to the change of cochain values along
 its component $`\eta x`. -/
@@ -130,8 +132,8 @@ theorem directCohomologyIsoOfHomotopy_hom_naturality (P : TopPair.{u}) {x : P.fs
     directCohomologyConstantIso_hom_coefficient_naturality, Category.assoc]
 
 /-- *The relative cohomology of a disk with values in a local system vanishes outside its
-dimension*: `Hʲ(Dⁿ, Sⁿ⁻¹; L) = 0` for $`j \ne n` and every local coefficient system {lean}`L` on
-$`D^n`. -/
+dimension*: $`H^j(D^n, S^{n-1}; L) = 0` for $`j \ne n` and every local coefficient system {lean}`L`
+on $`D^n`. -/
 theorem isZero_directCohomology_diskBoundaryPair_of_ne {n j : ℕ} (hj : j ≠ n)
     (L : LocalCoefficientSystem.{u, u, u} R (diskBoundaryPair.{u} n).fst) :
     IsZero ((diskBoundaryPair.{u} n).directCohomology L j) :=
@@ -145,9 +147,9 @@ namespace TauCeti
 variable {R : Type u} [CommRing R]
 
 /-- *The relative cohomology of the disk with values in a local system in its dimension* is the
-fibre of the system over the centre: `Hⁿ(Dⁿ, Sⁿ⁻¹; L) ≅ L(0)`. It is the identification of {lean}`L`
-with the constant system $`L(0)` by transport along the straight-line contraction onto the centre,
-followed by {name}`TauCeti.singularCohomologyDiskBoundaryPairIso`. -/
+fibre of the system over the centre: $`H^n(D^n, S^{n-1}; L) \cong L(0)`. It is the identification of
+{lean}`L` with the constant system $`L(0)` by transport along the straight-line contraction onto the
+centre, followed by {name}`TauCeti.singularCohomologyDiskBoundaryPairIso`. -/
 def directCohomologyDiskBoundaryPairIso (n : ℕ)
     (L : LocalCoefficientSystem.{u, u, u} R (diskBoundaryPair.{u} n).fst) :
     (diskBoundaryPair.{u} n).directCohomology L n ≅
@@ -178,7 +180,7 @@ lemma directCohomologyDiskBoundaryPairIso_inv (n : ℕ)
   (rfl)
 
 /-- *The identification of the relative cohomology of a disk with values in a local system is
-natural in the local system.* The identifications `Hⁿ(Dⁿ, Sⁿ⁻¹; L) ≅ L(0)` of
+natural in the local system.* The identifications $`H^n(D^n, S^{n-1}; L) \cong L(0)` of
 {name}`TauCeti.directCohomologyDiskBoundaryPairIso` carry the map induced by a morphism
 $`\eta : L \longrightarrow L'` of local coefficient systems on the disk to the component of
 {lean}`η` at the centre. -/
@@ -219,7 +221,7 @@ theorem directCohomologyCoefficientMap_directCohomologyDiskBoundaryPairIso_inv_a
   simp only [ConcreteCategory.comp_apply] at h
   exact h.symm
 
-/-- On a constant system, the identification `Hⁿ(Dⁿ, Sⁿ⁻¹; M) ≅ M` of
+/-- On a constant system, the identification $`H^n(D^n, S^{n-1}; M) \cong M` of
 {name}`TauCeti.directCohomologyDiskBoundaryPairIso` is the comparison with ordinary relative
 singular cohomology followed by {name}`TauCeti.singularCohomologyDiskBoundaryPairIso`. -/
 theorem directCohomologyDiskBoundaryPairIso_constantFunctor_hom (n : ℕ) (M : ModuleCat.{u} R) :

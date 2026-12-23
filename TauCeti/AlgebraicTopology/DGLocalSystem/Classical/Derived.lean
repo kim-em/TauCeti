@@ -8,77 +8,81 @@ module
 public import TauCeti.Algebra.Homology.DG.Module.Right.Derived.Truncation
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Full
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical local systems in the derived category of DG local systems
 
-Let `(X, x)` be a path-connected pointed space and `R` a commutative ring. A classical local
-system `L` on `X` is a DG local system over the chains `C_*(Ω_x X; R)` on the Moore loops: its
-fibre at the basepoint, concentrated in degree zero (`TauCeti.classicalDGLocalSystemFunctor`).
-After inverting quasi-isomorphisms, the classical local systems are exactly the DG local systems
-whose homology is concentrated in degree zero:
+Let $`(X, x)` be a path-connected pointed space and $`R` a commutative ring. A classical local
+system $`L` on $`X` is a DG local system over the chains $`C_*(\Omega_x X; R)` on the Moore loops:
+its fibre at the basepoint, concentrated in degree zero
+({name}`TauCeti.classicalDGLocalSystemFunctor`). After inverting quasi-isomorphisms, the classical
+local systems are exactly the DG local systems whose homology is concentrated in degree zero:
 
 * the functor from classical local systems to the derived category of DG local systems is fully
-  faithful (`TauCeti.classicalDGLocalSystemDerivedFunctorFullyFaithful`);
-* its essential image consists of the objects whose local systems of homology `H^p` vanish for
-  every `p ≠ 0` (`TauCeti.mem_essImage_classicalDGLocalSystemDerivedFunctor_iff`);
+  faithful ({forward}`TauCeti.classicalDGLocalSystemDerivedFunctorFullyFaithful`);
+* its essential image consists of the objects whose local systems of homology $`H^p` vanish for
+  every $`p \ne 0` ({forward}`TauCeti.mem_essImage_classicalDGLocalSystemDerivedFunctor_iff`);
 * so it is an equivalence onto that full subcategory
-  (`TauCeti.classicalDGLocalSystemDerivedEquivalence`), whose inverse is the local system of
-  homology in degree zero, `𝓕 ↦ H^0(𝓕)`
-  (`TauCeti.classicalDGLocalSystemDerivedEquivalenceInverseIso`).
+  ({forward}`TauCeti.classicalDGLocalSystemDerivedEquivalence`), whose inverse is the local system
+  of homology in degree zero, $`\mathcal{F} \mapsto H^0(\mathcal{F})`
+  ({forward}`TauCeti.classicalDGLocalSystemDerivedEquivalenceInverseIso`).
 
 A DG local system with homology concentrated in degree zero need not itself be concentrated in
-degree zero: the DG
-local system `C_*(F')` of a covering map is in general nonzero in positive degrees. This is why
-the statement lives in the derived category. Composed with
-`TauCeti.LocalCoefficientSystem.ofRepresentationFunctor`, the classical local systems are the
-representations of `π₁(X, x)` over `R`; on the circle, where `π₁ = ℤ`, these are the modules over
-the Laurent polynomials `R[t, t⁻¹]`. Through the grading bridge `C^{-q} = C_q`, homological degree
-`q` is cohomological degree `-q`.
+degree zero: the DG local system $`C_*(F')` of a covering map is in general nonzero in positive
+degrees. This is why the statement lives in the derived category. Composed with
+{name}`TauCeti.LocalCoefficientSystem.ofRepresentationFunctor`, the classical local systems are the
+representations of $`\pi_1(X, x)` over $`R`; on the circle, where $`\pi_1 = \mathbb{Z}`, these are
+the modules over the Laurent polynomials $`R[t, t^{-1}]`. Through the grading bridge
+$`C^{-q} = C_q`, homological degree $`q` is cohomological degree $`-q`.
 
-The homology of a DG local system in degree `p`, with the action of the fundamental group, is a
-classical local system `H^p(𝓕)`, functorially
-(`TauCeti.DGRightModuleCat.cohomologyLocalSystemFunctor`). Quasi-isomorphisms induce isomorphisms
-of it (`TauCeti.DGRightModuleCat.isIso_cohomologyLocalSystemMap`), so it descends to the derived
-category (`TauCeti.DGRightModuleCat.derivedCohomologyLocalSystemFunctor`). The comparison
-`𝓕 ← τ^{≤ 0} 𝓕 → H^0(𝓕)` of `TauCeti.DGRightModuleCat.derivedIsoClassicalDGLocalSystem` is
-natural in `𝓕`: the canonical truncation is a functor preserving quasi-isomorphisms
-(`TauCeti.DGRightModuleCat.truncLEFunctor`, `TauCeti.DGRightModuleCat.isQuasiIso_truncLEMap`), and
-the comparison is a natural transformation
-(`TauCeti.DGRightModuleCat.truncLEZeroToClassicalNatTrans`). Both legs of the zigzag therefore
-descend to natural transformations of functors on the derived category, the first one being the
-derived inclusion `TauCeti.DGRightModuleCat.DerivedCategory.ιTruncLENatTrans`. On the DG local
-system of a classical local system `L` the first leg is invertible, and the zigzag is the image of
-the natural isomorphism `L ≅ H^0(L)` (`TauCeti.classicalDGLocalSystemCohomologyIso`). Naturality
-with respect to every morphism of the derived category then says that a morphism between classical
-local systems in the derived category is the image of its map on `H^0`, which is full
-faithfulness.
+The homology of a DG local system in degree $`p`, with the action of the fundamental group, is a
+classical local system $`H^p(\mathcal{F})`, functorially
+({name}`TauCeti.DGRightModuleCat.cohomologyLocalSystemFunctor`). Quasi-isomorphisms induce
+isomorphisms of it ({name}`TauCeti.DGRightModuleCat.isIso_cohomologyLocalSystemMap`), so it descends
+to the derived category ({forward}`TauCeti.DGRightModuleCat.derivedCohomologyLocalSystemFunctor`).
+The comparison $`\mathcal{F} \leftarrow \tau^{\le 0} \mathcal{F} \to H^0(\mathcal{F})` of
+{name}`TauCeti.DGRightModuleCat.derivedIsoClassicalDGLocalSystem` is natural in $`\mathcal{F}`: the
+canonical truncation is a functor preserving quasi-isomorphisms
+({name}`TauCeti.DGRightModuleCat.truncLEFunctor`,
+{name}`TauCeti.DGRightModuleCat.isQuasiIso_truncLEMap`), and the comparison is a natural
+transformation ({name}`TauCeti.DGRightModuleCat.truncLEZeroToClassicalNatTrans`). Both legs of the
+zigzag therefore descend to natural transformations of functors on the derived category, the first
+one being the derived inclusion {name}`TauCeti.DGRightModuleCat.DerivedCategory.ιTruncLENatTrans`.
+On the DG local system of a classical local system $`L` the first leg is invertible, and the zigzag
+is the image of the natural isomorphism $`L \cong H^0(L)`
+({name}`TauCeti.classicalDGLocalSystemCohomologyIso`). Naturality with respect to every morphism of
+the derived category then says that a morphism between classical local systems in the derived
+category is the image of its map on $`H^0`, which is full faithfulness.
 
 ## Main definitions
 
-* `TauCeti.DGRightModuleCat.derivedCohomologyLocalSystemFunctor`: the local system of homology
-  `𝓕 ↦ H^p(𝓕)` on the derived category.
-* `TauCeti.HasCohomologyConcentratedInDegreeZero`: the objects of the derived category with
+* {forward}`TauCeti.DGRightModuleCat.derivedCohomologyLocalSystemFunctor`: the local system of
+  homology $`\mathcal{F} \mapsto H^p(\mathcal{F})` on the derived category.
+* {forward}`TauCeti.HasCohomologyConcentratedInDegreeZero`: the objects of the derived category with
   homology concentrated in degree zero.
-* `TauCeti.classicalDGLocalSystemDerivedFunctorFullyFaithful`: classical local systems are fully
-  faithful in the derived category.
-* `TauCeti.classicalDGLocalSystemDerivedEquivalence`: classical local systems are equivalent to
-  the DG local systems with homology concentrated in degree zero, in the derived category.
-* `TauCeti.classicalDGLocalSystemDerivedEquivalenceInverseIso`: the inverse of this equivalence
-  is `H^0`.
+* {forward}`TauCeti.classicalDGLocalSystemDerivedFunctorFullyFaithful`: classical local systems are
+  fully faithful in the derived category.
+* {forward}`TauCeti.classicalDGLocalSystemDerivedEquivalence`: classical local systems are
+  equivalent to the DG local systems with homology concentrated in degree zero, in the derived
+  category.
+* {forward}`TauCeti.classicalDGLocalSystemDerivedEquivalenceInverseIso`: the inverse of this
+  equivalence is $`H^0`.
 
 ## Main results
 
-* `TauCeti.mem_essImage_classicalDGLocalSystemDerivedFunctor_iff`: the essential image of
+* {forward}`TauCeti.mem_essImage_classicalDGLocalSystemDerivedFunctor_iff`: the essential image of
   classical local systems in the derived category.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 2.
-* B. Keller, *Deriving DG categories*, Annales scientifiques de l'École Normale Supérieure 27
+* B. Keller, _Deriving DG categories_, Annales scientifiques de l'École Normale Supérieure 27
   (1994), Sections 2–3.
-* C. A. Weibel, *An Introduction to Homological Algebra*, Cambridge Studies in Advanced
+* C. A. Weibel, _An Introduction to Homological Algebra_, Cambridge Studies in Advanced
   Mathematics 38, Cambridge University Press, 1994, §1.2 (truncations).
 -/
 
@@ -101,9 +105,9 @@ namespace DGRightModuleCat
 section Derived
 
 variable (R x) in
-/-- **The local system of homology in degree `p` on the derived category** of DG local systems:
-`𝓕 ↦ H^p(𝓕)` inverts quasi-isomorphisms (`isIso_cohomologyLocalSystemMap`), so it descends along
-the localization. -/
+/-- *The local system of homology in degree {lean}`p` on the derived category* of DG local systems:
+$`\mathcal{F} \mapsto H^p(\mathcal{F})` inverts quasi-isomorphisms
+({name}`isIso_cohomologyLocalSystemMap`), so it descends along the localization. -/
 def derivedCohomologyLocalSystemFunctor (p : ℤ) :
     DerivedCategory.{u, u, w} (loopChain_isDGAlgebra X x R) ⥤
       LocalCoefficientSystem.{u, u, w} R X :=
@@ -125,7 +129,7 @@ instance (p : ℤ) :
   ⟨derivedCohomologyLocalSystemFunctorFactors R x p⟩
 
 /-- The lifting isomorphism of the derived local system of homology is
-`derivedCohomologyLocalSystemFunctorFactors`. -/
+{name}`derivedCohomologyLocalSystemFunctorFactors`. -/
 @[simp]
 theorem liftingIso_derivedCohomologyLocalSystemFunctor (p : ℤ) :
     Localization.Lifting.iso (DerivedCategory.Q (loopChain_isDGAlgebra X x R)) (quasiIsos _)
@@ -133,8 +137,8 @@ theorem liftingIso_derivedCohomologyLocalSystemFunctor (p : ℤ) :
       derivedCohomologyLocalSystemFunctorFactors R x p :=
   (rfl)
 
-/-- A DG local system has vanishing `H^p` exactly when its derived local system of homology in
-degree `p` vanishes. -/
+/-- A DG local system has vanishing $`H^p` exactly when its derived local system of homology in
+degree {lean}`p` vanishes. -/
 theorem isZero_derivedCohomologyLocalSystemFunctor_obj_Q_obj_iff (M : DGLocalSystem.{w} X x R)
     (p : ℤ) :
     Limits.IsZero ((derivedCohomologyLocalSystemFunctor R x p).obj
@@ -154,7 +158,7 @@ section Classical
 open DGRightModuleCat Localization
 
 variable (R x) in
-/-- **The functor from classical local systems to the derived category of DG local systems**: a
+/-- *The functor from classical local systems to the derived category of DG local systems*: a
 local system goes to its fibre at the basepoint, concentrated in degree zero. -/
 abbrev classicalDGLocalSystemDerivedFunctor :
     LocalCoefficientSystem.{u, u, w} R X ⥤
@@ -162,19 +166,19 @@ abbrev classicalDGLocalSystemDerivedFunctor :
   classicalDGLocalSystemFunctor R x ⋙ DGRightModuleCat.DerivedCategory.Q _
 
 variable (R x) in
-/-- The truncation `τ^{≤ 0}` on the derived category of DG local systems. -/
+/-- The truncation $`\tau^{\le 0}` on the derived category of DG local systems. -/
 private abbrev truncDerived :
     DerivedCategory.{u, u, w} (loopChain_isDGAlgebra X x R) ⥤
       DerivedCategory.{u, u, w} (loopChain_isDGAlgebra X x R) :=
   DGRightModuleCat.DerivedCategory.truncLEFunctor _ (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0
 
 variable (R x) in
-/-- The inclusion `τ^{≤ 0} ⟶ 𝟭` on the derived category of DG local systems. -/
+/-- The inclusion $`\tau^{\le 0} \longrightarrow 𝟭` on the derived category of DG local systems. -/
 private abbrev ιTruncDerived : truncDerived.{u, w} R x ⟶ 𝟭 _ :=
   DGRightModuleCat.DerivedCategory.ιTruncLENatTrans _ (fun _ ↦ cubicalChainGrading_eq_bot _ _) 0
 
 variable (R x) in
-/-- The comparison `τ^{≤ 0} ⟶ H^0` on the derived category. -/
+/-- The comparison $`\tau^{\le 0} \longrightarrow H^0` on the derived category. -/
 private def βDerived : truncDerived.{u, w} R x ⟶
     derivedCohomologyLocalSystemFunctor R x 0 ⋙ classicalDGLocalSystemDerivedFunctor R x :=
   liftNatTrans (DGRightModuleCat.DerivedCategory.Q _) (quasiIsos _) _
@@ -197,7 +201,7 @@ private theorem isIso_ιTruncDerived_app (L : LocalCoefficientSystem.{u, u, w} R
   infer_instance
 
 /-- The comparison of a classical local system with its local system of homology in degree zero,
-read on the derived category: `L ⟶ H^0(L)` followed by the lifting isomorphism. -/
+read on the derived category: $`L \longrightarrow H^0(L)` followed by the lifting isomorphism. -/
 private def unitDerived (L : LocalCoefficientSystem.{u, u, w} R X) :
     L ⟶ (derivedCohomologyLocalSystemFunctor R x 0).obj
       ((classicalDGLocalSystemDerivedFunctor R x).obj L) :=
@@ -209,7 +213,8 @@ private theorem isIso_unitDerived (L : LocalCoefficientSystem.{u, u, w} R X) :
   rw [unitDerived]
   infer_instance
 
-/-- The comparison `L ⟶ H^0(L)`, read on the derived category, is natural in `L`. -/
+/-- The comparison $`L \longrightarrow H^0(L)`, read on the derived category, is natural in
+{lean}`L`. -/
 private theorem unitDerived_naturality {L L' : LocalCoefficientSystem.{u, u, w} R X}
     (f : L ⟶ L') :
     unitDerived L ≫ (derivedCohomologyLocalSystemFunctor R x 0).map
@@ -221,8 +226,9 @@ private theorem unitDerived_naturality {L L' : LocalCoefficientSystem.{u, u, w} 
   rw [Functor.id_map, Functor.comp_map] at hn
   simp only [unitDerived, Category.assoc, Functor.comp_map, ← h, reassoc_of% hn]
 
-/-- On a classical local system, the zigzag `𝓕 ← τ^{≤ 0} 𝓕 → H^0(𝓕)` of the derived category is
-the image of `unitDerived`. -/
+/-- On a classical local system, the zigzag
+$`\mathcal{F} \leftarrow \tau^{\le 0} \mathcal{F} \to H^0(\mathcal{F})` of the derived category is
+the image of {name}`unitDerived`. -/
 private theorem inv_ιTruncDerived_app_comp (L : LocalCoefficientSystem.{u, u, w} R X) :
     haveI := isIso_ιTruncDerived_app (x := x) L
     inv ((ιTruncDerived R x).app ((classicalDGLocalSystemDerivedFunctor R x).obj L)) ≫
@@ -241,9 +247,10 @@ private theorem inv_ιTruncDerived_app_comp (L : LocalCoefficientSystem.{u, u, w
     βDerived_app, ← h]
   simp only [unitDerived, Functor.map_comp, Functor.comp_map, Category.assoc]
 
-/-- The zigzag `𝓕 ← τ^{≤ 0} 𝓕 → H^0(𝓕)` is natural on the derived category: for every morphism
-`φ` between classical local systems in the derived category, `φ` commutes with the comparisons
-`unitDerived` and the map `H^0(φ)`. -/
+/-- The zigzag $`\mathcal{F} \leftarrow \tau^{\le 0} \mathcal{F} \to H^0(\mathcal{F})` is natural on
+the derived category: for every morphism {lean}`φ` between classical local systems in the derived
+category, {lean}`φ` commutes with the comparisons {name}`unitDerived` and the map $`H^0(\varphi)`.
+-/
 private theorem map_unitDerived_naturality {L L' : LocalCoefficientSystem.{u, u, w} R X}
     (φ : (classicalDGLocalSystemDerivedFunctor R x).obj L ⟶
       (classicalDGLocalSystemDerivedFunctor R x).obj L') :
@@ -263,11 +270,11 @@ private theorem map_unitDerived_naturality {L L' : LocalCoefficientSystem.{u, u,
     Category.assoc, (βDerived R x).naturality, Functor.comp_map, Category.assoc]
 
 variable (R x) in
-/-- **Classical local systems are fully faithful in the derived category of DG local systems**:
-on a path-connected space, the functor sending a local system to its fibre at the basepoint,
-concentrated in degree zero, is fully faithful into the derived category of DG local systems over
-`C_*(Ω_x X; R)`. The preimage of a morphism `φ` is its map `H^0(φ)` on the local systems of
-homology in degree zero, transported along the natural isomorphisms `L ≅ H^0(L)`. -/
+/-- *Classical local systems are fully faithful in the derived category of DG local systems*: on a
+path-connected space, the functor sending a local system to its fibre at the basepoint, concentrated
+in degree zero, is fully faithful into the derived category of DG local systems over
+$`C_*(\Omega_x X; R)`. The preimage of a morphism $`\varphi` is its map $`H^0(\varphi)` on the local
+systems of homology in degree zero, transported along the natural isomorphisms $`L \cong H^0(L)`. -/
 def classicalDGLocalSystemDerivedFunctorFullyFaithful :
     (classicalDGLocalSystemDerivedFunctor.{u, w} R x).FullyFaithful where
   preimage {L L'} φ :=
@@ -282,15 +289,15 @@ def classicalDGLocalSystemDerivedFunctorFullyFaithful :
     rw [← Category.assoc, IsIso.comp_inv_eq, unitDerived_naturality]
 
 variable (R x) in
-/-- **The DG local systems with homology concentrated in degree zero**, as objects of the derived
-category: their local systems of homology `H^p` vanish for every `p ≠ 0`. The zero object has this
-property too. -/
+/-- *The DG local systems with homology concentrated in degree zero*, as objects of the derived
+category: their local systems of homology $`H^p` vanish for every $`p \ne 0`. The zero object has
+this property too. -/
 def HasCohomologyConcentratedInDegreeZero :
     ObjectProperty (DerivedCategory.{u, u, w} (loopChain_isDGAlgebra X x R)) :=
   fun K ↦ ∀ p ≠ 0, Limits.IsZero ((derivedCohomologyLocalSystemFunctor R x p).obj K)
 
 /-- An object of the derived category has homology concentrated in degree zero exactly when its
-local systems of homology `H^p` vanish for every `p ≠ 0`. -/
+local systems of homology $`H^p` vanish for every $`p \ne 0`. -/
 theorem hasCohomologyConcentratedInDegreeZero_iff
     (K : DerivedCategory.{u, u, w} (loopChain_isDGAlgebra X x R)) :
     HasCohomologyConcentratedInDegreeZero R x K ↔
@@ -301,13 +308,13 @@ instance : (HasCohomologyConcentratedInDegreeZero.{u, w} R x).IsClosedUnderIsomo
   of_iso e hK p hp := ((derivedCohomologyLocalSystemFunctor R x p).mapIso e).isZero_iff.1 (hK p hp)
 
 /-- A DG local system has homology concentrated in degree zero in the derived category exactly
-when `H^p(𝓕) = 0` for every `p ≠ 0`. -/
+when $`H^p(\mathcal{F}) = 0` for every $`p \ne 0`. -/
 theorem hasCohomologyConcentratedInDegreeZero_Q_obj_iff (M : DGLocalSystem.{w} X x R) :
     HasCohomologyConcentratedInDegreeZero R x ((DGRightModuleCat.DerivedCategory.Q _).obj M) ↔
       ∀ p ≠ 0, M.isDGRightModule.cohomologyGrading p = ⊥ :=
   forall₂_congr fun p _ ↦ isZero_derivedCohomologyLocalSystemFunctor_obj_Q_obj_iff M p
 
-/-- **The essential image of classical local systems in the derived category** is the DG local
+/-- *The essential image of classical local systems in the derived category* is the DG local
 systems with homology concentrated in degree zero. -/
 theorem mem_essImage_classicalDGLocalSystemDerivedFunctor_iff
     (K : DerivedCategory.{u, u, w} (loopChain_isDGAlgebra X x R)) :
@@ -333,10 +340,10 @@ theorem hasCohomologyConcentratedInDegreeZero_classicalDGLocalSystemDerivedFunct
   (mem_essImage_classicalDGLocalSystemDerivedFunctor_iff _).1 (Functor.obj_mem_essImage _ L)
 
 variable (R x) in
-/-- **Classical local systems are the DG local systems with homology concentrated in degree zero,
-in the derived category**: on a path-connected space, the functor sending a local system to its
-fibre at the basepoint, concentrated in degree zero, is an equivalence from classical local systems
-onto the full subcategory of the derived category of DG local systems over `C_*(Ω_x X; R)` whose
+/-- *Classical local systems are the DG local systems with homology concentrated in degree zero, in
+the derived category*: on a path-connected space, the functor sending a local system to its fibre at
+the basepoint, concentrated in degree zero, is an equivalence from classical local systems onto the
+full subcategory of the derived category of DG local systems over $`C_*(\Omega_x X; R)` whose
 homology is concentrated in degree zero. -/
 def classicalDGLocalSystemDerivedEquivalence :
     LocalCoefficientSystem.{u, u, w} R X ≌
@@ -366,9 +373,9 @@ theorem classicalDGLocalSystemDerivedEquivalence_functor :
         hasCohomologyConcentratedInDegreeZero_classicalDGLocalSystemDerivedFunctor_obj :=
   (rfl)
 
-/-- **The inverse of the equivalence is the local system of homology in degree zero**: a DG local
+/-- *The inverse of the equivalence is the local system of homology in degree zero*: a DG local
 system with homology concentrated in degree zero corresponds to the classical local system
-`H^0(𝓕)`. -/
+$`H^0(\mathcal{F})`. -/
 def classicalDGLocalSystemDerivedEquivalenceInverseIso :
     (classicalDGLocalSystemDerivedEquivalence R x).inverse ≅
       (HasCohomologyConcentratedInDegreeZero.{u, w} R x).ι ⋙

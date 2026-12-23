@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicTopology.FundamentalGroup.BasepointChange
 import TauCeti.AlgebraicTopology.FundamentalGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Composition of basepoint-adjusted fundamental group maps
 
 Transport along a chosen path lets the induced map of a continuous map land at a prescribed
-basepoint. The maps compose along image paths and agree with the usual `mapOfEq` when the
-chosen path is constant.
+basepoint. The maps compose along image paths and agree with the usual
+{name}`FundamentalGroup.mapOfEq` when the chosen path is constant.
 -/
 
 public section
@@ -46,7 +48,7 @@ theorem _root_.ContinuousMap.map_comp_transport_symm (f : C(Y, Z)) (g : C(X, Y))
     _ = _ := congrArg Tδ.symm ((congrArg Tεf.symm hmap).trans hnat)
 
 /-- Transport back along the constant path cast by a basepoint equality agrees with
-`mapOfEq`. -/
+{name}`mapOfEq`. -/
 theorem _root_.ContinuousMap.mapOfEq_eq_transport_const_symm (f : C(X, Y)) (h : f x = y)
     (a : FundamentalGroup X x) :
     (fundamentalGroupMulEquivOfPath ((Path.refl y).cast rfl h)).symm (map f x a) =

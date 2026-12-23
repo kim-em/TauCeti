@@ -8,65 +8,73 @@ module
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Pullback
 import TauCeti.AlgebraicTopology.Singular.Twisted.Zero
 import TauCeti.CategoryTheory.ConcreteCategory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeroth cohomology with values in a local system
 
-The singular cochains of a space `X` with values in a local system `L`
-(`TauCeti.LocalCoefficientSystem.cochainComplex`) assign to every singular simplex an element of
-the fibre of `L` at its initial vertex. A `0`-cochain is therefore a family `(c x)` of elements
-`c x ∈ L(x)`, one for each point, and on the singular `1`-simplex of a path `γ` from `x` to `y`
-its coboundary compares `c y` with the transport of `c x` along `γ`. So a `0`-cocycle is exactly a
-**flat section** of `L`: a family with `L(γ) (c x) = c y` for every path `γ` from `x` to `y`
-(`TauCeti.LocalCoefficientSystem.map_cohomology₀Eval`). Since there are no coboundaries in
-degree zero, the zeroth cohomology is the module of flat sections, that is, the limit of `L` over
-the fundamental groupoid:
+The singular cochains of a space $`X` with values in a local system $`L`
+({name}`TauCeti.LocalCoefficientSystem.cochainComplex`) assign to every singular simplex an element
+of the fibre of $`L` at its initial vertex. A $`0`-cochain is therefore a family $`(c(x))` of
+elements $`c x \in L(x)`, one for each point, and on the singular $`1`-simplex of a path $`\gamma`
+from $`x` to $`y` its coboundary compares $`c(y)` with the transport of $`c(x)` along $`\gamma`. So
+a $`0`-cocycle is exactly a *flat section* of $`L`: a family with $`L(\gamma) (c x) = c y` for every
+path $`\gamma` from $`x` to $`y` ({forward}`TauCeti.LocalCoefficientSystem.map_cohomology₀Eval`).
+Since there are no coboundaries in degree zero, the zeroth cohomology is the module of flat
+sections, that is, the limit of $`L` over the fundamental groupoid:
 
-`H⁰(X; L) ≅ lim L`
+$`H^0(X; L) \cong \lim L`
 
-(`TauCeti.LocalCoefficientSystem.isLimitCohomology₀Cone`,
-`TauCeti.LocalCoefficientSystem.cohomology₀IsoLimit`), with structure maps the values of a class at
-the points (`TauCeti.LocalCoefficientSystem.cohomology₀Eval`). This is the dual of the description
-of zeroth homology with local coefficients as the colimit of `L`
-(`TauCeti.LocalCoefficientSystem.twistedHomology₀IsoColimit`). It holds without choosing base
-points, for disconnected `X` as well; on a path-connected space a class is determined by its value
-at any one point (`TauCeti.LocalCoefficientSystem.mono_cohomology₀Eval`).
+({forward}`TauCeti.LocalCoefficientSystem.isLimitCohomology₀Cone`,
+{forward}`TauCeti.LocalCoefficientSystem.cohomology₀IsoLimit`), with structure maps the values of a
+class at the points ({forward}`TauCeti.LocalCoefficientSystem.cohomology₀Eval`). This is the dual of
+the description of zeroth homology with local coefficients as the colimit of $`L`
+({name}`TauCeti.LocalCoefficientSystem.twistedHomology₀IsoColimit`). It holds without choosing base
+points, for disconnected $`X` as well; on a path-connected space a class is determined by its value
+at any one point ({forward}`TauCeti.LocalCoefficientSystem.mono_cohomology₀Eval`).
 
 The values at points are natural in the coefficient system
-(`TauCeti.LocalCoefficientSystem.cohomologyCoefficientMap_cohomology₀Eval`) and in the space
-(`TauCeti.LocalCoefficientSystem.cohomologyPullback_cohomology₀Eval`). Since it only sees the
-fundamental groupoid, zeroth cohomology is invariant under pullback along a map that induces an
-equivalence of fundamental groupoids
-(`TauCeti.LocalCoefficientSystem.isIso_cohomologyPullback_zero`), such as a weak homotopy
+({forward}`TauCeti.LocalCoefficientSystem.cohomologyCoefficientMap_cohomology₀Eval`) and in the
+space ({forward}`TauCeti.LocalCoefficientSystem.cohomologyPullback_cohomology₀Eval`). Since it only
+sees the fundamental groupoid, zeroth cohomology is invariant under pullback along a map that
+induces an equivalence of fundamental groupoids
+({forward}`TauCeti.LocalCoefficientSystem.isIso_cohomologyPullback_zero`), such as a weak homotopy
 equivalence; in positive degrees this needs the whole singular complex.
 
-For the local system `b ↦ H^q(p⁻¹(b); M)` of fibre cohomology of a Serre fibration `p : E → B`
-(`TauCeti.TopCat.serreFiberCohomologyLocalSystem`), this describes `H⁰(B; H^q(F; M))`, the
-expected column `s = 0` of the second page `E₂^{s,q} = H^s(B; H^q(F; M))` of the cohomological
-Serre spectral sequence, as the families of fibre classes that are invariant under transport.
+For the local system $`b \mapsto H^q(p^{-1}(b); M)` of fibre cohomology of a Serre fibration
+$`p : E \to B`
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Fibration.SerreLocalSystem")}`TauCeti.TopCat.serreFiberCohomologyLocalSystem`),
+this describes $`H^0(B; H^q(F; M))`, the expected column $`s = 0` of the second page
+$`E_2^{s,q} = H^s(B; H^q(F; M))` of the cohomological Serre spectral sequence, as the families of
+fibre classes that are invariant under transport.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.cochainComplexEval₀`: the value `C⁰(X; L) → L(x)` of a
-  `0`-cochain at a point.
-* `TauCeti.LocalCoefficientSystem.cohomology₀Eval`: the value `H⁰(X; L) ⟶ L(x)` of a class at a
-  point.
-* `TauCeti.LocalCoefficientSystem.cohomology₀Cone`: the cone over `L` formed by these values.
-* `TauCeti.LocalCoefficientSystem.cohomology₀IsoLimit`: `H⁰(X; L) ≅ lim L`.
+* {forward}`TauCeti.LocalCoefficientSystem.cochainComplexEval₀`: the value $`C^0(X; L) \to L(x)` of
+  a $`0`-cochain at a point.
+* {forward}`TauCeti.LocalCoefficientSystem.cohomology₀Eval`: the value
+  $`H^0(X; L) \longrightarrow L(x)` of a class at a point.
+* {forward}`TauCeti.LocalCoefficientSystem.cohomology₀Cone`: the cone over $`L` formed by these
+  values.
+* {forward}`TauCeti.LocalCoefficientSystem.cohomology₀IsoLimit`: $`H^0(X; L) \cong \lim L`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.map_cohomology₀Eval`: the values of a class are carried to one
-  another by transport along paths.
-* `TauCeti.LocalCoefficientSystem.cohomology₀_hom_ext`: a class is determined by its values.
-* `TauCeti.LocalCoefficientSystem.isLimitCohomology₀Cone`: zeroth cohomology is the limit of the
-  local system.
-* `TauCeti.LocalCoefficientSystem.isIso_cohomologyPullback_zero`: zeroth cohomology is invariant
-  under maps inducing equivalences of fundamental groupoids, such as weak homotopy equivalences.
+* {forward}`TauCeti.LocalCoefficientSystem.map_cohomology₀Eval`: the values of a class are carried
+  to one another by transport along paths.
+* {forward}`TauCeti.LocalCoefficientSystem.cohomology₀_hom_ext`: a class is determined by its
+  values.
+* {forward}`TauCeti.LocalCoefficientSystem.isLimitCohomology₀Cone`: zeroth cohomology is the limit
+  of the local system.
+* {forward}`TauCeti.LocalCoefficientSystem.isIso_cohomologyPullback_zero`: zeroth cohomology is
+  invariant under maps inducing equivalences of fundamental groupoids, such as weak homotopy
+  equivalences.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
 -/
 
 public section
@@ -84,24 +92,24 @@ open TauCeti.TopCat
 variable {R : Type u} [Ring R] {X : TopCat.{v}}
   (L : LocalCoefficientSystem.{u, v, max v w} R X)
 
-/-- The value of a `0`-cochain at a point `x`: its value on the point simplex at `x`, an element of
-the fibre `L(x)`. -/
+/-- The value of a $`0`-cochain at a point {lean}`x`: its value on the point simplex at {lean}`x`,
+an element of the fibre $`L(x)`. -/
 def cochainComplexEval₀ (x : X) : (cochainComplex L).X 0 →ₗ[R] L.obj (FundamentalGroupoid.mk x) :=
   cochainComplexEval L 0 (TopCat.toSSetObj₀Equiv.symm x)
 
-/-- The value of a `0`-cochain at a point is its value on the point simplex there. -/
+/-- The value of a $`0`-cochain at a point is its value on the point simplex there. -/
 lemma cochainComplexEval₀_def (x : X) :
     cochainComplexEval₀ L x = cochainComplexEval L 0 (TopCat.toSSetObj₀Equiv.symm x) := (rfl)
 
-/-- A `0`-cochain is determined by its values at the points. -/
+/-- A $`0`-cochain is determined by its values at the points. -/
 lemma cochainComplex_zero_ext {c d : (cochainComplex L).X 0}
     (h : ∀ x, cochainComplexEval₀ L x c = cochainComplexEval₀ L x d) : c = d := by
   refine cochainComplex_ext L fun σ ↦ ?_
   obtain ⟨x, rfl⟩ := TopCat.toSSetObj₀Equiv.symm.surjective σ
   exact h x
 
-/-- The value of a `0`-cochain on a singular `0`-simplex with vertex `x`, read in the fibre at
-`x`, is its value at `x`. -/
+/-- The value of a $`0`-cochain on a singular $`0`-simplex with vertex {lean}`x`, read in the fibre
+at {lean}`x`, is its value at {lean}`x`. -/
 private lemma map_eqToHom_cochainComplexEval_zero (c : (cochainComplex L).X 0)
     (σ : (TopCat.toSSet.obj X) _⦋0⦌) {x : X} (h : initialVertex σ = FundamentalGroupoid.mk x) :
     L.map (eqToHom h) (cochainComplexEval L 0 σ c) = cochainComplexEval₀ L x c := by
@@ -110,7 +118,7 @@ private lemma map_eqToHom_cochainComplexEval_zero (c : (cochainComplex L).X 0)
   rw [eqToHom_map]
   exact eq_of_heq (eqToHom_apply_heq _ _)
 
-/-- **The cocycle condition in degree zero.** A `0`-cochain with vanishing coboundary is a flat
+/-- *The cocycle condition in degree zero.* A $`0`-cochain with vanishing coboundary is a flat
 section: its value at the end point of a path is the transport of its value at the start. -/
 private lemma map_cochainComplexEval₀_of_d_eq_zero (c : (cochainComplex L).X 0)
     (hc : (cochainComplex L).d 0 1 c = 0) {x y : X} (γ : Path x y) :
@@ -137,14 +145,15 @@ private lemma map_cochainComplexEval₀_of_d_eq_zero (c : (cochainComplex L).X 0
 
 /-! ### The value of a class at a point -/
 
-/-- The value at a point `x` of a class in zeroth cohomology with values in `L`: the value at the
-point simplex at `x` of a cocycle representing it, an element of the fibre `L(x)`. -/
+/-- The value at a point {lean}`x` of a class in zeroth cohomology with values in {lean}`L`: the
+value at the point simplex at {lean}`x` of a cocycle representing it, an element of the fibre
+$`L(x)`. -/
 def cohomology₀Eval (x : X) : cohomology L 0 ⟶ L.obj (FundamentalGroupoid.mk x) :=
   (cochainComplex L).isoHomologyπ₀.inv ≫ (cochainComplex L).iCycles 0 ≫
     ModuleCat.ofHom (cochainComplexEval₀ L x)
 
-/-- The value at `x` of the class of a cocycle is the value of the cocycle on the point simplex at
-`x`. -/
+/-- The value at {lean}`x` of the class of a cocycle is the value of the cocycle on the point
+simplex at {lean}`x`. -/
 @[reassoc (attr := simp)]
 lemma homologyπ_cohomology₀Eval (x : X) :
     (cochainComplex L).homologyπ 0 ≫ cohomology₀Eval L x =
@@ -161,7 +170,7 @@ lemma cohomology₀_hom_ext {M : ModuleCat.{max v w} R} {f g : M ⟶ cohomology 
   exact ModuleCat.hom_ext (LinearMap.ext fun m ↦
     cochainComplex_zero_ext L fun x ↦ ConcreteCategory.congr_hom (h x) m)
 
-/-- **Values of a class are flat.** The value of a class in zeroth cohomology at the end point of a
+/-- *Values of a class are flat.* The value of a class in zeroth cohomology at the end point of a
 path is the transport of its value at the start. -/
 @[reassoc (attr := simp)]
 lemma map_cohomology₀Eval {x y : FundamentalGroupoid X} (p : x ⟶ y) :
@@ -174,7 +183,7 @@ lemma map_cohomology₀Eval {x y : FundamentalGroupoid X} (p : x ⟶ y) :
     exact map_cochainComplexEval₀_of_d_eq_zero L _
       (ConcreteCategory.congr_hom ((cochainComplex L).iCycles_d 0 1) z) γ
 
-/-- The values at the points of a class in zeroth cohomology, as a cone over `L`. -/
+/-- The values at the points of a class in zeroth cohomology, as a cone over {lean}`L`. -/
 -- The cone point must compute to zeroth cohomology in the limit comparison signatures.
 @[expose, simps pt π_app]
 def cohomology₀Cone : Cone L where
@@ -185,8 +194,8 @@ def cohomology₀Cone : Cone L where
         rw [Functor.const_obj_map]
         exact (Category.id_comp _).trans (map_cohomology₀Eval L p).symm }
 
-/-- The `0`-cochain whose value on a singular `0`-simplex is the component of a cone over `L` at
-its vertex. -/
+/-- The $`0`-cochain whose value on a singular $`0`-simplex is the component of a cone over
+{lean}`L` at its vertex. -/
 private def zeroCochainsLift (s : Cone L) : s.pt ⟶ (cochainComplex L).X 0 :=
   ModuleCat.ofHom (LinearMap.pi fun σ ↦ (s.π.app (initialVertex σ)).hom) ≫
     (cochainComplexXIso L 0).inv
@@ -209,7 +218,8 @@ private lemma zeroCochainsLift_d (s : Cone L) :
   rw [ModuleCat.comp_apply, cochainComplex_d_eval, Fin.sum_univ_two]
   simp [cochainComplexEval_zeroCochainsLift, hw]
 
-/-- The class of the cocycle `zeroCochainsLift` has the components of the cone as its values. -/
+/-- The class of the cocycle {name}`zeroCochainsLift` has the components of the cone as its values.
+-/
 private lemma liftCycles_zeroCochainsLift_cohomology₀Eval (s : Cone L) (x : X) :
     ((cochainComplex L).liftCycles (zeroCochainsLift L s) 1 (by simp) (zeroCochainsLift_d L s) ≫
         (cochainComplex L).isoHomologyπ₀.hom) ≫ cohomology₀Eval L x =
@@ -219,7 +229,7 @@ private lemma liftCycles_zeroCochainsLift_cohomology₀Eval (s : Cone L) (x : X)
   ext a
   exact cochainComplexEval_zeroCochainsLift L s _ a
 
-/-- **Zeroth cohomology with values in a local system is the limit of the local system.** The
+/-- *Zeroth cohomology with values in a local system is the limit of the local system.* The
 structure maps are the values of a class at the points. -/
 def isLimitCohomology₀Cone : IsLimit (cohomology₀Cone L) where
   lift s := (cochainComplex L).liftCycles (zeroCochainsLift L s) 1 (by simp)
@@ -228,8 +238,8 @@ def isLimitCohomology₀Cone : IsLimit (cohomology₀Cone L) where
   uniq s f hf := cohomology₀_hom_ext L fun x ↦
     (hf (FundamentalGroupoid.mk x)).trans (liftCycles_zeroCochainsLift_cohomology₀Eval L s x).symm
 
-/-- The canonical identification of zeroth cohomology with values in `L` with the limit of `L`
-over the fundamental groupoid. -/
+/-- The canonical identification of zeroth cohomology with values in {lean}`L` with the limit of
+{lean}`L` over the fundamental groupoid. -/
 def cohomology₀IsoLimit : cohomology L 0 ≅ limit L :=
   (isLimitCohomology₀Cone L).conePointUniqueUpToIso (limit.isLimit L)
 
@@ -269,8 +279,8 @@ lemma cohomology₀IsoLimit_hom_naturality {K : LocalCoefficientSystem.{u, v, ma
   refine limit.hom_ext fun x ↦ ?_
   simp
 
-/-- Pulling a class back along a continuous map `f` and evaluating at `y` gives its value at
-`f y`. -/
+/-- Pulling a class back along a continuous map {lean}`f` and evaluating at {lean}`y` gives its
+value at {lean}`f y`. -/
 @[reassoc (attr := simp)]
 lemma cohomologyPullback_cohomology₀Eval {Y : TopCat.{v}} (f : Y ⟶ X) (y : Y) :
     cohomologyPullback f L 0 ≫ cohomology₀Eval ((pullback f.hom).obj L) y =
@@ -299,11 +309,12 @@ instance mono_cohomology₀Eval [PathConnectedSpace X] (x : X) : Mono (cohomolog
 lemma isZero_cohomology_zero_of_isEmpty [IsEmpty X] : IsZero (cohomology L 0) :=
   (IsZero.iff_id_eq_zero _).2 (cohomology₀_hom_ext L fun x ↦ isEmptyElim x)
 
-/-- **Zeroth cohomology is invariant under equivalences of fundamental groupoids.** If a continuous
-map `f : Y ⟶ X` induces an equivalence of fundamental groupoids, as a weak homotopy equivalence
-does (`ContinuousMap.IsWeakHomotopyEquivalence.isEquivalence_fundamentalGroupoidMap`), then pulling
-back along `f` is an isomorphism `H⁰(X; L) ≅ H⁰(Y; f^* L)`: the flat sections of `L` are the flat
-sections of its pullback. -/
+/-- *Zeroth cohomology is invariant under equivalences of fundamental groupoids.* If a continuous
+map $`f : Y \longrightarrow X` induces an equivalence of fundamental groupoids, as a weak homotopy
+equivalence does
+({name (scope := "TauCeti.AlgebraicTopology.FundamentalGroup.WeakHomotopyEquivalence")}`ContinuousMap.IsWeakHomotopyEquivalence.isEquivalence_fundamentalGroupoidMap`),
+then pulling back along {lean}`f` is an isomorphism $`H^0(X; L) \cong H^0(Y; f^* L)`: the flat
+sections of {lean}`L` are the flat sections of its pullback. -/
 theorem isIso_cohomologyPullback_zero {Y : TopCat.{v}} (f : Y ⟶ X)
     [(FundamentalGroupoid.map f.hom).IsEquivalence] : IsIso (cohomologyPullback f L 0) := by
   -- Both sides are limits: `H⁰(Y; f^* L)` of `f^* L`, and `H⁰(X; L)` of `L` read along the

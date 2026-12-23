@@ -10,93 +10,101 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.BaseChange
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.DirectMap
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.PathComponent
 public import TauCeti.AlgebraicTopology.Singular.Cubical.Additivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's theorem with pulled-back coefficients
 
-Let `φ : B → B'` be a map of spaces with `φ b = b'`, with `B` path connected, and `q : E → B'` any
-map. The DG local system `C_*(F'_q)` of `q` at `b'` (`TauCeti.fibrationLocalSystem`) pulls back
-along `φ` to a DG local system `φ^* C_*(F'_q)` on `(B, b)`, the same chains with the loops at `b`
-acting through `C_*(Ωφ)` (`TauCeti.DGLocalSystem.pullback`). This file computes the homology of `B`
-with these coefficients, computed by a Brown model `M` at `b` (`TauCeti.BrownModel`): it is the
-homology of the homotopy pullback of `φ` and `q`, the base change `B ×_{B'} E'_q` along `φ` of the
-Moore-path replacement `q' : E'_q → B'` of `q`
-(`TauCeti.BrownModel.pullbackFibrationHomologyIso`):
+Let $`\varphi : B \to B'` be a map of spaces with $`\varphi b = b'`, with $`B` path connected, and
+$`q : E \to B'` any map. The DG local system $`C_*(F'_q)` of $`q` at $`b'`
+({name}`TauCeti.fibrationLocalSystem`) pulls back along $`\varphi` to a DG local system
+$`\varphi^* C_*(F'_q)` on $`(B, b)`, the same chains with the loops at $`b` acting through
+$`C_*(\Omega\varphi)` ({name}`TauCeti.DGLocalSystem.pullback`). This file computes the homology of
+$`B` with these coefficients, computed by a Brown model $`M` at $`b` ({name}`TauCeti.BrownModel`):
+it is the homology of the homotopy pullback of $`\varphi` and $`q`, the base change
+$`B \times_{B'} E'_q` along $`\varphi` of the Moore-path replacement $`q' : E'_q \to B'` of $`q`
+({forward}`TauCeti.BrownModel.pullbackFibrationHomologyIso`):
 
-`H^{-n}(φ^* C_*(F'_q) ⊗_{C_*(Ω_b B)} K_m) ≅ H_n(B ×_{B'} E'_q)`.
+$`H^{-n}(\varphi^* C_*(F'_q) \otimes_{C_*(\Omega_b B)} K_m) \cong H_n(B \times_{B'} E'_q)`.
 
-Three quasi-isomorphisms of coefficients, each preserved by the semi-free twisted complex of `M`,
+Three quasi-isomorphisms of coefficients, each preserved by the semi-free twisted complex of $`M`,
 give it:
 
-* the inclusion of `q` into its Moore-path replacement induces a quasi-isomorphism
-  `C_*(F'_q) → C_*(F'_{q'})` (`TauCeti.isQuasiIso_fibrationLocalSystemMap_incl`), and pulling back
-  along `φ` keeps it one;
-* the base change `B ×_{B'} E'_q → B` of the Hurewicz fibration `q'` has a DG local system
-  quasi-isomorphic to `φ^* C_*(F'_{q'})`
-  (`TauCeti.isQuasiIso_fibrationLocalSystemPullbackSndMap`);
-* over the path-connected `B`, Brown's theorem identifies the homology of `B` with coefficients in
+* the inclusion of $`q` into its Moore-path replacement induces a quasi-isomorphism
+  $`C_*(F'_q) \to C_*(F'_{q'})` ({name}`TauCeti.isQuasiIso_fibrationLocalSystemMap_incl`), and
+  pulling back along $`\varphi` keeps it one;
+* the base change $`B \times_{B'} E'_q \to B` of the Hurewicz fibration $`q'` has a DG local system
+  quasi-isomorphic to $`\varphi^* C_*(F'_{q'})`
+  ({name}`TauCeti.isQuasiIso_fibrationLocalSystemPullbackSndMap`);
+* over the path-connected $`B`, Brown's theorem identifies the homology of $`B` with coefficients in
   the DG local system of that base change with the homology of its total space
-  (`TauCeti.BrownModel.fibrationHomologyIso`).
+  ({name}`TauCeti.BrownModel.fibrationHomologyIso`).
 
-No CW structure on `B` or `B'` and no fibration hypothesis on `q` is needed.
+No CW structure on $`B` or $`B'` and no fibration hypothesis on $`q` is needed.
 
-The direct map `φ_*` from the homology of `B` with coefficients in `φ^* C_*(F'_q)` to the homology
-of `B'` with coefficients in `C_*(F'_q)` (`TauCeti.RowFiniteContinuationCocycle.directMap`), along a
-continuation cocycle lifting `φ` between Brown models, is then a map of total spaces: when `B'` is
-path connected too, it is the map induced by `B ×_{B'} E'_q → E`, `(y, (e, γ)) ↦ e`
-(`TauCeti.BrownModel.homologyMap_directMap_fibrationHomologyIso_hom`). This combines the
+The direct map $`\varphi_*` from the homology of $`B` with coefficients in $`\varphi^* C_*(F'_q)` to
+the homology of $`B'` with coefficients in $`C_*(F'_q)`
+({name}`TauCeti.RowFiniteContinuationCocycle.directMap`), along a continuation cocycle lifting
+$`\varphi` between Brown models, is then a map of total spaces: when $`B'` is path connected too, it
+is the map induced by $`B \times_{B'} E'_q \to E`, $`(y, (e, \gamma)) \mapsto e`
+({forward}`TauCeti.BrownModel.homologyMap_directMap_fibrationHomologyIso_hom`). This combines the
 identification of direct maps of squares with maps of total spaces
-(`TauCeti.BrownModel.homologyMap_fibrationDirectMap_comp_projFibrationComparisonCochainMap`) with
-the naturality of the direct map in its coefficients. For maps `ψ : B' → X` and `χ = ψ ∘ φ` to a
-space `X` and any `q : E → X`, the direct map with coefficients in `ψ^* C_*(F'_q)`, read through
-`χ^* = φ^* ψ^*`, is likewise the map `B ×_X E'_q → B' ×_X E'_q`, `(y, e) ↦ (φ y, e)`, of homotopy
-pullbacks (`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIso_hom`).
+({name}`TauCeti.BrownModel.homologyMap_fibrationDirectMap_comp_projFibrationComparisonCochainMap`)
+with the naturality of the direct map in its coefficients. For maps $`\psi : B' \to X` and
+$`\chi = \psi \circ \varphi` to a space $`X` and any $`q : E \to X`, the direct map with
+coefficients in $`\psi^* C_*(F'_q)`, read through $`\chi^* = \varphi^* \psi^*`, is likewise the map
+$`B \times_X E'_q \to B' \times_X E'_q`, $`(y, e) \mapsto (\varphi y, e)`, of homotopy pullbacks
+({forward}`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIso_hom`).
 
-Over a base `B` that is not path connected, a Brown model at `b` only sees the path component of
-`b`, and Brown's theorem over a path component
-(`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent`) replaces the last step: the
-homology of `B` with coefficients in `φ^* C_*(F'_q)` is the homology of the part of
-`B ×_{B'} E'_q` over the path component of `b`
-(`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`). The direct maps are again
-maps of homotopy pullbacks, now restricted to the parts over the path components of the base points
-(`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIsoPreimagePathComponent_hom`).
-That part is a union of path components of `B ×_{B'} E'_q`, so its homology is a direct summand
-(`TauCeti.mono_homologyMap_normalizedCubicalChainComplex_map_subtypeVal`), and the comparison
-reduces to the one in the whole base change, which needs no connectivity. This is the form needed
-for a sequence of spaces approximating a path-connected space whose stages are not path connected,
-such as the distance cuts approximating the contractible free loops of a manifold.
+Over a base $`B` that is not path connected, a Brown model at $`b` only sees the path component of
+$`b`, and Brown's theorem over a path component
+({name}`TauCeti.BrownModel.fibrationHomologyIsoPreimagePathComponent`) replaces the last step: the
+homology of $`B` with coefficients in $`\varphi^* C_*(F'_q)` is the homology of the part of
+$`B \times_{B'} E'_q` over the path component of $`b`
+({forward}`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`). The direct maps
+are again maps of homotopy pullbacks, now restricted to the parts over the path components of the
+base points
+({forward}`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIsoPreimagePathComponent_hom`).
+That part is a union of path components of $`B \times_{B'} E'_q`, so its homology is a direct
+summand ({name}`TauCeti.mono_homologyMap_normalizedCubicalChainComplex_map_subtypeVal`), and the
+comparison reduces to the one in the whole base change, which needs no connectivity. This is the
+form needed for a sequence of spaces approximating a path-connected space whose stages are not path
+connected, such as the distance cuts approximating the contractible free loops of a manifold.
 
 This is the form of the fibration theorem with pulled-back coefficients through which Barraud,
 Damian, Humilière and Oancea compute, in the proof of their Proposition 5.11, the homology of a
-space `Q` with coefficients pulled back along the constant loops `Q → 𝓛₀Q`
-(`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ConstantLoop`).
+space $`Q` with coefficients pulled back along the constant loops $`Q \to \mathcal{L}_0Q`
+({module -checked}`TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.ConstantLoop`).
 
 ## Main definitions
 
-* `TauCeti.BrownModel.pullbackFibrationHomologyIso`:
-  `H^{-n}(φ^* C_*(F'_q) ⊗ K_m) ≅ H_n(B ×_{B'} E'_q)`.
-* `TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`: the same over the path
-  component of `b`, for a base that need not be path connected.
-* `TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`: the fibration comparison
-  `H^{-n}(φ^* C_*(F'_q) ⊗ K_m) → H_n(B ×_{B'} E'_q)` underlying both, with no connectivity.
+* {forward}`TauCeti.BrownModel.pullbackFibrationHomologyIso`:
+  $`H^{-n}(\varphi^* C_*(F'_q) \otimes K_m) \cong H_n(B \times_{B'} E'_q)`.
+* {forward}`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`: the same over the
+  path component of $`b`, for a base that need not be path connected.
+* {forward}`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`: the fibration comparison
+  $`H^{-n}(\varphi^* C_*(F'_q) \otimes K_m) \to H_n(B \times_{B'} E'_q)` underlying both, with no
+  connectivity.
 
 ## Main results
 
-* `TauCeti.BrownModel.homologyMap_directMap_fibrationHomologyIso_hom`: the direct map with
-  coefficients in `C_*(F'_q)` is the map of total spaces `B ×_{B'} E'_q → E`.
-* `TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIso_hom`: the direct map with
-  pulled-back coefficients is the map of homotopy pullbacks.
-* `TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIsoPreimagePathComponent_hom`:
+* {forward}`TauCeti.BrownModel.homologyMap_directMap_fibrationHomologyIso_hom`: the direct map with
+  coefficients in $`C_*(F'_q)` is the map of total spaces $`B \times_{B'} E'_q \to E`.
+* {forward}`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIso_hom`: the direct
+  map with pulled-back coefficients is the map of homotopy pullbacks.
+* {forward}`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIsoPreimagePathComponent_hom`:
   the same over the path components of the base points, for bases that need not be path connected.
-* `TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationComparisonHomologyMap`: the direct map
-  with pulled-back coefficients is the map of homotopy pullbacks under the fibration comparisons,
-  with no connectivity.
-* `TauCeti.BrownModel.mono_pullbackFibrationComparisonHomologyMap`: the fibration comparison with
-  pulled-back coefficients is injective over every base.
+* {forward}`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationComparisonHomologyMap`: the
+  direct map with pulled-back coefficients is the map of homotopy pullbacks under the fibration
+  comparisons, with no connectivity.
+* {forward}`TauCeti.BrownModel.mono_pullbackFibrationComparisonHomologyMap`: the fibration
+  comparison with pulled-back coefficients is injective over every base.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, §7.2.
 -/
@@ -118,9 +126,9 @@ variable {E B B' : Type} [TopologicalSpace E] [TopologicalSpace B] [TopologicalS
   {ind : P → ℤ} (M : BrownModel B b H R P ind) (φ : C(B, B')) (hφ : φ b = b') (q : C(E, B'))
 
 omit [PathConnectedSpace B] in
-/-- The twisted complex of a Brown model carries the pullback along `φ` of the quasi-isomorphism
-`C_*(F'_q) → C_*(F'_{q'})` induced by the inclusion of `q` into its Moore-path replacement to a
-quasi-isomorphism. -/
+/-- The twisted complex of a Brown model carries the pullback along {lean}`φ` of the
+quasi-isomorphism $`C_*(F'_q) \to C_*(F'_{q'})` induced by the inclusion of {lean}`q` into its
+Moore-path replacement to a quasi-isomorphism. -/
 instance quasiIso_coefficientCochainComplexMap_pullback_fibrationLocalSystemMap_incl :
     QuasiIso (M.cocycle.coefficientCochainComplexMap _ _
       ((DGLocalSystem.pullback R φ hφ).map (fibrationLocalSystemMap R (b := b') (incl q)
@@ -131,8 +139,8 @@ instance quasiIso_coefficientCochainComplexMap_pullback_fibrationLocalSystemMap_
 
 omit [PathConnectedSpace B] in
 /-- The twisted complex of a Brown model carries the quasi-isomorphism from the DG local system of
-the base change `B ×_{B'} E'_q → B` to the pullback along `φ` of that of `q' : E'_q → B'` to a
-quasi-isomorphism. -/
+the base change $`B \times_{B'} E'_q \to B` to the pullback along {lean}`φ` of that of
+$`q' : E'_q \to B'` to a quasi-isomorphism. -/
 instance quasiIso_coefficientCochainComplexMap_fibrationLocalSystemPullbackSndMap :
     QuasiIso (M.cocycle.coefficientCochainComplexMap _ _
       (fibrationLocalSystemPullbackSndMap R (endpoint q) φ hφ)) :=
@@ -141,9 +149,9 @@ instance quasiIso_coefficientCochainComplexMap_fibrationLocalSystemPullbackSndMa
       (isHurewiczFibration_endpoint.{0} q) φ hφ)
 
 omit [PathConnectedSpace B] in
-/-- The fibration comparison of the base change `B ×_{B'} E'_q → B` along `φ` of the Moore-path
-replacement `q' : E'_q → B'`, read through the quasi-isomorphism from the DG local system of the
-base change to the pullback along `φ` of that of `q'`. -/
+/-- The fibration comparison of the base change $`B \times_{B'} E'_q \to B` along {lean}`φ` of the
+Moore-path replacement $`q' : E'_q \to B'`, read through the quasi-isomorphism from the DG local
+system of the base change to the pullback along {lean}`φ` of that of $`q'`. -/
 private def baseChangeComparisonHomologyMap (n : ℕ) :
     (M.cocycle.coefficientCochainComplex
         ((DGLocalSystem.pullback R φ hφ).obj
@@ -159,15 +167,15 @@ private def baseChangeComparisonHomologyMap (n : ℕ) :
       ComplexShape.embeddingDownNat rfl).hom
 
 omit [PathConnectedSpace B] in
-/-- **The fibration comparison with pulled-back coefficients.** Let `φ : B → B'` be a map with
-`φ b = b'`, `q : E → B'` any map and `M` a Brown model at `b`; neither `B` nor `B'` need be path
-connected. This is the map from the homology in degree `-n` of the twisted complex of `M` with
-coefficients in `φ^* C_*(F'_q)` to the cubical singular homology `H_n` of the base change
-`B ×_{B'} E'_q` induced by the inclusion of `q` into its Moore-path replacement, followed by the
-inverse of the map induced by the base change square and by the fibration comparison of the base
-change. When `B` is path connected it is the isomorphism
-`TauCeti.BrownModel.pullbackFibrationHomologyIso`
-(`TauCeti.BrownModel.pullbackFibrationHomologyIso_hom_eq_pullbackFibrationComparisonHomologyMap`).
+/-- *The fibration comparison with pulled-back coefficients.* Let $`\varphi : B \to B'` be a map
+with {lean}`φ b = b'`, $`q : E \to B'` any map and {lean}`M` a Brown model at {lean}`b`; neither
+{lean}`B` nor {lean}`B'` need be path connected. This is the map from the homology in degree $`-n`
+of the twisted complex of {lean}`M` with coefficients in $`\varphi^* C_*(F'_q)` to the cubical
+singular homology $`H_n` of the base change $`B \times_{B'} E'_q` induced by the inclusion of
+{lean}`q` into its Moore-path replacement, followed by the inverse of the map induced by the base
+change square and by the fibration comparison of the base change. When {lean}`B` is path connected
+it is the isomorphism {forward}`TauCeti.BrownModel.pullbackFibrationHomologyIso`
+({forward}`TauCeti.BrownModel.pullbackFibrationHomologyIso_hom_eq_pullbackFibrationComparisonHomologyMap`).
 -/
 def pullbackFibrationComparisonHomologyMap (n : ℕ) :
     (M.cocycle.coefficientCochainComplex
@@ -181,10 +189,10 @@ def pullbackFibrationComparisonHomologyMap (n : ℕ) :
     M.baseChangeComparisonHomologyMap φ hφ q n
 
 omit [PathConnectedSpace B] in
-/-- `TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap` is the map induced by the inclusion
-of `q` into its Moore-path replacement, followed by the inverse of the map induced by the base
-change square, the fibration comparison of the base change and the identification of the homology
-of the reindexed chain complex. -/
+/-- {name}`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap` is the map induced by the
+inclusion of {lean}`q` into its Moore-path replacement, followed by the inverse of the map induced
+by the base change square, the fibration comparison of the base change and the identification of the
+homology of the reindexed chain complex. -/
 theorem pullbackFibrationComparisonHomologyMap_def (n : ℕ) :
     M.pullbackFibrationComparisonHomologyMap φ hφ q n =
       homologyMap (M.cocycle.coefficientCochainComplexMap _ _
@@ -199,12 +207,12 @@ theorem pullbackFibrationComparisonHomologyMap_def (n : ℕ) :
           ComplexShape.embeddingDownNat rfl).hom :=
   (rfl)
 
-/-- **Brown's theorem with pulled-back coefficients.** Let `φ : B → B'` be a map with `φ b = b'`
-from a path-connected space, `q : E → B'` any map and `M` a Brown model at `b`. The homology in
-degree `-n` of the twisted complex of `M` with coefficients in the pullback `φ^* C_*(F'_q)` of the
-DG local system of `q` is isomorphic to the cubical singular homology `H_n` of the base change
-`B ×_{B'} E'_q` along `φ` of the Moore-path replacement `q' : E'_q → B'` of `q`, the homotopy
-pullback of `φ` and `q`. -/
+/-- *Brown's theorem with pulled-back coefficients.* Let $`\varphi : B \to B'` be a map with
+{lean}`φ b = b'` from a path-connected space, $`q : E \to B'` any map and {lean}`M` a Brown model at
+{lean}`b`. The homology in degree $`-n` of the twisted complex of {lean}`M` with coefficients in the
+pullback $`\varphi^* C_*(F'_q)` of the DG local system of {lean}`q` is isomorphic to the cubical
+singular homology $`H_n` of the base change $`B \times_{B'} E'_q` along {lean}`φ` of the Moore-path
+replacement $`q' : E'_q \to B'` of {lean}`q`, the homotopy pullback of {lean}`φ` and {lean}`q`. -/
 def pullbackFibrationHomologyIso (n : ℕ) :
     (M.cocycle.coefficientCochainComplex
         ((DGLocalSystem.pullback R φ hφ).obj
@@ -218,9 +226,9 @@ def pullbackFibrationHomologyIso (n : ℕ) :
       (fibrationLocalSystemPullbackSndMap R (endpoint q) φ hφ)) (-n)).symm ≪≫
     M.fibrationHomologyIso (TopCat.pullbackFst (TopCat.ofHom φ) (TopCat.ofHom (endpoint q))).hom n
 
-/-- `TauCeti.BrownModel.pullbackFibrationHomologyIso` is the map induced by the inclusion of `q`
-into its Moore-path replacement, followed by the inverse of the map induced by the base change
-square and by the fibration comparison of the base change. -/
+/-- {name}`TauCeti.BrownModel.pullbackFibrationHomologyIso` is the map induced by the inclusion of
+{lean}`q` into its Moore-path replacement, followed by the inverse of the map induced by the base
+change square and by the fibration comparison of the base change. -/
 @[simp]
 theorem pullbackFibrationHomologyIso_hom (n : ℕ) :
     (M.pullbackFibrationHomologyIso φ hφ q n).hom =
@@ -233,9 +241,9 @@ theorem pullbackFibrationHomologyIso_hom (n : ℕ) :
           (TopCat.pullbackFst (TopCat.ofHom φ) (TopCat.ofHom (endpoint q))).hom n).hom :=
   (rfl)
 
-/-- Over a path-connected base, `TauCeti.BrownModel.pullbackFibrationHomologyIso` is the fibration
-comparison with pulled-back coefficients
-`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`. -/
+/-- Over a path-connected base, {name}`TauCeti.BrownModel.pullbackFibrationHomologyIso` is the
+fibration comparison with pulled-back coefficients
+{name}`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`. -/
 theorem pullbackFibrationHomologyIso_hom_eq_pullbackFibrationComparisonHomologyMap (n : ℕ) :
     (M.pullbackFibrationHomologyIso φ hφ q n).hom =
       M.pullbackFibrationComparisonHomologyMap φ hφ q n := by
@@ -253,13 +261,14 @@ variable {E B B' : Type} [TopologicalSpace E] [TopologicalSpace B] [TopologicalS
   {b' : B'} {H : Type*} {R : Type} [CommRing R] {P : Type} {ind : P → ℤ}
   (M : BrownModel B b H R P ind) (φ : C(B, B')) (hφ : φ b = b') (q : C(E, B'))
 
-/-- **Brown's theorem with pulled-back coefficients over a path component.** Let `φ : B → B'` be a
-map with `φ b = b'`, `q : E → B'` any map and `M` a Brown model at `b`; neither `B` nor `B'` need be
-path connected. The homology in degree `-n` of the twisted complex of `M` with coefficients in the
-pullback `φ^* C_*(F'_q)` of the DG local system of `q` is isomorphic to the cubical singular
-homology `H_n` of the part over the path component of `b` of the base change `B ×_{B'} E'_q` along
-`φ` of the Moore-path replacement `q' : E'_q → B'` of `q`. When `B` is path connected, that part is
-the whole base change, as in `TauCeti.BrownModel.pullbackFibrationHomologyIso`. -/
+/-- *Brown's theorem with pulled-back coefficients over a path component.* Let $`\varphi : B \to B'`
+be a map with {lean}`φ b = b'`, $`q : E \to B'` any map and {lean}`M` a Brown model at {lean}`b`;
+neither {lean}`B` nor {lean}`B'` need be path connected. The homology in degree $`-n` of the twisted
+complex of {lean}`M` with coefficients in the pullback $`\varphi^* C_*(F'_q)` of the DG local system
+of {lean}`q` is isomorphic to the cubical singular homology $`H_n` of the part over the path
+component of {lean}`b` of the base change $`B \times_{B'} E'_q` along {lean}`φ` of the Moore-path
+replacement $`q' : E'_q \to B'` of {lean}`q`. When {lean}`B` is path connected, that part is the
+whole base change, as in {name}`TauCeti.BrownModel.pullbackFibrationHomologyIso`. -/
 def pullbackFibrationHomologyIsoPreimagePathComponent (n : ℕ) :
     (M.cocycle.coefficientCochainComplex
         ((DGLocalSystem.pullback R φ hφ).obj
@@ -275,11 +284,12 @@ def pullbackFibrationHomologyIsoPreimagePathComponent (n : ℕ) :
     M.fibrationHomologyIsoPreimagePathComponent
       (TopCat.pullbackFst (TopCat.ofHom φ) (TopCat.ofHom (endpoint q))).hom n
 
-/-- **Brown's theorem over a path component, read in the whole base change.** Followed by the map
-induced by the inclusion of the part over the path component of `b` into `B ×_{B'} E'_q`, the
-isomorphism `TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent` is the
-fibration comparison with pulled-back coefficients
-`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`. -/
+/-- *Brown's theorem over a path component, read in the whole base change.* Followed by the map
+induced by the inclusion of the part over the path component of {lean}`b` into
+$`B \times_{B'} E'_q`, the isomorphism
+{name}`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent` is the fibration
+comparison with pulled-back coefficients
+{name}`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`. -/
 @[reassoc]
 theorem pullbackFibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap (n : ℕ) :
     (M.pullbackFibrationHomologyIsoPreimagePathComponent φ hφ q n).hom ≫
@@ -294,11 +304,11 @@ theorem pullbackFibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap (
   exact congrArg (_ ≫ _ ≫ ·) (M.fibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap
     (TopCat.pullbackFst (TopCat.ofHom φ) (TopCat.ofHom (endpoint q))).hom n)
 
-/-- **The fibration comparison with pulled-back coefficients is injective**, whether or not `B` is
-path connected. It is Brown's isomorphism over the path component of `b` followed by the inclusion
-of the part of `B ×_{B'} E'_q` over that path component
-(`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap`), a
-union of path components, whose homology is a direct summand of that of `B ×_{B'} E'_q`. -/
+/-- *The fibration comparison with pulled-back coefficients is injective*, whether or not {lean}`B`
+is path connected. It is Brown's isomorphism over the path component of {lean}`b` followed by the
+inclusion of the part of $`B \times_{B'} E'_q` over that path component
+({name}`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap`),
+a union of path components, whose homology is a direct summand of that of $`B \times_{B'} E'_q`. -/
 instance mono_pullbackFibrationComparisonHomologyMap (n : ℕ) :
     Mono (M.pullbackFibrationComparisonHomologyMap φ hφ q n) := by
   rw [← pullbackFibrationHomologyIsoPreimagePathComponent_hom_comp_homologyMap]
@@ -318,9 +328,9 @@ variable {E B B' : Type} [TopologicalSpace E] [TopologicalSpace B] [TopologicalS
 
 omit [PathConnectedSpace B] [PathConnectedSpace B'] in
 /-- The direct map with coefficients in the DG local system of the Moore-path replacement
-`q' : E'_q → B'`, followed by the fibration comparison of `q'`, is in homology the fibration
-comparison of the base change `B ×_{B'} E'_q → B` followed by the projection to `E'_q`, read
-through the quasi-isomorphism of DG local systems of the base change square. -/
+$`q' : E'_q \to B'`, followed by the fibration comparison of $`q'`, is in homology the fibration
+comparison of the base change $`B \times_{B'} E'_q \to B` followed by the projection to $`E'_q`,
+read through the quasi-isomorphism of DG local systems of the base change square. -/
 private theorem homologyMap_directMap_projFibrationComparisonCochainMap_endpoint
     (ν : RowFiniteContinuationCocycle (M.cocycle.map (loopChainMap R φ hφ)) N.cocycle)
     {k : P → cubicalChainModule (MoorePathFrom B' b') H R}
@@ -350,16 +360,17 @@ private theorem homologyMap_directMap_projFibrationComparisonCochainMap_endpoint
   rw [Iso.eq_inv_comp, isoOfQuasiIsoAt_hom]
   exact hc
 
-/-- **The direct map with pulled-back coefficients is a map of total spaces.** Let `φ : B → B'` be
-a map of path-connected spaces with `φ b = b'`, `q : E → B'` any map, `M` and `N` Brown models at
-`b` and `b'`, and `ν` a continuation cocycle from `C_*(Ωφ) ∘ m_M` to `m_N` lifting `φ_* g_M` along
-`g_N` up to a homotopy `k`, as given by
-`TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`. Under the isomorphisms
-`H(B; φ^* C_*(F'_q)) ≅ H_n(B ×_{B'} E'_q)` (`TauCeti.BrownModel.pullbackFibrationHomologyIso`) and
-`H(B'; C_*(F'_q)) ≅ H_n(E)` (`TauCeti.BrownModel.fibrationHomologyIso`), the
-direct map `φ_*` with coefficients in `C_*(F'_q)`
-(`TauCeti.RowFiniteContinuationCocycle.directMap`) is the map induced by
-`B ×_{B'} E'_q → E'_q → E`, `(y, (e, γ)) ↦ e`. -/
+/-- *The direct map with pulled-back coefficients is a map of total spaces.* Let
+$`\varphi : B \to B'` be a map of path-connected spaces with {lean}`φ b = b'`, $`q : E \to B'` any
+map, {lean}`M` and {lean}`N` Brown models at {lean}`b` and {lean}`b'`, and {lean}`ν` a continuation
+cocycle from $`C_*(\Omega\varphi) \circ m_M` to $`m_N` lifting $`\varphi_* g_M` along $`g_N` up to a
+homotopy {lean}`k`, as given by
+{name}`TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`. Under the isomorphisms
+$`H(B; \varphi^* C_*(F'_q)) \cong H_n(B \times_{B'} E'_q)`
+({name}`TauCeti.BrownModel.pullbackFibrationHomologyIso`) and $`H(B'; C_*(F'_q)) \cong H_n(E)`
+({name}`TauCeti.BrownModel.fibrationHomologyIso`), the direct map $`\varphi_*` with coefficients in
+$`C_*(F'_q)` ({name}`TauCeti.RowFiniteContinuationCocycle.directMap`) is the map induced by
+$`B \times_{B'} E'_q \to E'_q \to E`, $`(y, (e, \gamma)) \mapsto e`. -/
 @[reassoc]
 theorem homologyMap_directMap_fibrationHomologyIso_hom
     (ν : RowFiniteContinuationCocycle (M.cocycle.map (loopChainMap R φ hφ)) N.cocycle)
@@ -401,10 +412,11 @@ variable {E B B' X : Type} [TopologicalSpace E] [TopologicalSpace B] [Topologica
   {H : Type*} {R : Type} [CommRing R] {P Q : Type} {ind : P → ℤ} {indQ : Q → ℤ}
   (M : BrownModel B b H R P ind) (N : BrownModel B' b' H R Q indQ) {φ : C(B, B')} {hφ : φ b = b'}
 
-/-- The transition lemma `TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIso_hom`
-for the Moore-path replacement `q' : E'_q → X` itself, through the quasi-isomorphisms of DG local
-systems of its base changes, with the fibration comparisons of the base changes in place of Brown's
-isomorphisms, so that neither `B` nor `B'` need be path connected. -/
+/-- The transition lemma
+{forward}`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIso_hom` for the
+Moore-path replacement $`q' : E'_q \to X` itself, through the quasi-isomorphisms of DG local systems
+of its base changes, with the fibration comparisons of the base changes in place of Brown's
+isomorphisms, so that neither {lean}`B` nor {lean}`B'` need be path connected. -/
 private theorem homologyMap_directMap_projFibrationComparisonCochainMap_pullbackFst
     (ν : RowFiniteContinuationCocycle (M.cocycle.map (loopChainMap R φ hφ)) N.cocycle)
     {k : P → cubicalChainModule (MoorePathFrom B' b') H R}
@@ -461,15 +473,17 @@ private theorem homologyMap_directMap_projFibrationComparisonCochainMap_pullback
   exact congrArg (_ ≫ ·) (extendHomologyIso_hom_naturality
     ((normalizedCubicalChainComplex R).map h) ComplexShape.embeddingDownNat rfl)
 
-/-- **Naturality of the fibration comparison with pulled-back coefficients.** Let `φ : B → B'` be a
-map with `φ b = b'`, `ψ : B' → X` and `χ = ψ ∘ φ` maps to a space `X`, `q : E → X` any map, `M` and
-`N` Brown models at `b` and `b'`, and `ν` a continuation cocycle lifting `φ` with its homotopy `k`,
-as given by `TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`; neither `B` nor
-`B'` need be path connected. Under the fibration comparisons
-`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`, the direct map `φ_*` with coefficients
-in `ψ^* C_*(F'_q)`, read through `χ^* = φ^* ψ^*`, is the map induced by the map
-`h : B ×_X E'_q → B' ×_X E'_q`, `(y, e) ↦ (φ y, e)`, of base changes of the Moore-path replacement
-`E'_q → X`. -/
+/-- *Naturality of the fibration comparison with pulled-back coefficients.* Let
+$`\varphi : B \to B'` be a map with {lean}`φ b = b'`, $`\psi : B' \to X` and
+$`\chi = \psi \circ \varphi` maps to a space {lean}`X`, $`q : E \to X` any map, {lean}`M` and
+{lean}`N` Brown models at {lean}`b` and {lean}`b'`, and {lean}`ν` a continuation cocycle lifting
+{lean}`φ` with its homotopy {lean}`k`, as given by
+{name}`TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`; neither {lean}`B` nor
+{lean}`B'` need be path connected. Under the fibration comparisons
+{name}`TauCeti.BrownModel.pullbackFibrationComparisonHomologyMap`, the direct map $`\varphi_*` with
+coefficients in $`\psi^* C_*(F'_q)`, read through $`\chi^* = \varphi^* \psi^*`, is the map induced
+by the map $`h : B \times_X E'_q \to B' \times_X E'_q`, $`(y, e) \mapsto (\varphi y, e)`, of base
+changes of the Moore-path replacement $`E'_q \to X`. -/
 @[reassoc]
 theorem homologyMap_directMap_pullbackFibrationComparisonHomologyMap
     (ν : RowFiniteContinuationCocycle (M.cocycle.map (loopChainMap R φ hφ)) N.cocycle)
@@ -523,17 +537,19 @@ theorem homologyMap_directMap_pullbackFibrationComparisonHomologyMap
     homologyMap_directMap_projFibrationComparisonCochainMap_pullbackFst M N ν hk_mem hk ψ hψ hχ q
       h (congrArg TopCat.Hom.hom hh₁) hh₂ n]
 
-/-- **Direct maps between stages are maps of homotopy pullbacks.** Let `φ : B → B'` be a map of
-path-connected spaces, `ψ : B' → X` and `χ = ψ ∘ φ` maps to a space `X`, `q : E → X` any map, `M`
-and `N` Brown models at `b` and `b'`, and `ν` a continuation cocycle lifting `φ` with its homotopy
-`k`, as given by `TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`. Under the
-isomorphisms `H(B; χ^* C_*(F'_q)) ≅ H_n(B ×_X E'_q)` and `H(B'; ψ^* C_*(F'_q)) ≅ H_n(B' ×_X E'_q)`
-(`TauCeti.BrownModel.pullbackFibrationHomologyIso`), the direct map `φ_*` with coefficients in
-`ψ^* C_*(F'_q)`, read through `χ^* = φ^* ψ^*`, is the map induced by the map
-`h : B ×_X E'_q → B' ×_X E'_q`, `(y, e) ↦ (φ y, e)`, of base changes of the Moore-path
-replacement `E'_q → X`. Over bases that are not path connected, the same holds on the parts over
-the path components of the base points
-(`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIsoPreimagePathComponent_hom`).
+/-- *Direct maps between stages are maps of homotopy pullbacks.* Let $`\varphi : B \to B'` be a map
+of path-connected spaces, $`\psi : B' \to X` and $`\chi = \psi \circ \varphi` maps to a space
+{lean}`X`, $`q : E \to X` any map, {lean}`M` and {lean}`N` Brown models at {lean}`b` and {lean}`b'`,
+and {lean}`ν` a continuation cocycle lifting {lean}`φ` with its homotopy {lean}`k`, as given by
+{name}`TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`. Under the isomorphisms
+$`H(B; \chi^* C_*(F'_q)) \cong H_n(B \times_X E'_q)` and
+$`H(B'; \psi^* C_*(F'_q)) \cong H_n(B' \times_X E'_q)`
+({name}`TauCeti.BrownModel.pullbackFibrationHomologyIso`), the direct map $`\varphi_*` with
+coefficients in $`\psi^* C_*(F'_q)`, read through $`\chi^* = \varphi^* \psi^*`, is the map induced
+by the map $`h : B \times_X E'_q \to B' \times_X E'_q`, $`(y, e) \mapsto (\varphi y, e)`, of base
+changes of the Moore-path replacement $`E'_q \to X`. Over bases that are not path connected, the
+same holds on the parts over the path components of the base points
+({forward}`TauCeti.BrownModel.homologyMap_directMap_pullbackFibrationHomologyIsoPreimagePathComponent_hom`).
 -/
 @[reassoc]
 theorem homologyMap_directMap_pullbackFibrationHomologyIso_hom [PathConnectedSpace B]
@@ -568,16 +584,18 @@ theorem homologyMap_directMap_pullbackFibrationHomologyIso_hom [PathConnectedSpa
   exact homologyMap_directMap_pullbackFibrationComparisonHomologyMap M N ν hk_mem hk ψ hψ χ hχ hψφ q
     h hh₁ hh₂ n
 
-/-- **Direct maps between stages over path components.** Let `φ : B → B'` be a map with
-`φ b = b'`, `ψ : B' → X` and `χ = ψ ∘ φ` maps to a space `X`, `q : E → X` any map, `M` and `N`
-Brown models at `b` and `b'`, and `ν` a continuation cocycle lifting `φ` with its homotopy `k`, as
-given by `TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`; neither `B` nor
-`B'` need be path connected. Let `h : B ×_X E'_q → B' ×_X E'_q`, `(y, e) ↦ (φ y, e)`, be the map of
-base changes of the Moore-path replacement `E'_q → X`, and `h₀` its restriction to the parts over
-the path components of `b` and `b'`. Under the isomorphisms of Brown's theorem over these path
-components (`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`), the direct
-map `φ_*` with coefficients in `ψ^* C_*(F'_q)`, read through `χ^* = φ^* ψ^*`, is the map induced by
-`h₀`. -/
+/-- *Direct maps between stages over path components.* Let $`\varphi : B \to B'` be a map with
+{lean}`φ b = b'`, $`\psi : B' \to X` and $`\chi = \psi \circ \varphi` maps to a space {lean}`X`,
+$`q : E \to X` any map, {lean}`M` and {lean}`N` Brown models at {lean}`b` and {lean}`b'`, and
+{lean}`ν` a continuation cocycle lifting {lean}`φ` with its homotopy {lean}`k`, as given by
+{name}`TauCeti.BrownModel.exists_rowFiniteContinuationCocycle_map_homotopy`; neither {lean}`B` nor
+{lean}`B'` need be path connected. Let $`h : B \times_X E'_q \to B' \times_X E'_q`,
+$`(y, e) \mapsto (\varphi y, e)`, be the map of base changes of the Moore-path replacement
+$`E'_q \to X`, and {lean}`h₀` its restriction to the parts over the path components of {lean}`b` and
+{lean}`b'`. Under the isomorphisms of Brown's theorem over these path components
+({name}`TauCeti.BrownModel.pullbackFibrationHomologyIsoPreimagePathComponent`), the direct map
+$`\varphi_*` with coefficients in $`\psi^* C_*(F'_q)`, read through $`\chi^* = \varphi^* \psi^*`, is
+the map induced by {lean}`h₀`. -/
 @[reassoc]
 theorem homologyMap_directMap_pullbackFibrationHomologyIsoPreimagePathComponent_hom
     (ν : RowFiniteContinuationCocycle (M.cocycle.map (loopChainMap R φ hφ)) N.cocycle)

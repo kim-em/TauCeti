@@ -7,36 +7,41 @@ module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Twisted
 public import TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct limits of continuation systems with classical coefficients
 
-Let `S` be a continuation system (`TauCeti.ContinuationSystem`) of twisting cocycles with values in
-the loop chains `C_*(Ω_x X; R)`, and let `L` be a classical local system on `X`. Read as the DG
-local system `classicalDGLocalSystem x L`, concentrated in degree zero, its fiber `L_x` is acted on
-by a chain only through the truncation `C_*(Ω_x X; R) → R[π₁(X, x)]`
-(`TauCeti.loopChainToGroupAlgebraDGAlgHom`). The image `S.map ε` of the system under this
-truncation is the classical system over the group ring, with the truncated cocycles and
-continuation cocycles.
+Let $`S` be a continuation system ({name}`TauCeti.ContinuationSystem`) of twisting cocycles with
+values in the loop chains $`C_*(\Omega_x X; R)`, and let $`L` be a classical local system on $`X`.
+Read as the DG local system $`\operatorname{classicalDGLocalSystem}(x, L)`, concentrated in degree
+zero, its fiber $`L_x` is acted on by a chain only through the truncation
+$`C_*(\Omega_x X; R) \to R[\pi_1(X, x)]` ({name}`TauCeti.loopChainToGroupAlgebraDGAlgHom`). The
+image $`S` mapped along $`\varepsilon` of the system under this truncation is the classical system
+over the group ring, with the truncated cocycles and continuation cocycles.
 
-This file shows that the direct limit of `S` with coefficients in `L` is the direct limit of the
-classical system with coefficients in the fiber `L_x` over the group ring: the identifications
-`TauCeti.classicalTwistedHomologyIso` of the cohomology at each stage commute with the
+This file shows that the direct limit of $`S` with coefficients in $`L` is the direct limit of the
+classical system with coefficients in the fiber $`L_x` over the group ring: the identifications
+{name}`TauCeti.classicalTwistedHomologyIso` of the cohomology at each stage commute with the
 continuation maps, so they form an isomorphism of cohomology functors
-(`TauCeti.ContinuationSystem.homologyFunctorClassicalIso`), and hence of their colimits
-(`TauCeti.ContinuationSystem.colimHomologyFunctorClassicalIso`). When `S` is a system of Floer
-complexes of Hamiltonians of increasing slopes, this says that symplectic homology with DG
+({forward}`TauCeti.ContinuationSystem.homologyFunctorClassicalIso`), and hence of their colimits
+({forward}`TauCeti.ContinuationSystem.colimHomologyFunctorClassicalIso`). When $`S` is a system of
+Floer complexes of Hamiltonians of increasing slopes, this says that symplectic homology with DG
 coefficients concentrated in degree zero is symplectic homology with classical local coefficients.
 An analogous comparison for coefficients restricted along a morphism of DG algebras is
-`TauCeti.ContinuationSystem.directLimitFunctorRestrictScalarsIso`; the classical case is not derived
-from it, since the fiber is not identified as a DG module with a restriction of scalars.
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.DirectLimit.RestrictScalars")}`TauCeti.ContinuationSystem.directLimitFunctorRestrictScalarsIso`;
+the classical case is not derived from it, since the fiber is not identified as a DG module with a
+restriction of scalars.
 
 ## Main definitions
 
-* `TauCeti.ContinuationSystem.homologyFunctorClassicalIso`: the cohomology functor of `S` with
-  coefficients in a classical local system is that of the truncated system with coefficients in
+* {forward}`TauCeti.ContinuationSystem.homologyFunctorClassicalIso`: the cohomology functor of $`S`
+  with coefficients in a classical local system is that of the truncated system with coefficients in
   its fiber over the group ring.
-* `TauCeti.ContinuationSystem.colimHomologyFunctorClassicalIso`: the same for the direct limits.
+* {forward}`TauCeti.ContinuationSystem.colimHomologyFunctorClassicalIso`: the same for the direct
+  limits.
 
 ## References
 
@@ -63,11 +68,11 @@ variable {R : Type u} [CommRing R] {X : TopCat.{u}} {x : X}
     (cubicalChainGrading (MooreLoopSpace X x) R)
     (cubicalChainDifferential (MooreLoopSpace X x) R) (loopChain_isDGAlgebra X x R) ι)
 
-/-- **The cohomology of a continuation system with classical coefficients**: the cohomology
-functor of a continuation system with values in `C_*(Ω_x X; R)`, with coefficients in the fiber
-of a classical local system `L`, is the cohomology functor of its truncation to the group ring
-`R[π₁(X, x)]`, with coefficients in the same fiber, through the identifications
-`classicalTwistedHomologyIso` at each stage. -/
+/-- *The cohomology of a continuation system with classical coefficients*: the cohomology functor of
+a continuation system with values in $`C_*(\Omega_x X; R)`, with coefficients in the fiber of a
+classical local system {lean}`L`, is the cohomology functor of its truncation to the group ring
+$`R[\pi_1(X, x)]`, with coefficients in the same fiber, through the identifications
+{name}`classicalTwistedHomologyIso` at each stage. -/
 def homologyFunctorClassicalIso (n : ℤ) :
     S.homologyFunctor (isDGRightModule_fiber L) n ≅
       (S.map (loopChainToGroupAlgebraDGAlgHom X x R)).homologyFunctor
@@ -88,8 +93,8 @@ theorem homologyFunctorClassicalIso_inv_app (n : ℤ) (i : ι) :
 
 variable [HasColimitsOfShape ι (ModuleCat.{max uP w} R)]
 
-/-- **The direct limit of a continuation system with classical coefficients** is the direct limit
-of its truncation to the group ring `R[π₁(X, x)]`, with coefficients in the fiber of the local
+/-- *The direct limit of a continuation system with classical coefficients* is the direct limit
+of its truncation to the group ring $`R[\pi_1(X, x)]`, with coefficients in the fiber of the local
 system. -/
 def colimHomologyFunctorClassicalIso (n : ℤ) :
     colim.obj (S.homologyFunctor (isDGRightModule_fiber L) n) ≅
@@ -98,8 +103,8 @@ def colimHomologyFunctorClassicalIso (n : ℤ) :
   colim.mapIso (S.homologyFunctorClassicalIso L n)
 
 /-- The isomorphism of direct limits is induced by the identifications at each stage. The colimit
-instances are hypotheses: instance search for the colimits of `ModuleCat.{max uP w} R` gets stuck
-on universe constraints, so callers supply them by hand. -/
+instances are hypotheses: instance search for the colimits of {lean}`ModuleCat.{max uP w} R` gets
+stuck on universe constraints, so callers supply them by hand. -/
 @[reassoc]
 theorem ι_colimHomologyFunctorClassicalIso_hom (n : ℤ) (i : ι)
     [HasColimit (S.homologyFunctor (isDGRightModule_fiber L) n)]

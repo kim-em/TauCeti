@@ -18,15 +18,15 @@ set_option doc.verso true
 Let $`(X, A)` be a topological pair and $`M` a module over a commutative ring $`R`. The relative
 cochains of $`(X, A)` with values in the constant local system with fibre $`M`
 ({name}`TopPair.directCochainComplex`) are the cochains of $`X` vanishing on the simplices of $`A`,
-and the relative singular cochains `Hom_R(C_*(X, A; R), M)` ({name}`TopPair.singularCochainComplex`)
-are the singular cochains of $`X` with the same property. The absolute comparison
-{name}`TauCeti.LocalCoefficientSystem.cochainComplexConstantIso` commutes with restriction to $`A`,
-so it induces a morphism between the short exact cochain sequences of the pair
-({forward}`TopPair.directCochainComplexConstantShortComplexMap`). It is an isomorphism on the
+and the relative singular cochains $`\operatorname{Hom}_R(C_*(X, A; R), M)`
+({name}`TopPair.singularCochainComplex`) are the singular cochains of $`X` with the same property.
+The absolute comparison {name}`TauCeti.LocalCoefficientSystem.cochainComplexConstantIso` commutes
+with restriction to $`A`, so it induces a morphism between the short exact cochain sequences of the
+pair ({forward}`TopPair.directCochainComplexConstantShortComplexMap`). It is an isomorphism on the
 ambient and subspace terms, hence a quasi-isomorphism on the relative terms by the five lemma
 ({forward}`TopPair.quasiIso_directCochainComplexConstantMap`), and
 
-`Hⁿ(X, A; M) ≅ Hⁿ(X, A; R, M)`
+$`H^n(X, A; M) \cong H^n(X, A; R, M)`
 
 ({forward}`TopPair.directCohomologyConstantIso`): relative cohomology with values in a constant
 system is ordinary relative singular cohomology. It is compatible with the maps to absolute
@@ -72,10 +72,10 @@ private lemma directCochainComplexι_comp_cochainComplexConstantIso_hom_comp :
     directCochainComplexι_comp_cochainComplexPullback_assoc, zero_comp]
 
 /-- *The constant-system comparison on the cochain sequence of a pair.* The comparison
-`C^*(X; M) ≅ Hom_R(C_*(X; R), M)` and its counterpart on $`A` commute with restriction to $`A`, so
-they form a morphism from the cochain sequence of $`(X, A)` with values in the constant system with
-fibre {lean}`M` to its singular cochain sequence; on relative cochains it is the induced map of
-kernels. -/
+$`C^*(X; M) \cong \operatorname{Hom}_R(C_*(X; R), M)` and its counterpart on $`A` commute with
+restriction to $`A`, so they form a morphism from the cochain sequence of $`(X, A)` with values in
+the constant system with fibre {lean}`M` to its singular cochain sequence; on relative cochains it
+is the induced map of kernels. -/
 def directCochainComplexConstantShortComplexMap :
     P.directCochainComplexShortComplex ((constantFunctor P.fst).obj M) ⟶
       P.singularCochainComplexShortComplex (ModuleCat.of R R) R M where
@@ -92,7 +92,7 @@ def directCochainComplexConstantShortComplexMap :
   comm₂₃ := (cochainComplexConstantIso_hom_space_naturality M P.map).symm
 
 /-- The comparison of relative cochains with values in the constant system with fibre {lean}`M` and
-relative singular cochains `Hom_R(C_*(X, A; R), M)`. -/
+relative singular cochains $`\operatorname{Hom}_R(C_*(X, A; R), M)`. -/
 abbrev directCochainComplexConstantMap :
     P.directCochainComplex ((constantFunctor P.fst).obj M) ⟶
       P.singularCochainComplex (ModuleCat.of R R) R M :=
@@ -119,7 +119,7 @@ instance quasiIso_directCochainComplexConstantMap :
     (by dsimp [directCochainComplexConstantShortComplexMap]; infer_instance)
 
 /-- *Relative cohomology with values in a constant system is relative singular cohomology*:
-`Hⁿ(X, A; M) ≅ Hⁿ(X, A; R, M)` for the constant local system with fibre {lean}`M`. -/
+$`H^n(X, A; M) \cong H^n(X, A; R, M)` for the constant local system with fibre {lean}`M`. -/
 def directCohomologyConstantIso (n : ℕ) :
     P.directCohomology ((constantFunctor P.fst).obj M) n ≅
       P.singularCohomology (ModuleCat.of R R) R M n :=
@@ -145,9 +145,10 @@ lemma directCohomologyConstantIso_hom_comp_singularCohomologyπ (n : ℕ) :
     directCochainComplexConstantMap_comp_singularCochainComplexShortComplex_f]
 
 /-- *Compatibility with the connecting morphisms*: the connecting morphism
-`Hⁿ(A; M) ⟶ Hᵐ(X, A; M)` with values in the constant system, followed by the relative comparison,
-is the absolute comparison on $`A`, after identifying the restriction of the constant system with
-the constant system on $`A`, followed by the connecting morphism of singular cohomology. -/
+$`H^n(A; M) \longrightarrow H^m(X, A; M)` with values in the constant system, followed by the
+relative comparison, is the absolute comparison on $`A`, after identifying the restriction of the
+constant system with the constant system on $`A`, followed by the connecting morphism of singular
+cohomology. -/
 @[reassoc]
 lemma directCohomologyδ_comp_directCohomologyConstantIso_hom (n m : ℕ) (h : n + 1 = m := by lia) :
     P.directCohomologyδ ((constantFunctor P.fst).obj M) n m h ≫
@@ -165,8 +166,8 @@ lemma directCohomologyδ_comp_directCohomologyConstantIso_hom (n m : ℕ) (h : n
 variable {M} in
 /-- *The relative constant-system comparison is natural in the fibre.* A morphism
 $`g : M \longrightarrow M'` acts on relative cochains with values in the constant systems by the
-change of coefficients along `(constantFunctor X).map g`, and on relative singular cochains by
-postcomposition. -/
+change of coefficients along the image of $`g` under {name}`constantFunctor` on $`X`, and on
+relative singular cochains by postcomposition. -/
 @[reassoc]
 lemma directCochainComplexConstantMap_coefficient_naturality {M' : ModuleCat.{u} R} (g : M ⟶ M') :
     P.directCochainComplexCoefficientMap ((constantFunctor P.fst).map g) ≫

@@ -7,39 +7,45 @@ module
 
 public import TauCeti.AlgebraicTopology.EilenbergMacLane.Basic
 public import TauCeti.Topology.Homotopy.HomotopyGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Eilenberg--Mac Lane spaces of type `K(G, n)`
+# Eilenberg--Mac Lane spaces of type $`K(G, n)`
 
-For a positive integer `n` and a group `G`, a based space `(X, x)` is an Eilenberg--Mac Lane
-space of type `K(G, n)` when it is path-connected, its homotopy groups `πₖ(X, x)` vanish for every
-positive `k ≠ n`, and `πₙ(X, x)` is isomorphic to `G`
-(`TauCeti.IsEilenbergMacLaneSpace`). For `n ≥ 2` the group `πₙ(X, x)` is abelian, so then `G` is
-abelian; for `n = 1` this is the existing notion `TauCeti.IsEilenbergMacLaneSpaceOne`
-(`TauCeti.isEilenbergMacLaneSpace_one_iff`).
+For a positive integer $`n` and a group $`G`, a based space $`(X, x)` is an Eilenberg--Mac Lane
+space of type $`K(G, n)` when it is path-connected, its homotopy groups $`\pi_k(X, x)` vanish for
+every positive $`k \ne n`, and $`\pi_n(X, x)` is isomorphic to $`G`
+({forward}`TauCeti.IsEilenbergMacLaneSpace`). For $`n \ge 2` the group $`\pi_n(X, x)` is abelian, so
+then $`G` is abelian; for $`n = 1` this is the existing notion
+{name}`TauCeti.IsEilenbergMacLaneSpaceOne` ({forward}`TauCeti.isEilenbergMacLaneSpace_one_iff`).
 
-As for `K(G, 1)` spaces, the definition is a property rather than a structure carrying a chosen
-isomorphism. It does not depend on the base point or on the target group up to isomorphism, and
-it is closed under binary and indexed products. Homotopy invariance
-(`TauCeti.IsEilenbergMacLaneSpace.of_homotopyEquiv`) is in
-`TauCeti.AlgebraicTopology.EilenbergMacLane.HomotopyEquiv`, and the weak-equivalence criterion
-(`TauCeti.IsEilenbergMacLaneSpace.isWeakHomotopyEquivalence_iff`) is in
-`TauCeti.AlgebraicTopology.EilenbergMacLane.WeakHomotopyEquivalence`, next to their `K(G, 1)`
-and aspherical versions.
+As for $`K(G, 1)` spaces, the definition is a property rather than a structure carrying a chosen
+isomorphism. It does not depend on the base point or on the target group up to isomorphism, and it
+is closed under binary and indexed products. Homotopy invariance
+({name (scope := "TauCeti.AlgebraicTopology.EilenbergMacLane.HomotopyEquiv")}`TauCeti.IsEilenbergMacLaneSpace.of_homotopyEquiv`)
+is in {module -checked}`TauCeti.AlgebraicTopology.EilenbergMacLane.HomotopyEquiv`, and the
+weak-equivalence criterion
+({name (scope := "TauCeti.AlgebraicTopology.EilenbergMacLane.WeakHomotopyEquivalence")}`TauCeti.IsEilenbergMacLaneSpace.isWeakHomotopyEquivalence_iff`)
+is in {module -checked}`TauCeti.AlgebraicTopology.EilenbergMacLane.WeakHomotopyEquivalence`, next to
+their $`K(G, 1)` and aspherical versions.
 
 ## Main declarations
 
-* `TauCeti.IsEilenbergMacLaneSpace G n X x`: `(X, x)` is a `K(G, n)` space.
-* `TauCeti.isEilenbergMacLaneSpace_one_iff`: in degree one this is
-  `TauCeti.IsEilenbergMacLaneSpaceOne`.
-* `TauCeti.IsEilenbergMacLaneSpace.of_basepoint`, `TauCeti.IsEilenbergMacLaneSpace.of_mulEquiv`:
-  invariance under change of base point and of the group.
-* `TauCeti.IsEilenbergMacLaneSpace.prod`, `TauCeti.IsEilenbergMacLaneSpace.pi`: closure under
-  products.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace` applied to $`G`, $`n`, $`X` and $`x`: $`(X, x)` is a
+  $`K(G, n)` space.
+* {forward}`TauCeti.isEilenbergMacLaneSpace_one_iff`: in degree one this is
+  {name}`TauCeti.IsEilenbergMacLaneSpaceOne`.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.of_basepoint`,
+  {forward}`TauCeti.IsEilenbergMacLaneSpace.of_mulEquiv`: invariance under change of base point and
+  of the group.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.prod`, {forward}`TauCeti.IsEilenbergMacLaneSpace.pi`:
+  closure under products.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.2,
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.2,
   Eilenberg--MacLane spaces.
 -/
 
@@ -51,15 +57,15 @@ open scoped Topology Topology.Homotopy
 
 universe u v w w'
 
-/-- A based space `(X, x)` is an **Eilenberg--Mac Lane space of type `K(G, n)`**, for a positive
-integer `n`, when it is path-connected, its homotopy groups `πₖ(X, x)` vanish for every positive
-`k ≠ n`, and `πₙ(X, x)` is isomorphic to `G`. -/
+/-- A based space $`(X, x)` is an *Eilenberg--Mac Lane space of type $`K(G, n)`*, for a positive
+integer {lean}`n`, when it is path-connected, its homotopy groups $`\pi_k(X, x)` vanish for every
+positive $`k \ne n`, and $`\pi_n(X, x)` is isomorphic to {lean}`G`. -/
 def IsEilenbergMacLaneSpace (G : Type u) [Group G] (n : ℕ) [NeZero n]
     (X : Type v) [TopologicalSpace X] (x : X) : Prop :=
   PathConnectedSpace X ∧ (∀ k, k ≠ 0 → k ≠ n → Subsingleton (π_ k X x)) ∧
     Nonempty (π_ n X x ≃* G)
 
-/-- Characteristic restatement of the `K(G, n)` property. -/
+/-- Characteristic restatement of the $`K(G, n)` property. -/
 theorem isEilenbergMacLaneSpace_iff {G : Type u} [Group G] {n : ℕ} [NeZero n]
     {X : Type v} [TopologicalSpace X] {x : X} :
     IsEilenbergMacLaneSpace G n X x ↔
@@ -67,7 +73,7 @@ theorem isEilenbergMacLaneSpace_iff {G : Type u} [Group G] {n : ℕ} [NeZero n]
         Nonempty (π_ n X x ≃* G) :=
   Iff.rfl
 
-/-- A based space is an Eilenberg--Mac Lane space of type `K(πₙ(X, x), n)` if and only if it is
+/-- A based space is an Eilenberg--Mac Lane space of type $`K(\pi_n(X, x), n)` if and only if it is
 path-connected and its other positive-dimensional homotopy groups vanish. -/
 @[simp]
 theorem isEilenbergMacLaneSpace_homotopyGroup_iff {n : ℕ} [NeZero n]
@@ -81,32 +87,32 @@ namespace IsEilenbergMacLaneSpace
 variable {G : Type u} {H : Type v} [Group G] [Group H] {n : ℕ} [NeZero n]
   {X : Type w} [TopologicalSpace X] {x : X}
 
-/-- Construct the `K(G, n)` property from path-connectedness, the vanishing of the other
-positive-dimensional homotopy groups and an isomorphism between `πₙ` and `G`. -/
+/-- Construct the $`K(G, n)` property from path-connectedness, the vanishing of the other
+positive-dimensional homotopy groups and an isomorphism between $`\pi_n` and {lean}`G`. -/
 protected theorem mk (hX : PathConnectedSpace X)
     (hπ : ∀ k, k ≠ 0 → k ≠ n → Subsingleton (π_ k X x)) (hG : Nonempty (π_ n X x ≃* G)) :
     IsEilenbergMacLaneSpace G n X x :=
   ⟨hX, hπ, hG⟩
 
-/-- A `K(G, n)` space is path-connected. -/
+/-- A $`K(G, n)` space is path-connected. -/
 protected theorem pathConnectedSpace (h : IsEilenbergMacLaneSpace G n X x) :
     PathConnectedSpace X :=
   h.1
 
-/-- Every homotopy group of a `K(G, n)` space outside dimension `n` is trivial, including the set
-`π₀` of path components. -/
+/-- Every homotopy group of a $`K(G, n)` space outside dimension {lean}`n` is trivial, including the
+set $`\pi_0` of path components. -/
 protected theorem subsingleton_homotopyGroup (h : IsEilenbergMacLaneSpace G n X x) {k : ℕ}
     (hk : k ≠ n) : Subsingleton (π_ k X x) := by
   rcases eq_or_ne k 0 with rfl | hk0
   · exact (pathConnectedSpace_iff_subsingleton_homotopyGroup_zero x).1 h.pathConnectedSpace
   · exact h.2.1 k hk0 hk
 
-/-- The `n`th homotopy group of a `K(G, n)` space is isomorphic to `G`. -/
+/-- The {lean}`n`th homotopy group of a $`K(G, n)` space is isomorphic to {lean}`G`. -/
 protected theorem nonempty_homotopyGroupMulEquiv (h : IsEilenbergMacLaneSpace G n X x) :
     Nonempty (π_ n X x ≃* G) :=
   h.2.2
 
-/-- **The `K(G, n)` property does not depend on the base point.** A `K(G, n)` space is path
+/-- *The $`K(G, n)` property does not depend on the base point.* A $`K(G, n)` space is path
 connected, so its homotopy groups at any two points are isomorphic. -/
 theorem of_basepoint (h : IsEilenbergMacLaneSpace G n X x) (x' : X) :
     IsEilenbergMacLaneSpace G n X x' := by
@@ -116,7 +122,7 @@ theorem of_basepoint (h : IsEilenbergMacLaneSpace G n X x) (x' : X) :
   obtain ⟨φ⟩ := nonempty_homotopyGroupMulEquiv (N := Fin n) (x := x') (y := x)
   exact h.nonempty_homotopyGroupMulEquiv.map φ.trans
 
-/-- Transporting the target group along an isomorphism preserves the `K(G, n)` property. -/
+/-- Transporting the target group along an isomorphism preserves the $`K(G, n)` property. -/
 theorem of_mulEquiv (h : IsEilenbergMacLaneSpace G n X x) (e : G ≃* H) :
     IsEilenbergMacLaneSpace H n X x :=
   .mk h.pathConnectedSpace h.2.1 (h.nonempty_homotopyGroupMulEquiv.map fun f ↦ f.trans e)
@@ -125,7 +131,8 @@ variable {G₁ : Type u} {G₂ : Type v} [Group G₁] [Group G₂]
   {X₁ : Type w} {X₂ : Type w'} [TopologicalSpace X₁] [TopologicalSpace X₂]
   {x₁ : X₁} {x₂ : X₂}
 
-/-- The product of a `K(G₁, n)` space and a `K(G₂, n)` space is a `K(G₁ × G₂, n)` space. -/
+/-- The product of a $`K(G_1, n)` space and a $`K(G_2, n)` space is a $`K(G_1 \times G_2, n)` space.
+-/
 theorem prod (h₁ : IsEilenbergMacLaneSpace G₁ n X₁ x₁) (h₂ : IsEilenbergMacLaneSpace G₂ n X₂ x₂) :
     IsEilenbergMacLaneSpace (G₁ × G₂) n (X₁ × X₂) (x₁, x₂) := by
   have := h₁.pathConnectedSpace
@@ -141,7 +148,7 @@ theorem prod (h₁ : IsEilenbergMacLaneSpace G₁ n X₁ x₁) (h₂ : IsEilenbe
 variable {ι : Type w} {G' : ι → Type u} {Z : ι → Type v}
   [∀ i, Group (G' i)] [∀ i, TopologicalSpace (Z i)] {z : ∀ i, Z i}
 
-/-- An indexed product of `K(Gᵢ, n)` spaces is a `K(Π i, Gᵢ, n)` space. -/
+/-- An indexed product of $`K(G_i, n)` spaces is a $`K(\Pi i, G_i, n)` space. -/
 theorem pi (h : ∀ i, IsEilenbergMacLaneSpace (G' i) n (Z i) (z i)) :
     IsEilenbergMacLaneSpace (∀ i, G' i) n (∀ i, Z i) z := by
   have := fun i ↦ (h i).pathConnectedSpace
@@ -153,7 +160,7 @@ theorem pi (h : ∀ i, IsEilenbergMacLaneSpace (G' i) n (Z i) (z i)) :
 
 end IsEilenbergMacLaneSpace
 
-/-- **In degree one, the `K(G, n)` property is the `K(G, 1)` property.** -/
+/-- *In degree one, the $`K(G, n)` property is the $`K(G, 1)` property.* -/
 theorem isEilenbergMacLaneSpace_one_iff {G : Type u} [Group G]
     {X : Type v} [TopologicalSpace X] {x : X} :
     IsEilenbergMacLaneSpace G 1 X x ↔ IsEilenbergMacLaneSpaceOne G X x := by

@@ -11,25 +11,30 @@ public import TauCeti.CategoryTheory.DG.Opposite.Cycles
 public import TauCeti.CategoryTheory.DG.Opposite.Functor
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.Data.Finset.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Opposites of differential graded nerves
 
-Reversing a dg simplex reverses its vertices and its coherence indices. A coherence with `r`
-interior vertices acquires the sign `(-1)^(r choose 2)`. The Koszul sign in opposite DG
+Reversing a dg simplex reverses its vertices and its coherence indices. A coherence with $`r`
+interior vertices acquires the sign $`(-1)^{\binom{r}{2}}`. The Koszul sign in opposite DG
 composition makes this operation preserve the differential equation. Consequently the dg nerve
 of the opposite DG category identifies with the opposite simplicial set of the dg nerve.
 
-The construction uses `TauCeti.dgComp_op` for opposite composition and
-`TauCeti.DGNerve.boundary_def` for the coherence equation. The simplex involution and the
-simplicial opposite are Mathlib's `SimplexCategory.rev` and `SSet.op`.
+The construction uses {name}`TauCeti.dgComp_op` for opposite composition and
+{name}`TauCeti.DGNerve.boundary_def` for the coherence equation. The simplex involution and the
+simplicial opposite are Mathlib's {name}`SimplexCategory.rev` and {name}`SSet.op`.
 
-The main comparison is `TauCeti.dgNerve.opIso`; `Simplex.op` and `Simplex.unop` describe its
-components, and `CategoryTheory.EnrichedFunctor.mapDGNerve_opIso_hom` gives its naturality.
+The main comparison is {forward}`TauCeti.dgNerve.opIso`;
+{forward (full := TauCeti.DGNerve.Simplex.op)}`Simplex.op` and
+{forward (full := TauCeti.DGNerve.Simplex.unop)}`Simplex.unop` describe its components, and
+{forward}`CategoryTheory.EnrichedFunctor.mapDGNerve_opIso_hom` gives its naturality.
 
 ## References
 
-* J. Lurie, *Higher Algebra*, Construction 1.3.1.6 and Remark 1.3.1.12.
+* J. Lurie, _Higher Algebra_, Construction 1.3.1.6 and Remark 1.3.1.12.
 -/
 
 public section
@@ -151,7 +156,7 @@ noncomputable def Simplex.op (x : Simplex R C n) : Simplex R Cᵒᵖ n where
 theorem Simplex.op_obj (x : Simplex R C n) (i : Fin (n + 1)) :
     x.op.obj i = Opposite.op (x.obj i.rev) := (rfl)
 
-/-- A coherence with `r` interior vertices acquires the sign `(-1)^(r choose 2)`. -/
+/-- A coherence with $`r` interior vertices acquires the sign $`(-1)^{\binom{r}{2}}`. -/
 @[simp]
 theorem Simplex.op_coh (x : Simplex R C n) (i j : Fin (n + 1))
     (S : Finset (Fin (n + 1))) (d : ℤ) (hij : i ≤ j) (hS : S ⊆ Ioo i j)
@@ -343,7 +348,7 @@ theorem opIso_inv_app {Δ : SimplexCategoryᵒᵖ} (x : (dgNerve R Cᵒᵖ).obj 
     (opIso R C).inv.app Δ x = SSet.opObjEquiv.symm x.unop := (rfl)
 
 variable {C} in
-/-- The comparison sends the vertex at an object `X` to the vertex at `op X`. -/
+/-- The comparison sends the vertex at an object {lean}`X` to the vertex at {lean}`op X`. -/
 theorem opIso_hom_app_dgNerveEquiv_symm (X : C) :
     (opIso R C).hom.app _ ((dgNerve R C).opObjEquiv.symm ((dgNerveEquiv R C).symm X)) =
       (dgNerveEquiv R Cᵒᵖ).symm (op X) := by

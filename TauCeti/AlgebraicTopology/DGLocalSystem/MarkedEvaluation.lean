@@ -9,92 +9,108 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.MooreEvaluation
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ContinuationChainSystem
 public import TauCeti.Topology.PathSpace.Moore.Track
 import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.Prism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the collapse map of a twisting cocycle over the Moore loops
 
-Let `M x y` be spaces indexed by pairs of elements of `P`, with composition maps
-`ι x z y : M x z × M z y → M x y`, evaluated into Moore paths `e x y : M x y → P_{c x → c y} B`
-which concatenate along `ι`, as for the compactified trajectory spaces of a Morse function. A map
-`θ : B → X` sending every `c x` to `x₀` turns these paths into Moore loops at `x₀`
-(`TauCeti.mooreLoopEvaluation`), and a twisting chain system on the `M x y` into a twisting cocycle
-over `C^□_*(Ω_{x₀} X)` (`TauCeti.TwistingChainSystem.mooreTwistingCocycle`). For the trajectory
-spaces of a Morse function, with `θ` the collapse of a tree through the critical points, this is
-the Barraud–Cornea cocycle. This file compares the cocycles of two such maps `θ₀` and `θ₁` joined by
-a homotopy `H`, such as the collapses of two trees.
+Let $`M(x, y)` be spaces indexed by pairs of elements of $`P`, with composition maps
+$`\iota x z y : M x z \times M z y \to M x y`, evaluated into Moore paths
+$`e x y : M x y \to P_{c x \to c y} B` which concatenate along $`\iota`, as for the compactified
+trajectory spaces of a Morse function. A map $`\theta : B \to X` sending every $`c(x)` to $`x_0`
+turns these paths into Moore loops at $`x_0` ({name}`TauCeti.mooreLoopEvaluation`), and a twisting
+chain system on the $`M(x, y)` into a twisting cocycle over $`C^\square_*(\Omega_{x_0} X)`
+({name}`TauCeti.TwistingChainSystem.mooreTwistingCocycle`). For the trajectory spaces of a Morse
+function, with $`\theta` the collapse of a tree through the critical points, this is the
+Barraud–Cornea cocycle. This file compares the cocycles of two such maps $`\theta_0` and $`\theta_1`
+joined by a homotopy $`H`, such as the collapses of two trees.
 
-The comparison lives on the spaces of points of `M x y` with a **marked time** on their paths,
-`markedSpace e x y = {(u, τ) | τ ≤ length (e x y u)}`, the analogue of the continuation trajectories
-of a constant homotopy of Morse functions. A breaking of a marked point puts the mark on one of the
-two pieces, which gives the composition maps
-`markedLeft : M x z × markedSpace e z y → markedSpace e x y`, `(u, (v, τ)) ↦ (ι (u, v), ℓ(u) + τ)`,
-and `markedRight : markedSpace e x z × M z y → markedSpace e x y`, `((u, τ), v) ↦ (ι (u, v), τ)`,
-where `ℓ(u)` is the length of `e x z u` (`TauCeti.markedLeft`, `TauCeti.markedRight`). When `ι` is
-associative, so are they (`TauCeti.markedLeft_assoc`, `TauCeti.markedRight_markedLeft`,
-`TauCeti.markedRight_assoc`), as the boundary of a continuation chain system requires.
+The comparison lives on the spaces of points of $`M(x, y)` with a *marked time* on their paths,
+$`\operatorname{markedSpace}(e, x, y) = \{(u, \tau) \mid \tau \le \operatorname{length}(e(x, y, u))\}`,
+the analogue of the continuation trajectories of a constant homotopy of Morse functions. A breaking
+of a marked point puts the mark on one of the two pieces, which gives the composition maps
+{forward}`TauCeti.markedLeft`
+$`: M(x, z) \times \operatorname{markedSpace}(e, z, y) \to \operatorname{markedSpace}(e, x, y)`,
+$`(u, (v, \tau)) \mapsto (\iota (u, v), \mathcal{l}(u) + \tau)`, and {forward}`TauCeti.markedRight`
+$`: \operatorname{markedSpace}(e, x, z) \times M(z, y) \to \operatorname{markedSpace}(e, x, y)`,
+$`((u, \tau), v) \mapsto (\iota (u, v), \tau)`, where $`\mathcal{l}(u)` is the length of
+$`e(x, z, u)` ({forward}`TauCeti.markedLeft`, {forward}`TauCeti.markedRight`). When $`\iota` is
+associative, so are they ({forward}`TauCeti.markedLeft_assoc`,
+{forward}`TauCeti.markedRight_markedLeft`, {forward}`TauCeti.markedRight_assoc`), as the boundary of
+a continuation chain system requires.
 
-A twisting chain system `S` on the `M x y` has no chains for the stationary trajectories from `x`
-to itself, which the continuation trajectories of a constant homotopy contain. They enter as the
-point `(u, 0)` (`TauCeti.markStart`) or `(u, ℓ(u))` (`TauCeti.markEnd`) of the marked space,
-obtained when a mark is broken off at the start or at the end of `u`. A **marked homotopy** of `S`
-(`TauCeti.TwistingChainSystem.MarkedHomotopy`) is a family of chains `η x y` of the marked spaces,
-of dimension `ind x - ind y`, with
+A twisting chain system $`S` on the $`M(x, y)` has no chains for the stationary trajectories from
+$`x` to itself, which the continuation trajectories of a constant homotopy contain. They enter as
+the point $`(u, 0)` ({forward}`TauCeti.markStart`) or $`(u, \mathcal{l}(u))`
+({forward}`TauCeti.markEnd`) of the marked space, obtained when a mark is broken off at the start or
+at the end of $`u`. A *marked homotopy* of $`S`
+({forward}`TauCeti.TwistingChainSystem.MarkedHomotopy`) is a family of chains $`\eta x y` of the
+marked spaces, of dimension $`\operatorname{ind}(x) - \operatorname{ind}(y)`, with
 
-`∂ η x y = (markEnd)_* s x y - (markStart)_* s x y + Σ_z (markedLeft)_* (s x z × η z y)
-  + Σ_z (-1) ^ (ind x - ind z - 1) • (markedRight)_* (η x z × s z y)`,
+$`\partial \eta(x, y) = (\operatorname{markEnd})_* s(x, y) - (\operatorname{markStart})_* s(x, y) + \sum_z (\operatorname{markedLeft})_* (s(x, z) \times \eta(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z) - 1} \cdot (\operatorname{markedRight})_* (\eta(x, z) \times s(z, y))`,
 
-the continuation equation from `S` to itself with these stationary trajectories added. Every
+the continuation equation from $`S` to itself with these stationary trajectories added. Every
 twisting chain system for associative composition maps has one
-(`TauCeti.TwistingChainSystem.nonempty_markedHomotopy`), with no condition on the spaces `M x y`:
-the chains are built by induction on `ind x - ind y`, as prisms of the contraction
-`((u, τ), t) ↦ (u, t τ)` of the marked space onto the points marked at the start, along which the
-mark is forgotten.
+({forward}`TauCeti.TwistingChainSystem.nonempty_markedHomotopy`), with no condition on the spaces
+$`M(x, y)`: the chains are built by induction on $`\operatorname{ind}(x) - \operatorname{ind}(y)`,
+as prisms of the contraction $`((u, \tau), t) \mapsto (u, t \tau)` of the marked space onto the
+points marked at the start, along which the mark is forgotten.
 
-A marked point `(u, τ)` is evaluated to the Moore loop that follows `θ₀ ∘ e x y u` up to the
-time `τ`, then the track `t ↦ H (t, e x y u τ)` of the homotopy, then `θ₁ ∘ e x y u` after `τ`
-(`TauCeti.markedLoopEvaluation`, built from `TauCeti.MoorePath.mapSplit`). Along the composition
-maps it is multiplicative for the evaluation by `θ₀` on the left and by `θ₁` on the right
-(`TauCeti.markedLoopEvaluation_markedLeft`, `TauCeti.markedLoopEvaluation_markedRight`). A point
-marked at the start is evaluated to the track `γ_x` of `H` at `c x` followed by its loop under
-`θ₁`, and a point marked at the end to its loop under `θ₀` followed by `γ_y`
-(`TauCeti.markedLoopEvaluation_markStart`, `TauCeti.markedLoopEvaluation_markEnd`). So the point
-chains `[γ_x]` on the diagonal plus the push-forwards of a marked homotopy form a continuation
-cocycle from the twisting cocycle of `S` for `θ₀` to that for `θ₁`
-(`TauCeti.TwistingChainSystem.MarkedHomotopy.mooreHomotopyCocycle`). The twisted complexes of the
-two cocycles, with coefficients in any DG local system, are therefore related by a continuation
-map whose diagonal entries are the point chains of the tracks, loops which are units of
-`H₀(Ω_{x₀} X) = R[π₁(X, x₀)]`.
+A marked point $`(u, \tau)` is evaluated to the Moore loop that follows $`\theta_0 \circ e x y u` up
+to the time $`\tau`, then the track $`t \mapsto H(t, e(x, y, u, \tau))` of the homotopy, then
+$`\theta_1 \circ e x y u` after $`\tau` ({forward}`TauCeti.markedLoopEvaluation`, built from
+{name}`TauCeti.MoorePath.mapSplit`). Along the composition maps it is multiplicative for the
+evaluation by $`\theta_0` on the left and by $`\theta_1` on the right
+({forward}`TauCeti.markedLoopEvaluation_markedLeft`,
+{forward}`TauCeti.markedLoopEvaluation_markedRight`). A point marked at the start is evaluated to
+the track $`\gamma_x` of $`H` at $`c(x)` followed by its loop under $`\theta_1`, and a point marked
+at the end to its loop under $`\theta_0` followed by $`\gamma_y`
+({forward}`TauCeti.markedLoopEvaluation_markStart`,
+{forward}`TauCeti.markedLoopEvaluation_markEnd`). So the point chains $`[\gamma_x]` on the diagonal
+plus the push-forwards of a marked homotopy form a continuation cocycle from the twisting cocycle of
+$`S` for $`\theta_0` to that for $`\theta_1`
+({forward}`TauCeti.TwistingChainSystem.MarkedHomotopy.mooreHomotopyCocycle`). The twisted complexes
+of the two cocycles, with coefficients in any DG local system, are therefore related by a
+continuation map whose diagonal entries are the point chains of the tracks, loops which are units of
+$`H_0(\Omega_{x_0} X) = R[\pi_1(X, x_0)]`.
 
-No condition is imposed on `H` at the points `c x`: its tracks there are Moore loops at `x₀` of
-length one, constant when `H` fixes these points.
+No condition is imposed on $`H` at the points $`c(x)`: its tracks there are Moore loops at $`x_0` of
+length one, constant when $`H` fixes these points.
 
 ## Main definitions
 
-* `TauCeti.markedSpace e x y`: the points of `M x y` with a marked time on their paths.
-* `TauCeti.markedLeft`, `TauCeti.markedRight`: the composition maps of the marked spaces.
-* `TauCeti.markStart`, `TauCeti.markEnd`: a point marked at the start or at the end of its path.
-* `TauCeti.TwistingChainSystem.MarkedHomotopy`: the marked homotopies of a twisting chain system.
-* `TauCeti.markedLoopEvaluation`: the evaluation of the marked spaces into Moore loops, switching
-  from `θ₀` to `θ₁` at the marked time.
-* `TauCeti.TwistingChainSystem.MarkedHomotopy.mooreHomotopyCocycle`: the continuation cocycle
-  between the twisting cocycles over the Moore loops of the two maps.
+* {forward}`TauCeti.markedSpace` of $`e`, $`x`, $`y`: the points of $`M(x, y)` with a marked time on
+  their paths.
+* {forward}`TauCeti.markedLeft`, {forward}`TauCeti.markedRight`: the composition maps of the marked
+  spaces.
+* {forward}`TauCeti.markStart`, {forward}`TauCeti.markEnd`: a point marked at the start or at the
+  end of its path.
+* {forward}`TauCeti.TwistingChainSystem.MarkedHomotopy`: the marked homotopies of a twisting chain
+  system.
+* {forward}`TauCeti.markedLoopEvaluation`: the evaluation of the marked spaces into Moore loops,
+  switching from $`\theta_0` to $`\theta_1` at the marked time.
+* {forward}`TauCeti.TwistingChainSystem.MarkedHomotopy.mooreHomotopyCocycle`: the continuation
+  cocycle between the twisting cocycles over the Moore loops of the two maps.
 
 ## Main results
 
-* `TauCeti.TwistingChainSystem.nonempty_markedHomotopy`: every twisting chain system for
+* {forward}`TauCeti.TwistingChainSystem.nonempty_markedHomotopy`: every twisting chain system for
   associative composition maps has a marked homotopy.
-* `TauCeti.markedLoopEvaluation_markedLeft`, `TauCeti.markedLoopEvaluation_markedRight`: the
-  evaluation of the marked spaces is multiplicative along the composition maps.
-* `TauCeti.markedLoopEvaluation_markStart`, `TauCeti.markedLoopEvaluation_markEnd`: the evaluation
-  of the points marked at the ends.
-* `TauCeti.markedLoopEvaluation_comp`: the evaluation is natural in the target.
+* {forward}`TauCeti.markedLoopEvaluation_markedLeft`,
+  {forward}`TauCeti.markedLoopEvaluation_markedRight`: the evaluation of the marked spaces is
+  multiplicative along the composition maps.
+* {forward}`TauCeti.markedLoopEvaluation_markStart`,
+  {forward}`TauCeti.markedLoopEvaluation_markEnd`: the evaluation of the points marked at the ends.
+* {forward}`TauCeti.markedLoopEvaluation_comp`: the evaluation is natural in the target.
 
 ## References
 
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 6.
-* W. S. Massey, *Singular Homology Theory*, GTM 70, Springer, 1980, Chapter II, the cubical prism.
-* J.-F. Barraud, O. Cornea, *Lagrangian intersections and the Serre spectral sequence*, Ann. of
+* W. S. Massey, _Singular Homology Theory_, GTM 70, Springer, 1980, Chapter II, the cubical prism.
+* J.-F. Barraud, O. Cornea, _Lagrangian intersections and the Serre spectral sequence_, Ann. of
   Math. 166 (2007), 657–722, §2.
 -/
 
@@ -111,8 +127,8 @@ variable {P : Type*} {M : P → P → Type*} [∀ x y, TopologicalSpace (M x y)]
 
 /-! ### The marked spaces and their composition maps -/
 
-/-- The points `u` of `M x y` together with a **marked time** `τ` on their Moore paths `e x y u`,
-`τ ≤ length (e x y u)`. -/
+/-- The points $`u` of {lean}`M x y` together with a *marked time* $`\tau` on their Moore paths
+$`e(x, y, u)`, $`\tau \le \operatorname{length}(e(x, y, u))`. -/
 def markedSpace (e : ∀ x y, C(M x y, MoorePath B)) (x y : P) : Set (M x y × ℝ≥0) :=
   {p | p.2 ≤ (e x y p.1).length}
 
@@ -124,17 +140,18 @@ theorem mem_markedSpace {e : ∀ x y, C(M x y, MoorePath B)} {x y : P} {p : M x 
 variable {e : ∀ x y, C(M x y, MoorePath B)} {ι : ∀ x y z, C(M x y × M y z, M x z)}
   (hl : ∀ x z y u v, (e x y (ι x z y (u, v))).length = (e x z u).length + (e z y v).length)
 
-/-- The **composition map marking the second piece**: a point `u` of `M x z` followed by a point
-`v` of `M z y` marked at time `τ` gives `ι (u, v)`, marked at the time `ℓ(u) + τ` at which its path
-reaches the mark of `v`. -/
+/-- The *composition map marking the second piece*: a point $`u` of {lean}`M x z` followed by a
+point $`v` of {lean}`M z y` marked at time $`\tau` gives $`\iota (u, v)`, marked at the time
+$`\mathcal{l}(u) + \tau` at which its path reaches the mark of $`v`. -/
 def markedLeft (x z y : P) : C(M x z × markedSpace e z y, markedSpace e x y) where
   toFun p := ⟨(ι x z y (p.1, p.2.val.1), (e x z p.1).length + p.2.val.2), by
     simp only [mem_markedSpace, hl]
     exact add_le_add le_rfl (mem_markedSpace.1 p.2.property)⟩
   continuous_toFun := by fun_prop
 
-/-- The **composition map marking the first piece**: a point `u` of `M x z` marked at time `τ`
-followed by a point `v` of `M z y` gives `ι (u, v)`, marked at the same time `τ`. -/
+/-- The *composition map marking the first piece*: a point $`u` of {lean}`M x z` marked at time
+$`\tau` followed by a point $`v` of {lean}`M z y` gives $`\iota (u, v)`, marked at the same time
+$`\tau`. -/
 def markedRight (x z y : P) : C(markedSpace e x z × M z y, markedSpace e x y) where
   toFun p := ⟨(ι x z y (p.1.val.1, p.2), p.1.val.2), by
     simp only [mem_markedSpace, hl]
@@ -156,7 +173,7 @@ variable (hι : ∀ x w z y (a : M x w) (b : M w z) (c : M z y),
   ι x z y (ι x w z (a, b), c) = ι x w y (a, ι w z y (b, c)))
 include hι
 
-/-- The composition map marking the second piece is associative with `ι`. -/
+/-- The composition map marking the second piece is associative with {lean}`ι`. -/
 theorem markedLeft_assoc (x w z y : P) (a : M x w) (b : M w z) (c : markedSpace e z y) :
     markedLeft hl x z y (ι x w z (a, b), c) = markedLeft hl x w y (a, markedLeft hl w z y (b, c)) :=
   Subtype.ext <| Prod.ext (hι ..) <| by simp [hl, add_assoc]
@@ -168,7 +185,7 @@ theorem markedRight_markedLeft (x w z y : P) (a : M x w) (b : markedSpace e w z)
       markedLeft hl x w y (a, markedRight hl w z y (b, c)) :=
   Subtype.ext <| Prod.ext (hι ..) rfl
 
-/-- The composition map marking the first piece is associative with `ι`. -/
+/-- The composition map marking the first piece is associative with {lean}`ι`. -/
 theorem markedRight_assoc (x w z y : P) (a : markedSpace e x w) (b : M w z) (c : M z y) :
     markedRight hl x z y (markedRight hl x w z (a, b), c) =
       markedRight hl x w y (a, ι w z y (b, c)) :=
@@ -179,13 +196,13 @@ omit hι
 /-! ### Marked homotopies of twisting chain systems -/
 
 variable (e) in
-/-- A point of `M x y` **marked at the start** of its path, at time `0`. -/
+/-- A point of {lean}`M x y` *marked at the start* of its path, at time $`0`. -/
 def markStart (x y : P) : C(M x y, markedSpace e x y) where
   toFun u := ⟨(u, 0), mem_markedSpace.2 bot_le⟩
   continuous_toFun := (continuous_id.prodMk continuous_const).subtype_mk _
 
 variable (e) in
-/-- A point of `M x y` **marked at the end** of its path, at its length. -/
+/-- A point of {lean}`M x y` *marked at the end* of its path, at its length. -/
 def markEnd (x y : P) : C(M x y, markedSpace e x y) where
   toFun u := ⟨(u, (e x y u).length), mem_markedSpace.2 le_rfl⟩
   continuous_toFun :=
@@ -205,22 +222,21 @@ namespace TwistingChainSystem
 
 variable [Fintype P] {ind : P → ℤ} {R : Type*} [CommRing R]
 
-/-- A **marked homotopy** of a twisting chain system `S`: chains `η x y` of the marked spaces, of
-cohomological degree `ind y - ind x`, satisfying
+/-- A *marked homotopy* of a twisting chain system {lean}`S`: chains $`\eta x y` of the marked
+spaces, of cohomological degree $`\operatorname{ind}(y) - \operatorname{ind}(x)`, satisfying
 
-`∂ η x y = (markEnd)_* s x y - (markStart)_* s x y + Σ_z (markedLeft)_* (s x z × η z y)
-  + Σ_z (-1) ^ (ind x - ind z - 1) • (markedRight)_* (η x z × s z y)`.
+$`\partial \eta(x, y) = (\operatorname{markEnd})_* s(x, y) - (\operatorname{markStart})_* s(x, y) + \sum_z (\operatorname{markedLeft})_* (s(x, z) \times \eta(z, y)) + \sum_z (-1)^{\operatorname{ind}(x) - \operatorname{ind}(z) - 1} \cdot (\operatorname{markedRight})_* (\eta(x, z) \times s(z, y))`.
 
-This is the continuation equation from `S` to itself on the marked spaces, completed on the
-diagonal by a point for each `x`, the stationary trajectory: breaking a marked point at its mark
-leaves the point of `M x y` marked at the end or at the start, with the stationary trajectory as
+This is the continuation equation from {lean}`S` to itself on the marked spaces, completed on the
+diagonal by a point for each $`x`, the stationary trajectory: breaking a marked point at its mark
+leaves the point of $`M(x, y)` marked at the end or at the start, with the stationary trajectory as
 the other piece. Pushed forward to the Moore loops, the two extra terms are the products with the
-tracks of a homotopy of collapse maps at the points `c x`
-(`TauCeti.TwistingChainSystem.MarkedHomotopy.mooreHomotopyCocycle`). -/
+tracks of a homotopy of collapse maps at the points $`c(x)`
+({forward}`TauCeti.TwistingChainSystem.MarkedHomotopy.mooreHomotopyCocycle`). -/
 structure MarkedHomotopy (S : TwistingChainSystem ind ι R) where
-  /-- The chain of the marked space of `(x, y)`. -/
+  /-- The chain of the marked space of $`(x, y)`. -/
   chain : ∀ x y, normalizedCubicalChainAlgebra (markedSpace e x y) R
-  /-- Each chain is homogeneous, of cohomological degree `ind y - ind x`. -/
+  /-- Each chain is homogeneous, of cohomological degree {lean}`ind y - ind x`. -/
   mem_graded : ∀ x y, chain x y ∈ cubicalChainGrading (markedSpace e x y) R (ind y - ind x)
   /-- The homotopy equation. -/
   homotopy : ∀ x y, cubicalChainDifferential (markedSpace e x y) R (chain x y) =
@@ -240,7 +256,7 @@ theorem ext {T₁ T₂ : S.MarkedHomotopy hl} (h : ∀ x y, T₁.chain x y = T�
   funext x y
   exact h x y
 
-/-- The chain of `(x, y)` vanishes when `ind x < ind y`. -/
+/-- The chain of $`(x, y)` vanishes when {lean}`ind x < ind y`. -/
 theorem chain_eq_zero_of_lt (T : S.MarkedHomotopy hl) {x y : P} (hxy : ind x < ind y) :
     T.chain x y = 0 :=
   eq_zero_of_mem_cubicalChainGrading_of_pos _ _ (by omega) (T.mem_graded x y)
@@ -258,8 +274,8 @@ private def forgetMark (x y : P) : C(markedSpace e x y, M x y) :=
   ContinuousMap.fst.comp (ContinuousMap.subtypeVal (markedSpace e x y))
 
 omit [Fintype P] in
-/-- The homotopy `((u, τ), t) ↦ (u, t τ)` from marking every point at the start to the identity of
-the marked space; it does not move the point `u` of `M x y`. -/
+/-- The homotopy $`((u, \tau), t) \mapsto (u, t \tau)` from marking every point at the start to the
+identity of the marked space; it does not move the point $`u` of {lean}`M x y`. -/
 private def markedSpaceContraction (x y : P) :
     ((markStart e x y).comp (forgetMark e x y)).Homotopy (ContinuousMap.id (markedSpace e x y))
     where
@@ -336,10 +352,10 @@ private theorem cubicalChainDifferential_markedHomotopySum
     smul_sub, Finset.sum_sub_distrib, hA, hB, hC, hσ, hε, Units.neg_smul, Finset.sum_neg_distrib]
   abel
 
-/-- Forgetting the mark pushes the right-hand side of the marked homotopy equation to zero, once
-it pushes the chains of smaller index difference to zero: marking at an end and then forgetting the
-mark is the identity, and forgetting the mark after a composition map of the marked spaces is `ι`
-after forgetting the mark of the marked piece, both by definition. -/
+/-- Forgetting the mark pushes the right-hand side of the marked homotopy equation to zero, once it
+pushes the chains of smaller index difference to zero: marking at an end and then forgetting the
+mark is the identity, and forgetting the mark after a composition map of the marked spaces is
+{lean}`ι` after forgetting the mark of the marked piece, both by definition. -/
 private theorem cubicalChainSumMap_forgetMark_markedHomotopySum
     {η : ∀ x y, normalizedCubicalChainAlgebra (markedSpace e x y) R} {x y : P}
     (hd : ∀ x' y', ind y - ind x < ind y' - ind x' →
@@ -361,8 +377,8 @@ private theorem cubicalChainSumMap_forgetMark_markedHomotopySum
       (fun z hz ↦ hd z y (by omega)) fun z hz ↦ hd x z (by omega)]
   simp [continuationChainSum_def]
 
-/-- **Marked homotopies exist**: every twisting chain system for associative composition maps has
-a marked homotopy, with no condition on the spaces `M x y`. -/
+/-- *Marked homotopies exist*: every twisting chain system for associative composition maps has
+a marked homotopy, with no condition on the spaces $`M(x, y)`. -/
 theorem nonempty_markedHomotopy
     (hι : ∀ x w z y (a : M x w) (b : M w z) (c : M z y),
       ι x z y (ι x w z (a, b), c) = ι x w y (a, ι w z y (b, c))) :
@@ -423,9 +439,10 @@ theorem length_eq_add_of_eq_trans (x z y : P) (u : M x z) (v : M z y) :
     (e x y (ι x z y (u, v))).length = (e x z u).length + (e z y v).length := by
   rw [he, MoorePath.length_trans]
 
-/-- **The evaluation of the marked spaces into Moore loops**: a point `u` of `M x y` marked at
-time `τ` goes to the Moore loop at `x₀` that follows `θ₀ ∘ e x y u` up to time `τ`, then the
-track `t ↦ H (t, e x y u τ)` of the homotopy, then `θ₁ ∘ e x y u` from time `τ` on. -/
+/-- *The evaluation of the marked spaces into Moore loops*: a point $`u` of {lean}`M x y` marked at
+time $`\tau` goes to the Moore loop at {lean}`x₀` that follows $`\theta_0 \circ e x y u` up to time
+$`\tau`, then the track $`t \mapsto H(t, e(x, y, u, \tau))` of the homotopy, then
+$`\theta_1 \circ e x y u` from time $`\tau` on. -/
 def markedLoopEvaluation (x y : P) : C(markedSpace e x y, MooreLoopSpace X x₀) where
   toFun p := ⟨(e x y p.val.1).mapSplit H p.val.2, by simp [he₀, hθ₀], by simp [he₁, hθ₁]⟩
   continuous_toFun := MooreLoopSpace.isEmbedding_toMoorePath.continuous_iff.2 <| by
@@ -441,8 +458,8 @@ theorem toMoorePath_markedLoopEvaluation (x y : P) (p : markedSpace e x y) :
 
 include he
 
-/-- **The evaluation of a mark on the second piece**: it is the loop of the first piece mapped by
-`θ₀`, followed by the evaluation of the marked second piece. -/
+/-- *The evaluation of a mark on the second piece*: it is the loop of the first piece mapped by
+{lean}`θ₀`, followed by the evaluation of the marked second piece. -/
 theorem markedLoopEvaluation_markedLeft (x z y : P) (u : M x z) (v : markedSpace e z y) :
     markedLoopEvaluation he₀ he₁ hθ₀ hθ₁ H x y
         (markedLeft (length_eq_add_of_eq_trans he₀ he₁ he) x z y (u, v)) =
@@ -450,8 +467,8 @@ theorem markedLoopEvaluation_markedLeft (x z y : P) (u : M x z) (v : markedSpace
   MooreLoopSpace.ext <| by
     simp [he, MoorePath.mapSplit_trans_length_add, MooreLoopSpace.toMoorePath_mul]
 
-/-- **The evaluation of a mark on the first piece**: it is the evaluation of the marked first
-piece, followed by the loop of the second piece mapped by `θ₁`. -/
+/-- *The evaluation of a mark on the first piece*: it is the evaluation of the marked first
+piece, followed by the loop of the second piece mapped by {lean}`θ₁`. -/
 theorem markedLoopEvaluation_markedRight (x z y : P) (u : markedSpace e x z) (v : M z y) :
     markedLoopEvaluation he₀ he₁ hθ₀ hθ₁ H x y
         (markedRight (length_eq_add_of_eq_trans he₀ he₁ he) x z y (u, v)) =
@@ -461,16 +478,16 @@ theorem markedLoopEvaluation_markedRight (x z y : P) (u : markedSpace e x z) (v 
       MooreLoopSpace.toMoorePath_mul]
 
 omit he in
-/-- **The evaluation of a point marked at the start** is the track of the homotopy at `c x`,
-followed by the loop of the point mapped by `θ₁`. -/
+/-- *The evaluation of a point marked at the start* is the track of the homotopy at {lean}`c x`,
+followed by the loop of the point mapped by {lean}`θ₁`. -/
 theorem markedLoopEvaluation_markStart (x y : P) (u : M x y) :
     markedLoopEvaluation he₀ he₁ hθ₀ hθ₁ H x y (markStart e x y u) =
       H.mooreTrackLoop (hθ₀ x) (hθ₁ x) * mooreLoopEvaluation he₀ he₁ hθ₁ x y u :=
   MooreLoopSpace.ext <| by simp [he₀]
 
 omit he in
-/-- **The evaluation of a point marked at the end** is the loop of the point mapped by `θ₀`,
-followed by the track of the homotopy at `c y`. -/
+/-- *The evaluation of a point marked at the end* is the loop of the point mapped by {lean}`θ₀`,
+followed by the track of the homotopy at {lean}`c y`. -/
 theorem markedLoopEvaluation_markEnd (x y : P) (u : M x y) :
     markedLoopEvaluation he₀ he₁ hθ₀ hθ₁ H x y (markEnd e x y u) =
       mooreLoopEvaluation he₀ he₁ hθ₀ x y u * H.mooreTrackLoop (hθ₀ y) (hθ₁ y) :=
@@ -486,9 +503,9 @@ variable {X' : Type*} [TopologicalSpace X'] {x₁ : X'} (g : C(X, X')) (hg : g x
 
 omit he in
 include hH in
-/-- **The evaluation of the marked spaces is natural in the target**: if the homotopy `H'` is `H`
-followed by `g`, evaluating the marked spaces through `H'` is evaluating them through `H` and then
-applying `Ωg`. -/
+/-- *The evaluation of the marked spaces is natural in the target*: if the homotopy {lean}`H'` is
+{lean}`H` followed by {lean}`g`, evaluating the marked spaces through {lean}`H'` is evaluating them
+through {lean}`H` and then applying $`\Omega g`. -/
 theorem markedLoopEvaluation_comp (x y : P) :
     markedLoopEvaluation he₀ he₁ hθ₀' hθ₁' H' x y =
       (MooreLoopSpace.map g hg).toContinuousMap.comp
@@ -505,11 +522,12 @@ namespace TwistingChainSystem.MarkedHomotopy
 variable [Fintype P] [DecidableEq P] {ind : P → ℤ} {R : Type*} [CommRing R]
   {S : TwistingChainSystem ind ι R}
 
-/-- **The continuation cocycle of a homotopy of collapse maps.** Let `T` be a marked homotopy of
-the twisting chain system `S`. The point chains `[γ_x]` of the tracks `γ_x` of the homotopy `H` at
-the points `c x` on the diagonal, plus the push-forwards of the chains of `T` along the evaluation
-of the marked spaces, which switches from `θ₀` to `θ₁` at the mark through `H`, form a continuation
-cocycle from the twisting cocycle of `S` over the Moore loops for `θ₀` to the one for `θ₁`. -/
+/-- *The continuation cocycle of a homotopy of collapse maps.* Let {lean}`T` be a marked homotopy of
+the twisting chain system {lean}`S`. The point chains $`[\gamma_x]` of the tracks $`\gamma_x` of the
+homotopy {lean}`H` at the points $`c(x)` on the diagonal, plus the push-forwards of the chains of
+{lean}`T` along the evaluation of the marked spaces, which switches from {lean}`θ₀` to {lean}`θ₁` at
+the mark through {lean}`H`, form a continuation cocycle from the twisting cocycle of {lean}`S` over
+the Moore loops for {lean}`θ₀` to the one for {lean}`θ₁`. -/
 def mooreHomotopyCocycle (T : S.MarkedHomotopy (length_eq_add_of_eq_trans he₀ he₁ he)) :
     ContinuationCocycle (S.mooreTwistingCocycle he₀ he₁ hθ₀ he)
       (S.mooreTwistingCocycle he₀ he₁ hθ₁ he) where
@@ -566,7 +584,7 @@ def mooreHomotopyCocycle (T : S.MarkedHomotopy (length_eq_add_of_eq_trans he₀ 
     abel
 
 /-- The entries of the continuation cocycle of a homotopy of collapse maps: the point chain of the
-track at `c x` on the diagonal, plus the push-forward of the chain of the marked homotopy. -/
+track at {lean}`c x` on the diagonal, plus the push-forward of the chain of the marked homotopy. -/
 @[simp]
 theorem mooreHomotopyCocycle_ν (T : S.MarkedHomotopy (length_eq_add_of_eq_trans he₀ he₁ he))
     (x y : P) :

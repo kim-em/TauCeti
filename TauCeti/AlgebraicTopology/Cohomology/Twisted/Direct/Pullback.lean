@@ -9,35 +9,38 @@ public import Mathlib.Algebra.Homology.QuasiIso
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Basic
 public import TauCeti.Logic.Function.Extend
 import TauCeti.AlgebraicTopology.SimplicialSet.TopAdj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of singular cochains with local coefficients
 
-A continuous map `f : X ⟶ Y` pulls a cochain valued in a local system `L` on `Y` back to a
-cochain valued in `f^* L` on `X`. Its value on a simplex `σ` is the original value on `f ∘ σ`.
-Inverse vertex transport commutes with this operation, so it defines a map of cosimplicial
-modules, cochain complexes, and cohomology groups. These maps respect identities, composition,
-and coefficient maps, using the canonical identifications of pullback systems.
+A continuous map $`f : X \longrightarrow Y` pulls a cochain valued in a local system $`L` on $`Y`
+back to a cochain valued in $`f^* L` on $`X`. Its value on a simplex $`\sigma` is the original value
+on $`f \circ \sigma`. Inverse vertex transport commutes with this operation, so it defines a map of
+cosimplicial modules, cochain complexes, and cohomology groups. These maps respect identities,
+composition, and coefficient maps, using the canonical identifications of pullback systems.
 
-For subsets `A ⊆ B` of a space, pullback along the inclusion followed by the identification of
-the two restrictions of `L` to `A` restricts cochains from `B` to `A`
-(`TauCeti.LocalCoefficientSystem.subsetCochainComplexPullback`), surjectively in every degree. A
-cochain restricting to zero on `A` pulls back to zero along every map with range in `A`
-(`TauCeti.LocalCoefficientSystem.cochainComplexPullback_f_eq_zero_of_range_subset`), so it
-restricts to zero on `A` exactly when its restriction to `B` does so on the trace of `A` in `B`
-(`TauCeti.LocalCoefficientSystem.cochainComplexPullback_f_eq_zero_iff_of_subset`).
+For subsets $`A \subseteq B` of a space, pullback along the inclusion followed by the identification
+of the two restrictions of $`L` to $`A` restricts cochains from $`B` to $`A`
+({forward}`TauCeti.LocalCoefficientSystem.subsetCochainComplexPullback`), surjectively in every
+degree. A cochain restricting to zero on $`A` pulls back to zero along every map with range in $`A`
+({forward}`TauCeti.LocalCoefficientSystem.cochainComplexPullback_f_eq_zero_of_range_subset`), so it
+restricts to zero on $`A` exactly when its restriction to $`B` does so on the trace of $`A` in $`B`
+({forward}`TauCeti.LocalCoefficientSystem.cochainComplexPullback_f_eq_zero_iff_of_subset`).
 
-Pullback commutes with restricting scalars to `ℤ`
-(`TauCeti.LocalCoefficientSystem.forgetCochains_map_cochainComplexPullback`).
+Pullback commutes with restricting scalars to $`\mathbb{Z}`
+({forward}`TauCeti.LocalCoefficientSystem.forgetCochains_map_cochainComplexPullback`).
 
-These are cochains valued in `L` itself, not in its dual. In particular, pullback to a covering
+These are cochains valued in $`L` itself, not in its dual. In particular, pullback to a covering
 space can be followed by a trivialization of the pulled-back system to compare local cochains
 on the base with cochains on the cover.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.H.
-* K. S. Brown, *Cohomology of Groups*, Springer, 1982, Sections II.4 and III.1.
+* A. Hatcher, _Algebraic Topology_, Section 3.H.
+* K. S. Brown, _Cohomology of Groups_, Springer, 1982, Sections II.4 and III.1.
 -/
 
 public section
@@ -154,8 +157,8 @@ lemma cochainComplexPullback_comp_f (g : Y ⟶ Z) (L : LocalCoefficientSystem.{u
   HomologicalComplex.congr_hom (cochainComplexPullback_comp f g L) n
 
 variable {f} in
-/-- Restricting cochains along `g` and then along `f` is restricting them along a map `h` equal to
-`f ≫ g`, read in the coefficients pulled back along `h`. -/
+/-- Restricting cochains along {lean}`g` and then along {lean}`f` is restricting them along a map
+{lean}`h` equal to $`f \gg g`, read in the coefficients pulled back along {lean}`h`. -/
 lemma cochainComplexPullback_comp_eqToHom {g : Y ⟶ Z} {h : X ⟶ Z} (hfg : f ≫ g = h)
     (L : LocalCoefficientSystem.{u, v, w} R Z)
     (e : (pullback f.hom).obj ((pullback g.hom).obj L) = (pullback h.hom).obj L) :
@@ -167,8 +170,8 @@ lemma cochainComplexPullback_comp_eqToHom {g : Y ⟶ Z} {h : X ⟶ Z} (hfg : f �
     cochainComplexCoefficientMap_id, Category.comp_id]
 
 variable {f} in
-/-- A cochain restricting to zero along `g` restricts to zero along every map `h` equal to the
-composite `f ≫ g`. -/
+/-- A cochain restricting to zero along {lean}`g` restricts to zero along every map {lean}`h` equal
+to the composite $`f \gg g`. -/
 theorem cochainComplexPullback_comp_f_eq_zero {g : Y ⟶ Z} {h : X ⟶ Z} (hfg : f ≫ g = h)
     (L : LocalCoefficientSystem.{u, v, w} R Z) {n : ℕ} {c : (cochainComplex L).X n}
     (hc : (cochainComplexPullback g L).f n c = 0) :
@@ -181,7 +184,7 @@ theorem cochainComplexPullback_comp_f_eq_zero {g : Y ⟶ Z} {h : X ⟶ Z} (hfg :
       (e.trans (map_zero _).symm)
 
 /-- Pullback of cochains along a monomorphism is surjective in every degree: a cochain on the
-simplices of `X` extends by zero to the other simplices of `Y`. -/
+simplices of {lean}`X` extends by zero to the other simplices of {lean}`Y`. -/
 theorem cochainComplexPullback_f_surjective [Mono f] (n : ℕ) :
     Function.Surjective ((cochainComplexPullback f L).f n) := by
   intro c
@@ -242,9 +245,10 @@ section Subset
 
 variable {X : TopCat.{v}} (L : LocalCoefficientSystem.{u, v, w} R X) {A B : Set X}
 
-/-- The restriction of cochains with values in `L` from a subset `B` of `X` to a subset `A ⊆ B`,
-with `L` restricted to `B` and to `A`: pullback along the inclusion of `A` into `B`, followed by
-the identification of the two restrictions of `L` to `A`. -/
+/-- The restriction of cochains with values in {lean}`L` from a subset {lean}`B` of {lean}`X` to a
+subset $`A \subseteq B`, with {lean}`L` restricted to {lean}`B` and to {lean}`A`: pullback along the
+inclusion of {lean}`A` into {lean}`B`, followed by the identification of the two restrictions of
+{lean}`L` to {lean}`A`. -/
 def subsetCochainComplexPullback (h : A ⊆ B) :
     ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L).cochainComplex ⟶
       ((pullback (X := TopCat.of ↥A) (ContinuousMap.subtypeVal A)).obj L).cochainComplex :=
@@ -253,7 +257,7 @@ def subsetCochainComplexPullback (h : A ⊆ B) :
       ((pullbackCompIso (TopCat.ofHom (ContinuousMap.inclusion h)).hom
         (TopCat.ofHom (ContinuousMap.subtypeVal B)).hom).inv.app L)
 
-/-- Restricting a cochain from `B` to `A ⊆ B` evaluates it on the image simplex. -/
+/-- Restricting a cochain from {lean}`B` to $`A \subseteq B` evaluates it on the image simplex. -/
 @[simp↓]
 lemma subsetCochainComplexPullback_eval (h : A ⊆ B) (n : ℕ)
     (c : ((pullback (X := TopCat.of ↥B) (ContinuousMap.subtypeVal B)).obj L).cochainComplex.X n)
@@ -266,7 +270,8 @@ lemma subsetCochainComplexPullback_eval (h : A ⊆ B) (n : ℕ)
   rw [pullbackCompIso_inv_app_app]
   exact cochainComplexPullback_eval _ _ n c σ
 
-/-- Restricting cochains from `X` to `B` and then to `A ⊆ B` is restricting them to `A`. -/
+/-- Restricting cochains from {lean}`X` to {lean}`B` and then to $`A \subseteq B` is restricting
+them to {lean}`A`. -/
 @[reassoc (attr := simp)]
 lemma cochainComplexPullback_comp_subsetCochainComplexPullback (h : A ⊆ B) :
     cochainComplexPullback (TopCat.ofHom (ContinuousMap.subtypeVal B)) L ≫
@@ -278,8 +283,8 @@ lemma cochainComplexPullback_comp_subsetCochainComplexPullback (h : A ⊆ B) :
   exact (cochainComplexPullback_eval (TopCat.ofHom (ContinuousMap.subtypeVal B)) L n c _).trans
     (cochainComplexPullback_eval (TopCat.ofHom (ContinuousMap.subtypeVal A)) L n c σ).symm
 
-/-- Restriction from `B` to `A ⊆ B` is surjective in every degree: a cochain of `A` extends by zero
-to the simplices of `B` that do not lie in `A`. -/
+/-- Restriction from {lean}`B` to $`A \subseteq B` is surjective in every degree: a cochain of
+{lean}`A` extends by zero to the simplices of {lean}`B` that do not lie in {lean}`A`. -/
 instance epi_subsetCochainComplexPullback (h : A ⊆ B) : Epi (subsetCochainComplexPullback L h) := by
   have : Mono (TopCat.ofHom (ContinuousMap.inclusion h)) :=
     (TopCat.mono_iff_injective _).2 (Set.inclusion_injective h)
@@ -288,9 +293,10 @@ instance epi_subsetCochainComplexPullback (h : A ⊆ B) : Epi (subsetCochainComp
       ((pullbackCompIso (TopCat.ofHom (ContinuousMap.inclusion h)).hom
         (TopCat.ofHom (ContinuousMap.subtypeVal B)).hom).app L).symm).isIso_hom)
 
-/-- **A cochain vanishing on `A` vanishes along every map into `A`**: if a cochain of `X` with
-values in `L` restricts to zero on `A`, then it pulls back to zero along every map `g : Y ⟶ X`
-whose range lies in `A`, since `g` sends every singular simplex of `Y` to a simplex of `A`. -/
+/-- *A cochain vanishing on {lean}`A` vanishes along every map into {lean}`A`*: if a cochain of
+{lean}`X` with values in {lean}`L` restricts to zero on {lean}`A`, then it pulls back to zero along
+every map $`g : Y \longrightarrow X` whose range lies in {lean}`A`, since {lean}`g` sends every
+singular simplex of {lean}`Y` to a simplex of {lean}`A`. -/
 theorem cochainComplexPullback_f_eq_zero_of_range_subset {Y : TopCat.{v}} {g : Y ⟶ X}
     (hg : Set.range g ⊆ A) {n : ℕ} {c : L.cochainComplex.X n}
     (hc : (cochainComplexPullback (TopCat.ofHom (ContinuousMap.subtypeVal A)) L).f n c = 0) :
@@ -309,9 +315,9 @@ theorem cochainComplexPullback_f_eq_zero_of_range_subset {Y : TopCat.{v}} {g : Y
   rw [cochainComplexPullback_eval, h₀, map_zero]
   rfl
 
-/-- **Vanishing on `A` seen from a subset containing it**: for `A ⊆ B`, a cochain of `X` with
-values in `L` restricts to zero on `A` exactly when its restriction to `B` restricts to zero on the
-trace `B ∩ A` of `A` in `B`. -/
+/-- *Vanishing on {lean}`A` seen from a subset containing it*: for $`A \subseteq B`, a cochain of
+{lean}`X` with values in {lean}`L` restricts to zero on {lean}`A` exactly when its restriction to
+{lean}`B` restricts to zero on the trace $`B \cap A` of {lean}`A` in {lean}`B`. -/
 theorem cochainComplexPullback_f_eq_zero_iff_of_subset (h : A ⊆ B) {n : ℕ}
     (c : L.cochainComplex.X n) :
     (cochainComplexPullback (TopCat.ofHom (ContinuousMap.subtypeVal A)) L).f n c = 0 ↔
@@ -340,8 +346,8 @@ end Subset
 
 section RestrictScalars
 
-/-- Forgetting the `R`-module structure, pullback of cochains with values in `L` is pullback of
-cochains with values in `L` regarded as a local system of abelian groups. -/
+/-- Forgetting the {lean}`R`-module structure, pullback of cochains with values in {lean}`L` is
+pullback of cochains with values in {lean}`L` regarded as a local system of abelian groups. -/
 lemma forgetCochains_map_cochainComplexPullback :
     (forgetCochains R).map (cochainComplexPullback f L) =
       (forgetCochainsIso L).hom ≫ cochainComplexPullback f (restrictScalarsInt L) ≫

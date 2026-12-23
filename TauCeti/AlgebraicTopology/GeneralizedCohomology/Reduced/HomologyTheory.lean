@@ -9,43 +9,47 @@ public import Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products
 public import TauCeti.Algebra.Category.Grp.Products
 public import TauCeti.Algebra.Category.ModuleCat.Products
 public import TauCeti.AlgebraicTopology.GeneralizedCohomology.Reduced.CohomologyTheory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced homology theories on pointed CW complexes
 
 A reduced homology theory has covariant functors in all integer degrees. The suspension
 isomorphism raises degree by one. For any family indexed by a type in the CW carrier
-universe `u`, the inclusions into its wedge exhibit the homology of the wedge as a
+universe $`u`, the inclusions into its wedge exhibit the homology of the wedge as a
 coproduct. In particular, a class in the homology of an infinite wedge with values in
 abelian groups has finite support among the summands. No dimension axiom is imposed.
 
-For a Hausdorff CW complex `X` based at a 0-cell and a subcomplex `A` containing that
-point, the inclusion and quotient induce a sequence `Eₙ(A) → Eₙ(X) → Eₙ(X/A)` exact at
-`Eₙ(X)`. Passing to the opposite target reverses the images of these two maps.
+For a Hausdorff CW complex $`X` based at a 0-cell and a subcomplex $`A` containing that
+point, the inclusion and quotient induce a sequence $`E_n(A) \to E_n(X) \to E_n(X/A)` exact at
+$`E_n(X)`. Passing to the opposite target reverses the images of these two maps.
 
-The interface follows `TauCeti.ReducedCohomologyTheory` and the morphisms of Mathlib's
-`TopPair.HomologyPretheory`. In the opposite target the coproduct becomes a product.
-Using the *inverse* suspension isomorphism then gives a reduced cohomology theory with the
-same grading. This lets us use the cohomological vanishing results also for homology.
+The interface follows {name}`TauCeti.ReducedCohomologyTheory` and the morphisms of Mathlib's
+{name (scope := "Mathlib.AlgebraicTopology.EilenbergSteenrod")}`TopPair.HomologyPretheory`. In the
+opposite target the coproduct becomes a product. Using the _inverse_ suspension isomorphism then
+gives a reduced cohomology theory with the same grading. This lets us use the cohomological
+vanishing results also for homology.
 
-* `TauCeti.ReducedHomologyTheory.opEquiv` gives the equivalence of categories, following
-  the variance conventions of Mathlib's `CategoryTheory.ShortComplex.opEquiv`. Its degreewise
-  equivalence is `CategoryTheory.Functor.opUnopEquiv`.
-* `TauCeti.ReducedHomologyTheory.wedgeIsoDirectSum` and
-  `TauCeti.ReducedHomologyTheory.wedgeIsoDirectSumModule` give the direct-sum formula
+* {forward}`TauCeti.ReducedHomologyTheory.opEquiv` gives the equivalence of categories, following
+  the variance conventions of Mathlib's {name}`CategoryTheory.ShortComplex.opEquiv`. Its degreewise
+  equivalence is {name}`CategoryTheory.Functor.opUnopEquiv`.
+* {forward}`TauCeti.ReducedHomologyTheory.wedgeIsoDirectSum` and
+  {forward}`TauCeti.ReducedHomologyTheory.wedgeIsoDirectSumModule` give the direct-sum formula
   for abelian groups and modules, respectively. The group formula uses
-  `AddCommGrpCat.directSumCofanIsColimit`. The module formula uses
-  Mathlib's `ModuleCat.coprodIsoDirectSum` and `ModuleCat.ι_coprodIsoDirectSum_hom`.
-  The comparison sends each wedge inclusion to the linear inclusion `DirectSum.lof`
-  (`TauCeti.ReducedHomologyTheory.map_wedgeι_wedgeIsoDirectSumModule_hom`).
+  {name}`AddCommGrpCat.directSumCofanIsColimit`. The module formula uses
+  Mathlib's {name}`ModuleCat.coprodIsoDirectSum` and {name}`ModuleCat.ι_coprodIsoDirectSum_hom`.
+  The comparison sends each wedge inclusion to the linear inclusion {name}`DirectSum.lof`
+  ({forward}`TauCeti.ReducedHomologyTheory.map_wedgeι_wedgeIsoDirectSumModule_hom`).
   Its inverse sends that linear inclusion back to the map induced by the wedge inclusion
-  (`TauCeti.ReducedHomologyTheory.lof_wedgeIsoDirectSumModule_inv`), mirroring Mathlib's
-  `ModuleCat.lof_coprodIsoDirectSum_inv`.
-  Module naturality uses Tau Ceti's `ModuleCat.coprodIsoDirectSum_hom_naturality`.
+  ({forward}`TauCeti.ReducedHomologyTheory.lof_wedgeIsoDirectSumModule_inv`), mirroring Mathlib's
+  {name}`ModuleCat.lof_coprodIsoDirectSum_inv`.
+  Module naturality uses Tau Ceti's {name}`ModuleCat.coprodIsoDirectSum_hom_naturality`.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, §2.3, pp. 160–161
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, §2.3, pp. 160–161
   (reduced homology axioms).
 -/
 
@@ -64,18 +68,18 @@ open PointedCWHomotopyCat
 /-- An integer-graded reduced homology theory on pointed CW complexes, with values in a
 category with zero morphisms. For abelian groups and modules the wedge axiom gives direct sums. -/
 structure ReducedHomologyTheory (C : Type*) [Category* C] [HasZeroMorphisms C] where
-  /-- The covariant functor in degree `n`, defined on pointed homotopy classes. -/
+  /-- The covariant functor in degree {lean}`n`, defined on pointed homotopy classes. -/
   E (n : ℤ) : PointedCWHomotopyCat.{u} ⥤ C
-  /-- The natural suspension isomorphism `Eₙ(X) ≅ Eₙ₊₁(ΣX)`. -/
+  /-- The natural suspension isomorphism $`E_n(X) \cong E_{n+1}(\Sigma X)`. -/
   suspensionIso (n : ℤ) : E n ≅ reducedSuspension ⋙ E (n + 1)
-  /-- Exactness at `Eₙ(X)` of the sequence induced by `A → X → X/A`. -/
+  /-- Exactness at $`E_n(X)` of the sequence induced by $`A \to X \to X/A`. -/
   exact_pairQuotient (n : ℤ) (X : BasedTopologicalSpace.{u}) [T2Space X.carrier]
     [CWComplex (univ : Set X.carrier)] [Fact (X.basepoint ∈ skeletonLT (univ : Set X.carrier) 1)]
     (A : CWComplex.Subcomplex (univ : Set X.carrier)) (hA : X.basepoint ∈ A) :
     (ComposableArrows.mk₂ ((E n).map (ofSubcomplexι X A hA))
       ((E n).map (pairQuotientπ X A hA))).Exact
-  /-- For `ι : Type u` in the CW carrier universe, the inclusions of summands exhibit
-  `Eₙ(⋁ᵢ Xᵢ)` as the coproduct of the `Eₙ(Xᵢ)`. -/
+  /-- For {lean}`ι : Type u` in the CW carrier universe, the inclusions of summands exhibit
+  $`E_n(\bigvee_i X_i)` as the coproduct of the $`E_n(X_i)`. -/
   wedgeIsColimit (n : ℤ) {ι : Type u} (X : ι → PointedCWHomotopyCat.{u}) :
     IsColimit (Cofan.mk ((E n).obj (wedge X)) fun i ↦ (E n).map (wedgeι X i))
 
@@ -86,7 +90,7 @@ variable {C : Type*} [Category* C] [HasZeroMorphisms C]
 /-- A map of reduced homology theories is natural in each degree and respects suspension. -/
 @[ext]
 structure Hom (E F : ReducedHomologyTheory.{u} C) where
-  /-- The natural transformation in degree `n`. -/
+  /-- The natural transformation in degree {lean}`n`. -/
   hom (n : ℤ) : E.E n ⟶ F.E n
   /-- The suspension square commutes in each degree. -/
   comm (n : ℤ) : (E.suspensionIso n).hom ≫ reducedSuspension.whiskerLeft (hom (n + 1)) =
@@ -148,8 +152,8 @@ lemma isIso_iff_isIso_app (f : E ⟶ F) :
 
 /-! ### Duality with cohomology in the opposite category -/
 
-/-- A homology theory with values in `C` gives a cohomology theory with values in `Cᵒᵖ`,
-without changing the degree. -/
+/-- A homology theory with values in {lean}`C` gives a cohomology theory with values in
+$`C^{\mathrm{op}}`, without changing the degree. -/
 @[expose, simps E suspensionIso]
 def op (E : ReducedHomologyTheory.{u} C) : ReducedCohomologyTheory.{u} Cᵒᵖ where
   E n := (E.E n).op
@@ -233,7 +237,9 @@ lemma opFunctor_map_hom {E F : (ReducedHomologyTheory.{u} C)ᵒᵖ} (f : E ⟶ F
     ((opFunctor C).map f).hom n = NatTrans.op (f.unop.hom n) :=
   (rfl)
 
-/-- A cohomology-theory map `E ⟶ F` induces a homology-theory map `F.unop ⟶ E.unop`. -/
+/-- A cohomology-theory map $`E \longrightarrow F` induces a homology-theory map
+{name}`TauCeti.ReducedCohomologyTheory.unop` of $`F` to that of $`E`.
+-/
 @[expose, simps obj]
 def unopFunctor : ReducedCohomologyTheory.{u} Cᵒᵖ ⥤ (ReducedHomologyTheory.{u} C)ᵒᵖ where
   obj E := Opposite.op E.unop
@@ -362,7 +368,7 @@ lemma isZero_obj_of_subsingleton (n : ℤ) (X : BasedTopologicalSpace.{u})
     IsZero ((E.E n).obj (of X hX)) :=
   (E.op.isZero_obj_of_subsingleton n X hX).unop
 
-/-- Each degree preserves coproducts indexed by types in the CW carrier universe `u`,
+/-- Each degree preserves coproducts indexed by types in the CW carrier universe $`u`,
 independently of the choice of coproduct cocone. -/
 instance (n : ℤ) {ι : Type u} : PreservesColimitsOfShape (Discrete ι) (E.E n) := by
   have (X : ι → PointedCWHomotopyCat.{u}) : PreservesColimit (Discrete.functor X) (E.E n) :=
@@ -396,8 +402,8 @@ lemma inj_wedgeIsoCofan_inv (i : ι) :
 variable {F : ReducedHomologyTheory.{u} C} {m : ℤ} {Y : ι → PointedCWHomotopyCat.{u}}
   {d : Cofan (fun i ↦ (F.E m).obj (Y i))}
 
-/-- A morphism that acts on the wedge inclusions by `φ` corresponds to the coproduct of `φ`.
-This applies both to transformations of degree functors and to maps of wedges. -/
+/-- A morphism that acts on the wedge inclusions by {lean}`φ` corresponds to the coproduct of
+{lean}`φ`. This applies both to transformations of degree functors and to maps of wedges. -/
 @[reassoc]
 lemma wedgeIsoCofan_hom_naturality (hd : IsColimit d)
     (g : (E.E n).obj (wedge X) ⟶ (F.E m).obj (wedge Y))
@@ -422,13 +428,13 @@ variable {R : Type*} [Ring R] (H : ReducedHomologyTheory.{u} (ModuleCat.{max u v
   (n : ℤ) {ι : Type u} (X : ι → PointedCWHomotopyCat.{u})
 
 open Classical in
-/-- The homology of a wedge is the direct sum of the homology modules of its summands.
-The maps induced by the wedge inclusions correspond to the linear inclusions `DirectSum.lof`. -/
+/-- The homology of a wedge is the direct sum of the homology modules of its summands. The maps
+induced by the wedge inclusions correspond to the linear inclusions {name}`DirectSum.lof`. -/
 def wedgeIsoDirectSumModule :
     (H.E n).obj (wedge X) ≅ ModuleCat.of R (⨁ i, (H.E n).obj (X i)) :=
   H.wedgeIsoCofan n X (coproductIsCoproduct _) ≪≫ ModuleCat.coprodIsoDirectSum _
 
-/-- The map from the `i`-th summand becomes the `i`-th linear inclusion. -/
+/-- The map from the {lean}`i`-th summand becomes the {lean}`i`-th linear inclusion. -/
 @[reassoc (attr := simp)]
 lemma map_wedgeι_wedgeIsoDirectSumModule_hom [d : DecidableEq ι] (i : ι) :
     (H.E n).map (wedgeι X i) ≫ (H.wedgeIsoDirectSumModule n X).hom =
@@ -487,13 +493,13 @@ variable (H : ReducedHomologyTheory.{u} AddCommGrpCat.{max u v})
   (n : ℤ) {ι : Type u} (X : ι → PointedCWHomotopyCat.{u})
 
 open Classical in
-/-- The homology of a wedge is the direct sum of the homology groups of its summands.
-The maps induced by the wedge inclusions correspond to the additive inclusions `DirectSum.of`. -/
+/-- The homology of a wedge is the direct sum of the homology groups of its summands. The maps
+induced by the wedge inclusions correspond to the additive inclusions {name}`DirectSum.of`. -/
 def wedgeIsoDirectSum :
     (H.E n).obj (wedge X) ≅ AddCommGrpCat.of (⨁ i, (H.E n).obj (X i)) :=
   H.wedgeIsoCofan n X (AddCommGrpCat.directSumCofanIsColimit _)
 
-/-- The map from the `i`-th summand becomes the `i`-th additive inclusion. -/
+/-- The map from the {lean}`i`-th summand becomes the {lean}`i`-th additive inclusion. -/
 @[reassoc (attr := simp)]
 lemma map_wedgeι_wedgeIsoDirectSum_hom [d : DecidableEq ι] (i : ι) :
     (H.E n).map (wedgeι X i) ≫ (H.wedgeIsoDirectSum n X).hom =

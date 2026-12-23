@@ -6,38 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicTopology.DGLocalSystem.CellResolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brown's resolution criterion depends only on the class of the attaching cycle
 
-Let `x` be an `n`-cycle of the chains `C_*(Ω_b B; R)` on the Moore loops, and
-`TauCeti.cycleCellCocycle R n x` the cocycle of an `(n + 1)`-cell attached along it, with free
-module `K = C_*(Ω_b B; R) e₀ ⊕ C_*(Ω_b B; R) e₁` and `D e₁ = x e₀`. Its augmentation is a
-quasi-isomorphism onto `R` as soon as right multiplication by `x` is injective on homology and every
-cycle of augmentation zero is a right multiple of `x` up to a boundary
-(`TauCeti.exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`).
+Let $`x` be an $`n`-cycle of the chains $`C_*(\Omega_b B; R)` on the Moore loops, and
+$`\operatorname{cycleCellCocycle}(R, n, x)` the cocycle of an $`(n + 1)`-cell attached along it,
+with free module $`K = C_*(\Omega_b B; R) e_0 \oplus C_*(\Omega_b B; R) e_1` and $`D e_1 = x e_0`.
+Its augmentation is a quasi-isomorphism onto $`R` as soon as right multiplication by $`x` is
+injective on homology and every cycle of augmentation zero is a right multiple of $`x` up to a
+boundary ({name}`TauCeti.exists_cycleCellCocycle_differential_eq_of_loopCellAugmentation_eq_zero`).
 
-These two conditions only see the homology class of `x` up to a unit: they hold for every cycle
-`x' = a x + d y` with `a` a unit of `R` as soon as they hold for `x`. The product of a cycle `β`
-with the boundary `d y` is a boundary (`TauCeti.IsDGLeftModule.smul_mem_range_of_map_eq_zero`), so
-`β x'` and `a β x` differ by a boundary. So the module of the cell attached along `x'` is again a
-resolution of `R` (`TauCeti.exists_cycleCellCocycle_differential_eq_of_eq_smul_add`).
+These two conditions only see the homology class of $`x` up to a unit: they hold for every cycle
+$`x' = a x + d y` with $`a` a unit of $`R` as soon as they hold for $`x`. The product of a cycle
+$`\beta` with the boundary $`d y` is a boundary
+({name}`TauCeti.IsDGLeftModule.smul_mem_range_of_map_eq_zero`), so $`\beta x'` and $`a \beta x`
+differ by a boundary. So the module of the cell attached along $`x'` is again a resolution of $`R`
+({forward}`TauCeti.exists_cycleCellCocycle_differential_eq_of_eq_smul_add`).
 
 This is how a twisting cocycle on two generators whose entry is only known up to homology is
-compared with Brown's cocycle. For the height function on the sphere `Sⁿ` the entry of the
+compared with Brown's cocycle. For the height function on the sphere $`S^n` the entry of the
 Barraud–Cornea cocycle from the north to the south pole is the evaluation into loops of a
-fundamental cycle of the trajectory space `Sⁿ⁻¹`, while Brown's cocycle of the sphere attaches its
-top cell along the attaching cycle `TauCeti.sphereAttachingChain`.
+fundamental cycle of the trajectory space $`S^{n-1}`, while Brown's cocycle of the sphere attaches
+its top cell along the attaching cycle
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.SphereResolution")}`TauCeti.sphereAttachingChain`.
 
 ## Main results
 
-* `TauCeti.exists_cycleCellCocycle_differential_eq_of_eq_smul_add`: if the module of the cell
-  attached along `x` satisfies the resolution criterion, every cycle of augmentation zero of the
-  module of the cell attached along `a x + d y`, for a unit `a`, is a boundary.
+* {forward}`TauCeti.exists_cycleCellCocycle_differential_eq_of_eq_smul_add`: if the module of the
+  cell attached along $`x` satisfies the resolution criterion, every cycle of augmentation zero of
+  the module of the cell attached along $`a x + d y`, for a unit $`a`, is a boundary.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3–4.
 -/
@@ -48,12 +53,13 @@ namespace TauCeti
 
 variable {B : Type*} [TopologicalSpace B] {b : B} {R : Type*} [CommRing R]
 
-/-- **Brown's resolution criterion depends only on the class of the attaching cycle up to a
-unit.** Suppose that right multiplication by the cycle `x` of augmentation zero is injective on
-homology and that every cycle of augmentation zero is a right multiple of `x` by a cycle up to a
-boundary, as for the attaching cycle of a sphere. Let `x' = a x + d y` be an `n`-cycle with `a` a
-unit of `R`. Then every cycle of the free module of `TauCeti.cycleCellCocycle R n x'` whose
-augmentation vanishes is a boundary: the cell attached along `x'` also gives a resolution of `R`. -/
+/-- *Brown's resolution criterion depends only on the class of the attaching cycle up to a unit.*
+Suppose that right multiplication by the cycle {lean}`x` of augmentation zero is injective on
+homology and that every cycle of augmentation zero is a right multiple of {lean}`x` by a cycle up to
+a boundary, as for the attaching cycle of a sphere. Let $`x' = a x + d y` be an {lean}`n`-cycle with
+{lean}`a` a unit of {lean}`R`. Then every cycle of the free module of
+{lean}`TauCeti.cycleCellCocycle R n x'` whose augmentation vanishes is a boundary: the cell attached
+along {lean}`x'` also gives a resolution of {lean}`R`. -/
 theorem exists_cycleCellCocycle_differential_eq_of_eq_smul_add {x : loopChainAlgebra B b R}
     (hεx : loopChainAugmentation B b R x = 0)
     (hinj : ∀ β w : loopChainAlgebra B b R,

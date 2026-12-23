@@ -8,23 +8,28 @@ module
 public import Mathlib.Algebra.Homology.Opposite
 public import Mathlib.AlgebraicTopology.SimplicialObject.ChainHomotopy
 public import TauCeti.AlgebraicTopology.AlternatingCofaceMapComplex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cochain homotopies from simplicial homotopies of opposite cosimplicial objects
 
-A cosimplicial object `X` of a preadditive category `C` is a simplicial object `X.op` of `Cᵒᵖ`,
-and a morphism `f : X ⟶ Y` of cosimplicial objects is a morphism `NatTrans.op f : Y.op ⟶ X.op`.
-A simplicial homotopy from `NatTrans.op f` to `NatTrans.op g` therefore consists of maps
-`Y.obj ⦋n + 1⦌ ⟶ X.obj ⦋n⦌` satisfying the simplicial homotopy identities read backwards.
+A cosimplicial object $`X` of a preadditive category $`C` is a simplicial object $`X^{\mathrm{op}}`
+of $`C^{\mathrm{op}}`, and a morphism $`f : X \longrightarrow Y` of cosimplicial objects is a
+morphism $`f^{\mathrm{op}} : Y^{\mathrm{op}} \longrightarrow X^{\mathrm{op}}`. A simplicial homotopy
+from {name (full := CategoryTheory.NatTrans.op)}`NatTrans.op` $`f` to
+{name (full := CategoryTheory.NatTrans.op)}`NatTrans.op` $`g` therefore consists of maps
+$`Y([n + 1]) \longrightarrow X([n])` satisfying the simplicial homotopy identities read backwards.
 
-This file shows that such a homotopy induces a cochain homotopy between the maps that `f` and `g`
+This file shows that such a homotopy induces a cochain homotopy between the maps that $`f` and $`g`
 induce on the alternating coface map complexes
-(`CategoryTheory.SimplicialObject.Homotopy.toCochainHomotopy`), so that `f` and `g` agree on
-cohomology. It is obtained from Mathlib's chain homotopy of alternating face map complexes
-`CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy` (F. Odermatt) in `Cᵒᵖ`, through the
-opposite homotopy `Homotopy.unop`, and the identification of the alternating coface map complex
-of `X` with the opposite of the alternating face map complex of `X.op`
-(`AlgebraicTopology.alternatingCofaceMapComplexIsoUnop`).
+({forward}`CategoryTheory.SimplicialObject.Homotopy.toCochainHomotopy`), so that $`f` and $`g` agree
+on cohomology. It is obtained from Mathlib's chain homotopy of alternating face map complexes
+{name}`CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy` (F. Odermatt) in
+$`C^{\mathrm{op}}`, through the opposite homotopy {name}`Homotopy.unop`, and the identification of
+the alternating coface map complex of $`X` with the opposite of the alternating face map complex of
+$`X^{\mathrm{op}}` ({forward}`AlgebraicTopology.alternatingCofaceMapComplexIsoUnop`).
 
 This is how the singular cochains of a space with values in a local system, a cosimplicial
 module, inherit homotopy invariance from the combinatorial homotopy of singular simplices.
@@ -44,9 +49,9 @@ namespace AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C] [Preadditive C]
 
-/-- The alternating coface map complex of a cosimplicial object `X` is the opposite of the
-alternating face map complex of the simplicial object `X.op` of `Cᵒᵖ`. The components are
-identities. -/
+/-- The alternating coface map complex of a cosimplicial object {lean}`X` is the opposite of the
+alternating face map complex of the simplicial object {lean}`X.op` of $`C^{\mathrm{op}}`. The
+components are identities. -/
 def alternatingCofaceMapComplexIsoUnop (X : CosimplicialObject C) :
     (alternatingCofaceMapComplex C).obj X ≅
       ((alternatingFaceMapComplex Cᵒᵖ).obj X.op).unop :=
@@ -59,20 +64,21 @@ def alternatingCofaceMapComplexIsoUnop (X : CosimplicialObject C) :
       ((AlternatingCofaceMapComplex.d_eq_unop_d X i).symm.trans
         (alternatingCofaceMapComplex_obj_d X i).symm)
 
-/-- The components of `AlgebraicTopology.alternatingCofaceMapComplexIsoUnop` are identities. -/
+/-- The components of {name}`AlgebraicTopology.alternatingCofaceMapComplexIsoUnop` are identities.
+-/
 @[simp]
 lemma alternatingCofaceMapComplexIsoUnop_hom_f (X : CosimplicialObject C) (n : ℕ) :
     (alternatingCofaceMapComplexIsoUnop X).hom.f n = 𝟙 _ := (rfl)
 
-/-- The components of the inverse of `AlgebraicTopology.alternatingCofaceMapComplexIsoUnop` are
-identities. -/
+/-- The components of the inverse of {name}`AlgebraicTopology.alternatingCofaceMapComplexIsoUnop`
+are identities. -/
 @[simp]
 lemma alternatingCofaceMapComplexIsoUnop_inv_f (X : CosimplicialObject C) (n : ℕ) :
     (alternatingCofaceMapComplexIsoUnop X).inv.f n = 𝟙 _ := (rfl)
 
-/-- Under `AlgebraicTopology.alternatingCofaceMapComplexIsoUnop`, the map of alternating coface
-map complexes induced by `f : X ⟶ Y` is the opposite of the map of alternating face map complexes
-induced by `NatTrans.op f : Y.op ⟶ X.op`. -/
+/-- Under {name}`AlgebraicTopology.alternatingCofaceMapComplexIsoUnop`, the map of alternating
+coface map complexes induced by $`f : X \longrightarrow Y` is the opposite of the map of alternating
+face map complexes induced by {lean}`NatTrans.op f : Y.op ⟶ X.op`. -/
 lemma alternatingCofaceMapComplex_map_eq_unop {X Y : CosimplicialObject C} (f : X ⟶ Y) :
     (alternatingCofaceMapComplex C).map f =
       (alternatingCofaceMapComplexIsoUnop X).hom ≫
@@ -92,9 +98,9 @@ open AlgebraicTopology
 
 variable {C : Type u} [Category.{v} C] [Preadditive C] {X Y : CosimplicialObject C} {f g : X ⟶ Y}
 
-/-- A simplicial homotopy from `NatTrans.op f` to `NatTrans.op g`, for morphisms `f g : X ⟶ Y` of
-cosimplicial objects, induces a cochain homotopy from the map of alternating coface map complexes
-induced by `f` to the map induced by `g`. -/
+/-- A simplicial homotopy from {lean}`NatTrans.op f` to {lean}`NatTrans.op g`, for morphisms
+$`f g : X \longrightarrow Y` of cosimplicial objects, induces a cochain homotopy from the map of
+alternating coface map complexes induced by {lean}`f` to the map induced by {lean}`g`. -/
 def toCochainHomotopy (H : Homotopy (NatTrans.op f) (NatTrans.op g)) :
     _root_.Homotopy ((alternatingCofaceMapComplex C).map f)
       ((alternatingCofaceMapComplex C).map g) :=
@@ -103,9 +109,9 @@ def toCochainHomotopy (H : Homotopy (NatTrans.op f) (NatTrans.op g)) :
       (alternatingCofaceMapComplexIsoUnop X).hom).trans
         (_root_.Homotopy.ofEq (alternatingCofaceMapComplex_map_eq_unop g).symm))
 
-/-- The components of `CategoryTheory.SimplicialObject.Homotopy.toCochainHomotopy` are the
+/-- The components of {name}`CategoryTheory.SimplicialObject.Homotopy.toCochainHomotopy` are the
 opposites of the components of the chain homotopy
-`CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy` in `Cᵒᵖ`. -/
+{name}`CategoryTheory.SimplicialObject.Homotopy.toChainHomotopy` in $`C^{\mathrm{op}}`. -/
 lemma toCochainHomotopy_hom (H : Homotopy (NatTrans.op f) (NatTrans.op g)) (i j : ℕ) :
     H.toCochainHomotopy.hom i j = (H.toChainHomotopy.hom j i).unop := by
   simp only [toCochainHomotopy, _root_.Homotopy.trans_hom, _root_.Homotopy.ofEq_hom,

@@ -8,38 +8,50 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Classical.Basic
 public import TauCeti.AlgebraicTopology.FundamentalGroup.Homeomorph.Basic
 public import TauCeti.Algebra.MonoidAlgebra.MapDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of classical local systems as DG local systems
 
-For a based map `f : (X, x) → (Y, f x)` and a classical local system `L` on `Y`, the DG local
-system of the pullback `f^* L` is the pullback of the DG local system of `L`, that is, the
-restriction of scalars of the fiber `L_{f x}` along `C_*(Ωf) : C_*(Ω_x X) → C_*(Ω_{f x} Y)`.
-Both have the fiber `(f^* L)_x = L_{f x}` as carrier, in degree zero with the zero differential,
-and the two actions of `C_*(Ω_x X; R)` agree: a chain acts on `(f^* L)_x` through its degree-zero
-part in `R[π₁(X, x)]` and the monodromy of `f^* L`, which is the monodromy of `L` along `π₁(f)`,
-while it acts on the restriction through `C_*(Ωf)`, whose degree-zero part is the image under
-`π₁(f)` (`loopChainToGroupAlgebra_loopChainMap`).
+For a based map $`f : (X, x) \to (Y, f x)` and a classical local system $`L` on $`Y`, the DG local
+system of the pullback $`f^* L` is the pullback of the DG local system of $`L`, that is, the
+restriction of scalars of the fiber $`L_{f x}` along
+$`C_*(\Omega f) : C_*(\Omega_x X) \to C_*(\Omega_{f x} Y)`. Both have the fiber
+$`(f^* L)_x = L_{f x}` as carrier, in degree zero with the zero differential, and the two actions of
+$`C_*(\Omega_x X; R)` agree: a chain acts on $`(f^* L)_x` through its degree-zero part in
+$`R[\pi_1(X, x)]` and the monodromy of $`f^* L`, which is the monodromy of $`L` along $`\pi_1(f)`,
+while it acts on the restriction through $`C_*(\Omega f)`, whose degree-zero part is the image under
+$`\pi_1(f)`
+({name (full := TauCeti.loopChainToGroupAlgebra_loopChainMap)}`loopChainToGroupAlgebra_loopChainMap`).
 
 ## Main definitions
 
-* `TauCeti.classicalDGLocalSystemPullbackEquiv`: the identity of the fiber `(f^* L)_x = L_{f x}`,
-  as a linear equivalence over `C_*(Ω_x X; R)ᵐᵒᵖ` onto the restricted fiber.
-* `TauCeti.classicalDGLocalSystemPullbackIso`: the isomorphism
-  `classicalDGLocalSystem x (f^* L) ≅ (DGLocalSystem.pullback R f rfl).obj
-  (classicalDGLocalSystem (f x) L)`, the identity on the underlying fiber.
-* `TauCeti.classicalDGLocalSystemPullbackIsoOfEq`: the same for a basepoint equation `f x = y`.
-* `TauCeti.classicalDGLocalSystemFunctorPullbackIso`: the naturality of
-  `classicalDGLocalSystemPullbackIsoOfEq` in `L`, as an isomorphism
-  of functors `f^* ⋙ classicalDGLocalSystemFunctor R x ≅
-  classicalDGLocalSystemFunctor R y ⋙ DGLocalSystem.pullback R f hf` for `hf : f x = y`.
+* {forward}`TauCeti.classicalDGLocalSystemPullbackEquiv`: the identity of the fiber
+  $`(f^* L)_x = L_{f x}`, as a linear equivalence over $`C_*(\Omega_x X; R)^{\mathrm{op}}` onto the
+  restricted fiber.
+* {forward}`TauCeti.classicalDGLocalSystemPullbackIso`: the isomorphism
+  $`\operatorname{classicalDGLocalSystem}(x, f^* L) \cong
+  (\operatorname{DGLocalSystem.pullback}(R, f, \mathrm{rfl}))
+  (\operatorname{classicalDGLocalSystem}(f(x), L))`,
+  the identity on the underlying fiber.
+* {forward}`TauCeti.classicalDGLocalSystemPullbackIsoOfEq`: the same for a basepoint equation
+  $`f(x) = y`.
+* {forward}`TauCeti.classicalDGLocalSystemFunctorPullbackIso`: the naturality of
+  {forward (full := TauCeti.classicalDGLocalSystemPullbackIsoOfEq)}`classicalDGLocalSystemPullbackIsoOfEq`
+  in $`L`, as an isomorphism of functors
+  $`f^* \ggg \operatorname{classicalDGLocalSystemFunctor}(R, x) \cong
+  \operatorname{classicalDGLocalSystemFunctor}(R, y) \ggg
+  \operatorname{DGLocalSystem.pullback}(R, f, \mathit{hf})`
+  for $`\mathit{hf} : f(x) = y`.
 
 ## Main results
 
-* `TauCeti.classicalAction_pullback`: the action of a chain on the fiber of `f^* L` is the action
-  of its image under `C_*(Ωf)` on the fiber of `L`.
-* `TauCeti.classicalDGLocalSystemPullbackIsoOfEq_hom_naturality`: naturality of the pullback
-  isomorphism in the local system, for any basepoint equation `f x = y`.
+* {forward}`TauCeti.classicalAction_pullback`: the action of a chain on the fiber of $`f^* L` is the
+  action of its image under $`C_*(\Omega f)` on the fiber of $`L`.
+* {forward}`TauCeti.classicalDGLocalSystemPullbackIsoOfEq_hom_naturality`: naturality of the
+  pullback isomorphism in the local system, for any basepoint equation $`f(x) = y`.
 
 ## References
 
@@ -47,7 +59,7 @@ while it acts on the restriction through `C_*(Ωf)`, whose degree-zero part is t
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 2 and 7.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Floer homology with DG coefficients.
   Applications to cotangent bundles*, arXiv:2404.07953, §1.4, Definition 1.8.
-* G. W. Whitehead, *Elements of Homotopy Theory*, Graduate Texts in Mathematics 61, Springer,
+* G. W. Whitehead, _Elements of Homotopy Theory_, Graduate Texts in Mathematics 61, Springer,
   1978, Chapter VI, Section 1 ("Bundles of Groups": local systems and their pullbacks).
 -/
 
@@ -63,8 +75,8 @@ universe u w
 
 variable {R : Type u} [CommRing R] {X Y : TopCat.{u}}
 
-/-- **The action on the fiber of a pullback**: a chain of `C_*(Ω_x X; R)` acts on the fiber of
-`f^* L` as its image under `C_*(Ωf)` acts on the fiber of `L` at `f x`. -/
+/-- *The action on the fiber of a pullback*: a chain of $`C_*(\Omega_x X; R)` acts on the fiber of
+$`f^* L` as its image under $`C_*(\Omega f)` acts on the fiber of {lean}`L` at {lean}`f x`. -/
 -- Not `@[simp]`: the `simpNF` linter rejects it, since `LocalCoefficientSystem.pullback_obj_obj`
 -- rewrites the fiber `(f^* L)_x` in the type of its left-hand side.
 theorem classicalAction_pullback (f : C(X, Y)) {x : X} (L : LocalCoefficientSystem.{u, u, w} R Y)
@@ -79,8 +91,8 @@ theorem classicalAction_pullback (f : C(X, Y)) {x : X} (L : LocalCoefficientSyst
       (loopChainToGroupAlgebra X x R a))) (LocalCoefficientSystem.fiberRightAction_pullback f L)
 
 variable (R) in
-/-- The fiber identification `(f^* L)_x = L_{f x}`, typed on the fiber of the pullback so that its
-characteristic lemma below can be used by `rw`. -/
+/-- The fiber identification $`(f^* L)_x = L_{f x}`, typed on the fiber of the pullback so that its
+characteristic lemma below can be used by {tactic}`rw`. -/
 private def classicalDGLocalSystemPullbackFiber (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y) :
     classicalDGLocalSystem x ((LocalCoefficientSystem.pullback (R := R) f).obj L) →
@@ -98,8 +110,9 @@ private theorem restrictScalarsEquiv_classicalDGLocalSystemPullbackFiber (f : C(
     (classicalDGLocalSystem (f x) L)).apply_symm_apply m
 
 variable (R) in
-/-- The identity of the fiber `(f^* L)_x = L_{f x}`, as a linear equivalence over the opposite of
-`C_*(Ω_x X; R)` onto the restriction of scalars of the fiber of `L` along `C_*(Ωf)`. -/
+/-- The identity of the fiber $`(f^* L)_x = L_{f x}`, as a linear equivalence over the opposite of
+$`C_*(\Omega_x X; R)` onto the restriction of scalars of the fiber of {lean}`L` along
+$`C_*(\Omega f)`. -/
 def classicalDGLocalSystemPullbackEquiv (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y) :
     classicalDGLocalSystem x ((LocalCoefficientSystem.pullback (R := R) f).obj L) ≃ₗ[
@@ -120,8 +133,8 @@ def classicalDGLocalSystemPullbackEquiv (f : C(X, Y)) (x : X)
   right_inv := (DGRightModuleCat.restrictScalarsEquiv (loopChainMap R f rfl)
     (classicalDGLocalSystem (f x) L)).symm_apply_apply
 
-/-- The underlying element of the image of `m` under `classicalDGLocalSystemPullbackEquiv` is
-`m` itself. -/
+/-- The underlying element of the image of {lean}`m` under
+{name}`classicalDGLocalSystemPullbackEquiv` is {lean}`m` itself. -/
 @[simp]
 theorem restrictScalarsEquiv_classicalDGLocalSystemPullbackEquiv (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y)
@@ -129,7 +142,7 @@ theorem restrictScalarsEquiv_classicalDGLocalSystemPullbackEquiv (f : C(X, Y)) (
     DGRightModuleCat.restrictScalarsEquiv _ _ (classicalDGLocalSystemPullbackEquiv R f x L m) = m :=
   restrictScalarsEquiv_classicalDGLocalSystemPullbackFiber f x L m
 
-/-- The inverse of `classicalDGLocalSystemPullbackEquiv` takes the underlying element. -/
+/-- The inverse of {name}`classicalDGLocalSystemPullbackEquiv` takes the underlying element. -/
 @[simp]
 theorem classicalDGLocalSystemPullbackEquiv_symm_apply (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y)
@@ -139,10 +152,10 @@ theorem classicalDGLocalSystemPullbackEquiv_symm_apply (f : C(X, Y)) (x : X)
   (rfl)
 
 variable (R) in
-/-- **The DG local system of a pullback is the pullback of the DG local system**: for a based map
-`f : (X, x) → (Y, f x)` and a local system `L` on `Y`, the identity of the fiber
-`(f^* L)_x = L_{f x}` is an isomorphism from the DG local system of `f^* L` to the restriction of
-scalars of that of `L` along `C_*(Ωf)`. -/
+/-- *The DG local system of a pullback is the pullback of the DG local system*: for a based map
+$`f : (X, x) \to (Y, f x)` and a local system {lean}`L` on {lean}`Y`, the identity of the fiber
+$`(f^* L)_x = L_{f x}` is an isomorphism from the DG local system of $`f^* L` to the restriction of
+scalars of that of {lean}`L` along $`C_*(\Omega f)`. -/
 def classicalDGLocalSystemPullbackIso (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y) :
     classicalDGLocalSystem x ((LocalCoefficientSystem.pullback (R := R) f).obj L) ≅
@@ -164,8 +177,8 @@ def classicalDGLocalSystemPullbackIso (f : C(X, Y)) (x : X)
         LinearMap.zero_apply]
       rfl))
 
-/-- The isomorphism `classicalDGLocalSystemPullbackIso` acts by
-`classicalDGLocalSystemPullbackEquiv`. -/
+/-- The isomorphism {name}`classicalDGLocalSystemPullbackIso` acts by
+{name}`classicalDGLocalSystemPullbackEquiv`. -/
 @[simp]
 theorem classicalDGLocalSystemPullbackIso_hom_apply (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y)
@@ -174,8 +187,8 @@ theorem classicalDGLocalSystemPullbackIso_hom_apply (f : C(X, Y)) (x : X)
       classicalDGLocalSystemPullbackEquiv R f x L m := by
   rw [classicalDGLocalSystemPullbackIso, DGRightModuleCat.isoMk_hom_apply]
 
-/-- The inverse of `classicalDGLocalSystemPullbackIso` acts by the inverse of
-`classicalDGLocalSystemPullbackEquiv`. -/
+/-- The inverse of {name}`classicalDGLocalSystemPullbackIso` acts by the inverse of
+{name}`classicalDGLocalSystemPullbackEquiv`. -/
 @[simp]
 theorem classicalDGLocalSystemPullbackIso_inv_apply (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y)
@@ -185,8 +198,8 @@ theorem classicalDGLocalSystemPullbackIso_inv_apply (f : C(X, Y)) (x : X)
   rw [classicalDGLocalSystemPullbackIso, DGRightModuleCat.isoMk_inv_apply]
 
 variable (R) in
-/-- `classicalDGLocalSystemPullbackIso` for a based map `f : (X, x) → (Y, y)` with an arbitrary
-basepoint equation `f x = y`. -/
+/-- {name}`classicalDGLocalSystemPullbackIso` for a based map $`f : (X, x) \to (Y, y)` with an
+arbitrary basepoint equation {lean}`f x = y`. -/
 def classicalDGLocalSystemPullbackIsoOfEq (f : C(X, Y)) {x : X} {y : Y} (hf : f x = y)
     (L : LocalCoefficientSystem.{u, u, w} R Y) :
     classicalDGLocalSystem x ((LocalCoefficientSystem.pullback (R := R) f).obj L) ≅
@@ -194,8 +207,8 @@ def classicalDGLocalSystemPullbackIsoOfEq (f : C(X, Y)) {x : X} {y : Y} (hf : f 
   subst hf
   exact classicalDGLocalSystemPullbackIso R f x L
 
-/-- Along the reflexivity proof, `classicalDGLocalSystemPullbackIsoOfEq` is
-`classicalDGLocalSystemPullbackIso`. -/
+/-- Along the reflexivity proof, {name}`classicalDGLocalSystemPullbackIsoOfEq` is
+{name}`classicalDGLocalSystemPullbackIso`. -/
 @[simp]
 theorem classicalDGLocalSystemPullbackIsoOfEq_rfl (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y) :
@@ -203,8 +216,8 @@ theorem classicalDGLocalSystemPullbackIsoOfEq_rfl (f : C(X, Y)) (x : X)
       classicalDGLocalSystemPullbackIso R f x L :=
   (rfl)
 
-/-- The isomorphism `classicalDGLocalSystemPullbackIso` is the identity of the underlying fiber
-`(f^* L)_x = L_{f x}`. -/
+/-- The isomorphism {name}`classicalDGLocalSystemPullbackIso` is the identity of the underlying
+fiber $`(f^* L)_x = L_{f x}`. -/
 theorem restrictScalarsEquiv_classicalDGLocalSystemPullbackIso_hom_apply (f : C(X, Y)) (x : X)
     (L : LocalCoefficientSystem.{u, u, w} R Y)
     (m : classicalDGLocalSystem x ((LocalCoefficientSystem.pullback (R := R) f).obj L)) :
@@ -213,7 +226,7 @@ theorem restrictScalarsEquiv_classicalDGLocalSystemPullbackIso_hom_apply (f : C(
   rw [classicalDGLocalSystemPullbackIso_hom_apply,
     restrictScalarsEquiv_classicalDGLocalSystemPullbackEquiv]
 
-/-- Naturality of `classicalDGLocalSystemPullbackIso` in the local system. -/
+/-- Naturality of {name}`classicalDGLocalSystemPullbackIso` in the local system. -/
 private theorem classicalDGLocalSystemPullbackIso_hom_naturality (f : C(X, Y)) (x : X)
     {L L' : LocalCoefficientSystem.{u, u, w} R Y} (φ : L ⟶ L') :
     classicalDGLocalSystemMap (x := x) ((LocalCoefficientSystem.pullback (R := R) f).map φ) ≫
@@ -241,8 +254,8 @@ private theorem classicalDGLocalSystemPullbackIso_hom_naturality (f : C(X, Y)) (
           (congrArg (classicalDGLocalSystemMap φ)
             (restrictScalarsEquiv_classicalDGLocalSystemPullbackIso_hom_apply f x L m))).symm))
 
-/-- **Naturality of `classicalDGLocalSystemPullbackIsoOfEq` in the local system**, for a based
-map `f : (X, x) → (Y, y)`. -/
+/-- *Naturality of {name}`classicalDGLocalSystemPullbackIsoOfEq` in the local system*, for a based
+map $`f : (X, x) \to (Y, y)`. -/
 theorem classicalDGLocalSystemPullbackIsoOfEq_hom_naturality (f : C(X, Y)) {x : X} {y : Y}
     (hf : f x = y) {L L' : LocalCoefficientSystem.{u, u, w} R Y} (φ : L ⟶ L') :
     classicalDGLocalSystemMap (x := x) ((LocalCoefficientSystem.pullback (R := R) f).map φ) ≫
@@ -253,17 +266,19 @@ theorem classicalDGLocalSystemPullbackIsoOfEq_hom_naturality (f : C(X, Y)) {x : 
   exact classicalDGLocalSystemPullbackIso_hom_naturality f x φ
 
 variable (R) in
-/-- **Taking DG local systems commutes with pullback**: for a based map `f : (X, x) → (Y, y)`,
-the isomorphisms `classicalDGLocalSystemPullbackIsoOfEq` form an isomorphism of functors
-`f^* ⋙ classicalDGLocalSystemFunctor R x ≅ classicalDGLocalSystemFunctor R y ⋙
-DGLocalSystem.pullback R f hf`. -/
+/-- *Taking DG local systems commutes with pullback*: for a based map $`f : (X, x) \to (Y, y)`, the
+isomorphisms {name}`classicalDGLocalSystemPullbackIsoOfEq` form an isomorphism of functors
+$`f^* \ggg \operatorname{classicalDGLocalSystemFunctor}(R, x) \cong
+\operatorname{classicalDGLocalSystemFunctor}(R, y) \ggg
+\operatorname{DGLocalSystem.pullback}(R, f, \mathit{hf})`.
+-/
 def classicalDGLocalSystemFunctorPullbackIso (f : C(X, Y)) {x : X} {y : Y} (hf : f x = y) :
     LocalCoefficientSystem.pullback (R := R) f ⋙ classicalDGLocalSystemFunctor.{u, w} R x ≅
       classicalDGLocalSystemFunctor R y ⋙ DGLocalSystem.pullback R f hf :=
   NatIso.ofComponents (classicalDGLocalSystemPullbackIsoOfEq R f hf) fun φ ↦
     classicalDGLocalSystemPullbackIsoOfEq_hom_naturality f hf φ
 
-/-- The component of `classicalDGLocalSystemFunctorPullbackIso` at `L`. -/
+/-- The component of {name}`classicalDGLocalSystemFunctorPullbackIso` at {lean}`L`. -/
 @[simp]
 theorem classicalDGLocalSystemFunctorPullbackIso_app (f : C(X, Y)) {x : X} {y : Y}
     (hf : f x = y) (L : LocalCoefficientSystem.{u, u, w} R Y) :

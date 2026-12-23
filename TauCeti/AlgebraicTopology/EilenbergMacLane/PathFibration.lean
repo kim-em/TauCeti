@@ -10,36 +10,39 @@ public import TauCeti.AlgebraicTopology.Singular.Fibration.Comparison
 import TauCeti.AlgebraicTopology.EilenbergMacLane.LoopSpace
 import TauCeti.AlgebraicTopology.Singular.Contractible
 import TauCeti.Topology.Homotopy.MappingPath.PathFibration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclic Eilenberg--Mac Lane spaces through the path fibration
 
-Let `k` be a commutative ring. A Serre fibration whose fibres are `K(G, n)` spaces induces
-isomorphisms on `k`-homology as soon as `K(G, n)` spaces have the `k`-homology of a point
-(`TauCeti.isIso_singularHomologyMap_of_isEilenbergMacLaneSpace_fiber`). This is the case of
-`TauCeti.TopCat.isIso_singularHomologyMap_of_isZero_fiber` where the fibres are
+Let $`k` be a commutative ring. A Serre fibration whose fibres are $`K(G, n)` spaces induces
+isomorphisms on $`k`-homology as soon as $`K(G, n)` spaces have the $`k`-homology of a point
+({forward}`TauCeti.isIso_singularHomologyMap_of_isEilenbergMacLaneSpace_fiber`). This is the case of
+{name}`TauCeti.TopCat.isIso_singularHomologyMap_of_isZero_fiber` where the fibres are
 Eilenberg--Mac Lane spaces; in the language of the Serre spectral sequence, its second page is
 concentrated on the bottom row, which is the homology of the base.
 
-Applied to the based path fibration `p : P → X` of a `K(A, n + 1)` space `X`, whose total space
-`P`, the paths ending at the base point, is contractible and whose fibres are homotopy equivalent
-to the loop space of `X`, a `K(A, n)` space, this gives an induction on `n`: every `K(A, n)` space,
-`n ≥ 1`, has the `k`-homology of a point as soon as every `K(A, 1)` space has
-(`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne`).
+Applied to the based path fibration $`p : P \to X` of a $`K(A, n + 1)` space $`X`, whose total space
+$`P`, the paths ending at the base point, is contractible and whose fibres are homotopy equivalent
+to the loop space of $`X`, a $`K(A, n)` space, this gives an induction on $`n`: every $`K(A, n)`
+space, $`n \ge 1`, has the $`k`-homology of a point as soon as every $`K(A, 1)` space has
+({forward}`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne`).
 No hypothesis of CW type is made on the spaces.
 
 ## Main results
 
-* `TauCeti.isIso_singularHomologyMap_of_isEilenbergMacLaneSpace_fiber`: a Serre fibration whose
-  fibres are `k`-acyclic `K(G, n)` spaces is a `k`-homology isomorphism.
-* `TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne`:
-  `K(A, n)` spaces are `k`-acyclic as soon as `K(A, 1)` spaces are.
+* {forward}`TauCeti.isIso_singularHomologyMap_of_isEilenbergMacLaneSpace_fiber`: a Serre fibration
+  whose fibres are $`k`-acyclic $`K(G, n)` spaces is a $`k`-homology isomorphism.
+* {forward}`TauCeti.IsEilenbergMacLaneSpace.subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne`:
+  $`K(A, n)` spaces are $`k`-acyclic as soon as $`K(A, 1)` spaces are.
 
 ## References
 
-* J.-P. Serre, *Groupes d'homotopie et classes de groupes abéliens*, Ann. of Math. 58 (1953),
+* J.-P. Serre, _Groupes d'homotopie et classes de groupes abéliens_, Ann. of Math. 58 (1953),
   258–294.
-* A. Hatcher, *Algebraic Topology*, Cambridge University Press, 2002, Section 4.2.
+* A. Hatcher, _Algebraic Topology_, Cambridge University Press, 2002, Section 4.2.
 -/
 
 public section
@@ -54,9 +57,9 @@ namespace TauCeti
 
 variable (k : Type u) [CommRing k]
 
-/-- **A Serre fibration with acyclic Eilenberg--Mac Lane fibres is a homology isomorphism.** A
-Serre fibration whose fibres are `K(G, n)` spaces induces isomorphisms on `k`-homology, as soon as
-`K(G, n)` spaces have no positive-degree `k`-homology. -/
+/-- *A Serre fibration with acyclic Eilenberg--Mac Lane fibres is a homology isomorphism.* A Serre
+fibration whose fibres are $`K(G, n)` spaces induces isomorphisms on {lean}`k`-homology, as soon as
+$`K(G, n)` spaces have no positive-degree {lean}`k`-homology. -/
 theorem isIso_singularHomologyMap_of_isEilenbergMacLaneSpace_fiber {G : Type u} [Group G]
     {n : ℕ} [NeZero n] {E B : _root_.TopCat.{u}} {p : E ⟶ B}
     (hp : TauCeti.TopCat.serreFibrations p)
@@ -73,8 +76,8 @@ theorem isIso_singularHomologyMap_of_isEilenbergMacLaneSpace_fiber {G : Type u} 
 
 namespace IsEilenbergMacLaneSpace
 
-/-- The induction on the degree, through the based path fibration. The degree is written `j + 1`
-so that the induction does not have to carry a `NeZero` instance. -/
+/-- The induction on the degree, through the based path fibration. The degree is written $`j + 1`
+so that the induction does not have to carry a {name}`NeZero` instance. -/
 private theorem subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne_succ {A : Type u}
     [AddCommGroup A]
     (hA : ∀ {X : Type u} [TopologicalSpace X] {x : X},
@@ -104,10 +107,10 @@ private theorem subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne_succ
       ← singularHomologyFunctor_obj_obj]
     infer_instance
 
-/-- **`K(A, n)` spaces are acyclic as soon as `K(A, 1)` spaces are.** If every `K(A, 1)` space
-has no homology in positive degrees with coefficients in a commutative ring `k`, then neither has
-any `K(A, n)` space, `n ≥ 1`. The induction goes through the based path fibration of a
-`K(A, n + 1)` space, whose total space is contractible and whose fibres are `K(A, n)` spaces. -/
+/-- *$`K(A, n)` spaces are acyclic as soon as $`K(A, 1)` spaces are.* If every $`K(A, 1)` space has
+no homology in positive degrees with coefficients in a commutative ring {lean}`k`, then neither has
+any $`K(A, n)` space, $`n \ge 1`. The induction goes through the based path fibration of a
+$`K(A, n + 1)` space, whose total space is contractible and whose fibres are $`K(A, n)` spaces. -/
 theorem subsingleton_singularHomology_of_isEilenbergMacLaneSpaceOne {A : Type u}
     [AddCommGroup A] (hA : ∀ {X : Type u} [TopologicalSpace X] {x : X},
       IsEilenbergMacLaneSpaceOne (Multiplicative A) X x →

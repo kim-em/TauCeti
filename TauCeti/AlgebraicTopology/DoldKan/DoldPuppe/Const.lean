@@ -9,26 +9,36 @@ public import TauCeti.AlgebraicTopology.DoldKan.Const
 public import TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Basic
 import TauCeti.AlgebraicTopology.ExtraDegeneracy
 import TauCeti.CategoryTheory.Functor.Const
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-zero and constant-functor comparisons for the Dold–Puppe functor
 
-This file supplements `TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Basic` with the evaluation of
-the Dold–Puppe functor `CategoryTheory.Functor.doldPuppeFunctor` on degree-zero chain complexes
-`(ChainComplex.single₀ C).obj X` and on constant functors `(Functor.const C).obj B`.
+This file supplements {module}`TauCeti.AlgebraicTopology.DoldKan.DoldPuppe.Basic` with the
+evaluation of the Dold–Puppe functor {name}`CategoryTheory.Functor.doldPuppeFunctor` on degree-zero
+chain complexes the image of $`X` under {name}`ChainComplex.single₀` for $`C` (its
+{name}`CategoryTheory.Functor.obj`) and on constant functors the image of $`B` under
+{name}`CategoryTheory.Functor.const` for $`C` (its {name}`CategoryTheory.Functor.obj`).
 
 ## Main definitions and results
 
-* `Functor.doldPuppeFunctorSingle₀HomotopyEquiv`, `Functor.doldPuppeFunctorSingle₀Hom`,
-  `Functor.doldPuppeFunctorSingle₀Inv`: degree-zero comparison sending
-  `(ChainComplex.single₀ C).obj X` to `(ChainComplex.single₀ D).obj (F.obj X)`.
-* `Functor.doldPuppeFunctorConstHomotopyEquiv`, `Functor.doldPuppeFunctorConstHom`,
-  `Functor.doldPuppeFunctorConstInv`: constant-functor comparison sending every `K`
-  (including `K = 0`) to `(ChainComplex.single₀ D).obj B`.
+* {forward (full := CategoryTheory.Functor.doldPuppeFunctorSingle₀HomotopyEquiv)}`Functor.doldPuppeFunctorSingle₀HomotopyEquiv`,
+  {forward (full := CategoryTheory.Functor.doldPuppeFunctorSingle₀Hom)}`Functor.doldPuppeFunctorSingle₀Hom`,
+  {forward (full := CategoryTheory.Functor.doldPuppeFunctorSingle₀Inv)}`Functor.doldPuppeFunctorSingle₀Inv`:
+  degree-zero comparison sending the image of $`X` under {name}`ChainComplex.single₀` for $`C` (its
+  {name}`CategoryTheory.Functor.obj`) to the image of $`F(X)` under {name}`ChainComplex.single₀` for
+  $`D` (its {name}`CategoryTheory.Functor.obj`).
+* {forward (full := CategoryTheory.Functor.doldPuppeFunctorConstHomotopyEquiv)}`Functor.doldPuppeFunctorConstHomotopyEquiv`,
+  {forward (full := CategoryTheory.Functor.doldPuppeFunctorConstHom)}`Functor.doldPuppeFunctorConstHom`,
+  {forward (full := CategoryTheory.Functor.doldPuppeFunctorConstInv)}`Functor.doldPuppeFunctorConstInv`:
+  constant-functor comparison sending every $`K` (including $`K = 0`) to the image of $`B` under
+  {name}`ChainComplex.single₀` for $`D` (its {name}`CategoryTheory.Functor.obj`).
 
 ## References
 
-* A. Dold and D. Puppe, *Homologie nicht-additiver Funktoren. Anwendungen*, Ann. Inst. Fourier 11
+* A. Dold and D. Puppe, _Homologie nicht-additiver Funktoren. Anwendungen_, Ann. Inst. Fourier 11
   (1961), 201–312, §4.
 -/
 
@@ -67,11 +77,12 @@ private lemma constWhiskeringIso_inv_app (B : D) (K : ChainComplex C ℕ) :
 
 end ConstWhiskering
 
-/-- **Degree-zero law**: for any object `X : C` and any functor `F : C ⥤ D` into a preadditive
-category with a zero object, `F.doldPuppeFunctor.obj ((ChainComplex.single₀ C).obj X)` is
-canonically chain homotopy equivalent to `(ChainComplex.single₀ D).obj (F.obj X)`. In particular,
-when `X` is projective, `(ChainComplex.single₀ C).obj X` is a projective resolution of `X`, so the
-derived functor of `F` recovers `F.obj X` concentrated in degree `0`. -/
+/-- *Degree-zero law*: for any object $`X : C` and any functor {lean}`F : C ⥤ D` into a preadditive
+category with a zero object, {lean}`F.doldPuppeFunctor.obj ((ChainComplex.single₀ C).obj X)` is
+canonically chain homotopy equivalent to {lean}`(ChainComplex.single₀ D).obj (F.obj X)`. In
+particular, when {lean}`X` is projective, {lean}`(ChainComplex.single₀ C).obj X` is a projective
+resolution of {lean}`X`, so the derived functor of {lean}`F` recovers {lean}`F.obj X` concentrated
+in degree $`0`. -/
 def Functor.doldPuppeFunctorSingle₀HomotopyEquiv [HasZeroObject C] [HasZeroObject D]
     (F : C ⥤ D) (X : C) :
     HomotopyEquiv (F.doldPuppeFunctor.obj ((ChainComplex.single₀ C).obj X))
@@ -111,7 +122,7 @@ def Functor.doldPuppeFunctorSingle₀HomotopyEquiv [HasZeroObject C] [HasZeroObj
   rfl
 
 /-- Natural transformation bundling the forward degree-zero comparison
-`(F.doldPuppeFunctorSingle₀HomotopyEquiv X).hom` in `X`. -/
+{lean}`fun X => (F.doldPuppeFunctorSingle₀HomotopyEquiv X).hom` in $`X`. -/
 def Functor.doldPuppeFunctorSingle₀Hom [HasZeroObject C] [HasZeroObject D] (F : C ⥤ D) :
     ChainComplex.single₀ C ⋙ F.doldPuppeFunctor ⟶ F ⋙ ChainComplex.single₀ D where
   app X := (F.doldPuppeFunctorSingle₀HomotopyEquiv X).hom
@@ -130,7 +141,7 @@ def Functor.doldPuppeFunctorSingle₀Hom [HasZeroObject C] [HasZeroObject D] (F 
     F.doldPuppeFunctorSingle₀Hom.app X = (F.doldPuppeFunctorSingle₀HomotopyEquiv X).hom := (rfl)
 
 /-- Natural transformation bundling the backward degree-zero comparison
-`(F.doldPuppeFunctorSingle₀HomotopyEquiv X).inv` in `X`. -/
+{lean}`fun X => (F.doldPuppeFunctorSingle₀HomotopyEquiv X).inv` in $`X`. -/
 def Functor.doldPuppeFunctorSingle₀Inv [HasZeroObject C] [HasZeroObject D] (F : C ⥤ D) :
     F ⋙ ChainComplex.single₀ D ⟶ ChainComplex.single₀ C ⋙ F.doldPuppeFunctor where
   app X := (F.doldPuppeFunctorSingle₀HomotopyEquiv X).inv
@@ -181,7 +192,7 @@ lemma Functor.doldPuppeFunctorSingle₀Inv_comp_hom [HasZeroObject C] [HasZeroOb
     (alternatingFaceMapComplex D).map (Functor.constComp _ X F).hom = 𝟙 _)]
   exact congrArg (·.app (F.obj X)) (ExtraDegeneracy.constSection_comp_constAugment (C := D))
 
-/-- Naturality of `(F.doldPuppeFunctorSingle₀HomotopyEquiv X).hom` in `F`. -/
+/-- Naturality of {lean}`(F.doldPuppeFunctorSingle₀HomotopyEquiv X).hom` in {lean}`F`. -/
 lemma NatTrans.doldPuppeFunctorSingle₀HomotopyEquiv_hom_naturality [HasZeroObject C]
     [HasZeroObject D] {F G : C ⥤ D} (α : F ⟶ G) (X : C) :
     ((doldPuppe C D).map α).app ((ChainComplex.single₀ C).obj X) ≫
@@ -199,7 +210,7 @@ lemma NatTrans.doldPuppeFunctorSingle₀HomotopyEquiv_hom_naturality [HasZeroObj
   rw [doldPuppe_map_app, Functor.doldPuppeFunctorSingle₀HomotopyEquiv_hom,
     Functor.doldPuppeFunctorSingle₀HomotopyEquiv_hom]; exact h
 
-/-- Naturality of `(F.doldPuppeFunctorSingle₀HomotopyEquiv X).inv` in `F`. -/
+/-- Naturality of {lean}`(F.doldPuppeFunctorSingle₀HomotopyEquiv X).inv` in {lean}`F`. -/
 lemma NatTrans.doldPuppeFunctorSingle₀HomotopyEquiv_inv_naturality [HasZeroObject C]
     [HasZeroObject D] {F G : C ⥤ D} (α : F ⟶ G) (X : C) :
     (ChainComplex.single₀ D).map (α.app X) ≫ (G.doldPuppeFunctorSingle₀HomotopyEquiv X).inv =
@@ -217,9 +228,10 @@ lemma NatTrans.doldPuppeFunctorSingle₀HomotopyEquiv_inv_naturality [HasZeroObj
   rw [doldPuppe_map_app, Functor.doldPuppeFunctorSingle₀HomotopyEquiv_inv,
     Functor.doldPuppeFunctorSingle₀HomotopyEquiv_inv]; exact h
 
-/-- **Constant non-additive functor law**: for any object `B : D` and any chain complex
-`K : ChainComplex C ℕ` (including `K = 0`), `((Functor.const C).obj B).doldPuppeFunctor.obj K` is
-canonically chain homotopy equivalent to `(ChainComplex.single₀ D).obj B`. -/
+/-- *Constant non-additive functor law*: for any object $`B : D` and any chain complex
+{lean}`K : ChainComplex C ℕ` (including $`K = 0`),
+{lean}`((Functor.const C).obj B).doldPuppeFunctor.obj K` is canonically chain homotopy equivalent to
+{lean}`(ChainComplex.single₀ D).obj B`. -/
 def Functor.doldPuppeFunctorConstHomotopyEquiv [HasZeroObject D] (B : D) (K : ChainComplex C ℕ) :
     HomotopyEquiv (((Functor.const C).obj B).doldPuppeFunctor.obj K)
       ((ChainComplex.single₀ D).obj B) :=
@@ -249,7 +261,8 @@ def Functor.doldPuppeFunctorConstHomotopyEquiv [HasZeroObject D] (B : D) (K : Ch
 
 variable (C) in
 /-- Natural transformation bundling the forward constant-functor comparison
-`(Functor.doldPuppeFunctorConstHomotopyEquiv B K).hom` in `K`. -/
+{lean}`fun (K : ChainComplex C ℕ) => (Functor.doldPuppeFunctorConstHomotopyEquiv B K).hom` in $`K`.
+-/
 def Functor.doldPuppeFunctorConstHom [HasZeroObject D] (B : D) :
     ((Functor.const C).obj B).doldPuppeFunctor ⟶
       (Functor.const (ChainComplex C ℕ)).obj ((ChainComplex.single₀ D).obj B) where
@@ -269,7 +282,8 @@ def Functor.doldPuppeFunctorConstHom [HasZeroObject D] (B : D) :
 
 variable (C) in
 /-- Natural transformation bundling the backward constant-functor comparison
-`(Functor.doldPuppeFunctorConstHomotopyEquiv B K).inv` in `K`. -/
+{lean}`fun (K : ChainComplex C ℕ) => (Functor.doldPuppeFunctorConstHomotopyEquiv B K).inv` in $`K`.
+-/
 def Functor.doldPuppeFunctorConstInv [HasZeroObject D] (B : D) :
     (Functor.const (ChainComplex C ℕ)).obj ((ChainComplex.single₀ D).obj B) ⟶
       ((Functor.const C).obj B).doldPuppeFunctor where
@@ -307,7 +321,7 @@ lemma Functor.doldPuppeFunctorConstInv_comp_hom [HasZeroObject D] (B : D) :
     Functor.map_id, Category.id_comp]
   exact congrArg (·.app B) (ExtraDegeneracy.constSection_comp_constAugment (C := D))
 
-/-- Naturality of `(Functor.doldPuppeFunctorConstHomotopyEquiv B K).hom` in `B`. -/
+/-- Naturality of {lean}`(Functor.doldPuppeFunctorConstHomotopyEquiv B K).hom` in {lean}`B`. -/
 lemma Functor.doldPuppeFunctorConstHomotopyEquiv_hom_naturality_left [HasZeroObject D]
     {B B' : D} (g : B ⟶ B') (K : ChainComplex C ℕ) :
     ((doldPuppe C D).map ((Functor.const C).map g)).app K ≫
@@ -319,7 +333,7 @@ lemma Functor.doldPuppeFunctorConstHomotopyEquiv_hom_naturality_left [HasZeroObj
   rw [doldPuppe_map_app, Functor.doldPuppeFunctorConstHomotopyEquiv_hom,
     Functor.doldPuppeFunctorConstHomotopyEquiv_hom]; exact h
 
-/-- Naturality of `(Functor.doldPuppeFunctorConstHomotopyEquiv B K).inv` in `B`. -/
+/-- Naturality of {lean}`(Functor.doldPuppeFunctorConstHomotopyEquiv B K).inv` in {lean}`B`. -/
 lemma Functor.doldPuppeFunctorConstHomotopyEquiv_inv_naturality_left [HasZeroObject D]
     {B B' : D} (g : B ⟶ B') (K : ChainComplex C ℕ) :
     (ChainComplex.single₀ D).map g ≫ (Functor.doldPuppeFunctorConstHomotopyEquiv B' K).inv =

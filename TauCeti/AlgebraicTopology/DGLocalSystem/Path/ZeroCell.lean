@@ -9,53 +9,58 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BasepointChange
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Skeleton
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.ZeroSkeleton
 public import TauCeti.Topology.CWComplex.Classical.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chains on the based path space over the zero-skeleton
 
-Let `C` be a CW complex in a space `B`, relative to a base `D`, and `b ∈ B`. Brown's semi-free model
-of the chains `C_*(P_b B; R)` on the based Moore path space, over the chains `C_*(Ω_b B; R)` on the
-Moore loops, is built along the filtration of `C_*(P_b B; R)` by the chains over the skeleta
-(`TauCeti.pathFromChainSkeleton`), with one free generator for each cell. This file treats the
-zero-cells, the first stage, where the generators are attached to nothing.
+Let $`C` be a CW complex in a space $`B`, relative to a base $`D`, and $`b \in B`. Brown's semi-free
+model of the chains $`C_*(P_b B; R)` on the based Moore path space, over the chains
+$`C_*(\Omega_b B; R)` on the Moore loops, is built along the filtration of $`C_*(P_b B; R)` by the
+chains over the skeleta ({name}`TauCeti.pathFromChainSkeleton`), with one free generator for each
+cell. This file treats the zero-cells, the first stage, where the generators are attached to
+nothing.
 
-For each zero-cell `q`, with point `x_q`, choose a Moore path `τ_q` from `b` to `x_q`. The free
-generator of `q` goes to the `0`-chain `[τ_q]` of `τ_q`, read in `C_*(P_b B; R)` by pushing it
-forward along `TauCeti.MoorePathBetween.toMoorePathFrom`. So the free module on the zero-cells maps
-to the chains over the zero-skeleton by `(α_q)_q ↦ ∑_q α_q · [τ_q]`, linearly over
-`C_*(Ω_b B; R)`, and this map is a quasi-isomorphism modulo the chains on the paths ending in `D`
-(`TauCeti.exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton`).
+For each zero-cell $`q`, with point $`x_q`, choose a Moore path $`\tau_q` from $`b` to $`x_q`. The
+free generator of $`q` goes to the $`0`-chain $`[\tau_q]` of $`\tau_q`, read in $`C_*(P_b B; R)` by
+pushing it forward along {name}`TauCeti.MoorePathBetween.toMoorePathFrom`. So the free module on the
+zero-cells maps to the chains over the zero-skeleton by
+$`(\alpha_q)_q \mapsto \sum_q \alpha_q \cdot [\tau_q]`, linearly over $`C_*(\Omega_b B; R)`, and
+this map is a quasi-isomorphism modulo the chains on the paths ending in $`D`
+({forward}`TauCeti.exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton`).
 The statement is written as the relative cycles of the map being relative boundaries, modulo the
-stage below the zero-skeleton, the chains on the paths ending in `D`, which is zero for an absolute
-CW complex. In this form it is the hypothesis on the new
-generators of the cell attachment step
-`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`, with the stages `-1` and `0` of
-the filtration.
+stage below the zero-skeleton, the chains on the paths ending in $`D`, which is zero for an absolute
+CW complex. In this form it is the hypothesis on the new generators of the cell attachment step
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.QuasiIso")}`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`,
+with the stages $`-1` and $`0` of the filtration.
 
-The chains over the zero-skeleton split over `D` and the zero-cells. A cube of paths ending in the
-zero-skeleton ends in `D` or at a single zero-cell, since the cube is connected and `D` and the
+The chains over the zero-skeleton split over $`D` and the zero-cells. A cube of paths ending in the
+zero-skeleton ends in $`D` or at a single zero-cell, since the cube is connected and $`D` and the
 points of the zero-cells are open and closed in the zero-skeleton; so these chains are the chains
-over `D` plus the sums of chains over the fibres `P_{b→x_q} B` of the end point map
-(`TauCeti.restrictScalars_pathFromChainSkeleton` with
-`TauCeti.cubicalChainModuleSupportedIn_preimageSkeleton_zero_eq_sup_iSup`), and the sum is direct
-modulo the chains over `D`, since the fibres are disjoint from each other and from the paths ending
-in `D`
-(`TauCeti.eq_zero_of_sum_moorePathBetweenToMoorePathFrom_mem_pathFromChainSkeleton`).
-Over the fibre of a single zero-cell, appending `τ_q` is a quasi-isomorphism
-`C_*(Ω_b B) → C_*(P_{b→x_q} B)` of left modules
-(`TauCeti.exists_cubicalChainDifferential_eq_and_smul_pathChainPoint_add_eq`).
+over $`D` plus the sums of chains over the fibres $`P_{b\to x_q} B` of the end point map
+({name}`TauCeti.restrictScalars_pathFromChainSkeleton` with
+{name}`TauCeti.cubicalChainModuleSupportedIn_preimageSkeleton_zero_eq_sup_iSup`), and the sum is
+direct modulo the chains over $`D`, since the fibres are disjoint from each other and from the paths
+ending in $`D`
+({forward}`TauCeti.eq_zero_of_sum_moorePathBetweenToMoorePathFrom_mem_pathFromChainSkeleton`). Over
+the fibre of a single zero-cell, appending $`\tau_q` is a quasi-isomorphism
+$`C_*(\Omega_b B) \to C_*(P_{b\to x_q} B)` of left modules
+({name}`TauCeti.exists_cubicalChainDifferential_eq_and_smul_pathChainPoint_add_eq`).
 
 ## Main results
 
-* `TauCeti.eq_zero_of_sum_moorePathBetweenToMoorePathFrom_mem_pathFromChainSkeleton`: chains over
-  distinct fibres are independent of each other and of the chains on the paths ending in the base.
-* `TauCeti.exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton`:
+* {forward}`TauCeti.eq_zero_of_sum_moorePathBetweenToMoorePathFrom_mem_pathFromChainSkeleton`:
+  chains over distinct fibres are independent of each other and of the chains on the paths ending in
+  the base.
+* {forward}`TauCeti.exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton`:
   the free module on the zero-cells is quasi-isomorphic to the chains over the zero-skeleton, modulo
   the chains on the paths ending in the base.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapters 3--4 and §7.1.
 -/
@@ -85,7 +90,7 @@ theorem cubicalChainModuleLinearMap_moorePathBetweenToMoorePathFrom_mem_pathFrom
   mem_pathFromChainSkeleton.2 <| cubicalChainModuleLinearMap_mem_preimageSkeleton_zero
     MoorePathBetween.range_toMoorePathFrom.le x
 
-/-- **Chains over the zero-cells are independent of the chains over the base**: if a finite sum
+/-- *Chains over the zero-cells are independent of the chains over the base*: if a finite sum
 of chains over the fibres of distinct zero-cells lies over the base, every term vanishes. -/
 theorem eq_zero_of_sum_moorePathBetweenToMoorePathFrom_mem_pathFromChainSkeleton
     {s : Finset (cell C 0)}
@@ -102,10 +107,10 @@ theorem eq_zero_of_sum_moorePathBetweenToMoorePathFrom_mem_pathFromChainSkeleton
     (fun _ ↦ MoorePathBetween.range_toMoorePathFrom.le)
     ((mem_pathFromChainSkeleton_of_neg (by norm_num)).1 hx) hq
 
-/-- A relative cycle `(y, w)` of the map `(α_q)_q ↦ ∑_q α_q · [τ q]` modulo the chains over the
-base splits over the zero-cells: `w` is a chain `w₀` over the base plus chains `W q` over the fibres
-of the zero-cells `q` of a finite set `s` carrying `y`, and `y q · [τ q]` bounds `W q` for each of
-them. -/
+/-- A relative cycle $`(y, w)` of the map $`(\alpha_q)_q \mapsto \sum_q \alpha_q \cdot [\tau q]`
+modulo the chains over the base splits over the zero-cells: {lean}`w` is a chain $`w_0` over the
+base plus chains $`W q` over the fibres of the zero-cells $`q` of a finite set $`s` carrying
+{lean}`y`, and $`y q \cdot [\tau q]` bounds $`W q` for each of them. -/
 private theorem exists_eq_add_sum_and_smul_pathChainPoint_eq
     (τ : ∀ q : cell C 0, MoorePathBetween B b (zeroCellCenter C q))
     (y : cell C 0 →₀ loopChainAlgebra B b R) (w : cubicalChainModule (MoorePathFrom B b) H R)
@@ -155,17 +160,18 @@ private theorem exists_eq_add_sum_and_smul_pathChainPoint_eq
     ← map_sum, ← hws, map_add]
   abel
 
-/-- **The free module on the zero-cells is quasi-isomorphic to the chains over the zero-skeleton,
-modulo the chains on the paths ending in the base `D`.** Choose a Moore path `τ q` from `b` to each
-zero-cell `q`, and send the free generator of `q` to the `0`-chain `[τ q]`, read in `C_*(P_b B; R)`.
-Every relative cycle `(y, w)` of the resulting map `(α_q)_q ↦ ∑_q α_q · [τ q]`, with `w` over the
-zero-skeleton, is a relative boundary `(d y', ∑_q y'_q · [τ q] + d w')` with `w'` over the
-zero-skeleton, modulo the chains over the stage `-1`, the chains on the paths ending in the base `D`
-(zero for an absolute CW complex).
+/-- *The free module on the zero-cells is quasi-isomorphic to the chains over the zero-skeleton,
+modulo the chains on the paths ending in the base {lean}`D`.* Choose a Moore path $`\tau q` from
+{lean}`b` to each zero-cell $`q`, and send the free generator of $`q` to the $`0`-chain $`[\tau q]`,
+read in $`C_*(P_b B; R)`. Every relative cycle $`(y, w)` of the resulting map
+$`(\alpha_q)_q \mapsto \sum_q \alpha_q \cdot [\tau q]`, with {lean}`w` over the zero-skeleton, is a
+relative boundary $`(d y', \sum_q y'_q \cdot [\tau q] + d w')` with $`w'` over the zero-skeleton,
+modulo the chains over the stage $`-1`, the chains on the paths ending in the base {lean}`D` (zero
+for an absolute CW complex).
 
 This is the hypothesis on the new generators in
-`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists` for the zero-cells, with the
-stages `-1` and `0` of `TauCeti.pathFromChainSkeleton`. -/
+{name (scope := "TauCeti.Algebra.Homology.DG.Twisted.RowFinite.Attach.QuasiIso")}`TauCeti.RowFiniteTwistingCocycle.exists_attach_of_forall_exists`
+for the zero-cells, with the stages $`-1` and $`0` of {name}`TauCeti.pathFromChainSkeleton`. -/
 theorem exists_mapRange_eq_and_linearCombination_add_differential_sub_mem_pathFromChainSkeleton
     (τ : ∀ q : cell C 0, MoorePathBetween B b (zeroCellCenter C q))
     (y : cell C 0 →₀ loopChainAlgebra B b R) (w : cubicalChainModule (MoorePathFrom B b) H R)

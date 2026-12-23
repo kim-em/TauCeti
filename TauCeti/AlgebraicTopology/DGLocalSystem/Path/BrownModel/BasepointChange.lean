@@ -11,69 +11,77 @@ public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Basic
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Bimodule
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.BrownModel.Basic
 public import TauCeti.AlgebraicTopology.Singular.Cubical.MonoidAlgebra.CoefficientPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the basepoint of a Brown model
 
-Let `M` be a Brown model at a point `b` of a space `B` (`TauCeti.BrownModel`): a semi-free
-row-finite twisting cocycle `m` over the chains `C_*(Ω_b B)` on the Moore loops at `b`, on
-generators `P`, with a quasi-isomorphism `g : K_m → C_*(P_b B)` of left modules onto the chains on
-the Moore paths starting at `b`. For another point `a`, the chains `C_*(P_{a→b} B)` on the Moore
-paths from `a` to `b` are a `(C_*(Ω_a B), C_*(Ω_b B))`-bimodule (`TauCeti.pathChain_isDGBimodule`),
-the bimodule along which DG local systems change their basepoint. So the twisted complex of `m`
-with coefficients in `C_*(P_{a→b} B)`, on the finitely supported vectors `P →₀ C_*(P_{a→b} B)`, is
-the change of basepoint of `K_m` from `b` to `a`.
+Let $`M` be a Brown model at a point $`b` of a space $`B` ({name}`TauCeti.BrownModel`): a semi-free
+row-finite twisting cocycle $`m` over the chains $`C_*(\Omega_b B)` on the Moore loops at $`b`, on
+generators $`P`, with a quasi-isomorphism $`g : K_m \to C_*(P_b B)` of left modules onto the chains
+on the Moore paths starting at $`b`. For another point $`a`, the chains $`C_*(P_{a\to b} B)` on the
+Moore paths from $`a` to $`b` are a $`(C_*(\Omega_a B), C_*(\Omega_b B))`-bimodule
+({name}`TauCeti.pathChain_isDGBimodule`), the bimodule along which DG local systems change their
+basepoint. So the twisted complex of $`m` with coefficients in $`C_*(P_{a\to b} B)`, on the finitely
+supported vectors $`P \to_0 C_*(P_{a\to b} B)`, is the change of basepoint of $`K_m` from $`b` to
+$`a`.
 
-Concatenating a path from `a` to `b` with a path from `b`
-(`TauCeti.MoorePathBetween.transFrom`) gives the **basepoint-change comparison**
-(`TauCeti.BrownModel.basepointChangeComparison`)
+Concatenating a path from $`a` to $`b` with a path from $`b`
+({name}`TauCeti.MoorePathBetween.transFrom`) gives the *basepoint-change comparison*
+({forward}`TauCeti.BrownModel.basepointChangeComparison`)
 
-`C_*(P_{a→b} B) ⊗_{C_*(Ω_b B)} K_m → C_*(P_a B)`,  `σ ⊗ x ↦ σ ⋆ g(x)`,
+$`C_*(P_{a\to b} B) \otimes_{C_*(\Omega_b B)} K_m \to C_*(P_a B)`,
+$`\sigma \otimes x \mapsto \sigma \star g(x)`,
 
-a map onto the chains on the Moore paths starting at `a`. It commutes with the differentials
-(`TauCeti.BrownModel.basepointChangeComparison_coefficientDifferential`): the twisting equation of
-`m` corresponds through `g` to the boundaries of the chains `g(x)`, concatenation is balanced over
-the loops at `b`, and the boundary is a derivation for it. It is linear over the chains on the
-loops at `a` acting in front (`TauCeti.BrownModel.basepointChangeComparison_smul`). When `a` and `b`
-are joined by a path, it is a quasi-isomorphism
-(`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_basepointChangeComparison_add_eq`),
+a map onto the chains on the Moore paths starting at $`a`. It commutes with the differentials
+({forward}`TauCeti.BrownModel.basepointChangeComparison_coefficientDifferential`): the twisting
+equation of $`m` corresponds through $`g` to the boundaries of the chains $`g(x)`, concatenation is
+balanced over the loops at $`b`, and the boundary is a derivation for it. It is linear over the
+chains on the loops at $`a` acting in front
+({forward}`TauCeti.BrownModel.basepointChangeComparison_smul`). When $`a` and $`b` are joined by a
+path, it is a quasi-isomorphism
+({forward}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_basepointChangeComparison_add_eq`),
 stated on elements as for Brown models: every relative cycle is a relative boundary. So the change
-of basepoint of Brown's model at `b` is a model at `a` of the chains on the based path space, over
-the chains on the loops at `a`; it is not semi-free over them.
+of basepoint of Brown's model at $`b` is a model at $`a` of the chains on the based path space, over
+the chains on the loops at $`a`; it is not semi-free over them.
 
-For the proof choose a Moore path `γ` from `a` to `b`. Prepending `γ` is a quasi-isomorphism
-`C_*(Ω_b B) → C_*(P_{a→b} B)` of right modules (`TauCeti.isQuasiIso_loopChainPrepend`), and since
-`m` is semi-free it induces a quasi-isomorphism of twisted complexes
-(`TauCeti.RowFiniteTwistingCocycle.exists_coefficientDifferential_eq_of_forall_exists`). With
-coefficients in the loop chains themselves the twisted complex is `K_m`
-(`TauCeti.RowFiniteTwistingCocycle.mapRange_cubicalChainModuleEquiv_coefficientDifferential`), and
-on it the comparison is `g` followed by prepending `γ` to paths from `b`, a map between contractible
-spaces. Both are quasi-isomorphisms, hence so is their composite
-(`TauCeti.exists_differential_eq_and_comp_add_eq`), and the comparison is one by two out of three
-(`TauCeti.exists_differential_eq_and_add_eq_of_comp`).
+For the proof choose a Moore path $`\gamma` from $`a` to $`b`. Prepending $`\gamma` is a
+quasi-isomorphism $`C_*(\Omega_b B) \to C_*(P_{a\to b} B)` of right modules
+({name}`TauCeti.isQuasiIso_loopChainPrepend`), and since $`m` is semi-free it induces a
+quasi-isomorphism of twisted complexes
+({name}`TauCeti.RowFiniteTwistingCocycle.exists_coefficientDifferential_eq_of_forall_exists`). With
+coefficients in the loop chains themselves the twisted complex is $`K_m`
+({forward}`TauCeti.RowFiniteTwistingCocycle.mapRange_cubicalChainModuleEquiv_coefficientDifferential`),
+and on it the comparison is $`g` followed by prepending $`\gamma` to paths from $`b`, a map between
+contractible spaces. Both are quasi-isomorphisms, hence so is their composite
+({name}`TauCeti.exists_differential_eq_and_comp_add_eq`), and the comparison is one by two out of
+three ({name}`TauCeti.exists_differential_eq_and_add_eq_of_comp`).
 
 The quasi-isomorphism statement takes the space and the coefficient ring in one universe, as the
-homotopy invariance of cubical chains behind `TauCeti.isQuasiIso_loopChainPrepend` does.
+homotopy invariance of cubical chains behind {name}`TauCeti.isQuasiIso_loopChainPrepend` does.
 
 ## Main definitions
 
-* `TauCeti.BrownModel.basepointChangeComparison M a`: the map
-  `C_*(P_{a→b} B) ⊗ K_m → C_*(P_a B)`, `σ ⊗ x ↦ σ ⋆ g(x)`.
+* {forward}`TauCeti.BrownModel.basepointChangeComparison` of $`M` at $`a`: the map
+  $`C_*(P_{a\to b} B) \otimes K_m \to C_*(P_a B)`, $`\sigma \otimes x \mapsto \sigma \star g(x)`.
 
 ## Main results
 
-* `TauCeti.RowFiniteTwistingCocycle.mapRange_cubicalChainModuleEquiv_coefficientDifferential`:
+* {forward}`TauCeti.RowFiniteTwistingCocycle.mapRange_cubicalChainModuleEquiv_coefficientDifferential`:
   with coefficients in the chains of a topological monoid, a right module over themselves, the
   twisted complex of a cocycle over these chains is its free module.
-* `TauCeti.BrownModel.basepointChangeComparison_coefficientDifferential`: the comparison commutes
-  with the differentials.
-* `TauCeti.BrownModel.basepointChangeComparison_smul`: it is linear over `C_*(Ω_a B)`.
-* `TauCeti.BrownModel.exists_coefficientDifferential_eq_and_basepointChangeComparison_add_eq`: it
-  is a quasi-isomorphism when `a` and `b` are joined by a path.
+* {forward}`TauCeti.BrownModel.basepointChangeComparison_coefficientDifferential`: the comparison
+  commutes with the differentials.
+* {forward}`TauCeti.BrownModel.basepointChangeComparison_smul`: it is linear over
+  $`C_*(\Omega_a B)`.
+* {forward}`TauCeti.BrownModel.exists_coefficientDifferential_eq_and_basepointChangeComparison_add_eq`:
+  it is a quasi-isomorphism when $`a` and $`b` are joined by a path.
 
 ## References
 
-* E. H. Brown, *Twisted tensor products, I*, Ann. of Math. (2) 69 (1959), 223–246.
+* E. H. Brown, _Twisted tensor products, I_, Ann. of Math. (2) 69 (1959), 223–246.
 * J.-F. Barraud, M. Damian, V. Humilière, A. Oancea, *Morse homology with differential graded
   coefficients*, Progress in Mathematics 360, Birkhäuser, 2025, Chapter 2, §6.4 and §7.1.
 -/
@@ -93,9 +101,9 @@ section Regular
 variable {G : Type*} [Monoid G] [TopologicalSpace G] [ContinuousMul G] {R : Type*} [CommRing R]
   {P : Type*} {ind : P → ℤ}
 
-/-- With coefficients in the chains of `G`, a right module over themselves, the twisted complex of
-a row-finite cocycle over the chains of `G` is the free module `K_m`: read through
-`TauCeti.cubicalChainModuleEquiv`, the two differentials agree. -/
+/-- With coefficients in the chains of {lean}`G`, a right module over themselves, the twisted
+complex of a row-finite cocycle over the chains of {lean}`G` is the free module $`K_m`: read through
+{name}`TauCeti.cubicalChainModuleEquiv`, the two differentials agree. -/
 theorem RowFiniteTwistingCocycle.mapRange_cubicalChainModuleEquiv_coefficientDifferential
     (m : RowFiniteTwistingCocycle (R := R) (A := normalizedCubicalChainAlgebra G R)
       (cubicalChainGrading G R) (cubicalChainDifferential G R) P ind)
@@ -138,19 +146,21 @@ namespace BrownModel
 variable {B : Type*} [TopologicalSpace B] {b : B} {H : Type*} {R : Type*} [CommRing R]
   {P : Type*} {ind : P → ℤ}
 
-/-- The **basepoint-change comparison** of a Brown model `M` at `b`, for a point `a`: the map
-`C_*(P_{a→b} B) ⊗_{C_*(Ω_b B)} K_m → C_*(P_a B)`, `σ ⊗ x ↦ σ ⋆ g(x)`, from the twisted complex of
-the cocycle of `M` with coefficients in the chains on the Moore paths from `a` to `b`, written on
-finitely supported coefficient vectors, to the chains on the Moore paths starting at `a`. A
-coefficient `σ` at the generator `x` goes to the concatenation of `σ` with the image `g(x)` of `x`
-in the chains on the paths from `b`. -/
+/-- The *basepoint-change comparison* of a Brown model {lean}`M` at {lean}`b`, for a point
+{lean}`a`: the map $`C_*(P_{a\to b} B) \otimes_{C_*(\Omega_b B)} K_m \to C_*(P_a B)`,
+$`\sigma \otimes x \mapsto \sigma \star g(x)`, from the twisted complex of the cocycle of {lean}`M`
+with coefficients in the chains on the Moore paths from {lean}`a` to {lean}`b`, written on finitely
+supported coefficient vectors, to the chains on the Moore paths starting at {lean}`a`. A coefficient
+$`\sigma` at the generator $`x` goes to the concatenation of $`\sigma` with the image $`g(x)` of
+$`x` in the chains on the paths from {lean}`b`.
+-/
 def basepointChangeComparison (M : BrownModel B b H R P ind) (a : B) :
     (P →₀ cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R) →ₗ[R]
       cubicalChainModule (MoorePathFrom B a) H R :=
   coefficientPairing M.comparison (MoorePathBetween.transFrom a b)
 
-/-- The comparison of a coefficient `σ` at a single generator `x` is the concatenation of `σ` with
-the image of `x`. -/
+/-- The comparison of a coefficient {lean}`σ` at a single generator {lean}`x` is the concatenation
+of {lean}`σ` with the image of {lean}`x`. -/
 @[simp]
 theorem basepointChangeComparison_single (M : BrownModel B b H R P ind) (a : B) (x : P)
     (σ : cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R) :
@@ -159,9 +169,9 @@ theorem basepointChangeComparison_single (M : BrownModel B b H R P ind) (a : B) 
         (M.comparison x) :=
   coefficientPairing_single _ _ x σ
 
-/-- **The basepoint-change comparison commutes with the differentials**: it sends the twisted
-differential, with coefficients in `C_*(P_{a→b} B)`, to the boundary of chains on the paths from
-`a`. -/
+/-- *The basepoint-change comparison commutes with the differentials*: it sends the twisted
+differential, with coefficients in $`C_*(P_{a\to b} B)`, to the boundary of chains on the paths from
+{lean}`a`. -/
 theorem basepointChangeComparison_coefficientDifferential (M : BrownModel B b H R P ind) (a : B)
     (f : P →₀ cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R) :
     M.basepointChangeComparison a (M.cocycle.coefficientDifferential
@@ -170,8 +180,9 @@ theorem basepointChangeComparison_coefficientDifferential (M : BrownModel B b H 
   coefficientPairing_coefficientDifferential M.cocycle M.linearCombination_comparison_m
     (fun ω γ δ ↦ MoorePathBetween.transFrom_op_smul ω γ δ) f
 
-/-- **The basepoint-change comparison is linear over the chains on the loops at `a`**, acting on the
-coefficients in front and on the chains on the paths from `a` by concatenation in front. -/
+/-- *The basepoint-change comparison is linear over the chains on the loops at {lean}`a`*, acting on
+the coefficients in front and on the chains on the paths from {lean}`a` by concatenation in front.
+-/
 theorem basepointChangeComparison_smul (M : BrownModel B b H R P ind) (a : B)
     (c : loopChainAlgebra B a R)
     (f : P →₀ cubicalChainModule (MoorePathBetween B a b) (MooreLoopSpace B b) R) :
@@ -183,13 +194,13 @@ theorem basepointChangeComparison_smul (M : BrownModel B b H R P ind) (a : B)
     rw [Finsupp.smul_single, basepointChangeComparison_single, basepointChangeComparison_single,
       cubicalChainPairing_smul_left _ (fun ω γ δ ↦ MoorePathBetween.transFrom_smul ω γ δ)]
 
-/-- Prepending a Moore path `γ` from `a` to `b` to the paths from `b`. -/
+/-- Prepending a Moore path {lean}`γ` from {lean}`a` to {lean}`b` to the paths from {lean}`b`. -/
 private abbrev prependFrom {a : B} (γ : MoorePathBetween B a b) :
     C(MoorePathFrom B b, MoorePathFrom B a) :=
   (MoorePathBetween.transFrom a b).comp ((ContinuousMap.const _ γ).prodMk (ContinuousMap.id _))
 
-/-- On coefficients in the loop chains, mapped into the path chains by prepending `γ`, the
-comparison is the comparison of `M` followed by prepending `γ`. -/
+/-- On coefficients in the loop chains, mapped into the path chains by prepending {lean}`γ`, the
+comparison is the comparison of {lean}`M` followed by prepending {lean}`γ`. -/
 private theorem basepointChangeComparison_mapRange_loopChainPrepend
     (M : BrownModel B b H R P ind) {a : B} (γ : MoorePathBetween B a b)
     (f : P →₀ cubicalChainModule (MooreLoopSpace B b) (MooreLoopSpace B b) R) :
@@ -217,11 +228,12 @@ private theorem basepointChangeComparison_mapRange_loopChainPrepend
       ContinuousMap.ext fun p ↦ MoorePathFrom.ext (by simp [MoorePath.trans_assoc])
     rw [h]
 
-/-- **The basepoint-change comparison of a Brown model is a quasi-isomorphism.** Let `M` be a Brown
-model at `b` and `a` a point joined to `b` by a Moore path. Then every relative cycle `(u, w)` of
-the comparison `C_*(P_{a→b} B) ⊗ K_m → C_*(P_a B)`, with `D u = 0` and `Θ u = ∂ w`, is a relative
-boundary `(D u', Θ u' + ∂ w')`. So tensoring Brown's model at `b` with the path bimodule, which
-changes its basepoint to `a`, gives a model at `a` of the chains on the based path space. -/
+/-- *The basepoint-change comparison of a Brown model is a quasi-isomorphism.* Let {lean}`M` be a
+Brown model at {lean}`b` and {lean}`a` a point joined to {lean}`b` by a Moore path. Then every
+relative cycle $`(u, w)` of the comparison $`C_*(P_{a\to b} B) \otimes K_m \to C_*(P_a B)`, with
+$`D u = 0` and $`\Theta u = \partial w`, is a relative boundary $`(D u', \Theta u' + \partial w')`.
+So tensoring Brown's model at {lean}`b` with the path bimodule, which changes its basepoint to
+{lean}`a`, gives a model at {lean}`a` of the chains on the based path space. -/
 theorem exists_coefficientDifferential_eq_and_basepointChangeComparison_add_eq
     {B : Type u} [TopologicalSpace B] {b : B} {R : Type u} [CommRing R]
     (M : BrownModel B b H R P ind) {a : B} (hab : Nonempty (MoorePathBetween B a b))

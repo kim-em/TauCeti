@@ -7,44 +7,49 @@ module
 
 public import TauCeti.AlgebraicTopology.FundamentalGroupoid.Basic
 public import TauCeti.Topology.Homotopy.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covers generate the fundamental groupoid
 
-Let `U : ι → Set X` be a family of subsets whose interiors cover `X`, that is, every point has
-some `U i` as a neighbourhood (for instance an open cover). This file proves the generation half
-of the groupoid Seifert--van Kampen theorem: every morphism of the fundamental groupoid of `X` is
-a composite of morphisms coming from the fundamental groupoids of the sets `U i`.
+Let {forward_lean}`(U : ι → Set X)` be a family of subsets whose interiors cover $`X`, that is,
+every point has some $`U(i)` as a neighbourhood (for instance an open cover). This file proves the
+generation half of the groupoid Seifert--van Kampen theorem: every morphism of the fundamental
+groupoid of $`X` is a composite of morphisms coming from the fundamental groupoids of the sets
+$`U(i)`.
 
 The proof subdivides a path by the Lebesgue number lemma on the unit interval so that each piece
-lies in a single `U i` (`Path.exists_monotone_range_subpath_subset`), and then uses Mathlib's
-homotopy between a path and the concatenation of its consecutive subpaths.
+lies in a single $`U(i)` ({name}`Path.exists_monotone_range_subpath_subset`), and then uses
+Mathlib's homotopy between a path and the concatenation of its consecutive subpaths.
 
-Generation also pushes paths off simply connected sets. Suppose the cover consists of a set `V`
-together with simply connected sets `W i`, each meeting `V` in a path-connected set, and that
-distinct `W i` overlap only inside `V`. Conjugating by paths inside the `W i` to points of `V`
-turns every morphism between points of `V` into the class of a path in `V`. This is how a loop in
+Generation also pushes paths off simply connected sets. Suppose the cover consists of a set $`V`
+together with simply connected sets $`W(i)`, each meeting $`V` in a path-connected set, and that
+distinct $`W(i)` overlap only inside $`V`. Conjugating by paths inside the $`W(i)` to points of $`V`
+turns every morphism between points of $`V` into the class of a path in $`V`. This is how a loop in
 a space with 2-cells attached is pushed off one point of each open cell.
 
 ## Main results
 
-* `TauCeti.FundamentalGroupoid.iSup_im_map_subtypeVal_eq_top`: the images of the inclusion functors
-  `FundamentalGroupoid (U i) ⥤ FundamentalGroupoid X` generate the whole fundamental groupoid as
-  a subgroupoid.
-* `TauCeti.FundamentalGroupoid.hom_induction`: a property of morphisms of `FundamentalGroupoid X`
-  closed under inverses and composition holds for every morphism once it holds for the classes of
-  paths inside the sets `U i`.
-* `TauCeti.FundamentalGroupoid.functor_ext`: two functors out of `FundamentalGroupoid X` which
-  agree after precomposition with every inclusion functor are equal. This is the uniqueness part
-  of the universal property of the fundamental groupoid as a colimit over the cover.
-* `Path.exists_range_subset_homotopic`: if `X` is covered by `V` and simply connected sets `W i`,
-  each meeting `V` in a path-connected set and overlapping one another only inside `V`, then
-  every path between points of `V` is homotopic to a path in `V`.
+* {forward}`TauCeti.FundamentalGroupoid.iSup_im_map_subtypeVal_eq_top`: the images of the inclusion
+  functors from the fundamental groupoid of $`U(i)` to that of $`X` generate the whole fundamental
+  groupoid as a subgroupoid.
+* {forward}`TauCeti.FundamentalGroupoid.hom_induction`: a property of morphisms of
+  {forward_lean}`FundamentalGroupoid X` closed under inverses and composition holds for every
+  morphism once it holds for the classes of paths inside the sets $`U(i)`.
+* {forward}`TauCeti.FundamentalGroupoid.functor_ext`: two functors out of
+  {forward_lean}`FundamentalGroupoid X` which agree after precomposition with every inclusion
+  functor are equal. This is the uniqueness part of the universal property of the fundamental
+  groupoid as a colimit over the cover.
+* {forward}`Path.exists_range_subset_homotopic`: if $`X` is covered by $`V` and simply connected
+  sets $`W(i)`, each meeting $`V` in a path-connected set and overlapping one another only inside
+  $`V`, then every path between points of $`V` is homotopic to a path in $`V`.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, Section 6.7.
-* A. Hatcher, *Algebraic Topology*, Section 1.2, proof of Theorem 1.20.
+* R. Brown, _Topology and Groupoids_, Section 6.7.
+* A. Hatcher, _Algebraic Topology_, Section 1.2, proof of Theorem 1.20.
 * T. Zhu, [mathlib4#41603](https://github.com/leanprover-community/mathlib4/pull/41603), whose
   fundamental-groupoid cosheaf interface guides the colimit formulation.
 -/
@@ -62,8 +67,8 @@ namespace FundamentalGroupoid
 
 open _root_.FundamentalGroupoid
 
-/-- A path class whose representative has range in `U i` lies in the image of the inclusion
-functor of `U i`. -/
+/-- A path class whose representative has range in {lean}`U i` lies in the image of the inclusion
+functor of {lean}`U i`. -/
 private theorem mk_mem_iSup_im {x y : X} (γ : Path x y) {i : ι} (hγ : range γ ⊆ U i) :
     (Path.Homotopic.Quotient.mk γ : mk x ⟶ mk y) ∈
       (⨆ j, Subgroupoid.im (map (ContinuousMap.subtypeVal (U j)))
@@ -89,7 +94,7 @@ private theorem mk_mem_iSup_im {x y : X} (γ : Path x y) {i : ι} (hγ : range �
   -- `(map f).obj (mk a)` is by definition `mk (f a)`.
   exact h
 
-/-- A concatenation of paths, each with range in some `U i`, lies in the subgroupoid generated
+/-- A concatenation of paths, each with range in some $`U(i)`, lies in the subgroupoid generated
 by the images of the inclusion functors. -/
 private theorem mk_concat_mem_iSup_im (hU : ∀ x, ∃ i, U i ∈ 𝓝 x) {n : ℕ} (p : Fin (n + 1) → X)
     (F : (k : Fin n) → Path (p k.castSucc) (p k.succ)) (hF : ∀ k, ∃ i, range (F k) ⊆ U i) :
@@ -109,10 +114,10 @@ private theorem mk_concat_mem_iSup_im (hU : ∀ x, ∃ i, U i ∈ 𝓝 x) {n : �
     exact Subgroupoid.mul _ (ih (p ∘ Fin.castSucc) (fun k ↦ F k.castSucc) fun k ↦ hF k.castSucc)
       (mk_mem_iSup_im _ hi)
 
-/-- **Generation half of the groupoid van Kampen theorem.** If every point of `X` has some `U i`
-as a neighbourhood, then the images of the inclusion functors
-`FundamentalGroupoid (U i) ⥤ FundamentalGroupoid X` generate the fundamental groupoid of `X`:
-every morphism is a composite of morphisms coming from the sets `U i`. -/
+/-- *Generation half of the groupoid van Kampen theorem.* If every point of {lean}`X` has some
+$`U(i)` as a neighbourhood, then the images of the inclusion functors from the fundamental groupoid
+of $`U(i)` to that of $`X` generate the fundamental groupoid of {lean}`X`: every morphism is a
+composite of morphisms coming from the sets $`U(i)`. -/
 theorem iSup_im_map_subtypeVal_eq_top (hU : ∀ x, ∃ i, U i ∈ 𝓝 x) :
     ⨆ i, Subgroupoid.im (map (ContinuousMap.subtypeVal (U i)))
       ((ContinuousMap.fundamentalGroupoid_map_obj_injective_iff
@@ -133,10 +138,10 @@ theorem iSup_im_map_subtypeVal_eq_top (hU : ∀ x, ∃ i, U i ∈ 𝓝 x) :
   rw [hγ _ _ ht0 htn, Path.Homotopic.Quotient.mk_cast]
   exact (Path.Homotopic.Quotient.cast_mem_arrows_iff _ _ _).2 hsub
 
-/-- **Induction on morphisms of the fundamental groupoid over a cover.** If every point of `X` has
-some `U i` as a neighbourhood, then a property of the morphisms of the fundamental groupoid of `X`
-that is closed under inverses and composition holds for every morphism, as soon as it holds for the
-class of every path inside some `U i`. -/
+/-- *Induction on morphisms of the fundamental groupoid over a cover.* If every point of {lean}`X`
+has some $`U(i)` as a neighbourhood, then a property of the morphisms of the fundamental groupoid of
+{lean}`X` that is closed under inverses and composition holds for every morphism, as soon as it
+holds for the class of every path inside some $`U(i)`. -/
 theorem hom_induction (hU : ∀ x, ∃ i, U i ∈ 𝓝 x)
     {motive : ∀ ⦃c d : _root_.FundamentalGroupoid X⦄, (c ⟶ d) → Prop}
     (inv : ∀ ⦃c d⦄ (f : c ⟶ d), motive f → motive (Groupoid.inv f))
@@ -160,9 +165,9 @@ theorem hom_induction (hU : ∀ x, ∃ i, U i ∈ 𝓝 x)
   have hf : f ∈ S.arrows c d := hS ▸ trivial
   exact hf
 
-/-- Two functors out of the fundamental groupoid of `X` are equal as soon as they agree after
-precomposition with the inclusion functor of every `U i`, provided every point of `X` has some
-`U i` as a neighbourhood. -/
+/-- Two functors out of the fundamental groupoid of {lean}`X` are equal as soon as they agree after
+precomposition with the inclusion functor of every $`U(i)`, provided every point of {lean}`X` has
+some $`U(i)` as a neighbourhood. -/
 theorem functor_ext (hU : ∀ x, ∃ i, U i ∈ 𝓝 x) {D : Type*} [Category D]
     {F G : _root_.FundamentalGroupoid X ⥤ D}
     (h : ∀ i, map (ContinuousMap.subtypeVal (U i)) ⋙ F =
@@ -202,7 +207,8 @@ section PushOff
 
 variable {V : Set X} {W : ι → Set X}
 
-/-- The morphism `f` of the fundamental groupoid is the class of a path with range in `V`. -/
+/-- The morphism {lean}`f` of the fundamental groupoid is the class of a path with range in
+{lean}`V`. -/
 private def IsArrowIn (V : Set X) {c d : _root_.FundamentalGroupoid X} (f : c ⟶ d) : Prop :=
   ∃ p : Path c.as d.as, range p ⊆ V ∧ f = Path.Homotopic.Quotient.mk p
 
@@ -235,8 +241,9 @@ private theorem IsArrowIn.inv {c d : _root_.FundamentalGroupoid X} {f : c ⟶ d}
   -- The inverse in the fundamental groupoid is by definition induced by `Path.symm`.
   rfl
 
-/-- Inside a simply connected `W i`, a morphism between two points of `W i ∩ V` is the class of a
-path in `V`: it is the class of any path joining them inside the path-connected `W i ∩ V`. -/
+/-- Inside a simply connected {lean}`W i`, a morphism between two points of {lean}`W i ∩ V` is the
+class of a path in {lean}`V`: it is the class of any path joining them inside the path-connected
+{lean}`W i ∩ V`. -/
 private theorem IsArrowIn.of_isSimplyConnected {i : ι} (hW : IsSimplyConnected (W i))
     (hWV : IsPathConnected (W i ∩ V)) {c d : _root_.FundamentalGroupoid X} {f : c ⟶ d}
     (hf : IsArrowIn (W i) f) (hc : c.as ∈ V) (hd : d.as ∈ V) : IsArrowIn V f := by
@@ -249,8 +256,8 @@ private theorem IsArrowIn.of_isSimplyConnected {i : ι} (hW : IsSimplyConnected 
   exact ⟨hq.somePath, range_subset_iff.2 fun t ↦ (hq.somePath_mem t).2,
     Quotient.sound ⟨K⟩⟩
 
-/-- A morphism `e : c ⟶ u` is admissible when it ends in `V` and is the class of a path in `V` or
-in a single `W i`. -/
+/-- A morphism $`e : c \longrightarrow u` is admissible when it ends in {lean}`V` and is the class
+of a path in {lean}`V` or in a single $`W(i)`. -/
 private def IsAdmissible (V : Set X) (W : ι → Set X) {c u : _root_.FundamentalGroupoid X}
     (e : c ⟶ u) : Prop :=
   u.as ∈ V ∧ (IsArrowIn V e ∨ ∃ i, IsArrowIn (W i) e)
@@ -266,7 +273,7 @@ private theorem IsAdmissible.isArrowIn {c u : _root_.FundamentalGroupoid X} {e :
   · exact he.of_isSimplyConnected (hW i) (hWV i) hc hu
 
 include hdisj in
-/-- Two admissible morphisms out of the same point differ by the class of a path in `V`. -/
+/-- Two admissible morphisms out of the same point differ by the class of a path in {lean}`V`. -/
 private theorem IsAdmissible.inv_comp {c u u' : _root_.FundamentalGroupoid X} {e : c ⟶ u}
     {e' : c ⟶ u'} (he : IsAdmissible V W e) (he' : IsAdmissible V W e') :
     IsArrowIn V (inv e ≫ e') := by
@@ -281,8 +288,8 @@ private theorem IsAdmissible.inv_comp {c u u' : _root_.FundamentalGroupoid X} {e
     exact hc (hdisj hij ⟨he.source_mem, he'.source_mem⟩)
   exact (he.inv.comp he').of_isSimplyConnected (hW i) (hWV i) hu hu'
 
-/-- Every point has an admissible morphism out of it: the identity at a point of `V`, and the
-class of a path inside some `W i` to a point of `W i ∩ V` otherwise. -/
+/-- Every point has an admissible morphism out of it: the identity at a point of {lean}`V`, and the
+class of a path inside some $`W(i)` to a point of $`W i \cap V` otherwise. -/
 private theorem _root_.FundamentalGroupoid.exists_isAdmissible
     (hcover : ∀ y, V ∈ 𝓝 y ∨ ∃ i, W i ∈ 𝓝 y)
     (c : _root_.FundamentalGroupoid X) :
@@ -296,8 +303,8 @@ private theorem _root_.FundamentalGroupoid.exists_isAdmissible
   exact ⟨mk y, Path.Homotopic.Quotient.mk hp.somePath, hy.2, .inr
     ⟨i, hp.somePath, range_subset_iff.2 hp.somePath_mem, rfl⟩⟩
 
-/-- Conjugating the class of a path in `V` by admissible morphisms gives the class of a path in
-`V`. -/
+/-- Conjugating the class of a path in {lean}`V` by admissible morphisms gives the class of a path
+in {lean}`V`. -/
 private theorem IsArrowIn.conj_of_isAdmissible {c d u v : _root_.FundamentalGroupoid X}
     {f : c ⟶ d} (hf : IsArrowIn V f) {e : c ⟶ u} {e' : d ⟶ v} (he : IsAdmissible V W e)
     (he' : IsAdmissible V W e') : IsArrowIn V (CategoryTheory.inv e ≫ f ≫ e') :=
@@ -305,10 +312,10 @@ private theorem IsArrowIn.conj_of_isAdmissible {c d u v : _root_.FundamentalGrou
     (hf.comp (he'.isArrowIn hW hWV hf.target_mem))
 
 include hdisj in
-/-- Conjugating the class of a path in a single `W i` by admissible morphisms gives the class of
-a path in `V`. Route the path through a point `y` of `W i ∩ V` by paths inside `W i`: the middle
-loop at `y` lies in the simply connected `W i`, and the outer pieces compare admissible
-morphisms. -/
+/-- Conjugating the class of a path in a single {lean}`W i` by admissible morphisms gives the class
+of a path in {lean}`V`. Route the path through a point $`y` of {lean}`W i ∩ V` by paths inside
+{lean}`W i`: the middle loop at $`y` lies in the simply connected {lean}`W i`, and the outer pieces
+compare admissible morphisms. -/
 private theorem IsArrowIn.conj_of_isAdmissible_of_isArrowIn {i : ι}
     {c d u v : _root_.FundamentalGroupoid X} {f : c ⟶ d} (hf : IsArrowIn (W i) f) {e : c ⟶ u}
     {e' : d ⟶ v} (he : IsAdmissible V W e) (he' : IsAdmissible V W e') :
@@ -327,13 +334,14 @@ private theorem IsArrowIn.conj_of_isAdmissible_of_isArrowIn {i : ι}
 
 end PushOff
 
-/-- **Paths can be pushed off simply connected sets.** Suppose that every point of `X` has as a
-neighbourhood either `V` or one of the sets `W i`, that every `W i` is simply connected and meets
-`V` in a path-connected set, and that distinct `W i` overlap only inside `V`. Then every path
-between two points of `V` is homotopic to a path with range in `V`.
+/-- *Paths can be pushed off simply connected sets.* Suppose that every point of {lean}`X` has as a
+neighbourhood either {lean}`V` or one of the sets $`W(i)`, that every $`W(i)` is simply connected
+and meets {lean}`V` in a path-connected set, and that distinct $`W(i)` overlap only inside
+{lean}`V`. Then every path between two points of {lean}`V` is homotopic to a path with range in
+{lean}`V`.
 
-The typical application is to a space with open 2-cells attached: `V` is the complement of a
-point in each open cell, and `W i` is the `i`-th open cell. -/
+The typical application is to a space with open 2-cells attached: {lean}`V` is the complement of a
+point in each open cell, and $`W(i)` is the $`i`-th open cell. -/
 theorem _root_.Path.exists_range_subset_homotopic {V : Set X} {W : ι → Set X}
     (hcover : ∀ y, V ∈ 𝓝 y ∨ ∃ i, W i ∈ 𝓝 y) (hW : ∀ i, IsSimplyConnected (W i))
     (hWV : ∀ i, IsPathConnected (W i ∩ V)) (hdisj : Pairwise fun i j ↦ W i ∩ W j ⊆ V)

@@ -8,16 +8,18 @@ module
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic
 public import TauCeti.Topology.Category.TopCat.Cech.Diagram
 
+set_option doc.verso true
+
 /-!
 # The fundamental-groupoid Čech diagram of a family of open sets
 
-For a family `U : ι → Opens X`, this file maps its topological Čech diagram through the
-fundamental-groupoid functor and constructs the canonical cocone to the fundamental groupoid of
-`X`. The cocone is the input for the groupoid van Kampen colimit theorem.
+For a family $`U : \iota \to \operatorname{Opens}(X)`, this file maps its topological Čech diagram
+through the fundamental-groupoid functor and constructs the canonical cocone to the fundamental
+groupoid of $`X`. The cocone is the input for the groupoid van Kampen colimit theorem.
 
 ## References
 
-* R. Brown, *Topology and Groupoids*, Chapters 6--7.
+* R. Brown, _Topology and Groupoids_, Chapters 6--7.
 * T. Zhu, [mathlib4#41603](https://github.com/leanprover-community/mathlib4/pull/41603), whose
   open-set and fundamental-groupoid object and map shapes guide this interface.
 -/
@@ -82,8 +84,8 @@ lemma cechCocone_ι_app (s : CechIndex ι) :
     eqToHom_map]
   rfl
 
-/-- The map induced by the inclusion of the intersection indexed by `s` is the leg at `s` of the
-canonical Čech cocone, transported along `cechDiagram_obj`. -/
+/-- The map induced by the inclusion of the intersection indexed by {lean}`s` is the leg at
+{lean}`s` of the canonical Čech cocone, transported along {name}`cechDiagram_obj`. -/
 lemma map_subtypeVal_eq_cechCocone_ι_app (s : CechIndex ι) :
     _root_.FundamentalGroupoid.fundamentalGroupoidFunctor.map
         (TopCat.ofHom (ContinuousMap.subtypeVal (cechIntersection U s : Set X))) =

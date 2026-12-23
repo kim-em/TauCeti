@@ -7,59 +7,66 @@ module
 
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Cup
 public import TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Excision
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative cup products of excisive couples with values in local systems
 
-Let `U` and `V` be subsets of a space `X`, `L`, `K` and `N` local systems of modules over a
-commutative ring `R` on `X`, and `μ : L ⊗ K ⟶ N` a pairing. The cup product
-(`TauCeti.LocalCoefficientSystem.cupCochain`) of a cochain vanishing on the singular simplices of
-`U` with a cochain vanishing on those of `V` vanishes on every simplex lying in `U` or in `V`: such
-a simplex has its front face in `U` or its back face in `V`. It need not vanish on the simplices of
-`U ∪ V` meeting both sets outside their intersection, so it is not a relative cochain of
-`(X, U ∪ V)`.
+Let $`U` and $`V` be subsets of a space $`X`, $`L`, $`K` and $`N` local systems of modules over a
+commutative ring $`R` on $`X`, and $`\mu : L \otimes K \longrightarrow N` a pairing. The cup product
+({name}`TauCeti.LocalCoefficientSystem.cupCochain`) of a cochain vanishing on the singular simplices
+of $`U` with a cochain vanishing on those of $`V` vanishes on every simplex lying in $`U` or in
+$`V`: such a simplex has its front face in $`U` or its back face in $`V`. It need not vanish on the
+simplices of $`U \cup V` meeting both sets outside their intersection, so it is not a relative
+cochain of $`(X, U \cup V)`.
 
-It is, however, a cochain vanishing on the simplices of `U` and on those of `V`
-(`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplex`), and when `U` and `V` are open in
-`U ∪ V` the inclusion of the relative cochains of `(X, U ∪ V)` into these cochains is a
-quasi-isomorphism (`TauCeti.LocalCoefficientSystem.quasiIso_directCochainComplexToSmallRelative`).
-Both come from `TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Excision`.
+It is, however, a cochain vanishing on the simplices of $`U` and on those of $`V`
+({name}`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplex`), and when $`U` and $`V` are
+open in $`U \cup V` the inclusion of the relative cochains of $`(X, U \cup V)` into these cochains
+is a quasi-isomorphism
+({name}`TauCeti.LocalCoefficientSystem.quasiIso_directCochainComplexToSmallRelative`). Both come
+from {module}`TauCeti.AlgebraicTopology.Cohomology.Twisted.Direct.Excision`.
 
-**The relative cup product.** Composing the cup product of cochains with the inverse of the
+*The relative cup product.* Composing the cup product of cochains with the inverse of the
 comparison on cohomology gives
 
-`Hᵖ(X, U; L) × H^q(X, V; K) ⟶ Hⁿ(X, U ∪ V; N)`
+$`H^p(X, U; L) \times H^q(X, V; K) \longrightarrow H^n(X, U \cup V; N)`
 
-for `p + q = n` (`TauCeti.LocalCoefficientSystem.directRelativeCup`), characterized by its image
-under the comparison (`TauCeti.LocalCoefficientSystem.homologyMap_directRelativeCup`). Under
-`Hⁿ(X, U ∪ V; N) ⟶ Hⁿ(X; N)` it is the cup product of the images of the two classes
-(`TauCeti.LocalCoefficientSystem.directCohomologyπ_directRelativeCup`). Hence, when `U` and `V`
-cover `X`, classes restricting to zero on `U` and on `V` have zero cup product
-(`TauCeti.LocalCoefficientSystem.cup_eq_zero_of_union_eq_univ`), the relative cohomology of
-`(X, X)` being zero.
+for $`p + q = n` ({forward}`TauCeti.LocalCoefficientSystem.directRelativeCup`), characterized by its
+image under the comparison
+({forward}`TauCeti.LocalCoefficientSystem.homologyMap_directRelativeCup`). Under
+$`H^n(X, U \cup V; N) \longrightarrow H^n(X; N)` it is the cup product of the images of the two
+classes ({forward}`TauCeti.LocalCoefficientSystem.directCohomologyπ_directRelativeCup`). Hence, when
+$`U` and $`V` cover $`X`, classes restricting to zero on $`U` and on $`V` have zero cup product
+({forward}`TauCeti.LocalCoefficientSystem.cup_eq_zero_of_union_eq_univ`), the relative cohomology of
+$`(X, X)` being zero.
 
 These are the local-coefficient forms of the constant-coefficient relative cup product of an
-excisive couple (`TopCat.singularRelativeCup`) and its consequences. Relative cohomology with
-values in a local system, such as the cohomology of a base pair with values in the local system of
-fibre cohomology of a fibration, pairs through them along the unions of subspaces of a filtration.
+excisive couple
+({name (scope := "TauCeti.AlgebraicTopology.Cohomology.Cup.Relative")}`TopCat.singularRelativeCup`)
+and its consequences. Relative cohomology with values in a local system, such as the cohomology of a
+base pair with values in the local system of fibre cohomology of a fibration, pairs through them
+along the unions of subspaces of a filtration.
 
 ## Main definitions
 
-* `TauCeti.LocalCoefficientSystem.directRelativeCup`: the relative cup product
-  `Hᵖ(X, U; L) × H^q(X, V; K) ⟶ Hⁿ(X, U ∪ V; N)`.
+* {forward}`TauCeti.LocalCoefficientSystem.directRelativeCup`: the relative cup product
+  $`H^p(X, U; L) \times H^q(X, V; K) \longrightarrow H^n(X, U \cup V; N)`.
 
 ## Main results
 
-* `TauCeti.LocalCoefficientSystem.directCohomologyπ_directRelativeCup`: the relative cup product
-  in absolute cohomology.
-* `TauCeti.LocalCoefficientSystem.cup_eq_zero_of_union_eq_univ`: classes vanishing on the two sets
-  of an open cover have zero cup product.
+* {forward}`TauCeti.LocalCoefficientSystem.directCohomologyπ_directRelativeCup`: the relative cup
+  product in absolute cohomology.
+* {forward}`TauCeti.LocalCoefficientSystem.cup_eq_zero_of_union_eq_univ`: classes vanishing on the
+  two sets of an open cover have zero cup product.
 
 ## References
 
-* A. Hatcher, *Algebraic Topology*, Section 3.2 (the relative cup product
-  `Hᵖ(X, A) × H^q(X, B) ⟶ H^(p+q)(X, A ∪ B)` for open `A` and `B`, through the cochains vanishing
-  on the chains of `A` and of `B`) and Section 3.H (local coefficients).
+* A. Hatcher, _Algebraic Topology_, Section 3.2 (the relative cup product
+  $`H^p(X, A) \times H^q(X, B) \longrightarrow H^{p+q}(X, A \cup B)` for open $`A` and $`B`, through
+  the cochains vanishing on the chains of $`A` and of $`B`) and Section 3.H (local coefficients).
 -/
 
 public section
@@ -77,8 +84,8 @@ section Cup
 variable {R : Type (max v w)} [CommRing R] {X : TopCat.{v}}
   {L K N : LocalCoefficientSystem.{max v w, v, max v w} R X} (μ : L ⊗ K ⟶ N) (U V : Set X)
 
-/-- The cup product of a cochain vanishing on the simplices of `U` with a cochain vanishing on those
-of `V` vanishes on the simplices of `U` and on those of `V`. -/
+/-- The cup product of a cochain vanishing on the simplices of {lean}`U` with a cochain vanishing on
+those of {lean}`V` vanishes on the simplices of {lean}`U` and on those of {lean}`V`. -/
 private lemma cupCochain_mem_range_smallRelativeCochainComplexι (p q n : ℕ) (h : p + q = n)
     (a : ((TopPair.ofSubset U).directCochainComplex L).X p)
     (b : ((TopPair.ofSubset V).directCochainComplex K).X q) :
@@ -99,10 +106,12 @@ private lemma cupCochain_mem_range_smallRelativeCochainComplexι (p q n : ℕ) (
   · rw [cochainComplexPullback_f_cupCochain, ha, map_zero, LinearMap.zero_apply]
   · rw [cochainComplexPullback_f_cupCochain, hb, map_zero]
 
-/-- **The cup product of a cochain vanishing on `U` with a cochain vanishing on `V`**, as a cochain
-vanishing on the simplices of `U` and of `V`: `C^p(X, U; L) × C^q(X, V; K) ⟶ C^n_{U,V}(X; N)` for
-`p + q = n`, through `μ : L ⊗ K ⟶ N`. In the cochains of `X` it is the cup product
-(`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplexι_f_directRelativeCupCochain`). -/
+/-- *The cup product of a cochain vanishing on {lean}`U` with a cochain vanishing on {lean}`V`*, as
+a cochain vanishing on the simplices of {lean}`U` and of {lean}`V`:
+$`C^p(X, U; L) \times C^q(X, V; K) \longrightarrow C^n_{U,V}(X; N)` for $`p + q = n`, through
+$`\mu : L \otimes K \longrightarrow N`. In the cochains of {name}`X` it is the cup product
+({forward}`TauCeti.LocalCoefficientSystem.smallRelativeCochainComplexι_f_directRelativeCupCochain`).
+-/
 def directRelativeCupCochain (p q n : ℕ) (h : p + q = n) :
     ((TopPair.ofSubset U).directCochainComplex L).X p →ₗ[R]
       ((TopPair.ofSubset V).directCochainComplex K).X q →ₗ[R]
@@ -114,8 +123,8 @@ def directRelativeCupCochain (p q n : ℕ) (h : p + q = n) :
     (smallRelativeCochainComplexι_f_injective N U V n)
     (cupCochain_mem_range_smallRelativeCochainComplexι μ U V p q n h)
 
-/-- In the cochains of `X`, the cup product of a cochain vanishing on `U` with a cochain vanishing
-on `V` is the cup product. -/
+/-- In the cochains of {name}`X`, the cup product of a cochain vanishing on {lean}`U` with a cochain
+vanishing on {lean}`V` is the cup product. -/
 @[simp]
 lemma smallRelativeCochainComplexι_f_directRelativeCupCochain (p q n : ℕ) (h : p + q = n)
     (a : ((TopPair.ofSubset U).directCochainComplex L).X p)
@@ -125,8 +134,9 @@ lemma smallRelativeCochainComplexι_f_directRelativeCupCochain (p q n : ℕ) (h 
         ((((TopPair.ofSubset V).directCochainComplexι K).f q).hom b) :=
   LinearMap.codRestrict₂_apply _ _ _ _ a b
 
-/-- **The Leibniz rule for the cup product of a cochain vanishing on `U` with a cochain vanishing on
-`V`**: `δ(a ⌣ b) = δa ⌣ b + (-1)^p a ⌣ δb` for `a` of degree `p`. -/
+/-- *The Leibniz rule for the cup product of a cochain vanishing on {lean}`U` with a cochain
+vanishing on {lean}`V`*: $`\delta(a \smile b) = \delta a \smile b + (-1)^p a \smile \delta b` for
+{lean}`a` of degree {lean}`p`. -/
 theorem d_directRelativeCupCochain (p q n : ℕ) (h : p + q = n)
     (a : ((TopPair.ofSubset U).directCochainComplex L).X p)
     (b : ((TopPair.ofSubset V).directCochainComplex K).X q) :
@@ -145,11 +155,13 @@ theorem d_directRelativeCupCochain (p q n : ℕ) (h : p + q = n)
 
 variable {U V}
 
-/-- **The relative cup product of subsets open in their union** with values in local systems,
-`Hᵖ(X, U; L) × H^q(X, V; K) ⟶ Hⁿ(X, U ∪ V; N)` for `p + q = n`, through a pairing
-`μ : L ⊗ K ⟶ N`: the cup product of representing cocycles, which vanishes on the simplices of `U`
-and of `V`, followed by the inverse of the small-cochain comparison
-(`TauCeti.LocalCoefficientSystem.quasiIso_directCochainComplexToSmallRelative`) on cohomology. -/
+/-- *The relative cup product of subsets open in their union* with values in local systems,
+$`H^p(X, U; L) \times H^q(X, V; K) \longrightarrow H^n(X, U \cup V; N)` for $`p + q = n`, through a
+pairing $`\mu : L \otimes K \longrightarrow N`: the cup product of representing cocycles, which
+vanishes on the simplices of {lean}`U` and of {lean}`V`, followed by the inverse of the
+small-cochain comparison
+({name}`TauCeti.LocalCoefficientSystem.quasiIso_directCochainComplexToSmallRelative`) on cohomology.
+-/
 def directRelativeCup (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V)))
     (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) (p q n : ℕ) (h : p + q = n) :
     (TopPair.ofSubset U).directCohomology L p →ₗ[R]
@@ -162,8 +174,8 @@ def directRelativeCup (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V)))
       (inv (homologyMap (directCochainComplexToSmallRelative.{max v w, v, w} N U V) n)).hom
 
 /-- The relative cup product is characterized by its image under the small-cochain comparison: the
-class of the cup product of representing cocycles, as a cocycle vanishing on the simplices of `U`
-and of `V`. -/
+class of the cup product of representing cocycles, as a cocycle vanishing on the simplices of
+{lean}`U` and of {lean}`V`. -/
 @[simp]
 lemma homologyMap_directRelativeCup (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V)))
     (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) (p q n : ℕ) (h : p + q = n)
@@ -177,9 +189,9 @@ lemma homologyMap_directRelativeCup (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪
     quasiIso_directCochainComplexToSmallRelative'.{v, w, w} N hU hV
   simp [directRelativeCup]
 
-/-- **The relative cup product in absolute cohomology**: the image in `Hⁿ(X; N)` of the relative
-cup product of `x ∈ Hᵖ(X, U; L)` and `y ∈ H^q(X, V; K)` is the cup product of the images of `x` in
-`Hᵖ(X; L)` and of `y` in `H^q(X; K)`. -/
+/-- *The relative cup product in absolute cohomology*: the image in $`H^n(X; N)` of the relative cup
+product of $`x \in H^p(X, U; L)` and $`y \in H^q(X, V; K)` is the cup product of the images of
+{lean}`x` in $`H^p(X; L)` and of {lean}`y` in $`H^q(X; K)`. -/
 @[simp]
 theorem directCohomologyπ_directRelativeCup (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V)))
     (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) (p q n : ℕ) (h : p + q = n)
@@ -196,9 +208,9 @@ theorem directCohomologyπ_directRelativeCup (hU : IsOpen ((↑) ⁻¹' U : Set 
   exact TauCeti.CochainComplex.homologyMap_moduleCatHomologyMap₂ _ _ _ _ _ _ _
     (smallRelativeCochainComplexι_f_directRelativeCupCochain μ U V) p q n h x y
 
-/-- The cup product of a class of `Hᵖ(X; L)` coming from `Hᵖ(X, U; L)` and a class of `H^q(X; K)`
-coming from `H^q(X, V; K)`, for subsets `U` and `V` open in `U ∪ V`, comes from `Hⁿ(X, U ∪ V; N)`:
-it is the image of their relative cup product. -/
+/-- The cup product of a class of $`H^p(X; L)` coming from $`H^p(X, U; L)` and a class of
+$`H^q(X; K)` coming from $`H^q(X, V; K)`, for subsets {lean}`U` and {lean}`V` open in $`U \cup V`,
+comes from $`H^n(X, U \cup V; N)`: it is the image of their relative cup product. -/
 theorem cup_mem_range_directCohomologyπ (hU : IsOpen ((↑) ⁻¹' U : Set ↥(U ∪ V)))
     (hV : IsOpen ((↑) ⁻¹' V : Set ↥(U ∪ V))) {p q n : ℕ} (h : p + q = n) {α : L.cohomology p}
     {β : K.cohomology q} (hα : α ∈ Set.range ((TopPair.ofSubset U).directCohomologyπ L p).hom)
@@ -208,11 +220,12 @@ theorem cup_mem_range_directCohomologyπ (hU : IsOpen ((↑) ⁻¹' U : Set ↥(
   obtain ⟨y, rfl⟩ := hβ
   exact ⟨_, directCohomologyπ_directRelativeCup μ hU hV p q n h x y⟩
 
-/-- **Classes vanishing on the two sets of an open cover have zero cup product.** If
-`α ∈ Hᵖ(X; L)` restricts to `0` on an open set `U` and `β ∈ H^q(X; K)` restricts to `0` on an open
-set `V`, with `U ∪ V = X`, then `α ⌣ β = 0`: by the long exact sequences of the pairs, `α` and `β`
-come from `Hᵖ(X, U; L)` and `H^q(X, V; K)`, so `α ⌣ β` comes from `Hⁿ(X, U ∪ V; N) = Hⁿ(X, X; N)`,
-whose image in `Hⁿ(X; N)` is `0`. -/
+/-- *Classes vanishing on the two sets of an open cover have zero cup product.* If
+$`\alpha \in H^p(X; L)` restricts to $`0` on an open set {lean}`U` and $`\beta \in H^q(X; K)`
+restricts to $`0` on an open set {lean}`V`, with $`U \cup V = X`, then $`\alpha \smile \beta = 0`:
+by the long exact sequences of the pairs, {lean}`α` and {lean}`β` come from $`H^p(X, U; L)` and
+$`H^q(X, V; K)`, so $`\alpha \smile \beta` comes from $`H^n(X, U \cup V; N) = H^n(X, X; N)`, whose
+image in $`H^n(X; N)` is $`0`. -/
 theorem cup_eq_zero_of_union_eq_univ (hU : IsOpen U) (hV : IsOpen V) (hUV : U ∪ V = Set.univ)
     {p q n : ℕ} (h : p + q = n) {α : L.cohomology p} {β : K.cohomology q}
     (hα : (cohomologyPullback (TopCat.ofHom (ContinuousMap.subtypeVal U)) L p).hom α = 0)

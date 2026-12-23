@@ -8,38 +8,43 @@ module
 public import TauCeti.AlgebraicTopology.DGLocalSystem.Path.Family.Regular
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.FundamentalGroup
 public import TauCeti.AlgebraicTopology.UniversalCover.Circle.HigherHomotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pulling the regular DG local system of the circle back along a map of degree `d`
+# Pulling the regular DG local system of the circle back along a map of degree $`d`
 
-The homology of the regular DG local system `C_*(Ω_a S¹; R)` of the circle is the group ring
-`R[π₁(S¹, a)] = R[t, t⁻¹]` with the left regular representation
-(`TauCeti.regularCohomologyRepresentationEquiv`), where `t` is the element of winding number one
-of `π₁(S¹, a)`, as a monomial of the group ring. This identification inverts group elements: the
-monomial `tⁱ` is the homology class of a loop of winding number `-i`
-(`TauCeti.regularCohomologyRepresentationEquiv_single`). Let `f : S¹ → S¹` be a map of degree
-`d`, that is, multiplying winding numbers by `d` on fundamental groups, `y` a point and `δ` a
-Moore path from `a` to `f y`. The pullback of the regular system along `f`, with its basepoint
-changed to `f y` along `δ` as
-`TauCeti.DGLocalSystemFamily.pullbackBasepointChange` does, has homology `R[t, t⁻¹]` as a module
-through `t ↦ tᵈ` (`TauCeti.DGLocalSystem.pullbackBasepointChangeLeftRegularEquiv`). For `d ≠ 0`
-this is free of rank `|d|` over `R[π₁(S¹, y)]`, with basis `1, t, …, t^{|d| - 1}`
-(`TauCeti.DGLocalSystem.pullbackBasepointChangeRegularCircleFreeEquiv`), from
-`Representation.freeEquivLeftRegularCompOfZPowers`: every integer is uniquely `d k + i` with
-`0 ≤ i < |d|`. For `d = 2` this is the basis `1, t`.
+The homology of the regular DG local system $`C_*(\Omega_a S^1; R)` of the circle is the group ring
+$`R[\pi_1(S^1, a)] = R[t, t^{-1}]` with the left regular representation
+({name}`TauCeti.regularCohomologyRepresentationEquiv`), where $`t` is the element of winding number
+one of $`\pi_1(S^1, a)`, as a monomial of the group ring. This identification inverts group
+elements: the monomial $`t^i` is the homology class of a loop of winding number $`-i`
+({name}`TauCeti.regularCohomologyRepresentationEquiv_single`). Let $`f : S^1 \to S^1` be a map of
+degree $`d`, that is, multiplying winding numbers by $`d` on fundamental groups, $`y` a point and
+$`\delta` a Moore path from $`a` to $`f(y)`. The pullback of the regular system along $`f`, with its
+basepoint changed to $`f(y)` along $`\delta` as
+{name}`TauCeti.DGLocalSystemFamily.pullbackBasepointChange` does, has homology $`R[t, t^{-1}]` as a
+module through $`t \mapsto t^d`
+({name}`TauCeti.DGLocalSystem.pullbackBasepointChangeLeftRegularEquiv`). For $`d \ne 0` this is free
+of rank $`|d|` over $`R[\pi_1(S^1, y)]`, with basis $`1, t, \ldots, t^{|d| - 1}`
+({forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeRegularCircleFreeEquiv`), from
+{name}`Representation.freeEquivLeftRegularCompOfZPowers`: every integer is uniquely $`d k + i` with
+$`0 \le i < |d|`. For $`d = 2` this is the basis $`1, t`.
 
-No condition relates `f` to the basepoints: the map may move the basepoint `a`, and changing the
-basepoint along `δ` preserves winding numbers
-(`AddCircle.windingNumberIso_fundamentalGroupMulEquivOfPath`), so the answer depends only on the
-degree. The case of `z ↦ z²` on the unit circle, which fixes the basepoint, is
-`TauCeti.Circle.bijective_cohomologyMap_loopChainMap_sq_add_mul`.
+No condition relates $`f` to the basepoints: the map may move the basepoint $`a`, and changing the
+basepoint along $`\delta` preserves winding numbers
+({name}`AddCircle.windingNumberIso_fundamentalGroupMulEquivOfPath`), so the answer depends only on
+the degree. The case of $`z \mapsto z^2` on the unit circle, which fixes the basepoint, is
+{name (scope := "TauCeti.AlgebraicTopology.DGLocalSystem.SquareMap")}`TauCeti.Circle.bijective_cohomologyMap_loopChainMap_sq_add_mul`.
 
 ## Main definitions
 
-* `TauCeti.DGLocalSystem.pullbackBasepointChangeCircleFreeEquiv`: the pullback along a map of
-  degree `d ≠ 0` of a DG local system on the circle with regular homology is free of rank `|d|`.
-* `TauCeti.DGLocalSystem.pullbackBasepointChangeRegularCircleFreeEquiv`: the case of the regular
-  DG local system.
+* {forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeCircleFreeEquiv`: the pullback along a map
+  of degree $`d \ne 0` of a DG local system on the circle with regular homology is free of rank
+  $`|d|`.
+* {forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeRegularCircleFreeEquiv`: the case of the
+  regular DG local system.
 
 ## References
 
@@ -62,14 +67,15 @@ universe v
 variable {p : ℝ} [Fact (0 < p)] {R : Type} [CommRing R] (f : C(AddCircle p, AddCircle p))
   (y : AddCircle p) {a : AddCircle p}
 
-/-- **The pullback along a map of degree `d` of a DG local system on the circle with regular
-homology is free of rank `|d|`.** Let `M` be a DG local system at `a` on the circle whose homology
-is the left regular representation of `π₁(S¹, a)`, through `σ`. Let `f` be a map of the circle of
-degree `d ≠ 0`, `y` a point and `δ` a Moore path from `a` to `f y`. Changing the basepoint of `M`
-to `f y` and pulling back along `f` gives a DG local system at `y` whose homology is the free
-representation of `π₁(S¹, y)` on `Fin |d|`. The generator `i` corresponds to the monomial `tⁱ`
-of `R[π₁(S¹, a)]`, for `t` the element of winding number one of `π₁(S¹, a)`
-(`TauCeti.DGLocalSystem.pullbackBasepointChangeCircleFreeEquiv_single`). -/
+/-- *The pullback along a map of degree {lean}`d` of a DG local system on the circle with regular
+homology is free of rank $`|d|`.* Let {lean}`M` be a DG local system at {lean}`a` on the circle
+whose homology is the left regular representation of $`\pi_1(S^1, a)`, through {lean}`σ`. Let
+{lean}`f` be a map of the circle of degree $`d \ne 0`, {lean}`y` a point and {lean}`δ` a Moore path
+from {lean}`a` to {lean}`f y`. Changing the basepoint of {lean}`M` to {lean}`f y` and pulling back
+along {lean}`f` gives a DG local system at {lean}`y` whose homology is the free representation of
+$`\pi_1(S^1, y)` on {lean}`Fin d.natAbs`. The generator $`i` corresponds to the monomial $`t^i` of
+$`R[\pi_1(S^1, a)]`, for $`t` the element of winding number one of $`\pi_1(S^1, a)`
+({forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeCircleFreeEquiv_single`). -/
 def pullbackBasepointChangeCircleFreeEquiv
     (M : DGRightModuleCat.{0, 0, v} (loopChain_isDGAlgebra (AddCircle p) a R))
     (σ : (Representation.leftRegular R (FundamentalGroup (AddCircle p) a)).Equiv
@@ -93,9 +99,10 @@ def pullbackBasepointChangeCircleFreeEquiv
         exact hf g).trans
     (pullbackBasepointChangeLeftRegularEquiv f y M δ σ)
 
-/-- The generator `single i (single g r)` of the free representation corresponds to the monomial
-`r ψ(g) tⁱ` of `R[π₁(S¹, a)]`, where `ψ = (δ-conjugation) ∘ f_*` and `t` is the element of
-winding number one of `π₁(S¹, a)`. -/
+/-- The generator {lean}`single i (single g r)` of the free representation corresponds to the
+monomial $`r \psi(g) t^i` of $`R[\pi_1(S^1, a)]`, where
+$`\psi = (\delta\text{-conjugation}) \circ f_*` and $`t` is the element of winding number one of
+$`\pi_1(S^1, a)`. -/
 @[simp]
 theorem pullbackBasepointChangeCircleFreeEquiv_single
     (M : DGRightModuleCat.{0, 0, v} (loopChain_isDGAlgebra (AddCircle p) a R))
@@ -115,17 +122,19 @@ theorem pullbackBasepointChangeCircleFreeEquiv_single
   exact congrArg (pullbackBasepointChangeLeftRegularEquiv f y M δ σ)
     (Representation.freeEquivLeftRegularCompOfZPowers_single R _ _ _ hd _ i g r)
 
-/-- **The pullback of the regular DG local system of the circle along a map of degree `d`.** Let
-`f` be a map of the circle of degree `d ≠ 0`, `y` a point and `δ` a Moore path from `a` to `f y`.
-Changing the basepoint of the regular DG local system `C_*(Ω_a S¹; R)` to `f y` and pulling back
-along `f` gives a DG local system at `y` whose homology is the free representation of
-`π₁(S¹, y)` on `Fin |d|`: the module `R[t, t⁻¹]` through `t ↦ tᵈ`, free with basis
-`1, t, …, t^{|d| - 1}`, for `t` the element of winding number one of `π₁(S¹, a)`. Through
-`TauCeti.regularCohomologyRepresentationEquiv`, the generator `single i (single 1 1)` is the
-class of `[ℓ] ⊗ [δ]` in the homology of the pullback, for `ℓ` a loop at `a` of winding number
-`-i`, that is, the image of the class of `ℓ` under `m ↦ m ⊗ [δ]`
-(`TauCeti.tensorPathChainPointCohomologyEquiv`,
-`TauCeti.DGLocalSystem.pullbackBasepointChangeRegularCircleFreeEquiv_single`). -/
+/-- *The pullback of the regular DG local system of the circle along a map of degree {lean}`d`.* Let
+{lean}`f` be a map of the circle of degree $`d \ne 0`, {lean}`y` a point and {lean}`δ` a Moore path
+from {lean}`a` to {lean}`f y`. Changing the basepoint of the regular DG local system
+$`C_*(\Omega_a S^1; R)` to {lean}`f y` and pulling back along {lean}`f` gives a DG local system at
+{lean}`y` whose homology is the free representation of $`\pi_1(S^1, y)` on {lean}`Fin d.natAbs`: the
+module $`R[t, t^{-1}]` through $`t \mapsto t^d`, free with basis $`1, t, \ldots, t^{|d| - 1}`, for
+$`t` the element of winding number one of $`\pi_1(S^1, a)`. Through
+{name}`TauCeti.regularCohomologyRepresentationEquiv`, the generator
+{forward_lean}`single i (single 1 1)` is the class of $`[\mathcal{l}] \otimes [\delta]` in the
+homology of the pullback, for $`\mathcal{l}` a loop at {lean}`a` of winding number $`-i`, that is,
+the image of the class of $`\mathcal{l}` under $`m \mapsto m \otimes [\delta]`
+({name}`TauCeti.tensorPathChainPointCohomologyEquiv`,
+{forward}`TauCeti.DGLocalSystem.pullbackBasepointChangeRegularCircleFreeEquiv_single`). -/
 def pullbackBasepointChangeRegularCircleFreeEquiv (δ : MoorePathBetween (AddCircle p) a (f y))
     {d : ℤ} (hd : d ≠ 0)
     (hf : ∀ g, AddCircle.windingNumber (FundamentalGroup.map f y g) =
@@ -137,11 +146,12 @@ def pullbackBasepointChangeRegularCircleFreeEquiv (δ : MoorePathBetween (AddCir
   pullbackBasepointChangeCircleFreeEquiv f y _
     (regularCohomologyRepresentationEquiv R fun _ ↦ inferInstance) δ hd hf
 
-/-- The generator `single i (single g r)` of the free representation corresponds to the monomial
-`r ψ(g) tⁱ` of `R[π₁(S¹, a)]`, where `ψ = (δ-conjugation) ∘ f_*` and `t` is the element of
-winding number one of `π₁(S¹, a)`; by `TauCeti.regularCohomologyRepresentationEquiv_single`, it is
-`r` times the class of `[ℓ] ⊗ [δ]` in the homology of the pullback, for `ℓ` a loop at `a` of class
-`t⁻ⁱ ψ(g)⁻¹`. -/
+/-- The generator {lean}`single i (single g r)` of the free representation corresponds to the
+monomial $`r \psi(g) t^i` of $`R[\pi_1(S^1, a)]`, where
+$`\psi = (\delta\text{-conjugation}) \circ f_*` and $`t` is the element of winding number one of
+$`\pi_1(S^1, a)`; by {name}`TauCeti.regularCohomologyRepresentationEquiv_single`, it is {lean}`r`
+times the class of $`[\mathcal{l}] \otimes [\delta]` in the homology of the pullback, for
+$`\mathcal{l}` a loop at {lean}`a` of class $`t^{-i} \psi(g)^{-1}`. -/
 @[simp]
 theorem pullbackBasepointChangeRegularCircleFreeEquiv_single
     (δ : MoorePathBetween (AddCircle p) a (f y)) {d : ℤ} (hd : d ≠ 0)
