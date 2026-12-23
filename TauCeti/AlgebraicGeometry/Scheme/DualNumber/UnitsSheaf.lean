@@ -21,6 +21,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 import TauCeti.Algebra.Group.Subgroup.Prod
 import TauCeti.CategoryTheory.Sites.TopologicalBasis
 
+set_option doc.verso true
+
 /-!
 # Pushforward of units on a trivial first-order thickening
 

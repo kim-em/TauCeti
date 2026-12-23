@@ -8,6 +8,9 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Kernels
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Constructible
 public import TauCeti.AlgebraicGeometry.Sites.Etale.FiniteLisse.Kernels
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and cokernels of constructible étale sheaves
@@ -19,11 +22,12 @@ On an open admitting stratifications for both sheaves, their common refinement m
 sheaves finite lisse on every stratum. Exactness of étale inverse image then reduces the
 assertions to kernels and cokernels of finite lisse sheaves.
 
-The closure instances use Mathlib's `ObjectProperty` API, so kernels and cokernels in the full
-subcategory of constructible sheaves are created by its inclusion into all module sheaves.
-These closure properties are part of the weak Serre condition used to form constructible
-derived categories; closure under extensions is proved in
-`TauCeti.AlgebraicGeometry.Sites.Etale.Constructible.Extensions`.
+The closure instances use Mathlib's
+{forward_lean (ns := CategoryTheory.Sheaf.IsConstructibleOn)}`ObjectProperty` API, so kernels and
+cokernels in the full subcategory of constructible sheaves are created by its inclusion into all
+module sheaves. These closure properties are part of the weak Serre condition used to form
+constructible derived categories; closure under extensions is proved in
+{module -checked}`TauCeti.AlgebraicGeometry.Sites.Etale.Constructible.Extensions`.
 
 ## References
 

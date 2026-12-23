@@ -9,33 +9,41 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 public import Mathlib.AlgebraicGeometry.ResidueField
 public import TauCeti.AlgebraicGeometry.ResidueDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue fields at closed points are finite over global functions
 
-Let `f : X ⟶ Y` be a morphism locally of finite type to an affine Jacobson scheme, for instance a
-scheme of finite type over a field. The residue field `κ(x)` at a closed point `x` of `X` is a
-finite extension of the residue field of its image (Hilbert's Nullstellensatz), so evaluation
-at `x` makes `κ(x)` a finite algebra over the global functions of `X`. For the extension
-`κ(f x) ⟶ κ(x)` at a closed point no hypothesis on `Y` is needed: it is finite since `κ(x)` is of
-finite type over `κ(f x)`, so the residue degree at a closed point is nonzero.
+Let $`f : X \longrightarrow Y` be a morphism locally of finite type to an affine Jacobson scheme,
+for instance a scheme of finite type over a field. The residue field $`\kappa(x)` at a closed point
+$`x` of $`X` is a finite extension of the residue field of its image (Hilbert's Nullstellensatz), so
+evaluation at $`x` makes $`\kappa(x)` a finite algebra over the global functions of $`X`. For the
+extension $`\kappa(f x) \longrightarrow \kappa(x)` at a closed point no hypothesis on $`Y` is
+needed: it is finite since $`\kappa(x)` is of finite type over $`\kappa(f x)`, so the residue degree
+at a closed point is nonzero.
 
-This is the finiteness that bounds the jump `dim H⁰(X, 𝒪_X(D + x)) - dim H⁰(X, 𝒪_X(D))` by the
-degree of a closed point `x` of a curve.
+This is the finiteness that bounds the jump
+$`\dim H^0(X, \mathcal{O}_X(D + x)) - \dim H^0(X, \mathcal{O}_X(D))` by the degree of a closed point
+$`x` of a curve.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.finite_Γevaluation_of_isClosed`: the evaluation map
-  `Γ(X, ⊤) ⟶ κ(x)` at a closed point is finite;
-* `AlgebraicGeometry.Scheme.Hom.finite_residueFieldMap_of_isClosed`: for `f` locally of finite
-  type, with no hypothesis on its target, the extension `κ(f x) ⟶ κ(x)` at a closed point is
-  finite;
-* `AlgebraicGeometry.Scheme.Hom.residueDegree_ne_zero_of_isClosed`: hence the residue degree
-  `[κ(x) : κ(f x)]` at a closed point is finite and nonzero.
+* {forward}`AlgebraicGeometry.Scheme.finite_Γevaluation_of_isClosed`: the evaluation map
+  $`\Gamma(X, \top) \longrightarrow \kappa(x)` at a closed point is finite;
+* {forward}`AlgebraicGeometry.Scheme.Hom.finite_residueFieldMap_of_isClosed`: for $`f` locally of
+  finite type, with no hypothesis on its target, the extension
+  $`\kappa(f x) \longrightarrow \kappa(x)` at a closed point is finite;
+* {forward}`AlgebraicGeometry.Scheme.Hom.residueDegree_ne_zero_of_isClosed`: hence the residue
+  degree $`[\kappa(x) : \kappa(f x)]` at a closed point is finite and nonzero.
 
-The input is Mathlib's `isFinite_iff_locallyOfFiniteType_of_jacobsonSpace`, applied to
-`Spec κ(x) ⟶ X ⟶ Y` for the global functions and to `Spec κ(x) ⟶ Spec κ(f x)` for the residue
-field extension, as in Mathlib's `AlgebraicGeometry.residueFieldIsoBase`.
+The input is Mathlib's
+{name (full := AlgebraicGeometry.isFinite_iff_locallyOfFiniteType_of_jacobsonSpace)}`isFinite_iff_locallyOfFiniteType_of_jacobsonSpace`,
+applied to $`\operatorname{Spec} \kappa(x) \longrightarrow X \longrightarrow Y` for the global
+functions and to $`\operatorname{Spec} \kappa(x) \longrightarrow \operatorname{Spec} \kappa(f x)`
+for the residue field extension, as in Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.AlgClosed.Basic")}`AlgebraicGeometry.residueFieldIsoBase`.
 -/
 
 public section
@@ -48,8 +56,9 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- At a closed point `x` of a scheme locally of finite type over an affine Jacobson scheme, the
-residue field `κ(x)` is a finite algebra over the global functions via evaluation at `x`. -/
+/-- At a closed point {lean}`x` of a scheme locally of finite type over an affine Jacobson scheme,
+the residue field $`\kappa(x)` is a finite algebra over the global functions via evaluation at
+{lean}`x`. -/
 theorem _root_.AlgebraicGeometry.Scheme.finite_Γevaluation_of_isClosed {X Y : Scheme.{u}}
     [IsAffine Y] [JacobsonSpace Y] (f : X ⟶ Y) [LocallyOfFiniteType f] {x : X}
     (hx : IsClosed {x}) : (X.Γevaluation x).hom.Finite := by
@@ -67,9 +76,10 @@ theorem _root_.AlgebraicGeometry.Scheme.finite_Γevaluation_of_isClosed {X Y : S
     ← Spec.map_comp] at this
   exact (IsFinite.SpecMap_iff _).mp this
 
-/-- At a closed point `x` of `X`, the residue field extension `κ(f x) ⟶ κ(x)` of a morphism
-`f : X ⟶ Y` locally of finite type is finite: `κ(x)` is of finite type over `κ(f x)`, hence
-finite by Zariski's lemma. No hypothesis on `Y` is needed. -/
+/-- At a closed point {lean}`x` of {lean}`X`, the residue field extension
+$`\kappa(f x) \longrightarrow \kappa(x)` of a morphism $`f : X \longrightarrow Y` locally of finite
+type is finite: $`\kappa(x)` is of finite type over $`\kappa(f x)`, hence finite by Zariski's lemma.
+No hypothesis on {lean}`Y` is needed. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.finite_residueFieldMap_of_isClosed {X Y : Scheme.{u}}
     (f : X ⟶ Y) [LocallyOfFiniteType f] {x : X} (hx : IsClosed {x}) :
     (f.residueFieldMap x).hom.Finite := by
@@ -80,9 +90,10 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.finite_residueFieldMap_of_isClosed {
   have := locallyOfFiniteType_of_comp (Spec.map (f.residueFieldMap x)) (Y.fromSpecResidueField _)
   exact (IsFinite.SpecMap_iff _).mp (isFinite_iff_locallyOfFiniteType_of_jacobsonSpace.mpr this)
 
-/-- At a closed point `x` of a scheme locally of finite type over a scheme `Y`, the residue field
-extension `κ(f x) ⟶ κ(x)` is finite, so its residue degree is nonzero. For a scheme of finite type
-over a field `k` this says that closed points have finite degree over `k`. -/
+/-- At a closed point {lean}`x` of a scheme locally of finite type over a scheme {lean}`Y`, the
+residue field extension $`\kappa(f x) \longrightarrow \kappa(x)` is finite, so its residue degree is
+nonzero. For a scheme of finite type over a field $`k` this says that closed points have finite
+degree over $`k`. -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.residueDegree_ne_zero_of_isClosed
     {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFiniteType f] {x : X} (hx : IsClosed {x}) :
     f.residueDegree x ≠ 0 :=

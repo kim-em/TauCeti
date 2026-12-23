@@ -15,13 +15,16 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.HomCongr
 public import Mathlib.CategoryTheory.Sites.LeftExact
 import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative Picard fppf sheaf
 
-For a morphism of schemes `f : X ⟶ S`, the relative Picard presheaf sends an `S`-scheme `T`
-to `Pic(X_T) / Pic(T)`. The relative Picard functor is its associated sheaf for the fppf topology
-on schemes over `S`.
+For a morphism of schemes $`f : X \longrightarrow S`, the relative Picard presheaf sends an
+$`S`-scheme $`T` to $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. The relative Picard functor
+is its associated sheaf for the fppf topology on schemes over $`S`.
 
 This file constructs that sheaf and records its universal property. It makes no representability
 claim: constructing a scheme that represents the sheaf, and identifying its degree-zero
@@ -29,24 +32,24 @@ component, require additional geometric input.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativePicardAddPresheaf`: the relative Picard presheaf written as
-  an additive commutative group;
-* `TauCeti.AlgebraicGeometry.relativePicardAddPresheafMk`: the canonical section represented by
-  a line-bundle class;
-* `TauCeti.AlgebraicGeometry.relativePicardFppfSheaf`: its fppf sheafification;
-* `TauCeti.AlgebraicGeometry.relativePicardToFppfSheaf`: the canonical map from
-  `T ↦ Pic(X_T) / Pic(T)` to the relative Picard fppf sheaf;
-* `TauCeti.AlgebraicGeometry.relativePicardToFppfSheafOfMul`: the same map on the relative Picard
-  presheaf written multiplicatively;
-* `TauCeti.AlgebraicGeometry.relativePicardFppfSheafHomEquiv`: the universal property of the
-  sheafification;
-* `TauCeti.AlgebraicGeometry.exists_isFinite_relativePicardToFppfSheaf_app_eq`: field-valued
-  sections are represented by line bundles after finite field extensions.
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardAddPresheaf`: the relative Picard presheaf
+  written as an additive commutative group;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardAddPresheafMk`: the canonical section
+  represented by a line-bundle class;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFppfSheaf`: its fppf sheafification;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardToFppfSheaf`: the canonical map from
+  $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` to the relative Picard fppf sheaf;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardToFppfSheafOfMul`: the same map on the relative
+  Picard presheaf written multiplicatively;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFppfSheafHomEquiv`: the universal property of
+  the sheafification;
+* {forward}`TauCeti.AlgebraicGeometry.exists_isFinite_relativePicardToFppfSheaf_app_eq`:
+  field-valued sections are represented by line bundles after finite field extensions.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 -/
 
@@ -83,7 +86,7 @@ def relativePicardAddPresheafMk (T : (Over S)ᵒᵖ)
     unfold relativePicardAddPresheaf
     exact Additive.ofMul (QuotientGroup.mk a)
 
-/-- Transport along `relativePicardAddPresheaf_eq` sends a represented additive section to the
+/-- Transport along {name}`relativePicardAddPresheaf_eq` sends a represented additive section to the
 corresponding multiplicative class, written additively. -/
 lemma relativePicardAddPresheaf_eqToHom_app_mk (T : (Over S)ᵒᵖ)
     (a : LineBundleClass (pullback T.unop.hom f)) :
@@ -172,8 +175,8 @@ lemma relativePicardAddPresheafMk_zpow (T : (Over S)ᵒᵖ)
   unfold relativePicardAddPresheafMk relativePicardAddPresheaf
   exact congrArg Additive.ofMul (map_zpow (QuotientGroup.mk' _) a n)
 
-/-- A line-bundle class on `X_T` represents the zero section of the additive relative Picard
-presheaf exactly when it is pulled back from `T`. -/
+/-- A line-bundle class on $`X_T` represents the zero section of the additive relative Picard
+presheaf exactly when it is pulled back from {lean}`T`. -/
 lemma relativePicardAddPresheafMk_eq_zero_iff (T : (Over S)ᵒᵖ)
     (a : LineBundleClass (pullback T.unop.hom f)) :
     relativePicardAddPresheafMk f T a = 0 ↔
@@ -181,8 +184,9 @@ lemma relativePicardAddPresheafMk_eq_zero_iff (T : (Over S)ᵒᵖ)
   unfold relativePicardAddPresheafMk relativePicardAddPresheaf
   exact (ofMul_eq_zero (A := _ ⧸ _)).trans (QuotientGroup.eq_one_iff a)
 
-/-- Two line-bundle classes on `X_T` represent the same section of the additive relative Picard
-presheaf exactly when they have the same image in `Pic(X_T) / Pic(T)`. -/
+/-- Two line-bundle classes on $`X_T` represent the same section of the additive relative Picard
+presheaf exactly when they have the same image in
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. -/
 lemma relativePicardAddPresheafMk_eq_iff (T : (Over S)ᵒᵖ)
     (a b : LineBundleClass (pullback T.unop.hom f)) :
     relativePicardAddPresheafMk f T a = relativePicardAddPresheafMk f T b ↔
@@ -199,8 +203,9 @@ lemma relativePicardAddPresheafMk_pullback_fst (T : (Over S)ᵒᵖ)
       (LineBundleClass.pullback (pullback.fst T.unop.hom f) b) = 0 :=
   (relativePicardAddPresheafMk_eq_zero_iff f T _).mpr ⟨b, LineBundleClass.pullbackHom_apply _ _⟩
 
-/-- The **relative Picard fppf sheaf** of `f : X ⟶ S`, obtained by sheafifying the presheaf
-`T ↦ Pic(X_T) / Pic(T)` on the fppf site of schemes over `S`.
+/-- The *relative Picard fppf sheaf* of $`f : X \longrightarrow S`, obtained by sheafifying the
+presheaf $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` on the fppf site of schemes
+over {lean}`S`.
 
 This definition does not assert that the resulting sheaf is representable. -/
 def relativePicardFppfSheaf : Sheaf (Scheme.fppfTopology.over S) AddCommGrpCat.{u + 1} :=
@@ -216,7 +221,7 @@ theorem relativePicardFppfSheaf_eq :
   by rw [relativePicardFppfSheaf]
 
 /-- The underlying presheaf of the relative Picard fppf sheaf is the sheafification of
-`relativePicardPresheaf f`. -/
+{lean}`relativePicardPresheaf f`. -/
 @[simp]
 theorem relativePicardFppfSheaf_obj :
     (relativePicardFppfSheaf f).obj =
@@ -238,14 +243,15 @@ theorem relativePicardToFppfSheaf_eq :
         eqToHom (relativePicardFppfSheaf_obj f).symm :=
   (rfl)
 
-/-- The canonical map to the relative Picard fppf sheaf at `T`, as an additive group
-homomorphism out of `T ↦ Pic(X_T) / Pic(T)` written additively. -/
+/-- The canonical map to the relative Picard fppf sheaf at {lean}`T`, as an additive group
+homomorphism out of $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` written additively.
+-/
 private def relativePicardToFppfSheafOfMulAddHom (T : (Over S)ᵒᵖ) :
     Additive ((relativePicardPresheaf f).obj T) →+ (relativePicardFppfSheaf f).obj.obj T :=
   ((eqToHom (relativePicardAddPresheaf_eq f).symm ≫ relativePicardToFppfSheaf f).app T).hom
 
-/-- The image in the relative Picard fppf sheaf of a section of `T ↦ Pic(X_T) / Pic(T)` written
-multiplicatively. -/
+/-- The image in the relative Picard fppf sheaf of a section of
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` written multiplicatively. -/
 private def relativePicardToFppfSheafOfMulApp (T : (Over S)ᵒᵖ)
     (c : (relativePicardPresheaf f).obj T) : (relativePicardFppfSheaf f).obj.obj T :=
   relativePicardToFppfSheafOfMulAddHom f T (Additive.ofMul c)
@@ -259,7 +265,7 @@ private lemma relativePicardToFppfSheafOfMulApp_mk (T : (Over S)ᵒᵖ)
   rfl
 
 /-- The canonical map to the relative Picard fppf sheaf, on the relative Picard presheaf
-`T ↦ Pic(X_T) / Pic(T)` written multiplicatively. -/
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` written multiplicatively. -/
 def relativePicardToFppfSheafOfMul :
     relativePicardPresheaf f ⋙ forget CommGrpCat ⟶
       (relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat where
@@ -274,8 +280,9 @@ def relativePicardToFppfSheafOfMul :
       relativePicardToFppfSheafOfMulApp_mk, ← relativePicardAddPresheaf_map_mk]
     exact ConcreteCategory.congr_hom ((relativePicardToFppfSheaf f).naturality φ) _
 
-/-- The canonical map from the multiplicative relative Picard presheaf at `T`, read on the group
-`Pic(X_T) / Pic(T)`, is the bundled additive map applied to `Additive.ofMul`. -/
+/-- The canonical map from the multiplicative relative Picard presheaf at {lean}`T`, read on the
+group $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, is the bundled additive map applied to
+{name}`Additive.ofMul`. -/
 private lemma relativePicardToFppfSheafOfMul_app_eq_addHom {T : (Over S)ᵒᵖ}
     (c : (relativePicardPresheaf f).obj T) :
     ConcreteCategory.hom (C := Type (u + 1)) (X := ToType ((relativePicardPresheaf f).obj T))
@@ -342,8 +349,8 @@ lemma relativePicardToFppfSheafOfMul_app_div {T : (Over S)ᵒᵖ}
   exact congrArg₂ (· - ·) (relativePicardToFppfSheafOfMul_app_eq_addHom f c).symm
     (relativePicardToFppfSheafOfMul_app_eq_addHom f d).symm
 
-/-- Two sections of `T ↦ Pic(X_T) / Pic(T)` with the same image in the relative Picard fppf sheaf
-agree fppf-locally. -/
+/-- Two sections of $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` with the same image
+in the relative Picard fppf sheaf agree fppf-locally. -/
 instance isLocallyInjective_relativePicardToFppfSheaf :
     Presheaf.IsLocallyInjective (Scheme.fppfTopology.over S) (relativePicardToFppfSheaf f) := by
   rw [relativePicardToFppfSheaf_eq]
@@ -392,9 +399,9 @@ theorem relativePicardFppfSheaf_map_toFppfSheaf_mk {T U : Over S} (g : U ⟶ T)
         (LineBundleClass.pullback ((Over.pullback f).map g).left a)) := by
   rw [← NatTrans.naturality_apply, relativePicardAddPresheaf_map_mk, Quiver.Hom.unop_op]
 
-/-- **Universal property of the relative Picard fppf sheaf.** Maps from the sheafification to an
-fppf sheaf `F` are naturally equivalent to maps from the relative Picard presheaf to the
-underlying presheaf of `F`. -/
+/-- *Universal property of the relative Picard fppf sheaf.* Maps from the sheafification to an
+fppf sheaf {lean}`F` are naturally equivalent to maps from the relative Picard presheaf to the
+underlying presheaf of {lean}`F`. -/
 def relativePicardFppfSheafHomEquiv
     (F : Sheaf (Scheme.fppfTopology.over S) AddCommGrpCat.{u + 1}) :
     (relativePicardFppfSheaf f ⟶ F) ≃ (relativePicardAddPresheaf f ⟶ F.obj) :=

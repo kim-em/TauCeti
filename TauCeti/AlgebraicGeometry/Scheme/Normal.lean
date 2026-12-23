@@ -15,64 +15,77 @@ import TauCeti.RingTheory.Localization.Normal
 import TauCeti.RingTheory.Normal.SeparablyGenerated
 import TauCeti.RingTheory.TensorProduct.IsDomain
 import TauCeti.RingTheory.TensorProduct.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal schemes
 
-A scheme is *normal* if every local ring is an integrally closed domain (Stacks, Definition
-28.7.1 (033I)). This file defines the class `TauCeti.AlgebraicGeometry.IsNormalScheme` and
-proves its basic properties: normality is local, so it can be checked on the rings of sections
-over affine opens, whose localizations at primes are the local rings of the scheme (Stacks,
-Lemma 28.7.2 (033J)); open subschemes of normal schemes are normal; normal schemes are reduced
-(Stacks, Lemma 28.7.3 (033K)); the spectrum of a domain is normal exactly when the domain is
-integrally closed; on a normal scheme the domain of sections over an affine open is
-integrally closed; and on a locally Noetherian normal scheme the local ring at a point of
-coheight one is a discrete valuation ring (Stacks, Lemma 10.119.7 (00PD)). Normality of a base
-change `X ×_{Spec k} Spec K` reduces to normality of the rings `K ⊗[k] B`, for `B` normal.
+A scheme is _normal_ if every local ring is an integrally closed domain (Stacks, Definition 28.7.1
+(033I)). This file defines the class {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme` and proves
+its basic properties: normality is local, so it can be checked on the rings of sections over affine
+opens, whose localizations at primes are the local rings of the scheme (Stacks, Lemma 28.7.2
+(033J)); open subschemes of normal schemes are normal; normal schemes are reduced (Stacks, Lemma
+28.7.3 (033K)); the spectrum of a domain is normal exactly when the domain is integrally closed; on
+a normal scheme the domain of sections over an affine open is integrally closed; and on a locally
+Noetherian normal scheme the local ring at a point of coheight one is a discrete valuation ring
+(Stacks, Lemma 10.119.7 (00PD)). Normality of a base change
+$`X \times_{\operatorname{Spec} k} \operatorname{Spec} K` reduces to normality of the rings
+$`K \otimes_{k} B`, for $`B` normal.
 
-Following Stacks, Definition 10.37.11 (00GV), a ring `R` is *normal* when every localization of
-`R` at a prime is an integrally closed domain; `isNormalScheme_Spec_iff_forall_localization`
-says that this holds exactly when `Spec R` is a normal scheme, and the affine statements below
-use `IsNormalScheme (Spec R)` for it.
+Following Stacks, Definition 10.37.11 (00GV), a ring $`R` is _normal_ when every localization of
+$`R` at a prime is an integrally closed domain;
+{forward (full := TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization)}`isNormalScheme_Spec_iff_forall_localization`
+says that this holds exactly when $`\operatorname{Spec} R` is a normal scheme, and the affine
+statements below use {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme` of $`\operatorname{Spec} R`
+for it.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.IsNormalScheme`: every local ring is an integrally closed domain.
-* `TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization`: `Spec R` is normal
-  iff every localization of `R` at a prime is an integrally closed domain.
-* `TauCeti.AlgebraicGeometry.isNormalScheme_iff_forall_affineOpens`: a scheme is normal iff the
-  ring of sections over every affine open is normal.
-* `TauCeti.AlgebraicGeometry.isNormalScheme_iff_forall_exists_affineOpens`: a scheme is normal iff
-  every point has an affine open neighbourhood with normal ring of sections.
-* `TauCeti.AlgebraicGeometry.isNormalScheme_iff_openCover`: normality is local on an open
+* {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme`: every local ring is an integrally closed
+  domain.
+* {forward}`TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff_forall_localization`:
+  $`\operatorname{Spec} R` is normal iff every localization of $`R` at a prime is an integrally
+  closed domain.
+* {forward}`TauCeti.AlgebraicGeometry.isNormalScheme_iff_forall_affineOpens`: a scheme is normal iff
+  the ring of sections over every affine open is normal.
+* {forward}`TauCeti.AlgebraicGeometry.isNormalScheme_iff_forall_exists_affineOpens`: a scheme is
+  normal iff every point has an affine open neighbourhood with normal ring of sections.
+* {forward}`TauCeti.AlgebraicGeometry.isNormalScheme_iff_openCover`: normality is local on an open
   cover.
-* `TauCeti.AlgebraicGeometry.IsNormalScheme.of_isOpenImmersion`: the source of an open immersion
-  into a normal scheme is normal; open subschemes and the components of open covers of a normal
-  scheme are normal (instances).
-* `TauCeti.AlgebraicGeometry.IsNormalScheme.isReduced`: normal schemes are reduced.
-* `TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff`: for a domain `R`, `Spec R` is normal iff
-  `R` is integrally closed.
-* `TauCeti.AlgebraicGeometry.IsNormalScheme.isIntegrallyClosed_of_isAffineOpen`: on a normal
-  scheme, a domain of sections over an affine open is integrally closed.
-* `TauCeti.AlgebraicGeometry.IsNormalScheme.isDiscreteValuationRing_stalk`: on a locally
+* {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme.of_isOpenImmersion`: the source of an open
+  immersion into a normal scheme is normal; open subschemes and the components of open covers of a
+  normal scheme are normal (instances).
+* {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme.isReduced`: normal schemes are reduced.
+* {forward}`TauCeti.AlgebraicGeometry.isNormalScheme_Spec_iff`: for a domain $`R`,
+  $`\operatorname{Spec} R` is normal iff $`R` is integrally closed.
+* {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme.isIntegrallyClosed_of_isAffineOpen`: on a
+  normal scheme, a domain of sections over an affine open is integrally closed.
+* {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme.isDiscreteValuationRing_stalk`: on a locally
   Noetherian normal scheme, the local ring at a point of coheight one is a discrete valuation
-  ring, by the ring-level `IsDiscreteValuationRing.of_ringKrullDim_eq_one`.
-* `TauCeti.AlgebraicGeometry.IsNormalScheme.of_uniqueFactorizationMonoid_stalk`: a scheme whose
-  local rings are unique factorization domains is normal.
-* `TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_forall_tensorProduct`: if `K ⊗[k] B` is
-  a normal ring for every normal `k`-algebra `B`, then base change along `Spec K → Spec k`
-  preserves normality of schemes (the scheme half of Stacks, Lemma 33.10.6 (0C3M)).
-* `TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_isSeparablyGenerated`: base change of a
-  normal scheme over a field `k` along a finitely generated separably generated field extension
-  `K / k` is normal (Stacks, Lemma 33.10.6 (0C3M), for `K` finitely generated over `k`).
-* `TauCeti.AlgebraicGeometry.not_isIntegral_pullback_of_mul_self_mem_range`: if `A` contains an
-  element `a ∉ k` with `a * a ∈ k`, then `Spec A ×_{Spec k} Spec A` is not integral, so the
-  conclusion of the previous result cannot be strengthened to integrality.
-* `TauCeti.AlgebraicGeometry.not_isReduced_pullback_of_pow_char_mem_range`: in prime
-  characteristic `p`, if `A` contains an element `a ∉ k` with `a ^ p ∈ k`, then
-  `Spec A ×_{Spec k} Spec A` is not reduced, hence not normal (by `IsNormalScheme.isReduced`); for
-  a field `A` this is the base change of the normal scheme `Spec A` along an inseparable
-  extension.
+  ring, by the ring-level {name}`IsDiscreteValuationRing.of_ringKrullDim_eq_one`.
+* {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme.of_uniqueFactorizationMonoid_stalk`: a scheme
+  whose local rings are unique factorization domains is normal.
+* {forward}`TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_forall_tensorProduct`: if
+  $`K \otimes_{k} B` is a normal ring for every normal $`k`-algebra $`B`, then base change along
+  $`\operatorname{Spec} K \to \operatorname{Spec} k` preserves normality of schemes (the scheme half
+  of Stacks, Lemma 33.10.6 (0C3M)).
+* {forward}`TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_isSeparablyGenerated`: base change
+  of a normal scheme over a field $`k` along a finitely generated separably generated field
+  extension $`K / k` is normal (Stacks, Lemma 33.10.6 (0C3M), for $`K` finitely generated over
+  $`k`).
+* {forward}`TauCeti.AlgebraicGeometry.not_isIntegral_pullback_of_mul_self_mem_range`: if $`A`
+  contains an element $`a \notin k` with $`a \cdot a \in k`, then
+  $`\operatorname{Spec} A \times_{\operatorname{Spec} k} \operatorname{Spec} A` is not integral, so
+  the conclusion of the previous result cannot be strengthened to integrality.
+* {forward}`TauCeti.AlgebraicGeometry.not_isReduced_pullback_of_pow_char_mem_range`: in prime
+  characteristic $`p`, if $`A` contains an element $`a \notin k` with $`a^p \in k`, then
+  $`\operatorname{Spec} A \times_{\operatorname{Spec} k} \operatorname{Spec} A` is not reduced,
+  hence not normal (by
+  {forward (full := TauCeti.AlgebraicGeometry.IsNormalScheme.isReduced)}`IsNormalScheme.isReduced`);
+  for a field $`A` this is the base change of the normal scheme $`\operatorname{Spec} A` along an
+  inseparable extension.
 
 ## References
 
@@ -81,16 +94,25 @@ use `IsNormalScheme (Spec R)` for it.
   [Lemma 28.7.3](https://stacks.math.columbia.edu/tag/033K),
   [Lemma 10.119.7](https://stacks.math.columbia.edu/tag/00PD) and
   [Lemma 33.10.6](https://stacks.math.columbia.edu/tag/0C3M).
-* `IsNormalScheme.isDiscreteValuationRing_stalk` is ported from T. Dupuy, T. Tucker and
-  Z. Wang, [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
-  `9a20b3f351446d64e6015d704198bc71c7002008` (Apache-2.0): it is
-  `Pcf.SchemeDivisorPoint.stalk_isDiscreteValuationRing` in
-  `lean/Pcf/Bounding/SchemeDynamics.lean`, whose ring-level step (ported as
-  `IsDiscreteValuationRing.of_ringKrullDim_eq_one`) is
-  `Pcf.isDiscreteValuationRing_localizationAtPrime_of_heightOne` in
-  `lean/Pcf/Bounding/Divisors.lean`. The source states it for an integral scheme with its own
-  affine-sections predicate `Pcf.IsNormalScheme` (`lean/Pcf/Bounding/SchemeExtraction.lean`);
-  here it is stated for the stalkwise class and needs neither integrality nor an affine chart.
+* {forward (full := TauCeti.AlgebraicGeometry.IsNormalScheme.isDiscreteValuationRing_stalk)}`IsNormalScheme.isDiscreteValuationRing_stalk`
+  is ported from T. Dupuy, T. Tucker and Z. Wang,
+  [pcfawd-formalization](https://github.com/tdupu/pcfawd-formalization) at commit
+  [9a20b3f351446d64e6015d704198bc71c7002008][pcfawdformalization-9a20b3f] (Apache-2.0): it is
+  [Pcf.SchemeDivisorPoint.stalk\_isDiscreteValuationRing][SchemeDynamics-73] in
+  [lean/Pcf/Bounding/SchemeDynamics.lean][SchemeDynamics], whose ring-level step (ported as
+  {name}`IsDiscreteValuationRing.of_ringKrullDim_eq_one`) is
+  [Pcf.isDiscreteValuationRing\_localizationAtPrime\_of\_heightOne][Divisors-670] in
+  [lean/Pcf/Bounding/Divisors.lean][Divisors]. The source states it for an integral scheme with its
+  own affine-sections predicate for normal schemes
+  ([lean/Pcf/Bounding/SchemeExtraction.lean][SchemeExtraction]); here it is stated for the stalkwise
+  class and needs neither integrality nor an affine chart.
+
+[pcfawdformalization-9a20b3f]: https://github.com/tdupu/pcfawd-formalization/tree/9a20b3f351446d64e6015d704198bc71c7002008
+[SchemeDynamics]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/SchemeDynamics.lean
+[Divisors]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean
+[SchemeExtraction]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/SchemeExtraction.lean
+[SchemeDynamics-73]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/SchemeDynamics.lean#L73
+[Divisors-670]: https://github.com/tdupu/pcfawd-formalization/blob/9a20b3f351446d64e6015d704198bc71c7002008/lean/Pcf/Bounding/Divisors.lean#L670
 -/
 
 public section
@@ -103,7 +125,7 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- A scheme is **normal** if every local ring is a domain and integrally closed.
+/-- A scheme is *normal* if every local ring is a domain and integrally closed.
 Stacks, Definition 28.7.1 (033I). -/
 @[stacks 033I]
 class IsNormalScheme (X : Scheme.{u}) : Prop where
@@ -156,9 +178,10 @@ instance IsNormalScheme.openCover [IsNormalScheme X] (𝒰 : X.OpenCover) (i : �
     IsNormalScheme (𝒰.X i) :=
   .of_isOpenImmersion (𝒰.f i)
 
-/-- `Spec R` is normal iff `R` is a normal ring in the sense of Stacks, Definition 10.37.11
-(00GV): every localization of `R` at a prime is an integrally closed domain. The local rings of
-`Spec R` are these localizations (Mathlib `AlgebraicGeometry.Spec.stalkIso`). -/
+/-- {lean}`Spec R` is normal iff {lean}`R` is a normal ring in the sense of Stacks, Definition
+10.37.11 (00GV): every localization of {lean}`R` at a prime is an integrally closed domain. The
+local rings of {lean}`Spec R` are these localizations (Mathlib
+{name}`AlgebraicGeometry.Spec.stalkIso`). -/
 theorem isNormalScheme_Spec_iff_forall_localization (R : CommRingCat.{u}) :
     IsNormalScheme (Spec R) ↔ ∀ (p : Ideal R) [p.IsPrime],
       IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p) := by
@@ -171,9 +194,10 @@ theorem isNormalScheme_Spec_iff_forall_localization (R : CommRingCat.{u}) :
     obtain ⟨_, _⟩ := h x.asIdeal
     exact ⟨e.symm.toMulEquiv.isDomain _, .of_equiv e⟩
 
-/-- A scheme is normal iff the ring of sections over every affine open is normal: `Spec Γ(X, U)`
-is normal, which by `isNormalScheme_Spec_iff_forall_localization` says that every localization
-of `Γ(X, U)` at a prime is an integrally closed domain. Stacks, Lemma 28.7.2 (033J). -/
+/-- A scheme is normal iff the ring of sections over every affine open is normal:
+$`\operatorname{Spec} \Gamma(X, U)` is normal, which by
+{name}`isNormalScheme_Spec_iff_forall_localization` says that every localization of $`\Gamma(X, U)`
+at a prime is an integrally closed domain. Stacks, Lemma 28.7.2 (033J). -/
 @[stacks 033J]
 theorem isNormalScheme_iff_forall_affineOpens :
     IsNormalScheme X ↔ ∀ U : X.affineOpens, IsNormalScheme (Spec Γ(X, U)) := by
@@ -205,7 +229,7 @@ theorem isNormalScheme_iff_forall_exists_affineOpens :
 instance IsNormalScheme.isReduced (X : Scheme.{u}) [IsNormalScheme X] : IsReduced X :=
   isReduced_of_isReduced_stalk X
 
-/-- The spectrum of a domain `R` is normal exactly when `R` is integrally closed. -/
+/-- The spectrum of a domain {lean}`R` is normal exactly when {lean}`R` is integrally closed. -/
 theorem isNormalScheme_Spec_iff (R : CommRingCat.{u}) [IsDomain R] :
     IsNormalScheme (Spec R) ↔ IsIntegrallyClosed R := by
   rw [isNormalScheme_Spec_iff_forall_localization]
@@ -218,7 +242,7 @@ instance isNormalScheme_Spec (R : CommRingCat.{u}) [IsDomain R] [IsIntegrallyClo
   (isNormalScheme_Spec_iff R).mpr ‹_›
 
 /-- On a normal scheme, the domain of sections over an affine open is integrally closed.
-For an integral scheme, `IsIntegral.component_integral` supplies the domain instance. -/
+For an integral scheme, {name}`IsIntegral.component_integral` supplies the domain instance. -/
 theorem IsNormalScheme.isIntegrallyClosed_of_isAffineOpen [IsNormalScheme X]
     {U : X.Opens} [IsDomain Γ(X, U)] (hU : IsAffineOpen U) :
     IsIntegrallyClosed Γ(X, U) :=
@@ -244,13 +268,15 @@ theorem IsNormalScheme.of_uniqueFactorizationMonoid_stalk {X : Scheme.{u}}
 
 open Limits in
 open scoped TensorProduct in
-/-- **Base change of a normal scheme, reduced to rings.** Let `k → K` be a ring map such that
-`K ⊗[k] B` is a normal ring for every `k`-algebra `B` that is a normal ring (normality of a ring
-meaning, as in `isNormalScheme_Spec_iff_forall_localization`, that every localization at a prime
-is an integrally closed domain). Then for every normal scheme `X` over `Spec k` the base change
-`X ×_{Spec k} Spec K` is normal: it is covered by the pullbacks of the affine opens `Spec B` of
-`X`, which are `Spec (K ⊗[k] B)`, and normality is local. This is the reduction in the proof of
-Stacks, Lemma 33.10.6 (0C3M), to the ring-level statement for a separable field extension. -/
+/-- *Base change of a normal scheme, reduced to rings.* Let $`k \to K` be a ring map such that
+$`K \otimes_{k} B` is a normal ring for every {lean}`k`-algebra $`B` that is a normal ring
+(normality of a ring meaning, as in {name}`isNormalScheme_Spec_iff_forall_localization`, that every
+localization at a prime is an integrally closed domain). Then for every normal scheme {lean}`X` over
+$`\operatorname{Spec} k` the base change $`X \times_{\operatorname{Spec} k} \operatorname{Spec} K`
+is normal: it is covered by the pullbacks of the affine opens $`\operatorname{Spec} B` of {lean}`X`,
+which are $`\operatorname{Spec} (K \otimes_{k} B)`, and normality is local. This is the reduction in
+the proof of Stacks, Lemma 33.10.6 (0C3M), to the ring-level statement for a separable field
+extension. -/
 @[stacks 0C3M "reduction to the ring-level statement"]
 theorem isNormalScheme_pullback_of_forall_tensorProduct {k K : Type u} [CommRing k] [CommRing K]
     [Algebra k K]
@@ -278,12 +304,13 @@ theorem isNormalScheme_pullback_of_forall_tensorProduct {k K : Type u} [CommRing
   exact hU
 
 open Limits in
-/-- **Separably generated base change of a normal scheme is normal.** Let `k` be a field and
-`K / k` a finitely generated field extension that is separably generated (for instance any
-finitely generated extension of a perfect field, or any finite separable extension). Then for
-every normal scheme `X` over `Spec k` the base change `X ×_{Spec k} Spec K` is normal. Neither `X`
-nor its rings of sections need be Noetherian. Stacks, Lemma 33.10.6 (0C3M), for `K` finitely
-generated over `k`. -/
+/-- *Separably generated base change of a normal scheme is normal.* Let {lean}`k` be a field and
+$`K / k` a finitely generated field extension that is separably generated (for instance any finitely
+generated extension of a perfect field, or any finite separable extension). Then for every normal
+scheme {lean}`X` over $`\operatorname{Spec} k` the base change
+$`X \times_{\operatorname{Spec} k} \operatorname{Spec} K` is normal. Neither {lean}`X` nor its rings
+of sections need be Noetherian. Stacks, Lemma 33.10.6 (0C3M), for {lean}`K` finitely generated over
+{lean}`k`. -/
 @[stacks 0C3M "`K` a finitely generated separably generated field extension"]
 theorem isNormalScheme_pullback_of_isSeparablyGenerated {k K : Type u} [Field k] [Field K]
     [Algebra k K] [Algebra.EssFiniteType k K] [Algebra.IsSeparablyGenerated k K]
@@ -294,9 +321,12 @@ theorem isNormalScheme_pullback_of_isSeparablyGenerated {k K : Type u} [Field k]
       forall_isDomain_and_isIntegrallyClosed_tensorProduct_of_isSeparablyGenerated hB q) f
 
 open Limits in
-/-- **The base change of `Spec A` along `A` need not be integral.** If `k` is a field and the
-`k`-algebra `A` contains an element `a ∉ k` with `a * a ∈ k` (for instance `i` with `i * i = -1`
-in `ℚ(i)` over `ℚ`), then `Spec A ×_{Spec k} Spec A = Spec (A ⊗[k] A)` is not integral. -/
+/-- *The base change of $`\operatorname{Spec} A` along {lean}`A` need not be integral.* If {lean}`k`
+is a field and the {lean}`k`-algebra {lean}`A` contains an element $`a \notin k` with
+$`a \cdot a \in k` (for instance $`i` with $`i \cdot i = -1` in $`\mathbb{Q}(i)` over
+$`\mathbb{Q}`), then
+$`\operatorname{Spec} A \times_{\operatorname{Spec} k} \operatorname{Spec} A = \operatorname{Spec} (A \otimes_{k} A)`
+is not integral. -/
 theorem not_isIntegral_pullback_of_mul_self_mem_range {k A : Type u} [Field k] [CommRing A]
     [Algebra k A] {a : A} (ha : a ∉ Set.range (algebraMap k A))
     (haa : a * a ∈ Set.range (algebraMap k A)) :
@@ -309,11 +339,12 @@ theorem not_isIntegral_pullback_of_mul_self_mem_range {k A : Type u} [Field k] [
 
 open Limits in
 open scoped TensorProduct in
-/-- **Separability cannot be dropped.** If `k` is a field of prime characteristic `p` and the
-`k`-algebra `A` contains an element `a ∉ k` with `a ^ p ∈ k`, then
-`Spec A ×_{Spec k} Spec A = Spec (A ⊗[k] A)` is not reduced, so by `IsNormalScheme.isReduced` it
-is not normal. When `A` is a field, `Spec A` is normal and this is its base change along the
-inseparable extension `A / k`. -/
+/-- *Separability cannot be dropped.* If {lean}`k` is a field of prime characteristic {lean}`p` and
+the {lean}`k`-algebra {lean}`A` contains an element $`a \notin k` with $`a^p \in k`, then
+$`\operatorname{Spec} A \times_{\operatorname{Spec} k} \operatorname{Spec} A = \operatorname{Spec} (A \otimes_{k} A)`
+is not reduced, so by {name}`IsNormalScheme.isReduced` it is not normal. When {lean}`A` is a field,
+$`\operatorname{Spec} A` is normal and this is its base change along the inseparable extension
+$`A / k`. -/
 theorem not_isReduced_pullback_of_pow_char_mem_range {k A : Type u} [Field k] [CommRing A]
     [Algebra k A] (p : ℕ) [Fact p.Prime] [CharP k p] {a : A}
     (ha : a ∉ Set.range (algebraMap k A)) (hap : a ^ p ∈ Set.range (algebraMap k A)) :

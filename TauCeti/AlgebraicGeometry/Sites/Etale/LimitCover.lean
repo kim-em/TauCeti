@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.Limits.Affine.Covering
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 import TauCeti.AlgebraicGeometry.Limits.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Descent of étale covering families along inverse limits
 

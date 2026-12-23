@@ -7,70 +7,85 @@ module
 
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the twisting sheaves
 
-Let `f : 𝒜 →+*ᵍ ℬ` be a graded ring homomorphism with `ℬ₊ ≤ 𝒜₊.map f`, so that Mathlib's
-`AlgebraicGeometry.Proj.map f hf : Proj ℬ ⟶ Proj 𝒜` is defined. This file constructs the induced
-morphism of twisting sheaves
+Let $`f \colon \mathcal{A} \to \mathcal{B}` be a graded ring homomorphism with
+$`\mathcal{B}_+ \le \operatorname{map}_f(\mathcal{A}_+)`, so that Mathlib's
+{name}`AlgebraicGeometry.Proj.map` applied to $`f` and $`hf`, a morphism
+$`\operatorname{Proj} \mathcal{B} \to \operatorname{Proj} \mathcal{A}`, is defined. This file
+constructs the induced morphism of twisting sheaves
 
-`𝒪_{Proj 𝒜}(n) ⟶ (Proj.map f hf)_* 𝒪_{Proj ℬ}(n)`
+$`\mathcal{O}_{\operatorname{Proj} \mathcal{A}}(n) \to (\operatorname{Proj.map} f\, hf)_* \mathcal{O}_{\operatorname{Proj} \mathcal{B}}(n)`
 
-(`AlgebraicGeometry.Proj.twistingSheafMap`), for every `n ∈ ℤ`. On sections it sends a local
-fraction `x ↦ s x ∈ A_x` to `y ↦ f(s(f⁻¹ y)) ∈ B_y`, through the maps of localizations
-`A_{f⁻¹ y} → B_y` induced by `f`; a fraction `r / s` goes to `f r / f s`. It is linear over the
-map of structure sheaves of `Proj.map f hf`, compatible with the multiplication of sections of
-twisting sheaves and with the sections `r / 1`, so the graded maps `A → ⨁ₙ Γ(Proj A, 𝒪(n))` are
-natural in `f`. It is also compatible with composition of graded ring homomorphisms.
+({forward}`AlgebraicGeometry.Proj.twistingSheafMap`), for every $`n \in \mathbb{Z}`. On sections it
+sends a local fraction $`x \mapsto s x \in A_x` to $`y \mapsto f(s(f^{-1} y)) \in B_y`, through the
+maps of localizations $`A_{f^{-1} y} \to B_y` induced by $`f`; a fraction $`r / s` goes to
+$`f(r) / f(s)`. It is linear over the map of structure sheaves of
+{name (full := AlgebraicGeometry.Proj.map)}`Proj.map` applied to $`f` and $`hf`, compatible with the
+multiplication of sections of twisting sheaves and with the sections $`r / 1`, so the graded maps
+$`A \to \bigoplus_n \Gamma(\operatorname{Proj} A, \mathcal{O}(n))` are natural in $`f`. It is also
+compatible with composition of graded ring homomorphisms.
 
 These maps are the transition maps for gluing the twisting sheaves of the charts
-`Proj (⨁ n, Γ(Aₙ, U))` of a relative `Proj`, whose transition maps are `Proj.map` of restriction
-of sections.
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` of a relative $`\operatorname{Proj}`, whose
+transition maps are {name (full := AlgebraicGeometry.Proj.map)}`Proj.map` of restriction of
+sections.
 
-The construction follows Mathlib's `AlgebraicGeometry.Proj.comapStructureSheaf` in
-`Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Functor.lean` (Kenny Lau), which does the same for
+The construction follows Mathlib's {name}`AlgebraicGeometry.Proj.comapStructureSheaf` in
+{module}`Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor` (Kenny Lau), which does the same for
 the structure sheaf.
 
 ## Main definitions
 
-* `AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.localizationsMap f hf y`: the map of
-  localizations `A_{f⁻¹ y} → B_y` at a point `y` of `Proj ℬ`.
-* `AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.comapFun`: the pointwise pullback of
+* {forward}`AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.localizationsMap` applied to $`f`,
+  $`hf` and $`y`: the map of localizations $`A_{f^{-1} y} \to B_y` at a point $`y` of
+  $`\operatorname{Proj} \mathcal{B}`.
+* {forward}`AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.comapFun`: the pointwise pullback of
   localization-valued functions along a continuous map and a ring homomorphism contracting prime
-  ideals. `AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.isLocallyFraction_comapFun` proves
-  preservation of local fractions with a specified degree change, and
-  `AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.comapFun_const` evaluates it on fractions;
-  together they also give the pullback along `Proj A ≅ Proj A^{(d)}` for a Veronese subalgebra.
-* `AlgebraicGeometry.Proj.twistingSheaf.comap f hf hUV`: the map
-  `Γ(U, 𝒪_{Proj 𝒜}(n)) → Γ(V, 𝒪_{Proj ℬ}(n))` for `V` contained in the preimage of `U`.
-* `AlgebraicGeometry.Proj.twistingSheafMap f hf n`: the morphism of sheaves of modules
-  `𝒪_{Proj 𝒜}(n) ⟶ (Proj.map f hf)_* 𝒪_{Proj ℬ}(n)`.
+  ideals. {forward}`AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.isLocallyFraction_comapFun`
+  proves preservation of local fractions with a specified degree change, and
+  {forward}`AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.comapFun_const` evaluates it on
+  fractions; together they also give the pullback along
+  $`\operatorname{Proj} A \cong \operatorname{Proj} A^{(d)}` for a Veronese subalgebra.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.comap` applied to $`f`, $`hf` and $`hUV`: the map
+  $`\Gamma(U, \mathcal{O}_{\operatorname{Proj} \mathcal{A}}(n)) \to \Gamma(V, \mathcal{O}_{\operatorname{Proj} \mathcal{B}}(n))`
+  for $`V` contained in the preimage of $`U`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheafMap` applied to $`f`, $`hf` and $`n`: the morphism
+  of sheaves of modules
+  $`\mathcal{O}_{\operatorname{Proj} \mathcal{A}}(n) \to (\operatorname{Proj.map} f\, hf)_* \mathcal{O}_{\operatorname{Proj} \mathcal{B}}(n)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.twistingSheaf.comap_smul`: the map on sections is linear over the map of
-  structure sheaves.
-* `AlgebraicGeometry.Proj.twistingSheaf.comap_const`, `AlgebraicGeometry.Proj.comap_toTwistingSheaf`
-  and `AlgebraicGeometry.Proj.twistingSheaf.comap_mul`: compatibility with fractions, with the
-  sections `r / 1` and with multiplication, with `AlgebraicGeometry.Proj.twistingSheafMap_app_mul`
-  and `AlgebraicGeometry.Proj.res_twistingSheafMap_app_mul` the forms of the last for the
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.comap_smul`: the map on sections is linear over the
+  map of structure sheaves.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.comap_const`,
+  {forward}`AlgebraicGeometry.Proj.comap_toTwistingSheaf` and
+  {forward}`AlgebraicGeometry.Proj.twistingSheaf.comap_mul`: compatibility with fractions, with the
+  sections $`r / 1` and with multiplication, with
+  {forward}`AlgebraicGeometry.Proj.twistingSheafMap_app_mul` and
+  {forward}`AlgebraicGeometry.Proj.res_twistingSheafMap_app_mul` the forms of the last for the
   morphism of twisting sheaves.
-* `AlgebraicGeometry.Proj.twistingSheafMap_comp` and `AlgebraicGeometry.Proj.twistingSheafMap_id`:
-  compatibility with composition and identities, with the sectionwise forms
-  `AlgebraicGeometry.Proj.twistingSheafMap_app_apply_of_eq_comp` and
-  `AlgebraicGeometry.Proj.twistingSheafMap_app_apply_of_eq_id` for graded homomorphisms only
-  propositionally equal to a composite or to the identity.
-* `AlgebraicGeometry.Proj.res_twistingSheafMap_app_res_of_comp_eq`: the morphisms along two equal
-  composites agree on sections, up to restrictions to a common open.
+* {forward}`AlgebraicGeometry.Proj.twistingSheafMap_comp` and
+  {forward}`AlgebraicGeometry.Proj.twistingSheafMap_id`: compatibility with composition and
+  identities, with the sectionwise forms
+  {forward}`AlgebraicGeometry.Proj.twistingSheafMap_app_apply_of_eq_comp` and
+  {forward}`AlgebraicGeometry.Proj.twistingSheafMap_app_apply_of_eq_id` for graded homomorphisms
+  only propositionally equal to a composite or to the identity.
+* {forward}`AlgebraicGeometry.Proj.res_twistingSheafMap_app_res_of_comp_eq`: the morphisms along two
+  equal composites agree on sections, up to restrictions to a common open.
 
 ## References
 
 * The Stacks Project, Section 27.11, Functoriality of Proj.
 
-The restricted-composite section formula is adapted from the
-[relative Proj base-change formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/8bf602f6c2bed52e7e390df1ba2c2de30f8a6dfb)
-by `roed-math`.
+The restricted-composite section formula is adapted from the [relative Proj base-change
+formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/8bf602f6c2bed52e7e390df1ba2c2de30f8a6dfb)
+by [roed-math](https://github.com/roed-math).
 -/
 
 public section
@@ -93,12 +108,14 @@ variable {A B C σ τ ψ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass 
 
 namespace ProjectiveSpectrum.TwistingSheaf
 
-/-- The map of localizations `A_{f⁻¹ y} → B_y` induced by `f`, at a point `y` of `Proj ℬ`. -/
+/-- The map of localizations $`A_{f^{-1} y} \to B_y` induced by {lean}`f`, at a point {lean}`y` of
+{lean}`Proj ℬ`. -/
 def localizationsMap (y : ProjectiveSpectrum ℬ) :
     Localizations 𝒜 (ProjectiveSpectrum.comap f hf y) →+* Localizations ℬ y :=
   Localization.localRingHom _ _ f rfl
 
-/-- The map on prime localizations underlying pullback of sections is `Localization.localRingHom`.
+/-- The map on prime localizations underlying pullback of sections is
+{name}`Localization.localRingHom`.
 -/
 theorem localizationsMap_def (y : ProjectiveSpectrum ℬ) :
     localizationsMap f hf y =
@@ -106,17 +123,18 @@ theorem localizationsMap_def (y : ProjectiveSpectrum ℬ) :
         y.asHomogeneousIdeal.toIdeal f.toRingHom rfl :=
   (rfl)
 
-/-- The map of localizations sends the fraction `r / s` to `f r / f s`. -/
+/-- The map of localizations sends the fraction $`r / s` to $`f(r) / f(s)`. -/
 @[simp]
 theorem localizationsMap_mk (y : ProjectiveSpectrum ℬ) (r : A)
     (s : (ProjectiveSpectrum.comap f hf y).asHomogeneousIdeal.toIdeal.primeCompl) :
     localizationsMap f hf y (Localization.mk r s) = Localization.mk (f r) ⟨f s, s.property⟩ :=
   Localization.localRingHom_mk ..
 
-/-- The maps of localizations `A_{f⁻¹ y} → B_y` restrict to the maps of homogeneous localizations
-through which `Proj.map f hf` acts on the structure sheaves. Stated at a point of
-`ProjectiveSpectrum ℬ`, where instance search finds that the ideal of `y` is prime, which it does
-not for points of the underlying space of `Proj ℬ`. -/
+/-- The maps of localizations $`A_{f^{-1} y} \to B_y` restrict to the maps of homogeneous
+localizations through which {name (full := AlgebraicGeometry.Proj.map)}`Proj.map` applied to $`f`
+and $`hf` acts on the structure sheaves. Stated at a point of {lean}`ProjectiveSpectrum ℬ`, where
+instance search finds that the ideal of {lean}`y` is prime, which it does not for points of the
+underlying space of {lean}`Proj ℬ`. -/
 theorem val_localRingHom (y : ProjectiveSpectrum ℬ)
     (a : HomogeneousLocalization.AtPrime 𝒜
       (ProjectiveSpectrum.comap f hf y).asHomogeneousIdeal.toIdeal) :
@@ -137,11 +155,12 @@ theorem localizationsMap_id (x : ProjectiveSpectrum 𝒜)
   induction a using Localization.induction_on with
   | H x => exact localizationsMap_mk ..
 
-/-- The pullback of a dependent function on `U` into the localizations along a continuous map
-`φ : Proj ℬ → Proj 𝒜` and a ring homomorphism `g : A →+* B` contracting the prime ideal of each
-point `y` to that of `φ y`: the value at `y ∈ V` is the image of the value at `φ y` under the map
-of localizations `A_{φ y} → B_y` induced by `g`. For `Proj.map f hf` this is `φ = f⁻¹` and
-`g = f`. -/
+/-- The pullback of a dependent function on {lean}`U` into the localizations along a continuous map
+{lean}`φ : Proj ℬ → Proj 𝒜` and a ring homomorphism {lean}`g : A →+* B` contracting the prime ideal
+of each point {lean}`y` to that of {lean}`φ y`: the value at $`y \in V` is the image of the value at
+{lean}`φ y` under the map of localizations $`A_{\varphi y} \to B_y` induced by {lean}`g`. For
+{name (full := AlgebraicGeometry.Proj.map)}`Proj.map` applied to $`f` and $`hf` this is
+$`\varphi = f^{-1}` and $`g = f`. -/
 def comapFun (φ : C(ProjectiveSpectrum.top ℬ, ProjectiveSpectrum.top 𝒜)) (g : A →+* B)
     (hφ : ∀ y, (φ y).asHomogeneousIdeal.toIdeal = y.asHomogeneousIdeal.toIdeal.comap g)
     {U : Opens (ProjectiveSpectrum.top 𝒜)} {V : Opens (ProjectiveSpectrum.top ℬ)}
@@ -160,8 +179,9 @@ theorem comapFun_apply (φ : C(ProjectiveSpectrum.top ℬ, ProjectiveSpectrum.to
       Localization.localRingHom _ _ g (hφ y.val) (s ⟨φ y.val, hUV y.property⟩) :=
   (rfl)
 
-/-- If `g` sends `𝒜 i` into `ℬ (δ i)` for a map `δ : ℕ → ℕ` sending degree differences `n` to
-`n'`, the pullback of a local fraction of degree `n` is a local fraction of degree `n'`. -/
+/-- If {lean}`g` sends $`\mathcal{A} i` into $`\mathcal{B}(\delta(i))` for a map
+$`\delta : \mathbb{N} \to \mathbb{N}` sending degree differences {lean}`n` to {lean}`n'`, the
+pullback of a local fraction of degree {lean}`n` is a local fraction of degree {lean}`n'`. -/
 theorem isLocallyFraction_comapFun {φ : C(ProjectiveSpectrum.top ℬ, ProjectiveSpectrum.top 𝒜)}
     {g : A →+* B}
     {hφ : ∀ y, (φ y).asHomogeneousIdeal.toIdeal = y.asHomogeneousIdeal.toIdeal.comap g}
@@ -193,9 +213,10 @@ variable {A B C σ τ ψ : Type u} [CommRing A] [SetLike σ A] [AddSubgroupClass
 
 namespace ProjectiveSpectrum.TwistingSheaf
 
-/-- If `g` sends `𝒜 i` into `ℬ (δ i)` for a map `δ : ℕ → ℕ` sending degree differences `n` to
-`n'`, the pullback of the fraction `r / s` of degree `n` is the fraction `g r / g s` of degree
-`n'`. -/
+/-- If {lean}`g` sends {lean}`𝒜 i` into {lean}`ℬ (δ i)` for a map
+$`\delta : \mathbb{N} \to \mathbb{N}` sending degree differences {lean}`n` to {lean}`n'`, the
+pullback of the fraction $`r / s` of degree {lean}`n` is the fraction $`g(r) / g(s)` of degree
+{lean}`n'`. -/
 theorem comapFun_const {φ : C(ProjectiveSpectrum.top ℬ, ProjectiveSpectrum.top 𝒜)}
     {g : A →+* B}
     (hφ : ∀ y, (φ y).asHomogeneousIdeal.toIdeal = y.asHomogeneousIdeal.toIdeal.comap g)
@@ -218,9 +239,10 @@ namespace twistingSheaf
 variable {U : (Proj 𝒜).Opens} {V : (Proj ℬ).Opens}
   (hUV : V.carrier ⊆ ProjectiveSpectrum.comap f hf ⁻¹' U.carrier)
 
-/-- **Pullback of sections of twisting sheaves** along `Proj.map f hf : Proj ℬ ⟶ Proj 𝒜`: for
-`V` contained in the preimage of `U`, the map `Γ(U, 𝒪_{Proj 𝒜}(n)) → Γ(V, 𝒪_{Proj ℬ}(n))`
-applying the maps of localizations `A_{f⁻¹ y} → B_y` induced by `f` pointwise. -/
+/-- *Pullback of sections of twisting sheaves* along {lean}`Proj.map f hf : Proj ℬ ⟶ Proj 𝒜`: for
+{lean}`V` contained in the preimage of {lean}`U`, the map
+$`\Gamma(U, \mathcal{O}_{\operatorname{Proj} \mathcal{A}}(n)) \to \Gamma(V, \mathcal{O}_{\operatorname{Proj} \mathcal{B}}(n))`
+applying the maps of localizations $`A_{f^{-1} y} \to B_y` induced by {lean}`f` pointwise. -/
 def comap : Γ(twistingSheaf 𝒜 n, U) →+ Γ(twistingSheaf ℬ n, V) where
   toFun s := ⟨comapFun (ProjectiveSpectrum.comap f hf) f (fun _ ↦ rfl) hUV s.val,
     isLocallyFraction_comapFun (δ := fun i ↦ i) (fun _ _ ha ↦ Graded.map_mem f ha) (fun _ _ h ↦ h)
@@ -232,7 +254,7 @@ def comap : Γ(twistingSheaf 𝒜 n, U) →+ Γ(twistingSheaf ℬ n, V) where
     ((map_add _ _ _).trans (congrArg₂ (· + ·) (comapFun_apply _ _ (fun _ ↦ rfl) hUV ..).symm
       (comapFun_apply _ _ (fun _ ↦ rfl) hUV ..).symm))
 
-/-- The value of a pulled-back section at `y` is the image of the value at `f⁻¹ y`. -/
+/-- The value of a pulled-back section at {lean}`y` is the image of the value at $`f^{-1} y`. -/
 @[simp]
 theorem comap_apply (s : Γ(twistingSheaf 𝒜 n, U)) (y : V) :
     (comap f hf hUV s).val y =
@@ -256,16 +278,17 @@ theorem comap_res {U' : (Proj 𝒜).Opens} (i : U' ⟶ U)
       comap f hf (fun _ hy ↦ i.le (hU'V hy)) s :=
   (rfl)
 
-/-- The value at `y` of the image of a section `a` of the structure sheaf under `Proj.map f hf`,
-in the localization `B_y`, is the image of the value of `a` at `f⁻¹ y`. This holds by unfolding
-`Proj.map`, whose map of structure sheaves is Mathlib's `Proj.comapStructureSheaf`, applying
-`HomogeneousLocalization.localRingHom` pointwise. -/
+/-- The value at {lean}`y` of the image of a section {lean}`a` of the structure sheaf under
+{lean}`Proj.map f hf`, in the localization $`B_y`, is the image of the value of {lean}`a` at
+$`f^{-1} y`. This holds by unfolding {name}`Proj.map`, whose map of structure sheaves is Mathlib's
+{name}`Proj.comapStructureSheaf`, applying {name}`HomogeneousLocalization.localRingHom` pointwise.
+-/
 theorem val_map_appLE_apply (a : Γ(Proj 𝒜, U)) (y : V) :
     (((map f hf).appLE U V hUV a).val y).val = localizationsMap f hf y.val (a.val ⟨_,
         hUV y.property⟩).val :=
   val_localRingHom f hf y.val _
 
-/-- **The pullback of sections is linear over the map of structure sheaves.** -/
+/-- *The pullback of sections is linear over the map of structure sheaves.* -/
 theorem comap_smul (a : Γ(Proj 𝒜, U)) (s : Γ(twistingSheaf 𝒜 n, U)) :
     comap f hf hUV (a • s) = (map f hf).appLE U V hUV a • comap f hf hUV s := by
   refine ext fun (y : V) ↦ ?_
@@ -273,7 +296,7 @@ theorem comap_smul (a : Γ(Proj 𝒜, U)) (s : Γ(twistingSheaf 𝒜 n, U)) :
   -- The two sides differ only in which `Opens` type the point `f⁻¹ y` is ascribed to.
   rfl
 
-/-- The pullback of a fraction `r / s` is the fraction `f r / f s`. -/
+/-- The pullback of a fraction $`r / s` is the fraction $`f(r) / f(s)`. -/
 @[simp]
 theorem comap_const {i j : ℕ} (h : (j : ℤ) = i + n) (r s : A) (hr : r ∈ 𝒜 j) (hs : s ∈ 𝒜 i)
     (hU : U ≤ basicOpen 𝒜 s) :
@@ -294,8 +317,8 @@ end twistingSheaf
 
 open twistingSheaf
 
-/-- The sections `r / 1` pull back to the sections `f r / 1`: the graded maps
-`A → ⨁ₙ Γ(Proj A, 𝒪(n))` are natural in `f`. -/
+/-- The sections $`r / 1` pull back to the sections $`f(r) / 1`: the graded maps
+$`A \to \bigoplus_n \Gamma(\operatorname{Proj} A, \mathcal{O}(n))` are natural in {lean}`f`. -/
 @[simp]
 theorem comap_toTwistingSheaf {U : (Proj 𝒜).Opens} {V : (Proj ℬ).Opens}
     (hUV : V.carrier ⊆ ProjectiveSpectrum.comap f hf ⁻¹' U.carrier) {j : ℕ} (h : (j : ℤ) = n)
@@ -305,9 +328,11 @@ theorem comap_toTwistingSheaf {U : (Proj 𝒜).Opens} {V : (Proj ℬ).Opens}
   rw [toTwistingSheaf_eq_const, comap_const, toTwistingSheaf_eq_const]
   exact const_ext (by rw [map_one])
 
-/-- **The morphism of twisting sheaves induced by a graded ring homomorphism**: the morphism
-`𝒪_{Proj 𝒜}(n) ⟶ (Proj.map f hf)_* 𝒪_{Proj ℬ}(n)` of sheaves of modules on `Proj 𝒜`, given on
-sections over `U` by `AlgebraicGeometry.Proj.twistingSheaf.comap`. -/
+/-- *The morphism of twisting sheaves induced by a graded ring homomorphism*: the morphism
+from $`\mathcal{O}_{\operatorname{Proj} \mathcal{A}}(n)` to
+$`(\operatorname{Proj.map} f\, hf)_* \mathcal{O}_{\operatorname{Proj} \mathcal{B}}(n)` of sheaves of
+modules on {lean}`Proj 𝒜`, given on sections over $`U` by
+{name}`AlgebraicGeometry.Proj.twistingSheaf.comap`. -/
 def twistingSheafMap (n : ℤ) :
     twistingSheaf 𝒜 n ⟶ (Scheme.Modules.pushforward (map f hf)).obj (twistingSheaf ℬ n) where
   val :=
@@ -318,15 +343,15 @@ def twistingSheafMap (n : ℤ) :
           map_smul' := comap_smul f hf Set.Subset.rfl }
       naturality _ := rfl }
 
-/-- On sections over `U`, the morphism of twisting sheaves is the pullback of sections to the
-preimage of `U`. -/
+/-- On sections over {lean}`U`, the morphism of twisting sheaves is the pullback of sections to the
+preimage of {lean}`U`. -/
 @[simp]
 theorem twistingSheafMap_app (U : (Proj 𝒜).Opens) :
     Scheme.Modules.Hom.app (twistingSheafMap f hf n) U =
       AddCommGrpCat.ofHom (comap f hf (U := U) Set.Subset.rfl) :=
   (rfl)
 
-/-- The morphisms of twisting sheaves send the sections `r / 1` to the sections `f r / 1`. -/
+/-- The morphisms of twisting sheaves send the sections $`r / 1` to the sections $`f(r) / 1`. -/
 -- Not a simp lemma: `Scheme.Modules.pushforward_obj_obj` already rewrites its left-hand side.
 theorem twistingSheafMap_app_toTwistingSheaf (U : (Proj 𝒜).Opens) {j : ℕ} (h : (j : ℤ) = n)
     (r : 𝒜 j) :
@@ -335,7 +360,7 @@ theorem twistingSheafMap_app_toTwistingSheaf (U : (Proj 𝒜).Opens) {j : ℕ} (
   comap_toTwistingSheaf f hf Set.Subset.rfl h r
 
 /-- The morphisms of twisting sheaves are multiplicative on sections: they send the product of
-sections of `𝒪(m)` and `𝒪(n)` to the product of their images. -/
+sections of $`\mathcal{O}(m)` and $`\mathcal{O}(n)` to the product of their images. -/
 theorem twistingSheafMap_app_mul {m : ℤ} (U : (Proj 𝒜).Opens) (s : Γ(twistingSheaf 𝒜 m, U))
     (t : Γ(twistingSheaf 𝒜 n, U)) :
     (twistingSheafMap f hf (m + n)).app U (mul 𝒜 U m n s t) =
@@ -343,8 +368,8 @@ theorem twistingSheafMap_app_mul {m : ℤ} (U : (Proj 𝒜).Opens) (s : Γ(twist
         ((twistingSheafMap f hf n).app U t) :=
   comap_mul f hf Set.Subset.rfl s t
 
-/-- The morphisms of twisting sheaves, followed by restriction to an open `V` of the preimage of
-`U`, are multiplicative on sections. -/
+/-- The morphisms of twisting sheaves, followed by restriction to an open {lean}`V` of the preimage
+of {lean}`U`, are multiplicative on sections. -/
 theorem res_twistingSheafMap_app_mul {m : ℤ} (U : (Proj 𝒜).Opens) {V : (Proj ℬ).Opens}
     (e : V ⟶ map f hf ⁻¹ᵁ U) (s : Γ(twistingSheaf 𝒜 m, U)) (t : Γ(twistingSheaf 𝒜 n, U)) :
     (twistingSheaf ℬ (m + n)).presheaf.map e.op
@@ -354,9 +379,9 @@ theorem res_twistingSheafMap_app_mul {m : ℤ} (U : (Proj 𝒜).Opens) {V : (Pro
   (congrArg ((twistingSheaf ℬ (m + n)).presheaf.map e.op)
     (twistingSheafMap_app_mul f hf U s t)).trans (twistingSheaf.res_mul _ _ _)
 
-/-- **The morphisms of twisting sheaves are compatible with composition**: under
-`Proj.map (g.comp f) = Proj.map g ≫ Proj.map f`, the morphism induced by `g.comp f` is the
-morphism induced by `f` followed by the pushforward of the morphism induced by `g`. -/
+/-- *The morphisms of twisting sheaves are compatible with composition*: under
+{name}`AlgebraicGeometry.Proj.map_comp`, the morphism induced by {lean}`g.comp f` is the
+morphism induced by {lean}`f` followed by the pushforward of the morphism induced by {lean}`g`. -/
 theorem twistingSheafMap_comp (g : ℬ →+*ᵍ 𝒞) (hg : 𝒞₊ ≤ ℬ₊.map g) (n : ℤ) :
     twistingSheafMap (g.comp f) (irrelevant_le_map_comp hf hg) n ≫
         (Scheme.Modules.pushforwardCongr (map_comp f g hf hg)).hom.app (twistingSheaf 𝒞 n) =
@@ -370,8 +395,8 @@ theorem twistingSheafMap_comp (g : ℬ →+*ᵍ 𝒞) (hg : 𝒞₊ ≤ ℬ₊.m
   -- The remaining identity and `eqToHom` restriction maps act trivially on values.
   exact twistingSheaf.ext fun z ↦ DFunLike.congr_fun (localizationsMap_comp f hf g hg z.val) _
 
-/-- **The morphism of twisting sheaves induced by the identity is the identity**, under
-`Proj.map (GradedRingHom.id 𝒜) = 𝟙 (Proj 𝒜)`. -/
+/-- *The morphism of twisting sheaves induced by the identity is the identity*, under
+{lean}`Proj.map (GradedRingHom.id 𝒜) (by simp) = 𝟙 (Proj 𝒜)`. -/
 theorem twistingSheafMap_id (n : ℤ) :
     twistingSheafMap (GradedRingHom.id 𝒜) (by simp) n ≫
         (Scheme.Modules.pushforwardCongr map_id).hom.app (twistingSheaf 𝒜 n) ≫
@@ -383,10 +408,12 @@ theorem twistingSheafMap_id (n : ℤ) :
   -- The remaining identity and `eqToHom` restriction maps act trivially on values.
   exact twistingSheaf.ext fun x ↦ localizationsMap_id x.val _
 
-/-- **The morphisms of twisting sheaves are compatible with composition, on sections**: for a
-graded ring homomorphism `h` equal to `g.comp f`, the image of a section under the morphism
-induced by `h`, restricted along `(Proj.map f)⁻¹ (Proj.map g)⁻¹ V = (Proj.map h)⁻¹ V`, is its
-image under the morphism induced by `f` followed by the one induced by `g`. -/
+/-- *The morphisms of twisting sheaves are compatible with composition, on sections*: for a graded
+ring homomorphism {lean}`h` equal to {lean}`g.comp f`, the image of a section under the morphism
+induced by {lean}`h`, restricted along the equality of
+$`(\operatorname{Proj.map} f)^{-1} (\operatorname{Proj.map} g)^{-1} V` and
+$`(\operatorname{Proj.map} h)^{-1} V`, is its image under the morphism induced by {lean}`f`
+followed by the one induced by {lean}`g`. -/
 theorem twistingSheafMap_app_apply_of_eq_comp (g : ℬ →+*ᵍ 𝒞) (hg : 𝒞₊ ≤ ℬ₊.map g)
     (h : 𝒜 →+*ᵍ 𝒞) (hh : 𝒞₊ ≤ 𝒜₊.map h) (hgf : h = g.comp f) (n : ℤ) (V : (Proj 𝒜).Opens)
     (s : Γ(twistingSheaf 𝒜 n, V)) :
@@ -402,11 +429,11 @@ theorem twistingSheafMap_app_apply_of_eq_comp (g : ℬ →+*ᵍ 𝒞) (hg : 𝒞
   -- only definitionally, so `simp` cannot split them; they unfold to the goal
   exact this
 
-/-- **The morphisms of twisting sheaves are compatible with composition, on restricted sections**:
-for a graded ring homomorphism `h` equal to `g.comp f`, the image of a section under the morphism
-induced by `h`, restricted to an open `W` of `Proj 𝒞`, is its image under the morphism induced by
-`f`, restricted to an open `V'` of `Proj ℬ` equal to the preimage of `V`, followed by the morphism
-induced by `g` and restricted to `W`. -/
+/-- *The morphisms of twisting sheaves are compatible with composition, on restricted sections*: for
+a graded ring homomorphism {lean}`h` equal to {lean}`g.comp f`, the image of a section under the
+morphism induced by {lean}`h`, restricted to an open {lean}`W` of {lean}`Proj 𝒞`, is its image under
+the morphism induced by {lean}`f`, restricted to an open {lean}`V'` of {lean}`Proj ℬ` equal to the
+preimage of {lean}`V`, followed by the morphism induced by {lean}`g` and restricted to {lean}`W`. -/
 theorem twistingSheafMap_app_apply_res_of_eq_comp (g : ℬ →+*ᵍ 𝒞) (hg : 𝒞₊ ≤ ℬ₊.map g)
     (h : 𝒜 →+*ᵍ 𝒞) (hh : 𝒞₊ ≤ 𝒜₊.map h) (hgf : h = g.comp f) (n : ℤ) {V : (Proj 𝒜).Opens}
     {V' : (Proj ℬ).Opens} {W : (Proj 𝒞).Opens} (hW : W = map h hh ⁻¹ᵁ V)
@@ -419,9 +446,10 @@ theorem twistingSheafMap_app_apply_res_of_eq_comp (g : ℬ →+*ᵍ 𝒞) (hg : 
   subst hgf hV'
   exact twistingSheaf.ext fun z ↦ DFunLike.congr_fun (localizationsMap_comp f hf g hg z.val) _
 
-/-- **The morphism of twisting sheaves induced by the identity is the identity, on sections**: for
-a graded ring homomorphism `g` equal to the identity, the image of a section under the morphism
-induced by `g`, restricted along `(Proj.map g)⁻¹ V = V`, is the section itself. -/
+/-- *The morphism of twisting sheaves induced by the identity is the identity, on sections*: for a
+graded ring homomorphism {lean}`g` equal to the identity, the image of a section under the morphism
+induced by {lean}`g`, restricted along $`(\operatorname{Proj.map} g)^{-1} V = V`, is the section
+itself. -/
 theorem twistingSheafMap_app_apply_of_eq_id (g : 𝒜 →+*ᵍ 𝒜) (hg : 𝒜₊ ≤ 𝒜₊.map g)
     (hgid : g = GradedRingHom.id 𝒜) (n : ℤ) (V : (Proj 𝒜).Opens) (s : Γ(twistingSheaf 𝒜 n, V)) :
     (twistingSheaf 𝒜 n).presheaf.map (eqToHom (show V = map g hg ⁻¹ᵁ V by
@@ -436,9 +464,10 @@ theorem twistingSheafMap_app_apply_of_eq_id (g : 𝒜 →+*ᵍ 𝒜) (hg : 𝒜�
 
 variable {D ω : Type u} [CommRing D] [SetLike ω D] [AddSubgroupClass ω D] {𝒟 : ℕ → ω}
   [GradedRing 𝒟] in
-/-- **The morphisms of twisting sheaves along two equal composites agree, on sections**: for graded
-ring homomorphisms with `g.comp f = g'.comp f'`, the images of a section under the morphisms
-induced by `f` and then `g`, and by `f'` and then `g'`, agree after restriction to a common open. -/
+/-- *The morphisms of twisting sheaves along two equal composites agree, on sections*: for graded
+ring homomorphisms with {lean}`g.comp f = g'.comp f'`, the images of a section under the morphisms
+induced by {lean}`f` and then {lean}`g`, and by {lean}`f'` and then {lean}`g'`, agree after
+restriction to a common open. -/
 theorem res_twistingSheafMap_app_res_of_comp_eq (g : ℬ →+*ᵍ 𝒟) (hg : 𝒟₊ ≤ ℬ₊.map g)
     (f' : 𝒜 →+*ᵍ 𝒞) (hf' : 𝒞₊ ≤ 𝒜₊.map f') (g' : 𝒞 →+*ᵍ 𝒟) (hg' : 𝒟₊ ≤ 𝒞₊.map g')
     (e : g.comp f = g'.comp f') (n : ℤ) {U : (Proj 𝒜).Opens} {V : (Proj ℬ).Opens}
@@ -463,9 +492,10 @@ theorem res_twistingSheafMap_app_res_of_comp_eq (g : ℬ →+*ᵍ 𝒟) (hg : �
     rfl
   exact (k.symm.trans (key _ _ e _ _ _ _)).trans k'
 
-/-- **Pulling back sections of `𝒪(0)` is pulling back functions**: under the identifications
-`Proj.sectionsLinearEquivTwistingSheafZero` of the sections of `𝒪(0)` with those of the structure
-sheaf, the pullback of sections of `𝒪(0)` along `Proj.map f hf` is the map of structure sheaves. -/
+/-- *Pulling back sections of $`\mathcal{O}(0)` is pulling back functions*: under the
+identifications {name}`Proj.sectionsLinearEquivTwistingSheafZero` of the sections of
+$`\mathcal{O}(0)` with those of the structure sheaf, the pullback of sections of $`\mathcal{O}(0)`
+along {lean}`Proj.map f hf` is the map of structure sheaves. -/
 @[simp]
 theorem twistingSheaf.comap_sectionsLinearEquivTwistingSheafZero {U : (Proj 𝒜).Opens}
     {V : (Proj ℬ).Opens} (hUV : V.carrier ⊆ ProjectiveSpectrum.comap f hf ⁻¹' U.carrier)

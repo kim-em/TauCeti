@@ -12,14 +12,16 @@ public import Mathlib.CategoryTheory.Comma.Over.Basic
 public import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 public import TauCeti.AlgebraicGeometry.Morphisms.Thickening
 
+set_option doc.verso true
+
 /-!
 # The category of alterations over a scheme
 
-For a base scheme `S`, `S.Alt` is the full subcategory of schemes over `S` that are reduced,
-of finite type, maximally dominating and finite over the generic points of `S`.
-This is the category alt/S of ILO, Exposé II, §1.2. It does not require its structure
-maps to be proper or surjective. Generic finiteness is expressed by finiteness of the
-base change to the disjoint union of the spectra of the component-generic residue fields.
+For a base scheme $`S`, {forward}`AlgebraicGeometry.Scheme.Alt` of $`S` is the full subcategory of
+schemes over $`S` that are reduced, of finite type, maximally dominating and finite over the generic
+points of $`S`. This is the category alt/S of ILO, Exposé II, §1.2. It does not require its
+structure maps to be proper or surjective. Generic finiteness is expressed by finiteness of the base
+change to the disjoint union of the spectra of the component-generic residue fields.
 
 Every morphism in this category is itself maximally dominating and finite over generic
 points. The reduction of the base is a terminal object, including for a nonreduced or empty
@@ -31,9 +33,9 @@ Its fibre products require discarding the vertical components of ordinary scheme
 
 ## References
 
-* F. Orgogozo, *Topologies adaptées à l'uniformisation locale*, Exposé II,
+* F. Orgogozo, _Topologies adaptées à l'uniformisation locale_, Exposé II,
   Definitions 1.1.2 and 1.2.2, Lemma 1.1.10 and Proposition 1.2.3,
-  in *Travaux de Gabber*, Astérisque **363–364** (2014).
+  in _Travaux de Gabber_, Astérisque *363–364* (2014).
 -/
 
 public section
@@ -57,7 +59,7 @@ theorem alterationProperty_iff (S : Scheme.{u}) (X : Over S) :
       QuasiCompact X.hom ∧ X.hom.IsMaximallyDominating ∧ X.hom.IsFiniteOverGenericPoints :=
   Iff.rfl
 
-/-- The category alt/S, with all morphisms over `S` between its objects. -/
+/-- The category alt/S, with all morphisms over {lean}`S` between its objects. -/
 protected abbrev Alt (S : Scheme.{u}) := (alterationProperty S).FullSubcategory
 
 namespace Alt
@@ -93,7 +95,7 @@ abbrev mk {X : Scheme.{u}} (f : X ⟶ S) [IsReduced X] [LocallyOfFiniteType f]
   ⟨Over.mk f, (alterationProperty_iff S _).mpr
     ⟨‹IsReduced X›, ‹LocallyOfFiniteType f›, ‹QuasiCompact f›, hdom, hfin⟩⟩
 
-/-- The full inclusion of alt/S into schemes over `S`. -/
+/-- The full inclusion of alt/S into schemes over {lean}`S`. -/
 abbrev forget (S : Scheme.{u}) : S.Alt ⥤ Over S := (alterationProperty S).ι
 
 /-- Morphisms of alteration objects are the scheme morphisms commuting with the structure

@@ -7,28 +7,39 @@ module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.Basic
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective bundles of quotient modules
 
-An epimorphism of quasi-coherent modules `F ⟶ G` on a scheme induces the closed immersion
-`projectiveBundle.mapOfEpi : P(G) ⟶ P(F)` over the base. It is contravariantly functorial and
-pulls back every integer twist by the canonical isomorphism
-`projectiveBundle.mapOfEpiTwistingSheafIso`. The defining equation
-`projectiveBundle.mapOfEpiTwistingSheafHom_def` and chart formula
-`projectiveBundle.mapOfEpiTwistingSheafHom_comp_π` identify the comparison with the relative
-Proj map and its affine chart components.
+An epimorphism of quasi-coherent modules $`F \longrightarrow G` on a scheme induces the closed
+immersion
+{forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.mapOfEpi)}`projectiveBundle.mapOfEpi`
+$`: P(G) \longrightarrow P(F)` over the base. It is contravariantly functorial and pulls back every
+integer twist by the canonical isomorphism
+{forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.mapOfEpiTwistingSheafIso)}`projectiveBundle.mapOfEpiTwistingSheafIso`.
+The defining equation
+{forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.mapOfEpiTwistingSheafHom_def)}`projectiveBundle.mapOfEpiTwistingSheafHom_def`
+and chart formula
+{forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.mapOfEpiTwistingSheafHom_comp_π)}`projectiveBundle.mapOfEpiTwistingSheafHom_comp_π`
+identify the comparison with the relative Proj map and its affine chart components.
 
-The closed immersion `P(G) ⟶ P(F)` pulls the tautological quotient of `P(F)` back to the
-tautological quotient of `P(G)` precomposed with `q`
-(`projectiveBundle.mapOfEpi_pullback_universalQuotient`). This is checked on the affine charts,
-where the tautological quotients send a section `e` to the fraction `e / 1` and, for a morphism of
-graded algebras `φ`, the comparison of twisting sheaves sends `e / 1` to `φ e / 1`
-(`CommMon.relativeProjTwistingSheafMap_app_pullbackSections_relativeProjToTwistingSheaf`).
+The closed immersion $`P(G) \longrightarrow P(F)` pulls the tautological quotient of $`P(F)` back to
+the tautological quotient of $`P(G)` precomposed with $`q`
+({forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.mapOfEpi_pullback_universalQuotient)}`projectiveBundle.mapOfEpi_pullback_universalQuotient`).
+This is checked on the affine charts, where the tautological quotients send a section $`e` to the
+fraction $`e / 1` and, for a morphism of graded algebras $`\varphi`, the comparison of twisting
+sheaves sends $`e / 1` to $`\varphi e / 1`
+({name (full := CategoryTheory.CommMon.relativeProjTwistingSheafMap_app_pullbackSections_relativeProjToTwistingSheaf)}`CommMon.relativeProjTwistingSheafMap_app_pullbackSections_relativeProjToTwistingSheaf`).
 
-These constructions use `gradedSymmetricAlgebraDegreeOneIso` and the relative Proj results
-`CommMon.isClosedImmersion_relativeProjMap_of_epi_one` and
-`isIso_relativeProjTwistingSheafMap_gradedSymmetricAlgebra`.
+These constructions use
+{forward_lean (ns := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle)}`gradedSymmetricAlgebraDegreeOneIso`
+and the relative Proj results
+{name (full := CategoryTheory.CommMon.isClosedImmersion_relativeProjMap_of_epi_one)}`CommMon.isClosedImmersion_relativeProjMap_of_epi_one`
+and
+{name (full := TauCeti.AlgebraicGeometry.isIso_relativeProjTwistingSheafMap_gradedSymmetricAlgebra)}`isIso_relativeProjTwistingSheafMap_gradedSymmetricAlgebra`.
 
 ## References
 
@@ -66,14 +77,14 @@ theorem irrelevant_le_map_of_epi :
   have := F.epi_gradedSymmetricAlgebra_map_one q
   CommMon.irrelevant_le_map_of_epi_one _ (isGeneratedInDegreeOne_gradedSymmetricAlgebra G)
 
-/-- An epimorphism `q : F ⟶ G` induces the morphism `P(G) ⟶ P(F)` on the relative Proj
-of the graded symmetric algebras. -/
+/-- An epimorphism $`q : F \longrightarrow G` induces the morphism $`P(G) \longrightarrow P(F)` on
+the relative Proj of the graded symmetric algebras. -/
 @[stacks 01OA]
 def mapOfEpi : projectiveBundle S G.obj ⟶ projectiveBundle S F.obj :=
   CommMon.relativeProjMap ((gradedSymmetricAlgebra S).map (ObjectProperty.homMk q)).hom
     (irrelevant_le_map_of_epi q)
 
-/-- The defining equation for `mapOfEpi` exposes its construction by relative Proj. -/
+/-- The defining equation for {name}`mapOfEpi` exposes its construction by relative Proj. -/
 theorem mapOfEpi_def :
     mapOfEpi q = CommMon.relativeProjMap ((gradedSymmetricAlgebra S).map
       (ObjectProperty.homMk q)).hom (irrelevant_le_map_of_epi q) :=
@@ -132,8 +143,8 @@ theorem inv_mapOfEpi (q : F.obj ⟶ G.obj) [IsIso q] :
 
 variable (q : F.obj ⟶ G.obj) [Epi q]
 
-/-- The canonical map from the pullback of `𝒪(m)` on `P(F)` to `𝒪(m)` on `P(G)`,
-induced by the symmetric algebra map of the epimorphism. -/
+/-- The canonical map from the pullback of $`\mathcal{O}(m)` on $`P(F)` to $`\mathcal{O}(m)` on
+$`P(G)`, induced by the symmetric algebra map of the epimorphism. -/
 def mapOfEpiTwistingSheafHom (m : ℤ) :
     (Scheme.Modules.pullback (mapOfEpi q)).obj (twistingSheaf S F.obj m).obj ⟶
       (twistingSheaf S G.obj m).obj :=
@@ -164,8 +175,8 @@ theorem mapOfEpiTwistingSheafHom_def (m : ℤ) :
   exact (congrArg (· ≫ _) ((Scheme.Modules.pullback (mapOfEpi q)).map_id _)).trans
     (Category.id_comp _)
 
-/-- The comparison of twists along `mapOfEpi` is the comparison of twisting sheaves of the
-induced morphism of relative `Proj`s. -/
+/-- The comparison of twists along {name}`mapOfEpi` is the comparison of twisting sheaves of the
+induced morphism of relative {name}`Proj`s. -/
 theorem mapOfEpiTwistingSheafHom_eq_eqToHom_comp (m : ℤ) :
     mapOfEpiTwistingSheafHom q m =
       eqToHom (congrArg (fun g ↦ (Scheme.Modules.pullback g).obj (twistingSheaf S F.obj m).obj)
@@ -220,8 +231,9 @@ section UniversalQuotient
 
 open Scheme.Modules
 
-/-- The comparison of twists along `mapOfEpi` sends the pullback of the section `e / 1` of `𝒪(1)`
-attached to a section `e` of `F` over an affine open to the section `q e / 1`. -/
+/-- The comparison of twists along {name}`mapOfEpi` sends the pullback of the section $`e / 1` of
+$`\mathcal{O}(1)` attached to a section $`e` of {lean}`F` over an affine open to the section
+$`q(e) / 1`. -/
 private theorem relativeProjTwistingSheafMap_app_pullbackSections_xOne (U : S.Opens)
     (hU : IsAffineOpen U) (s : Γ(F.obj, U)) :
     (CommMon.relativeProjTwistingSheafMap ((gradedSymmetricAlgebra S).map
@@ -247,11 +259,13 @@ private theorem relativeProjTwistingSheafMap_app_pullbackSections_xOne (U : S.Op
   exact congrArg (fun f ↦ f.app U s)
     (gradedSymmetricAlgebraXOneIso_inv_naturality (ObjectProperty.homMk q))
 
-/-- **The closed immersion `P(G) ⟶ P(F)` induced by an epimorphism `q : F ⟶ G` pulls the
-tautological quotient back to the tautological quotient precomposed with `q`.** Through the
-identifications of pullbacks along `P(G) ⟶ P(F) ⟶ S` and `P(G) ⟶ S`, the pullback of
-`π^* F ⟶ 𝒪(1)` followed by the comparison of twists `mapOfEpiTwistingSheafHom q 1` is
-`π^* q : π^* F ⟶ π^* G` followed by the tautological quotient of `P(G)`. -/
+/-- *The closed immersion $`P(G) \longrightarrow P(F)` induced by an epimorphism
+$`q : F \longrightarrow G` pulls the tautological quotient back to the tautological quotient
+precomposed with {lean}`q`.* Through the identifications of pullbacks along
+$`P(G) \longrightarrow P(F) \longrightarrow S` and $`P(G) \longrightarrow S`, the pullback of
+$`\pi^* F \longrightarrow \mathcal{O}(1)` followed by the comparison of twists
+{lean}`mapOfEpiTwistingSheafHom q 1` is $`\pi^* q : \pi^* F \longrightarrow \pi^* G` followed by the
+tautological quotient of $`P(G)`. -/
 theorem mapOfEpi_pullback_universalQuotient :
     (pullbackComp (mapOfEpi q) (projection S F.obj)).inv.app F.obj ≫
         (pullback (mapOfEpi q)).map (universalQuotient S F.obj) ≫ mapOfEpiTwistingSheafHom q 1 =

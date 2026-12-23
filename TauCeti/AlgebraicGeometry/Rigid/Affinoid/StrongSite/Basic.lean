@@ -7,39 +7,50 @@ module
 
 public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.Comap
 public import TauCeti.Topology.GTopology.SlightlyFiner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The strong classical affinoid G-topology
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, with classical spectrum
-`Sp A = MaximalSpectrum A`. Following [BGR, §9.1.4], the *strong G-topology* tests admissible opens
-and admissible covers against all affinoid morphisms into `Sp A`: a subset `U ⊆ Sp A` is
-*strong-admissible open* (`TauCeti.StrongAdmissibleOpen`) if it is covered by affinoid subdomains
-whose pullbacks along every `φ : A →ₐ[K] B` landing in `U` admit a finite affinoid refinement, and
-a family `S` of strong-admissible opens in `U` is a *strong-admissible cover*
-(`TauCeti.StrongAdmissibleOpen.strongGTopology`) under the same test condition.
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, with classical spectrum
+$`\operatorname{Sp}(A) = \operatorname{MaximalSpectrum}(A)`. Following \[BGR, §9.1.4\], the _strong
+G-topology_ tests admissible opens and admissible covers against all affinoid morphisms into
+$`\operatorname{Sp}(A)`: a subset $`U \subseteq \operatorname{Sp}(A)` is _strong-admissible open_
+({forward}`TauCeti.StrongAdmissibleOpen`) if it is covered by affinoid subdomains whose pullbacks
+along every $`K`-algebra homomorphism $`\varphi` from $`A` to $`B` landing in $`U` admit a finite
+affinoid refinement, and a family $`S` of strong-admissible opens in $`U` is a _strong-admissible
+cover_ ({forward}`TauCeti.StrongAdmissibleOpen.strongGTopology`) under the same test condition.
 
-We prove completeness (G0)–(G2) (`saturated_strongGTopology`), slight fineness over `weakGTopology`
-(`slightlyFiner_strongGTopology`) and unique sheaf extension (`sheafEquivWeakStrong`), functoriality
-(`AlgHom.strongAffinoidMap`), and the universal property (`exists_continuousMap_of_slightlyFiner`).
+We prove completeness (G0)–(G2)
+({forward (full := TauCeti.StrongAdmissibleOpen.saturated_strongGTopology)}`saturated_strongGTopology`),
+slight fineness over {name (full := TauCeti.AffinoidSubdomain.weakGTopology)}`weakGTopology`
+({forward (full := TauCeti.StrongAdmissibleOpen.slightlyFiner_strongGTopology)}`slightlyFiner_strongGTopology`)
+and unique sheaf extension
+({forward (full := TauCeti.StrongAdmissibleOpen.sheafEquivWeakStrong)}`sheafEquivWeakStrong`),
+functoriality ({forward}`AlgHom.strongAffinoidMap`), and the universal property
+({forward (full := TauCeti.StrongAdmissibleOpen.exists_continuousMap_of_slightlyFiner)}`exists_continuousMap_of_slightlyFiner`).
 
 ## Main definitions
 
-* `TauCeti.IsAffinoidTestRefined`, `TauCeti.StrongAdmissibleOpen`,
-  `TauCeti.AffinoidSubdomain.toStrongAdmissibleOpen`.
-* `TauCeti.StrongAdmissibleOpen.strongGTopology`, `TauCeti.StrongAdmissibleOpen.strongToWeak`,
-  `TauCeti.StrongAdmissibleOpen.sheafEquivWeakStrong`, `AlgHom.strongAffinoidMap`.
+* {forward}`TauCeti.IsAffinoidTestRefined`, {forward}`TauCeti.StrongAdmissibleOpen`,
+  {forward}`TauCeti.AffinoidSubdomain.toStrongAdmissibleOpen`.
+* {forward}`TauCeti.StrongAdmissibleOpen.strongGTopology`,
+  {forward}`TauCeti.StrongAdmissibleOpen.strongToWeak`,
+  {forward}`TauCeti.StrongAdmissibleOpen.sheafEquivWeakStrong`, {forward}`AlgHom.strongAffinoidMap`.
 
 ## Main results
 
-* `TauCeti.StrongAdmissibleOpen.slightlyFiner_strongGTopology`: slight fineness over the weak site.
-* `TauCeti.StrongAdmissibleOpen.saturated_strongGTopology`: completeness axioms (G0)–(G2).
-* `TauCeti.StrongAdmissibleOpen.exists_continuousMap_of_slightlyFiner`: universal property.
+* {forward}`TauCeti.StrongAdmissibleOpen.slightlyFiner_strongGTopology`: slight fineness over the
+  weak site.
+* {forward}`TauCeti.StrongAdmissibleOpen.saturated_strongGTopology`: completeness axioms (G0)–(G2).
+* {forward}`TauCeti.StrongAdmissibleOpen.exists_continuousMap_of_slightlyFiner`: universal property.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§9.1.2, 9.1.4,
-  and 9.2.3.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§9.1.2,
+  9.1.4, and 9.2.3.
 -/
 
 public section
@@ -55,10 +66,11 @@ section TestRefined
 variable (K : Type*) [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type u} [CommRing A] [Algebra K A]
 
-/-- A family `ℱ` of subsets of `Sp A` is *affinoid-test refined* on `U ⊆ Sp A` if for every
-affinoid `K`-algebra `B` in the universe of `A` and every `φ : A →ₐ[K] B` whose classical points
-land in `U`, there is a finite cover of `Sp B` by affinoid subdomains each mapping into some
-member of `ℱ` [BGR, §9.1.4]. -/
+/-- A family {lean}`ℱ` of subsets of $`\operatorname{Sp}(A)` is _affinoid-test refined_ on
+$`U \subseteq \operatorname{Sp}(A)` if for every affinoid {lean}`K`-algebra $`B` in the universe of
+{lean}`A` and every $`K`-algebra homomorphism $`\varphi` from $`A` to $`B` whose classical points
+land in {lean}`U`, there is a finite cover of $`\operatorname{Sp}(B)` by affinoid subdomains each
+mapping into some member of {lean}`ℱ` \[BGR, §9.1.4\]. -/
 def IsAffinoidTestRefined (U : Set (MaximalSpectrum A))
     (ℱ : Set (Set (MaximalSpectrum A))) : Prop :=
   ∀ ⦃B : Type u⦄ [CommRing B] [Algebra K B] (hB : IsAffinoidAlgebra K B) (φ : A →ₐ[K] B),
@@ -86,7 +98,7 @@ theorem singleton (U : Set (MaximalSpectrum A)) : IsAffinoidTestRefined K U {U} 
   fun _ _ _ hB _ hφ ↦ ⟨{AffinoidSubdomain.univ hB}, Set.finite_singleton _, by simp,
     fun _ _ ↦ ⟨U, Set.mem_singleton U, fun y _ ↦ hφ ⟨y, rfl⟩⟩⟩
 
-/-- Any affinoid-test refined family on `U` covers `U` set-theoretically. -/
+/-- Any affinoid-test refined family on {lean}`U` covers {lean}`U` set-theoretically. -/
 theorem subset_sUnion (hA : IsAffinoidAlgebra K A) {U : Set (MaximalSpectrum A)}
     {ℱ : Set (Set (MaximalSpectrum A))} (h : IsAffinoidTestRefined K U ℱ) : U ⊆ ⋃₀ ℱ := by
   intro x hx
@@ -192,9 +204,9 @@ end IsAffinoidTestRefined
 
 end TestRefined
 
-/-- A subset of `Sp A = MaximalSpectrum A` is *strong-admissible open* [BGR, §9.1.4, Definition 1]
-if it is covered by a family of affinoid subdomains that is refined by a finite affinoid cover
-after every affinoid test map into it. -/
+/-- A subset of $`\operatorname{Sp}(A) = \operatorname{MaximalSpectrum}(A)` is _strong-admissible
+open_ \[BGR, §9.1.4, Definition 1\] if it is covered by a family of affinoid subdomains that is
+refined by a finite affinoid cover after every affinoid test map into it. -/
 structure StrongAdmissibleOpen (K : Type*) [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
     (A : Type u) [CommRing A] [Algebra K A] where
   /-- The underlying set of classical points. -/
@@ -245,7 +257,7 @@ theorem exists_affinoidSubdomain_cover (U : StrongAdmissibleOpen K A) :
   rw [← carrier_eq_coe]
   exact U.exists_affinoid_cover
 
-/-- The order embedding of strong-admissible opens into subsets of `MaximalSpectrum A`. -/
+/-- The order embedding of strong-admissible opens into subsets of {lean}`MaximalSpectrum A`. -/
 def setEmbedding : StrongAdmissibleOpen K A ↪o Set (MaximalSpectrum A) :=
   ⟨⟨(↑), SetLike.coe_injective⟩, Iff.rfl⟩
 
@@ -253,8 +265,8 @@ def setEmbedding : StrongAdmissibleOpen K A ↪o Set (MaximalSpectrum A) :=
 theorem setEmbedding_apply (U : StrongAdmissibleOpen K A) :
     setEmbedding U = (U : Set (MaximalSpectrum A)) := (rfl)
 
-/-- A subset of `Sp A` covered by strong-admissible opens whose union is `V` and which are
-affinoid-test refined on `V` is itself strong-admissible open. -/
+/-- A subset of $`\operatorname{Sp}(A)` covered by strong-admissible opens whose union is {lean}`V`
+and which are affinoid-test refined on {lean}`V` is itself strong-admissible open. -/
 theorem mem_range_of_testRefined {V : Set (MaximalSpectrum A)}
     {S : Set (StrongAdmissibleOpen K A)}
     (hSu : ⋃₀ ((fun W : StrongAdmissibleOpen K A ↦ (W : Set (MaximalSpectrum A))) '' S) = V)
@@ -438,9 +450,9 @@ theorem toStrongAdmissibleOpen_inf (U V : AffinoidSubdomain K A) :
     (U ⊓ V).toStrongAdmissibleOpen = U.toStrongAdmissibleOpen ⊓ V.toStrongAdmissibleOpen :=
   SetLike.coe_injective (AffinoidSubdomain.coe_inf U V)
 
-/-- **The strong classical affinoid G-topology** [BGR, §9.1.4, Definition 1]. A family `S` of
-strong-admissible opens contained in `U` covers `U` admissibly when its pullback along every
-affinoid test map into `U` admits a finite affinoid refinement. -/
+/-- *The strong classical affinoid G-topology* \[BGR, §9.1.4, Definition 1\]. A family $`S` of
+strong-admissible opens contained in $`U` covers $`U` admissibly when its pullback along every
+affinoid test map into $`U` admits a finite affinoid refinement. -/
 noncomputable def strongGTopology : GTopology (setEmbedding (K := K) (A := A)) where
   map_top := coe_top
   map_inf := coe_inf
@@ -480,7 +492,7 @@ theorem strongGTopology_covers_empty_iff {U : StrongAdmissibleOpen K A} :
     intro y
     exact Set.notMem_empty _ (coe_bot (K := K) (A := A) ▸ SetLike.mem_coe.mpr (hφ ⟨y, rfl⟩))
 
-/-- The identity of `MaximalSpectrum A`, as a continuous map from the strong G-topology to the
+/-- The identity of {lean}`MaximalSpectrum A`, as a continuous map from the strong G-topology to the
 weak G-topology. -/
 noncomputable def strongToWeak :
     (strongGTopology (K := K) (A := A)).ContinuousMap
@@ -520,7 +532,7 @@ theorem exists_covers_toStrongAdmissibleOpen (V : StrongAdmissibleOpen K A) :
     exact SetLike.coe_subset_coe.mp (hSu ▸ Set.subset_sUnion_of_mem ⟨U, hU, rfl⟩)
   · simpa only [Set.image_image, AffinoidSubdomain.coe_toStrongAdmissibleOpen] using hS
 
-/-- **Enhancement of the weak affinoid G-topology** [BGR, §9.1.4, Proposition 2]: the strong
+/-- *Enhancement of the weak affinoid G-topology* \[BGR, §9.1.4, Proposition 2\]: the strong
 affinoid G-topology is slightly finer than the weak affinoid G-topology. -/
 theorem slightlyFiner_strongGTopology :
     (strongGTopology (K := K) (A := A)).SlightlyFiner
@@ -542,7 +554,8 @@ theorem slightlyFiner_strongGTopology :
     rw [AffinoidSubdomain.setEmbedding_apply, AffinoidSubdomain.coe_mapSubdomain]
     exact ⟨V', hV', Set.image_subset_iff.mpr hWV'⟩
 
-/-- The weak affinoid site is a dense subsite of the strong affinoid site along `strongToWeak`. -/
+/-- The weak affinoid site is a dense subsite of the strong affinoid site along
+{name}`strongToWeak`. -/
 theorem isDenseSubsite_strongToWeak :
     (strongToWeak (K := K) (A := A)).comapFunctor.IsDenseSubsite
       AffinoidSubdomain.weakGTopology.grothendieckTopology
@@ -555,8 +568,8 @@ variable (𝒟 : Type w) [Category.{w'} 𝒟]
   [∀ V, Limits.HasLimitsOfShape
     (StructuredArrow V (strongToWeak (K := K) (A := A)).comapFunctor.op) 𝒟]
 
-/-- **Unique extension of sheaves from the weak to the strong affinoid site**
-[BGR, §9.2.3, Theorem 1]. -/
+/-- *Unique extension of sheaves from the weak to the strong affinoid site*
+\[BGR, §9.2.3, Theorem 1\]. -/
 noncomputable def sheafEquivWeakStrong :
     Sheaf (AffinoidSubdomain.weakGTopology (K := K) (A := A)).grothendieckTopology 𝒟 ≌
       Sheaf (strongGTopology (K := K) (A := A)).grothendieckTopology 𝒟 :=
@@ -572,7 +585,7 @@ theorem sheafEquivWeakStrong_inverse :
 
 end SheafEquiv
 
-/-- **(G0)–(G2) completeness of the strong affinoid G-topology** [BGR, §9.1.4, Proposition 2]. -/
+/-- *(G0)–(G2) completeness of the strong affinoid G-topology* \[BGR, §9.1.4, Proposition 2\]. -/
 theorem saturated_strongGTopology :
     (strongGTopology (K := K) (A := A)).Saturated where
   empty_mem_range := ⟨⊥, coe_bot⟩
@@ -605,7 +618,7 @@ section Comap
 variable [hA : Fact (IsAffinoidAlgebra K A)] [hB : Fact (IsAffinoidAlgebra K B)]
 
 /-- The inverse image of a strong-admissible open along an affinoid algebra homomorphism
-[BGR, §9.1.4, Proposition 3]. -/
+\[BGR, §9.1.4, Proposition 3\]. -/
 noncomputable def comap (U : StrongAdmissibleOpen K A) (φ : A →ₐ[K] B) :
     StrongAdmissibleOpen K B where
   carrier := hB.out.maximalSpectrumComap φ ⁻¹' U
@@ -659,7 +672,7 @@ theorem comap_toStrongAdmissibleOpen (U : AffinoidSubdomain K A) (φ : A →ₐ[
   SetLike.coe_injective (AffinoidSubdomain.coe_comap U φ).symm
 
 /-- Inverse image along an affinoid algebra homomorphism preserves strong-admissible covers
-[BGR, §9.1.4, Proposition 3]. -/
+\[BGR, §9.1.4, Proposition 3\]. -/
 theorem covers_comap {U : StrongAdmissibleOpen K A} {S : Set (StrongAdmissibleOpen K A)}
     (h : strongGTopology.Covers U S) (φ : A →ₐ[K] B) :
     strongGTopology.Covers (U.comap φ) ((fun V ↦ V.comap φ) '' S) :=
@@ -700,12 +713,14 @@ private theorem isAffinoidTestRefined_of_slightlyFiner
   rw [AffinoidSubdomain.setEmbedding_apply, f.coe_comap] at hWZ
   exact ⟨ι E hE Z, ⟨Z, hZ, rfl⟩, fun y hy ↦ by simpa only [Set.mem_preimage, hf y] using hWZ hy⟩
 
-/-- **Universal property of the strong affinoid G-topology** [BGR, §9.1.4, Proposition 2].
-Suppose every affinoid `K`-algebra `D` in `Type u` carries a G-topology `G D hD` slightly finer
-than `AffinoidSubdomain.weakGTopology` such that every `K`-algebra homomorphism between affinoid
-algebras induces a continuous map of G-topologies on maximal spectra. Then for every affinoid
-algebra `E`, `strongGTopology` is finer than `G E hE.out`: the identity of `MaximalSpectrum E` is
-a continuous map from `strongGTopology` to `G E hE.out`. -/
+/-- *Universal property of the strong affinoid G-topology* \[BGR, §9.1.4, Proposition 2\]. Suppose
+every affinoid {lean}`K`-algebra $`D` in {lean}`Type u` carries a G-topology $`G(D, \mathit{hD})`
+slightly finer than {name}`AffinoidSubdomain.weakGTopology` such that every {lean}`K`-algebra
+homomorphism between affinoid algebras induces a continuous map of G-topologies on maximal spectra.
+Then for every affinoid algebra {lean}`E`, {name}`strongGTopology` is finer than {lean}`G E hE.out`:
+the identity of {lean}`MaximalSpectrum E` is a continuous map from {name}`strongGTopology` to
+{lean}`G E hE.out`.
+-/
 theorem exists_continuousMap_of_slightlyFiner
     {Ω : ∀ (D : Type u) [CommRing D] [Algebra K D], IsAffinoidAlgebra K D → Type*}
     [∀ D [CommRing D] [Algebra K D] hD, SemilatticeInf (Ω D hD)]
@@ -764,7 +779,7 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [hA : Fact (IsAffinoidAlgebra K A)] [hB : Fact (IsAffinoidAlgebra K B)]
 
 /-- An affinoid algebra homomorphism induces a continuous map of strong classical affinoid sites
-[BGR, §9.1.4, Proposition 3]. -/
+\[BGR, §9.1.4, Proposition 3\]. -/
 noncomputable def strongAffinoidMap (φ : A →ₐ[K] B) :
     (StrongAdmissibleOpen.strongGTopology (K := K) (A := B)).ContinuousMap
       (StrongAdmissibleOpen.strongGTopology (K := K) (A := A)) where
@@ -793,8 +808,8 @@ theorem strongAffinoidMap_comp [hC : Fact (IsAffinoidAlgebra K C)]
     (ψ.comp φ).strongAffinoidMap = φ.strongAffinoidMap.comp ψ.strongAffinoidMap := by
   ext x; simp [IsAffinoidAlgebra.maximalSpectrumComap_comp hB.out hC.out]
 
-/-- The enhancement maps `strongToWeak` form a natural transformation from strong affinoid maps to
-weak affinoid maps. -/
+/-- The enhancement maps {name (full := TauCeti.StrongAdmissibleOpen.strongToWeak)}`strongToWeak`
+form a natural transformation from strong affinoid maps to weak affinoid maps. -/
 theorem strongToWeak_comp_strongAffinoidMap (φ : A →ₐ[K] B) :
     (StrongAdmissibleOpen.strongToWeak (K := K) (A := A)).comp φ.strongAffinoidMap =
       φ.weakAffinoidMap.comp (StrongAdmissibleOpen.strongToWeak (K := K) (A := B)) := by

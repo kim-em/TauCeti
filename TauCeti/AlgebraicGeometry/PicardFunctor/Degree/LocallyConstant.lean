@@ -11,6 +11,9 @@ import TauCeti.AlgebraicGeometry.Noetherian
 import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.LocallyConstant
 import TauCeti.AlgebraicGeometry.PicardFunctor.SheafPoints
 import TauCeti.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy of the relative Picard degree
@@ -22,13 +25,14 @@ scheme of finite type. Fppf local representatives then give local constancy for 
 relative Picard section. Restriction to affine opens and base-change compatibility
 give local constancy over a locally Noetherian base.
 
-`existsUnique_relativePicardFppfSheaf_degree` characterizes the locally constant degree by
-its values on local representatives. Applying it to the image of a presheaf class gives
-`exists_locallyConstant_relativePicardFiberDegree`.
+{forward (full := TauCeti.AlgebraicGeometry.existsUnique_relativePicardFppfSheaf_degree)}`existsUnique_relativePicardFppfSheaf_degree`
+characterizes the locally constant degree by its values on local representatives. Applying it to the
+image of a presheaf class gives
+{forward (full := TauCeti.AlgebraicGeometry.exists_locallyConstant_relativePicardFiberDegree)}`exists_locallyConstant_relativePicardFiberDegree`.
 
 ## References
 
-* S. L. Kleiman, *The Picard scheme*, proof of Theorem 4.8.
+* S. L. Kleiman, _The Picard scheme_, proof of Theorem 4.8.
 * [The Stacks Project, Lemma 0B9T](https://stacks.math.columbia.edu/tag/0B9T).
 -/
 

@@ -10,60 +10,70 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Functor
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Veronese
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.FiniteSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting sheaves and Veronese subalgebras
 
-Let `A = ⨁ₙ 𝒜 n` be an `ℕ`-graded commutative `R`-algebra, `d ≠ 0`, and let
-`A^{(d)} = ⨁ₖ 𝒜 (d k)` be its Veronese subalgebra (`TauCeti.GradedAlgebra.veronese`),
-with grading `TauCeti.GradedAlgebra.veroneseGrading`.
-The inverse of the isomorphism `AlgebraicGeometry.Proj.veroneseIso : Proj A^{(d)} ≅ Proj A`
-sends a point `q` of `Proj A` to its contraction `q ∩ A^{(d)}`
-(`AlgebraicGeometry.Proj.toIdeal_asHomogeneousIdeal_veroneseIso_inv`).
+Let $`A = \bigoplus_n \mathcal{A}(n)` be an $`\mathbb{N}`-graded commutative $`R`-algebra,
+$`d \ne 0`, and let $`A^{(d)} = \bigoplus_k \mathcal{A}(d k)` be its Veronese subalgebra
+({name}`TauCeti.GradedAlgebra.veronese`), with grading
+{name}`TauCeti.GradedAlgebra.veroneseGrading`. The inverse of the isomorphism
+{name}`AlgebraicGeometry.Proj.veroneseIso` :
+$`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A` sends a point $`q` of
+$`\operatorname{Proj} A` to its contraction $`q \cap A^{(d)}`
+({name}`AlgebraicGeometry.Proj.toIdeal_asHomogeneousIdeal_veroneseIso_inv`).
 
-Over it, a local fraction `r / s` of degree `n` for `A^{(d)}` (so `r ∈ 𝒜 (d j)`, `s ∈ 𝒜 (d i)` and
-`j = i + n`) is a local fraction of degree `d n` for `A`. We construct the induced pullback of
-sections of twisting sheaves
+Over it, a local fraction $`r / s` of degree $`n` for $`A^{(d)}` (so $`r \in \mathcal{A}(d j)`,
+$`s \in \mathcal{A}(d i)` and $`j = i + n`) is a local fraction of degree $`d n` for $`A`. We
+construct the induced pullback of sections of twisting sheaves
 
-`Γ(U, 𝒪_{Proj A^{(d)}}(n)) → Γ(V, 𝒪_{Proj A}(d n))`
+$`\Gamma(U, \mathcal{O}_{\operatorname{Proj} A^{(d)}}(n)) \to \Gamma(V, \mathcal{O}_{\operatorname{Proj} A}(d n))`
 
-for `V` contained in the preimage of `U` (`AlgebraicGeometry.Proj.twistingSheaf.comapVeronese`):
-it applies the maps of localizations `A^{(d)}_{q ∩ A^{(d)}} → A_q`
-(`Localization.localRingHom`) pointwise. This is the map underlying the
-identification of `𝒪(n)` on `Proj A^{(d)}` with `𝒪(d n)` on `Proj A`
-(Stacks, Lemma 27.11.8 (0B5J)). Let `g ∈ A^{(d)}` be homogeneous of positive degree `e` in the
-grading of `A^{(d)}`, so of degree `d e` in `A`. For `U = D₊(g) ⊆ Proj A^{(d)}` and `V` its full
-preimage `D₊(g) ⊆ Proj A`, the pullback is bijective
-(`AlgebraicGeometry.Proj.twistingSheaf.bijective_comapVeronese_basicOpen`): both sides are the
-fractions `r / gᵏ` with `r ∈ 𝒜 (d (k e + n))`.
+for $`V` contained in the preimage of $`U`
+({forward}`AlgebraicGeometry.Proj.twistingSheaf.comapVeronese`): it applies the maps of
+localizations $`A^{(d)}_{q \cap A^{(d)}} \to A_q` ({name}`Localization.localRingHom`) pointwise.
+This is the map underlying the identification of $`\mathcal{O}(n)` on $`\operatorname{Proj} A^{(d)}`
+with $`\mathcal{O}(d n)` on $`\operatorname{Proj} A` (Stacks, Lemma 27.11.8 (0B5J)). Let
+$`g \in A^{(d)}` be homogeneous of positive degree $`e` in the grading of $`A^{(d)}`, so of degree
+$`d e` in $`A`. For $`U = D_+(g) \subseteq \operatorname{Proj} A^{(d)}` and $`V` its full preimage
+$`D_+(g) \subseteq \operatorname{Proj} A`, the pullback is bijective
+({forward}`AlgebraicGeometry.Proj.twistingSheaf.bijective_comapVeronese_basicOpen`): both sides are
+the fractions $`r / g^k` with $`r \in \mathcal{A}(d (k e + n))`.
 
-The construction uses the pointwise pullback of localization-valued functions along a continuous
-map and a ring homomorphism contracting prime ideals
-(`AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.comapFun`). Preservation of local fractions
-with the specified degree change is proved by
-`AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.isLocallyFraction_comapFun`. Together these
-also give the pullback along `Proj.map` (`AlgebraicGeometry.Proj.twistingSheaf.comap`); here the
-inclusion `A^{(d)} → A` multiplies degrees by `d`.
+The construction uses the pointwise pullback of localization-valued functions along a continuous map
+and a ring homomorphism contracting prime ideals
+({name}`AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.comapFun`). Preservation of local
+fractions with the specified degree change is proved by
+{name}`AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.isLocallyFraction_comapFun`. Together
+these also give the pullback along {name (full := AlgebraicGeometry.Proj.map)}`Proj.map`
+({name}`AlgebraicGeometry.Proj.twistingSheaf.comap`); here the inclusion $`A^{(d)} \to A` multiplies
+degrees by $`d`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Proj.twistingSheaf.comapVeronese`: the pullback of sections
-  `Γ(U, 𝒪_{Proj A^{(d)}}(n)) → Γ(V, 𝒪_{Proj A}(d n))`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.comapVeronese`: the pullback of sections
+  $`\Gamma(U, \mathcal{O}_{\operatorname{Proj} A^{(d)}}(n)) \to \Gamma(V, \mathcal{O}_{\operatorname{Proj} A}(d n))`.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.twistingSheaf.comapVeronese_const`: the pullback of the fraction `r / s`
-  is the fraction `r / s`.
-* `AlgebraicGeometry.Proj.twistingSheaf.comapVeronese_toTwistingSheaf`: the section `r / 1` of
-  degree `j` over `A^{(d)}` pulls back to the section `r / 1` of degree `d j` over `A`.
-* `AlgebraicGeometry.Proj.twistingSheaf.bijective_comapVeronese_basicOpen`: for `g ∈ A^{(d)}`
-  homogeneous of positive degree, the pullback from `D₊(g) ⊆ Proj A^{(d)}` to its full preimage
-  `D₊(g) ⊆ Proj A` is bijective.
-* `AlgebraicGeometry.Proj.twistingSheaf.comap_comapVeronese_comap_eq`: the pullback along the
-  Veronese contraction is natural with respect to graded ring homomorphisms, which makes the
-  comparisons glue over the charts of a relative `Proj`.
-* `AlgebraicGeometry.Proj.pullbackVeroneseTwistingSheafIso`: for the inverse Veronese isomorphism
-  `v : Proj A ⟶ Proj A^{(d)}`, the canonical isomorphism `v^* 𝒪(n) ≅ 𝒪(d n)`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.comapVeronese_const`: the pullback of the fraction
+  $`r / s` is the fraction $`r / s`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.comapVeronese_toTwistingSheaf`: the section
+  $`r / 1` of degree $`j` over $`A^{(d)}` pulls back to the section $`r / 1` of degree $`d j` over
+  $`A`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.bijective_comapVeronese_basicOpen`: for
+  $`g \in A^{(d)}` homogeneous of positive degree, the pullback from
+  $`D_+(g) \subseteq \operatorname{Proj} A^{(d)}` to its full preimage
+  $`D_+(g) \subseteq \operatorname{Proj} A` is bijective.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.comap_comapVeronese_comap_eq`: the pullback along
+  the Veronese contraction is natural with respect to graded ring homomorphisms, which makes the
+  comparisons glue over the charts of a relative $`\operatorname{Proj}`.
+* {forward}`AlgebraicGeometry.Proj.pullbackVeroneseTwistingSheafIso`: for the inverse Veronese
+  isomorphism $`v : \operatorname{Proj} A \longrightarrow \operatorname{Proj} A^{(d)}`, the
+  canonical isomorphism $`v^* \mathcal{O}(n) \cong \mathcal{O}(d n)`.
 
 ## References
 
@@ -88,10 +98,12 @@ namespace Proj.twistingSheaf
 variable {n : ℤ} {U : (Proj (veroneseGrading 𝒜 d)).Opens} {V : (Proj 𝒜).Opens}
   (hUV : V ≤ (veroneseIso 𝒜 d).inv ⁻¹ᵁ U)
 
-/-- **Pullback of sections of twisting sheaves along the Veronese contraction**: for `V ⊆ Proj A`
-contained in the preimage of `U ⊆ Proj A^{(d)}` under `Proj A ≅ Proj A^{(d)}`, the map
-`Γ(U, 𝒪_{Proj A^{(d)}}(n)) → Γ(V, 𝒪_{Proj A}(d n))` applying the maps of localizations
-`A^{(d)}_{q ∩ A^{(d)}} → A_q` pointwise. -/
+/-- *Pullback of sections of twisting sheaves along the Veronese contraction*: for
+$`V \subseteq \operatorname{Proj} A` contained in the preimage of
+$`U \subseteq \operatorname{Proj} A^{(d)}` under
+$`\operatorname{Proj} A \cong \operatorname{Proj} A^{(d)}`, the map
+$`\Gamma(U, \mathcal{O}_{\operatorname{Proj} A^{(d)}}(n)) \to \Gamma(V, \mathcal{O}_{\operatorname{Proj} A}(d n))`
+applying the maps of localizations $`A^{(d)}_{q \cap A^{(d)}} \to A_q` pointwise. -/
 def comapVeronese :
     Γ(twistingSheaf (veroneseGrading 𝒜 d) n, U) →+ Γ(twistingSheaf 𝒜 (d * n), V) where
   toFun s := ⟨comapFun (veroneseIso 𝒜 d).inv.base.hom (veronese 𝒜 d).val.toRingHom
@@ -104,7 +116,8 @@ def comapVeronese :
   map_add' _ _ := ext fun _ ↦ (comapFun_apply ..).trans
     ((map_add _ _ _).trans (congrArg₂ (· + ·) (comapFun_apply ..).symm (comapFun_apply ..).symm))
 
-/-- The value of a pulled-back section at `q` is the image of its value at `q ∩ A^{(d)}`. -/
+/-- The value of a pulled-back section at {lean}`q` is the image of its value at $`q \cap A^{(d)}`.
+-/
 @[simp]
 theorem comapVeronese_apply (s : Γ(twistingSheaf (veroneseGrading 𝒜 d) n, U)) (q : V) :
     letI := ProjectiveSpectrum.isPrime ((veroneseIso 𝒜 d).inv q.val)
@@ -135,8 +148,8 @@ theorem comapVeronese_res {U' : (Proj (veroneseGrading 𝒜 d)).Opens} (i : U' �
   -- after the rewrites the two sides evaluate `s` at the same point, given by different proofs
   ext fun _ ↦ by rw [comapVeronese_apply, comapVeronese_apply, res_apply]; rfl
 
-/-- The pullback of the fraction `r / s` of degree `n` over `A^{(d)}` is the same fraction, of
-degree `d n`, over `A`. -/
+/-- The pullback of the fraction $`r / s` of degree {lean}`n` over $`A^{(d)}` is the same fraction,
+of degree $`d n`, over {lean}`A`. -/
 @[simp]
 theorem comapVeronese_const {i j : ℕ} (h : (j : ℤ) = i + n) (r s : veronese 𝒜 d)
     (hr : r ∈ veroneseGrading 𝒜 d j) (hs : s ∈ veroneseGrading 𝒜 d i)
@@ -149,8 +162,8 @@ theorem comapVeronese_const {i j : ℕ} (h : (j : ℤ) = i + n) (r s : veronese 
   ext <| comapFun_const (toIdeal_asHomogeneousIdeal_veroneseIso_inv 𝒜 d) hUV (δ := (d * ·))
     (fun _ _ ↦ mem_veroneseGrading.mp) (fun i j h ↦ by push_cast; rw [h]; ring) h r s hr hs hU
 
-/-- The section `r / 1` induced by an element `r` of degree `j` of `A^{(d)}` pulls back to the
-section `r / 1` induced by `r` as an element of degree `d j` of `A`. -/
+/-- The section $`r / 1` induced by an element {lean}`r` of degree {lean}`j` of $`A^{(d)}` pulls
+back to the section $`r / 1` induced by {lean}`r` as an element of degree $`d j` of {lean}`A`. -/
 @[simp]
 theorem comapVeronese_toTwistingSheaf {j : ℕ} (h : (j : ℤ) = n) (r : veroneseGrading 𝒜 d j) :
     comapVeronese hUV (toTwistingSheaf (veroneseGrading 𝒜 d) h U r) =
@@ -159,12 +172,14 @@ theorem comapVeronese_toTwistingSheaf {j : ℕ} (h : (j : ℤ) = n) (r : verones
   rw [toTwistingSheaf_eq_const, comapVeronese_const, toTwistingSheaf_eq_const]
   exact const_ext (by simp)
 
-/-- **Pullback along the Veronese contraction is bijective on standard opens.** For `g ∈ A^{(d)}`
-homogeneous of positive degree, the preimage of `D₊(g) ⊆ Proj A^{(d)}` is `D₊(g) ⊆ Proj A`
-(`AlgebraicGeometry.Proj.veroneseIso_inv_preimage_basicOpen`), and the pullback
-`Γ(D₊(g), 𝒪_{Proj A^{(d)}}(n)) → Γ(D₊(g), 𝒪_{Proj A}(d n))` is bijective: both sides are the
-fractions `r / gᵏ` with `r ∈ 𝒜 (d (k e + n))`, where `e > 0` is the degree of `g` in the grading of
-`A^{(d)}`, so that `g ∈ 𝒜 (d e)`. -/
+/-- *Pullback along the Veronese contraction is bijective on standard opens.* For $`g \in A^{(d)}`
+homogeneous of positive degree, the preimage of $`D_+(g) \subseteq \operatorname{Proj} A^{(d)}` is
+$`D_+(g) \subseteq \operatorname{Proj} A`
+({name}`AlgebraicGeometry.Proj.veroneseIso_inv_preimage_basicOpen`), and the pullback
+$`\Gamma(D_+(g), \mathcal{O}_{\operatorname{Proj} A^{(d)}}(n)) \to \Gamma(D_+(g), \mathcal{O}_{\operatorname{Proj} A}(d n))`
+is bijective: both sides are the fractions $`r / g^k` with $`r \in \mathcal{A}(d (k e + n))`, where
+$`e > 0` is the degree of {lean}`g` in the grading of $`A^{(d)}`, so that $`g \in \mathcal{A}(d e)`.
+-/
 theorem bijective_comapVeronese_basicOpen {e : ℕ} {g : veronese 𝒜 d}
     (hg : g ∈ veroneseGrading 𝒜 d e) (he : 0 < e) :
     Function.Bijective (comapVeronese (n := n) (U := basicOpen (veroneseGrading 𝒜 d) g)
@@ -220,13 +235,14 @@ variable {R₁ A₁ R₂ A₂ B₁ B₂ τ₁ τ₂ : Type u} [CommRing R₁] [C
   [CommRing B₁] [SetLike τ₁ B₁] [AddSubgroupClass τ₁ B₁] {ℬ₁ : ℕ → τ₁} [GradedRing ℬ₁]
   [CommRing B₂] [SetLike τ₂ B₂] [AddSubgroupClass τ₂ B₂] {ℬ₂ : ℕ → τ₂} [GradedRing ℬ₂]
 
-/-- **The Veronese comparison of twisting sheaves is natural.** Let `ψᵢ : Bᵢ → Aᵢ^{(d)}` be graded
-ring homomorphisms into Veronese subalgebras, and `r : A₁ → A₂`, `r' : B₁ → B₂` graded ring
-homomorphisms with `ψ₂ ∘ r' = r^{(d)} ∘ ψ₁`, where `r^{(d)}` is the restriction of `r` to the
-Veronese subalgebras. Then pulling a section of `𝒪(n)` on `Proj B₁` back along `ψ₁`, then to
-`𝒪(d n)` on `Proj A₁` along the Veronese contraction, then along `r`, agrees with pulling it back
-along `r'`, then `ψ₂`, then the Veronese contraction of `A₂`, over any opens for which both
-composites are defined. -/
+/-- *The Veronese comparison of twisting sheaves is natural.* Let $`\psi_i : B_i \to A_i^{(d)}` be
+graded ring homomorphisms into Veronese subalgebras, and $`r : A_1 \to A_2`, $`r' : B_1 \to B_2`
+graded ring homomorphisms with $`\psi_2 \circ r' = r^{(d)} \circ \psi_1`, where $`r^{(d)}` is the
+restriction of {lean}`r` to the Veronese subalgebras. Then pulling a section of $`\mathcal{O}(n)` on
+$`\operatorname{Proj} B_1` back along {lean}`ψ₁`, then to $`\mathcal{O}(d n)` on
+$`\operatorname{Proj} A_1` along the Veronese contraction, then along {lean}`r`, agrees with pulling
+it back along {lean}`r'`, then {lean}`ψ₂`, then the Veronese contraction of {lean}`A₂`, over any
+opens for which both composites are defined. -/
 theorem comap_comapVeronese_comap_eq
     (ψ₁ : ℬ₁ →+*ᵍ veroneseGrading 𝒜₁ d)
     (hψ₁ : HomogeneousIdeal.irrelevant (veroneseGrading 𝒜₁ d) ≤
@@ -308,9 +324,10 @@ namespace Proj
 open Scheme.Modules twistingSheaf
 
 variable (𝒜 d) in
-/-- The comparison `𝒪(n) ⟶ v_* 𝒪(d n)` for `v : Proj A ⟶ Proj A^{(d)}` the inverse Veronese
+/-- The comparison $`\mathcal{O}(n) \longrightarrow v_* \mathcal{O}(d n)` for
+$`v : \operatorname{Proj} A \longrightarrow \operatorname{Proj} A^{(d)}` the inverse Veronese
 isomorphism. It pulls sections back by the inclusion on localizations, following
-`AlgebraicGeometry.Proj.twistingSheafMap` with degrees rescaled by `d`. -/
+{name}`AlgebraicGeometry.Proj.twistingSheafMap` with degrees rescaled by {lean}`d`. -/
 def veroneseTwistingSheafMap (n : ℤ) :
     twistingSheaf (veroneseGrading 𝒜 d) n ⟶
       (pushforward (veroneseIso 𝒜 d).inv).obj (twistingSheaf 𝒜 (d * n)) where
@@ -325,15 +342,15 @@ def veroneseTwistingSheafMap (n : ℤ) :
     naturality i := ModuleCat.hom_ext (LinearMap.ext fun s ↦
       (comapVeronese_res i.unop le_rfl s).trans (res_comapVeronese le_rfl _ s).symm) }
 
-/-- The comparison on sections is `comapVeronese` to the full preimage of the open. -/
+/-- The comparison on sections is {name}`comapVeronese` to the full preimage of the open. -/
 @[simp]
 theorem veroneseTwistingSheafMap_app (n : ℤ) (U : (Proj (veroneseGrading 𝒜 d)).Opens) :
     (veroneseTwistingSheafMap 𝒜 d n).app U = AddCommGrpCat.ofHom
       (comapVeronese (U := U) le_rfl) :=
   (rfl)
 
-/-- The section comparison `𝒪(n) ⟶ v_* 𝒪(d n)` along the inverse Veronese isomorphism `v`
-is an isomorphism of sheaves of modules. -/
+/-- The section comparison $`\mathcal{O}(n) \longrightarrow v_* \mathcal{O}(d n)` along the inverse
+Veronese isomorphism $`v` is an isomorphism of sheaves of modules. -/
 instance isIso_veroneseTwistingSheafMap (n : ℤ) : IsIso (veroneseTwistingSheafMap 𝒜 d n) := by
   -- It suffices to check bijectivity on the basis of positive-degree standard opens.
   refine Hom.isIso_of_isBasis _ (isBasis_basicOpen_pos (veroneseGrading 𝒜 d))
@@ -348,8 +365,9 @@ instance isIso_veroneseTwistingSheafMap (n : ℤ) : IsIso (veroneseTwistingSheaf
     (bijective_comapVeronese_basicOpen f.property k.pos)
 
 variable (𝒜 d) in
-/-- The pullback of `𝒪(n)` along `Proj A ⟶ Proj A^{(d)}` is canonically `𝒪(d n)`
-(Stacks, Lemma 27.11.8). -/
+/-- The pullback of $`\mathcal{O}(n)` along
+$`\operatorname{Proj} A \longrightarrow \operatorname{Proj} A^{(d)}` is canonically
+$`\mathcal{O}(d n)` (Stacks, Lemma 27.11.8). -/
 def pullbackVeroneseTwistingSheafIso (n : ℤ) :
     (pullback (veroneseIso 𝒜 d).inv).obj (twistingSheaf (veroneseGrading 𝒜 d) n) ≅
       twistingSheaf 𝒜 (d * n) :=

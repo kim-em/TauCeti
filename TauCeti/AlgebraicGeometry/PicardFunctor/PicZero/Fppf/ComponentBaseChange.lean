@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.GroupScheme.BaseChange
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
 import TauCeti.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Base change of the degree-zero Picard component
 
@@ -20,7 +22,7 @@ given by tensor product of line-bundle classes.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Exercises 4.4 and 6.21.
 -/
 
@@ -55,8 +57,8 @@ def picardComponentZeroBaseChangeIso :
     (relativePicardDegreeZeroFppfSheafBaseChangeRepresentableBy f g
       (picardComponentZeroRepresentableBy f))
 
-/-- The base-change isomorphism on `T`-points sends a Picard class to the class on
-`T` viewed over the original base. -/
+/-- The base-change isomorphism on {lean}`T`-points sends a Picard class to the class on
+{lean}`T` viewed over the original base. -/
 theorem picardComponentZeroRepresentableBy_homEquiv_baseChange {T : Over S'}
     (φ : T ⟶ picardComponent (pullback.fst g f) 0) :
     (picardComponentZeroRepresentableBy f).homEquiv

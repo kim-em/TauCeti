@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.IsoLocus
 public import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 
+set_option doc.verso true
+
 /-!
 # Regularity and the isomorphism locus
 
@@ -17,7 +19,7 @@ for example at the image point of a contracted curve.
 
 ## References
 
-* Adapted from `Morphisms/IsoLocus.lean` in
+* Adapted from {module}`TauCeti.AlgebraicGeometry.Morphisms.IsoLocus` in
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0).
 -/
 

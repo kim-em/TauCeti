@@ -9,19 +9,23 @@ public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.RingTheory.Jacobson.Radical
 import Mathlib.RingTheory.Spectrum.Prime.RingHom
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points over the Jacobson radical of an affine base
 
-Let `J` be an ideal of `R` contained in its Jacobson radical. For a closed map
-`f : X → Spec R`, every point `x` of `X` specializes to a point whose image lies in `V(J)`
-(`IsClosedMap.exists_specializes_le_asIdeal`, in `TauCeti.RingTheory.Spectrum.Prime.Topology`).
+Let $`J` be an ideal of $`R` contained in its Jacobson radical. For a closed map
+$`f : X \to \operatorname{Spec} R`, every point $`x` of $`X` specializes to a point whose image lies
+in $`V(J)` ({name}`IsClosedMap.exists_specializes_le_asIdeal`, in
+{module}`TauCeti.RingTheory.Spectrum.Prime.Topology`).
 
-Consequently, for a morphism of schemes `f : X ⟶ Spec R` that is a closed map, for instance a
-universally closed one, an open subset of `X` containing the inverse image of `V(J)`, the image
-of the base change `X ×_R (R ⧸ J) ⟶ X`, is all of `X`
-(`TauCeti.AlgebraicGeometry.eq_top_of_forall_pullback_fst_mem`). For a local ring `R` and `J`
-its maximal ideal, this inverse image is the closed fibre.
+Consequently, for a morphism of schemes $`f : X \longrightarrow \operatorname{Spec} R` that is a
+closed map, for instance a universally closed one, an open subset of $`X` containing the inverse
+image of $`V(J)`, the image of the base change $`X \times_R (R / J) \longrightarrow X`, is all of
+$`X` ({forward}`TauCeti.AlgebraicGeometry.eq_top_of_forall_pullback_fst_mem`). For a local ring $`R`
+and $`J` its maximal ideal, this inverse image is the closed fibre.
 -/
 
 public section
@@ -32,10 +36,11 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- **An open set containing the inverse image of `V(J)` is everything.** Let `f : X ⟶ Spec R` be
-a closed map, for instance a universally closed morphism, and `J` an ideal of `R` contained in the
-Jacobson radical. An open subset of `X` containing the image of the base change
-`X ×_R (R ⧸ J) ⟶ X`, that is the inverse image of `V(J)`, is all of `X`. -/
+/-- *An open set containing the inverse image of $`V(J)` is everything.* Let
+$`f : X \longrightarrow \operatorname{Spec} R` be a closed map, for instance a universally closed
+morphism, and {lean}`J` an ideal of {lean}`R` contained in the Jacobson radical. An open subset of
+{lean}`X` containing the image of the base change $`X \times_R (R / J) \longrightarrow X`, that is
+the inverse image of $`V(J)`, is all of {lean}`X`. -/
 theorem eq_top_of_forall_pullback_fst_mem {R : Type u} [CommRing R] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of R)) (hf : IsClosedMap f) {J : Ideal R} (hJ : J ≤ Ring.jacobson R)
     (W : X.Opens)

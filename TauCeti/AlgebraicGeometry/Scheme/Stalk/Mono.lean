@@ -6,21 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local rings along monomorphisms
 
-The canonical morphism `Spec 𝒪_{X,x} ⟶ X` determines the local ring at `x`. If it factors through
-a monomorphism of schemes `i : Z ⟶ X`, then `i` induces an isomorphism of local rings at the point
-of `Z` over `x` (`AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_mono`): the factorization gives a
-map `𝒪_{Z,z} ⟶ 𝒪_{X,x}`, and both composites with `i^♯ : 𝒪_{X,x} ⟶ 𝒪_{Z,z}` are identities
-because `i` and the canonical morphisms from spectra of local rings are monomorphisms.
+The canonical morphism $`\operatorname{Spec} \mathcal{O}_{X,x} \longrightarrow X` determines the
+local ring at $`x`. If it factors through a monomorphism of schemes $`i : Z \longrightarrow X`, then
+$`i` induces an isomorphism of local rings at the point of $`Z` over $`x`
+({forward}`AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_mono`): the factorization gives a map
+$`\mathcal{O}_{Z,z} \longrightarrow \mathcal{O}_{X,x}`, and both composites with
+$`i^\sharp : \mathcal{O}_{X,x} \longrightarrow \mathcal{O}_{Z,z}` are identities because $`i` and
+the canonical morphisms from spectra of local rings are monomorphisms.
 
-At a point `y` whose local ring is a field, for instance a generic point of an integral scheme,
-the residue map `𝒪_{Y,y} ⟶ κ(y)` is an isomorphism
-(`AlgebraicGeometry.Scheme.isIso_residue_of_isField`), so that `Spec κ(y) ⟶ Y` is the canonical
-morphism `Spec 𝒪_{Y,y} ⟶ Y`. Together, these compute the local rings of the fibre of a morphism
-over such a point (`AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_fiberι`).
+At a point $`y` whose local ring is a field, for instance a generic point of an integral scheme, the
+residue map $`\mathcal{O}_{Y,y} \longrightarrow \kappa(y)` is an isomorphism
+({forward}`AlgebraicGeometry.Scheme.isIso_residue_of_isField`), so that
+$`\operatorname{Spec} \kappa(y) \longrightarrow Y` is the canonical morphism
+$`\operatorname{Spec} \mathcal{O}_{Y,y} \longrightarrow Y`. Together, these compute the local rings
+of the fibre of a morphism over such a point
+({name (scope := "TauCeti.AlgebraicGeometry.Fibers.Stalk")}`AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_fiberι`).
 -/
 
 public section
@@ -33,16 +40,17 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y Z : Scheme.{u}}
 
-/-- At a point whose local ring is a field, the residue map `𝒪_{Y,y} ⟶ κ(y)` is an isomorphism. -/
+/-- At a point whose local ring is a field, the residue map
+$`\mathcal{O}_{Y,y} \longrightarrow \kappa(y)` is an isomorphism. -/
 lemma isIso_residue_of_isField {y : Y} (hy : IsField (Y.presheaf.stalk y)) :
     IsIso (Y.residue y) := by
   rw [ConcreteCategory.isIso_iff_bijective]
   refine ⟨(RingHom.injective_iff_ker_eq_bot _).mpr ?_, Y.residue_surjective y⟩
   exact ker_residue.trans ((isField_iff_maximalIdeal_eq).mp hy)
 
-/-- If the canonical morphism `Spec 𝒪_{X,x} ⟶ X` factors through a monomorphism `i : Z ⟶ X` as
-`g ≫ i`, then `i` induces an isomorphism of local rings at the image under `g` of the closed
-point. -/
+/-- If the canonical morphism $`\operatorname{Spec} \mathcal{O}_{X,x} \longrightarrow X` factors
+through a monomorphism $`i : Z \longrightarrow X` as $`g \gg i`, then {lean}`i` induces an
+isomorphism of local rings at the image under {lean}`g` of the closed point. -/
 theorem Hom.isIso_stalkMap_of_mono (i : Z ⟶ X) [Mono i] {x : X}
     (g : Spec (X.presheaf.stalk x) ⟶ Z) (hg : g ≫ i = X.fromSpecStalk x) :
     IsIso (i.stalkMap (g (closedPoint _))) := by

@@ -17,45 +17,62 @@ public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.RingTheory.RootsOfUnity.Basic
 public import TauCeti.CategoryTheory.Sites.CommRingCat
 public import TauCeti.CategoryTheory.Sites.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The structure sheaf of the big fpqc site and the sheaves `𝔾_a`, `𝔾_m`, `μ_n`
+# The structure sheaf of the big fpqc site and the sheaves $`\mathbb{G}_a`, $`\mathbb{G}_m`,
+$`\mu_n`
 
-For a scheme `S`, the big fpqc site over `S` is the category `Over S` of `S`-schemes with the
-topology `Scheme.fpqcTopology.over S`. This file constructs its structure sheaf
-`T ↦ Γ(T, O_T)` and the three basic sheaves of abelian groups built from it:
+For a scheme $`S`, the big fpqc site over $`S` is the category {name}`CategoryTheory.Over` $`S` of
+$`S`-schemes with the topology
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.fpqcTopology.over S`. This file constructs
+its structure sheaf $`T \mapsto \Gamma(T, O_T)` and the three basic sheaves of abelian groups built
+from it:
 
-* the additive group `𝔾_a : T ↦ Γ(T, O_T)`;
-* the multiplicative group `𝔾_m : T ↦ Γ(T, O_T)ˣ`, written additively;
-* the sheaf of `n`-th roots of unity `μ_n : T ↦ {t ∈ Γ(T, O_T)ˣ | tⁿ = 1}`, for every `n`.
+* the additive group $`\mathbb{G}_a : T \mapsto \Gamma(T, O_T)`;
+* the multiplicative group $`\mathbb{G}_m : T \mapsto \Gamma(T, O_T)^x`, written additively;
+* the sheaf of $`n`-th roots of unity
+  $`\mu_n : T \mapsto \{t \in \Gamma(T, O_T)^\times \mid t^n = 1\}`, for every $`n`.
 
-The sheaf property of `T ↦ Γ(T, O_T)` comes from representability: ring maps `R ⟶ Γ(T, O_T)`
-are morphisms `T ⟶ Spec R`, so for every subcanonical topology on schemes, in particular the
-fpqc topology, the global sections functor is a sheaf of commutative rings. The sheaves `𝔾_a`
-and `𝔾_m` are obtained by composing with limit-preserving functors, and `μ_n` is the kernel of
-the `n`-th power map `𝔾_m ⟶ 𝔾_m` (`isLimitMuKernelFork`). The sheaf `μ_n` is defined for
-every `n`, not only for `n` invertible on `S`. For every topology `J` on schemes coarser than the
-fpqc topology, `μ_n`, regarded as a sheaf for `J`, is still the kernel of the `n`-th power map
-(`isLimitMuKernelForkMap`), because regarding an fpqc sheaf as a `J`-sheaf preserves finite limits.
+The sheaf property of $`T \mapsto \Gamma(T, O_T)` comes from representability: ring maps
+$`R \longrightarrow \Gamma(T, O_T)` are morphisms $`T \longrightarrow \operatorname{Spec} R`, so for
+every subcanonical topology on schemes, in particular the fpqc topology, the global sections functor
+is a sheaf of commutative rings. The sheaves $`\mathbb{G}_a` and $`\mathbb{G}_m` are obtained by
+composing with limit-preserving functors, and $`\mu_n` is the kernel of the $`n`-th power map
+$`\mathbb{G}_m \longrightarrow \mathbb{G}_m`
+({forward (full := AlgebraicGeometry.Scheme.isLimitMuKernelFork)}`isLimitMuKernelFork`). The sheaf
+$`\mu_n` is defined for every $`n`, not only for $`n` invertible on $`S`. For every topology $`J` on
+schemes coarser than the fpqc topology, $`\mu_n`, regarded as a sheaf for $`J`, is still the kernel
+of the $`n`-th power map
+({forward (full := AlgebraicGeometry.Scheme.isLimitMuKernelForkMap)}`isLimitMuKernelForkMap`),
+because regarding an fpqc sheaf as a $`J`-sheaf preserves finite limits.
 
 ## Main declarations
 
-* `CategoryTheory.GrothendieckTopology.isSheaf_Γ`: `Γ` is a sheaf for every subcanonical topology.
-* `AlgebraicGeometry.Scheme.bigStructureSheaf`: the sheaf of commutative rings `T ↦ Γ(T, O_T)`
-  on the big fpqc site over `S`, and `AlgebraicGeometry.Scheme.bigRingCatSheaf`, the same sheaf
-  as a sheaf of rings, over which sheaves of modules on the big site are defined.
-* `AlgebraicGeometry.Scheme.Ga`, `AlgebraicGeometry.Scheme.Gm`, `AlgebraicGeometry.Scheme.mu`:
-  the sheaves `𝔾_a`, `𝔾_m` and `μ_n`.
-* `AlgebraicGeometry.Scheme.gaObjSpecEquiv`, `AlgebraicGeometry.Scheme.gmObjSpecEquiv`,
-  `AlgebraicGeometry.Scheme.muObjSpecEquiv`: the values `R`, `Rˣ` and `μ_n(R)` of `𝔾_a`, `𝔾_m`
-  and `μ_n` on an affine `S`-scheme `Spec R`.
-* `AlgebraicGeometry.Scheme.powHom`: the `n`-th power map of `𝔾_m`.
-* `AlgebraicGeometry.Scheme.isLimitMuKernelFork`: `μ_n` is the kernel of `powHom`.
-* `AlgebraicGeometry.Scheme.isLimitMuKernelForkMap`: the same holds for every topology coarser
-  than the fpqc topology, such as the étale topology.
-* `AlgebraicGeometry.Scheme.GmOverMapPullbackIso`, `AlgebraicGeometry.Scheme.muOverMapPullbackIso`:
-  for `f : T ⟶ S`, the restrictions of `𝔾_m` and `μ_n` of `S` to the big site of `T` are `𝔾_m` and
-  `μ_n` of `T`, compatibly with `muToGm` and `powHom`.
+* {forward}`CategoryTheory.GrothendieckTopology.isSheaf_Γ`: $`\Gamma` is a sheaf for every
+  subcanonical topology.
+* {forward}`AlgebraicGeometry.Scheme.bigStructureSheaf`: the sheaf of commutative rings
+  $`T \mapsto \Gamma(T, O_T)` on the big fpqc site over $`S`, and
+  {forward}`AlgebraicGeometry.Scheme.bigRingCatSheaf`, the same sheaf as a sheaf of rings, over
+  which sheaves of modules on the big site are defined.
+* {forward}`AlgebraicGeometry.Scheme.Ga`, {forward}`AlgebraicGeometry.Scheme.Gm`,
+  {forward}`AlgebraicGeometry.Scheme.mu`: the sheaves $`\mathbb{G}_a`, $`\mathbb{G}_m` and $`\mu_n`.
+* {forward}`AlgebraicGeometry.Scheme.gaObjSpecEquiv`,
+  {forward}`AlgebraicGeometry.Scheme.gmObjSpecEquiv`,
+  {forward}`AlgebraicGeometry.Scheme.muObjSpecEquiv`: the values $`R`, $`R^x` and $`\mu_n(R)` of
+  $`\mathbb{G}_a`, $`\mathbb{G}_m` and $`\mu_n` on an affine $`S`-scheme $`\operatorname{Spec} R`.
+* {forward}`AlgebraicGeometry.Scheme.powHom`: the $`n`-th power map of $`\mathbb{G}_m`.
+* {forward}`AlgebraicGeometry.Scheme.isLimitMuKernelFork`: $`\mu_n` is the kernel of
+  {forward (full := AlgebraicGeometry.Scheme.powHom)}`powHom`.
+* {forward}`AlgebraicGeometry.Scheme.isLimitMuKernelForkMap`: the same holds for every topology
+  coarser than the fpqc topology, such as the étale topology.
+* {forward}`AlgebraicGeometry.Scheme.GmOverMapPullbackIso`,
+  {forward}`AlgebraicGeometry.Scheme.muOverMapPullbackIso`: for $`f : T \longrightarrow S`, the
+  restrictions of $`\mathbb{G}_m` and $`\mu_n` of $`S` to the big site of $`T` are $`\mathbb{G}_m`
+  and $`\mu_n` of $`T`, compatibly with {forward (full := AlgebraicGeometry.Scheme.muToGm)}`muToGm`
+  and {forward (full := AlgebraicGeometry.Scheme.powHom)}`powHom`.
 
 ## References
 
@@ -70,8 +87,9 @@ universe u
 
 open AlgebraicGeometry
 
-/-- Ring maps `R ⟶ Γ(T, ⊤)` correspond naturally in `T` to morphisms `T ⟶ Spec R`: the global
-sections functor composed with `Hom(R, -)` is represented by `Spec R`. -/
+/-- Ring maps $`R \longrightarrow \Gamma(T, \top)` correspond naturally in $`T` to morphisms
+$`T \longrightarrow \operatorname{Spec} R`: the global sections functor composed with
+$`\operatorname{Hom}(R, -)` is represented by {lean}`Spec R`. -/
 noncomputable def CommRingCat.ΓCompCoyonedaIso (R : CommRingCat.{u}) :
     Scheme.Γ ⋙ CategoryTheory.coyoneda.obj (op R) ≅ yoneda.obj (Spec R) :=
   NatIso.ofComponents
@@ -80,8 +98,8 @@ noncomputable def CommRingCat.ΓCompCoyonedaIso (R : CommRingCat.{u}) :
       ext φ
       exact ΓSpec.adjunction.homEquiv_naturality_left f.unop φ.op)
 
-/-- The global sections functor `T ↦ Γ(T, ⊤)` is a sheaf of commutative rings for every
-subcanonical topology on schemes. -/
+/-- The global sections functor $`T \mapsto \Gamma(T, \top)` is a sheaf of commutative rings for
+every subcanonical topology on schemes. -/
 theorem CategoryTheory.GrothendieckTopology.isSheaf_Γ (J : GrothendieckTopology Scheme.{u})
     [J.Subcanonical] : Presheaf.IsSheaf J Scheme.Γ := fun R ↦
   Presieve.isSheaf_iso J R.ΓCompCoyonedaIso.symm
@@ -91,8 +109,9 @@ namespace AlgebraicGeometry.Scheme
 
 variable (S : Scheme.{u})
 
-/-- The structure sheaf `T ↦ Γ(T, O_T)` of the big fpqc site over `S`, as a sheaf of commutative
-rings. It is the restriction to `Over S` of the global sections sheaf on all schemes. -/
+/-- The structure sheaf $`T \mapsto \Gamma(T, O_T)` of the big fpqc site over {lean}`S`, as a sheaf
+of commutative rings. It is the restriction to {lean}`Over S` of the global sections sheaf on all
+schemes. -/
 @[expose]
 noncomputable def bigStructureSheaf : Sheaf (fpqcTopology.over S) CommRingCat.{u} :=
   (fpqcTopology.overPullback CommRingCat.{u} S).obj ⟨Scheme.Γ, fpqcTopology.isSheaf_Γ⟩
@@ -105,8 +124,8 @@ lemma bigStructureSheaf_obj (T : Over S) :
 lemma bigStructureSheaf_map {T T' : Over S} (f : T ⟶ T') :
     (bigStructureSheaf S).obj.map f.op = f.left.appTop := rfl
 
-/-- The structure sheaf `T ↦ Γ(T, O_T)` of the big fpqc site over `S`, as a sheaf of rings. This is
-the ring over which sheaves of modules on the big site are defined. -/
+/-- The structure sheaf $`T \mapsto \Gamma(T, O_T)` of the big fpqc site over {lean}`S`, as a sheaf
+of rings. This is the ring over which sheaves of modules on the big site are defined. -/
 @[expose]
 noncomputable def bigRingCatSheaf : Sheaf (fpqcTopology.over S) RingCat.{u} :=
   (sheafCompose (fpqcTopology.over S) (forget₂ CommRingCat.{u} RingCat.{u})).obj
@@ -120,13 +139,15 @@ lemma bigRingCatSheaf_map {T T' : Over S} (f : T ⟶ T') :
     (bigRingCatSheaf S).obj.map f.op = (forget₂ CommRingCat RingCat).map f.left.appTop :=
   rfl
 
-/-- The value of the big structure sheaf on an affine `S`-scheme `Spec R` is the ring `R`. -/
+/-- The value of the big structure sheaf on an affine {lean}`S`-scheme {lean}`Spec R` is the ring
+{lean}`R`. -/
 noncomputable def bigStructureSheafObjSpecIso (R : CommRingCat.{u}) (h : Spec R ⟶ S) :
     (bigStructureSheaf S).obj.obj (op (Over.mk h)) ≅ R :=
   Scheme.ΓSpecIso R
 
-/-- The value of the big structure sheaf on an affine `S`-scheme `Spec R` is the ring `R`, as a
-ring equivalence on the scalar ring `bigRingCatSheaf S` of the modules over the big site. -/
+/-- The value of the big structure sheaf on an affine {lean}`S`-scheme {lean}`Spec R` is the ring
+{lean}`R`, as a ring equivalence on the scalar ring {lean}`bigRingCatSheaf S` of the modules over
+the big site. -/
 noncomputable def bigRingCatSheafObjSpecRingEquiv (R : CommRingCat.{u}) (h : Spec R ⟶ S) :
     (bigRingCatSheaf S).obj.obj (op (Over.mk h)) ≃+* R :=
   -- By `bigRingCatSheaf_obj` (`rfl`), the scalar ring is the ring of the big structure sheaf.
@@ -142,8 +163,8 @@ lemma bigRingCatSheafObjSpecRingEquiv_symm_apply (R : CommRingCat.{u}) (h : Spec
     (bigRingCatSheafObjSpecRingEquiv S R h).symm r = (Scheme.ΓSpecIso R).inv r :=
   (rfl)
 
-/-- The additive group `𝔾_a : T ↦ Γ(T, O_T)` on the big fpqc site over `S`: the underlying
-sheaf of abelian groups of the big structure sheaf. -/
+/-- The additive group $`\mathbb{G}_a : T \mapsto \Gamma(T, O_T)` on the big fpqc site over
+{lean}`S`: the underlying sheaf of abelian groups of the big structure sheaf. -/
 @[expose]
 noncomputable def Ga : Sheaf (fpqcTopology.over S) AddCommGrpCat.{u} where
   obj := (bigStructureSheaf S).obj ⋙ forget₂ CommRingCat RingCat ⋙
@@ -165,7 +186,8 @@ lemma Ga_obj (T : Over S) :
 lemma Ga_map_apply {T T' : Over S} (f : T ⟶ T') (a : Γ(T'.left, ⊤)) :
     (Ga S).obj.map f.op a = f.left.appTop a := rfl
 
-/-- The value of `𝔾_a` on an affine `S`-scheme `Spec R` is the additive group of `R`. -/
+/-- The value of $`\mathbb{G}_a` on an affine {lean}`S`-scheme {lean}`Spec R` is the additive group
+of {lean}`R`. -/
 noncomputable def gaObjSpecEquiv (R : CommRingCat.{u}) (h : Spec R ⟶ S) :
     (Ga S).obj.obj (op (Over.mk h)) ≃+ R :=
   -- By `Ga_obj` (`rfl`), the value of `𝔾_a` is the additive group of the big structure sheaf.
@@ -179,8 +201,8 @@ lemma gaObjSpecEquiv_apply (R : CommRingCat.{u}) (h : Spec R ⟶ S) (a : Γ(Spec
 lemma gaObjSpecEquiv_symm_apply (R : CommRingCat.{u}) (h : Spec R ⟶ S) (r : R) :
     (gaObjSpecEquiv S R h).symm r = (Scheme.ΓSpecIso R).inv r := (rfl)
 
-/-- Under `gaObjSpecEquiv`, restricting `𝔾_a` along a morphism of affine `S`-schemes induced by
-a ring map `f` applies `f`. -/
+/-- Under {name}`gaObjSpecEquiv`, restricting $`\mathbb{G}_a` along a morphism of affine
+{lean}`S`-schemes induced by a ring map {lean}`f` applies {lean}`f`. -/
 lemma gaObjSpecEquiv_map_apply {R R' : CommRingCat.{u}} {h : Spec R ⟶ S} {h' : Spec R' ⟶ S}
     (g : Over.mk h' ⟶ Over.mk h) (f : R ⟶ R') (hg : g.left = Spec.map f)
     (a : Γ(Spec R, ⊤)) :
@@ -188,8 +210,8 @@ lemma gaObjSpecEquiv_map_apply {R R' : CommRingCat.{u}} {h : Spec R ⟶ S} {h' :
   rw [Ga_map_apply, gaObjSpecEquiv_apply, gaObjSpecEquiv_apply, hg, ← CommRingCat.comp_apply,
     ΓSpecIso_naturality, CommRingCat.comp_apply]
 
-/-- The multiplicative group `𝔾_m : T ↦ Γ(T, O_T)ˣ` on the big fpqc site over `S`, written
-additively so that it is a sheaf of abelian groups. -/
+/-- The multiplicative group $`\mathbb{G}_m : T \mapsto \Gamma(T, O_T)^x` on the big fpqc site over
+{lean}`S`, written additively so that it is a sheaf of abelian groups. -/
 @[expose]
 noncomputable def Gm : Sheaf (fpqcTopology.over S) AddCommGrpCat.{u} where
   obj := (bigStructureSheaf S).obj ⋙ forget₂ CommRingCat CommMonCat ⋙ CommMonCat.units ⋙
@@ -211,8 +233,8 @@ lemma Gm_obj (T : Over S) :
 lemma Gm_map_apply {T T' : Over S} (f : T ⟶ T') (u : Additive Γ(T'.left, ⊤)ˣ) :
     (Gm S).obj.map f.op u = Additive.ofMul (Units.map f.left.appTop.hom.toMonoidHom u.toMul) := rfl
 
-/-- The value of `𝔾_m` on an affine `S`-scheme `Spec R` is the unit group of `R`, written
-additively. -/
+/-- The value of $`\mathbb{G}_m` on an affine {lean}`S`-scheme {lean}`Spec R` is the unit group of
+{lean}`R`, written additively. -/
 noncomputable def gmObjSpecEquiv (R : CommRingCat.{u}) (h : Spec R ⟶ S) :
     (Gm S).obj.obj (op (Over.mk h)) ≃+ Additive Rˣ :=
   -- By `Gm_obj` (`rfl`), the value of `𝔾_m` on `Spec R` is `Additive Γ(Spec R, ⊤)ˣ`.
@@ -231,8 +253,8 @@ lemma coe_gmObjSpecEquiv_symm_apply (R : CommRingCat.{u}) (h : Spec R ⟶ S) (u 
       Γ(Spec R, ⊤)) = (Scheme.ΓSpecIso R).inv (u.toMul : R) :=
   (rfl)
 
-/-- The `n`-th power map `𝔾_m ⟶ 𝔾_m`, `t ↦ tⁿ`. In the additive notation of `Gm` it is
-multiplication by `n`. -/
+/-- The {lean}`n`-th power map $`\mathbb{G}_m \longrightarrow \mathbb{G}_m`, $`t \mapsto t^n`. In
+the additive notation of {name}`Gm` it is multiplication by {lean}`n`. -/
 noncomputable def powHom (n : ℕ) : Gm S ⟶ Gm S where
   hom :=
     { app T := AddCommGrpCat.ofHom (powMonoidHom n).toAdditive
@@ -245,20 +267,20 @@ noncomputable def powHom (n : ℕ) : Gm S ⟶ Gm S where
 lemma powHom_app_apply (n : ℕ) (T : Over S) (u : Additive Γ(T.left, ⊤)ˣ) :
     (powHom S n).hom.app (op T) u = Additive.ofMul (u.toMul ^ n) := (rfl)
 
-/-- The first power map of `𝔾_m` is the identity. -/
+/-- The first power map of $`\mathbb{G}_m` is the identity. -/
 @[simp]
 lemma powHom_one : powHom S 1 = 𝟙 (Gm S) := by
   ext T u
   exact (powHom_app_apply S 1 T.unop u).trans (congrArg Additive.ofMul (pow_one _))
 
-/-- On an affine test scheme `Spec R`, the `n`-th power map of `𝔾_m` is `u ↦ uⁿ` on `Rˣ`,
-which is multiplication by `n` in additive notation. -/
+/-- On an affine test scheme {lean}`Spec R`, the {lean}`n`-th power map of $`\mathbb{G}_m` is
+$`u \mapsto u^n` on $`R^x`, which is multiplication by {lean}`n` in additive notation. -/
 lemma gmObjSpecEquiv_powHom_app (n : ℕ) (R : CommRingCat.{u}) (h : Spec R ⟶ S)
     (u : (Gm S).obj.obj (op (Over.mk h))) :
     gmObjSpecEquiv S R h ((powHom S n).hom.app _ u) = n • gmObjSpecEquiv S R h u :=
   map_nsmul (gmObjSpecEquiv S R h) n u
 
-/-- The presheaf `T ↦ μ_n(Γ(T, O_T))` underlying `mu S n`. -/
+/-- The presheaf $`T \mapsto \mu_n(\Gamma(T, O_T))` underlying {lean}`mu S n`. -/
 @[expose]
 noncomputable def muPresheaf (n : ℕ) : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{u} where
   obj T := AddCommGrpCat.of (Additive (rootsOfUnity n Γ(T.unop.left, ⊤)))
@@ -271,7 +293,7 @@ noncomputable def muPresheaf (n : ℕ) : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{u} wh
     ext u
     exact Subtype.ext (Units.ext rfl)
 
-/-- The inclusion of `n`-th roots of unity into units, as a map of presheaves. -/
+/-- The inclusion of {lean}`n`-th roots of unity into units, as a map of presheaves. -/
 noncomputable def muPresheafι (n : ℕ) : muPresheaf S n ⟶ (Gm S).obj where
   app T := AddCommGrpCat.ofHom (rootsOfUnity n Γ(T.unop.left, ⊤)).subtype.toAdditive
 
@@ -279,7 +301,7 @@ lemma muPresheafι_comp_powHom (n : ℕ) : muPresheafι S n ≫ (powHom S n).hom
   ext T u
   exact congrArg Additive.ofMul ((mem_rootsOfUnity n _).mp u.toMul.prop)
 
-/-- Objectwise, the `n`-th roots of unity are the kernel of the `n`-th power map. -/
+/-- Objectwise, the {lean}`n`-th roots of unity are the kernel of the {lean}`n`-th power map. -/
 noncomputable def isLimitMuPresheafKernelFork (n : ℕ) :
     IsLimit (KernelFork.ofι (muPresheafι S n) (muPresheafι_comp_powHom S n)) :=
   evaluationJointlyReflectsLimits _ fun T ↦
@@ -296,9 +318,10 @@ noncomputable def isLimitMuPresheafKernelFork (n : ℕ) :
           ext a
           exact Subtype.ext (ConcreteCategory.congr_hom hm a))
 
-/-- The sheaf `μ_n : T ↦ {t ∈ Γ(T, O_T)ˣ | tⁿ = 1}` of `n`-th roots of unity on the big
-fpqc site over `S`, written additively. It is a subsheaf of `𝔾_m` (`muToGm`), the kernel of
-the `n`-th power map (`isLimitMuKernelFork`). -/
+/-- The sheaf $`\mu_n : T \mapsto \{t \in \Gamma(T, O_T)^\times \mid t^n = 1\}` of {lean}`n`-th
+roots of unity on the big fpqc site over {lean}`S`, written additively. It is a subsheaf of
+$`\mathbb{G}_m` ({forward}`muToGm`), the kernel of the {lean}`n`-th power map
+({forward}`isLimitMuKernelFork`). -/
 @[expose]
 noncomputable def mu (n : ℕ) : Sheaf (fpqcTopology.over S) AddCommGrpCat.{u} where
   obj := muPresheaf S n
@@ -314,8 +337,8 @@ lemma mu_map_apply (n : ℕ) {T T' : Over S} (f : T ⟶ T')
     (mu S n).obj.map f.op u =
       Additive.ofMul (restrictRootsOfUnity f.left.appTop.hom n u.toMul) := rfl
 
-/-- The value of `μ_n` on an affine `S`-scheme `Spec R` is the group of `n`-th roots of unity
-of `R`, written additively. -/
+/-- The value of $`\mu_n` on an affine {lean}`S`-scheme {lean}`Spec R` is the group of {lean}`n`-th
+roots of unity of {lean}`R`, written additively. -/
 noncomputable def muObjSpecEquiv (n : ℕ) (R : CommRingCat.{u}) (h : Spec R ⟶ S) :
     (mu S n).obj.obj (op (Over.mk h)) ≃+ Additive (rootsOfUnity n R) :=
   -- By `mu_obj` (`rfl`), the value of `μ_n` on `Spec R` is
@@ -339,7 +362,7 @@ lemma coe_muObjSpecEquiv_symm_apply (n : ℕ) (R : CommRingCat.{u}) (h : Spec R 
       (Scheme.ΓSpecIso R).inv ((ζ.toMul : Rˣ) : R) :=
   (rfl)
 
-/-- The inclusion `μ_n ⟶ 𝔾_m`. -/
+/-- The inclusion $`\mu_n \longrightarrow \mathbb{G}_m`. -/
 noncomputable def muToGm (n : ℕ) : mu S n ⟶ Gm S where
   hom := muPresheafι S n
 
@@ -347,8 +370,8 @@ noncomputable def muToGm (n : ℕ) : mu S n ⟶ Gm S where
 lemma muToGm_app_apply (n : ℕ) (T : Over S) (u : Additive (rootsOfUnity n Γ(T.left, ⊤))) :
     (muToGm S n).hom.app (op T) u = Additive.ofMul (u.toMul : Γ(T.left, ⊤)ˣ) := (rfl)
 
-/-- On an affine test scheme `Spec R`, the inclusion `μ_n ⟶ 𝔾_m` is the inclusion of the
-`n`-th roots of unity of `R` into `Rˣ`. -/
+/-- On an affine test scheme {lean}`Spec R`, the inclusion $`\mu_n \longrightarrow \mathbb{G}_m` is
+the inclusion of the {lean}`n`-th roots of unity of {lean}`R` into $`R^x`. -/
 lemma gmObjSpecEquiv_muToGm_app (n : ℕ) (R : CommRingCat.{u}) (h : Spec R ⟶ S)
     (ζ : (mu S n).obj.obj (op (Over.mk h))) :
     gmObjSpecEquiv S R h ((muToGm S n).hom.app _ ζ) =
@@ -360,15 +383,17 @@ lemma muToGm_comp_powHom (n : ℕ) : muToGm S n ≫ powHom S n = 0 := by
   ext1
   exact muPresheafι_comp_powHom S n
 
-/-- `μ_n` is the kernel of the `n`-th power map `𝔾_m ⟶ 𝔾_m`. -/
+/-- $`\mu_n` is the kernel of the {lean}`n`-th power map
+$`\mathbb{G}_m \longrightarrow \mathbb{G}_m`. -/
 noncomputable def isLimitMuKernelFork (n : ℕ) :
     IsLimit (KernelFork.ofι (muToGm S n) (muToGm_comp_powHom S n)) :=
   isLimitOfReflects (sheafToPresheaf _ _) <|
     (KernelFork.isLimitMapConeEquiv _ _).symm (isLimitMuPresheafKernelFork S n)
 
-/-- **`μ_n` is the kernel in the Kummer sequence.** For every topology `J` on schemes coarser
-than the fpqc topology, such as the étale topology, the sheaf `μ_n` on the site `Over S` for `J`
-is the kernel of the `n`-th power map `𝔾_m ⟶ 𝔾_m`. -/
+/-- *$`\mu_n` is the kernel in the Kummer sequence.* For every topology {lean}`J` on schemes coarser
+than the fpqc topology, such as the étale topology, the sheaf $`\mu_n` on the site {lean}`Over S`
+for {lean}`J` is the kernel of the {lean}`n`-th power map
+$`\mathbb{G}_m \longrightarrow \mathbb{G}_m`. -/
 @[stacks 03PL]
 noncomputable def isLimitMuKernelForkMap (J : GrothendieckTopology Scheme.{u})
     [(𝟭 (Over S)).IsContinuous (J.over S) (fpqcTopology.over S)] (n : ℕ) :
@@ -377,7 +402,7 @@ noncomputable def isLimitMuKernelForkMap (J : GrothendieckTopology Scheme.{u})
         (fpqcTopology.over S))) :=
   KernelFork.mapIsLimit _ (isLimitMuKernelFork S n) _
 
-/-- `μ_1` is the zero sheaf. -/
+/-- $`\mu_1` is the zero sheaf. -/
 lemma isZero_mu_one : IsZero (mu S 1) :=
   IsZero.of_full_of_faithful_of_isZero (sheafToPresheaf _ _) _ <|
     Functor.isZero _ fun T ↦
@@ -387,16 +412,18 @@ section OverMapPullback
 
 /-! ### Restriction along a morphism of base schemes
 
-For a morphism `f : T ⟶ S`, the functor `Over.map f : Over T ⥤ Over S` regards a `T`-scheme as an
-`S`-scheme, and pulling back sheaves along it restricts sheaves on the big site of `S` to the big
-site of `T` (`CategoryTheory.GrothendieckTopology.overMapPullback`). The sheaves `𝔾_m` and `μ_n`
-of `S` restrict to those of `T`, compatibly with the inclusion `μ_n ⟶ 𝔾_m` and the `n`-th power
-map. -/
+For a morphism $`f : T \longrightarrow S`, the functor {name}`CategoryTheory.Over.map` $`f` from
+$`\operatorname{Over}(T)` to $`\operatorname{Over}(S)` regards a $`T`-scheme as an $`S`-scheme, and
+pulling back sheaves along it restricts sheaves on the big site of $`S` to the big site of $`T`
+({name}`CategoryTheory.GrothendieckTopology.overMapPullback`). The sheaves $`\mathbb{G}_m` and
+$`\mu_n` of $`S` restrict to those of $`T`, compatibly with the inclusion
+$`\mu_n \longrightarrow \mathbb{G}_m` and the $`n`-th power map. -/
 
 variable {S} {T : Scheme.{u}} (f : T ⟶ S)
 
-/-- The restriction of `𝔾_m` of `S` to the big site of `T`, along `f : T ⟶ S`, is `𝔾_m` of `T`:
-both send a `T`-scheme `X` to `Γ(X, O_X)ˣ`. -/
+/-- The restriction of $`\mathbb{G}_m` of {lean}`S` to the big site of {lean}`T`, along
+$`f : T \longrightarrow S`, is $`\mathbb{G}_m` of {lean}`T`: both send a {lean}`T`-scheme $`X` to
+$`\Gamma(X, O_X)^x`. -/
 noncomputable def GmOverMapPullbackIso :
     (fpqcTopology.overMapPullback AddCommGrpCat.{u} f).obj (Gm S) ≅ Gm T :=
   -- Both sheaves have the same sections and restriction maps, by definition.
@@ -413,8 +440,9 @@ lemma GmOverMapPullbackIso_inv_hom_app_apply (X : (Over T)ᵒᵖ) (a : (Gm T).ob
     (GmOverMapPullbackIso f).inv.hom.app X a = a :=
   (rfl)
 
-/-- The restriction of `μ_n` of `S` to the big site of `T`, along `f : T ⟶ S`, is `μ_n` of `T`:
-both send a `T`-scheme `X` to the `n`-th roots of unity of `Γ(X, O_X)`. -/
+/-- The restriction of $`\mu_n` of {lean}`S` to the big site of {lean}`T`, along
+$`f : T \longrightarrow S`, is $`\mu_n` of {lean}`T`: both send a {lean}`T`-scheme $`X` to the
+{lean}`n`-th roots of unity of $`\Gamma(X, O_X)`. -/
 noncomputable def muOverMapPullbackIso (n : ℕ) :
     (fpqcTopology.overMapPullback AddCommGrpCat.{u} f).obj (mu S n) ≅ mu T n :=
   -- Both sheaves have the same sections and restriction maps, by definition.
@@ -431,8 +459,8 @@ lemma muOverMapPullbackIso_inv_hom_app_apply (n : ℕ) (X : (Over T)ᵒᵖ) (a :
     (muOverMapPullbackIso f n).inv.hom.app X a = a :=
   (rfl)
 
-/-- The restriction of the `n`-th power map of `𝔾_m` of `S` along `f : T ⟶ S` is the `n`-th power
-map of `𝔾_m` of `T`. -/
+/-- The restriction of the {lean}`n`-th power map of $`\mathbb{G}_m` of {lean}`S` along
+$`f : T \longrightarrow S` is the {lean}`n`-th power map of $`\mathbb{G}_m` of {lean}`T`. -/
 @[reassoc]
 lemma GmOverMapPullbackIso_hom_comp_powHom (n : ℕ) :
     (GmOverMapPullbackIso f).hom ≫ powHom T n =
@@ -443,8 +471,8 @@ lemma GmOverMapPullbackIso_hom_comp_powHom (n : ℕ) :
     AddMonoidHom.comp_apply, GmOverMapPullbackIso_hom_hom_app_apply]
   exact (powHom_app_apply T n X a).trans (powHom_app_apply S n ((Over.map f).obj X) a).symm
 
-/-- The restriction of the inclusion `μ_n ⟶ 𝔾_m` of `S` along `f : T ⟶ S` is the inclusion
-`μ_n ⟶ 𝔾_m` of `T`. -/
+/-- The restriction of the inclusion $`\mu_n \longrightarrow \mathbb{G}_m` of {lean}`S` along
+$`f : T \longrightarrow S` is the inclusion $`\mu_n \longrightarrow \mathbb{G}_m` of {lean}`T`. -/
 @[reassoc]
 lemma muOverMapPullbackIso_hom_comp_muToGm (n : ℕ) :
     (muOverMapPullbackIso f n).hom ≫ muToGm T n =

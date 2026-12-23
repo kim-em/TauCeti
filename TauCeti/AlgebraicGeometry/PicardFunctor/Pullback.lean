@@ -8,16 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.BaseChange
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf
 public import TauCeti.CategoryTheory.Comma.Over.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of relative Picard sheaves
 
-A morphism of schemes over a fixed base induces pullback on the relative Picard presheaves and
-their fppf sheafifications. The construction uses pullback of line bundles on every test scheme.
-It preserves identities and reverses composition. A morphism factoring through a section of the
-base induces zero on the additive presheaf and the fppf sheaf.
-Pullback on the fppf sheaf commutes with the comparison `relativePicardFppfSheafBaseChangeIso`
-for arbitrary base change.
+A morphism of schemes over a fixed base induces pullback on the relative Picard presheaves and their
+fppf sheafifications. The construction uses pullback of line bundles on every test scheme. It
+preserves identities and reverses composition. A morphism factoring through a section of the base
+induces zero on the additive presheaf and the fppf sheaf. Pullback on the fppf sheaf commutes with
+the comparison
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativePicardFppfSheafBaseChangeIso` for arbitrary
+base change.
 
 No properness, smoothness or representability hypothesis is required.
 
@@ -27,18 +31,22 @@ classes into relative Picard pullback.
 
 ## Main declarations
 
-* `relativePicardPresheafPullback`: pullback on the quotient `Pic(X_T) / Pic(T)`;
-* `relativePicardFppfSheafPullback`: the induced morphism of additive fppf sheaves;
-* `relativePicardFppfSheafPullback_app_mk`: its action on represented sections;
-* `relativePicardFppfSheafPullback_eq_zero`: vanishing for maps through a base section;
-* `rigidifiedPicardFunctorPullback_comp_rigidifiedPicardFunctorIso_hom`: compatibility with
-  pullback of rigidified Picard functors;
-* `relativePicardFppfSheafPullback_comp_baseChangeIso_hom`: pullback commutes with the
-  fppf sheaf base-change comparison.
+* {forward (full := TauCeti.AlgebraicGeometry.relativePicardPresheafPullback)}`relativePicardPresheafPullback`:
+  pullback on the quotient $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`;
+* {forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafPullback)}`relativePicardFppfSheafPullback`:
+  the induced morphism of additive fppf sheaves;
+* {forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafPullback_app_mk)}`relativePicardFppfSheafPullback_app_mk`:
+  its action on represented sections;
+* {forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafPullback_eq_zero)}`relativePicardFppfSheafPullback_eq_zero`:
+  vanishing for maps through a base section;
+* {forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorPullback_comp_rigidifiedPicardFunctorIso_hom)}`rigidifiedPicardFunctorPullback_comp_rigidifiedPicardFunctorIso_hom`:
+  compatibility with pullback of rigidified Picard functors;
+* {forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafPullback_comp_baseChangeIso_hom)}`relativePicardFppfSheafPullback_comp_baseChangeIso_hom`:
+  pullback commutes with the fppf sheaf base-change comparison.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 -/
 
@@ -94,7 +102,7 @@ private lemma relativePicardPullbackHom_naturality (h : X ⟶ Y)
   congr 2
   apply pullback.hom_ext <;> simp [Over.pullback_map_left, Category.assoc]
 
-/-- Pullback along a morphism over `S` on the relative Picard presheaves. -/
+/-- Pullback along a morphism over {lean}`S` on the relative Picard presheaves. -/
 def relativePicardPresheafPullback (h : X ⟶ Y) :
     relativePicardPresheaf Y.hom ⟶ relativePicardPresheaf X.hom where
   app T := CommGrpCat.ofHom (relativePicardPullbackHom h T.unop)
@@ -139,9 +147,9 @@ section Rigidified
 variable {x₀ : S ⟶ X.left} {y₀ : S ⟶ Y.left} (hx₀ : x₀ ≫ X.hom = 𝟙 S)
   (hy₀ : y₀ ≫ Y.hom = 𝟙 S)
 
-/-- Under the identifications `rigidifiedPicardFunctorIso` of rigidified Picard functors with
-relative Picard presheaves, pullback of rigidified classes along a morphism carrying `x₀` to
-`y₀` is relative Picard pullback. -/
+/-- Under the identifications {name}`rigidifiedPicardFunctorIso` of rigidified Picard functors with
+relative Picard presheaves, pullback of rigidified classes along a morphism carrying {lean}`x₀` to
+{lean}`y₀` is relative Picard pullback. -/
 @[reassoc]
 theorem rigidifiedPicardFunctorPullback_comp_rigidifiedPicardFunctorIso_hom (h : X ⟶ Y)
     (hxy : x₀ ≫ h.left = y₀) :

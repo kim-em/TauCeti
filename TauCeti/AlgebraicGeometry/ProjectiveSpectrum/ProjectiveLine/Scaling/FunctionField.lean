@@ -7,15 +7,21 @@ module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Scaling
 public import TauCeti.FieldTheory.RatFunc.Mobius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Function-field action of projective-line scaling
 
-Over a field `K`, the unit scaling automorphism `projectiveLine.scalingBy K t` acts on the
-function field `k(ℙ¹_K) ≃ₐ[K] K(X)` as the rescaling `TauCeti.RatFunc.rescale t⁻¹`
-(`projectiveLine.functionFieldEquiv_scalingBy_functionFieldMap`), and consequently `qShift K q`
-(`z ↦ q z`) acts as `TauCeti.RatFunc.rescale q`
-(`projectiveLine.functionFieldEquiv_intertwines_qShift`).
+Over a field $`K`, the unit scaling automorphism
+{name (full := TauCeti.AlgebraicGeometry.projectiveLine.scalingBy)}`projectiveLine.scalingBy`
+applied to $`K` and $`t` acts on the function field $`k(\mathbb{P}^1_K) \simeq_{K\text{-alg}} K(X)`
+as the rescaling $`\operatorname{rescale}(t^{-1})`
+({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv_scalingBy_functionFieldMap)}`projectiveLine.functionFieldEquiv_scalingBy_functionFieldMap`),
+and consequently $`\operatorname{qShift}(K, q)` ($`z \mapsto q z`) acts as
+{name}`TauCeti.RatFunc.rescale` by $`q`
+({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv_intertwines_qShift)}`projectiveLine.functionFieldEquiv_intertwines_qShift`).
 -/
 
 public section
@@ -32,8 +38,8 @@ section FunctionField
 
 variable (K : Type u) [Field K]
 
-/-- Under `functionFieldEquiv`, a unit scaling `scalingBy K t` on `ℙ¹_K` acts on `K(X)` as
-`TauCeti.RatFunc.rescale t⁻¹`. -/
+/-- Under {name}`functionFieldEquiv`, a unit scaling {lean}`scalingBy K t` on $`\mathbb{P}^1_K` acts
+on $`K(X)` as {lean}`TauCeti.RatFunc.rescale t⁻¹`. -/
 theorem functionFieldEquiv_scalingBy_functionFieldMap (t : Kˣ) :
     (functionFieldEquiv K).toRingHom.comp (scalingBy K t).hom.functionFieldMap.hom =
       (TauCeti.RatFunc.rescale t⁻¹).toRingHom.comp (functionFieldEquiv K).toRingHom := by
@@ -67,14 +73,14 @@ theorem functionFieldEquiv_scalingBy_functionFieldMap (t : Kˣ) :
   rw [cancel_mono, Spec.map_inj] at hspec
   exact (congrArg CommRingCat.Hom.hom hspec).symm
 
-/-- `functionFieldEquiv K` intertwines the function-field endomorphism of `qShift K q` with
-`TauCeti.RatFunc.rescale q`. -/
+/-- {lean}`functionFieldEquiv K` intertwines the function-field endomorphism of {lean}`qShift K q`
+with {lean}`TauCeti.RatFunc.rescale q`. -/
 theorem functionFieldEquiv_intertwines_qShift (q : Kˣ) :
     (functionFieldEquiv K).toRingHom.comp (qShift K q).hom.functionFieldMap.hom =
       (TauCeti.RatFunc.rescale q).toRingHom.comp (functionFieldEquiv K).toRingHom := by
   simpa [qShift_def] using functionFieldEquiv_scalingBy_functionFieldMap K q⁻¹
 
-/-- Evaluation of `(qShift K q).hom.functionFieldMap` under `functionFieldEquiv K`. -/
+/-- Evaluation of {lean}`(qShift K q).hom.functionFieldMap` under {lean}`functionFieldEquiv K`. -/
 @[simp]
 theorem functionFieldEquiv_qShift_functionFieldMap (q : Kˣ)
     (x : (projectiveLine K).functionField) :

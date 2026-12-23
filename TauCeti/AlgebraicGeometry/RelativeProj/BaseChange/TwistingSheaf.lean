@@ -8,52 +8,68 @@ module
 public import TauCeti.AlgebraicGeometry.RelativeProj.BaseChange.Basic
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisting sheaves of the relative `Proj` of a pulled-back graded algebra
+# The twisting sheaves of the relative $`\operatorname{Proj}` of a pulled-back graded algebra
 
-Let `g : X ⟶ Y` be a morphism of schemes, `A` a graded quasicoherent algebra on `Y`, and
-`h : Proj_X(g^* A) ⟶ Proj_Y(A)` the projection `relativeProjPullbackHom A g` of the relative `Proj`
-of `g^* A` onto that of `A`. This file constructs the comparison morphism of twisting sheaves
+Let $`g : X \longrightarrow Y` be a morphism of schemes, $`A` a graded quasicoherent algebra on
+$`Y`, and $`h : \operatorname{Proj}_X(g^* A) \longrightarrow \operatorname{Proj}_Y(A)` the
+projection
+{forward_lean (ns := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra)}`relativeProjPullbackHom A g`
+of the relative $`\operatorname{Proj}` of $`g^* A` onto that of $`A`. This file constructs the
+comparison morphism of twisting sheaves
 
-`h^* 𝒪_A(n) ⟶ 𝒪_{g^* A}(n)`
+$`h^* \mathcal{O}_A(n) \longrightarrow \mathcal{O}_{g^* A}(n)`
 
-(`GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom`), for every `n ∈ ℤ`.
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom)}`GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom`),
+for every $`n \in \mathbb{Z}`.
 
-Over affine opens `V ≤ g⁻¹ U`, the chart `Proj (⨁ n, Γ(g^* Aₙ, V))` maps to the chart
-`Proj (⨁ n, Γ(Aₙ, U))` by `Proj.map` of the pullback of sections, and the twisting sheaves of the
-charts are related by `AlgebraicGeometry.Proj.twistingSheafMap`. Composing with the projection of
-the glued twisting sheaf `𝒪_A(n)` to the chart over `U` gives morphisms
-`𝒪_A(n) ⟶ h_* (ι_V)_* 𝒪(n)` (`relativeProjTwistingSheafChartHom`). They are compatible with
-restriction in `V` (`relativeProjTwistingSheafChartHom_comp_transition`) and in `U`
-(`relativeProjTwistingSheafChartHom_eq_of_le`), hence do not depend on `U`
-(`relativeProjTwistingSheafChartHom_eq`): two choices agree on the charts over common basic
-opens, which cover the chart over `V`. Their adjoints form a compatible family over the affine
-opens of `X` lying over some affine open of `Y`, which is a downward closed set of charts covering
-the relative `Proj` of `g^* A`, so they glue by `TauCeti.ModulesGlueData.liftOfCover`.
+Over affine opens $`V \le g^{-1} U`, the chart
+$`\operatorname{Proj} (\bigoplus n, \Gamma(g^* A_n, V))` maps to the chart
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` by
+{name (full := AlgebraicGeometry.Proj.map)}`Proj.map` of the pullback of sections, and the twisting
+sheaves of the charts are related by {name}`AlgebraicGeometry.Proj.twistingSheafMap`. Composing with
+the projection of the glued twisting sheaf $`\mathcal{O}_A(n)` to the chart over $`U` gives
+morphisms $`\mathcal{O}_A(n) \longrightarrow h_* (\iota_V)_* \mathcal{O}(n)`
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjTwistingSheafChartHom)}`relativeProjTwistingSheafChartHom`).
+They are compatible with restriction in $`V`
+({forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjTwistingSheafChartHom_comp_transition`)
+and in $`U`
+({forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjTwistingSheafChartHom_eq_of_le`),
+hence do not depend on $`U`
+({forward}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjTwistingSheafChartHom_eq`):
+two choices agree on the charts over common basic opens, which cover the chart over $`V`. Their
+adjoints form a compatible family over the affine opens of $`X` lying over some affine open of $`Y`,
+which is a downward closed set of charts covering the relative $`\operatorname{Proj}` of $`g^* A`,
+so they glue by {name}`TauCeti.ModulesGlueData.liftOfCover`.
 
 ## Main definitions
 
-* `GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom A g n`: the comparison
-  `h^* 𝒪_A(n) ⟶ 𝒪_{g^* A}(n)`.
+* {forward_lean (ns := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra)}`GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom A g n`:
+  the comparison $`h^* \mathcal{O}_A(n) \longrightarrow \mathcal{O}_{g^* A}(n)`.
 
 ## Main results
 
-* `GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom_π`: over the chart of an
-  affine open `V ≤ g⁻¹ U`, the comparison is adjoint to the map of twisting sheaves induced by
-  pullback of sections from `U` to `V`.
-* `relativeProjPullbackTwistingSheafHom_app_pullbackSectionsLE_relativeProjToTwistingSheaf`
-  (in `GradedQuasicoherentAlgebra`): the comparison sends the pullback of the section `b / 1`
-  attached to `b ∈ Γ(Aⱼ, U)` to the section attached to the pullback of `b`, over the preimage of
-  every affine open `V ≤ g⁻¹ U`.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom_π)}`GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom_π`:
+  over the chart of an affine open $`V \le g^{-1} U`, the comparison is adjoint to the map of
+  twisting sheaves induced by pullback of sections from $`U` to $`V`.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjPullbackTwistingSheafHom_app_pullbackSectionsLE_relativeProjToTwistingSheaf)}`relativeProjPullbackTwistingSheafHom_app_pullbackSectionsLE_relativeProjToTwistingSheaf`
+  (in
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra)}`GradedQuasicoherentAlgebra`):
+  the comparison sends the pullback of the section $`b / 1` attached to $`b \in \Gamma(A_j, U)` to
+  the section attached to the pullback of $`b`, over the preimage of every affine open
+  $`V \le g^{-1} U`.
 
 ## References
 
 * [The Stacks Project, Lemma 27.16.10](https://stacks.math.columbia.edu/tag/01O3)
 
-The chart comparison and its gluing are adapted from the
-[relative Proj base-change formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/8bf602f6c2bed52e7e390df1ba2c2de30f8a6dfb)
-by `roed-math`.
+The chart comparison and its gluing are adapted from the [relative Proj base-change
+formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/8bf602f6c2bed52e7e390df1ba2c2de30f8a6dfb)
+by [roed-math](https://github.com/roed-math).
 -/
 
 public section
@@ -70,9 +86,10 @@ namespace GradedQuasicoherentAlgebra
 
 variable {X Y : Scheme.{u}} (A : GradedQuasicoherentAlgebra Y) (g : X ⟶ Y) (n : ℤ)
 
-/-- The comparison of twisting sheaves over affine opens `V ≤ g⁻¹ U`: the projection of `𝒪_A(n)`
-to the chart over `U` followed by the map of twisting sheaves along
-`Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj (⨁ n, Γ(Aₙ, U))`, as a morphism `𝒪_A(n) ⟶ h_* (ι_V)_* 𝒪(n)`. -/
+/-- The comparison of twisting sheaves over affine opens $`V \le g^{-1} U`: the projection of
+$`\mathcal{O}_A(n)` to the chart over {lean}`U` followed by the map of twisting sheaves along
+$`\operatorname{Proj} (\bigoplus n, \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`,
+as a morphism $`\mathcal{O}_A(n) \longrightarrow h_* (\iota_V)_* \mathcal{O}(n)`. -/
 noncomputable def relativeProjTwistingSheafChartHom {V : X.AffineZariskiSite}
     {U : Y.AffineZariskiSite} (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
     A.obj.relativeProjTwistingSheaf n ⟶
@@ -94,9 +111,9 @@ noncomputable def relativeProjTwistingSheafChartHom {V : X.AffineZariskiSite}
       (relativeProjPullbackHom A g)).inv.app
         (Proj.twistingSheaf (((pullback g).obj A).obj.gradedSectionsGrading V.toOpens) n)
 
-/-- On sections over `W`, the chart comparison is the map of twisting sheaves applied to the
-projection of the section to the chart over `U`, restricted along
-`ι_V⁻¹ h⁻¹ W = (Proj.map)⁻¹ ι_U⁻¹ W`. -/
+/-- On sections over {lean}`W`, the chart comparison is the map of twisting sheaves applied to the
+projection of the section to the chart over {lean}`U`, restricted along
+$`\iota_V^{-1} h^{-1} W = (\operatorname{Proj.map})^{-1} \iota_U^{-1} W`. -/
 theorem relativeProjTwistingSheafChartHom_app_apply {V : X.AffineZariskiSite}
     {U : Y.AffineZariskiSite} (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) (W : A.obj.relativeProj.Opens)
     (s : Γ(A.obj.relativeProjTwistingSheaf n, W)) :
@@ -114,8 +131,8 @@ theorem relativeProjTwistingSheafChartHom_app_apply {V : X.AffineZariskiSite}
           (((A.obj.relativeProjTwistingSheafGlueData n).π U).app W s)) :=
   (rfl)
 
-/-- The chart comparison over `V ≤ g⁻¹ U'` does not change when `U'` is replaced by an affine open
-`U` of `Y` of which it is a basic open. -/
+/-- The chart comparison over $`V \le g^{-1} U'` does not change when {lean}`U'` is replaced by an
+affine open {lean}`U` of {lean}`Y` of which it is a basic open. -/
 private theorem relativeProjTwistingSheafChartHom_eq_of_le {V : X.AffineZariskiSite}
     {U U' : Y.AffineZariskiSite} (i : U' ⟶ U)
     (hV' : V.toOpens ≤ g ⁻¹ᵁ U'.toOpens) :
@@ -152,7 +169,7 @@ private theorem relativeProjTwistingSheafChartHom_eq_of_le {V : X.AffineZariskiS
           (A.obj.relativeProjCover.f U' ⁻¹ᵁ W) t)) key
 
 /-- The chart comparisons are compatible with the transition maps of the twisting sheaf of the
-relative `Proj` of `g^* A`. -/
+relative {name}`Proj` of $`g^* A`. -/
 private theorem relativeProjTwistingSheafChartHom_comp_transition {V V' : X.AffineZariskiSite}
     {U : Y.AffineZariskiSite} (a : V' ⟶ V)
     (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
@@ -194,7 +211,8 @@ private theorem relativeProjTwistingSheafChartHom_comp_transition {V V' : X.Affi
     (eqToHom _).op (((((pullback g).obj A).obj.relativeProjTwistingSheafGlueData n).map a).app
       (((pullback g).obj A).obj.relativeProjCover.f V ⁻¹ᵁ relativeProjPullbackHom A g ⁻¹ᵁ W) t)) h4
 
-/-- **The chart comparison does not depend on the affine open of `Y`** below which `V` lies. -/
+/-- *The chart comparison does not depend on the affine open of {lean}`Y`* below which {lean}`V`
+lies. -/
 private theorem relativeProjTwistingSheafChartHom_eq {V : X.AffineZariskiSite}
     {U₁ U₂ : Y.AffineZariskiSite} (h₁ : V.toOpens ≤ g ⁻¹ᵁ U₁.toOpens)
     (h₂ : V.toOpens ≤ g ⁻¹ᵁ U₂.toOpens) :
@@ -236,8 +254,9 @@ private theorem relativeProjTwistingSheafChartHom_eq {V : X.AffineZariskiSite}
       (A.relativeProjTwistingSheafChartHom_eq_of_le g n (homOfLE hU₂) hk).symm
     exact e₁.trans ((congrArg (fun φ ↦ (Scheme.Modules.Hom.app φ W) s) e₃).trans e₂.symm)
 
-/-- The morphism `h^* 𝒪(n) ⟶ (ι_V)_* 𝒪(n)` adjoint to `relativeProjTwistingSheafChartHom`, for
-an affine open `V` of `X` lying over some affine open of `Y`. -/
+/-- The morphism $`h^* \mathcal{O}(n) \longrightarrow (\iota_V)_* \mathcal{O}(n)` adjoint to
+{name}`relativeProjTwistingSheafChartHom`, for an affine open {lean}`V` of {lean}`X` lying over some
+affine open of {lean}`Y`. -/
 private noncomputable def pullbackRelativeProjTwistingSheafChartHom {V : X.AffineZariskiSite}
     (hV : ∃ U : Y.AffineZariskiSite, V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
     (Scheme.Modules.pullback (relativeProjPullbackHom A g)).obj
@@ -247,8 +266,8 @@ private noncomputable def pullbackRelativeProjTwistingSheafChartHom {V : X.Affin
   ((Scheme.Modules.pullbackPushforwardAdjunction _).homEquiv _ _).symm
     (A.relativeProjTwistingSheafChartHom g n hV.choose_spec)
 
-/-- Transposes along `f^* ⊣ f_*` of equal morphisms with equal data are equal. The value of
-`pullbackRelativeProjTwistingSheafChartHom` and the statements below write the same data with
+/-- Transposes along $`f^* \dashv f_*` of equal morphisms with equal data are equal. The value of
+{name}`pullbackRelativeProjTwistingSheafChartHom` and the statements below write the same data with
 different instance proofs, or through the charts and through the gluing diagram; this lemma lets
 the kernel compare the data one at a time, instead of comparing the transposes themselves, which
 unfolds both. -/
@@ -266,8 +285,8 @@ private theorem homEquiv_symm_heq {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X
   cases hx
   rfl
 
-/-- The morphism `pullbackRelativeProjTwistingSheafChartHom` is adjoint to the chart comparison
-for any affine open `U` of `Y` with `V ≤ g⁻¹ U`. -/
+/-- The morphism {name}`pullbackRelativeProjTwistingSheafChartHom` is adjoint to the chart
+comparison for any affine open {lean}`U` of {lean}`Y` with $`V \le g^{-1} U`. -/
 private theorem pullbackRelativeProjTwistingSheafChartHom_eq {V : X.AffineZariskiSite}
     (hV : ∃ U : Y.AffineZariskiSite, V.toOpens ≤ g ⁻¹ᵁ U.toOpens) {U : Y.AffineZariskiSite}
     (hU : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
@@ -278,8 +297,8 @@ private theorem pullbackRelativeProjTwistingSheafChartHom_eq {V : X.AffineZarisk
   exact eq_of_heq (homEquiv_symm_heq rfl rfl .rfl .rfl .rfl
     (heq_of_eq (A.relativeProjTwistingSheafChartHom_eq g n hV.choose_spec hU)))
 
-/-- The morphisms `pullbackRelativeProjTwistingSheafChartHom` are compatible with the transition
-maps of the twisting sheaf of the relative `Proj` of `g^* A`. -/
+/-- The morphisms {name}`pullbackRelativeProjTwistingSheafChartHom` are compatible with the
+transition maps of the twisting sheaf of the relative {name}`Proj` of $`g^* A`. -/
 private theorem pullbackRelativeProjTwistingSheafChartHom_comp_transition
     {V V' : X.AffineZariskiSite}
     (f : V' ⟶ V) (hV : ∃ U : Y.AffineZariskiSite, V.toOpens ≤ g ⁻¹ᵁ U.toOpens)
@@ -296,9 +315,10 @@ private theorem pullbackRelativeProjTwistingSheafChartHom_comp_transition
     (eq_of_heq (homEquiv_symm_heq rfl rfl .rfl .rfl .rfl
       (heq_of_eq (A.relativeProjTwistingSheafChartHom_comp_transition g n f hV.choose_spec))))
 
-/-- **The comparison of twisting sheaves along the base change of a relative `Proj`**: the
-morphism `h^* 𝒪_A(n) ⟶ 𝒪_{g^* A}(n)` for the projection `h` of the relative `Proj` of `g^* A`
-onto that of `A`, glued from the chart comparisons over the affine opens `V ≤ g⁻¹ U`. -/
+/-- *The comparison of twisting sheaves along the base change of a relative {name}`Proj`*: the
+morphism $`h^* \mathcal{O}_A(n) \longrightarrow \mathcal{O}_{g^* A}(n)` for the projection $`h` of
+the relative {name}`Proj` of $`g^* A` onto that of {lean}`A`, glued from the chart comparisons over
+the affine opens $`V \le g^{-1} U`. -/
 noncomputable def relativeProjPullbackTwistingSheafHom :
     (Scheme.Modules.pullback (relativeProjPullbackHom A g)).obj
         (A.obj.relativeProjTwistingSheaf n) ⟶
@@ -311,8 +331,9 @@ noncomputable def relativeProjPullbackTwistingSheafHom :
     (fun _ ↦ A.pullbackRelativeProjTwistingSheafChartHom g n)
     fun f hV ↦ A.pullbackRelativeProjTwistingSheafChartHom_comp_transition g n f hV _
 
-/-- Over the chart of an affine open `V ≤ g⁻¹ U`, the comparison of twisting sheaves is adjoint to
-the map of twisting sheaves induced by pullback of sections from `U` to `V`. -/
+/-- Over the chart of an affine open $`V \le g^{-1} U`, the comparison of twisting sheaves is
+adjoint to the map of twisting sheaves induced by pullback of sections from {lean}`U` to {lean}`V`.
+-/
 @[reassoc]
 theorem relativeProjPullbackTwistingSheafHom_π {V : X.AffineZariskiSite}
     {U : Y.AffineZariskiSite} (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
@@ -329,10 +350,12 @@ theorem relativeProjPullbackTwistingSheafHom_π {V : X.AffineZariskiSite}
     (fun f hV ↦ A.pullbackRelativeProjTwistingSheafChartHom_comp_transition g n f hV _)
     ⟨U, hV⟩).trans (A.pullbackRelativeProjTwistingSheafChartHom_eq g n _ hV)
 
-/-- **The comparison of twisting sheaves sends `b / 1` to `g^* b / 1`.** For affine opens `U` of
-`Y` and `V ≤ g⁻¹ U` of `X` and `b ∈ Γ(Aⱼ, U)`, the comparison `h^* 𝒪_A(n) ⟶ 𝒪_{g^* A}(n)` sends
-the pullback of the section of `𝒪_A(n)` attached to `b` by the graded map, restricted to the
-preimage of `V`, to the section of `𝒪_{g^* A}(n)` attached to the pullback of `b` to `V`. -/
+/-- *The comparison of twisting sheaves sends $`b / 1` to $`g^* b / 1`.* For affine opens {lean}`U`
+of {lean}`Y` and $`V \le g^{-1} U` of {lean}`X` and $`b \in \Gamma(A_j, U)`, the comparison
+$`h^* \mathcal{O}_A(n) \longrightarrow \mathcal{O}_{g^* A}(n)` sends the pullback of the section of
+$`\mathcal{O}_A(n)` attached to {lean}`b` by the graded map, restricted to the preimage of
+{lean}`V`, to the section of $`\mathcal{O}_{g^* A}(n)` attached to the pullback of {lean}`b` to
+{lean}`V`. -/
 theorem relativeProjPullbackTwistingSheafHom_app_pullbackSectionsLE_relativeProjToTwistingSheaf
     {j : ℕ} (h : (j : ℤ) = n) {V : X.AffineZariskiSite} {U : Y.AffineZariskiSite}
     (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) (b : Γ(A.obj.X j, U.toOpens)) :

@@ -9,15 +9,18 @@ public import Mathlib.AlgebraicGeometry.Scheme
 import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.AlgebraicGeometry.Limits
 import Mathlib.Topology.Sheaves.SheafCondition.PairwiseIntersections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connectedness of schemes from their global functions
 
 A scheme whose ring of global functions is local is connected
-(`AlgebraicGeometry.Scheme.connectedSpace_of_isLocalRing_Γ`): it is nonempty since the global
-functions of the empty scheme form the zero ring, and a decomposition into two disjoint nonempty
-open subsets would split the global functions as a product of two nonzero rings, which is not
-local.
+({forward}`AlgebraicGeometry.Scheme.connectedSpace_of_isLocalRing_Γ`): it is nonempty since the
+global functions of the empty scheme form the zero ring, and a decomposition into two disjoint
+nonempty open subsets would split the global functions as a product of two nonzero rings, which is
+not local.
 -/
 
 public section

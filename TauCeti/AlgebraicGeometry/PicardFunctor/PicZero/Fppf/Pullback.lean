@@ -19,6 +19,8 @@ import TauCeti.AlgebraicGeometry.Pullback.FieldValued
 import TauCeti.CategoryTheory.Sites.Continuous
 import TauCeti.CategoryTheory.Sites.EpiMono
 
+set_option doc.verso true
+
 /-!
 # Pullback of the degree-zero relative Picard sheaf
 
@@ -30,7 +32,7 @@ maps of curves, as used in modular Jacobian correspondences.
 
 ## References
 
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Section 7.3.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Section 7.3.
 -/
 
 public noncomputable section

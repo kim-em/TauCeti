@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.NonvanishingLocus
 import TauCeti.AlgebraicGeometry.Restrict
 
+set_option doc.verso true
+
 /-!
 # Twisting-sheaf comparisons over an isomorphism locus
 
@@ -37,7 +39,8 @@ open TauCeti.SymmetricAlgebra
 
 local notation "𝒜" => homogeneousSubmodule R W
 
-/-- The section of the pulled-back twisting sheaf obtained from the `d`th power of `x`. -/
+/-- The section of the pulled-back twisting sheaf obtained from the {lean}`d`th power of {lean}`x`.
+-/
 def pullbackCoordinatePower (i : X ⟶ Proj 𝒜) (x : W) (d : ℕ) :
     Γ((pullback i).obj (Proj.twistingSheaf 𝒜 (d : ℤ)), ⊤) :=
   i.pullbackSectionsLE _ ⊤ ⊤ i.preimage_top.ge
@@ -45,8 +48,8 @@ def pullbackCoordinatePower (i : X ⟶ Proj 𝒜) (x : W) (d : ℕ) :
       ⟨(_root_.SymmetricAlgebra.ι R W x) ^ d, by
         simpa using SetLike.pow_mem_graded d (ι_mem_homogeneousSubmodule R W x)⟩)
 
-/-- The coordinate-power section is the pullback of the homogeneous section of `𝒪(d)`
-defined by the `d`th power of the coordinate. -/
+/-- The coordinate-power section is the pullback of the homogeneous section of $`\mathcal{O}(d)`
+defined by the {lean}`d`th power of the coordinate. -/
 theorem pullbackCoordinatePower_def (i : X ⟶ Proj 𝒜) (x : W) (d : ℕ) :
     pullbackCoordinatePower i x d = i.pullbackSectionsLE _ ⊤ ⊤ i.preimage_top.ge
       (Proj.toTwistingSheaf 𝒜 rfl ⊤

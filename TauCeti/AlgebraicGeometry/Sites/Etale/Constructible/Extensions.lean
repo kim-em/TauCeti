@@ -8,25 +8,32 @@ module
 public import Mathlib.CategoryTheory.ObjectProperty.Extensions
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Constructible
 public import TauCeti.AlgebraicGeometry.Sites.Etale.FiniteLisse.Extensions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of constructible étale sheaves
 
 Over a Noetherian coefficient ring, constructible étale sheaves of modules are closed under
-extensions (`AlgebraicGeometry.Scheme.constructibleSheaf_isClosedUnderExtensions`). Together with
-the closure under kernels, cokernels and isomorphisms and the zero sheaf
-(`TauCeti.AlgebraicGeometry.Sites.Etale.Constructible.Kernels`,
-`TauCeti.AlgebraicGeometry.Sites.Etale.Constructible`), this makes the constructible sheaves a weak
-Serre class of the étale sheaves of `Λ`-modules (Stacks, Tag 02MO): the five closure properties
-are the instances of Mathlib's classes `ObjectProperty.ContainsZero`,
-`ObjectProperty.IsClosedUnderIsomorphisms`, `ObjectProperty.IsClosedUnderKernels`,
-`ObjectProperty.IsClosedUnderCokernels` and `ObjectProperty.IsClosedUnderExtensions`.
+extensions ({forward}`AlgebraicGeometry.Scheme.constructibleSheaf_isClosedUnderExtensions`).
+Together with the closure under kernels, cokernels and isomorphisms and the zero sheaf
+({module -checked}`TauCeti.AlgebraicGeometry.Sites.Etale.Constructible.Kernels`,
+{module}`TauCeti.AlgebraicGeometry.Sites.Etale.Constructible`), this makes the constructible sheaves
+a weak Serre class of the étale sheaves of $`\Lambda`-modules (Stacks, Tag 02MO): the five closure
+properties are the instances of Mathlib's classes
+{name (full := CategoryTheory.ObjectProperty.ContainsZero)}`ObjectProperty.ContainsZero`,
+{name (full := CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms)}`ObjectProperty.IsClosedUnderIsomorphisms`,
+{name (full := CategoryTheory.ObjectProperty.IsClosedUnderKernels)}`ObjectProperty.IsClosedUnderKernels`,
+{name (full := CategoryTheory.ObjectProperty.IsClosedUnderCokernels)}`ObjectProperty.IsClosedUnderCokernels`
+and
+{name (full := CategoryTheory.ObjectProperty.IsClosedUnderExtensions)}`ObjectProperty.IsClosedUnderExtensions`.
 
 As for kernels and cokernels, the statement holds on every scheme. On an open admitting
 stratifications for both outer terms of a short exact sequence, their common refinement makes both
 finite lisse on every stratum; pullback to a stratum is exact, so the middle term is finite lisse
 there by the closure of finite lisse sheaves under extensions
-(`CategoryTheory.Sheaf.isClosedUnderExtensions_isFiniteLisse`).
+({name}`CategoryTheory.Sheaf.isClosedUnderExtensions_isFiniteLisse`).
 
 ## References
 
@@ -63,7 +70,7 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u}) (Λ : Type u) [Ring Λ] [IsNoetherianRing Λ]
 
-/-- **Extensions of constructible sheaves.** Constructible étale sheaves over a Noetherian
+/-- *Extensions of constructible sheaves.* Constructible étale sheaves over a Noetherian
 coefficient ring are closed under extensions. -/
 instance constructibleSheaf_isClosedUnderExtensions :
     (X.constructibleSheaf Λ).IsClosedUnderExtensions where

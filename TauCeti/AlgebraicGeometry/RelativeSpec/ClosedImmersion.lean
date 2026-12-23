@@ -8,28 +8,37 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.AffineGlobalSections
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Functor
 public import TauCeti.AlgebraicGeometry.RelativeSpec.MorphismProperties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotient algebras give closed subschemes of relative spectra
 
-Let `f : A ⟶ B` be a morphism of quasi-coherent commutative `𝒪_X`-algebras. Over an affine open
-`U` of `X`, the relative spectra of `A` and `B` are `Spec Γ(A, U)` and `Spec Γ(B, U)`, and the
-induced morphism `Spec_X(B) ⟶ Spec_X(A)` is `Spec` of the ring map `Γ(A, U) ⟶ Γ(B, U)`; the chart
-of `Spec_X(B)` over `U` is the base change of `Spec_X(B) ⟶ Spec_X(A)` along the chart of
-`Spec_X(A)` over `U`. If `f` is an epimorphism of module sheaves, these ring maps are surjective,
-since the kernel of `f` is quasi-coherent, so `Spec_X(B)` is a closed subscheme of `Spec_X(A)`.
+Let $`f : A \longrightarrow B` be a morphism of quasi-coherent commutative
+$`\mathcal{O}_X`-algebras. Over an affine open $`U` of $`X`, the relative spectra of $`A` and $`B`
+are $`\operatorname{Spec} \Gamma(A, U)` and $`\operatorname{Spec} \Gamma(B, U)`, and the induced
+morphism $`\operatorname{Spec}_X(B) \longrightarrow \operatorname{Spec}_X(A)` is
+$`\operatorname{Spec}` of the ring map $`\Gamma(A, U) \longrightarrow \Gamma(B, U)`; the chart of
+$`\operatorname{Spec}_X(B)` over $`U` is the base change of
+$`\operatorname{Spec}_X(B) \longrightarrow \operatorname{Spec}_X(A)` along the chart of
+$`\operatorname{Spec}_X(A)` over $`U`. If $`f` is an epimorphism of module sheaves, these ring maps
+are surjective, since the kernel of $`f` is quasi-coherent, so $`\operatorname{Spec}_X(B)` is a
+closed subscheme of $`\operatorname{Spec}_X(A)`.
 
-This is how a surjection of graded algebras, such as `Sym(I/I²) ⟶ ⨁ₙ Iⁿ/Iⁿ⁺¹` for an ideal sheaf
-`I`, becomes a closed embedding of the corresponding cones.
+This is how a surjection of graded algebras, such as
+$`\operatorname{Sym}(I/I^2) \to \bigoplus_n I^n/I^{n+1}` for an ideal sheaf $`I`, becomes a closed
+embedding of the corresponding cones.
 
 ## Main results
 
-* `CategoryTheory.CommMon.isPullback_relativeSpecCover_f_relativeSpecMap`: over an affine open
-  `U`, the chart `Spec Γ(B, U)` of `Spec_X(B)` is the pullback of `Spec_X(B) ⟶ Spec_X(A)` along
-  the chart `Spec Γ(A, U)` of `Spec_X(A)`.
-* `CategoryTheory.CommMon.isClosedImmersion_relativeSpecMap_of_epi`: a morphism `A ⟶ B` of
-  quasi-coherent algebras that is an epimorphism of module sheaves induces a closed immersion
-  `Spec_X(B) ⟶ Spec_X(A)`.
+* {forward}`CategoryTheory.CommMon.isPullback_relativeSpecCover_f_relativeSpecMap`: over an affine
+  open $`U`, the chart $`\operatorname{Spec} \Gamma(B, U)` of $`\operatorname{Spec}_X(B)` is the
+  pullback of $`\operatorname{Spec}_X(B) \longrightarrow \operatorname{Spec}_X(A)` along the chart
+  $`\operatorname{Spec} \Gamma(A, U)` of $`\operatorname{Spec}_X(A)`.
+* {forward}`CategoryTheory.CommMon.isClosedImmersion_relativeSpecMap_of_epi`: a morphism
+  $`A \longrightarrow B` of quasi-coherent algebras that is an epimorphism of module sheaves induces
+  a closed immersion $`\operatorname{Spec}_X(B) \longrightarrow \operatorname{Spec}_X(A)`.
 
 ## References
 
@@ -48,9 +57,12 @@ universe u
 
 variable {X : Scheme.{u}} {A B : CommMon X.Modules} [A.X.IsQuasicoherent] [B.X.IsQuasicoherent]
 
-/-- Over an affine open `U` of `X`, the chart `Spec Γ(B, U) ⟶ Spec_X(B)` is the base change of
-`Spec_X(B) ⟶ Spec_X(A)` along the chart `Spec Γ(A, U) ⟶ Spec_X(A)`, with projection to
-`Spec Γ(A, U)` the spectrum of the ring map `Γ(A, U) ⟶ Γ(B, U)`. -/
+/-- Over an affine open {lean}`U` of {name}`X`, the chart
+$`\operatorname{Spec} \Gamma(B, U) \longrightarrow \operatorname{Spec}_X(B)` is the base change of
+$`\operatorname{Spec}_X(B) \longrightarrow \operatorname{Spec}_X(A)` along the chart
+$`\operatorname{Spec} \Gamma(A, U) \longrightarrow \operatorname{Spec}_X(A)`, with projection to
+$`\operatorname{Spec} \Gamma(A, U)` the spectrum of the ring map
+$`\Gamma(A, U) \longrightarrow \Gamma(B, U)`. -/
 theorem isPullback_relativeSpecCover_f_relativeSpecMap (f : A ⟶ B) (U : X.AffineZariskiSite) :
     IsPullback (B.relativeSpecCover.f U)
       (Spec.map (CommRingCat.ofHom (CommMon.sectionsAlgHom f U.val).toRingHom))
@@ -72,9 +84,10 @@ theorem isPullback_relativeSpecCover_f_relativeSpecMap (f : A ⟶ B) (U : X.Affi
   rw [CommMon.relativeSpecMap_relativeSpecToBase]
   exact e ▸ (B.isPullback_relativeSpecCover U).flip
 
-/-- **A quotient algebra gives a closed subscheme.** If `f : A ⟶ B` is a morphism of
-quasi-coherent commutative `𝒪_X`-algebras whose underlying morphism of module sheaves is an
-epimorphism (i.e. `f` is surjective), then `Spec_X(B) ⟶ Spec_X(A)` is a closed immersion. -/
+/-- *A quotient algebra gives a closed subscheme.* If $`f : A \longrightarrow B` is a morphism of
+quasi-coherent commutative $`\mathcal{O}_X`-algebras whose underlying morphism of module sheaves is
+an epimorphism (i.e. {lean}`f` is surjective), then
+$`\operatorname{Spec}_X(B) \longrightarrow \operatorname{Spec}_X(A)` is a closed immersion. -/
 theorem isClosedImmersion_relativeSpecMap_of_epi (f : A ⟶ B) [Epi f.hom.hom] :
     IsClosedImmersion (CommMon.relativeSpecMap f) := by
   refine IsZariskiLocalAtTarget.of_openCover A.relativeSpecCover fun U ↦ ?_

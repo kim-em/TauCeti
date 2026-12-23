@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Composition
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Monoidal.Identity
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Functor
 public import TauCeti.CategoryTheory.Monoidal.Mon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of quasicoherent algebras
@@ -23,36 +26,44 @@ this file identify the carrier, unit, multiplication, and morphisms of an algebr
 the already established pullback of the underlying quasicoherent sheaves and its monoidal
 comparisons.
 
-The construction is Mathlib's `CategoryTheory.Functor.mapCommMon`, which carries commutative
+The construction is Mathlib's {name}`CategoryTheory.Functor.mapCommMon`, which carries commutative
 monoid objects along a lax braided functor, applied to the strong symmetric monoidal structure
-on `TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback`.
+on {name}`TauCeti.AlgebraicGeometry.QuasicoherentSheaf.pullback`.
 
-Pullback of algebras is left adjoint to pushforward of algebras: for `f : X ⟶ Y`, a
-quasicoherent algebra `A` on `Y` and any commutative algebra `B` on `X`, algebra maps
-`f^* A ⟶ B` correspond to algebra maps `A ⟶ f_* B`. The bijection is transposition along the
-pullback–pushforward adjunction of modules. It preserves algebra maps because that adjunction is
-monoidal (`CategoryTheory.Adjunction.isMonHom_homEquiv_iff`), and the multiplication of `f^* A` is
-that of `A` transported along the tensor comparison of pullback, which is invertible for
-arbitrary module sheaves (`Scheme.Modules.isIso_pullback_δ`). The algebra `B` need not be
-quasicoherent, so that `B` can be the structure sheaf of an arbitrary scheme.
+Pullback of algebras is left adjoint to pushforward of algebras: for $`f : X \longrightarrow Y`, a
+quasicoherent algebra $`A` on $`Y` and any commutative algebra $`B` on $`X`, algebra maps
+$`f^* A \longrightarrow B` correspond to algebra maps $`A \longrightarrow f_* B`. The bijection is
+transposition along the pullback–pushforward adjunction of modules. It preserves algebra maps
+because that adjunction is monoidal ({name}`CategoryTheory.Adjunction.isMonHom_homEquiv_iff`), and
+the multiplication of $`f^* A` is that of $`A` transported along the tensor comparison of pullback,
+which is invertible for arbitrary module sheaves
+({name (full := AlgebraicGeometry.Scheme.Modules.isIso_pullback_δ)}`Scheme.Modules.isIso_pullback_δ`).
+The algebra $`B` need not be quasicoherent, so that $`B` can be the structure sheaf of an arbitrary
+scheme.
 
 Pullback of algebras is pseudofunctorial: the identity and composition isomorphisms
-`𝟙^* A ≅ A` and `f^* g^* A ≅ (f ≫ g)^* A` are those of the underlying modules, and the bijection
-above is compatible with them and with the corresponding isomorphisms of pushforward. These are
-the inputs for the compatibility of base change of relative spectra with composition.
+$`\mathbb{1}^* A \cong A` and $`f^* g^* A \cong (f \gg g)^* A` are those of the underlying modules,
+and the bijection above is compatible with them and with the corresponding isomorphisms of
+pushforward. These are the inputs for the compatibility of base change of relative spectra with
+composition.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullback`: pullback of quasicoherent algebras
-  along a morphism of schemes;
-* `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackId`,
-  `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackComp`, and
-  `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackCongr`: its identity, composition, and
-  congruence isomorphisms, given on underlying modules by Mathlib's `Scheme.Modules.pullbackId`,
-  `Scheme.Modules.pullbackComp`, and `Scheme.Modules.pullbackCongr`;
-* `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackHomEquiv`: the bijection between
-  algebra maps `f^* A ⟶ B` and `A ⟶ f_* B`, natural in `A` and `B`, and compatible with
-  composition (`pullbackHomEquiv_comp`) and identities (`pullbackHomEquiv_id_hom_hom`).
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullback`: pullback of quasicoherent
+  algebras along a morphism of schemes;
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackId`,
+  {forward}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackComp`, and
+  {forward}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackCongr`: its identity,
+  composition, and congruence isomorphisms, given on underlying modules by Mathlib's
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackId)}`Scheme.Modules.pullbackId`,
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackComp)}`Scheme.Modules.pullbackComp`, and
+  {name (full := AlgebraicGeometry.Scheme.Modules.pullbackCongr)}`Scheme.Modules.pullbackCongr`;
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackHomEquiv`: the bijection between
+  algebra maps $`f^* A \longrightarrow B` and $`A \longrightarrow f_* B`, natural in $`A` and $`B`,
+  and compatible with composition
+  ({forward (full := TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackHomEquiv_comp)}`pullbackHomEquiv_comp`)
+  and identities
+  ({forward (full := TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.pullbackHomEquiv_id_hom_hom)}`pullbackHomEquiv_id_hom_hom`).
 
 ## References
 
@@ -227,9 +238,9 @@ theorem pullback_map_hom_hom_hom {Y : Scheme.{u}} (f : Y ⟶ X)
   unfold pullback ofCommMon toCommMon
   exact QuasicoherentSheaf.pullback_map_hom f _
 
-/-- For a module map `β : A₂ ⟶ A₁` between the carriers of quasicoherent algebras, its pullback
-`f^* β` (transported to the pulled-back carriers) preserves the algebra unit if and only if `f^*`
-identifies `η[A₂] ≫ β` with `η[A₁]`. -/
+/-- For a module map $`\beta : A_2 \longrightarrow A_1` between the carriers of quasicoherent
+algebras, its pullback $`f^* \beta` (transported to the pulled-back carriers) preserves the algebra
+unit if and only if $`f^*` identifies $`\eta[A_2] \gg \beta` with $`\eta[A_1]`. -/
 theorem one_comp_eqToHom_pullback_map_iff {Y : Scheme.{u}} (f : Y ⟶ X)
     {A₁ A₂ : QuasicoherentAlgebra X} (β : A₂.obj.X ⟶ A₁.obj.X) :
     η[((pullback f).obj A₂).obj.X] ≫ eqToHom (pullback_obj_X f A₂) ≫
@@ -241,9 +252,10 @@ theorem one_comp_eqToHom_pullback_map_iff {Y : Scheme.{u}} (f : Y ⟶ X)
   simp only [Category.assoc, eqToHom_trans_assoc, eqToHom_refl, Category.id_comp]
   rw [cancel_epi, ← Category.assoc, cancel_mono]
 
-/-- For a module map `β : A₂ ⟶ A₁` between the carriers of quasicoherent algebras, its pullback
-`f^* β` (transported to the pulled-back carriers) preserves multiplication if and only if `f^*`
-identifies `μ[A₂] ≫ β` with `(β ⊗ₘ β) ≫ μ[A₁]`. -/
+/-- For a module map $`\beta : A_2 \longrightarrow A_1` between the carriers of quasicoherent
+algebras, its pullback $`f^* \beta` (transported to the pulled-back carriers) preserves
+multiplication if and only if $`f^*` identifies $`\mu[A_2] \gg \beta` with
+$`(\beta \otimes \beta) \gg \mu[A_1]`. -/
 theorem mul_comp_eqToHom_pullback_map_iff {Y : Scheme.{u}} (f : Y ⟶ X)
     {A₁ A₂ : QuasicoherentAlgebra X} (β : A₂.obj.X ⟶ A₁.obj.X) :
     μ[((pullback f).obj A₂).obj.X] ≫ eqToHom (pullback_obj_X f A₂) ≫
@@ -371,12 +383,12 @@ theorem pullbackComp_inv_app_hom_hom_hom (f : X ⟶ Y) (g : Y ⟶ Z) (A : Quasic
 def pullbackCongr {f g : X ⟶ Y} (h : f = g) : pullback f ≅ pullback g :=
   eqToIso (congrArg pullback h)
 
-/-- Congruence of algebra pullback along `rfl` is the identity natural isomorphism. -/
+/-- Congruence of algebra pullback along {name}`rfl` is the identity natural isomorphism. -/
 @[simp]
 theorem pullbackCongr_refl (f : X ⟶ Y) : pullbackCongr (rfl : f = f) = Iso.refl _ :=
   (rfl)
 
-/-- On underlying modules, `pullbackCongr` is Mathlib's `Scheme.Modules.pullbackCongr`,
+/-- On underlying modules, {name}`pullbackCongr` is Mathlib's {name}`Scheme.Modules.pullbackCongr`,
 transported along the carrier identifications. -/
 @[simp]
 theorem pullbackCongr_hom_app_hom_hom_hom {f g : X ⟶ Y} (h : f = g) (A : QuasicoherentAlgebra Y) :
@@ -390,8 +402,8 @@ theorem pullbackCongr_hom_app_hom_hom_hom {f g : X ⟶ Y} (h : f = g) (A : Quasi
   -- Identical up to unfolding `Scheme.Modules` to `SheafOfModules X.ringCatSheaf`.
   rfl
 
-/-- On underlying modules, the inverse of `pullbackCongr` is the inverse of Mathlib's
-`Scheme.Modules.pullbackCongr`, transported along the carrier identifications. -/
+/-- On underlying modules, the inverse of {name}`pullbackCongr` is the inverse of Mathlib's
+{name}`Scheme.Modules.pullbackCongr`, transported along the carrier identifications. -/
 @[simp]
 theorem pullbackCongr_inv_app_hom_hom_hom {f g : X ⟶ Y} (h : f = g) (A : QuasicoherentAlgebra Y) :
     ((pullbackCongr h).inv.app A).hom.hom.hom =
@@ -399,9 +411,9 @@ theorem pullbackCongr_inv_app_hom_hom_hom {f g : X ⟶ Y} (h : f = g) (A : Quasi
         eqToHom (pullback_obj_X f A).symm :=
   pullbackCongr_hom_app_hom_hom_hom h.symm A
 
-/-- The composition comparison of algebra pullback followed by `pullbackCongr` along a commuting
-triangle `f ≫ g = h` agrees with the corresponding module pullback comparison on underlying
-modules. -/
+/-- The composition comparison of algebra pullback followed by {name}`pullbackCongr` along a
+commuting triangle $`f \gg g = h` agrees with the corresponding module pullback comparison on
+underlying modules. -/
 theorem pullbackComp_pullbackCongr_hom_app_hom_hom_hom (f : X ⟶ Y) (g : Y ⟶ Z) {h : X ⟶ Z}
     (hfg : f ≫ g = h) (A : QuasicoherentAlgebra Z) :
     ((pullbackComp f g ≪≫ pullbackCongr hfg).hom.app A).hom.hom.hom =
@@ -414,9 +426,9 @@ theorem pullbackComp_pullbackCongr_hom_app_hom_hom_hom (f : X ⟶ Y) (g : Y ⟶ 
     Scheme.Modules.pullbackCongr, Iso.app_hom]
   rfl
 
-/-- The inverse composition comparison of algebra pullback preceded by `pullbackCongr` along a
-commuting triangle `f ≫ g = h` agrees with the corresponding inverse module pullback comparison on
-underlying modules. -/
+/-- The inverse composition comparison of algebra pullback preceded by {name}`pullbackCongr` along a
+commuting triangle $`f \gg g = h` agrees with the corresponding inverse module pullback comparison
+on underlying modules. -/
 theorem pullbackComp_pullbackCongr_inv_app_hom_hom_hom (f : X ⟶ Y) (g : Y ⟶ Z) {h : X ⟶ Z}
     (hfg : f ≫ g = h) (A : QuasicoherentAlgebra Z) :
     ((pullbackComp f g ≪≫ pullbackCongr hfg).inv.app A).hom.hom.hom =
@@ -435,9 +447,10 @@ namespace QuasicoherentAlgebra
 
 variable {X} {Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- A morphism out of the pullback of the underlying module of `A`, transported to the pulled-back
-algebra, is an algebra map exactly when it carries the pulled-back unit and multiplication of `A`
-to those of `B`, through the oplax comparisons of module pullback. -/
+/-- A morphism out of the pullback of the underlying module of {lean}`A`, transported to the
+pulled-back algebra, is an algebra map exactly when it carries the pulled-back unit and
+multiplication of {lean}`A` to those of {lean}`B`, through the oplax comparisons of module pullback.
+-/
 private lemma isMonHom_eqToHom_comp_iff (A : QuasicoherentAlgebra Y) (B : CommMon X.Modules)
     (φ : (Scheme.Modules.pullback f).obj A.obj.X ⟶ B.X) :
     IsMonHom (eqToHom (pullback_obj_X f A) ≫ φ) ↔
@@ -493,11 +506,11 @@ private lemma eqToHom_symm_comp_eqToHom_comp (A : QuasicoherentAlgebra Y) {B : X
     eqToHom (pullback_obj_X f A).symm ≫ eqToHom (pullback_obj_X f A) ≫ φ = φ := by
   simp
 
-/-- **Pullback of quasicoherent algebras is left adjoint to pushforward of algebras.** For a
-morphism of schemes `f : X ⟶ Y`, a quasicoherent algebra `A` on `Y` and a commutative algebra `B`
-on `X`, algebra maps `f^* A ⟶ B` correspond to algebra maps `A ⟶ f_* B`. On underlying modules
-this is transposition along the pullback–pushforward adjunction
-(`pullbackHomEquiv_apply_hom_hom`). -/
+/-- *Pullback of quasicoherent algebras is left adjoint to pushforward of algebras.* For a morphism
+of schemes $`f : X \longrightarrow Y`, a quasicoherent algebra {lean}`A` on {lean}`Y` and a
+commutative algebra {lean}`B` on {lean}`X`, algebra maps $`f^* A \longrightarrow B` correspond to
+algebra maps $`A \longrightarrow f_* B`. On underlying modules this is transposition along the
+pullback–pushforward adjunction ({forward}`pullbackHomEquiv_apply_hom_hom`). -/
 def pullbackHomEquiv (A : QuasicoherentAlgebra Y) (B : CommMon X.Modules) :
     (((pullback f).obj A).obj ⟶ B) ≃
       (A.obj ⟶ (Scheme.Modules.pushforward f).mapCommMon.obj B) where
@@ -519,8 +532,9 @@ def pullbackHomEquiv (A : QuasicoherentAlgebra Y) (B : CommMon X.Modules) :
     ((congrArg ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _)
       (eqToHom_symm_comp_eqToHom_comp f A _)).trans (Equiv.apply_symm_apply _ _))
 
-/-- On underlying modules, the algebra map `A ⟶ f_* B` corresponding to `g : f^* A ⟶ B` is the
-transpose of `g` along the pullback–pushforward adjunction. -/
+/-- On underlying modules, the algebra map $`A \longrightarrow f_* B` corresponding to
+$`g : f^* A \longrightarrow B` is the transpose of {lean}`g` along the pullback–pushforward
+adjunction. -/
 @[simp]
 lemma pullbackHomEquiv_apply_hom_hom (A : QuasicoherentAlgebra Y) (B : CommMon X.Modules)
     (g : ((pullback f).obj A).obj ⟶ B) :
@@ -529,8 +543,9 @@ lemma pullbackHomEquiv_apply_hom_hom (A : QuasicoherentAlgebra Y) (B : CommMon X
         (eqToHom (pullback_obj_X f A).symm ≫ g.hom.hom) :=
   (rfl)
 
-/-- On underlying modules, the algebra map `f^* A ⟶ B` corresponding to `ψ : A ⟶ f_* B` is the
-inverse transpose of `ψ` along the pullback–pushforward adjunction. -/
+/-- On underlying modules, the algebra map $`f^* A \longrightarrow B` corresponding to
+$`\psi : A \longrightarrow f_* B` is the inverse transpose of {lean}`ψ` along the
+pullback–pushforward adjunction. -/
 @[simp]
 lemma pullbackHomEquiv_symm_apply_hom_hom (A : QuasicoherentAlgebra Y) (B : CommMon X.Modules)
     (ψ : A.obj ⟶ (Scheme.Modules.pushforward f).mapCommMon.obj B) :
@@ -539,8 +554,8 @@ lemma pullbackHomEquiv_symm_apply_hom_hom (A : QuasicoherentAlgebra Y) (B : Comm
         ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv _ _).symm ψ.hom.hom :=
   (rfl)
 
-/-- The bijection `pullbackHomEquiv` is natural in the algebra on the base: precomposing with
-the pullback of `a : A' ⟶ A` corresponds to precomposing with `a`. -/
+/-- The bijection {name}`pullbackHomEquiv` is natural in the algebra on the base: precomposing with
+the pullback of $`a : A' \longrightarrow A` corresponds to precomposing with {lean}`a`. -/
 lemma pullbackHomEquiv_naturality_left {A' A : QuasicoherentAlgebra Y} (a : A' ⟶ A)
     (B : CommMon X.Modules) (g : ((pullback f).obj A).obj ⟶ B) :
     pullbackHomEquiv f A' B (((pullback f).map a).hom ≫ g) = a.hom ≫ pullbackHomEquiv f A B g := by
@@ -555,8 +570,8 @@ lemma pullbackHomEquiv_naturality_left {A' A : QuasicoherentAlgebra Y} (a : A' �
   exact CommMon.hom_ext _ _ ((congrArg ((Scheme.Modules.pullbackPushforwardAdjunction f).homEquiv
     _ _) h).trans (Adjunction.homEquiv_naturality_left _ _ _))
 
-/-- The bijection `pullbackHomEquiv` is natural in the algebra on the source: postcomposing with
-`b : B ⟶ B'` corresponds to postcomposing with its pushforward. -/
+/-- The bijection {name}`pullbackHomEquiv` is natural in the algebra on the source: postcomposing
+with $`b : B \longrightarrow B'` corresponds to postcomposing with its pushforward. -/
 lemma pullbackHomEquiv_naturality_right (A : QuasicoherentAlgebra Y) {B B' : CommMon X.Modules}
     (g : ((pullback f).obj A).obj ⟶ B) (b : B ⟶ B') :
     pullbackHomEquiv f A B' (g ≫ b) =
@@ -565,9 +580,9 @@ lemma pullbackHomEquiv_naturality_right (A : QuasicoherentAlgebra Y) {B B' : Com
     (Category.assoc _ _ _).symm).trans (Adjunction.homEquiv_naturality_right _ _ _))
 
 /-- Transposition along pullback of algebras is compatible with composition of scheme morphisms:
-transposing along `f ≫ g`, after the composition isomorphism `(f ≫ g)^* A ≅ f^* g^* A`, is
-transposing along `f` and then along `g`, followed by the composition isomorphism
-`g_* f_* B ≅ (f ≫ g)_* B` of pushforward. -/
+transposing along $`f \gg g`, after the composition isomorphism $`(f \gg g)^* A \cong f^* g^* A`, is
+transposing along {lean}`f` and then along {lean}`g`, followed by the composition isomorphism
+$`g_* f_* B \cong (f \gg g)_* B` of pushforward. -/
 lemma pullbackHomEquiv_comp {Z : Scheme.{u}} (g : Y ⟶ Z) (A : QuasicoherentAlgebra Z)
     (B : CommMon X.Modules) (φ : ((pullback f).obj ((pullback g).obj A)).obj ⟶ B) :
     pullbackHomEquiv (f ≫ g) A B (((pullbackComp f g).inv.app A).hom ≫ φ) =
@@ -598,8 +613,8 @@ lemma pullbackHomEquiv_comp {Z : Scheme.{u}} (g : Y ⟶ Z) (A : QuasicoherentAlg
     Adjunction.homEquiv_naturality_left]
   rfl
 
-/-- Transposition along pullback of algebras by the identity is the identity, through the
-identity isomorphisms `𝟙^* A ≅ A` and `B ≅ 𝟙_* B` of pullback and pushforward. -/
+/-- Transposition along pullback of algebras by the identity is the identity, through the identity
+isomorphisms $`\mathbb{1}^* A \cong A` and $`B \cong \mathbb{1}_* B` of pullback and pushforward. -/
 lemma pullbackHomEquiv_id_hom_hom (A : QuasicoherentAlgebra X) (B : CommMon X.Modules)
     (φ : A.obj ⟶ B) :
     (pullbackHomEquiv (𝟙 X) A B (((pullbackId X).hom.app A).hom ≫ φ)).hom.hom =

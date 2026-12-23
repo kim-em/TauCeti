@@ -7,24 +7,28 @@ module
 
 public import TauCeti.AlgebraicGeometry.Scheme.Normal
 public import TauCeti.RingTheory.LocalRing.Unibranch
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometrically unibranch schemes
 
-A scheme `X` is *geometrically unibranch at a point* `x` if its local ring `𝒪_{X,x}` is a
-geometrically unibranch local ring (`IsLocalRing.IsGeometricallyUnibranch`), and *geometrically
-unibranch* if this holds at every point. Normal schemes are geometrically unibranch, since their
-local rings are integrally closed domains.
+A scheme $`X` is _geometrically unibranch at a point_ $`x` if its local ring $`\mathcal{O}_{X,x}` is
+a geometrically unibranch local ring ({name}`IsLocalRing.IsGeometricallyUnibranch`), and
+*geometrically unibranch* if this holds at every point. Normal schemes are geometrically unibranch,
+since their local rings are integrally closed domains.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.IsGeometricallyUnibranchAt X x`: the local ring of `X` at `x` is
-  geometrically unibranch.
-* `AlgebraicGeometry.IsGeometricallyUnibranch X`: `X` is geometrically unibranch at every point.
+* {forward_lean}`AlgebraicGeometry.Scheme.IsGeometricallyUnibranchAt X x`: the local ring of $`X` at
+  $`x` is geometrically unibranch.
+* {forward_lean}`AlgebraicGeometry.IsGeometricallyUnibranch X`: $`X` is geometrically unibranch at
+  every point.
 
 ## Main results
 
-* `AlgebraicGeometry.IsGeometricallyUnibranch.of_isNormalScheme`: normal schemes are
+* {forward}`AlgebraicGeometry.IsGeometricallyUnibranch.of_isNormalScheme`: normal schemes are
   geometrically unibranch.
 
 ## References
@@ -38,18 +42,18 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- A scheme `X` is **geometrically unibranch at** `x` if its local ring at `x` is a
+/-- A scheme {lean}`X` is *geometrically unibranch at* {lean}`x` if its local ring at {lean}`x` is a
 geometrically unibranch local ring. -/
 def Scheme.IsGeometricallyUnibranchAt (X : Scheme.{u}) (x : X) : Prop :=
   IsLocalRing.IsGeometricallyUnibranch (X.presheaf.stalk x)
 
-/-- Unfolding `Scheme.IsGeometricallyUnibranchAt`. -/
+/-- Unfolding {name}`Scheme.IsGeometricallyUnibranchAt`. -/
 theorem Scheme.isGeometricallyUnibranchAt_iff {X : Scheme.{u}} {x : X} :
     X.IsGeometricallyUnibranchAt x ↔
       IsLocalRing.IsGeometricallyUnibranch (X.presheaf.stalk x) :=
   Iff.rfl
 
-/-- A scheme is **geometrically unibranch** if it is geometrically unibranch at every point,
+/-- A scheme is *geometrically unibranch* if it is geometrically unibranch at every point,
 that is, if each of its local rings is a geometrically unibranch local ring. -/
 class IsGeometricallyUnibranch (X : Scheme.{u}) : Prop where
   isGeometricallyUnibranchAt : ∀ x : X, X.IsGeometricallyUnibranchAt x

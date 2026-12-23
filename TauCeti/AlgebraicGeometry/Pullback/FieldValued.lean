@@ -9,13 +9,15 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 public import Mathlib.AlgebraicGeometry.Over
 
+set_option doc.verso true
+
 /-!
 # Pullbacks along field-valued points
 
-Given a field-valued point `s : Spec k ⟶ S` and a morphism `f : X ⟶ S`, the first
-projection makes `Spec k ×_S X` a scheme over `k`. The scope
-`TauCeti.AlgebraicGeometry.FieldValuedPullback` supplies this structure and the
-properties inherited by the fibre from `f`.
+Given a field-valued point $`s : \operatorname{Spec} k \longrightarrow S` and a morphism
+$`f : X \longrightarrow S`, the first projection makes $`\operatorname{Spec} k \times_S X` a scheme
+over $`k`. The scope {forward}`TauCeti.AlgebraicGeometry.FieldValuedPullback` supplies this
+structure and the properties inherited by the fibre from $`f`.
 -/
 
 public section

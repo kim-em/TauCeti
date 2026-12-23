@@ -7,52 +7,61 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.SmallAffineZariski
 public import TauCeti.Topology.Sheaves.IterateColimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Iterate colimits of sheaves of rings on a scheme
 
-Let `F` be a sheaf of commutative rings on (the underlying space of) a scheme `X` and `φ : F ⟶ F`
-an endomorphism. This file constructs the sequential colimit `colim (F →φ F →φ ⋯)` in the
-category of sheaves, `TopCat.Sheaf.iterateColimit F φ`, and computes its sections over affine
-opens: over an affine open `U` they are the iterate colimit `colim (F(U) →φ F(U) →φ ⋯)` of the
-sections of `F` (`TopCat.Sheaf.iterateColimitAffineIso`).
+Let $`F` be a sheaf of commutative rings on (the underlying space of) a scheme $`X` and
+$`\varphi : F \longrightarrow F` an endomorphism. This file constructs the sequential colimit
+$`\operatorname{colim}(F \to\varphi(F) \to\varphi \cdots)` in the category of sheaves,
+{forward_lean}`TopCat.Sheaf.iterateColimit F φ`, and computes its sections over affine opens: over
+an affine open $`U` they are the iterate colimit
+$`\operatorname{colim}(F(U) \xrightarrow{\varphi} F(U) \xrightarrow{\varphi} \cdots)` of the
+sections of $`F` ({forward}`TopCat.Sheaf.iterateColimitAffineIso`).
 
 The colimit is not computed sectionwise over all opens. It is built on Mathlib's small affine
-Zariski site `X.AffineZariskiSite`, whose covers are, up to refinement, finite covers of an affine
-open by basic opens. Over such covers the presheaf `U ↦ colim (F(U) →φ F(U) →φ ⋯)` satisfies the
-sheaf condition (`TopCat.Presheaf.iterateColimit_eq_of_locally_eq` and
-`TopCat.Presheaf.exists_iterateColimit_gluing`), so its restriction to the affine opens is a sheaf
-on the site (`TopCat.Sheaf.isSheaf_affineZariskiSite_iterateColimit`), which extends uniquely to a
-sheaf on `X` by the comparison lemma `AlgebraicGeometry.Scheme.AffineZariskiSite.sheafEquiv`. On
-the site this sheaf is the colimit of the restricted sequence, so on `X` it is the colimit of
-`F →φ F →φ ⋯` (`TopCat.Sheaf.isColimitIterateColimitCocone`). The map from `F` is an isomorphism
-when `φ` is (`TopCat.Sheaf.isIso_toIterateColimit_zero`).
+Zariski site {name}`AlgebraicGeometry.Scheme.AffineZariskiSite` of $`X`, whose covers are, up to
+refinement, finite covers of an affine open by basic opens. Over such covers the presheaf
+$`U \mapsto \operatorname{colim}(F(U) \xrightarrow{\varphi} F(U) \xrightarrow{\varphi} \cdots)`
+satisfies the sheaf condition ({name}`TopCat.Presheaf.iterateColimit_eq_of_locally_eq` and
+{name}`TopCat.Presheaf.exists_iterateColimit_gluing`), so its restriction to the affine opens is a
+sheaf on the site ({forward}`TopCat.Sheaf.isSheaf_affineZariskiSite_iterateColimit`), which extends
+uniquely to a sheaf on $`X` by the comparison lemma
+{name}`AlgebraicGeometry.Scheme.AffineZariskiSite.sheafEquiv`. On the site this sheaf is the colimit
+of the restricted sequence, so on $`X` it is the colimit of $`F \to\varphi F \to\varphi \cdots`
+({forward}`TopCat.Sheaf.isColimitIterateColimitCocone`). The map from $`F` is an isomorphism when
+$`\varphi` is ({forward}`TopCat.Sheaf.isIso_toIterateColimit_zero`).
 
-For the Witt vector Frobenius of the sheaf `WO_X` of Witt vectors of a scheme of characteristic
-`p`, this is the sheaf `W(𝒪_X)[1/F]` of Frobenius-inverted Witt vectors.
+For the Witt vector Frobenius of the sheaf $`W\mathcal{O}_X` of Witt vectors of a scheme of
+characteristic $`p`, this is the sheaf $`W(\mathcal{O}_X)[1/F]` of Frobenius-inverted Witt vectors.
 
 ## Main definitions
 
-* `TopCat.Sheaf.iterateColimit F φ`: the sheaf `colim (F →φ F →φ ⋯)`.
-* `TopCat.Sheaf.toIterateColimit F φ n`: the map from the `n`-th stage.
-* `TopCat.Sheaf.iterateColimitCocone F φ`: the cocone formed by these maps.
-* `TopCat.Sheaf.iterateColimitAffineIso F φ`: on affine opens, the sections of
-  `F.iterateColimit φ` are the iterate colimits of the sections of `F`.
+* {forward_lean}`TopCat.Sheaf.iterateColimit F φ`: the sheaf
+  $`\operatorname{colim}(F \to\varphi(F) \to\varphi \cdots)`.
+* {forward_lean}`TopCat.Sheaf.toIterateColimit F φ n`: the map from the $`n`-th stage.
+* {forward_lean}`TopCat.Sheaf.iterateColimitCocone F φ`: the cocone formed by these maps.
+* {forward_lean}`TopCat.Sheaf.iterateColimitAffineIso F φ`: on affine opens, the sections of
+  {forward_lean}`TopCat.Sheaf.iterateColimit F φ` are the iterate colimits of the sections of $`F`.
 
 ## Main results
 
-* `TopCat.Sheaf.isSheaf_affineZariskiSite_iterateColimit`: on the small affine Zariski site, the
-  presheaf of sectionwise iterate colimits is a sheaf.
-* `TopCat.Sheaf.isColimitIterateColimitCocone`: `F.iterateColimit φ` is the colimit of
-  `F →φ F →φ ⋯` in the category of sheaves.
-* `TopCat.Sheaf.toIterateColimit_app_iterateColimitAffineIso`: over an affine open, the map from
-  the `n`-th stage is `x ↦ mk n x`.
-* `TopCat.Sheaf.isIso_toIterateColimit_zero`: if `φ` is an isomorphism, so is
-  `F ⟶ F.iterateColimit φ`.
+* {forward}`TopCat.Sheaf.isSheaf_affineZariskiSite_iterateColimit`: on the small affine Zariski
+  site, the presheaf of sectionwise iterate colimits is a sheaf.
+* {forward}`TopCat.Sheaf.isColimitIterateColimitCocone`:
+  {forward_lean}`TopCat.Sheaf.iterateColimit F φ` is the colimit of
+  $`F \to\varphi F \to\varphi \cdots` in the category of sheaves.
+* {forward}`TopCat.Sheaf.toIterateColimit_app_iterateColimitAffineIso`: over an affine open, the map
+  from the $`n`-th stage is $`x \mapsto mk n x`.
+* {forward}`TopCat.Sheaf.isIso_toIterateColimit_zero`: if $`\varphi` is an isomorphism, so is
+  {forward_lean}`F ⟶ TopCat.Sheaf.iterateColimit F φ`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), §11.5, Notation 11.42.
 -/
 
@@ -70,8 +79,8 @@ variable {X : Scheme.{u}} (F : TopCat.Sheaf CommRingCat.{u} X) (φ : F ⟶ F)
 section Site
 
 variable {F φ} in
-/-- In the presheaf of iterate colimits, restricting along `A ≤ C` is restricting along `B ≤ C`
-and then along `A ≤ B`. -/
+/-- In the presheaf of iterate colimits, restricting along $`A \le C` is restricting along
+$`B \le C` and then along $`A \le B`. -/
 private theorem map_map {A B C : X.Opens} (i : A ⟶ B) (j : B ⟶ C) (k : A ⟶ C)
     (s : ToType ((Functor.iterateColimit F.obj φ.hom).obj (op C))) :
     (Functor.iterateColimit F.obj φ.hom).map k.op s =
@@ -79,10 +88,10 @@ private theorem map_map {A B C : X.Opens} (i : A ⟶ B) (j : B ⟶ C) (k : A ⟶
         ((Functor.iterateColimit F.obj φ.hom).map j.op s) := by
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, Subsingleton.elim (i ≫ j) k]
 
-/-- A section of the presheaf of iterate colimits over an affine open `U` that restricts to the
-members of a compatible family over finitely many basic opens `D(f)` of `U` covering `U`
-restricts to every member of the family: restricted to `V ∩ D(f)`, both are the member of the
-family over `V ∩ D(f)`. -/
+/-- A section of the presheaf of iterate colimits over an affine open {lean}`U` that restricts to
+the members of a compatible family over finitely many basic opens $`D(f)` of {lean}`U` covering
+{lean}`U` restricts to every member of the family: restricted to $`V \cap D(f)`, both are the member
+of the family over $`V \cap D(f)`. -/
 private theorem isAmalgamation_of_basicOpen {U : X.AffineZariskiSite} {S : Sieve U}
     (x : Presieve.FamilyOfElements
       (((toOpensFunctor X).op ⋙ Functor.iterateColimit F.obj φ.hom) ⋙
@@ -123,8 +132,10 @@ private theorem isAmalgamation_of_basicOpen {U : X.AffineZariskiSite} {S : Sieve
         map_map _ _ _ s
     _ = _ := by rw [hs f]
 
-/-- **The iterate colimit is a sheaf on affine opens.** On the small affine Zariski site of `X`,
-the presheaf `U ↦ colim (F(U) →φ F(U) →φ ⋯)` of sectionwise iterate colimits is a sheaf. -/
+/-- *The iterate colimit is a sheaf on affine opens.* On the small affine Zariski site of {lean}`X`,
+the presheaf
+$`U \mapsto \operatorname{colim}(F(U) \xrightarrow{\varphi} F(U) \xrightarrow{\varphi} \cdots)` of
+sectionwise iterate colimits is a sheaf. -/
 theorem isSheaf_affineZariskiSite_iterateColimit :
     CategoryTheory.Presheaf.IsSheaf (grothendieckTopology X)
       ((toOpensFunctor X).op ⋙ Functor.iterateColimit F.obj φ.hom) := by
@@ -162,11 +173,11 @@ theorem isSheaf_affineZariskiSite_iterateColimit :
       exact congrArg _ h
   exact ⟨s, isAmalgamation_of_basicOpen F φ x hx hmem hcover s hs⟩
 
-/-- The restriction of `F` to the small affine Zariski site. -/
+/-- The restriction of {lean}`F` to the small affine Zariski site. -/
 private abbrev siteFunctor : X.AffineZariskiSiteᵒᵖ ⥤ CommRingCat.{u} :=
   (toOpensFunctor X).op ⋙ F.obj
 
-/-- The restriction of `φ` to the small affine Zariski site. -/
+/-- The restriction of {lean}`φ` to the small affine Zariski site. -/
 private abbrev siteEndo : siteFunctor F ⟶ siteFunctor F :=
   Functor.whiskerLeft (toOpensFunctor X).op φ.hom
 
@@ -174,8 +185,8 @@ private abbrev siteEndo : siteFunctor F ⟶ siteFunctor F :=
 private def iterateColimitSite : CategoryTheory.Sheaf (grothendieckTopology X) CommRingCat.{u} :=
   ⟨(siteFunctor F).iterateColimit (siteEndo F φ), F.isSheaf_affineZariskiSite_iterateColimit φ⟩
 
-/-- On the small affine Zariski site, the map from the `n`-th stage to the sheaf of sectionwise
-iterate colimits. -/
+/-- On the small affine Zariski site, the map from the {lean}`n`-th stage to the sheaf of
+sectionwise iterate colimits. -/
 private def siteMap (n : ℕ) :
     (sheafEquiv (X := X)).inverse.obj F ⟶ iterateColimitSite F φ :=
   ObjectProperty.homMk ((siteFunctor F).toIterateColimit (siteEndo F φ) n)
@@ -184,8 +195,8 @@ private def siteMap (n : ℕ) :
 -- is `φ.hom.app (op U.toOpens)` by `Functor.whiskerLeft_app`; but the point `x` lies in the
 -- sections of `sheafEquiv.inverse.obj F`, which are only definitionally those of
 -- `siteFunctor F`, so `rw` cannot rewrite this occurrence and the last step is `rfl`.
-/-- Over an affine open `U`, the map `siteMap F φ n` sends `x` to its class `mk n x` in the iterate
-colimit of `F(U)` along `φ`. -/
+/-- Over an affine open {lean}`U`, the map {lean}`siteMap F φ n` sends $`x` to its class
+{forward_lean}`mk n x` in the iterate colimit of $`F(U)` along {lean}`φ`. -/
 private theorem siteMap_app (n : ℕ) (U : X.AffineZariskiSite) :
     ⇑((siteMap F φ n).hom.app (op U)) =
       RingHom.IterateColimit.mk (φ.hom.app (op U.toOpens)).hom n :=
@@ -196,8 +207,8 @@ private theorem inverse_map_comp_siteMap_succ (n : ℕ) :
   ext1
   exact Functor.comp_toIterateColimit_succ _ _ n
 
-/-- On the small affine Zariski site, the cocone over `F →φ F →φ ⋯` formed by the sheaf of
-sectionwise iterate colimits. -/
+/-- On the small affine Zariski site, the cocone over $`F \to\varphi F \to\varphi \cdots` formed by
+the sheaf of sectionwise iterate colimits. -/
 private def siteCocone :
     Cocone (Functor.ofSequence fun _ : ℕ ↦ (sheafEquiv (X := X)).inverse.map φ) where
   pt := iterateColimitSite F φ
@@ -205,7 +216,8 @@ private def siteCocone :
     simpa using inverse_map_comp_siteMap_succ F φ n
 
 /-- On the small affine Zariski site, the sheaf of sectionwise iterate colimits is the colimit of
-`F →φ F →φ ⋯`, since the presheaf of sectionwise iterate colimits is the colimit in presheaves. -/
+$`F \to\varphi F \to\varphi \cdots`, since the presheaf of sectionwise iterate colimits is the
+colimit in presheaves. -/
 private def isColimitSiteCocone : IsColimit (siteCocone F φ) where
   desc c := ObjectProperty.homMk (Functor.iterateColimitDesc (P := siteFunctor F)
     (φ := siteEndo F φ) (fun n ↦ (c.ι.app n).hom) fun n ↦ by
@@ -224,26 +236,30 @@ private def isColimitSiteCocone : IsColimit (siteCocone F φ) where
 
 end Site
 
-/-- The **iterate colimit** of an endomorphism `φ` of a sheaf of commutative rings `F` on a
-scheme: the sheaf `colim (F →φ F →φ ⋯)`, the colimit of the sequence in the category of sheaves
-(`TopCat.Sheaf.isColimitIterateColimitCocone`). Over an affine open `U` its sections are the
-iterate colimit `colim (F(U) →φ F(U) →φ ⋯)` (`TopCat.Sheaf.iterateColimitAffineIso`). -/
+/-- The *iterate colimit* of an endomorphism {lean}`φ` of a sheaf of commutative rings {lean}`F` on
+a scheme: the sheaf $`\operatorname{colim}(F \to\varphi(F) \to\varphi \cdots)`, the colimit of the
+sequence in the category of sheaves ({forward}`TopCat.Sheaf.isColimitIterateColimitCocone`). Over an
+affine open $`U` its sections are the iterate colimit
+$`\operatorname{colim}(F(U) \xrightarrow{\varphi} F(U) \xrightarrow{\varphi} \cdots)`
+({forward}`TopCat.Sheaf.iterateColimitAffineIso`). -/
 def iterateColimit : TopCat.Sheaf CommRingCat.{u} X :=
   (sheafEquiv (X := X)).functor.obj (iterateColimitSite F φ)
 
-/-- **Sections over affine opens.** Over the affine opens of `X`, the sheaf `F.iterateColimit φ`
-is the presheaf of sectionwise iterate colimits `U ↦ colim (F(U) →φ F(U) →φ ⋯)`, naturally with
-respect to inclusions of basic opens. -/
+/-- *Sections over affine opens.* Over the affine opens of {lean}`X`, the sheaf
+{lean}`F.iterateColimit φ` is the presheaf of sectionwise iterate colimits
+$`U \mapsto \operatorname{colim}(F(U) \xrightarrow{\varphi} F(U) \xrightarrow{\varphi} \cdots)`,
+naturally with respect to inclusions of basic opens. -/
 def iterateColimitAffineIso :
     (toOpensFunctor X).op ⋙ (F.iterateColimit φ).obj ≅
       (toOpensFunctor X).op ⋙ Functor.iterateColimit F.obj φ.hom :=
   (sheafToPresheaf _ _).mapIso ((sheafEquiv (X := X)).unitIso.app (iterateColimitSite F φ)).symm
 
-/-- The map from the `n`-th stage of the sequence `F →φ F →φ ⋯` to its colimit. -/
+/-- The map from the {lean}`n`-th stage of the sequence $`F \to\varphi F \to\varphi \cdots` to its
+colimit. -/
 def toIterateColimit (n : ℕ) : F ⟶ F.iterateColimit φ :=
   (sheafEquiv (X := X)).counitInv.app F ≫ (sheafEquiv (X := X)).functor.map (siteMap F φ n)
 
-/-- Restricted to the affine opens, the map from the `n`-th stage is the stage map of the
+/-- Restricted to the affine opens, the map from the {lean}`n`-th stage is the stage map of the
 sectionwise iterate colimits. -/
 private theorem inverse_map_toIterateColimit (n : ℕ) :
     (sheafEquiv (X := X)).inverse.map (F.toIterateColimit φ n) ≫
@@ -251,9 +267,10 @@ private theorem inverse_map_toIterateColimit (n : ℕ) :
   unfold toIterateColimit iterateColimit
   simp
 
-/-- **The stage maps over affine opens.** Over an affine open `U`, the map from the `n`-th stage
-to `F.iterateColimit φ`, followed by the identification of its sections with the iterate colimit
-of `F(U)`, sends `x` to the class `mk n x` of `x` in the `n`-th stage. -/
+/-- *The stage maps over affine opens.* Over an affine open {lean}`U`, the map from the {lean}`n`-th
+stage to {lean}`F.iterateColimit φ`, followed by the identification of its sections with the iterate
+colimit of $`F(U)`, sends $`x` to the class {forward_lean}`mk n x` of $`x` in the {lean}`n`-th
+stage. -/
 -- Only the unassociated form is `@[simp]`: in the `_assoc` form the domain of the trailing
 -- morphism is not in simp normal form (`Functor.op_obj`), so the `simpNF` linter rejects it.
 @[simp, reassoc]
@@ -270,8 +287,8 @@ theorem toIterateColimit_app_iterateColimitAffineIso (n : ℕ) (U : X.AffineZari
   exact (congrFun (siteMap_app F φ n U) x).trans
     (Functor.toIterateColimit_app F.obj φ.hom n (op U.toOpens) x).symm
 
-/-- The stage maps are compatible with `φ`: `φ` followed by the `(n + 1)`-st stage map is the
-`n`-th stage map. -/
+/-- The stage maps are compatible with {lean}`φ`: {lean}`φ` followed by the $`(n + 1)`-st stage map
+is the {lean}`n`-th stage map. -/
 @[reassoc (attr := simp)]
 theorem comp_toIterateColimit_succ (n : ℕ) :
     φ ≫ F.toIterateColimit φ (n + 1) = F.toIterateColimit φ n := by
@@ -282,15 +299,15 @@ theorem comp_toIterateColimit_succ (n : ℕ) :
 
 -- The body is exposed: even to state that `ι.app n` is the stage map `F.toIterateColimit φ n`,
 -- the vertex must unfold to `F.iterateColimit φ`, and the `@[simps]` lemmas are proved by `rfl`.
-/-- The cocone over `F →φ F →φ ⋯` with vertex `F.iterateColimit φ`, formed by the maps from the
-stages. -/
+/-- The cocone over $`F \to\varphi F \to\varphi \cdots` with vertex {lean}`F.iterateColimit φ`,
+formed by the maps from the stages. -/
 @[expose, simps]
 def iterateColimitCocone : Cocone (Functor.ofSequence fun _ : ℕ ↦ φ) where
   pt := F.iterateColimit φ
   ι := NatTrans.ofSequence (fun n ↦ F.toIterateColimit φ n) fun n ↦ by simp
 
-/-- The isomorphism between the sequence `F →φ F →φ ⋯` and the image of its restriction to the
-small affine Zariski site under the comparison equivalence. -/
+/-- The isomorphism between the sequence $`F \to\varphi F \to\varphi \cdots` and the image of its
+restriction to the small affine Zariski site under the comparison equivalence. -/
 private def ofSequenceIso : Functor.ofSequence (fun _ : ℕ ↦ φ) ≅
     Functor.ofSequence (fun _ : ℕ ↦ (sheafEquiv (X := X)).inverse.map φ) ⋙
       (sheafEquiv (X := X)).functor :=
@@ -302,15 +319,15 @@ private def ofSequenceIso : Functor.ofSequence (fun _ : ℕ ↦ φ) ≅
   haveI : IsIso α := NatIso.isIso_of_isIso_app _
   asIso α
 
-/-- **`F.iterateColimit φ` is the colimit of `F →φ F →φ ⋯`** in the category of sheaves of
-commutative rings on `X`. -/
+/-- *{lean}`F.iterateColimit φ` is the colimit of $`F \to\varphi F \to\varphi \cdots`* in the
+category of sheaves of commutative rings on {lean}`X`. -/
 def isColimitIterateColimitCocone : IsColimit (F.iterateColimitCocone φ) :=
   IsColimit.ofIsoColimit ((IsColimit.precomposeHomEquiv (ofSequenceIso F φ) _).symm
     (isColimitOfPreserves (sheafEquiv (X := X)).functor (isColimitSiteCocone F φ)))
     (Cocone.ext (Iso.refl _) fun _ ↦ Category.comp_id _)
 
-/-- **An invertible endomorphism needs no colimit.** If `φ` is an isomorphism, then so is the map
-`F ⟶ F.iterateColimit φ` from the zeroth stage. -/
+/-- *An invertible endomorphism needs no colimit.* If {lean}`φ` is an isomorphism, then so is the
+map {lean}`F ⟶ F.iterateColimit φ` from the zeroth stage. -/
 theorem isIso_toIterateColimit_zero [IsIso φ] : IsIso (F.toIterateColimit φ 0) := by
   have (U : X.AffineZariskiSite) : IsIso ((siteMap F φ 0).hom.app (op U)) := by
     have : IsIso φ.hom := (sheafToPresheaf _ _).map_isIso φ

@@ -12,24 +12,28 @@ public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.ZeroLocus
 public import TauCeti.AlgebraicGeometry.Curves.Degree.Basic
 import TauCeti.AlgebraicGeometry.Curves.Smooth
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal sheaf of a rational point
 
 On an integral regular curve, the ideal sheaf of a closed field-valued point is canonically
-isomorphic to the divisor sheaf `𝒪_X(-x)`. The comparison identifies both inclusions into the
-sheaf of rational functions. It therefore connects points presented as closed immersions with
+isomorphic to the divisor sheaf $`\mathcal{O}_X(-x)`. The comparison identifies both inclusions into
+the sheaf of rational functions. It therefore connects points presented as closed immersions with
 points presented as Weil divisors, without choosing a local parameter.
 
-For a rational point on a proper curve, the ideal line bundle has Euler-characteristic degree
-`-1`. Its dual is the degree-one line bundle used by the Abel map. The sheaf comparison needs
-only a closed immersion from a field spectrum and dimension at most one; the degree calculation
-additionally uses a section of the structure morphism and finite-dimensional `H¹(X, 𝒪_X)`.
+For a rational point on a proper curve, the ideal line bundle has Euler-characteristic degree $`-1`.
+Its dual is the degree-one line bundle used by the Abel map. The sheaf comparison needs only a
+closed immersion from a field spectrum and dimension at most one; the degree calculation
+additionally uses a section of the structure morphism and finite-dimensional
+$`H^1(X, \mathcal{O}_X)`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, II.6 and IV.1: the ideal sheaf of a point on a nonsingular
-  curve is `𝒪_X(-x)`, and `deg 𝒪_X(x) = [κ(x) : k]`.
+* R. Hartshorne, _Algebraic Geometry_, II.6 and IV.1: the ideal sheaf of a point on a nonsingular
+  curve is $`\mathcal{O}_X(-x)`, and $`\deg \mathcal{O}_X(x) = [\kappa(x) : k]`.
 -/
 
 public section
@@ -128,15 +132,16 @@ private lemma isIso_kerToNegPoint : IsIso (kerToNegPoint s hx) := by
       ConcreteCategory.congr_hom (Scheme.Modules.Hom.comp_app (U := U) s.ker.sheafι
         (Scheme.toRationalFunctions X)) (s.ker.sectionMk b hb)
 
-/-- The ideal sheaf of a closed field-valued point on a regular integral curve is `𝒪_X(-x)`.
-The comparison respects the embeddings into rational functions (`kerSheafIsoNegPoint_hom_ι`).
-The dimension bound is only needed to recover regular functions from rational sections. -/
+/-- The ideal sheaf of a closed field-valued point on a regular integral curve is
+$`\mathcal{O}_X(-x)`. The comparison respects the embeddings into rational functions
+({forward}`kerSheafIsoNegPoint_hom_ι`). The dimension bound is only needed to recover regular
+functions from rational sections. -/
 def kerSheafIsoNegPoint : s.ker.sheaf ≅ SchemeWeilDivisor.sheaf (-WeilDivisor.ofPoint x) :=
   haveI := isIso_kerToNegPoint s hx hX
   asIso (kerToNegPoint s hx)
 
-/-- The comparison from the ideal sheaf of a point to `𝒪_X(-x)` sends a regular function to
-the same rational function. -/
+/-- The comparison from the ideal sheaf of a point to $`\mathcal{O}_X(-x)` sends a regular function
+to the same rational function. -/
 @[reassoc (attr := simp)]
 lemma kerSheafIsoNegPoint_hom_ι :
     (kerSheafIsoNegPoint s hx hX).hom ≫ SchemeWeilDivisor.sheafι (-WeilDivisor.ofPoint x) =
@@ -145,7 +150,7 @@ lemma kerSheafIsoNegPoint_hom_ι :
 
 include hx hX in
 /-- The ideal line bundle of a rational point on a proper regular integral curve has
-Euler-characteristic degree `-1`. -/
+Euler-characteristic degree $`-1`. -/
 theorem eulerDegree_ker [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
     [FiniteDimensional k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)]
     (hs : s ≫ (X ↘ Spec (.of k)) = 𝟙 (Spec (.of k)))
@@ -164,7 +169,7 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   (hs : s ≫ (X ↘ Spec (.of k)) = 𝟙 (Spec (.of k)))
 
 /-- On a connected smooth proper curve, the ideal line bundle of a rational point has degree
-`-1`. The geometric hypotheses supply discrete valuation stalks and finite-dimensional
+$`-1`. The geometric hypotheses supply discrete valuation stalks and finite-dimensional
 cohomology, without a perfect-field assumption. -/
 @[simp]
 theorem eulerDegree_ker_of_smooth :
@@ -185,7 +190,7 @@ theorem eulerDegree_ker_of_smooth :
     hs (isRelativeEffectiveCartier_ker_of_smoothOfRelativeDimension s hs).isEffectiveCartier
 
 /-- The dual of the ideal line bundle of a rational point has degree one on a
-connected smooth proper curve. This is the class `𝒪_X(x)` used by the Abel map. -/
+connected smooth proper curve. This is the class $`\mathcal{O}_X(x)` used by the Abel map. -/
 @[simp]
 theorem eulerDegree_dual_ker_of_smooth :
     let hI := (isRelativeEffectiveCartier_ker_of_smoothOfRelativeDimension s hs).isEffectiveCartier

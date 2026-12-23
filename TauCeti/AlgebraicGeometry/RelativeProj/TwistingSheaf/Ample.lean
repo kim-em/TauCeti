@@ -9,40 +9,47 @@ public import TauCeti.AlgebraicGeometry.LineBundle.RelativelyAmple
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Ample
 public import TauCeti.AlgebraicGeometry.RelativeProj.Proper
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relative ampleness of the twisting sheaves of a relative `Proj`
+# Relative ampleness of the twisting sheaves of a relative $`\operatorname{Proj}`
 
-Let `A` be a graded algebra on a scheme `X` with quasi-coherent homogeneous components, and let
-`p : Proj_X(A) ⟶ X` be its relative `Proj`. When the standard opens of the degree-one elements
-cover every chart of `Proj_X(A)`, for instance when `A` is generated in degree one, the twisting
-sheaves `𝒪(n)` are invertible, and this file proves that every positive twist `𝒪(n)` is
-relatively ample for `p` exactly when `p` is quasi-compact
-(`CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_iff_of_iSup_eq_top`, and
-`CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_iff` for `A` generated in
-degree one). Quasi-compactness is necessary because a morphism carrying a relatively ample line
-bundle is quasi-compact. In particular `𝒪(1)` is relatively ample when moreover `A₁` is of
-finite type
-(`isRelativelyAmple_relativeProjTwistingSheaf_of_isGeneratedInDegreeOne_of_isFiniteType`).
+Let $`A` be a graded algebra on a scheme $`X` with quasi-coherent homogeneous components, and let
+$`p : \operatorname{Proj}_X(A) \longrightarrow X` be its relative $`\operatorname{Proj}`. When the
+standard opens of the degree-one elements cover every chart of $`\operatorname{Proj}_X(A)`, for
+instance when $`A` is generated in degree one, the twisting sheaves $`\mathcal{O}(n)` are
+invertible, and this file proves that every positive twist $`\mathcal{O}(n)` is relatively ample for
+$`p` exactly when $`p` is quasi-compact
+({forward}`CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_iff_of_iSup_eq_top`,
+and {forward}`CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_iff` for $`A`
+generated in degree one). Quasi-compactness is necessary because a morphism carrying a relatively
+ample line bundle is quasi-compact. In particular $`\mathcal{O}(1)` is relatively ample when
+moreover $`A_1` is of finite type
+({forward (full := CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_of_isGeneratedInDegreeOne_of_isFiniteType)}`isRelativelyAmple_relativeProjTwistingSheaf_of_isGeneratedInDegreeOne_of_isFiniteType`).
 
-This is the positivity of the tautological line bundle `𝒪(1)` of a relative `Proj`. It is the
-source of the relatively ample line bundles on closed subschemes of relative `Proj`s, and the
-polarization carried by a scheme recovered as the relative `Proj` of a graded section algebra.
+This is the positivity of the tautological line bundle $`\mathcal{O}(1)` of a relative
+$`\operatorname{Proj}`. It is the source of the relatively ample line bundles on closed subschemes
+of relative $`\operatorname{Proj}`s, and the polarization carried by a scheme recovered as the
+relative $`\operatorname{Proj}` of a graded section algebra.
 
 ## Main results
 
-* `CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_iff_of_iSup_eq_top`: if the
-  degree-one standard opens cover every chart, a positive twist `𝒪(n)` is relatively ample exactly
-  when `p` is quasi-compact.
-* `CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_iff`: for `A` generated in
-  degree one and `n > 0`, `𝒪(n)` is relatively ample exactly when `p` is quasi-compact.
-* `isRelativelyAmple_relativeProjTwistingSheaf_of_isGeneratedInDegreeOne_of_isFiniteType`: for `A`
-  generated in degree one with `A₁` of finite type, every positive twist is relatively ample.
+* {forward}`CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_iff_of_iSup_eq_top`:
+  if the degree-one standard opens cover every chart, a positive twist $`\mathcal{O}(n)` is
+  relatively ample exactly when $`p` is quasi-compact.
+* {forward}`CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_iff`: for $`A`
+  generated in degree one and $`n > 0`, $`\mathcal{O}(n)` is relatively ample exactly when $`p` is
+  quasi-compact.
+* {forward (full := CategoryTheory.CommMon.isRelativelyAmple_relativeProjTwistingSheaf_of_isGeneratedInDegreeOne_of_isFiniteType)}`isRelativelyAmple_relativeProjTwistingSheaf_of_isGeneratedInDegreeOne_of_isFiniteType`:
+  for $`A` generated in degree one with $`A_1` of finite type, every positive twist is relatively
+  ample.
 
 ## References
 
-* The Stacks Project, *Morphisms of Schemes*, Section *Relatively ample sheaves*.
-* A. Grothendieck, *EGA II*, Section 4.6.
+* The Stacks Project, _Morphisms of Schemes_, Section _Relatively ample sheaves_.
+* A. Grothendieck, _EGA II_, Section 4.6.
 -/
 
 public section
@@ -57,11 +64,12 @@ universe u
 
 variable {X : Scheme.{u}} (A : CommMon (GradedObject ℕ X.Modules)) [∀ n, (A.X n).IsQuasicoherent]
 
-/-- **Positive twists of a relative `Proj` are relatively ample exactly when it is quasi-compact
-over the base.** If, over every affine open `U` of `X`, the standard opens `D₊(f)` of the elements
-`f` of degree one cover the chart `Proj (⨁ n, Γ(Aₙ, U))`, then for `n > 0` the twisting sheaf
-`𝒪(n)` is relatively ample for the structure morphism `Proj_X(A) ⟶ X` if and only if this
-morphism is quasi-compact. -/
+/-- *Positive twists of a relative {name}`Proj` are relatively ample exactly when it is
+quasi-compact over the base.* If, over every affine open $`U` of {name}`X`, the standard opens
+$`D_+(f)` of the elements $`f` of degree one cover the chart
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`, then for $`n > 0` the twisting sheaf
+$`\mathcal{O}(n)` is relatively ample for the structure morphism
+$`\operatorname{Proj}_X(A) \longrightarrow X` if and only if this morphism is quasi-compact. -/
 theorem isRelativelyAmple_relativeProjTwistingSheaf_iff_of_iSup_eq_top
     (h : ∀ U : X.Opens, IsAffineOpen U →
       ⨆ f : A.gradedSectionsGrading U 1, Proj.basicOpen (A.gradedSectionsGrading U) f = ⊤)
@@ -91,10 +99,11 @@ theorem isRelativelyAmple_relativeProjTwistingSheaf_iff_of_iSup_eq_top
   exact Proj.isAmple_twistingSheaf (fun f : 𝒜 1 ↦ (f : ⨁ n, Γ(A.X n, V))) (fun f ↦ f.property)
     hcover (by exact_mod_cast hn)
 
-/-- **For an algebra generated in degree one, the positive twists of its relative `Proj` are
-relatively ample exactly when the relative `Proj` is quasi-compact over the base.** If `A` is
-generated in degree one and `n > 0`, then the twisting sheaf `𝒪(n)` is relatively ample for the
-structure morphism `Proj_X(A) ⟶ X` if and only if this morphism is quasi-compact. -/
+/-- *For an algebra generated in degree one, the positive twists of its relative {name}`Proj` are
+relatively ample exactly when the relative {name}`Proj` is quasi-compact over the base.* If
+{lean}`A` is generated in degree one and $`n > 0`, then the twisting sheaf $`\mathcal{O}(n)` is
+relatively ample for the structure morphism $`\operatorname{Proj}_X(A) \longrightarrow X` if and
+only if this morphism is quasi-compact. -/
 theorem isRelativelyAmple_relativeProjTwistingSheaf_iff (h : A.IsGeneratedInDegreeOne)
     {n : ℤ} (hn : 0 < n) :
     (LineBundleClass.mk ⟨A.relativeProjTwistingSheaf n,
@@ -104,9 +113,10 @@ theorem isRelativelyAmple_relativeProjTwistingSheaf_iff (h : A.IsGeneratedInDegr
     Proj.iSup_basicOpen_eq_top_of_adjoin_eq_top _ (CommMon.isGeneratedInDegreeOne_iff.mp h U hU))
     hn
 
-/-- **Positive twists are relatively ample on the relative `Proj` of an algebra generated by a
-degree-one part of finite type.** If `A` is generated in degree one and `A₁` is of finite type,
-then every twisting sheaf `𝒪(n)` with `n > 0` is relatively ample for `Proj_X(A) ⟶ X`. -/
+/-- *Positive twists are relatively ample on the relative {name}`Proj` of an algebra generated by a
+degree-one part of finite type.* If {lean}`A` is generated in degree one and $`A_1` is of finite
+type, then every twisting sheaf $`\mathcal{O}(n)` with $`n > 0` is relatively ample for
+$`\operatorname{Proj}_X(A) \longrightarrow X`. -/
 theorem isRelativelyAmple_relativeProjTwistingSheaf_of_isGeneratedInDegreeOne_of_isFiniteType
     (h : A.IsGeneratedInDegreeOne) [(A.X 1).IsFiniteType] {n : ℤ} (hn : 0 < n) :
     (LineBundleClass.mk ⟨A.relativeProjTwistingSheaf n,

@@ -15,102 +15,123 @@ import TauCeti.AlgebraicGeometry.Morphisms.Integral.TargetLocal
 import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.UniversalProperty
 import TauCeti.GroupTheory.GroupAction.Closure
 import TauCeti.RingTheory.Invariant.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative invariant quotients by finite groups
 
-Let `A` be a quasi-coherent commutative `𝒪ₓ`-algebra on a scheme `X`, so that `Y = Spec_X(A)` is
-an arbitrary scheme affine over `X`, and let a finite group `G` act on `A` by algebra
-automorphisms `ρ : G →* Aut A`, that is, on `Y` by automorphisms over `X`. This file constructs
-the quotient `Y/G` over `X` by gluing the affine invariant quotients over the affine opens of `X`.
+Let $`A` be a quasi-coherent commutative $`\mathcal{O}_x`-algebra on a scheme $`X`, so that
+$`Y = \operatorname{Spec}_X(A)` is an arbitrary scheme affine over $`X`, and let a finite group $`G`
+act on $`A` by algebra automorphisms $`\rho`, a group homomorphism from $`G` to
+$`\operatorname{Aut}(A)`, that is, on $`Y` by automorphisms over $`X`. This file constructs the
+quotient $`Y/G` over $`X` by gluing the affine invariant quotients over the affine opens of $`X`.
 
-Over each open `U` of `X`, the sections of `A` fixed by every `g : G` form a `Γ(X, U)`-subalgebra
-`CommMon.invariantSections ρ U` of `Γ(A.X, U)`. Over a basic open `X.basicOpen r` of an affine
-open `U`, these invariants are the localization away from `r` of the invariants over `U`: a section
-`x / rⁿ` fixed by every `g` satisfies `rᵐ (g • x - x) = 0` for some `m` depending on `g`, and
-since it suffices to let `g` run over a finite generating set of `G`, a single `m` works for all
-`g`, so that `rᵐ x` is invariant. Hence the presheaf of invariant subalgebras
-`Q = CommMon.invariantSubalgebraPresheaf ρ` is coequifibered, and the affine schemes
-`Spec (CommMon.invariantSections ρ U)` glue, with Mathlib's relative gluing on the small affine
-Zariski site, to its relative spectrum `Q.relativeSpec`, affine over `X`
-(`CommMon.SubalgebraPresheaf.relativeSpec`). The inclusions of the invariants glue to the quotient
-projection `Q.relativeSpecπ : Spec_X(A) ⟶ Q.relativeSpec` over `X`, which is invariant under the
-action of `G` on `Spec_X(A)`.
+Over each open $`U` of $`X`, the sections of $`A` fixed by every $`g : G` form a
+$`\Gamma(X, U)`-subalgebra
+{forward_lean (ns := CategoryTheory)}`CommMon.invariantSections ρ U` of $`\Gamma(A, U)`. Over
+a basic open $`X_r` of an affine open $`U`, these invariants are the localization away from $`r`
+of the invariants over $`U`: a section $`x / r^n` fixed by every $`g` satisfies
+$`r^m (g \cdot x - x) = 0` for some $`m` depending on $`g`, and since it suffices to let $`g` run
+over a finite generating set of $`G`, a single $`m` works for all $`g`, so that $`r^m x` is
+invariant. Hence the presheaf of invariant subalgebras $`Q` =
+{forward_lean (ns := CategoryTheory)}`CommMon.invariantSubalgebraPresheaf ρ` is coequifibered, and
+the affine schemes the spectra of
+{forward_lean (ns := CategoryTheory)}`CommMon.invariantSections ρ U` glue, with Mathlib's relative
+gluing on the small affine Zariski site, to its relative spectrum
+{name}`CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpec` of $`Q`, affine over $`X`
+({name (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpec)}`CommMon.SubalgebraPresheaf.relativeSpec`).
+The inclusions of the invariants glue to the quotient projection
+$`\pi_Q : \operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(Q)` over $`X`, which is
+invariant under the action of $`G` on $`\operatorname{Spec}_X(A)`.
 
-Over every affine open `U` of `X`, the projection is the affine invariant quotient
-`Spec Γ(A.X, U) ⟶ Spec Γ(A.X, U)ᴳ` (`CommMon.SubalgebraPresheaf.isPullback_relativeSpecπ`).
-Since `G` is finite, `Γ(A.X, U)` is integral over its invariants, so the projection is integral
-and surjective, and it is finite when `Spec_X(A)` is of finite type over `X`. Without freeness,
-flatness of the projection can fail; for free actions the projection is finite étale
-(`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Fppf`).
+Over every affine open $`U` of $`X`, the projection is the affine invariant quotient
+$`\operatorname{Spec}(\Gamma(A, U)) \longrightarrow \operatorname{Spec}(\Gamma(A, U)^G)`
+({name (full := CategoryTheory.CommMon.SubalgebraPresheaf.isPullback_relativeSpecπ)}`CommMon.SubalgebraPresheaf.isPullback_relativeSpecπ`).
+Since $`G` is finite, $`\Gamma(A, U)` is integral over its invariants, so the projection is integral
+and surjective, and it is finite when $`\operatorname{Spec}_X(A)` is of finite type over $`X`.
+Without freeness, flatness of the projection can fail; for free actions the projection is finite
+étale ({module -checked}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Fppf`).
 
-The construction needs no hypothesis on `X`, and in particular the quotient of a scheme affine
+The construction needs no hypothesis on $`X`, and in particular the quotient of a scheme affine
 over a non-affine base is obtained without choosing a global invariant affine cover: the
-preimages of the affine opens of `X` form one.
+preimages of the affine opens of $`X` form one.
 
-The projection is a categorical quotient in the category of all schemes: every `G`-invariant
-morphism `f : Spec_X(A) ⟶ Z` to an arbitrary scheme `Z` factors uniquely through it
-(`CommMon.existsUnique_relativeSpecπ_comp_eq`). Over each affine open `U` of `X`, the base change of
-`f` descends by the universal property of the affine invariant quotient,
-`TauCeti.AffineInvariantQuotient.existsUnique_desc_of_finite`. The stalk maps of the projection are
-injective, because they are on each affine chart, so the projection stays an epimorphism after base
-change to every open subscheme of `Spec_X(A)/G`; hence the local descents agree on overlaps and glue
-(`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_of_openCover`).
+The projection is a categorical quotient in the category of all schemes: every $`G`-invariant
+morphism $`f : \operatorname{Spec}_X(A) \longrightarrow Z` to an arbitrary scheme $`Z` factors
+uniquely through it
+({forward (full := CategoryTheory.CommMon.existsUnique_relativeSpecπ_comp_eq)}`CommMon.existsUnique_relativeSpecπ_comp_eq`).
+Over each affine open $`U` of $`X`, the base change of $`f` descends by the universal property of
+the affine invariant quotient, {name}`TauCeti.AffineInvariantQuotient.existsUnique_desc_of_finite`.
+The stalk maps of the projection are injective, because they are on each affine chart, so the
+projection stays an epimorphism after base change to every open subscheme of
+$`\operatorname{Spec}_X(A)/G`; hence the local descents agree on overlaps and glue
+({name}`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_of_openCover`).
 
-The points of the quotient with values in a field are the orbits of `G` on such points of
-`Spec_X(A)`: a point of `Spec_X(A)` with values in a field lies over a single affine open `U` of
-`X`, hence factors through the chart `Spec Γ(A.X, U)`, where this is the affine statement
-`TauCeti.AffineInvariantQuotient.exists_comp_specComap_eq`.
+The points of the quotient with values in a field are the orbits of $`G` on such points of
+$`\operatorname{Spec}_X(A)`: a point of $`\operatorname{Spec}_X(A)` with values in a field lies over
+a single affine open $`U` of $`X`, hence factors through the chart
+$`\operatorname{Spec}(\Gamma(A, U))`, where this is the affine statement
+{name}`TauCeti.AffineInvariantQuotient.exists_comp_specComap_eq`.
 
-The localization statement is a case of `TauCeti.FixedPoints.isLocalization_of_mem_range_iff`,
-which also gives `TauCeti.FixedPoints.isLocalization`, and the gluing is the relative spectrum of
-a presheaf of subalgebras, which also gives the relative spectrum of an equalizer,
-`CommMon.equalizerSubalgebraPresheaf`.
+The localization statement is a case of {name}`TauCeti.FixedPoints.isLocalization_of_mem_range_iff`,
+which also gives {name}`TauCeti.FixedPoints.isLocalization`, and the gluing is the relative spectrum
+of a presheaf of subalgebras, which also gives the relative spectrum of an equalizer,
+{name (full := CategoryTheory.CommMon.equalizerSubalgebraPresheaf)}`CommMon.equalizerSubalgebraPresheaf`.
 
 ## Main definitions
 
-* `CommMon.sectionsAction ρ U`: the action of `G` on `Γ(A.X, U)` by `Γ(X, U)`-algebra
-  automorphisms.
-* `CommMon.sectionsMulSemiringAction ρ U`: the same action as a `MulSemiringAction`, not an
-  instance since it depends on `ρ`.
-* `CommMon.invariantSections ρ U`: the invariant sections over `U`, which are
-  `FixedPoints.subalgebra Γ(X, U) Γ(A.X, U) G` for that action
-  (`CommMon.invariantSections_eq_fixedPoints`).
-* `CommMon.invariantSubalgebraPresheaf ρ`: the presheaf of invariant subalgebras, whose relative
-  spectrum is the relative invariant quotient `Spec_X(A)/G` and whose `relativeSpecπ` is the
+* {forward_lean (ns := CategoryTheory)}`CommMon.sectionsAction ρ U`: the action of $`G` on
+  $`\Gamma(A, U)` by $`\Gamma(X, U)`-algebra automorphisms.
+* {forward_lean (ns := CategoryTheory)}`CommMon.sectionsMulSemiringAction ρ U`: the same action as a
+  {name}`MulSemiringAction`, not an instance since it depends on $`\rho`.
+* {forward_lean (ns := CategoryTheory)}`CommMon.invariantSections ρ U`: the invariant sections over
+  $`U`, which are $`\Gamma(A, U)^G` for that action
+  ({forward (full := CategoryTheory.CommMon.invariantSections_eq_fixedPoints)}`CommMon.invariantSections_eq_fixedPoints`).
+* {forward_lean (ns := CategoryTheory)}`CommMon.invariantSubalgebraPresheaf ρ`: the presheaf of
+  invariant subalgebras, whose relative spectrum is the relative invariant quotient
+  $`\operatorname{Spec}_X(A)/G` and whose
+  {name (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecπ)}`relativeSpecπ` is the
   quotient projection.
-* `CommMon.quotientIsoSpecInvariantSections ρ U`: the identification of the affine invariant
-  quotient of `Γ(A.X, U)` with the spectrum of the invariant sections over `U`.
-* `CommMon.invariantQuotientDesc f hf`: the morphism `Spec_X(A)/G ⟶ Z` induced by a `G`-invariant
-  morphism `f : Spec_X(A) ⟶ Z`.
+* {forward_lean (ns := CategoryTheory)}`CommMon.quotientIsoSpecInvariantSections ρ U`: the
+  identification of the affine invariant quotient of $`\Gamma(A, U)` with the spectrum of the
+  invariant sections over $`U`.
+* {forward (full := CategoryTheory.CommMon.invariantQuotientDesc)}`CommMon.invariantQuotientDesc`
+  applied to $`f` and $`hf`: the morphism $`\operatorname{Spec}_X(A)/G \longrightarrow Z` induced by
+  a $`G`-invariant morphism $`f : \operatorname{Spec}_X(A) \longrightarrow Z`.
 
 ## Main results
 
-* `CommMon.isLocalization_invariantSections_basicOpen`: invariants commute with localization at
-  a basic open of an affine open, so that `CommMon.invariantSubalgebraPresheaf ρ` is coequifibered
-  (`CommMon.isCoequifibered_invariantSubalgebraPresheaf`). Both only need `G` to be finitely
-  generated, and the two results on the projection that follow only that the presheaf is
-  coequifibered.
-* `CommMon.relativeSpecMap_invariantSubalgebraPresheaf_relativeSpecπ`: the projection is
-  `G`-invariant.
-* `CommMon.isPullback_projection_relativeSpecπ`: over an affine open `U` of `X`, the projection
-  restricts to the affine invariant quotient projection of `Γ(A.X, U)`.
-* `CommMon.isIntegral_invariantSections`: the sections are integral over the invariant sections.
+* {forward (full := CategoryTheory.CommMon.isLocalization_invariantSections_basicOpen)}`CommMon.isLocalization_invariantSections_basicOpen`:
+  invariants commute with localization at a basic open of an affine open, so that
+  {forward_lean (ns := CategoryTheory)}`CommMon.invariantSubalgebraPresheaf ρ` is coequifibered
+  ({forward (full := CategoryTheory.CommMon.isCoequifibered_invariantSubalgebraPresheaf)}`CommMon.isCoequifibered_invariantSubalgebraPresheaf`).
+  Both only need $`G` to be finitely generated, and the two results on the projection that follow
+  only that the presheaf is coequifibered.
+* {forward (full := CategoryTheory.CommMon.relativeSpecMap_invariantSubalgebraPresheaf_relativeSpecπ)}`CommMon.relativeSpecMap_invariantSubalgebraPresheaf_relativeSpecπ`:
+  the projection is $`G`-invariant.
+* {forward (full := CategoryTheory.CommMon.isPullback_projection_relativeSpecπ)}`CommMon.isPullback_projection_relativeSpecπ`:
+  over an affine open $`U` of $`X`, the projection restricts to the affine invariant quotient
+  projection of $`\Gamma(A, U)`.
+* {forward (full := CategoryTheory.CommMon.isIntegral_invariantSections)}`CommMon.isIntegral_invariantSections`:
+  the sections are integral over the invariant sections.
 * The projection is integral and surjective, and
-  `CommMon.isFinite_invariantSubalgebraPresheaf_relativeSpecπ`: it is finite when `Spec_X(A)` is
-  locally of finite type over `X`.
-* `CommMon.stalkMap_invariantSubalgebraPresheaf_relativeSpecπ_injective`: the stalk maps of the
-  projection are injective, so the projection is an epimorphism of schemes.
-* `CommMon.existsUnique_relativeSpecπ_comp_eq`: the universal property of the quotient for
-  arbitrary target schemes.
-* `CommMon.exists_comp_relativeSpecMap_eq`: two points of `Spec_X(A)` with values in a field and
-  the same image in the quotient differ by the action of an element of `G`.
+  {forward (full := CategoryTheory.CommMon.isFinite_invariantSubalgebraPresheaf_relativeSpecπ)}`CommMon.isFinite_invariantSubalgebraPresheaf_relativeSpecπ`:
+  it is finite when $`\operatorname{Spec}_X(A)` is locally of finite type over $`X`.
+* {forward (full := CategoryTheory.CommMon.stalkMap_invariantSubalgebraPresheaf_relativeSpecπ_injective)}`CommMon.stalkMap_invariantSubalgebraPresheaf_relativeSpecπ_injective`:
+  the stalk maps of the projection are injective, so the projection is an epimorphism of schemes.
+* {forward (full := CategoryTheory.CommMon.existsUnique_relativeSpecπ_comp_eq)}`CommMon.existsUnique_relativeSpecπ_comp_eq`:
+  the universal property of the quotient for arbitrary target schemes.
+* {forward (full := CategoryTheory.CommMon.exists_comp_relativeSpecMap_eq)}`CommMon.exists_comp_relativeSpecMap_eq`:
+  two points of $`\operatorname{Spec}_X(A)` with values in a field and the same image in the
+  quotient differ by the action of an element of $`G`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §1 (quotients of
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §1 (quotients of
   affine schemes by finite groups).
-* D. Mumford, *Abelian Varieties*, §7, Theorem 1 (quotients by finite groups as categorical
+* D. Mumford, _Abelian Varieties_, §7, Theorem 1 (quotients by finite groups as categorical
   quotients).
 * The Stacks Project, [Tag 01LL](https://stacks.math.columbia.edu/tag/01LL) (relative spectrum
   via gluing).
@@ -131,8 +152,8 @@ variable {X : Scheme.{u}}
 
 variable {A : CommMon X.Modules} {G : Type v} [Group G] (ρ : G →* Aut A)
 
-/-- The action of `G` on the sections of `A` over `U` through `ρ`, by `Γ(X, U)`-algebra
-automorphisms. -/
+/-- The action of {lean}`G` on the sections of {lean}`A` over {lean}`U` through {lean}`ρ`, by
+$`\Gamma(X, U)`-algebra automorphisms. -/
 def sectionsAction (U : X.Opens) : G →* (Γ(A.X, U) ≃ₐ[Γ(X, U)] Γ(A.X, U)) where
   toFun g := sectionsAlgEquiv (ρ g).asIso U
   map_one' := AlgEquiv.ext fun x ↦ by simp
@@ -145,8 +166,9 @@ lemma sectionsAction_apply (U : X.Opens) (g : G) (x : Γ(A.X, U)) :
     sectionsAction ρ U g x = sectionsAlgHom (ρ g).asIso.hom U x :=
   sectionsAlgEquiv_apply _ U x
 
-/-- The action of `G` on the sections of `A` over `U` through `ρ`, as a `MulSemiringAction`.
-It is not an instance, since `ρ` does not occur in the type `Γ(A.X, U)`. -/
+/-- The action of {lean}`G` on the sections of {lean}`A` over {lean}`U` through {lean}`ρ`, as a
+{name}`MulSemiringAction`. It is not an instance, since {lean}`ρ` does not occur in the type
+{lean}`Γ(A.X, U)`. -/
 @[instance_reducible]
 def sectionsMulSemiringAction (U : X.Opens) : MulSemiringAction G Γ(A.X, U) :=
   MulSemiringAction.compHom _ (sectionsAction ρ U)
@@ -157,14 +179,16 @@ lemma sectionsMulSemiringAction_smul (U : X.Opens) (g : G) (x : Γ(A.X, U)) :
     g • x = sectionsAlgHom (ρ g).asIso.hom U x :=
   sectionsAction_apply ρ U g x
 
-/-- The action of `G` on the sections over `U` commutes with the action of `Γ(X, U)`. -/
+/-- The action of {lean}`G` on the sections over {lean}`U` commutes with the action of
+$`\Gamma(X, U)`. -/
 lemma smulCommClass_sectionsMulSemiringAction (U : X.Opens) :
     letI := sectionsMulSemiringAction ρ U
     SMulCommClass G Γ(X, U) Γ(A.X, U) :=
   letI := sectionsMulSemiringAction ρ U
   ⟨fun g r x ↦ by simp only [sectionsMulSemiringAction_smul, map_smul]⟩
 
-/-- The `Γ(X, U)`-subalgebra of sections of `A` over `U` fixed by every element of `G`. -/
+/-- The $`\Gamma(X, U)`-subalgebra of sections of {lean}`A` over {lean}`U` fixed by every element of
+{lean}`G`. -/
 def invariantSections (U : X.Opens) : Subalgebra Γ(X, U) Γ(A.X, U) :=
   ⨅ g, CommMon.equalizerSections (ρ g).asIso.hom (𝟙 A) U
 
@@ -174,8 +198,9 @@ lemma mem_invariantSections {U : X.Opens} {x : Γ(A.X, U)} :
     x ∈ invariantSections ρ U ↔ ∀ g, sectionsAlgHom (ρ g).asIso.hom U x = x := by
   simp [invariantSections]
 
-/-- The invariant sections over `U` are the fixed points of `sectionsMulSemiringAction ρ U`, the
-form in which the affine invariant quotient `AffineInvariantQuotient` is stated. -/
+/-- The invariant sections over {lean}`U` are the fixed points of
+{lean}`sectionsMulSemiringAction ρ U`, the form in which the affine invariant quotient
+of {name}`TauCeti.AffineInvariantQuotient.exists_comp_specComap_eq` and its companions is stated. -/
 lemma invariantSections_eq_fixedPoints (U : X.Opens) :
     letI := sectionsMulSemiringAction ρ U
     haveI := smulCommClass_sectionsMulSemiringAction ρ U
@@ -192,7 +217,7 @@ lemma restrictSections_mem_invariantSections {U V : X.Opens} (i : V ⟶ U) {x : 
   intro g
   rw [sectionsAlgHom_restrictSections, hx g]
 
-/-- The presheaf of subalgebras of invariant sections of `A`. -/
+/-- The presheaf of subalgebras of invariant sections of {lean}`A`. -/
 def invariantSubalgebraPresheaf : A.SubalgebraPresheaf where
   sections := invariantSections ρ
   restrictSections_mem i _ := restrictSections_mem_invariantSections ρ i
@@ -203,9 +228,9 @@ lemma invariantSubalgebraPresheaf_sections (U : X.Opens) :
   (rfl)
 
 open TauCeti.AffineInvariantQuotient in
-/-- The spectrum of the invariant sections over `U`, the chart of the quotient over `U`, is the
-affine invariant quotient of the sections, through the identification of the invariant sections
-with the fixed subalgebra. -/
+/-- The spectrum of the invariant sections over {lean}`U`, the chart of the quotient over {lean}`U`,
+is the affine invariant quotient of the sections, through the identification of the invariant
+sections with the fixed subalgebra. -/
 def quotientIsoSpecInvariantSections (U : X.Opens) :
     letI := sectionsMulSemiringAction ρ U
     quotient Γ(A.X, U) G ≅ Spec (CommRingCat.of ((invariantSubalgebraPresheaf ρ).sections U)) :=
@@ -218,8 +243,9 @@ def quotientIsoSpecInvariantSections (U : X.Opens) :
 
 variable {ρ} in
 open TauCeti.AffineInvariantQuotient in
-/-- `Spec` of the inclusion of the invariant sections over `U` is the affine invariant quotient
-projection of the sections over `U`, up to `quotientIsoSpecInvariantSections`. -/
+/-- {name}`Spec` of the inclusion of the invariant sections over {lean}`U` is the affine invariant
+quotient projection of the sections over {lean}`U`, up to {name}`quotientIsoSpecInvariantSections`.
+-/
 lemma specMap_invariantSections (U : X.Opens) :
     letI := sectionsMulSemiringAction ρ U
     Spec.map (CommRingCat.ofHom
@@ -234,10 +260,11 @@ lemma specMap_invariantSections (U : X.Opens) :
         (invariantSections_eq_fixedPoints ρ U))).toRingEquiv.toCommRingCatIso.hom
     (CommRingCat.ofHom (algebraMap (FixedPoints.subalgebra Γ(X, U) Γ(A.X, U) G) Γ(A.X, U)))
 
-/-- Over the basic open `X.basicOpen r` of an affine open `U`, the invariant sections of `A` are
-the localization away from `r` of those over `U`. This is the counterpart of
-`CommMon.isLocalization_basicOpen` for invariants, and uses that `G` is finitely generated, for
-instance finite: a section is invariant as soon as a finite generating set of `G` fixes it. -/
+/-- Over the basic open {lean}`X.basicOpen r` of an affine open {lean}`U`, the invariant sections of
+{lean}`A` are the localization away from {lean}`r` of those over {lean}`U`. This is the counterpart
+of {name}`CommMon.isLocalization_basicOpen` for invariants, and uses that {lean}`G` is finitely
+generated, for instance finite: a section is invariant as soon as a finite generating set of
+{lean}`G` fixes it. -/
 theorem isLocalization_invariantSections_basicOpen [Group.FG G] [A.X.IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) (r : Γ(X, U)) :
     letI := ((A.restrictSections (homOfLE (X.basicOpen_le r))).restrict
@@ -271,14 +298,15 @@ theorem isLocalization_invariantSections_basicOpen [Group.FG G] [A.X.IsQuasicohe
     Subtype.val_injective (hmem _) (RingHom.coe_restrict_apply (A.restrictSections i) _
       (invariantSections ρ (X.basicOpen r)) fun _ ↦ restrictSections_mem_invariantSections ρ i)
 
-/-- On the affine opens of `X`, the presheaf of invariant sections is coequifibered over the
-structure presheaf: its sections over basic opens are localizations. This needs `G` to be
+/-- On the affine opens of {name}`X`, the presheaf of invariant sections is coequifibered over the
+structure presheaf: its sections over basic opens are localizations. This needs {lean}`G` to be
 finitely generated, for instance finite. -/
 instance isCoequifibered_invariantSubalgebraPresheaf [Group.FG G] [A.X.IsQuasicoherent] :
     (invariantSubalgebraPresheaf ρ).IsCoequifibered :=
   .of_isLocalizationAway fun hU r ↦ isLocalization_invariantSections_basicOpen ρ hU r
 
-/-- The sections of `A` are integral over the invariant sections, since `G` is finite. -/
+/-- The sections of {lean}`A` are integral over the invariant sections, since {lean}`G` is finite.
+-/
 instance isIntegral_invariantSections [Finite G] (U : X.Opens) :
     Algebra.IsIntegral (invariantSections ρ U) Γ(A.X, U) := by
   let _ := sectionsMulSemiringAction ρ U
@@ -289,12 +317,12 @@ instance isIntegral_invariantSections [Finite G] (U : X.Opens) :
 section Coequifibered
 
 /-! The invariance of the projection and its local form hold whenever the presheaf of invariant
-sections is coequifibered, for instance when `G` is finitely generated. -/
+sections is coequifibered, for instance when $`G` is finitely generated. -/
 
 variable [A.X.IsQuasicoherent] [(invariantSubalgebraPresheaf ρ).IsCoequifibered]
 
-/-- The quotient projection `Spec_X(A) ⟶ Spec_X(A)/G` is invariant under the action of `G` on
-`Spec_X(A)`. -/
+/-- The quotient projection $`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(A)/G`
+is invariant under the action of {lean}`G` on $`\operatorname{Spec}_X(A)`. -/
 @[reassoc (attr := simp)]
 lemma relativeSpecMap_invariantSubalgebraPresheaf_relativeSpecπ (g : G) :
     relativeSpecMap (ρ g).asIso.hom ≫ (invariantSubalgebraPresheaf ρ).relativeSpecπ =
@@ -305,8 +333,8 @@ lemma relativeSpecMap_invariantSubalgebraPresheaf_relativeSpecπ (g : G) :
 
 variable {ρ} in
 open TauCeti.AffineInvariantQuotient in
-/-- Over an affine open `U` of `X`, the quotient projection is the affine invariant quotient
-projection of the sections over `U`. -/
+/-- Over an affine open {lean}`U` of {name}`X`, the quotient projection is the affine invariant
+quotient projection of the sections over {lean}`U`. -/
 lemma isPullback_projection_relativeSpecπ (U : X.AffineZariskiSite) :
     letI := sectionsMulSemiringAction ρ U.toOpens
     IsPullback (projection Γ(A.X, U.toOpens) G ≫ (quotientIsoSpecInvariantSections ρ U.toOpens).hom)
@@ -333,7 +361,8 @@ instance : Surjective (invariantSubalgebraPresheaf ρ).relativeSpecπ := by
   have := isIntegral_invariantSections ρ U.val
   exact ⟨Algebra.IsIntegral.comap_surjective (invariantSections ρ U.val) Γ(A.X, U.val)⟩
 
-/-- The quotient projection is finite when `Spec_X(A)` is locally of finite type over `X`. -/
+/-- The quotient projection is finite when $`\operatorname{Spec}_X(A)` is locally of finite type
+over {name}`X`. -/
 instance isFinite_invariantSubalgebraPresheaf_relativeSpecπ
     [LocallyOfFiniteType A.relativeSpecToBase] :
     IsFinite (invariantSubalgebraPresheaf ρ).relativeSpecπ := by
@@ -352,8 +381,8 @@ variable {ρ}
 
 omit [Finite G] in
 open TauCeti.AffineInvariantQuotient in
-/-- On an affine chart, the action of `g` on `Spec_X(A)` is the action on the spectrum of the
-sections. -/
+/-- On an affine chart, the action of {lean}`g` on $`\operatorname{Spec}_X(A)` is the action on the
+spectrum of the sections. -/
 lemma specComap_relativeSpecCover_f (U : X.AffineZariskiSite) (g : G) :
     letI := sectionsMulSemiringAction ρ U.toOpens
     specComap Γ(A.X, U.toOpens) G g ≫ A.relativeSpecCover.f U =
@@ -365,9 +394,9 @@ lemma specComap_relativeSpecCover_f (U : X.AffineZariskiSite) (g : G) :
   exact sectionsMulSemiringAction_smul ρ U.toOpens g x
 
 open TauCeti.AffineInvariantQuotient in
-/-- **Points of the relative invariant quotient are orbits.** Two morphisms from the spectrum of a
-field to `Spec_X(A)` with the same image in `Spec_X(A)/G` differ by the action of an element of
-`G`. -/
+/-- *Points of the relative invariant quotient are orbits.* Two morphisms from the spectrum of a
+field to $`\operatorname{Spec}_X(A)` with the same image in $`\operatorname{Spec}_X(A)/G` differ by
+the action of an element of {lean}`G`. -/
 theorem exists_comp_relativeSpecMap_eq {K : Type u} [Field K]
     {x₁ x₂ : Spec (CommRingCat.of K) ⟶ A.relativeSpec}
     (h : x₁ ≫ (invariantSubalgebraPresheaf ρ).relativeSpecπ =
@@ -420,7 +449,8 @@ theorem exists_comp_relativeSpecMap_eq {K : Type u} [Field K]
     ← Category.assoc]
   exact (congrArg (· ≫ ι) hg).trans (IsOpenImmersion.lift_fac _ _ _)
 
-/-- The stalk maps of the quotient projection `Spec_X(A) ⟶ Spec_X(A)/G` are injective. -/
+/-- The stalk maps of the quotient projection
+$`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(A)/G` are injective. -/
 theorem stalkMap_invariantSubalgebraPresheaf_relativeSpecπ_injective (x : A.relativeSpec) :
     Function.Injective ((invariantSubalgebraPresheaf ρ).relativeSpecπ.stalkMap x) := by
   have hP := RingHom.injective_respectsIso
@@ -434,7 +464,8 @@ theorem stalkMap_invariantSubalgebraPresheaf_relativeSpecπ_injective (x : A.rel
   exact MorphismProperty.RespectsIso.postcomp _ _ _
     (TauCeti.AffineInvariantQuotient.stalkMap_projection_injective _ G)
 
-/-- The quotient projection `Spec_X(A) ⟶ Spec_X(A)/G` is an epimorphism of schemes. -/
+/-- The quotient projection $`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(A)/G`
+is an epimorphism of schemes. -/
 instance : Epi (invariantSubalgebraPresheaf ρ).relativeSpecπ :=
   Scheme.Hom.epi_of_surjective_of_stalkMap_injective _
     stalkMap_invariantSubalgebraPresheaf_relativeSpecπ_injective
@@ -473,8 +504,8 @@ private theorem exists_relativeSpecπ_comp_eq {Z : Scheme.{u}} (f : A.relativeSp
       stalkMap_invariantSubalgebraPresheaf_relativeSpecπ_injective)
     (invariantSubalgebraPresheaf ρ).relativeSpecCover f u hu
 
-/-- The morphism `Spec_X(A)/G ⟶ Z` induced by a `G`-invariant morphism `Spec_X(A) ⟶ Z` to an
-arbitrary scheme. -/
+/-- The morphism $`\operatorname{Spec}_X(A)/G \longrightarrow Z` induced by a {lean}`G`-invariant
+morphism $`\operatorname{Spec}_X(A) \longrightarrow Z` to an arbitrary scheme. -/
 def invariantQuotientDesc {Z : Scheme.{u}} (f : A.relativeSpec ⟶ Z)
     (hf : ∀ g : G, relativeSpecMap (ρ g).asIso.hom ≫ f = f) :
     (invariantSubalgebraPresheaf ρ).relativeSpec ⟶ Z :=
@@ -487,8 +518,8 @@ lemma relativeSpecπ_invariantQuotientDesc {Z : Scheme.{u}} (f : A.relativeSpec 
     (invariantSubalgebraPresheaf ρ).relativeSpecπ ≫ invariantQuotientDesc f hf = f :=
   (exists_relativeSpecπ_comp_eq f hf).choose_spec
 
-/-- Morphisms from the quotient `Spec_X(A)/G` to an arbitrary scheme are determined by their
-composition with the quotient projection. -/
+/-- Morphisms from the quotient $`\operatorname{Spec}_X(A)/G` to an arbitrary scheme are determined
+by their composition with the quotient projection. -/
 @[ext]
 lemma invariantQuotient_hom_ext {Z : Scheme.{u}}
     {h₁ h₂ : (invariantSubalgebraPresheaf ρ).relativeSpec ⟶ Z}
@@ -496,9 +527,10 @@ lemma invariantQuotient_hom_ext {Z : Scheme.{u}}
       (invariantSubalgebraPresheaf ρ).relativeSpecπ ≫ h₂) : h₁ = h₂ :=
   (cancel_epi _).mp e
 
-/-- **The universal property of the relative invariant quotient by a finite group.** Every
-`G`-invariant morphism from `Spec_X(A)` to an arbitrary scheme factors uniquely through the
-quotient projection `Spec_X(A) ⟶ Spec_X(A)/G`. -/
+/-- *The universal property of the relative invariant quotient by a finite group.* Every
+{lean}`G`-invariant morphism from $`\operatorname{Spec}_X(A)` to an arbitrary scheme factors
+uniquely through the quotient projection
+$`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(A)/G`. -/
 theorem existsUnique_relativeSpecπ_comp_eq {Z : Scheme.{u}} (f : A.relativeSpec ⟶ Z)
     (hf : ∀ g : G, relativeSpecMap (ρ g).asIso.hom ≫ f = f) :
     ∃! h, (invariantSubalgebraPresheaf ρ).relativeSpecπ ≫ h = f :=

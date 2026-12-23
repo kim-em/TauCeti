@@ -10,25 +10,29 @@ public import Mathlib.CategoryTheory.Sites.Over
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 public import TauCeti.Topology.Sheaves.Adapted
 import TauCeti.AlgebraicGeometry.Sites.Big.Zariski.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A big Zariski sheaf is the limit of its values on affine opens
 
-Let `S` be a scheme and `F` a sheaf of sets on the big Zariski site `Over S`. For a scheme `X` over
-`S`, the opens `U` of `X`, as schemes over `S` through `X`, form a presheaf `U ↦ F(U)` on the
-topological space of `X`, and this presheaf is a sheaf. As the affine opens of `X` form a basis of
-its topology, `F(X)` is therefore the limit of the values `F(U)` over the poset of affine opens `U`
-of `X`, with the restriction maps along the inclusions `U ⟶ X` as projections. This index poset
-is small, unlike the category of all affine schemes over `X`.
+Let $`S` be a scheme and $`F` a sheaf of sets on the big Zariski site {name}`CategoryTheory.Over`
+$`S`. For a scheme $`X` over $`S`, the opens $`U` of $`X`, as schemes over $`S` through $`X`, form a
+presheaf $`U \mapsto F(U)` on the topological space of $`X`, and this presheaf is a sheaf. As the
+affine opens of $`X` form a basis of its topology, $`F(X)` is therefore the limit of the values
+$`F(U)` over the poset of affine opens $`U` of $`X`, with the restriction maps along the inclusions
+$`U \longrightarrow X` as projections. This index poset is small, unlike the category of all affine
+schemes over $`X`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.overOpensFunctor`: the opens of `X` as schemes over `S`.
-* `AlgebraicGeometry.Scheme.isSheaf_overOpensFunctor_op_comp`: a big Zariski sheaf restricts to
-  a sheaf on the opens of `X`.
-* `AlgebraicGeometry.Scheme.affineOpensCone`,
-  `AlgebraicGeometry.Scheme.isLimitAffineOpensCone`: `F(X)` is the limit of the `F(U)` over the
-  affine opens `U` of `X`.
+* {forward}`AlgebraicGeometry.Scheme.overOpensFunctor`: the opens of $`X` as schemes over $`S`.
+* {forward}`AlgebraicGeometry.Scheme.isSheaf_overOpensFunctor_op_comp`: a big Zariski sheaf
+  restricts to a sheaf on the opens of $`X`.
+* {forward}`AlgebraicGeometry.Scheme.affineOpensCone`,
+  {forward}`AlgebraicGeometry.Scheme.isLimitAffineOpensCone`: $`F(X)` is the limit of the $`F(U)`
+  over the affine opens $`U` of $`X`.
 -/
 
 public section
@@ -41,17 +45,18 @@ namespace AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}} (X : Over S)
 
-/-- The opens `U` of a scheme `X` over `S`, as schemes over `S` through the inclusion
-`U ⟶ X`, with the inclusions of opens as morphisms: Mathlib's `Scheme.restrictFunctor` followed by
-composition with the structure morphism of `X`. -/
+/-- The opens $`U` of a scheme {lean}`X` over {lean}`S`, as schemes over {lean}`S` through the
+inclusion $`U \longrightarrow X`, with the inclusions of opens as morphisms: Mathlib's
+{name}`Scheme.restrictFunctor` followed by composition with the structure morphism of {lean}`X`. -/
 @[expose, implicit_reducible, simps! obj_left obj_hom map_left]
 noncomputable def overOpensFunctor : X.left.Opens ⥤ Over S :=
   X.left.restrictFunctor ⋙ Over.map X.hom
 
 variable {X}
 
-/-- Two morphisms into opens `U` and `V` of `X` that agree as morphisms into an open `W` containing
-both factor through `U ⊓ V`, which is the pullback of `U` and `V` over `W`. -/
+/-- Two morphisms into opens {lean}`U` and {lean}`V` of {lean}`X` that agree as morphisms into an
+open {lean}`W` containing both factor through $`U \sqcap V`, which is the pullback of {lean}`U` and
+{lean}`V` over {lean}`W`. -/
 theorem exists_overOpensFunctor_inf {Z : Over S} {U V W : X.left.Opens} (hU : U ≤ W) (hV : V ≤ W)
     (a : Z ⟶ (overOpensFunctor X).obj U) (b : Z ⟶ (overOpensFunctor X).obj V)
     (h : a ≫ (overOpensFunctor X).map (homOfLE hU) = b ≫ (overOpensFunctor X).map (homOfLE hV)) :
@@ -69,8 +74,9 @@ theorem exists_overOpensFunctor_inf {Z : Over S} {U V W : X.left.Opens} (hU : U 
 
 variable (X)
 
-/-- **A big Zariski sheaf restricts to a sheaf on the opens of `X`.** For a Zariski sheaf `F` on
-schemes over `S`, the presheaf `U ↦ F(U)` on the topological space of `X` is a sheaf. -/
+/-- *A big Zariski sheaf restricts to a sheaf on the opens of {lean}`X`.* For a Zariski sheaf
+{lean}`F` on schemes over {lean}`S`, the presheaf $`U \mapsto F(U)` on the topological space of
+{lean}`X` is a sheaf. -/
 theorem isSheaf_overOpensFunctor_op_comp (F : Sheaf (zariskiTopology.over S) (Type w)) :
     TopCat.Presheaf.IsSheaf ((overOpensFunctor X).op ⋙ F.obj) := by
   let : (overOpensFunctor X).IsContinuous (Opens.grothendieckTopology X.left)
@@ -80,15 +86,15 @@ theorem isSheaf_overOpensFunctor_op_comp (F : Sheaf (zariskiTopology.over S) (Ty
   exact (((overOpensFunctor X).sheafPushforwardContinuous (Type w)
     (Opens.grothendieckTopology X.left) (zariskiTopology.over S)).obj F).property
 
-/-- The affine opens of `X`, as schemes over `S`: the inclusion of the affine opens into all opens,
-followed by `overOpensFunctor X`. -/
+/-- The affine opens of {lean}`X`, as schemes over {lean}`S`: the inclusion of the affine opens into
+all opens, followed by {lean}`overOpensFunctor X`. -/
 @[expose, implicit_reducible, simps! obj_left obj_hom map_left]
 noncomputable def affineOpensFunctor : X.left.affineOpens ⥤ Over S :=
   (Subtype.val_monotone (· ∈ X.left.affineOpens)).functor ⋙ overOpensFunctor X
 
-/-- The cone over the values `F(U)` on the affine opens `U` of `X` with apex `F(X)`, whose
-projections are the restriction maps along the inclusions `U ⟶ X`. It is a limit cone when `F` is
-a Zariski sheaf (`isLimitAffineOpensCone`). -/
+/-- The cone over the values $`F(U)` on the affine opens $`U` of {lean}`X` with apex $`F(X)`, whose
+projections are the restriction maps along the inclusions $`U \longrightarrow X`. It is a limit cone
+when {lean}`F` is a Zariski sheaf ({forward}`isLimitAffineOpensCone`). -/
 @[expose, simps pt]
 noncomputable def affineOpensCone (F : (Over S)ᵒᵖ ⥤ Type w) :
     Cone ((affineOpensFunctor X).op ⋙ F) where
@@ -102,22 +108,23 @@ noncomputable def affineOpensCone (F : (Over S)ᵒᵖ ⥤ Type w) :
         ext1
         exact (Scheme.homOfLE_ι X.left (leOfHom f.unop)).symm }
 
-/-- The projection of `affineOpensCone` at `U` is restriction along the inclusion `U ⟶ X`. -/
+/-- The projection of {name}`affineOpensCone` at {lean}`U` is restriction along the inclusion
+$`U \longrightarrow X`. -/
 @[simp]
 theorem affineOpensCone_π_app (F : (Over S)ᵒᵖ ⥤ Type w) (U : X.left.affineOpensᵒᵖ) :
     (affineOpensCone X F).π.app U =
       F.map (Over.homMk U.unop.val.ι : (affineOpensFunctor X).obj U.unop ⟶ X).op :=
   (rfl)
 
-/-- `X` is the open `⊤` of `X`, as a scheme over `S`. -/
+/-- {lean}`X` is the open {lean}`(⊤ : X.left.Opens)` of {lean}`X`, as a scheme over {lean}`S`. -/
 @[expose, simps! hom_left inv_left]
 noncomputable def overOpensFunctorTopIso : X ≅ (overOpensFunctor X).obj ⊤ :=
   Over.isoMk X.left.topIso.symm (Scheme.toIso_inv_ι_assoc X.left X.hom)
 
-/-- **A big Zariski sheaf is the limit of its values on affine opens.** For a Zariski sheaf `F` on
-schemes over `S` and a scheme `X` over `S`, the restriction maps along the inclusions `U ⟶ X` of
-the affine opens of `X` exhibit `F(X)` as the limit of the `F(U)` over the poset of affine opens
-`U` of `X`. -/
+/-- *A big Zariski sheaf is the limit of its values on affine opens.* For a Zariski sheaf {lean}`F`
+on schemes over {lean}`S` and a scheme {lean}`X` over {lean}`S`, the restriction maps along the
+inclusions $`U \longrightarrow X` of the affine opens of {lean}`X` exhibit $`F(X)` as the limit of
+the $`F(U)` over the poset of affine opens $`U` of {lean}`X`. -/
 noncomputable def isLimitAffineOpensCone (F : Sheaf (zariskiTopology.over S) (Type w)) :
     IsLimit (affineOpensCone X F.obj) := by
   have h := ((isSheaf_overOpensFunctor_op_comp X F).isAdapted

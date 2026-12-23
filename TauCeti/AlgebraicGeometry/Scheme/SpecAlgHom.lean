@@ -6,42 +6,61 @@ Authors: The Tau Ceti contributors, Richard Eager
 module
 
 public import Mathlib.AlgebraicGeometry.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectrum of ring and algebra homomorphisms
 
-For a ring map `f : R ⟶ S`, the map `Spec.map f` on global functions is `f`, up to the
-isomorphisms `AlgebraicGeometry.Scheme.ΓSpecIso` between the global functions of `Spec R` and `R`.
-This is Mathlib's naturality square `AlgebraicGeometry.Scheme.ΓSpecIso_naturality` solved for
-`(Spec.map f).appTop`. It transfers properties of `f` to `(Spec.map f).appTop`.
+For a ring map $`f : R \longrightarrow S`, the map
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map f` on global functions is $`f`, up to
+the isomorphisms {name}`AlgebraicGeometry.Scheme.ΓSpecIso` between the global functions of
+$`\operatorname{Spec} R` and $`R`. This is Mathlib's naturality square
+{name}`AlgebraicGeometry.Scheme.ΓSpecIso_naturality` solved for
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`(Spec.map f).appTop`. It transfers properties of
+$`f` to {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`(Spec.map f).appTop`.
 
-For commutative `R`-algebras `A` and `B`, an `R`-algebra homomorphism `f : A →ₐ[R] B` commutes with
-the structure maps, `f ∘ algebraMap R A = algebraMap R B`. Hence `Spec f : Spec B ⟶ Spec A`
-commutes with the structure morphisms to `Spec R`. In particular, for a scalar tower `R → S → T`
-the structure morphisms `Spec T ⟶ Spec S ⟶ Spec R` compose to `Spec T ⟶ Spec R`. Hence, for a
-morphism `X ⟶ Y` over `Spec R`, an `A`-point of `Y` over `Spec R` and an `A`-algebra `B` whose
-`R`-algebra structure is compatible with `R → A → B`, every lift `Spec B ⟶ X` of the induced
-`B`-point lies over `Spec R` through `Spec.algebraMap R B`.
+For commutative $`R`-algebras $`A` and $`B`, an $`R`-algebra homomorphism $`f : A \to B` commutes
+with the structure maps,
+$`f \circ \operatorname{algebraMap}(R, A) = \operatorname{algebraMap}(R, B)`. Hence
+$`\operatorname{Spec} f : \operatorname{Spec} B \longrightarrow \operatorname{Spec} A` commutes with
+the structure morphisms to $`\operatorname{Spec} R`. In particular, for a scalar tower
+$`R \to S \to T` the structure morphisms
+$`\operatorname{Spec} T \longrightarrow \operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+compose to $`\operatorname{Spec} T \longrightarrow \operatorname{Spec} R`. Hence, for a morphism
+$`X \longrightarrow Y` over $`\operatorname{Spec} R`, an $`A`-point of $`Y` over
+$`\operatorname{Spec} R` and an $`A`-algebra $`B` whose $`R`-algebra structure is compatible with
+$`R \to A \to B`, every lift $`\operatorname{Spec} B \longrightarrow X` of the induced $`B`-point
+lies over $`\operatorname{Spec} R` through $`\operatorname{Spec}(\operatorname{algebraMap}(R, B))`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Spec.map_appTop`: `(Spec.map f).appTop` is `f` conjugated by `ΓSpecIso`.
-* `AlgebraicGeometry.Spec.map_appTop_ΓSpecIso_inv`: this map evaluates on the section
-  corresponding to `x` as the section corresponding to `f x`.
-* `AlgebraicGeometry.Scheme.Hom.appTop_ΓSpecIso_inv_algebraMap`: pulling back a section
+* {forward}`AlgebraicGeometry.Spec.map_appTop`:
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`(Spec.map f).appTop` is $`f` conjugated by
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`ΓSpecIso`.
+* {forward}`AlgebraicGeometry.Spec.map_appTop_ΓSpecIso_inv`: this map evaluates on the section
+  corresponding to $`x` as the section corresponding to $`f(x)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.appTop_ΓSpecIso_inv_algebraMap`: pulling back a section
   obtained from the algebra map is pullback from the base spectrum.
-* `AlgebraicGeometry.Spec.map_appTop_surjective_iff`: `(Spec.map f).appTop` is surjective if and
-  only if `f` is.
-* `AlgebraicGeometry.Spec.map_algHom_comp_map_algebraMap`: `Spec f` followed by the structure
-  morphism `Spec A ⟶ Spec R` is the structure morphism `Spec B ⟶ Spec R`, for any `f` in a type of
-  `R`-algebra homomorphisms (such as `A →ₐ[R] B` or `A ≃ₐ[R] B`).
-* `AlgebraicGeometry.Spec.algebraMap_comp_algebraMap`: for a scalar tower `R → S → T`, the
-  structure morphisms compose, `Spec T ⟶ Spec S ⟶ Spec R` is `Spec T ⟶ Spec R`.
-* `AlgebraicGeometry.Spec.comp_hom_eq_algebraMap_of_comp_eq`: over an `A`-algebra `B` with a
-  compatible `R`-algebra structure, a lift of an `A`-point through a morphism over `Spec R` lies
-  over `Spec R` through `Spec.algebraMap R B`.
+* {forward}`AlgebraicGeometry.Spec.map_appTop_surjective_iff`:
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`(Spec.map f).appTop` is surjective if and only
+  if $`f` is.
+* {forward}`AlgebraicGeometry.Spec.map_algHom_comp_map_algebraMap`: $`\operatorname{Spec} f`
+  followed by the structure morphism $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`
+  is the structure morphism $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} R`, for any
+  $`f` in a type of $`R`-algebra homomorphisms (such as $`R`-algebra homomorphisms $`A \to B` or
+  $`R`-algebra isomorphisms $`A \simeq B`).
+* {forward}`AlgebraicGeometry.Spec.algebraMap_comp_algebraMap`: for a scalar tower $`R \to S \to T`,
+  the structure morphisms compose,
+  $`\operatorname{Spec} T \longrightarrow \operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+  is $`\operatorname{Spec} T \longrightarrow \operatorname{Spec} R`.
+* {forward}`AlgebraicGeometry.Spec.comp_hom_eq_algebraMap_of_comp_eq`: over an $`A`-algebra $`B`
+  with a compatible $`R`-algebra structure, a lift of an $`A`-point through a morphism over
+  $`\operatorname{Spec} R` lies over $`\operatorname{Spec} R` through
+  $`\operatorname{Spec}(\operatorname{algebraMap}(R, B))`.
 
-The lemma on lifts is adapted from Richard Eager's `Grassmannians.Refinement.Family`.
+The lemma on lifts is adapted from Richard Eager's Grassmannians refinement family development.
 -/
 
 public section
@@ -56,7 +75,8 @@ section appTop
 
 variable {R S : CommRingCat.{u}} (f : R ⟶ S)
 
-/-- On global functions, `Spec.map f` is `f` conjugated by the isomorphisms `Scheme.ΓSpecIso`. -/
+/-- On global functions, {lean}`Spec.map f` is {lean}`f` conjugated by the isomorphisms
+{name}`Scheme.ΓSpecIso`. -/
 theorem map_appTop :
     (Spec.map f).appTop = (Scheme.ΓSpecIso R).hom ≫ f ≫ (Scheme.ΓSpecIso S).inv := by
   rw [← Scheme.ΓSpecIso_naturality_assoc, Iso.hom_inv_id, Category.comp_id]
@@ -68,7 +88,7 @@ theorem map_appTop_ΓSpecIso_inv (x : R) :
   simpa only [CommRingCat.comp_apply] using
     (ConcreteCategory.congr_hom (Scheme.ΓSpecIso_inv_naturality f) x).symm
 
-/-- `Spec.map f` is surjective on global functions if and only if `f` is surjective. -/
+/-- {lean}`Spec.map f` is surjective on global functions if and only if {lean}`f` is surjective. -/
 theorem map_appTop_surjective_iff :
     Function.Surjective (Spec.map f).appTop ↔ Function.Surjective f := by
   rw [map_appTop]
@@ -77,9 +97,12 @@ theorem map_appTop_surjective_iff :
 
 end appTop
 
-/-- An `R`-algebra map `f : A → B` gives a morphism `Spec f : Spec B ⟶ Spec A` over `Spec R`. In
-particular, every `σ ∈ Gal(Ω/K)` gives an automorphism `Spec σ` of the geometric point
-`Spec Ω ⟶ Spec K` over `Spec K`. -/
+/-- An {lean}`R`-algebra map $`f : A \to B` gives a morphism
+$`\operatorname{Spec} f : \operatorname{Spec} B \longrightarrow \operatorname{Spec} A` over
+$`\operatorname{Spec} R`. In particular, every $`\sigma \in \operatorname{Gal}(\Omega/K)` gives an
+automorphism $`\operatorname{Spec} \sigma` of the geometric point
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} K` over $`\operatorname{Spec} K`.
+-/
 @[reassoc (attr := simp)]
 theorem map_algHom_comp_map_algebraMap {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra R B] {F : Type*} [FunLike F A B] [AlgHomClass F R A B] (f : F) :
@@ -88,7 +111,7 @@ theorem map_algHom_comp_map_algebraMap {R A B : Type u} [CommRing R] [CommRing A
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   exact congrArg _ (congrArg _ (RingHom.ext (AlgHomClass.commutes f)))
 
-/-- A rational point of an affine scheme over `R` splits its structure morphism. -/
+/-- A rational point of an affine scheme over {lean}`R` splits its structure morphism. -/
 theorem map_algHom_comp_map_algebraMap_self {R A : Type u} [CommRing R] [CommRing A]
     [Algebra R A] (p : A →ₐ[R] R) :
     Spec.map (CommRingCat.ofHom (p : A →+* R)) ≫
@@ -96,18 +119,24 @@ theorem map_algHom_comp_map_algebraMap_self {R A : Type u} [CommRing R] [CommRin
   simpa only [Algebra.algebraMap_self, CommRingCat.ofHom_id,
     Spec.map_id] using Spec.map_algHom_comp_map_algebraMap p
 
-/-- For a scalar tower `R → S → T`, the morphism `Spec T ⟶ Spec S`, followed by
-`Spec S ⟶ Spec R`, is `Spec T ⟶ Spec R`. Applied to fields `K → L → Ω`, this says the geometric
-point `Spec Ω ⟶ Spec L` lies over the geometric point `Spec Ω ⟶ Spec K`. -/
+/-- For a scalar tower $`R \to S \to T`, the morphism
+$`\operatorname{Spec} T \longrightarrow \operatorname{Spec} S`, followed by
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, is
+$`\operatorname{Spec} T \longrightarrow \operatorname{Spec} R`. Applied to fields
+$`K \to L \to \Omega`, this says the geometric point
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} L` lies over the geometric point
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} K`. -/
 @[reassoc (attr := simp)]
 theorem algebraMap_comp_algebraMap (R S T : Type u) [CommRing R] [CommRing S] [CommRing T]
     [Algebra R S] [Algebra S T] [Algebra R T] [IsScalarTower R S T] :
     Spec.algebraMap S T ≫ Spec.algebraMap R S = Spec.algebraMap R T := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
 
-/-- Let `f : X ⟶ Y` be a morphism over `Spec R`, `y` an `A`-point of `Y` over `Spec R`, and `B`
-an `A`-algebra whose `R`-algebra structure is compatible with `R → A → B`. A lift `b` of `y`
-through `f` lies over `Spec R` through the canonical map: `b ≫ X.hom = Spec.algebraMap R B`. -/
+/-- Let $`f : X \longrightarrow Y` be a morphism over $`\operatorname{Spec} R`, {lean}`y` an
+{lean}`A`-point of {lean}`Y` over $`\operatorname{Spec} R`, and {lean}`B` an {lean}`A`-algebra whose
+{lean}`R`-algebra structure is compatible with $`R \to A \to B`. A lift {lean}`b` of {lean}`y`
+through {lean}`f` lies over $`\operatorname{Spec} R` through the canonical map:
+{lean}`b ≫ X.hom = Spec.algebraMap R B`. -/
 theorem comp_hom_eq_algebraMap_of_comp_eq {R A B : Type u} [CommRing R] [CommRing A]
     [CommRing B] [Algebra R A] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
     {X Y : Over (Spec (.of R))} (f : X ⟶ Y) (y : Over.mk (Spec.algebraMap R A) ⟶ Y)

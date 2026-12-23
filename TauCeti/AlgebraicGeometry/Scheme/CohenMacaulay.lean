@@ -12,46 +12,54 @@ public import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 public import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
 public import TauCeti.RingTheory.CohenMacaulay.Ring
 import TauCeti.RingTheory.CohenMacaulay.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cohen–Macaulay schemes and modules
 
-Let `X` be a locally Noetherian scheme. A coherent `𝒪_X`-module `F` is *Cohen–Macaulay* if every
-stalk `F_x` is a Cohen–Macaulay module over the local ring `𝒪_{X,x}`, that is, `F_x = 0` or
-`depth F_x = dim Supp F_x`; and `X` is *Cohen–Macaulay* if `𝒪_X` is (Stacks, Definition 28.8.1
-(02IO)). Equivalently, every local ring `𝒪_{X,x}` is a Cohen–Macaulay ring.
+Let $`X` be a locally Noetherian scheme. A coherent $`\mathcal{O}_X`-module $`F` is _Cohen–Macaulay_
+if every stalk $`F_x` is a Cohen–Macaulay module over the local ring $`\mathcal{O}_{X,x}`, that is,
+$`F_x = 0` or $`\operatorname{depth} F_x = \dim \operatorname{Supp} F_x`; and $`X` is
+_Cohen–Macaulay_ if $`\mathcal{O}_X` is (Stacks, Definition 28.8.1 (02IO)). Equivalently, every
+local ring $`\mathcal{O}_{X,x}` is a Cohen–Macaulay ring.
 
-Since a stalk of an affine open `U` is the localization of `Γ(X, U)` at the corresponding prime,
-Cohen–Macaulayness of `X` can be read off its affine opens: `X` is Cohen–Macaulay exactly when
-every ring of sections `Γ(X, U)` over an affine open is Cohen–Macaulay in the sense of
-`TauCeti.Ring.IsCohenMacaulay`, equivalently Noetherian and satisfying Serre's conditions `(S_n)`
-for every `n`. In particular `Spec R` is Cohen–Macaulay exactly when `R` is Cohen–Macaulay.
-Regular schemes are Cohen–Macaulay, since regular local rings are.
+Since a stalk of an affine open $`U` is the localization of $`\Gamma(X, U)` at the corresponding
+prime, Cohen–Macaulayness of $`X` can be read off its affine opens: $`X` is Cohen–Macaulay exactly
+when every ring of sections $`\Gamma(X, U)` over an affine open is Cohen–Macaulay in the sense of
+{name}`TauCeti.Ring.IsCohenMacaulay`, equivalently Noetherian and satisfying Serre's conditions
+$`(S_n)` for every $`n`. In particular $`\operatorname{Spec} R` is Cohen–Macaulay exactly when $`R`
+is Cohen–Macaulay. Regular schemes are Cohen–Macaulay, since regular local rings are.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Modules.IsCohenMacaulay F`: every stalk of the `𝒪_X`-module `F` is a
-  Cohen–Macaulay module over the local ring.
-* `AlgebraicGeometry.Scheme.IsCohenMacaulay X`: `X` is locally Noetherian and every local ring of
-  `X` is Cohen–Macaulay.
+* {forward_lean}`AlgebraicGeometry.Scheme.Modules.IsCohenMacaulay F`: every stalk of the
+  $`\mathcal{O}_X`-module $`F` is a Cohen–Macaulay module over the local ring.
+* {forward_lean}`AlgebraicGeometry.Scheme.IsCohenMacaulay X`: $`X` is locally Noetherian and every
+  local ring of $`X` is Cohen–Macaulay.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.isCohenMacaulay_stalk_iff_of_isAffineOpen`: the stalk of a
-  quasi-coherent module at a point of an affine open `U` is Cohen–Macaulay exactly when the
-  localization of its sections over `U` is.
-* `AlgebraicGeometry.Scheme.Modules.isCohenMacaulay_tilde_iff`: the module `M~` on `Spec R` is
-  Cohen–Macaulay exactly when every localization `M_p` is.
-* `AlgebraicGeometry.Scheme.isCohenMacaulay_iff_forall_stalk`: the stalkwise characterization.
-* `AlgebraicGeometry.Scheme.isCohenMacaulay_iff_isCohenMacaulay_unit`: `X` is Cohen–Macaulay
-  exactly when it is locally Noetherian and the `𝒪_X`-module `𝒪_X` is Cohen–Macaulay.
-* `AlgebraicGeometry.Scheme.IsCohenMacaulay.of_isOpenImmersion` and
-  `AlgebraicGeometry.Scheme.isCohenMacaulay_iff_openCover`: Cohen–Macaulayness is local.
-* `AlgebraicGeometry.Scheme.isCohenMacaulay_iff_forall_affineOpens`: the affine-open criterion.
-* `AlgebraicGeometry.Scheme.isCohenMacaulay_iff_forall_satisfiesSerreS`: the same criterion with
-  Serre's conditions `(S_n)` for all `n`.
-* `AlgebraicGeometry.Scheme.isCohenMacaulay_Spec_iff`: the affine case.
-* `AlgebraicGeometry.Scheme.IsCohenMacaulay.of_isRegular`: regular schemes are Cohen–Macaulay.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isCohenMacaulay_stalk_iff_of_isAffineOpen`: the stalk
+  of a quasi-coherent module at a point of an affine open $`U` is Cohen–Macaulay exactly when the
+  localization of its sections over $`U` is.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isCohenMacaulay_tilde_iff`: the module $`\widetilde{M}`
+  on $`\operatorname{Spec} R` is Cohen–Macaulay exactly when every localization $`M_p` is.
+* {forward}`AlgebraicGeometry.Scheme.isCohenMacaulay_iff_forall_stalk`: the stalkwise
+  characterization.
+* {forward}`AlgebraicGeometry.Scheme.isCohenMacaulay_iff_isCohenMacaulay_unit`: $`X` is
+  Cohen–Macaulay exactly when it is locally Noetherian and the $`\mathcal{O}_X`-module
+  $`\mathcal{O}_X` is Cohen–Macaulay.
+* {forward}`AlgebraicGeometry.Scheme.IsCohenMacaulay.of_isOpenImmersion` and
+  {forward}`AlgebraicGeometry.Scheme.isCohenMacaulay_iff_openCover`: Cohen–Macaulayness is local.
+* {forward}`AlgebraicGeometry.Scheme.isCohenMacaulay_iff_forall_affineOpens`: the affine-open
+  criterion.
+* {forward}`AlgebraicGeometry.Scheme.isCohenMacaulay_iff_forall_satisfiesSerreS`: the same criterion
+  with Serre's conditions $`(S_n)` for all $`n`.
+* {forward}`AlgebraicGeometry.Scheme.isCohenMacaulay_Spec_iff`: the affine case.
+* {forward}`AlgebraicGeometry.Scheme.IsCohenMacaulay.of_isRegular`: regular schemes are
+  Cohen–Macaulay.
 
 ## References
 
@@ -73,22 +81,22 @@ namespace Modules
 
 variable {X : Scheme.{u}}
 
-/-- An `𝒪_X`-module `F` is *Cohen–Macaulay* if for every point `x` the stalk `F_x` is a
-Cohen–Macaulay module over the local ring `𝒪_{X,x}`: it vanishes, or its depth equals the
-dimension of its support. This is meant for coherent modules on a locally Noetherian scheme.
-Stacks, Definition 28.8.1 (02IO). -/
+/-- An $`\mathcal{O}_X`-module {lean}`F` is _Cohen–Macaulay_ if for every point $`x` the stalk
+$`F_x` is a Cohen–Macaulay module over the local ring $`\mathcal{O}_{X,x}`: it vanishes, or its
+depth equals the dimension of its support. This is meant for coherent modules on a locally
+Noetherian scheme. Stacks, Definition 28.8.1 (02IO). -/
 @[stacks 02IO]
 def IsCohenMacaulay (F : X.Modules) : Prop :=
   ∀ x : X, Module.IsCohenMacaulay (X.presheaf.stalk x) (F.presheaf.stalk x)
 
-/-- Unfolds `AlgebraicGeometry.Scheme.Modules.IsCohenMacaulay`. -/
+/-- Unfolds {name}`AlgebraicGeometry.Scheme.Modules.IsCohenMacaulay`. -/
 theorem isCohenMacaulay_iff (F : X.Modules) :
     F.IsCohenMacaulay ↔ ∀ x : X, Module.IsCohenMacaulay (X.presheaf.stalk x) (F.presheaf.stalk x) :=
   Iff.rfl
 
-/-- Let `F` be a quasi-coherent `𝒪_X`-module and `U` an affine open. The stalk of `F` at a point
-of `U` is Cohen–Macaulay exactly when the localization of `Γ(F, U)` at the corresponding prime of
-`Γ(X, U)` is. -/
+/-- Let {lean}`F` be a quasi-coherent $`\mathcal{O}_X`-module and {lean}`U` an affine open. The
+stalk of {lean}`F` at a point of {lean}`U` is Cohen–Macaulay exactly when the localization of
+$`\Gamma(F, U)` at the corresponding prime of $`\Gamma(X, U)` is. -/
 theorem isCohenMacaulay_stalk_iff_of_isAffineOpen (F : X.Modules) [F.IsQuasicoherent]
     {U : X.Opens} (hU : IsAffineOpen U) (x : U) :
     Module.IsCohenMacaulay (X.presheaf.stalk x) (F.presheaf.stalk x) ↔
@@ -98,9 +106,10 @@ theorem isCohenMacaulay_stalk_iff_of_isAffineOpen (F : X.Modules) [F.IsQuasicohe
   have := F.isLocalizedModule_germₗ x hU
   Module.isCohenMacaulay_iff_of_isLocalizedModule _ (F.germₗ x)
 
-/-- For a module `M` over a ring `R`, the associated `𝒪_{Spec R}`-module `M~` is Cohen–Macaulay
-exactly when every localization `M_p` at a prime is a Cohen–Macaulay `R_p`-module: the stalk of
-`M~` at `p` is `M_p`. -/
+/-- For a module {lean}`M` over a ring {lean}`R`, the associated
+$`\mathcal{O}_{\operatorname{Spec} R}`-module $`\widetilde{M}` is Cohen–Macaulay exactly when every
+localization $`M_p` at a prime is a Cohen–Macaulay $`R_p`-module: the stalk of $`\widetilde{M}` at
+$`p` is $`M_p`. -/
 theorem isCohenMacaulay_tilde_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
     (tilde M).IsCohenMacaulay ↔ ∀ (p : Ideal R) [p.IsPrime],
       Module.IsCohenMacaulay (Localization.AtPrime p) (LocalizedModule p.primeCompl M) := by
@@ -127,9 +136,10 @@ theorem isCohenMacaulay_tilde_iff {R : CommRingCat.{u}} (M : ModuleCat.{u} R) :
 
 end Modules
 
-/-- A scheme `X` is *Cohen–Macaulay* if it is locally Noetherian and every local ring `𝒪_{X,x}`
-is a Cohen–Macaulay ring. By `AlgebraicGeometry.Scheme.isCohenMacaulay_iff_isCohenMacaulay_unit`
-this says that `𝒪_X` is a Cohen–Macaulay `𝒪_X`-module. Stacks, Definition 28.8.1 (02IO). -/
+/-- A scheme {lean}`X` is _Cohen–Macaulay_ if it is locally Noetherian and every local ring
+$`\mathcal{O}_{X,x}` is a Cohen–Macaulay ring. By
+{forward}`AlgebraicGeometry.Scheme.isCohenMacaulay_iff_isCohenMacaulay_unit` this says that
+$`\mathcal{O}_X` is a Cohen–Macaulay $`\mathcal{O}_X`-module. Stacks, Definition 28.8.1 (02IO). -/
 @[stacks 02IO]
 class IsCohenMacaulay (X : Scheme.{u}) : Prop extends IsLocallyNoetherian X where
   isCohenMacaulay_stalk :
@@ -156,8 +166,9 @@ theorem isCohenMacaulay_iff_isCohenMacaulay_unit :
   -- The stalk of `𝒪_X` as an `𝒪_X`-module is free of rank one over `𝒪_{X,x}`.
   exact (Modules.nonempty_linearEquiv_stalk_of_isInvertible F x).some.isCohenMacaulay_iff
 
-/-- An open immersion `f : X ⟶ Y` identifies the local ring of `X` at `x` with the local ring of
-`Y` at `f x`, so one is Cohen–Macaulay exactly when the other is. -/
+/-- An open immersion $`f : X \longrightarrow Y` identifies the local ring of {lean}`X` at {lean}`x`
+with the local ring of {lean}`Y` at {lean}`f x`, so one is Cohen–Macaulay exactly when the other is.
+-/
 theorem isCohenMacaulay_stalk_iff_of_isOpenImmersion {Y : Scheme.{u}} (f : X ⟶ Y)
     [IsOpenImmersion f] (x : X) :
     Module.IsCohenMacaulay (Y.presheaf.stalk (f x)) (Y.presheaf.stalk (f x)) ↔
@@ -186,8 +197,8 @@ theorem isCohenMacaulay_iff_openCover (𝒰 : X.OpenCover) :
   rw [← hy, isCohenMacaulay_stalk_iff_of_isOpenImmersion]
   exact IsCohenMacaulay.isCohenMacaulay_stalk y
 
-/-- Let `U` be an affine open. The local ring of `X` at a point of `U` is Cohen–Macaulay exactly
-when the localization of `Γ(X, U)` at the corresponding prime is. -/
+/-- Let {lean}`U` be an affine open. The local ring of {lean}`X` at a point of {lean}`U` is
+Cohen–Macaulay exactly when the localization of $`\Gamma(X, U)` at the corresponding prime is. -/
 theorem isCohenMacaulay_stalk_iff_of_isAffineOpen {U : X.Opens} (hU : IsAffineOpen U) (x : U) :
     Module.IsCohenMacaulay (X.presheaf.stalk x) (X.presheaf.stalk x) ↔
       Module.IsCohenMacaulay (Localization.AtPrime (hU.primeIdealOf x).asIdeal)
@@ -222,7 +233,7 @@ theorem _root_.AlgebraicGeometry.IsAffineOpen.isCohenMacaulay [X.IsCohenMacaulay
   isCohenMacaulay_iff_forall_affineOpens.mp inferInstance ⟨U, hU⟩
 
 /-- A scheme is Cohen–Macaulay exactly when the ring of sections over every affine open is
-Noetherian and satisfies Serre's condition `(S_n)` for every `n`. -/
+Noetherian and satisfies Serre's condition $`(S_n)` for every $`n`. -/
 theorem isCohenMacaulay_iff_forall_satisfiesSerreS :
     X.IsCohenMacaulay ↔ ∀ U : X.affineOpens, IsNoetherianRing Γ(X, U) ∧
       ∀ n, Module.SatisfiesSerreS n Γ(X, U) Γ(X, U) := by
@@ -231,7 +242,7 @@ theorem isCohenMacaulay_iff_forall_satisfiesSerreS :
     TauCeti.Ring.isCohenMacaulay_iff_forall_satisfiesSerreS.mp h⟩, fun ⟨_, h⟩ ↦
       TauCeti.Ring.isCohenMacaulay_iff_forall_satisfiesSerreS.mpr h⟩
 
-/-- The spectrum of a ring `R` is Cohen–Macaulay exactly when `R` is Cohen–Macaulay. -/
+/-- The spectrum of a ring {lean}`R` is Cohen–Macaulay exactly when {lean}`R` is Cohen–Macaulay. -/
 @[simp 1100]
 theorem isCohenMacaulay_Spec_iff (R : CommRingCat.{u}) :
     (Spec R).IsCohenMacaulay ↔ TauCeti.Ring.IsCohenMacaulay R := by

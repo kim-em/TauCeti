@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.BaseChange
 
 import TauCeti.RingTheory.RingHom.Etale
 
+set_option doc.verso true
+
 /-!
 # Affine étale objects over affine inverse limits
 

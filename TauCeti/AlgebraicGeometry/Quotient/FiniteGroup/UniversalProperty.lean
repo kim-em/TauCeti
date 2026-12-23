@@ -10,55 +10,64 @@ public import TauCeti.RingTheory.Invariant.Localization
 import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.AlgebraicGeometry.Pullbacks
 import TauCeti.AlgebraicGeometry.Morphisms.Epi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of the affine invariant quotient by a finite group
 
-Let a finite group `G` act on a commutative ring `A`. This file shows that the invariant-spectrum
-projection `π : Spec A ⟶ Spec Aᴳ` is a categorical quotient in the category of all schemes: every
-morphism `f : Spec A ⟶ X` to an arbitrary scheme `X` which is invariant under the action of `G`
-factors uniquely through `π`. The case of an affine `X`, where only a monoid action is needed, is
-`TauCeti.AffineInvariantQuotient.existsUnique_desc`.
+Let a finite group $`G` act on a commutative ring $`A`. This file shows that the invariant-spectrum
+projection $`\pi : \operatorname{Spec} A \longrightarrow \operatorname{Spec} A^G` is a categorical
+quotient in the category of all schemes: every morphism
+$`f : \operatorname{Spec} A \longrightarrow X` to an arbitrary scheme $`X` which is invariant under
+the action of $`G` factors uniquely through $`\pi`. The case of an affine $`X`, where only a monoid
+action is needed, is {name}`TauCeti.AffineInvariantQuotient.existsUnique_desc`.
 
-Uniqueness holds because `π` is an epimorphism of schemes: it is surjective, and its stalk maps
-`(Aᴳ)_P → A_Q` are injective (`TauCeti.FixedPoints.localRingHom_injective`).
+Uniqueness holds because $`\pi` is an epimorphism of schemes: it is surjective, and its stalk maps
+$`(A^G)_P \to A_Q` are injective ({name}`TauCeti.FixedPoints.localRingHom_injective`).
 
-For existence, `f` is constant on the fibres of `π`, which are the `G`-orbits, so it descends to a
-continuous map `b : Spec Aᴳ → X` because `π` is a topological quotient map. Cover `Spec Aᴳ` by basic
-opens `D(r)` with `r` invariant and `b(D(r))` inside an affine open `V` of `X`. Over `D(r)`, the
-projection is the affine invariant quotient of the localization `A[1/r]`: invariants commute with
-this localization (`TauCeti.FixedPoints.isLocalization`), so the square formed by
-`Spec A[1/r] ⟶ Spec A`, the two projections and `Spec A[1/r]ᴳ ⟶ Spec Aᴳ` is a pullback square
-(`TauCeti.AffineInvariantQuotient.isPullback_away`). The restriction of `f` to `Spec A[1/r]` lands
-in `V`, so it descends by the affine universal property. The local descents agree on overlaps
-because `π` remains an epimorphism over every open subscheme of `Spec Aᴳ`, and they glue
-(`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_of_openCover`).
+For existence, $`f` is constant on the fibres of $`\pi`, which are the $`G`-orbits, so it descends
+to a continuous map $`b : \operatorname{Spec} A^G \to X` because $`\pi` is a topological quotient
+map. Cover $`\operatorname{Spec} A^G` by basic opens $`D(r)` with $`r` invariant and $`b(D(r))`
+inside an affine open $`V` of $`X`. Over $`D(r)`, the projection is the affine invariant quotient of
+the localization $`A[1/r]`: invariants commute with this localization
+({name}`TauCeti.FixedPoints.isLocalization`), so the square formed by
+$`\operatorname{Spec} A[1/r] \longrightarrow \operatorname{Spec} A`, the two projections and
+$`\operatorname{Spec} A[1/r]^G \longrightarrow \operatorname{Spec} A^G` is a pullback square
+({forward}`TauCeti.AffineInvariantQuotient.isPullback_away`). The restriction of $`f` to
+$`\operatorname{Spec} A[1/r]` lands in $`V`, so it descends by the affine universal property. The
+local descents agree on overlaps because $`\pi` remains an epimorphism over every open subscheme of
+$`\operatorname{Spec} A^G`, and they glue
+({name}`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_of_openCover`).
 
 The construction follows the proof of Mathlib's
-`AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine`, where flat descent plays the
-role of the affine invariant quotient.
+{name (scope := "Mathlib.AlgebraicGeometry.EffectiveEpi")}`AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine`,
+where flat descent plays the role of the affine invariant quotient.
 
 ## Main definitions
 
-* `TauCeti.AffineInvariantQuotient.descOfFinite`: the morphism `Spec Aᴳ ⟶ X` induced by an
-  invariant morphism `Spec A ⟶ X`.
+* {forward}`TauCeti.AffineInvariantQuotient.descOfFinite`: the morphism
+  $`\operatorname{Spec} A^G \longrightarrow X` induced by an invariant morphism
+  $`\operatorname{Spec} A \longrightarrow X`.
 
 ## Main results
 
-* `TauCeti.AffineInvariantQuotient.stalkMap_projection_injective`: the stalk maps of the projection
-  are injective.
-* `TauCeti.AffineInvariantQuotient.instEpiProjection`: the projection is an epimorphism of schemes.
-* `TauCeti.AffineInvariantQuotient.isPullback_away`: over the basic open `D(r)`, the projection is
-  the projection of `A[1/r]`.
-* `TauCeti.AffineInvariantQuotient.hom_ext_of_finite`: morphisms out of the quotient to an
+* {forward}`TauCeti.AffineInvariantQuotient.stalkMap_projection_injective`: the stalk maps of the
+  projection are injective.
+* {forward}`TauCeti.AffineInvariantQuotient.instEpiProjection`: the projection is an epimorphism of
+  schemes.
+* {forward}`TauCeti.AffineInvariantQuotient.isPullback_away`: over the basic open $`D(r)`, the
+  projection is the projection of $`A[1/r]`.
+* {forward}`TauCeti.AffineInvariantQuotient.hom_ext_of_finite`: morphisms out of the quotient to an
   arbitrary scheme are determined by their composition with the projection.
-* `TauCeti.AffineInvariantQuotient.existsUnique_desc_of_finite`: the universal property for
+* {forward}`TauCeti.AffineInvariantQuotient.existsUnique_desc_of_finite`: the universal property for
   arbitrary target schemes.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §1.
-* D. Mumford, *Abelian Varieties*, §7, Theorem 1.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §1.
+* D. Mumford, _Abelian Varieties_, §7, Theorem 1.
 -/
 
 public section
@@ -71,8 +80,8 @@ universe u v
 
 variable (A : Type u) (G : Type v) [CommRing A] [Group G] [MulSemiringAction G A] [Finite G]
 
-/-- The stalk maps `(Aᴳ)_P → A_Q` of the invariant-spectrum projection are injective for a finite
-group action. -/
+/-- The stalk maps $`(A^G)_P \to A_Q` of the invariant-spectrum projection are injective for a
+finite group action. -/
 theorem stalkMap_projection_injective (x : Spec (CommRingCat.of A)) :
     Function.Injective ((projection A G).stalkMap x) := by
   have : x.asIdeal.IsPrime := PrimeSpectrum.isPrime x
@@ -93,9 +102,9 @@ instance instEpiProjection : Epi (projection A G) :=
   Scheme.Hom.epi_of_surjective_of_stalkMap_injective _ (stalkMap_projection_injective A G)
 
 variable {A} in
-/-- Over the basic open `D(r)` of an invariant `r`, the invariant-spectrum projection is the
-projection of the localization `A[1/r]`: the square formed by the two projections and the maps
-induced by `A → A[1/r]` and `Aᴳ → A[1/r]ᴳ` is a pullback square. -/
+/-- Over the basic open $`D(r)` of an invariant {lean}`r`, the invariant-spectrum projection is the
+projection of the localization $`A[1/r]`: the square formed by the two projections and the maps
+induced by $`A \to A[1/r]` and $`A^G \to A[1/r]^G` is a pullback square. -/
 theorem isPullback_away (r : FixedPoints.subring A G) :
     IsPullback (Spec.algebraMap A (Localization (Algebra.algebraMapSubmonoid A (.powers r))))
       (projection (Localization (Algebra.algebraMapSubmonoid A (.powers r))) G) (projection A G)
@@ -112,14 +121,16 @@ theorem isPullback_away (r : FixedPoints.subring A G) :
     rfl (Submonoid.powers r)
 
 variable {A} in
-/-- The map `Spec A[1/r]ᴳ ⟶ Spec Aᴳ` is an open immersion. -/
+/-- The map $`\operatorname{Spec} A[1/r]^G \longrightarrow \operatorname{Spec} A^G` is an open
+immersion. -/
 instance isOpenImmersion_away (r : FixedPoints.subring A G) :
     IsOpenImmersion (Spec.algebraMap (FixedPoints.subring A G)
       (FixedPoints.subring (Localization (Algebra.algebraMapSubmonoid A (.powers r))) G)) :=
   IsOpenImmersion.of_isLocalization r
 
 variable {A} in
-/-- The image of `Spec A[1/r]ᴳ ⟶ Spec Aᴳ` is the basic open `D(r)`. -/
+/-- The image of $`\operatorname{Spec} A[1/r]^G \longrightarrow \operatorname{Spec} A^G` is the
+basic open $`D(r)`. -/
 theorem range_specAlgebraMap_away (r : FixedPoints.subring A G) :
     Set.range (Spec.algebraMap (FixedPoints.subring A G)
       (FixedPoints.subring (Localization (Algebra.algebraMapSubmonoid A (.powers r))) G)) =
@@ -128,7 +139,7 @@ theorem range_specAlgebraMap_away (r : FixedPoints.subring A G) :
 
 omit [Finite G] in
 variable {A G} in
-/-- The map `Spec A[1/r] ⟶ Spec A` is equivariant. -/
+/-- The map $`\operatorname{Spec} A[1/r] \longrightarrow \operatorname{Spec} A` is equivariant. -/
 @[reassoc]
 theorem specComap_comp_specAlgebraMap_away (r : FixedPoints.subring A G) (g : G) :
     specComap (Localization (Algebra.algebraMapSubmonoid A (.powers r))) G g ≫
@@ -157,8 +168,8 @@ private theorem exists_continuousMap_comp_projection {X : Scheme.{u}}
   refine ⟨(isQuotientMap_projection A G).lift _ hfac, fun x ↦ ?_⟩
   exact DFunLike.congr_fun ((isQuotientMap_projection A G).lift_comp _ hfac) x
 
-/-- The local descent of an invariant morphism: over a basic open `D(r)` which the induced
-continuous map sends into an affine open `V`, the base change of `f` descends. -/
+/-- The local descent of an invariant morphism: over a basic open $`D(r)` which the induced
+continuous map sends into an affine open {lean}`V`, the base change of {lean}`f` descends. -/
 private theorem exists_desc_away {X : Scheme.{u}} (f : Spec (CommRingCat.of A) ⟶ X)
     (hf : ∀ g : G, specComap A G g ≫ f = f) (b : C(quotient A G, X))
     (hb : ∀ x, b (projection A G x) = f x) (r : FixedPoints.subring A G) (V : X.affineOpens)
@@ -216,8 +227,9 @@ private theorem exists_projection_comp_eq {X : Scheme.{u}} (f : Spec (CommRingCa
     (fun _ g _ ↦ Scheme.Hom.epi_pullback_snd_of_isOpenImmersion _ g
       (stalkMap_projection_injective A G)) 𝒰 f u hu
 
-/-- The morphism `Spec Aᴳ ⟶ X` induced by a `G`-invariant morphism `Spec A ⟶ X` to an arbitrary
-scheme, for a finite group `G`. -/
+/-- The morphism $`\operatorname{Spec} A^G \longrightarrow X` induced by a {lean}`G`-invariant
+morphism $`\operatorname{Spec} A \longrightarrow X` to an arbitrary scheme, for a finite group
+{lean}`G`. -/
 noncomputable def descOfFinite {X : Scheme.{u}} (f : Spec (CommRingCat.of A) ⟶ X)
     (hf : ∀ g : G, specComap A G g ≫ f = f) : quotient A G ⟶ X :=
   (exists_projection_comp_eq f hf).choose
@@ -236,9 +248,9 @@ theorem projection_descOfFinite {X : Scheme.{u}} (f : Spec (CommRingCat.of A) �
     projection A G ≫ descOfFinite f hf = f :=
   (exists_projection_comp_eq f hf).choose_spec
 
-/-- **The universal property of the affine invariant quotient by a finite group.** Every
-`G`-invariant morphism from `Spec A` to an arbitrary scheme factors uniquely through the
-projection `Spec A ⟶ Spec Aᴳ`. -/
+/-- *The universal property of the affine invariant quotient by a finite group.* Every
+{lean}`G`-invariant morphism from $`\operatorname{Spec} A` to an arbitrary scheme factors uniquely
+through the projection $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} A^G`. -/
 theorem existsUnique_desc_of_finite {X : Scheme.{u}} (f : Spec (CommRingCat.of A) ⟶ X)
     (hf : ∀ g : G, specComap A G g ≫ f = f) :
     ∃! h : quotient A G ⟶ X, projection A G ≫ h = f :=
@@ -252,7 +264,7 @@ theorem descOfFinite_projection {X : Scheme.{u}} (f : quotient A G ⟶ X) :
     descOfFinite (projection A G ≫ f) (fun g ↦ by simp) = f :=
   hom_ext_of_finite (projection_descOfFinite _ _)
 
-/-- For an affine target, `descOfFinite` is the affine descent `desc`. -/
+/-- For an affine target, {name}`descOfFinite` is the affine descent {name}`desc`. -/
 theorem descOfFinite_eq_desc {X : Scheme.{u}} [IsAffine X] (f : Spec (CommRingCat.of A) ⟶ X)
     (hf : ∀ g : G, specComap A G g ≫ f = f) :
     descOfFinite f hf = desc f hf :=

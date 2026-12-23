@@ -8,16 +8,18 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Cocycle.LocalDescent
 public import TauCeti.AlgebraicGeometry.LineBundle.Functoriality
 
+set_option doc.verso true
+
 /-!
 # Fpqc local equality of Picard classes
 
-Let `X ⟶ S` preserve global functions after every base change through `T`. If two line-bundle
-classes on `T ×[S] X` agree over the pullback of an fpqc cover of `T`, then they differ by the
-pullback of a line-bundle class on `T`. Apply descent of the unit cocycle of their quotient to
-prove the claim. No section of `X ⟶ S` is required.
+Let $`X \longrightarrow S` preserve global functions after every base change through $`T`. If two
+line-bundle classes on $`T \times[S] X` agree over the pullback of an fpqc cover of $`T`, then they
+differ by the pullback of a line-bundle class on $`T`. Apply descent of the unit cocycle of their
+quotient to prove the claim. No section of $`X \longrightarrow S` is required.
 
-The proof adapts `AlgebraicGeometry.exists_iso_tensorObj_of_pic_map_eq` from the Jacobian
-formalization.
+The proof adapts the lemma stating that line bundles with equal images in the Picard group are
+isomorphic up to tensoring from the Jacobian formalization.
 -/
 
 public section
@@ -31,8 +33,8 @@ namespace TauCeti.AlgebraicGeometry.LineBundleClass
 variable {S X : Scheme.{u}} (f : X ⟶ S) {T : Over S} {ι : Type*} {U : ι → Over S}
   (g : ∀ i, U i ⟶ T)
 
-/-- If `f` preserves global functions after every base change through `T`, a line-bundle class
-trivial on the pullback of an fpqc cover of `T` comes from a class on `T`. -/
+/-- If {lean}`f` preserves global functions after every base change through {lean}`T`, a line-bundle
+class trivial on the pullback of an fpqc cover of {lean}`T` comes from a class on {lean}`T`. -/
 theorem exists_pullback_eq_of_fpqc_locally_trivial
     (hf : ∀ {Y : Scheme.{u}} (p : Y ⟶ T.left),
       Function.Bijective (Limits.pullback.fst (p ≫ T.hom) f).appTop)
@@ -62,8 +64,9 @@ theorem exists_pullback_eq_of_fpqc_locally_trivial
     eqToIso (QuasicoherentSheaf.pullback_obj_obj p N).symm ≪≫
       (ObjectProperty.ι _).mapIso e⟩
 
-/-- If `f` preserves global functions after every base change through `T`, two line-bundle
-classes that agree on the pullback of an fpqc cover of `T` differ by a pullback from `T`. -/
+/-- If {lean}`f` preserves global functions after every base change through {lean}`T`, two
+line-bundle classes that agree on the pullback of an fpqc cover of {lean}`T` differ by a pullback
+from {lean}`T`. -/
 theorem exists_eq_mul_pullback_of_fpqc_locally_eq
     (hf : ∀ {Y : Scheme.{u}} (p : Y ⟶ T.left),
       Function.Bijective (Limits.pullback.fst (p ≫ T.hom) f).appTop)

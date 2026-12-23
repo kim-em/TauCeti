@@ -13,18 +13,25 @@ public import TauCeti.CategoryTheory.Adjunction.Representable
 public import TauCeti.CategoryTheory.Comma.Over
 public import TauCeti.CategoryTheory.Sites.Over.Basic
 import TauCeti.AlgebraicGeometry.Gluing.Relative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Representability on the big Zariski site is local on the base
 
-Let `S` be a scheme and `F` a presheaf of sets on the category `Over S` of schemes over `S` which
-is a sheaf for the Zariski topology, for instance a sheaf on the big fppf site of `S`. This file
-shows that representability of `F` is local on `S`: if `𝒰` is an open cover of `S` and, for every
-`i`, the restriction `(Over.map (𝒰.f i)).op ⋙ F` of `F` to schemes over `𝒰.X i` is represented
-by a scheme `Y i` over `𝒰.X i`, then `F` is represented by a scheme `X` over `S`
-(`AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`). The structure
-morphism `X ⟶ S` inherits every property local on the target shared by the morphisms
-`Y i ⟶ 𝒰.X i`, such as being affine, quasi-compact or locally of finite type.
+Let $`S` be a scheme and $`F` a presheaf of sets on the category
+{name (full := CategoryTheory.Over)}`Over` $`S` of schemes over $`S` which is a sheaf for the
+Zariski topology, for instance a sheaf on the big fppf site of $`S`. This file shows that
+representability of $`F` is local on $`S`: if $`\mathcal{U}` is an open cover of $`S` and, for every
+$`i`, the restriction
+{forward_lean (ns := CategoryTheory)}`(Over.map ((𝒰 : AlgebraicGeometry.Scheme.OpenCover S).f i)).op.comp (F : Functor _ Type)`
+of $`F` to schemes over $`\mathcal{U}_i` is represented by a scheme $`Y_i` over $`\mathcal{U}_i`,
+then $`F` is represented by a scheme $`X` over $`S`
+({forward}`AlgebraicGeometry.Scheme.OpenCover.exists_hom_mem_nonempty_representableBy`). The
+structure morphism $`X \longrightarrow S` inherits every property local on the target shared by the
+morphisms $`Y_i \longrightarrow \mathcal{U}_i`, such as being affine, quasi-compact or locally of
+finite type.
 
 This extends representability results proved over affine bases to arbitrary bases. For instance,
 a sheaf on the big fppf site which is represented by a scheme affine over the base after a single
@@ -36,19 +43,21 @@ is, and the representing schemes over the affine opens glue by the result of thi
 ## Implementation notes
 
 The gluing is first carried out over a locally directed open cover whose index category is thin,
-such as the cover of `S` by its affine opens. For `i ⟶ j`, the Yoneda lemma gives a morphism
-`Y i ⟶ Y j` over `S` pulling the universal element of `F` over `Y j` back to the one over `Y i`;
-it identifies `Y i` with the part of `Y j` over `𝒰.X i`. So the `Y i` form a relative gluing
-datum (`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`), which glues to a scheme `X` over `S`.
-By the Zariski sheaf property the universal elements glue to an element of `F` over `X`, and
-pulling it back is a bijection from morphisms `T ⟶ X` over `S` to elements of `F` over `T`: the
-inverse glues morphisms from the parts of `T` over the `𝒰.X i` to the pieces `Y i` of `X`. A
-general open cover is refined to the locally directed cover of `S` by the opens contained in the
-image of a member of the cover (`AlgebraicGeometry.Scheme.OpenCover.directedRefinement`). Mathlib's
-`AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable` proves the absolute form, for
-Zariski sheaves on all schemes with a jointly surjective family of representable open
-subfunctors; it does not apply directly to presheaves on `Over S`, whose restrictions to the
-`𝒰.X i` are given here as representations over the smaller bases.
+such as the cover of $`S` by its affine opens. For $`i \longrightarrow j`, the Yoneda lemma gives a
+morphism $`Y i \longrightarrow Y j` over $`S` pulling the universal element of $`F` over $`Y_j` back
+to the one over $`Y_i`; it identifies $`Y_i` with the part of $`Y_j` over $`\mathcal{U}_i`. So the
+$`Y_i` form a relative gluing datum ({name}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`),
+which glues to a scheme $`X` over $`S`. By the Zariski sheaf property the universal elements glue to
+an element of $`F` over $`X`, and pulling it back is a bijection from morphisms
+$`T \longrightarrow X` over $`S` to elements of $`F` over $`T`: the inverse glues morphisms from the
+parts of $`T` over the $`\mathcal{U}_i` to the pieces $`Y_i` of $`X`. A general open cover is
+refined to the locally directed cover of $`S` by the opens contained in the image of a member of the
+cover ({name}`AlgebraicGeometry.Scheme.OpenCover.directedRefinement`). Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.Sites.Representability")}`AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable`
+proves the absolute form, for Zariski sheaves on all schemes with a jointly surjective family of
+representable open subfunctors; it does not apply directly to presheaves on
+{name (full := CategoryTheory.Over)}`Over` $`S`, whose restrictions to the $`\mathcal{U}_i` are
+given here as representations over the smaller bases.
 
 ## References
 
@@ -72,7 +81,8 @@ section Gluing
 variable {𝒰 : S.OpenCover} {Y : ∀ i, Over (𝒰.X i)}
   (e : ∀ i, ((Over.map (𝒰.f i)).op ⋙ F).RepresentableBy (Y i))
 
-/-- The universal element of `F` over the scheme `Y i` representing `F` over `𝒰.X i`. -/
+/-- The universal element of {lean}`F` over the scheme {lean}`Y i` representing {lean}`F` over
+{lean}`𝒰.X i`. -/
 private noncomputable def univ (i : 𝒰.I₀) : F.obj (op ((Over.map (𝒰.f i)).obj (Y i))) :=
   (e i).homEquiv (𝟙 (Y i))
 
@@ -80,8 +90,8 @@ private theorem map_map_univ {i : 𝒰.I₀} {T : Over (𝒰.X i)} (b : T ⟶ Y 
     F.map ((Over.map (𝒰.f i)).map b).op (univ e i) = (e i).homEquiv b :=
   ((e i).homEquiv_eq b).symm
 
-/-- Over a scheme `T` lying over `𝒰.X i`, every element of `F` is pulled back from the universal
-element along a morphism to `Y i`. -/
+/-- Over a scheme {lean}`T` lying over {lean}`𝒰.X i`, every element of {lean}`F` is pulled back from
+the universal element along a morphism to {lean}`Y i`. -/
 private theorem exists_map_univ {i : 𝒰.I₀} {T : Over S} (c : T.left ⟶ 𝒰.X i)
     (hc : c ≫ 𝒰.f i = T.hom) (ζ : F.obj (op T)) :
     ∃ a : T ⟶ (Over.map (𝒰.f i)).obj (Y i), F.map a.op (univ e i) = ζ := by
@@ -90,7 +100,7 @@ private theorem exists_map_univ {i : 𝒰.I₀} {T : Over S} (c : T.left ⟶ �
   simp only [op_comp, F.map_comp_apply, map_map_univ, Equiv.apply_symm_apply]
   exact (F.mapIso ι.op).hom_inv_id_apply ζ
 
-/-- Morphisms to `Y i` are determined by the pullback of the universal element. -/
+/-- Morphisms to {lean}`Y i` are determined by the pullback of the universal element. -/
 private theorem map_univ_injective {i : 𝒰.I₀} {T : Over S}
     {a b : T ⟶ (Over.map (𝒰.f i)).obj (Y i)}
     (h : F.map a.op (univ e i) = F.map b.op (univ e i)) : a = b := by
@@ -112,13 +122,14 @@ private theorem map_univ_injective {i : 𝒰.I₀} {T : Over S}
   have h'' := congrArg CommaMorphism.left ((e i).homEquiv.injective h')
   exact Over.OverMorphism.ext h''
 
-/-- The part of a scheme `T` over `S` lying over `𝒰.X i`, with its inclusion into `T`. -/
+/-- The part of a scheme {lean}`T` over {lean}`S` lying over {lean}`𝒰.X i`, with its inclusion into
+{lean}`T`. -/
 private noncomputable abbrev pieceHom (T : Over S) (i : 𝒰.I₀) :
     Over.mk (pullback.fst T.hom (𝒰.f i) ≫ T.hom) ⟶ T :=
   Over.homMk (pullback.fst T.hom (𝒰.f i))
 
-/-- For an element `ζ` of `F` over `T`, the morphism to `Y i` from the part of `T` over `𝒰.X i`
-corresponding to the restriction of `ζ`. -/
+/-- For an element {lean}`ζ` of {lean}`F` over {lean}`T`, the morphism to {lean}`Y i` from the part
+of {lean}`T` over {lean}`𝒰.X i` corresponding to the restriction of {lean}`ζ`. -/
 private noncomputable def pieceLift {T : Over S} (ζ : F.obj (op T)) (i : 𝒰.I₀) :
     Over.mk (pullback.fst T.hom (𝒰.f i) ≫ T.hom) ⟶ (Over.map (𝒰.f i)).obj (Y i) :=
   (exists_map_univ e (pullback.snd T.hom (𝒰.f i)) pullback.condition.symm
@@ -130,14 +141,15 @@ private theorem map_pieceLift_univ {T : Over S} (ζ : F.obj (op T)) (i : 𝒰.I�
 
 variable [Category* 𝒰.I₀] [𝒰.LocallyDirected]
 
-/-- Over `i ⟶ j`, the scheme `Y i` maps to `Y j` by the morphism pulling back the universal
-element of `Y j` to that of `Y i`. -/
+/-- Over $`i \longrightarrow j`, the scheme {lean}`Y i` maps to {lean}`Y j` by the morphism pulling
+back the universal element of {lean}`Y j` to that of {lean}`Y i`. -/
 private theorem exists_transition {i j : 𝒰.I₀} (hij : i ⟶ j) :
     ∃ a : (Over.map (𝒰.f i)).obj (Y i) ⟶ (Over.map (𝒰.f j)).obj (Y j),
       F.map a.op (univ e j) = univ e i :=
   exists_map_univ e ((Y i).hom ≫ 𝒰.trans hij) (by simp) (univ e i)
 
-/-- The transition morphism `Y i ⟶ Y j` over `S`, for `i ⟶ j`. -/
+/-- The transition morphism $`Y i \longrightarrow Y j` over {lean}`S`, for $`i \longrightarrow j`.
+-/
 private noncomputable def transition {i j : 𝒰.I₀} (hij : i ⟶ j) :
     (Over.map (𝒰.f i)).obj (Y i) ⟶ (Over.map (𝒰.f j)).obj (Y j) :=
   (exists_transition e hij).choose
@@ -159,7 +171,8 @@ private theorem transition_left_comp_hom {i j : 𝒰.I₀} (hij : i ⟶ j) :
   rw [← cancel_mono (𝒰.f j), Category.assoc, Category.assoc, 𝒰.trans_map]
   simpa using Over.w (transition e hij)
 
-/-- Over `i ⟶ j`, the scheme `Y i` is the part of `Y j` over `𝒰.X i`. -/
+/-- Over $`i \longrightarrow j`, the scheme {lean}`Y i` is the part of {lean}`Y j` over
+{lean}`𝒰.X i`. -/
 private theorem isPullback_transition {i j : 𝒰.I₀} (hij : i ⟶ j) :
     IsPullback (transition e hij).left (Y i).hom (Y j).hom (𝒰.trans hij) := by
   -- A cone `(s.fst, s.snd)` is a morphism `s.fst` to `Y j` from the scheme `s.snd` over `𝒰.X i`;
@@ -189,7 +202,7 @@ private theorem isPullback_transition {i j : 𝒰.I₀} (hij : i ⟶ j) :
     exact hm₁)
   exact congr($(this).left)
 
-/-- The schemes `Y i` and the transition morphisms, as a diagram over the index category of the
+/-- The schemes $`Y_i` and the transition morphisms, as a diagram over the index category of the
 cover. -/
 private noncomputable def gluingFunctor : 𝒰.I₀ ⥤ Scheme.{u} where
   obj i := (Y i).left
@@ -197,12 +210,12 @@ private noncomputable def gluingFunctor : 𝒰.I₀ ⥤ Scheme.{u} where
   map_id i := by rw [transition_id]; rfl
   map_comp hij hjk := by rw [transition_comp]; rfl
 
-/-- The structure morphisms `Y i ⟶ 𝒰.X i`, as a natural transformation. -/
+/-- The structure morphisms $`Y_i \longrightarrow \mathcal{U}_i`, as a natural transformation. -/
 private noncomputable def gluingNatTrans : gluingFunctor e ⟶ 𝒰.functorOfLocallyDirected where
   app i := (Y i).hom
   naturality _ _ hij := transition_left_comp_hom e hij
 
-/-- The relative gluing datum of the schemes `Y i`. -/
+/-- The relative gluing datum of the schemes $`Y_i`. -/
 private noncomputable def gluingData : 𝒰.RelativeGluingData where
   functor := gluingFunctor e
   natTrans := gluingNatTrans e
@@ -210,11 +223,11 @@ private noncomputable def gluingData : 𝒰.RelativeGluingData where
 
 variable [Quiver.IsThin 𝒰.I₀] [Small.{u} 𝒰.I₀]
 
-/-- The scheme over `S` glued from the `Y i`. -/
+/-- The scheme over {lean}`S` glued from the $`Y_i`. -/
 private noncomputable def glued : Over S :=
   Over.mk (gluingData e).toBase
 
-/-- The inclusion of `Y i` into the glued scheme, over `S`. -/
+/-- The inclusion of {lean}`Y i` into the glued scheme, over {lean}`S`. -/
 private noncomputable def ιGlued (i : 𝒰.I₀) : (Over.map (𝒰.f i)).obj (Y i) ⟶ glued e :=
   Over.homMk (colimit.ι (gluingData e).functor i) ((gluingData e).ι_toBase i)
 
@@ -227,7 +240,8 @@ private theorem cancel_ιGlued {i : 𝒰.I₀} {T : Over S}
   have : IsOpenImmersion (ιGlued e i).left := (gluingData e).cover.map_prop i
   exact Over.OverMorphism.ext ((cancel_mono (ιGlued e i).left).mp congr($(h).left))
 
-/-- A morphism to the glued scheme from a scheme lying over `𝒰.X i` factors through `Y i`. -/
+/-- A morphism to the glued scheme from a scheme lying over {lean}`𝒰.X i` factors through
+{lean}`Y i`. -/
 private theorem exists_comp_ιGlued {i : 𝒰.I₀} {T : Over S} (c : T.left ⟶ 𝒰.X i)
     (hc : c ≫ 𝒰.f i = T.hom) (g : T ⟶ glued e) :
     ∃ b : T ⟶ (Over.map (𝒰.f i)).obj (Y i), b ≫ ιGlued e i = g := by
@@ -237,8 +251,9 @@ private theorem exists_comp_ιGlued {i : 𝒰.I₀} {T : Over S} (c : T.left ⟶
   exact (Category.assoc _ _ _).symm.trans
     ((congrArg (· ≫ 𝒰.f i) (h.lift_fst c g.left w)).trans hc)
 
-/-- A morphism to `Y i` from a scheme lying over `𝒰.X l`, for `l ⟶ i`, factors through `Y l`,
-and the two morphisms pull back the universal elements to the same element. -/
+/-- A morphism to {lean}`Y i` from a scheme lying over {lean}`𝒰.X l`, for $`l \longrightarrow i`,
+factors through {lean}`Y l`, and the two morphisms pull back the universal elements to the same
+element. -/
 private theorem exists_map_univ_eq_of_hom {i l : 𝒰.I₀} (hli : l ⟶ i) {W : Over S}
     (c : W.left ⟶ 𝒰.X l) (hc : c ≫ 𝒰.f l = W.hom) (z : W ⟶ (Over.map (𝒰.f i)).obj (Y i)) :
     ∃ w : W ⟶ (Over.map (𝒰.f l)).obj (Y l),
@@ -267,8 +282,8 @@ private theorem trans_pieceLift_comp_ιGlued {T : Over S} (ζ : F.obj (op T))
   rw [Category.assoc, Category.assoc, transition_ιGlued] at this
   exact this
 
-/-- The morphism to the glued scheme corresponding to an element of `F`, glued from the
-morphisms `pieceLift` over the parts of `T` lying over the `𝒰.X i`. -/
+/-- The morphism to the glued scheme corresponding to an element of {lean}`F`, glued from the
+morphisms {name}`pieceLift` over the parts of {lean}`T` lying over the $`\mathcal{U}_i`. -/
 private noncomputable def toGlued {T : Over S} (ζ : F.obj (op T)) : T ⟶ glued e :=
   OpenCover.glueMorphismsOverOfLocallyDirected (𝒰.pullback₁ T.hom)
     (fun i ↦ (pieceLift e ζ i ≫ ιGlued e i).left) (trans_pieceLift_comp_ιGlued e ζ)
@@ -282,8 +297,8 @@ private theorem pieceHom_comp_toGlued {T : Over S} (ζ : F.obj (op T)) (i : 𝒰
 variable (hF : Presieve.IsSheaf (zariskiTopology.over S) F)
 include hF
 
-/-- Two morphisms to `Y i` and `Y j` that agree in the glued scheme pull back the universal
-elements to the same element. -/
+/-- Two morphisms to {lean}`Y i` and {lean}`Y j` that agree in the glued scheme pull back the
+universal elements to the same element. -/
 private theorem map_univ_eq_of_comp_ιGlued_eq {Z : Over S} {i j : 𝒰.I₀}
     {z₁ : Z ⟶ (Over.map (𝒰.f i)).obj (Y i)} {z₂ : Z ⟶ (Over.map (𝒰.f j)).obj (Y j)}
     (h : z₁ ≫ ιGlued e i = z₂ ≫ ιGlued e j) :
@@ -314,8 +329,8 @@ private theorem map_univ_eq_of_comp_ιGlued_eq {Z : Over S} {i j : 𝒰.I₀}
   simp only [op_comp, F.map_comp_apply] at hw₁' hw₂'
   rw [← hw₁', ← hw₂', this]
 
-/-- There is an element of `F` over the glued scheme restricting to the universal element over
-each `Y i`. -/
+/-- There is an element of {lean}`F` over the glued scheme restricting to the universal element over
+each $`Y_i`. -/
 private theorem exists_univGlued :
     ∃ ξ : F.obj (op (glued e)), ∀ i, F.map (ιGlued e i).op ξ = univ e i := by
   -- The members of the open cover of the glued scheme by the `Y i` are the morphisms `ιGlued e i`
@@ -325,8 +340,8 @@ private theorem exists_univGlued :
     fun i j Z z₁ z₂ h ↦ map_univ_eq_of_comp_ιGlued_eq e hF h
   exact ⟨ξ, hξ⟩
 
-/-- The glued scheme represents `F`: a morphism `T ⟶ glued e` corresponds to the pullback of
-the glued universal element. -/
+/-- The glued scheme represents {lean}`F`: a morphism $`T \longrightarrow \operatorname{glued}(e)`
+corresponds to the pullback of the glued universal element. -/
 private noncomputable def representableByGlued : F.RepresentableBy (glued e) where
   homEquiv {T} :=
     { toFun g := F.map g.op (exists_univGlued e hF).choose
@@ -364,14 +379,15 @@ private theorem exists_hom_mem_nonempty_representableBy_of_locallyDirected
 
 end Gluing
 
-/-- **Representability on the big Zariski site is local on the base.** Let `F` be a presheaf on
-the category of schemes over `S` which is a sheaf for the Zariski topology, and let `𝒰` be an
-open cover of `S`. If, for every `i`, the restriction of `F` to schemes over `𝒰.X i` is
-represented by a scheme `Y i` over `𝒰.X i`, then `F` is represented by a scheme `X` over `S`.
-Moreover `X ⟶ S` has every property `P` local on the target which all the morphisms
-`Y i ⟶ 𝒰.X i` have; for instance `X` is affine over `S` if every `Y i` is affine over `𝒰.X i`.
-Taking `P = ⊤` gives representability alone. This is the relative form of
-[Stacks, Tag 01JJ](https://stacks.math.columbia.edu/tag/01JJ). -/
+/-- *Representability on the big Zariski site is local on the base.* Let {lean}`F` be a presheaf on
+the category of schemes over {lean}`S` which is a sheaf for the Zariski topology, and let {lean}`𝒰`
+be an open cover of {lean}`S`. If, for every $`i`, the restriction of {lean}`F` to schemes over
+$`\mathcal{U}_i` is represented by a scheme $`Y_i` over $`\mathcal{U}_i`, then {lean}`F` is
+represented by a scheme $`X` over {lean}`S`. Moreover $`X \longrightarrow S` has every property
+{lean}`P` local on the target which all the morphisms $`Y_i \longrightarrow \mathcal{U}_i` have; for
+instance $`X` is affine over {lean}`S` if every $`Y_i` is affine over $`\mathcal{U}_i`. Taking
+$`P = \top` gives representability alone. This is the relative form of [Stacks, Tag
+01JJ](https://stacks.math.columbia.edu/tag/01JJ). -/
 theorem exists_hom_mem_nonempty_representableBy (𝒰 : S.OpenCover)
     (hF : Presieve.IsSheaf (zariskiTopology.over S) F) {Y : ∀ i, Over (𝒰.X i)}
     (e : ∀ i, ((Over.map (𝒰.f i)).op ⋙ F).RepresentableBy (Y i))

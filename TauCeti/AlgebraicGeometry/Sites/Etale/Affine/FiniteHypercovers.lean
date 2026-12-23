@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.Sites.Etale.Covering
 import TauCeti.CategoryTheory.Sites.Hypercover.One
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
 
+set_option doc.verso true
+
 /-!
 # Finite 1-hypercovers of the affine étale site
 

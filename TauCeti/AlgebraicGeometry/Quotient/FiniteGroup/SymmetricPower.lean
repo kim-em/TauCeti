@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Limits.FiberPower
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 
+set_option doc.verso true
+
 /-!
 # Symmetric powers of schemes
 

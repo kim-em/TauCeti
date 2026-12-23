@@ -9,25 +9,29 @@ public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.Presheaf
 public import TauCeti.RingTheory.Affinoid.SupSeminorm
 
 import TauCeti.RingTheory.Affinoid.MaximumModulus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The supremum norm on an affinoid subdomain
 
-For an affinoid subdomain `U` of `Sp B`, the supremum norm of a function on `U` is the supremum
-seminorm of its restriction to the chosen algebra of sections over `U`. Since the classical
-points of that algebra are exactly the points of `U`, this supremum norm is computed at the
-classical points of `U`; for strict bounds this uses the maximum modulus principle.
+For an affinoid subdomain $`U` of $`\operatorname{Sp} B`, the supremum norm of a function on $`U` is
+the supremum seminorm of its restriction to the chosen algebra of sections over $`U`. Since the
+classical points of that algebra are exactly the points of $`U`, this supremum norm is computed at
+the classical points of $`U`; for strict bounds this uses the maximum modulus principle.
 
 ## Main results
 
-* `TauCeti.AffinoidSubdomain.supSeminorm_toSections_lt_iff`: the supremum norm of a function on
-  an affinoid subdomain is less than `r` exactly when its absolute values at the classical points
-  of the subdomain are.
-* `TauCeti.AffinoidSubdomain.supSeminorm_toSections_le_iff`: the same for non-strict bounds.
+* {forward}`TauCeti.AffinoidSubdomain.supSeminorm_toSections_lt_iff`: the supremum norm of a
+  function on an affinoid subdomain is less than $`r` exactly when its absolute values at the
+  classical points of the subdomain are.
+* {forward}`TauCeti.AffinoidSubdomain.supSeminorm_toSections_le_iff`: the same for non-strict
+  bounds.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§6.2.1 and
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§6.2.1 and
   7.2.2.
 -/
 
@@ -42,9 +46,10 @@ universe u
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {B : Type u} [CommRing B] [Algebra K B]
 
-/-- **The supremum norm on an affinoid subdomain is computed at its classical points.** For an
-affinoid subdomain `U` of `Sp B` and `r > 0`, the restriction of `b` to `U` has supremum
-seminorm less than `r` exactly when `|b(y)| < r` at every classical point `y` of `U`. -/
+/-- *The supremum norm on an affinoid subdomain is computed at its classical points.* For an
+affinoid subdomain {lean}`U` of $`\operatorname{Sp} B` and $`r > 0`, the restriction of {lean}`b` to
+{lean}`U` has supremum seminorm less than {lean}`r` exactly when $`|b(y)| < r` at every classical
+point $`y` of {lean}`U`. -/
 theorem supSeminorm_toSections_lt_iff (hB : IsAffinoidAlgebra K B) (U : AffinoidSubdomain K B)
     (b : B) {r : ℝ} (hr : 0 < r) :
     supSeminorm K (U.toSections b) < r ↔ ∀ y ∈ U, pointNorm K y b < r := by
@@ -54,8 +59,9 @@ theorem supSeminorm_toSections_lt_iff (hB : IsAffinoidAlgebra K B) (U : Affinoid
   simp_rw [U.isAffinoidAlgebra.supSeminorm_lt_iff hr, hU, Set.forall_mem_range,
     IsAffinoidAlgebra.pointNorm_maximalSpectrumComap]
 
-/-- For an affinoid subdomain `U` of `Sp B` and `r ≥ 0`, the restriction of `b` to `U` has
-supremum seminorm at most `r` exactly when `|b(y)| ≤ r` at every classical point `y` of `U`. -/
+/-- For an affinoid subdomain {lean}`U` of $`\operatorname{Sp} B` and $`r \ge 0`, the restriction of
+{lean}`b` to {lean}`U` has supremum seminorm at most {lean}`r` exactly when $`|b(y)| \le r` at every
+classical point $`y` of {lean}`U`. -/
 theorem supSeminorm_toSections_le_iff (hB : IsAffinoidAlgebra K B) (U : AffinoidSubdomain K B)
     (b : B) {r : ℝ} (hr : 0 ≤ r) :
     supSeminorm K (U.toSections b) ≤ r ↔ ∀ y ∈ U, pointNorm K y b ≤ r := by

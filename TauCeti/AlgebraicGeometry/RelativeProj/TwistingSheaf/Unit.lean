@@ -6,33 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisting sheaf `𝒪(0)` of a relative `Proj` is the structure sheaf
+# The twisting sheaf $`\mathcal{O}(0)` of a relative $`\operatorname{Proj}` is the structure sheaf
 
-Let `A` be a graded algebra on a scheme `X` with quasi-coherent homogeneous components. The
-twisting sheaf `𝒪(0)` of the relative `Proj` of `A` is glued from the twisting sheaves `𝒪(0)` of
-the charts `Proj (⨁ n, Γ(Aₙ, U))` over the affine opens `U` of `X`
-(`CategoryTheory.CommMon.relativeProjTwistingSheaf`). On each chart, `𝒪(0)` is the structure sheaf
-(`AlgebraicGeometry.Proj.unitIsoTwistingSheafZero`), and these identifications are compatible
-with the transition maps of the charts. They therefore glue to an isomorphism `𝒪 ≅ 𝒪(0)` on the
-relative `Proj`. No hypothesis on `A` (finite generation, generation in degree one) is needed.
+Let $`A` be a graded algebra on a scheme $`X` with quasi-coherent homogeneous components. The
+twisting sheaf $`\mathcal{O}(0)` of the relative $`\operatorname{Proj}` of $`A` is glued from the
+twisting sheaves $`\mathcal{O}(0)` of the charts
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over the affine opens $`U` of $`X`
+({name}`CategoryTheory.CommMon.relativeProjTwistingSheaf`). On each chart, $`\mathcal{O}(0)` is the
+structure sheaf ({name}`AlgebraicGeometry.Proj.unitIsoTwistingSheafZero`), and these identifications
+are compatible with the transition maps of the charts. They therefore glue to an isomorphism
+$`\mathcal{O} \cong \mathcal{O}(0)` on the relative $`\operatorname{Proj}`. No hypothesis on $`A`
+(finite generation, generation in degree one) is needed.
 
 ## Main definitions
 
-* `CategoryTheory.CommMon.relativeProjUnitIsoTwistingSheafZero A`: the isomorphism `𝒪 ≅ 𝒪(0)` on
-  the relative `Proj` of `A`.
+* {forward}`CategoryTheory.CommMon.relativeProjUnitIsoTwistingSheafZero` applied to $`A`: the
+  isomorphism $`\mathcal{O} \cong \mathcal{O}(0)` on the relative $`\operatorname{Proj}` of $`A`.
 
 ## Main results
 
-* `CategoryTheory.CommMon.π_app_relativeProjUnitIsoTwistingSheafZero_hom_app`: on the chart over
-  an affine open `U`, the isomorphism is the restriction of functions to the chart followed by the
-  identification of the structure sheaf of the chart with its `𝒪(0)`.
-* `CategoryTheory.CommMon.colimit_ι_app_relativeProjUnitIsoTwistingSheafZero_inv_app`: the same
-  description of the inverse of the isomorphism in the charts.
-* `CommMon.relativeProjTwistingSheafMul_relativeProjUnitIsoTwistingSheafZero_hom_app`: the
-  section of `𝒪(0)` corresponding to a function `a` multiplies sections of `𝒪(n)` by `a`; in
-  particular the section `1` of `𝒪(0)` is a unit for the multiplication of sections.
+* {forward}`CategoryTheory.CommMon.π_app_relativeProjUnitIsoTwistingSheafZero_hom_app`: on the chart
+  over an affine open $`U`, the isomorphism is the restriction of functions to the chart followed by
+  the identification of the structure sheaf of the chart with its $`\mathcal{O}(0)`.
+* {forward}`CategoryTheory.CommMon.colimit_ι_app_relativeProjUnitIsoTwistingSheafZero_inv_app`: the
+  same description of the inverse of the isomorphism in the charts.
+* {forward (full := CategoryTheory.CommMon.relativeProjTwistingSheafMul_relativeProjUnitIsoTwistingSheafZero_hom_app)}`CommMon.relativeProjTwistingSheafMul_relativeProjUnitIsoTwistingSheafZero_hom_app`:
+  the section of $`\mathcal{O}(0)` corresponding to a function $`a` multiplies sections of
+  $`\mathcal{O}(n)` by $`a`; in particular the section $`1` of $`\mathcal{O}(0)` is a unit for the
+  multiplication of sections.
 
 ## References
 
@@ -51,9 +57,10 @@ universe u
 
 variable {X : Scheme.{u}} (A : CommMon (GradedObject ℕ X.Modules)) [∀ n, (A.X n).IsQuasicoherent]
 
-/-- The morphism from the structure sheaf of the relative `Proj` to the pushforward of the twisting
-sheaf `𝒪(0)` of the chart over an affine open `U`: restriction of functions to the chart, followed
-by the identification of the structure sheaf of the chart with its `𝒪(0)`. -/
+/-- The morphism from the structure sheaf of the relative {name}`Proj` to the pushforward of the
+twisting sheaf $`\mathcal{O}(0)` of the chart over an affine open {lean}`U`: restriction of
+functions to the chart, followed by the identification of the structure sheaf of the chart with its
+$`\mathcal{O}(0)`. -/
 private noncomputable def relativeProjUnitToChartTwistingSheafZero (U : X.AffineZariskiSite) :
     SheafOfModules.unit (colimit A.relativeProjGluingData.functor).ringCatSheaf ⟶
       (Scheme.Modules.pushforward (colimit.ι A.relativeProjGluingData.functor U)).obj
@@ -63,8 +70,8 @@ private noncomputable def relativeProjUnitToChartTwistingSheafZero (U : X.Affine
     (Scheme.Modules.pushforward (colimit.ι A.relativeProjGluingData.functor U)).map
       (Proj.unitIsoTwistingSheafZero (A.gradedSectionsGrading U.toOpens)).hom
 
-/-- On sections over `W`, the morphism to the chart over `U` sends a function `a` to the section
-of `𝒪(0)` corresponding to the restriction of `a` to the chart. -/
+/-- On sections over {lean}`W`, the morphism to the chart over {lean}`U` sends a function {lean}`a`
+to the section of $`\mathcal{O}(0)` corresponding to the restriction of {lean}`a` to the chart. -/
 private theorem relativeProjUnitToChartTwistingSheafZero_app (U : X.AffineZariskiSite)
     (W : (colimit A.relativeProjGluingData.functor).Opens)
     (a : Γ(colimit A.relativeProjGluingData.functor, W)) :
@@ -73,8 +80,8 @@ private theorem relativeProjUnitToChartTwistingSheafZero_app (U : X.AffineZarisk
         ((colimit.ι A.relativeProjGluingData.functor U).app W a) :=
   (rfl)
 
-/-- The morphisms from the structure sheaf to the charts' `𝒪(0)` are compatible with the
-transition maps of the gluing datum of `𝒪(0)`. -/
+/-- The morphisms from the structure sheaf to the charts' $`\mathcal{O}(0)` are compatible with the
+transition maps of the gluing datum of $`\mathcal{O}(0)`. -/
 private theorem relativeProjUnitToChartTwistingSheafZero_transition {U V : X.AffineZariskiSite}
     (i : U ⟶ V) :
     A.relativeProjUnitToChartTwistingSheafZero V ≫
@@ -99,26 +106,27 @@ private theorem relativeProjUnitToChartTwistingSheafZero_transition {U V : X.Aff
   refine (Proj.twistingSheaf.comap_sectionsLinearEquivTwistingSheafZero _ _ _ _).trans ?_
   exact congrArg (Proj.sectionsLinearEquivTwistingSheafZero _ _) h.symm
 
-/-- The morphism `𝒪 ⟶ 𝒪(0)` on the relative `Proj`, glued from the identifications of the
-structure sheaves of the charts with their `𝒪(0)`. -/
+/-- The morphism $`\mathcal{O} \longrightarrow \mathcal{O}(0)` on the relative {name}`Proj`, glued
+from the identifications of the structure sheaves of the charts with their $`\mathcal{O}(0)`. -/
 private noncomputable def relativeProjUnitToTwistingSheafZero :
     SheafOfModules.unit (colimit A.relativeProjGluingData.functor).ringCatSheaf ⟶
       (A.relativeProjTwistingSheafGlueData 0).glued :=
   (A.relativeProjTwistingSheafGlueData 0).lift A.relativeProjUnitToChartTwistingSheafZero
     (A.relativeProjUnitToChartTwistingSheafZero_transition ·)
 
-/-- The morphism `𝒪 ⟶ 𝒪(0)`, followed by the projection to the chart over `U`, is the restriction
-of functions to the chart followed by the identification of its structure sheaf with its `𝒪(0)`.
+/-- The morphism $`\mathcal{O} \longrightarrow \mathcal{O}(0)`, followed by the projection to the
+chart over {lean}`U`, is the restriction of functions to the chart followed by the identification of
+its structure sheaf with its $`\mathcal{O}(0)`.
 -/
 private theorem relativeProjUnitToTwistingSheafZero_comp_π (U : X.AffineZariskiSite) :
     A.relativeProjUnitToTwistingSheafZero ≫ (A.relativeProjTwistingSheafGlueData 0).π U =
       A.relativeProjUnitToChartTwistingSheafZero U :=
   ModulesGlueData.lift_π _ _ _ U
 
-/-- The morphism `𝒪 ⟶ 𝒪(0)` on the relative `Proj` is an isomorphism: over an open `W` contained
-in the chart of an affine open `U`, the projection of `𝒪(0)` to the chart is bijective on sections,
-and so are restriction of functions to the chart and the identification of the chart's structure
-sheaf with its `𝒪(0)`. -/
+/-- The morphism $`\mathcal{O} \longrightarrow \mathcal{O}(0)` on the relative {name}`Proj` is an
+isomorphism: over an open $`W` contained in the chart of an affine open $`U`, the projection of
+$`\mathcal{O}(0)` to the chart is bijective on sections, and so are restriction of functions to the
+chart and the identification of the chart's structure sheaf with its $`\mathcal{O}(0)`. -/
 private instance isIso_relativeProjUnitToTwistingSheafZero :
     IsIso A.relativeProjUnitToTwistingSheafZero := by
   let F := A.relativeProjGluingData.functor
@@ -141,7 +149,7 @@ private instance isIso_relativeProjUnitToTwistingSheafZero :
       congr(Scheme.Modules.Hom.app $(A.relativeProjUnitToTwistingSheafZero_comp_π U) W a)
   exact (congrArg Function.Bijective e).mpr hg
 
-/-- **The twisting sheaf `𝒪(0)` of a relative `Proj` is the structure sheaf.** -/
+/-- *The twisting sheaf $`\mathcal{O}(0)` of a relative {name}`Proj` is the structure sheaf.* -/
 @[stacks 01NR "𝒪(0) is the structure sheaf"]
 noncomputable def relativeProjUnitIsoTwistingSheafZero :
     SheafOfModules.unit A.relativeProj.ringCatSheaf ≅ A.relativeProjTwistingSheaf 0 :=
@@ -149,9 +157,10 @@ noncomputable def relativeProjUnitIsoTwistingSheafZero :
   -- `Proj` rather than of the colimit on which `𝒪(0)` is glued
   (asIso A.relativeProjUnitToTwistingSheafZero :)
 
-/-- **The isomorphism `𝒪 ≅ 𝒪(0)` in the charts**: the image in the chart over an affine open `U` of
-the section of `𝒪(0)` corresponding to a function `a` is the section of the chart's `𝒪(0)`
-corresponding to the restriction of `a` to the chart. -/
+/-- *The isomorphism $`\mathcal{O} \cong \mathcal{O}(0)` in the charts*: the image in the chart over
+an affine open {lean}`U` of the section of $`\mathcal{O}(0)` corresponding to a function {lean}`a`
+is the section of the chart's $`\mathcal{O}(0)` corresponding to the restriction of {lean}`a` to the
+chart. -/
 @[simp]
 theorem π_app_relativeProjUnitIsoTwistingSheafZero_hom_app (U : X.AffineZariskiSite)
     (W : A.relativeProj.Opens) (a : Γ(A.relativeProj, W)) :
@@ -162,9 +171,10 @@ theorem π_app_relativeProjUnitIsoTwistingSheafZero_hom_app (U : X.AffineZariski
   -- the forward map of the isomorphism is `relativeProjUnitToTwistingSheafZero`
   congr(Scheme.Modules.Hom.app $(A.relativeProjUnitToTwistingSheafZero_comp_π U) W a)
 
-/-- **The inverse of the isomorphism `𝒪 ≅ 𝒪(0)` in the charts**: the restriction to the chart over
-an affine open `U` of the function corresponding to a section `s` of `𝒪(0)` is the function on the
-chart corresponding to the image of `s` in the chart's `𝒪(0)`. -/
+/-- *The inverse of the isomorphism $`\mathcal{O} \cong \mathcal{O}(0)` in the charts*: the
+restriction to the chart over an affine open {lean}`U` of the function corresponding to a section
+{lean}`s` of $`\mathcal{O}(0)` is the function on the chart corresponding to the image of {lean}`s`
+in the chart's $`\mathcal{O}(0)`. -/
 @[simp]
 theorem colimit_ι_app_relativeProjUnitIsoTwistingSheafZero_inv_app (U : X.AffineZariskiSite)
     (W : A.relativeProj.Opens) (s : Γ(A.relativeProjTwistingSheaf 0, W)) :
@@ -177,10 +187,11 @@ theorem colimit_ι_app_relativeProjUnitIsoTwistingSheafZero_inv_app (U : X.Affin
   exact congr(((A.relativeProjTwistingSheafGlueData 0).π U).app W
     (Scheme.Modules.Hom.app $(A.relativeProjUnitIsoTwistingSheafZero.inv_hom_id) W s))
 
-/-- **A function acts on the twisting sheaves through its section of `𝒪(0)`**: multiplying a
-section `t` of `𝒪(n)` by the section of `𝒪(0)` corresponding to a function `a` is multiplying `t`
-by `a`, up to the identification of `𝒪(n)` with `𝒪(0 + n)`. In particular the section `1` of
-`𝒪(0)` is a unit for the multiplication of sections. -/
+/-- *A function acts on the twisting sheaves through its section of $`\mathcal{O}(0)`*: multiplying
+a section {lean}`t` of $`\mathcal{O}(n)` by the section of $`\mathcal{O}(0)` corresponding to a
+function {lean}`a` is multiplying {lean}`t` by {lean}`a`, up to the identification of
+$`\mathcal{O}(n)` with $`\mathcal{O}(0 + n)`. In particular the section $`1` of $`\mathcal{O}(0)` is
+a unit for the multiplication of sections. -/
 theorem relativeProjTwistingSheafMul_relativeProjUnitIsoTwistingSheafZero_hom_app {n : ℤ}
     (W : A.relativeProj.Opens) (a : Γ(A.relativeProj, W))
     (t : Γ(A.relativeProjTwistingSheaf n, W)) :

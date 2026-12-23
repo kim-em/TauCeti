@@ -12,19 +12,25 @@ import Mathlib.CategoryTheory.Adjunction.Opposites
 import Mathlib.CategoryTheory.Adjunction.Restrict
 import Mathlib.CategoryTheory.Sites.Equivalence
 import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale postcomposition on affine-source sites
 
-Étale postcomposition `Scheme.Hom.affineEtaleSourceMap` preserves affine sources and is
-continuous for the affine-source topologies. Along an affine étale morphism it is left adjoint
-to the affine-source base change `Scheme.Hom.affineEtaleSourceBaseChange` from
-`TauCeti.AlgebraicGeometry.Sites.Etale.Affine.Pseudofunctor`. Applying
-`Adjunction.leftExtensionIsPointwise` to the opposite of this adjunction presents presheaf
-pullback as a pointwise left Kan extension, and the result is a sheaf when applied to an
-affine-source sheaf. Over affine bases, `affineEtaleSourceMapStageAdjunction` is the same
-adjunction with the stage pseudofunctor's map as its right adjoint, together with its unit and
-counit formulas.
+Étale postcomposition
+{forward (full := AlgebraicGeometry.Scheme.Hom.affineEtaleSourceMap)}`Scheme.Hom.affineEtaleSourceMap`
+preserves affine sources and is continuous for the affine-source topologies. Along an affine étale
+morphism it is left adjoint to the affine-source base change
+{name (full := AlgebraicGeometry.Scheme.Hom.affineEtaleSourceBaseChange)}`Scheme.Hom.affineEtaleSourceBaseChange`
+from {module}`TauCeti.AlgebraicGeometry.Sites.Etale.Affine.Pseudofunctor`. Applying
+{name (full := CategoryTheory.Adjunction.leftExtensionIsPointwise)}`Adjunction.leftExtensionIsPointwise`
+to the opposite of this adjunction presents presheaf pullback as a pointwise left Kan extension, and
+the result is a sheaf when applied to an affine-source sheaf. Over affine bases,
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.affineEtaleSourceMapStageAdjunction)}`affineEtaleSourceMapStageAdjunction`
+is the same adjunction with the stage pseudofunctor's map as its right adjoint, together with its
+unit and counit formulas.
 
 ## References
 
@@ -171,8 +177,8 @@ section LeftExtension
 variable [IsAffineHom f] {A : Type*} [Category* A]
 
 /-- Along an affine étale morphism, the left extension of an affine-source sheaf given by the
-opposite of `affineEtaleSourceMapAdjunction` is again a sheaf. That extension is pointwise by
-`Adjunction.leftExtensionIsPointwise`. -/
+opposite of {name}`affineEtaleSourceMapAdjunction` is again a sheaf. That extension is pointwise by
+{name}`Adjunction.leftExtensionIsPointwise`. -/
 theorem isSheaf_affineEtaleSourceMapAdjunction_leftExtension_of_isSheaf
     (P : Y.AffineEtaleSourceᵒᵖ ⥤ A) (hP : Presheaf.IsSheaf Y.affineEtaleSourceTopology P) :
     Presheaf.IsSheaf X.affineEtaleSourceTopology
@@ -181,7 +187,7 @@ theorem isSheaf_affineEtaleSourceMapAdjunction_leftExtension_of_isSheaf
   exact (affineEtaleSourceMap f).op_comp_isSheaf_of_isSheaf _ _ _ hP
 
 /-- For an affine étale morphism, the left extension of the restriction of a small étale sheaf
-given by the opposite of `affineEtaleSourceMapAdjunction` is a sheaf on the affine-source
+given by the opposite of {name}`affineEtaleSourceMapAdjunction` is a sheaf on the affine-source
 site. -/
 theorem isSheaf_affineEtaleSourceMapAdjunction_leftExtension (F : Sheaf Y.smallEtaleTopology A) :
     Presheaf.IsSheaf X.affineEtaleSourceTopology

@@ -13,35 +13,48 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.GlobalCoordinates
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.LocalEquality
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Center.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The action of `PGL₂` on the projective line
+# The action of $`\operatorname{PGL}_2` on the projective line
 
-A linear automorphism `e` of `R²`, the module of linear forms of `ℙ¹_R = Proj (Sym R²)`, induces
-an automorphism of `ℙ¹_R` over `Spec R` (`AlgebraicGeometry.Proj.symmetricAlgebraAut`). This file
-computes the kernel of this action over any commutative ring `R`: `e` acts trivially exactly when
-it is a unit scalar. Scalars act trivially because their action on forms of degree `n` is by the
-`n`th power of a unit, which does not change the morphism to `Proj`. Conversely, the
-contravariant pullback `Proj.symmetricAlgebraMapIso R e` sends the chart `D₊(X₁)`, the morphism
-`Spec R[X] ⟶ ℙ¹_R` with homogeneous coordinates `[X : 1]`, to the morphism with coordinates
-`[a₁ + a₀ X : b₁ + b₀ X]`, where `a = e (1, 0)` and `b = e (0, 1)`. If this is the chart again,
-the two coordinate vectors are proportional by a unit locally on `Spec R[X]`, so
-`a₁ + a₀ X = (b₁ + b₀ X) X` in `R[X]`, which forces `e` to be the scalar `a₀`. The covariant
-automorphism `Proj.symmetricAlgebraAut R e` is this pullback for `e.symm`, which is a unit scalar
-exactly when `e` is.
+A linear automorphism $`e` of $`R^2`, the module of linear forms of
+$`\mathbb{P}^1_R = \operatorname{Proj}(\operatorname{Sym} R^2)`, induces an automorphism of
+$`\mathbb{P}^1_R` over $`\operatorname{Spec} R`
+({name}`AlgebraicGeometry.Proj.symmetricAlgebraAut`). This file computes the kernel of this action
+over any commutative ring $`R`: $`e` acts trivially exactly when it is a unit scalar. Scalars act
+trivially because their action on forms of degree $`n` is by the $`n`th power of a unit, which does
+not change the morphism to $`\operatorname{Proj}`. Conversely, the contravariant pullback
+{name}`AlgebraicGeometry.Proj.symmetricAlgebraMapIso` applied to $`R` and $`e` sends the chart
+$`D_+(X_1)`, the morphism $`\operatorname{Spec} R[X] \longrightarrow \mathbb{P}^1_R` with
+homogeneous coordinates $`[X : 1]`, to the morphism with coordinates $`[a_1 + a_0 X : b_1 + b_0 X]`,
+where $`a = e(1, 0)` and $`b = e(0, 1)`. If this is the chart again, the two coordinate vectors are
+proportional by a unit locally on $`\operatorname{Spec} R[X]`, so $`a_1 + a_0 X = (b_1 + b_0 X) X`
+in $`R[X]`, which forces $`e` to be the scalar $`a_0`. The covariant automorphism
+{name}`AlgebraicGeometry.Proj.symmetricAlgebraAut` applied to $`R` and $`e` is this pullback for
+{name}`LinearEquiv.symm` of $`e`, which is a unit scalar exactly when $`e` is.
 
-Through matrices, this gives a faithful action of `PGL₂(R) = GL₂(R) / Z` on `ℙ¹_R` over `Spec R`.
+Through matrices, this gives a faithful action of
+$`\operatorname{PGL}_2(R) = \operatorname{GL}_2(R) / Z` on $`\mathbb{P}^1_R` over
+$`\operatorname{Spec} R`.
 
 ## Main declarations
 
-In the namespace `TauCeti.AlgebraicGeometry.projectiveLine`:
+In the namespace {name}`TauCeti.AlgebraicGeometry.projectiveLine`:
 
-* `symmetricAlgebraAut_eq_one_iff`: a linear automorphism of `R²` acts trivially on `ℙ¹_R`
-  exactly when it is a unit scalar.
-* `generalLinearAut`: the action of `GL₂(R)` on `ℙ¹_R`, with kernel the centre
-  (`generalLinearAut_eq_one_iff`).
-* `projGenLinAut`: the induced action of `PGL₂(R)`, which is faithful (`projGenLinAut_injective`)
-  and lies over `Spec R` (`projGenLinAut_hom_over`).
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.symmetricAlgebraAut_eq_one_iff)}`symmetricAlgebraAut_eq_one_iff`:
+  a linear automorphism of $`R^2` acts trivially on $`\mathbb{P}^1_R` exactly when it is a unit
+  scalar.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.generalLinearAut)}`generalLinearAut`:
+  the action of $`\operatorname{GL}_2(R)` on $`\mathbb{P}^1_R`, with kernel the centre
+  ({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.generalLinearAut_eq_one_iff)}`generalLinearAut_eq_one_iff`).
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.projGenLinAut)}`projGenLinAut`: the
+  induced action of $`\operatorname{PGL}_2(R)`, which is faithful
+  ({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.projGenLinAut_injective)}`projGenLinAut_injective`)
+  and lies over $`\operatorname{Spec} R`
+  ({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.projGenLinAut_hom_over)}`projGenLinAut_hom_over`).
 -/
 
 public section
@@ -58,12 +71,14 @@ variable (R : Type u) [CommRing R]
 
 local notation "𝒜" => TauCeti.SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)
 
-/-- **The pullback of a chart point along a linear automorphism.** The point
-`polynomialPoint R f i a` of `ℙ¹_R`, with homogeneous coordinates the evaluation
-`pointCoordinates R f i a`, followed by the projective isomorphism
-`Proj.symmetricAlgebraMapIso R e` induced by a linear automorphism `e` of `R²`, is the morphism
-defined by the coordinates `pointCoordinates R f i a ∘ Sym e`. For the chart `[X : 1]` of
-`Spec R[X]` these are `[a₁ + a₀ X : b₁ + b₀ X]`, where `a = e (1, 0)` and `b = e (0, 1)`. -/
+/-- *The pullback of a chart point along a linear automorphism.* The point
+{lean}`polynomialPoint R f i a` of $`\mathbb{P}^1_R`, with homogeneous coordinates the evaluation
+{lean}`pointCoordinates R f i a`, followed by the projective isomorphism
+{lean}`Proj.symmetricAlgebraMapIso R e` induced by a linear automorphism {lean}`e` of $`R^2`, is the
+morphism defined by the coordinates
+$`\operatorname{pointCoordinates}(R, f, i, a) \circ \operatorname{Sym} e`. For the chart $`[X : 1]`
+of $`\operatorname{Spec} R[X]` these are $`[a_1 + a_0 X : b_1 + b_0 X]`, where $`a = e(1, 0)` and
+$`b = e(0, 1)`. -/
 theorem polynomialPoint_comp_symmetricAlgebraMapIso_hom {A : Type u} [CommRing A] (f : R →+* A)
     (i : Fin 2) (a : A) (e : (Fin 2 → R) ≃ₗ[R] (Fin 2 → R)) :
     polynomialPoint R f i a ≫ (Proj.symmetricAlgebraMapIso R e).hom =
@@ -81,8 +96,8 @@ theorem polynomialPoint_comp_symmetricAlgebraMapIso_hom {A : Type u} [CommRing A
   rw [Proj.symmetricAlgebraMapIso_hom, polynomialPoint_eq_fromGlobalSections,
     Proj.fromOfGlobalSections_map]
 
-/-- **Scalars act trivially on the projective line**: the projective automorphism induced by a
-linear automorphism of `R²` acting as a unit scalar is the identity. -/
+/-- *Scalars act trivially on the projective line*: the projective automorphism induced by a
+linear automorphism of $`R^2` acting as a unit scalar is the identity. -/
 theorem symmetricAlgebraMapIso_hom_eq_id_of_forall_eq_smul
     (e : (Fin 2 → R) ≃ₗ[R] (Fin 2 → R)) (u : Rˣ) (he : ∀ m, e m = u • m) :
     (Proj.symmetricAlgebraMapIso R e).hom = 𝟙 (projectiveLine R) := by
@@ -104,8 +119,8 @@ theorem symmetricAlgebraMapIso_hom_eq_id_of_forall_eq_smul
         simp only [RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, RingHom.coe_comp,
           Function.comp_apply]) _
 
-/-- A linear automorphism `e` of `R²` with `a = e (1, 0)` and `b = e (0, 1)` satisfying
-`a₁ + a₀ X = (b₁ + b₀ X) X` in `R[X]` is a unit scalar. -/
+/-- A linear automorphism {lean}`e` of $`R^2` with $`a = e(1, 0)` and $`b = e(0, 1)` satisfying
+$`a_1 + a_0 X = (b_1 + b_0 X) X` in $`R[X]` is a unit scalar. -/
 private theorem exists_forall_eq_smul_of_sub_mul_X_eq_zero (e : (Fin 2 → R) ≃ₗ[R] (Fin 2 → R))
     (h : Polynomial.C (e (Pi.single 0 1) 1) + Polynomial.C (e (Pi.single 0 1) 0) * Polynomial.X -
       (Polynomial.C (e (Pi.single 1 1) 1) + Polynomial.C (e (Pi.single 1 1) 0) * Polynomial.X) *
@@ -129,9 +144,9 @@ private theorem exists_forall_eq_smul_of_sub_mul_X_eq_zero (e : (Fin 2 → R) �
     exact IsUnit.of_mul_eq_one _ h
   exact ⟨hu.unit, fun m ↦ (he m).trans (by rw [Units.smul_def, IsUnit.unit_spec])⟩
 
-/-- **Only scalars act trivially on the projective line.** If the projective automorphism induced
-by a linear automorphism `e` of `R²` is the identity, then `e` acts as a unit scalar, over any
-commutative ring. -/
+/-- *Only scalars act trivially on the projective line.* If the projective automorphism induced by a
+linear automorphism {lean}`e` of $`R^2` is the identity, then {lean}`e` acts as a unit scalar, over
+any commutative ring. -/
 theorem exists_forall_eq_smul_of_symmetricAlgebraMapIso_hom_eq_id
     (e : (Fin 2 → R) ≃ₗ[R] (Fin 2 → R))
     (h : (Proj.symmetricAlgebraMapIso R e).hom = 𝟙 (projectiveLine R)) :
@@ -178,8 +193,8 @@ theorem exists_forall_eq_smul_of_symmetricAlgebraMapIso_hom_eq_id
   simp only [P, pointCoordinates_ι] at hpoly
   exact exists_forall_eq_smul_of_sub_mul_X_eq_zero R e hpoly
 
-/-- **The kernel of the linear action on the projective line**: a linear automorphism `e` of
-`R²` acts trivially on `ℙ¹_R` exactly when it is a unit scalar. -/
+/-- *The kernel of the linear action on the projective line*: a linear automorphism {lean}`e` of
+$`R^2` acts trivially on $`\mathbb{P}^1_R` exactly when it is a unit scalar. -/
 theorem symmetricAlgebraAut_eq_one_iff (e : (Fin 2 → R) ≃ₗ[R] (Fin 2 → R)) :
     Proj.symmetricAlgebraAut R e = 1 ↔ ∃ u : Rˣ, ∀ m, e m = u • m := by
   constructor
@@ -194,22 +209,24 @@ theorem symmetricAlgebraAut_eq_one_iff (e : (Fin 2 → R) ≃ₗ[R] (Fin 2 → R
       (symmetricAlgebraMapIso_hom_eq_id_of_forall_eq_smul R e.symm u⁻¹ fun m ↦ ?_)))
     rw [← smul_left_cancel_iff u, smul_inv_smul, ← hu, LinearEquiv.apply_symm_apply]
 
-/-- The action of `GL₂(R)` on `ℙ¹_R = Proj (Sym R²)` through its action on the linear forms
-`R²`. -/
+/-- The action of $`\operatorname{GL}_2(R)` on
+$`\mathbb{P}^1_R = \operatorname{Proj}(\operatorname{Sym} R^2)` through its action on the linear
+forms $`R^2`. -/
 noncomputable def generalLinearAut : GL (Fin 2) R →* Aut (projectiveLine R) :=
   (Proj.symmetricAlgebraAut R).comp
     ((LinearMap.GeneralLinearGroup.generalLinearEquiv R (Fin 2 → R)).toMonoidHom.comp
       Matrix.GeneralLinearGroup.toLin.toMonoidHom)
 
-/-- `generalLinearAut` is the linear action of `Proj.symmetricAlgebraAut` on the linear
-automorphism of `R²` given by the matrix. -/
+/-- {name}`generalLinearAut` is the linear action of {name}`Proj.symmetricAlgebraAut` on the linear
+automorphism of $`R^2` given by the matrix. -/
 @[simp]
 theorem generalLinearAut_apply (g : GL (Fin 2) R) :
     generalLinearAut R g = Proj.symmetricAlgebraAut R
       (LinearMap.GeneralLinearGroup.generalLinearEquiv R _ (Matrix.GeneralLinearGroup.toLin g)) :=
   (rfl)
 
-/-- **The kernel of the action of `GL₂(R)` on `ℙ¹_R` is the centre, the unit scalars.** -/
+/-- *The kernel of the action of $`\operatorname{GL}_2(R)` on $`\mathbb{P}^1_R` is the centre, the
+unit scalars.* -/
 theorem generalLinearAut_eq_one_iff (g : GL (Fin 2) R) :
     generalLinearAut R g = 1 ↔ g ∈ Subgroup.center (GL (Fin 2) R) := by
   rw [Matrix.GeneralLinearGroup.mem_center_iff_exists_forall_mulVec_eq_smul, generalLinearAut_apply,
@@ -217,20 +234,21 @@ theorem generalLinearAut_eq_one_iff (g : GL (Fin 2) R) :
   simp only [LinearMap.GeneralLinearGroup.coeFn_generalLinearEquiv,
     Matrix.GeneralLinearGroup.coe_toLin, Matrix.mulVecBilin_apply]
 
-/-- The action of `PGL₂(R) = GL₂(R) / Z` on `ℙ¹_R`. -/
+/-- The action of $`\operatorname{PGL}_2(R) = \operatorname{GL}_2(R) / Z` on $`\mathbb{P}^1_R`. -/
 noncomputable def projGenLinAut : Matrix.ProjGenLinGroup (Fin 2) R →* Aut (projectiveLine R) :=
   Matrix.ProjGenLinGroup.lift (generalLinearAut R) <| MonoidHom.ext fun u ↦
     (generalLinearAut_eq_one_iff R _).2 <| by
       rw [Matrix.GeneralLinearGroup.center_eq_range_scalar]
       exact ⟨u, rfl⟩
 
-/-- `projGenLinAut` is induced by the action of `GL₂(R)`. -/
+/-- {name}`projGenLinAut` is induced by the action of $`\operatorname{GL}_2(R)`. -/
 @[simp]
 theorem projGenLinAut_mk (g : GL (Fin 2) R) :
     projGenLinAut R (Matrix.ProjGenLinGroup.mk g) = generalLinearAut R g :=
   Matrix.ProjGenLinGroup.lift_mk _ g
 
-/-- **`PGL₂(R)` acts faithfully on `ℙ¹_R`**, over every commutative ring `R`. -/
+/-- *$`\operatorname{PGL}_2(R)` acts faithfully on $`\mathbb{P}^1_R`*, over every commutative ring
+{lean}`R`. -/
 theorem projGenLinAut_injective : Function.Injective (projGenLinAut R) := by
   refine (injective_iff_map_eq_one _).2 fun g hg ↦ ?_
   induction g using Matrix.ProjGenLinGroup.induction_on with
@@ -238,7 +256,8 @@ theorem projGenLinAut_injective : Function.Injective (projGenLinAut R) := by
     rw [projGenLinAut_mk, generalLinearAut_eq_one_iff] at hg
     exact Matrix.ProjGenLinGroup.mk_eq_one.2 hg
 
-/-- The automorphisms of `ℙ¹_R` given by `PGL₂(R)` lie over `Spec R`. -/
+/-- The automorphisms of $`\mathbb{P}^1_R` given by $`\operatorname{PGL}_2(R)` lie over
+$`\operatorname{Spec} R`. -/
 @[simp, reassoc]
 theorem projGenLinAut_hom_over (g : Matrix.ProjGenLinGroup (Fin 2) R) :
     (projGenLinAut R g).asIso.hom ≫ (projectiveLine R ↘ Spec (.of R)) =

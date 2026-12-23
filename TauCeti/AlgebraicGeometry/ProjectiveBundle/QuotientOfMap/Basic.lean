@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.Basic
 
+set_option doc.verso true
+
 /-!
 # Pulling back the universal quotient of a projective bundle
 
@@ -28,11 +30,13 @@ open _root_.AlgebraicGeometry Scheme.Modules
 
 variable {S T : Scheme.{u}} {f : T ⟶ S} (E : QuasicoherentSheaf S)
 
-/-- The invertible sheaf pulled back from the tautological twist along a map to `P(E)`. -/
+/-- The invertible sheaf pulled back from the tautological twist along a map to $`P(E)`. -/
 abbrev quotientLine (a : T ⟶ projectiveBundle S E.obj) : InvertibleSheaf T :=
   (InvertibleSheaf.pullback a).obj (twistingSheaf S E.obj 1)
 
-/-- The invertible quotient of `f^* E` associated to a morphism `a` to `P(E)` over `f`. -/
+/-- The invertible quotient of {lean}`(pullback f).obj E.obj` associated to a morphism {lean}`a` to
+$`P(E)` over {lean}`f`.
+-/
 def quotientOfMap {a : T ⟶ projectiveBundle S E.obj}
     (ha : a ≫ projection S E.obj = f) :
     (pullback f).obj E.obj ⟶ (pullback a).obj (twistingSheaf S E.obj 1).obj :=
@@ -41,7 +45,7 @@ def quotientOfMap {a : T ⟶ projectiveBundle S E.obj}
     (pullback a).map (universalQuotient S E.obj)
 
 /-- The quotient is the pullback of the universal quotient after comparing its source
-with the pullback of `E` along the base morphism. -/
+with the pullback of {lean}`E` along the base morphism. -/
 theorem quotientOfMap_def {a : T ⟶ projectiveBundle S E.obj}
     (ha : a ≫ projection S E.obj = f) :
     quotientOfMap E ha =

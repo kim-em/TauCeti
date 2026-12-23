@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveLine.Relative
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Coproduct
 
+set_option doc.verso true
+
 /-!
 # Relative Picard classes of the projective line
 

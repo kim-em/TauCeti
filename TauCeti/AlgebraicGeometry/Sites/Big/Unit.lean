@@ -7,30 +7,41 @@ module
 
 public import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Big.Sheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big-site module of the structure sheaf
 
-Let `S` be a scheme. The big-site module `(𝒪_S)^a : (T, h) ↦ Γ(T, h^* 𝒪_S)` of the structure sheaf
-(`AlgebraicGeometry.Scheme.Modules.bigSheaf`) is the unit module over the big structure sheaf
-`T ↦ Γ(T, 𝒪_T)`: the identifications `h^* 𝒪_S ≅ 𝒪_T` (`Scheme.Modules.pullbackObjUnitIso`) are
-compatible with the restriction maps of the big site.
+Let $`S` be a scheme. The big-site module
+$`(\mathcal{O}_S)^a : (T, h) \mapsto \Gamma(T, h^* \mathcal{O}_S)` of the structure sheaf
+({name}`AlgebraicGeometry.Scheme.Modules.bigSheaf`) is the unit module over the big structure sheaf
+$`T \mapsto \Gamma(T, \mathcal{O}_T)`: the identifications $`h^* \mathcal{O}_S \cong \mathcal{O}_T`
+({name (full := AlgebraicGeometry.Scheme.Modules.pullbackObjUnitIso)}`Scheme.Modules.pullbackObjUnitIso`)
+are compatible with the restriction maps of the big site.
 
-The isomorphism is built from the global section `1` of the unit module: its image is the family
-of sections `(h^* 𝒪_S ≅ 𝒪_T)⁻¹ 1 ∈ Γ(T, h^* 𝒪_S)`, which is compatible with restriction
-(`AlgebraicGeometry.Scheme.Modules.bigSectionsRestrict_pullbackObjUnitIso_inv_one`), and on
-`Γ(T, 𝒪_T)` the induced map is the linear isomorphism `(h^* 𝒪_S ≅ 𝒪_T)⁻¹` on global sections.
+The isomorphism is built from the global section $`1` of the unit module: its image is the family of
+sections $`(h^* \mathcal{O}_S \cong \mathcal{O}_T)^{-1} 1 \in \Gamma(T, h^* \mathcal{O}_S)`, which
+is compatible with restriction
+({name}`AlgebraicGeometry.Scheme.Modules.bigSectionsRestrict_pullbackObjUnitIso_inv_one`), and on
+$`\Gamma(T, \mathcal{O}_T)` the induced map is the linear isomorphism
+$`(h^* \mathcal{O}_S \cong \mathcal{O}_T)^{-1}` on global sections.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.bigSheafUnitSection`: the global section `(1)_T` of
-  `(𝒪_S)^a`.
-* `AlgebraicGeometry.Scheme.bigSheafUnitIso`: `(𝒪_S)^a ≅ unit`, the big-site module of the
-  structure sheaf is the unit module over the big structure sheaf.
-* `AlgebraicGeometry.Scheme.bigSheafUnitObjLinearEquiv`: `(𝒪_S)^a(T) = Γ(T, 𝒪_T)` as
-  `Γ(T, 𝒪_T)`-modules, for every `S`-scheme `T`.
-* `AlgebraicGeometry.Scheme.bigSheafUnitObjSpecEquiv`: `(𝒪_S)^a(Spec R) = R`, semilinearly along
-  `Γ(Spec R, 𝒪) ≅ R`, for every affine `S`-scheme `Spec R`.
+* {forward}`AlgebraicGeometry.Scheme.bigSheafUnitSection`: the global section $`(1)_T` of
+  $`(\mathcal{O}_S)^a`.
+* {forward}`AlgebraicGeometry.Scheme.bigSheafUnitIso`:
+  $`(\mathcal{O}_S)^a \cong \operatorname{unit}`, the big-site module of the structure sheaf is the
+  unit module over the big structure sheaf.
+* {forward}`AlgebraicGeometry.Scheme.bigSheafUnitObjLinearEquiv`:
+  $`(\mathcal{O}_S)^a(T) = \Gamma(T, \mathcal{O}_T)` as $`\Gamma(T, \mathcal{O}_T)`-modules, for
+  every $`S`-scheme $`T`.
+* {forward}`AlgebraicGeometry.Scheme.bigSheafUnitObjSpecEquiv`:
+  $`(\mathcal{O}_S)^a(\operatorname{Spec} R) = R`, semilinearly along
+  $`\Gamma(\operatorname{Spec} R, \mathcal{O}) \cong R`, for every affine $`S`-scheme
+  $`\operatorname{Spec} R`.
 -/
 
 public section
@@ -43,15 +54,16 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The global section `(1)_T = (h^* 𝒪_S ≅ 𝒪_T)⁻¹ 1` of the big-site module `(𝒪_S)^a` of the
-structure sheaf. -/
+/-- The global section $`(1)_T = (h^* \mathcal{O}_S \cong \mathcal{O}_T)^{-1} 1` of the big-site
+module $`(\mathcal{O}_S)^a` of the structure sheaf. -/
 noncomputable def bigSheafUnitSection (S : Scheme.{u}) :
     (Modules.bigSheaf (𝟙_ S.Modules)).val.sections :=
   PresheafOfModules.sectionsMk
     (fun T ↦ (Modules.pullbackObjUnitIso T.unop.hom).inv.app ⊤ (1 : Γ(T.unop.left, ⊤)))
     fun _ _ f ↦ Modules.bigSectionsRestrict_pullbackObjUnitIso_inv_one f.unop
 
-/-- Over an `S`-scheme `T`, the section `bigSheafUnitSection S` is `(h^* 𝒪_S ≅ 𝒪_T)⁻¹ 1`. -/
+/-- Over an {lean}`S`-scheme {lean}`T`, the section {lean}`bigSheafUnitSection S` is
+$`(h^* \mathcal{O}_S \cong \mathcal{O}_T)^{-1} 1`. -/
 @[simp]
 lemma bigSheafUnitSection_eval (S : Scheme.{u}) (T : Over S) :
     (bigSheafUnitSection S).eval (op T) =
@@ -59,13 +71,14 @@ lemma bigSheafUnitSection_eval (S : Scheme.{u}) (T : Over S) :
   (rfl)
 
 /-- The morphism from the unit module over the big structure sheaf to the big-site module of the
-structure sheaf `𝒪_S` sending `1` to the section `(h^* 𝒪_S ≅ 𝒪_T)⁻¹ 1`. -/
+structure sheaf $`\mathcal{O}_S` sending $`1` to the section
+$`(h^* \mathcal{O}_S \cong \mathcal{O}_T)^{-1} 1`. -/
 noncomputable def unitToBigSheafUnit (S : Scheme.{u}) :
     SheafOfModules.unit (bigRingCatSheaf S) ⟶ Modules.bigSheaf (𝟙_ S.Modules) :=
   (Modules.bigSheaf (𝟙_ S.Modules)).unitHomEquiv.symm (bigSheafUnitSection S)
 
-/-- On `Γ(T, 𝒪_T)`, the morphism `unitToBigSheafUnit S` is the inverse of the identification
-`h^* 𝒪_S ≅ 𝒪_T` on global sections. -/
+/-- On $`\Gamma(T, \mathcal{O}_T)`, the morphism {lean}`unitToBigSheafUnit S` is the inverse of the
+identification $`h^* \mathcal{O}_S \cong \mathcal{O}_T` on global sections. -/
 lemma unitToBigSheafUnit_val_app_apply (S : Scheme.{u}) (T : Over S) (r : Γ(T.left, ⊤)) :
     (unitToBigSheafUnit S).val.app (op T) r = (Modules.pullbackObjUnitIso T.hom).inv.app ⊤ r := by
   -- The unit module of `T` has the sections of `𝒪_T` as its sections, so `r • 1 = r * 1 = r`.
@@ -73,33 +86,34 @@ lemma unitToBigSheafUnit_val_app_apply (S : Scheme.{u}) (T : Over S) (r : Γ(T.l
     ((Modules.Hom.app_smul (Modules.pullbackObjUnitIso T.hom).inv r _).symm.trans
       (congrArg _ (mul_one r)))
 
-/-- On each `S`-scheme `T`, the morphism `unitToBigSheafUnit S` is bijective: it is the inverse of
-the identification `h^* 𝒪_S ≅ 𝒪_T` on global sections. -/
+/-- On each {lean}`S`-scheme {lean}`T`, the morphism {lean}`unitToBigSheafUnit S` is bijective: it
+is the inverse of the identification $`h^* \mathcal{O}_S \cong \mathcal{O}_T` on global sections. -/
 lemma bijective_unitToBigSheafUnit_val_app (S : Scheme.{u}) (T : Over S) :
     Function.Bijective ((unitToBigSheafUnit S).val.app (op T)) := by
   rw [funext (unitToBigSheafUnit_val_app_apply S T)]
   exact ConcreteCategory.bijective_of_isIso ((Modules.pullbackObjUnitIso T.hom).inv.app ⊤)
 
-/-- The morphism `unitToBigSheafUnit S` is an isomorphism. -/
+/-- The morphism {lean}`unitToBigSheafUnit S` is an isomorphism. -/
 instance isIso_unitToBigSheafUnit (S : Scheme.{u}) : IsIso (unitToBigSheafUnit S) :=
   TauCeti.SheafOfModules.isIso_unitHomEquiv_symm (bigSheafUnitSection S) fun T ↦
     bijective_unitToBigSheafUnit_val_app S T.unop
 
-/-- The big-site module `(𝒪_S)^a : (T, h) ↦ Γ(T, h^* 𝒪_S)` of the structure sheaf is the unit
-module over the big structure sheaf `T ↦ Γ(T, 𝒪_T)`, through the identifications
-`h^* 𝒪_S ≅ 𝒪_T`. -/
+/-- The big-site module $`(\mathcal{O}_S)^a : (T, h) \mapsto \Gamma(T, h^* \mathcal{O}_S)` of the
+structure sheaf is the unit module over the big structure sheaf
+$`T \mapsto \Gamma(T, \mathcal{O}_T)`, through the identifications
+$`h^* \mathcal{O}_S \cong \mathcal{O}_T`. -/
 noncomputable def bigSheafUnitIso (S : Scheme.{u}) :
     Modules.bigSheaf (𝟙_ S.Modules) ≅ SheafOfModules.unit (bigRingCatSheaf S) :=
   (asIso (unitToBigSheafUnit S)).symm
 
-/-- The inverse of `bigSheafUnitIso S` is `unitToBigSheafUnit S`, which sends `1` to the section
-`(h^* 𝒪_S ≅ 𝒪_T)⁻¹ 1`. -/
+/-- The inverse of {lean}`bigSheafUnitIso S` is {lean}`unitToBigSheafUnit S`, which sends $`1` to
+the section $`(h^* \mathcal{O}_S \cong \mathcal{O}_T)^{-1} 1`. -/
 @[simp]
 lemma bigSheafUnitIso_inv (S : Scheme.{u}) : (bigSheafUnitIso S).inv = unitToBigSheafUnit S :=
   (rfl)
 
-/-- On `Γ(T, h^* 𝒪_S)`, the isomorphism `bigSheafUnitIso S` is the identification
-`h^* 𝒪_S ≅ 𝒪_T` on global sections. -/
+/-- On $`\Gamma(T, h^* \mathcal{O}_S)`, the isomorphism {lean}`bigSheafUnitIso S` is the
+identification $`h^* \mathcal{O}_S \cong \mathcal{O}_T` on global sections. -/
 lemma bigSheafUnitIso_hom_val_app_apply (S : Scheme.{u}) (T : Over S)
     (x : Γ((Modules.pullback T.hom).obj (𝟙_ S.Modules), ⊤)) :
     (bigSheafUnitIso S).hom.val.app (op T) x = (Modules.pullbackObjUnitIso T.hom).hom.app ⊤ x := by
@@ -108,29 +122,30 @@ lemma bigSheafUnitIso_hom_val_app_apply (S : Scheme.{u}) (T : Over S)
   exact (congr(Modules.Hom.app $((Modules.pullbackObjUnitIso T.hom).hom_inv_id) ⊤ x)).symm.trans
     (unitToBigSheafUnit_val_app_apply S T _).symm
 
-/-- **`(𝒪_S)^a(T) = Γ(T, 𝒪_T)`.** The value of the big-site module of the structure sheaf on an
-`S`-scheme `T`, as a module over the value `Γ(T, 𝒪_T)` of the big structure sheaf, through
-`bigSheafUnitIso`. -/
+/-- *$`(\mathcal{O}_S)^a(T) = \Gamma(T, \mathcal{O}_T)`.* The value of the big-site module of the
+structure sheaf on an {lean}`S`-scheme {lean}`T`, as a module over the value
+$`\Gamma(T, \mathcal{O}_T)` of the big structure sheaf, through {name}`bigSheafUnitIso`. -/
 noncomputable def bigSheafUnitObjLinearEquiv (S : Scheme.{u}) (T : Over S) :
     (Modules.bigSheaf (𝟙_ S.Modules)).val.obj (op T) ≃ₗ[(bigRingCatSheaf S).obj.obj (op T)]
       (bigRingCatSheaf S).obj.obj (op T) :=
   ((SheafOfModules.evaluation _ (op T)).mapIso (bigSheafUnitIso S)).toLinearEquiv
 
-/-- On sections, `bigSheafUnitObjLinearEquiv` is the identification `h^* 𝒪_S ≅ 𝒪_T` on global
-sections. -/
+/-- On sections, {name}`bigSheafUnitObjLinearEquiv` is the identification
+$`h^* \mathcal{O}_S \cong \mathcal{O}_T` on global sections. -/
 lemma bigSheafUnitObjLinearEquiv_apply (S : Scheme.{u}) (T : Over S)
     (x : Γ((Modules.pullback T.hom).obj (𝟙_ S.Modules), ⊤)) :
     bigSheafUnitObjLinearEquiv S T x = (Modules.pullbackObjUnitIso T.hom).hom.app ⊤ x :=
   bigSheafUnitIso_hom_val_app_apply S T x
 
-/-- The inverse of `bigSheafUnitObjLinearEquiv` is the inverse of the identification
-`h^* 𝒪_S ≅ 𝒪_T` on global sections. -/
+/-- The inverse of {name}`bigSheafUnitObjLinearEquiv` is the inverse of the identification
+$`h^* \mathcal{O}_S \cong \mathcal{O}_T` on global sections. -/
 lemma bigSheafUnitObjLinearEquiv_symm_apply (S : Scheme.{u}) (T : Over S) (r : Γ(T.left, ⊤)) :
     (bigSheafUnitObjLinearEquiv S T).symm r = (Modules.pullbackObjUnitIso T.hom).inv.app ⊤ r :=
   unitToBigSheafUnit_val_app_apply S T r
 
-/-- **`(𝒪_S)^a(Spec R) = R`.** On an affine test scheme `h : Spec R ⟶ S`, the big-site module of
-the structure sheaf has value `R`, semilinearly along `bigRingCatSheafObjSpecRingEquiv`. -/
+/-- *$`(\mathcal{O}_S)^a(\operatorname{Spec} R) = R`.* On an affine test scheme
+{lean}`h : Spec R ⟶ S`, the big-site module of the structure sheaf has value {lean}`R`, semilinearly
+along {name}`bigRingCatSheafObjSpecRingEquiv`. -/
 noncomputable def bigSheafUnitObjSpecEquiv (S : Scheme.{u}) (R : CommRingCat.{u})
     (h : Spec R ⟶ S) :
     (Modules.bigSheaf (𝟙_ S.Modules)).val.obj (op (Over.mk h)) ≃ₛₗ[
@@ -138,8 +153,9 @@ noncomputable def bigSheafUnitObjSpecEquiv (S : Scheme.{u}) (R : CommRingCat.{u}
   (bigSheafUnitObjLinearEquiv S (Over.mk h)).trans
     (bigRingCatSheafObjSpecRingEquiv S R h).toSemilinearEquiv
 
-/-- On sections, `bigSheafUnitObjSpecEquiv` is the identification `h^* 𝒪_S ≅ 𝒪_{Spec R}` on global
-sections, followed by `Γ(Spec R, 𝒪) ≅ R`. -/
+/-- On sections, {name}`bigSheafUnitObjSpecEquiv` is the identification
+$`h^* \mathcal{O}_S \cong \mathcal{O}_{\operatorname{Spec} R}` on global sections, followed by
+$`\Gamma(\operatorname{Spec} R, \mathcal{O}) \cong R`. -/
 lemma bigSheafUnitObjSpecEquiv_apply (S : Scheme.{u}) (R : CommRingCat.{u}) (h : Spec R ⟶ S)
     (x : Γ((Modules.pullback h).obj (𝟙_ S.Modules), ⊤)) :
     bigSheafUnitObjSpecEquiv S R h x =
@@ -147,8 +163,9 @@ lemma bigSheafUnitObjSpecEquiv_apply (S : Scheme.{u}) (R : CommRingCat.{u}) (h :
   (bigRingCatSheafObjSpecRingEquiv_apply S R h _).trans
     (congrArg (Scheme.ΓSpecIso R).hom (bigSheafUnitObjLinearEquiv_apply S (Over.mk h) x))
 
-/-- The inverse of `bigSheafUnitObjSpecEquiv` is `R ≅ Γ(Spec R, 𝒪)` followed by the inverse of the
-identification `h^* 𝒪_S ≅ 𝒪_{Spec R}` on global sections. -/
+/-- The inverse of {name}`bigSheafUnitObjSpecEquiv` is
+$`R \cong \Gamma(\operatorname{Spec} R, \mathcal{O})` followed by the inverse of the identification
+$`h^* \mathcal{O}_S \cong \mathcal{O}_{\operatorname{Spec} R}` on global sections. -/
 lemma bigSheafUnitObjSpecEquiv_symm_apply (S : Scheme.{u}) (R : CommRingCat.{u})
     (h : Spec R ⟶ S) (r : R) :
     (bigSheafUnitObjSpecEquiv S R h).symm r =

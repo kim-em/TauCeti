@@ -14,6 +14,8 @@ import TauCeti.CategoryTheory.Sites.Over.Basic
 import TauCeti.CategoryTheory.Sites.Whiskering
 import TauCeti.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # The Picard scheme of a finite morphism
 

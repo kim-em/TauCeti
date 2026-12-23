@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.Affine.Pseudofunctor
 
 import TauCeti.AlgebraicGeometry.Sites.Etale.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Terminal objects in affine-source étale sites
 

@@ -7,29 +7,32 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Constructible
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Monoidal.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor products of constructible étale sheaves
 
-Let `X` be a scheme and `Λ` a commutative ring. This file shows that constructible étale sheaves
-of `Λ`-modules on `X` are closed under tensor products and contain the unit, the constant sheaf
-`Λ`. A common refinement of the two stratifications reduces the statement to finite lisse sheaves
-on each stratum (`CategoryTheory.Sheaf.IsFiniteLisse.tensor`), since the inverse image along a
-stratum commutes with tensor products
-(`AlgebraicGeometry.Scheme.Hom.isIso_smallEtalePullback_δ`).
+Let $`X` be a scheme and $`\Lambda` a commutative ring. This file shows that constructible étale
+sheaves of $`\Lambda`-modules on $`X` are closed under tensor products and contain the unit, the
+constant sheaf $`\Lambda`. A common refinement of the two stratifications reduces the statement to
+finite lisse sheaves on each stratum ({name}`CategoryTheory.Sheaf.IsFiniteLisse.tensor`), since the
+inverse image along a stratum commutes with tensor products
+({name}`AlgebraicGeometry.Scheme.Hom.isIso_smallEtalePullback_δ`).
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.IsConstructibleOn.tensor`: if `F` and `G` are constructible on an open
-  `U`, so is `F ⊗ G`.
-* `AlgebraicGeometry.Scheme.constructibleSheaf_tensor`: the tensor product of two constructible
-  sheaves is constructible.
-* The instance `AlgebraicGeometry.Scheme.isMonoidal_constructibleSheaf`: constructible sheaves
-  form a monoidal subcategory (`CategoryTheory.ObjectProperty.IsMonoidal`).
+* {forward}`CategoryTheory.Sheaf.IsConstructibleOn.tensor`: if $`F` and $`G` are constructible on an
+  open $`U`, so is $`F \otimes G`.
+* {forward}`AlgebraicGeometry.Scheme.constructibleSheaf_tensor`: the tensor product of two
+  constructible sheaves is constructible.
+* The instance {forward}`AlgebraicGeometry.Scheme.isMonoidal_constructibleSheaf`: constructible
+  sheaves form a monoidal subcategory ({name}`CategoryTheory.ObjectProperty.IsMonoidal`).
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §§2–3.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §§2–3.
 * The Stacks Project, Sections 59.71–59.74.
 -/
 
@@ -45,9 +48,10 @@ namespace CategoryTheory.Sheaf
 variable {X : Scheme.{u}} {Λ : Type u} [CommRing Λ]
   {F G : Sheaf (smallEtaleTopology X) (ModuleCat.{u} Λ)} {U : X.Opens}
 
-/-- **Tensor products of constructible sheaves.** If `F` and `G` are constructible on an open
-`U`, so is `F ⊗ G`: on the strata of a common refinement of the two stratifications both are
-finite lisse, and the inverse image along a stratum commutes with tensor products. -/
+/-- *Tensor products of constructible sheaves.* If {lean}`F` and {lean}`G` are constructible on an
+open {lean}`U`, so is $`F \otimes G`: on the strata of a common refinement of the two
+stratifications both are finite lisse, and the inverse image along a stratum commutes with tensor
+products. -/
 theorem IsConstructibleOn.tensor (hF : F.IsConstructibleOn U) (hG : G.IsConstructibleOn U) :
     (F ⊗ G).IsConstructibleOn U := by
   obtain ⟨S, hS⟩ := isConstructibleOn_iff.mp hF
@@ -66,14 +70,14 @@ open CategoryTheory.Sheaf
 variable {X : Scheme.{u}} {Λ : Type u} [CommRing Λ]
   {F G : Sheaf (smallEtaleTopology X) (ModuleCat.{u} Λ)}
 
-/-- **Tensor products of constructible sheaves.** The tensor product of two constructible étale
-sheaves of `Λ`-modules is constructible. -/
+/-- *Tensor products of constructible sheaves.* The tensor product of two constructible étale
+sheaves of {lean}`Λ`-modules is constructible. -/
 theorem constructibleSheaf_tensor (hF : X.constructibleSheaf Λ F)
     (hG : X.constructibleSheaf Λ G) : X.constructibleSheaf Λ (F ⊗ G) :=
   constructibleSheaf_iff.mpr fun U hU ↦
     (constructibleSheaf_iff.mp hF U hU).tensor (constructibleSheaf_iff.mp hG U hU)
 
-/-- Constructible étale sheaves of `Λ`-modules form a monoidal subcategory. -/
+/-- Constructible étale sheaves of {lean}`Λ`-modules form a monoidal subcategory. -/
 instance isMonoidal_constructibleSheaf : (X.constructibleSheaf Λ).IsMonoidal where
   prop_unit := constructibleSheaf_of_isFiniteLisse isFiniteLisse_tensorUnit
   prop_tensor _ _ hF hG := constructibleSheaf_tensor hF hG

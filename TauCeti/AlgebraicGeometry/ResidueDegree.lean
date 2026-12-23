@@ -12,38 +12,49 @@ public import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition
 public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import Mathlib.RingTheory.Length
 public import TauCeti.AlgebraicGeometry.Scheme.Stalk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue degrees of scheme morphisms
 
 This file develops the elementary functorial API for Mathlib's
-`AlgebraicGeometry.Scheme.Hom.residueDegree`. For a scheme morphism `f : X ⟶ Y` and a point
-`x : X`, this is the degree `[κ(x) : κ(f(x))]`, with value zero when the field extension is
-infinite.
+{name}`AlgebraicGeometry.Scheme.Hom.residueDegree`. For a scheme morphism $`f : X \longrightarrow Y`
+and a point $`x : X`, this is the degree $`[\kappa(x) : \kappa(f(x))]`, with value zero when the
+field extension is infinite.
 
-The main result is the tower law `residueDegree_comp`, built on the scalar tower
-`isScalarTower_residueField` of residue fields along a composite. It identifies the residue degree
-of a composite with the product of the two successive residue degrees. We also characterize when a
-residue degree is positive and when it is one, and show that a morphism surjective on stalks, such
-as a closed immersion, has residue degree one everywhere, so that the two other sides of a
-commutative square of such maps have equal residue degrees (`residueDegree_eq_of_comp_eq`), and
-that a morphism has residue degree one over any open of its target over which it is an
+The main result is the tower law
+{forward (full := AlgebraicGeometry.Scheme.Hom.residueDegree_comp)}`residueDegree_comp`, built on
+the scalar tower
+{forward (full := AlgebraicGeometry.Scheme.Hom.isScalarTower_residueField)}`isScalarTower_residueField`
+of residue fields along a composite. It identifies the residue degree of a composite with the
+product of the two successive residue degrees. We also characterize when a residue degree is
+positive and when it is one, and show that a morphism surjective on stalks, such as a closed
+immersion, has residue degree one everywhere, so that the two other sides of a commutative square of
+such maps have equal residue degrees
+({forward (full := AlgebraicGeometry.Scheme.Hom.residueDegree_eq_of_comp_eq)}`residueDegree_eq_of_comp_eq`),
+and that a morphism has residue degree one over any open of its target over which it is an
 isomorphism. The comparison
-`finrank_residueField_stalk` computes this degree from the residue field of the local ring with
-any compatible base-field algebra structure, and `residueDegree_eq_finrank_residueField` computes
-it through any local ring isomorphic to the source stalk compatibly with the stalk map. These facts
-supply the residue-field weights used in degree and pushforward constructions. The comparison
-`toNat_length_residueField_eq_residueDegree` expresses the same degree as the natural-number
-truncation of the length of `κ(x)` over the local ring of its image; it also applies to a point
-over a specified equal image `y`, using `stalkAlgebraOfApplyEq` from
-`TauCeti.AlgebraicGeometry.Scheme.Stalk.Basic`, whose algebra map is local by
-`isLocalHom_algebraMap_stalkAlgebraOfApplyEq`.
+{forward (full := AlgebraicGeometry.Scheme.Hom.finrank_residueField_stalk)}`finrank_residueField_stalk`
+computes this degree from the residue field of the local ring with any compatible base-field algebra
+structure, and
+{forward (full := AlgebraicGeometry.Scheme.Hom.residueDegree_eq_finrank_residueField)}`residueDegree_eq_finrank_residueField`
+computes it through any local ring isomorphic to the source stalk compatibly with the stalk map.
+These facts supply the residue-field weights used in degree and pushforward constructions. The
+comparison
+{forward (full := AlgebraicGeometry.Scheme.Hom.toNat_length_residueField_eq_residueDegree)}`toNat_length_residueField_eq_residueDegree`
+expresses the same degree as the natural-number truncation of the length of $`\kappa(x)` over the
+local ring of its image; it also applies to a point over a specified equal image $`y`, using
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`stalkAlgebraOfApplyEq` from
+{module}`TauCeti.AlgebraicGeometry.Scheme.Stalk.Basic`, whose algebra map is local by
+{name (full := AlgebraicGeometry.Scheme.Hom.isLocalHom_algebraMap_stalkAlgebraOfApplyEq)}`isLocalHom_algebraMap_stalkAlgebraOfApplyEq`.
 
-The construction follows the residue-degree convention for pushforward of cycles in the
-[Stacks Project, Tag 02R4](https://stacks.math.columbia.edu/tag/02R4). The proofs reuse
-Mathlib's residue-field maps and the field-extension tower law `Module.finrank_mul_finrank`.
-The length comparison is adapted from the
-[lookahead formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
+The construction follows the residue-degree convention for pushforward of cycles in the [Stacks
+Project, Tag 02R4](https://stacks.math.columbia.edu/tag/02R4). The proofs reuse Mathlib's
+residue-field maps and the field-extension tower law {name}`Module.finrank_mul_finrank`. The length
+comparison is adapted from the [lookahead
+formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/678c1bad7a8c53d6cffb49946b9fefc73d4c0435).
 -/
 
 public section
@@ -56,8 +67,9 @@ universe u
 
 variable {X Y Z : Scheme.{u}}
 
-/-- The residue-field maps of a composite form a scalar tower `κ(g(f(x))) → κ(f(x)) → κ(x)`, for
-the algebra structures given by the residue-field maps of `g`, `f` and `f ≫ g`. -/
+/-- The residue-field maps of a composite form a scalar tower
+$`\kappa(g(f(x))) \to \kappa(f(x)) \to \kappa(x)`, for the algebra structures given by the
+residue-field maps of {lean}`g`, {lean}`f` and $`f \gg g`. -/
 theorem isScalarTower_residueField (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
     letI := (g.residueFieldMap (f x)).hom.toAlgebra
     letI := (f.residueFieldMap x).hom.toAlgebra
@@ -75,7 +87,7 @@ theorem isScalarTower_residueField (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
       (CommRingCat.hom_comp _ _)
 
 /-- The residue degree of a composite is the product of the successive residue degrees:
-`[κ(x) : κ(g(f(x)))] = [κ(f(x)) : κ(g(f(x)))] [κ(x) : κ(f(x))]`. -/
+$`[\kappa(x) : \kappa(g(f(x)))] = [\kappa(f(x)) : \kappa(g(f(x)))] [\kappa(x) : \kappa(f(x))]`. -/
 @[simp]
 theorem residueDegree_comp (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
     (f ≫ g).residueDegree x = g.residueDegree (f x) * f.residueDegree x := by
@@ -111,8 +123,9 @@ theorem residueDegree_eq_one_iff (f : X ⟶ Y) (x : X) :
   rw [residueDegree, Algebra.finrank_eq_one_iff_bijective_algebraMap,
     RingHom.algebraMap_toAlgebra]
 
-/-- The spectrum of a field `k` is identified with the spectrum of its residue field at its unique
-point: `Spec κ(s) ⟶ Spec k` is an isomorphism, as `κ(s) = k`. -/
+/-- The spectrum of a field {lean}`k` is identified with the spectrum of its residue field at its
+unique point: $`\operatorname{Spec} \kappa(s) \longrightarrow \operatorname{Spec} k` is an
+isomorphism, as $`\kappa(s) = k`. -/
 instance _root_.AlgebraicGeometry.Spec.isIso_fromSpecResidueField {k : Type u} [Field k]
     (s : Spec (.of k)) :
     IsIso ((Spec (.of k)).fromSpecResidueField s) := by
@@ -123,8 +136,9 @@ instance _root_.AlgebraicGeometry.Spec.isIso_fromSpecResidueField {k : Type u} [
   rw [← Scheme.Spec.map_residueFieldIso_inv_eq_fromSpecResidueField, ← h]
   infer_instance
 
-/-- For a morphism `f : X ⟶ Spec K` to the spectrum of a field, the composite
-`Spec κ(x) ⟶ X ⟶ Spec K` is an isomorphism if and only if `f` has residue degree one at `x`. -/
+/-- For a morphism $`f : X \longrightarrow \operatorname{Spec} K` to the spectrum of a field, the
+composite $`\operatorname{Spec} \kappa(x) \longrightarrow X \longrightarrow \operatorname{Spec} K`
+is an isomorphism if and only if {lean}`f` has residue degree one at {lean}`x`. -/
 theorem isIso_fromSpecResidueField_comp_iff_residueDegree_eq_one {K : Type u} [Field K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) (x : X) :
     IsIso (X.fromSpecResidueField x ≫ f) ↔ f.residueDegree x = 1 := by
@@ -145,17 +159,17 @@ theorem residueDegree_eq_one_of_surjectiveOnStalks (f : X ⟶ Y) [SurjectiveOnSt
   refine ⟨Y.residue (f x) t, ?_⟩
   rw [← CategoryTheory.comp_apply, Scheme.residue_residueFieldMap, CategoryTheory.comp_apply]
 
-/-- In a commutative square `g ≫ j = i ≫ f` whose maps `i` and `j` are surjective on stalks, for
-instance closed immersions, `g` and `f` have the same residue degrees:
-`[κ(x) : κ(g x)] = [κ(i x) : κ(f (i x))]`. -/
+/-- In a commutative square $`g \gg j = i \gg f` whose maps {lean}`i` and {lean}`j` are surjective
+on stalks, for instance closed immersions, {lean}`g` and {lean}`f` have the same residue degrees:
+$`[\kappa(x) : \kappa(g(x))] = [\kappa(i(x)) : \kappa(f(i(x)))]`. -/
 theorem residueDegree_eq_of_comp_eq {X' Y' : Scheme.{u}} {g : X' ⟶ Y'} {j : Y' ⟶ Y} {i : X' ⟶ X}
     {f : X ⟶ Y} [SurjectiveOnStalks i] [SurjectiveOnStalks j] (h : g ≫ j = i ≫ f) (x : X') :
     g.residueDegree x = f.residueDegree (i x) := by
   simpa using congrArg (fun φ ↦ φ.residueDegree x) h
 
-/-- The residue degree of `f` at `x` is computed by any local ring `T` over `𝒪_{Y, f x}` isomorphic
-to `𝒪_{X,x}` compatibly with the stalk map: it is the degree of the residue field of `T` over that
-of `𝒪_{Y, f x}`. -/
+/-- The residue degree of {lean}`f` at {lean}`x` is computed by any local ring {lean}`T` over
+$`\mathcal{O}_{Y, f x}` isomorphic to $`\mathcal{O}_{X,x}` compatibly with the stalk map: it is the
+degree of the residue field of {lean}`T` over that of $`\mathcal{O}_{Y, f x}`. -/
 theorem residueDegree_eq_finrank_residueField (f : X ⟶ Y) (x : X) {T : Type u} [CommRing T]
     [IsLocalRing T] [Algebra (Y.presheaf.stalk (f x)) T]
     [IsLocalHom (algebraMap (Y.presheaf.stalk (f x)) T)] (e : T ≃+* X.presheaf.stalk x)
@@ -177,8 +191,8 @@ theorem residueDegree_eq_finrank_residueField (f : X ⟶ Y) (x : X) {T : Type u}
   rw [IsLocalRing.ResidueField.map_residue, IsLocalRing.ResidueField.map_residue, ← he]
   simp
 
-/-- A morphism which is an isomorphism over an open `U` of its target has residue degree one at
-every point lying over `U`. -/
+/-- A morphism which is an isomorphism over an open {lean}`U` of its target has residue degree one
+at every point lying over {lean}`U`. -/
 theorem residueDegree_eq_one_of_isIso_morphismRestrict (f : X ⟶ Y) {U : Y.Opens}
     [IsIso (f ∣_ U)] {x : X} (hx : f x ∈ U) : f.residueDegree x = 1 := by
   obtain ⟨x, rfl⟩ : ∃ x' : (f ⁻¹ᵁ U).toScheme, (f ⁻¹ᵁ U).ι x' = x := ⟨⟨x, hx⟩, rfl⟩
@@ -224,8 +238,9 @@ theorem finrank_residueField_stalk {K : Type u} [Field K] {X : Scheme.{u}}
     (IsLocalRing.ResidueField (X.presheaf.stalk x)) ↦
       g (((Scheme.ΓSpecIso (.of K)).inv ≫ f.appTop).hom c)) hc).symm
 
-/-- The natural-number truncation of the length of `κ(x)` over `𝒪_{Y,y}` is the residue
-degree `[κ(x) : κ(y)]` (both truncations are `0` when the extension is infinite). -/
+/-- The natural-number truncation of the length of $`\kappa(x)` over $`\mathcal{O}_{Y,y}` is the
+residue degree $`[\kappa(x) : \kappa(y)]` (both truncations are $`0` when the extension is
+infinite). -/
 theorem toNat_length_residueField_eq_residueDegree (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y) :
     letI := stalkAlgebraOfApplyEq f h
     (Module.length (Y.presheaf.stalk y) (ResidueField (X.presheaf.stalk x))).toNat =

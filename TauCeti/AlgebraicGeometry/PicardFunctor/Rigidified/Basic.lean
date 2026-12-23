@@ -8,52 +8,63 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.Rigidified.TensorProduct
 public import TauCeti.AlgebraicGeometry.BaseChangeSection
 public import Mathlib.Algebra.Category.Grp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rigidified Picard functor
 
-Let `f : X ⟶ S` be a morphism of schemes with a section `x₀ : S ⟶ X`. For a scheme `T` over `S`,
-the base change `X_T = T ×_S X` of `X` has the section `x₀_T : T ⟶ X_T` induced by `x₀`. The
-*rigidified Picard functor* of `(X, x₀)` sends `T` to the set of isomorphism classes of line
-bundles on `X_T` rigidified along `x₀_T`: line bundles `L` on `X_T` together with a trivialization
-`x₀_T^* L ≅ 𝒪_T`, up to isomorphisms of line bundles respecting the trivializations. These classes
-form a commutative group under tensor product
-(`TauCeti.AlgebraicGeometry.LineBundle.Rigidified.TensorProduct`), and a morphism `T' ⟶ T` over
-`S` acts by the group homomorphism of pullback along the induced morphism `X_{T'} ⟶ X_T`.
+Let $`f : X \longrightarrow S` be a morphism of schemes with a section $`x_0 : S \longrightarrow X`.
+For a scheme $`T` over $`S`, the base change $`X_T = T \times_S X` of $`X` has the section
+$`{x_0}_T : T \longrightarrow X_T` induced by $`x_0`. The _rigidified Picard functor_ of $`(X, x_0)`
+sends $`T` to the set of isomorphism classes of line bundles on $`X_T` rigidified along $`{x_0}_T`:
+line bundles $`L` on $`X_T` together with a trivialization $`{x_0}_T^* L \cong \mathcal{O}_T`, up to
+isomorphisms of line bundles respecting the trivializations. These classes form a commutative group
+under tensor product ({module}`TauCeti.AlgebraicGeometry.LineBundle.Rigidified.TensorProduct`), and
+a morphism $`T' \longrightarrow T` over $`S` acts by the group homomorphism of pullback along the
+induced morphism $`X_{T'} \longrightarrow X_T`.
 
-The rigidification is how the section `x₀` enters the construction of the Picard scheme: when
-`f_* 𝒪_X = 𝒪_S` holds universally, a rigidified line bundle has no automorphisms other than the
-identity, and for every section the rigidified functor is the relative Picard presheaf
-`T ↦ Pic(X_T) / Pic(T)`. The first statement is the rigidity theorem
-`TauCeti.AlgebraicGeometry.RigidifiedLineBundle.autSubgroup_eq_bot_iff` of the separate module
-`TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Automorphisms`, which this file does not import;
-it identifies the automorphisms of a rigidified line bundle with the kernel of the pullback of
-global units along the section. The second statement is
-`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorIso` of the module
-`TauCeti.AlgebraicGeometry.PicardFunctor.Relative`; this file constructs the functor and its
-pullback along morphisms of pointed schemes.
+The rigidification is how the section $`x_0` enters the construction of the Picard scheme: when
+$`f_* \mathcal{O}_X = \mathcal{O}_S` holds universally, a rigidified line bundle has no
+automorphisms other than the identity, and for every section the rigidified functor is the relative
+Picard presheaf $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. The first statement is
+the rigidity theorem
+{name (scope := "TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Automorphisms")}`TauCeti.AlgebraicGeometry.RigidifiedLineBundle.autSubgroup_eq_bot_iff`
+of the separate module
+{module -checked}`TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Automorphisms`, which this file
+does not import; it identifies the automorphisms of a rigidified line bundle with the kernel of the
+pullback of global units along the section. The second statement is
+{name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Relative")}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorIso`
+of the module {module -checked}`TauCeti.AlgebraicGeometry.PicardFunctor.Relative`; this file
+constructs the functor and its pullback along morphisms of pointed schemes.
 
-The functor is contravariant in the pointed scheme: a morphism `h : X ⟶ Y` over `S` carrying a
-section `x₀` of `X` to a section `y₀` of `Y` induces pullback of rigidified line bundles along
-every `h_T : X_T ⟶ Y_T`, a morphism of presheaves of commutative groups from the rigidified
-Picard functor of `(Y, y₀)` to that of `(X, x₀)`. For a homomorphism of abelian schemes,
-restricting this morphism to the identity components gives the dual homomorphism once those are
-represented.
+The functor is contravariant in the pointed scheme: a morphism $`h : X \longrightarrow Y` over $`S`
+carrying a section $`x_0` of $`X` to a section $`y_0` of $`Y` induces pullback of rigidified line
+bundles along every $`h_T : X_T \longrightarrow Y_T`, a morphism of presheaves of commutative groups
+from the rigidified Picard functor of $`(Y, y_0)` to that of $`(X, x_0)`. For a homomorphism of
+abelian schemes, restricting this morphism to the identity components gives the dual homomorphism
+once those are represented.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor`: the rigidified Picard functor
-  `(Over S)ᵒᵖ ⥤ CommGrpCat`, with `rigidifiedPicardFunctor_map_apply` computing its action on
-  classes and `rigidifiedPicardFunctor_map_mk` on representatives.
-* `TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorPullback`: pullback along a morphism of
-  pointed schemes over `S`, with `rigidifiedPicardFunctorPullback_id` and
-  `rigidifiedPicardFunctorPullback_comp`.
+* {forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor`: the rigidified Picard functor
+  $`(\operatorname{Over} S)^{\mathrm{op}} \longrightarrow \operatorname{CommGrpCat}`, with
+  {forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor_map_apply)}`rigidifiedPicardFunctor_map_apply`
+  computing its action on classes and
+  {forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFunctor_map_mk)}`rigidifiedPicardFunctor_map_mk`
+  on representatives.
+* {forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorPullback`: pullback along a morphism of
+  pointed schemes over $`S`, with
+  {forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorPullback_id)}`rigidifiedPicardFunctorPullback_id`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorPullback_comp)}`rigidifiedPicardFunctorPullback_comp`.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 -/
 
@@ -75,10 +86,11 @@ section Functor
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) (x₀ : S ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 S)
 
-/-- The **rigidified Picard functor** of a morphism `f : X ⟶ S` with a section `x₀`: it sends a
-scheme `T` over `S` to the commutative group, under tensor product, of isomorphism classes of line
-bundles on `X_T = T ×_S X` rigidified along the base-changed section `x₀_T`, and a morphism over `S`
-to pullback along the induced morphism of base changes. -/
+/-- The *rigidified Picard functor* of a morphism $`f : X \longrightarrow S` with a section
+{lean}`x₀`: it sends a scheme $`T` over {lean}`S` to the commutative group, under tensor product, of
+isomorphism classes of line bundles on $`X_T = T \times_S X` rigidified along the base-changed
+section $`{x_0}_T`, and a morphism over {lean}`S` to pullback along the induced morphism of base
+changes. -/
 -- Expose the object type so the functor's action can be stated directly on rigidified classes.
 @[expose]
 def rigidifiedPicardFunctor : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1} where
@@ -95,8 +107,8 @@ def rigidifiedPicardFunctor : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1} where
     refine (RigidifiedLineBundleClass.pullback_comp ?_ (by simp) _ _ _ a).symm
     rw [← Over.comp_left, ← Functor.map_comp, ← unop_comp]
 
-/-- The value of the rigidified Picard functor at `T` is the group of classes of line bundles on
-`X_T` rigidified along the base-changed section. -/
+/-- The value of the rigidified Picard functor at {lean}`T` is the group of classes of line bundles
+on $`X_T` rigidified along the base-changed section. -/
 lemma rigidifiedPicardFunctor_obj (T : (Over S)ᵒᵖ) :
     (rigidifiedPicardFunctor f x₀ hx₀).obj T =
       CommGrpCat.of (RigidifiedLineBundleClass (baseChangeSection f x₀ hx₀ T.unop)) :=
@@ -129,7 +141,7 @@ open MonoidalCategory
 variable {S : Scheme.{u}} {X Y Z : Over S} {x₀ : S ⟶ X.left} {y₀ : S ⟶ Y.left}
   {z₀ : S ⟶ Z.left} (hx₀ : x₀ ≫ X.hom = 𝟙 S) (hy₀ : y₀ ≫ Y.hom = 𝟙 S) (hz₀ : z₀ ≫ Z.hom = 𝟙 S)
 
-/-- Pullback along `h_T` commutes with restriction of the test scheme. -/
+/-- Pullback along $`h_T` commutes with restriction of the test scheme. -/
 private lemma pullback_rigidifiedPicardFunctor_map (h : X ⟶ Y) (hxy : x₀ ≫ h.left = y₀)
     {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T')
     (a : RigidifiedLineBundleClass (baseChangeSection Y.hom y₀ hy₀ T.unop)) :
@@ -151,10 +163,11 @@ private lemma pullback_rigidifiedPicardFunctor_map (h : X ⟶ Y) (hxy : x₀ ≫
     (RigidifiedLineBundleClass.pullback_comp hcomp
       ((Category.comp_id _).trans (Category.id_comp _).symm) _ _ _ a).symm
 
-/-- **Pullback of rigidified Picard functors.** A morphism `h : X ⟶ Y` over `S` carrying the
-section `x₀` to the section `y₀` induces, on every scheme `T` over `S`, pullback of rigidified
-line bundles along `h_T : X_T ⟶ Y_T`. These maps form a morphism of presheaves of commutative
-groups from the rigidified Picard functor of `(Y, y₀)` to that of `(X, x₀)`.
+/-- *Pullback of rigidified Picard functors.* A morphism $`h : X \longrightarrow Y` over {lean}`S`
+carrying the section {lean}`x₀` to the section {lean}`y₀` induces, on every scheme $`T` over
+{lean}`S`, pullback of rigidified line bundles along $`h_T : X_T \longrightarrow Y_T`. These maps
+form a morphism of presheaves of commutative groups from the rigidified Picard functor of
+$`(Y, y_0)` to that of $`(X, x_0)`.
 
 For a homomorphism of abelian schemes, pointed by their zero sections, this is the morphism of
 rigidified Picard functors whose restriction to the identity components is the dual
@@ -167,8 +180,8 @@ def rigidifiedPicardFunctorPullback (h : X ⟶ Y) (hxy : x₀ ≫ h.left = y₀)
     ext a
     exact pullback_rigidifiedPicardFunctor_map hx₀ hy₀ h hxy φ a
 
-/-- The component of pullback of rigidified Picard functors at `T` is pullback of rigidified
-classes along `h_T : X_T ⟶ Y_T`, as a group homomorphism. -/
+/-- The component of pullback of rigidified Picard functors at {lean}`T` is pullback of rigidified
+classes along $`h_T : X_T \longrightarrow Y_T`, as a group homomorphism. -/
 lemma rigidifiedPicardFunctorPullback_app (h : X ⟶ Y) (hxy : x₀ ≫ h.left = y₀)
     (T : (Over S)ᵒᵖ) :
     (rigidifiedPicardFunctorPullback hx₀ hy₀ h hxy).app T =
@@ -177,8 +190,8 @@ lemma rigidifiedPicardFunctorPullback_app (h : X ⟶ Y) (hxy : x₀ ≫ h.left =
           (Category.id_comp _).symm)) :=
   (rfl)
 
-/-- On the classes over `T`, pullback of rigidified Picard functors is pullback of rigidified
-classes along `h_T : X_T ⟶ Y_T`. -/
+/-- On the classes over {lean}`T`, pullback of rigidified Picard functors is pullback of rigidified
+classes along $`h_T : X_T \longrightarrow Y_T`. -/
 @[simp]
 lemma rigidifiedPicardFunctorPullback_app_apply (h : X ⟶ Y) (hxy : x₀ ≫ h.left = y₀)
     (T : (Over S)ᵒᵖ) (a : RigidifiedLineBundleClass (baseChangeSection Y.hom y₀ hy₀ T.unop)) :

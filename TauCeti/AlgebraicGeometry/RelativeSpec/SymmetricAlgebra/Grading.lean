@@ -7,49 +7,64 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.SymmetricAlgebra.GlobalSectionsSmul
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The zero section and scalar multiplication of `Spec_X (Sym F)` on homogeneous functions
+# The zero section and scalar multiplication of $`\operatorname{Spec}_X(\operatorname{Sym} F)` on
+homogeneous functions
 
-For a quasicoherent sheaf `F` on a scheme `X`, the regular functions of `𝕍(F) = Spec_X (Sym F)`
-form the graded algebra `Sym F = ⨁ₙ Symⁿ F`. A point `t : T ⟶ 𝕍(F)` over `X`, for a scheme
-`q : T ⟶ X`, pulls regular functions back along an algebra map `Sym F ⟶ q_* 𝒪_T`
-(`relativeSpecHomIso`), and this algebra map extends the module map `F ⟶ q_* 𝒪_T` of `t`
-(`relativeSpecHomIso_hom_app_app_eq_symmetricAlgebraLift`). This file computes the zero section
-and the scalar multiplication of `𝕍(F)` (`addGrpObjRelativeSpecSymmetricAlgebra`,
-`modObjRelativeSpecSymmetricAlgebra`) on the homogeneous summands `Symⁿ F`:
+For a quasicoherent sheaf $`F` on a scheme $`X`, the regular functions of
+$`\mathbb{V}(F) = \operatorname{Spec}_X(\operatorname{Sym} F)` form the graded algebra
+$`\operatorname{Sym} F = \bigoplus_n \operatorname{Sym}^n F`. A point
+$`t : T \longrightarrow \mathbb{V}(F)` over $`X`, for a scheme $`q : T \longrightarrow X`, pulls
+regular functions back along an algebra map
+$`\operatorname{Sym} F \longrightarrow q_* \mathcal{O}_T`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecHomIso`), and this algebra map extends
+the module map $`F \longrightarrow q_* \mathcal{O}_T` of $`t`
+({name (full := TauCeti.AlgebraicGeometry.relativeSpecHomIso_hom_app_app_eq_symmetricAlgebraLift)}`relativeSpecHomIso_hom_app_app_eq_symmetricAlgebraLift`).
+This file computes the zero section and the scalar multiplication of $`\mathbb{V}(F)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`addGrpObjRelativeSpecSymmetricAlgebra`,
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`modObjRelativeSpecSymmetricAlgebra`) on the
+homogeneous summands $`\operatorname{Sym}^n F`:
 
-* pulling back along the scalar multiple `a • t` of `t` by a function `a : T ⟶ 𝔸¹_X` is, on
-  `Symⁿ F`, pulling back along `t` and then multiplying by `aⁿ`
-  (`ιTotal_relativeSpecHomIso_lift_comp_smul`);
-* pulling back along the zero point `T ⟶ X ⟶ 𝕍(F)` vanishes on `Symⁿ F` for every `n ≥ 1`
-  (`ιTotal_relativeSpecHomIso_zero`).
+* pulling back along the scalar multiple $`a \cdot t` of $`t` by a function
+  $`a : T \longrightarrow \mathbb{A}^1_X` is, on $`\operatorname{Sym}^n F`, pulling back along $`t`
+  and then multiplying by $`a^n`
+  ({forward (full := TauCeti.AlgebraicGeometry.ιTotal_relativeSpecHomIso_lift_comp_smul)}`ιTotal_relativeSpecHomIso_lift_comp_smul`);
+* pulling back along the zero point $`T \longrightarrow X \longrightarrow \mathbb{V}(F)` vanishes on
+  $`\operatorname{Sym}^n F` for every $`n \ge 1`
+  ({forward (full := TauCeti.AlgebraicGeometry.ιTotal_relativeSpecHomIso_zero)}`ιTotal_relativeSpecHomIso_zero`).
 
-Over an affine open `Spec R ⊆ X` with `F = M~`, these are the classical formulas for the
-comorphisms of the zero section and of the scalar multiplication of `Spec (Sym_R M)`: the
-augmentation `Sym_R M → R`, which kills the elements of positive degree, and the coaction
-`Sym_R M → R[t] ⊗_R Sym_R M` sending a homogeneous element `s` of degree `n` to `tⁿ ⊗ s`. In
-particular, scalar multiplication by `𝔸¹_X` determines the grading of the regular functions of
-`𝕍(F)`.
+Over an affine open $`\operatorname{Spec} R \subseteq X` with $`F = \widetilde{M}`, these are the
+classical formulas for the comorphisms of the zero section and of the scalar multiplication of
+$`\operatorname{Spec}(\operatorname{Sym}_R M)`: the augmentation $`\operatorname{Sym}_R M \to R`,
+which kills the elements of positive degree, and the coaction
+$`\operatorname{Sym}_R M \to R[t] \otimes_R \operatorname{Sym}_R M` sending a homogeneous element
+$`s` of degree $`n` to $`t^n \otimes s`. In particular, scalar multiplication by $`\mathbb{A}^1_X`
+determines the grading of the regular functions of $`\mathbb{V}(F)`.
 
 Both computations come from the algebra-level statement
-`ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul`: multiplying a module map
-`φ : F ⟶ q_* 𝒪_T` by a global function `c` on `T` multiplies the algebra map `Sym F ⟶ q_* 𝒪_T`
-extending it by `cⁿ` on `Symⁿ F`.
+{name (full := TauCeti.AlgebraicGeometry.ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul)}`ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul`:
+multiplying a module map $`\varphi : F \longrightarrow q_* \mathcal{O}_T` by a global function $`c`
+on $`T` multiplies the algebra map $`\operatorname{Sym} F \longrightarrow q_* \mathcal{O}_T`
+extending it by $`c^n` on $`\operatorname{Sym}^n F`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.ιTotal_relativeSpecHomIso_lift_comp_smul`: scalar multiplication
-  acts on regular functions of degree `n` by the `n`-th power of the scalar;
-* `TauCeti.AlgebraicGeometry.ιTotal_relativeSpecHomIso_zero`: the zero section kills regular
-  functions of positive degree;
-* `TauCeti.AlgebraicGeometry.gradedRelativeSpecVertex_gradedSymmetricAlgebra`: hence the zero
-  section is the vertex of `Spec_X (Sym F)` as the relative spectrum of a graded algebra.
+* {forward}`TauCeti.AlgebraicGeometry.ιTotal_relativeSpecHomIso_lift_comp_smul`: scalar
+  multiplication acts on regular functions of degree $`n` by the $`n`-th power of the scalar;
+* {forward}`TauCeti.AlgebraicGeometry.ιTotal_relativeSpecHomIso_zero`: the zero section kills
+  regular functions of positive degree;
+* {forward}`TauCeti.AlgebraicGeometry.gradedRelativeSpecVertex_gradedSymmetricAlgebra`: hence the
+  zero section is the vertex of $`\operatorname{Spec}_X(\operatorname{Sym} F)` as the relative
+  spectrum of a graded algebra.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section
@@ -66,10 +81,11 @@ noncomputable section
 
 variable {X : Scheme.{u}} {F : QuasicoherentSheaf X}
 
-/-- **Scalar multiplication on homogeneous functions.** For a scheme `q : T ⟶ X` over `X`, a
-function `a : T ⟶ 𝔸¹_X` and a point `t : T ⟶ Spec_X (Sym F)`, pulling a regular function of
-degree `n`, that is a section of `Symⁿ F`, back along the scalar multiple `a • t` is pulling it
-back along `t` and multiplying by `aⁿ`. -/
+/-- *Scalar multiplication on homogeneous functions.* For a scheme $`q : T \longrightarrow X` over
+{lean}`X`, a function $`a : T \longrightarrow \mathbb{A}^1_X` and a point
+$`t : T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)`, pulling a regular function of
+degree {lean}`n`, that is a section of $`\operatorname{Sym}^n F`, back along the scalar multiple
+$`a \cdot t` is pulling it back along {lean}`t` and multiplying by $`a^n`. -/
 theorem ιTotal_relativeSpecHomIso_lift_comp_smul {T : Over X}
     (a : T ⟶ 𝔸(PUnit.{u + 1}; X).asOver X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
@@ -88,9 +104,10 @@ theorem ιTotal_relativeSpecHomIso_lift_comp_smul {T : Over X}
   exact ιTotal_symmetricAlgebraLift_comp_globalSectionsSmul T.hom _ _ n
 
 open scoped AddMonObj in
-/-- **The zero section on homogeneous functions.** For a scheme `q : T ⟶ X` over `X`, pulling a
-regular function of positive degree `n + 1`, that is a section of `Symⁿ⁺¹ F`, back along the zero
-point `T ⟶ X ⟶ Spec_X (Sym F)` gives zero. -/
+/-- *The zero section on homogeneous functions.* For a scheme $`q : T \longrightarrow X` over
+{lean}`X`, pulling a regular function of positive degree $`n + 1`, that is a section of
+$`\operatorname{Sym}^{n+1} F`, back along the zero point
+$`T \longrightarrow X \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` gives zero. -/
 theorem ιTotal_relativeSpecHomIso_zero (T : Over X) (n : ℕ) :
     ιTotal ((gradedSymmetricAlgebra X).obj F) (n + 1) ≫
         (((relativeSpecHomIso X).hom.app (op ((symmetricAlgebra X).obj F))).app (op T)
@@ -119,9 +136,10 @@ theorem ιTotal_relativeSpecHomIso_zero (T : Over X) (n : ℕ) :
           (comp_zero (C := X.Modules))).trans (comp_zero (C := X.Modules)))
 
 open scoped AddMonObj in
-/-- **The vertex of `Spec_X (Sym F)` is its zero section.** The vertex of the relative spectrum of
-the graded algebra `Sym F`, given by the augmentation `Sym F ⟶ Sym⁰ F = 𝒪_X`, is the zero section
-of the additive group scheme `Spec_X (Sym F)`. -/
+/-- *The vertex of $`\operatorname{Spec}_X(\operatorname{Sym} F)` is its zero section.* The vertex
+of the relative spectrum of the graded algebra $`\operatorname{Sym} F`, given by the augmentation
+$`\operatorname{Sym} F \longrightarrow \operatorname{Sym}^0 F = \mathcal{O}_X`, is the zero section
+of the additive group scheme $`\operatorname{Spec}_X(\operatorname{Sym} F)`. -/
 @[simp]
 theorem gradedRelativeSpecVertex_gradedSymmetricAlgebra :
     gradedRelativeSpecVertex ((gradedSymmetricAlgebra X).obj F) =

@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.AlgClosed.Basic
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 public import TauCeti.CategoryTheory.Monoidal.Grp.Translation
 
+set_option doc.verso true
+
 /-!
 # Rational points in the slice over a field
 

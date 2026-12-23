@@ -10,6 +10,8 @@ public import Mathlib.RingTheory.TensorProduct.Maps
 public import TauCeti.AlgebraicGeometry.BaseChangeSection
 public import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 
+set_option doc.verso true
+
 /-!
 # Graphs of affine points
 
@@ -26,7 +28,7 @@ namespace TauCeti.AlgebraicGeometry
 universe u
 
 /-- In tensor-product coordinates, the graph of an affine point is the spectrum of
-the ring map `z ⊗ a ↦ z * φ a`. -/
+the ring map $`z \otimes a \mapsto z \cdot \varphi(a)`. -/
 theorem graphSection_specOverMap_comp_pullbackSpecIso_hom
     {R A B : Type u} [CommRing R] [CommRing A] [CommRing B]
     [Algebra R A] [Algebra R B] (φ : A →ₐ[R] B) :

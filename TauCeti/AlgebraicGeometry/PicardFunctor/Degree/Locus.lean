@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ComponentTorsor.Basic
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Degree.AtPoint
 
+set_option doc.verso true
+
 /-!
 # Degree loci of the Picard scheme
 
 The pointwise degree of the universal relative Picard section determines the degree loci.
-When this function is locally constant, the locus of degree `d` is open and closed and
-represents the degree-`d` subfunctor of the Picard sheaf.
+When this function is locally constant, the locus of degree $`d` is open and closed and
+represents the degree-$`d` subfunctor of the Picard sheaf.
 -/
 
 public section
@@ -56,7 +58,7 @@ theorem relativePicardFppfSheafDegree_homEquiv [QuasiCompact f] [QuasiSeparated 
 
 variable (h : IsLocallyConstant (picardSchemeDegree f)) (d : ℤ)
 
-/-- The open locus where the universal Picard class has degree `d`. -/
+/-- The open locus where the universal Picard class has degree {lean}`d`. -/
 def picardSchemeDegreeLocus : (picardScheme f).left.Opens :=
   ⟨{p | picardSchemeDegree f p = d}, h.isOpen_fiber d⟩
 
@@ -128,7 +130,7 @@ private theorem cancel_locusι {T : Over S} {g g' : T ⟶ locusOver f h d}
   ext1
   exact (cancel_mono (picardSchemeDegreeLocus f h d).ι).1 (congrArg CommaMorphism.left heq)
 
-/-- The open degree locus represents the degree-`d` subfunctor. -/
+/-- The open degree locus represents the degree-{lean}`d` subfunctor. -/
 def picardSchemeDegreeLocusRepresentableBy :
     (relativePicardDegreeFppfSubfunctor f d).toFunctor.RepresentableBy
       (Over.mk ((picardSchemeDegreeLocus f h d).ι ≫ (picardScheme f).hom)) where

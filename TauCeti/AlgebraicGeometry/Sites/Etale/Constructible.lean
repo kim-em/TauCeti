@@ -9,47 +9,51 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 public import Mathlib.CategoryTheory.ObjectProperty.ContainsZero
 public import TauCeti.AlgebraicGeometry.Scheme.ConstructibleStratification
 public import TauCeti.AlgebraicGeometry.Sites.Etale.ModuleSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructible étale sheaves of modules
 
-Let `X` be a scheme and `Λ` a ring. An étale sheaf of `Λ`-modules `F` on `X` is *constructible*
-when every affine open `U` of `X` admits a constructible stratification
-(`AlgebraicGeometry.Scheme.ConstructibleStratification`) on each of whose strata the pullback of
-`F` is locally constant with finitely generated values, that is finite lisse
-(`CategoryTheory.Sheaf.IsFiniteLisse`). This affine-local form is the definition of Stacks,
-Tag 03RW; no Noetherian hypothesis on `X` or `Λ` enters it.
+Let $`X` be a scheme and $`\Lambda` a ring. An étale sheaf of $`\Lambda`-modules $`F` on $`X` is
+_constructible_ when every affine open $`U` of $`X` admits a constructible stratification
+({name}`AlgebraicGeometry.Scheme.ConstructibleStratification`) on each of whose strata the pullback
+of $`F` is locally constant with finitely generated values, that is finite lisse
+({name}`CategoryTheory.Sheaf.IsFiniteLisse`). This affine-local form is the definition of Stacks,
+Tag 03RW; no Noetherian hypothesis on $`X` or $`\Lambda` enters it.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.IsConstructibleOn F U`: some constructible stratification of the open `U`
-  has strata on which `F` is finite lisse.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.Refines.isFiniteLisse`: being finite lisse
-  on the strata passes to refinements.
-* `CategoryTheory.Sheaf.IsConstructibleOn.mono`,
-  `CategoryTheory.Sheaf.IsConstructibleOn.of_iSup_eq` and
-  `CategoryTheory.Sheaf.isConstructibleOn_of_isCompact`: the condition passes to smaller opens,
-  and on a quasi-compact quasi-separated open it can be checked locally.
-* `CategoryTheory.Sheaf.IsConstructibleOn.of_isFiniteLisse_sdiffι`: **open–closed gluing.** A sheaf
-  constructible on a retrocompact open `W ≤ U` and finite lisse on the reduced closed complement
-  `U \ W` is constructible on `U`.
-* `CategoryTheory.Sheaf.IsConstructibleOn.smallEtalePullback` and
-  `CategoryTheory.Sheaf.isConstructibleOn_image_iff`: the condition is stable under pullback along
-  any morphism of schemes, and transported along open immersions.
-* `AlgebraicGeometry.Scheme.constructibleSheaf X Λ`: the constructible étale sheaves of
-  `Λ`-modules on `X`, as a property of objects closed under isomorphisms and containing zero.
-* `AlgebraicGeometry.Scheme.constructibleSheaf_iff_isConstructibleOn_top`: on a quasi-compact
-  quasi-separated scheme, a sheaf is constructible exactly when one constructible stratification
-  of the whole scheme works (Stacks, Tag 095E and Tag 09YR).
-* `AlgebraicGeometry.Scheme.constructibleSheaf_smallEtalePullback` and
-  `AlgebraicGeometry.Scheme.constructibleSheaf_iff_of_openCover`: constructible sheaves are stable
-  under pullback, and constructibility can be checked on an open cover.
-* `AlgebraicGeometry.Scheme.constructibleSheaf_of_isFiniteLisse`: finite lisse sheaves, in
+* {forward}`CategoryTheory.Sheaf.IsConstructibleOn` $`F` $`U`: some constructible stratification of
+  the open $`U` has strata on which $`F` is finite lisse.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.Refines.isFiniteLisse`: being
+  finite lisse on the strata passes to refinements.
+* {forward}`CategoryTheory.Sheaf.IsConstructibleOn.mono`,
+  {forward}`CategoryTheory.Sheaf.IsConstructibleOn.of_iSup_eq` and
+  {forward}`CategoryTheory.Sheaf.isConstructibleOn_of_isCompact`: the condition passes to smaller
+  opens, and on a quasi-compact quasi-separated open it can be checked locally.
+* {forward}`CategoryTheory.Sheaf.IsConstructibleOn.of_isFiniteLisse_sdiffι`: *open–closed gluing.* A
+  sheaf constructible on a retrocompact open $`W \le U` and finite lisse on the reduced closed
+  complement $`U \setminus W` is constructible on $`U`.
+* {forward}`CategoryTheory.Sheaf.IsConstructibleOn.smallEtalePullback` and
+  {forward}`CategoryTheory.Sheaf.isConstructibleOn_image_iff`: the condition is stable under
+  pullback along any morphism of schemes, and transported along open immersions.
+* {forward}`AlgebraicGeometry.Scheme.constructibleSheaf` X Λ: the constructible étale sheaves of
+  $`\Lambda`-modules on $`X`, as a property of objects closed under isomorphisms and containing
+  zero.
+* {forward}`AlgebraicGeometry.Scheme.constructibleSheaf_iff_isConstructibleOn_top`: on a
+  quasi-compact quasi-separated scheme, a sheaf is constructible exactly when one constructible
+  stratification of the whole scheme works (Stacks, Tag 095E and Tag 09YR).
+* {forward}`AlgebraicGeometry.Scheme.constructibleSheaf_smallEtalePullback` and
+  {forward}`AlgebraicGeometry.Scheme.constructibleSheaf_iff_of_openCover`: constructible sheaves are
+  stable under pullback, and constructibility can be checked on an open cover.
+* {forward}`AlgebraicGeometry.Scheme.constructibleSheaf_of_isFiniteLisse`: finite lisse sheaves, in
   particular constant sheaves on finitely generated modules, are constructible.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, Section 59.71, Constructible sheaves, Tag 03RW, Tag 095E and Tag 09YR.
 -/
 
@@ -64,8 +68,8 @@ namespace AlgebraicGeometry.Scheme.ConstructibleStratification
 variable {X : Scheme.{u}} {Λ : Type u} [Ring Λ] {F : Sheaf (smallEtaleTopology X) (ModuleCat.{u} Λ)}
   {U V : X.Opens} {S : X.ConstructibleStratification U}
 
-/-- A sheaf finite lisse on the strata of `S` is finite lisse on every scheme mapping to `X`
-through a stratum of `S`. -/
+/-- A sheaf finite lisse on the strata of {lean}`S` is finite lisse on every scheme mapping to
+{lean}`X` through a stratum of {lean}`S`. -/
 lemma Factors.isFiniteLisse {Z : Scheme.{u}} {g : Z ⟶ X} (hg : S.Factors g)
     (hS : ∀ i, (((S.f i).smallEtalePullback (ModuleCat.{u} Λ)).obj F).IsFiniteLisse) :
     ((g.smallEtalePullback (ModuleCat.{u} Λ)).obj F).IsFiniteLisse := by
@@ -74,8 +78,8 @@ lemma Factors.isFiniteLisse {Z : Scheme.{u}} {g : Z ⟶ X} (hg : S.Factors g)
     (((Hom.smallEtalePullbackComp h (S.f i) _).app F).symm ≪≫
       (Hom.smallEtalePullbackCongr hh _).app F)
 
-/-- **Refinement.** A sheaf finite lisse on the strata of `S` is finite lisse on the strata of
-every stratification refining `S`. -/
+/-- *Refinement.* A sheaf finite lisse on the strata of {lean}`S` is finite lisse on the strata of
+every stratification refining {lean}`S`. -/
 lemma Refines.isFiniteLisse {T : X.ConstructibleStratification V} (hTS : T.Refines S)
     (hS : ∀ i, (((S.f i).smallEtalePullback (ModuleCat.{u} Λ)).obj F).IsFiniteLisse) (j : T.ι) :
     (((T.f j).smallEtalePullback (ModuleCat.{u} Λ)).obj F).IsFiniteLisse :=
@@ -87,9 +91,9 @@ namespace CategoryTheory.Sheaf
 
 variable {X Y : Scheme.{u}} {Λ : Type u} [Ring Λ]
 
-/-- An étale sheaf of `Λ`-modules `F` on `X` is *constructible on* an open `U` when some
-constructible stratification of `U` has strata on each of which the pullback of `F` is finite
-lisse. -/
+/-- An étale sheaf of {lean}`Λ`-modules {lean}`F` on {lean}`X` is _constructible on_ an open
+{lean}`U` when some constructible stratification of {lean}`U` has strata on each of which the
+pullback of {lean}`F` is finite lisse. -/
 def IsConstructibleOn (F : Sheaf (smallEtaleTopology X) (ModuleCat.{u} Λ)) (U : X.Opens) : Prop :=
   ∃ S : X.ConstructibleStratification U,
     ∀ i, (((S.f i).smallEtalePullback (ModuleCat.{u} Λ)).obj F).IsFiniteLisse
@@ -112,14 +116,14 @@ lemma IsFiniteLisse.isConstructibleOn (hF : F.IsFiniteLisse) (U : X.Opens) :
     F.IsConstructibleOn U :=
   ⟨.single U, fun _ ↦ hF.smallEtalePullback _⟩
 
-/-- A sheaf constructible on `U` is constructible on every open `V ≤ U`. -/
+/-- A sheaf constructible on {lean}`U` is constructible on every open $`V \le U`. -/
 lemma IsConstructibleOn.mono (hF : F.IsConstructibleOn U) (hVU : V ≤ U) :
     F.IsConstructibleOn V := by
   obtain ⟨S, hS⟩ := hF
   exact ⟨S.restrict hVU, (S.restrict_refines hVU).isFiniteLisse hS⟩
 
-/-- **Pullback of constructibility.** If `F` is constructible on `U ⊆ X`, then its pullback along
-`g : Y ⟶ X` is constructible on `g ⁻¹ᵁ U`. -/
+/-- *Pullback of constructibility.* If {lean}`F` is constructible on $`U \subseteq X`, then its
+pullback along $`g : Y \longrightarrow X` is constructible on {lean}`g ⁻¹ᵁ U`. -/
 lemma IsConstructibleOn.smallEtalePullback (hF : F.IsConstructibleOn U) (g : Y ⟶ X) :
     ((g.smallEtalePullback (ModuleCat.{u} Λ)).obj F).IsConstructibleOn (g ⁻¹ᵁ U) := by
   obtain ⟨S, hS⟩ := hF
@@ -129,8 +133,9 @@ lemma IsConstructibleOn.smallEtalePullback (hF : F.IsConstructibleOn U) (g : Y �
       (Hom.smallEtalePullbackCongr Limits.pullback.condition _).app F ≪≫
         (Hom.smallEtalePullbackComp (Limits.pullback.snd (S.f i) g) g _).app F)
 
-/-- Along an open immersion `j : Y ⟶ X`, a sheaf `F` on `X` is constructible on the image
-`j ''ᵁ W` of an open `W` of `Y` if and only if its pullback to `Y` is constructible on `W`. -/
+/-- Along an open immersion $`j : Y \longrightarrow X`, a sheaf {lean}`F` on {lean}`X` is
+constructible on the image {lean}`j ''ᵁ W` of an open {lean}`W` of {lean}`Y` if and only if its
+pullback to {lean}`Y` is constructible on {lean}`W`. -/
 lemma isConstructibleOn_image_iff (j : Y ⟶ X) [IsOpenImmersion j] (W : Y.Opens) :
     F.IsConstructibleOn (j ''ᵁ W) ↔
       ((j.smallEtalePullback (ModuleCat.{u} Λ)).obj F).IsConstructibleOn W := by
@@ -138,8 +143,8 @@ lemma isConstructibleOn_image_iff (j : Y ⟶ X) [IsOpenImmersion j] (W : Y.Opens
   refine ⟨S.map j, fun i ↦ ?_⟩
   exact (hS i).of_iso ((Hom.smallEtalePullbackComp (S.f i) j _).app F).symm
 
-/-- **Gluing constructibility.** A sheaf constructible on each member of a finite cover of `U` by
-opens whose traces on `U` are retrocompact is constructible on `U`. -/
+/-- *Gluing constructibility.* A sheaf constructible on each member of a finite cover of {lean}`U`
+by opens whose traces on {lean}`U` are retrocompact is constructible on {lean}`U`. -/
 lemma IsConstructibleOn.of_iSup_eq {κ : Type*} [Finite κ] {V : κ → X.Opens}
     (hVU : ⨆ k, V k = U) (hV : ∀ k, IsRetrocompact ((U : Set X) ↓∩ (V k : Set X)))
     (hF : ∀ k, F.IsConstructibleOn (V k)) : F.IsConstructibleOn U := by
@@ -149,9 +154,9 @@ lemma IsConstructibleOn.of_iSup_eq {κ : Type*} [Finite κ] {V : κ → X.Opens}
   obtain ⟨k, hk⟩ := hT j
   exact hk.isFiniteLisse (hS k)
 
-/-- **Open–closed gluing of constructibility.** Let `W ≤ U` be opens of `X` with the trace of `W`
-on `U` retrocompact. A sheaf constructible on `W` whose pullback to the reduced closed subscheme
-on `U \ W` is finite lisse is constructible on `U`. -/
+/-- *Open–closed gluing of constructibility.* Let $`W \le U` be opens of {lean}`X` with the trace of
+{lean}`W` on {lean}`U` retrocompact. A sheaf constructible on {lean}`W` whose pullback to the
+reduced closed subscheme on $`U \setminus W` is finite lisse is constructible on {lean}`U`. -/
 lemma IsConstructibleOn.of_isFiniteLisse_sdiffι {W : X.Opens} (hWU : W ≤ U)
     (hW : IsRetrocompact ((U : Set X) ↓∩ (W : Set X))) (hF : F.IsConstructibleOn W)
     (hC : (((U.ι.sdiffι W).smallEtalePullback (ModuleCat.{u} Λ)).obj F).IsFiniteLisse) :
@@ -159,9 +164,9 @@ lemma IsConstructibleOn.of_isFiniteLisse_sdiffι {W : X.Opens} (hWU : W ≤ U)
   obtain ⟨T, hT⟩ := hF
   exact ⟨T.extend hWU hW, fun | none => hC | some i => hT i⟩
 
-/-- **Constructibility is local on a quasi-compact quasi-separated open.** If every point of the
-quasi-compact quasi-separated open `U` has an open neighbourhood inside `U` on which `F` is
-constructible, then `F` is constructible on `U`. -/
+/-- *Constructibility is local on a quasi-compact quasi-separated open.* If every point of the
+quasi-compact quasi-separated open {lean}`U` has an open neighbourhood inside {lean}`U` on which
+{lean}`F` is constructible, then {lean}`F` is constructible on {lean}`U`. -/
 theorem isConstructibleOn_of_isCompact (hU : IsCompact (U : Set X))
     (hU' : IsQuasiSeparated (U : Set X))
     (h : ∀ x ∈ U, ∃ W : X.Opens, x ∈ W ∧ W ≤ U ∧ F.IsConstructibleOn W) :
@@ -191,9 +196,9 @@ open CategoryTheory.Sheaf
 
 variable (X : Scheme.{u}) (Λ : Type u) [Ring Λ]
 
-/-- The *constructible* étale sheaves of `Λ`-modules on `X` (Stacks, Tag 03RW): those sheaves
-which are constructible on every affine open of `X`, that is, every affine open admits a
-constructible stratification on whose strata the sheaf is locally constant with finitely generated
+/-- The _constructible_ étale sheaves of {lean}`Λ`-modules on {lean}`X` (Stacks, Tag 03RW): those
+sheaves which are constructible on every affine open of {lean}`X`, that is, every affine open admits
+a constructible stratification on whose strata the sheaf is locally constant with finitely generated
 values. -/
 def constructibleSheaf : ObjectProperty (Sheaf (smallEtaleTopology X) (ModuleCat.{u} Λ)) :=
   fun F ↦ ∀ U : X.Opens, IsAffineOpen U → F.IsConstructibleOn U
@@ -211,7 +216,7 @@ instance : (X.constructibleSheaf Λ).IsClosedUnderIsomorphisms where
 lemma constructibleSheaf_of_isFiniteLisse (hF : F.IsFiniteLisse) : X.constructibleSheaf Λ F :=
   fun U _ ↦ hF.isConstructibleOn U
 
-/-- The constant sheaf on a finitely generated `Λ`-module is constructible. -/
+/-- The constant sheaf on a finitely generated {lean}`Λ`-module is constructible. -/
 lemma constructibleSheaf_constantSheaf (M : ModuleCat.{u} Λ) [Module.Finite Λ M] :
     X.constructibleSheaf Λ ((constantSheaf (smallEtaleTopology X) (ModuleCat.{u} Λ)).obj M) :=
   constructibleSheaf_of_isFiniteLisse (isFiniteLisse_constantSheaf M)
@@ -222,10 +227,10 @@ instance : (X.constructibleSheaf Λ).ContainsZero where
     (ModuleCat.isZero_of_subsingleton (ModuleCat.of Λ PUnit)),
     constructibleSheaf_constantSheaf (ModuleCat.of Λ PUnit)⟩
 
-/-- **Global stratifications on a quasi-compact quasi-separated scheme.** On a quasi-compact
-quasi-separated scheme `X`, an étale sheaf of `Λ`-modules is constructible if and only if a single
-constructible stratification of `X` has strata on which it is finite lisse (Stacks, Tag 095E and
-Tag 09YR). -/
+/-- *Global stratifications on a quasi-compact quasi-separated scheme.* On a quasi-compact
+quasi-separated scheme {lean}`X`, an étale sheaf of {lean}`Λ`-modules is constructible if and only
+if a single constructible stratification of {lean}`X` has strata on which it is finite lisse
+(Stacks, Tag 095E and Tag 09YR). -/
 theorem constructibleSheaf_iff_isConstructibleOn_top [CompactSpace X] [QuasiSeparatedSpace X] :
     X.constructibleSheaf Λ F ↔ F.IsConstructibleOn ⊤ := by
   refine ⟨fun hF ↦ isConstructibleOn_of_isCompact (by simpa using isCompact_univ)
@@ -234,8 +239,8 @@ theorem constructibleSheaf_iff_isConstructibleOn_top [CompactSpace X] [QuasiSepa
   obtain ⟨U, hU, hxU, -⟩ := exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top x)
   exact ⟨U, hxU, le_top, hF U hU⟩
 
-/-- **Pullback of constructible sheaves.** The pullback of a constructible étale sheaf of
-`Λ`-modules along any morphism of schemes `g : Y ⟶ X` is constructible. -/
+/-- *Pullback of constructible sheaves.* The pullback of a constructible étale sheaf of
+{lean}`Λ`-modules along any morphism of schemes $`g : Y \longrightarrow X` is constructible. -/
 theorem constructibleSheaf_smallEtalePullback (hF : X.constructibleSheaf Λ F) (g : Y ⟶ X) :
     Y.constructibleSheaf Λ ((g.smallEtalePullback (ModuleCat.{u} Λ)).obj F) := by
   refine fun V hV ↦ isConstructibleOn_of_isCompact hV.isCompact hV.isQuasiSeparated fun y hy ↦ ?_
@@ -243,9 +248,9 @@ theorem constructibleSheaf_smallEtalePullback (hF : X.constructibleSheaf Λ F) (
     exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top (g y))
   exact ⟨g ⁻¹ᵁ U ⊓ V, ⟨hgyU, hy⟩, inf_le_right, ((hF U hU).smallEtalePullback g).mono inf_le_left⟩
 
-/-- **Zariski descent for constructible sheaves.** An étale sheaf of `Λ`-modules on `X` is
-constructible if and only if its restrictions to the pieces of an open cover `𝒰` of `X` are
-constructible. -/
+/-- *Zariski descent for constructible sheaves.* An étale sheaf of {lean}`Λ`-modules on {lean}`X` is
+constructible if and only if its restrictions to the pieces of an open cover {lean}`𝒰` of {lean}`X`
+are constructible. -/
 theorem constructibleSheaf_iff_of_openCover (𝒰 : X.OpenCover) :
     X.constructibleSheaf Λ F ↔
       ∀ i, (𝒰.X i).constructibleSheaf Λ (((𝒰.f i).smallEtalePullback (ModuleCat.{u} Λ)).obj F) := by

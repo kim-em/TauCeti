@@ -10,65 +10,76 @@ public import TauCeti.AlgebraicGeometry.Rigidity.Relative
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.CommGrp
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
 import TauCeti.AlgebraicGeometry.GroupScheme.Separated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed morphisms, uniqueness of group laws, and commutativity of proper flat group schemes
 
-Let `S` be an arbitrary scheme. As consequences of the relative rigidity lemma
-(`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_flat`), this file establishes the fundamental
-rigidity properties of proper, flat, geometrically integral monoid and group schemes `A` over `S`
-satisfying `A.hom_* 𝒪_A = 𝒪_S` (for instance abelian schemes and elliptic curves over `S`):
+Let $`S` be an arbitrary scheme. As consequences of the relative rigidity lemma
+({name}`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_flat`), this file establishes the
+fundamental rigidity properties of proper, flat, geometrically integral monoid and group schemes
+$`A` over $`S` satisfying $`(A \to S)_* \mathcal{O}_A = \mathcal{O}_S` (for instance abelian schemes
+and elliptic curves over $`S`):
 
-1. **Pointed morphisms are homomorphisms**
-   (`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom_of_flat`):
-   for any separated group scheme `B` over `S`, a morphism `f : A ⟶ B` over
-   `S` sending the identity section of `A` to that of `B` is automatically a homomorphism of monoid
-   schemes (`IsMonHom f`). The defect `(x, y) ↦ f(xy) / (f(x) f(y))` vanishes on `A ×_S {1}`, hence
-   depends only on `y` by the relative rigidity lemma, and vanishes on `{1} ×_S A`.
-2. **Uniqueness of the group and monoid structure**
-   (`TauCeti.AlgebraicGeometry.monObj_eq_of_one_eq_of_flat` and
-   `TauCeti.AlgebraicGeometry.grpObj_eq_of_one_eq_of_flat`): applying the pointed-morphism theorem
-   to the identity morphism `𝟙 G` shows that a proper, flat, geometrically integral scheme `G` over
-   `S` with `G.hom_* 𝒪_G = 𝒪_S` admits at most one group-scheme structure (and at most one
-   monoid-scheme structure once a group-scheme structure exists) having a prescribed identity
-   section.
-3. **Commutativity over an arbitrary base**
-   (`TauCeti.AlgebraicGeometry.isCommMonObj_of_isProper_of_flat`): applying the pointed-morphism
-   theorem to the inversion morphism `ι[G] : G ⟶ G` shows that `ι[G]` is a monoid homomorphism,
-   whence `G` is commutative (`CategoryTheory.GrpObj.isCommMonObj_of_isMonHom_inv`). This extends
-   `AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral` (due in Mathlib to Andrew
-   Yang and Christian Merten in `Mathlib.AlgebraicGeometry.Group.Abelian`) from fields to arbitrary
-   base schemes `S`.
+1. *Pointed morphisms are homomorphisms*
+   ({forward}`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom_of_flat`): for any separated group
+   scheme $`B` over $`S`, a morphism $`f : A \longrightarrow B` over $`S` sending the identity
+   section of $`A` to that of $`B` is automatically a homomorphism of monoid schemes
+   ({name}`CategoryTheory.IsMonHom` of $`f`). The defect $`(x, y) \mapsto f(xy) / (f(x) f(y))`
+   vanishes on $`A \times_S \{1\}`, hence depends only on $`y` by the relative rigidity lemma, and
+   vanishes on $`\{1\} \times_S A`.
+2. *Uniqueness of the group and monoid structure*
+   ({forward}`TauCeti.AlgebraicGeometry.monObj_eq_of_one_eq_of_flat` and
+   {forward}`TauCeti.AlgebraicGeometry.grpObj_eq_of_one_eq_of_flat`): applying the pointed-morphism
+   theorem to the identity morphism $`\mathbb{1}_G` shows that a proper, flat, geometrically
+   integral scheme $`G` over $`S` with $`(G \to S)_* \mathcal{O}_G = \mathcal{O}_S` admits at most
+   one group-scheme structure (and at most one monoid-scheme structure once a group-scheme structure
+   exists) having a prescribed identity section.
+3. *Commutativity over an arbitrary base*
+   ({forward}`TauCeti.AlgebraicGeometry.isCommMonObj_of_isProper_of_flat`): applying the
+   pointed-morphism theorem to the inversion morphism $`\iota[G] : G \longrightarrow G` shows that
+   $`\iota[G]` is a monoid homomorphism, whence $`G` is commutative
+   ({name}`CategoryTheory.GrpObj.isCommMonObj_of_isMonHom_inv`). This extends
+   {name (scope := "Mathlib.AlgebraicGeometry.Group.Abelian")}`AlgebraicGeometry.isCommMonObj_of_isProper_of_geometricallyIntegral`
+   (due in Mathlib to Andrew Yang and Christian Merten in
+   {module -checked}`Mathlib.AlgebraicGeometry.Group.Abelian`) from fields to arbitrary base schemes
+   $`S`.
 
-Over a field `K`, flatness and `A.hom_* 𝒪_A = 𝒪_{Spec K}` hold automatically, recovering
-`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` together with uniqueness of monoid and group
-structures over `Spec K`.
+Over a field $`K`, flatness and
+$`(A \to \operatorname{Spec} K)_* \mathcal{O}_A = \mathcal{O}_{\operatorname{Spec} K}` hold
+automatically, recovering {forward}`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom` together with
+uniqueness of monoid and group structures over $`\operatorname{Spec} K`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.isMonHom_of_one_hom_of_flat`: pointed morphisms out of a proper, flat,
-  geometrically integral monoid scheme `A` over `S` with `A.hom_* 𝒪_A = 𝒪_S` into a separated
-  group scheme `B` over `S` are homomorphisms.
-* `TauCeti.AlgebraicGeometry.monObj_eq_of_one_eq_of_flat` and
-  `TauCeti.AlgebraicGeometry.grpObj_eq_of_one_eq_of_flat`: uniqueness of monoid and group structures
-  with a prescribed identity section over `S`.
-* `TauCeti.AlgebraicGeometry.isCommMonObj_of_isProper_of_flat`: every proper, flat, geometrically
-  integral group scheme `G` over `S` with `G.hom_* 𝒪_G = 𝒪_S` is commutative.
-* `TauCeti.AlgebraicGeometry.commGrpHomOfOneHom` and
-  `TauCeti.AlgebraicGeometry.commGrpHomEquivPointed`: homomorphisms in `CommGrp (Over S)` are
-  equivalent to identity-preserving morphisms in `Over S`.
-* `TauCeti.AlgebraicGeometry.isMonHom_of_one_hom`,
-  `TauCeti.AlgebraicGeometry.monObj_eq_of_one_eq`, and
-  `TauCeti.AlgebraicGeometry.grpObj_eq_of_one_eq`: specializations over a field `K`.
+* {forward}`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom_of_flat`: pointed morphisms out of a
+  proper, flat, geometrically integral monoid scheme $`A` over $`S` with
+  $`(A \to S)_* \mathcal{O}_A = \mathcal{O}_S` into a separated group scheme $`B` over $`S` are
+  homomorphisms.
+* {forward}`TauCeti.AlgebraicGeometry.monObj_eq_of_one_eq_of_flat` and
+  {forward}`TauCeti.AlgebraicGeometry.grpObj_eq_of_one_eq_of_flat`: uniqueness of monoid and group
+  structures with a prescribed identity section over $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.isCommMonObj_of_isProper_of_flat`: every proper, flat,
+  geometrically integral group scheme $`G` over $`S` with
+  $`(G \to S)_* \mathcal{O}_G = \mathcal{O}_S` is commutative.
+* {forward}`TauCeti.AlgebraicGeometry.commGrpHomOfOneHom` and
+  {forward}`TauCeti.AlgebraicGeometry.commGrpHomEquivPointed`: homomorphisms in
+  $`\operatorname{CommGrp}(\operatorname{Over}(S))` are equivalent to identity-preserving morphisms
+  in $`\operatorname{Over}(S)`.
+* {forward}`TauCeti.AlgebraicGeometry.isMonHom_of_one_hom`,
+  {forward}`TauCeti.AlgebraicGeometry.monObj_eq_of_one_eq`, and
+  {forward}`TauCeti.AlgebraicGeometry.grpObj_eq_of_one_eq`: specializations over a field $`K`.
 
 ## References
 
-* D. Mumford, J. Fogarty, F. Kirwan, *Geometric Invariant Theory*, Proposition 6.1 and Corollary
+* D. Mumford, J. Fogarty, F. Kirwan, _Geometric Invariant Theory_, Proposition 6.1 and Corollary
   6.4.
-* D. Mumford, *Abelian Varieties*, Section 4, Corollaries 1–2 to the rigidity lemma.
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1, Lemma 2.
-* J. S. Milne, *Abelian Varieties*, Corollary 1.2.
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Theorem 2.5.1.
+* D. Mumford, _Abelian Varieties_, Section 4, Corollaries 1–2 to the rigidity lemma.
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1, Lemma 2.
+* J. S. Milne, _Abelian Varieties_, Corollary 1.2.
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Theorem 2.5.1.
 * [The Stacks Project, Tag 0BF6](https://stacks.math.columbia.edu/tag/0BF6) and
   [Tag 0BFD](https://stacks.math.columbia.edu/tag/0BFD).
 -/
@@ -91,11 +102,12 @@ section Relative
 
 variable {S : Scheme.{u}}
 
-/-- **Pointed morphisms out of proper flat geometrically integral monoid schemes are
-homomorphisms.** Let `A` be a monoid scheme over `S` whose structure morphism is proper, flat, and
-geometrically integral with `A.hom_* 𝒪_A = 𝒪_S`, and let `B` be a separated
-group scheme over `S`. Every morphism `f : A ⟶ B` over `S` carrying the identity section of `A` to
-that of `B` is a homomorphism of monoid schemes. -/
+/-- *Pointed morphisms out of proper flat geometrically integral monoid schemes are homomorphisms.*
+Let {lean}`A` be a monoid scheme over {lean}`S` whose structure morphism is proper, flat, and
+geometrically integral with $`(A \to S)_* \mathcal{O}_A = \mathcal{O}_S`, and let {lean}`B` be a
+separated group scheme over {lean}`S`. Every morphism $`f : A \longrightarrow B` over {lean}`S`
+carrying the identity section of {lean}`A` to that of {lean}`B` is a homomorphism of monoid schemes.
+-/
 theorem isMonHom_of_one_hom_of_flat {A B : Over S} [mA : MonObj A] [gB : GrpObj B]
     [IsProper A.hom] [Flat A.hom] [GeometricallyIntegral A.hom]
     (hA : ∀ V : S.affineOpens, IsIso (A.hom.app V))
@@ -118,10 +130,11 @@ theorem isMonHom_of_one_hom_of_flat {A B : Over S} [mA : MonObj A] [gB : GrpObj 
   rw [← lift_fst_comp_snd_comp, ← Hom.mul_def]
   exact div_eq_one.mp H
 
-/-- **Uniqueness of the monoid structure for a given identity section.** Let `G` be a proper, flat,
-geometrically integral scheme over `S` with `G.hom_* 𝒪_G = 𝒪_S`. If `m` is a monoid-object
-structure on `G` and `g` is a group-object structure on `G` having the same identity section, then
-`m = g.toMonObj`. -/
+/-- *Uniqueness of the monoid structure for a given identity section.* Let {lean}`G` be a proper,
+flat, geometrically integral scheme over {lean}`S` with
+$`(G \to S)_* \mathcal{O}_G = \mathcal{O}_S`. If {lean}`m` is a monoid-object structure on {lean}`G`
+and {lean}`g` is a group-object structure on {lean}`G` having the same identity section, then
+{lean}`m = g.toMonObj`. -/
 theorem monObj_eq_of_one_eq_of_flat {G : Over S}
     [IsProper G.hom] [Flat G.hom] [GeometricallyIntegral G.hom]
     (hG : ∀ V : S.affineOpens, IsIso (G.hom.app V))
@@ -132,9 +145,10 @@ theorem monObj_eq_of_one_eq_of_flat {G : Over S}
   apply MonObj.ext
   simpa only [tensorHom_id, id_whiskerRight, Category.id_comp, Category.comp_id] using hid.mul_hom
 
-/-- **Uniqueness of the group structure for a given identity section.** Let `G` be a proper, flat,
-geometrically integral scheme over `S` with `G.hom_* 𝒪_G = 𝒪_S`. Any two group-object structures on
-`G` having the same identity section are equal. -/
+/-- *Uniqueness of the group structure for a given identity section.* Let {lean}`G` be a proper,
+flat, geometrically integral scheme over {lean}`S` with
+$`(G \to S)_* \mathcal{O}_G = \mathcal{O}_S`. Any two group-object structures on {lean}`G` having
+the same identity section are equal. -/
 theorem grpObj_eq_of_one_eq_of_flat {G : Over S}
     [IsProper G.hom] [Flat G.hom] [GeometricallyIntegral G.hom]
     (hG : ∀ V : S.affineOpens, IsIso (G.hom.app V))
@@ -142,8 +156,9 @@ theorem grpObj_eq_of_one_eq_of_flat {G : Over S}
     g₁ = g₂ :=
   GrpObj.ext _ _ (monObj_eq_of_one_eq_of_flat hG g₁.toMonObj g₂ hone)
 
-/-- **Abelian schemes are commutative.** Every proper, flat, geometrically integral group scheme `G`
-over an arbitrary base scheme `S` satisfying `G.hom_* 𝒪_G = 𝒪_S` is commutative. -/
+/-- *Abelian schemes are commutative.* Every proper, flat, geometrically integral group scheme
+{lean}`G` over an arbitrary base scheme {lean}`S` satisfying
+$`(G \to S)_* \mathcal{O}_G = \mathcal{O}_S` is commutative. -/
 theorem isCommMonObj_of_isProper_of_flat (G : Over S) [GrpObj G]
     [IsProper G.hom] [Flat G.hom] [GeometricallyIntegral G.hom]
     (hG : ∀ V : S.affineOpens, IsIso (G.hom.app V)) :
@@ -151,9 +166,10 @@ theorem isCommMonObj_of_isProper_of_flat (G : Over S) [GrpObj G]
   have : IsMonHom ι[G] := isMonHom_of_one_hom_of_flat hG ι[G] GrpObj.one_inv
   GrpObj.isCommMonObj_of_isMonHom_inv G
 
-/-- Construct a morphism in `CommGrp (Over S)` from a pointed morphism `f : A.X ⟶ B.X` over `S`,
-when `A` is proper, flat, and geometrically integral over `S` with `A.X.hom_* 𝒪_{A.X} = 𝒪_S` and
-`B` is separated over `S`. -/
+/-- Construct a morphism in {lean}`CommGrp (Over S)` from a pointed morphism {lean}`f : A.X ⟶ B.X`
+over {lean}`S`, when {lean}`A` is proper, flat, and geometrically integral over {lean}`S` with
+$`(A \to S)_* \mathcal{O}_A = \mathcal{O}_S` for the underlying scheme of $`A` and {lean}`B` is
+separated over {lean}`S`. -/
 noncomputable def commGrpHomOfOneHom {A B : CommGrp (Over S)}
     [IsProper A.X.hom] [Flat A.X.hom] [GeometricallyIntegral A.X.hom]
     (hA : ∀ V : S.affineOpens, IsIso (A.X.hom.app V))
@@ -172,10 +188,11 @@ theorem commGrpHomOfOneHom_hom_hom_hom {A B : CommGrp (Over S)}
   have : IsMonHom f := isMonHom_of_one_hom_of_flat hA f hf
   CommGrp.homMk_hom_hom_hom f
 
-/-- For `A, B : CommGrp (Over S)` with `A` proper, flat, and geometrically integral over `S`
-satisfying `A.X.hom_* 𝒪_{A.X} = 𝒪_S` and `B` separated over `S`,
-homomorphisms `A ⟶ B` in `CommGrp (Over S)` are equivalent to identity-preserving morphisms
-`A.X ⟶ B.X` in `Over S`. -/
+/-- For {lean}`A` and {lean}`B` in {lean}`CommGrp (Over S)` with {lean}`A` proper, flat, and
+geometrically integral over {lean}`S` satisfying $`(A \to S)_* \mathcal{O}_A = \mathcal{O}_S` for
+the underlying scheme of $`A` and {lean}`B` separated over {lean}`S`, homomorphisms
+$`A \longrightarrow B` in {lean}`CommGrp (Over S)` are equivalent to identity-preserving morphisms
+{lean}`A.X ⟶ B.X` in {lean}`Over S`. -/
 noncomputable def commGrpHomEquivPointed (A B : CommGrp (Over S))
     [IsProper A.X.hom] [Flat A.X.hom] [GeometricallyIntegral A.X.hom]
     (hA : ∀ V : S.affineOpens, IsIso (A.X.hom.app V))
@@ -186,8 +203,8 @@ noncomputable def commGrpHomEquivPointed (A B : CommGrp (Over S))
   left_inv _ := CommGrp.hom_ext _ _ (commGrpHomOfOneHom_hom_hom_hom hA _ _)
   right_inv _ := Subtype.ext (commGrpHomOfOneHom_hom_hom_hom hA _ _)
 
-/-- The pointed morphism over `S` underlying `commGrpHomEquivPointed A B hA F` is
-`F.hom.hom.hom`. -/
+/-- The pointed morphism over {lean}`S` underlying {lean}`commGrpHomEquivPointed A B hA F` is
+{lean}`F.hom.hom.hom`. -/
 @[simp]
 theorem coe_commGrpHomEquivPointed_apply {A B : CommGrp (Over S)}
     [IsProper A.X.hom] [Flat A.X.hom] [GeometricallyIntegral A.X.hom]
@@ -196,8 +213,8 @@ theorem coe_commGrpHomEquivPointed_apply {A B : CommGrp (Over S)}
     (commGrpHomEquivPointed A B hA F : A.X ⟶ B.X) = F.hom.hom.hom := by
   simp [commGrpHomEquivPointed]
 
-/-- Applying `(commGrpHomEquivPointed A B hA).symm` to a pointed morphism over `S` constructs the
-corresponding homomorphism via `commGrpHomOfOneHom`. -/
+/-- Applying {lean}`(commGrpHomEquivPointed A B hA).symm` to a pointed morphism over {lean}`S`
+constructs the corresponding homomorphism via {name}`commGrpHomOfOneHom`. -/
 @[simp]
 theorem commGrpHomEquivPointed_symm_apply {A B : CommGrp (Over S)}
     [IsProper A.X.hom] [Flat A.X.hom] [GeometricallyIntegral A.X.hom]
@@ -213,15 +230,15 @@ section Field
 
 variable {K : Type u} [Field K]
 
-/-- A morphism of monoid schemes over a field `K` from a proper geometrically integral source to a
-group scheme is a homomorphism if it preserves the identity. -/
+/-- A morphism of monoid schemes over a field {lean}`K` from a proper geometrically integral source
+to a group scheme is a homomorphism if it preserves the identity. -/
 theorem isMonHom_of_one_hom {A B : Over (Spec (.of K))} [MonObj A] [GrpObj B]
     [IsProper A.hom] [GeometricallyIntegral A.hom]
     (f : A ⟶ B) (hf : η[A] ≫ f = η[B]) : IsMonHom f :=
   isMonHom_of_one_hom_of_flat
     (fun V ↦ A.hom.isIso_app_of_universallyClosed_of_geometricallyIntegral V) f hf
 
-/-- Over a field `K`, a proper geometrically integral scheme admits at most one monoid-scheme
+/-- Over a field {lean}`K`, a proper geometrically integral scheme admits at most one monoid-scheme
 structure having the same identity section as a group-scheme structure on it. -/
 theorem monObj_eq_of_one_eq {G : Over (Spec (.of K))}
     [IsProper G.hom] [GeometricallyIntegral G.hom]
@@ -230,7 +247,7 @@ theorem monObj_eq_of_one_eq {G : Over (Spec (.of K))}
   monObj_eq_of_one_eq_of_flat
     (fun V ↦ G.hom.isIso_app_of_universallyClosed_of_geometricallyIntegral V) m g hone
 
-/-- Over a field `K`, a proper geometrically integral scheme admits at most one group-scheme
+/-- Over a field {lean}`K`, a proper geometrically integral scheme admits at most one group-scheme
 structure with a prescribed identity section. -/
 theorem grpObj_eq_of_one_eq {G : Over (Spec (.of K))}
     [IsProper G.hom] [GeometricallyIntegral G.hom]

@@ -18,8 +18,8 @@ set_option doc.verso true
 # The Abel map from divisors to the relative Picard presheaf
 
 Let $`f : X \longrightarrow S` be a morphism of schemes. A relative effective Cartier divisor $`D`
-on the base change `X_T = T ×_S X` has an invertible ideal sheaf $`\mathcal{O}(-D)`, and its dual is
-the line bundle $`\mathcal{O}(D)`. Sending $`D` to the class of $`\mathcal{O}(D)` in
+on the base change $`X_T = T \times_S X` has an invertible ideal sheaf $`\mathcal{O}(-D)`, and its
+dual is the line bundle $`\mathcal{O}(D)`. Sending $`D` to the class of $`\mathcal{O}(D)` in
 $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` is natural in the scheme $`T` over $`S`: pulling
 back $`D` along $`X_{T'} \longrightarrow X_T` gives a relative effective Cartier divisor whose ideal
 sheaf is the pullback of $`\mathcal{O}(-D)`
@@ -40,7 +40,8 @@ the degree nor the representability of these functors is treated here.
 
 The functor $`\operatorname{Div}_{X/S}` takes values in {forward_lean}`Type u`, while line-bundle
 classes live in {forward_lean}`Type (u + 1)`, so the source of the Abel map is
-$`\operatorname{Div}_{X/S}` composed with `uliftFunctor`.
+$`\operatorname{Div}_{X/S}` composed with
+{name (full := CategoryTheory.uliftFunctor)}`uliftFunctor`.
 
 ## References
 
@@ -88,7 +89,7 @@ private lemma relativePicardPresheaf_map_abelClass {T T' : (Over S)ᵒᵖ} (φ :
 
 /-- *The Abel map* $`D \mapsto \mathcal{O}(D)` of a morphism of schemes $`f : X \longrightarrow S`:
 the natural transformation from the functor of relative effective Cartier divisors on the base
-changes `X_T = T ×_S X` to the relative Picard presheaf
+changes $`X_T = T \times_S X` to the relative Picard presheaf
 $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, sending a divisor $`D` to the class of
 the line bundle $`\mathcal{O}(D)`, the dual of its ideal sheaf ({forward}`abelMap_app_apply`). -/
 def abelMap : (relativeEffectiveCartierSubfunctor f).toFunctor ⋙ uliftFunctor.{u + 1} ⟶

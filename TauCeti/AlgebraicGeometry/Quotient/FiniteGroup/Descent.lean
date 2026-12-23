@@ -7,22 +7,28 @@ module
 
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import TauCeti.RingTheory.Invariant.AlgebraDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois descent of affine schemes along a free finite-group quotient
 
-Let a finite group `G` act freely on a commutative `A`-algebra `B` by `A`-algebra automorphisms
-with ring of invariants `A`, so that `Spec B ⟶ Spec A` is the quotient of `Spec B` by `G`, a
-finite étale `G`-torsor when `A → B` is injective. An affine scheme `Spec C` over `Spec B` on
-which `G` acts compatibly with its action on `Spec B` (a `B`-algebra `C` with a semilinear action
-of `G`) is the base change along `Spec B ⟶ Spec A` of the affine scheme `Spec Cᴳ` of its
-fixed points (`TauCeti.MulSemiringAction.isPullback_SpecMap_fixedPoints`). This is the geometric
-form of `TauCeti.MulSemiringAction.isPushout_fixedPoints`; morphisms descend by
-`TauCeti.MulSemiringAction.existsUnique_algHom_extend_fixedPoints`.
+Let a finite group $`G` act freely on a commutative $`A`-algebra $`B` by $`A`-algebra automorphisms
+with ring of invariants $`A`, so that $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A`
+is the quotient of $`\operatorname{Spec} B` by $`G`, a finite étale $`G`-torsor when $`A \to B` is
+injective. An affine scheme $`\operatorname{Spec} C` over $`\operatorname{Spec} B` on which $`G`
+acts compatibly with its action on $`\operatorname{Spec} B` (a $`B`-algebra $`C` with a semilinear
+action of $`G`) is the base change along
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` of the affine scheme
+$`\operatorname{Spec} C^G` of its fixed points
+({forward}`TauCeti.MulSemiringAction.isPullback_SpecMap_fixedPoints`). This is the geometric form of
+{name}`TauCeti.MulSemiringAction.isPushout_fixedPoints`; morphisms descend by
+{name}`TauCeti.MulSemiringAction.existsUnique_algHom_extend_fixedPoints`.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1.
 -/
 
 public section
@@ -37,10 +43,15 @@ variable {A B C : Type u} {G : Type v} [CommRing A] [CommRing B] [Algebra A B] [
   [MulSemiringAction G B] [SMulCommClass G A B] [CommRing C] [Algebra A C] [Algebra B C]
   [IsScalarTower A B C] [MulSemiringAction G C] [SMulDistribClass G B C] [SMulCommClass G A C]
 
-/-- **Galois descent of affine schemes.** For a free action of a finite group `G` on `B` with ring
-of invariants `A`, an affine scheme `Spec C` over `Spec B` with a compatible action of `G` is the
-base change of `Spec Cᴳ` along `Spec B ⟶ Spec A`: the square formed by `Spec C ⟶ Spec B`,
-`Spec C ⟶ Spec Cᴳ`, `Spec B ⟶ Spec A` and `Spec Cᴳ ⟶ Spec A` is cartesian. -/
+/-- *Galois descent of affine schemes.* For a free action of a finite group {lean}`G` on {lean}`B`
+with ring of invariants {lean}`A`, an affine scheme $`\operatorname{Spec} C` over
+$`\operatorname{Spec} B` with a compatible action of {lean}`G` is the base change of
+$`\operatorname{Spec} C^G` along $`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A`: the
+square formed by $`\operatorname{Spec} C \longrightarrow \operatorname{Spec} B`,
+$`\operatorname{Spec} C \longrightarrow \operatorname{Spec} C^G`,
+$`\operatorname{Spec} B \longrightarrow \operatorname{Spec} A` and
+$`\operatorname{Spec} C^G \longrightarrow \operatorname{Spec} A` is cartesian.
+-/
 theorem isPullback_SpecMap_fixedPoints [Finite G] [Algebra.IsInvariant A B G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun b : B ↦ g • b - b) = ⊤) :
     IsPullback (Spec.map (CommRingCat.ofHom (algebraMap B C)))

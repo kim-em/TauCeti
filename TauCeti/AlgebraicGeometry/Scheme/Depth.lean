@@ -11,23 +11,29 @@ public import TauCeti.AlgebraicGeometry.Scheme.Normal
 public import TauCeti.RingTheory.Depth.Basic
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 import TauCeti.RingTheory.CohenMacaulay.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Depth of the local rings of a scheme on an affine chart
 
-Let `f : Spec R ⟶ X` be an open immersion. It identifies the local ring `𝒪_{X,f(𝔭)}` with the
-stalk of `Spec R` at `𝔭`, which is the localization `R_𝔭`. So depth conditions on the local rings
-of `X` at points of the chart are depth conditions on localizations of `R`.
+Let $`f : \operatorname{Spec} R \longrightarrow X` be an open immersion. It identifies the local
+ring $`\mathcal{O}_{X,f(\mathfrak{p})}` with the stalk of $`\operatorname{Spec} R` at
+$`\mathfrak{p}`, which is the localization $`R_{\mathfrak{p}}`. So depth conditions on the local
+rings of $`X` at points of the chart are depth conditions on localizations of $`R`.
 
 On a normal locally Noetherian scheme, every point of coheight at least two has local ring of
-depth at least two (`TauCeti.AlgebraicGeometry.IsNormalScheme.two_le_depth_stalk`).
+depth at least two ({forward}`TauCeti.AlgebraicGeometry.IsNormalScheme.two_le_depth_stalk`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.depth_stalk_eq_depth_localization`: for an open immersion
-  `f : Spec R ⟶ X`, `depth 𝒪_{X,f(𝔭)} = depth R_𝔭`.
-* `TauCeti.AlgebraicGeometry.IsNormalScheme.two_le_depth_stalk`: on a normal locally Noetherian
-  scheme, `depth 𝒪_{X,x} ≥ 2` whenever `coheight x ≥ 2`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.depth_stalk_eq_depth_localization`: for an open immersion
+  $`f : \operatorname{Spec} R \longrightarrow X`,
+  $`\operatorname{depth}(\mathcal{O}_{X,f(\mathfrak{p})}) = \operatorname{depth}(R_{\mathfrak{p}})`.
+* {forward}`TauCeti.AlgebraicGeometry.IsNormalScheme.two_le_depth_stalk`: on a normal locally
+  Noetherian scheme, $`\operatorname{depth}(\mathcal{O}_{X,x}) \ge 2` whenever
+  $`\operatorname{coheight}(x) \ge 2`.
 -/
 
 public section
@@ -38,8 +44,8 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- Let `f : Spec R ⟶ X` be an open immersion. The local ring of `X` at the image of a prime `𝔭`
-of `R` has the same depth as `R_𝔭`. -/
+/-- Let {lean}`f : Spec R ⟶ X` be an open immersion. The local ring of {lean}`X` at the image of a
+prime $`\mathfrak{p}` of {lean}`R` has the same depth as $`R_{\mathfrak{p}}`. -/
 theorem depth_stalk_eq_depth_localization {R : CommRingCat.{u}} {X : Scheme.{u}}
     (f : Spec R ⟶ X) [IsOpenImmersion f] (p : PrimeSpectrum R) :
     depth (ModuleCat.of (X.presheaf.stalk (f p)) (X.presheaf.stalk (f p))) =
@@ -54,7 +60,7 @@ namespace TauCeti.AlgebraicGeometry
 open _root_.AlgebraicGeometry
 
 /-- On a normal locally Noetherian scheme, the local ring at any point of coheight at least two
-has depth at least two (Serre's condition `(S₂)` for normal schemes). -/
+has depth at least two (Serre's condition $`(S_2)` for normal schemes). -/
 theorem IsNormalScheme.two_le_depth_stalk {X : Scheme.{u}} [IsLocallyNoetherian X]
     [IsNormalScheme X] (x : X) (hx : 2 ≤ Order.coheight x) :
     2 ≤ depth (ModuleCat.of (X.presheaf.stalk x) (X.presheaf.stalk x)) := by

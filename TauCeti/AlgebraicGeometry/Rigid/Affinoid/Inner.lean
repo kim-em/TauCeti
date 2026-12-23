@@ -15,79 +15,86 @@ import TauCeti.RingTheory.Affinoid.MaximumModulus
 import TauCeti.RingTheory.Affinoid.PowerBounded
 import TauCeti.RingTheory.Affinoid.QuotientNorm
 import TauCeti.RingTheory.Affinoid.ValueGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively compact affinoid subdomains
 
-Let `φ : A → B` be a homomorphism of affinoid algebras over a complete nonarchimedean field `K`,
-so that `Sp B` lies over `Sp A`, and let `U ⊆ Sp B` be an affinoid subdomain. Following Kiehl,
-`U` is *relatively compact in `Sp B` over `A`*, or *inner*, written `U ⋐_A Sp B`, if there is a
-surjection of `A`-algebras `ψ : A⟨X₁, …, Xₙ⟩ → B` such that every generator `ψ Xᵢ` has supremum
-norm less than one on `U`. Geometrically, `ψ` is a closed immersion of `Sp B` into the relative
-unit polydisc over `Sp A`, and `U` lands in a strictly smaller polydisc. Kiehl's proper mapping
-theorem is formulated through finite covers by pairs of affinoids, one inner in the other.
+Let $`\varphi : A \to B` be a homomorphism of affinoid algebras over a complete nonarchimedean field
+$`K`, so that $`\operatorname{Sp} B` lies over $`\operatorname{Sp} A`, and let
+$`U \subseteq \operatorname{Sp} B` be an affinoid subdomain. Following Kiehl, $`U` is _relatively
+compact in $`\operatorname{Sp} B` over $`A`_, or _inner_, written
+$`U \Subset_A \operatorname{Sp} B`, if there is a surjection of $`A`-algebras
+$`\psi : A\langle X_1, \ldots, X_n\rangle \to B` such that every generator $`\psi X_i` has supremum
+norm less than one on $`U`. Geometrically, $`\psi` is a closed immersion of $`\operatorname{Sp} B`
+into the relative unit polydisc over $`\operatorname{Sp} A`, and $`U` lands in a strictly smaller
+polydisc. Kiehl's proper mapping theorem is formulated through finite covers by pairs of affinoids,
+one inner in the other.
 
-The supremum norm on `U` is the supremum seminorm of the algebra of sections over `U`. By the
-maximum modulus principle it is less than one exactly when the generators have absolute value
-less than one at every classical point of `U`; by the value-group theorem a single radius
-`ε < 1` in the divisible hull `√|Kˣ|` of the value group then bounds all generators on `U`. This
-gives the polydisc form of the definition: `Sp B → Sp A⟨X⟩` maps `U` into the relative polydisc
-of radius `ε`.
+The supremum norm on $`U` is the supremum seminorm of the algebra of sections over $`U`. By the
+maximum modulus principle it is less than one exactly when the generators have absolute value less
+than one at every classical point of $`U`; by the value-group theorem a single radius
+$`\varepsilon < 1` in the divisible hull $`\sqrt{|}K^x|` of the value group then bounds all
+generators on $`U`. This gives the polydisc form of the definition:
+$`\operatorname{Sp} B \to \operatorname{Sp} A\langle X\rangle` maps $`U` into the relative polydisc
+of radius $`\varepsilon`.
 
-A finite homomorphism makes the whole of `Sp B` inner over `A`: scaled module generators,
-of supremum norm less than one, already generate `B` as an `A`-algebra. In the other direction,
-if `Sp B` is inner over `K` itself, every element `f` with `|f|sup ≤ 1` satisfies a monic
-equation with coefficients in the unit ball of `K` modulo elements of supremum norm less than
-one, so the canonical reduction of `B` is integral over the residue field. For the Tate
-algebra `K⟨X₁, …, Xₙ⟩` with `n ≥ 1` the variable `X₁` admits no such equation, since a monic
-polynomial in `X₁` over the unit ball has Gauss norm one: the closed unit polydisc is not inner
-in itself over `K`.
+A finite homomorphism makes the whole of $`\operatorname{Sp} B` inner over $`A`: scaled module
+generators, of supremum norm less than one, already generate $`B` as an $`A`-algebra. In the other
+direction, if $`\operatorname{Sp} B` is inner over $`K` itself, every element $`f` with
+$`|f|\sup \le 1` satisfies a monic equation with coefficients in the unit ball of $`K` modulo
+elements of supremum norm less than one, so the canonical reduction of $`B` is integral over the
+residue field. For the Tate algebra $`K\langle X_1, \ldots, X_n\rangle` with $`n \ge 1` the variable
+$`X_1` admits no such equation, since a monic polynomial in $`X_1` over the unit ball has Gauss norm
+one: the closed unit polydisc is not inner in itself over $`K`.
 
 Relative compactness is stable under the operations used to handle Kiehl's proper morphisms:
-enlarging the base along a factorisation `A → C → B`, passing to closed subspaces, fibre
-products over `A` and affinoid base change `A → A'`. For the last two, the affinoid pushout
-`B ⊗̂_A C` is presented by the inner presentations of its factors
-(`TauCeti.AffinoidPushout.exists_surjective_algHom_of_surjective`); the variables coming from
-`A'` are then absorbed into the new base.
+enlarging the base along a factorisation $`A \to C \to B`, passing to closed subspaces, fibre
+products over $`A` and affinoid base change $`A \to A'`. For the last two, the affinoid pushout
+$`B \mathbin{\hat{\otimes}_A} C` is presented by the inner presentations of its factors
+({name}`TauCeti.AffinoidPushout.exists_surjective_algHom_of_surjective`); the variables coming from
+$`A'` are then absorbed into the new base.
 
 ## Main definitions
 
-* `TauCeti.AffinoidSubdomain.IsInner`: `U ⋐_A Sp B`, relative compactness of an affinoid
-  subdomain `U` of `Sp B` over `A`.
+* {forward}`TauCeti.AffinoidSubdomain.IsInner`: $`U \Subset_A \operatorname{Sp} B`, relative
+  compactness of an affinoid subdomain $`U` of $`\operatorname{Sp} B` over $`A`.
 
 ## Main results
 
-* `TauCeti.AffinoidSubdomain.isInner_def`: the defining characterisation by supremum norms.
-* `TauCeti.AffinoidSubdomain.isInner_iff_forall_pointNorm_lt`: the pointwise form of the
+* {forward}`TauCeti.AffinoidSubdomain.isInner_def`: the defining characterisation by supremum norms.
+* {forward}`TauCeti.AffinoidSubdomain.isInner_iff_forall_pointNorm_lt`: the pointwise form of the
   definition.
-* `TauCeti.AffinoidSubdomain.isInner_iff_exists_pointNorm_le`: a single bound `ε < 1` in the
-  divisible hull of the value group suffices.
-* `TauCeti.AffinoidSubdomain.isInner_iff_exists_mapsTo`: the relative-polydisc criterion.
-* `TauCeti.AffinoidSubdomain.IsInner.anti`: a smaller affinoid subdomain is again inner.
-* `TauCeti.AffinoidSubdomain.isInner_empty`: the empty subdomain is inner over every affinoid
-  base.
-* `TauCeti.AffinoidSubdomain.isInner_univ_of_finite`: for a finite homomorphism `φ`, the whole
-  of `Sp B` is inner over `A`.
-* `TauCeti.AffinoidSubdomain.IsInner.exists_monic_supSeminorm_aeval_lt_one`: if `Sp B` is inner
-  over `K`, each `f` with `|f|sup ≤ 1` is a root of a monic polynomial over the unit ball of `K`
-  up to an element of supremum norm less than one.
-* `TauCeti.AffinoidSubdomain.not_isInner_univ_tate`: the closed unit polydisc of positive
-  dimension is not inner in itself over `K`.
-* `TauCeti.AffinoidSubdomain.IsInner.of_comp`: change of base along `A → C → B`.
-* `TauCeti.AffinoidSubdomain.IsInner.comp_of_surjective`: relative compactness passes to closed
-  subspaces.
-* `TauCeti.AffinoidSubdomain.IsInner.affinoidPushout`: fibre products of inner subdomains are
-  inner.
-* `TauCeti.AffinoidSubdomain.IsInner.baseChange`: relative compactness is preserved by affinoid
-  base change.
+* {forward}`TauCeti.AffinoidSubdomain.isInner_iff_exists_pointNorm_le`: a single bound
+  $`\varepsilon < 1` in the divisible hull of the value group suffices.
+* {forward}`TauCeti.AffinoidSubdomain.isInner_iff_exists_mapsTo`: the relative-polydisc criterion.
+* {forward}`TauCeti.AffinoidSubdomain.IsInner.anti`: a smaller affinoid subdomain is again inner.
+* {forward}`TauCeti.AffinoidSubdomain.isInner_empty`: the empty subdomain is inner over every
+  affinoid base.
+* {forward}`TauCeti.AffinoidSubdomain.isInner_univ_of_finite`: for a finite homomorphism $`\varphi`,
+  the whole of $`\operatorname{Sp} B` is inner over $`A`.
+* {forward}`TauCeti.AffinoidSubdomain.IsInner.exists_monic_supSeminorm_aeval_lt_one`: if
+  $`\operatorname{Sp} B` is inner over $`K`, each $`f` with $`|f|\sup \le 1` is a root of a monic
+  polynomial over the unit ball of $`K` up to an element of supremum norm less than one.
+* {forward}`TauCeti.AffinoidSubdomain.not_isInner_univ_tate`: the closed unit polydisc of positive
+  dimension is not inner in itself over $`K`.
+* {forward}`TauCeti.AffinoidSubdomain.IsInner.of_comp`: change of base along $`A \to C \to B`.
+* {forward}`TauCeti.AffinoidSubdomain.IsInner.comp_of_surjective`: relative compactness passes to
+  closed subspaces.
+* {forward}`TauCeti.AffinoidSubdomain.IsInner.affinoidPushout`: fibre products of inner subdomains
+  are inner.
+* {forward}`TauCeti.AffinoidSubdomain.IsInner.baseChange`: relative compactness is preserved by
+  affinoid base change.
 
 ## References
 
 * R. Kiehl, *Der Endlichkeitssatz für eigentliche Abbildungen in der nichtarchimedischen
   Funktionentheorie*, Invent. Math. 2 (1967), 191–214, §2.
-* S. Bosch, *Lectures on Formal and Rigid Geometry*, Lecture Notes in Mathematics 2105,
+* S. Bosch, _Lectures on Formal and Rigid Geometry_, Lecture Notes in Mathematics 2105,
   Springer, 2014, §6.3.
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §9.6.2.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §9.6.2.
 -/
 
 public section
@@ -107,12 +114,13 @@ section Inner
 variable {A : Type*} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist A]
   {B : Type u} [CommRing B] [Algebra K B]
 
-/-- **Relative compactness of an affinoid subdomain** (Kiehl's *inner* subdomains),
-`U ⋐_A Sp B`. Let `φ : A → B` be a `K`-algebra map from an algebra `A` with an ultrametric algebra
-norm, so that the restricted series `A⟨X₁, …, Xₙ⟩` are defined; in applications `A` is affinoid
-with a complete norm. An affinoid subdomain `U` of `Sp B` is inner over `A` if some surjection
-`ψ : A⟨X₁, …, Xₙ⟩ → B` extending `φ` sends every variable `Xᵢ` to a function whose supremum norm
-on `U` is less than one. -/
+/-- *Relative compactness of an affinoid subdomain* (Kiehl's _inner_ subdomains),
+$`U \Subset_A \operatorname{Sp} B`. Let $`\varphi : A \to B` be a {lean}`K`-algebra map from an
+algebra {lean}`A` with an ultrametric algebra norm, so that the restricted series
+$`A\langle X_1, \ldots, X_n\rangle` are defined; in applications {lean}`A` is affinoid with a
+complete norm. An affinoid subdomain {lean}`U` of $`\operatorname{Sp} B` is inner over {lean}`A` if
+some surjection $`\psi : A\langle X_1, \ldots, X_n\rangle \to B` extending {lean}`φ` sends every
+variable $`X_i` to a function whose supremum norm on {lean}`U` is less than one. -/
 def IsInner (U : AffinoidSubdomain K B) (φ : A →ₐ[K] B) : Prop :=
   ∃ (n : ℕ) (ψ : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) →ₐ[K] B),
     Function.Surjective ψ ∧ (∀ a, ψ (algebraMap A _ a) = φ a) ∧
@@ -120,26 +128,28 @@ def IsInner (U : AffinoidSubdomain K B) (φ : A →ₐ[K] B) : Prop :=
 
 variable {U : AffinoidSubdomain K B} {φ : A →ₐ[K] B}
 
-/-- The defining property of `U ⋐_A Sp B`: some surjection `ψ : A⟨X₁, …, Xₙ⟩ → B` extending `φ`
-sends every variable `Xᵢ` to a function of supremum norm less than one on `U`. -/
+/-- The defining property of $`U \Subset_A \operatorname{Sp} B`: some surjection
+$`\psi : A\langle X_1, \ldots, X_n\rangle \to B` extending {lean}`φ` sends every variable $`X_i` to
+a function of supremum norm less than one on {lean}`U`. -/
 theorem isInner_def :
     U.IsInner φ ↔ ∃ (n : ℕ) (ψ : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) →ₐ[K] B),
       Function.Surjective ψ ∧ (∀ a, ψ (algebraMap A _ a) = φ a) ∧
         ∀ i, supSeminorm K (U.toSections (ψ ⟨X i, isRestricted_X _ i⟩)) < 1 :=
   Iff.rfl
 
-/-- **Pointwise form of relative compactness.** `U ⋐_A Sp B` exactly when some surjection
-`ψ : A⟨X₁, …, Xₙ⟩ → B` extending `φ` satisfies `|(ψ Xᵢ)(y)| < 1` at every classical point `y`
-of `U`. -/
+/-- *Pointwise form of relative compactness.* $`U \Subset_A \operatorname{Sp} B` exactly when some
+surjection $`\psi : A\langle X_1, \ldots, X_n\rangle \to B` extending {lean}`φ` satisfies
+$`|(\psi X_i)(y)| < 1` at every classical point $`y` of {lean}`U`. -/
 theorem isInner_iff_forall_pointNorm_lt (hB : IsAffinoidAlgebra K B) :
     U.IsInner φ ↔ ∃ (n : ℕ) (ψ : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) →ₐ[K] B),
       Function.Surjective ψ ∧ (∀ a, ψ (algebraMap A _ a) = φ a) ∧
         ∀ i, ∀ y ∈ U, pointNorm K y (ψ ⟨X i, isRestricted_X _ i⟩) < 1 := by
   simp only [isInner_def, supSeminorm_toSections_lt_iff hB U _ one_pos]
 
-/-- **A single radius bounds the generators.** `U ⋐_A Sp B` exactly when some surjection
-`ψ : A⟨X₁, …, Xₙ⟩ → B` extending `φ` and some `ε` with `0 < ε < 1` in the divisible hull
-`√|Kˣ|` of the value group satisfy `|(ψ Xᵢ)(y)| ≤ ε` at every classical point `y` of `U`. -/
+/-- *A single radius bounds the generators.* $`U \Subset_A \operatorname{Sp} B` exactly when some
+surjection $`\psi : A\langle X_1, \ldots, X_n\rangle \to B` extending {lean}`φ` and some
+$`\varepsilon` with $`0 < \varepsilon < 1` in the divisible hull $`\sqrt{|}K^x|` of the value group
+satisfy $`|(\psi X_i)(y)| \le \varepsilon` at every classical point $`y` of {lean}`U`. -/
 theorem isInner_iff_exists_pointNorm_le (hB : IsAffinoidAlgebra K B) :
     U.IsInner φ ↔ ∃ (n : ℕ) (ψ : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) →ₐ[K] B),
       Function.Surjective ψ ∧ (∀ a, ψ (algebraMap A _ a) = φ a) ∧
@@ -167,10 +177,11 @@ theorem isInner_iff_exists_pointNorm_le (hB : IsAffinoidAlgebra K B) :
   exact ⟨n, ψ, hψ, hφ, ε, hε0, hε1, hεval, fun i ↦
     (supSeminorm_toSections_le_iff hB U _ hε0.le).mp (hsε i)⟩
 
-/-- **The relative-polydisc criterion.** `U ⋐_A Sp B` exactly when some closed immersion of
-`Sp B` into the relative unit polydisc over `Sp A`, given by a surjection
-`ψ : A⟨X₁, …, Xₙ⟩ → B` extending `φ`, maps `U` into the relative polydisc
-`{|X₁|, …, |Xₙ| ≤ ε}` for some `ε` with `0 < ε < 1` in the divisible hull of the value group. -/
+/-- *The relative-polydisc criterion.* $`U \Subset_A \operatorname{Sp} B` exactly when some closed
+immersion of $`\operatorname{Sp} B` into the relative unit polydisc over $`\operatorname{Sp} A`,
+given by a surjection $`\psi : A\langle X_1, \ldots, X_n\rangle \to B` extending {lean}`φ`, maps
+{lean}`U` into the relative polydisc $`\{|X_1|, \ldots, |X_n| \le \varepsilon\}` for some
+$`\varepsilon` with $`0 < \varepsilon < 1` in the divisible hull of the value group. -/
 theorem isInner_iff_exists_mapsTo (hB : IsAffinoidAlgebra K B) :
     U.IsInner φ ↔ ∃ (n : ℕ) (ψ : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) →ₐ[K] B),
       Function.Surjective ψ ∧ (∀ a, ψ (algebraMap A _ a) = φ a) ∧
@@ -183,16 +194,16 @@ theorem isInner_iff_exists_mapsTo (hB : IsAffinoidAlgebra K B) :
     and_congr_right' <| and_congr_right' <| and_congr_right'
       ⟨fun h _ hy i ↦ h i _ hy, fun h i _ hy ↦ h hy i⟩
 
-/-- **Relative compactness passes to smaller subdomains.** If `U ⋐_A Sp B` and `V ⊆ U` is an
-affinoid subdomain, then `V ⋐_A Sp B`. -/
+/-- *Relative compactness passes to smaller subdomains.* If $`U \Subset_A \operatorname{Sp} B` and
+$`V \subseteq U` is an affinoid subdomain, then $`V \Subset_A \operatorname{Sp} B`. -/
 theorem IsInner.anti (hB : IsAffinoidAlgebra K B) (h : U.IsInner φ)
     {V : AffinoidSubdomain K B} (hVU : V ≤ U) : V.IsInner φ := by
   obtain ⟨n, ψ, hψ, hφ, hX⟩ := (isInner_iff_forall_pointNorm_lt hB).mp h
   exact (isInner_iff_forall_pointNorm_lt hB).mpr ⟨n, ψ, hψ, hφ, fun i y hy ↦ hX i y (hVU hy)⟩
 
-/-- **The empty subdomain is inner.** Over an affinoid base `A`, the empty affinoid subdomain of
-`Sp B` is relatively compact. The content is the existence of a presentation of `B` by restricted
-series over `A` extending `φ`. -/
+/-- *The empty subdomain is inner.* Over an affinoid base {lean}`A`, the empty affinoid subdomain of
+$`\operatorname{Sp} B` is relatively compact. The content is the existence of a presentation of
+{lean}`B` by restricted series over {lean}`A` extending {lean}`φ`. -/
 theorem isInner_empty [CompleteSpace A] (hA : IsAffinoidAlgebra K A) (hB : IsAffinoidAlgebra K B)
     (φ : A →ₐ[K] B) :
     (empty hB).IsInner φ := by
@@ -200,8 +211,8 @@ theorem isInner_empty [CompleteSpace A] (hA : IsAffinoidAlgebra K A) (hB : IsAff
   exact (isInner_iff_forall_pointNorm_lt hB).mpr
     ⟨n, ψ, hψ, hφ, fun _ y hy ↦ absurd hy (not_mem_empty hB y)⟩
 
-/-- **Finite affinoids are inner in themselves.** If `φ : A → B` is a finite homomorphism of
-affinoid algebras, then the whole of `Sp B` is relatively compact over `A`. -/
+/-- *Finite affinoids are inner in themselves.* If $`\varphi : A \to B` is a finite homomorphism of
+affinoid algebras, then the whole of $`\operatorname{Sp} B` is relatively compact over {lean}`A`. -/
 theorem isInner_univ_of_finite [CompleteSpace A] (hA : IsAffinoidAlgebra K A)
     (hB : IsAffinoidAlgebra K B) (hφ : φ.Finite) : (univ hB).IsInner φ := by
   classical
@@ -249,10 +260,13 @@ theorem isInner_univ_of_finite [CompleteSpace A] (hA : IsAffinoidAlgebra K A)
   · rw [IsAffinoidAlgebra.restrictedLift_X]
     exact (hB.pointNorm_le_supSeminorm y _).trans_lt (hcb i)
 
-/-- A surjection `Θ : A⟨X₁, …, Xₘ, Y₁, …, Yₙ⟩ → B` compatible with `χ ∘ θ`, whose variables `Yⱼ`
-are sent to images `χ cⱼ` of power-bounded elements of `C` and whose variables `Xᵢ` are small on
-`U`, shows that `U ⋐_C Sp B` for `χ`: it factors through `C⟨X₁, …, Xₘ⟩ → B` along the map
-`A⟨X, Y⟩ → C⟨X⟩` applying `θ` to coefficients and sending `Yⱼ` to `cⱼ`. -/
+/-- A surjection $`\Theta : A\langle X_1, \ldots, X_m, Y_1, \ldots, Y_n\rangle \to B` compatible
+with $`\chi \circ \theta`, whose variables $`Y_j` are sent to images $`\chi c_j` of power-bounded
+elements of {lean}`C` and whose variables $`X_i` are small on {lean}`U`, shows that
+$`U \Subset_C \operatorname{Sp} B` for {lean}`χ`: it factors through
+$`C\langle X_1, \ldots, X_m\rangle \to B` along the map
+$`A\langle X, Y\rangle \to C\langle X\rangle` applying {lean}`θ` to coefficients and sending $`Y_j`
+to $`c_j`. -/
 private theorem isInner_of_surjective_append [CompleteSpace A] (hA : IsAffinoidAlgebra K A)
     {C : Type*} [NormedCommRing C] [NormedAlgebra K C] [IsUltrametricDist C] [CompleteSpace C]
     (hC : IsAffinoidAlgebra K C) {θ : A →ₐ[K] C} {χ : C →ₐ[K] B}
@@ -291,8 +305,9 @@ private theorem isInner_of_surjective_append [CompleteSpace A] (hA : IsAffinoidA
   · rw [IsAffinoidAlgebra.restrictedLift_X]
     exact hΘX i
 
-/-- **Change of base.** Let `φ = χ ∘ θ` factor through a homomorphism `θ : A → C` of affinoid
-algebras with complete norms. If `U ⋐_A Sp B` for `φ`, then `U ⋐_C Sp B` for `χ`. -/
+/-- *Change of base.* Let $`\varphi = \chi \circ \theta` factor through a homomorphism
+$`\theta : A \to C` of affinoid algebras with complete norms. If $`U \Subset_A \operatorname{Sp} B`
+for $`\varphi`, then $`U \Subset_C \operatorname{Sp} B` for {lean}`χ`. -/
 theorem IsInner.of_comp [CompleteSpace A] (hA : IsAffinoidAlgebra K A) {C : Type*}
     [NormedCommRing C] [NormedAlgebra K C] [IsUltrametricDist C] [CompleteSpace C]
     (hC : IsAffinoidAlgebra K C) {θ : A →ₐ[K] C} {χ : C →ₐ[K] B}
@@ -301,9 +316,10 @@ theorem IsInner.of_comp [CompleteSpace A] (hA : IsAffinoidAlgebra K A) {C : Type
   exact isInner_of_surjective_append (n := 0) hA hC hψ hφ (c := Fin.elim0) (fun j ↦ j.elim0)
     (fun j ↦ j.elim0) hX
 
-/-- **Closed subspaces.** Let `π : B → B'` be a surjection of affinoid algebras, so that `Sp B'` is
-a closed subspace of `Sp B`. If `U ⋐_A Sp B`, then every affinoid subdomain `W` of `Sp B'` which
-maps into `U` satisfies `W ⋐_A Sp B'`. -/
+/-- *Closed subspaces.* Let $`\pi : B \to B'` be a surjection of affinoid algebras, so that
+$`\operatorname{Sp} B'` is a closed subspace of $`\operatorname{Sp} B`. If
+$`U \Subset_A \operatorname{Sp} B`, then every affinoid subdomain {lean}`W` of
+$`\operatorname{Sp} B'` which maps into {lean}`U` satisfies $`W \Subset_A \operatorname{Sp} B'`. -/
 theorem IsInner.comp_of_surjective (hB : IsAffinoidAlgebra K B) (h : U.IsInner φ)
     {B' : Type u} [CommRing B'] [Algebra K B'] {π : B →ₐ[K] B'} (hπ : Function.Surjective π)
     {W : AffinoidSubdomain K B'}
@@ -324,10 +340,13 @@ variable {A : Type u} [NormedCommRing A] [NormedAlgebra K A] [IsUltrametricDist 
   [CompleteSpace A] {m n : ℕ} {I : Ideal (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1))}
   {J : Ideal (IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1))}
 
-/-- **Products.** Let `B = A⟨X⟩ ⧸ I` and `C = A⟨Y⟩ ⧸ J` be affinoid `A`-algebras, with affinoid
-pushout `B ⊗̂_A C = A⟨X, Y⟩ ⧸ (I, J)`. If `U ⋐_A Sp B` and `V ⋐_A Sp C`, then every affinoid
-subdomain `W` of `Sp (B ⊗̂_A C)` which maps into `U` and into `V`, such as the fibre product
-`U ×_A V`, satisfies `W ⋐_A Sp (B ⊗̂_A C)`. -/
+/-- *Products.* Let $`B = A\langle X\rangle / I` and $`C = A\langle Y\rangle / J` be affinoid
+{lean}`A`-algebras, with affinoid pushout
+$`B \mathbin{\hat{\otimes}_A} C = A\langle X, Y\rangle / (I, J)`. If
+$`U \Subset_A \operatorname{Sp} B` and $`V \Subset_A \operatorname{Sp} C`, then every affinoid
+subdomain {lean}`W` of $`\operatorname{Sp}(B \mathbin{\hat{\otimes}_A} C)` which maps into {lean}`U`
+and into {lean}`V`, such as the fibre product $`U \times_A V`, satisfies
+$`W \Subset_A \operatorname{Sp}(B \mathbin{\hat{\otimes}_A} C)`. -/
 theorem IsInner.affinoidPushout (hA : IsAffinoidAlgebra K A)
     {U : AffinoidSubdomain K (IsRestricted.subring (R := A) (fun _ : Fin m ↦ 1) ⧸ I)}
     {V : AffinoidSubdomain K (IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) ⧸ J)}
@@ -353,11 +372,14 @@ theorem IsInner.affinoidPushout (hA : IsAffinoidAlgebra K A)
   · rw [hΘr, ← AlgHom.restrictScalars_apply K, ← hP.pointNorm_maximalSpectrumComap]
     exact hχX j _ (hWV hz)
 
-/-- **Affinoid base change.** Let `B = A⟨X⟩ ⧸ I` be an affinoid `A`-algebra and let
-`π : A⟨Y⟩ → A'` be a surjection onto an algebra `A'` with a complete ultrametric norm, so that
-`A'` is an affinoid `A`-algebra and `B ⊗̂_A A' = A⟨X, Y⟩ ⧸ (I, ker π)`. If `U ⋐_A Sp B`, then
-every affinoid subdomain `W` of `Sp (B ⊗̂_A A')` which maps into `U`, such as `U ×_A Sp A'`,
-satisfies `W ⋐_{A'} Sp (B ⊗̂_A A')`. -/
+/-- *Affinoid base change.* Let $`B = A\langle X\rangle / I` be an affinoid {lean}`A`-algebra and
+let $`\pi : A\langle Y\rangle \to A'` be a surjection onto an algebra {lean}`A'` with a complete
+ultrametric norm, so that {lean}`A'` is an affinoid {lean}`A`-algebra and
+$`B \mathbin{\hat{\otimes}_A} A' = A\langle X, Y\rangle / (I, \ker \pi)`. If
+$`U \Subset_A \operatorname{Sp} B`, then every affinoid subdomain {lean}`W` of
+$`\operatorname{Sp}(B \mathbin{\hat{\otimes}_A} A')` which maps into {lean}`U`, such as
+$`U \times_A \operatorname{Sp} A'`, satisfies
+$`W \Subset_{A'} \operatorname{Sp}(B \mathbin{\hat{\otimes}_A} A')`. -/
 theorem IsInner.baseChange (hA : IsAffinoidAlgebra K A) {A' : Type*} [NormedCommRing A']
     [NormedAlgebra K A'] [IsUltrametricDist A'] [CompleteSpace A']
     {π : IsRestricted.subring (R := A) (fun _ : Fin n ↦ 1) →ₐ[K] A'} (hπ : Function.Surjective π)
@@ -397,10 +419,10 @@ variable {B : Type u} [CommRing B] [Algebra K B]
 
 local notation "Tate " n:max => IsRestricted.subring (R := K) (fun _ : Fin n ↦ 1)
 
-/-- **Inner over the base field forces an integral reduction.** If the whole of `Sp B` is
-relatively compact over `K`, then every `f : B` with `|f|sup ≤ 1` is a root of a monic polynomial
-with coefficients in the unit ball of `K` up to an element of supremum norm less than one: the
-canonical reduction of `B` is integral over the residue field of `K`. -/
+/-- *Inner over the base field forces an integral reduction.* If the whole of $`\operatorname{Sp} B`
+is relatively compact over {lean}`K`, then every $`f : B` with $`|f|\sup \le 1` is a root of a monic
+polynomial with coefficients in the unit ball of {lean}`K` up to an element of supremum norm less
+than one: the canonical reduction of {lean}`B` is integral over the residue field of {lean}`K`. -/
 theorem IsInner.exists_monic_supSeminorm_aeval_lt_one (hB : IsAffinoidAlgebra K B)
     (h : (univ hB).IsInner (Algebra.ofId K B)) {f : B} (hf : supSeminorm K f ≤ 1) :
     ∃ q : K[X], q.Monic ∧ (∀ j, ‖q.coeff j‖ ≤ 1) ∧ supSeminorm K (aeval f q) < 1 := by
@@ -443,9 +465,10 @@ theorem IsInner.exists_monic_supSeminorm_aeval_lt_one (hB : IsAffinoidAlgebra K 
   exact (hB.supSeminorm_mul_le _ _).trans
     ((mul_le_mul hj hfj (supSeminorm_nonneg _) hε0.le).trans_eq (mul_one ε))
 
-/-- **The closed unit polydisc is not inner in itself.** For `n ≥ 1`, the spectrum of the Tate
-algebra `K⟨X₁, …, Xₙ⟩` is not relatively compact in itself over `K`. In contrast, finite
-`K`-algebras are inner in themselves (`TauCeti.AffinoidSubdomain.isInner_univ_of_finite`). -/
+/-- *The closed unit polydisc is not inner in itself.* For $`n \ge 1`, the spectrum of the Tate
+algebra $`K\langle X_1, \ldots, X_n\rangle` is not relatively compact in itself over {lean}`K`. In
+contrast, finite {lean}`K`-algebras are inner in themselves
+({name}`TauCeti.AffinoidSubdomain.isInner_univ_of_finite`). -/
 theorem not_isInner_univ_tate {n : ℕ} [NeZero n] :
     ¬ (univ (isAffinoidAlgebra_tate (K := K) (σ := Fin n))).IsInner (Algebra.ofId K (Tate n)) := by
   classical

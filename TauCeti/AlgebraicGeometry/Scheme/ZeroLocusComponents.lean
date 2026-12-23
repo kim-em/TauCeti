@@ -13,30 +13,34 @@ public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 public import TauCeti.AlgebraicGeometry.Scheme.CodimensionOnePoint
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible components of the zero locus of a global function
 
-Let `X` be an integral locally Noetherian scheme and `a` a nonzero global function on `X`. This
-file identifies the irreducible components of the closed subset `V(a)` where `a` vanishes: their
-generic points, which are the points of `V(a)` maximal for the specialization order among the
-points of `V(a)`, are exactly the codimension-one points of `X` lying in `V(a)`. This is Krull's
-principal ideal theorem read on the scheme: at a generic point `x` of a component of `V(a)`, the
-maximal ideal of the local ring `𝒪_{X, x}` is a minimal prime over the germ of `a`, so it has
-height at most one, and it has height at least one because `a` is a unit at the generic point of
-`X`, which therefore does not lie in `V(a)`.
+Let $`X` be an integral locally Noetherian scheme and $`a` a nonzero global function on $`X`. This
+file identifies the irreducible components of the closed subset $`V(a)` where $`a` vanishes: their
+generic points, which are the points of $`V(a)` maximal for the specialization order among the
+points of $`V(a)`, are exactly the codimension-one points of $`X` lying in $`V(a)`. This is Krull's
+principal ideal theorem read on the scheme: at a generic point $`x` of a component of $`V(a)`, the
+maximal ideal of the local ring $`\mathcal{O}_{X, x}` is a minimal prime over the germ of $`a`, so
+it has height at most one, and it has height at least one because $`a` is a unit at the generic
+point of $`X`, which therefore does not lie in $`V(a)`.
 
 Pointwise, a point lies in the zero locus of a section exactly when the section vanishes in the
-residue field there, which for the function `n` means that `n` is zero in the residue field.
+residue field there, which for the function $`n` means that $`n` is zero in the residue field.
 
-The points of the spectrum of the local ring `𝒪_{X, x}` are the generizations of `x`, and the
-germ of `a` lies in the prime corresponding to a generization `y` exactly when `a` vanishes at
-`y`; this is `TauCeti.AlgebraicGeometry.Scheme.fromSpecStalk_mem_basicOpen_iff`, which is what
-turns maximality of `x` in `V(a)` into minimality of the maximal ideal over the germ of `a`.
+The points of the spectrum of the local ring $`\mathcal{O}_{X, x}` are the generizations of $`x`,
+and the germ of $`a` lies in the prime corresponding to a generization $`y` exactly when $`a`
+vanishes at $`y`; this is
+{forward}`TauCeti.AlgebraicGeometry.Scheme.fromSpecStalk_mem_basicOpen_iff`, which is what turns
+maximality of $`x` in $`V(a)` into minimality of the maximal ideal over the germ of $`a`.
 
-Conversely a codimension-one point of `V(a)` is maximal there, since its only proper generization
-is the generic point of `X`. Every point of `V(a)` specializes from such a maximal point, because
-coheights in a locally Noetherian scheme are finite and a generization inside `V(a)` of least
+Conversely a codimension-one point of $`V(a)` is maximal there, since its only proper generization
+is the generic point of $`X`. Every point of $`V(a)` specializes from such a maximal point, because
+coheights in a locally Noetherian scheme are finite and a generization inside $`V(a)` of least
 coheight is maximal.
 
 The application is to the special fibre of a scheme over a discrete valuation ring: the special
@@ -45,33 +49,34 @@ points of the total space at which the uniformizer vanishes.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.mem_zeroLocus_singleton_iff` and
-  `AlgebraicGeometry.Scheme.mem_zeroLocus_natCast_iff`: a point lies in the zero locus of a section
-  over an open containing it exactly when the section vanishes in its residue field;
-* `TauCeti.AlgebraicGeometry.Scheme.fromSpecStalk_mem_basicOpen_iff`: a point of the spectrum of
-  a local ring of `X` lies in the basic open of a section exactly when the germ of that section
-  is outside the corresponding prime ideal;
-* `TauCeti.AlgebraicGeometry.Scheme.germ_mem_maximalIdeal_of_mem_zeroLocus` and
-  `TauCeti.AlgebraicGeometry.Scheme.maximalIdeal_mem_minimalPrimes_of_maximal`: at a point of the
-  zero locus of a global function the germ of the function lies in the maximal ideal of the local
-  ring, and at a maximal point of the zero locus the maximal ideal is a minimal prime over the germ;
-* `TauCeti.AlgebraicGeometry.Scheme.genericPoint_notMem_zeroLocus`: a nonzero global function on
-  an integral scheme does not vanish at the generic point;
-* `TauCeti.AlgebraicGeometry.Scheme.coheight_le_one_of_maximal_mem_zeroLocus`: on a locally
+* {forward}`AlgebraicGeometry.Scheme.mem_zeroLocus_singleton_iff` and
+  {forward}`AlgebraicGeometry.Scheme.mem_zeroLocus_natCast_iff`: a point lies in the zero locus of a
+  section over an open containing it exactly when the section vanishes in its residue field;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.fromSpecStalk_mem_basicOpen_iff`: a point of the
+  spectrum of a local ring of $`X` lies in the basic open of a section exactly when the germ of that
+  section is outside the corresponding prime ideal;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.germ_mem_maximalIdeal_of_mem_zeroLocus` and
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.maximalIdeal_mem_minimalPrimes_of_maximal`: at a point
+  of the zero locus of a global function the germ of the function lies in the maximal ideal of the
+  local ring, and at a maximal point of the zero locus the maximal ideal is a minimal prime over the
+  germ;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.genericPoint_notMem_zeroLocus`: a nonzero global
+  function on an integral scheme does not vanish at the generic point;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.coheight_le_one_of_maximal_mem_zeroLocus`: on a locally
   Noetherian scheme, a maximal point of the zero locus of a global function has coheight at most
   one;
-* `TauCeti.AlgebraicGeometry.Scheme.coheight_eq_one_of_maximal_mem_zeroLocus`: a maximal point
-  of the zero locus of a nonzero global function has coheight one;
-* `TauCeti.AlgebraicGeometry.Scheme.maximal_mem_zeroLocus_iff`: the maximal points of that zero
-  locus are exactly its codimension-one points;
-* `TauCeti.AlgebraicGeometry.Scheme.exists_maximal_mem_zeroLocus_specializes`: every point of
-  the zero locus specializes from a maximal point of it.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.coheight_eq_one_of_maximal_mem_zeroLocus`: a maximal
+  point of the zero locus of a nonzero global function has coheight one;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.maximal_mem_zeroLocus_iff`: the maximal points of that
+  zero locus are exactly its codimension-one points;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_maximal_mem_zeroLocus_specializes`: every point
+  of the zero locus specializes from a maximal point of it.
 
 ## References
 
 * [The Stacks Project, Lemma 10.60.11](https://stacks.math.columbia.edu/tag/00KV), Krull's
   principal ideal theorem.
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.6.1 and the discussion preceding it.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.6.1 and the discussion preceding it.
 -/
 
 public section
@@ -82,15 +87,15 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X : Scheme} {U : X.Opens} {x : X}
 
-/-- A point `x ∈ U` lies in the zero locus of a section `a` over `U` exactly when `a` vanishes in
-its residue field. -/
+/-- A point $`x \in U` lies in the zero locus of a section {lean}`a` over {lean}`U` exactly when
+{lean}`a` vanishes in its residue field. -/
 theorem mem_zeroLocus_singleton_iff (a : Γ(X, U)) (hx : x ∈ U) :
     x ∈ X.zeroLocus {a} ↔ X.evaluation U x hx a = 0 := by
   rw [zeroLocus_singleton, Set.mem_compl_iff, SetLike.mem_coe,
     ← X.evaluation_ne_zero_iff_mem_basicOpen x hx, not_not]
 
-/-- A point `x ∈ U` lies in the zero locus of the function `n` on `U` exactly when `n` vanishes in
-its residue field. -/
+/-- A point $`x \in U` lies in the zero locus of the function {lean}`n` on {lean}`U` exactly when
+{lean}`n` vanishes in its residue field. -/
 theorem mem_zeroLocus_natCast_iff (n : ℕ) (hx : x ∈ U) :
     x ∈ X.zeroLocus {(n : Γ(X, U))} ↔ (n : X.residueField x) = 0 := by
   rw [mem_zeroLocus_singleton_iff _ hx, map_natCast]
@@ -107,9 +112,9 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- A point of the spectrum of the local ring of `X` at `x`, that is, a generization of `x`,
-lies in the basic open of a section `f` exactly when the germ of `f` at `x` lies outside the
-corresponding prime ideal. -/
+/-- A point of the spectrum of the local ring of {lean}`X` at {lean}`x`, that is, a generization of
+{lean}`x`, lies in the basic open of a section {lean}`f` exactly when the germ of {lean}`f` at
+{lean}`x` lies outside the corresponding prime ideal. -/
 theorem fromSpecStalk_mem_basicOpen_iff {U : X.Opens} {x : X} (hxU : x ∈ U) (f : Γ(X, U))
     (q : Spec (X.presheaf.stalk x)) :
     X.fromSpecStalk x q ∈ X.basicOpen f ↔ X.presheaf.germ U x hxU f ∉ q.asIdeal := by
@@ -132,9 +137,9 @@ theorem germ_mem_maximalIdeal_of_mem_zeroLocus {a : Γ(X, ⊤)} {x : X}
     Scheme.mem_basicOpen_top] at hx
   exact (IsLocalRing.mem_maximalIdeal _).mpr hx
 
-/-- At a maximal point `x` of the zero locus of a global function `a`, the maximal ideal of the
-local ring is a minimal prime over the germ of `a`: a smaller prime containing the germ would be
-a generization of `x` inside the zero locus. -/
+/-- At a maximal point {lean}`x` of the zero locus of a global function {lean}`a`, the maximal ideal
+of the local ring is a minimal prime over the germ of {lean}`a`: a smaller prime containing the germ
+would be a generization of {lean}`x` inside the zero locus. -/
 theorem maximalIdeal_mem_minimalPrimes_of_maximal {a : Γ(X, ⊤)} {x : X}
     (hx : Maximal (· ∈ X.zeroLocus {a}) x) :
     IsLocalRing.maximalIdeal (X.presheaf.stalk x) ∈
@@ -199,7 +204,7 @@ theorem exists_maximal_mem_zeroLocus_specializes {a : Γ(X, ⊤)} {x : X}
   have h := coheight_strictAnti hlt (coheight_lt_top z)
   exact hy (coheight z) ⟨z, ⟨hzZ, hzy.trans hyx⟩, rfl⟩ h
 
-/-- **Krull's principal ideal theorem on a scheme.** A maximal point of the zero locus of a
+/-- *Krull's principal ideal theorem on a scheme.* A maximal point of the zero locus of a
 global function on a locally Noetherian scheme, that is, the generic point of an irreducible
 component of that zero locus, has coheight at most one. -/
 theorem coheight_le_one_of_maximal_mem_zeroLocus {a : Γ(X, ⊤)} {x : X}

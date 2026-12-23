@@ -11,6 +11,8 @@ public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology
 public import Mathlib.Topology.KrullDimension
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.FiniteSet
 
+set_option doc.verso true
+
 /-!
 # Intersections of a restricted analytic arc with projective closed sets
 
@@ -28,7 +30,7 @@ bounds its zeros, and the finite fibres give finiteness of the preimage.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   [arXiv:1807.02721v3](https://arxiv.org/abs/1807.02721v3), §3.4, p. 19, after Lemma 3.3.
 -/
 
@@ -50,7 +52,7 @@ variable {K L ι X T : Type*} [NormedField K] [IsUltrametricDist K] [NormedField
 variable (hz : ∀ t, ‖z t‖ ≤ c) (hfin : Filter.TendstoCofinite z)
 include hj hF hz hfin
 
-/-- A closed set that misses some point of the image has finite preimage `Φ ⁻¹' Z`
+/-- A closed set that misses some point of the image has finite preimage {lean}`Φ ⁻¹' Z`
 in the parameter space. No dimension assumption is needed. -/
 theorem finite_preimage_of_restricted_coordinates {Z : Set X} (hZ : IsClosed Z)
     (hne : ¬ Set.range Φ ⊆ Z) : (Φ ⁻¹' Z).Finite := by

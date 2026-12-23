@@ -7,35 +7,44 @@ module
 
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Free
 public import TauCeti.RingTheory.Etale.Torsor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torsor square of a free finite-group quotient
 
-For a finite group `G` acting on a commutative ring `A`, the action graphs give a canonical map
-from the disjoint union of copies of `Spec A` to `Spec A ×_{Spec Aᴳ} Spec A`. This map is an
-isomorphism exactly when the action is free scheme-theoretically: for each `g ≠ 1`, the
-differences `g • a - a` generate the unit ideal.
+For a finite group $`G` acting on a commutative ring $`A`, the action graphs give a canonical map
+from the disjoint union of copies of $`\operatorname{Spec} A` to
+$`\operatorname{Spec} A \times_{\operatorname{Spec} A^G} \operatorname{Spec} A`. This map is an
+isomorphism exactly when the action is free scheme-theoretically: for each $`g \ne 1`, the
+differences $`g \cdot a - a` generate the unit ideal.
 
 Together with the finite étale surjectivity of the invariant-spectrum projection, this identifies
 the quotient as a torsor under the constant group scheme. The pullback square
-`isPullback_of_free` records both maps of its action relation, so it can be used for descent
-without replacing scheme morphisms by geometric points. In particular, over a disconnected test
-scheme the group element relating two lifts can vary between components. The same square, with the
-components reindexed by `g ↦ g⁻¹`, is `isPullback_specAction_of_free`, stated with the covariant
-action `specAction A G g`; this is the form that matches an action of `G` on a scheme by
-automorphisms. For a finite étale `G`-torsor `A` over a ring `R`, whose base `R` is the fixed
-subring `Aᴳ`, the square is `isPullback_specComap_of_isFiniteEtaleTorsor`, the kernel pair of
-`Spec A ⟶ Spec R`.
+{forward (full := TauCeti.AffineInvariantQuotient.isPullback_of_free)}`isPullback_of_free` records
+both maps of its action relation, so it can be used for descent without replacing scheme morphisms
+by geometric points. In particular, over a disconnected test scheme the group element relating two
+lifts can vary between components. The same square, with the components reindexed by
+$`g \mapsto g^{-1}`, is
+{forward (full := TauCeti.AffineInvariantQuotient.isPullback_specAction_of_free)}`isPullback_specAction_of_free`,
+stated with the covariant action $`\operatorname{specAction}(A, G, g)`; this is the form that
+matches an action of $`G` on a scheme by automorphisms. For a finite étale $`G`-torsor $`A` over a
+ring $`R`, whose base $`R` is the fixed subring $`A^G`, the square is
+{forward (full := TauCeti.AffineInvariantQuotient.isPullback_specComap_of_isFiniteEtaleTorsor)}`isPullback_specComap_of_isFiniteEtaleTorsor`,
+the kernel pair of $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`.
 
 The proof uses the existing Chase–Harrison–Rosenberg isomorphism
-`TauCeti.MulSemiringAction.tensorToPi_bijective`, Mathlib's `sigmaSpec`, and `pullbackSpecIso`.
-No reducedness, finite-type or invertible-order hypothesis is required.
+{name}`TauCeti.MulSemiringAction.tensorToPi_bijective`, Mathlib's
+{name (full := AlgebraicGeometry.sigmaSpec)}`sigmaSpec`, and
+{name (full := AlgebraicGeometry.pullbackSpecIso)}`pullbackSpecIso`. No reducedness, finite-type or
+invertible-order hypothesis is required.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, Theorem 1.3.
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, Theorem 1.3.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
 -/
 
 public section
@@ -50,8 +59,9 @@ section Group
 
 variable (A : Type u) (G : Type v) [CommRing A] [Group G] [MulSemiringAction G A]
 
-/-- On coordinate rings, the action map is the Galois map `a ⊗ b ↦ (a * g • b)_g`,
-with the product reindexed in the universe of `A`. -/
+/-- On coordinate rings, the action map is the Galois map
+$`a \otimes b \mapsto (a \cdot g \cdot b)_g`, with the product reindexed in the universe of
+{lean}`A`. -/
 private theorem actionMap_eq [Small.{u} G] : actionMap A G =
     (Sigma.reindex (equivShrink.{u} G) (fun _ : Shrink.{u} G ↦ Spec (CommRingCat.of A))).hom ≫
       sigmaSpec (fun _ : Shrink.{u} G ↦ CommRingCat.of A) ≫
@@ -81,7 +91,7 @@ private theorem actionMap_eq [Small.{u} G] : actionMap A G =
     ext a
     simp
 
-/-- **The torsor criterion for an affine finite-group quotient.** The action relation is the
+/-- *The torsor criterion for an affine finite-group quotient.* The action relation is the
 kernel pair of the quotient projection exactly when every nonidentity element has empty
 scheme-theoretic fixed locus. -/
 theorem isIso_actionMap_iff [Finite G] : IsIso (actionMap A G) ↔
@@ -95,8 +105,9 @@ theorem isIso_actionMap_iff [Finite G] : IsIso (actionMap A G) ↔
   exact ⟨fun h ↦ MulSemiringAction.tensorToPi_surjective_iff.mp h.2,
     fun h ↦ MulSemiringAction.tensorToPi_bijective h⟩
 
-/-- **The torsor square.** For a free finite-group action, the two maps from the disjoint union
-of copies of `Spec A` exhibit the kernel pair of the finite étale quotient projection. -/
+/-- *The torsor square.* For a free finite-group action, the two maps from the disjoint union of
+copies of $`\operatorname{Spec} A` exhibit the kernel pair of the finite étale quotient projection.
+-/
 theorem isPullback_of_free [Finite G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     IsPullback (Sigma.desc (fun _ : G ↦ 𝟙 (Spec (CommRingCat.of A))))
@@ -105,9 +116,10 @@ theorem isPullback_of_free [Finite G]
   exact IsPullback.of_iso_pullback ⟨by ext g; simp⟩ (asIso (actionMap A G))
     (actionMap_fst A G) (actionMap_snd A G)
 
-/-- **The torsor square, in terms of the covariant action.** For a free finite-group action, the
-identity and the automorphism `specAction A G g` on the component of `g` exhibit the disjoint union
-of copies of `Spec A` as the kernel pair of the quotient projection. -/
+/-- *The torsor square, in terms of the covariant action.* For a free finite-group action, the
+identity and the automorphism $`\operatorname{specAction}(A, G, g)` on the component of $`g` exhibit
+the disjoint union of copies of $`\operatorname{Spec} A` as the kernel pair of the quotient
+projection. -/
 theorem isPullback_specAction_of_free [Finite G]
     (hG : ∀ g : G, g ≠ 1 → Ideal.span (Set.range fun a : A ↦ g • a - a) = ⊤) :
     IsPullback (Sigma.desc (fun _ : G ↦ 𝟙 (Spec (CommRingCat.of A))))
@@ -119,10 +131,11 @@ theorem isPullback_specAction_of_free [Finite G]
   · ext g
     simp [specAction_asIso_hom]
 
-/-- **The kernel pair of a finite étale torsor.** For a finite étale `G`-torsor `A` over `R`, the
-identity and the automorphisms `specComap A G g` on the component of `g` exhibit the disjoint union
-of copies of `Spec A` as the kernel pair of `Spec A ⟶ Spec R`. This is `isPullback_of_free`,
-transported along the isomorphism `R ≃+* Aᴳ`. -/
+/-- *The kernel pair of a finite étale torsor.* For a finite étale {lean}`G`-torsor {lean}`A` over
+{lean}`R`, the identity and the automorphisms $`\operatorname{specComap}(A, G, g)` on the component
+of $`g` exhibit the disjoint union of copies of $`\operatorname{Spec} A` as the kernel pair of
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R`. This is {name}`isPullback_of_free`,
+transported along the isomorphism $`R \simeq_{+*} A^G`. -/
 theorem isPullback_specComap_of_isFiniteEtaleTorsor (R : Type u) [CommRing R] [Algebra R A]
     [SMulCommClass G R A] [Finite G] [h : TauCeti.Algebra.IsFiniteEtaleTorsor G R A] :
     IsPullback (Sigma.desc fun _ : G ↦ 𝟙 (Spec (.of A))) (Sigma.desc fun g : G ↦ specComap A G g)

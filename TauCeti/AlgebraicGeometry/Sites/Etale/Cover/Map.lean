@@ -8,38 +8,46 @@ module
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Cover.Action
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback.Unit
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Cover.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of covers act on étale cohomology
 
-Let `p : Y ⟶ X` and `p' : Y' ⟶ X'` be morphisms of schemes and `g : X' ⟶ X`, `h : Y' ⟶ Y`
-morphisms with `h ≫ p = p' ≫ g`. For an abelian sheaf `F` on the small étale site of `X`, the
-square induces a map on étale cohomology
+Let $`p : Y \longrightarrow X` and $`p' : Y' \longrightarrow X'` be morphisms of schemes and
+$`g : X' \longrightarrow X`, $`h : Y' \longrightarrow Y` morphisms with $`h \gg p = p' \gg g`. For
+an abelian sheaf $`F` on the small étale site of $`X`, the square induces a map on étale cohomology
 
-`h^♯ : Hⁿ(Y, p⁻¹ F) →+ Hⁿ(Y', p'⁻¹ g⁻¹ F)`,
+$`h^\sharp`, the additive group homomorphism from $`H^n(Y, p^{-1} F)` to
+$`H^n(Y', p'^{-1} g^{-1} F)`,
 
-the cohomology pullback along `h⁻¹` followed by the coefficient identification
-`e_h : h⁻¹ p⁻¹ ≅ (h ≫ p)⁻¹ = (p' ≫ g)⁻¹ ≅ p'⁻¹ g⁻¹` (de Jong–van der Put, §3.6). This is
-`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap`, the instance on small étale sites of the
-general construction `CategoryTheory.Sheaf.H.coverMap`, with `e_h` the square comparison
-`AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso` of inverse images and the constant
-sheaves identified through `smallEtalePullbackConstantSheafIso`. No fibre product is assumed.
+the cohomology pullback along $`h^{-1}` followed by the coefficient identification
+$`e_h : h^{-1} p^{-1} \cong (h \gg p)^{-1} = (p' \gg g)^{-1} \cong p'^{-1} g^{-1}` (de Jong–van der
+Put, §3.6). This is {forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap`, the instance on
+small étale sites of the general construction {name}`CategoryTheory.Sheaf.H.coverMap`, with $`e_h`
+the square comparison {name}`AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso` of inverse
+images and the constant sheaves identified through
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`smallEtalePullbackConstantSheafIso`. No fibre
+product is assumed.
 
-The map is natural in `F` (`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_naturality`) and
-commutes with the connecting homomorphisms of short exact sequences of sheaves on `X`
-(`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_δ`). The identity square acts by the
-identification `(𝟙 X)⁻¹ F ≅ F` on coefficients
-(`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_id`), so `id^♯ = id` once `(𝟙 X)⁻¹` is
-identified with the identity functor. More generally, over the identity of `X` the map of an
-endomorphism `a : Y ⟶ Y` over `X`, the square `a ≫ p = p ≫ 𝟙 X`, is the action
-`a^♮ = AlgebraicGeometry.Scheme.Hom.smallEtaleCoverAction` followed by the same identification
-(`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_eq_map_smallEtaleCoverAction`): the
-coefficient comparison of the square, composed with `(𝟙 X)⁻¹ ≅ 𝟭`, is `smallEtalePullbackOverIso`
-(`smallEtalePullbackSquareIso_trans_isoWhiskerRight_smallEtalePullbackId`).
+The map is natural in $`F` ({forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_naturality`)
+and commutes with the connecting homomorphisms of short exact sequences of sheaves on $`X`
+({forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_δ`). The identity square acts by the
+identification $`(𝟙 X)^{-1} F \cong F` on coefficients
+({forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_id`), so
+$`\operatorname{id}^\sharp = \operatorname{id}` once $`(𝟙 X)^{-1}` is identified with the identity
+functor. More generally, over the identity of $`X` the map of an endomorphism
+$`a : Y \longrightarrow Y` over $`X`, the square $`a \gg p = p \gg 𝟙 X`, is the action $`a^\natural`
+= {name}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverAction` followed by the same identification
+({forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_eq_map_smallEtaleCoverAction`): the
+coefficient comparison of the square, composed with $`(𝟙 X)^{-1} \cong 𝟭`, is
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`smallEtalePullbackOverIso`
+({forward (full := AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso_trans_isoWhiskerRight_smallEtalePullbackId)}`smallEtalePullbackSquareIso_trans_isoWhiskerRight_smallEtalePullbackId`).
 
 ## References
 
-* A. J. de Jong and M. van der Put, *Étale cohomology of rigid analytic spaces*, Documenta Math.
+* A. J. de Jong and M. van der Put, _Étale cohomology of rigid analytic spaces_, Documenta Math.
   1 (1996), §3.6.
 -/
 
@@ -60,9 +68,10 @@ noncomputable section
 
 omit [HasExt.{w} (Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u})]
   [HasExt.{w} (Sheaf (smallEtaleTopology Y') AddCommGrpCat.{u})] in
-/-- Over the identity of `X`, the coefficient comparison of the square `a ≫ p = p ≫ 𝟙 X`,
-followed by the identification `(𝟙 X)⁻¹ ≅ 𝟭` of `smallEtalePullbackId`, is the comparison
-`smallEtalePullbackOverIso p a ha : p⁻¹ ⋙ a⁻¹ ≅ p⁻¹` of `a^♮`. -/
+/-- Over the identity of {lean}`X`, the coefficient comparison of the square $`a \gg p = p \gg 𝟙 X`,
+followed by the identification $`(𝟙 X)^{-1} \cong 𝟭` of {name}`smallEtalePullbackId`, is the
+comparison {lean}`smallEtalePullbackOverIso p a ha A` of $`a^\natural`, an isomorphism
+$`p^{-1} ⋙ a^{-1} \cong p^{-1}`. -/
 theorem smallEtalePullbackSquareIso_trans_isoWhiskerRight_smallEtalePullbackId (a : Y ⟶ Y)
     (ha : a ≫ p = p) (A : Type*) [Category* A]
     [(p.smallEtalePushforward A).IsRightAdjoint] [(a.smallEtalePushforward A).IsRightAdjoint] :
@@ -84,11 +93,13 @@ theorem smallEtalePullbackSquareIso_trans_isoWhiskerRight_smallEtalePullbackId (
   simp only [Iso.trans_hom, Iso.symm_hom, Iso.trans_inv, Category.assoc, Iso.inv_hom_id,
     Category.comp_id, reassoc_of% hc]
 
-/-- **Morphisms of covers act on étale cohomology.** For a commutative square
-`h ≫ p = p' ≫ g` of schemes and an abelian sheaf `F` on the small étale site of `X`, the map
-`h^♯ : Hⁿ(Y, p⁻¹ F) →+ Hⁿ(Y', p'⁻¹ g⁻¹ F)`: the cohomology pullback along `h`, followed by the
-identification `h⁻¹ p⁻¹ F ≅ p'⁻¹ g⁻¹ F` of `smallEtalePullbackSquareIso` (de Jong–van der Put,
-§3.6). The constant sheaves `ℤ` are identified through `smallEtalePullbackConstantSheafIso`. -/
+/-- *Morphisms of covers act on étale cohomology.* For a commutative square $`h \gg p = p' \gg g` of
+schemes and an abelian sheaf {lean}`F` on the small étale site of {lean}`X`, the additive map
+$`h^\sharp \colon H^n(Y, p^{-1} F) \to H^n(Y', p'^{-1} g^{-1} F)`: the cohomology pullback along
+{lean}`h`, followed by the identification
+$`h^{-1} p^{-1} F \cong p'^{-1} g^{-1} F` of {name}`smallEtalePullbackSquareIso` (de
+Jong–van der Put, §3.6). The constant sheaves $`\mathbb{Z}` are identified through
+{name}`smallEtalePullbackConstantSheafIso`. -/
 def smallEtaleCoverMap (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u}) (n : ℕ) :
     Sheaf.H ((p.smallEtalePullback AddCommGrpCat.{u}).obj F) n →+
       Sheaf.H ((p'.smallEtalePullback AddCommGrpCat.{u}).obj
@@ -102,8 +113,8 @@ def smallEtaleCoverMap (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u}) (n :
     (h.smallEtalePullback AddCommGrpCat.{u})
     (g.smallEtalePullbackSquareIso p h p' AddCommGrpCat.{u} w) F n
 
-/-- `h^♯` is the general map `CategoryTheory.Sheaf.H.coverMap` of the square of inverse images
-with comparison `smallEtalePullbackSquareIso`. -/
+/-- $`h^\sharp` is the general map {name}`CategoryTheory.Sheaf.H.coverMap` of the square of inverse
+images with comparison {name}`smallEtalePullbackSquareIso`. -/
 lemma smallEtaleCoverMap_eq_coverMap (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})
     (n : ℕ) :
     smallEtaleCoverMap p p' g h w F n =
@@ -118,7 +129,7 @@ lemma smallEtaleCoverMap_eq_coverMap (F : Sheaf (smallEtaleTopology X) AddCommGr
         (g.smallEtalePullbackSquareIso p h p' AddCommGrpCat.{u} w) F n :=
   (rfl)
 
-/-- `h^♯` is natural in the coefficient sheaf on `X`. -/
+/-- $`h^\sharp` is natural in the coefficient sheaf on {lean}`X`. -/
 theorem smallEtaleCoverMap_naturality {F₁ F₂ : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u}}
     (f : F₁ ⟶ F₂) {n : ℕ} (x : Sheaf.H ((p.smallEtalePullback AddCommGrpCat.{u}).obj F₁) n) :
     smallEtaleCoverMap p p' g h w F₂ n
@@ -128,8 +139,8 @@ theorem smallEtaleCoverMap_naturality {F₁ F₂ : Sheaf (smallEtaleTopology X) 
         (smallEtaleCoverMap p p' g h w F₁ n x) :=
   Sheaf.H.coverMap_naturality _ _ _ _ _ _ _ _ f x
 
-/-- `h^♯` commutes with the connecting homomorphisms of a short exact sequence of abelian sheaves
-on `X`, pulled back to `Y` and to `Y'`. -/
+/-- $`h^\sharp` commutes with the connecting homomorphisms of a short exact sequence of abelian
+sheaves on {lean}`X`, pulled back to {lean}`Y` and to {lean}`Y'`. -/
 theorem smallEtaleCoverMap_δ
     {S : ShortComplex (Sheaf (smallEtaleTopology X) AddCommGrpCat.{u})} (hS : S.ShortExact)
     (n₀ n₁ : ℕ) (hn : n₀ + 1 = n₁)
@@ -141,10 +152,11 @@ theorem smallEtaleCoverMap_δ
         (smallEtaleCoverMap p p' g h w S.X₃ n₀ x) :=
   Sheaf.H.coverMap_δ _ _ _ _ _ _ _ _ _ _ n₀ n₁ hn x
 
-/-- **For `g = 𝟙 X`, the map of a cover endomorphism is `a^♮`.** For `a : Y ⟶ Y` over `X`, the
-map `a^♯ : Hⁿ(Y, p⁻¹ F) →+ Hⁿ(Y, p⁻¹ (𝟙 X)⁻¹ F)` of the square `a ≫ p = p ≫ 𝟙 X` is
-`a^♮ : Hⁿ(Y, p⁻¹ F) →+ Hⁿ(Y, p⁻¹ F)` followed by the identification `F ≅ (𝟙 X)⁻¹ F` of
-`smallEtalePullbackId` on coefficients. -/
+/-- *For $`g = 𝟙 X`, the map of a cover endomorphism is $`a^\natural`.* For
+$`a : Y \longrightarrow Y` over {lean}`X`, the map $`a^\sharp`, the additive group homomorphism from
+$`H^n(Y, p^{-1} F)` to $`H^n(Y, p^{-1} (𝟙 X)^{-1} F)`, of the square $`a \gg p = p \gg 𝟙 X` is
+$`a^\natural`, the additive group homomorphism from $`H^n(Y, p^{-1} F)` to itself, followed by the
+identification $`F \cong (𝟙 X)^{-1} F` of {name}`smallEtalePullbackId` on coefficients. -/
 theorem smallEtaleCoverMap_eq_map_smallEtaleCoverAction (a : Y ⟶ Y) (ha : a ≫ p = p)
     (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u}) {n : ℕ}
     (x : Sheaf.H ((p.smallEtalePullback AddCommGrpCat.{u}).obj F) n) :
@@ -171,9 +183,10 @@ theorem smallEtaleCoverMap_eq_map_smallEtaleCoverAction (a : Y ⟶ Y) (ha : a �
   rw [key, smallEtaleCoverMap_eq_coverMap, ← Sheaf.H.map_comp_apply, ← Functor.map_comp,
     Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Sheaf.H.map_id_apply]
 
-/-- **The identity square acts by the identity**, up to the identification `(𝟙 X)⁻¹ F ≅ F` of
-`smallEtalePullbackId`: for `g = 𝟙 X`, `h = 𝟙 Y` and `p' = p`, the map
-`Hⁿ(Y, p⁻¹ F) →+ Hⁿ(Y, p⁻¹ (𝟙 X)⁻¹ F)` is induced by `F ≅ (𝟙 X)⁻¹ F` on coefficients. -/
+/-- *The identity square acts by the identity*, up to the identification $`(𝟙 X)^{-1} F \cong F` of
+{name}`smallEtalePullbackId`: for $`g = 𝟙 X`, $`h = 𝟙 Y` and $`p' = p`, the map of additive groups
+from $`H^n(Y, p^{-1} F)` to $`H^n(Y, p^{-1} (𝟙 X)^{-1} F)` is induced by $`F \cong (𝟙 X)^{-1} F` on
+coefficients. -/
 theorem smallEtaleCoverMap_id (w : 𝟙 Y ≫ p = p ≫ 𝟙 X)
     (F : Sheaf (smallEtaleTopology X) AddCommGrpCat.{u}) {n : ℕ}
     (x : Sheaf.H ((p.smallEtalePullback AddCommGrpCat.{u}).obj F) n) :

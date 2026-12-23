@@ -7,51 +7,59 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.Localization
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relative `Proj` of a graded quasi-coherent algebra
+# The relative $`\operatorname{Proj}` of a graded quasi-coherent algebra
 
-Let `A = ⨁ₙ Aₙ` be a graded algebra on a scheme `X` whose homogeneous components are
-quasi-coherent. Over an affine open `U` of `X`, the sections of the homogeneous components form the
-graded `Γ(X, U)`-algebra `⨁ n, Γ(Aₙ, U)` (`CategoryTheory.CommMon.gCommRingSections`), internally
-graded by its summands (`CategoryTheory.CommMon.gradedSectionsGrading`), and its projective
-spectrum is a scheme over `Spec Γ(X, U) ≅ U`. This file glues these schemes into the *relative
-`Proj`*
+Let $`A = \bigoplus_n A_n` be a graded algebra on a scheme $`X` whose homogeneous components are
+quasi-coherent. Over an affine open $`U` of $`X`, the sections of the homogeneous components form
+the graded $`\Gamma(X, U)`-algebra $`\bigoplus n, \Gamma(A_n, U)`
+({name}`CategoryTheory.CommMon.gCommRingSections`), internally graded by its summands
+({name}`CategoryTheory.CommMon.gradedSectionsGrading`), and its projective spectrum is a scheme over
+$`\operatorname{Spec} \Gamma(X, U) \cong U`. This file glues these schemes into the *relative
+$`\operatorname{Proj}`*
 
-`Proj_X(A) ⟶ X`,
+$`\operatorname{Proj}_X(A) \longrightarrow X`,
 
-a scheme over `X` whose part over every affine open `U` is `Proj (⨁ n, Γ(Aₙ, U))`. Relative `Proj`
-is the construction behind blowups of quasi-coherent ideals and projective morphisms.
+a scheme over $`X` whose part over every affine open $`U` is
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`. Relative $`\operatorname{Proj}` is the
+construction behind blowups of quasi-coherent ideals and projective morphisms.
 
-The gluing uses Mathlib's relative gluing along the affine opens of `X`
-(`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`), whose transition maps are inclusions of
-basic opens `D(f) ⊆ U`. Its input is that these charts are compatible with restriction: for an
-affine open `U` and `f ∈ Γ(X, U)`, restriction of sections exhibits `⨁ n, Γ(Aₙ, D(f))` as the
-base change of `⨁ n, Γ(Aₙ, U)` along `Γ(X, U) → Γ(X, D(f))`, because both are localizations away
-from `f` (`CategoryTheory.CommMon.isLocalization_gradedSections_basicOpen`). As `Proj` commutes
-with base change (`AlgebraicGeometry.Proj.isPullback_map_of_isBaseChange`), the chart over `D(f)` is
-the pullback of the chart over `U`.
+The gluing uses Mathlib's relative gluing along the affine opens of $`X`
+({name}`AlgebraicGeometry.Scheme.Cover.RelativeGluingData`), whose transition maps are inclusions of
+basic opens $`D(f) \subseteq U`. Its input is that these charts are compatible with restriction: for
+an affine open $`U` and $`f \in \Gamma(X, U)`, restriction of sections exhibits
+$`\bigoplus n, \Gamma(A_n, D(f))` as the base change of $`\bigoplus n, \Gamma(A_n, U)` along
+$`\Gamma(X, U) \to \Gamma(X, D(f))`, because both are localizations away from $`f`
+({name}`CategoryTheory.CommMon.isLocalization_gradedSections_basicOpen`). As $`\operatorname{Proj}`
+commutes with base change ({name}`AlgebraicGeometry.Proj.isPullback_map_of_isBaseChange`), the chart
+over $`D(f)` is the pullback of the chart over $`U`.
 
 ## Main definitions
 
-* `CategoryTheory.CommMon.relativeProj A`: the relative `Proj` of `A`, with structure morphism
-  `CategoryTheory.CommMon.relativeProjToBase A` and open cover
-  `CategoryTheory.CommMon.relativeProjCover A` by the schemes `Proj (⨁ n, Γ(Aₙ, U))`.
+* {forward}`CategoryTheory.CommMon.relativeProj` of $`A`: the relative $`\operatorname{Proj}` of
+  $`A`, with structure morphism {forward}`CategoryTheory.CommMon.relativeProjToBase` of $`A` and
+  open cover {forward}`CategoryTheory.CommMon.relativeProjCover` of $`A` by the schemes
+  $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`.
 
 ## Main results
 
-* `CategoryTheory.CommMon.isPullback_proj_restrictGradedSections`: over an inclusion of a basic open
-  `D(f)` into an affine open `U`, the chart over `D(f)` is the base change of the chart over `U`.
-* `CategoryTheory.CommMon.proj_map_restrictGradedSections_preimage_basicOpen_eq_top`: the chart over
-  `D(f)` maps into the locus of the chart over `U` where `f` is invertible.
-* `CategoryTheory.CommMon.isPullback_relativeProjCover`: over an affine open `U` of `X`, the
-  relative `Proj` is `Proj (⨁ n, Γ(Aₙ, U))`.
+* {forward}`CategoryTheory.CommMon.isPullback_proj_restrictGradedSections`: over an inclusion of a
+  basic open $`D(f)` into an affine open $`U`, the chart over $`D(f)` is the base change of the
+  chart over $`U`.
+* {forward}`CategoryTheory.CommMon.proj_map_restrictGradedSections_preimage_basicOpen_eq_top`: the
+  chart over $`D(f)` maps into the locus of the chart over $`U` where $`f` is invertible.
+* {forward}`CategoryTheory.CommMon.isPullback_relativeProjCover`: over an affine open $`U` of $`X`,
+  the relative $`\operatorname{Proj}` is $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`.
 
 ## References
 
 * [The Stacks Project, Section 27.15, Relative Proj](https://stacks.math.columbia.edu/tag/01NM)
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §3.1.
-* R. Hartshorne, *Algebraic Geometry*, Section II.7, before Proposition II.7.10.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §3.1.
+* R. Hartshorne, _Algebraic Geometry_, Section II.7, before Proposition II.7.10.
 -/
 
 public section
@@ -75,9 +83,11 @@ variable {U : X.Opens} (f : Γ(X, U))
 variable [∀ n, (A.X n).IsQuasicoherent] (hU : IsAffineOpen U)
 include hU
 
-/-- For an affine open `U` of `X` and `f ∈ Γ(X, U)`, the irrelevant ideal of `⨁ n, Γ(Aₙ, D(f))` is
-contained in the ideal generated by the image of the irrelevant ideal of `⨁ n, Γ(Aₙ, U)` under
-restriction of sections, so that `Proj.map` gives `Proj (⨁ n, Γ(Aₙ, D(f))) ⟶ Proj (⨁ n, Γ(Aₙ, U))`.
+/-- For an affine open {lean}`U` of {name}`X` and $`f \in \Gamma(X, U)`, the irrelevant ideal of
+$`\bigoplus n, \Gamma(A_n, D(f))` is contained in the ideal generated by the image of the irrelevant
+ideal of $`\bigoplus n, \Gamma(A_n, U)` under restriction of sections, so that {name}`Proj.map`
+gives
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, D(f))) \longrightarrow \operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`.
 -/
 theorem irrelevant_le_map_restrictGradedSectionsGradedHom
     (i : X.basicOpen f ⟶ U) :
@@ -89,10 +99,11 @@ theorem irrelevant_le_map_restrictGradedSectionsGradedHom
   exact HomogeneousIdeal.irrelevant_le_map_of_isBaseChange _ _ _
     (A.isBaseChange_restrictGradedSections f hU)
 
-/-- **The charts of the relative `Proj` are compatible with restriction.** For an affine open `U`
-of `X` and `f ∈ Γ(X, U)`, the square
+/-- *The charts of the relative {name}`Proj` are compatible with restriction.* For an affine open
+{lean}`U` of {name}`X` and $`f \in \Gamma(X, U)`, the square
 
-`Proj (⨁ n, Γ(Aₙ, D(f))) ⟶ Proj (⨁ n, Γ(Aₙ, U))`, `Spec Γ(X, D(f)) ⟶ Spec Γ(X, U)`
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, D(f))) \longrightarrow \operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`,
+$`\operatorname{Spec} \Gamma(X, D(f)) \longrightarrow \operatorname{Spec} \Gamma(X, U)`
 
 formed by restriction of sections and the coefficient projections is cartesian. -/
 theorem isPullback_proj_restrictGradedSections
@@ -106,8 +117,9 @@ theorem isPullback_proj_restrictGradedSections
   -- the algebra structure of `Γ(X, D(f))` over `Γ(X, U)` is restriction of functions
   exact Proj.isPullback_map_of_isBaseChange _ _ _ (A.isBaseChange_restrictGradedSections f hU)
 
-/-- The chart `Proj (⨁ n, Γ(Aₙ, D(f)))` of the relative `Proj` maps into the locus of the chart
-`Proj (⨁ n, Γ(Aₙ, U))` where the image of `f` in degree zero is invertible. -/
+/-- The chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, D(f)))` of the relative {name}`Proj`
+maps into the locus of the chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` where the
+image of {lean}`f` in degree zero is invertible. -/
 theorem proj_map_restrictGradedSections_preimage_basicOpen_eq_top
     (i : X.basicOpen f ⟶ U) :
     Proj.map _ (A.irrelevant_le_map_restrictGradedSectionsGradedHom f hU i) ⁻¹ᵁ
@@ -131,10 +143,11 @@ open Scheme.AffineZariskiSite
 
 variable [∀ n, (A.X n).IsQuasicoherent]
 
-/-- For an arrow `i : U ⟶ V` of the small affine Zariski site of `X`, the irrelevant ideal of
-`⨁ n, Γ(Aₙ, U)` is contained in the ideal generated by the image of the irrelevant ideal of
-`⨁ n, Γ(Aₙ, V)` under restriction of sections along `i`, so that `Proj.map` applies. This holds
-because `U` is a basic open of the affine open `V`. -/
+/-- For an arrow $`i : U \longrightarrow V` of the small affine Zariski site of {name}`X`, the
+irrelevant ideal of $`\bigoplus n, \Gamma(A_n, U)` is contained in the ideal generated by the image
+of the irrelevant ideal of $`\bigoplus n, \Gamma(A_n, V)` under restriction of sections along
+{lean}`i`, so that {name}`Proj.map` applies. This holds because {lean}`U` is a basic open of the
+affine open {lean}`V`. -/
 theorem irrelevant_le_map_restrictGradedSections_toOpensFunctor
     {U V : X.AffineZariskiSite} (i : U ⟶ V) :
     HomogeneousIdeal.irrelevant (A.gradedSectionsGrading U.toOpens) ≤
@@ -144,8 +157,8 @@ theorem irrelevant_le_map_restrictGradedSections_toOpensFunctor
   obtain ⟨f, rfl⟩ := leOfHom i
   exact A.irrelevant_le_map_restrictGradedSectionsGradedHom f V.property _
 
-/-- The schemes `Proj (⨁ n, Γ(Aₙ, U))` over the affine opens `U` of `X`, with the morphisms
-induced by restriction of sections to basic opens. -/
+/-- The schemes $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over the affine opens $`U` of
+{name}`X`, with the morphisms induced by restriction of sections to basic opens. -/
 @[expose]
 def relativeProjFunctor : X.AffineZariskiSite ⥤ Scheme.{u} where
   obj U := Proj (A.gradedSectionsGrading U.toOpens)
@@ -161,8 +174,9 @@ def relativeProjFunctor : X.AffineZariskiSite ⥤ Scheme.{u} where
     (by rw [Functor.map_comp, CommMon.restrictGradedSectionsGradedHom_comp]) _ _).trans
       (Proj.map_comp _ _ _ _)
 
-/-- The coefficient projections `Proj (⨁ n, Γ(Aₙ, U)) ⟶ Spec Γ(X, U)`, natural in the affine
-open `U`. -/
+/-- The coefficient projections
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Spec} \Gamma(X, U)`,
+natural in the affine open $`U`. -/
 @[expose]
 def relativeProjToSpec :
     A.relativeProjFunctor ⟶ toOpensFunctor X ⋙ X.presheaf.rightOp ⋙ Scheme.Spec where
@@ -172,8 +186,8 @@ def relativeProjToSpec :
     obtain ⟨f, rfl⟩ := leOfHom i
     exact (A.isPullback_proj_restrictGradedSections f V.property _).w
 
-/-- The coefficient projections of the charts of the relative `Proj` form an equifibered natural
-transformation: every naturality square is cartesian. -/
+/-- The coefficient projections of the charts of the relative {name}`Proj` form an equifibered
+natural transformation: every naturality square is cartesian. -/
 theorem equifibered_relativeProjToSpec :
     A.relativeProjToSpec.Equifibered := by
   intro U V i
@@ -181,8 +195,8 @@ theorem equifibered_relativeProjToSpec :
   obtain ⟨f, rfl⟩ := leOfHom i
   exact A.isPullback_proj_restrictGradedSections f V.property _
 
-/-- The relative gluing datum of the relative `Proj` of `A`: the schemes `Proj (⨁ n, Γ(Aₙ, U))`
-over the affine opens `U` of `X`. -/
+/-- The relative gluing datum of the relative {name}`Proj` of {lean}`A`: the schemes
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over the affine opens $`U` of {name}`X`. -/
 @[expose]
 def relativeProjGluingData :
     (directedCover X).RelativeGluingData where
@@ -191,8 +205,8 @@ def relativeProjGluingData :
   equifibered :=
     A.equifibered_relativeProjToSpec.comp (NatTrans.Equifibered.of_isIso (restrictIsoSpec X).inv)
 
-/-- The transition maps of the relative `Proj` gluing datum are the morphisms of projective spectra
-induced by restriction of sections. -/
+/-- The transition maps of the relative {name}`Proj` gluing datum are the morphisms of projective
+spectra induced by restriction of sections. -/
 theorem relativeProjGluingData_functor_map
     {U V : X.AffineZariskiSite} (i : U ⟶ V) :
     A.relativeProjGluingData.functor.map i =
@@ -200,50 +214,54 @@ theorem relativeProjGluingData_functor_map
         (A.irrelevant_le_map_restrictGradedSections_toOpensFunctor i) :=
   (rfl)
 
-/-- The structure morphisms of the relative `Proj` gluing datum are the coefficient projections
-`Proj (⨁ n, Γ(Aₙ, U)) ⟶ Spec Γ(X, U)` followed by `Spec Γ(X, U) ≅ U`. -/
+/-- The structure morphisms of the relative {name}`Proj` gluing datum are the coefficient
+projections
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Spec} \Gamma(X, U)`
+followed by $`\operatorname{Spec} \Gamma(X, U) \cong U`. -/
 theorem relativeProjGluingData_natTrans_app
     (U : X.AffineZariskiSite) :
     A.relativeProjGluingData.natTrans.app U =
       Proj.toSpecCoeff (A.gradedSectionsGrading U.toOpens) ≫ U.property.isoSpec.inv :=
   (rfl)
 
-/-- The gluing diagram of the relative `Proj` is locally directed. -/
+/-- The gluing diagram of the relative {name}`Proj` is locally directed. -/
 instance isLocallyDirected_relativeProjGluingData :
     (A.relativeProjGluingData.functor ⋙ Scheme.forget).IsLocallyDirected :=
   Scheme.Cover.RelativeGluingData.instIsLocallyDirectedI₀CompFunctorForgetOfIsThin ..
 
-/-- The **relative `Proj`** `Proj_X(A)` of a graded algebra `A` on `X` with quasi-coherent
-homogeneous components, glued from the schemes `Proj (⨁ n, Γ(Aₙ, U))` over the affine opens `U`
-of `X`. -/
+/-- The *relative {name}`Proj`* $`\operatorname{Proj}_X(A)` of a graded algebra {lean}`A` on
+{name}`X` with quasi-coherent homogeneous components, glued from the schemes
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over the affine opens $`U` of {name}`X`. -/
 @[expose, stacks 01NQ]
 def relativeProj : Scheme.{u} :=
   A.relativeProjGluingData.glued
 
-/-- The structure morphism `Proj_X(A) ⟶ X` of the relative `Proj`. -/
+/-- The structure morphism $`\operatorname{Proj}_X(A) \longrightarrow X` of the relative
+{name}`Proj`. -/
 @[expose]
 def relativeProjToBase : A.relativeProj ⟶ X :=
   A.relativeProjGluingData.toBase
 
-/-- The open cover of the relative `Proj` by the schemes `Proj (⨁ n, Γ(Aₙ, U))` over the affine
-opens `U` of `X`. -/
+/-- The open cover of the relative {name}`Proj` by the schemes
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over the affine opens $`U` of {name}`X`. -/
 @[expose]
 def relativeProjCover : A.relativeProj.OpenCover :=
   A.relativeProjGluingData.cover
 
-/-- The charts of the relative `Proj` are open immersions. -/
+/-- The charts of the relative {name}`Proj` are open immersions. -/
 instance isOpenImmersion_relativeProjCover_f
     (U : X.AffineZariskiSite) : IsOpenImmersion (A.relativeProjCover.f U) :=
   A.relativeProjCover.map_prop U
 
-/-- The charts of the relative `Proj`, written as the coprojections of the gluing diagram, are open
-immersions. -/
+/-- The charts of the relative {name}`Proj`, written as the coprojections of the gluing diagram, are
+open immersions. -/
 instance _root_.CategoryTheory.CommMon.isOpenImmersion_colimit_ι_relativeProjGluingData
     (U : X.AffineZariskiSite) : IsOpenImmersion (colimit.ι A.relativeProjGluingData.functor U) :=
   A.isOpenImmersion_relativeProjCover_f U
 
-/-- Over an open `W` of the colimit, the transition map of the charts of a relative `Proj` sends
-the preimage of `W` in the chart over `U` into the preimage of `W` in the chart over `V`. -/
+/-- Over an open {lean}`W` of the colimit, the transition map of the charts of a relative
+{name}`Proj` sends the preimage of {lean}`W` in the chart over {lean}`U` into the preimage of
+{lean}`W` in the chart over {lean}`V`. -/
 theorem colimit_ι_preimage_subset_comap_preimage
     {U V : X.AffineZariskiSite} (i : U ⟶ V)
     (W : (colimit A.relativeProjGluingData.functor).Opens) :
@@ -258,7 +276,7 @@ theorem colimit_ι_preimage_subset_comap_preimage
     rw [← Scheme.Hom.comp_apply, colimit.w]
   exact (congrArg (· ∈ W) h).mpr hz
 
-/-- The opens of the relative `Proj` contained in the image of some chart form a basis of its
+/-- The opens of the relative {name}`Proj` contained in the image of some chart form a basis of its
 topology. -/
 theorem isBasis_relativeProjChartOpens :
     TopologicalSpace.Opens.IsBasis (Set.range (Subtype.val :
@@ -272,12 +290,13 @@ theorem isBasis_relativeProjChartOpens :
   exact ⟨_, ⟨⟨O ⊓ (colimit.ι A.relativeProjGluingData.functor U).opensRange, U, inf_le_right⟩,
     rfl⟩, ⟨hx, y, rfl⟩, inf_le_left⟩
 
-/-- The chart of the relative `Proj` over an affine open `U` is `Proj (⨁ n, Γ(Aₙ, U))`. -/
+/-- The chart of the relative {name}`Proj` over an affine open {lean}`U` is
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`. -/
 theorem relativeProjCover_X (U : X.AffineZariskiSite) :
     A.relativeProjCover.X U = Proj (A.gradedSectionsGrading U.toOpens) :=
   (rfl)
 
-/-- The charts of the relative `Proj` are compatible with the transition maps of its gluing
+/-- The charts of the relative {name}`Proj` are compatible with the transition maps of its gluing
 datum. -/
 @[reassoc]
 theorem relativeProjGluingData_functor_map_comp_relativeProjCover_f
@@ -285,8 +304,10 @@ theorem relativeProjGluingData_functor_map_comp_relativeProjCover_f
     A.relativeProjGluingData.functor.map i ≫ A.relativeProjCover.f V = A.relativeProjCover.f U :=
   colimit.w _ _
 
-/-- Over an affine open `U`, the structure morphism of the relative `Proj` is the coefficient
-projection `Proj (⨁ n, Γ(Aₙ, U)) ⟶ Spec Γ(X, U)` followed by the chart `Spec Γ(X, U) ⟶ X`. -/
+/-- Over an affine open {lean}`U`, the structure morphism of the relative {name}`Proj` is the
+coefficient projection
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Spec} \Gamma(X, U)`
+followed by the chart $`\operatorname{Spec} \Gamma(X, U) \longrightarrow X`. -/
 @[reassoc]
 theorem relativeProjCover_f_relativeProjToBase
     (U : X.AffineZariskiSite) :
@@ -296,23 +317,24 @@ theorem relativeProjCover_f_relativeProjToBase
   -- and `U.2.isoSpec.inv ≫ U.ι = U.2.fromSpec` (`IsAffineOpen.isoSpec_inv_ι`) by definition
   exact (A.relativeProjGluingData.ι_toBase U).trans (Category.assoc _ _ _)
 
-/-- The preimage of an affine open `U` under the structure morphism of the relative `Proj` is the
-image of the chart `Proj (⨁ n, Γ(Aₙ, U))`. -/
+/-- The preimage of an affine open {lean}`U` under the structure morphism of the relative
+{name}`Proj` is the image of the chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`. -/
 theorem relativeProjToBase_preimage (U : X.AffineZariskiSite) :
     A.relativeProjToBase ⁻¹ᵁ U.toOpens = (A.relativeProjCover.f U).opensRange := by
   have h := A.relativeProjGluingData.toBase_preimage_eq_opensRange_ι U
   simp only [Scheme.Opens.opensRange_ι] at h
   exact h
 
-/-- **Over an affine open `U` of `X`, the relative `Proj` is `Proj (⨁ n, Γ(Aₙ, U))`**: the chart
-of the relative `Proj` over `U` is the base change of its structure morphism along `U ⟶ X`. -/
+/-- *Over an affine open {lean}`U` of {name}`X`, the relative {name}`Proj` is
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`*: the chart of the relative {name}`Proj` over
+{lean}`U` is the base change of its structure morphism along $`U \longrightarrow X`. -/
 theorem isPullback_relativeProjCover (U : X.AffineZariskiSite) :
     IsPullback (Proj.toSpecCoeff (A.gradedSectionsGrading U.toOpens) ≫ U.property.isoSpec.inv)
       (A.relativeProjCover.f U) U.toOpens.ι A.relativeProjToBase :=
   A.relativeProjGluingData.isPullback_natTrans_ι_toBase U
 
-/-- Over an affine open `U`, a morphism property that respects isomorphisms holds for the
-restricted relative `Proj` projection exactly when it holds for the chart's coefficient
+/-- Over an affine open {lean}`U`, a morphism property that respects isomorphisms holds for the
+restricted relative {name}`Proj` projection exactly when it holds for the chart's coefficient
 projection. -/
 theorem relativeProjToBase_morphismRestrict_iff (P : MorphismProperty Scheme.{u})
     [P.RespectsIso] {U : X.Opens} (hU : IsAffineOpen U) :
@@ -322,8 +344,9 @@ theorem relativeProjToBase_morphismRestrict_iff (P : MorphismProperty Scheme.{u}
   rw [← P.cancel_left_of_respectsIso (h.isoIsPullback _ _ h').hom,
     h.isoIsPullback_hom_fst _ _ h', P.cancel_right_of_respectsIso]
 
-/-- Over an affine open `U` of `X`, the relative `Proj` is `Proj (⨁ n, Γ(Aₙ, U))`, as the base
-change of its structure morphism along `U.property.fromSpec : Spec Γ(X, U) ⟶ X`. -/
+/-- Over an affine open {lean}`U` of {name}`X`, the relative {name}`Proj` is
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`, as the base change of its structure morphism
+along {lean}`U.property.fromSpec : Spec Γ(X, U.toOpens) ⟶ X`. -/
 theorem isPullback_relativeProjCover_fromSpec
     (U : X.AffineZariskiSite) :
     IsPullback (Proj.toSpecCoeff (A.gradedSectionsGrading U.toOpens))

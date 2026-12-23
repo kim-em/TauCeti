@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.ProjectiveLine.Representab
 import TauCeti.AlgebraicGeometry.PicardFunctor.Degree.AtPoint
 import TauCeti.AlgebraicGeometry.PicardFunctor.Degree.Locus
 
+set_option doc.verso true
+
 /-!
 # The degree components of the projective-line Picard sheaf
 
@@ -44,8 +46,8 @@ private theorem homEquiv_ι_mem_degree (n : ℤ) :
   rw [picardSheafPoints.ofLineBundleClass_apply, toMul_ofMul] at h
   simpa only [picardSheafPoints_eq, unop_op, Over.mk_hom, Functor.comp_obj] using h
 
-/-- A Picard section has constant fibre degree `d` exactly when its classifying map factors
-as the unique map to the base followed by the inclusion of summand `d`. -/
+/-- A Picard section has constant fibre degree {lean}`d` exactly when its classifying map factors
+as the unique map to the base followed by the inclusion of summand {lean}`d`. -/
 theorem relativePicardRepresentableBy_homEquiv_mem_relativePicardDegreeFppfSubfunctor_iff
     {T : Over S₀} (a : T ⟶ sigmaConstOver ℤ) (d : ℤ) :
     (relativePicardRepresentableBy k).homEquiv a ∈

@@ -12,6 +12,8 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.StrictlyHenselian
 public import TauCeti.RingTheory.Henselian.FiniteDecomposition
 import TauCeti.CategoryTheory.Limits.Preserves.FunctorCategory
 
+set_option doc.verso true
+
 /-!
 # Exact sections over a strictly henselian local base
 

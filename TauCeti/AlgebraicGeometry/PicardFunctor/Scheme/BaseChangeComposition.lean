@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Scheme
 public import TauCeti.AlgebraicGeometry.PicardFunctor.BaseChange.Composition
 import TauCeti.CategoryTheory.Comma.Over.Pullback
 
+set_option doc.verso true
+
 /-!
 # Successive base changes of the Picard scheme
 
@@ -16,7 +18,7 @@ Points of a base-changed Picard scheme are classified by adjunction and the rela
 Picard comparison. This compares the Picard classes obtained by direct and iterated
 base change of the Picard scheme.
 
-See S. L. Kleiman, *The Picard scheme*, Exercise 4.4, for the base-change comparison.
+See S. L. Kleiman, _The Picard scheme_, Exercise 4.4, for the base-change comparison.
 -/
 
 public section

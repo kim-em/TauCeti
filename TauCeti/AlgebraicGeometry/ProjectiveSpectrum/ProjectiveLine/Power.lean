@@ -12,12 +12,14 @@ import TauCeti.AlgebraicGeometry.Cover.Open
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.Data.Fin.Rev
 
+set_option doc.verso true
+
 /-!
 # Coordinate powers on the projective line
 
-The coordinate power of exponent `n` acts on each standard chart by `x ↦ x ^ n`.
-For `n > 0`, each chart pulls back to itself in a Cartesian square, and the map is finite
-flat of rank `n`. The zero power factors through the section `[1 : 1]` in the chart overlap.
+The coordinate power of exponent $`n` acts on each standard chart by $`x \mapsto x^n`.
+For $`n > 0`, each chart pulls back to itself in a Cartesian square, and the map is finite
+flat of rank $`n`. The zero power factors through the section $`[1 : 1]` in the chart overlap.
 -/
 
 public section
@@ -75,7 +77,7 @@ private theorem powerOnChart_glue (n : ℕ) (i j : Fin 2) :
   · exact congrArg (· ≫ powerOnChart R n 1)
       ((cancel_mono (awayι R 1)).mp pullback.condition)
 
-/-- The coordinate power endomorphism `[x₀ : x₁] ↦ [x₀ ^ n : x₁ ^ n]`. -/
+/-- The coordinate power endomorphism $`[x_0 : x_1] \mapsto [x_0^n : x_1^n]`. -/
 noncomputable def coordinatePower (n : ℕ) : projectiveLine R ⟶ projectiveLine R :=
   (standardCover R).glueMorphisms (powerOnChart R n) (powerOnChart_glue R n)
 
@@ -182,7 +184,7 @@ theorem coordinatePower_one : coordinatePower R 1 = 𝟙 (projectiveLine R) := b
     rw [polynomialChartι_comp_coordinatePower, hid, Spec.map_id, Category.id_comp, Category.comp_id]
   exact hom_ext_polynomialChartι R h
 
-/-- The zeroth power is the constant morphism to the section with coordinates `[1 : 1]`. -/
+/-- The zeroth power is the constant morphism to the section with coordinates $`[1 : 1]`. -/
 @[simp]
 theorem coordinatePower_zero :
     coordinatePower R 0 =
@@ -312,8 +314,8 @@ theorem isPullback_coordinatePower_baseChangeProjection (S : Type u) [CommRing S
     comp_over (coordinatePower S n) (Spec (.of S))] using
     (isPullback_baseChangeProjection R S).flip
 
-/-- Composing the coordinate powers of exponents `m` and `n` gives the power of exponent
-`m * n`. -/
+/-- Composing the coordinate powers of exponents {lean}`m` and {lean}`n` gives the power of exponent
+$`m \cdot n`. -/
 @[reassoc (attr := simp)]
 theorem coordinatePower_comp (m n : ℕ) :
     coordinatePower R m ≫ coordinatePower R n = coordinatePower R (m * n) := by

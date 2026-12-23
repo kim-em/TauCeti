@@ -8,17 +8,20 @@ module
 public import TauCeti.AlgebraicGeometry.LineBundle.NonvanishingLocus
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.LocalTriviality
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Nonvanishing loci of twisting-sheaf sections on `Proj`
+# Nonvanishing loci of twisting-sheaf sections on $`\operatorname{Proj}`
 
-When degree-one standard opens cover `Proj A`, the nonvanishing locus of the section of
-`𝒪(n)` associated to a homogeneous element `r ∈ Aₙ` is the standard open `D₊(r)`
-(`AlgebraicGeometry.Proj.twistingSheaf.nonvanishingLocus_toTwistingSheaf`).
+When degree-one standard opens cover $`\operatorname{Proj} A`, the nonvanishing locus of the section
+of $`\mathcal{O}(n)` associated to a homogeneous element $`r \in A_n` is the standard open $`D_+(r)`
+({forward}`AlgebraicGeometry.Proj.twistingSheaf.nonvanishingLocus_toTwistingSheaf`).
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Sections 5 and 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Sections 5 and 7.
 * The Stacks Project, Tags 01MM and 01PS.
 -/
 
@@ -53,8 +56,8 @@ theorem nonvanishingLocus_chartGenerator (n : ℤ)
     (chartSectionsLinearEquiv n g hg W (j.le.trans hU)).bijective
 
 include hcover hf in
-/-- A homogeneous section of `𝒪(n)` is nonvanishing exactly on the corresponding standard
-open `D₊(r)`, including for degree zero. The covering family is an explicit argument,
+/-- A homogeneous section of $`\mathcal{O}(n)` is nonvanishing exactly on the corresponding standard
+open $`D_+(r)`, including for degree zero. The covering family is an explicit argument,
 so this lemma is intended for rewriting rather than the simp set. -/
 theorem nonvanishingLocus_toTwistingSheaf (n : ℕ) (r : 𝒜 n) :
     haveI := isInvertible_twistingSheaf_of_iSup_eq_top f hf hcover (n : ℤ)

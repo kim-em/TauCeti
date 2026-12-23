@@ -12,59 +12,66 @@ public import Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
 import TauCeti.RingTheory.DiscreteValuationRing.IntegrallyClosed
 import TauCeti.RingTheory.SerreCondition.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational functions without poles are regular
 
 On a locally Noetherian integral scheme a regular function has nonnegative order at every point
-where it is defined (`TauCeti.AlgebraicGeometry.Scheme.ord_germToFunctionField_nonneg`). This file
-proves the converse, algebraic Hartogs' principle, on an open subset `U` at whose points the local
-rings are integrally closed, for instance an open subset of a normal scheme: a rational function
-with no poles at the codimension-one points of `U` is the germ of a regular function on `U`.
+where it is defined ({name}`TauCeti.AlgebraicGeometry.Scheme.ord_germToFunctionField_nonneg`). This
+file proves the converse, algebraic Hartogs' principle, on an open subset $`U` at whose points the
+local rings are integrally closed, for instance an open subset of a normal scheme: a rational
+function with no poles at the codimension-one points of $`U` is the germ of a regular function on
+$`U`.
 
 The local step is that a Noetherian integrally closed domain is the intersection of its
-localizations at the primes of height one (`TauCeti.mem_range_algebraMap_of_forall_height_eq_one`),
-and the localizations of `𝒪_{X,x}` at its primes of height one are the local rings at the
-codimension-one generizations of `x`
-(`TauCeti.AlgebraicGeometry.Scheme.exists_specializes_and_comap_stalkSpecializes_maximalIdeal_eq`).
+localizations at the primes of height one
+({name}`TauCeti.mem_range_algebraMap_of_forall_height_eq_one`), and the localizations of
+$`\mathcal{O}_{X,x}` at its primes of height one are the local rings at the codimension-one
+generizations of $`x`
+({name}`TauCeti.AlgebraicGeometry.Scheme.exists_specializes_and_comap_stalkSpecializes_maximalIdeal_eq`).
 In dimension at most one with discrete valuation rings in codimension one, every local ring is a
 discrete valuation ring or the function field, so the principle applies there with no normality
 hypothesis to check.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_ord_nonneg`: at a
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_ord_nonneg`: at a
   codimension-one point whose local ring is a discrete valuation ring, a rational function of
   nonnegative order lies in that local ring;
-* `TauCeti.AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_coheight_eq_zero`: at a point
-  with no proper generization the local ring is already the whole function field;
-* `TauCeti.AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_forall_codimensionOnePoint`: at
-  a point with integrally closed local ring, a rational function lying in the local ring of every
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_coheight_eq_zero`: at a
+  point with no proper generization the local ring is already the whole function field;
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_forall_codimensionOnePoint`:
+  at a point with integrally closed local ring, a rational function lying in the local ring of every
   codimension-one generization lies in that local ring;
-* `TauCeti.AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_forall_ord_nonneg`: at a point
-  with integrally closed local ring, a rational function of nonnegative order at every
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_algebraMap_stalk_eq_of_forall_ord_nonneg`: at a
+  point with integrally closed local ring, a rational function of nonnegative order at every
   codimension-one generization lies in that local ring;
-* `Scheme.exists_germToFunctionField_eq_of_ord_nonneg_of_isIntegrallyClosed` and
-  `Scheme.exists_germToFunctionField_eq_of_ord_nonneg`: a rational
-  function with nonnegative order at every codimension-one point of `U` is the germ at the generic
-  point of a section of `𝒪_X` over `U`, when the local rings of `U` are integrally closed, and when
-  `U` has dimension at most one with discrete valuation rings in codimension one;
-* `Scheme.isIntegrallyClosed_stalk_of_coheight_le_one`: on an open subset of dimension at most
-  one whose codimension-one local rings are discrete valuation rings, every local ring is
-  integrally closed;
-* `Scheme.exists_unit_germToFunctionField_eq_of_ord_eq_zero_of_isIntegrallyClosed`: when the
-  local rings of `U` are integrally closed, a nonzero rational function with *zero* order at every
-  codimension-one point of `U` is the germ of a unit of `Γ(X, U)`.
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.exists_germToFunctionField_eq_of_ord_nonneg_of_isIntegrallyClosed)}`Scheme.exists_germToFunctionField_eq_of_ord_nonneg_of_isIntegrallyClosed`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.exists_germToFunctionField_eq_of_ord_nonneg)}`Scheme.exists_germToFunctionField_eq_of_ord_nonneg`:
+  a rational function with nonnegative order at every codimension-one point of $`U` is the germ at
+  the generic point of a section of $`\mathcal{O}_X` over $`U`, when the local rings of $`U` are
+  integrally closed, and when $`U` has dimension at most one with discrete valuation rings in
+  codimension one;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.isIntegrallyClosed_stalk_of_coheight_le_one)}`Scheme.isIntegrallyClosed_stalk_of_coheight_le_one`:
+  on an open subset of dimension at most one whose codimension-one local rings are discrete
+  valuation rings, every local ring is integrally closed;
+* {forward (full := TauCeti.AlgebraicGeometry.Scheme.exists_unit_germToFunctionField_eq_of_ord_eq_zero_of_isIntegrallyClosed)}`Scheme.exists_unit_germToFunctionField_eq_of_ord_eq_zero_of_isIntegrallyClosed`:
+  when the local rings of $`U` are integrally closed, a nonzero rational function with _zero_ order
+  at every codimension-one point of $`U` is the germ of a unit of $`\Gamma(X, U)`.
 
-The regularity statements identify the sheaf `𝒪_X(0)` of the zero divisor with the structure
-sheaf. The unit statement applies them to a function and to its inverse; it is the local
+The regularity statements identify the sheaf $`\mathcal{O}_X(0)` of the zero divisor with the
+structure sheaf. The unit statement applies them to a function and to its inverse; it is the local
 comparison used to glue the local equations of a locally principal Weil divisor into a Cartier
 divisor, and to show that a Cartier divisor on a normal scheme is determined by its Weil divisor.
 
-The argument follows Hartshorne, *Algebraic Geometry*, II.6.3A and Proposition II.6.11, and the
+The argument follows Hartshorne, _Algebraic Geometry_, II.6.3A and Proposition II.6.11, and the
 Stacks Project, Lemma 10.157.6 (031T). The global step, that a rational function lying in every
-local ring of `U` is regular on `U`, is
-`TauCeti.AlgebraicGeometry.Scheme.exists_germToFunctionField_eq_of_forall_mem_range`.
+local ring of $`U` is regular on $`U`, is
+{name}`TauCeti.AlgebraicGeometry.Scheme.exists_germToFunctionField_eq_of_forall_mem_range`.
 -/
 
 public section
@@ -143,11 +150,13 @@ theorem exists_algebraMap_stalk_eq_of_coheight_eq_zero {x : X} (hx : coheight x 
     Ring.isField_iff_maximal_bot.mpr (Ring.krullDimLE_zero_iff.mp hdim ⊥ Ideal.isPrime_bot)
   exact IsFractionRing.surjective_iff_isField.mpr hfield f
 
-/-- **Algebraic Hartogs' principle at a point.** On a locally Noetherian integral scheme, let `x`
-be a point whose local ring `𝒪_{X,x}` is integrally closed. A rational function which lies in the
-local ring `𝒪_{X,y}` of every codimension-one generization `y` of `x` lies in `𝒪_{X,x}`. The local
-rings at these generizations are the localizations of `𝒪_{X,x}` at its primes of height one, so
-this is `𝒪_{X,x} = ⋂_{ht P = 1} (𝒪_{X,x})_P`, Stacks, Lemma 10.157.6 (031T). -/
+/-- *Algebraic Hartogs' principle at a point.* On a locally Noetherian integral scheme, let
+{lean}`x` be a point whose local ring $`\mathcal{O}_{X,x}` is integrally closed. A rational function
+which lies in the local ring $`\mathcal{O}_{X,y}` of every codimension-one generization $`y` of
+{lean}`x` lies in $`\mathcal{O}_{X,x}`. The local rings at these generizations are the localizations
+of $`\mathcal{O}_{X,x}` at its primes of height one, so this is
+$`\mathcal{O}_{X,x} = \bigcap_{\operatorname{ht} P = 1} (\mathcal{O}_{X,x})_P`, Stacks, Lemma
+10.157.6 (031T). -/
 theorem exists_algebraMap_stalk_eq_of_forall_codimensionOnePoint {x : X}
     [IsIntegrallyClosed (X.presheaf.stalk x)] {f : X.functionField}
     (hf : ∀ y : CodimensionOnePoint X, (y : X) ⤳ x →
@@ -170,9 +179,10 @@ theorem exists_algebraMap_stalk_eq_of_forall_codimensionOnePoint {x : X}
   -- the algebra structure on `𝒪_{X,y}` is the specialization map, so `this` is the goal
   exact this.symm
 
-/-- **Algebraic Hartogs' principle at a point**, for orders. On a locally Noetherian integral
-scheme, let `x` be a point whose local ring `𝒪_{X,x}` is integrally closed. A rational function
-whose order is nonnegative at every codimension-one generization of `x` lies in `𝒪_{X,x}`. -/
+/-- *Algebraic Hartogs' principle at a point*, for orders. On a locally Noetherian integral scheme,
+let {lean}`x` be a point whose local ring $`\mathcal{O}_{X,x}` is integrally closed. A rational
+function whose order is nonnegative at every codimension-one generization of {lean}`x` lies in
+$`\mathcal{O}_{X,x}`. -/
 theorem exists_algebraMap_stalk_eq_of_forall_ord_nonneg {x : X}
     [IsIntegrallyClosed (X.presheaf.stalk x)] {f : X.functionField}
     (hf : ∀ y : CodimensionOnePoint X, (y : X) ⤳ x → 0 ≤ X.ord f y) :
@@ -190,10 +200,10 @@ theorem exists_algebraMap_stalk_eq_of_forall_ord_nonneg {x : X}
       rw [ringKrullDim_stalk_eq_coheight, y.property, WithBot.coe_one]
   exact exists_algebraMap_stalk_eq_of_ord_nonneg (hf y h)
 
-/-- **Algebraic Hartogs' principle.** On a locally Noetherian integral scheme, let `U` be a
+/-- *Algebraic Hartogs' principle.* On a locally Noetherian integral scheme, let {lean}`U` be a
 nonempty open subset at whose points the local rings are integrally closed, for instance an open
 subset of a normal scheme. A rational function whose order is nonnegative at every
-codimension-one point of `U` is the image of a section of `𝒪_X` over `U`. -/
+codimension-one point of {lean}`U` is the image of a section of $`\mathcal{O}_X` over {lean}`U`. -/
 theorem exists_germToFunctionField_eq_of_ord_nonneg_of_isIntegrallyClosed
     {U : X.Opens} [Nonempty U] (hU : ∀ y ∈ U, IsIntegrallyClosed (X.presheaf.stalk y))
     {f : X.functionField} (hf : ∀ y : CodimensionOnePoint X, (y : X) ∈ U → 0 ≤ X.ord f y) :
@@ -202,9 +212,9 @@ theorem exists_germToFunctionField_eq_of_ord_nonneg_of_isIntegrallyClosed
     have := hU y hy
     exists_algebraMap_stalk_eq_of_forall_ord_nonneg fun z hz ↦ hf z (hz.mem_open U.isOpen hy)
 
-/-- If every rational function with nonnegative order at all codimension-one points of `U` lifts to
-a regular section over `U`, then any rational unit with zero order on `U` lifts to a unit of
-`Γ(X, U)`. -/
+/-- If every rational function with nonnegative order at all codimension-one points of {lean}`U`
+lifts to a regular section over {lean}`U`, then any rational unit with zero order on {lean}`U` lifts
+to a unit of $`\Gamma(X, U)`. -/
 private theorem exists_unit_germToFunctionField_eq_of_forall_ord_nonneg
     {U : X.Opens} [Nonempty U]
     (hreg : ∀ g : X.functionField,
@@ -220,10 +230,10 @@ private theorem exists_unit_germToFunctionField_eq_of_forall_ord_nonneg
     rw [map_mul, ha, hb, map_one, Units.mul_inv]
   exact ⟨⟨a, b, hab, (mul_comm b a).trans hab⟩, ha⟩
 
-/-- **A rational function without zeros or poles is a regular unit.** On a locally Noetherian
-integral scheme, let `U` be a nonempty open subset at whose points the local rings are integrally
-closed. A nonzero rational function whose order vanishes at every codimension-one point of `U` is
-the germ of a unit of `Γ(X, U)`.
+/-- *A rational function without zeros or poles is a regular unit.* On a locally Noetherian integral
+scheme, let {lean}`U` be a nonempty open subset at whose points the local rings are integrally
+closed. A nonzero rational function whose order vanishes at every codimension-one point of {lean}`U`
+is the germ of a unit of $`\Gamma(X, U)`.
 
 Simultaneous regularity of the function and its inverse makes the resulting section a unit. -/
 theorem exists_unit_germToFunctionField_eq_of_ord_eq_zero_of_isIntegrallyClosed
@@ -249,13 +259,13 @@ theorem isIntegrallyClosed_stalk_of_coheight_le_one {U : X.Opens}
   · exact (isIntegrallyClosed_iff X.functionField).2 fun {f} _ ↦
       exists_algebraMap_stalk_eq_of_coheight_eq_zero (Order.lt_one_iff.mp hy') f
 
-/-- **A rational function without poles is regular.** On a locally Noetherian integral scheme, let
-`U` be a nonempty open subset of dimension at most one whose codimension-one local rings are
+/-- *A rational function without poles is regular.* On a locally Noetherian integral scheme, let
+{lean}`U` be a nonempty open subset of dimension at most one whose codimension-one local rings are
 discrete valuation rings. A rational function whose order is nonnegative at every codimension-one
-point of `U` is the image of a section of `𝒪_X` over `U`.
+point of {lean}`U` is the image of a section of $`\mathcal{O}_X` over {lean}`U`.
 
 This is the one-dimensional case of algebraic Hartogs' principle: the local rings at the points of
-`U` are discrete valuation rings or the function field, hence integrally closed. -/
+{lean}`U` are discrete valuation rings or the function field, hence integrally closed. -/
 theorem exists_germToFunctionField_eq_of_ord_nonneg
     {U : X.Opens} [Nonempty U]
     (hDVR : ∀ y : CodimensionOnePoint X, (y : X) ∈ U →

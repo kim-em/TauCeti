@@ -10,102 +10,115 @@ public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.Stalk
 import Mathlib.RingTheory.Ideal.IdempotentFG
 import TauCeti.RingTheory.Ideal.Pure
 import TauCeti.RingTheory.RingHom.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally closed and open immersions of affinoid spaces
 
-A morphism `Sp B → Sp A` of affinoid spaces is given by a `K`-algebra map `φ : A → B`, and at a
-classical point `y` of `Sp B` over `x` it induces the local stalk map
-`AlgHom.stalkMap : 𝒪_{Sp A,x} → 𝒪_{Sp B,y}`. Following [Bosch, §4.2, Definition 1], `φ` is
+A morphism $`\operatorname{Sp} B \to \operatorname{Sp} A` of affinoid spaces is given by a
+$`K`-algebra map $`\varphi : A \to B`, and at a classical point $`y` of $`\operatorname{Sp} B` over
+$`x` it induces the local stalk map
+$`\mathcal{O}_{\operatorname{Sp} A,x} \to \mathcal{O}_{\operatorname{Sp} B,y}`. Following \[Bosch,
+§4.2, Definition 1\], $`\varphi` is
 
-* a *locally closed immersion* (`AlgHom.IsAffinoidLocallyClosedImmersion`) if `Sp B → Sp A` is
-  injective and every stalk map is surjective;
-* an *open immersion* (`AlgHom.IsAffinoidOpenImmersion`) if `Sp B → Sp A` is injective and every
-  stalk map is bijective.
+* a _locally closed immersion_ ({forward}`AlgHom.IsAffinoidLocallyClosedImmersion`) if
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` is injective and every stalk map is surjective;
+* an _open immersion_ ({forward}`AlgHom.IsAffinoidOpenImmersion`) if
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` is injective and every stalk map is bijective.
 
-Both conditions are needed. The cusp normalisation `K⟨X, Y⟩ ⧸ (Y² - X³) → K⟨t⟩`, `X ↦ t²`,
-`Y ↦ t³`, is injective on classical points but its stalk map at the origin misses `t`, so it is
-not a locally closed immersion; the diagonal `K → K × K` has bijective stalk maps at both points of
-`Sp (K × K)` but is not injective on points.
+Both conditions are needed. The cusp normalisation
+$`K\langle X, Y\rangle / (Y^2 - X^3) \to K\langle t\rangle`, $`X \mapsto t^2`, $`Y \mapsto t^3`, is
+injective on classical points but its stalk map at the origin misses $`t`, so it is not a locally
+closed immersion; the diagonal $`K \to K \times K` has bijective stalk maps at both points of
+$`\operatorname{Sp}(K \times K)` but is not injective on points.
 
 The main result is that the inclusion of an affinoid subdomain is an open immersion
-(`TauCeti.IsAffinoidSubdomainMap.isAffinoidOpenImmersion`). If `φ : A → B` represents `U ⊆ Sp A`,
-then the affinoid subdomains of `Sp B` are the affinoid subdomains of `Sp A` contained in `U`, by
-transitivity of subdomains: an affinoid subdomain `V` of `Sp B` and its image `W` in `Sp A` have
-the same coordinate algebra, by pullback along `φ`. The affinoid neighbourhoods of `y` in `Sp B`
-and of `x` in `Sp A` inside `U` therefore have the same sections, and the two stalks are the same
-colimit. Open immersions are locally closed immersions, and both classes are closed under
-composition.
+({forward}`TauCeti.IsAffinoidSubdomainMap.isAffinoidOpenImmersion`). If $`\varphi : A \to B`
+represents $`U \subseteq \operatorname{Sp} A`, then the affinoid subdomains of
+$`\operatorname{Sp} B` are the affinoid subdomains of $`\operatorname{Sp} A` contained in $`U`, by
+transitivity of subdomains: an affinoid subdomain $`V` of $`\operatorname{Sp} B` and its image $`W`
+in $`\operatorname{Sp} A` have the same coordinate algebra, by pullback along $`\varphi`. The
+affinoid neighbourhoods of $`y` in $`\operatorname{Sp} B` and of $`x` in $`\operatorname{Sp} A`
+inside $`U` therefore have the same sections, and the two stalks are the same colimit. Open
+immersions are locally closed immersions, and both classes are closed under composition.
 
-A *closed immersion* is a morphism whose algebra map `φ` is surjective. A finite locally closed
-immersion is a closed immersion
-(`AlgHom.IsAffinoidLocallyClosedImmersion.surjective_of_finite`, [Bosch, §4.2, Proposition 3]).
-A surjective stalk map at `y` makes `A → B ⧸ 𝔪_yⁿ` surjective for every `n`, through the
-isomorphisms `A ⧸ 𝔪ₓⁿ ≃ 𝒪_{Sp A,x} ⧸ 𝔪ⁿ` and `B ⧸ 𝔪_yⁿ ≃ 𝒪_{Sp B,y} ⧸ 𝔪ⁿ`
-(`AlgHom.exists_sub_mem_pow_of_surjective_stalkMap`). For finite `φ` this, with injectivity on
-classical points, gives surjectivity by Nakayama's lemma
-(`RingHom.Finite.surjective_of_forall_exists_sub_mem_pow`). Finiteness cannot be dropped: the
+A _closed immersion_ is a morphism whose algebra map $`\varphi` is surjective. A finite locally
+closed immersion is a closed immersion
+({forward}`AlgHom.IsAffinoidLocallyClosedImmersion.surjective_of_finite`, \[Bosch, §4.2, Proposition
+3\]). A surjective stalk map at $`y` makes $`A \to B / \mathfrak{m}_y^n` surjective for every $`n`,
+through the isomorphisms
+$`A / \mathfrak{m}_x^n \simeq \mathcal{O}_{\operatorname{Sp} A,x} / \mathfrak{m}^n` and
+$`B / \mathfrak{m}_y^n \simeq \mathcal{O}_{\operatorname{Sp} B,y} / \mathfrak{m}^n`
+({forward}`AlgHom.exists_sub_mem_pow_of_surjective_stalkMap`). For finite $`\varphi` this, with
+injectivity on classical points, gives surjectivity by Nakayama's lemma
+({name}`RingHom.Finite.surjective_of_forall_exists_sub_mem_pow`). Finiteness cannot be dropped: the
 inclusion of an affinoid subdomain is a locally closed immersion that is in general not surjective.
 
-Immersions of each type restrict over affinoid subdomains: for an affinoid subdomain `U` of
-`Sp A`, the restriction `U.comap φ → U`, given by pullback of functions
-`TauCeti.AffinoidSubdomain.comapSections`, is a closed immersion (a surjection), a locally
-closed immersion or an open immersion when `φ` is ([Bosch, §4.2, Remark 2]). Points of
-`U.comap φ` are points of `Sp B` over `U`, and the inclusions of `U` and of `U.comap φ` have
-bijective stalk maps, so the stalk maps of the restriction are those of `φ`. Conversely, both
-locally closed and open immersions are local on the target: if the restrictions over a covering
-of `Sp A` by affinoid subdomains are immersions of the type, so is `φ`. The closed-immersion case
-and the comparison of points, which use no stalks, are
-`TauCeti.AffinoidSubdomain.comapSections_surjective` and
-`AlgHom.maximalSpectrumComap_injective_of_forall_comapSections` in the file on inverse images.
+Immersions of each type restrict over affinoid subdomains: for an affinoid subdomain $`U` of
+$`\operatorname{Sp} A`, the restriction from the preimage {name}`TauCeti.AffinoidSubdomain.comap` of
+$`U` under $`\varphi` to $`U`, given by pullback of functions
+{name}`TauCeti.AffinoidSubdomain.comapSections`, is a closed immersion (a surjection), a locally
+closed immersion or an open immersion when $`\varphi` is (\[Bosch, §4.2, Remark 2\]). Points of
+$`\varphi^{-1}(U)` are points of $`\operatorname{Sp} B` over $`U`, and the inclusions of $`U` and of
+$`\varphi^{-1}(U)` have bijective stalk maps, so the stalk maps of the restriction are those of
+$`\varphi`. Conversely, both locally closed and open immersions are local on the target: if the
+restrictions over a covering of $`\operatorname{Sp} A` by affinoid subdomains are immersions of the
+type, so is $`\varphi`. The closed-immersion case and the comparison of points, which use no stalks,
+are {name}`TauCeti.AffinoidSubdomain.comapSections_surjective` and
+{name}`AlgHom.maximalSpectrumComap_injective_of_forall_comapSections` in the file on inverse images.
 
 A morphism that is both an open immersion and a closed immersion is the inclusion of a clopen
-Zariski domain `D(e)`, for an idempotent `e ∈ A`, and hence of a Weierstrass domain
-([Bosch, §4.2, Proposition 4]). Injectivity of the stalk maps makes the kernel of the surjection
-`φ` vanish in `A_𝔪` at every point `𝔪` of its zero set, which is the image of `Sp B`. Such an
-ideal is pure (`Ideal.Pure.of_forall_isMaximal_le_ker`), and a finitely generated pure ideal is
-generated by an idempotent. The clopen Zariski domain `D(e)` is the Weierstrass domain
-`{|c (1 - e)| ≤ 1}` for any `c ∈ K` with `1 < ‖c‖`.
+Zariski domain $`D(e)`, for an idempotent $`e \in A`, and hence of a Weierstrass domain (\[Bosch,
+§4.2, Proposition 4\]). Injectivity of the stalk maps makes the kernel of the surjection $`\varphi`
+vanish in $`A_{\mathfrak{m}}` at every point $`\mathfrak{m}` of its zero set, which is the image of
+$`\operatorname{Sp} B`. Such an ideal is pure ({name}`Ideal.Pure.of_forall_isMaximal_le_ker`), and a
+finitely generated pure ideal is generated by an idempotent. The clopen Zariski domain $`D(e)` is
+the Weierstrass domain $`\{\, |c(1 - e)| \le 1 \,\}` for any $`c \in K` with $`1 < \|c\|`.
 
 These are the immersions of the Gerritzen–Grauert theorem, which says that a locally closed
 immersion is, locally on the target for a finite rational covering, a Runge immersion
-(`TauCeti.IsRungeImmersion`).
+({name (scope := "TauCeti.RingTheory.Affinoid.Runge")}`TauCeti.IsRungeImmersion`).
 
 ## Main definitions
 
-* `AlgHom.IsAffinoidLocallyClosedImmersion φ`: `Sp B → Sp A` is a locally closed immersion.
-* `AlgHom.IsAffinoidOpenImmersion φ`: `Sp B → Sp A` is an open immersion.
+* {forward}`AlgHom.IsAffinoidLocallyClosedImmersion` $`\varphi`:
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` is a locally closed immersion.
+* {forward}`AlgHom.IsAffinoidOpenImmersion` $`\varphi`:
+  $`\operatorname{Sp} B \to \operatorname{Sp} A` is an open immersion.
 
 ## Main results
 
-* `TauCeti.IsAffinoidSubdomainMap.stalkMap_bijective`: the stalk maps of a map representing an
-  affinoid subdomain are bijective.
-* `TauCeti.IsAffinoidSubdomainMap.isAffinoidOpenImmersion`: inclusions of affinoid subdomains are
-  open immersions.
-* `AlgHom.IsAffinoidOpenImmersion.isAffinoidLocallyClosedImmersion`: open immersions are locally
-  closed immersions.
-* `AlgHom.IsAffinoidLocallyClosedImmersion.comp`, `AlgHom.IsAffinoidOpenImmersion.comp`: both
-  classes are closed under composition.
-* `AlgHom.exists_sub_mem_pow_of_surjective_stalkMap`: a surjective stalk map at `y` makes
-  `A → B ⧸ 𝔪_yⁿ` surjective for every `n`.
-* `AlgHom.IsAffinoidLocallyClosedImmersion.surjective_of_finite`: a finite locally closed
+* {forward}`TauCeti.IsAffinoidSubdomainMap.stalkMap_bijective`: the stalk maps of a map representing
+  an affinoid subdomain are bijective.
+* {forward}`TauCeti.IsAffinoidSubdomainMap.isAffinoidOpenImmersion`: inclusions of affinoid
+  subdomains are open immersions.
+* {forward}`AlgHom.IsAffinoidOpenImmersion.isAffinoidLocallyClosedImmersion`: open immersions are
+  locally closed immersions.
+* {forward}`AlgHom.IsAffinoidLocallyClosedImmersion.comp`,
+  {forward}`AlgHom.IsAffinoidOpenImmersion.comp`: both classes are closed under composition.
+* {forward}`AlgHom.exists_sub_mem_pow_of_surjective_stalkMap`: a surjective stalk map at $`y` makes
+  $`A \to B / \mathfrak{m}_y^n` surjective for every $`n`.
+* {forward}`AlgHom.IsAffinoidLocallyClosedImmersion.surjective_of_finite`: a finite locally closed
   immersion is a closed immersion.
-* `AlgHom.IsAffinoidLocallyClosedImmersion.comapSections`,
-  `AlgHom.IsAffinoidOpenImmersion.comapSections`: locally closed and open immersions restrict over
-  affinoid subdomains.
-* `AlgHom.isAffinoidLocallyClosedImmersion_iff_forall_comapSections`,
-  `AlgHom.isAffinoidOpenImmersion_iff_forall_comapSections`: both classes are local on the target.
-* `AlgHom.IsAffinoidOpenImmersion.exists_isIdempotentElem_ker_eq_span_one_sub`: an open
-  immersion that is a closed immersion has kernel generated by `1 - e` for an idempotent `e`.
-* `AlgHom.IsAffinoidOpenImmersion.exists_isAffinoidSubdomainMap_basicOpen`,
-  `AlgHom.IsAffinoidOpenImmersion.isClopen_range_maximalSpectrumComap`: such a morphism is the
-  inclusion of a clopen Zariski domain `D(e)`.
-* `AlgHom.IsAffinoidOpenImmersion.exists_isAffinoidSubdomainMap_laurentDomain`: such a morphism is
-  the inclusion of a Weierstrass domain.
+* {forward}`AlgHom.IsAffinoidLocallyClosedImmersion.comapSections`,
+  {forward}`AlgHom.IsAffinoidOpenImmersion.comapSections`: locally closed and open immersions
+  restrict over affinoid subdomains.
+* {forward}`AlgHom.isAffinoidLocallyClosedImmersion_iff_forall_comapSections`,
+  {forward}`AlgHom.isAffinoidOpenImmersion_iff_forall_comapSections`: both classes are local on the
+  target.
+* {forward}`AlgHom.IsAffinoidOpenImmersion.exists_isIdempotentElem_ker_eq_span_one_sub`: an open
+  immersion that is a closed immersion has kernel generated by $`1 - e` for an idempotent $`e`.
+* {forward}`AlgHom.IsAffinoidOpenImmersion.exists_isAffinoidSubdomainMap_basicOpen`,
+  {forward}`AlgHom.IsAffinoidOpenImmersion.isClopen_range_maximalSpectrumComap`: such a morphism is
+  the inclusion of a clopen Zariski domain $`D(e)`.
+* {forward}`AlgHom.IsAffinoidOpenImmersion.exists_isAffinoidSubdomainMap_laurentDomain`: such a
+  morphism is the inclusion of a Weierstrass domain.
 
 ## References
 
-* S. Bosch, *Lectures on Formal and Rigid Geometry*, Lecture Notes in Mathematics 2105,
+* S. Bosch, _Lectures on Formal and Rigid Geometry_, Lecture Notes in Mathematics 2105,
   Springer, 2014, §4.1 and §4.2, Definition 1, the remarks following it, including Remark 2,
   and Propositions 3 and 4.
 -/
@@ -124,21 +137,23 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [hA : Fact (IsAffinoidAlgebra K A)] [hB : Fact (IsAffinoidAlgebra K B)]
   [hC : Fact (IsAffinoidAlgebra K C)]
 
-/-- **Locally closed immersions of affinoid spaces.** The morphism `Sp B → Sp A` given by
-`φ : A → B` is a locally closed immersion if it is injective on classical points and every stalk
-map `𝒪_{Sp A,x} → 𝒪_{Sp B,y}` is surjective. -/
+/-- *Locally closed immersions of affinoid spaces.* The morphism
+$`\operatorname{Sp} B \to \operatorname{Sp} A` given by $`\varphi : A \to B` is a locally closed
+immersion if it is injective on classical points and every stalk map
+$`\mathcal{O}_{\operatorname{Sp} A,x} \to \mathcal{O}_{\operatorname{Sp} B,y}` is surjective. -/
 structure IsAffinoidLocallyClosedImmersion (φ : A →ₐ[K] B) : Prop where
-  /-- The map `Sp B → Sp A` of classical points is injective. -/
+  /-- The map $`\operatorname{Sp} B \to \operatorname{Sp} A` of classical points is injective. -/
   maximalSpectrumComap_injective : Function.Injective (hB.out.maximalSpectrumComap φ)
   /-- Every stalk map is surjective. -/
   stalkMap_surjective {x : MaximalSpectrum A} {y : MaximalSpectrum B}
     (h : hB.out.maximalSpectrumComap φ y = x) : Function.Surjective (φ.stalkMap h)
 
-/-- **Open immersions of affinoid spaces.** The morphism `Sp B → Sp A` given by `φ : A → B` is an
-open immersion if it is injective on classical points and every stalk map
-`𝒪_{Sp A,x} → 𝒪_{Sp B,y}` is bijective. -/
+/-- *Open immersions of affinoid spaces.* The morphism
+$`\operatorname{Sp} B \to \operatorname{Sp} A` given by $`\varphi : A \to B` is an open immersion if
+it is injective on classical points and every stalk map
+$`\mathcal{O}_{\operatorname{Sp} A,x} \to \mathcal{O}_{\operatorname{Sp} B,y}` is bijective. -/
 structure IsAffinoidOpenImmersion (φ : A →ₐ[K] B) : Prop where
-  /-- The map `Sp B → Sp A` of classical points is injective. -/
+  /-- The map $`\operatorname{Sp} B \to \operatorname{Sp} A` of classical points is injective. -/
   maximalSpectrumComap_injective : Function.Injective (hB.out.maximalSpectrumComap φ)
   /-- Every stalk map is bijective. -/
   stalkMap_bijective {x : MaximalSpectrum A} {y : MaximalSpectrum B}
@@ -149,8 +164,9 @@ theorem IsAffinoidOpenImmersion.isAffinoidLocallyClosedImmersion {φ : A →ₐ[
     (hφ : φ.IsAffinoidOpenImmersion) : φ.IsAffinoidLocallyClosedImmersion :=
   ⟨hφ.maximalSpectrumComap_injective, fun h ↦ (hφ.stalkMap_bijective h).2⟩
 
-/-- The stalk map of `ψ ∘ φ` at `z` is the composite of the stalk maps of `ψ` at `z` and of `φ` at
-the image of `z` in `Sp B`, the step shared by the two composition results below. -/
+/-- The stalk map of $`\psi \circ \varphi` at {lean}`z` is the composite of the stalk maps of
+{lean}`ψ` at {lean}`z` and of {lean}`φ` at the image of {lean}`z` in $`\operatorname{Sp} B`, the
+step shared by the two composition results below. -/
 private theorem stalkMap_comp_of_eq (φ : A →ₐ[K] B) (ψ : B →ₐ[K] C) {x : MaximalSpectrum A}
     {z : MaximalSpectrum C} (h : hC.out.maximalSpectrumComap (ψ.comp φ) z = x) :
     (ψ.comp φ).stalkMap h = (ψ.stalkMap rfl).comp (φ.stalkMap
@@ -178,9 +194,10 @@ theorem IsAffinoidOpenImmersion.comp {φ : A →ₐ[K] B} {ψ : B →ₐ[K] C}
 
 variable {x : MaximalSpectrum A} {y : MaximalSpectrum B}
 
-/-- **Surjective stalk maps are surjective on infinitesimal neighbourhoods.** If the stalk map
-`𝒪_{Sp A,x} → 𝒪_{Sp B,y}` of `φ` is surjective, then every element of `B` agrees with the image of
-an element of `A` modulo `𝔪_yⁿ`, for every `n`. -/
+/-- *Surjective stalk maps are surjective on infinitesimal neighbourhoods.* If the stalk map
+$`\mathcal{O}_{\operatorname{Sp} A,x} \to \mathcal{O}_{\operatorname{Sp} B,y}` of {lean}`φ` is
+surjective, then every element of {lean}`B` agrees with the image of an element of {lean}`A` modulo
+$`\mathfrak{m}_y^n`, for every {lean}`n`. -/
 theorem exists_sub_mem_pow_of_surjective_stalkMap (φ : A →ₐ[K] B)
     (h : hB.out.maximalSpectrumComap φ y = x) (hφ : Function.Surjective (φ.stalkMap h)) (n : ℕ)
     (b : B) : ∃ a : A, b - φ a ∈ y.asIdeal ^ n := by
@@ -196,8 +213,9 @@ theorem exists_sub_mem_pow_of_surjective_stalkMap (φ : A →ₐ[K] B)
   refine Ideal.le_comap_pow _ n ?_
   rwa [IsLocalRing.maximalIdeal_comap]
 
-/-- **Finite locally closed immersions are closed immersions.** If `Sp B → Sp A` is a locally
-closed immersion and `φ : A → B` is finite, then `φ` is surjective. -/
+/-- *Finite locally closed immersions are closed immersions.* If
+$`\operatorname{Sp} B \to \operatorname{Sp} A` is a locally closed immersion and
+$`\varphi : A \to B` is finite, then {lean}`φ` is surjective. -/
 theorem IsAffinoidLocallyClosedImmersion.surjective_of_finite {φ : A →ₐ[K] B}
     (hφ : φ.IsAffinoidLocallyClosedImmersion) (hfin : φ.Finite) : Function.Surjective φ := by
   -- Maximal ideals of `B` over the same maximal ideal of `A` are equal, and `φ` is surjective
@@ -222,9 +240,10 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [hA : Fact (IsAffinoidAlgebra K A)] [hB : Fact (IsAffinoidAlgebra K B)]
   {φ : A →ₐ[K] B} {U : Set (MaximalSpectrum A)}
 
-/-- The image `W` in `Sp A` of an affinoid subdomain `V` of `Sp B`, for `φ` representing an
-affinoid subdomain, is an affinoid subdomain of `Sp A`, and pullback along `φ` followed by
-restriction to `V` identifies the coordinate algebras of `W` and `V`. -/
+/-- The image $`W` in $`\operatorname{Sp} A` of an affinoid subdomain {lean}`V` of
+$`\operatorname{Sp} B`, for {lean}`φ` representing an affinoid subdomain, is an affinoid subdomain
+of $`\operatorname{Sp} A`, and pullback along {lean}`φ` followed by restriction to {lean}`V`
+identifies the coordinate algebras of $`W` and {lean}`V`. -/
 private theorem exists_bijective_restrict_comp_comapSections (h : IsAffinoidSubdomainMap φ U)
     (V : AffinoidSubdomain K B) :
     ∃ (W : AffinoidSubdomain K A) (hVW : V ≤ W.comap φ),
@@ -249,8 +268,9 @@ private theorem exists_bijective_restrict_comp_comapSections (h : IsAffinoidSubd
   rw [this]
   exact ((ofMap hrep).sectionsAlgEquiv hrep').bijective
 
-/-- **Stalks of an affinoid subdomain.** If `φ : A → B` represents an affinoid subdomain of
-`Sp A`, then its stalk maps `𝒪_{Sp A,x} → 𝒪_{Sp B,y}` are bijective. -/
+/-- *Stalks of an affinoid subdomain.* If $`\varphi : A \to B` represents an affinoid subdomain of
+$`\operatorname{Sp} A`, then its stalk maps
+$`\mathcal{O}_{\operatorname{Sp} A,x} \to \mathcal{O}_{\operatorname{Sp} B,y}` are bijective. -/
 theorem stalkMap_bijective (h : IsAffinoidSubdomainMap φ U) {x : MaximalSpectrum A}
     {y : MaximalSpectrum B} (hxy : hB.out.maximalSpectrumComap φ y = x) :
     Function.Bijective (φ.stalkMap hxy) := by
@@ -280,7 +300,7 @@ theorem stalkMap_bijective (h : IsAffinoidSubdomainMap φ U) {x : MaximalSpectru
     exact ⟨germ W (hxy ▸ (mem_comap _ _ _).mp (hVW hy)) f,
       by rw [AlgHom.stalkMap_germ, AlgHom.comp_apply, germ_restrict]⟩
 
-/-- **Inclusions of affinoid subdomains are open immersions.** -/
+/-- *Inclusions of affinoid subdomains are open immersions.* -/
 theorem isAffinoidOpenImmersion (h : IsAffinoidSubdomainMap φ U) : φ.IsAffinoidOpenImmersion :=
   ⟨h.maximalSpectrumComap_injective hA.out, h.stalkMap_bijective⟩
 
@@ -291,8 +311,8 @@ namespace TauCeti.AffinoidSubdomain
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type*} [CommRing A] [Algebra K A] [Fact (IsAffinoidAlgebra K A)]
 
-/-- The inclusion `U → Sp A` of an affinoid subdomain, given by `A → 𝒪(U)`, is an open
-immersion. -/
+/-- The inclusion $`U \to \operatorname{Sp} A` of an affinoid subdomain, given by
+$`A \to \mathcal{O}(U)`, is an open immersion. -/
 theorem isAffinoidOpenImmersion_toSections (U : AffinoidSubdomain K A) :
     U.toSections.IsAffinoidOpenImmersion :=
   U.isAffinoidSubdomainMap.isAffinoidOpenImmersion
@@ -312,10 +332,11 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {x : MaximalSpectrum U.sections} {y : MaximalSpectrum (U.comap φ).sections}
   {x' : MaximalSpectrum A} {y' : MaximalSpectrum B}
 
-/-- **Stalk maps of a restriction.** For `y` in `U.comap φ` over `x` in `U`, with images `y'` in
-`Sp B` and `x'` in `Sp A`, the stalk map of the restriction `U.comap φ → U` at `y` and the stalk
-map of `φ` at `y'` agree up to the identifications of stalks along the inclusions of `U` and of
-`U.comap φ`. -/
+/-- *Stalk maps of a restriction.* For {lean}`y` in {lean}`U.comap φ` over {lean}`x` in {lean}`U`,
+with images {lean}`y'` in $`\operatorname{Sp} B` and {lean}`x'` in $`\operatorname{Sp} A`, the stalk
+map of the restriction {lean}`U.comap φ → U` at {lean}`y` and the stalk map of {lean}`φ` at
+{lean}`y'` agree up to the identifications of stalks along the inclusions of {lean}`U` and of
+{lean}`U.comap φ`. -/
 theorem stalkMap_comapSections_comp_stalkMap_toSections
     (h : (U.comap φ).isAffinoidAlgebra.maximalSpectrumComap (U.comapSections φ) y = x)
     (hx : U.isAffinoidAlgebra.maximalSpectrumComap U.toSections x = x')
@@ -330,8 +351,8 @@ theorem stalkMap_comapSections_comp_stalkMap_toSections
   congr 1
   exact comapSections_comp_toSections U φ
 
-/-- The stalk map of the restriction `U.comap φ → U` at `y` is surjective if and only if the
-stalk map of `φ` at the image of `y` in `Sp B` is. -/
+/-- The stalk map of the restriction {lean}`U.comap φ → U` at {lean}`y` is surjective if and only if
+the stalk map of {lean}`φ` at the image of {lean}`y` in $`\operatorname{Sp} B` is. -/
 theorem stalkMap_comapSections_surjective_iff
     (h : (U.comap φ).isAffinoidAlgebra.maximalSpectrumComap (U.comapSections φ) y = x)
     (hx : U.isAffinoidAlgebra.maximalSpectrumComap U.toSections x = x')
@@ -344,8 +365,8 @@ theorem stalkMap_comapSections_surjective_iff
   rw [← Function.Surjective.of_comp_iff _ (U.isAffinoidSubdomainMap.stalkMap_bijective hx).2, hsq,
     Function.Surjective.of_comp_iff' ((U.comap φ).isAffinoidSubdomainMap.stalkMap_bijective hy)]
 
-/-- The stalk map of the restriction `U.comap φ → U` at `y` is bijective if and only if the
-stalk map of `φ` at the image of `y` in `Sp B` is. -/
+/-- The stalk map of the restriction {lean}`U.comap φ → U` at {lean}`y` is bijective if and only if
+the stalk map of {lean}`φ` at the image of {lean}`y` in $`\operatorname{Sp} B` is. -/
 theorem stalkMap_comapSections_bijective_iff
     (h : (U.comap φ).isAffinoidAlgebra.maximalSpectrumComap (U.comapSections φ) y = x)
     (hx : U.isAffinoidAlgebra.maximalSpectrumComap U.toSections x = x')
@@ -370,8 +391,9 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A B : Type u} [CommRing A] [Algebra K A] [CommRing B] [Algebra K B]
   [hA : Fact (IsAffinoidAlgebra K A)] [hB : Fact (IsAffinoidAlgebra K B)] {φ : A →ₐ[K] B}
 
-/-- **Locally closed immersions restrict over affinoid subdomains.** If `Sp B → Sp A` is a locally
-closed immersion, then so is its restriction `U.comap φ → U` over every affinoid subdomain `U`. -/
+/-- *Locally closed immersions restrict over affinoid subdomains.* If
+$`\operatorname{Sp} B \to \operatorname{Sp} A` is a locally closed immersion, then so is its
+restriction {lean}`U.comap φ → U` over every affinoid subdomain {lean}`U`. -/
 theorem IsAffinoidLocallyClosedImmersion.comapSections (hφ : φ.IsAffinoidLocallyClosedImmersion)
     (U : AffinoidSubdomain K A) : (U.comapSections φ).IsAffinoidLocallyClosedImmersion :=
   ⟨U.maximalSpectrumComap_comapSections_injective φ hφ.maximalSpectrumComap_injective,
@@ -379,8 +401,9 @@ theorem IsAffinoidLocallyClosedImmersion.comapSections (hφ : φ.IsAffinoidLocal
       (U.maximalSpectrumComap_eq_of_comapSections φ h rfl rfl)).mpr
         (hφ.stalkMap_surjective _)⟩
 
-/-- **Open immersions restrict over affinoid subdomains.** If `Sp B → Sp A` is an open immersion,
-then so is its restriction `U.comap φ → U` over every affinoid subdomain `U`. -/
+/-- *Open immersions restrict over affinoid subdomains.* If
+$`\operatorname{Sp} B \to \operatorname{Sp} A` is an open immersion, then so is its restriction
+{lean}`U.comap φ → U` over every affinoid subdomain {lean}`U`. -/
 theorem IsAffinoidOpenImmersion.comapSections (hφ : φ.IsAffinoidOpenImmersion)
     (U : AffinoidSubdomain K A) : (U.comapSections φ).IsAffinoidOpenImmersion :=
   ⟨U.maximalSpectrumComap_comapSections_injective φ hφ.maximalSpectrumComap_injective,
@@ -388,9 +411,10 @@ theorem IsAffinoidOpenImmersion.comapSections (hφ : φ.IsAffinoidOpenImmersion)
       (U.maximalSpectrumComap_eq_of_comapSections φ h rfl rfl)).mpr
         (hφ.stalkMap_bijective _)⟩
 
-/-- **Being a locally closed immersion is local on the target.** For affinoid subdomains `Uᵢ`
-covering `Sp A`, `Sp B → Sp A` is a locally closed immersion if and only if each of its
-restrictions `Uᵢ.comap φ → Uᵢ` is. -/
+/-- *Being a locally closed immersion is local on the target.* For affinoid subdomains $`U_i`
+covering $`\operatorname{Sp} A`, $`\operatorname{Sp} B \to \operatorname{Sp} A` is a locally closed
+immersion if and only if each of its restrictions from the preimage
+{name}`TauCeti.AffinoidSubdomain.comap` of $`U_i` under $`\varphi` to $`U_i` is. -/
 theorem isAffinoidLocallyClosedImmersion_iff_forall_comapSections {ι : Type*}
     {U : ι → AffinoidSubdomain K A} (hU : ∀ x, ∃ i, x ∈ U i) :
     φ.IsAffinoidLocallyClosedImmersion ↔
@@ -405,9 +429,10 @@ theorem isAffinoidLocallyClosedImmersion_iff_forall_comapSections {ι : Type*}
     (((U i).maximalSpectrumComap_toSections_comapSections φ y).trans hb) rfl hb).mp
       ((h i).stalkMap_surjective rfl)
 
-/-- **Being an open immersion is local on the target.** For affinoid subdomains `Uᵢ` covering
-`Sp A`, `Sp B → Sp A` is an open immersion if and only if each of its restrictions
-`Uᵢ.comap φ → Uᵢ` is. -/
+/-- *Being an open immersion is local on the target.* For affinoid subdomains $`U_i` covering
+$`\operatorname{Sp} A`, $`\operatorname{Sp} B \to \operatorname{Sp} A` is an open immersion if and
+only if each of its restrictions from the preimage {name}`TauCeti.AffinoidSubdomain.comap` of $`U_i`
+under $`\varphi` to $`U_i` is. -/
 theorem isAffinoidOpenImmersion_iff_forall_comapSections {ι : Type*}
     {U : ι → AffinoidSubdomain K A} (hU : ∀ x, ∃ i, x ∈ U i) :
     φ.IsAffinoidOpenImmersion ↔ ∀ i, ((U i).comapSections φ).IsAffinoidOpenImmersion := by
@@ -421,9 +446,9 @@ theorem isAffinoidOpenImmersion_iff_forall_comapSections {ι : Type*}
     (((U i).maximalSpectrumComap_toSections_comapSections φ y).trans hb) rfl hb).mp
       ((h i).stalkMap_bijective rfl)
 
-/-- **Open and closed immersions cut out idempotents.** If `Sp B → Sp A` is both an open
-immersion and a closed immersion, the kernel of `φ` is generated by `1 - e` for an idempotent
-`e ∈ A`. -/
+/-- *Open and closed immersions cut out idempotents.* If
+$`\operatorname{Sp} B \to \operatorname{Sp} A` is both an open immersion and a closed immersion, the
+kernel of {lean}`φ` is generated by $`1 - e` for an idempotent $`e \in A`. -/
 theorem IsAffinoidOpenImmersion.exists_isIdempotentElem_ker_eq_span_one_sub
     (hφ : φ.IsAffinoidOpenImmersion) (hsurj : Function.Surjective φ) :
     ∃ e : A, IsIdempotentElem e ∧ RingHom.ker (φ : A →+* B) = Ideal.span {1 - e} := by
@@ -450,9 +475,10 @@ theorem IsAffinoidOpenImmersion.exists_isIdempotentElem_ker_eq_span_one_sub
     (IsNoetherian.noetherian _)).mp (Ideal.isIdempotentElem_of_pure _)
   exact ⟨1 - e, he.one_sub, by rw [sub_sub_cancel, hker, Ideal.submodule_span_eq]⟩
 
-/-- **Open and closed immersions are inclusions of clopen Zariski domains.** If `Sp B → Sp A` is
-both an open immersion and a closed immersion, then `φ` represents the clopen Zariski domain
-`D(e)` of an idempotent `e ∈ A` as an affinoid subdomain. -/
+/-- *Open and closed immersions are inclusions of clopen Zariski domains.* If
+$`\operatorname{Sp} B \to \operatorname{Sp} A` is both an open immersion and a closed immersion,
+then {lean}`φ` represents the clopen Zariski domain $`D(e)` of an idempotent $`e \in A` as an
+affinoid subdomain. -/
 theorem IsAffinoidOpenImmersion.exists_isAffinoidSubdomainMap_basicOpen
     (hφ : φ.IsAffinoidOpenImmersion) (hsurj : Function.Surjective φ) :
     ∃ e : A, IsIdempotentElem e ∧
@@ -466,7 +492,7 @@ theorem IsAffinoidOpenImmersion.exists_isAffinoidSubdomainMap_basicOpen
   ext a
   simp
 
-/-- **Open and closed immersions have Zariski clopen image** ([Bosch, §4.2, Proposition 4]). -/
+/-- *Open and closed immersions have Zariski clopen image* (\[Bosch, §4.2, Proposition 4\]). -/
 theorem IsAffinoidOpenImmersion.isClopen_range_maximalSpectrumComap
     (hφ : φ.IsAffinoidOpenImmersion) (hsurj : Function.Surjective φ) :
     IsClopen (Set.range (hB.out.maximalSpectrumComap φ)) := by
@@ -474,9 +500,10 @@ theorem IsAffinoidOpenImmersion.isClopen_range_maximalSpectrumComap
   rw [h.range_maximalSpectrumComap hA.out]
   exact MaximalSpectrum.isClopen_basicOpen_of_isIdempotentElem he
 
-/-- **Open and closed immersions are inclusions of Weierstrass domains** ([Bosch, §4.2,
-Proposition 4]). If `Sp B → Sp A` is both an open immersion and a closed immersion, then `φ`
-represents a Weierstrass domain `{x ∈ Sp A : |f(x)| ≤ 1}` as an affinoid subdomain. -/
+/-- *Open and closed immersions are inclusions of Weierstrass domains* (\[Bosch, §4.2, Proposition
+4\]). If $`\operatorname{Sp} B \to \operatorname{Sp} A` is both an open immersion and a closed
+immersion, then {lean}`φ` represents a Weierstrass domain
+$`\{x \in \operatorname{Sp} A : |f(x)| \le 1\}` as an affinoid subdomain. -/
 theorem IsAffinoidOpenImmersion.exists_isAffinoidSubdomainMap_laurentDomain
     (hφ : φ.IsAffinoidOpenImmersion) (hsurj : Function.Surjective φ) :
     ∃ f : A, IsAffinoidSubdomainMap φ (laurentDomain K ![f] ![]) := by

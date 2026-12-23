@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Ample
 import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.Embedding
 
+set_option doc.verso true
+
 /-!
 # Ample invertible sheaves on projective schemes
 

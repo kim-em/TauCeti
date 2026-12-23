@@ -7,48 +7,63 @@ module
 
 public import TauCeti.AlgebraicGeometry.RelativeProj.Map
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The morphism of twisting sheaves induced by a morphism of graded algebras
 
-Let `φ : B ⟶ A` be a morphism of graded algebras on a scheme `X` with quasi-coherent homogeneous
-components, inducing `Proj_X(A) ⟶ Proj_X(B)` (`CategoryTheory.CommMon.relativeProjMap`). Over
-every affine open `U` of `X`, the morphism of projective spectra
-`Proj (⨁ n, Γ(Aₙ, U)) ⟶ Proj (⨁ n, Γ(Bₙ, U))` induces a morphism of twisting sheaves
-(`AlgebraicGeometry.Proj.twistingSheafMap`). This file pushes them forward to morphisms
-`𝒪(n) ⟶ (Proj_X(A) ⟶ Proj_X(B))_* (ι_U)_* 𝒪(n)` on `Proj_X(B)`, the components from which the
-morphism `(Proj_X(A) ⟶ Proj_X(B))^* 𝒪(n) ⟶ 𝒪(n)` is glued. It is the relative form of the
-comparison morphism of Stacks, Lemma 27.11.5 (01N1), which on affine charts is an isomorphism when
-every point of `Proj_X(A)` lies in some `D₊(φ b)` with `b` of degree one, as for the graded map
-`Sym A₁ ⟶ A` of an algebra generated in degree one.
+Let $`\varphi : B \longrightarrow A` be a morphism of graded algebras on a scheme $`X` with
+quasi-coherent homogeneous components, inducing
+$`\operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B)`
+({name}`CategoryTheory.CommMon.relativeProjMap`). Over every affine open $`U` of $`X`, the morphism
+of projective spectra
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Proj} (\bigoplus n, \Gamma(B_n, U))`
+induces a morphism of twisting sheaves ({name}`AlgebraicGeometry.Proj.twistingSheafMap`). This file
+pushes them forward to morphisms
+$`\mathcal{O}(n) \longrightarrow (\operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B))_* (\iota_U)_* \mathcal{O}(n)`
+on $`\operatorname{Proj}_X(B)`, the components from which the morphism
+$`(\operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B))^* \mathcal{O}(n) \longrightarrow \mathcal{O}(n)`
+is glued. It is the relative form of the comparison morphism of Stacks, Lemma 27.11.5 (01N1), which
+on affine charts is an isomorphism when every point of $`\operatorname{Proj}_X(A)` lies in some
+$`D_+(\varphi b)` with $`b` of degree one, as for the graded map
+$`\operatorname{Sym} A_1 \longrightarrow A` of an algebra generated in degree one.
 
 ## Main definitions
 
-* `CategoryTheory.CommMon.relativeProjTwistingSheafMapChart φ hφ n U`: over the chart above an
-  affine open `U`, the morphism `(ι_U)_* 𝒪(n) ⟶ (Proj_X(A) ⟶ Proj_X(B))_* (ι_U)_* 𝒪(n)` induced by
-  the morphism of twisting sheaves of `Proj (⨁ n, Γ(Aₙ, U)) ⟶ Proj (⨁ n, Γ(Bₙ, U))`.
-* `CategoryTheory.CommMon.relativeProjTwistingSheafMapComponent φ hφ n U`: its adjoint
-  `(Proj_X(A) ⟶ Proj_X(B))^* 𝒪(n) ⟶ (ι_U)_* 𝒪(n)`, precomposed with the projection of `𝒪(n)`.
-* `CategoryTheory.CommMon.relativeProjTwistingSheafMap φ hφ n`: the glued morphism
-  `(Proj_X(A) ⟶ Proj_X(B))^* 𝒪(n) ⟶ 𝒪(n)`.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMapChart` applied to φ, hφ, n and U:
+  over the chart above an affine open $`U`, the morphism
+  $`(\iota_U)_* \mathcal{O}(n) \longrightarrow (\operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B))_* (\iota_U)_* \mathcal{O}(n)`
+  induced by the morphism of twisting sheaves of
+  $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Proj} (\bigoplus n, \Gamma(B_n, U))`.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMapComponent` applied to φ, hφ, n and U:
+  its adjoint
+  $`(\operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B))^* \mathcal{O}(n) \longrightarrow (\iota_U)_* \mathcal{O}(n)`,
+  precomposed with the projection of $`\mathcal{O}(n)`.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMap` applied to φ, hφ and n: the glued
+  morphism
+  $`(\operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B))^* \mathcal{O}(n) \longrightarrow \mathcal{O}(n)`.
 
 ## Main results
 
-* `CategoryTheory.CommMon.relativeProjTwistingSheafMapChart_transition`: the chart components are
-  compatible with the transition morphisms of the twisting sheaves of the charts, so that they
-  glue.
-* `CategoryTheory.CommMon.relativeProjTwistingSheafMap_comp_π`: the glued morphism, followed by
-  the projection to a chart, is the adjoint chart component.
-* `CategoryTheory.CommMon.homEquiv_relativeProjTwistingSheafMap_comp_π`: the morphism
-  `𝒪(n) ⟶ f_* 𝒪(n)` adjoint to the glued morphism, followed by the projection to a chart, is the
-  chart component.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMapChart_transition`: the chart
+  components are compatible with the transition morphisms of the twisting sheaves of the charts, so
+  that they glue.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMap_comp_π`: the glued morphism,
+  followed by the projection to a chart, is the adjoint chart component.
+* {forward}`CategoryTheory.CommMon.homEquiv_relativeProjTwistingSheafMap_comp_π`: the morphism
+  $`\mathcal{O}(n) \longrightarrow f_* \mathcal{O}(n)` adjoint to the glued morphism, followed by
+  the projection to a chart, is the chart component.
 
 ## Implementation notes
 
-The glued modules and the morphisms between them live on `colimit _`, which is the relative `Proj`
-only after unfolding `CategoryTheory.CommMon.relativeProj`, so the pushforwards and pullbacks along
-`CategoryTheory.CommMon.relativeProjMap` are stated with these colimits as explicit arguments, and
-the computations on sections use `erw` and explicit term chains rather than `simp`.
+The glued modules and the morphisms between them live on the {name}`CategoryTheory.Limits.colimit`
+of the gluing diagram, which is the relative $`\operatorname{Proj}` only after unfolding
+{name}`CategoryTheory.CommMon.relativeProj`, so the pushforwards and pullbacks along
+{name}`CategoryTheory.CommMon.relativeProjMap` are stated with these colimits as explicit arguments,
+and the computations on sections use {tactic}`erw` and explicit term chains rather than
+{tactic}`simp`.
 
 ## References
 
@@ -75,9 +90,12 @@ variable {X : Scheme.{u}} {A B : CommMon (GradedObject ℕ X.Modules)}
       (HomogeneousIdeal.irrelevant (B.gradedSectionsGrading U)).map
         (CommMon.gradedSectionsGradedHom φ U)) (n : ℤ)
 
-/-- Over the chart of `Proj_X(B)` above an affine open `U` of `X`, the morphism
-`(ι_U)_* 𝒪(n) ⟶ (Proj_X(A) ⟶ Proj_X(B))_* (ι_U)_* 𝒪(n)` given by the morphism of twisting
-sheaves of `Proj (⨁ n, Γ(Aₙ, U)) ⟶ Proj (⨁ n, Γ(Bₙ, U))`. -/
+/-- Over the chart of $`\operatorname{Proj}_X(B)` above an affine open {lean}`U` of {name}`X`, the
+morphism
+$`(\iota_U)_* \mathcal{O}(n) \longrightarrow (\operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B))_* (\iota_U)_* \mathcal{O}(n)`
+given by the morphism of twisting sheaves of
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Proj} (\bigoplus n, \Gamma(B_n, U))`.
+-/
 def relativeProjTwistingSheafMapChart (U : X.AffineZariskiSite) :
     (Scheme.Modules.pushforward (colimit.ι B.relativeProjGluingData.functor U)).obj
         ((B.relativeProjTwistingSheafGlueData n).obj U) ⟶
@@ -100,7 +118,7 @@ def relativeProjTwistingSheafMapChart (U : X.AffineZariskiSite) :
 
 /-- On sections, the chart component of the morphism of twisting sheaves is the morphism of
 twisting sheaves of the chart, followed by the restriction along
-`ι_U⁻¹ f⁻¹ W = (Proj.map _)⁻¹ ι_U⁻¹ W`. -/
+$`\iota_U^{-1} f^{-1} W = (\operatorname{Proj.map} \_)^{-1} \iota_U^{-1} W`. -/
 theorem relativeProjTwistingSheafMapChart_app_apply
     (U : X.AffineZariskiSite) (W : (colimit B.relativeProjGluingData.functor).Opens)
     (t : Γ(Proj.twistingSheaf (B.gradedSectionsGrading U.toOpens) n,
@@ -144,9 +162,9 @@ theorem relativeProjTwistingSheafMapChart_transition
     (CommMon.gradedSectionsGradedHom_comp_restrictGradedSectionsGradedHom φ
       ((Scheme.AffineZariskiSite.toOpensFunctor X).map i)).symm n _ _ _ _ t
 
-/-- The composites of the projections of `𝒪(n)` on `Proj_X(B)` with the chart components of the
-morphism of twisting sheaves are compatible with the transition morphisms of the charts of
-`Proj_X(A)`. -/
+/-- The composites of the projections of $`\mathcal{O}(n)` on $`\operatorname{Proj}_X(B)` with the
+chart components of the morphism of twisting sheaves are compatible with the transition morphisms of
+the charts of $`\operatorname{Proj}_X(A)`. -/
 theorem π_relativeProjTwistingSheafMapChart_transition
     {U V : X.AffineZariskiSite} (i : U ⟶ V) :
     (B.relativeProjTwistingSheafGlueData n).π V ≫
@@ -158,8 +176,9 @@ theorem π_relativeProjTwistingSheafMapChart_transition
         CommMon.relativeProjTwistingSheafMapChart φ hφ n U := by
   rw [CommMon.relativeProjTwistingSheafMapChart_transition, ModulesGlueData.π_transition_assoc]
 
-/-- Over the chart of `Proj_X(A)` above an affine open `U` of `X`, the morphism
-`f^* 𝒪(n) ⟶ (ι_U)_* 𝒪(n)` adjoint to the chart component of the morphism of twisting sheaves. -/
+/-- Over the chart of $`\operatorname{Proj}_X(A)` above an affine open {lean}`U` of {name}`X`, the
+morphism $`f^* \mathcal{O}(n) \longrightarrow (\iota_U)_* \mathcal{O}(n)` adjoint to the chart
+component of the morphism of twisting sheaves. -/
 def relativeProjTwistingSheafMapComponent (U : X.AffineZariskiSite) :
     (Scheme.Modules.pullback (X := colimit A.relativeProjGluingData.functor)
         (Y := colimit B.relativeProjGluingData.functor) (CommMon.relativeProjMap φ hφ)).obj
@@ -173,7 +192,7 @@ def relativeProjTwistingSheafMapComponent (U : X.AffineZariskiSite) :
         CommMon.relativeProjTwistingSheafMapChart φ hφ n U)
 
 /-- The adjoint chart components of the morphism of twisting sheaves are compatible with the
-transition morphisms of the charts of `Proj_X(A)`. -/
+transition morphisms of the charts of $`\operatorname{Proj}_X(A)`. -/
 theorem relativeProjTwistingSheafMapComponent_transition
     {U V : X.AffineZariskiSite} (i : U ⟶ V) :
     CommMon.relativeProjTwistingSheafMapComponent φ hφ n V ≫
@@ -183,9 +202,13 @@ theorem relativeProjTwistingSheafMapComponent_transition
     ← Adjunction.homEquiv_naturality_right_symm, Category.assoc,
     CommMon.π_relativeProjTwistingSheafMapChart_transition]
 
-/-- **The morphism of twisting sheaves induced by a morphism of graded algebras**: for `φ : B ⟶ A`
-inducing `f : Proj_X(A) ⟶ Proj_X(B)`, the morphism `f^* 𝒪(n) ⟶ 𝒪(n)` glued from the morphisms of
-twisting sheaves of the charts `Proj (⨁ n, Γ(Aₙ, U)) ⟶ Proj (⨁ n, Γ(Bₙ, U))`. -/
+/-- *The morphism of twisting sheaves induced by a morphism of graded algebras*: for
+$`\varphi : B \longrightarrow A` inducing
+$`f : \operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B)`, the morphism
+$`f^* \mathcal{O}(n) \longrightarrow \mathcal{O}(n)` glued from the morphisms of twisting sheaves of
+the charts
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Proj} (\bigoplus n, \Gamma(B_n, U))`.
+-/
 def relativeProjTwistingSheafMap :
     (Scheme.Modules.pullback (CommMon.relativeProjMap φ hφ)).obj (B.relativeProjTwistingSheaf n) ⟶
       A.relativeProjTwistingSheaf n :=
@@ -193,8 +216,8 @@ def relativeProjTwistingSheafMap :
     (CommMon.relativeProjTwistingSheafMapComponent φ hφ n)
     (CommMon.relativeProjTwistingSheafMapComponent_transition φ hφ n)
 
-/-- The glued morphism of twisting sheaves, followed by the projection of `𝒪(n)` on `Proj_X(A)` to a
-chart, is the adjoint chart component. -/
+/-- The glued morphism of twisting sheaves, followed by the projection of $`\mathcal{O}(n)` on
+$`\operatorname{Proj}_X(A)` to a chart, is the adjoint chart component. -/
 @[simp]
 theorem relativeProjTwistingSheafMap_comp_π
     (U : X.AffineZariskiSite) :
@@ -203,8 +226,9 @@ theorem relativeProjTwistingSheafMap_comp_π
   (A.relativeProjTwistingSheafGlueData n).lift_π _
     (CommMon.relativeProjTwistingSheafMapComponent_transition φ hφ n) U
 
-/-- The morphism `𝒪(n) ⟶ f_* 𝒪(n)` adjoint to the glued morphism of twisting sheaves, followed by
-the projection of `𝒪(n)` on `Proj_X(A)` to a chart, is the chart component. -/
+/-- The morphism $`\mathcal{O}(n) \longrightarrow f_* \mathcal{O}(n)` adjoint to the glued morphism
+of twisting sheaves, followed by the projection of $`\mathcal{O}(n)` on $`\operatorname{Proj}_X(A)`
+to a chart, is the chart component. -/
 @[simp]
 theorem homEquiv_relativeProjTwistingSheafMap_comp_π
     (U : X.AffineZariskiSite) :

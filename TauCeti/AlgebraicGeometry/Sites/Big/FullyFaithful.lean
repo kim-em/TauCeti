@@ -7,43 +7,55 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.Big.Sheaf.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Big.SmallZariski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The functor `F ↦ F^a` to big-site modules is fully faithful
+# The functor $`F \mapsto F^a` to big-site modules is fully faithful
 
-Let `S` be a scheme. The functor `AlgebraicGeometry.Scheme.bigPresheafFunctor S` sends an
-`𝒪_S`-module `F` to the presheaf of modules `F^a : (T, h) ↦ Γ(T, h^* F)` over the big structure
-sheaf `T ↦ Γ(T, 𝒪_T)` on `Over S`. This file proves that it is fully faithful
-(`AlgebraicGeometry.Scheme.bigPresheafFunctorFullyFaithful`): every `𝒪`-linear morphism
-`ψ : F^a ⟶ G^a` is `φ^a` for a unique `φ : F ⟶ G`. Consequently the functor
-`AlgebraicGeometry.Scheme.bigSheafFunctor S` from quasi-coherent `𝒪_S`-modules to modules on the
-big fpqc site is fully faithful (`AlgebraicGeometry.Scheme.bigSheafFunctorFullyFaithful`; Stacks,
-Lemma 35.8.8 (0GN7)).
+Let $`S` be a scheme. The functor {forward_lean}`AlgebraicGeometry.Scheme.bigPresheafFunctor S`
+sends an $`\mathcal{O}_S`-module $`F` to the presheaf of modules
+$`F^a : (T, h) \mapsto \Gamma(T, h^* F)` over the big structure sheaf
+$`T \mapsto \Gamma(T, \mathcal{O}_T)` on {name}`CategoryTheory.Over` $`S`. This file proves that it
+is fully faithful ({forward}`AlgebraicGeometry.Scheme.bigPresheafFunctorFullyFaithful`): every
+$`\mathcal{O}`-linear morphism $`\psi : F^a \longrightarrow G^a` is $`\varphi^a` for a unique
+$`\varphi : F \longrightarrow G`. Consequently the functor
+{forward_lean}`AlgebraicGeometry.Scheme.bigSheafFunctor S` from quasi-coherent
+$`\mathcal{O}_S`-modules to modules on the big fpqc site is fully faithful
+({forward}`AlgebraicGeometry.Scheme.bigSheafFunctorFullyFaithful`; Stacks, Lemma 35.8.8 (0GN7)).
 
-The morphism `φ` is read off on the open subschemes `U` of `S`, whose big-site sections
-`Γ(U, ι_U^* F)` are the sections `Γ(F, U)` (`AlgebraicGeometry.Scheme.Modules.bigOfHom`, through
-`AlgebraicGeometry.Scheme.Modules.bigPresheafOpensAddEquiv`). To see that `ψ` is `φ^a` over an
-arbitrary `S`-scheme `(T, h)`, `ψ` is first restricted to a morphism of `𝒪_T`-modules
-`h^* F ⟶ h^* G` (`AlgebraicGeometry.Scheme.Modules.bigRestrictHom`), acting on the sections over
-an open `W` of `T` through the `S`-scheme `W` (`AlgebraicGeometry.Scheme.Modules.bigOpenAddEquiv`).
-A morphism out of `h^* F` is determined by its values on the pullbacks of sections of `F`
-(`Scheme.Modules.pullback_hom_ext`), and on those both morphisms are computed by `ψ` on the open
-subschemes of `S`. No quasi-coherence is needed for this argument.
+The morphism $`\varphi` is read off on the open subschemes $`U` of $`S`, whose big-site sections
+$`\Gamma(U, \iota_U^* F)` are the sections $`\Gamma(F, U)`
+({forward}`AlgebraicGeometry.Scheme.Modules.bigOfHom`, through
+{name}`AlgebraicGeometry.Scheme.Modules.bigPresheafOpensAddEquiv`). To see that $`\psi` is
+$`\varphi^a` over an arbitrary $`S`-scheme $`(T, h)`, $`\psi` is first restricted to a morphism of
+$`\mathcal{O}_T`-modules $`h^* F \longrightarrow h^* G`
+({forward}`AlgebraicGeometry.Scheme.Modules.bigRestrictHom`), acting on the sections over an open
+$`W` of $`T` through the $`S`-scheme $`W`
+({name}`AlgebraicGeometry.Scheme.Modules.bigOpenAddEquiv`). A morphism out of $`h^* F` is determined
+by its values on the pullbacks of sections of $`F`
+({name (full := AlgebraicGeometry.Scheme.Modules.pullback_hom_ext)}`Scheme.Modules.pullback_hom_ext`),
+and on those both morphisms are computed by $`\psi` on the open subschemes of $`S`. No
+quasi-coherence is needed for this argument.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.bigRestrictHom`: the morphism `h^* F ⟶ h^* G` of
-  `𝒪_T`-modules induced by `ψ : F^a ⟶ G^a` over an `S`-scheme `(T, h)`.
-* `AlgebraicGeometry.Scheme.Modules.bigOfHom`: the morphism `F ⟶ G` induced by `ψ`.
-* `AlgebraicGeometry.Scheme.Modules.bigPresheafFunctor_map_bigOfHom`: `(bigOfHom ψ)^a = ψ`.
-* `AlgebraicGeometry.Scheme.bigPresheafFunctorFullyFaithful`: `F ↦ F^a` is fully faithful on
-  `𝒪_S`-modules.
-* `AlgebraicGeometry.Scheme.bigSheafFunctorFullyFaithful`: `F ↦ F^a` is fully faithful on
-  quasi-coherent `𝒪_S`-modules.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigRestrictHom`: the morphism
+  $`h^* F \longrightarrow h^* G` of $`\mathcal{O}_T`-modules induced by
+  $`\psi : F^a \longrightarrow G^a` over an $`S`-scheme $`(T, h)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigOfHom`: the morphism $`F \longrightarrow G` induced
+  by $`\psi`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigPresheafFunctor_map_bigOfHom`:
+  $`(\operatorname{bigOfHom}(\psi))^a = \psi`.
+* {forward}`AlgebraicGeometry.Scheme.bigPresheafFunctorFullyFaithful`: $`F \mapsto F^a` is fully
+  faithful on $`\mathcal{O}_S`-modules.
+* {forward}`AlgebraicGeometry.Scheme.bigSheafFunctorFullyFaithful`: $`F \mapsto F^a` is fully
+  faithful on quasi-coherent $`\mathcal{O}_S`-modules.
 
 ## References
 
-* The Stacks Project, Section 35.8, *Quasi-coherent sheaves and topologies*,
+* The Stacks Project, Section 35.8, _Quasi-coherent sheaves and topologies_,
   [Lemma 35.8.8 (0GN7)](https://stacks.math.columbia.edu/tag/0GN7).
 -/
 
@@ -61,14 +73,16 @@ variable {S : Scheme.{u}} {F G : S.Modules} (ψ : F.bigPresheaf ⟶ G.bigPreshea
 
 section Transport
 
-/-! Both morphisms induced by `ψ` are built the same way: the sections over each open `W` of a
-scheme `X` are additively identified, by `e`, with the big-site sections over an `S`-scheme `O W`,
-compatibly with scalars and restriction, and `ψ` on `O W` is transported along `e`. -/
+/-! Both morphisms induced by $`\psi` are built the same way: the sections over each open $`W` of a
+scheme $`X` are additively identified, by $`e`, with the big-site sections over an $`S`-scheme
+$`O(W)`, compatibly with scalars and restriction, and $`\psi` on $`O(W)` is transported along $`e`.
+-/
 
 variable {X : Scheme.{u}} (P : S.Modules → X.Modules) (O : X.Opens → Over S)
   (e : ∀ (M : S.Modules) (W : X.Opens), Γ(P M, W) ≃+ Γ((pullback (O W).hom).obj M, ⊤))
 
-/-- The map on sections over an open `W` of `X` obtained by conjugating `ψ` on `O W` with `e`. -/
+/-- The map on sections over an open {lean}`W` of {lean}`X` obtained by conjugating {lean}`ψ` on
+{lean}`O W` with {lean}`e`. -/
 private noncomputable def transportMap (W : X.Opens) : Γ(P F, W) →+ Γ(P G, W) :=
   (e G W).symm.toAddMonoidHom.comp
     ((ψ.app (op (O W))).hom.toAddMonoidHom.comp (e F W).toAddMonoidHom)
@@ -99,8 +113,9 @@ private lemma transportMap_map {W W' : X.Opens} (h : W' ≤ W) (s : Γ(P F, W)) 
     rw [apply_transportMap, ← he_map F h, ← he_map G h, apply_transportMap]
     exact PresheafOfModules.naturality_apply ψ (ρ h).op _)
 
-/-- The morphism `P F ⟶ P G` of `𝒪_X`-modules obtained by transporting `ψ` along identifications
-`e` that are compatible with scalars (through `σ`) and with restriction (through `ρ`). -/
+/-- The morphism {lean}`P F ⟶ P G` of $`\mathcal{O}_X`-modules obtained by transporting {lean}`ψ`
+along identifications {lean}`e` that are compatible with scalars (through {lean}`σ`) and with
+restriction (through {lean}`ρ`). -/
 private noncomputable def transportHom : P F ⟶ P G :=
   ⟨PresheafOfModules.homMk
     { app W := AddCommGrpCat.ofHom (transportMap ψ P O e W.unop)
@@ -119,9 +134,10 @@ section Restrict
 
 variable (T : Over S)
 
-/-- The morphism of `𝒪_T`-modules `h^* F ⟶ h^* G` induced by `ψ : F^a ⟶ G^a` over an `S`-scheme
-`(T, h)`: on sections over an open `W` of `T` it is `ψ` on the `S`-scheme `W`
-(`bigOpenAddEquiv_bigRestrictHom_app`). -/
+/-- The morphism of $`\mathcal{O}_T`-modules $`h^* F \longrightarrow h^* G` induced by
+$`\psi : F^a \longrightarrow G^a` over an {lean}`S`-scheme $`(T, h)`: on sections over an open $`W`
+of {lean}`T` it is {lean}`ψ` on the {lean}`S`-scheme $`W`
+({forward}`bigOpenAddEquiv_bigRestrictHom_app`). -/
 noncomputable def bigRestrictHom : (pullback T.hom).obj F ⟶ (pullback T.hom).obj G :=
   transportHom ψ (fun M ↦ (pullback T.hom).obj M) (fun W ↦ Over.mk (W.ι ≫ T.hom))
     (fun M W ↦ bigOpenAddEquiv M T W) (fun hW ↦ Over.homMk (T.left.homOfLE hW) (by simp))
@@ -130,8 +146,8 @@ noncomputable def bigRestrictHom : (pullback T.hom).obj F ⟶ (pullback T.hom).o
       rw [bigPresheaf_map_apply, bigOpenAddEquiv_apply, bigOpenAddEquiv_apply]
       exact bigSectionsRestrict_homMk_homOfLE M T hW rfl rfl s
 
-/-- On sections over an open `W` of `T`, the restriction of `ψ` to `(T, h)` is `ψ` on the
-`S`-scheme `W`. -/
+/-- On sections over an open {lean}`W` of {lean}`T`, the restriction of {lean}`ψ` to $`(T, h)` is
+{lean}`ψ` on the {lean}`S`-scheme {lean}`W`. -/
 @[simp]
 lemma bigOpenAddEquiv_bigRestrictHom_app (W : T.left.Opens) (s : Γ((pullback T.hom).obj F, W)) :
     bigOpenAddEquiv G T W ((bigRestrictHom ψ T).app W s) =
@@ -140,7 +156,7 @@ lemma bigOpenAddEquiv_bigRestrictHom_app (W : T.left.Opens) (s : Γ((pullback T.
   exact apply_transportMap ψ (fun M ↦ (pullback T.hom).obj M) (fun W ↦ Over.mk (W.ι ≫ T.hom))
     (fun M W ↦ bigOpenAddEquiv M T W) W s
 
-/-- On global sections, the restriction of `ψ` to `(T, h)` is `ψ` on `(T, h)`. -/
+/-- On global sections, the restriction of {lean}`ψ` to $`(T, h)` is {lean}`ψ` on $`(T, h)`. -/
 @[simp]
 lemma bigRestrictHom_app_top (s : Γ((pullback T.hom).obj F, ⊤)) :
     (bigRestrictHom ψ T).app ⊤ s = ψ.app (op T) s := by
@@ -155,8 +171,9 @@ lemma bigRestrictHom_app_top (s : Γ((pullback T.hom).obj F, ⊤)) :
   rw [bigOpenAddEquiv_bigRestrictHom_app, ← e F s]
   exact (PresheafOfModules.naturality_apply ψ ι.op s).trans (e G _)
 
-/-- The restriction of `ψ` to `(T, h)` on the pullback of a section `s` of `F` over `U`: it is
-`ψ` applied to `s` on the `S`-scheme `U`, restricted to `h⁻¹ U`. -/
+/-- The restriction of {lean}`ψ` to $`(T, h)` on the pullback of a section {lean}`s` of {lean}`F`
+over {lean}`U`: it is {lean}`ψ` applied to {lean}`s` on the {lean}`S`-scheme {lean}`U`, restricted
+to $`h^{-1} U`. -/
 lemma bigOpenAddEquiv_bigRestrictHom_pullbackSections (U : S.Opens) (s : Γ(F, U)) :
     bigOpenAddEquiv G T (T.hom ⁻¹ᵁ U)
         ((bigRestrictHom ψ T).app (T.hom ⁻¹ᵁ U) (T.hom.pullbackSections F U s)) =
@@ -165,8 +182,9 @@ lemma bigOpenAddEquiv_bigRestrictHom_pullbackSections (U : S.Opens) (s : Γ(F, U
   rw [bigOpenAddEquiv_bigRestrictHom_app, bigOpenAddEquiv_pullbackSections, ← bigPresheaf_map_apply]
   exact PresheafOfModules.naturality_apply ψ _ _
 
-/-- If `ψ : F^a ⟶ G^a` agrees with `φ : F ⟶ G` on the open subschemes of `S`, then the
-restriction of `ψ` to an `S`-scheme `(T, h)` is the pullback `h^* φ`. -/
+/-- If $`\psi : F^a \longrightarrow G^a` agrees with $`\varphi : F \longrightarrow G` on the open
+subschemes of {lean}`S`, then the restriction of {lean}`ψ` to an {lean}`S`-scheme $`(T, h)` is the
+pullback $`h^* \varphi`. -/
 theorem bigRestrictHom_eq_pullback_map (φ : F ⟶ G)
     (h : ∀ (U : S.Opens) (s : Γ(F, U)),
       ψ.app (op (Over.mk U.ι)) (F.bigPresheafOpensAddEquiv U s) =
@@ -178,7 +196,8 @@ theorem bigRestrictHom_eq_pullback_map (φ : F ⟶ G)
 
 end Restrict
 
-/-- If `ψ : F^a ⟶ G^a` agrees with `φ : F ⟶ G` on the open subschemes of `S`, then `ψ = φ^a`. -/
+/-- If $`\psi : F^a \longrightarrow G^a` agrees with $`\varphi : F \longrightarrow G` on the open
+subschemes of {lean}`S`, then $`\psi = \varphi^a`. -/
 theorem bigPresheafFunctor_map_eq (φ : F ⟶ G)
     (h : ∀ (U : S.Opens) (s : Γ(F, U)),
       ψ.app (op (Over.mk U.ι)) (F.bigPresheafOpensAddEquiv U s) =
@@ -191,15 +210,16 @@ theorem bigPresheafFunctor_map_eq (φ : F ⟶ G)
 
 section OfHom
 
-/-- The morphism `F ⟶ G` induced by `ψ : F^a ⟶ G^a`: on sections over an open `U` of `S` it is
-`ψ` on the `S`-scheme `U` (`bigPresheafOpensAddEquiv_bigOfHom_app`). -/
+/-- The morphism $`F \longrightarrow G` induced by $`\psi : F^a \longrightarrow G^a`: on sections
+over an open $`U` of {lean}`S` it is {lean}`ψ` on the {lean}`S`-scheme $`U`
+({forward}`bigPresheafOpensAddEquiv_bigOfHom_app`). -/
 noncomputable def bigOfHom : F ⟶ G :=
   transportHom ψ (fun M ↦ M) (fun U ↦ Over.mk U.ι) bigPresheafOpensAddEquiv
     (fun hU ↦ Over.homMk (S.homOfLE hU) (by simp)) (fun U ↦ (U.ι.appLE U ⊤ (by simp)).hom)
     bigPresheafOpensAddEquiv_smul fun M _ _ hU s ↦ bigPresheaf_map_bigPresheafOpensAddEquiv M hU s
 
-/-- On sections over an open `U` of `S`, the morphism induced by `ψ` is `ψ` on the `S`-scheme
-`U`. -/
+/-- On sections over an open {lean}`U` of {lean}`S`, the morphism induced by {lean}`ψ` is {lean}`ψ`
+on the {lean}`S`-scheme {lean}`U`. -/
 @[simp]
 lemma bigPresheafOpensAddEquiv_bigOfHom_app (U : S.Opens) (s : Γ(F, U)) :
     G.bigPresheafOpensAddEquiv U ((bigOfHom ψ).app U s) =
@@ -207,18 +227,19 @@ lemma bigPresheafOpensAddEquiv_bigOfHom_app (U : S.Opens) (s : Γ(F, U)) :
   rw [bigOfHom, transportHom_app]
   exact apply_transportMap ψ (fun M ↦ M) (fun U ↦ Over.mk U.ι) bigPresheafOpensAddEquiv U s
 
-/-- **`(bigOfHom ψ)^a = ψ`.** Every `𝒪`-linear morphism `F^a ⟶ G^a` comes from a morphism of
-`𝒪_S`-modules. -/
+/-- *$`(\operatorname{bigOfHom}(\psi))^a = \psi`.* Every $`\mathcal{O}`-linear morphism
+$`F^a \longrightarrow G^a` comes from a morphism of $`\mathcal{O}_S`-modules. -/
 @[simp]
 theorem bigPresheafFunctor_map_bigOfHom : (bigPresheafFunctor S).map (bigOfHom ψ) = ψ :=
   bigPresheafFunctor_map_eq ψ _ fun U s ↦ (bigPresheafOpensAddEquiv_bigOfHom_app ψ U s).symm
 
-/-- The restriction of `ψ` to an `S`-scheme `(T, h)` is the pullback `h^* (bigOfHom ψ)`. -/
+/-- The restriction of {lean}`ψ` to an {lean}`S`-scheme $`(T, h)` is the pullback
+$`h^*` applied to {lean}`bigOfHom ψ`. -/
 theorem bigRestrictHom_eq_pullback_map_bigOfHom (T : Over S) :
     bigRestrictHom ψ T = (pullback T.hom).map (bigOfHom ψ) :=
   bigRestrictHom_eq_pullback_map ψ T _ fun U s ↦ (bigPresheafOpensAddEquiv_bigOfHom_app ψ U s).symm
 
-/-- The morphism induced by `φ^a` is `φ`. -/
+/-- The morphism induced by $`\varphi^a` is {lean}`φ`. -/
 @[simp]
 theorem bigOfHom_bigPresheafFunctor_map (φ : F ⟶ G) :
     bigOfHom ((bigPresheafFunctor S).map φ) = φ :=
@@ -232,8 +253,9 @@ end OfHom
 
 end Modules
 
-/-- **`F ↦ F^a` is fully faithful.** Morphisms of `𝒪_S`-modules `F ⟶ G` correspond to
-`𝒪`-linear morphisms `F^a ⟶ G^a` of presheaves of modules over the big structure sheaf. -/
+/-- *$`F \mapsto F^a` is fully faithful.* Morphisms of $`\mathcal{O}_S`-modules
+$`F \longrightarrow G` correspond to $`\mathcal{O}`-linear morphisms $`F^a \longrightarrow G^a` of
+presheaves of modules over the big structure sheaf. -/
 noncomputable def bigPresheafFunctorFullyFaithful (S : Scheme.{u}) :
     (bigPresheafFunctor S).FullyFaithful where
   preimage := Modules.bigOfHom
@@ -247,8 +269,9 @@ instance faithful_bigPresheafFunctor (S : Scheme.{u}) : (bigPresheafFunctor S).F
   (bigPresheafFunctorFullyFaithful S).faithful
 
 open TauCeti.AlgebraicGeometry in
-/-- **`F ↦ F^a` is fully faithful on quasi-coherent modules** (Stacks, Lemma 35.8.8 (0GN7)):
-morphisms of quasi-coherent `𝒪_S`-modules correspond to morphisms of the big-site modules. -/
+/-- *$`F \mapsto F^a` is fully faithful on quasi-coherent modules* (Stacks, Lemma 35.8.8 (0GN7)):
+morphisms of quasi-coherent $`\mathcal{O}_S`-modules correspond to morphisms of the big-site
+modules. -/
 @[stacks 0GN7 "Stated for the big fpqc site, whose modules are sheaves for every coarser topology
 (`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_of_le`)."]
 noncomputable def bigSheafFunctorFullyFaithful (S : Scheme.{u}) :

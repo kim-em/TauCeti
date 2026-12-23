@@ -9,20 +9,24 @@ public import TauCeti.AlgebraicGeometry.ProjectiveBundle.Classifying
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.QuotientOfMap.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.TautologicalLine
 public import TauCeti.AlgebraicGeometry.VectorBundle.Quasicoherent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible quotients pulled back from a projective bundle
 
-For a map to `P(E)` over a morphism `f`, the pullback of the tautological quotient
-is an invertible quotient of `f^* E`. The classifying map of a given quotient
-recovers that quotient with its map from `f^* E`.
+For a map to $`P(E)` over a morphism $`f`, the pullback of the tautological quotient
+is an invertible quotient of $`f^* E`. The classifying map of a given quotient
+recovers that quotient with its map from $`f^* E`.
 
 ## Main results
 
-* `projectiveBundle.pullback_universalQuotient_classifyingMap`: the universal quotient recovers the
-  given quotient after pullback and the canonical comparison with base change.
-* `projectiveBundle.pullback_tautologicalLineInclusion_classifyingMap`: the corresponding equation
-  for the dual quotient and the tautological line inclusion.
+* {forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.pullback_universalQuotient_classifyingMap)}`projectiveBundle.pullback_universalQuotient_classifyingMap`:
+  the universal quotient recovers the given quotient after pullback and the canonical comparison
+  with base change.
+* {forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.pullback_tautologicalLineInclusion_classifyingMap)}`projectiveBundle.pullback_tautologicalLineInclusion_classifyingMap`:
+  the corresponding equation for the dual quotient and the tautological line inclusion.
 
 ## References
 
@@ -48,7 +52,8 @@ section ClassifyingMap
 variable (f) (L : InvertibleSheaf T)
   (q : ((QuasicoherentSheaf.pullback f).obj E).obj ⟶ L.obj) [Epi q]
 
-/-- The pullback of `𝒪(1)` along the classifying map of `q : f^* E ⟶ L` is isomorphic to `L`. -/
+/-- The pullback of $`\mathcal{O}(1)` along the classifying map of $`q : f^* E \to L` is isomorphic
+to {lean}`L`. -/
 def classifyingMapTwistIso :
     (pullback (classifyingMap f E L q)).obj (twistingSheaf S E.obj 1).obj ≅ L.obj :=
   (pullbackCongr (classifyingMap_def f E L q)).app _ ≪≫

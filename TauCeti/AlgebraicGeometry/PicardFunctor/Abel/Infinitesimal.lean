@@ -7,10 +7,12 @@ module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Fppf
 
+set_option doc.verso true
+
 /-!
 # Abel–Jacobi classes over split thickenings
 
-For a split reduction `i ≫ p = 𝟙`, subtracting the Abel–Jacobi class of the constant
+For a split reduction $`i \gg p = 𝟙`, subtracting the Abel–Jacobi class of the constant
 lift of the reduced point gives a class in the kernel of reduction. The class is independent
 of the chosen base section and maps to the difference of the corresponding classes in the
 degree-zero Picard fppf sheaf.

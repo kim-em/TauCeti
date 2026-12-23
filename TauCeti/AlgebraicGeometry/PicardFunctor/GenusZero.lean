@@ -16,35 +16,46 @@ import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.PicardFunctor.ProjectiveLine.DegreeComponent
 import TauCeti.AlgebraicGeometry.Sites.Fppf.Covering
 import TauCeti.CategoryTheory.Sites.KernelPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree components of the genus-zero Picard sheaf, the period and the index
 
-Every integer labels a unique ground-field point of the relative Picard fppf sheaf
-of a smooth proper geometrically connected genus-zero curve.
-`picardSheafPointsDegreeEquivOfGenusZero` is the additive equivalence with `ℤ`
-given by degree at the algebraic closure.
-`picardSheafPointsDegreeEquivOfGenusZero_eq_iff` identifies its fibres with the
-degree components.
-On any test scheme, a component of prescribed fibre degree has at most one section
-(`subsingleton_relativePicardDegreeFppfSubfunctor_obj_of_genus_eq_zero`), by fppf descent
-from the projective line over a finite splitting field.
-The representation `relativePicardDegreeFppfSubfunctorRepresentableByOfGenusEqZero` assigns
-to each test scheme its unique section, the restriction of the corresponding ground-field class.
+Every integer labels a unique ground-field point of the relative Picard fppf sheaf of a smooth
+proper geometrically connected genus-zero curve.
+{forward (full := TauCeti.AlgebraicGeometry.picardSheafPointsDegreeEquivOfGenusZero)}`picardSheafPointsDegreeEquivOfGenusZero`
+is the additive equivalence with $`\mathbb{Z}` given by degree at the algebraic closure.
+{forward (full := TauCeti.AlgebraicGeometry.picardSheafPointsDegreeEquivOfGenusZero_eq_iff)}`picardSheafPointsDegreeEquivOfGenusZero_eq_iff`
+identifies its fibres with the degree components. On any test scheme, a component of prescribed
+fibre degree has at most one section
+({forward (full := AlgebraicGeometry.Scheme.subsingleton_relativePicardDegreeFppfSubfunctor_obj_of_genus_eq_zero)}`subsingleton_relativePicardDegreeFppfSubfunctor_obj_of_genus_eq_zero`),
+by fppf descent from the projective line over a finite splitting field. The representation
+{forward (full := AlgebraicGeometry.Scheme.relativePicardDegreeFppfSubfunctorRepresentableByOfGenusEqZero)}`relativePicardDegreeFppfSubfunctorRepresentableByOfGenusEqZero`
+assigns to each test scheme its unique section, the restriction of the corresponding ground-field
+class.
 
-The line-bundle classes `Pic(X) ⊆ Pic_{X/k}(k)` are the points whose degree is the degree of a
-line bundle on `X` (`picardSheafPoints.mem_range_ofLineBundleClass_iff_of_genus_eq_zero`). So
-`Pic(X) → Pic_{X/k}(k)` is surjective exactly when `X` has a rational point
-(`picardSheafPoints.ofLineBundleClass_surjective_iff_of_genus_eq_zero`). Without one, the
-line-bundle classes are the points of even degree, and the cokernel is `ℤ/2`
-(`picardSheafPointsQuotientRangeEquivZModTwoOfGenusZero`). For the pointless real conic,
-`Pic(X) = 2ℤ` inside `Pic_{X/ℝ}(ℝ) = ℤ`.
+The line-bundle classes $`\operatorname{Pic}(X) \subseteq \operatorname{Pic}_{X/k}(k)` are the
+points whose degree is the degree of a line bundle on $`X`
+({forward (full := TauCeti.AlgebraicGeometry.picardSheafPoints.mem_range_ofLineBundleClass_iff_of_genus_eq_zero)}`picardSheafPoints.mem_range_ofLineBundleClass_iff_of_genus_eq_zero`).
+So $`\operatorname{Pic}(X) \to \operatorname{Pic}_{X/k}(k)` is surjective exactly when $`X` has a
+rational point
+({forward (full := TauCeti.AlgebraicGeometry.picardSheafPoints.ofLineBundleClass_surjective_iff_of_genus_eq_zero)}`picardSheafPoints.ofLineBundleClass_surjective_iff_of_genus_eq_zero`).
+Without one, the line-bundle classes are the points of even degree, and the cokernel is
+$`\mathbb{Z}/2`
+({forward (full := TauCeti.AlgebraicGeometry.picardSheafPointsQuotientRangeEquivZModTwoOfGenusZero)}`picardSheafPointsQuotientRangeEquivZModTwoOfGenusZero`).
+For the pointless real conic, $`\operatorname{Pic}(X) = 2\mathbb{Z}` inside
+$`\operatorname{Pic}_{X/\mathbb{R}}(\mathbb{R}) = \mathbb{Z}`.
 
-The period of a genus-zero curve is one (`curvePeriod_eq_one_of_genus_eq_zero`), since `Pic¹_{X/k}`
-has a `k`-point. Its index divides two (`curveIndex_dvd_two_of_genus_eq_zero`), and is two exactly
-when `X` has no rational point (`curveIndex_eq_two_of_genus_eq_zero_of_no_section`,
-`curveIndex_eq_one_iff_exists_section_of_genus_eq_zero`). So the period of a curve can be strictly
-smaller than its index.
+The period of a genus-zero curve is one
+({forward (full := TauCeti.AlgebraicGeometry.curvePeriod_eq_one_of_genus_eq_zero)}`curvePeriod_eq_one_of_genus_eq_zero`),
+since $`\operatorname{Pic}^1_{X/k}` has a $`k`-point. Its index divides two
+({forward (full := TauCeti.AlgebraicGeometry.curveIndex_dvd_two_of_genus_eq_zero)}`curveIndex_dvd_two_of_genus_eq_zero`),
+and is two exactly when $`X` has no rational point
+({forward (full := TauCeti.AlgebraicGeometry.curveIndex_eq_two_of_genus_eq_zero_of_no_section)}`curveIndex_eq_two_of_genus_eq_zero_of_no_section`,
+{forward (full := TauCeti.AlgebraicGeometry.curveIndex_eq_one_iff_exists_section_of_genus_eq_zero)}`curveIndex_eq_one_iff_exists_section_of_genus_eq_zero`).
+So the period of a curve can be strictly smaller than its index.
 
 ## Proof outline
 
@@ -53,15 +64,15 @@ restrictions agree on the overlap by uniqueness in each degree component, and th
 condition descends the class. The same uniqueness theorem gives equality by degree at any
 field-valued point.
 
-The parity statements come from the degrees of line bundles on `X`: they are the even integers
-when `X` has no rational point, since the canonical class has degree `-2` and a class of degree
+The parity statements come from the degrees of line bundles on $`X`: they are the even integers
+when $`X` has no rational point, since the canonical class has degree $`-2` and a class of degree
 one gives a rational point. A line bundle of degree two has a nonzero section, whose zero divisor
 has degree two.
 
 ## References
 
 * The Stacks Project, Section 53.10 (Tag 0C6L), for curves of genus zero.
-* B. Poonen, M. Stoll, *The Cassels–Tate pairing on polarized abelian varieties*, Ann. of Math.
+* B. Poonen, M. Stoll, _The Cassels–Tate pairing on polarized abelian varieties_, Ann. of Math.
   150 (1999), Sections 2 and 8, for rational divisor classes, the period and the index.
 -/
 
@@ -128,7 +139,7 @@ variable [IsProper (X ↘ Spec (.of k))] [SmoothOfRelativeDimension 1 (X ↘ Spe
 private local instance genusZeroSmooth : Smooth f₀ := SmoothOfRelativeDimension.smooth 1 f₀
 
 /-- Two sections of the relative Picard sheaf of a smooth proper geometrically connected
-genus-zero curve over any test scheme are equal if both have degree `d`. -/
+genus-zero curve over any test scheme are equal if both have degree {lean}`d`. -/
 theorem eq_of_mem_relativePicardDegreeFppfSubfunctor_obj_of_genus_eq_zero
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
     (T : Over S₀) {d : ℤ}
@@ -256,7 +267,7 @@ theorem picardSheafPointsDegreeEquivOfGenusZero_apply
     picardSheafPointsDegreeEquivOfGenusZero hg a = groundFieldFiberDegree f₀ a :=
   groundFieldFiberDegreeHom_apply f₀ a
 
-/-- A point maps to `d` exactly when it lies in the degree-`d` component. -/
+/-- A point maps to {lean}`d` exactly when it lies in the degree-{lean}`d` component. -/
 theorem picardSheafPointsDegreeEquivOfGenusZero_eq_iff
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
     (a : picardSheafPoints f₀) (d : ℤ) :
@@ -266,9 +277,10 @@ theorem picardSheafPointsDegreeEquivOfGenusZero_eq_iff
 
 /-! ### Line-bundle classes among the ground-field points -/
 
-/-- **The ground-field points that are line-bundle classes.** On a smooth proper geometrically
-connected genus-zero curve `X` over `k`, a point of `Pic_{X/k}(k)` is the class of a line bundle on
-`X` exactly when its degree is the degree of some line bundle on `X`. -/
+/-- *The ground-field points that are line-bundle classes.* On a smooth proper geometrically
+connected genus-zero curve {lean}`X` over {lean}`k`, a point of $`\operatorname{Pic}_{X/k}(k)` is
+the class of a line bundle on {lean}`X` exactly when its degree is the degree of some line bundle on
+{lean}`X`. -/
 theorem picardSheafPoints.mem_range_ofLineBundleClass_iff_of_genus_eq_zero
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
     (a : picardSheafPoints f₀) :
@@ -283,9 +295,9 @@ theorem picardSheafPoints.mem_range_ofLineBundleClass_iff_of_genus_eq_zero
     rw [picardSheafPointsDegreeEquivOfGenusZero_apply,
       picardSheafPointsDegreeEquivOfGenusZero_apply, groundFieldFiberDegree_ofLineBundleClass, hb]
 
-/-- **A genus-zero curve has a rational point exactly when every rational divisor class is the
-class of a line bundle**: the homomorphism `Pic(X) → Pic_{X/k}(k)` is surjective if and only if
-`X` has a `k`-rational point. -/
+/-- *A genus-zero curve has a rational point exactly when every rational divisor class is the class
+of a line bundle*: the homomorphism $`\operatorname{Pic}(X) \to \operatorname{Pic}_{X/k}(k)` is
+surjective if and only if {lean}`X` has a {lean}`k`-rational point. -/
 theorem picardSheafPoints.ofLineBundleClass_surjective_iff_of_genus_eq_zero
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0) :
     Function.Surjective (picardSheafPoints.ofLineBundleClass f₀) ↔
@@ -301,10 +313,11 @@ theorem picardSheafPoints.ofLineBundleClass_surjective_iff_of_genus_eq_zero
     exact (mem_range_ofLineBundleClass_iff_of_genus_eq_zero hg a).2
       (LineBundleClass.eulerDegree_surjective_of_smooth_of_section hs _)
 
-/-- **Without a rational point, the line-bundle classes are the points of even degree.** On a
-smooth proper geometrically connected genus-zero curve `X` over `k` without a `k`-rational point,
-a point of `Pic_{X/k}(k)` is the class of a line bundle on `X` exactly when its degree is even. In
-particular the unique point of degree one is not the class of a line bundle. -/
+/-- *Without a rational point, the line-bundle classes are the points of even degree.* On a smooth
+proper geometrically connected genus-zero curve {lean}`X` over {lean}`k` without a
+{lean}`k`-rational point, a point of $`\operatorname{Pic}_{X/k}(k)` is the class of a line bundle on
+{lean}`X` exactly when its degree is even. In particular the unique point of degree one is not the
+class of a line bundle. -/
 theorem picardSheafPoints.mem_range_ofLineBundleClass_iff_even_of_genus_eq_zero_of_no_section
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
     (hs : ¬ ∃ s : S₀ ⟶ X, s ≫ f₀ = 𝟙 S₀) (a : picardSheafPoints f₀) :
@@ -339,10 +352,12 @@ private theorem ker_degreeModTwo
     picardSheafPoints.mem_range_ofLineBundleClass_iff_even_of_genus_eq_zero_of_no_section hg hs,
     even_iff_two_dvd, Nat.cast_ofNat]
 
-/-- **The cokernel of `Pic(X) → Pic_{X/k}(k)` for a genus-zero curve without a rational point is
-`ℤ/2`**, the class of a point being its degree modulo two. For the pointless real conic this is
-`Pic_{X/ℝ}(ℝ) / Pic(X) = ℤ / 2ℤ`. With a rational point the cokernel is trivial
-(`picardSheafPoints.ofLineBundleClass_surjective_iff_of_genus_eq_zero`). -/
+/-- *The cokernel of $`\operatorname{Pic}(X) \to \operatorname{Pic}_{X/k}(k)` for a genus-zero curve
+without a rational point is $`\mathbb{Z}/2`*, the class of a point being its degree modulo two. For
+the pointless real conic this is
+$`\operatorname{Pic}_{X/\mathbb{R}}(\mathbb{R}) / \operatorname{Pic}(X) = \mathbb{Z} / 2\mathbb{Z}`.
+With a rational point the cokernel is trivial
+({name}`picardSheafPoints.ofLineBundleClass_surjective_iff_of_genus_eq_zero`). -/
 noncomputable def picardSheafPointsQuotientRangeEquivZModTwoOfGenusZero
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
     (hs : ¬ ∃ s : S₀ ⟶ X, s ≫ f₀ = 𝟙 S₀) :
@@ -361,8 +376,8 @@ theorem picardSheafPointsQuotientRangeEquivZModTwoOfGenusZero_mk
 
 /-! ### The period and the index -/
 
-/-- **A genus-zero curve has period one**: `Pic¹_{X/k}` has a `k`-point, even when `X` has no
-rational point. -/
+/-- *A genus-zero curve has period one*: $`\operatorname{Pic}^1_{X/k}` has a {lean}`k`-point, even
+when {lean}`X` has no rational point. -/
 theorem curvePeriod_eq_one_of_genus_eq_zero
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0) :
     curvePeriod f₀ = 1 := by
@@ -370,8 +385,8 @@ theorem curvePeriod_eq_one_of_genus_eq_zero
   have h := (curvePeriod_dvd_iff f₀ (d := 1)).2 ⟨a, ha⟩
   exact Nat.dvd_one.mp (Int.natCast_dvd_natCast.mp h)
 
-/-- **A genus-zero curve has index dividing two**: it has an effective divisor of degree two over
-`k`, with or without a rational point. -/
+/-- *A genus-zero curve has index dividing two*: it has an effective divisor of degree two over
+{lean}`k`, with or without a rational point. -/
 theorem curveIndex_dvd_two_of_genus_eq_zero
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0) :
     curveIndex f₀ ∣ 2 := by
@@ -379,10 +394,10 @@ theorem curveIndex_dvd_two_of_genus_eq_zero
     Scheme.IdealSheafData.exists_isEffectiveCartier_finrank_eq_two_of_genus_eq_zero hg
   exact hd ▸ curveIndex_dvd_finrank_of_isEffectiveCartier f₀ hI
 
-/-- **A genus-zero curve without a rational point has index two**: every effective divisor over `k`
-has even degree, and some has degree two. Its period is one
-(`curvePeriod_eq_one_of_genus_eq_zero`), so the period of a curve can be strictly smaller than its
-index. -/
+/-- *A genus-zero curve without a rational point has index two*: every effective divisor over
+{lean}`k` has even degree, and some has degree two. Its period is one
+({name}`curvePeriod_eq_one_of_genus_eq_zero`), so the period of a curve can be strictly smaller than
+its index. -/
 theorem curveIndex_eq_two_of_genus_eq_zero_of_no_section
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0)
     (hs : ¬ ∃ s : S₀ ⟶ X, s ≫ f₀ = 𝟙 S₀) :
@@ -392,8 +407,8 @@ theorem curveIndex_eq_two_of_genus_eq_zero_of_no_section
   exact (Scheme.IdealSheafData.even_finrank_of_isEffectiveCartier_of_genus_eq_zero hg hs hI)
     |>.two_dvd
 
-/-- **A genus-zero curve has index one exactly when it has a rational point**; otherwise its index
-is two (`curveIndex_eq_two_of_genus_eq_zero_of_no_section`). -/
+/-- *A genus-zero curve has index one exactly when it has a rational point*; otherwise its index
+is two ({name}`curveIndex_eq_two_of_genus_eq_zero_of_no_section`). -/
 theorem curveIndex_eq_one_iff_exists_section_of_genus_eq_zero
     (hg : Module.finrank k (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1) = 0) :
     curveIndex f₀ = 1 ↔ ∃ s : S₀ ⟶ X, s ≫ f₀ = 𝟙 S₀ := by

@@ -8,6 +8,8 @@ module
 public import Mathlib.AlgebraicGeometry.Properties
 import TauCeti.Topology.Irreducible
 
+set_option doc.verso true
+
 /-!
 # Affine covers with dense total intersection
 
@@ -20,10 +22,11 @@ Such covers allow induction by adjoining one compactifiable affine open at a tim
 keeping a dense common open. The density here is topological; no reducedness or
 scheme-theoretic density is asserted.
 
-The neighbourhood construction takes an affine open around the given point avoiding
-the components not containing it, then adjoins disjoint affine neighbourhoods of the
-remaining generic points. Affineness of the disjoint union is supplied by Mathlib's
-`IsAffineOpen.iSup_of_disjoint` and `IsAffineOpen.sup_of_disjoint`.
+The neighbourhood construction takes an affine open around the given point avoiding the components
+not containing it, then adjoins disjoint affine neighbourhoods of the remaining generic points.
+Affineness of the disjoint union is supplied by Mathlib's
+{name (full := AlgebraicGeometry.IsAffineOpen.iSup_of_disjoint)}`IsAffineOpen.iSup_of_disjoint` and
+{name (full := AlgebraicGeometry.IsAffineOpen.sup_of_disjoint)}`IsAffineOpen.sup_of_disjoint`.
 
 ## References
 

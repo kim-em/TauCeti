@@ -10,15 +10,19 @@ public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.Stalk
 
 import TauCeti.RingTheory.AdicCompletion.LocalRing
 import TauCeti.RingTheory.RegularLocalRing.RingEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the analytic stalk at a classical point
 
-`TauCeti.AffinoidSubdomain.isRegularLocalRing_stalk_iff` characterizes regularity of the analytic
-stalk of a rigid affinoid by regularity of the algebraic localization. Thus the classical points
-with nonregular analytic stalks are exactly those in the algebraic nonregular locus. The comparison
-uses `TauCeti.AffinoidSubdomain.completionRingEquiv`, `RingEquiv.isRegularLocalRing_iff`, and
-`TauCeti.AdicCompletion.isRegularLocalRing_iff` and its maximal-ideal variant.
+{forward}`TauCeti.AffinoidSubdomain.isRegularLocalRing_stalk_iff` characterizes regularity of the
+analytic stalk of a rigid affinoid by regularity of the algebraic localization. Thus the classical
+points with nonregular analytic stalks are exactly those in the algebraic nonregular locus. The
+comparison uses {name}`TauCeti.AffinoidSubdomain.completionRingEquiv`,
+{name}`RingEquiv.isRegularLocalRing_iff`, and {name}`TauCeti.AdicCompletion.isRegularLocalRing_iff`
+and its maximal-ideal variant.
 -/
 
 public section
@@ -26,7 +30,7 @@ public section
 namespace TauCeti.AffinoidSubdomain
 
 /-- At a classical point of a rigid affinoid, the analytic stalk is regular if and only if
-the algebraic localization is regular. See Conrad, *Irreducible components of rigid spaces*,
+the algebraic localization is regular. See Conrad, _Irreducible components of rigid spaces_,
 §1.2. -/
 @[simp]
 theorem isRegularLocalRing_stalk_iff (K : Type*) [NontriviallyNormedField K]

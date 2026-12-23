@@ -8,52 +8,61 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
 public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Veronese
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.FiniteSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective spectrum of a Veronese subalgebra
 
-Let `A = ⨁ₙ 𝒜 n` be an `ℕ`-graded commutative `R`-algebra and `d ≠ 0`. The Veronese subalgebra
-`A^{(d)} = ⨁ₖ 𝒜 (d k)` has the same projective spectrum as `A`:
+Let $`A = \bigoplus_n \mathcal{A}(n)` be an $`\mathbb{N}`-graded commutative $`R`-algebra and
+$`d \ne 0`. The Veronese subalgebra $`A^{(d)} = \bigoplus_k \mathcal{A}(d k)` has the same
+projective spectrum as $`A`:
 
-`Proj A^{(d)} ≅ Proj A`.
+$`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A`.
 
-Both schemes are covered by the standard charts of the homogeneous elements `f ∈ 𝒜 (d k)`,
-`k > 0`: for `Proj A^{(d)}` these are all its standard charts, and for `Proj A` they suffice
-because `D₊(a) = D₊(aᵈ)`. On such a chart the isomorphism is `Spec` of the identification
-`A_{(f)} ≅ A^{(d)}_{(f)}` of homogeneous localizations, and these chart isomorphisms are
-compatible with the transitions between charts.
+Both schemes are covered by the standard charts of the homogeneous elements
+$`f \in \mathcal{A}(d k)`, $`k > 0`: for $`\operatorname{Proj} A^{(d)}` these are all its standard
+charts, and for $`\operatorname{Proj} A` they suffice because $`D_+(a) = D_+(a^d)`. On such a chart
+the isomorphism is $`\operatorname{Spec}` of the identification $`A_{(f)} \cong A^{(d)}_{(f)}` of
+homogeneous localizations, and these chart isomorphisms are compatible with the transitions between
+charts.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Proj.veroneseIso`: the isomorphism `Proj A^{(d)} ≅ Proj A`.
+* {forward}`AlgebraicGeometry.Proj.veroneseIso`: the isomorphism
+  $`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A`.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.iSup_basicOpen_veronese_eq_top`: the standard opens `D₊(f)` with
-  `f ∈ 𝒜 (d k)`, `k > 0`, cover `Proj A`.
-* `AlgebraicGeometry.Proj.awayι_veroneseIso_hom` and
-  `AlgebraicGeometry.Proj.awayι_veroneseIso_inv`: on the standard chart of `f ∈ 𝒜 (d k)`,
-  `k > 0`, the isomorphism and its inverse are `Spec` of the chart isomorphisms
-  `A_{(f)} ≃ A^{(d)}_{(f)}` and `A^{(d)}_{(f)} ≃ A_{(f)}` respectively.
-* `AlgebraicGeometry.Proj.veroneseIso_hom_preimage_basicOpen` and
-  `AlgebraicGeometry.Proj.veroneseIso_inv_preimage_basicOpen`: the isomorphism identifies the
-  standard opens `D₊(f)` of `Proj A^{(d)}` and `Proj A`, for every `f ∈ A^{(d)}`.
-* `AlgebraicGeometry.Proj.mem_asHomogeneousIdeal_veroneseIso_inv` and
-  `AlgebraicGeometry.Proj.toIdeal_asHomogeneousIdeal_veroneseIso_inv`: the point of `Proj A^{(d)}`
-  corresponding to a point of `Proj A` is the contraction of its homogeneous prime ideal to
-  `A^{(d)}`.
-* `AlgebraicGeometry.Proj.map_veroneseMap_comp_veroneseIso_hom` and
-  `AlgebraicGeometry.Proj.map_comp_veroneseIso_inv`: the isomorphism is natural in graded ring
-  homomorphisms, through `Proj.map`.
-* `AlgebraicGeometry.Proj.veroneseIso_hom_toSpecZero`,
-  `AlgebraicGeometry.Proj.veroneseIso_inv_toSpecZero` and
-  `AlgebraicGeometry.Proj.veroneseIso_hom_toSpecCoeff`: the isomorphism lies over
-  `Spec A₀ ≅ Spec A^{(d)}_0`, the degree-zero parts being identified, and over `Spec R`.
+* {forward}`AlgebraicGeometry.Proj.iSup_basicOpen_veronese_eq_top`: the standard opens $`D_+(f)`
+  with $`f \in \mathcal{A}(d k)`, $`k > 0`, cover $`\operatorname{Proj} A`.
+* {forward}`AlgebraicGeometry.Proj.awayι_veroneseIso_hom` and
+  {forward}`AlgebraicGeometry.Proj.awayι_veroneseIso_inv`: on the standard chart of
+  $`f \in \mathcal{A}(d k)`, $`k > 0`, the isomorphism and its inverse are $`\operatorname{Spec}` of
+  the chart isomorphisms $`A_{(f)} \simeq A^{(d)}_{(f)}` and $`A^{(d)}_{(f)} \simeq A_{(f)}`
+  respectively.
+* {forward}`AlgebraicGeometry.Proj.veroneseIso_hom_preimage_basicOpen` and
+  {forward}`AlgebraicGeometry.Proj.veroneseIso_inv_preimage_basicOpen`: the isomorphism identifies
+  the standard opens $`D_+(f)` of $`\operatorname{Proj} A^{(d)}` and $`\operatorname{Proj} A`, for
+  every $`f \in A^{(d)}`.
+* {forward}`AlgebraicGeometry.Proj.mem_asHomogeneousIdeal_veroneseIso_inv` and
+  {forward}`AlgebraicGeometry.Proj.toIdeal_asHomogeneousIdeal_veroneseIso_inv`: the point of
+  $`\operatorname{Proj} A^{(d)}` corresponding to a point of $`\operatorname{Proj} A` is the
+  contraction of its homogeneous prime ideal to $`A^{(d)}`.
+* {forward}`AlgebraicGeometry.Proj.map_veroneseMap_comp_veroneseIso_hom` and
+  {forward}`AlgebraicGeometry.Proj.map_comp_veroneseIso_inv`: the isomorphism is natural in graded
+  ring homomorphisms, through {name (full := AlgebraicGeometry.Proj.map)}`Proj.map`.
+* {forward}`AlgebraicGeometry.Proj.veroneseIso_hom_toSpecZero`,
+  {forward}`AlgebraicGeometry.Proj.veroneseIso_inv_toSpecZero` and
+  {forward}`AlgebraicGeometry.Proj.veroneseIso_hom_toSpecCoeff`: the isomorphism lies over
+  $`\operatorname{Spec} A_0 \cong \operatorname{Spec} A^{(d)}_0`, the degree-zero parts being
+  identified, and over $`\operatorname{Spec} R`.
 
 ## References
 
 * [The Stacks Project, Lemma 27.11.8 (0B5J)](https://stacks.math.columbia.edu/tag/0B5J)
-* A. Grothendieck, *Éléments de géométrie algébrique II*, Publ. Math. IHÉS 8 (1961), §2.4.7.
+* A. Grothendieck, _Éléments de géométrie algébrique II_, Publ. Math. IHÉS 8 (1961), §2.4.7.
 -/
 
 public section
@@ -69,7 +78,8 @@ section
 variable {R : Type*} {A : Type u} [CommRing R] [CommRing A] [Algebra R A]
   (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜] (d : ℕ)
 
-/-- The standard opens `D₊(f)` of `Proj A` with `f ∈ 𝒜 (d k)`, `k > 0`, cover `Proj A`. -/
+/-- The standard opens $`D_+(f)` of $`\operatorname{Proj} A` with $`f \in \mathcal{A}(d k)`,
+$`k > 0`, cover $`\operatorname{Proj} A`. -/
 theorem iSup_basicOpen_veronese_eq_top :
     ⨆ i : Σ k : ℕ+, veroneseGrading 𝒜 d k, basicOpen 𝒜 ((i.2 : veronese 𝒜 d) : A) = ⊤ := by
   refine top_le_iff.mp fun x _ ↦ TopologicalSpace.Opens.mem_iSup.mpr ?_
@@ -83,9 +93,10 @@ theorem iSup_basicOpen_veronese_eq_top :
 
 variable [NeZero d]
 
-/-- The affine open cover of `Proj A` by the standard charts `Spec A_{(f)}` with `f ∈ 𝒜 (d k)`,
-`k > 0`. It is indexed like the standard affine open cover of `Proj A^{(d)}`
-(`AlgebraicGeometry.Proj.affineOpenCover`). -/
+/-- The affine open cover of $`\operatorname{Proj} A` by the standard charts
+$`\operatorname{Spec} A_{(f)}` with $`f \in \mathcal{A}(d k)`, $`k > 0`. It is indexed like the
+standard affine open cover of $`\operatorname{Proj} A^{(d)}`
+({name}`AlgebraicGeometry.Proj.affineOpenCover`). -/
 private noncomputable def veroneseAffineOpenCover : (Proj 𝒜).AffineOpenCover where
   I₀ := Σ k : ℕ+, veroneseGrading 𝒜 d k
   X i := .of (Away 𝒜 ((i.2 : veronese 𝒜 d) : A))
@@ -97,16 +108,18 @@ private noncomputable def veroneseAffineOpenCover : (Proj 𝒜).AffineOpenCover 
     exact (TopologicalSpace.Opens.mem_iSup.mp
       ((iSup_basicOpen_veronese_eq_top 𝒜 d).ge (Set.mem_univ x))).choose_spec
 
-/-- The morphism `Spec A^{(d)}_{(f)} ≅ Spec A_{(f)} ⟶ Proj A` on the chart of `f ∈ 𝒜 (d k)`,
-`k > 0`. -/
+/-- The morphism
+$`\operatorname{Spec} A^{(d)}_{(f)} \cong \operatorname{Spec} A_{(f)} \longrightarrow \operatorname{Proj} A`
+on the chart of $`f \in \mathcal{A}(d k)`, $`k > 0`. -/
 private noncomputable def toProjChart {f : veronese 𝒜 d} {k : ℕ}
     (hf : f ∈ veroneseGrading 𝒜 d k) (hk : 0 < k) :
     Spec (.of (Away (veroneseGrading 𝒜 d) f)) ⟶ Proj 𝒜 :=
   Spec.map (CommRingCat.ofHom (awayVeroneseEquiv f).symm.toRingHom) ≫
     awayι 𝒜 _ (mem_veroneseGrading.1 hf) (Nat.mul_pos (NeZero.pos d) hk)
 
-/-- The morphism `Spec A_{(f)} ≅ Spec A^{(d)}_{(f)} ⟶ Proj A^{(d)}` on the chart of
-`f ∈ 𝒜 (d k)`, `k > 0`. -/
+/-- The morphism
+$`\operatorname{Spec} A_{(f)} \cong \operatorname{Spec} A^{(d)}_{(f)} \longrightarrow \operatorname{Proj} A^{(d)}`
+on the chart of $`f \in \mathcal{A}(d k)`, $`k > 0`. -/
 private noncomputable def fromProjChart {f : veronese 𝒜 d} {k : ℕ}
     (hf : f ∈ veroneseGrading 𝒜 d k) (hk : 0 < k) :
     Spec (.of (Away 𝒜 (f : A))) ⟶ Proj (veroneseGrading 𝒜 d) :=
@@ -143,7 +156,8 @@ private theorem SpecMap_awayMap_fromProjChart {f g x : veronese 𝒜 d} {k k' : 
   rw [fromProjChart, fromProjChart, ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp, ← this,
     CommRingCat.ofHom_comp, Spec.map_comp_assoc, SpecMap_awayMap_awayι]
 
-/-- The morphism `Proj A^{(d)} ⟶ Proj A`, glued from the chart morphisms `toProjChart`. -/
+/-- The morphism $`\operatorname{Proj} A^{(d)} \longrightarrow \operatorname{Proj} A`, glued from
+the chart morphisms {name}`toProjChart`. -/
 private noncomputable def veroneseToProj : Proj (veroneseGrading 𝒜 d) ⟶ Proj 𝒜 :=
   (affineOpenCover (veroneseGrading 𝒜 d)).openCover.glueMorphisms
     (fun i : Σ k : ℕ+, veroneseGrading 𝒜 d k ↦ toProjChart 𝒜 d i.2.property i.1.pos)
@@ -154,7 +168,8 @@ private noncomputable def veroneseToProj : Proj (veroneseGrading 𝒜 d) ⟶ Pro
           .trans (by congr 1; exact add_comm _ _)
             (SpecMap_awayMap_toProjChart 𝒜 d j.2.property j.1.pos i.2.property (mul_comm _ _)).symm
 
-/-- The morphism `Proj A ⟶ Proj A^{(d)}`, glued from the chart morphisms `fromProjChart`. -/
+/-- The morphism $`\operatorname{Proj} A \longrightarrow \operatorname{Proj} A^{(d)}`, glued from
+the chart morphisms {name}`fromProjChart`. -/
 private noncomputable def projToVeronese : Proj 𝒜 ⟶ Proj (veroneseGrading 𝒜 d) :=
   (veroneseAffineOpenCover 𝒜 d).openCover.glueMorphisms
     (fun i : Σ k : ℕ+, veroneseGrading 𝒜 d k ↦ fromProjChart 𝒜 d i.2.property i.1.pos)
@@ -200,10 +215,12 @@ private theorem awayι_projToVeronese_veroneseToProj {f : veronese 𝒜 d} {k : 
   exact (Scheme.Spec.mapIso (awayVeroneseEquiv f).toRingEquiv.toCommRingCatIso.op).hom_inv_id_assoc
     _
 
-/-- **The projective spectrum of a Veronese subalgebra.** For `d ≠ 0`, the projective spectra of
-`A^{(d)} = ⨁ₖ 𝒜 (d k)` and of `A` are isomorphic. On the chart of `f ∈ 𝒜 (d k)`, `k > 0`, it is
-`Spec` of the inverse `A_{(f)} ≃ A^{(d)}_{(f)}` of the isomorphism of homogeneous localizations
-`TauCeti.GradedAlgebra.awayVeroneseEquiv` (`AlgebraicGeometry.Proj.awayι_veroneseIso_hom`). -/
+/-- *The projective spectrum of a Veronese subalgebra.* For $`d \ne 0`, the projective spectra of
+$`A^{(d)} = \bigoplus_k \mathcal{A}(d k)` and of {lean}`A` are isomorphic. On the chart of
+$`f \in \mathcal{A}(d k)`, $`k > 0`, it is {name}`Spec` of the inverse
+$`A_{(f)} \simeq A^{(d)}_{(f)}` of the isomorphism of homogeneous localizations
+{name}`TauCeti.GradedAlgebra.awayVeroneseEquiv`
+({forward}`AlgebraicGeometry.Proj.awayι_veroneseIso_hom`). -/
 noncomputable def veroneseIso : Proj (veroneseGrading 𝒜 d) ≅ Proj 𝒜 where
   hom := veroneseToProj 𝒜 d
   inv := projToVeronese 𝒜 d
@@ -212,8 +229,9 @@ noncomputable def veroneseIso : Proj (veroneseGrading 𝒜 d) ≅ Proj 𝒜 wher
   inv_hom_id := (veroneseAffineOpenCover 𝒜 d).openCover.hom_ext _ _ fun i ↦
     (awayι_projToVeronese_veroneseToProj 𝒜 d i.2.property i.1.pos).trans (Category.comp_id _).symm
 
-/-- On the standard chart of `f ∈ 𝒜 (d k)`, `k > 0`, the isomorphism
-`Proj A^{(d)} ≅ Proj A` is `Spec` of the inverse chart isomorphism `A_{(f)} ≃ A^{(d)}_{(f)}`. -/
+/-- On the standard chart of $`f \in \mathcal{A}(d k)`, $`k > 0`, the isomorphism
+$`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A` is {name}`Spec` of the inverse chart
+isomorphism $`A_{(f)} \simeq A^{(d)}_{(f)}`. -/
 @[reassoc]
 theorem awayι_veroneseIso_hom {f : veronese 𝒜 d} {k : ℕ} (hf : f ∈ veroneseGrading 𝒜 d k)
     (hk : 0 < k) :
@@ -222,8 +240,9 @@ theorem awayι_veroneseIso_hom {f : veronese 𝒜 d} {k : ℕ} (hf : f ∈ veron
         awayι 𝒜 (f : A) (mem_veroneseGrading.1 hf) (Nat.mul_pos (NeZero.pos d) hk) :=
   awayι_veroneseToProj 𝒜 d hf hk
 
-/-- On the standard chart of `f ∈ 𝒜 (d k)`, `k > 0`, the isomorphism
-`Proj A ≅ Proj A^{(d)}` is `Spec` of the chart isomorphism `A^{(d)}_{(f)} ≃ A_{(f)}`. -/
+/-- On the standard chart of $`f \in \mathcal{A}(d k)`, $`k > 0`, the isomorphism
+$`\operatorname{Proj} A \cong \operatorname{Proj} A^{(d)}` is {name}`Spec` of the chart isomorphism
+$`A^{(d)}_{(f)} \simeq A_{(f)}`. -/
 @[reassoc]
 theorem awayι_veroneseIso_inv {f : veronese 𝒜 d} {k : ℕ} (hf : f ∈ veroneseGrading 𝒜 d k)
     (hk : 0 < k) :
@@ -264,8 +283,8 @@ private theorem veroneseIso_hom_preimage_basicOpen_of_mem {f : veronese 𝒜 d} 
     TopologicalSpace.Opens.mem_inf, eq_iff_iff] at this
   tauto
 
-/-- The isomorphism `Proj A^{(d)} ≅ Proj A` identifies the standard opens `D₊(f)` of
-`Proj A^{(d)}` and `Proj A`. -/
+/-- The isomorphism $`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A` identifies the
+standard opens $`D_+(f)` of $`\operatorname{Proj} A^{(d)}` and $`\operatorname{Proj} A`. -/
 @[simp]
 theorem veroneseIso_hom_preimage_basicOpen (f : veronese 𝒜 d) :
     (veroneseIso 𝒜 d).hom ⁻¹ᵁ basicOpen 𝒜 (f : A) = basicOpen (veroneseGrading 𝒜 d) f := by
@@ -283,8 +302,8 @@ theorem veroneseIso_hom_preimage_basicOpen (f : veronese 𝒜 d) :
   · rw [GradedRing.proj_apply, GradedRing.proj_apply, ← coe_decompose_veroneseGrading,
       veroneseIso_hom_preimage_basicOpen_of_mem 𝒜 d (SetLike.coe_mem _)]
 
-/-- The inverse isomorphism `Proj A ≅ Proj A^{(d)}` identifies the standard opens `D₊(f)` of
-`Proj A^{(d)}` and `Proj A`. -/
+/-- The inverse isomorphism $`\operatorname{Proj} A \cong \operatorname{Proj} A^{(d)}` identifies
+the standard opens $`D_+(f)` of $`\operatorname{Proj} A^{(d)}` and $`\operatorname{Proj} A`. -/
 @[simp]
 theorem veroneseIso_inv_preimage_basicOpen (f : veronese 𝒜 d) :
     (veroneseIso 𝒜 d).inv ⁻¹ᵁ basicOpen (veroneseGrading 𝒜 d) f = basicOpen 𝒜 (f : A) := by
@@ -292,7 +311,7 @@ theorem veroneseIso_inv_preimage_basicOpen (f : veronese 𝒜 d) :
     Scheme.Hom.id_preimage]
 
 /-- On a positive-degree chart, pullback along the inverse Veronese isomorphism on
-`Proj` is the canonical inclusion on homogeneous fractions (Stacks, Lemma 27.11.8). -/
+{name}`Proj` is the canonical inclusion on homogeneous fractions (Stacks, Lemma 27.11.8). -/
 @[reassoc]
 theorem basicOpenIsoAway_hom_comp_veroneseIso_inv_appLE {f : veronese 𝒜 d} {k : ℕ}
     (hf : f ∈ veroneseGrading 𝒜 d k) (hk : 0 < k) :
@@ -325,8 +344,9 @@ theorem basicOpenIsoAway_hom_comp_veroneseIso_inv_appLE {f : veronese 𝒜 d} {k
   simpa only [e, e', basicOpenIsoSpec_hom, basicOpenToSpec, Category.assoc] using
     e'.eq_comp_inv.mp hres
 
-/-- An element `f` of `A^{(d)}` lies in the homogeneous prime ideal of the point of
-`Proj A^{(d)}` corresponding to a point `x` of `Proj A` if and only if it lies in that of `x`. -/
+/-- An element {lean}`f` of $`A^{(d)}` lies in the homogeneous prime ideal of the point of
+$`\operatorname{Proj} A^{(d)}` corresponding to a point {lean}`x` of $`\operatorname{Proj} A` if and
+only if it lies in that of {lean}`x`. -/
 @[simp]
 theorem mem_asHomogeneousIdeal_veroneseIso_inv (x : Proj 𝒜) (f : veronese 𝒜 d) :
     f ∈ ((veroneseIso 𝒜 d).inv x).asHomogeneousIdeal ↔ (f : A) ∈ x.asHomogeneousIdeal := by
@@ -334,8 +354,9 @@ theorem mem_asHomogeneousIdeal_veroneseIso_inv (x : Proj 𝒜) (f : veronese �
   rw [Scheme.Hom.mem_preimage, mem_basicOpen, mem_basicOpen] at this
   exact not_iff_not.mp this
 
-/-- The homogeneous prime ideal of the point of `Proj A^{(d)}` corresponding to a point `x` of
-`Proj A` is the contraction of that of `x` to `A^{(d)}`. -/
+/-- The homogeneous prime ideal of the point of $`\operatorname{Proj} A^{(d)}` corresponding to a
+point {lean}`x` of $`\operatorname{Proj} A` is the contraction of that of {lean}`x` to $`A^{(d)}`.
+-/
 theorem toIdeal_asHomogeneousIdeal_veroneseIso_inv (x : Proj 𝒜) :
     ((veroneseIso 𝒜 d).inv x).asHomogeneousIdeal.toIdeal =
       x.asHomogeneousIdeal.toIdeal.comap (veronese 𝒜 d).val :=
@@ -404,8 +425,9 @@ theorem val_veroneseIso_inv_appLE_apply
     (Submonoid.powers_le_comap_powers (veronese 𝒜 d).val.toRingHom f)
     (Submonoid.powers_le.mpr hxmem) z.val
 
-/-- An element `f` of `A^{(d)}` lies in the homogeneous prime ideal of the point of `Proj A`
-corresponding to a point `y` of `Proj A^{(d)}` if and only if it lies in that of `y`. -/
+/-- An element {lean}`f` of $`A^{(d)}` lies in the homogeneous prime ideal of the point of
+$`\operatorname{Proj} A` corresponding to a point {lean}`y` of $`\operatorname{Proj} A^{(d)}` if and
+only if it lies in that of {lean}`y`. -/
 @[simp]
 theorem coe_mem_asHomogeneousIdeal_veroneseIso_hom (y : Proj (veroneseGrading 𝒜 d))
     (f : veronese 𝒜 d) :
@@ -419,8 +441,9 @@ section Map
 variable {𝒜} {R' : Type*} {B : Type u} [CommRing R'] [CommRing B] [Algebra R' B]
   {ℬ : ℕ → Submodule R' B} [GradedAlgebra ℬ]
 
-/-- The isomorphism `Proj A^{(d)} ≅ Proj A` is natural with respect to `Proj.map`, for graded ring
-homomorphisms `f : A → B` with `ℬ₊ ≤ 𝒜₊.map f`. -/
+/-- The isomorphism $`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A` is natural with
+respect to {name}`Proj.map`, for graded ring homomorphisms $`f : A \to B` with
+{lean}`HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f`. -/
 @[reassoc]
 theorem map_veroneseMap_comp_veroneseIso_hom (f : 𝒜 →+*ᵍ ℬ)
     (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f) :
@@ -444,8 +467,10 @@ theorem map_veroneseMap_comp_veroneseIso_hom (f : 𝒜 →+*ᵍ ℬ)
   exact (mapAffineOpenCover _ (irrelevant_le_map_veroneseMap d f hf)).openCover.hom_ext _ _
     fun i ↦ this _ _ i.2.property i.1.pos
 
-/-- The inverse isomorphism `Proj A ≅ Proj A^{(d)}` is natural with respect to `Proj.map`, for
-graded ring homomorphisms `f : A → B` with `ℬ₊ ≤ 𝒜₊.map f`. -/
+/-- The inverse isomorphism $`\operatorname{Proj} A \cong \operatorname{Proj} A^{(d)}` is natural
+with respect to {name}`Proj.map`, for graded ring homomorphisms $`f : A \to B` with
+{lean}`HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f`.
+-/
 @[reassoc]
 theorem map_comp_veroneseIso_inv (f : 𝒜 →+*ᵍ ℬ)
     (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f) :
@@ -455,8 +480,8 @@ theorem map_comp_veroneseIso_inv (f : 𝒜 →+*ᵍ ℬ)
 
 end Map
 
-/-- The isomorphism `Proj A^{(d)} ≅ Proj A` lies over `Spec` of the identification
-`A_0 ≃ A^{(d)}_0` of the degree-zero parts. -/
+/-- The isomorphism $`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A` lies over
+{name}`Spec` of the identification $`A_0 \simeq A^{(d)}_0` of the degree-zero parts. -/
 @[reassoc (attr := simp)]
 theorem veroneseIso_hom_toSpecZero :
     (veroneseIso 𝒜 d).hom ≫ toSpecZero 𝒜 = toSpecZero (veroneseGrading 𝒜 d) ≫
@@ -472,8 +497,8 @@ theorem veroneseIso_hom_toSpecZero :
   exact (affineOpenCover (veroneseGrading 𝒜 d)).openCover.hom_ext _ _ fun i ↦
     this _ _ i.2.property i.1.pos
 
-/-- The inverse isomorphism `Proj A ≅ Proj A^{(d)}` lies over `Spec` of the identification
-`A^{(d)}_0 ≃ A_0` of the degree-zero parts. -/
+/-- The inverse isomorphism $`\operatorname{Proj} A \cong \operatorname{Proj} A^{(d)}` lies over
+{name}`Spec` of the identification $`A^{(d)}_0 \simeq A_0` of the degree-zero parts. -/
 @[reassoc (attr := simp)]
 theorem veroneseIso_inv_toSpecZero :
     (veroneseIso 𝒜 d).inv ≫ toSpecZero (veroneseGrading 𝒜 d) = toSpecZero 𝒜 ≫
@@ -487,8 +512,8 @@ end
 variable {R A : Type u} [CommRing R] [CommRing A] [Algebra R A]
   (𝒜 : ℕ → Submodule R A) [GradedAlgebra 𝒜] (d : ℕ) [NeZero d]
 
-/-- The isomorphism `Proj A^{(d)} ≅ Proj A` lies over the coefficient ring: it commutes with the
-structure morphisms to `Spec R`. -/
+/-- The isomorphism $`\operatorname{Proj} A^{(d)} \cong \operatorname{Proj} A` lies over the
+coefficient ring: it commutes with the structure morphisms to $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem veroneseIso_hom_toSpecCoeff :
     (veroneseIso 𝒜 d).hom ≫ toSpecCoeff 𝒜 = toSpecCoeff (veroneseGrading 𝒜 d) := by
@@ -498,7 +523,8 @@ theorem veroneseIso_hom_toSpecCoeff :
   ext r
   simp
 
-/-- The inverse isomorphism `Proj A ≅ Proj A^{(d)}` lies over the coefficient ring. -/
+/-- The inverse isomorphism $`\operatorname{Proj} A \cong \operatorname{Proj} A^{(d)}` lies over the
+coefficient ring. -/
 @[reassoc (attr := simp)]
 theorem veroneseIso_inv_toSpecCoeff :
     (veroneseIso 𝒜 d).inv ≫ toSpecCoeff (veroneseGrading 𝒜 d) = toSpecCoeff 𝒜 := by

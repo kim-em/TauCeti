@@ -9,11 +9,13 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.Affine.SourceTopology
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback
 public import TauCeti.CategoryTheory.Sites.Pullback.Restriction
 
+set_option doc.verso true
+
 /-!
 # Restricting étale sheaf pullback to affine sources
 
 Affine base change commutes with the inclusion of the affine subsite. The comparison
-`CategoryTheory.Iso.restrictPullbackIso` for this square therefore identifies
+{name}`CategoryTheory.Iso.restrictPullbackIso` for this square therefore identifies
 inverse image on affine étale objects with the restriction of inverse image on the small étale
 site.
 
@@ -42,9 +44,10 @@ variable [(f.smallEtalePushforward A).IsRightAdjoint]
 
 /-- The square of small étale and affine-source sheaf inverse images commutes up to
 a natural isomorphism for an affine morphism. This is
-`CategoryTheory.Iso.restrictPullbackIso` at the commuting square
-`affineEtaleSourceBaseChangeCompιIso`, so its section lemmas
-`CategoryTheory.Iso.restrictPullbackIso_hom_app` and `_inv_app` apply. -/
+{name}`CategoryTheory.Iso.restrictPullbackIso` at the commuting square
+{name}`affineEtaleSourceBaseChangeCompιIso`, so its section lemmas
+{name}`CategoryTheory.Iso.restrictPullbackIso_hom_app` and
+{name}`CategoryTheory.Iso.restrictPullbackIso_inv_app` apply. -/
 noncomputable abbrev affineEtaleSourceRestrictPullbackIso :
     haveI := f.affineEtaleSourceBaseChangeCompιIso.isRightAdjoint_sheafPushforwardContinuous A
       Y.affineEtaleSourceTopology Y.smallEtaleTopology X.affineEtaleSourceTopology

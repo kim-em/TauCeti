@@ -9,50 +9,64 @@ public import TauCeti.AlgebraicGeometry.RelativeSpec.Counit
 public import TauCeti.AlgebraicGeometry.RelativeSpec.PullbackAlgebra
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Unit
 public import TauCeti.AlgebraicGeometry.Sites.SmallAffineZariski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The universal property of relative Spec
 
-Let `A` be a quasi-coherent commutative algebra on a scheme `X` and let `q : T ⟶ X` be an
-arbitrary scheme over `X`. Morphisms `T ⟶ Spec_X A` over `X` correspond to morphisms of
-`𝒪_X`-algebras `A ⟶ q_* 𝒪_T` (`CommMon.relativeSpecHomEquiv`). This is the functor-of-points
-description of relative Spec; no affineness, quasi-compactness or separation hypothesis on `q` is
-needed.
+Let $`A` be a quasi-coherent commutative algebra on a scheme $`X` and let $`q : T \longrightarrow X`
+be an arbitrary scheme over $`X`. Morphisms $`T \longrightarrow \operatorname{Spec}_X A` over $`X`
+correspond to morphisms of $`\mathcal{O}_X`-algebras $`A \longrightarrow q_* \mathcal{O}_T`
+({forward (full := CategoryTheory.CommMon.relativeSpecHomEquiv)}`CommMon.relativeSpecHomEquiv`).
+This is the functor-of-points description of relative Spec; no affineness, quasi-compactness or
+separation hypothesis on $`q` is needed.
 
-A morphism `t : T ⟶ Spec_X A` over `X` pulls back regular functions, which gives the algebra map
-`A ≅ p_* 𝒪_{Spec_X A} ⟶ q_* 𝒪_T`. Conversely, an algebra map `φ : A ⟶ q_* 𝒪_T` induces, over
-each affine open `U` of `X`, a ring map `Γ(A.X, U) ⟶ Γ(T, q⁻¹ U)` and hence a morphism
-`q⁻¹ U ⟶ Spec Γ(A.X, U)` into the chart of `Spec_X A` over `U`. These charts are compatible with
-restriction and glue to `CommMon.relativeSpecLift φ`, along the cover of `T` by the inverse images
-of the affine opens of `X`. Both constructions are natural in `T` and in `A`.
+A morphism $`t : T \longrightarrow \operatorname{Spec}_X A` over $`X` pulls back regular functions,
+which gives the algebra map
+$`A \cong p_* \mathcal{O}_{\operatorname{Spec}_X A} \longrightarrow q_* \mathcal{O}_T`. Conversely,
+an algebra map $`\varphi : A \longrightarrow q_* \mathcal{O}_T` induces, over each affine open $`U`
+of $`X`, a ring map $`\Gamma(A, U) \longrightarrow \Gamma(T, q^{-1} U)` and hence a morphism
+$`q^{-1} U \longrightarrow \operatorname{Spec} \Gamma(A, U)` into the chart of
+$`\operatorname{Spec}_X A` over $`U`. These charts are compatible with restriction and glue to
+$`\operatorname{relativeSpecLift}(\varphi)`, along the cover of $`T` by the inverse images of the
+affine opens of $`X`. Both constructions are natural in $`T` and in $`A`.
 
 Composing with the adjunction between pullback and pushforward of algebras gives the universal
-property in pullback form: morphisms `T ⟶ Spec_X A` over `X` correspond to morphisms of
-`𝒪_T`-algebras `q^* A ⟶ 𝒪_T` (`TauCeti.AlgebraicGeometry.relativeSpecPullbackHomEquiv`).
+property in pullback form: morphisms $`T \longrightarrow \operatorname{Spec}_X A` over $`X`
+correspond to morphisms of $`\mathcal{O}_T`-algebras $`q^* A \longrightarrow \mathcal{O}_T`
+({forward}`TauCeti.AlgebraicGeometry.relativeSpecPullbackHomEquiv`).
 
 ## Main declarations
 
-* `CategoryTheory.CommMon.relativeSpecLift`: the morphism `T ⟶ Spec_X A` induced by an algebra
-  map `A ⟶ q_* 𝒪_T`, characterized on charts by `CommMon.ι_relativeSpecLift`;
-* `CategoryTheory.CommMon.relativeSpecHomEquiv`: the bijection between morphisms over `X` and
-  algebra maps;
-* `CategoryTheory.CommMon.relativeSpecLift_comp_pushforwardStructureAlgebraMap`,
-  `CategoryTheory.CommMon.relativeSpecLift_comp` and
-  `CategoryTheory.CommMon.relativeSpecHomEquiv_comp_relativeSpecMap`: naturality in the test
-  scheme and in the algebra;
-* `TauCeti.AlgebraicGeometry.relativeSpecHomIso X`: the bijection as a natural isomorphism of
-  functors of quasi-coherent algebras and schemes over `X` (whose target uses the function-algebra
-  functor `TauCeti.AlgebraicGeometry.overFunctions X`), with components
-  `CommMon.relativeSpecHomEquiv`, natural in the scheme over `X` and in the algebra
-  (`relativeSpecHomIso_hom_app_app_comp`, `relativeSpecHomIso_hom_app_app_comp_relativeSpec_map`);
-* `TauCeti.AlgebraicGeometry.relativeSpecPullbackHomEquiv`: the bijection between morphisms over
-  `X` and algebra maps `q^* A ⟶ 𝒪_T`, natural in the algebra.
+* {forward}`CategoryTheory.CommMon.relativeSpecLift`: the morphism
+  $`T \longrightarrow \operatorname{Spec}_X A` induced by an algebra map
+  $`A \longrightarrow q_* \mathcal{O}_T`, characterized on charts by
+  {forward (full := CategoryTheory.CommMon.ι_relativeSpecLift)}`CommMon.ι_relativeSpecLift`;
+* {forward}`CategoryTheory.CommMon.relativeSpecHomEquiv`: the bijection between morphisms over $`X`
+  and algebra maps;
+* {forward}`CategoryTheory.CommMon.relativeSpecLift_comp_pushforwardStructureAlgebraMap`,
+  {forward}`CategoryTheory.CommMon.relativeSpecLift_comp` and
+  {forward}`CategoryTheory.CommMon.relativeSpecHomEquiv_comp_relativeSpecMap`: naturality in the
+  test scheme and in the algebra;
+* {forward_lean}`TauCeti.AlgebraicGeometry.relativeSpecHomIso X`: the bijection as a natural
+  isomorphism of functors of quasi-coherent algebras and schemes over $`X` (whose target uses the
+  function-algebra functor {forward_lean}`TauCeti.AlgebraicGeometry.overFunctions X`), with
+  components
+  {forward (full := CategoryTheory.CommMon.relativeSpecHomEquiv)}`CommMon.relativeSpecHomEquiv`,
+  natural in the scheme over $`X` and in the algebra
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecHomIso_hom_app_app_comp)}`relativeSpecHomIso_hom_app_app_comp`,
+  {forward (full := TauCeti.AlgebraicGeometry.relativeSpecHomIso_hom_app_app_comp_relativeSpec_map)}`relativeSpecHomIso_hom_app_app_comp_relativeSpec_map`);
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecPullbackHomEquiv`: the bijection between morphisms
+  over $`X` and algebra maps $`q^* A \longrightarrow \mathcal{O}_T`, natural in the algebra.
 
 ## References
 
 * The Stacks Project, Tag 01LQ (relative spectrum as a functor).
-* The gluing of the charts follows Mathlib's `AlgebraicGeometry.Scheme.Hom.toNormalization`, which
-  glues maps into the relative normalization along the same pulled-back directed affine cover.
+* The gluing of the charts follows Mathlib's
+  {name (scope := "Mathlib.AlgebraicGeometry.Normalization")}`AlgebraicGeometry.Scheme.Hom.toNormalization`,
+  which glues maps into the relative normalization along the same pulled-back directed affine cover.
 -/
 
 public section
@@ -68,24 +82,25 @@ noncomputable section
 
 variable {X T : Scheme.{u}} {A : CommMon X.Modules} [A.X.IsQuasicoherent] {q : T ⟶ X}
 
-/-- The ring maps on sections over the opens of `X` induced by an algebra map `A ⟶ q_* 𝒪_T`,
-landing in the regular functions on inverse images. -/
+/-- The ring maps on sections over the opens of {name}`X` induced by an algebra map
+$`A \longrightarrow q_* \mathcal{O}_T`, landing in the regular functions on inverse images. -/
 private abbrev sectionsToPreimage (φ : A ⟶ q.pushforwardStructureAlgebra) :
     A.sectionsPresheaf ⟶ (TopologicalSpace.Opens.map q.base).op ⋙ T.presheaf :=
   sectionsPresheafMap φ ≫ q.pushforwardStructureAlgebraPresheafIso.hom
 
-/-- The ring map `Γ(A.X, U) ⟶ Γ(T, q⁻¹ U)` induced by an algebra map `A ⟶ q_* 𝒪_T`. -/
+/-- The ring map $`\Gamma(A, U) \longrightarrow \Gamma(T, q^{-1} U)` induced by an algebra map
+$`A \longrightarrow q_* \mathcal{O}_T`. -/
 private def liftSections (φ : A ⟶ q.pushforwardStructureAlgebra) (U : X.AffineZariskiSite) :
     CommRingCat.of Γ(A.X, U.toOpens) ⟶ Γ(T, q ⁻¹ᵁ U.toOpens) :=
   (sectionsToPreimage φ).app (op U.toOpens)
 
-/-- The chart `Spec Γ(A.X, U) ⟶ Spec_X A` over an affine open `U`, with its source stated as the
-spectrum of the section ring. -/
+/-- The chart $`\operatorname{Spec} \Gamma(A, U) \longrightarrow \operatorname{Spec}_X A` over an
+affine open {lean}`U`, with its source stated as the spectrum of the section ring. -/
 private def chart (A : CommMon X.Modules) [A.X.IsQuasicoherent] (U : X.AffineZariskiSite) :
     Spec (CommRingCat.of Γ(A.X, U.toOpens)) ⟶ A.relativeSpec :=
   A.relativeSpecCover.f U
 
-/-- The chart of the lift over an affine open `U` of `X`. -/
+/-- The chart of the lift over an affine open {lean}`U` of {name}`X`. -/
 private def liftChart (φ : A ⟶ q.pushforwardStructureAlgebra) (U : X.AffineZariskiSite) :
     (q ⁻¹ᵁ U.toOpens).toScheme ⟶ A.relativeSpec :=
   (q ⁻¹ᵁ U.toOpens).toSpecΓ ≫ Spec.map (liftSections φ U) ≫ chart A U
@@ -132,10 +147,11 @@ private lemma glue_compat (φ : A ⟶ q.pushforwardStructureAlgebra)
   exact (directedCover_pullback₁_trans_pullbackRestrictIsoRestrict_hom_assoc q i
     (liftChart φ V)).trans ((Category.assoc _ _ _).trans (congrArg _ hc))
 
-/-- The morphism `T ⟶ Spec_X A` over `X` induced by a morphism of `𝒪_X`-algebras
-`φ : A ⟶ q_* 𝒪_T`. Over an affine open `U` of `X`, it maps `q⁻¹ U` to the chart `Spec Γ(A.X, U)`
-by the spectrum of the ring map `Γ(A.X, U) ⟶ Γ(T, q⁻¹ U)` induced by `φ`
-(`CommMon.ι_relativeSpecLift`). -/
+/-- The morphism $`T \longrightarrow \operatorname{Spec}_X A` over {name}`X` induced by a morphism
+of $`\mathcal{O}_X`-algebras $`\varphi : A \longrightarrow q_* \mathcal{O}_T`. Over an affine open
+$`U` of {name}`X`, it maps $`q^{-1} U` to the chart $`\operatorname{Spec} \Gamma(A, U)` by the
+spectrum of the ring map $`\Gamma(A, U) \longrightarrow \Gamma(T, q^{-1} U)` induced by {lean}`φ`
+({forward}`CommMon.ι_relativeSpecLift`). -/
 def relativeSpecLift (φ : A ⟶ q.pushforwardStructureAlgebra) : T ⟶ A.relativeSpec :=
   Scheme.OpenCover.glueMorphismsOfLocallyDirected ((directedCover X).pullback₁ q)
     (fun U ↦ (pullbackRestrictIsoRestrict q U.toOpens).hom ≫ liftChart φ U)
@@ -178,7 +194,7 @@ private lemma liftChart_relativeSpecToBase (φ : A ⟶ q.pushforwardStructureAlg
         rw [hring, Scheme.Opens.toSpecΓ_naturality_assoc, IsAffineOpen.toSpecΓ_fromSpec,
           morphismRestrict_ι]
 
-/-- The lift is a morphism over `X`. -/
+/-- The lift is a morphism over {name}`X`. -/
 @[reassoc (attr := simp)]
 lemma relativeSpecLift_relativeSpecToBase (φ : A ⟶ q.pushforwardStructureAlgebra) :
     relativeSpecLift φ ≫ A.relativeSpecToBase = q := by
@@ -243,8 +259,9 @@ private lemma liftSections_comp {T' : Scheme.{u}} (g : T' ⟶ T)
     AlgHom.comp_apply, Scheme.Hom.sectionsAlgHom_pushforwardStructureAlgebraMap_apply,
     RingEquiv.apply_symm_apply]
 
-/-- On the inverse image of an affine open `U` of `X`, the lift is the spectrum of the ring map
-`Γ(A.X, U) ⟶ Γ(T, q⁻¹ U)` induced by `φ`, followed by the chart of `Spec_X A` over `U`. -/
+/-- On the inverse image of an affine open {lean}`U` of {name}`X`, the lift is the spectrum of the
+ring map $`\Gamma(A, U) \longrightarrow \Gamma(T, q^{-1} U)` induced by {lean}`φ`, followed by the
+chart of $`\operatorname{Spec}_X A` over {lean}`U`. -/
 @[reassoc (attr := simp)]
 lemma ι_relativeSpecLift (φ : A ⟶ q.pushforwardStructureAlgebra) (U : X.AffineZariskiSite) :
     (q ⁻¹ᵁ U.toOpens).ι ≫ relativeSpecLift φ =
@@ -261,8 +278,9 @@ lemma ι_relativeSpecLift (φ : A ⟶ q.pushforwardStructureAlgebra) (U : X.Affi
 
 variable {T' : Scheme.{u}} {q' : T' ⟶ X}
 
-/-- The lift is natural in the test scheme: precomposing it with `g : T' ⟶ T` over `X`
-corresponds to composing the algebra map with pullback of regular functions along `g`. -/
+/-- The lift is natural in the test scheme: precomposing it with $`g : T' \longrightarrow T` over
+{name}`X` corresponds to composing the algebra map with pullback of regular functions along
+{lean}`g`. -/
 lemma relativeSpecLift_comp_pushforwardStructureAlgebraMap (g : T' ⟶ T) (hg : g ≫ q = q')
     (φ : A ⟶ q.pushforwardStructureAlgebra) :
     relativeSpecLift (φ ≫ Scheme.Hom.pushforwardStructureAlgebraMap g hg) =
@@ -280,8 +298,9 @@ lemma relativeSpecLift_comp_pushforwardStructureAlgebraMap (g : T' ⟶ T) (hg : 
     rw [← ι_relativeSpecLift_liftChart, Scheme.Hom.resLE_comp_ι_assoc]
   exact (ι_relativeSpecLift_liftChart _ U).trans (h1.trans h2)
 
-/-- On sections over the inverse image of an affine open `U` of `X`, the lift sends a function
-on `Spec_X A`, read as a section of `A` over `U` through its chart, to its image under `φ`. -/
+/-- On sections over the inverse image of an affine open {lean}`U` of {name}`X`, the lift sends a
+function on $`\operatorname{Spec}_X A`, read as a section of {lean}`A` over {lean}`U` through its
+chart, to its image under {lean}`φ`. -/
 lemma relativeSpecLift_appLE_apply (φ : A ⟶ q.pushforwardStructureAlgebra)
     (U : X.AffineZariskiSite)
     (e : q ⁻¹ᵁ U.toOpens ≤ relativeSpecLift φ ⁻¹ᵁ (A.relativeSpecToBase ⁻¹ᵁ U.toOpens))
@@ -296,8 +315,9 @@ lemma relativeSpecLift_appLE_apply (φ : A ⟶ q.pushforwardStructureAlgebra)
       (A.relativeSpecCoverFunctionAlgebraSectionsRingEquiv_apply U y).symm)).trans
     (liftSections_apply φ U _)
 
-/-- The algebra map recovered from the lift of `φ` is `φ`: pulling back regular functions along
-`CommMon.relativeSpecLift φ` and identifying `A` with the functions on `Spec_X A` gives `φ`. -/
+/-- The algebra map recovered from the lift of {lean}`φ` is {lean}`φ`: pulling back regular
+functions along {lean}`CommMon.relativeSpecLift φ` and identifying {lean}`A` with the functions on
+$`\operatorname{Spec}_X A` gives {lean}`φ`. -/
 @[simp]
 lemma relativeSpecPushforwardIso_inv_pushforwardStructureAlgebraMap_relativeSpecLift
     (φ : A ⟶ q.pushforwardStructureAlgebra) :
@@ -316,7 +336,8 @@ lemma relativeSpecPushforwardIso_inv_pushforwardStructureAlgebraMap_relativeSpec
   rw [hy] at h
   exact (congrArg _ h).trans (RingEquiv.symm_apply_apply _ _)
 
-/-- The lift of the identification of `A` with the functions on `Spec_X A` is the identity. -/
+/-- The lift of the identification of {lean}`A` with the functions on $`\operatorname{Spec}_X A` is
+the identity. -/
 private lemma relativeSpecLift_relativeSpecPushforwardIso_inv :
     relativeSpecLift A.relativeSpecPushforwardIso.inv = 𝟙 A.relativeSpec := by
   let m := relativeSpecLift A.relativeSpecPushforwardIso.inv
@@ -332,7 +353,7 @@ private lemma relativeSpecLift_relativeSpecPushforwardIso_inv :
   rw [← cancel_epi A.relativeSpecToBase.relativeSpecFunctionsToScheme, Category.comp_id]
   exact h2.symm
 
-/-- A morphism over `X` is the lift of its own algebra map. -/
+/-- A morphism over {name}`X` is the lift of its own algebra map. -/
 @[simp]
 lemma relativeSpecLift_relativeSpecPushforwardIso_inv_comp (t : T ⟶ A.relativeSpec)
     (h : t ≫ A.relativeSpecToBase = q) :
@@ -343,10 +364,12 @@ lemma relativeSpecLift_relativeSpecPushforwardIso_inv_comp (t : T ⟶ A.relative
     relativeSpecLift_relativeSpecPushforwardIso_inv).trans (Category.comp_id t))
 
 variable (A q) in
-/-- **The universal property of relative Spec.** Morphisms `T ⟶ Spec_X A` over `X` correspond
-to morphisms of `𝒪_X`-algebras `A ⟶ q_* 𝒪_T`. A morphism `t` gives pullback of regular functions
-along `t`, after identifying `A` with the functions on `Spec_X A`; conversely an algebra map
-gives `CommMon.relativeSpecLift`. No hypothesis on `q` is needed. -/
+/-- *The universal property of relative Spec.* Morphisms
+$`T \longrightarrow \operatorname{Spec}_X A` over {name}`X` correspond to morphisms of
+$`\mathcal{O}_X`-algebras $`A \longrightarrow q_* \mathcal{O}_T`. A morphism $`t` gives pullback of
+regular functions along $`t`, after identifying {lean}`A` with the functions on
+$`\operatorname{Spec}_X A`; conversely an algebra map gives {name}`CommMon.relativeSpecLift`. No
+hypothesis on {lean}`q` is needed. -/
 def relativeSpecHomEquiv :
     {t : T ⟶ A.relativeSpec // t ≫ A.relativeSpecToBase = q} ≃
       (A ⟶ q.pushforwardStructureAlgebra) where
@@ -356,7 +379,7 @@ def relativeSpecHomEquiv :
   left_inv t := Subtype.ext (relativeSpecLift_relativeSpecPushforwardIso_inv_comp t.val t.property)
   right_inv := relativeSpecPushforwardIso_inv_pushforwardStructureAlgebraMap_relativeSpecLift
 
-/-- The algebra map of a morphism over `X` is pullback of regular functions along it. -/
+/-- The algebra map of a morphism over {name}`X` is pullback of regular functions along it. -/
 @[simp]
 lemma relativeSpecHomEquiv_apply
     (t : {t : T ⟶ A.relativeSpec // t ≫ A.relativeSpecToBase = q}) :
@@ -365,14 +388,14 @@ lemma relativeSpecHomEquiv_apply
           :=
   (rfl)
 
-/-- The morphism over `X` of an algebra map is its lift. -/
+/-- The morphism over {name}`X` of an algebra map is its lift. -/
 @[simp]
 lemma relativeSpecHomEquiv_symm_apply_coe (φ : A ⟶ q.pushforwardStructureAlgebra) :
     ((A.relativeSpecHomEquiv q).symm φ).val = relativeSpecLift φ :=
   (rfl)
 
-/-- The algebra map of the identity of `Spec_X A` is the inverse identification of `A` with the
-functions on `Spec_X A`. -/
+/-- The algebra map of the identity of $`\operatorname{Spec}_X A` is the inverse identification of
+{lean}`A` with the functions on $`\operatorname{Spec}_X A`. -/
 lemma relativeSpecHomEquiv_id :
     A.relativeSpecHomEquiv A.relativeSpecToBase ⟨𝟙 _, Category.id_comp _⟩ =
       A.relativeSpecPushforwardIso.inv := by
@@ -380,8 +403,8 @@ lemma relativeSpecHomEquiv_id :
 
 variable {B : CommMon X.Modules} [B.X.IsQuasicoherent]
 
-/-- The lift is natural in the algebra: precomposing the algebra map with `f : B ⟶ A`
-corresponds to composing with the relative-spectrum map of `f`. -/
+/-- The lift is natural in the algebra: precomposing the algebra map with $`f : B \longrightarrow A`
+corresponds to composing with the relative-spectrum map of {lean}`f`. -/
 lemma relativeSpecLift_comp (f : B ⟶ A) (φ : A ⟶ q.pushforwardStructureAlgebra) :
     relativeSpecLift (f ≫ φ) = relativeSpecLift φ ≫ relativeSpecMap f := by
   have hB : (relativeSpecLift φ ≫ relativeSpecMap f) ≫ B.relativeSpecToBase = q := by simp
@@ -398,8 +421,9 @@ lemma relativeSpecLift_comp (f : B ⟶ A) (φ : A ⟶ q.pushforwardStructureAlge
   exact congrArg _ ((Iso.inv_comp_eq _).mp
     (relativeSpecPushforwardIso_inv_pushforwardStructureAlgebraMap_relativeSpecLift φ)).symm
 
-/-- The bijection `CommMon.relativeSpecHomEquiv` is natural in the algebra: composing with the
-relative-spectrum map of `f : B ⟶ A` corresponds to precomposing the algebra map with `f`. -/
+/-- The bijection {name}`CommMon.relativeSpecHomEquiv` is natural in the algebra: composing with the
+relative-spectrum map of $`f : B \longrightarrow A` corresponds to precomposing the algebra map with
+{lean}`f`. -/
 lemma relativeSpecHomEquiv_comp_relativeSpecMap (f : B ⟶ A)
     (t : {t : T ⟶ A.relativeSpec // t ≫ A.relativeSpecToBase = q}) :
     B.relativeSpecHomEquiv q ⟨t.val ≫ relativeSpecMap f, by
@@ -421,7 +445,7 @@ universe u
 noncomputable section
 
 variable {X : Scheme.{u}} in
-/-- `CommMon.relativeSpecHomEquiv` with morphisms over `X` read in `Over X`. -/
+/-- {name}`CommMon.relativeSpecHomEquiv` with morphisms over {lean}`X` read in {lean}`Over X`. -/
 private def relativeSpecOverHomEquiv (A : QuasicoherentAlgebra X) (T : Over X) :
     (T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((relativeSpec X).obj (op A))) ≃
       (A.obj ⟶ T.hom.pushforwardStructureAlgebra) where
@@ -452,9 +476,10 @@ private lemma relativeSpecOverHomEquiv_comp_relativeSpecMap {A B : Quasicoherent
       f.hom ≫ relativeSpecOverHomEquiv A T t := by
   exact CommMon.relativeSpecHomEquiv_comp_relativeSpecMap f.hom ⟨t.left, Over.w t⟩
 
-/-- **The functor-of-points universal property of relative Spec**, natural in the algebra `A`
-and in the scheme `T` over `X`: morphisms `T ⟶ Spec_X A` over `X` correspond to morphisms of
-`𝒪_X`-algebras `A ⟶ q_* 𝒪_T`. Its components are `CommMon.relativeSpecHomEquiv`. -/
+/-- *The functor-of-points universal property of relative Spec*, natural in the algebra $`A` and in
+the scheme $`T` over {lean}`X`: morphisms $`T \longrightarrow \operatorname{Spec}_X A` over
+{lean}`X` correspond to morphisms of $`\mathcal{O}_X`-algebras
+$`A \longrightarrow q_* \mathcal{O}_T`. Its components are {name}`CommMon.relativeSpecHomEquiv`. -/
 def relativeSpecHomIso (X : Scheme.{u}) :
     relativeSpec X ⋙ MorphismProperty.Over.forget _ _ X ⋙ yoneda ≅
       (ObjectProperty.ι _ : QuasicoherentAlgebra X ⥤ CommMon X.Modules).op ⋙ coyoneda ⋙
@@ -466,23 +491,25 @@ def relativeSpecHomIso (X : Scheme.{u}) :
 
 variable {X : Scheme.{u}}
 
-/-- The components of `relativeSpecHomIso` are `CommMon.relativeSpecHomEquiv`. -/
+/-- The components of {name}`relativeSpecHomIso` are {name}`CommMon.relativeSpecHomEquiv`. -/
 lemma relativeSpecHomIso_hom_app_app (A : (QuasicoherentAlgebra X)ᵒᵖ) (T : (Over X)ᵒᵖ)
     (t : T.unop ⟶ (MorphismProperty.Over.forget _ _ X).obj ((relativeSpec X).obj A)) :
     ((relativeSpecHomIso X).hom.app A).app T t =
       A.unop.obj.relativeSpecHomEquiv T.unop.hom ⟨t.left, Over.w t⟩ :=
   (rfl)
 
-/-- The inverse components of `relativeSpecHomIso` are given by `CommMon.relativeSpecLift`. -/
+/-- The inverse components of {name}`relativeSpecHomIso` are given by
+{name}`CommMon.relativeSpecLift`. -/
 lemma relativeSpecHomIso_inv_app_app (A : (QuasicoherentAlgebra X)ᵒᵖ) (T : (Over X)ᵒᵖ)
     (φ : A.unop.obj ⟶ T.unop.hom.pushforwardStructureAlgebra) :
     ((relativeSpecHomIso X).inv.app A).app T φ =
       Over.homMk (CommMon.relativeSpecLift φ) (CommMon.relativeSpecLift_relativeSpecToBase φ) :=
   (rfl)
 
-/-- `relativeSpecHomIso` is natural in the scheme over `X`: composing a point `t : T ⟶ Spec_X B`
-with `g : T' ⟶ T` over `X` composes its algebra map `B ⟶ q_* 𝒪_T` with pullback of regular
-functions along `g`. -/
+/-- {name}`relativeSpecHomIso` is natural in the scheme over {lean}`X`: composing a point
+$`t : T \longrightarrow \operatorname{Spec}_X B` with $`g : T' \longrightarrow T` over {lean}`X`
+composes its algebra map $`B \longrightarrow q_* \mathcal{O}_T` with pullback of regular functions
+along {lean}`g`. -/
 theorem relativeSpecHomIso_hom_app_app_comp (B : QuasicoherentAlgebra X) {T' T : Over X}
     (g : T' ⟶ T) (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((relativeSpec X).obj (op B))) :
     ((relativeSpecHomIso X).hom.app (op B)).app (op T') (g ≫ t) =
@@ -490,8 +517,9 @@ theorem relativeSpecHomIso_hom_app_app_comp (B : QuasicoherentAlgebra X) {T' T :
         Scheme.Hom.pushforwardStructureAlgebraMap g.left (Over.w g) :=
   relativeSpecOverHomEquiv_comp B g t
 
-/-- `relativeSpecHomIso` is natural in the algebra: composing a point `t : T ⟶ Spec_X B'` with
-the relative-spectrum map of `f : B ⟶ B'` precomposes its algebra map with `f`. -/
+/-- {name}`relativeSpecHomIso` is natural in the algebra: composing a point
+$`t : T \longrightarrow \operatorname{Spec}_X B'` with the relative-spectrum map of
+$`f : B \longrightarrow B'` precomposes its algebra map with {lean}`f`. -/
 theorem relativeSpecHomIso_hom_app_app_comp_relativeSpec_map {B B' : QuasicoherentAlgebra X}
     (f : B ⟶ B') {T : Over X}
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj ((relativeSpec X).obj (op B'))) :
@@ -503,33 +531,36 @@ theorem relativeSpecHomIso_hom_app_app_comp_relativeSpec_map {B B' : Quasicohere
 -- Not a `simp` lemma: `simp` rewrites the types of the bijections in the left-hand side (the
 -- functor composites of `relativeSpecHomIso` and `Opposite.op` of a tensor unit), so the
 -- left-hand side is not in simp-normal form.
-/-- The algebra map of the point given by an algebra map `φ : B ⟶ q_* 𝒪_T` is `φ`. -/
+/-- The algebra map of the point given by an algebra map
+$`\varphi : B \longrightarrow q_* \mathcal{O}_T` is {lean}`φ`. -/
 theorem relativeSpecHomIso_hom_app_app_inv_app_app (B : QuasicoherentAlgebra X) (T : Over X)
     (φ : B.obj ⟶ T.hom.pushforwardStructureAlgebra) :
     ((relativeSpecHomIso X).hom.app (op B)).app (op T)
       (((relativeSpecHomIso X).inv.app (op B)).app (op T) φ) = φ :=
   (relativeSpecOverHomEquiv B T).apply_symm_apply φ
 
-/-- Points of `Spec_X B` over `X` are determined by their algebra maps `B ⟶ q_* 𝒪_T`. -/
+/-- Points of $`\operatorname{Spec}_X B` over {lean}`X` are determined by their algebra maps
+$`B \longrightarrow q_* \mathcal{O}_T`. -/
 theorem relativeSpecHomIso_hom_app_app_injective (B : QuasicoherentAlgebra X) (T : Over X) :
     Function.Injective (((relativeSpecHomIso X).hom.app (op B)).app (op T)) :=
   (relativeSpecOverHomEquiv B T).injective
 
 variable {T : Scheme.{u}}
 
-/-- **The universal property of relative Spec, in pullback form.** For a quasicoherent algebra
-`A` on `X` and a scheme `q : T ⟶ X`, morphisms `T ⟶ Spec_X A` over `X` correspond to morphisms
-of `𝒪_T`-algebras `q^* A ⟶ 𝒪_T`. It is `CommMon.relativeSpecHomEquiv` followed by the
-adjunction between pullback and pushforward of algebras,
-`QuasicoherentAlgebra.pullbackHomEquiv`. -/
+/-- *The universal property of relative Spec, in pullback form.* For a quasicoherent algebra
+{lean}`A` on {lean}`X` and a scheme $`q : T \longrightarrow X`, morphisms
+$`T \longrightarrow \operatorname{Spec}_X A` over {lean}`X` correspond to morphisms of
+$`\mathcal{O}_T`-algebras $`q^* A \longrightarrow \mathcal{O}_T`. It is
+{name}`CommMon.relativeSpecHomEquiv` followed by the adjunction between pullback and pushforward of
+algebras, {name}`QuasicoherentAlgebra.pullbackHomEquiv`. -/
 def relativeSpecPullbackHomEquiv (A : QuasicoherentAlgebra X) (q : T ⟶ X) :
     {t : T ⟶ A.obj.relativeSpec // t ≫ A.obj.relativeSpecToBase = q} ≃
       (((QuasicoherentAlgebra.pullback q).obj A).obj ⟶ CommMon.trivial T.Modules) :=
   (A.obj.relativeSpecHomEquiv q).trans
     (QuasicoherentAlgebra.pullbackHomEquiv q A (CommMon.trivial T.Modules)).symm
 
-/-- The algebra map `q^* A ⟶ 𝒪_T` of a morphism over `X` is the transpose of its pullback of
-regular functions `A ⟶ q_* 𝒪_T`. -/
+/-- The algebra map $`q^* A \longrightarrow \mathcal{O}_T` of a morphism over {lean}`X` is the
+transpose of its pullback of regular functions $`A \longrightarrow q_* \mathcal{O}_T`. -/
 @[simp]
 lemma relativeSpecPullbackHomEquiv_apply (A : QuasicoherentAlgebra X) (q : T ⟶ X)
     (t : {t : T ⟶ A.obj.relativeSpec // t ≫ A.obj.relativeSpecToBase = q}) :
@@ -537,8 +568,8 @@ lemma relativeSpecPullbackHomEquiv_apply (A : QuasicoherentAlgebra X) (q : T ⟶
       (QuasicoherentAlgebra.pullbackHomEquiv q A _).symm (A.obj.relativeSpecHomEquiv q t) :=
   (rfl)
 
-/-- The morphism over `X` of an algebra map `q^* A ⟶ 𝒪_T` is the lift of its transpose
-`A ⟶ q_* 𝒪_T`. -/
+/-- The morphism over {lean}`X` of an algebra map $`q^* A \longrightarrow \mathcal{O}_T` is the lift
+of its transpose $`A \longrightarrow q_* \mathcal{O}_T`. -/
 @[simp]
 lemma relativeSpecPullbackHomEquiv_symm_apply_coe (A : QuasicoherentAlgebra X) (q : T ⟶ X)
     (φ : ((QuasicoherentAlgebra.pullback q).obj A).obj ⟶ CommMon.trivial T.Modules) :
@@ -546,9 +577,9 @@ lemma relativeSpecPullbackHomEquiv_symm_apply_coe (A : QuasicoherentAlgebra X) (
       CommMon.relativeSpecLift (QuasicoherentAlgebra.pullbackHomEquiv q A _ φ) :=
   (rfl)
 
-/-- The pullback form of the universal property is natural in the algebra: precomposing an
-algebra map `q^* A ⟶ 𝒪_T` with the pullback of `a : B ⟶ A` corresponds to composing with the
-relative-spectrum map of `a`. -/
+/-- The pullback form of the universal property is natural in the algebra: precomposing an algebra
+map $`q^* A \longrightarrow \mathcal{O}_T` with the pullback of $`a : B \longrightarrow A`
+corresponds to composing with the relative-spectrum map of {lean}`a`. -/
 lemma relativeSpecPullbackHomEquiv_symm_pullback_map_comp {B A : QuasicoherentAlgebra X}
     (a : B ⟶ A) (q : T ⟶ X)
     (φ : ((QuasicoherentAlgebra.pullback q).obj A).obj ⟶ CommMon.trivial T.Modules) :

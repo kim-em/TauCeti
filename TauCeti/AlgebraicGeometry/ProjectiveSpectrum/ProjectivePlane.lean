@@ -13,6 +13,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.Flat.Normal
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Smooth
 import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 
+set_option doc.verso true
+
 /-!
 # Flatness of locally quasi-finite morphisms to the projective plane
 
@@ -35,8 +37,8 @@ universe u
 namespace AlgebraicGeometry.Scheme.Hom
 
 /-- A locally quasi-finite morphism locally of finite type from a normal integral scheme of
-dimension at least two to the projective plane `Proj (Sym V)`, with `V` of dimension three, is
-flat. -/
+dimension at least two to the projective plane $`\operatorname{Proj}(\operatorname{Sym} V)`, with
+{lean}`V` of dimension three, is flat. -/
 theorem flat_of_locallyQuasiFinite_to_projectivePlane {k V : Type u}
     [Field k] [AddCommGroup V] [Module k V]
     (hV : Module.finrank k V = 3) {X : Scheme.{u}} [IsIntegral X] [IsNormalScheme X]

@@ -10,96 +10,120 @@ public import Mathlib.RingTheory.GradedAlgebra.Radical
 public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Maps
 public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Points of `Proj` through standard charts, and compatibilities of `Proj.map`
+# Points of $`\operatorname{Proj}` through standard charts, and compatibilities of
+{name (full := AlgebraicGeometry.Proj.map)}`Proj.map`
 
-For a graded ring `A`, a ring homomorphism `φ : A →+* R` and a homogeneous element `f` of positive
-degree with `φ f` a unit, the composite
+For a graded ring $`A`, a ring homomorphism $`\varphi` from $`A` to $`R` and a homogeneous element
+$`f` of positive degree with $`\varphi f` a unit, the composite
 
-`Spec R ⟶ Spec A_{(f)} ⟶ Proj A`
+$`\operatorname{Spec} R \longrightarrow \operatorname{Spec} A_{(f)} \longrightarrow \operatorname{Proj} A`
 
-of `Spec` of `HomogeneousLocalization.Away.lift φ` with the standard chart `Proj.awayι` is the
-`R`-point of `Proj A` with "homogeneous coordinates" `φ`. This file proves that it does not
-depend on the chart: any other homogeneous `g` of positive degree with `φ g` a unit gives the same
-morphism. Pullback of a section on `D₊(f)` along `Proj.awayι` is computed by the inverse
-global-sections isomorphism for `Spec`. Pullback along `g ≫ Proj.awayι` then evaluates the
-fraction via `g.appTop`. The file also proves that `Proj.map` of a graded ring homomorphism lies
-over the induced map on
-`Spec` of the degree-zero parts, and packages `Proj.map` of a graded ring isomorphism as an
-isomorphism of schemes. It computes the locus where a function `g / fⁿ` on a standard
-chart `D₊(f)` is invertible: it is `D₊(fg)`, so the restriction of sections from `D₊(f)` to
-`D₊(fg)` is a localization at `g / fⁿ`. Finally, it identifies the inverse image under
-`Proj A ⟶ Spec A₀` of the basic open of a degree-zero element `r` with the standard open `D₊(r)`,
-so that the structure map to `Spec A₀` can be studied through homogeneous prime ideals, and shows
-that on `D₊(f)`, and hence at every point, the functions pulled back from `Spec A₀` are the
-fractions `a / 1`. It also
-proves the homogeneous Nullstellensatz for elements of the irrelevant ideal, with two consequences
-used to compute the sections of the twisting sheaves over standard opens: a homogeneous element
-vanishing in the localizations at all points of `D₊(g)` is killed by a power of `g`, and compatible
-homogeneous fractions covering `D₊(f)` glue to a single fraction over a power of `f`. These two
-are graded versions of the injectivity and gluing steps of Mathlib's computation of the sections
-of the structure sheaf of `Spec` over basic opens
-(`AlgebraicGeometry.StructureSheaf.toBasicOpenₗ_injective` and
-`AlgebraicGeometry.StructureSheaf.toBasicOpenₗ_surjective` in
-`Mathlib/AlgebraicGeometry/StructureSheaf.lean`), whose arguments they adapt.
+of $`\operatorname{Spec}` of {name}`HomogeneousLocalization.Away.lift` φ with the standard chart
+{name (full := AlgebraicGeometry.Proj.awayι)}`Proj.awayι` is the $`R`-point of
+$`\operatorname{Proj} A` with "homogeneous coordinates" $`\varphi`. This file proves that it does
+not depend on the chart: any other homogeneous $`g` of positive degree with $`\varphi g` a unit
+gives the same morphism. Pullback of a section on $`D_+(f)` along
+{name (full := AlgebraicGeometry.Proj.awayι)}`Proj.awayι` is computed by the inverse global-sections
+isomorphism for $`\operatorname{Spec}`. Pullback along $`g` followed by
+{name (full := AlgebraicGeometry.Proj.awayι)}`Proj.awayι` then evaluates the fraction via
+{name}`AlgebraicGeometry.Scheme.Hom.appTop` of $`g`. The file also proves that
+{name (full := AlgebraicGeometry.Proj.map)}`Proj.map` of a graded ring homomorphism lies over the
+induced map on $`\operatorname{Spec}` of the degree-zero parts, and packages
+{name (full := AlgebraicGeometry.Proj.map)}`Proj.map` of a graded ring isomorphism as an isomorphism
+of schemes. It computes the locus where a function $`g / f^n` on a standard chart $`D_+(f)` is
+invertible: it is $`D_+(fg)`, so the restriction of sections from $`D_+(f)` to $`D_+(fg)` is a
+localization at $`g / f^n`. Finally, it identifies the inverse image under
+$`\operatorname{Proj} A \longrightarrow \operatorname{Spec} A_0` of the basic open of a degree-zero
+element $`r` with the standard open $`D_+(r)`, so that the structure map to
+$`\operatorname{Spec} A_0` can be studied through homogeneous prime ideals, and shows that on
+$`D_+(f)`, and hence at every point, the functions pulled back from $`\operatorname{Spec} A_0` are
+the fractions $`a / 1`. It also proves the homogeneous Nullstellensatz for elements of the
+irrelevant ideal, with two consequences used to compute the sections of the twisting sheaves over
+standard opens: a homogeneous element vanishing in the localizations at all points of $`D_+(g)` is
+killed by a power of $`g`, and compatible homogeneous fractions covering $`D_+(f)` glue to a single
+fraction over a power of $`f`. These two are graded versions of the injectivity and gluing steps of
+Mathlib's computation of the sections of the structure sheaf of $`\operatorname{Spec}` over basic
+opens
+({name (scope := "Mathlib.AlgebraicGeometry.StructureSheaf")}`AlgebraicGeometry.StructureSheaf.toBasicOpenₗ_injective`
+and
+{name (scope := "Mathlib.AlgebraicGeometry.StructureSheaf")}`AlgebraicGeometry.StructureSheaf.toBasicOpenₗ_surjective`
+in {module}`Mathlib.AlgebraicGeometry.StructureSheaf`), whose arguments they adapt.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Proj.mapIso`: the isomorphism `Proj ℬ ≅ Proj 𝒜` induced by mutually inverse
-  graded ring homomorphisms.
+* {forward}`AlgebraicGeometry.Proj.mapIso`: the isomorphism
+  $`\operatorname{Proj} \mathcal{B} \cong \operatorname{Proj} \mathcal{A}` induced by mutually
+  inverse graded ring homomorphisms.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.map_congr`: `Proj.map f` depends only on `f`.
-* `AlgebraicGeometry.Proj.SpecMap_awayLift_awayι_eq`: the point of `Proj A` defined by `φ` on the
-  chart `D₊(f)` agrees with the one defined on the chart `D₊(g)`.
-* `AlgebraicGeometry.Proj.SpecMap_awayLift_awayι_comp_map`: `Proj.map f` sends the point defined
-  by `φ` on the chart `D₊(f s)` to the point defined by `φ ∘ f` on the chart `D₊(s)`.
-* `AlgebraicGeometry.Proj.pullback_fst_awayι_comp_eq_snd_comp`: morphisms out of two standard
-  charts agree on their overlap if they agree on the chart of the product.
-* `AlgebraicGeometry.Proj.top_le_awayι_preimage_basicOpen`: the chart morphism maps into
+* {forward}`AlgebraicGeometry.Proj.map_congr`: {name (full := AlgebraicGeometry.Proj.map)}`Proj.map`
+  of $`f` depends only on $`f`.
+* {forward}`AlgebraicGeometry.Proj.SpecMap_awayLift_awayι_eq`: the point of $`\operatorname{Proj} A`
+  defined by $`\varphi` on the chart $`D_+(f)` agrees with the one defined on the chart $`D_+(g)`.
+* {forward}`AlgebraicGeometry.Proj.SpecMap_awayLift_awayι_comp_map`:
+  {name (full := AlgebraicGeometry.Proj.map)}`Proj.map` of $`f` sends the point defined by
+  $`\varphi` on the chart $`D_+(f s)` to the point defined by $`\varphi \circ f` on the chart
+  $`D_+(s)`.
+* {forward}`AlgebraicGeometry.Proj.pullback_fst_awayι_comp_eq_snd_comp`: morphisms out of two
+  standard charts agree on their overlap if they agree on the chart of the product.
+* {forward}`AlgebraicGeometry.Proj.top_le_awayι_preimage_basicOpen`: the chart morphism maps into
   its defining standard open.
-* `AlgebraicGeometry.Proj.awayToSection_comp_awayι_appLE` identifies pullback on a standard chart
-  with `(Scheme.ΓSpecIso _).inv`, and `AlgebraicGeometry.Proj.comp_awayι_appLE_awayToSection`
-  computes pullback along `g ≫ Proj.awayι` using `g.appTop`.
-* `AlgebraicGeometry.Proj.toSpecΓ_SpecMap_awayToSection_appLE_awayι`: on an open mapped into
-  a standard chart, the morphism factors through its affine spectrum by pulling back the chart ring.
-* `AlgebraicGeometry.Proj.map_toSpecZero`: `Proj.map f` lies over `Spec` of the degree-zero part
-  of `f`.
-* `AlgebraicGeometry.Proj.le_basicOpen_pow`: `D₊(f) ≤ D₊(fⁿ)` for every `n : ℕ`.
-* `AlgebraicGeometry.Proj.basicOpen_awayToSection_mk`: on the chart `D₊(f)`, the function `g / fⁿ`
-  is invertible exactly on `D₊(fg)`; its values in the localizations are given by
-  `AlgebraicGeometry.Proj.val_awayToSection_mk_apply`.
-* `AlgebraicGeometry.Proj.map_awayToSection_mk_eq_map_awayToSection_mk`: the functions `g / fⁿ`
-  and `g' / f'ⁿ'` agree on `D₊(f) ⊓ D₊(f')` when `fⁿ g' = f'ⁿ' g`.
-* `AlgebraicGeometry.Proj.toSpecZero_preimage_basicOpen`: the inverse image of the basic open
-  `D(r)` of a degree-zero element under `Proj A ⟶ Spec A₀` is the standard open `D₊(r)`.
-* `AlgebraicGeometry.Proj.toSpecZero_appLE_basicOpen`: on `D₊(f)`, the functions pulled back
-  along `Proj A ⟶ Spec A₀` are the fractions `a / 1`; globally, their values in the localizations
-  are given by `AlgebraicGeometry.Proj.val_toSpecZero_appTop_apply`.
-* `AlgebraicGeometry.Proj.toSpecCoeff`: the structural morphism `Proj A ⟶ Spec R` to the
-  coefficient ring, with `AlgebraicGeometry.Proj.val_toSpecCoeff_appTop_apply`,
-  `AlgebraicGeometry.Proj.val_appLE_apply`, `AlgebraicGeometry.Proj.awayι_toSpecCoeff`,
-  `AlgebraicGeometry.Proj.toSpecCoeff_appLE_basicOpen` (on `D₊(f)` the coefficient `r` is the
-  fraction `r / 1`), and `AlgebraicGeometry.Proj.map_toSpecCoeff`.
-* `AlgebraicGeometry.Proj.iSup_basicOpen_eq_top_of_adjoin_eq_top`: if `A` is generated in degree
-  one over `A₀`, the standard opens of degree-one elements cover `Proj A`.
-* `ProjectiveSpectrum.exists_le_mem_notMem`: a projective point misses homogeneous elements of
-  arbitrarily large degree.
-* `ProjectiveSpectrum.ext_of_mem_pos`: positive-degree homogeneous elements determine a
+* {forward}`AlgebraicGeometry.Proj.awayToSection_comp_awayι_appLE` identifies pullback on a standard
+  chart with {forward_lean (ns := AlgebraicGeometry.Proj)}`(Scheme.ΓSpecIso _).inv`, and
+  {forward}`AlgebraicGeometry.Proj.comp_awayι_appLE_awayToSection` computes pullback along $`g`
+  followed by {name (full := AlgebraicGeometry.Proj.awayι)}`Proj.awayι` using
+  {name}`AlgebraicGeometry.Scheme.Hom.appTop` of $`g`.
+* {forward}`AlgebraicGeometry.Proj.toSpecΓ_SpecMap_awayToSection_appLE_awayι`: on an open mapped
+  into a standard chart, the morphism factors through its affine spectrum by pulling back the chart
+  ring.
+* {forward}`AlgebraicGeometry.Proj.map_toSpecZero`:
+  {name (full := AlgebraicGeometry.Proj.map)}`Proj.map` of $`f` lies over $`\operatorname{Spec}` of
+  the degree-zero part of $`f`.
+* {forward}`AlgebraicGeometry.Proj.le_basicOpen_pow`: $`D_+(f) \le D_+(f^n)` for every
+  $`n : \mathbb{N}`.
+* {forward}`AlgebraicGeometry.Proj.basicOpen_awayToSection_mk`: on the chart $`D_+(f)`, the function
+  $`g / f^n` is invertible exactly on $`D_+(fg)`; its values in the localizations are given by
+  {forward}`AlgebraicGeometry.Proj.val_awayToSection_mk_apply`.
+* {forward}`AlgebraicGeometry.Proj.map_awayToSection_mk_eq_map_awayToSection_mk`: the functions
+  $`g / f^n` and $`g' / f'^{n'}` agree on $`D_+(f) \sqcap D_+(f')` when $`f^n g' = f'^{n'} g`.
+* {forward}`AlgebraicGeometry.Proj.toSpecZero_preimage_basicOpen`: the inverse image of the basic
+  open $`D(r)` of a degree-zero element under
+  $`\operatorname{Proj} A \longrightarrow \operatorname{Spec} A_0` is the standard open $`D_+(r)`.
+* {forward}`AlgebraicGeometry.Proj.toSpecZero_appLE_basicOpen`: on $`D_+(f)`, the functions pulled
+  back along $`\operatorname{Proj} A \longrightarrow \operatorname{Spec} A_0` are the fractions
+  $`a / 1`; globally, their values in the localizations are given by
+  {forward}`AlgebraicGeometry.Proj.val_toSpecZero_appTop_apply`.
+* {forward}`AlgebraicGeometry.Proj.toSpecCoeff`: the structural morphism
+  $`\operatorname{Proj} A \longrightarrow \operatorname{Spec} R` to the coefficient ring, with
+  {forward}`AlgebraicGeometry.Proj.val_toSpecCoeff_appTop_apply`,
+  {forward}`AlgebraicGeometry.Proj.val_appLE_apply`,
+  {forward}`AlgebraicGeometry.Proj.awayι_toSpecCoeff`,
+  {forward}`AlgebraicGeometry.Proj.toSpecCoeff_appLE_basicOpen` (on $`D_+(f)` the coefficient $`r`
+  is the fraction $`r / 1`), and {forward}`AlgebraicGeometry.Proj.map_toSpecCoeff`.
+* {forward}`AlgebraicGeometry.Proj.iSup_basicOpen_eq_top_of_adjoin_eq_top`: if $`A` is generated in
+  degree one over $`A_0`, the standard opens of degree-one elements cover $`\operatorname{Proj} A`.
+* {forward}`ProjectiveSpectrum.exists_le_mem_notMem`: a projective point misses homogeneous elements
+  of arbitrarily large degree.
+* {forward}`ProjectiveSpectrum.ext_of_mem_pos`: positive-degree homogeneous elements determine a
   projective point, allowing comparison through its positive-degree coordinate opens.
-* `ProjectiveSpectrum.mem_radical_of_zeroLocus_subset`: the homogeneous Nullstellensatz, for
-  elements of the irrelevant ideal.
-* `ProjectiveSpectrum.exists_pow_mul_eq_zero`: a homogeneous element which is locally zero on
-  `D₊(g)` is killed by a power of `g`.
-* `ProjectiveSpectrum.exists_mul_eq_pow_mul`: compatible homogeneous fractions whose standard opens
-  cover `D₊(f)` glue to a single fraction with a power of `f` as denominator.
-* `ProjectiveSpectrum.comap_extendOfIsLocalization` and
-  `ProjectiveSpectrum.extendOfIsLocalization_comap`: if a graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ`
-  exhibits `B` as a localization of `A` at `M`, the points of `Proj ℬ` are, through `f⁻¹`, the
-  points of `Proj 𝒜` disjoint from `M`; the point over `x` is the extension of the homogeneous
-  prime ideal of `x` (`ProjectiveSpectrum.extendOfIsLocalization`).
+* {forward}`ProjectiveSpectrum.mem_radical_of_zeroLocus_subset`: the homogeneous Nullstellensatz,
+  for elements of the irrelevant ideal.
+* {forward}`ProjectiveSpectrum.exists_pow_mul_eq_zero`: a homogeneous element which is locally zero
+  on $`D_+(g)` is killed by a power of $`g`.
+* {forward}`ProjectiveSpectrum.exists_mul_eq_pow_mul`: compatible homogeneous fractions whose
+  standard opens cover $`D_+(f)` glue to a single fraction with a power of $`f` as denominator.
+* {forward}`ProjectiveSpectrum.comap_extendOfIsLocalization` and
+  {forward}`ProjectiveSpectrum.extendOfIsLocalization_comap`: if a graded ring homomorphism $`f`
+  from $`\mathcal{A}` to $`\mathcal{B}` exhibits $`B` as a localization of $`A` at $`M`, the points
+  of $`\operatorname{Proj} \mathcal{B}` are, through $`f^{-1}`, the points of
+  $`\operatorname{Proj} \mathcal{A}` disjoint from $`M`; the point over $`x` is the extension of the
+  homogeneous prime ideal of $`x` ({forward}`ProjectiveSpectrum.extendOfIsLocalization`).
 -/
 
 public section
@@ -153,7 +177,7 @@ theorem awayToSection_comp_awayι_appLE {t : A} {d : ℕ} (ht : t ∈ 𝒜 d) (h
   rw [Category.assoc, hmaps]
   rw [hchart, Iso.inv_hom_id_assoc]
 
-/-- On an open mapped into a standard affine chart, a morphism to `Proj` factors through that
+/-- On an open mapped into a standard affine chart, a morphism to {name}`Proj` factors through that
 chart by the pullback of the chart ring. -/
 @[reassoc]
 theorem toSpecΓ_SpecMap_awayToSection_appLE_awayι {X : Scheme.{u}} (g : X ⟶ Proj 𝒜) {t : A} {d : ℕ}
@@ -183,9 +207,10 @@ theorem comp_awayι_appLE_awayToSection {Y : Scheme.{u}} {t : A} {d : ℕ}
   rw [hmaps, ← ConcreteCategory.comp_apply, ← Category.assoc,
     awayToSection_comp_awayι_appLE]
 
-/-- The `R`-point of `Proj A` with homogeneous coordinates `φ : A →+* R`, read on the standard
-chart `D₊(f)`, does not depend on the homogeneous element `f` of positive degree with `φ f` a
-unit: both charts give the point read on `D₊(fg)`. -/
+/-- The {lean}`R`-point of $`\operatorname{Proj} A` with homogeneous coordinates
+{lean}`φ : A →+* R`, read on the standard chart $`D_+(f)`, does not depend on the homogeneous
+element {lean}`f` of positive degree with {lean}`φ f` a unit: both charts give the point read on
+$`D_+(fg)`. -/
 theorem SpecMap_awayLift_awayι_eq {R : Type u} [CommRing R] (φ : A →+* R) {f g : A} {m m' : ℕ}
     (f_deg : f ∈ 𝒜 m) (hm : 0 < m) (g_deg : g ∈ 𝒜 m') (hm' : 0 < m') (hf : IsUnit (φ f))
     (hg : IsUnit (φ g)) :
@@ -200,9 +225,10 @@ theorem SpecMap_awayLift_awayι_eq {R : Type u} [CommRing R] (φ : A →+* R) {f
   congr 2
   exact add_comm m m'
 
-/-- The `R`-point of `Proj ℬ` with homogeneous coordinates `φ : B →+* R`, read on the standard
-chart `D₊(t)` for `t = f s`, followed by `Proj.map f`, is the point of `Proj 𝒜` with homogeneous
-coordinates `φ ∘ f`, read on the standard chart `D₊(s)`. -/
+/-- The {lean}`R`-point of {lean}`Proj ℬ` with homogeneous coordinates {lean}`φ : B →+* R`, read on
+the standard chart $`D_+(t)` for {lean}`t = f s`, followed by {lean}`Proj.map f`, is the point of
+{lean}`Proj 𝒜` with homogeneous coordinates $`\varphi \circ f`, read on the standard chart
+$`D_+(s)`. -/
 theorem SpecMap_awayLift_awayι_comp_map {R : Type u} [CommRing R] (f : 𝒜 →+*ᵍ ℬ)
     (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f) {s : A} {d : ℕ}
     (hs : s ∈ 𝒜 d) (hd : 0 < d) {t : B} (ht : t ∈ ℬ d) (hst : f s = t) (φ : B →+* R)
@@ -213,8 +239,8 @@ theorem SpecMap_awayLift_awayι_comp_map {R : Type u} [CommRing R] (f : 𝒜 →
   rw [awayι_comp_map _ _ hd _ hs, ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp,
     Away.lift_comp_map]
 
-/-- `Proj.map f` lies over `Spec` of the ring homomorphism `𝒜 0 →+* ℬ 0` induced by `f` on the
-degree-zero parts. -/
+/-- {lean}`Proj.map f` lies over {name}`Spec` of the ring homomorphism {lean}`𝒜 0 →+* ℬ 0` induced
+by {lean}`f` on the degree-zero parts. -/
 @[reassoc (attr := simp)]
 theorem map_toSpecZero (f : 𝒜 →+*ᵍ ℬ) (hf : HomogeneousIdeal.irrelevant ℬ ≤
     (HomogeneousIdeal.irrelevant 𝒜).map f) :
@@ -238,9 +264,9 @@ theorem map_toSpecZero (f : 𝒜 →+*ᵍ ℬ) (hf : HomogeneousIdeal.irrelevant
     exact Localization.mk_eq_mk_iff.mpr (by simp [Localization.r_iff_exists])
   exact key
 
-/-- `Proj.map f` depends only on the graded ring homomorphism `f`, and not on the proof that the
-irrelevant ideal of the target is contained in the ideal generated by the image of the irrelevant
-ideal of the source. -/
+/-- {lean}`Proj.map f` depends only on the graded ring homomorphism {lean}`f`, and not on the proof
+that the irrelevant ideal of the target is contained in the ideal generated by the image of the
+irrelevant ideal of the source. -/
 theorem map_congr {f g : 𝒜 →+*ᵍ ℬ} (hfg : f = g)
     (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f)
     (hg : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map g) :
@@ -248,8 +274,8 @@ theorem map_congr {f g : 𝒜 →+*ᵍ ℬ} (hfg : f = g)
   subst hfg
   rfl
 
-/-- Mutually inverse graded ring homomorphisms `f : 𝒜 →+*ᵍ ℬ` and `g : ℬ →+*ᵍ 𝒜` induce mutually
-inverse morphisms `Proj.map f` and `Proj.map g`. -/
+/-- Mutually inverse graded ring homomorphisms {lean}`f : 𝒜 →+*ᵍ ℬ` and {lean}`g : ℬ →+*ᵍ 𝒜` induce
+mutually inverse morphisms {lean}`Proj.map f` and {lean}`Proj.map g`. -/
 noncomputable def mapIso (f : 𝒜 →+*ᵍ ℬ) (g : ℬ →+*ᵍ 𝒜) (hfg : Function.RightInverse g f)
     (hgf : Function.LeftInverse g f) : Proj ℬ ≅ Proj 𝒜 where
   hom := map f (HomogeneousIdeal.irrelevant_le_map_of_surjective f hfg.surjective)
@@ -278,9 +304,10 @@ theorem mapIso_inv (f : 𝒜 →+*ᵍ ℬ) (g : ℬ →+*ᵍ 𝒜) (hfg : Functi
   (rfl)
 
 variable (𝒜) in
-/-- **Degree-zero basic opens.** The inverse image under `Proj A ⟶ Spec A₀` of the basic open
-`D(r)` of a degree-zero element `r` is the standard open `D₊(r)` of `Proj A`: the points `x` with
-`r ∉ x`. -/
+/-- *Degree-zero basic opens.* The inverse image under
+$`\operatorname{Proj} A \longrightarrow \operatorname{Spec} A_0` of the basic open $`D(r)` of a
+degree-zero element {lean}`r` is the standard open $`D_+(r)` of $`\operatorname{Proj} A`: the points
+$`x` with $`r \notin x`. -/
 @[simp]
 theorem toSpecZero_preimage_basicOpen (r : 𝒜 0) :
     toSpecZero 𝒜 ⁻¹ᵁ PrimeSpectrum.basicOpen r = basicOpen 𝒜 (r : A) := by
@@ -319,9 +346,10 @@ theorem toSpecZero_preimage_basicOpen (r : 𝒜 0) :
   exact h₁.trans h₂.symm
 
 variable (𝒜) in
-/-- **Constants on a standard chart.** On the chart `D₊(f)`, for `f` homogeneous of positive degree,
-the functions pulled back from `Spec A₀` along `Proj A ⟶ Spec A₀` are the fractions `a / 1` of
-degree-zero elements `a`. -/
+/-- *Constants on a standard chart.* On the chart $`D_+(f)`, for {lean}`f` homogeneous of positive
+degree, the functions pulled back from $`\operatorname{Spec} A_0` along
+$`\operatorname{Proj} A \longrightarrow \operatorname{Spec} A_0` are the fractions $`a / 1` of
+degree-zero elements $`a`. -/
 theorem toSpecZero_appLE_basicOpen {f : A} {m : ℕ} (f_deg : f ∈ 𝒜 m) (hm : 0 < m) :
     (toSpecZero 𝒜).appLE ⊤ (basicOpen 𝒜 f) le_top =
       (Scheme.ΓSpecIso _).hom ≫ CommRingCat.ofHom (fromZeroRingHom 𝒜 _) ≫ awayToSection 𝒜 f := by
@@ -347,8 +375,9 @@ theorem toSpecZero_appLE_basicOpen {f : A} {m : ℕ} (f_deg : f ∈ 𝒜 m) (hm 
   -- both sides restrict along the inclusion `D₊(f) ≤ ι '' ⊤`, and inclusions of opens are unique
   rfl
 
-/-- **Constants are the fractions `a / 1`.** The global function on `Proj A` pulled back from the
-degree-zero element `a` of `A₀` along `Proj A ⟶ Spec A₀` takes the value `a / 1` in the
+/-- *Constants are the fractions $`a / 1`.* The global function on $`\operatorname{Proj} A` pulled
+back from the degree-zero element {lean}`a` of $`A_0` along
+$`\operatorname{Proj} A \longrightarrow \operatorname{Spec} A_0` takes the value $`a / 1` in the
 localization at every point. -/
 theorem val_toSpecZero_appTop_apply (a : 𝒜 0) (x : (⊤ : (Proj 𝒜).Opens)) :
     (((toSpecZero 𝒜).appTop ((Scheme.ΓSpecIso _).inv a)).val x).val = Localization.mk (a : A) 1
@@ -369,8 +398,8 @@ theorem val_toSpecZero_appTop_apply (a : 𝒜 0) (x : (⊤ : (Proj 𝒜).Opens))
   rfl
 
 variable (𝒜) in
-/-- **Generation in degree one.** If `A` is generated by `A₁` as an `A₀`-algebra, the standard
-opens `D₊(f)` of the elements `f ∈ A₁` cover `Proj A`. -/
+/-- *Generation in degree one.* If {lean}`A` is generated by $`A_1` as an $`A_0`-algebra, the
+standard opens $`D_+(f)` of the elements $`f \in A_1` cover $`\operatorname{Proj} A`. -/
 theorem iSup_basicOpen_eq_top_of_adjoin_eq_top (h : Algebra.adjoin (𝒜 0) (𝒜 1 : Set A) = ⊤) :
     ⨆ f : 𝒜 1, basicOpen 𝒜 (f : A) = ⊤ :=
   iSup_basicOpen_eq_top' 𝒜 _ (fun f ↦ ⟨1, f.property⟩) (by rwa [Subtype.range_coe_subtype])
@@ -381,16 +410,17 @@ variable {A : Type u} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass
   {𝒜 : ℕ → σ} [GradedRing 𝒜]
 
 variable (𝒜) in
-/-- The standard open `D₊(f)` is contained in `D₊(fⁿ)` for every `n : ℕ` (including `n = 0`,
-where `D₊(1) = ⊤`). -/
+/-- The standard open $`D_+(f)` is contained in $`D_+(f^n)` for every $`n : \mathbb{N}` (including
+$`n = 0`, where $`D_+(1) = \top`). -/
 theorem le_basicOpen_pow (f : A) (n : ℕ) :
     basicOpen 𝒜 f ≤ basicOpen 𝒜 (f ^ n) :=
   fun x hx hpow ↦ hx (x.isPrime.mem_of_pow_mem n hpow)
 
-/-- Two morphisms out of the standard charts `D₊(f)` and `D₊(g)` of `Proj A` agree on the overlap
-`D₊(f) ×_{Proj A} D₊(g)` as soon as they agree on the chart `D₊(fg)`, embedded in both through the
-localization maps `A_{(f)} → A_{(fg)}` and `A_{(g)} → A_{(fg)}`. This is the compatibility
-condition for gluing morphisms along standard charts. -/
+/-- Two morphisms out of the standard charts $`D_+(f)` and $`D_+(g)` of $`\operatorname{Proj} A`
+agree on the overlap $`D_+(f) \times_{\operatorname{Proj} A} D_+(g)` as soon as they agree on the
+chart $`D_+(fg)`, embedded in both through the localization maps $`A_{(f)} \to A_{(fg)}` and
+$`A_{(g)} \to A_{(fg)}`. This is the compatibility condition for gluing morphisms along standard
+charts. -/
 theorem pullback_fst_awayι_comp_eq_snd_comp {Y : Scheme.{u}} {f g : A} {m m' : ℕ}
     (f_deg : f ∈ 𝒜 m) (hm : 0 < m) (g_deg : g ∈ 𝒜 m') (hm' : 0 < m')
     {u : Spec (.of (Away 𝒜 f)) ⟶ Y} {v : Spec (.of (Away 𝒜 g)) ⟶ Y}
@@ -401,7 +431,7 @@ theorem pullback_fst_awayι_comp_eq_snd_comp {Y : Scheme.{u}} {f g : A} {m m' : 
   rwa [← cancel_epi (pullbackAwayιIso 𝒜 f_deg hm g_deg hm' rfl).inv,
     pullbackAwayιIso_inv_fst_assoc, pullbackAwayιIso_inv_snd_assoc]
 
-/-- On the standard chart `D₊(f)`, the function `g / fⁿ` takes the value `g / fⁿ` in the
+/-- On the standard chart $`D_+(f)`, the function $`g / f^n` takes the value $`g / f^n` in the
 localization at each point. -/
 theorem val_awayToSection_mk_apply {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (n : ℕ) (g : A)
     (hg : g ∈ 𝒜 (n • d)) (x : basicOpen 𝒜 f) :
@@ -409,8 +439,8 @@ theorem val_awayToSection_mk_apply {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (n : �
       Localization.mk g ⟨f ^ n, fun h ↦ x.property (x.val.isPrime.mem_of_pow_mem n h)⟩ :=
   (rfl)
 
-/-- On `D₊(f) ⊓ D₊(f')`, the functions `g / fⁿ` and `g' / f'ⁿ'` agree when
-`fⁿ g' = f'ⁿ' g`. -/
+/-- On $`D_+(f) \sqcap D_+(f')`, the functions $`g / f^n` and $`g' / f'^{n'}` agree when
+$`f^n g' = f'^{n'} g`. -/
 theorem map_awayToSection_mk_eq_map_awayToSection_mk {f f' : A} {d d' : ℕ} (hf : f ∈ 𝒜 d)
     (hf' : f' ∈ 𝒜 d') (n n' : ℕ) (g g' : A) (hg : g ∈ 𝒜 (n • d)) (hg' : g' ∈ 𝒜 (n' • d'))
     (h : f ^ n * g' = f' ^ n' * g) :
@@ -424,7 +454,7 @@ theorem map_awayToSection_mk_eq_map_awayToSection_mk {f f' : A} {d d' : ℕ} (hf
       (val_awayToSection_mk_apply _ _ _ _ ⟨x.val, x.property.2⟩).symm)
   exact Localization.r_iff_exists.mpr ⟨1, by simp [h, mul_comm]⟩
 
-/-- On the standard chart `D₊(f)`, the function `g / fⁿ` is invertible exactly on `D₊(fg)`. -/
+/-- On the standard chart $`D_+(f)`, the function $`g / f^n` is invertible exactly on $`D_+(fg)`. -/
 theorem basicOpen_awayToSection_mk {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (n : ℕ) (g : A)
     (hg : g ∈ 𝒜 (n • d)) :
     (Proj 𝒜).basicOpen (awayToSection 𝒜 f (Away.mk 𝒜 hf n g hg)) = basicOpen 𝒜 (f * g) := by
@@ -473,8 +503,9 @@ theorem fromOfGlobalSections_toSpecCoeff {X : Scheme.{u}} (f : A →+* Γ(X, ⊤
     Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 3
 
-/-- **Coefficients are the fractions `r / 1`.** The global function on `Proj A` pulled back from
-`r ∈ R` along `Proj A ⟶ Spec R` takes the value `r / 1` in the localization at every point. -/
+/-- *Coefficients are the fractions $`r / 1`.* The global function on $`\operatorname{Proj} A`
+pulled back from $`r \in R` along $`\operatorname{Proj} A \longrightarrow \operatorname{Spec} R`
+takes the value $`r / 1` in the localization at every point. -/
 theorem val_toSpecCoeff_appTop_apply (r : R) (x : (⊤ : (Proj 𝒜).Opens)) :
     (((toSpecCoeff 𝒜).appTop ((Scheme.ΓSpecIso (.of R)).inv r)).val x).val =
       Localization.mk (algebraMap R A r) 1 := by
@@ -483,9 +514,10 @@ theorem val_toSpecCoeff_appTop_apply (r : R) (x : (⊤ : (Proj 𝒜).Opens)) :
   exact (val_toSpecZero_appTop_apply (algebraMap R (𝒜 0) r) x).trans
     (congrArg (Localization.mk · 1) (SetLike.GradeZero.coe_algebraMap 𝒜 r))
 
-/-- A function `r` on an affine open `U` of a scheme `X`, pulled back along a morphism
-`g = Proj ℬ ⟶ Spec Γ(X, U) ⟶ X` to an open `V ≤ g⁻¹ U`, takes the value `r / 1` at every
-point. -/
+/-- A function {lean}`r` on an affine open {lean}`U` of a scheme {lean}`X`, pulled back along a
+morphism
+$`g = \operatorname{Proj} \mathcal{B} \longrightarrow \operatorname{Spec} \Gamma(X, U) \longrightarrow X`
+to an open $`V \le g^{-1} U`, takes the value $`r / 1` at every point. -/
 theorem val_appLE_apply {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) {B : Type u}
     [CommRing B] [Algebra Γ(X, U) B] (ℬ : ℕ → Submodule Γ(X, U) B) [GradedAlgebra ℬ]
     (g : Proj ℬ ⟶ X) (hg : g = toSpecCoeff ℬ ≫ hU.fromSpec) {V : (Proj ℬ).Opens}
@@ -508,8 +540,9 @@ theorem awayι_toSpecCoeff {f : A} {n : ℕ} (hf : f ∈ 𝒜 n) (hn : 0 < n) :
   rw [toSpecCoeff, awayι_toSpecZero_assoc, ← Spec.map_comp,
     ← CommRingCat.ofHom_comp, ← algebraMap_eq_comp]
 
-/-- **Coefficients on a standard chart.** On the chart `D₊(f)`, for `f` homogeneous of positive
-degree, the function pulled back from `r ∈ R` along `Proj A ⟶ Spec R` is the fraction `r / 1`. -/
+/-- *Coefficients on a standard chart.* On the chart $`D_+(f)`, for {lean}`f` homogeneous of
+positive degree, the function pulled back from $`r \in R` along
+$`\operatorname{Proj} A \longrightarrow \operatorname{Spec} R` is the fraction $`r / 1`. -/
 theorem toSpecCoeff_appLE_basicOpen {f : A} {m : ℕ} (f_deg : f ∈ 𝒜 m) (hm : 0 < m) (r : R) :
     (toSpecCoeff 𝒜).appLE ⊤ (basicOpen 𝒜 f) le_top ((Scheme.ΓSpecIso (.of R)).inv r) =
       awayToSection 𝒜 f (algebraMap R (Away 𝒜 f) r) := by
@@ -523,7 +556,8 @@ theorem toSpecCoeff_appLE_basicOpen {f : A} {m : ℕ} (f_deg : f ∈ 𝒜 m) (hm
   -- the scalars of `Away 𝒜 f` are by definition those of `A₀` followed by the fractions `a / 1`
   rfl
 
-/-- `Proj.map f` lies over the coefficient ring when `f` preserves the scalars in degree zero. -/
+/-- {lean}`Proj.map f` lies over the coefficient ring when {lean}`f` preserves the scalars in degree
+zero. -/
 @[reassoc]
 theorem map_toSpecCoeff {B : Type u} [CommRing B] [Algebra R B] {ℬ : ℕ → Submodule R B}
     [GradedAlgebra ℬ] (f : 𝒜 →+*ᵍ ℬ)
@@ -576,8 +610,9 @@ theorem ext_of_mem_pos {x y : ProjectiveSpectrum 𝒜}
       y.isPrime.mul_mem_iff_mem_or_mem, htx', hty', or_false] using heq
   · exact h (i + 1) (Nat.succ_pos i) s hs
 
-/-- **Homogeneous Nullstellensatz on `Proj`.** If an element `f` of the irrelevant ideal lies in
-every point of `Proj A` containing a homogeneous ideal `I`, then `f` lies in the radical of `I`. -/
+/-- *Homogeneous Nullstellensatz on $`\operatorname{Proj}`.* If an element {lean}`f` of the
+irrelevant ideal lies in every point of $`\operatorname{Proj} A` containing a homogeneous ideal
+{lean}`I`, then {lean}`f` lies in the radical of {lean}`I`. -/
 theorem mem_radical_of_zeroLocus_subset {I : Ideal A} (hI : I.IsHomogeneous 𝒜) {f : A}
     (hf : f ∈ HomogeneousIdeal.irrelevant 𝒜) (h : zeroLocus 𝒜 I ⊆ zeroLocus 𝒜 {f}) :
     f ∈ I.radical := by
@@ -589,9 +624,9 @@ theorem mem_radical_of_zeroLocus_subset {I : Ideal A} (hI : I.IsHomogeneous 𝒜
     h hIJ
   exact hfJ (hx (Set.mem_singleton f))
 
-/-- Let `g` be an element of the irrelevant ideal, for instance homogeneous of positive degree,
-and `a` homogeneous. If at every point `x` of `D₊(g)` the element `a` is annihilated by some element
-outside `x`, then `a` is annihilated by a power of `g`. -/
+/-- Let {lean}`g` be an element of the irrelevant ideal, for instance homogeneous of positive
+degree, and {lean}`a` homogeneous. If at every point $`x` of $`D_+(g)` the element {lean}`a` is
+annihilated by some element outside $`x`, then {lean}`a` is annihilated by a power of {lean}`g`. -/
 theorem exists_pow_mul_eq_zero {g a : A} {k : ℕ} (hg : g ∈ HomogeneousIdeal.irrelevant 𝒜)
     (ha : a ∈ 𝒜 k)
     (h : ∀ x : ProjectiveSpectrum 𝒜, g ∉ x.asHomogeneousIdeal →
@@ -614,11 +649,12 @@ theorem exists_pow_mul_eq_zero {g a : A} {k : ℕ} (hg : g ∈ HomogeneousIdeal.
     ((Submodule.mem_annihilator_span_singleton _ _).2 ?_)))
   simpa [hc] using (DirectSum.coe_decompose_mul_add_of_right_mem 𝒜 (a := c) (i := i) ha).symm
 
-/-- **Gluing homogeneous fractions.** Let `f` be homogeneous of positive degree `d`, and let
-`r x / g x` be a family of fractions of homogeneous elements of degrees `deg r x = deg g x + n`
-whose standard opens `D₊(g x)` cover `D₊(f)`, and which are compatible in the strong sense
-`g x * r z = g z * r x`. Then there is a single fraction `R / fᵏ`, with `R` homogeneous of degree
-`k * d + n`, such that `g x * R = fᵏ * r x` for every `x`. -/
+/-- *Gluing homogeneous fractions.* Let {lean}`f` be homogeneous of positive degree {lean}`d`, and
+let $`r(x) / g(x)` be a family of fractions of homogeneous elements of degrees
+$`\deg(r, x) = \deg(g, x) + n` whose standard opens $`D_+(g x)` cover $`D_+(f)`, and which are
+compatible in the strong sense $`g(x) \cdot r(z) = g(z) \cdot r(x)`. Then there is a single fraction
+$`R / f^k`, with $`R` homogeneous of degree $`k \cdot d + n`, such that
+$`g(x) \cdot R = f^k \cdot r(x)` for every $`x`. -/
 theorem exists_mul_eq_pow_mul {n : ℤ} {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d) {ι : Type*}
     {i j : ι → ℕ} (h : ∀ x, (j x : ℤ) = i x + n) {r g : ι → A}
     (hr : ∀ x, r x ∈ 𝒜 (j x)) (hg : ∀ x, g x ∈ 𝒜 (i x))
@@ -671,9 +707,10 @@ variable {A B σ τ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   {𝒜 : ℕ → σ} {ℬ : ℕ → τ} [GradedRing 𝒜] [GradedRing ℬ]
   {f : 𝒜 →+*ᵍ ℬ} {M : Submonoid A} (hloc : letI := f.toRingHom.toAlgebra; IsLocalization M B)
 
-/-- For `f : 𝒜 →+*ᵍ ℬ` exhibiting `B` as a localization of `A` at `M`, the point of `Proj ℬ`
-over a point `x` of `Proj 𝒜` disjoint from `M`: its homogeneous prime ideal is the extension of
-that of `x`. -/
+/-- For {lean}`f : 𝒜 →+*ᵍ ℬ` exhibiting {lean}`B` as a localization of {lean}`A` at {lean}`M`, the
+point of $`\operatorname{Proj} \mathcal{B}` over a point {lean}`x` of
+$`\operatorname{Proj} \mathcal{A}` disjoint from {lean}`M`: its homogeneous prime ideal is the
+extension of that of {lean}`x`. -/
 def extendOfIsLocalization (x : ProjectiveSpectrum 𝒜)
     (hx : Disjoint (M : Set A) x.asHomogeneousIdeal.toIdeal) : ProjectiveSpectrum ℬ where
   asHomogeneousIdeal := x.asHomogeneousIdeal.map f
@@ -688,14 +725,16 @@ def extendOfIsLocalization (x : ProjectiveSpectrum 𝒜)
       ← IsLocalization.under_map_of_isPrime_disjoint M B x.isPrime hx]
     exact h (mem_irrelevant_of_mem ℬ (by omega : 0 < i) (Graded.map_mem f hs))
 
-/-- The homogeneous prime ideal of the point over `x` is the extension of that of `x`. -/
+/-- The homogeneous prime ideal of the point over {lean}`x` is the extension of that of {lean}`x`.
+-/
 theorem extendOfIsLocalization_asHomogeneousIdeal (x : ProjectiveSpectrum 𝒜)
     (hx : Disjoint (M : Set A) x.asHomogeneousIdeal.toIdeal) :
     (x.extendOfIsLocalization hloc hx).asHomogeneousIdeal = x.asHomogeneousIdeal.map f :=
   (rfl)
 
 include hloc in
-/-- The point of `Proj ℬ` over `x` contains `f a` exactly when `x` contains `a`. -/
+/-- The point of $`\operatorname{Proj} \mathcal{B}` over {lean}`x` contains {lean}`f a` exactly when
+{lean}`x` contains {lean}`a`. -/
 @[simp]
 theorem map_mem_extendOfIsLocalization_iff (x : ProjectiveSpectrum 𝒜)
     (hx : Disjoint (M : Set A) x.asHomogeneousIdeal.toIdeal) (a : A) :
@@ -708,7 +747,7 @@ theorem map_mem_extendOfIsLocalization_iff (x : ProjectiveSpectrum 𝒜)
 variable (hf : ℬ₊ ≤ 𝒜₊.map f)
 include hloc
 
-/-- The point of `Proj ℬ` over `x` lies over `x`. -/
+/-- The point of $`\operatorname{Proj} \mathcal{B}` over {lean}`x` lies over {lean}`x`. -/
 @[simp]
 theorem comap_extendOfIsLocalization (x : ProjectiveSpectrum 𝒜)
     (hx : Disjoint (M : Set A) x.asHomogeneousIdeal.toIdeal) :
@@ -716,8 +755,8 @@ theorem comap_extendOfIsLocalization (x : ProjectiveSpectrum 𝒜)
   ProjectiveSpectrum.ext (HomogeneousIdeal.toIdeal_injective
     (Ideal.ext (map_mem_extendOfIsLocalization_iff hloc x hx)))
 
-/-- The points of `Proj 𝒜` under points of `Proj ℬ` are disjoint from `M`, whose image consists of
-units. -/
+/-- The points of $`\operatorname{Proj} \mathcal{A}` under points of
+$`\operatorname{Proj} \mathcal{B}` are disjoint from {lean}`M`, whose image consists of units. -/
 theorem disjoint_comap_of_isLocalization (y : ProjectiveSpectrum ℬ) :
     Disjoint (M : Set A)
       (AlgebraicGeometry.ProjectiveSpectrum.comap f hf y).asHomogeneousIdeal.toIdeal := by
@@ -725,7 +764,8 @@ theorem disjoint_comap_of_isLocalization (y : ProjectiveSpectrum ℬ) :
   exact Set.disjoint_left.mpr fun m hm hmy ↦
     y.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmy (IsLocalization.map_units B ⟨m, hm⟩))
 
-/-- Every point of `Proj ℬ` is the point over its image in `Proj 𝒜`. -/
+/-- Every point of $`\operatorname{Proj} \mathcal{B}` is the point over its image in
+$`\operatorname{Proj} \mathcal{A}`. -/
 @[simp]
 theorem extendOfIsLocalization_comap (y : ProjectiveSpectrum ℬ) :
     (AlgebraicGeometry.ProjectiveSpectrum.comap f hf y).extendOfIsLocalization hloc

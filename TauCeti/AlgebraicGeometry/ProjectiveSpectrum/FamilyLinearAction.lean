@@ -9,23 +9,28 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.Base
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.LinearAction
 public import Mathlib.CategoryTheory.Conj
 
+set_option doc.verso true
+
 /-!
 # Families of projective linear transformations
 
-A linear automorphism of `S ⊗[R] M` induces an automorphism of
-`Proj(Sym_R M) ×_{Spec R} Spec S` fixing the second projection. Thus a matrix with
-coefficients in `S` defines a scheme-theoretic family of projective transformations,
-including over nonreduced parameter rings. No flatness assumption on `S`, or finiteness
-or projectivity assumption on `M`, is needed.
+A linear automorphism of $`S \otimes_{R} M` induces an automorphism of
+$`\operatorname{Proj}(\operatorname{Sym}_R M) \times_{\operatorname{Spec} R} \operatorname{Spec} S`
+fixing the second projection. Thus a matrix with coefficients in $`S` defines a scheme-theoretic
+family of projective transformations, including over nonreduced parameter rings. No flatness
+assumption on $`S`, or finiteness or projectivity assumption on $`M`, is needed.
 
-We use the convention that `M` is the module of homogeneous linear coordinates.
-For projective lines in a finite projective module `V`, use `M = V∨` and the
-contragredient action. The construction combines `Proj.symmetricAlgebraScalarTensorIso`,
-`Proj.baseChangeIso`, `Proj.symmetricAlgebraAut`, and Mathlib's `Iso.conjAut`.
+We use the convention that $`M` is the module of homogeneous linear coordinates. For projective
+lines in a finite projective module $`V`, use $`M = V\lor` and the contragredient action. The
+construction combines
+{name (full := AlgebraicGeometry.Proj.symmetricAlgebraScalarTensorIso)}`Proj.symmetricAlgebraScalarTensorIso`,
+{name (full := AlgebraicGeometry.Proj.baseChangeIso)}`Proj.baseChangeIso`,
+{name (full := AlgebraicGeometry.Proj.symmetricAlgebraAut)}`Proj.symmetricAlgebraAut`, and Mathlib's
+{name (full := CategoryTheory.Iso.conjAut)}`Iso.conjAut`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f, projective actions and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f, projective actions and homogeneous spaces.
 -/
 
 public section

@@ -9,75 +9,88 @@ public import Mathlib.AlgebraicGeometry.Cover.Directed
 public import TauCeti.AlgebraicGeometry.GroupAction.InvariantOpen
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.UniversalProperty
 import TauCeti.AlgebraicGeometry.Morphisms.Integral.TargetLocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quotients of schemes by finite groups with an invariant affine open cover
 
-Let a finite group `G` act on a scheme `X` by automorphisms, `σ : G →* Aut X`. This file
-constructs the quotient `X/G` (`TauCeti.InvariantQuotient.quotient σ`) by gluing the affine
-invariant quotients `Spec Γ(X, U)ᴳ` of the invariant affine opens `U` of `X`, and shows that, when
-the invariant affine opens cover `X`, the glued projection `X ⟶ X/G` is a categorical quotient in
-the category of all schemes, integral and surjective, and over the chart of each invariant affine
-open `U` it is the affine invariant quotient `Spec Γ(X, U) ⟶ Spec Γ(X, U)ᴳ`.
+Let a finite group $`G` act on a scheme $`X` by automorphisms, $`\sigma`, a monoid homomorphism from
+$`G` to $`\operatorname{Aut}(X)`. This file constructs the quotient $`X/G`
+({forward}`TauCeti.InvariantQuotient.quotient` σ) by gluing the affine invariant quotients
+$`\operatorname{Spec} \Gamma(X, U)^G` of the invariant affine opens $`U` of $`X`, and shows that,
+when the invariant affine opens cover $`X`, the glued projection $`X \longrightarrow X/G` is a
+categorical quotient in the category of all schemes, integral and surjective, and over the chart of
+each invariant affine open $`U` it is the affine invariant quotient
+$`\operatorname{Spec} \Gamma(X, U) \longrightarrow \operatorname{Spec} \Gamma(X, U)^G`.
 
-For invariant affine opens `V ≤ U`, restriction of invariant sections induces a morphism
-`Spec Γ(X, V)ᴳ ⟶ Spec Γ(X, U)ᴳ`; these form the diagram `TauCeti.InvariantQuotient.chartDiagram σ`.
-Its transition maps are open immersions. Since the affine projection `Spec Γ(X, U) ⟶ Spec Γ(X, U)ᴳ`
-is a topological quotient map whose fibres are the orbits, every point of an invariant open inside
-`U` has a neighbourhood `X.basicOpen r` inside it with `r` an invariant section over `U`
-(`TauCeti.InvariantQuotient.exists_basicOpen_le`). Invariants commute with localization at such
-an `r` (`TauCeti.InvariantQuotient.isLocalization_resFixedPoints`), so near every point the
-transition map is the localization `Spec (Γ(X, U)ᴳ)_r ⟶ Spec Γ(X, U)ᴳ`; it is injective because
-points of both sides are orbits. The same neighbourhoods make the diagram locally directed, so its
-colimit is the gluing of the charts (Mathlib's `AlgebraicGeometry.Scheme.IsLocallyDirected`). No
-separatedness is assumed: the intersection of two invariant affine opens need not be affine, and is
-only covered by invariant basic opens.
+For invariant affine opens $`V \le U`, restriction of invariant sections induces a morphism
+$`\operatorname{Spec} \Gamma(X, V)^G \longrightarrow \operatorname{Spec} \Gamma(X, U)^G`; these form
+the diagram {forward}`TauCeti.InvariantQuotient.chartDiagram` σ. Its transition maps are open
+immersions. Since the affine projection
+$`\operatorname{Spec} \Gamma(X, U) \longrightarrow \operatorname{Spec} \Gamma(X, U)^G` is a
+topological quotient map whose fibres are the orbits, every point of an invariant open inside $`U`
+has a neighbourhood {name}`AlgebraicGeometry.Scheme.basicOpen` of $`X` at $`r` inside it with $`r`
+an invariant section over $`U` ({forward}`TauCeti.InvariantQuotient.exists_basicOpen_le`).
+Invariants commute with localization at such an $`r`
+({forward}`TauCeti.InvariantQuotient.isLocalization_resFixedPoints`), so near every point the
+transition map is the localization
+$`\operatorname{Spec} (\Gamma(X, U)^G)_r \longrightarrow \operatorname{Spec} \Gamma(X, U)^G`; it is
+injective because points of both sides are orbits. The same neighbourhoods make the diagram locally
+directed, so its colimit is the gluing of the charts (Mathlib's gluing of locally directed
+diagrams). No separatedness is assumed: the intersection of two invariant affine opens need not be
+affine, and is only covered by invariant basic opens.
 
-The projection is glued from the affine projections along the locally directed cover of `X` by the
-spectra of its invariant affine opens. A `G`-invariant morphism `f : X ⟶ Z` descends on each chart
-by the universal property of the affine invariant quotient,
-`TauCeti.AffineInvariantQuotient.existsUnique_desc_of_finite`, and these descents form a cocone on
-the chart diagram.
+The projection is glued from the affine projections along the locally directed cover of $`X` by the
+spectra of its invariant affine opens. A $`G`-invariant morphism $`f : X \longrightarrow Z` descends
+on each chart by the universal property of the affine invariant quotient,
+{name}`TauCeti.AffineInvariantQuotient.existsUnique_desc_of_finite`, and these descents form a
+cocone on the chart diagram.
 
-The covering hypothesis `TauCeti.InvariantQuotient.HasInvariantAffineCover σ` holds when `X` is
-affine and when `G` acts over a base along an affine morphism; in the latter case the quotient is
-also constructed relatively in `TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Basic`.
+The covering hypothesis {forward}`TauCeti.InvariantQuotient.HasInvariantAffineCover` σ holds when
+$`X` is affine and when $`G` acts over a base along an affine morphism; in the latter case the
+quotient is also constructed relatively in
+{module -checked}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Basic`.
 
 ## Main definitions
 
-* `TauCeti.InvariantQuotient.InvariantAffineOpens σ`: the invariant affine opens of `X`, ordered
-  by inclusion.
-* `TauCeti.InvariantQuotient.chartDiagram σ`: the diagram of affine invariant quotients.
-* `TauCeti.InvariantQuotient.quotient σ`: the quotient `X/G`, the colimit of the chart diagram, with
-  the open immersions `TauCeti.InvariantQuotient.chartι σ U : Spec Γ(X, U)ᴳ ⟶ X/G`.
-* `TauCeti.InvariantQuotient.HasInvariantAffineCover σ`: the invariant affine opens cover `X`
-  (`TauCeti.InvariantQuotient.hasInvariantAffineCover_iff`).
-* `TauCeti.InvariantQuotient.projection σ hσ`: the quotient projection `X ⟶ X/G`.
-* `TauCeti.InvariantQuotient.desc σ f hf`: the morphism `X/G ⟶ Z` induced by a `G`-invariant
-  morphism `f : X ⟶ Z`.
+* {forward}`TauCeti.InvariantQuotient.InvariantAffineOpens` σ: the invariant affine opens of $`X`,
+  ordered by inclusion.
+* {forward}`TauCeti.InvariantQuotient.chartDiagram` σ: the diagram of affine invariant quotients.
+* {forward}`TauCeti.InvariantQuotient.quotient` σ: the quotient $`X/G`, the colimit of the chart
+  diagram, with the open immersions {forward}`TauCeti.InvariantQuotient.chartι` σ U :
+  $`\operatorname{Spec} \Gamma(X, U)^G \longrightarrow X/G`.
+* {forward}`TauCeti.InvariantQuotient.HasInvariantAffineCover` σ: the invariant affine opens cover
+  $`X` ({forward}`TauCeti.InvariantQuotient.hasInvariantAffineCover_iff`).
+* {forward}`TauCeti.InvariantQuotient.projection` σ hσ: the quotient projection
+  $`X \longrightarrow X/G`.
+* {forward}`TauCeti.InvariantQuotient.desc` σ f hf: the morphism $`X/G \longrightarrow Z` induced by
+  a $`G`-invariant morphism $`f : X \longrightarrow Z`.
 
 ## Main results
 
-* `TauCeti.InvariantQuotient.isOpenImmersion_chartDiagram_map`: the transition maps of the chart
-  diagram are open immersions.
-* `TauCeti.InvariantQuotient.isPullback_projection_fromSpec`: over the chart of an invariant affine
-  open `U`, the projection is the affine invariant quotient projection of `Γ(X, U)`.
-* `TauCeti.InvariantQuotient.projection_iff`: a property local on the target holds for the
+* {forward}`TauCeti.InvariantQuotient.isOpenImmersion_chartDiagram_map`: the transition maps of the
+  chart diagram are open immersions.
+* {forward}`TauCeti.InvariantQuotient.isPullback_projection_fromSpec`: over the chart of an
+  invariant affine open $`U`, the projection is the affine invariant quotient projection of
+  $`\Gamma(X, U)`.
+* {forward}`TauCeti.InvariantQuotient.projection_iff`: a property local on the target holds for the
   projection exactly when it holds for all affine invariant quotient projections, and
-  `TauCeti.InvariantQuotient.projection_of_forall_exists` deduces it from the affine invariant
-  quotient projections of a family of invariant affine opens covering `X`.
-* The projection is `G`-invariant (`TauCeti.InvariantQuotient.asIso_hom_projection`), surjective,
-  integral, and an epimorphism.
-* `TauCeti.InvariantQuotient.exists_comp_eq_of_comp_projection_eq`: two points of `X` with values
-  in a field and the same image in the quotient differ by an element of `G`.
-* `TauCeti.InvariantQuotient.existsUnique_projection_comp_eq`: the universal property of the
-  quotient for arbitrary target schemes.
+  {forward}`TauCeti.InvariantQuotient.projection_of_forall_exists` deduces it from the affine
+  invariant quotient projections of a family of invariant affine opens covering $`X`.
+* The projection is $`G`-invariant ({forward}`TauCeti.InvariantQuotient.asIso_hom_projection`),
+  surjective, integral, and an epimorphism.
+* {forward}`TauCeti.InvariantQuotient.exists_comp_eq_of_comp_projection_eq`: two points of $`X` with
+  values in a field and the same image in the quotient differ by an element of $`G`.
+* {forward}`TauCeti.InvariantQuotient.existsUnique_projection_comp_eq`: the universal property of
+  the quotient for arbitrary target schemes.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental (SGA 1)*, Exposé V, Proposition 1.8.
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §1.
-* D. Mumford, *Abelian Varieties*, §7, Theorem 1.
+* A. Grothendieck, _Revêtements étales et groupe fondamental (SGA 1)_, Exposé V, Proposition 1.8.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §1.
+* D. Mumford, _Abelian Varieties_, §7, Theorem 1.
 -/
 
 public section
@@ -91,8 +104,8 @@ universe u v
 variable {X : Scheme.{u}} {G : Type v} [Group G] {σ : G →* Aut X}
 
 open AffineInvariantQuotient in
-/-- On the chart `Spec Γ(X, U)` of an invariant affine open `U`, the action of `g` on the spectrum
-of the sections is the automorphism `σ g`. -/
+/-- On the chart {lean}`Spec Γ(X, U)` of an invariant affine open {lean}`U`, the action of {lean}`g`
+on the spectrum of the sections is the automorphism {lean}`σ g`. -/
 @[reassoc]
 lemma specAction_fromSpec {U : X.Opens} (hU : IsAffineOpen U) (hσ : U.IsInvariant σ) (g : G) :
     letI := Scheme.sectionsMulSemiringAction σ hσ
@@ -105,8 +118,8 @@ lemma specAction_fromSpec {U : X.Opens} (hU : IsAffineOpen U) (hσ : U.IsInvaria
   exact (Scheme.appLE_apply_eq_inv_smul hσ g a).symm
 
 open AffineInvariantQuotient in
-/-- On the chart `Spec Γ(X, U)` of an invariant affine open `U`, the contravariant spectrum map of
-`g` is the automorphism `σ g⁻¹`. -/
+/-- On the chart {lean}`Spec Γ(X, U)` of an invariant affine open {lean}`U`, the contravariant
+spectrum map of {lean}`g` is the automorphism {lean}`σ g⁻¹`. -/
 @[reassoc]
 lemma specComap_fromSpec {U : X.Opens} (hU : IsAffineOpen U) (hσ : U.IsInvariant σ) (g : G) :
     letI := Scheme.sectionsMulSemiringAction σ hσ
@@ -115,8 +128,8 @@ lemma specComap_fromSpec {U : X.Opens} (hU : IsAffineOpen U) (hσ : U.IsInvarian
   rw [← specAction_fromSpec hU hσ, specAction_asIso_hom, inv_inv]
 
 variable (σ) in
-/-- The invariant affine opens of `X`, ordered by inclusion. The quotient of `X` is glued from the
-affine invariant quotients of the sections over them. -/
+/-- The invariant affine opens of {lean}`X`, ordered by inclusion. The quotient of {lean}`X` is
+glued from the affine invariant quotients of the sections over them. -/
 abbrev InvariantAffineOpens : Type u :=
   {U : X.Opens // IsAffineOpen U ∧ U.IsInvariant σ}
 
@@ -128,8 +141,9 @@ section Points
 
 variable [Finite G]
 
-/-- Two points of the chart `Spec Γ(X, U)` of an invariant affine open have the same image in the
-affine invariant quotient exactly when their images in `X` lie in the same `G`-orbit. -/
+/-- Two points of the chart {lean}`Spec Γ(X, U)` of an invariant affine open have the same image in
+the affine invariant quotient exactly when their images in {lean}`X` lie in the same
+{lean}`G`-orbit. -/
 lemma affineProjection_eq_iff_exists_fromSpec_eq (U : InvariantAffineOpens σ)
     (p q : Spec Γ(X, U.val)) :
     letI := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -143,8 +157,9 @@ lemma affineProjection_eq_iff_exists_fromSpec_eq (U : InvariantAffineOpens σ)
     fun h ↦ (U.property.1.fromSpec.isOpenEmbedding.injective h).trans (specAction_apply _ _ g p)⟩
 
 omit [Finite G] in
-/-- A point of the chart `Spec Γ(X, U)` lies over the basic open `D(r)` of an invariant section `r`
-in the affine invariant quotient exactly when its image in `X` lies in `X.basicOpen r`. -/
+/-- A point of the chart {lean}`Spec Γ(X, U)` lies over the basic open $`D(r)` of an invariant
+section {lean}`r` in the affine invariant quotient exactly when its image in {lean}`X` lies in
+{name}`AlgebraicGeometry.Scheme.basicOpen` of $`X` at $`r`. -/
 lemma affineProjection_mem_basicOpen_iff (U : InvariantAffineOpens σ)
     (r : letI := Scheme.sectionsMulSemiringAction σ U.property.2; FixedPoints.subring Γ(X, U.val) G)
     (p : Spec Γ(X, U.val)) :
@@ -159,9 +174,10 @@ lemma affineProjection_mem_basicOpen_iff (U : InvariantAffineOpens σ)
   -- non-membership in the prime ideal, and the ideal of `PrimeSpectrum.comap` is `Ideal.comap`.
   exact not_congr Ideal.mem_comap
 
-/-- **Invariant basic opens form a basis of the invariant opens.** A point `x` of an invariant
-affine open `U` lying in an invariant open `W` has a neighbourhood `X.basicOpen r ≤ W` with `r` an
-invariant section over `U`. -/
+/-- *Invariant basic opens form a basis of the invariant opens.* A point {lean}`x` of an invariant
+affine open {lean}`U` lying in an invariant open {lean}`W` has a neighbourhood
+{name}`AlgebraicGeometry.Scheme.basicOpen` of $`X` at $`r`, contained in {lean}`W` with $`r` an
+invariant section over {lean}`U`. -/
 theorem exists_basicOpen_le (U : InvariantAffineOpens σ) {W : X.Opens} (hW : W.IsInvariant σ)
     {x : X} (hxU : x ∈ U.val) (hxW : x ∈ W) :
     letI := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -196,7 +212,7 @@ end Points
 
 section Diagram
 
-/-- Restriction of invariant sections along an inclusion `V ≤ U` of invariant opens. -/
+/-- Restriction of invariant sections along an inclusion $`V \le U` of invariant opens. -/
 noncomputable def resFixedPoints {U V : X.Opens} (hU : U.IsInvariant σ) (hV : V.IsInvariant σ)
     (h : V ≤ U) :
     letI := Scheme.sectionsMulSemiringAction σ hU
@@ -217,10 +233,10 @@ lemma coe_resFixedPoints {U V : X.Opens} (hU : U.IsInvariant σ) (hV : V.IsInvar
   (rfl)
 
 variable (σ) in
-/-- The diagram of affine invariant quotients `Spec Γ(X, U)ᴳ` over the invariant affine opens
-`U` of `X`, with the transition maps induced by restriction of invariant sections. It is exposed
-and reducible so that its objects are, by definition and for instance search, the affine invariant
-quotients, and the affine API applies to them directly. -/
+/-- The diagram of affine invariant quotients $`\operatorname{Spec} \Gamma(X, U)^G` over the
+invariant affine opens $`U` of {lean}`X`, with the transition maps induced by restriction of
+invariant sections. It is exposed and reducible so that its objects are, by definition and for
+instance search, the affine invariant quotients, and the affine API applies to them directly. -/
 @[expose, reducible] noncomputable def chartDiagram : InvariantAffineOpens σ ⥤ Scheme.{u} where
   obj U := letI := Scheme.sectionsMulSemiringAction σ U.property.2; quotient Γ(X, U.val) G
   map {V U} f := Spec.map (CommRingCat.ofHom (resFixedPoints U.property.2 V.property.2 (leOfHom f)))
@@ -265,7 +281,7 @@ noncomputable def InvariantAffineOpens.basicOpen (U : InvariantAffineOpens σ)
     InvariantAffineOpens σ :=
   ⟨X.basicOpen (r : Γ(X, U.val)), U.property.1.basicOpen _, U.property.2.basicOpen _ r.property⟩
 
-/-- The underlying open of `U.basicOpen r` is the basic open of `r`. -/
+/-- The underlying open of {lean}`U.basicOpen r` is the basic open of {lean}`r`. -/
 @[simp]
 lemma InvariantAffineOpens.coe_basicOpen (U : InvariantAffineOpens σ)
     (r : letI := Scheme.sectionsMulSemiringAction σ U.property.2; FixedPoints.subring Γ(X,
@@ -273,7 +289,7 @@ lemma InvariantAffineOpens.coe_basicOpen (U : InvariantAffineOpens σ)
     (U.basicOpen r).val = X.basicOpen (r : Γ(X, U.val)) :=
   (rfl)
 
-/-- The basic open of an invariant section over `U` lies in `U`. -/
+/-- The basic open of an invariant section over {lean}`U` lies in {lean}`U`. -/
 lemma InvariantAffineOpens.basicOpen_le (U : InvariantAffineOpens σ)
     (r : letI := Scheme.sectionsMulSemiringAction σ U.property.2; FixedPoints.subring Γ(X,
         U.val) G) :
@@ -284,9 +300,9 @@ section BasicOpen
 
 variable [Finite G]
 
-/-- **Invariants commute with localization at an invariant section.** Over the basic open `V` of an
-invariant section `r` over an affine open `U`, the invariant sections are the localization away from
-`r` of those over `U`. -/
+/-- *Invariants commute with localization at an invariant section.* Over the basic open {lean}`V` of
+an invariant section {lean}`r` over an affine open {lean}`U`, the invariant sections are the
+localization away from {lean}`r` of those over {lean}`U`. -/
 theorem isLocalization_resFixedPoints {U V : X.Opens} (hU : IsAffineOpen U)
     (hUσ : U.IsInvariant σ) (hVσ : V.IsInvariant σ) (h : V ≤ U)
     (r : letI := Scheme.sectionsMulSemiringAction σ hUσ; FixedPoints.subring Γ(X, U) G)
@@ -323,7 +339,7 @@ theorem isOpenImmersion_chartDiagram_map_of_eq_basicOpen {U V : InvariantAffineO
   exact IsOpenImmersion.of_isLocalization r
 
 /-- The image of the transition map along the inclusion of the basic open of an invariant section
-`r` is the basic open of `r` in the affine invariant quotient. -/
+{lean}`r` is the basic open of {lean}`r` in the affine invariant quotient. -/
 theorem range_chartDiagram_map_of_eq_basicOpen {U V : InvariantAffineOpens σ} (f : V ⟶ U)
     (r : letI := Scheme.sectionsMulSemiringAction σ U.property.2; FixedPoints.subring Γ(X, U.val) G)
     (hV : V.val = X.basicOpen (r : Γ(X, U.val))) :
@@ -348,9 +364,9 @@ lemma chartDiagram_map_projection_apply {U V : InvariantAffineOpens σ} (f : V �
 
 variable [Finite G]
 
-/-- Two points of charts `Spec Γ(X, T₁)` and `Spec Γ(X, T₂)` have the same image in the affine
-invariant quotient of a larger invariant affine open exactly when their images in `X` lie in the
-same `G`-orbit. -/
+/-- Two points of charts {lean}`Spec Γ(X, T₁)` and {lean}`Spec Γ(X, T₂)` have the same image in the
+affine invariant quotient of a larger invariant affine open exactly when their images in {lean}`X`
+lie in the same {lean}`G`-orbit. -/
 lemma chartDiagram_map_affineProjection_eq_iff {T₁ T₂ V : InvariantAffineOpens σ} (i : T₁ ⟶ V)
     (j : T₂ ⟶ V) (p : Spec Γ(X, T₁.val)) (q : Spec Γ(X, T₂.val)) :
     letI := Scheme.sectionsMulSemiringAction σ T₁.property.2
@@ -373,9 +389,9 @@ lemma chartDiagram_map_injective {U V : InvariantAffineOpens σ} (f : V ⟶ U) :
   exact (affineProjection_eq_iff_exists_fromSpec_eq V p₁ p₂).mpr
     ((chartDiagram_map_affineProjection_eq_iff f f p₁ p₂).mp hy)
 
-/-- The transition maps of the chart diagram are open immersions. Near a point of `Spec Γ(X, V)ᴳ`,
-the inclusion `V ≤ U` restricts to the inclusion of an invariant basic open of `U` lying in `V`,
-whose transition map is a localization. -/
+/-- The transition maps of the chart diagram are open immersions. Near a point of
+$`\operatorname{Spec} \Gamma(X, V)^G`, the inclusion $`V \le U` restricts to the inclusion of an
+invariant basic open of {lean}`U` lying in {lean}`V`, whose transition map is a localization. -/
 instance isOpenImmersion_chartDiagram_map {U V : InvariantAffineOpens σ} (f : V ⟶ U) :
     IsOpenImmersion ((chartDiagram σ).map f) := by
   let := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -440,13 +456,15 @@ section Quotient
 variable [Finite G]
 
 variable (σ) in
-/-- The **quotient of `X` by `G`**: the gluing of the affine invariant quotients `Spec Γ(X, U)ᴳ` of
-the invariant affine opens `U` of `X` along the open immersions induced by restriction. -/
+/-- The *quotient of {lean}`X` by {lean}`G`*: the gluing of the affine invariant quotients
+$`\operatorname{Spec} \Gamma(X, U)^G` of the invariant affine opens $`U` of {lean}`X` along the open
+immersions induced by restriction. -/
 noncomputable def quotient : Scheme.{u} :=
   colimit (chartDiagram σ)
 
 variable (σ) in
-/-- The chart `Spec Γ(X, U)ᴳ ⟶ X/G` of the quotient over an invariant affine open `U`. -/
+/-- The chart $`\operatorname{Spec} \Gamma(X, U)^G \longrightarrow X/G` of the quotient over an
+invariant affine open {lean}`U`. -/
 noncomputable def chartι (U : InvariantAffineOpens σ) : (chartDiagram σ).obj U ⟶ quotient σ :=
   colimit.ι (chartDiagram σ) U
 
@@ -469,27 +487,27 @@ lemma chartι_eq_chartι_iff {U V : InvariantAffineOpens σ} {y : (chartDiagram 
   Scheme.IsLocallyDirected.ι_eq_ι_iff (chartDiagram σ)
 
 variable (σ) in
-/-- The invariant affine opens of `X` cover `X`. This is the hypothesis under which `X` maps to its
-quotient `quotient σ`; it holds when `X` is affine (`hasInvariantAffineCover_of_isAffine`) and when
-`G` acts by automorphisms over a base along an affine morphism
-(`hasInvariantAffineCover_of_isAffineHom`). -/
+/-- The invariant affine opens of {lean}`X` cover {lean}`X`. This is the hypothesis under which
+{lean}`X` maps to its quotient {name}`TauCeti.InvariantQuotient.quotient` σ; it holds when {lean}`X`
+is affine ({forward}`hasInvariantAffineCover_of_isAffine`) and when {lean}`G` acts by automorphisms
+over a base along an affine morphism ({forward}`hasInvariantAffineCover_of_isAffineHom`). -/
 def HasInvariantAffineCover : Prop :=
   ∀ x : X, ∃ U : InvariantAffineOpens σ, x ∈ U.val
 
 omit [Finite G] in
-/-- The invariant affine opens cover `X` exactly when every point lies in one of them. -/
+/-- The invariant affine opens cover {lean}`X` exactly when every point lies in one of them. -/
 lemma hasInvariantAffineCover_iff :
     HasInvariantAffineCover σ ↔ ∀ x : X, ∃ U : InvariantAffineOpens σ, x ∈ U.val :=
   Iff.rfl
 
 omit [Finite G] in
-/-- An affine scheme has an invariant affine cover, by the open `⊤`. -/
+/-- An affine scheme has an invariant affine cover, by the open {lean}`(⊤ : X.Opens)`. -/
 lemma hasInvariantAffineCover_of_isAffine [IsAffine X] : HasInvariantAffineCover σ :=
   fun _ ↦ ⟨⟨⊤, isAffineOpen_top X, .top σ⟩, trivial⟩
 
 omit [Finite G] in
-/-- If `G` acts by automorphisms over a base `S` and the structure morphism is affine, then the
-preimages of the affine opens of `S` form an invariant affine cover. -/
+/-- If {lean}`G` acts by automorphisms over a base {lean}`S` and the structure morphism is affine,
+then the preimages of the affine opens of {lean}`S` form an invariant affine cover. -/
 lemma hasInvariantAffineCover_of_isAffineHom {S : Scheme.{u}} (π : X ⟶ S) [IsAffineHom π]
     (hπ : ∀ g, (σ g).asIso.hom ≫ π = π) : HasInvariantAffineCover σ := fun x ↦ by
   obtain ⟨V, hV, hx, -⟩ := exists_isAffineOpen_mem_and_subset (TopologicalSpace.Opens.mem_top (π x))
@@ -497,7 +515,8 @@ lemma hasInvariantAffineCover_of_isAffineHom {S : Scheme.{u}} (π : X ⟶ S) [Is
   rw [← Scheme.Hom.comp_preimage, hπ g]
 
 variable (σ) in
-/-- The open cover of `X` by the spectra `Spec Γ(X, U)` of its invariant affine opens. -/
+/-- The open cover of {lean}`X` by the spectra $`\operatorname{Spec} \Gamma(X, U)` of its invariant
+affine opens. -/
 @[expose, simps I₀ X f]
 noncomputable def invariantAffineCover (hσ : HasInvariantAffineCover σ) : X.OpenCover where
   I₀ := InvariantAffineOpens σ
@@ -509,8 +528,8 @@ noncomputable def invariantAffineCover (hσ : HasInvariantAffineCover σ) : X.Op
     obtain ⟨U, hU⟩ := hσ x
     exact ⟨U, U.property.1.range_fromSpec.ge hU⟩
 
-/-- A point of the intersection of the charts of two invariant affine opens `U` and `V` comes from
-the chart of an invariant affine open contained in both. -/
+/-- A point of the intersection of the charts of two invariant affine opens {lean}`U` and {lean}`V`
+comes from the chart of an invariant affine open contained in both. -/
 private lemma exists_pullback_lift_eq (U V : InvariantAffineOpens σ)
     (x : (pullback U.property.1.fromSpec V.property.1.fromSpec : Scheme.{u})) :
     ∃ (T : InvariantAffineOpens σ) (i : T.val ≤ U.val) (j : T.val ≤ V.val) (y : Spec Γ(X, T.val)),
@@ -537,8 +556,8 @@ private lemma exists_pullback_lift_eq (U V : InvariantAffineOpens σ)
 instance (hσ : HasInvariantAffineCover σ) : Preorder (invariantAffineCover σ hσ).I₀ :=
   inferInstanceAs (Preorder (InvariantAffineOpens σ))
 
-/-- The cover of `X` by its invariant affine opens is locally directed, with the transition maps
-induced by restriction of sections. -/
+/-- The cover of {lean}`X` by its invariant affine opens is locally directed, with the transition
+maps induced by restriction of sections. -/
 noncomputable instance (hσ : HasInvariantAffineCover σ) :
     (invariantAffineCover σ hσ).LocallyDirected where
   trans {V U} f := Spec.map (X.presheaf.map (homOfLE (leOfHom f : V.val ≤ U.val)).op)
@@ -552,7 +571,7 @@ noncomputable instance (hσ : HasInvariantAffineCover σ) :
     exact ⟨T, homOfLE i, homOfLE j, y, hy⟩
   property_trans {V U} f := U.property.1.isOpenImmersion_SpecMap_presheaf_map V.property.1 _
 
-/-- The projections of the charts of `X` to the charts of the quotient are compatible with the
+/-- The projections of the charts of {lean}`X` to the charts of the quotient are compatible with the
 transition maps. -/
 private lemma trans_projection_chartι (hσ : HasInvariantAffineCover σ)
     {V U : (invariantAffineCover σ hσ).I₀} (f : V ⟶ U) :
@@ -565,16 +584,17 @@ private lemma trans_projection_chartι (hσ : HasInvariantAffineCover σ)
   exact specMap_map_projection_assoc f _
 
 variable (σ) in
-/-- The **quotient projection** `X ⟶ X/G`, glued from the affine invariant quotient projections
-`Spec Γ(X, U) ⟶ Spec Γ(X, U)ᴳ` of the invariant affine opens `U`. -/
+/-- The *quotient projection* $`X \longrightarrow X/G`, glued from the affine invariant quotient
+projections $`\operatorname{Spec} \Gamma(X, U) \longrightarrow \operatorname{Spec} \Gamma(X, U)^G`
+of the invariant affine opens $`U`. -/
 noncomputable def projection (hσ : HasInvariantAffineCover σ) : X ⟶ quotient σ :=
   (invariantAffineCover σ hσ).glueMorphismsOfLocallyDirected
     (fun U ↦ letI := Scheme.sectionsMulSemiringAction σ U.property.2
       AffineInvariantQuotient.projection Γ(X, U.val) G ≫ chartι σ U)
     (trans_projection_chartι hσ)
 
-/-- Over the chart of an invariant affine open `U`, the quotient projection is the affine invariant
-quotient projection of `Γ(X, U)`. -/
+/-- Over the chart of an invariant affine open {lean}`U`, the quotient projection is the affine
+invariant quotient projection of $`\Gamma(X, U)`. -/
 @[reassoc (attr := simp)]
 lemma fromSpec_projection (hσ : HasInvariantAffineCover σ) (U : InvariantAffineOpens σ) :
     letI := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -584,14 +604,14 @@ lemma fromSpec_projection (hσ : HasInvariantAffineCover σ) (U : InvariantAffin
     (trans_projection_chartι hσ) U
 
 omit [Finite G] in
-/-- Morphisms out of `X` are determined by their restrictions to the charts of the invariant affine
-opens. -/
+/-- Morphisms out of {lean}`X` are determined by their restrictions to the charts of the invariant
+affine opens. -/
 lemma hom_ext_fromSpec (hσ : HasInvariantAffineCover σ) {Z : Scheme.{u}} {f₁ f₂ : X ⟶ Z}
     (h : ∀ U : InvariantAffineOpens σ, U.property.1.fromSpec ≫ f₁ = U.property.1.fromSpec ≫ f₂) : f₁
         = f₂ :=
   (invariantAffineCover σ hσ).hom_ext _ _ h
 
-/-- The quotient projection is invariant under the action of `G`. -/
+/-- The quotient projection is invariant under the action of {lean}`G`. -/
 @[reassoc (attr := simp)]
 lemma asIso_hom_projection (hσ : HasInvariantAffineCover σ) (g : G) :
     (σ g).asIso.hom ≫ projection σ hσ = projection σ hσ := by
@@ -609,10 +629,12 @@ instance (hσ : HasInvariantAffineCover σ) : Surjective (projection σ hσ) whe
     obtain ⟨p, rfl⟩ := Surjective.surj (f := AffineInvariantQuotient.projection Γ(X, U.val) G) y
     exact ⟨U.property.1.fromSpec p, congr($(fromSpec_projection hσ U) p)⟩
 
-/-- **The charts of the quotient.** Over the chart `Spec Γ(X, U)ᴳ` of an invariant affine open `U`,
-the quotient projection `X ⟶ X/G` is the affine invariant quotient projection
-`Spec Γ(X, U) ⟶ Spec Γ(X, U)ᴳ`: the square formed with `Spec Γ(X, U) ⟶ X` is a pullback square.
-In particular the preimage of the chart is `U`. -/
+/-- *The charts of the quotient.* Over the chart $`\operatorname{Spec} \Gamma(X, U)^G` of an
+invariant affine open {lean}`U`, the quotient projection $`X \longrightarrow X/G` is the affine
+invariant quotient projection
+$`\operatorname{Spec} \Gamma(X, U) \longrightarrow \operatorname{Spec} \Gamma(X, U)^G`: the square
+formed with {lean}`Spec Γ(X, U) ⟶ X` is a pullback square. In particular the preimage of the chart
+is {lean}`U`. -/
 theorem isPullback_projection_fromSpec (hσ : HasInvariantAffineCover σ)
     (U : InvariantAffineOpens σ) :
     letI := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -642,8 +664,8 @@ theorem isPullback_projection_fromSpec (hσ : HasInvariantAffineCover σ)
     exact ⟨AffineInvariantQuotient.projection Γ(X, U.val) G p,
       congr($(fromSpec_projection hσ U) p).symm⟩
 
-/-- **Fibres of the quotient on field-valued points are orbits.** Two morphisms from the spectrum
-of a field to `X` with the same image in `X/G` differ by the action of an element of `G`. -/
+/-- *Fibres of the quotient on field-valued points are orbits.* Two morphisms from the spectrum of a
+field to {lean}`X` with the same image in $`X/G` differ by the action of an element of {lean}`G`. -/
 theorem exists_comp_eq_of_comp_projection_eq (hσ : HasInvariantAffineCover σ) {K : Type u}
     [Field K] {x₁ x₂ : Spec (.of K) ⟶ X} (h : x₁ ≫ projection σ hσ = x₂ ≫ projection σ hσ) :
     ∃ g : G, x₁ ≫ (σ g).asIso.hom = x₂ := by
@@ -668,9 +690,9 @@ theorem exists_comp_eq_of_comp_projection_eq (hσ : HasInvariantAffineCover σ) 
     ← specComap_fromSpec U.property.1 U.property.2, ← Category.assoc, hg]
   exact hpb.lift_snd _ _ _
 
-/-- The base change of the quotient projection along the chart of an invariant affine open `U`
-has a property respecting isomorphisms exactly when the affine invariant quotient projection of `U`
-has it, by the chart square. -/
+/-- The base change of the quotient projection along the chart of an invariant affine open {lean}`U`
+has a property respecting isomorphisms exactly when the affine invariant quotient projection of
+{lean}`U` has it, by the chart square. -/
 private lemma pullback_snd_chartι_iff (hσ : HasInvariantAffineCover σ) (U : InvariantAffineOpens σ)
     {P : MorphismProperty Scheme.{u}} [P.RespectsIso] :
     letI := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -694,7 +716,7 @@ theorem projection_iff (hσ : HasInvariantAffineCover σ) {P : MorphismProperty 
 
 /-- A property of morphisms which is local on the target holds for the quotient projection as soon
 as it holds for the affine invariant quotient projections of a family of invariant affine opens
-covering `X`. -/
+covering {lean}`X`. -/
 theorem projection_of_forall_exists (hσ : HasInvariantAffineCover σ)
     {P : MorphismProperty Scheme.{u}} [IsZariskiLocalAtTarget P]
     (h : ∀ x : X, ∃ U : InvariantAffineOpens σ, x ∈ U.val ∧
@@ -729,7 +751,7 @@ section UniversalProperty
 variable {Z : Scheme.{u}}
 
 omit [Finite G] in
-/-- A `G`-invariant morphism restricts on the chart of an invariant affine open to a morphism
+/-- A {lean}`G`-invariant morphism restricts on the chart of an invariant affine open to a morphism
 invariant under the action on the spectrum of the sections. -/
 lemma specComap_fromSpec_comp_eq (f : X ⟶ Z) (hf : ∀ g : G, (σ g).asIso.hom ≫ f = f)
     (U : InvariantAffineOpens σ) (g : G) :
@@ -738,8 +760,8 @@ lemma specComap_fromSpec_comp_eq (f : X ⟶ Z) (hf : ∀ g : G, (σ g).asIso.hom
         U.property.1.fromSpec ≫ f := by
   rw [specComap_fromSpec_assoc, hf]
 
-/-- The descents of a `G`-invariant morphism to the affine invariant quotients of the invariant
-affine opens are compatible with the transition maps of the chart diagram. -/
+/-- The descents of a {lean}`G`-invariant morphism to the affine invariant quotients of the
+invariant affine opens are compatible with the transition maps of the chart diagram. -/
 private lemma chartDiagram_map_descOfFinite (f : X ⟶ Z) (hf : ∀ g : G, (σ g).asIso.hom ≫ f = f)
     {U V : InvariantAffineOpens σ} (i : V ⟶ U) :
     letI := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -756,9 +778,10 @@ private lemma chartDiagram_map_descOfFinite (f : X ⟶ Z) (hf : ∀ g : G, (σ g
     IsAffineOpen.map_fromSpec_assoc]
 
 variable (σ) in
-/-- The morphism `X/G ⟶ Z` induced by a `G`-invariant morphism `f : X ⟶ Z`. On the chart of an
-invariant affine open `U`, it is the descent of the restriction of `f` to `Spec Γ(X, U)` along the
-affine invariant quotient projection. -/
+/-- The morphism $`X/G \longrightarrow Z` induced by a {lean}`G`-invariant morphism
+$`f : X \longrightarrow Z`. On the chart of an invariant affine open $`U`, it is the descent of the
+restriction of {lean}`f` to $`\operatorname{Spec} \Gamma(X, U)` along the affine invariant quotient
+projection. -/
 noncomputable def desc (f : X ⟶ Z) (hf : ∀ g : G, (σ g).asIso.hom ≫ f = f) : quotient σ ⟶ Z :=
   colimit.desc (chartDiagram σ)
     { pt := Z
@@ -769,8 +792,8 @@ noncomputable def desc (f : X ⟶ Z) (hf : ∀ g : G, (σ g).asIso.hom ≫ f = f
           naturality _ _ i :=
             (chartDiagram_map_descOfFinite f hf i).trans (Category.comp_id _).symm } }
 
-/-- On the chart of an invariant affine open `U`, the induced morphism is the descent of the
-restriction of `f` along the affine invariant quotient projection. -/
+/-- On the chart of an invariant affine open {lean}`U`, the induced morphism is the descent of the
+restriction of {lean}`f` along the affine invariant quotient projection. -/
 @[reassoc (attr := simp)]
 lemma chartι_desc (f : X ⟶ Z) (hf : ∀ g : G, (σ g).asIso.hom ≫ f = f)
     (U : InvariantAffineOpens σ) :
@@ -802,8 +825,9 @@ lemma hom_ext (hσ : HasInvariantAffineCover σ) {h₁ h₂ : quotient σ ⟶ Z}
 instance (hσ : HasInvariantAffineCover σ) : Epi (projection σ hσ) :=
   ⟨fun _ _ e ↦ hom_ext hσ e⟩
 
-/-- **The universal property of the quotient by a finite group.** Every `G`-invariant morphism
-from `X` to a scheme factors uniquely through the quotient projection `X ⟶ X/G`. -/
+/-- *The universal property of the quotient by a finite group.* Every {lean}`G`-invariant morphism
+from {lean}`X` to a scheme factors uniquely through the quotient projection
+$`X \longrightarrow X/G`. -/
 theorem existsUnique_projection_comp_eq (hσ : HasInvariantAffineCover σ) (f : X ⟶ Z)
     (hf : ∀ g : G, (σ g).asIso.hom ≫ f = f) : ∃! h : quotient σ ⟶ Z, projection σ hσ ≫ h = f :=
   ⟨desc σ f hf, projection_desc hσ f hf, fun _ hh ↦

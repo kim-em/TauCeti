@@ -8,51 +8,71 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Tilde
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relative spectrum of the symmetric algebra of `M~`
+# The relative spectrum of the symmetric algebra of $`\widetilde{M}`
 
-For a commutative ring `R` and an `R`-module `M`, the relative spectrum
-`Spec_{Spec R} (Sym M~)` of the symmetric algebra of the associated quasicoherent sheaf `M~` is
-the spectrum `Spec (Sym_R M)` of the symmetric algebra of `M`, as schemes over `Spec R`
-(`relativeSpecSymmetricAlgebraTildeIso`). No finiteness, freeness or projectivity assumption on
-`M` is needed.
+For a commutative ring $`R` and an $`R`-module $`M`, the relative spectrum
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` of the symmetric
+algebra of the associated quasicoherent sheaf $`\widetilde{M}` is the spectrum
+$`\operatorname{Spec}(\operatorname{Sym}_R M)` of the symmetric algebra of $`M`, as schemes over
+$`\operatorname{Spec} R`
+({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeIso)}`relativeSpecSymmetricAlgebraTildeIso`).
+No finiteness, freeness or projectivity assumption on $`M` is needed.
 
-Both schemes represent `R`-linear maps from `M` to global functions. For a scheme
-`q : T ⟶ Spec R`, regard `Γ(T, ⊤)` as an `R`-module through `R ≅ Γ(Spec R, ⊤) ⟶ Γ(T, ⊤)`. Then:
+Both schemes represent $`R`-linear maps from $`M` to global functions. For a scheme
+$`q : T \longrightarrow \operatorname{Spec} R`, regard $`\Gamma(T, \top)` as an $`R`-module through
+$`R \cong \Gamma(\operatorname{Spec} R, \top) \longrightarrow \Gamma(T, \top)`. Then:
 
-* module maps `M~ ⟶ q_* 𝒪_T` are the `R`-linear maps `M → Γ(T, ⊤)`, by the adjunction between
-  `~` and global sections (`Scheme.Hom.tildeHomPushforwardEquiv`), naturally in `T`
-  (`Scheme.Hom.tildeHomPushforwardEquiv_comp`). Combined with the universal property of
-  `Spec_X (Sym F)`, the points `T ⟶ Spec_{Spec R} (Sym M~)` over `Spec R` are these linear maps
-  (`relativeSpecSymmetricAlgebraTildeHomEquiv`), and the morphism induced by `f : N ⟶ M`
-  precomposes them with `f` (`relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpec_map`);
-* morphisms `T ⟶ Spec (Sym_R M)` over `Spec R` are the `R`-algebra maps `Sym_R M → Γ(T, ⊤)`,
-  hence again these linear maps, by the adjunction between `Spec` and global sections and the
-  universal property of `Sym_R M`.
+* module maps $`\widetilde{M} \longrightarrow q_* \mathcal{O}_T` are the $`R`-linear maps
+  $`M \to \Gamma(T, \top)`, by the adjunction between $`\widetilde{(-)}` and global sections
+  ({name (full := AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv)}`Scheme.Hom.tildeHomPushforwardEquiv`),
+  naturally in $`T`
+  ({name (full := AlgebraicGeometry.Scheme.Hom.tildeHomPushforwardEquiv_comp)}`Scheme.Hom.tildeHomPushforwardEquiv_comp`).
+  Combined with the universal property of $`\operatorname{Spec}_X(\operatorname{Sym} F)`, the points
+  $`T \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})`
+  over $`\operatorname{Spec} R` are these linear maps
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeHomEquiv)}`relativeSpecSymmetricAlgebraTildeHomEquiv`),
+  and the morphism induced by $`f : N \longrightarrow M` precomposes them with $`f`
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpec_map)}`relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpec_map`);
+* morphisms $`T \longrightarrow \operatorname{Spec}(\operatorname{Sym}_R M)` over
+  $`\operatorname{Spec} R` are the $`R`-algebra maps $`\operatorname{Sym}_R M \to \Gamma(T, \top)`,
+  hence again these linear maps, by the adjunction between $`\operatorname{Spec}` and global
+  sections and the universal property of $`\operatorname{Sym}_R M`.
 
 The isomorphism is built from these two descriptions. Its forward map corresponds to the
-`R`-algebra map `Sym_R M → Γ(Spec_{Spec R} (Sym M~), ⊤)` extending the tautological linear map
-(`relativeSpecSymmetricAlgebraTildeIso_hom_left_appTop_ι`), and its inverse is the point of
-`Spec_{Spec R} (Sym M~)` over `Spec (Sym_R M)` given by the generators `m ∈ Sym_R M`
-(`relativeSpecSymmetricAlgebraTildeHomEquiv_forget_map_inv_apply`).
+$`R`-algebra map
+$`\operatorname{Sym}_R M \to \Gamma(\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}), \top)`
+extending the tautological linear map
+({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeIso_hom_left_appTop_ι)}`relativeSpecSymmetricAlgebraTildeIso_hom_left_appTop_ι`),
+and its inverse is the point of
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` over
+$`\operatorname{Spec}(\operatorname{Sym}_R M)` given by the generators
+$`m \in \operatorname{Sym}_R M`
+({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeHomEquiv_forget_map_inv_apply)}`relativeSpecSymmetricAlgebraTildeHomEquiv_forget_map_inv_apply`).
 
-This is the affine computation of `𝕍(F) = Spec_X (Sym F)` through the equivalence
-`tildeEquiv` between `R`-modules and quasicoherent sheaves on `Spec R`.
+This is the affine computation of $`\mathbb{V}(F) = \operatorname{Spec}_X(\operatorname{Sym} F)`
+through the equivalence {name (full := AlgebraicGeometry.tildeEquiv)}`tildeEquiv` between
+$`R`-modules and quasicoherent sheaves on $`\operatorname{Spec} R`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeHomEquiv`: points of
-  `Spec_{Spec R} (Sym M~)` over `Spec R` are `R`-linear maps `M → Γ(T, ⊤)`;
-* `TauCeti.AlgebraicGeometry.specSymmetricAlgebraOver M`: the scheme `Spec (Sym_R M)` as an affine
-  scheme over `Spec R`;
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeIso`: the isomorphism
-  `Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)` of affine schemes over `Spec R`.
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeHomEquiv`: points of
+  $`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` over
+  $`\operatorname{Spec} R` are $`R`-linear maps $`M \to \Gamma(T, \top)`;
+* {forward_lean}`TauCeti.AlgebraicGeometry.specSymmetricAlgebraOver M`: the scheme
+  $`\operatorname{Spec}(\operatorname{Sym}_R M)` as an affine scheme over $`\operatorname{Spec} R`;
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeIso`: the isomorphism
+  $`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec}(\operatorname{Sym}_R M)`
+  of affine schemes over $`\operatorname{Spec} R`.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section
@@ -71,18 +91,24 @@ variable {R : CommRingCat.{u}}
 
 variable (M : ModuleCat.{u} R)
 
-/-- **Points of `Spec_{Spec R} (Sym M~)`.** For an `R`-module `M` and a scheme `q : T ⟶ Spec R`,
-morphisms `T ⟶ Spec_{Spec R} (Sym M~)` over `Spec R` correspond to `R`-linear maps
-`M → Γ(T, ⊤)`, where `R` acts on `Γ(T, ⊤)` through `R ≅ Γ(Spec R, ⊤) ⟶ Γ(T, ⊤)`. It is
-`relativeSpecSymmetricAlgebraHomEquiv` followed by `Scheme.Hom.tildeHomPushforwardEquiv`. -/
+/-- *Points of $`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})`.*
+For an {lean}`R`-module {lean}`M` and a scheme $`q : T \longrightarrow \operatorname{Spec} R`,
+morphisms
+$`T \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})`
+over {lean}`Spec R` correspond to {lean}`R`-linear maps $`M \to \Gamma(T, \top)`, where {lean}`R`
+acts on $`\Gamma(T, \top)` through
+$`R \cong \Gamma(\operatorname{Spec} R, \top) \longrightarrow \Gamma(T, \top)`. It is
+{name}`relativeSpecSymmetricAlgebraHomEquiv` followed by
+{name}`Scheme.Hom.tildeHomPushforwardEquiv`. -/
 def relativeSpecSymmetricAlgebraTildeHomEquiv (T : Over (Spec R)) :
     (T ⟶ (MorphismProperty.Over.forget _ _ (Spec R)).obj ((relativeSpec (Spec R)).obj
         (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M))))) ≃
       (M →ₛₗ[((Scheme.ΓSpecIso R).inv ≫ T.hom.appTop).hom] Γ(T.left, ⊤)) :=
   (relativeSpecSymmetricAlgebraHomEquiv _ T).trans (T.hom.tildeHomPushforwardEquiv M)
 
-/-- The linear map of a point `t : T ⟶ Spec_{Spec R} (Sym M~)` over `Spec R` is that of its module
-map `M~ ⟶ q_* 𝒪_T`. -/
+/-- The linear map of a point
+$`t : T \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})`
+over {lean}`Spec R` is that of its module map $`\widetilde{M} \longrightarrow q_* \mathcal{O}_T`. -/
 lemma relativeSpecSymmetricAlgebraTildeHomEquiv_apply (T : Over (Spec R))
     (t : T ⟶ (MorphismProperty.Over.forget _ _ (Spec R)).obj ((relativeSpec (Spec R)).obj
       (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M))))) :
@@ -90,9 +116,9 @@ lemma relativeSpecSymmetricAlgebraTildeHomEquiv_apply (T : Over (Spec R))
       T.hom.tildeHomPushforwardEquiv M (relativeSpecSymmetricAlgebraHomEquiv _ T t) :=
   (rfl)
 
-/-- The bijection `relativeSpecSymmetricAlgebraTildeHomEquiv` is natural in the scheme over
-`Spec R`: composing a point with `g : T' ⟶ T` over `Spec R` composes its linear map with pullback
-of global functions along `g`. -/
+/-- The bijection {name}`relativeSpecSymmetricAlgebraTildeHomEquiv` is natural in the scheme over
+{lean}`Spec R`: composing a point with $`g : T' \longrightarrow T` over {lean}`Spec R` composes its
+linear map with pullback of global functions along {lean}`g`. -/
 lemma relativeSpecSymmetricAlgebraTildeHomEquiv_comp {T' T : Over (Spec R)} (g : T' ⟶ T)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ (Spec R)).obj ((relativeSpec (Spec R)).obj
       (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M))))) (m : M) :
@@ -102,9 +128,10 @@ lemma relativeSpecSymmetricAlgebraTildeHomEquiv_comp {T' T : Over (Spec R)} (g :
   exact Scheme.Hom.tildeHomPushforwardEquiv_comp g.left (Over.w g) M _ m
 
 variable {M} in
-/-- The bijection `relativeSpecSymmetricAlgebraTildeHomEquiv` is natural in the module: composing
-a point with the morphism `Spec_{Spec R} (Sym M~) ⟶ Spec_{Spec R} (Sym N~)` induced by
-`f : N ⟶ M` precomposes its linear map with `f`. -/
+/-- The bijection {name}`relativeSpecSymmetricAlgebraTildeHomEquiv` is natural in the module:
+composing a point with the morphism
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{N})`
+induced by $`f : N \longrightarrow M` precomposes its linear map with {lean}`f`. -/
 lemma relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpec_map {N : ModuleCat.{u} R}
     (f : N ⟶ M) (T : Over (Spec R))
     (t : T ⟶ (MorphismProperty.Over.forget _ _ (Spec R)).obj ((relativeSpec (Spec R)).obj
@@ -120,20 +147,22 @@ lemma relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpec_map {N : Modul
 
 -- The body is exposed so that the underlying scheme and structure morphism compute, as for
 -- `affineSpaceOver`.
-/-- The spectrum `Spec (Sym_R M)` of the symmetric algebra of an `R`-module `M`, as an affine
-scheme over `Spec R`. -/
+/-- The spectrum $`\operatorname{Spec}(\operatorname{Sym}_R M)` of the symmetric algebra of an
+{lean}`R`-module {lean}`M`, as an affine scheme over {lean}`Spec R`. -/
 @[expose]
 def specSymmetricAlgebraOver : AffineSchemeOver (Spec R) :=
   MorphismProperty.Over.mk ⊤ (Spec.map (CommRingCat.ofHom (algebraMap R (SymmetricAlgebra R M))))
     inferInstance
 
-/-- The underlying scheme of `specSymmetricAlgebraOver M` is `Spec (Sym_R M)`. -/
+/-- The underlying scheme of {lean}`specSymmetricAlgebraOver M` is
+$`\operatorname{Spec}(\operatorname{Sym}_R M)`. -/
 @[simp]
 lemma specSymmetricAlgebraOver_left :
     (specSymmetricAlgebraOver M).left = Spec (.of (SymmetricAlgebra R M)) :=
   (rfl)
 
-/-- The structure morphism of `specSymmetricAlgebraOver M` is `Spec` of `R → Sym_R M`. -/
+/-- The structure morphism of {lean}`specSymmetricAlgebraOver M` is {name}`Spec` of
+$`R \to \operatorname{Sym}_R M`. -/
 @[simp]
 lemma specSymmetricAlgebraOver_hom :
     (specSymmetricAlgebraOver M).hom =
@@ -141,9 +170,10 @@ lemma specSymmetricAlgebraOver_hom :
   (rfl)
 
 variable {M} in
-/-- A linear equivalence `e : M ≃ N` of `R`-modules induces an isomorphism
-`Spec (Sym_R M) ≅ Spec (Sym_R N)` over `Spec R`: the spectrum of the inverse of the algebra
-equivalence `Sym_R M ≃ Sym_R N` induced by `e`. -/
+/-- A linear equivalence $`e : M \simeq N` of {lean}`R`-modules induces an isomorphism
+$`\operatorname{Spec}(\operatorname{Sym}_R M) \cong \operatorname{Spec}(\operatorname{Sym}_R N)`
+over {lean}`Spec R`: the spectrum of the inverse of the algebra equivalence
+$`\operatorname{Sym}_R M \simeq \operatorname{Sym}_R N` induced by {lean}`e`. -/
 def specSymmetricAlgebraOverIso {N : ModuleCat.{u} R} (e : M ≃ₗ[R] N) :
     specSymmetricAlgebraOver M ≅ specSymmetricAlgebraOver N :=
   MorphismProperty.Over.isoMk
@@ -162,8 +192,8 @@ def specSymmetricAlgebraOverIso {N : ModuleCat.{u} R} (e : M ≃ₗ[R] N) :
       exact (SymmetricAlgebra.mapEquiv R e).symm.commutes r)
 
 variable {M} in
-/-- The isomorphism `specSymmetricAlgebraOverIso e` is the spectrum of the inverse of the algebra
-equivalence of symmetric algebras induced by `e`. -/
+/-- The isomorphism {lean}`specSymmetricAlgebraOverIso e` is the spectrum of the inverse of the
+algebra equivalence of symmetric algebras induced by {lean}`e`. -/
 @[simp]
 lemma specSymmetricAlgebraOverIso_hom_left {N : ModuleCat.{u} R} (e : M ≃ₗ[R] N) :
     (specSymmetricAlgebraOverIso e).hom.left =
@@ -171,15 +201,16 @@ lemma specSymmetricAlgebraOverIso_hom_left {N : ModuleCat.{u} R} (e : M ≃ₗ[R
   (rfl)
 
 variable {M} in
-/-- The inverse of `specSymmetricAlgebraOverIso e` is the spectrum of the algebra equivalence of
-symmetric algebras induced by `e`. -/
+/-- The inverse of {lean}`specSymmetricAlgebraOverIso e` is the spectrum of the algebra equivalence
+of symmetric algebras induced by {lean}`e`. -/
 @[simp]
 lemma specSymmetricAlgebraOverIso_inv_left {N : ModuleCat.{u} R} (e : M ≃ₗ[R] N) :
     (specSymmetricAlgebraOverIso e).inv.left =
       Spec.map (CommRingCat.ofHom (SymmetricAlgebra.mapEquiv R e).toRingEquiv.toRingHom) :=
   (rfl)
 
-/-- The identity linear equivalence induces the identity of `Spec (Sym_R M)`. -/
+/-- The identity linear equivalence induces the identity of
+$`\operatorname{Spec}(\operatorname{Sym}_R M)`. -/
 @[simp]
 lemma specSymmetricAlgebraOverIso_refl :
     specSymmetricAlgebraOverIso (LinearEquiv.refl R M) = Iso.refl _ := by
@@ -209,7 +240,7 @@ lemma specSymmetricAlgebraOverIso_trans {N P : ModuleCat.{u} R} (e : M ≃ₗ[R]
         (SymmetricAlgebra.mapEquiv_trans R e d)))
 
 variable {M} in
-/-- The inverse of the isomorphism induced by `e` is induced by the inverse linear
+/-- The inverse of the isomorphism induced by {lean}`e` is induced by the inverse linear
 equivalence. -/
 @[simp]
 lemma specSymmetricAlgebraOverIso_symm {N : ModuleCat.{u} R} (e : M ≃ₗ[R] N) :
@@ -219,18 +250,24 @@ lemma specSymmetricAlgebraOverIso_symm {N : ModuleCat.{u} R} (e : M ≃ₗ[R] N)
   rw [Iso.symm_hom, specSymmetricAlgebraOverIso_hom_left, specSymmetricAlgebraOverIso_inv_left,
     ← SymmetricAlgebra.mapEquiv_symm, AlgEquiv.symm_symm]
 
-/-- The relative spectrum `Spec_{Spec R} (Sym M~)`. -/
+/-- The relative spectrum
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})`. -/
 private abbrev relSpec : AffineSchemeOver (Spec R) :=
   (relativeSpec (Spec R)).obj
     (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M)))
 
-/-- The linear map `M → Γ(Spec_{Spec R} (Sym M~), ⊤)` of the identity point. -/
+/-- The linear map
+$`M \to \Gamma(\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}), \top)`
+of the identity point. -/
 private abbrev tautological :=
   relativeSpecSymmetricAlgebraTildeHomEquiv M ((MorphismProperty.Over.forget _ _ _).obj (relSpec M))
     (𝟙 _)
 
-/-- The ring map `Sym_R M → Γ(Spec_{Spec R} (Sym M~), ⊤)` extending the tautological linear map,
-which is semilinear over `R ≅ Γ(Spec R, ⊤) ⟶ Γ(Spec_{Spec R} (Sym M~), ⊤)`. -/
+/-- The ring map
+$`\operatorname{Sym}_R M \to \Gamma(\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}), \top)`
+extending the tautological linear map, which is semilinear over
+$`R \cong \Gamma(\operatorname{Spec} R, \top) \longrightarrow \Gamma(\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}), \top)`.
+-/
 private def toSpecRingHom :
     CommRingCat.of (SymmetricAlgebra R M) ⟶ Γ((relSpec M).left, ⊤) :=
   letI : Algebra R Γ((relSpec M).left, ⊤) :=
@@ -255,7 +292,9 @@ private lemma algebraMap_comp_toSpecRingHom :
     { toFun := tautological M, map_add' := (tautological M).map_add,
       map_smul' := (tautological M).map_smulₛₗ }) r
 
-/-- The forward map `Spec_{Spec R} (Sym M~) ⟶ Spec (Sym_R M)`. -/
+/-- The forward map
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \longrightarrow \operatorname{Spec}(\operatorname{Sym}_R M)`.
+-/
 private def toSpecLeft : (relSpec M).left ⟶ Spec (.of (SymmetricAlgebra R M)) :=
   (relSpec M).left.toSpecΓ ≫ Spec.map (toSpecRingHom M)
 
@@ -265,7 +304,8 @@ private lemma toSpecLeft_comp :
     algebraMap_comp_toSpecRingHom, Spec.map_comp, ← Scheme.toSpecΓ_naturality_assoc]
   exact (congrArg _ (toSpecΓ_SpecMap_ΓSpecIso_inv R)).trans (Category.comp_id _)
 
-/-- The linear map `M → Γ(Spec (Sym_R M), ⊤)` given by the generators of `Sym_R M`. -/
+/-- The linear map $`M \to \Gamma(\operatorname{Spec}(\operatorname{Sym}_R M), \top)` given by the
+generators of $`\operatorname{Sym}_R M`. -/
 private def ofSpecLinear :
     M →ₛₗ[((Scheme.ΓSpecIso R).inv ≫
         (Spec.map (CommRingCat.ofHom (algebraMap R (SymmetricAlgebra R M)))).appTop).hom]
@@ -277,7 +317,9 @@ private def ofSpecLinear :
     -- Both sides are the product of `R → Γ(Spec (Sym_R M), ⊤)` at `r` with the generator.
     rfl
 
-/-- The inverse point of `Spec_{Spec R} (Sym M~)` over `Spec (Sym_R M)`. -/
+/-- The inverse point of
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` over
+$`\operatorname{Spec}(\operatorname{Sym}_R M)`. -/
 private def ofSpec :
     (MorphismProperty.Over.forget _ _ (Spec R)).obj (specSymmetricAlgebraOver M) ⟶
       (MorphismProperty.Over.forget _ _ (Spec R)).obj (relSpec M) :=
@@ -285,7 +327,9 @@ private def ofSpec :
 
 -- A separate name for the underlying morphism keeps the `Over` category of the source, whose
 -- morphism property is only definitionally a `MorphismProperty`, out of rewriting motives.
-/-- The underlying morphism `Spec (Sym_R M) ⟶ Spec_{Spec R} (Sym M~)` of `ofSpec`. -/
+/-- The underlying morphism
+$`\operatorname{Spec}(\operatorname{Sym}_R M) \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})`
+of {name}`ofSpec`. -/
 private def ofSpecLeft : Spec (.of (SymmetricAlgebra R M)) ⟶ (relSpec M).left :=
   (ofSpec M).left
 
@@ -293,7 +337,8 @@ private lemma relativeSpecSymmetricAlgebraTildeHomEquiv_ofSpec :
     relativeSpecSymmetricAlgebraTildeHomEquiv M _ (ofSpec M) = ofSpecLinear M :=
   Equiv.apply_symm_apply _ _
 
-/-- `Γ(toSpecLeft)` sends the generator `m` to the tautological linear map at `m`. -/
+/-- $`\Gamma` of {name}`toSpecLeft` sends the generator $`m` to the tautological linear map at $`m`.
+-/
 private lemma ΓSpecIso_inv_comp_toSpecLeft_appTop :
     (Scheme.ΓSpecIso _).inv ≫ (toSpecLeft M).appTop = toSpecRingHom M := by
   rw [toSpecLeft, Scheme.Hom.comp_appTop, ← Scheme.ΓSpecIso_inv_naturality_assoc,
@@ -337,11 +382,13 @@ private lemma ofSpecLeft_comp_toSpecLeft : ofSpecLeft M ≫ toSpecLeft M = 𝟙 
   rw [toSpecLeft, ← Category.assoc, h, Category.assoc, h']
   exact toSpecΓ_SpecMap_ΓSpecIso_inv _
 
-/-- **`Spec_{Spec R} (Sym M~)` is `Spec (Sym_R M)`.** For an `R`-module `M`, the relative spectrum
-of the symmetric algebra of the associated quasicoherent sheaf `M~` on `Spec R` is isomorphic over
-`Spec R` to the spectrum of the symmetric algebra of `M`. The forward map is characterised by
-`relativeSpecSymmetricAlgebraTildeIso_hom_left_appTop_ι` and the inverse by
-`relativeSpecSymmetricAlgebraTildeHomEquiv_forget_map_inv_apply`. -/
+/-- *$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` is
+$`\operatorname{Spec}(\operatorname{Sym}_R M)`.* For an {lean}`R`-module {lean}`M`, the relative
+spectrum of the symmetric algebra of the associated quasicoherent sheaf $`\widetilde{M}` on
+{lean}`Spec R` is isomorphic over {lean}`Spec R` to the spectrum of the symmetric algebra of
+{lean}`M`. The forward map is characterised by
+{forward}`relativeSpecSymmetricAlgebraTildeIso_hom_left_appTop_ι` and the inverse by
+{forward}`relativeSpecSymmetricAlgebraTildeHomEquiv_forget_map_inv_apply`. -/
 def relativeSpecSymmetricAlgebraTildeIso :
     (relativeSpec (Spec R)).obj
         (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M))) ≅
@@ -354,9 +401,11 @@ def relativeSpecSymmetricAlgebraTildeIso :
     (toSpecLeft_comp M)
 
 -- Not a simp lemma: simp unfolds `symmetricAlgebra` in the type of its left-hand side.
-/-- The forward isomorphism `Spec_{Spec R} (Sym M~) ⟶ Spec (Sym_R M)` pulls the generator
-`m ∈ Sym_R M` back to the global function at `m` of the tautological linear map, that is of the
-identity point of `Spec_{Spec R} (Sym M~)`. -/
+/-- The forward isomorphism
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \longrightarrow \operatorname{Spec}(\operatorname{Sym}_R M)`
+pulls the generator $`m \in \operatorname{Sym}_R M` back to the global function at {lean}`m` of the
+tautological linear map, that is of the identity point of
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})`. -/
 lemma relativeSpecSymmetricAlgebraTildeIso_hom_left_appTop_ι (m : M) :
     (relativeSpecSymmetricAlgebraTildeIso M).hom.left.appTop
         ((Scheme.ΓSpecIso _).inv (SymmetricAlgebra.ι R M m)) =
@@ -364,8 +413,9 @@ lemma relativeSpecSymmetricAlgebraTildeIso_hom_left_appTop_ι (m : M) :
   (ConcreteCategory.congr_hom (ΓSpecIso_inv_comp_toSpecLeft_appTop M)
     (SymmetricAlgebra.ι R M m)).trans (toSpecRingHom_ι M m)
 
-/-- The linear functional of a point of `Spec_{Spec R} (Sym M~)` is obtained by pulling back
-the generators of `Sym_R M` through the affine comparison. -/
+/-- The linear functional of a point of
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` is obtained by
+pulling back the generators of $`\operatorname{Sym}_R M` through the affine comparison. -/
 theorem relativeSpecSymmetricAlgebraTildeHomEquiv_eq_appTop {T : Over (Spec R)}
     (t : T ⟶ (MorphismProperty.Over.forget _ _ _).obj ((relativeSpec (Spec R)).obj
       (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M))))) (m : M) :
@@ -380,9 +430,12 @@ theorem relativeSpecSymmetricAlgebraTildeHomEquiv_eq_appTop {T : Over (Spec R)}
       (ConcreteCategory.congr_hom
         (Scheme.Hom.comp_appTop t.left (relativeSpecSymmetricAlgebraTildeIso M).hom.left) _).symm))
 
-/-- The inverse isomorphism `Spec (Sym_R M) ⟶ Spec_{Spec R} (Sym M~)`, as a point of
-`Spec_{Spec R} (Sym M~)` over `Spec R`, is the linear map sending `m` to the generator `m` of
-`Sym_R M`, viewed as a global function on `Spec (Sym_R M)`. -/
+/-- The inverse isomorphism
+$`\operatorname{Spec}(\operatorname{Sym}_R M) \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})`,
+as a point of $`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` over
+{lean}`Spec R`, is the linear map sending {lean}`m` to the generator {lean}`m` of
+$`\operatorname{Sym}_R M`, viewed as a global function on
+$`\operatorname{Spec}(\operatorname{Sym}_R M)`. -/
 lemma relativeSpecSymmetricAlgebraTildeHomEquiv_forget_map_inv_apply (m : M) :
     relativeSpecSymmetricAlgebraTildeHomEquiv M _
         ((MorphismProperty.Over.forget _ _ (Spec R)).map

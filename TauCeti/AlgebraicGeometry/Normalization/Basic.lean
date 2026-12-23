@@ -25,7 +25,8 @@ normalization commutes with smooth base change (Mathlib's
 {name (full := AlgebraicGeometry.Scheme.Hom.normalizationPullback)}`Scheme.Hom.normalizationPullback`),
 the part of $`f`'s normalization
 ({name (full := AlgebraicGeometry.Scheme.Hom.normalization)}`Scheme.Hom.normalization`) over the
-open image of $`f` is the normalization of $`Y` in itself, which is $`Y`. This is how normalizing a scheme in a dense open subscheme leaves that open alone.
+open image of $`f` is the normalization of $`Y` in itself, which is $`Y`. This is how
+normalizing a scheme in a dense open subscheme leaves that open alone.
 
 ## Main definitions
 

@@ -10,45 +10,55 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Big.FaithfullyFlat
 public import TauCeti.AlgebraicGeometry.Sites.Big.Zariski.Basic
 public import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big fpqc sheaf of a quasi-coherent module
 
-Let `S` be a scheme and `F` a quasi-coherent `𝒪_S`-module. This file proves that the presheaf of
-modules `AlgebraicGeometry.Scheme.Modules.bigPresheaf F : (T, h) ↦ Γ(T, h^* F)` on the big site
-`Over S` is a sheaf for the fpqc topology
-(`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_fpqcTopology`; Stacks, Lemma 35.8.1), and
-hence for every coarser topology, such as the Zariski, étale and fppf topologies
-(`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_of_le`). This defines the module
-`F^a = bigSheaf F` over the big structure sheaf `T ↦ Γ(T, 𝒪_T)`, and the functor
-`bigSheafFunctor S` from quasi-coherent `𝒪_S`-modules to these big-site modules.
+Let $`S` be a scheme and $`F` a quasi-coherent $`\mathcal{O}_S`-module. This file proves that the
+presheaf of modules $`\operatorname{bigPresheaf}(F) : (T, h) \mapsto \Gamma(T, h^* F)` on the big
+site {forward_lean}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)` is a sheaf for the fpqc
+topology ({forward}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_fpqcTopology`; Stacks,
+Lemma 35.8.1), and hence for every coarser topology, such as the Zariski, étale and fppf topologies
+({forward}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_of_le`). This defines the module
+$`F^a = \operatorname{bigSheaf}(F)` over the big structure sheaf
+$`T \mapsto \Gamma(T, \mathcal{O}_T)`, and the functor
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`bigSheafFunctor S` from quasi-coherent
+$`\mathcal{O}_S`-modules to these big-site modules.
 
-The proof moves the presheaf from `Over S` to the category of all schemes: the presheaf
-`T ↦ Σ (h : T ⟶ S), Γ(T, h^* F)` (`CategoryTheory.Over.sigmaPresheaf`) is a sheaf for a
-subcanonical topology exactly when `bigPresheaf F` is a sheaf for the induced topology on
-`Over S` (`CategoryTheory.Over.isSheaf_over_iff_isSheaf_sigmaPresheaf`). Mathlib's
-`AlgebraicGeometry.isSheaf_type_propQCTopology_iff` (Stacks, Tag 022H) then reduces the fpqc sheaf
-property of that presheaf to the Zariski sheaf property
-(`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_zariskiTopology`) and descent along a
+The proof moves the presheaf from {forward_lean}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`
+to the category of all schemes: the presheaf $`T \mapsto \Sigma_{(h : T \to S)}\, \Gamma(T, h^* F)`
+({name}`CategoryTheory.Over.sigmaPresheaf`) is a sheaf for a subcanonical topology exactly when
+{forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`bigPresheaf F` is a sheaf for the induced
+topology on {forward_lean}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`
+({name}`CategoryTheory.Over.isSheaf_over_iff_isSheaf_sigmaPresheaf`). Mathlib's
+{name}`AlgebraicGeometry.isSheaf_type_propQCTopology_iff` (Stacks, Tag 022H) then reduces the fpqc
+sheaf property of that presheaf to the Zariski sheaf property
+({name}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_zariskiTopology`) and descent along a
 single faithfully flat map of affine schemes
-(`AlgebraicGeometry.Scheme.Modules.isSheafFor_bigPresheaf_singleton_of_flat_of_surjective`).
+({name}`AlgebraicGeometry.Scheme.Modules.isSheafFor_bigPresheaf_singleton_of_flat_of_surjective`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_fpqcTopology`: `bigPresheaf F` is a
-  sheaf for the fpqc topology on `Over S`.
-* `AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_comp_forget_fpqcTopology`: the same for
-  the underlying presheaf of sets, as a `Presieve.IsSheaf` statement.
-* `AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_of_le`: the same for every topology
+* {forward}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_fpqcTopology`:
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`bigPresheaf F` is a sheaf for the fpqc
+  topology on {forward_lean}`CategoryTheory.Over (S : AlgebraicGeometry.Scheme)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_comp_forget_fpqcTopology`: the same
+  for the underlying presheaf of sets, as a
+  {name (full := CategoryTheory.Presieve.IsSheaf)}`Presieve.IsSheaf` statement.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_of_le`: the same for every topology
   coarser than the fpqc topology.
-* `AlgebraicGeometry.Scheme.Modules.bigSheaf`: the module `F^a` on the big fpqc site of `S`, an
-  object of `SheafOfModules (bigRingCatSheaf S)`.
-* `AlgebraicGeometry.Scheme.bigSheafFunctor`: the functor `F ↦ F^a` on quasi-coherent
-  `𝒪_S`-modules.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigSheaf`: the module $`F^a` on the big fpqc site of
+  $`S`, an object of
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`SheafOfModules (bigRingCatSheaf S)`.
+* {forward}`AlgebraicGeometry.Scheme.bigSheafFunctor`: the functor $`F \mapsto F^a` on
+  quasi-coherent $`\mathcal{O}_S`-modules.
 
 ## References
 
-* The Stacks Project, Section 35.8, *Quasi-coherent sheaves and topologies*,
+* The Stacks Project, Section 35.8, _Quasi-coherent sheaves and topologies_,
   [Lemma 35.8.1 (023M)](https://stacks.math.columbia.edu/tag/023M), and
   [Tag 022H](https://stacks.math.columbia.edu/tag/022H).
 -/
@@ -65,8 +75,9 @@ namespace Modules
 
 variable {S : Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent]
 
-/-- The presheaf `T ↦ Σ (h : T ⟶ S), Γ(T, h^* F)` on schemes attached to `bigPresheaf F`
-satisfies the sheaf condition for a single faithfully flat morphism `Spec R' ⟶ Spec R`. -/
+/-- The presheaf $`T \mapsto \Sigma_{(h : T \to S)}\, \Gamma(T, h^* F)` on schemes attached to
+{lean}`bigPresheaf F` satisfies the sheaf condition for a single faithfully flat morphism
+{lean}`Spec R' ⟶ Spec R`. -/
 private lemma isSheafFor_sigmaPresheaf_bigPresheaf_singleton {R R' : CommRingCat.{u}}
     (f : R ⟶ R') [Flat (Spec.map f)] [Surjective (Spec.map f)] :
     Presieve.IsSheafFor
@@ -91,9 +102,9 @@ private lemma isSheafFor_sigmaPresheaf_bigPresheaf_singleton {R R' : CommRingCat
     have : Surjective g.left := inferInstanceAs (Surjective (Spec.map f))
     exact isSheafFor_bigPresheaf_singleton_of_flat_of_surjective F g
 
-/-- For a quasi-coherent `𝒪_S`-module `F`, the presheaf of sets `(T, h) ↦ Γ(T, h^* F)` underlying
-`bigPresheaf F` satisfies the sheaf condition for every fpqc covering sieve of the big site
-`Over S`. -/
+/-- For a quasi-coherent $`\mathcal{O}_S`-module {lean}`F`, the presheaf of sets
+$`(T, h) \mapsto \Gamma(T, h^* F)` underlying {lean}`bigPresheaf F` satisfies the sheaf condition
+for every fpqc covering sieve of the big site {lean}`Over S`. -/
 theorem isSheaf_bigPresheaf_comp_forget_fpqcTopology :
     Presieve.IsSheaf (fpqcTopology.over S)
       (F.bigPresheaf.presheaf ⋙ CategoryTheory.forget AddCommGrpCat.{u}) := by
@@ -115,31 +126,33 @@ theorem isSheaf_bigPresheaf_comp_forget_fpqcTopology :
   · have : Flat (Spec.map f) := hf
     exact isSheafFor_sigmaPresheaf_bigPresheaf_singleton F f
 
-/-- **fpqc descent of sections of quasi-coherent modules.** For a quasi-coherent `𝒪_S`-module `F`,
-the presheaf `(T, h) ↦ Γ(T, h^* F)` underlying `bigPresheaf F` is a sheaf for the fpqc topology on
-the big site `Over S` (Stacks, Lemma 35.8.1). -/
+/-- *fpqc descent of sections of quasi-coherent modules.* For a quasi-coherent
+$`\mathcal{O}_S`-module {lean}`F`, the presheaf $`(T, h) \mapsto \Gamma(T, h^* F)` underlying
+{lean}`bigPresheaf F` is a sheaf for the fpqc topology on the big site {lean}`Over S` (Stacks, Lemma
+35.8.1). -/
 theorem isSheaf_bigPresheaf_fpqcTopology :
     Presheaf.IsSheaf (fpqcTopology.over S) F.bigPresheaf.presheaf :=
   Presheaf.isSheaf_of_isSheaf_comp _ _ (CategoryTheory.forget AddCommGrpCat.{u})
     ((isSheaf_iff_isSheaf_of_type _ _).2 (isSheaf_bigPresheaf_comp_forget_fpqcTopology F))
 
-/-- For a quasi-coherent `𝒪_S`-module `F`, the presheaf `(T, h) ↦ Γ(T, h^* F)` underlying
-`bigPresheaf F` is a sheaf for every topology on schemes coarser than the fpqc topology, such as
-the Zariski, étale and fppf topologies. -/
+/-- For a quasi-coherent $`\mathcal{O}_S`-module {lean}`F`, the presheaf
+$`(T, h) \mapsto \Gamma(T, h^* F)` underlying {lean}`bigPresheaf F` is a sheaf for every topology on
+schemes coarser than the fpqc topology, such as the Zariski, étale and fppf topologies. -/
 theorem isSheaf_bigPresheaf_of_le {J : GrothendieckTopology Scheme.{u}} (hJ : J ≤ fpqcTopology) :
     Presheaf.IsSheaf (J.over S) F.bigPresheaf.presheaf :=
   fun E ↦ Presieve.isSheaf_of_le _ (GrothendieckTopology.over_mono hJ S)
     (isSheaf_bigPresheaf_fpqcTopology F E)
 
-/-- The module `F^a : (T, h) ↦ Γ(T, h^* F)` on the big fpqc site of `S` attached to a
-quasi-coherent `𝒪_S`-module `F`, a module over the big structure sheaf `T ↦ Γ(T, 𝒪_T)`. -/
+/-- The module $`F^a : (T, h) \mapsto \Gamma(T, h^* F)` on the big fpqc site of {lean}`S` attached
+to a quasi-coherent $`\mathcal{O}_S`-module {lean}`F`, a module over the big structure sheaf
+$`T \mapsto \Gamma(T, \mathcal{O}_T)`. -/
 -- Exposed so that the morphisms of `bigSheafFunctor` have the underlying presheaf types.
 @[expose]
 noncomputable def bigSheaf : SheafOfModules.{u} (bigRingCatSheaf S) where
   val := F.bigPresheaf
   isSheaf := isSheaf_bigPresheaf_fpqcTopology F
 
-/-- The underlying presheaf of modules of `bigSheaf F` is `bigPresheaf F`. -/
+/-- The underlying presheaf of modules of {lean}`bigSheaf F` is {lean}`bigPresheaf F`. -/
 @[simp]
 lemma bigSheaf_val : (bigSheaf F).val = F.bigPresheaf :=
   rfl
@@ -147,9 +160,11 @@ lemma bigSheaf_val : (bigSheaf F).val = F.bigPresheaf :=
 end Modules
 
 open TauCeti.AlgebraicGeometry in
-/-- The functor `F ↦ F^a = bigSheaf F` from quasi-coherent `𝒪_S`-modules to modules over the big
-structure sheaf of `S` on the big fpqc site. A morphism `φ : F ⟶ G` acts on `Γ(T, h^* F)` through
-`h^* φ`. -/
+/-- The functor $`F \mapsto F^a`, with $`F^a` given by
+{name (full := AlgebraicGeometry.Scheme.Modules.bigSheaf)}`bigSheaf` applied to $`F`, from
+quasi-coherent $`\mathcal{O}_S`-modules to modules over the big structure sheaf of {lean}`S` on the
+big fpqc site. A morphism $`\varphi : F \longrightarrow G` acts on $`\Gamma(T, h^* F)` through
+$`h^* \varphi`. -/
 -- Exposed so that `bigSheafFunctor_map_val` compares morphisms of the same presheaves.
 @[expose]
 noncomputable def bigSheafFunctor (S : Scheme.{u}) :
@@ -160,15 +175,17 @@ noncomputable def bigSheafFunctor (S : Scheme.{u}) :
   map_comp φ ψ := SheafOfModules.Hom.ext ((bigPresheafFunctor S).map_comp φ.hom ψ.hom)
 
 open TauCeti.AlgebraicGeometry in
-/-- The value of `bigSheafFunctor S` on a quasi-coherent module `F` is `bigSheaf F`. -/
+/-- The value of {lean}`bigSheafFunctor S` on a quasi-coherent module {lean}`F` is
+{name (full := AlgebraicGeometry.Scheme.Modules.bigSheaf)}`bigSheaf` of $`F`. -/
 @[simp]
 lemma bigSheafFunctor_obj (S : Scheme.{u}) (F : QuasicoherentSheaf S) :
     (bigSheafFunctor S).obj F = Modules.bigSheaf F.obj :=
   rfl
 
 open TauCeti.AlgebraicGeometry in
-/-- A morphism `φ : F ⟶ G` of quasi-coherent modules acts on the big-site modules through
-`bigPresheafFunctor`, that is, through `h^* φ` on `Γ(T, h^* F)`. -/
+/-- A morphism $`\varphi : F \longrightarrow G` of quasi-coherent modules acts on the big-site
+modules through {name}`bigPresheafFunctor`, that is, through $`h^* \varphi` on $`\Gamma(T, h^* F)`.
+-/
 @[simp]
 lemma bigSheafFunctor_map_val {S : Scheme.{u}} {F G : QuasicoherentSheaf S} (φ : F ⟶ G) :
     ((bigSheafFunctor S).map φ).val = (bigPresheafFunctor S).map φ.hom :=

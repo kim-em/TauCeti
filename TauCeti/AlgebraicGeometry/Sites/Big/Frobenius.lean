@@ -8,31 +8,36 @@ module
 public import Mathlib.Algebra.Category.ModuleCat.Sheaf
 public import TauCeti.AlgebraicGeometry.Frobenius.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Big.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Frobenius endomorphism of `𝔾_a` over an `𝔽_p`-scheme
+# The Frobenius endomorphism of $`\mathbb{G}_a` over an $`\mathbb{F}_p`-scheme
 
-Let `p` be a prime and `S` a scheme in which `p` vanishes. For every `S`-scheme `T` the prime `p`
-vanishes in `Γ(T, 𝒪_T)`, so the `p`-th power map `a ↦ a ^ p` is additive there, and it commutes
-with the restriction maps since these are ring homomorphisms. It is therefore an endomorphism
-`AlgebraicGeometry.Scheme.gaFrobenius` of the additive group `𝔾_a : T ↦ Γ(T, 𝒪_T)` on the big
-fpqc site over `S`.
+Let $`p` be a prime and $`S` a scheme in which $`p` vanishes. For every $`S`-scheme $`T` the prime
+$`p` vanishes in $`\Gamma(T, \mathcal{O}_T)`, so the $`p`-th power map $`a \mapsto a^p` is additive
+there, and it commutes with the restriction maps since these are ring homomorphisms. It is therefore
+an endomorphism {forward}`AlgebraicGeometry.Scheme.gaFrobenius` of the additive group
+$`\mathbb{G}_a : T \mapsto \Gamma(T, \mathcal{O}_T)` on the big fpqc site over $`S`.
 
 It is not linear over the big structure sheaf: an endomorphism of the unit module that is the
-`p`-th power map on every test scheme would fix `a = a • 1` for every function `a`, so the `p`-th
-power map would be the identity on every test scheme
-(`AlgebraicGeometry.Scheme.pow_eq_self_of_unit_hom_app_eq_pow`). On `𝔸¹_{𝔽_p}` the coordinate `t`
-has `t ^ p ≠ t`, so the Frobenius of `𝔾_a` does not lift to a morphism of modules over the big
-structure sheaf (`TauCeti/Examples/AlgebraicGeometry/Sites/Big/Frobenius.lean`).
+$`p`-th power map on every test scheme would fix $`a = a \cdot 1` for every function $`a`, so the
+$`p`-th power map would be the identity on every test scheme
+({forward}`AlgebraicGeometry.Scheme.pow_eq_self_of_unit_hom_app_eq_pow`). On
+$`\mathbb{A}^1_{\mathbb{F}_p}` the coordinate $`t` has $`t^p \ne t`, so the Frobenius of
+$`\mathbb{G}_a` does not lift to a morphism of modules over the big structure sheaf
+({module -checked}`TauCeti.Examples.AlgebraicGeometry.Sites.Big.Frobenius`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.gaFrobenius S hS`: the Frobenius endomorphism `a ↦ a ^ p` of `𝔾_a`.
-* `AlgebraicGeometry.Scheme.pow_eq_self_of_unit_hom_app_eq_pow`: if an endomorphism of the unit
-  module over the big structure sheaf is the `p`-th power map, then `a ^ p = a` for every function
-  `a` on every `S`-scheme.
-* `AlgebraicGeometry.Scheme.not_exists_unit_hom_app_eq_pow`: no such endomorphism exists as soon
-  as some function on some `S`-scheme is not fixed by the `p`-th power map.
+* {forward}`AlgebraicGeometry.Scheme.gaFrobenius` (with arguments $`S` and $`hS`): the Frobenius
+  endomorphism $`a \mapsto a^p` of $`\mathbb{G}_a`.
+* {forward}`AlgebraicGeometry.Scheme.pow_eq_self_of_unit_hom_app_eq_pow`: if an endomorphism of the
+  unit module over the big structure sheaf is the $`p`-th power map, then $`a^p = a` for every
+  function $`a` on every $`S`-scheme.
+* {forward}`AlgebraicGeometry.Scheme.not_exists_unit_hom_app_eq_pow`: no such endomorphism exists as
+  soon as some function on some $`S`-scheme is not fixed by the $`p`-th power map.
 -/
 
 public section
@@ -45,8 +50,9 @@ namespace AlgebraicGeometry.Scheme
 
 variable (S : Scheme.{u}) {p : ℕ} [Fact p.Prime]
 
-/-- The **Frobenius endomorphism** `a ↦ a ^ p` of the additive group `𝔾_a : T ↦ Γ(T, 𝒪_T)` on the
-big fpqc site over a scheme `S` in which the prime `p` vanishes. -/
+/-- The *Frobenius endomorphism* $`a \mapsto a^p` of the additive group
+$`\mathbb{G}_a : T \mapsto \Gamma(T, \mathcal{O}_T)` on the big fpqc site over a scheme {lean}`S` in
+which the prime {lean}`p` vanishes. -/
 noncomputable def gaFrobenius (hS : (p : Γ(S, ⊤)) = 0) : Ga S ⟶ Ga S where
   hom :=
     { app T := AddCommGrpCat.ofHom
@@ -60,7 +66,8 @@ noncomputable def gaFrobenius (hS : (p : Γ(S, ⊤)) = 0) : Ga S ⟶ Ga S where
           f.unop.left.appTop (TauCeti.powRingHom _ p (natCast_eq_zero_of_hom T.unop.hom hS) a)
         rw [TauCeti.powRingHom_apply, TauCeti.powRingHom_apply, map_pow] }
 
-/-- The Frobenius endomorphism of `𝔾_a` is the `p`-th power map on every test scheme. -/
+/-- The Frobenius endomorphism of $`\mathbb{G}_a` is the {lean}`p`-th power map on every test
+scheme. -/
 @[simp]
 lemma gaFrobenius_app_apply (hS : (p : Γ(S, ⊤)) = 0) (T : Over S) (a : Γ(T.left, ⊤)) :
     (gaFrobenius S hS).hom.app (op T) a = a ^ p :=
@@ -69,9 +76,9 @@ lemma gaFrobenius_app_apply (hS : (p : Γ(S, ⊤)) = 0) (T : Over S) (a : Γ(T.l
 variable {S}
 
 omit [Fact p.Prime] in
-/-- If an endomorphism `φ` of the unit module over the big structure sheaf of `S` is the `p`-th
-power map on every test scheme, then the `p`-th power map is the identity on every test
-scheme. -/
+/-- If an endomorphism {lean}`φ` of the unit module over the big structure sheaf of {lean}`S` is the
+{lean}`p`-th power map on every test scheme, then the {lean}`p`-th power map is the identity on
+every test scheme. -/
 theorem pow_eq_self_of_unit_hom_app_eq_pow
     (φ : SheafOfModules.unit (bigRingCatSheaf S) ⟶ SheafOfModules.unit (bigRingCatSheaf S))
     (hφ : ∀ (T : Over S) (a : Γ(T.left, ⊤)), φ.val.app (op T) a = a ^ p)
@@ -86,9 +93,9 @@ theorem pow_eq_self_of_unit_hom_app_eq_pow
   rwa [smul_eq_mul, smul_eq_mul, mul_one, hψ, hψ, one_pow, mul_one] at h
 
 omit [Fact p.Prime] in
-/-- The Frobenius of `𝔾_a` does not lift to the unit module over the big structure sheaf: if some
-function `a` on some `S`-scheme has `a ^ p ≠ a`, no endomorphism of the unit module is the `p`-th
-power map on every test scheme. -/
+/-- The Frobenius of $`\mathbb{G}_a` does not lift to the unit module over the big structure sheaf:
+if some function {lean}`a` on some {lean}`S`-scheme has $`a^p \ne a`, no endomorphism of the unit
+module is the {lean}`p`-th power map on every test scheme. -/
 theorem not_exists_unit_hom_app_eq_pow {T : Over S} {a : Γ(T.left, ⊤)} (ha : a ^ p ≠ a) :
     ¬ ∃ φ : SheafOfModules.unit (bigRingCatSheaf S) ⟶ SheafOfModules.unit (bigRingCatSheaf S),
       ∀ (T : Over S) (a : Γ(T.left, ⊤)), φ.val.app (op T) a = a ^ p :=

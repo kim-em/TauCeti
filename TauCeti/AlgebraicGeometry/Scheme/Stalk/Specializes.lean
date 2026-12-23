@@ -15,61 +15,70 @@ import Mathlib.AlgebraicGeometry.Properties
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 import TauCeti.AlgebraicGeometry.Scheme.LocalSpectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalks at a generization
 
-Let `X` be a scheme and `x ⤳ y` a specialization, so that `x` is a generization of `y`. The
-specialization map `𝒪_{X,y} ⟶ 𝒪_{X,x}` identifies `𝒪_{X,x}` with the localization of `𝒪_{X,y}`
-at the prime `𝔮` lying under the maximal ideal of `𝒪_{X,x}`, and `𝔮` is the maximal ideal of
-`𝒪_{X,y}` only when `x = y`. On an affine open `Spec R` containing `y` these are the facts that
-`R_q` is the localization of `R_p` at `q R_p` for primes `q ⊆ p`, and that `q R_p` determines `q`.
+Let $`X` be a scheme and $`x \rightsquigarrow y` a specialization, so that $`x` is a generization of
+$`y`. The specialization map $`\mathcal{O}_{X,y} \longrightarrow \mathcal{O}_{X,x}` identifies
+$`\mathcal{O}_{X,x}` with the localization of $`\mathcal{O}_{X,y}` at the prime $`\mathfrak{q}`
+lying under the maximal ideal of $`\mathcal{O}_{X,x}`, and $`\mathfrak{q}` is the maximal ideal of
+$`\mathcal{O}_{X,y}` only when $`x = y`. On an affine open $`\operatorname{Spec} R` containing $`y`
+these are the facts that $`R_q` is the localization of $`R_p` at $`q R_p` for primes
+$`q \subseteq p`, and that $`q R_p` determines $`q`.
 
-When every nonzero prime of `𝒪_{X,y}` is maximal (`Ring.DimensionLEOne`) and `x ≠ y`, the prime
-`𝔮` is therefore zero: the residue field `κ(x)` is the fraction field of `𝒪_{X,y}`. Without a
-domain assumption this is stronger than Krull dimension at most one. For a point `y` of
-codimension one with `𝒪_{X,y}` a discrete valuation ring this identifies the field `K_y` of
-Stacks, Section 58.31, with the residue field at the generic point of `Spec 𝒪_{X,y}`, which is
-how ramification along `y` of a cover defined over a neighbourhood of that generic point is read
-off.
+When every nonzero prime of $`\mathcal{O}_{X,y}` is maximal ({name}`Ring.DimensionLEOne`) and
+$`x \ne y`, the prime $`\mathfrak{q}` is therefore zero: the residue field $`\kappa(x)` is the
+fraction field of $`\mathcal{O}_{X,y}`. Without a domain assumption this is stronger than Krull
+dimension at most one. For a point $`y` of codimension one with $`\mathcal{O}_{X,y}` a discrete
+valuation ring this identifies the field $`K_y` of Stacks, Section 58.31, with the residue field at
+the generic point of $`\operatorname{Spec} \mathcal{O}_{X,y}`, which is how ramification along $`y`
+of a cover defined over a neighbourhood of that generic point is read off.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Scheme.isLocalization_stalkSpecializes`: `𝒪_{X,x}` is the
-  localization of `𝒪_{X,y}` at the prime under its maximal ideal.
-* `TauCeti.AlgebraicGeometry.Scheme.comap_stalkSpecializes_maximalIdeal_eq_iff`: that prime is
-  the maximal ideal of `𝒪_{X,y}` iff `x = y`.
-* `TauCeti.AlgebraicGeometry.Scheme.comap_germ_comap_stalkSpecializes_maximalIdeal`: on an affine
-  open containing `y`, that prime pulls back to the prime ideal of `x`.
-* `TauCeti.AlgebraicGeometry.Scheme.specializes_of_comap_stalkSpecializes_maximalIdeal_le`: the
-  primes of `𝒪_{X,y}` of two generizations of `y` are ordered as the generizations are.
-* `TauCeti.AlgebraicGeometry.Scheme.exists_specializes_and_comap_stalkSpecializes_maximalIdeal_eq`:
-  every prime ideal `P` of `𝒪_{X,x}` arises from a generization `η ⤳ x` of codimension `P.height`.
-* `TauCeti.AlgebraicGeometry.Scheme.residueFieldAlgEquivOfSpecializes`: over a base ring `k`,
-  the residue field of that prime is `κ(x)` as a `k`-algebra, restricting the general
-  `Ideal.residueFieldAlgEquivOfIsLocalization` along `isLocalization_stalkSpecializes`.
-* `TauCeti.AlgebraicGeometry.Scheme.stalkSpecializes_algebraMap`: over a base ring `k`, the
-  specialization map is a map of `k`-algebras.
-* `TauCeti.AlgebraicGeometry.Scheme.exists_comap_stalkSpecializes_maximalIdeal_eq_span_singleton`:
-  on a locally Noetherian integral scheme, every prime element of `𝒪_{X,y}` generates the prime of
-  a codimension-one generization of `y`, by Krull's principal ideal theorem.
-* `TauCeti.AlgebraicGeometry.Scheme.isFractionRing_residueField_of_specializes`: if every
-  nonzero prime of `𝒪_{X,y}` is maximal and `x ≠ y`, then `κ(x)` is a fraction field of
-  `𝒪_{X,y}`.
-* `TauCeti.AlgebraicGeometry.Scheme.Spec.Γevaluation_eq_toStalk_stalkSpecializes`: affine
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.isLocalization_stalkSpecializes`: $`\mathcal{O}_{X,x}`
+  is the localization of $`\mathcal{O}_{X,y}` at the prime under its maximal ideal.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.comap_stalkSpecializes_maximalIdeal_eq_iff`: that prime
+  is the maximal ideal of $`\mathcal{O}_{X,y}` iff $`x = y`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.comap_germ_comap_stalkSpecializes_maximalIdeal`: on an
+  affine open containing $`y`, that prime pulls back to the prime ideal of $`x`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.specializes_of_comap_stalkSpecializes_maximalIdeal_le`:
+  the primes of $`\mathcal{O}_{X,y}` of two generizations of $`y` are ordered as the generizations
+  are.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_specializes_and_comap_stalkSpecializes_maximalIdeal_eq`:
+  every prime ideal $`P` of $`\mathcal{O}_{X,x}` arises from a generization
+  $`\eta \rightsquigarrow x` of codimension {name}`Ideal.height` of $`P`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.residueFieldAlgEquivOfSpecializes`: over a base ring
+  $`k`, the residue field of that prime is $`\kappa(x)` as a $`k`-algebra, restricting the general
+  {name}`Ideal.residueFieldAlgEquivOfIsLocalization` along
+  {forward (full := TauCeti.AlgebraicGeometry.Scheme.isLocalization_stalkSpecializes)}`isLocalization_stalkSpecializes`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.stalkSpecializes_algebraMap`: over a base ring $`k`,
+  the specialization map is a map of $`k`-algebras.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.exists_comap_stalkSpecializes_maximalIdeal_eq_span_singleton`:
+  on a locally Noetherian integral scheme, every prime element of $`\mathcal{O}_{X,y}` generates the
+  prime of a codimension-one generization of $`y`, by Krull's principal ideal theorem.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.isFractionRing_residueField_of_specializes`: if every
+  nonzero prime of $`\mathcal{O}_{X,y}` is maximal and $`x \ne y`, then $`\kappa(x)` is a fraction
+  field of $`\mathcal{O}_{X,y}`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.Spec.Γevaluation_eq_toStalk_stalkSpecializes`: affine
   coordinate evaluation at a generization factors through specialization from the stalk.
-* `AlgebraicGeometry.Scheme.Hom.stalkSpecializes_residue_residueFieldCongr_residueFieldMap`: for
-  a morphism `g`, the stalk map and the residue field map are compatible with the specializations
-  `x ⤳ g ξ'` and `x' ⤳ ξ'`, after identifying the residue fields at `x = g x'`.
-* `TauCeti.AlgebraicGeometry.Scheme.algebraMap_stalkSpecializes` and
-  `TauCeti.AlgebraicGeometry.Scheme.stalkSpecializes_injective`: on an irreducible scheme the
-  specialization map is compatible with the maps to the function field, and on an integral scheme
-  it is injective.
+* {forward}`AlgebraicGeometry.Scheme.Hom.stalkSpecializes_residue_residueFieldCongr_residueFieldMap`:
+  for a morphism $`g`, the stalk map and the residue field map are compatible with the
+  specializations $`x \rightsquigarrow g(\xi')` and $`x' \rightsquigarrow \xi'`, after identifying
+  the residue fields at $`x = g(x')`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.algebraMap_stalkSpecializes` and
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.stalkSpecializes_injective`: on an irreducible scheme
+  the specialization map is compatible with the maps to the function field, and on an integral
+  scheme it is injective.
 
 ## References
 
-* [Stacks Project, Section 58.31](https://stacks.math.columbia.edu/tag/0BSE), the field `K_ξ`
-  attached to a codimension-one point `ξ` with discrete valuation ring stalk.
+* [Stacks Project, Section 58.31](https://stacks.math.columbia.edu/tag/0BSE), the field $`K_{\xi}`
+  attached to a codimension-one point $`\xi` with discrete valuation ring stalk.
 -/
 
 public section
@@ -86,8 +95,9 @@ universe u
 
 variable {X : Scheme.{u}} {x y : X}
 
-/-- Affine coordinates evaluated at a generization `x` of `y` are obtained by taking their
-germs at `y`, specializing to the stalk at `x`, and passing to its residue field. -/
+/-- Affine coordinates evaluated at a generization {lean}`x` of {lean}`y` are obtained by taking
+their germs at {lean}`y`, specializing to the stalk at {lean}`x`, and passing to its residue field.
+-/
 theorem Spec.Γevaluation_eq_toStalk_stalkSpecializes (R : CommRingCat.{u})
     {x y : Spec R} (h : x ⤳ y) :
     (Scheme.ΓSpecIso R).inv ≫ (Spec R).Γevaluation x =
@@ -104,8 +114,9 @@ theorem Spec.Γevaluation_eq_toStalk_stalkSpecializes (R : CommRingCat.{u})
   exact (StructureSheaf.toStalk_stalkSpecializes_assoc h ((Spec R).residue x)).symm.trans
     (Category.assoc _ _ _)
 
-/-- For a specialization `x ⤳ y`, the stalk `𝒪_{X,x}` is the localization of `𝒪_{X,y}` at the
-prime lying under the maximal ideal of `𝒪_{X,x}`, via the specialization map. -/
+/-- For a specialization {lean}`x ⤳ y`, the stalk $`\mathcal{O}_{X,x}` is the localization of
+$`\mathcal{O}_{X,y}` at the prime lying under the maximal ideal of $`\mathcal{O}_{X,x}`, via the
+specialization map. -/
 theorem isLocalization_stalkSpecializes (h : x ⤳ y) :
     letI := (X.presheaf.stalkSpecializes h).hom.toAlgebra
     IsLocalization.AtPrime (X.presheaf.stalk x)
@@ -149,8 +160,8 @@ theorem isLocalization_stalkSpecializes (h : x ⤳ y) :
     simpa [Ideal.primeCompl, mem_maximalIdeal, mem_nonunits_iff, RingHom.algebraMap_toAlgebra]
       using hs
 
-/-- For a specialization `x ⤳ y`, the prime of `𝒪_{X,y}` lying under the maximal ideal of
-`𝒪_{X,x}` is the maximal ideal of `𝒪_{X,y}` exactly when `x = y`. -/
+/-- For a specialization {lean}`x ⤳ y`, the prime of $`\mathcal{O}_{X,y}` lying under the maximal
+ideal of $`\mathcal{O}_{X,x}` is the maximal ideal of $`\mathcal{O}_{X,y}` exactly when $`x = y`. -/
 @[simp]
 theorem comap_stalkSpecializes_maximalIdeal_eq_iff (h : x ⤳ y) :
     (maximalIdeal (X.presheaf.stalk x)).comap (X.presheaf.stalkSpecializes h).hom =
@@ -180,9 +191,9 @@ theorem comap_stalkSpecializes_maximalIdeal_eq_iff (h : x ⤳ y) :
   simpa using (hU.fromSpec_primeIdealOf ⟨x, hxU⟩).symm.trans
     (hprime ▸ hU.fromSpec_primeIdealOf ⟨y, hyU⟩)
 
-/-- For a specialization `x ⤳ y` and an affine open `U` containing `y`, the prime of `𝒪_{X,y}`
-lying under the maximal ideal of `𝒪_{X,x}` pulls back along the germ map to the prime ideal of
-`Γ(X, U)` corresponding to `x`. -/
+/-- For a specialization {lean}`x ⤳ y` and an affine open {lean}`U` containing {lean}`y`, the prime
+of $`\mathcal{O}_{X,y}` lying under the maximal ideal of $`\mathcal{O}_{X,x}` pulls back along the
+germ map to the prime ideal of $`\Gamma(X, U)` corresponding to {lean}`x`. -/
 theorem comap_germ_comap_stalkSpecializes_maximalIdeal {U : X.Opens} (hU : IsAffineOpen U)
     (hyU : y ∈ U) (h : x ⤳ y) :
     ((maximalIdeal (X.presheaf.stalk x)).comap (X.presheaf.stalkSpecializes h).hom).comap
@@ -193,8 +204,9 @@ theorem comap_germ_comap_stalkSpecializes_maximalIdeal {U : X.Opens} (hU : IsAff
   rw [Ideal.comap_comap, ← CommRingCat.hom_comp, TopCat.Presheaf.germ_stalkSpecializes]
   exact IsLocalization.AtPrime.under_maximalIdeal (X.presheaf.stalk x) _
 
-/-- For generizations `x` and `x'` of `y`, if the prime of `𝒪_{X,y}` corresponding to `x` is
-contained in the one corresponding to `x'`, then `x` is a generization of `x'`. -/
+/-- For generizations {lean}`x` and {lean}`x'` of {lean}`y`, if the prime of $`\mathcal{O}_{X,y}`
+corresponding to {lean}`x` is contained in the one corresponding to {lean}`x'`, then {lean}`x` is a
+generization of {lean}`x'`. -/
 theorem specializes_of_comap_stalkSpecializes_maximalIdeal_le {x' : X} (h : x ⤳ y)
     (h' : x' ⤳ y)
     (hle : (maximalIdeal (X.presheaf.stalk x)).comap (X.presheaf.stalkSpecializes h).hom ≤
@@ -208,8 +220,8 @@ theorem specializes_of_comap_stalkSpecializes_maximalIdeal_le {x' : X} (h : x �
   have hsp := ((PrimeSpectrum.le_iff_specializes _ _).mp hle').map hU.fromSpec.continuous
   rwa [hU.fromSpec_primeIdealOf, hU.fromSpec_primeIdealOf] at hsp
 
-/-- Every prime ideal `P` of `𝒪_{X,x}` arises from a generization `η ⤳ x` of codimension
-`P.height`. -/
+/-- Every prime ideal {lean}`P` of $`\mathcal{O}_{X,x}` arises from a generization
+$`\eta \rightsquigarrow x` of codimension {lean}`P.height`. -/
 theorem exists_specializes_and_comap_stalkSpecializes_maximalIdeal_eq {x : X}
     (P : Ideal (X.presheaf.stalk x)) [P.IsPrime] :
     ∃ η : X, Order.coheight η = P.height ∧ ∃ h : η ⤳ x,
@@ -229,9 +241,10 @@ theorem exists_specializes_and_comap_stalkSpecializes_maximalIdeal_eq {x : X}
   exact ⟨η, hcoh, hηx, congrArg PrimeSpectrum.asIdeal hq⟩
 
 variable (k : Type u) [CommRing k] [X.Over (Spec (.of k))] in
-/-- **Residue fields at a generization.** For a specialization `x ⤳ y` of a scheme over `Spec k`,
-the residue field of the prime of `𝒪_{X,y}` lying under the maximal ideal of `𝒪_{X,x}` is `κ(x)`
-as a `k`-algebra, since `𝒪_{X,x}` is the localization of `𝒪_{X,y}` at that prime. -/
+/-- *Residue fields at a generization.* For a specialization {lean}`x ⤳ y` of a scheme over
+$`\operatorname{Spec} k`, the residue field of the prime of $`\mathcal{O}_{X,y}` lying under the
+maximal ideal of $`\mathcal{O}_{X,x}` is $`\kappa(x)` as a {lean}`k`-algebra, since
+$`\mathcal{O}_{X,x}` is the localization of $`\mathcal{O}_{X,y}` at that prime. -/
 noncomputable def residueFieldAlgEquivOfSpecializes (h : x ⤳ y) :
     ((maximalIdeal (X.presheaf.stalk x)).comap (X.presheaf.stalkSpecializes h).hom).ResidueField
       ≃ₐ[k] X.residueField x :=
@@ -251,8 +264,8 @@ noncomputable def residueFieldAlgEquivOfSpecializes (h : x ⤳ y) :
     exact congr_arg (residue _) congr($(X.presheaf.germ_stalkSpecializes trivial h) _)
 
 variable (k : Type u) [CommRing k] [X.Over (Spec (.of k))] in
-/-- `residueFieldAlgEquivOfSpecializes` sends the image of a germ `a ∈ 𝒪_{X,y}` to the residue in
-`κ(x)` of its specialization in `𝒪_{X,x}`. -/
+/-- {name}`residueFieldAlgEquivOfSpecializes` sends the image of a germ $`a \in \mathcal{O}_{X,y}`
+to the residue in $`\kappa(x)` of its specialization in $`\mathcal{O}_{X,x}`. -/
 @[simp]
 theorem residueFieldAlgEquivOfSpecializes_algebraMap (h : x ⤳ y) (a : X.presheaf.stalk y) :
     residueFieldAlgEquivOfSpecializes k h (algebraMap (X.presheaf.stalk y) _ a) =
@@ -262,8 +275,9 @@ theorem residueFieldAlgEquivOfSpecializes_algebraMap (h : x ⤳ y) (a : X.preshe
   Ideal.residueFieldAlgEquivOfIsLocalization_algebraMap (X.presheaf.stalk x) _ a
 
 variable (k : Type u) [CommRing k] [X.Over (Spec (.of k))] in
-/-- For a specialization `x ⤳ y` of a scheme over `Spec k`, the specialization map
-`𝒪_{X,y} ⟶ 𝒪_{X,x}` is compatible with the `k`-algebra structures of the stalks. -/
+/-- For a specialization {lean}`x ⤳ y` of a scheme over $`\operatorname{Spec} k`, the specialization
+map $`\mathcal{O}_{X,y} \longrightarrow \mathcal{O}_{X,x}` is compatible with the {lean}`k`-algebra
+structures of the stalks. -/
 theorem stalkSpecializes_algebraMap (h : x ⤳ y) (c : k) :
     X.presheaf.stalkSpecializes h (algebraMap k (X.presheaf.stalk y) c) =
       algebraMap k (X.presheaf.stalk x) c := by
@@ -271,10 +285,11 @@ theorem stalkSpecializes_algebraMap (h : x ⤳ y) (c : k) :
     _root_.AlgebraicGeometry.Scheme.baseRingToStalk_apply]
   exact congr($(X.presheaf.germ_stalkSpecializes trivial h) _)
 
-/-- **Prime elements of a local ring and codimension-one generizations.** On a locally Noetherian
-integral scheme, every prime element `p` of the local ring `𝒪_{X,y}` generates the prime of
-`𝒪_{X,y}` lying under the maximal ideal of `𝒪_{X,x}` for some codimension-one generization `x`
-of `y`. The point `x` has codimension one by Krull's principal ideal theorem. -/
+/-- *Prime elements of a local ring and codimension-one generizations.* On a locally Noetherian
+integral scheme, every prime element {lean}`p` of the local ring $`\mathcal{O}_{X,y}` generates the
+prime of $`\mathcal{O}_{X,y}` lying under the maximal ideal of $`\mathcal{O}_{X,x}` for some
+codimension-one generization $`x` of {lean}`y`. The point $`x` has codimension one by Krull's
+principal ideal theorem. -/
 theorem exists_comap_stalkSpecializes_maximalIdeal_eq_span_singleton [IsIntegral X]
     [IsLocallyNoetherian X] {p : X.presheaf.stalk y} (hp : Prime p) :
     ∃ x : X, Order.coheight x = 1 ∧ ∃ h : x ⤳ y,
@@ -287,25 +302,27 @@ theorem exists_comap_stalkSpecializes_maximalIdeal_eq_span_singleton [IsIntegral
   exact Ideal.height_span_singleton_eq_one_of_mem_nonZeroDivisors
     (mem_nonZeroDivisors_of_ne_zero hp.ne_zero) hp.not_isUnit
 
-/-- On an irreducible scheme, the image in the function field of a germ at `y` is the image of its
-germ at a generization `x` of `y`. -/
+/-- On an irreducible scheme, the image in the function field of a germ at {lean}`y` is the image of
+its germ at a generization {lean}`x` of {lean}`y`. -/
 @[simp]
 theorem algebraMap_stalkSpecializes [IrreducibleSpace X] (h : x ⤳ y) (b : X.presheaf.stalk y) :
     algebraMap (X.presheaf.stalk x) X.functionField ((X.presheaf.stalkSpecializes h).hom b) =
       algebraMap (X.presheaf.stalk y) X.functionField b := by
   simp [RingHom.algebraMap_toAlgebra, ← ConcreteCategory.comp_apply]
 
-/-- On an integral scheme the specialization map `𝒪_{X,y} ⟶ 𝒪_{X,x}` is injective, both local
-rings being subrings of the function field. -/
+/-- On an integral scheme the specialization map
+$`\mathcal{O}_{X,y} \longrightarrow \mathcal{O}_{X,x}` is injective, both local rings being subrings
+of the function field. -/
 theorem stalkSpecializes_injective [IsIntegral X] (h : x ⤳ y) :
     Function.Injective (X.presheaf.stalkSpecializes h).hom := fun a b hab ↦
   IsFractionRing.injective (X.presheaf.stalk y) X.functionField <| by
     rw [← algebraMap_stalkSpecializes h, hab, algebraMap_stalkSpecializes h]
 
-/-- If `x` is a proper generization of `y` and every nonzero prime of `𝒪_{X,y}` is maximal
-(`Ring.DimensionLEOne`, which without a domain assumption is stronger than Krull dimension at
-most one), then the residue field `κ(x)` is a fraction field of `𝒪_{X,y}`, via the
-specialization map. In particular `𝒪_{X,y}` is a domain. -/
+/-- If {lean}`x` is a proper generization of {lean}`y` and every nonzero prime of
+$`\mathcal{O}_{X,y}` is maximal ({name}`Ring.DimensionLEOne`, which without a domain assumption is
+stronger than Krull dimension at most one), then the residue field $`\kappa(x)` is a fraction field
+of $`\mathcal{O}_{X,y}`, via the specialization map. In particular $`\mathcal{O}_{X,y}` is a domain.
+-/
 theorem isFractionRing_residueField_of_specializes [Ring.DimensionLEOne (X.presheaf.stalk y)]
     (h : x ⤳ y) (hxy : x ≠ y) :
     letI := (X.presheaf.stalkSpecializes h ≫ X.residue x).hom.toAlgebra
@@ -350,8 +367,8 @@ end TauCeti
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- The residue field map of `g` and the stalk maps are compatible with the specializations
-`x ⤳ g ξ'` and `x' ⤳ ξ'`, after identifying the residue fields at `x = g x'`. -/
+/-- The residue field map of {lean}`g` and the stalk maps are compatible with the specializations
+{lean}`x ⤳ g ξ'` and {lean}`x' ⤳ ξ'`, after identifying the residue fields at {lean}`x = g x'`. -/
 theorem stalkSpecializes_residue_residueFieldCongr_residueFieldMap {X X' : Scheme.{u}}
     (g : X' ⟶ X) {x : X} {x' ξ' : X'} (hx : x = g x') (h : x ⤳ g ξ') (h' : x' ⤳ ξ') :
     X.presheaf.stalkSpecializes h ≫ X.residue x ≫ (X.residueFieldCongr hx).hom ≫

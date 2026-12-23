@@ -10,48 +10,54 @@ public import TauCeti.AlgebraicGeometry.Grassmannian.Proper
 
 import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
 import TauCeti.CategoryTheory.Limits.MorphismProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetful morphisms and properness of affine-base flag schemes
 
-Let `M` be a module over a commutative ring `R` and `q : Fin n → ℕ` a list of quotient ranks.
-For a monotone map `e : Fin m → Fin n`, a flag `N 0 ≤ ⋯ ≤ N (n - 1)` of submodules of
-`A ⊗[R] M` with quotients of ranks `q` gives the flag `N (e 0) ≤ ⋯ ≤ N (e (m - 1))` with
-quotients of ranks `q ∘ e`. This file constructs the corresponding morphism of flag schemes
-`TauCeti.AlgebraicGeometry.flagSchemeForget`, which forgets the steps not in the image of `e`
-(and repeats a step when `e` is not injective). On the ambient products of Grassmannians it is
-the reindexing of the factors (`TauCeti.AlgebraicGeometry.flagGrassmannianProductMap`), and the
-incidence equations of the flags of ranks `q ∘ e` pull back into those of the flags of ranks `q`
-(`TauCeti.AlgebraicGeometry.comap_flagIncidence_le`). The forgetful morphisms are compatible with
-composition and with extension of the base ring.
+Let $`M` be a module over a commutative ring $`R` and $`q : \operatorname{Fin}(n) \to \mathbb{N}` a
+list of quotient ranks. For a monotone map $`e : \operatorname{Fin}(m) \to \operatorname{Fin}(n)`, a
+flag $`N 0 \le \cdots \le N (n - 1)` of submodules of $`A \otimes_{R} M` with quotients of ranks
+$`q` gives the flag $`N (e 0) \le \cdots \le N (e (m - 1))` with quotients of ranks $`q \circ e`.
+This file constructs the corresponding morphism of flag schemes
+{forward}`TauCeti.AlgebraicGeometry.flagSchemeForget`, which forgets the steps not in the image of
+$`e` (and repeats a step when $`e` is not injective). On the ambient products of Grassmannians it is
+the reindexing of the factors ({forward}`TauCeti.AlgebraicGeometry.flagGrassmannianProductMap`), and
+the incidence equations of the flags of ranks $`q \circ e` pull back into those of the flags of
+ranks $`q` ({forward}`TauCeti.AlgebraicGeometry.comap_flagIncidence_le`). The forgetful morphisms
+are compatible with composition and with extension of the base ring.
 
-When `M` is a finite `R`-module, the flag scheme is a closed subscheme of a finite product of
-proper Grassmannians over `Spec R`, so it is proper over `Spec R`
-(`TauCeti.AlgebraicGeometry.isProper_flagScheme_hom`), and then every forgetful morphism is
+When $`M` is a finite $`R`-module, the flag scheme is a closed subscheme of a finite product of
+proper Grassmannians over $`\operatorname{Spec} R`, so it is proper over $`\operatorname{Spec} R`
+({forward}`TauCeti.AlgebraicGeometry.isProper_flagScheme_hom`), and then every forgetful morphism is
 proper.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.flagGrassmannianProductMap`: the reindexing morphism of the ambient
-  products of Grassmannians along a map `e : Fin m → Fin n`.
-* `TauCeti.AlgebraicGeometry.flagSchemeForget`: the morphism of flag schemes along a monotone
-  `e`, retaining the steps indexed by `e`.
+* {forward}`TauCeti.AlgebraicGeometry.flagGrassmannianProductMap`: the reindexing morphism of the
+  ambient products of Grassmannians along a map
+  $`e : \operatorname{Fin}(m) \to \operatorname{Fin}(n)`.
+* {forward}`TauCeti.AlgebraicGeometry.flagSchemeForget`: the morphism of flag schemes along a
+  monotone $`e`, retaining the steps indexed by $`e`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.comap_flagIncidence_le`: forgetting steps preserves the incidence
-  equations.
-* `TauCeti.AlgebraicGeometry.flagSchemeHomEquiv_comp_flagSchemeForget`: on points the forgetful
-  morphism selects the steps indexed by `e` via `GrassmannianFlag.restrict`.
-* `TauCeti.AlgebraicGeometry.flagSchemeForget_comp` and
-  `IsBaseChange.flagSchemeHom_comp_flagSchemeForget` describe how forgetting steps commutes
+* {forward}`TauCeti.AlgebraicGeometry.comap_flagIncidence_le`: forgetting steps preserves the
+  incidence equations.
+* {forward}`TauCeti.AlgebraicGeometry.flagSchemeHomEquiv_comp_flagSchemeForget`: on points the
+  forgetful morphism selects the steps indexed by $`e` via
+  {name (full := TauCeti.AlgebraicGeometry.GrassmannianFlag.restrict)}`GrassmannianFlag.restrict`.
+* {forward}`TauCeti.AlgebraicGeometry.flagSchemeForget_comp` and
+  {forward}`IsBaseChange.flagSchemeHom_comp_flagSchemeForget` describe how forgetting steps commutes
   with composition and base change.
-* `TauCeti.AlgebraicGeometry.isProper_flagScheme_hom`: the flag scheme of a finite module is
-  proper over the base.
+* {forward}`TauCeti.AlgebraicGeometry.isProper_flagScheme_hom`: the flag scheme of a finite module
+  is proper over the base.
 
 ## References
 
-* M. Brion, *Lectures on the geometry of flag varieties*, §1.2.
+* M. Brion, _Lectures on the geometry of flag varieties_, §1.2.
 -/
 
 public section
@@ -68,14 +74,15 @@ variable (R : Type u) [CommRing R] (M : Type u) [AddCommGroup M] [Module R M]
 
 /-! ### Reindexing the ambient products -/
 
-/-- The morphism of ambient products of Grassmannians along `e : Fin m → Fin n`, whose `i`th
-component is the projection onto the factor `e i`. -/
+/-- The morphism of ambient products of Grassmannians along {lean}`e : Fin m → Fin n`, whose $`i`th
+component is the projection onto the factor $`e(i)`. -/
 noncomputable def flagGrassmannianProductMap (e : Fin m → Fin n) :
     flagGrassmannianProduct R M q ⟶ flagGrassmannianProduct R M (q ∘ e) :=
   flagGrassmannianProductLift R M (q ∘ e) (fun i ↦ flagGrassmannianProductπ R M q (e i))
     (fun i ↦ flagGrassmannianProductπ_toSpec R M q (e i))
 
-/-- The `i`th projection after reindexing along `e` is the projection onto the factor `e i`. -/
+/-- The {lean}`i`th projection after reindexing along {lean}`e` is the projection onto the factor
+{lean}`e i`. -/
 @[reassoc (attr := simp)]
 theorem flagGrassmannianProductMap_π (e : Fin m → Fin n) (i : Fin m) :
     (flagGrassmannianProductMap R M q e).left ≫ flagGrassmannianProductπ R M (q ∘ e) i =
@@ -113,10 +120,10 @@ theorem flagGrassmannianProductHomEquiv_comp_flagGrassmannianProductMap (e : Fin
   apply toSchemeHom_injective
   simp
 
-/-- **Forgetting steps preserves the incidence equations.** Along a monotone `e`, the incidence
-ideal of flags of ranks `q ∘ e` pulls back into the incidence ideal of flags of ranks `q`: the
-condition `N (e i) ≤ N (e j)` for `i < j` is either one of the conditions defining flags of
-ranks `q`, or trivial when `e i = e j`. -/
+/-- *Forgetting steps preserves the incidence equations.* Along a monotone {lean}`e`, the incidence
+ideal of flags of ranks $`q \circ e` pulls back into the incidence ideal of flags of ranks
+{lean}`q`: the condition $`N(e(i)) \le N(e(j))` for $`i < j` is either one of the conditions
+defining flags of ranks {lean}`q`, or trivial when $`e(i) = e(j)`. -/
 theorem comap_flagIncidence_le {e : Fin m → Fin n} (he : Monotone e) :
     (flagIncidence R M (q ∘ e)).comap (flagGrassmannianProductMap R M q e).left ≤
       flagIncidence R M q := by
@@ -145,8 +152,8 @@ theorem comap_flagIncidence_le {e : Fin m → Fin n} (he : Monotone e) :
 
 variable (R M q)
 
-/-- The morphism of flag schemes along a monotone `e : Fin m → Fin n`, sending a flag `N` of
-quotient ranks `q` to the flag `N ∘ e` of quotient ranks `q ∘ e`. -/
+/-- The morphism of flag schemes along a monotone {lean}`e : Fin m → Fin n`, sending a flag $`N` of
+quotient ranks {lean}`q` to the flag $`N \circ e` of quotient ranks $`q \circ e`. -/
 noncomputable def flagSchemeForget {e : Fin m → Fin n} (he : Monotone e) :
     flagScheme R M q ⟶ flagScheme R M (q ∘ e) :=
   Over.homMk (IsClosedImmersion.lift (flagSchemeι R M (q ∘ e)).left
@@ -165,7 +172,7 @@ theorem flagSchemeForget_flagSchemeι {e : Fin m → Fin n} (he : Monotone e) :
   ext1
   exact IsClosedImmersion.lift_fac _ _ _
 
-/-- The `i`th step of the forgotten flag is the step `e i` of the original flag. -/
+/-- The {lean}`i`th step of the forgotten flag is the step {lean}`e i` of the original flag. -/
 @[reassoc (attr := simp)]
 theorem flagSchemeForget_π {e : Fin m → Fin n} (he : Monotone e) (i : Fin m) :
     (flagSchemeForget R M q he).left ≫ flagSchemeπ R M (q ∘ e) i = flagSchemeπ R M q (e i) := by
@@ -193,8 +200,8 @@ theorem flagSchemeForget_comp {l : ℕ} {e : Fin m → Fin n} (he : Monotone e) 
 variable {R M q}
 
 -- Simplify the composite before `Algebra.algebraMap_self` changes the domain over the identity.
-/-- **The forgetful morphism on points.** On affine points, the forgetful morphism along `e`
-restricts a flag `N` to the flag `N ∘ e`. -/
+/-- *The forgetful morphism on points.* On affine points, the forgetful morphism along {lean}`e`
+restricts a flag $`N` to the flag $`N \circ e`. -/
 @[simp↓]
 theorem flagSchemeHomEquiv_comp_flagSchemeForget {e : Fin m → Fin n} (he : Monotone e)
     (g : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R A))) ⟶ flagScheme R M q) :
@@ -228,7 +235,7 @@ instance isProper_flagGrassmannianProduct_hom [Module.Finite R M] :
   exact (MorphismProperty.overObj @IsProper).prop_product fun i ↦
     inferInstanceAs (IsProper (toSpec R M (q i)))
 
-/-- **The flag scheme of a finite module is proper** over the base: it is a closed subscheme of
+/-- *The flag scheme of a finite module is proper* over the base: it is a closed subscheme of
 a finite product of proper Grassmannians. -/
 instance isProper_flagScheme_hom [Module.Finite R M] : IsProper (flagScheme R M q).hom := by
   rw [← Over.w (flagSchemeι R M q)]

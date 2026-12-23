@@ -8,38 +8,52 @@ module
 public import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
 public import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Tilde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of affine linear spectra
 
-For a module `M` over a commutative ring `R`, the points of `Spec (Sym_R M)` over `Spec S`, for a
-commutative `R`-algebra `S`, are the `R`-linear maps `M → S` (`specSymmetricAlgebraHomEquiv`),
-naturally in `S`, and a linear map `f : N → M` induces the morphism
-`Spec (Sym_R M) ⟶ Spec (Sym_R N)` that precomposes these functionals with `f`
-(`specSymmetricAlgebraMap`).
+For a module $`M` over a commutative ring $`R`, the points of
+$`\operatorname{Spec}(\operatorname{Sym}_R M)` over $`\operatorname{Spec} S`, for a commutative
+$`R`-algebra $`S`, are the $`R`-linear maps $`M \to S`
+({forward (full := TauCeti.AlgebraicGeometry.specSymmetricAlgebraHomEquiv)}`specSymmetricAlgebraHomEquiv`),
+naturally in $`S`, and a linear map $`f : N \to M` induces the morphism
+$`\operatorname{Spec}(\operatorname{Sym}_R M) \longrightarrow \operatorname{Spec}(\operatorname{Sym}_R N)`
+that precomposes these functionals with $`f`
+({forward (full := TauCeti.AlgebraicGeometry.specSymmetricAlgebraMap)}`specSymmetricAlgebraMap`).
 
-The comparison `Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)` (`relativeSpecSymmetricAlgebraTildeIso`)
-identifies these coordinates with the linear maps `M → Γ(Spec S, ⊤)` describing the points of the
-relative spectrum (`relativeSpecSymmetricAlgebraTildeHomEquiv`), through `S ≅ Γ(Spec S, ⊤)`, and it
-is natural in `M`.
+The comparison
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec}(\operatorname{Sym}_R M)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecSymmetricAlgebraTildeIso`) identifies
+these coordinates with the linear maps $`M \to \Gamma(\operatorname{Spec} S, \top)` describing the
+points of the relative spectrum
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecSymmetricAlgebraTildeHomEquiv`),
+through $`S \cong \Gamma(\operatorname{Spec} S, \top)`, and it is natural in $`M`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.specSymmetricAlgebraHomEquiv`: points of `Spec (Sym_R M)` over
-  `Spec S` are `R`-linear maps `M → S`;
-* `TauCeti.AlgebraicGeometry.specSymmetricAlgebraMap`: the morphism
-  `Spec (Sym_R M) ⟶ Spec (Sym_R N)` induced by a linear map `N → M`;
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeIsoSpec`: the comparison
-  `Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)` as an isomorphism of schemes over `Spec R`;
-* `relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_inv` and
-  `specSymmetricAlgebraHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom`: the comparison
-  on points;
-* `relativeSpec_map_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom`: its naturality in `M`.
+* {forward}`TauCeti.AlgebraicGeometry.specSymmetricAlgebraHomEquiv`: points of
+  $`\operatorname{Spec}(\operatorname{Sym}_R M)` over $`\operatorname{Spec} S` are $`R`-linear maps
+  $`M \to S`;
+* {forward}`TauCeti.AlgebraicGeometry.specSymmetricAlgebraMap`: the morphism
+  $`\operatorname{Spec}(\operatorname{Sym}_R M) \longrightarrow \operatorname{Spec}(\operatorname{Sym}_R N)`
+  induced by a linear map $`N \to M`;
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeIsoSpec`: the comparison
+  $`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec}(\operatorname{Sym}_R M)`
+  as an isomorphism of schemes over $`\operatorname{Spec} R`;
+* {forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_inv)}`relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_inv`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.specSymmetricAlgebraHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom)}`specSymmetricAlgebraHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom`:
+  the comparison on points;
+* {forward (full := TauCeti.AlgebraicGeometry.relativeSpec_map_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom)}`relativeSpec_map_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom`:
+  its naturality in $`M`.
 
 ## References
 
 * The Stacks Project, Tag 01M1 (vector bundles).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.7.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.7.
 -/
 
 public section
@@ -56,8 +70,8 @@ noncomputable section
 
 variable {R : CommRingCat.{u}} (M : Type u) [AddCommMonoid M] [Module R M]
 
-/-- Points of `Spec (Sym_R M)` over an affine test scheme `Spec S` are `R`-linear
-functionals `M → S`. -/
+/-- Points of $`\operatorname{Spec}(\operatorname{Sym}_R M)` over an affine test scheme
+$`\operatorname{Spec} S` are {lean}`R`-linear functionals $`M \to S`. -/
 def specSymmetricAlgebraHomEquiv (S : CommAlgCat.{u} R) :
     ((algSpec R).obj (op S) ⟶
       (algSpec R).obj (op (CommAlgCat.of R (SymmetricAlgebra R M)))) ≃ (M →ₗ[R] S) :=
@@ -129,7 +143,7 @@ def specSymmetricAlgebraMap (f : N →ₗ[R] M) :
       (algSpec R).obj (op (CommAlgCat.of R (SymmetricAlgebra R N))) :=
   (algSpec R).map (CommAlgCat.ofHom (SymmetricAlgebra.map R f)).op
 
-/-- The underlying scheme morphism is `Spec` of the induced symmetric-algebra map. -/
+/-- The underlying scheme morphism is {name}`Spec` of the induced symmetric-algebra map. -/
 @[simp]
 theorem specSymmetricAlgebraMap_left (f : N →ₗ[R] M) :
     (specSymmetricAlgebraMap f).left =
@@ -151,7 +165,7 @@ theorem specSymmetricAlgebraMap_comp {P : Type u} [AddCommMonoid P] [Module R P]
   simp only [specSymmetricAlgebraMap, ← SymmetricAlgebra.map_comp_map,
     CommAlgCat.ofHom_comp, op_comp, Functor.map_comp]
 
-/-- On points, the morphism induced by `f` precomposes linear functionals with `f`. -/
+/-- On points, the morphism induced by {lean}`f` precomposes linear functionals with {lean}`f`. -/
 @[simp]
 theorem specSymmetricAlgebraHomEquiv_comp_specSymmetricAlgebraMap (f : N →ₗ[R] M)
     (S : CommAlgCat.{u} R) (p : (algSpec R).obj (op S) ⟶
@@ -164,7 +178,7 @@ theorem specSymmetricAlgebraHomEquiv_comp_specSymmetricAlgebraMap (f : N →ₗ[
   simp [specSymmetricAlgebraHomEquiv_apply]
 
 /-- The affine linear spectrum used by relative Spec is the symmetric-algebra object of
-`algSpec` after forgetting its affine-morphism property. -/
+{name}`algSpec` after forgetting its affine-morphism property. -/
 @[simp]
 theorem specSymmetricAlgebraOver_forget (M : ModuleCat.{u} R) :
     (MorphismProperty.Over.forget _ _ (Spec R)).obj (specSymmetricAlgebraOver M) =
@@ -194,15 +208,17 @@ theorem specSymmetricAlgebraOverIso_forget_map_hom {M N : ModuleCat.{u} R}
 
 end
 
-/-! ### Comparison with the relative spectrum of `M~` -/
+/-! ### Comparison with the relative spectrum of $`\widetilde{M}` -/
 
 noncomputable section
 
 variable {R : CommRingCat.{u}} (M : ModuleCat.{u} R)
 
-/-- The comparison `Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)`, that is
-`relativeSpecSymmetricAlgebraTildeIso` as an isomorphism of schemes over `Spec R`, with target the
-`algSpec` object on which the point coordinates `specSymmetricAlgebraHomEquiv` are stated. -/
+/-- The comparison
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec}(\operatorname{Sym}_R M)`,
+that is {name}`relativeSpecSymmetricAlgebraTildeIso` as an isomorphism of schemes over
+{lean}`Spec R`, with target the {name}`algSpec` object on which the point coordinates
+{name}`specSymmetricAlgebraHomEquiv` are stated. -/
 def relativeSpecSymmetricAlgebraTildeIsoSpec :
     (MorphismProperty.Over.forget _ _ (Spec R)).obj ((relativeSpec (Spec R)).obj
         (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M)))) ≅
@@ -210,9 +226,13 @@ def relativeSpecSymmetricAlgebraTildeIsoSpec :
   -- the target is the forgotten `specSymmetricAlgebraOver M` by `specSymmetricAlgebraOver_forget`
   (MorphismProperty.Over.forget _ _ (Spec R)).mapIso (relativeSpecSymmetricAlgebraTildeIso M)
 
-/-- Under `Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)`, a point `p` of `Spec (Sym_R M)` over `Spec S`
-becomes the point of `Spec_{Spec R} (Sym M~)` whose linear map `M → Γ(Spec S, ⊤)` is the linear
-functional `M → S` of `p` followed by `S ≅ Γ(Spec S, ⊤)`. -/
+/-- Under
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec}(\operatorname{Sym}_R M)`,
+a point {lean}`p` of $`\operatorname{Spec}(\operatorname{Sym}_R M)` over $`\operatorname{Spec} S`
+becomes the point of
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` whose linear map
+$`M \to \Gamma(\operatorname{Spec} S, \top)` is the linear functional $`M \to S` of {lean}`p`
+followed by $`S \cong \Gamma(\operatorname{Spec} S, \top)`. -/
 theorem relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_inv
     (S : CommAlgCat.{u} R)
     (p : (algSpec R).obj (op S) ⟶
@@ -229,9 +249,13 @@ theorem relativeSpecSymmetricAlgebraTildeHomEquiv_comp_relativeSpecSymmetricAlge
   rw [h]
   exact (ConcreteCategory.congr_hom (Scheme.ΓSpecIso _).hom_inv_id _).symm
 
-/-- Under `Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)`, a point `t` of `Spec_{Spec R} (Sym M~)` over
-`Spec S` becomes the point of `Spec (Sym_R M)` whose linear functional `M → S` is the linear map
-`M → Γ(Spec S, ⊤)` of `t` followed by `Γ(Spec S, ⊤) ≅ S`. -/
+/-- Under
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec}(\operatorname{Sym}_R M)`,
+a point {lean}`t` of
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M})` over
+$`\operatorname{Spec} S` becomes the point of $`\operatorname{Spec}(\operatorname{Sym}_R M)` whose
+linear functional $`M \to S` is the linear map $`M \to \Gamma(\operatorname{Spec} S, \top)` of
+{lean}`t` followed by $`\Gamma(\operatorname{Spec} S, \top) \cong S`. -/
 theorem specSymmetricAlgebraHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom
     (S : CommAlgCat.{u} R)
     (t : (algSpec R).obj (op S) ⟶ (MorphismProperty.Over.forget _ _ (Spec R)).obj
@@ -250,8 +274,10 @@ theorem specSymmetricAlgebraHomEquiv_comp_relativeSpecSymmetricAlgebraTildeIsoSp
 
 variable {M} {N : ModuleCat.{u} R}
 
-/-- The comparison `Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)` is natural in `M`: it identifies the
-relative spectrum of `Sym f~` with the spectrum of `Sym_R f`, for `f : N ⟶ M`. -/
+/-- The comparison
+$`\operatorname{Spec}_{\operatorname{Spec} R}(\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec}(\operatorname{Sym}_R M)`
+is natural in {lean}`M`: it identifies the relative spectrum of $`\operatorname{Sym} \widetilde{f}`
+with the spectrum of $`\operatorname{Sym}_R f`, for $`f : N \longrightarrow M`. -/
 theorem relativeSpec_map_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom (f : N ⟶ M) :
     (MorphismProperty.Over.forget _ _ (Spec R)).map ((relativeSpec (Spec R)).map
         ((symmetricAlgebra (Spec R)).map ((tildeEquiv (R := R)).functor.map f)).op) ≫

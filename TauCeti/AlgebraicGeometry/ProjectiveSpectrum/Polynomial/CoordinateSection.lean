@@ -8,18 +8,22 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.NonvanishingLocus
 import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tautological coordinates on polynomial projective space
 
-Each variable gives a section of `𝒪(1)`. Its nonvanishing locus is the corresponding
-standard open. On the chart where one coordinate generates `𝒪(1)`, the other
-coordinates are its multiples by the corresponding ratios. Since the coordinates generate `𝒪(1)`,
-a morphism out of its pullback along any `g : X ⟶ Proj 𝒜` is determined by its values on the
-pulled-back coordinates (`Scheme.Hom.pullbackPolynomialTwistingSheaf_hom_ext`).
+Each variable gives a section of $`\mathcal{O}(1)`. Its nonvanishing locus is the corresponding
+standard open. On the chart where one coordinate generates $`\mathcal{O}(1)`, the other coordinates
+are its multiples by the corresponding ratios. Since the coordinates generate $`\mathcal{O}(1)`, a
+morphism out of its pullback along any $`g : X \longrightarrow \operatorname{Proj} \mathcal{A}` is
+determined by its values on the pulled-back coordinates
+({forward (full := AlgebraicGeometry.Scheme.Hom.pullbackPolynomialTwistingSheaf_hom_ext)}`Scheme.Hom.pullbackPolynomialTwistingSheaf_hom_ext`).
 
 Adapted from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-`QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/TwistingSheaf.lean`.
+[QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/TwistingSheaf.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/TwistingSheaf.lean).
 -/
 
 public section
@@ -44,13 +48,13 @@ instance isInvertible_twistingSheaf_polynomial (n : ℤ) :
   isInvertible_twistingSheaf_of_iSup_eq_top MvPolynomial.X
     MvPolynomial.X_mem_homogeneousSubmodule (iSup_basicOpen_X_eq_top R I) n
 
-/-- The section of `𝒪(1)` associated to the homogeneous variable `Xᵢ`, restricted to an
-arbitrary open `U`. -/
+/-- The section of $`\mathcal{O}(1)` associated to the homogeneous variable $`X_i`, restricted to an
+arbitrary open {lean}`U`. -/
 noncomputable def polynomialCoordinateSection (U : (Proj 𝒜).Opens) (i : I) : Γ(𝒯, U) :=
   toTwistingSheaf 𝒜 (n := (1 : ℤ)) (j := 1) rfl U
     ⟨MvPolynomial.X i, MvPolynomial.X_mem_homogeneousSubmodule i⟩
 
-/-- The coordinate section of `𝒪(1)` is the image of its homogeneous variable. -/
+/-- The coordinate section of $`\mathcal{O}(1)` is the image of its homogeneous variable. -/
 theorem polynomialCoordinateSection_def (U : (Proj 𝒜).Opens) (i : I) :
     polynomialCoordinateSection U i =
       toTwistingSheaf 𝒜 (n := (1 : ℤ)) (j := 1) rfl U
@@ -63,8 +67,8 @@ theorem res_polynomialCoordinateSection {U V : (Proj 𝒜).Opens} (j : V ⟶ U) 
     (𝒯).presheaf.map j.op (polynomialCoordinateSection U i) = polynomialCoordinateSection V i :=
   res_toTwistingSheaf rfl j _
 
-/-- A homogeneous coordinate generates `𝒪(1)` on an open precisely where that open meets the
-standard open of its variable. -/
+/-- A homogeneous coordinate generates $`\mathcal{O}(1)` on an open precisely where that open meets
+the standard open of its variable. -/
 @[simp]
 theorem nonvanishingLocus_polynomialCoordinateSection (U : (Proj 𝒜).Opens) (i : I) :
     (𝒯).nonvanishingLocus (polynomialCoordinateSection U i) = U ⊓ D[i] := by
@@ -75,7 +79,7 @@ theorem nonvanishingLocus_polynomialCoordinateSection (U : (Proj 𝒜).Opens) (i
     MvPolynomial.X_mem_homogeneousSubmodule (iSup_basicOpen_X_eq_top R I) 1
     ⟨MvPolynomial.X i, MvPolynomial.X_mem_homogeneousSubmodule i⟩
 
-/-- The ratio `Xⱼ / Xᵢ` times the denominator coordinate is the numerator coordinate
+/-- The ratio $`X_j / X_i` times the denominator coordinate is the numerator coordinate
 on the standard open of the denominator. -/
 @[simp]
 theorem awayXRatio_smul_polynomialCoordinateSection (i j : I) :

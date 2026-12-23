@@ -11,25 +11,30 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Jacobi.Basic
 public import TauCeti.AlgebraicGeometry.RationalPoint.PointSeparation
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 import TauCeti.AlgebraicGeometry.Pullback.FieldValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Abel–Jacobi map separates field-valued points in positive genus
 
-Let `f : X ⟶ S` be a smooth proper geometrically connected morphism of relative dimension one
-with a section `x₀`, and let `ξ : Spec K ⟶ S` be a point with values in a field `K`. If the fibre
-`X_ξ = Spec K ×_S X` has positive genus, then the Abel–Jacobi map
-`x ↦ 𝒪(Γₓ - x₀)` (`TauCeti.AlgebraicGeometry.abelJacobiMap`) is injective on the `K`-points of
-`X` over `ξ`. Over a field `k` this says that for a smooth proper geometrically connected curve
-`X` of genus `g ≥ 1` with a rational point, the Abel–Jacobi map is injective on `K`-points for
-every field extension `K / k`, in particular on geometric points.
+Let $`f : X \longrightarrow S` be a smooth proper geometrically connected morphism of relative
+dimension one with a section $`x_0`, and let $`\xi : \operatorname{Spec} K \longrightarrow S` be a
+point with values in a field $`K`. If the fibre $`X_{\xi} = \operatorname{Spec} K \times_S X` has
+positive genus, then the Abel–Jacobi map $`x \mapsto \mathcal{O}(\Gamma_x - x_0)`
+({name}`TauCeti.AlgebraicGeometry.abelJacobiMap`) is injective on the $`K`-points of $`X` over
+$`\xi`. Over a field $`k` this says that for a smooth proper geometrically connected curve $`X` of
+genus $`g \ge 1` with a rational point, the Abel–Jacobi map is injective on $`K`-points for every
+field extension $`K / k`, in particular on geometric points.
 
-The proof works on the fibre `X_ξ`, a smooth proper integral curve over `K` with `K`
-algebraically closed in its function field. There the graph of a `K`-point `x` is the closed
-point `p` it hits, and its ideal sheaf is `𝒪(-p)`
-(`AlgebraicGeometry.Scheme.Hom.kerSheafIsoNegPoint`).
-Since `Pic(Spec K)` is trivial, equal Abel–Jacobi classes make the ideal sheaves of the two
-graphs isomorphic, and rational points of a curve of positive genus are separated by their ideal
-sheaves (`AlgebraicGeometry.Scheme.Hom.eq_of_mk_toInvertibleSheaf_eq_of_genus_pos`).
+The proof works on the fibre $`X_{\xi}`, a smooth proper integral curve over $`K` with $`K`
+algebraically closed in its function field. There the graph of a $`K`-point $`x` is the closed point
+$`p` it hits, and its ideal sheaf is $`\mathcal{O}(-p)`
+({name}`AlgebraicGeometry.Scheme.Hom.kerSheafIsoNegPoint`). Since
+$`\operatorname{Pic}(\operatorname{Spec} K)` is trivial, equal Abel–Jacobi classes make the ideal
+sheaves of the two graphs isomorphic, and rational points of a curve of positive genus are separated
+by their ideal sheaves
+({name}`AlgebraicGeometry.Scheme.Hom.eq_of_mk_toInvertibleSheaf_eq_of_genus_pos`).
 
 This is the injectivity on geometric points in the statement that the Abel–Jacobi map of a curve
 of positive genus is a closed immersion. Neither the Jacobian scheme nor the injectivity of the
@@ -37,20 +42,20 @@ Abel–Jacobi map on tangent vectors is treated here.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.abelJacobiMap_app_injective_of_nontrivial_cohomology`: the
-  Abel–Jacobi map is injective on the points of `X` with values in a field over which the fibre
-  has nonzero `H¹(X_ξ, 𝒪)`;
-* `TauCeti.AlgebraicGeometry.abelJacobiMap_app_injective_of_genus_pos`: for a curve of positive
-  genus over a field `k`, the Abel–Jacobi map is injective on `K`-points for every field
-  extension `K / k`.
+* {forward}`TauCeti.AlgebraicGeometry.abelJacobiMap_app_injective_of_nontrivial_cohomology`: the
+  Abel–Jacobi map is injective on the points of $`X` with values in a field over which the fibre
+  has nonzero $`H^1(X_{\xi}, \mathcal{O})`;
+* {forward}`TauCeti.AlgebraicGeometry.abelJacobiMap_app_injective_of_genus_pos`: for a curve of
+  positive genus over a field $`k`, the Abel–Jacobi map is injective on $`K`-points for every field
+  extension $`K / k`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Section 1: on a curve of positive genus
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Section 1: on a curve of positive genus
   distinct points are not linearly equivalent.
-* J. S. Milne, *Jacobian varieties*, in *Arithmetic Geometry* (G. Cornell, J. H. Silverman,
-  eds.), Springer, 1986, Section 2: the canonical map `Q ↦ 𝒪(Q - P)` from a curve of positive
-  genus to its Jacobian is a closed immersion.
+* J. S. Milne, _Jacobian varieties_, in _Arithmetic Geometry_ (G. Cornell, J. H. Silverman, eds.),
+  Springer, 1986, Section 2: the canonical map $`Q \mapsto \mathcal{O}(Q - P)` from a curve of
+  positive genus to its Jacobian is a closed immersion.
 -/
 
 public section
@@ -69,12 +74,14 @@ variable {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f] [SmoothOfRelativeDimensio
   [GeometricallyConnected f] {x₀ : S ⟶ X} (hx₀ : x₀ ≫ f = 𝟙 S)
 
 open scoped FieldValuedPullback in
-/-- **The Abel–Jacobi map separates the points of a field-valued fibre of positive genus.** Let
-`f : X ⟶ S` be a smooth proper geometrically connected morphism of relative dimension one with a
-section `x₀`, and let `ξ : Spec K ⟶ S` be a point with values in a field. If the first cohomology
-`H¹(X_ξ, 𝒪)` of the fibre `X_ξ = Spec K ×_S X` is nonzero, that is, if `X_ξ` has positive genus,
-then two `K`-points of `X` over `ξ` with the same class `𝒪(Γₓ - x₀)` in `Pic(X_ξ) / Pic(Spec K)`
-are equal. -/
+/-- *The Abel–Jacobi map separates the points of a field-valued fibre of positive genus.* Let
+$`f : X \longrightarrow S` be a smooth proper geometrically connected morphism of relative dimension
+one with a section {lean}`x₀`, and let $`\xi : \operatorname{Spec} K \longrightarrow S` be a point
+with values in a field. If the first cohomology $`H^1(X_{\xi}, \mathcal{O})` of the fibre
+$`X_{\xi} = \operatorname{Spec} K \times_S X` is nonzero, that is, if $`X_{\xi}` has positive genus,
+then two {lean}`K`-points of {lean}`X` over {lean}`ξ` with the same class
+$`\mathcal{O}(\Gamma_x - x_0)` in
+$`\operatorname{Pic}(X_{\xi}) / \operatorname{Pic}(\operatorname{Spec} K)` are equal. -/
 theorem abelJacobiMap_app_injective_of_nontrivial_cohomology {K : Type u} [Field K]
     (ξ : Spec (.of K) ⟶ S)
     (hg : Nontrivial (Scheme.Modules.Cohomology (InvertibleSheaf.trivial (pullback ξ f)).obj 1)) :
@@ -101,10 +108,11 @@ theorem abelJacobiMap_app_injective_of_nontrivial_cohomology {K : Type u} [Field
       (hc.trans (LineBundleClass.mk_toInvertibleSheaf_congr _ _ (graphDivisor_app_apply_val y))))
   exact congrArg ULift.up (ker_graphSection_inj.mp (congrArg Scheme.Hom.ker hst))
 
-/-- **The Abel–Jacobi map of a curve of positive genus separates points over every field
-extension.** Let `X` be a smooth proper geometrically connected curve of genus `g ≥ 1` over a
-field `k`, with a rational point `x₀`. For every field extension `K / k`, two `K`-points of `X`
-with the same class `𝒪(Γₓ - x₀)` in `Pic(X_K) / Pic(Spec K)` are equal. Taking `K`
+/-- *The Abel–Jacobi map of a curve of positive genus separates points over every field extension.*
+Let {lean}`X` be a smooth proper geometrically connected curve of genus $`g \ge 1` over a field
+{lean}`k`, with a rational point {lean}`x₀`. For every field extension $`K / k`, two
+{lean}`K`-points of {lean}`X` with the same class $`\mathcal{O}(\Gamma_x - x_0)` in
+$`\operatorname{Pic}(X_K) / \operatorname{Pic}(\operatorname{Spec} K)` are equal. Taking {lean}`K`
 algebraically closed, the Abel–Jacobi map is injective on geometric points. -/
 theorem abelJacobiMap_app_injective_of_genus_pos {k : Type u} [Field k] {X : Scheme.{u}}
     [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]

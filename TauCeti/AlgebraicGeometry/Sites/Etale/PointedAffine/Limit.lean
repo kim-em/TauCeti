@@ -12,6 +12,8 @@ import Mathlib.CategoryTheory.Filtered.Connected
 import Mathlib.CategoryTheory.Limits.Constructions.Over.Connected
 import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal
 
+set_option doc.verso true
+
 /-!
 # Affine limits of pulled-back pointed étale neighbourhoods
 

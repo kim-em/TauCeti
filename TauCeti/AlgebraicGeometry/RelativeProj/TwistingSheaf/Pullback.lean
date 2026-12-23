@@ -11,52 +11,62 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Pullbac
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Map
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Pushforward
 public import TauCeti.AlgebraicGeometry.RelativeProj.ClosedImmersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pulling back the twisting sheaves of a relative `Proj`
+# Pulling back the twisting sheaves of a relative $`\operatorname{Proj}`
 
-Let `φ : B ⟶ A` be a morphism of graded algebras on a scheme `X` with quasi-coherent homogeneous
-components, inducing `f : Proj_X(A) ⟶ Proj_X(B)` (`CategoryTheory.CommMon.relativeProjMap`), and
-let `f^* 𝒪(n) ⟶ 𝒪(n)` be the glued morphism of twisting sheaves
-(`CategoryTheory.CommMon.relativeProjTwistingSheafMap`). This file proves that it is an isomorphism
-when, over every affine open `U` of `X`, the standard opens
-`D₊(φ b)` of the images of the elements `b` of degree one of `⨁ n, Γ(Bₙ, U)` cover the chart
-`Proj (⨁ n, Γ(Aₙ, U))` (Stacks, Lemma 27.11.5 (01N1), on affine charts).
+Let $`\varphi : B \longrightarrow A` be a morphism of graded algebras on a scheme $`X` with
+quasi-coherent homogeneous components, inducing
+$`f : \operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B)`
+({name}`CategoryTheory.CommMon.relativeProjMap`), and let
+$`f^* \mathcal{O}(n) \longrightarrow \mathcal{O}(n)` be the glued morphism of twisting sheaves
+({name}`CategoryTheory.CommMon.relativeProjTwistingSheafMap`). This file proves that it is an
+isomorphism when, over every affine open $`U` of $`X`, the standard opens $`D_+(\varphi b)` of the
+images of the elements $`b` of degree one of $`\bigoplus n, \Gamma(B_n, U)` cover the chart
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` (Stacks, Lemma 27.11.5 (01N1), on affine
+charts).
 
-Over such a standard open, the morphism sends the pullback of the standard generator `bⁿ` of
-`𝒪(n)` on `D₊(b)` to the standard generator `(φ b)ⁿ` of `𝒪(n)` on `D₊(φ b)`, which is a basis of
-`𝒪(n)` there. These charts also trivialize the pullback of `𝒪(n)`. A morphism out of a line
-bundle sending local sections onto local bases is an isomorphism
-(`AlgebraicGeometry.Scheme.Modules.isIso_of_forall_exists_bijective_smul`).
+Over such a standard open, the morphism sends the pullback of the standard generator $`b^n` of
+$`\mathcal{O}(n)` on $`D_+(b)` to the standard generator $`(\varphi b)^n` of $`\mathcal{O}(n)` on
+$`D_+(\varphi b)`, which is a basis of $`\mathcal{O}(n)` there. These charts also trivialize the
+pullback of $`\mathcal{O}(n)`. A morphism out of a line bundle sending local sections onto local
+bases is an isomorphism
+({name}`AlgebraicGeometry.Scheme.Modules.isIso_of_forall_exists_bijective_smul`).
 
 ## Main results
 
-* `CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMap_app_pullbackSections`: on the
+* {forward}`CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMap_app_pullbackSections`: on the
   pullback of a section, the glued morphism of twisting sheaves is computed by the chart
   components.
-* `CommMon.relativeProjTwistingSheafMap_app_pullbackSections_relativeProjToTwistingSheaf`: the
-  glued morphism sends the pullback of the section `b / 1` attached to `b ∈ Γ(Bⱼ, U)` to the
-  section `φ b / 1`.
-* `CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMap_app_chartGenerator`: the glued
-  morphism sends the pullback of the standard generator `bⁿ` to the standard generator `(φ b)ⁿ`.
-* `CategoryTheory.CommMon.isInvertible_pullback_relativeProjTwistingSheaf`: the covering
-  hypothesis makes the pullback of `𝒪(n)` invertible.
-* `CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap`: the glued morphism
-  `f^* 𝒪(n) ⟶ 𝒪(n)` is an isomorphism under the covering hypothesis above.
+* {forward (full := CategoryTheory.CommMon.relativeProjTwistingSheafMap_app_pullbackSections_relativeProjToTwistingSheaf)}`CommMon.relativeProjTwistingSheafMap_app_pullbackSections_relativeProjToTwistingSheaf`:
+  the glued morphism sends the pullback of the section $`b / 1` attached to $`b \in \Gamma(B_j, U)`
+  to the section $`\varphi b / 1`.
+* {forward}`CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMap_app_chartGenerator`: the glued
+  morphism sends the pullback of the standard generator $`b^n` to the standard generator
+  $`(\varphi b)^n`.
+* {forward}`CategoryTheory.CommMon.isInvertible_pullback_relativeProjTwistingSheaf`: the covering
+  hypothesis makes the pullback of $`\mathcal{O}(n)` invertible.
+* {forward}`CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap`: the glued morphism
+  $`f^* \mathcal{O}(n) \longrightarrow \mathcal{O}(n)` is an isomorphism under the covering
+  hypothesis above.
 
-* `CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap_of_epi_one`: the comparison is an
-  isomorphism for a map epimorphic in degree one onto an algebra generated in degree one.
-* `CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap_of_isGeneratedInDegreeOne`: the
-  comparison is an isomorphism for every map out of an algebra generated in degree one.
-* `TauCeti.AlgebraicGeometry.isIso_relativeProjTwistingSheafMap_gradedSymmetricAlgebra`: any
-  graded morphism out of `Sym F` inducing a relative `Proj` morphism pulls `𝒪(n)` back to `𝒪(n)`.
+* {forward}`CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap_of_epi_one`: the comparison is
+  an isomorphism for a map epimorphic in degree one onto an algebra generated in degree one.
+* {forward}`CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap_of_isGeneratedInDegreeOne`:
+  the comparison is an isomorphism for every map out of an algebra generated in degree one.
+* {forward}`TauCeti.AlgebraicGeometry.isIso_relativeProjTwistingSheafMap_gradedSymmetricAlgebra`:
+  any graded morphism out of $`\operatorname{Sym} F` inducing a relative $`\operatorname{Proj}`
+  morphism pulls $`\mathcal{O}(n)` back to $`\mathcal{O}(n)`.
 
 ## Implementation notes
 
-As in `TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Map`, the glued modules live on
-`colimit _` while `CategoryTheory.CommMon.relativeProjMap` is typed on the relative `Proj`, so the
-computations on sections are explicit term chains. They are split into separate lemmas because a
-single proof exceeds the heartbeat limit.
+As in {module}`TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Map`, the glued modules live on
+a {name}`CategoryTheory.Limits.colimit` while {name}`CategoryTheory.CommMon.relativeProjMap` is
+typed on the relative $`\operatorname{Proj}`, so the computations on sections are explicit term
+chains. They are split into separate lemmas because a single proof exceeds the heartbeat limit.
 
 ## References
 
@@ -80,9 +90,9 @@ variable {X : Scheme.{u}} {A B : CommMon (GradedObject ℕ X.Modules)}
       (HomogeneousIdeal.irrelevant (B.gradedSectionsGrading U)).map
         (CommMon.gradedSectionsGradedHom φ U)) (n : ℤ)
 
-/-- On the pullback of a section `t` of `𝒪(n)` on `Proj_X(B)`, the glued morphism of twisting
-sheaves `f^* 𝒪(n) ⟶ 𝒪(n)`, followed by the projection to a chart, is the chart component applied
-to the projection of `t`. -/
+/-- On the pullback of a section {lean}`t` of $`\mathcal{O}(n)` on $`\operatorname{Proj}_X(B)`, the
+glued morphism of twisting sheaves $`f^* \mathcal{O}(n) \longrightarrow \mathcal{O}(n)`, followed by
+the projection to a chart, is the chart component applied to the projection of {lean}`t`. -/
 theorem _root_.CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMap_app_pullbackSections
     (U : X.AffineZariskiSite) (W : (colimit B.relativeProjGluingData.functor).Opens)
     (t : Γ((B.relativeProjTwistingSheafGlueData n).glued, W)) :
@@ -100,8 +110,8 @@ theorem _root_.CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMap_app_pu
     ((CommMon.relativeProjTwistingSheafMap φ hφ n).app _ x))
       (Scheme.Hom.pullbackSections_apply _ _ W t)).trans h
 
-/-- Restricting the image of the pullback of `t` to a smaller open `W` is restricting the image of
-the pullback of `t` over the full preimage. -/
+/-- Restricting the image of the pullback of {lean}`t` to a smaller open {lean}`W` is restricting
+the image of the pullback of {lean}`t` over the full preimage. -/
 private theorem presheaf_map_relativeProjTwistingSheafMap_app_pullbackSectionsLE
     {V : (colimit B.relativeProjGluingData.functor).Opens} {V' W : A.relativeProj.Opens}
     (hV : V' ≤ CommMon.relativeProjMap φ hφ ⁻¹ᵁ V) (i : W ⟶ V')
@@ -121,10 +131,11 @@ private theorem presheaf_map_relativeProjTwistingSheafMap_app_pullbackSectionsLE
       (homOfLE hV).op _)).trans ?_
   exact (Functor.map_comp_apply _ _ _ _).symm
 
-/-- **The glued morphism of twisting sheaves sends the standard generator `bⁿ` to `(φ b)ⁿ`**: if a
-section `t` of `𝒪(n)` on `Proj_X(B)` restricts on the chart over `U` to the standard generator `bⁿ`
-on `D₊(b)`, then the glued morphism sends the pullback of `t` to the standard generator `(φ b)ⁿ` on
-every open inside `D₊(φ b)`. -/
+/-- *The glued morphism of twisting sheaves sends the standard generator $`b^n` to
+$`(\varphi b)^n`*: if a section {lean}`t` of $`\mathcal{O}(n)` on $`\operatorname{Proj}_X(B)`
+restricts on the chart over {lean}`U` to the standard generator $`b^n` on $`D_+(b)`, then the glued
+morphism sends the pullback of {lean}`t` to the standard generator $`(\varphi b)^n` on every open
+inside $`D_+(\varphi b)`. -/
 theorem _root_.CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMap_app_chartGenerator
     (U : X.AffineZariskiSite) {b : ⨁ n, Γ(B.X n, U.toOpens)}
     (hb : b ∈ B.gradedSectionsGrading U.toOpens 1)
@@ -210,10 +221,12 @@ theorem _root_.CategoryTheory.CommMon.isInvertible_pullback_relativeProjTwisting
     ⟨A.relativeProj, W, TopologicalSpace.IsOpenCover.mk
       (top_unique fun x _ ↦ TopologicalSpace.Opens.mem_iSup.mpr ⟨x, hx x⟩), e⟩
 
-/-- **The pullback of `𝒪(n)` along `Proj_X(A) ⟶ Proj_X(B)` is `𝒪(n)`**: if, over every affine open
-`U` of `X`, the chart `Proj (⨁ n, Γ(Aₙ, U))` is covered by
-the standard opens `D₊(φ b)` of the images of the elements `b` of degree one of `⨁ n, Γ(Bₙ, U)`,
-then the glued morphism of twisting sheaves `f^* 𝒪(n) ⟶ 𝒪(n)` is an isomorphism. -/
+/-- *The pullback of $`\mathcal{O}(n)` along
+$`\operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B)` is $`\mathcal{O}(n)`*: if, over
+every affine open $`U` of {lean}`X`, the chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`
+is covered by the standard opens $`D_+(\varphi b)` of the images of the elements $`b` of degree one
+of $`\bigoplus n, \Gamma(B_n, U)`, then the glued morphism of twisting sheaves
+$`f^* \mathcal{O}(n) \longrightarrow \mathcal{O}(n)` is an isomorphism. -/
 theorem _root_.CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap
     (h : ∀ (U : X.AffineZariskiSite) (y : Proj (A.gradedSectionsGrading U.toOpens)),
       ∃ b ∈ B.gradedSectionsGrading U.toOpens 1,
@@ -271,7 +284,7 @@ theorem _root_.CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap_of_epi_
       (CommMon.isGeneratedInDegreeOne_iff_adjoin_zero_union_one_eq_top.mp h U.toOpens U.property)
 
 /-- A graded map out of an algebra generated in degree one pulls each twisting sheaf back
-isomorphically, whenever it induces a morphism on relative `Proj`. -/
+isomorphically, whenever it induces a morphism on relative {name}`Proj`. -/
 theorem _root_.CategoryTheory.CommMon.isIso_relativeProjTwistingSheafMap_of_isGeneratedInDegreeOne
     (hB : B.IsGeneratedInDegreeOne) :
     IsIso (CommMon.relativeProjTwistingSheafMap φ hφ n) := by
@@ -299,11 +312,12 @@ variable {X : Scheme.{u}} {A B : CommMon (GradedObject ℕ X.Modules)}
       (HomogeneousIdeal.irrelevant (B.gradedSectionsGrading U)).map
         (CommMon.gradedSectionsGradedHom φ U)) (n : ℤ)
 
-/-- **The comparison of twisting sheaves sends `b / 1` to `φ b / 1`.** For a morphism of graded
-algebras `φ : B ⟶ A`, an affine open `U` of `X` and `b ∈ Γ(Bⱼ, U)`, the comparison
-`f^* 𝒪_B(n) ⟶ 𝒪_A(n)` along the induced morphism `f : Proj_X(A) ⟶ Proj_X(B)` sends the pullback of
-the section of `𝒪_B(n)` attached to `b` by the graded map to the section of `𝒪_A(n)` attached to
-`φ b`. -/
+/-- *The comparison of twisting sheaves sends $`b / 1` to $`\varphi b / 1`.* For a morphism of
+graded algebras $`\varphi : B \longrightarrow A`, an affine open {lean}`U` of {name}`X` and
+$`b \in \Gamma(B_j, U)`, the comparison $`f^* \mathcal{O}_B(n) \longrightarrow \mathcal{O}_A(n)`
+along the induced morphism $`f : \operatorname{Proj}_X(A) \longrightarrow \operatorname{Proj}_X(B)`
+sends the pullback of the section of $`\mathcal{O}_B(n)` attached to {lean}`b` by the graded map to
+the section of $`\mathcal{O}_A(n)` attached to $`\varphi b`. -/
 theorem relativeProjTwistingSheafMap_app_pullbackSections_relativeProjToTwistingSheaf
     {j : ℕ} (h : (j : ℤ) = n) (U : X.AffineZariskiSite) (b : Γ(B.X j, U.toOpens)) :
     (CommMon.relativeProjTwistingSheafMap φ hφ n).app _
@@ -345,8 +359,8 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- Any graded morphism out of `Sym F` inducing a relative `Proj` morphism pulls each twisting
-sheaf back isomorphically. -/
+/-- Any graded morphism out of $`\operatorname{Sym} F` inducing a relative {name}`Proj` morphism
+pulls each twisting sheaf back isomorphically. -/
 instance isIso_relativeProjTwistingSheafMap_gradedSymmetricAlgebra
     (F : QuasicoherentSheaf X) {A : CommMon (GradedObject ℕ X.Modules)}
     [∀ n, (A.X n).IsQuasicoherent] (φ : ((gradedSymmetricAlgebra X).obj F).obj ⟶ A)

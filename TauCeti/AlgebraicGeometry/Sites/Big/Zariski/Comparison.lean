@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Sites.Big.GmGrp
 import Mathlib.Topology.Sheaves.SheafCondition.Sites
 import TauCeti.AlgebraicGeometry.Sites.Etale.Opens
 
+set_option doc.verso true
+
 /-!
 # The small and big Zariski sites
 
@@ -17,8 +19,10 @@ The functor from open subsets of a scheme to its open subschemes is representabl
 continuous, and cocontinuous for the Zariski topologies. Restriction along this functor
 identifies the big multiplicative group with the units of the small structure sheaf.
 
-The equivalence `Scheme.GmGrpObjEquiv` on an open subscheme describes its sections,
-and `Scheme.GmGrp_map_GmGrpObjEquiv` computes restriction along the inclusion.
+The equivalence {name (full := AlgebraicGeometry.Scheme.GmGrpObjEquiv)}`Scheme.GmGrpObjEquiv` on an
+open subscheme describes its sections, and
+{name (full := AlgebraicGeometry.Scheme.GmGrp_map_GmGrpObjEquiv)}`Scheme.GmGrp_map_GmGrpObjEquiv`
+computes restriction along the inclusion.
 -/
 
 public section

@@ -12,6 +12,8 @@ public import TauCeti.CategoryTheory.Sites.SheafCohomology.DisjointSections
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 import TauCeti.AlgebraicGeometry.Sites.Etale.Covering
 
+set_option doc.verso true
+
 /-!
 # Local effacement on the small étale site
 

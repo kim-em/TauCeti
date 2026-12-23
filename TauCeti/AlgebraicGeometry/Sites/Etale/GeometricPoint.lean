@@ -9,65 +9,80 @@ public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.FieldTheory.IsSepClosed
 public import TauCeti.CategoryTheory.Sites.Point.Category
 import TauCeti.AlgebraicGeometry.Morphisms.FormallyUnramified.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of geometric points of a scheme
 
-A geometric point of a scheme `S` is a separably closed field `Ω` together with a morphism
-`Spec Ω ⟶ S`. A morphism from `(Ω₁, s₁)` to `(Ω₂, s₂)` is a morphism `φ : Spec Ω₁ ⟶ Spec Ω₂` with
-`φ ≫ s₂ = s₁` (Stacks, Tag 04FN). This file defines the category
-`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint S` of geometric points and the covariant functor
-`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.toPointFunctor` to Mathlib's category of points of
-the small étale site, sending `s` to `AlgebraicGeometry.Scheme.pointSmallEtale s.hom`.
+A geometric point of a scheme $`S` is a separably closed field
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.Ω)}`Ω` together with a morphism
+$`\operatorname{Spec} \Omega \longrightarrow S`. A morphism from $`(\Omega_1, s_1)` to
+$`(\Omega_2, s_2)` is a morphism
+$`\varphi : \operatorname{Spec} \Omega_1 \longrightarrow \operatorname{Spec} \Omega_2` with
+$`\varphi \gg s_2 = s_1` (Stacks, Tag 04FN). This file defines the category
+{forward_lean}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint S` of geometric points and the
+covariant functor {forward}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.toPointFunctor` to
+Mathlib's category of points of the small étale site, sending $`s` to the point
+{name}`AlgebraicGeometry.Scheme.pointSmallEtale` of its morphism
+$`\operatorname{Spec} \Omega \longrightarrow S`.
 
-The direction is Mathlib's: a morphism of points `Φ₁ ⟶ Φ₂` is a natural transformation
-`Φ₂.fiber ⟶ Φ₁.fiber`. The fibre of `pointSmallEtale s` at an étale `U ⟶ S` is the set of lifts of
-`s` to `U`, and `φ` sends a lift `u` of `s₂` to the lift `φ ≫ u` of `s₁`. The stalk at `s` is the
-fibre functor of this point on sheaves, so stalks are contravariant in the geometric point: `φ`
-induces a map from stalks at `s₂` to stalks at `s₁`.
+The direction is Mathlib's: a morphism of points $`\Phi_1 \longrightarrow \Phi_2` is a natural
+transformation $`\operatorname{fiber}(\Phi_2) \longrightarrow \operatorname{fiber}(\Phi_1)`. The
+fibre of $`\operatorname{pointSmallEtale}(s)` at an étale $`U \longrightarrow S` is the set of lifts
+of $`s` to $`U`, and $`\varphi` sends a lift $`u` of $`s_2` to the lift $`\varphi \gg u` of $`s_1`.
+The stalk at $`s` is the fibre functor of this point on sheaves, so stalks are contravariant in the
+geometric point: $`\varphi` induces a map from stalks at $`s_2` to stalks at $`s_1`.
 
 Every morphism of geometric points induces an isomorphism of points
-(`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.isIso_toPointFunctor_map`), so stalks do not
-change under extension of the separably closed field; in particular algebraically closed points
+({forward}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.isIso_toPointFunctor_map`), so stalks do
+not change under extension of the separably closed field; in particular algebraically closed points
 have the same stalks as separably closed ones. This rests on the fact that the residue field
 extensions of an étale morphism are finite separable, so their embeddings into an extension of a
-separably closed field `Ω₂` all land in `Ω₂`
-(`AlgebraicGeometry.Scheme.Hom.bijective_comp_of_formallyUnramified`).
+separably closed field $`\Omega_2` all land in $`\Omega_2`
+({name}`AlgebraicGeometry.Scheme.Hom.bijective_comp_of_formallyUnramified`).
 
-For a point `x` of `S`, `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint x` is the
-geometric point `Spec κ(x)ˢᵉᵖ ⟶ S` through the separable closure of the residue field. These are
-exactly the geometric points of Mathlib's
-`AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale'`, so they form a
+For a point $`x` of $`S`, {forward_lean}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint x`
+is the geometric point $`\operatorname{Spec} \kappa(x)^{\mathrm{sep}} \longrightarrow S` through the
+separable closure of the residue field. These are exactly the geometric points of Mathlib's
+{name}`AlgebraicGeometry.Scheme.isConservativeFamilyOfPoints_pointSmallEtale'`, so they form a
 conservative family of points of the small étale site. Their automorphisms are the spectra of the
-elements of the absolute Galois group `Gal(κ(x)ˢᵉᵖ/κ(x))`
-(`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPointAutMulEquiv`). Since `Spec` reverses
-composition, `σ ↦ Spec σ` reverses multiplication, and letting `σ` act on stalks at `ofPoint x`
-through the stalk map of `Spec σ` is a left action of the Galois group: the action
-`TauCeti.AlgebraicGeometry.Scheme.galoisStalkActionAt` at the point `S.fromSpecResidueField x`.
+elements of the absolute Galois group $`\operatorname{Gal}(\kappa(x)^{\mathrm{sep}}/\kappa(x))`
+({forward}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPointAutMulEquiv`). Since
+$`\operatorname{Spec}` reverses composition, $`\sigma \mapsto \operatorname{Spec} \sigma` reverses
+multiplication, and letting $`\sigma` act on stalks at
+{forward_lean (ns := TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.Hom)}`ofPoint x` through the
+stalk map of $`\operatorname{Spec} \sigma` is a left action of the Galois group: the action
+{name (scope := "TauCeti.AlgebraicGeometry.Sites.Etale.Galois.Stalk")}`TauCeti.AlgebraicGeometry.Scheme.galoisStalkActionAt`
+at the point {forward_lean}`AlgebraicGeometry.Scheme.fromSpecResidueField S x`.
 
-A morphism `f : S ⟶ T` sends geometric points of `S` to geometric points of `T` by composition
-(`AlgebraicGeometry.Scheme.Hom.mapGeometricPoints`).
+A morphism $`f : S \longrightarrow T` sends geometric points of $`S` to geometric points of $`T` by
+composition ({forward}`AlgebraicGeometry.Scheme.Hom.mapGeometricPoints`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint S`: the category of geometric points of `S`.
-* `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.toPointFunctor S`: the functor to points of
-  the small étale site of `S`.
-* `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.isIso_toPointFunctor_map`: every morphism of
-  geometric points induces an isomorphism of points, hence isomorphisms of stalks.
-* `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint x`: the geometric point through the
-  separable closure of the residue field at `x`.
-* `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPointAutMulEquiv x`: the automorphism group
-  of `ofPoint x` is the opposite of the absolute Galois group of `κ(x)`.
-* `TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.stalkAction s`: the right action of the
-  automorphisms of `s` on the stalks at `s`, naturally in the sheaf.
-* `AlgebraicGeometry.Scheme.Hom.mapGeometricPoints f`: the geometric points of `T` obtained by
-  composing those of `S` with a morphism `f : S ⟶ T`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint S`: the category of geometric
+  points of $`S`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.toPointFunctor S`: the functor to
+  points of the small étale site of $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.isIso_toPointFunctor_map`: every
+  morphism of geometric points induces an isomorphism of points, hence isomorphisms of stalks.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPoint x`: the geometric point
+  through the separable closure of the residue field at $`x`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.ofPointAutMulEquiv x`: the
+  automorphism group of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.Hom)}`ofPoint x` is the
+  opposite of the absolute Galois group of $`\kappa(x)`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.stalkAction` at $`s`: the right action
+  of the automorphisms of $`s` on the stalks at $`s`, naturally in the sheaf.
+* {forward_lean}`AlgebraicGeometry.Scheme.Hom.mapGeometricPoints f`: the geometric points of $`T`
+  obtained by composing those of $`S` with a morphism $`f : S \longrightarrow T`.
 
 ## References
 
 * The Stacks Project, Tag 04FN (geometric points) and Tag 03PO (stalks of étale sheaves).
-* A. Grothendieck, M. Artin, J.-L. Verdier, *SGA 4*, Exposé VIII, §3.
+* A. Grothendieck, M. Artin, J.-L. Verdier, _SGA 4_, Exposé VIII, §3.
 -/
 
 public section
@@ -78,14 +93,15 @@ open CategoryTheory Limits Opposite AlgebraicGeometry
 
 namespace TauCeti.AlgebraicGeometry.Scheme
 
-/-- A geometric point of a scheme `S`: a separably closed field `Ω` with a morphism
-`Spec Ω ⟶ S`. -/
+/-- A geometric point of a scheme {lean}`S`: a separably closed field
+{forward (full := TauCeti.AlgebraicGeometry.Scheme.GeometricPoint.Ω)}`Ω` with a morphism
+$`\operatorname{Spec} \Omega \longrightarrow S`. -/
 structure GeometricPoint (S : Scheme.{u}) where
   /-- The separably closed field of the geometric point. -/
   Ω : Type u
   [field : Field Ω]
   [isSepClosed : IsSepClosed Ω]
-  /-- The morphism `Spec Ω ⟶ S`. -/
+  /-- The morphism $`\operatorname{Spec} \Omega \longrightarrow S`. -/
   hom : Spec (.of Ω) ⟶ S
 
 namespace GeometricPoint
@@ -94,8 +110,8 @@ attribute [instance] field isSepClosed
 
 variable {S : Scheme.{u}}
 
-/-- A morphism of geometric points `(Ω₁, s₁) ⟶ (Ω₂, s₂)`: a morphism `Spec Ω₁ ⟶ Spec Ω₂` over
-`S`. -/
+/-- A morphism of geometric points $`(\Omega_1, s_1) \longrightarrow (\Omega_2, s_2)`: a morphism
+$`\operatorname{Spec} \Omega_1 \longrightarrow \operatorname{Spec} \Omega_2` over {lean}`S`. -/
 @[ext]
 structure Hom (s₁ s₂ : GeometricPoint S) where
   /-- The underlying morphism of spectra. -/
@@ -120,13 +136,13 @@ lemma id_hom (s : GeometricPoint S) : Hom.hom (𝟙 s) = 𝟙 _ := rfl
 lemma comp_hom {s₁ s₂ s₃ : GeometricPoint S} (f : s₁ ⟶ s₂) (g : s₂ ⟶ s₃) :
     (f ≫ g).hom = f.hom ≫ g.hom := rfl
 
-/-- The morphism of geometric points given by a morphism of spectra over `S`. -/
+/-- The morphism of geometric points given by a morphism of spectra over {lean}`S`. -/
 @[expose, simps]
 def homMk {s₁ s₂ : GeometricPoint S} (φ : Spec (.of s₁.Ω) ⟶ Spec (.of s₂.Ω))
     (w : φ ≫ s₂.hom = s₁.hom := by cat_disch) : s₁ ⟶ s₂ :=
   ⟨φ, w⟩
 
-/-- The isomorphism of geometric points given by an isomorphism of spectra over `S`. -/
+/-- The isomorphism of geometric points given by an isomorphism of spectra over {lean}`S`. -/
 noncomputable def isoMk {s₁ s₂ : GeometricPoint S} (e : Spec (.of s₁.Ω) ≅ Spec (.of s₂.Ω))
     (w : e.hom ≫ s₂.hom = s₁.hom := by cat_disch) : s₁ ≅ s₂ where
   hom := homMk e.hom w
@@ -145,22 +161,25 @@ lemma isoMk_inv_hom {s₁ s₂ : GeometricPoint S} (e : Spec (.of s₁.Ω) ≅ S
   (rfl)
 
 variable (S) in
-/-- The functor sending a geometric point `(Ω, s)` of `S` to the scheme `Spec Ω`. -/
+/-- The functor sending a geometric point $`(\Omega, s)` of {lean}`S` to the scheme
+$`\operatorname{Spec} \Omega`. -/
 @[expose, simps]
 noncomputable def forget : GeometricPoint S ⥤ Scheme.{u} where
   obj s := Spec (.of s.Ω)
   map f := f.hom
 
-/-- Two automorphisms in `(Aut s)ᵐᵒᵖ` are equal when their underlying morphisms of spectra are. -/
+/-- Two automorphisms in {lean}`(Aut s)ᵐᵒᵖ` are equal when their underlying morphisms of spectra
+are. -/
 @[ext]
 lemma autOp_ext {s : GeometricPoint S} {φ ψ : (Aut s)ᵐᵒᵖ}
     (h : φ.unop.asIso.hom.hom = ψ.unop.asIso.hom.hom) : φ = ψ :=
   MulOpposite.unop_injective (Aut.ext (Iso.ext (hom_ext h)))
 
 variable (S) in
-/-- The functor from geometric points of `S` to points of the small étale site of `S`, sending
-`s` to `AlgebraicGeometry.Scheme.pointSmallEtale s.hom`. A morphism `φ : s₁ ⟶ s₂` sends a lift
-`u` of `s₂` to an étale `S`-scheme to the lift `φ ≫ u` of `s₁`. -/
+/-- The functor from geometric points of {lean}`S` to points of the small étale site of {lean}`S`,
+sending $`s` to $`\operatorname{pointSmallEtale}(s)`. A morphism
+$`\varphi : s_1 \longrightarrow s_2` sends a lift $`u` of $`s_2` to an étale {lean}`S`-scheme to the
+lift $`\varphi \gg u` of $`s_1`. -/
 @[expose, simps obj]
 noncomputable def toPointFunctor : GeometricPoint S ⥤ (Scheme.smallEtaleTopology S).Point where
   obj s := Scheme.pointSmallEtale s.hom
@@ -175,7 +194,7 @@ lemma toPointFunctor_map_hom_app_left {s₁ s₂ : GeometricPoint S} (φ : s₁ 
     (((toPointFunctor S).map φ).hom.app U u : Over.mk s₁.hom ⟶ _).left = φ.hom ≫ u.left :=
   rfl
 
-/-- **Stalks do not change under extension of the separably closed field.** Every morphism of
+/-- *Stalks do not change under extension of the separably closed field.* Every morphism of
 geometric points induces an isomorphism of points of the small étale site. -/
 instance isIso_toPointFunctor_map {s₁ s₂ : GeometricPoint S} (φ : s₁ ⟶ s₂) :
     IsIso ((toPointFunctor S).map φ) := by
@@ -194,8 +213,8 @@ instance isIso_toPointFunctor_map {s₁ s₂ : GeometricPoint S} (φ : s₁ ⟶ 
   exact (e s₁ _ φ.w.symm).symm.bijective.comp
     ((U.hom.bijective_comp_of_formallyUnramified φ.hom s₂.hom).comp (e s₂ _ rfl).bijective)
 
-/-- The geometric point `Spec κ(x)ˢᵉᵖ ⟶ S` over a point `x` of `S`, through the separable closure
-of the residue field at `x`. -/
+/-- The geometric point $`\operatorname{Spec} \kappa(x)^{\mathrm{sep}} \longrightarrow S` over a
+point {lean}`x` of {lean}`S`, through the separable closure of the residue field at {lean}`x`. -/
 noncomputable abbrev ofPoint (x : S) : GeometricPoint S where
   Ω := SeparableClosure (S.residueField x)
   hom := Spec.map (CommRingCat.ofHom (algebraMap (S.residueField x) _)) ≫ S.fromSpecResidueField x
@@ -205,12 +224,13 @@ lemma ofPoint_hom (x : S) : (ofPoint x).hom =
       S.fromSpecResidueField x :=
   rfl
 
-/-- The geometric point `ofPoint x` lies over `x`. -/
+/-- The geometric point {lean}`ofPoint x` lies over {lean}`x`. -/
 lemma ofPoint_hom_apply (x : S) (y : Spec (.of (ofPoint x).Ω)) : (ofPoint x).hom y = x := by
   rw [ofPoint_hom, Scheme.Hom.comp_apply, Scheme.fromSpecResidueField_apply]
 
-/-- A ring endomorphism `g` of `κ(x)ˢᵉᵖ` defines an endomorphism `Spec g` of the geometric point
-`ofPoint x` exactly when it fixes `κ(x)`. -/
+/-- A ring endomorphism {lean}`g` of $`\kappa(x)^{\mathrm{sep}}` defines an endomorphism
+$`\operatorname{Spec} g` of the geometric point {lean}`ofPoint x` exactly when it fixes
+$`\kappa(x)`. -/
 lemma SpecMap_comp_ofPoint_hom_eq_iff (x : S)
     (g : CommRingCat.of (ofPoint x).Ω ⟶ .of (ofPoint x).Ω) :
     Spec.map g ≫ (ofPoint x).hom = (ofPoint x).hom ↔
@@ -218,8 +238,8 @@ lemma SpecMap_comp_ofPoint_hom_eq_iff (x : S)
         CommRingCat.ofHom (algebraMap (S.residueField x) (SeparableClosure _)) := by
   rw [ofPoint_hom, ← Spec.map_comp_assoc, cancel_mono, Spec.map_inj]
 
-/-- The automorphism `Spec σ` of the geometric point `ofPoint x` given by an element `σ` of the
-absolute Galois group of `κ(x)`. -/
+/-- The automorphism $`\operatorname{Spec} \sigma` of the geometric point {lean}`ofPoint x` given by
+an element {lean}`σ` of the absolute Galois group of $`\kappa(x)`. -/
 noncomputable def ofPointIsoOfAlgEquiv (x : S)
     (σ : SeparableClosure (S.residueField x) ≃ₐ[S.residueField x]
       SeparableClosure (S.residueField x)) : ofPoint x ≅ ofPoint x :=
@@ -242,15 +262,16 @@ lemma ofPointIsoOfAlgEquiv_inv_hom (x : S)
       Spec.map (CommRingCat.ofHom (σ.symm : (ofPoint x).Ω →+* (ofPoint x).Ω)) :=
   (rfl)
 
-/-- The ring endomorphism of `κ(x)ˢᵉᵖ` underlying an endomorphism of the geometric point
-`ofPoint x` fixes `κ(x)`. -/
+/-- The ring endomorphism of $`\kappa(x)^{\mathrm{sep}}` underlying an endomorphism of the geometric
+point {lean}`ofPoint x` fixes $`\kappa(x)`. -/
 lemma algebraMap_comp_preimage_hom (x : S) (f : ofPoint x ⟶ ofPoint x) :
     CommRingCat.ofHom (algebraMap (S.residueField x) (SeparableClosure _)) ≫ Spec.preimage f.hom =
       CommRingCat.ofHom (algebraMap (S.residueField x) (SeparableClosure _)) := by
   rw [← SpecMap_comp_ofPoint_hom_eq_iff, Spec.map_preimage, Hom.w]
 
-/-- The element of the absolute Galois group of `κ(x)` underlying an automorphism of the geometric
-point `ofPoint x`: the ring automorphism of `κ(x)ˢᵉᵖ` whose spectrum it is. -/
+/-- The element of the absolute Galois group of $`\kappa(x)` underlying an automorphism of the
+geometric point {lean}`ofPoint x`: the ring automorphism of $`\kappa(x)^{\mathrm{sep}}` whose
+spectrum it is. -/
 noncomputable def ofPointAutToAlgEquiv (x : S) (φ : Aut (ofPoint x)) :
     SeparableClosure (S.residueField x) ≃ₐ[S.residueField x] SeparableClosure (S.residueField x) :=
   AlgEquiv.ofCommutes
@@ -267,10 +288,13 @@ lemma ofHom_ofPointAutToAlgEquiv (x : S) (φ : Aut (ofPoint x)) :
       Spec.preimage φ.asIso.hom.hom :=
   (rfl)
 
-/-- **The automorphisms of `ofPoint x` are the Galois automorphisms.** Every automorphism of the
-geometric point `Spec κ(x)ˢᵉᵖ ⟶ S` is `Spec σ` for a unique `σ ∈ Gal(κ(x)ˢᵉᵖ/κ(x))`. Since
-`Spec (σ * τ) = Spec σ ≫ Spec τ` and `Aut` multiplies in the order of function composition, this is
-an isomorphism with the opposite group. -/
+/-- *The automorphisms of {lean}`ofPoint x` are the Galois automorphisms.* Every automorphism of the
+geometric point $`\operatorname{Spec} \kappa(x)^{\mathrm{sep}} \longrightarrow S` is
+$`\operatorname{Spec} \sigma` for a unique
+$`\sigma \in \operatorname{Gal}(\kappa(x)^{\mathrm{sep}}/\kappa(x))`. Since
+$`\operatorname{Spec} (\sigma \cdot \tau) = \operatorname{Spec} \sigma \gg \operatorname{Spec} \tau`
+and {name}`Aut` multiplies in the order of function composition, this is an isomorphism with the
+opposite group. -/
 noncomputable def ofPointAutMulEquiv (x : S) :
     (SeparableClosure (S.residueField x) ≃ₐ[S.residueField x]
       SeparableClosure (S.residueField x)) ≃* (Aut (ofPoint x))ᵐᵒᵖ where
@@ -305,10 +329,10 @@ section Stalk
 
 variable (A : Type*) [Category* A] [HasColimitsOfSize.{u, u} A]
 
-/-- **The automorphisms of a geometric point act on its stalks**, naturally in the sheaf: `φ`
-acts through the stalk map of the isomorphism of points `(toPointFunctor S).map φ`. Stalks are
-contravariant in the geometric point, so this is a right action, a homomorphism from the opposite
-group. -/
+/-- *The automorphisms of a geometric point act on its stalks*, naturally in the sheaf: $`\varphi`
+acts through the stalk map of the isomorphism of points {forward_lean}`(toPointFunctor S).map φ`.
+Stalks are contravariant in the geometric point, so this is a right action, a homomorphism from the
+opposite group. -/
 noncomputable def stalkAction (s : GeometricPoint S) :
     (Aut s)ᵐᵒᵖ →* Aut (((toPointFunctor S).obj s).sheafFiber (A := A)) where
   toFun φ := .of (asIso ((toPointFunctor S).map φ.unop.asIso.hom).sheafFiber)
@@ -338,9 +362,9 @@ open TauCeti.AlgebraicGeometry.Scheme
 
 variable {S T U : Scheme.{u}}
 
-/-- **Geometric points are covariant in the scheme.** A morphism `f : S ⟶ T` sends a geometric
-point `(Ω, s)` of `S` to the geometric point `(Ω, s ≫ f)` of `T`, and a morphism of geometric
-points of `S` to the same morphism of spectra. -/
+/-- *Geometric points are covariant in the scheme.* A morphism $`f : S \longrightarrow T` sends a
+geometric point $`(\Omega, s)` of {lean}`S` to the geometric point $`(\Omega, s \gg f)` of
+{lean}`T`, and a morphism of geometric points of {lean}`S` to the same morphism of spectra. -/
 @[expose]
 noncomputable def Hom.mapGeometricPoints (f : S ⟶ T) : GeometricPoint S ⥤ GeometricPoint T where
   obj s := { Ω := s.Ω, hom := s.hom ≫ f }
@@ -362,7 +386,7 @@ lemma Hom.mapGeometricPoints_map_hom (f : S ⟶ T) {s₁ s₂ : GeometricPoint S
   (rfl)
 
 variable (S) in
-/-- Composing geometric points with the identity of `S` is the identity functor, up to the
+/-- Composing geometric points with the identity of {lean}`S` is the identity functor, up to the
 canonical isomorphism with underlying morphism of spectra the identity. -/
 noncomputable def mapGeometricPointsId : Hom.mapGeometricPoints (𝟙 S) ≅ 𝟭 (GeometricPoint S) :=
   NatIso.ofComponents (fun _ ↦ GeometricPoint.isoMk (Iso.refl _) ((Category.id_comp _).trans
@@ -379,8 +403,8 @@ lemma mapGeometricPointsId_inv_app_hom (s : GeometricPoint S) :
     ((mapGeometricPointsId S).inv.app s).hom = 𝟙 _ :=
   (rfl)
 
-/-- Composing geometric points with `f ≫ g` is composing with `f` and then with `g`, up to the
-canonical isomorphism with underlying morphisms of spectra the identity. -/
+/-- Composing geometric points with $`f \gg g` is composing with {lean}`f` and then with {lean}`g`,
+up to the canonical isomorphism with underlying morphisms of spectra the identity. -/
 noncomputable def Hom.mapGeometricPointsComp (f : S ⟶ T) (g : T ⟶ U) :
     (f ≫ g).mapGeometricPoints ≅ f.mapGeometricPoints ⋙ g.mapGeometricPoints :=
   NatIso.ofComponents (fun _ ↦ GeometricPoint.isoMk (Iso.refl _) ((Category.id_comp _).trans

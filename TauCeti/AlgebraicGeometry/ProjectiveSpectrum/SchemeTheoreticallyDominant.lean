@@ -9,21 +9,29 @@ public import Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scheme-theoretically dense standard opens of `Proj`
+# Scheme-theoretically dense standard opens of $`\operatorname{Proj}`
 
-For an `ℕ`-graded ring `A` and a homogeneous element `g` of positive degree that is a
-nonzerodivisor of `A`, the standard open `D₊(g)` is scheme-theoretically dense in `Proj A`: the
-open immersion `Proj.awayι 𝒜 g : Spec A_{(g)} ⟶ Proj A` is scheme-theoretically dominant.
+For an $`\mathbb{N}`-graded ring $`A` and a homogeneous element $`g` of positive degree that is a
+nonzerodivisor of $`A`, the standard open $`D_+(g)` is scheme-theoretically dense in
+$`\operatorname{Proj} A`: the open immersion
+{name (full := AlgebraicGeometry.Proj.awayι)}`Proj.awayι` for $`𝒜` and $`g`, a morphism
+$`\operatorname{Spec} A_{(g)} \to \operatorname{Proj} A` is scheme-theoretically dominant.
 
-On the standard chart `Spec A_{(f)}` of `Proj A`, the open `D₊(g)` is the spectrum of `A_{(fg)}`,
-and the restriction `A_{(f)} → A_{(fg)}` is injective because `g` is a nonzerodivisor.
+On the standard chart $`\operatorname{Spec} A_{(f)}` of $`\operatorname{Proj} A`, the open $`D_+(g)`
+is the spectrum of $`A_{(fg)}`, and the restriction $`A_{(f)} \to A_{(fg)}` is injective because
+$`g` is a nonzerodivisor.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.isSchemeTheoreticallyDominant_awayι`: for a homogeneous nonzerodivisor
-  `g` of positive degree, the open immersion `Proj.awayι 𝒜 g` is scheme-theoretically dominant.
+* {forward}`AlgebraicGeometry.Proj.isSchemeTheoreticallyDominant_awayι`: for a homogeneous
+  nonzerodivisor $`g` of positive degree, the open immersion
+  {name (full := AlgebraicGeometry.Proj.awayι)}`Proj.awayι` for $`𝒜` and $`g` is
+  scheme-theoretically dominant.
 
 ## References
 
@@ -32,19 +40,26 @@ and the restriction `A_{(f)} → A_{(fg)}` is injective because `g` is a nonzero
 
 ## Provenance
 
-Adapted from AINTLIB (`github.com/CBirkbeck/AINTLIB`, Apache-2.0) at commit
-`c3415f32a313e19ace43e05479aeaa0d56ca287a`, file
-`projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean`, declarations
-`spec_hom_ext_of_nonZeroDivisor` and `projModel_hom_ext_of_affine`. The first is the affine case:
-by an equalizer argument, two morphisms from an affine scheme to a separated scheme that agree
-after inverting a nonzerodivisor of its coordinate ring are equal. The second treats the projective
-Weierstrass model only: on each standard chart `D₊(Xⱼ)` it presents `A_{(XⱼZ)}` as the localization
-of `A_{(Xⱼ)}` at a nonzerodivisor and applies the first, so that two morphisms to a separated
-scheme that agree on `D₊(Z)` are equal. Here the conclusion is Mathlib's
-`AlgebraicGeometry.IsSchemeTheoreticallyDominant`, from which that extension statement follows by
-`TauCeti.ext_of_isSchemeTheoreticallyDominant`. The statement for `Proj` of an arbitrary graded
-ring, with the hypothesis that `g` is a nonzerodivisor of `A` rather than of each chart, is not in
-the source.
+Adapted from AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB], Apache-2.0) at commit
+[c3415f32a313e19ace43e05479aeaa0d56ca287a][AINTLIB-c3415f3], file
+[projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean][PoleFiltration],
+declarations the source's affine extension lemma for morphisms out of a spectrum (stated for a
+nonzerodivisor) and [projModel_hom_ext_of_affine][PoleFiltration-2839]. The
+first is the affine case: by an equalizer
+argument, two morphisms from an affine scheme to a separated scheme that agree after inverting a
+nonzerodivisor of its coordinate ring are equal. The second treats the projective Weierstrass model
+only: on each standard chart $`D_+(X_j)` it presents $`A_{(X_jZ)}` as the localization of
+$`A_{(X_j)}` at a nonzerodivisor and applies the first, so that two morphisms to a separated scheme
+that agree on $`D_+(Z)` are equal. Here the conclusion is Mathlib's
+{name}`AlgebraicGeometry.IsSchemeTheoreticallyDominant`, from which that extension statement follows
+by {name}`TauCeti.ext_of_isSchemeTheoreticallyDominant`. The statement for $`\operatorname{Proj}` of
+an arbitrary graded ring, with the hypothesis that $`g` is a nonzerodivisor of $`A` rather than of
+each chart, is not in the source.
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[AINTLIB-c3415f3]: https://github.com/CBirkbeck/AINTLIB/tree/c3415f32a313e19ace43e05479aeaa0d56ca287a
+[PoleFiltration]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean
+[PoleFiltration-2839]: https://github.com/CBirkbeck/AINTLIB/blob/c3415f32a313e19ace43e05479aeaa0d56ca287a/projects/ModularCurves/ModularCurves/EllipticCurve/PoleFiltration.lean#L2839
 -/
 
 public section
@@ -66,9 +81,11 @@ private theorem isSchemeTheoreticallyDominant_of_forall_pullbackSnd_awayι {X : 
     IsSchemeTheoreticallyDominant φ :=
   .of_openCover (affineOpenCover 𝒜).openCover fun i ↦ h i.1.property i.2.property
 
-/-- For a homogeneous element `g` of positive degree that is a nonzerodivisor of the graded ring
-`A`, the standard open `D₊(g)` is scheme-theoretically dense in `Proj A`: the open immersion
-`Proj.awayι 𝒜 g : Spec A_{(g)} ⟶ Proj A` is scheme-theoretically dominant. -/
+/-- For a homogeneous element {lean}`g` of positive degree that is a nonzerodivisor of the graded
+ring {lean}`A`, the standard open $`D_+(g)` is scheme-theoretically dense in
+$`\operatorname{Proj} A`: the open immersion
+{name (full := AlgebraicGeometry.Proj.awayι)}`Proj.awayι` for $`𝒜` and $`g`, a morphism
+$`\operatorname{Spec} A_{(g)} \to \operatorname{Proj} A` is scheme-theoretically dominant. -/
 theorem isSchemeTheoreticallyDominant_awayι {g : A} {m : ℕ} (g_deg : g ∈ 𝒜 m) (hm : 0 < m)
     (hg : g ∈ nonZeroDivisors A) : IsSchemeTheoreticallyDominant (awayι 𝒜 g g_deg hm) := by
   refine isSchemeTheoreticallyDominant_of_forall_pullbackSnd_awayι 𝒜 _ fun {d} hd {f} hf ↦ ?_

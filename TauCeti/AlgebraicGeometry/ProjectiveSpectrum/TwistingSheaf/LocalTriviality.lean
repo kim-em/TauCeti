@@ -12,19 +12,22 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Free.Basic
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Over
 
+set_option doc.verso true
+
 /-!
 # Local trivializations of twisting sheaves
 
-On the standard open of a homogeneous element `f` of degree one, multiplication by `fⁿ`
-identifies the structure sheaf with the twisting sheaf `𝒪(n)`, for every integer `n`.
-Here `fⁿ` is represented by the fraction `f ^ n.toNat / f ^ (-n).toNat`, so negative twists
-are included without requiring a domain. These trivializations show that all twists are
-invertible whenever the degree-one standard opens cover, in particular on the projective
-spectrum of a symmetric algebra.
+On the standard open of a homogeneous element $`f` of degree one, multiplication by $`f^n`
+identifies the structure sheaf with the twisting sheaf $`\mathcal{O}(n)`, for every integer $`n`.
+Here $`f^n` is represented by the fraction
+$`f^{\operatorname{toNat}(n)} / f^{\operatorname{toNat}(-n)}`, so negative twists are included
+without requiring a domain. These trivializations show that all twists are invertible whenever the
+degree-one standard opens cover, in particular on the projective spectrum of a symmetric algebra.
 
-The construction uses the local-fraction realization of twisting sheaves and their
-multiplication from `TwistingSheaf.Basic`. The standard chart trivialization is the one in
-Hartshorne, *Algebraic Geometry*, II.5, in the discussion of the sheaves `𝒪(n)`.
+The construction uses the local-fraction realization of twisting sheaves and their multiplication
+from {module}`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Basic`. The standard chart
+trivialization is the one in Hartshorne, _Algebraic Geometry_, II.5, in the discussion of the
+sheaves $`\mathcal{O}(n)`.
 -/
 
 public section
@@ -45,8 +48,8 @@ namespace twistingSheaf
 variable (n : ℤ) (f : A) (hf : f ∈ 𝒜 1) (U : (Proj 𝒜).Opens)
   (hU : U ≤ basicOpen 𝒜 f)
 
-/-- The standard basis section `fⁿ` of `𝒪(n)` on an open contained in `D₊(f)`, for
-a homogeneous element `f` of degree one. -/
+/-- The standard basis section $`f^n` of $`\mathcal{O}(n)` on an open contained in $`D_+(f)`, for
+a homogeneous element {lean}`f` of degree one. -/
 def chartGenerator : Γ(twistingSheaf 𝒜 n, U) :=
   const (i := (-n).toNat) (j := n.toNat) (by omega)
     (f ^ n.toNat) (f ^ (-n).toNat)
@@ -54,7 +57,8 @@ def chartGenerator : Γ(twistingSheaf 𝒜 n, U) :=
     (by simpa using SetLike.pow_mem_graded (-n).toNat hf) U
     (fun x hx ↦ fun h ↦ hU hx (x.isPrime.mem_of_pow_mem _ h))
 
-/-- The standard basis section is the fraction `f ^ n.toNat / f ^ (-n).toNat`. -/
+/-- The standard basis section is the fraction
+$`f^{\operatorname{toNat}(n)} / f^{\operatorname{toNat}(-n)}`. -/
 @[simp]
 theorem chartGenerator_apply (x : U) :
     (chartGenerator n f hf U hU).val x =
@@ -86,8 +90,8 @@ theorem mul_chartGenerator_apply (m : ℤ) (x : U) :
   congr 1
   omega
 
-/-- The product of the standard basis sections of `𝒪(m)` and `𝒪(n)` is the standard basis
-section of `𝒪(m + n)`. -/
+/-- The product of the standard basis sections of $`\mathcal{O}(m)` and $`\mathcal{O}(n)` is the
+standard basis section of $`\mathcal{O}(m + n)`. -/
 @[simp]
 theorem mul_chartGenerator (m : ℤ) :
     mul 𝒜 U m n (chartGenerator m f hf U hU) (chartGenerator n f hf U hU) =
@@ -105,8 +109,8 @@ theorem chartGenerator_apply_mul_chartGenerator_neg_apply (x : U) :
       ⟨f ^ n.toNat, fun h ↦ hU x.property (x.val.isPrime.mem_of_pow_mem _ h)⟩ :
         x.val.asHomogeneousIdeal.toIdeal.primeCompl)
 
-/-- On a common subopen, changing the degree-one chart from `f` to `g` multiplies the
-standard degree-`n` generator by the `n`th power of the restricted fraction `g / f`. -/
+/-- On a common subopen, changing the degree-one chart from {lean}`f` to {lean}`g` multiplies the
+standard degree-{lean}`n` generator by the {lean}`n`th power of the restricted fraction $`g / f`. -/
 theorem chartGenerator_transition (n : ℕ) {f g : A} (hf : f ∈ 𝒜 1)
     (hg : g ∈ 𝒜 1) (V : (Proj 𝒜).Opens)
     (hi : V ≤ basicOpen 𝒜 f) (hj : V ≤ basicOpen 𝒜 g) :
@@ -125,8 +129,8 @@ theorem chartGenerator_transition (n : ℕ) {f g : A} (hf : f ∈ 𝒜 1)
   simp only [Int.toNat_neg_natCast, pow_zero, Submonoid.coe_mul, mul_one, one_mul]
   exact mul_comm _ _
 
-/-- In degree `-n`, the `f` generator is the `g` generator times the `n`th power of the
-restricted fraction `g / f`. -/
+/-- In degree $`-n`, the {lean}`f` generator is the {lean}`g` generator times the {lean}`n`th power
+of the restricted fraction $`g / f`. -/
 theorem chartGenerator_neg_transition (n : ℕ) {f g : A} (hf : f ∈ 𝒜 1)
     (hg : g ∈ 𝒜 1) (V : (Proj 𝒜).Opens)
     (hi : V ≤ basicOpen 𝒜 f) (hj : V ≤ basicOpen 𝒜 g) :
@@ -175,8 +179,8 @@ private theorem chartInverse_apply (s : Γ(twistingSheaf 𝒜 n, U)) (x : U) :
       s.val x * (chartGenerator (-n) f hf U hU).val x :=
   (rfl)
 
-/-- Multiplication by `fⁿ` trivializes the sections of `𝒪(n)` on every open contained in
-the degree-one chart `D₊(f)`. -/
+/-- Multiplication by $`f^n` trivializes the sections of $`\mathcal{O}(n)` on every open contained
+in the degree-one chart $`D_+(f)`. -/
 def chartSectionsLinearEquiv :
     Γ(Proj 𝒜, U) ≃ₗ[Γ(Proj 𝒜, U)] Γ(twistingSheaf 𝒜 n, U) where
   toFun a := a • chartGenerator n f hf U hU
@@ -204,8 +208,8 @@ theorem chartSectionsLinearEquiv_one :
     chartSectionsLinearEquiv n f hf U hU 1 = chartGenerator n f hf U hU := by
   rw [chartSectionsLinearEquiv_apply, one_smul]
 
-/-- On the chart `D₊(g)`, a homogeneous section `r` has coordinate `r/gⁿ` in the standard
-trivialization of `𝒪(n)`. -/
+/-- On the chart $`D_+(g)`, a homogeneous section {lean}`r` has coordinate $`r/g^n` in the standard
+trivialization of $`\mathcal{O}(n)`. -/
 theorem toTwistingSheaf_eq_smul_chartGenerator (n : ℕ) (r : 𝒜 n)
     {g : A} (hg : g ∈ 𝒜 1) :
     toTwistingSheaf 𝒜 rfl (basicOpen 𝒜 g) r =
@@ -223,8 +227,8 @@ theorem toTwistingSheaf_eq_smul_chartGenerator (n : ℕ) (r : 𝒜 n)
   apply Localization.r_of_eq
   simp [mul_comm]
 
-/-- On an open inside the chart `D₊(f)` of an element `f` of degree one, the section `f / 1` of
-`𝒪(1)` is the standard basis section. -/
+/-- On an open inside the chart $`D_+(f)` of an element {lean}`f` of degree one, the section
+$`f / 1` of $`\mathcal{O}(1)` is the standard basis section. -/
 theorem toTwistingSheaf_eq_chartGenerator_one :
     toTwistingSheaf 𝒜 Nat.cast_one U ⟨f, hf⟩ = chartGenerator 1 f hf U hU := by
   refine ext fun x ↦ ?_
@@ -243,14 +247,14 @@ theorem awayMk_smul_toTwistingSheaf_one (i j : 𝒜 1) :
   rw [toTwistingSheaf_eq_chartGenerator_one (hU := le_rfl)]
   exact (toTwistingSheaf_eq_smul_chartGenerator 1 j i.property).symm
 
-/-- The forward chart coordinate map is multiplication by `fⁿ` in each localization. -/
+/-- The forward chart coordinate map is multiplication by $`f^n` in each localization. -/
 @[simp]
 theorem chartSectionsLinearEquiv_apply_apply (a : Γ(Proj 𝒜, U)) (x : U) :
     (chartSectionsLinearEquiv n f hf U hU a).val x =
       (a.val x).val * (chartGenerator n f hf U hU).val x :=
   (rfl)
 
-/-- The inverse chart coordinate is multiplication by `f⁻ⁿ` in the localizations. -/
+/-- The inverse chart coordinate is multiplication by $`f^{-n}` in the localizations. -/
 @[simp]
 theorem chartSectionsLinearEquiv_symm_apply_val (s : Γ(twistingSheaf 𝒜 n, U)) (x : U) :
     (((chartSectionsLinearEquiv n f hf U hU).symm s).val x).val =
@@ -264,8 +268,8 @@ theorem res_chartSectionsLinearEquiv {V : (Proj 𝒜).Opens} (i : V ⟶ U)
       chartSectionsLinearEquiv n f hf V (i.le.trans hU) ((Proj 𝒜).presheaf.map i.op a) :=
   (rfl)
 
-/-- The twisting sheaf `𝒪(n)` is trivial on the standard open of a degree-one element,
-for every integer `n`. -/
+/-- The twisting sheaf $`\mathcal{O}(n)` is trivial on the standard open of a degree-one element,
+for every integer {lean}`n`. -/
 def chartIso :
     SheafOfModules.unit ((Proj 𝒜).ringCatSheaf.over U) ≅
       (twistingSheaf 𝒜 n).over U :=
@@ -273,7 +277,7 @@ def chartIso :
     (fun V ↦ (chartSectionsLinearEquiv n f hf V.unop.left (V.unop.hom.le.trans hU)).toModuleIso)
     (fun _ _ _ ↦ rfl)
 
-/-- On each smaller open the standard sheaf trivialization is multiplication by `fⁿ`. -/
+/-- On each smaller open the standard sheaf trivialization is multiplication by $`f^n`. -/
 theorem chartIso_hom_app_apply
     (V : Over U) (a : Γ(Proj 𝒜, V.left)) :
     (chartIso n f hf U hU).hom.val.app (Opposite.op V) a =
@@ -287,7 +291,7 @@ theorem chartIso_inv_app_apply
       (chartSectionsLinearEquiv n f hf V.left (V.hom.le.trans hU)).symm s :=
   (rfl)
 
-/-- The standard sheaf trivialization multiplies values by `fⁿ`. -/
+/-- The standard sheaf trivialization multiplies values by $`f^n`. -/
 @[simp]
 theorem chartIso_hom_app_apply_apply
     (V : Over U) (a : Γ(Proj 𝒜, V.left)) (x : V.left) :
@@ -295,7 +299,7 @@ theorem chartIso_hom_app_apply_apply
       (a.val x).val * (chartGenerator n f hf V.left (V.hom.le.trans hU)).val x :=
   (rfl)
 
-/-- The inverse standard sheaf trivialization multiplies values by `f⁻ⁿ`. -/
+/-- The inverse standard sheaf trivialization multiplies values by $`f^{-n}`. -/
 @[simp]
 theorem chartIso_inv_app_apply_val
     (V : Over U) (s : Γ(twistingSheaf 𝒜 n, V.left)) (x : V.left) :
@@ -335,7 +339,7 @@ theorem chartHom_app_chartGenerator {M : (Proj 𝒜).Modules} (s : Γ(M, U)) (V 
 end twistingSheaf
 
 /-- All integer twists are invertible if the standard opens of a family of degree-one
-elements cover `Proj`. -/
+elements cover {name}`Proj`. -/
 theorem isInvertible_twistingSheaf_of_iSup_eq_top {ι : Type u} (f : ι → A)
     (hf : ∀ i, f i ∈ 𝒜 1) (hcover : ⨆ i, basicOpen 𝒜 (f i) = ⊤) (n : ℤ) :
     TauCeti.SheafOfModules.IsInvertible (R := (Proj 𝒜).ringCatSheaf) (twistingSheaf 𝒜 n) :=

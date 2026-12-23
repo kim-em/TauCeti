@@ -10,14 +10,17 @@ import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.Stalk.FunctionField
 public import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
 
+set_option doc.verso true
+
 /-!
 # The divisorial valuation of a DVR stalk
 
-For a dominant morphism `f : Y ⟶ X` of integral schemes, a DVR stalk at `η` defines a valuation
-subring `V` of the base function field by pullback. When `f` is birational, `V` is a DVR
-isomorphic to `𝒪_{Y,η}`. The lift `Spec V ⟶ X` sends the closed point to `f η` and starts
-Zariski's sequence of blowups at the valuation centers. The stalk isomorphism lets us
-compare orders of vanishing on different birational models.
+For a dominant morphism $`f : Y \longrightarrow X` of integral schemes, a DVR stalk at $`\eta`
+defines a valuation subring $`V` of the base function field by pullback. When $`f` is birational,
+$`V` is a DVR isomorphic to $`\mathcal{O}_{Y,\eta}`. The lift
+$`\operatorname{Spec} V \longrightarrow X` sends the closed point to $`f \eta` and starts Zariski's
+sequence of blowups at the valuation centers. The stalk isomorphism lets us compare orders of
+vanishing on different birational models.
 -/
 
 public section
@@ -31,8 +34,8 @@ universe u
 variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
   (f : Y ⟶ X) [IsDominant f]
 
-/-- The valuation subring of `X.functionField` obtained by pulling back the valuation of the DVR
-stalk at `η : Y` along `f`. It is a DVR when `f` is birational. -/
+/-- The valuation subring of {lean}`X.functionField` obtained by pulling back the valuation of the
+DVR stalk at $`\eta : Y` along {lean}`f`. It is a DVR when {lean}`f` is birational. -/
 noncomputable def divisorialValuationSubring (η : Y)
     [IsDiscreteValuationRing (Y.presheaf.stalk η)] : ValuationSubring X.functionField :=
   ((IsDiscreteValuationRing.maximalIdeal (Y.presheaf.stalk η)).valuation
@@ -70,7 +73,7 @@ theorem divisorialValuationSubring_comp {Z : Scheme.{u}} [IsIntegral Z] (g : X �
 
 variable [IsIso f.functionFieldMap]
 
-/-- The canonical ring isomorphism `Y.presheaf.stalk η ≃+* divisorialValuationSubring f η`. -/
+/-- The canonical ring isomorphism {lean}`Y.presheaf.stalk η ≃+* divisorialValuationSubring f η`. -/
 noncomputable def stalkEquivDivisorialValuationSubring (η : Y)
     [IsDiscreteValuationRing (Y.presheaf.stalk η)] :
     Y.presheaf.stalk η ≃+* divisorialValuationSubring f η :=
@@ -103,13 +106,15 @@ instance isDiscreteValuationRing_divisorialValuationSubring (η : Y)
   IsDiscreteValuationRing.RingEquivClass.isDiscreteValuationRing
     (stalkEquivDivisorialValuationSubring f η)
 
-/-- The composite `Spec V ≅ Spec 𝒪_{Y,η} ⟶ Y ⟶ X` for the divisorial valuation ring `V`. -/
+/-- The composite
+$`\operatorname{Spec} V \cong \operatorname{Spec} \mathcal{O}_{Y,\eta} \longrightarrow Y \longrightarrow X`
+for the divisorial valuation ring $`V`. -/
 noncomputable def divisorialCenterLift (η : Y) [IsDiscreteValuationRing (Y.presheaf.stalk η)] :
     Spec (.of (divisorialValuationSubring f η)) ⟶ X :=
   Spec.map (CommRingCat.ofHom (stalkEquivDivisorialValuationSubring f η).toRingHom) ≫
     Y.fromSpecStalk η ≫ f
 
-/-- The divisorial center lift factors through `Y.fromSpecStalk η ≫ f`. -/
+/-- The divisorial center lift factors through {lean}`Y.fromSpecStalk η ≫ f`. -/
 theorem divisorialCenterLift_def (η : Y) [IsDiscreteValuationRing (Y.presheaf.stalk η)] :
     divisorialCenterLift f η =
       Spec.map (CommRingCat.ofHom (stalkEquivDivisorialValuationSubring f η).toRingHom) ≫
@@ -124,7 +129,7 @@ private theorem stalkEquivDivisorialValuationSubring_comp (η : Y)
         inv f.functionFieldMap :=
     CommRingCat.hom_ext (RingHom.ext fun a ↦ coe_stalkEquivDivisorialValuationSubring f η a)
 
-/-- The divisorial center lift restricts to the generic point of `X`. -/
+/-- The divisorial center lift restricts to the generic point of {lean}`X`. -/
 theorem specMap_comp_divisorialCenterLift (η : Y) [IsDiscreteValuationRing (Y.presheaf.stalk η)] :
     Spec.map (CommRingCat.ofHom (algebraMap (divisorialValuationSubring f η) X.functionField)) ≫
         divisorialCenterLift f η = AlgebraicGeometry.Scheme.fromSpecFunctionField X := by
@@ -137,7 +142,7 @@ theorem specMap_comp_divisorialCenterLift (η : Y) [IsDiscreteValuationRing (Y.p
     AlgebraicGeometry.Scheme.fromSpecFunctionField_def]
   exact Category.id_comp _
 
-/-- The lift sends the closed point of the valuation ring to the image of `η`. -/
+/-- The lift sends the closed point of the valuation ring to the image of {lean}`η`. -/
 @[simp]
 theorem divisorialCenterLift_closedPoint (η : Y) [IsDiscreteValuationRing (Y.presheaf.stalk η)] :
     divisorialCenterLift f η (closedPoint (CommRingCat.of (divisorialValuationSubring f η))) =
@@ -167,8 +172,8 @@ theorem stalkSubringOver_eq_divisorialValuationSubring (η : Y)
     refine ⟨a, ?_⟩
     rw [stalkToBaseFunctionField_apply, ← coe_stalkEquivDivisorialValuationSubring, ha]
 
-/-- The image of the germ of a section over an open `W` containing `η` agrees with transport
-along the function field equivalence. -/
+/-- The image of the germ of a section over an open {lean}`W` containing {lean}`η` agrees with
+transport along the function field equivalence. -/
 theorem coe_stalkEquivDivisorialValuationSubring_germ {η : Y}
     [IsDiscreteValuationRing (Y.presheaf.stalk η)] {W : Y.Opens} (hηW : η ∈ W) (r : Γ(Y, W)) :
     have : Nonempty W := ⟨⟨η, hηW⟩⟩
@@ -178,8 +183,8 @@ theorem coe_stalkEquivDivisorialValuationSubring_germ {η : Y}
   rw [coe_stalkEquivDivisorialValuationSubring, ← stalkToBaseFunctionField_apply,
     stalkToBaseFunctionField_germ]
 
-/-- Every element of the divisorial valuation ring is `b / t`, with `b` and `t` from sections
-on an affine open of `Y` containing `η` and `t` a unit of the valuation ring. -/
+/-- Every element of the divisorial valuation ring is $`b / t`, with $`b` and $`t` from sections
+on an affine open of {lean}`Y` containing {lean}`η` and $`t` a unit of the valuation ring. -/
 theorem exists_eq_div_sectionToBaseFunctionField_of_mem_divisorialValuationSubring {η : Y}
     [IsDiscreteValuationRing (Y.presheaf.stalk η)] {W : Y.Opens} (hW : IsAffineOpen W)
     (hηW : η ∈ W) :

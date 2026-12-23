@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Sites.Etale.Affine.FiniteHypercovers
 import TauCeti.CategoryTheory.Sites.Hypercover.Zero
 import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback
 
+set_option doc.verso true
+
 /-!
 # The small étale topology on affine sources
 
@@ -20,7 +22,7 @@ small étale topology. The equivalence with the concrete affine étale site
 preserves sheaves. Affine base change is continuous, and each covering sieve contains a finite
 covering family.
 
-See the affine étale sites in [Stacks Project, Lemma 59.51.2]
+See the affine étale sites in \[Stacks Project, Lemma 59.51.2\]
 (https://stacks.math.columbia.edu/tag/0EYL).
 -/
 

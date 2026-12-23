@@ -10,13 +10,16 @@ public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 
+set_option doc.verso true
+
 /-!
 # Dense sets of rational points in scheme products
 
-Over a field, the product of two dense sets of rational points is dense in the scheme fibre
-product. This allows a closed condition on a scheme product to be tested on pairs from the
-two dense sets. The underlying point of a rational point `p : 𝟙_ (Over (Spec K)) ⟶ X` is
-`Over.pointValue p`.
+Over a field, the product of two dense sets of rational points is dense in the scheme fibre product.
+This allows a closed condition on a scheme product to be tested on pairs from the two dense sets.
+The underlying point of a rational point
+$`p : \mathbb{1}_{\operatorname{Over}(\operatorname{Spec} K)} \to X` is
+{forward}`CategoryTheory.Over.pointValue` applied to $`p`.
 
 ## References
 
@@ -33,8 +36,8 @@ universe u
 
 variable {K : Type u} [Field K]
 
-/-- The underlying point of a rational point `p : 𝟙_ (Over (Spec K)) ⟶ X`: the image under
-`p.left` of the closed point of `Spec K`. -/
+/-- The underlying point of a rational point {lean}`(p : 𝟙_ (Over (Spec (.of K))) ⟶ X)`: the image
+under {lean}`p.left` of the closed point of $`\operatorname{Spec} K`. -/
 noncomputable abbrev pointValue {X : Over (Spec (.of K))} (p : 𝟙_ (Over (Spec (.of K))) ⟶ X) :
     X.left :=
   p.left (IsLocalRing.closedPoint K)

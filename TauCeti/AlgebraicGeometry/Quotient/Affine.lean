@@ -7,39 +7,53 @@ module
 
 public import Mathlib.AlgebraicGeometry.Limits
 public import Mathlib.AlgebraicGeometry.Morphisms.IsIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine invariant quotients
 
-For a monoid acting on a commutative ring `A`, the affine invariant quotient is `Spec (Aᴳ)`,
-with projection induced by the inclusion of the fixed subring.
-This file proves its universal property for affine target schemes. For group actions,
-the contravariant spectrum maps are isomorphisms and act on prime ideals by the inverse element.
+For a monoid acting on a commutative ring $`A`, the affine invariant quotient is
+$`\operatorname{Spec}(A^G)`, with projection induced by the inclusion of the fixed subring. This
+file proves its universal property for affine target schemes. For group actions, the contravariant
+spectrum maps are isomorphisms and act on prime ideals by the inverse element.
 
 The universal property for affine targets requires only a monoid action. This file does not
 construct the fppf sheaf quotient or prove the universal property for non-affine targets.
 The finite-group properties of the projection are developed in
-`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine`.
+{module -checked}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine`.
 
 ## Main definitions
 
-* `quotient`: the spectrum of the fixed subring.
-* `projection`: the invariant-spectrum projection.
-* `specComap`: the contravariant spectrum map of an action element.
-* `specAction`: for a group action, the induced action on `Spec A` by automorphisms.
-* `actionMap`: the action graphs mapped into the kernel pair of the quotient projection.
-* `desc`: descent of an invariant morphism to an affine target.
+* {forward (full := TauCeti.AffineInvariantQuotient.quotient)}`quotient`: the spectrum of the fixed
+  subring.
+* {forward (full := TauCeti.AffineInvariantQuotient.projection)}`projection`: the invariant-spectrum
+  projection.
+* {forward (full := TauCeti.AffineInvariantQuotient.specComap)}`specComap`: the contravariant
+  spectrum map of an action element.
+* {forward (full := TauCeti.AffineInvariantQuotient.specAction)}`specAction`: for a group action,
+  the induced action on $`\operatorname{Spec} A` by automorphisms.
+* {forward (full := TauCeti.AffineInvariantQuotient.actionMap)}`actionMap`: the action graphs mapped
+  into the kernel pair of the quotient projection.
+* {forward (full := TauCeti.AffineInvariantQuotient.desc)}`desc`: descent of an invariant morphism
+  to an affine target.
 
 ## Main results
 
-* `existsUnique_desc` and `hom_ext`: the affine-target universal property.
-* `projection_specAlgebraMap`: the projection lies over every invariant base ring.
-* `specComap_specAlgebraMap`: so do the contravariant spectrum maps of the action.
-* `specComap_base_apply`: the point map of a group element is the inverse spectrum action.
+* {forward (full := TauCeti.AffineInvariantQuotient.existsUnique_desc)}`existsUnique_desc` and
+  {forward (full := TauCeti.AffineInvariantQuotient.hom_ext)}`hom_ext`: the affine-target universal
+  property.
+* {forward (full := TauCeti.AffineInvariantQuotient.projection_specAlgebraMap)}`projection_specAlgebraMap`:
+  the projection lies over every invariant base ring.
+* {forward (full := TauCeti.AffineInvariantQuotient.specComap_specAlgebraMap)}`specComap_specAlgebraMap`:
+  so do the contravariant spectrum maps of the action.
+* {forward (full := TauCeti.AffineInvariantQuotient.specComap_base_apply)}`specComap_base_apply`:
+  the point map of a group element is the inverse spectrum action.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §1.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §1.
 -/
 
 public section
@@ -55,7 +69,7 @@ section Monoid
 
 variable (A : Type u) (G : Type v) [CommRing A] [Monoid G] [MulSemiringAction G A]
 
-/-- The spectrum of the fixed subring, the affine invariant quotient of `Spec A`. -/
+/-- The spectrum of the fixed subring, the affine invariant quotient of $`\operatorname{Spec} A`. -/
 noncomputable abbrev quotient : Scheme.{u} :=
   Spec (CommRingCat.of (FixedPoints.subring A G))
 
@@ -130,10 +144,11 @@ section ActionMap
 
 variable [Small.{u} G]
 
-/-- The action graphs over the invariant quotient. On the component indexed by `g`, the two
-projections are the identity and `specComap A G g`, respectively. The latter is the right action
-on spectra, induced contravariantly by `a ↦ g • a`. The assumption `Small.{u} G` ensures that
-the coproduct exists in `Scheme.{u}`; it is automatic for finite `G`. -/
+/-- The action graphs over the invariant quotient. On the component indexed by $`g`, the two
+projections are the identity and $`\operatorname{specComap}(A, G, g)`, respectively. The latter is
+the right action on spectra, induced contravariantly by $`a \mapsto g \cdot a`. The assumption
+{lean}`Small.{u} G` ensures that the coproduct exists in {lean}`Scheme.{u}`; it is automatic for
+finite {lean}`G`. -/
 noncomputable def actionMap : (∐ fun _ : G ↦ Spec (CommRingCat.of A)) ⟶
     pullback (projection A G) (projection A G) :=
   Sigma.desc fun g ↦ pullback.lift (𝟙 _) (specComap A G g) (by simp)
@@ -234,7 +249,7 @@ instance (g : G) : IsIso (specComap A G g) := by
   rw [specComap_def]
   exact isIso_SpecMap_iff.mpr (MulSemiringAction.toRingEquiv G A g).bijective
 
-/-- The contravariant spectrum map of `g` is the standard spectrum action by `g⁻¹`. -/
+/-- The contravariant spectrum map of {lean}`g` is the standard spectrum action by $`g^{-1}`. -/
 @[simp]
 theorem specComap_base_apply (g : G) (x : PrimeSpectrum A) :
     (specComap A G g).base x = g⁻¹ • x := by
@@ -244,8 +259,9 @@ theorem specComap_base_apply (g : G) (x : PrimeSpectrum A) :
   ext a
   simp [Ideal.mem_inv_pointwise_smul_iff]
 
-/-- A group acting on `A` acts on `Spec A` by automorphisms: `g` acts by the spectrum map of
-`g⁻¹`, so that it sends a prime ideal `𝔭` to `g • 𝔭` (`specAction_apply`). -/
+/-- A group acting on {lean}`A` acts on $`\operatorname{Spec} A` by automorphisms: $`g` acts by the
+spectrum map of $`g^{-1}`, so that it sends a prime ideal $`\mathfrak{p}` to $`g \cdot \mathfrak{p}`
+({forward}`specAction_apply`). -/
 noncomputable def specAction : G →* Aut (Spec (CommRingCat.of A)) where
   toFun g := .of (asIso (specComap A G g⁻¹))
   map_one' := by ext1; ext1; simp
@@ -255,7 +271,8 @@ noncomputable def specAction : G →* Aut (Spec (CommRingCat.of A)) where
 theorem specAction_asIso_hom (g : G) : (specAction A G g).asIso.hom = specComap A G g⁻¹ :=
   (rfl)
 
-/-- The automorphism `specAction A G g` sends a prime ideal `𝔭` to `g • 𝔭`. -/
+/-- The automorphism {lean}`specAction A G g` sends a prime ideal $`\mathfrak{p}` to
+$`g \cdot \mathfrak{p}`. -/
 theorem specAction_apply (g : G) (x : PrimeSpectrum A) :
     (specAction A G g).asIso.hom x = g • x := by
   rw [specAction_asIso_hom, specComap_base_apply, inv_inv]

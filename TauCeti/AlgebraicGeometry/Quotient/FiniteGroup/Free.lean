@@ -8,29 +8,34 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Affine
 public import TauCeti.RingTheory.Invariant.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine quotients by free actions of finite groups
 
-Let a finite group `G` act on a commutative ring `A`, and suppose that the action on `Spec A` is
-free: for every `g ≠ 1`, the elements `g • a - a` generate the unit ideal of `A`, so that no
-geometric point of `Spec A` is fixed by `g`. Then the projection `Spec A ⟶ Spec Aᴳ` to the affine
-invariant quotient is finite and étale; it is also surjective, so it is a finite locally free
-surjection. Both statements are the geometric form of the Chase–Harrison–Rosenberg
-theorem in `TauCeti.RingTheory.Invariant.Free`, which also identifies
-`Spec A ×_{Spec Aᴳ} Spec A` with the disjoint union of `|G|` copies of `Spec A`
-(`TauCeti.MulSemiringAction.tensorToPi_bijective`).
+Let a finite group $`G` act on a commutative ring $`A`, and suppose that the action on
+$`\operatorname{Spec} A` is free: for every $`g \ne 1`, the elements $`g \cdot a - a` generate the
+unit ideal of $`A`, so that no geometric point of $`\operatorname{Spec} A` is fixed by $`g`. Then
+the projection $`\operatorname{Spec} A \to \operatorname{Spec} A^G` to the affine invariant quotient
+is finite and étale; it is also surjective, so it is a finite locally free surjection. Both
+statements are the geometric form of the Chase–Harrison–Rosenberg theorem in
+{module}`TauCeti.RingTheory.Invariant.Free`, which also identifies
+$`\operatorname{Spec} A \times_{\operatorname{Spec} A^G} \operatorname{Spec} A` with the disjoint
+union of $`|G|` copies of $`\operatorname{Spec} A`
+({name}`TauCeti.MulSemiringAction.tensorToPi_bijective`).
 
 ## Main results
 
-* `TauCeti.AffineInvariantQuotient.isFinite_projection_of_free`: the projection is finite.
-* `TauCeti.AffineInvariantQuotient.etale_projection`: the projection is étale.
+* {forward}`TauCeti.AffineInvariantQuotient.isFinite_projection_of_free`: the projection is finite.
+* {forward}`TauCeti.AffineInvariantQuotient.etale_projection`: the projection is étale.
 
 ## References
 
 * S. U. Chase, D. K. Harrison and A. Rosenberg, *Galois theory and Galois cohomology of
-  commutative rings*, Mem. Amer. Math. Soc. **52** (1965), 15–33, Theorem 1.3.
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4.
+  commutative rings*, Mem. Amer. Math. Soc. *52* (1965), 15–33, Theorem 1.3.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4.
 -/
 
 public section

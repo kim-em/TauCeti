@@ -10,14 +10,18 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 
 import TauCeti.AlgebraicGeometry.AffineScheme.Factorization
 import TauCeti.AlgebraicGeometry.Cohomology.ProjectiveLine.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maps from the projective line to relatively affine schemes
 
-For an affine morphism `q : Y ⟶ S`, every `S`-map from `ℙ¹_S` to `Y`
-factors through `ℙ¹_S ⟶ S` via a unique section of `q`
-(`Scheme.Hom.existsUnique_section_of_projectiveLine`). The affine-base input is the
-global-sections isomorphism `projectiveLine.isIso_appTop_over`.
+For an affine morphism $`q : Y \longrightarrow S`, every $`S`-map from $`\mathbb{P}^1_S` to $`Y`
+factors through $`\mathbb{P}^1_S \longrightarrow S` via a unique section of $`q`
+({forward (full := AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_projectiveLine)}`Scheme.Hom.existsUnique_section_of_projectiveLine`).
+The affine-base input is the global-sections isomorphism
+{name (full := TauCeti.AlgebraicGeometry.projectiveLine.isIso_appTop_over)}`projectiveLine.isIso_appTop_over`.
 -/
 
 public section
@@ -33,8 +37,8 @@ namespace Scheme
 
 local notation "πℤ" => (projectiveLine (ULift ℤ) ↘ Spec (CommRingCat.of (ULift ℤ)))
 
-/-- A pullback of `ℙ¹_ℤ ⟶ Spec ℤ` to an affine scheme induces an isomorphism on
-global sections. -/
+/-- A pullback of $`\mathbb{P}^1_{\mathbb{Z}} \longrightarrow \operatorname{Spec} \mathbb{Z}` to an
+affine scheme induces an isomorphism on global sections. -/
 private theorem isIso_appTop_of_isPullback_projectiveLine
     {X S : AlgebraicGeometry.Scheme.{u}} [IsAffine S]
     {l : X ⟶ projectiveLine (ULift ℤ)} {p : X ⟶ S}
@@ -67,9 +71,10 @@ private theorem isIso_appTop_of_isPullback_projectiveLine
   have : IsIso e.hom.appTop := AlgebraicGeometry.Scheme.Γ.map_isIso e.hom.op
   exact IsIso.of_isIso_comp_left e.hom.appTop p.appTop
 
-/-- Every map over `S` from the relative projective line (the base change of `ℙ¹_ℤ`)
-to an affine `S`-scheme factors through a unique section of the target over `S`.
-The affine-local input is the degree-zero case of Stacks, Lemma 30.8.1 (01XT). -/
+/-- Every map over {lean}`S` from the relative projective line (the base change of
+$`\mathbb{P}^1_{\mathbb{Z}}`) to an affine {lean}`S`-scheme factors through a unique section of the
+target over {lean}`S`. The affine-local input is the degree-zero case of Stacks, Lemma 30.8.1
+(01XT). -/
 theorem _root_.AlgebraicGeometry.Scheme.Hom.existsUnique_section_of_projectiveLine
     {S Y : AlgebraicGeometry.Scheme.{u}}
     (q : Y ⟶ S) [IsAffineHom q]

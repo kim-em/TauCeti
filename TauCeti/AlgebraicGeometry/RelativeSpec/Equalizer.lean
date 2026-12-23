@@ -6,42 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SubalgebraPresheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative spectrum of an equalizer of quasi-coherent algebras
 
-Let `f g : A ⟶ B` be morphisms of quasi-coherent commutative `𝒪ₓ`-algebras on a scheme `X`.
-Over each open `U` of `X`, the sections of `A` on which `f` and `g` agree form a
-`Γ(X, U)`-subalgebra `CommMon.equalizerSections f g U` of `Γ(A.X, U)`, stable under restriction:
-a presheaf of subalgebras `CommMon.equalizerSubalgebraPresheaf f g`. Over a basic open
-`X.basicOpen r` of an affine open `U`, these sections are the localization away from `r` of the
-sections over `U`. Hence, exactly as for the relative spectrum `CommMon.relativeSpec` of a
-quasi-coherent algebra, the affine schemes `Spec` of these subalgebras glue to the relative
-spectrum `(CommMon.equalizerSubalgebraPresheaf f g).relativeSpec` of the equalizer, affine over
-`X` (`CommMon.SubalgebraPresheaf.relativeSpec`). The inclusions of the subalgebras glue to a
-morphism `(CommMon.equalizerSubalgebraPresheaf f g).relativeSpecπ` from `A.relativeSpec` over
-`X`, which coequalizes `CommMon.relativeSpecMap f` and `CommMon.relativeSpecMap g`.
+Let $`f g : A \longrightarrow B` be morphisms of quasi-coherent commutative
+$`\mathcal{O}_x`-algebras on a scheme $`X`. Over each open $`U` of $`X`, the sections of $`A` on
+which $`f` and $`g` agree form a $`\Gamma(X, U)`-subalgebra
+{forward_lean (ns := CategoryTheory.CommMon)}`CommMon.equalizerSections f g U` of $`\Gamma(A, U)`,
+stable under restriction: a presheaf of subalgebras
+{forward_lean (ns := CategoryTheory.CommMon)}`CommMon.equalizerSubalgebraPresheaf f g`. Over a basic
+open $`X_r` of an affine open $`U`, these sections are the localization away from $`r` of the
+sections over $`U`. Hence, exactly as for the relative spectrum
+{name (full := CategoryTheory.CommMon.relativeSpec)}`CommMon.relativeSpec` of a quasi-coherent
+algebra, the affine schemes $`\operatorname{Spec}` of these subalgebras glue to the relative
+spectrum of {forward}`CategoryTheory.CommMon.equalizerSubalgebraPresheaf` $`f` $`g`, the relative
+spectrum of the equalizer, affine over $`X`
+({name (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpec)}`CommMon.SubalgebraPresheaf.relativeSpec`).
+The inclusions of the subalgebras glue to a morphism
+{name}`CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecπ` of
+{forward}`CategoryTheory.CommMon.equalizerSubalgebraPresheaf` $`f` $`g` from
+{name}`CategoryTheory.CommMon.relativeSpec` of $`A` over $`X`, which coequalizes
+{name}`CategoryTheory.CommMon.relativeSpecMap` of $`f` and
+{name}`CategoryTheory.CommMon.relativeSpecMap` of $`g`.
 
-This is the quotient construction of faithfully flat descent: for a descent datum on a scheme
-affine over the cover, the candidate descended scheme is the relative spectrum of the functions on
-which the two pullbacks to the double overlap agree (`TauCeti.DescentDatum.descended`).
+This is the quotient construction of faithfully flat descent: for a descent datum on a scheme affine
+over the cover, the candidate descended scheme is the relative spectrum of the functions on which
+the two pullbacks to the double overlap agree
+({name (scope := "TauCeti.AlgebraicGeometry.Descent.AffineMorphism")}`TauCeti.DescentDatum.descended`).
 
 ## Main declarations
 
-* `CommMon.equalizerSubalgebraPresheaf f g`: the presheaf of subalgebras
-  `U ↦ CommMon.equalizerSections f g U` of the sections of `A`;
-* `CommMon.isLocalization_equalizerSections_basicOpen`: over basic opens of affine opens its
-  sections are localizations, so that it is coequifibered over the structure presheaf
-  (`CommMon.isCoequifibered_equalizerSubalgebraPresheaf`);
-* `CommMon.relativeSpecMap_equalizerSubalgebraPresheaf_relativeSpecπ`: the projection to the
-  relative spectrum of the equalizer coequalizes `CommMon.relativeSpecMap f` and
-  `CommMon.relativeSpecMap g`.
+* {forward_lean (ns := CategoryTheory.CommMon)}`CommMon.equalizerSubalgebraPresheaf f g`: the
+  presheaf of subalgebras $`U \mapsto \operatorname{equalizerSections}(f, g, U)` of the sections of
+  $`A`;
+* {forward (full := CategoryTheory.CommMon.isLocalization_equalizerSections_basicOpen)}`CommMon.isLocalization_equalizerSections_basicOpen`:
+  over basic opens of affine opens its sections are localizations, so that it is coequifibered over
+  the structure presheaf
+  ({forward (full := CategoryTheory.CommMon.isCoequifibered_equalizerSubalgebraPresheaf)}`CommMon.isCoequifibered_equalizerSubalgebraPresheaf`);
+* {forward (full := CategoryTheory.CommMon.relativeSpecMap_equalizerSubalgebraPresheaf_relativeSpecπ)}`CommMon.relativeSpecMap_equalizerSubalgebraPresheaf_relativeSpecπ`:
+  the projection to the relative spectrum of the equalizer coequalizes
+  {name}`CategoryTheory.CommMon.relativeSpecMap` of $`f` and
+  {name}`CategoryTheory.CommMon.relativeSpecMap` of $`g`.
 
 ## References
 
 * The Stacks Project, [Tag 01LL](https://stacks.math.columbia.edu/tag/01LL) (relative
   spectrum via gluing).
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé VIII, §1.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé VIII, §1.
 -/
 
 public section
@@ -59,8 +74,8 @@ variable {X : Scheme.{u}} {A B : CommMon X.Modules}
 
 variable (f g : A ⟶ B)
 
-/-- The `Γ(X, U)`-subalgebra of sections of `A` over `U` on which the algebra morphisms `f` and
-`g` agree. -/
+/-- The $`\Gamma(X, U)`-subalgebra of sections of {lean}`A` over {lean}`U` on which the algebra
+morphisms {lean}`f` and {lean}`g` agree. -/
 def equalizerSections (U : X.Opens) :
     Subalgebra Γ(X, U) Γ(A.X, U) :=
   AlgHom.equalizer (CommMon.sectionsAlgHom f U) (CommMon.sectionsAlgHom g U)
@@ -72,14 +87,14 @@ lemma mem_equalizerSections {U : X.Opens} {x : Γ(A.X, U)} :
       CommMon.sectionsAlgHom f U x = CommMon.sectionsAlgHom g U x :=
   Iff.rfl
 
-/-- Restriction of sections preserves the sections on which `f` and `g` agree. -/
+/-- Restriction of sections preserves the sections on which {lean}`f` and {lean}`g` agree. -/
 lemma restrictSections_mem_equalizerSections {U V : X.Opens}
     (i : V ⟶ U) {x : Γ(A.X, U)} (hx : x ∈ CommMon.equalizerSections f g U) :
     A.restrictSections i x ∈ CommMon.equalizerSections f g V := by
   rw [CommMon.mem_equalizerSections] at hx ⊢
   rw [CommMon.sectionsAlgHom_restrictSections, CommMon.sectionsAlgHom_restrictSections, hx]
 
-/-- The presheaf of subalgebras of sections of `A` on which `f` and `g` agree. -/
+/-- The presheaf of subalgebras of sections of {lean}`A` on which {lean}`f` and {lean}`g` agree. -/
 def equalizerSubalgebraPresheaf : A.SubalgebraPresheaf where
   sections := CommMon.equalizerSections f g
   restrictSections_mem i _ := CommMon.restrictSections_mem_equalizerSections f g i
@@ -89,8 +104,8 @@ lemma equalizerSubalgebraPresheaf_sections (U : X.Opens) :
     (CommMon.equalizerSubalgebraPresheaf f g).sections U = CommMon.equalizerSections f g U :=
   (rfl)
 
-/-- The image of `r` in the sections of `A` on which `f` and `g` agree over `X.basicOpen r` is a
-unit, because it is already a unit in `Γ(X, X.basicOpen r)`. -/
+/-- The image of {lean}`r` in the sections of {lean}`A` on which {lean}`f` and {lean}`g` agree over
+{lean}`X.basicOpen r` is a unit, because it is already a unit in {lean}`Γ(X, X.basicOpen r)`. -/
 private theorem isUnit_algebraMap_equalizerSections_basicOpen
     {U : X.Opens} (r : Γ(X, U)) :
     letI := ((A.restrictSections (homOfLE (X.basicOpen_le r))).restrict
@@ -113,9 +128,10 @@ private theorem isUnit_algebraMap_equalizerSections_basicOpen
   rw [this]
   exact (X.toRingedSpace.isUnit_res_basicOpen r).map _
 
-/-- Over the basic open `X.basicOpen r` of an affine open `U`, the sections of `A` on which `f`
-and `g` agree are the localization away from `r` of those over `U`. This is the counterpart of
-`CommMon.isLocalization_basicOpen` for the equalizer: localization is exact. -/
+/-- Over the basic open {lean}`X.basicOpen r` of an affine open {lean}`U`, the sections of {lean}`A`
+on which {lean}`f` and {lean}`g` agree are the localization away from {lean}`r` of those over
+{lean}`U`. This is the counterpart of {name}`CommMon.isLocalization_basicOpen` for the equalizer:
+localization is exact. -/
 theorem isLocalization_equalizerSections_basicOpen
     [A.X.IsQuasicoherent] [B.X.IsQuasicoherent] {U : X.Opens} (hU : IsAffineOpen U)
     (r : Γ(X, U)) :
@@ -173,15 +189,17 @@ theorem isLocalization_equalizerSections_basicOpen
     rw [Subalgebra.coe_mul, Subalgebra.coe_mul, ha]
     exact hn
 
-/-- On the affine opens of `X`, the presheaf of sections on which `f` and `g` agree is
-coequifibered over the structure presheaf: its sections over basic opens are localizations. -/
+/-- On the affine opens of {name}`X`, the presheaf of sections on which {lean}`f` and {lean}`g`
+agree is coequifibered over the structure presheaf: its sections over basic opens are localizations.
+-/
 instance isCoequifibered_equalizerSubalgebraPresheaf
     [A.X.IsQuasicoherent] [B.X.IsQuasicoherent] :
     (CommMon.equalizerSubalgebraPresheaf f g).IsCoequifibered :=
   .of_isLocalizationAway fun hU r ↦ CommMon.isLocalization_equalizerSections_basicOpen f g hU r
 
-/-- The morphism `Spec_X(A) ⟶ Spec_X(equalizer of f and g)` coequalizes the morphisms of
-relative spectra induced by `f` and `g`. -/
+/-- The morphism
+$`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(\text{equalizer of } f \text{ and } g)`
+coequalizes the morphisms of relative spectra induced by {lean}`f` and {lean}`g`. -/
 @[reassoc]
 lemma relativeSpecMap_equalizerSubalgebraPresheaf_relativeSpecπ
     [A.X.IsQuasicoherent] [B.X.IsQuasicoherent] :

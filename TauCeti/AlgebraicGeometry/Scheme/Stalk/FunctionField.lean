@@ -9,18 +9,23 @@ public import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 public import Mathlib.AlgebraicGeometry.Morphisms.FiniteType
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stalk subrings of the base function field
 
-Along a dominant morphism `p : Y ⟶ X` inducing an isomorphism on generic stalks,
-`stalkToBaseFunctionField` maps a stalk of `Y` to the generic stalk of `X`. Its image is
-`stalkSubringOver`. The map is injective when `Y` is integral. The image subrings compare under
-composition and under lifts from the spectrum of a local subring of the function field.
-For integral birational models we write elements of `K(X)` as fractions of stalk elements, and
-elements of a stalk of `Y` as ratios of images of the stalk of `X` below it.
-Transporting sections gives finite generation bounds for locally finite type morphisms.
-These subrings let us compare successive center stalks in a blowup tower inside one field.
+Along a dominant morphism $`p : Y \longrightarrow X` inducing an isomorphism on generic stalks,
+{forward (full := AlgebraicGeometry.Scheme.Hom.stalkToBaseFunctionField)}`stalkToBaseFunctionField`
+maps a stalk of $`Y` to the generic stalk of $`X`. Its image is
+{forward (full := AlgebraicGeometry.Scheme.Hom.stalkSubringOver)}`stalkSubringOver`. The map is
+injective when $`Y` is integral. The image subrings compare under composition and under lifts from
+the spectrum of a local subring of the function field. For integral birational models we write
+elements of $`K(X)` as fractions of stalk elements, and elements of a stalk of $`Y` as ratios of
+images of the stalk of $`X` below it. Transporting sections gives finite generation bounds for
+locally finite type morphisms. These subrings let us compare successive center stalks in a blowup
+tower inside one field.
 -/
 
 public section
@@ -33,9 +38,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y Z : Scheme.{u}} [IrreducibleSpace X]
 
-/-- The ring homomorphism from `𝒪_{Y,y}` into the generic stalk of the irreducible base `X`, along a
-dominant morphism `p : Y ⟶ X` inducing an isomorphism on generic stalks.
-It is injective when `Y` is integral. -/
+/-- The ring homomorphism from $`\mathcal{O}_{Y,y}` into the generic stalk of the irreducible base
+{lean}`X`, along a dominant morphism $`p : Y \longrightarrow X` inducing an isomorphism on generic
+stalks. It is injective when {lean}`Y` is integral. -/
 noncomputable def stalkToBaseFunctionField [IrreducibleSpace Y] (p : Y ⟶ X) [IsDominant p]
     [IsIso p.functionFieldMap] (y : Y) : Y.presheaf.stalk y →+* X.functionField :=
   (CommRingCat.ofHom (algebraMap (Y.presheaf.stalk y) Y.functionField) ≫ inv p.functionFieldMap).hom
@@ -47,13 +52,14 @@ theorem stalkToBaseFunctionField_apply [IrreducibleSpace Y] (p : Y ⟶ X) [IsDom
       (inv p.functionFieldMap).hom (algebraMap (Y.presheaf.stalk y) Y.functionField a) := by
   rw [stalkToBaseFunctionField, CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom]
 
-/-- For integral `Y`, transport to the base function field is injective on each stalk. -/
+/-- For integral {lean}`Y`, transport to the base function field is injective on each stalk. -/
 theorem stalkToBaseFunctionField_injective [IsIntegral Y] (p : Y ⟶ X) [IsDominant p]
     [IsIso p.functionFieldMap] (y : Y) : Function.Injective (stalkToBaseFunctionField p y) :=
   (ConcreteCategory.bijective_of_isIso (inv p.functionFieldMap)).injective.comp
     (IsFractionRing.injective (Y.presheaf.stalk y) Y.functionField)
 
-/-- The image of `𝒪_{Y,y}` in `X.functionField` under `stalkToBaseFunctionField p y`. -/
+/-- The image of $`\mathcal{O}_{Y,y}` in {lean}`X.functionField` under
+{lean}`stalkToBaseFunctionField p y`. -/
 noncomputable def stalkSubringOver [IrreducibleSpace Y] (p : Y ⟶ X) [IsDominant p]
     [IsIso p.functionFieldMap] (y : Y) : Subring X.functionField :=
   (stalkToBaseFunctionField p y).range
@@ -109,7 +115,8 @@ theorem stalkToBaseFunctionField_mem_stalkSubringOver [IrreducibleSpace Y] (p : 
     p.stalkToBaseFunctionField y a ∈ p.stalkSubringOver y :=
   p.mem_stalkSubringOver_iff.mpr ⟨a, rfl⟩
 
-/-- Compatibility of `stalkSubringOver` with composition along `q : Z ⟶ Y` sending `z ↦ y`. -/
+/-- Compatibility of {name}`stalkSubringOver` with composition along $`q : Z \longrightarrow Y`
+sending $`z \mapsto y`. -/
 theorem stalkSubringOver_le_comp [IrreducibleSpace Y] [IrreducibleSpace Z] (p : Y ⟶ X)
     [IsDominant p] [IsIso p.functionFieldMap] (q : Z ⟶ Y) [IsDominant q] [IsIso q.functionFieldMap]
     {z : Z} {y : Y} (hqz : q z = y) : stalkSubringOver p y ≤ stalkSubringOver (q ≫ p) z := by
@@ -136,7 +143,8 @@ variable [IrreducibleSpace Y] (p : Y ⟶ X) [IsDominant p] [IsIso p.functionFiel
   (hl : Spec.map (CommRingCat.ofHom (algebraMap V X.functionField)) ≫ l = fromBaseFunctionField p)
 
 include hl in
-/-- Along a valuative lift `l : Spec V ⟶ Y`, the stalk at the center maps into `V`. -/
+/-- Along a valuative lift $`l : \operatorname{Spec} V \longrightarrow Y`, the stalk at the center
+maps into {lean}`V`. -/
 theorem stalkSubringOver_le_of_lift :
     stalkSubringOver p (l (closedPoint (CommRingCat.of V))) ≤ V := by
   rintro _ ⟨a, rfl⟩
@@ -147,7 +155,8 @@ theorem stalkSubringOver_le_of_lift :
   exact v.property
 
 include hl in
-/-- Units in `V` lying in `stalkSubringOver` at the center are units in `stalkSubringOver`. -/
+/-- Units in {lean}`V` lying in {name}`stalkSubringOver` at the center are units in
+{name}`stalkSubringOver`. -/
 theorem inv_mem_stalkSubringOver_of_isUnit {x : X.functionField}
     (hx : x ∈ stalkSubringOver p (l (closedPoint (CommRingCat.of V))))
     (hunit : IsUnit (⟨x, stalkSubringOver_le_of_lift p l hl hx⟩ : V)) :
@@ -164,7 +173,8 @@ theorem inv_mem_stalkSubringOver_of_isUnit {x : X.functionField}
   exact ⟨(u⁻¹ : _), (inv_eq_of_mul_eq_one_right (by rw [← map_mul, ← hu, u.mul_inv, map_one])).symm⟩
 
 include hl in
-/-- When `V ≠ ⊤`, the stalk at the center of `l : Spec V ⟶ Y` has positive Krull dimension. -/
+/-- When $`V \ne \top`, the stalk at the center of $`l : \operatorname{Spec} V \longrightarrow Y`
+has positive Krull dimension. -/
 theorem ringKrullDim_pos_of_lift (hV : V ≠ ⊤) :
     0 < ringKrullDim (Y.presheaf.stalk (l (closedPoint (CommRingCat.of V)))) := by
   by_contra h
@@ -216,7 +226,7 @@ section FiniteType
 variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
   (f : Y ⟶ X) [IsDominant f] [IsIso f.functionFieldMap]
 
-/-- The image of any local ring of a birational model has fraction field `K(X)`. -/
+/-- The image of any local ring of a birational model has fraction field $`K(X)`. -/
 theorem exists_eq_div_stalkSubringOver (p : Y ⟶ X) [IsDominant p]
     [IsIso p.functionFieldMap] (y : Y) (x : X.functionField) :
     ∃ a ∈ p.stalkSubringOver y, ∃ b ∈ p.stalkSubringOver y, b ≠ 0 ∧ x = a / b := by
@@ -230,9 +240,10 @@ theorem exists_eq_div_stalkSubringOver (p : Y ⟶ X) [IsDominant p]
       ← p.functionFieldEquiv_symm_apply, ← p.functionFieldEquiv_symm_apply,
       ← map_div₀, hab, RingEquiv.symm_apply_apply]
 
-/-- Along a birational morphism of integral schemes, every element `u` of a local ring `𝒪_{Y,y}`
-is a ratio of images of the local ring `𝒪_{X,p y}`: `p^* a = u * p^* b` with `p^* b ≠ 0`, since
-both rings have fraction field `K(X) ≅ K(Y)`. -/
+/-- Along a birational morphism of integral schemes, every element {lean}`u` of a local ring
+$`\mathcal{O}_{Y,y}` is a ratio of images of the local ring $`\mathcal{O}_{X,p y}`:
+$`p^* a = u \cdot p^* b` with $`p^* b \neq 0`, since both rings have fraction field
+$`K(X) \cong K(Y)`. -/
 theorem exists_stalkMap_eq_mul_of_isIso_functionFieldMap (p : Y ⟶ X) [IsDominant p]
     [IsIso p.functionFieldMap] (y : Y) (u : Y.presheaf.stalk y) :
     ∃ a b : X.presheaf.stalk (p y), p.stalkMap y a = u * p.stalkMap y b ∧ p.stalkMap y b ≠ 0 := by
@@ -266,7 +277,7 @@ theorem stalkToBaseFunctionField_germ {η : Y} {W : Y.Opens} [Nonempty W]
     sectionToBaseFunctionField_apply]
 
 /-- The image of an affine chart lies in the subring generated by the base stalk
-at `f η` and finitely many elements of the chart image. -/
+at {lean}`f η` and finitely many elements of the chart image. -/
 theorem exists_finset_range_le_closure_of_locallyOfFiniteType [LocallyOfFiniteType f] {η : Y}
     {U : X.Opens} (hU : IsAffineOpen U) (hηU : f η ∈ U) {W : Y.Opens} (hW : IsAffineOpen W)
     (hηW : η ∈ W) (hWU : W ≤ f ⁻¹ᵁ U) :

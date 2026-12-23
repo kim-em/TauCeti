@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.ClosedImmersion.Basic
 public import Mathlib.Topology.Connected.LocallyConnected
 public import TauCeti.Topology.ConnectedComponents
 
+set_option doc.verso true
+
 /-!
 # Connected components as open subschemes
 
@@ -17,7 +19,7 @@ open-subscheme structure, so that its inclusion is both an open and a closed imm
 This keeps the scheme structure on each component, including nilpotents, rather than giving
 the closed set its reduced induced structure.
 
-Components indexed by the quotient `ConnectedComponents X` carry the same open-subscheme
+Components indexed by the quotient {name}`ConnectedComponents` of $`X` carry the same open-subscheme
 structure and connectedness and closed-immersion instances.
 
 ## References

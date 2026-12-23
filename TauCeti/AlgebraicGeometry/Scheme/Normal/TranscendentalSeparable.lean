@@ -7,16 +7,19 @@ module
 
 public import TauCeti.AlgebraicGeometry.Scheme.Normal
 import TauCeti.RingTheory.Normal.TranscendentalSeparable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal schemes under separable base field extension
 
-For a field `k`, a normal `k`-scheme `X` and a separable field extension `K / k` in the sense of
-`Algebra.IsTranscendentalSeparable` (not necessarily algebraic or finitely generated), the base
-change `X ×_{Spec k} Spec K` is normal
-(`TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_isTranscendentalSeparable`). No finiteness
-or Noetherian hypothesis is made on `X` or `K / k`. This generalizes the finitely generated case
-`TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_isSeparablyGenerated`.
+For a field $`k`, a normal $`k`-scheme $`X` and a separable field extension $`K / k` in the sense of
+{name}`Algebra.IsTranscendentalSeparable` (not necessarily algebraic or finitely generated), the
+base change $`X \times_{\operatorname{Spec} k} \operatorname{Spec} K` is normal
+({forward}`TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_isTranscendentalSeparable`). No
+finiteness or Noetherian hypothesis is made on $`X` or $`K / k`. This generalizes the finitely
+generated case {name}`TauCeti.AlgebraicGeometry.isNormalScheme_pullback_of_isSeparablyGenerated`.
 
 ## References
 
@@ -33,10 +36,11 @@ open _root_.AlgebraicGeometry
 
 universe u
 
-/-- **Base change along a separable field extension preserves normal schemes**: for a field `k`,
-a normal `k`-scheme `X` and a separable field extension `K / k`
-(`Algebra.IsTranscendentalSeparable`), the scheme `X ×_{Spec k} Spec K` is normal. Stacks,
-Lemma 33.10.6 (0C3M). -/
+/-- *Base change along a separable field extension preserves normal schemes*: for a field {lean}`k`,
+a normal {lean}`k`-scheme {lean}`X` and a separable field extension $`K / k`
+({name}`Algebra.IsTranscendentalSeparable`), the scheme
+$`X \times_{\operatorname{Spec} k} \operatorname{Spec} K` is normal. Stacks, Lemma 33.10.6 (0C3M).
+-/
 theorem isNormalScheme_pullback_of_isTranscendentalSeparable {X : Scheme.{u}} {k K : Type u}
     [Field k] [Field K] [Algebra k K] [Algebra.IsTranscendentalSeparable k K]
     (f : X ⟶ Spec (.of k)) [IsNormalScheme X] :

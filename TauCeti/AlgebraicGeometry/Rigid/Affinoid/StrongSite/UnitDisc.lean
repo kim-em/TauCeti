@@ -15,38 +15,46 @@ import TauCeti.RingTheory.Affinoid.MaximumModulus
 import TauCeti.RingTheory.Algebraic.Basic
 import TauCeti.RingTheory.MvPowerSeries.TateAlgebra.Eval
 
+set_option doc.verso true
+
 /-!
 # Strict sublevel opens and the unit-disc checks for the strong affinoid G-topology
 
-For any element `f` of an affinoid `K`-algebra `A`, the strict sublevel locus
-`{x ∈ Sp A : |f(x)| < 1}` is strong-admissible: for `0 < ‖ϖ‖ < 1`, it is exhausted by the rational
-subdomains `R(fⁿ / ϖ) = {|f|ⁿ ≤ ‖ϖ‖}` (`n ≥ 1`), and the maximum modulus principle refines every
-affinoid test map into `{|f| < 1}` through a single stage. Specialising to `K⟨X⟩` gives the two
-checks of [BGR, §§9.1.2, 9.1.4]: `{|X| < 1}` is strong-admissible, whereas `{openUnitDisc,
-unitCircle}` covers `Sp K⟨X⟩` set-theoretically without being strong-admissible.
+For any element $`f` of an affinoid $`K`-algebra $`A`, the strict sublevel locus
+$`\{x \in \operatorname{Sp} A : |f(x)| < 1\}` is strong-admissible: for $`0 < \|\varpi\| < 1`,
+it is exhausted by the rational subdomains $`R(f^n / \varpi) = \{|f|^n \le \|\varpi\|\}`
+($`n \ge 1`), and the maximum modulus principle refines every affinoid test map into
+$`\{|f| < 1\}` through a single stage. Specialising to $`K\langle X\rangle` gives the two checks
+of \[BGR, §§9.1.2, 9.1.4\]: $`\{|X| < 1\}` is strong-admissible, whereas the pair
+{forward}`TauCeti.MvPowerSeries.openUnitDisc`, {forward}`TauCeti.MvPowerSeries.unitCircle`
+covers $`\operatorname{Sp} K\langle X\rangle` set-theoretically without being strong-admissible.
 
 ## Main definitions
 
-* `TauCeti.StrongAdmissibleOpen.ltOne`: the strict sublevel open `{x ∈ Sp A : |f(x)| < 1}`.
-* `TauCeti.MvPowerSeries.openUnitDisc`, `TauCeti.MvPowerSeries.closedSubdisc`,
-  `TauCeti.MvPowerSeries.closedUnitDiscAnnulus`, and `TauCeti.MvPowerSeries.unitCircle`:
+* {forward}`TauCeti.StrongAdmissibleOpen.ltOne`: the strict sublevel open
+  $`\{x \in \operatorname{Sp} A : |f(x)| < 1\}`.
+* {forward}`TauCeti.MvPowerSeries.openUnitDisc`, {forward}`TauCeti.MvPowerSeries.closedSubdisc`,
+  {forward}`TauCeti.MvPowerSeries.closedUnitDiscAnnulus`, and
+  {forward}`TauCeti.MvPowerSeries.unitCircle`:
   the open unit disc, closed subdiscs, closed annuli, and the unit circle.
 
 ## Main results
 
-* `TauCeti.MvPowerSeries.closedSubdisc_union_closedUnitDiscAnnulus` and
-  `TauCeti.MvPowerSeries.closedSubdisc_inter_closedUnitDiscAnnulus`: the rational subdisc and
-  annulus cover the closed unit disc and meet on the circle at their common radius. The annulus uses
-  `TauCeti.AffinoidSubdomain.closedSuperlevel` for the coordinate `X`.
-* `TauCeti.StrongAdmissibleOpen.covers_ltOne_closedSublevelPow` and
-  `TauCeti.MvPowerSeries.covers_openUnitDisc_closedSubdisc`: strong exhaustion by `{|f|ⁿ ≤ ‖ϖ‖}`.
-* `TauCeti.MvPowerSeries.exists_pointNorm_X_pow_eq_norm`,
-  `TauCeti.MvPowerSeries.openUnitDisc_union_unitCircle`, and
-  `TauCeti.MvPowerSeries.not_covers_openUnitDisc_unitCircle`: set cover vs. non-admissibility.
+* {forward}`TauCeti.MvPowerSeries.closedSubdisc_union_closedUnitDiscAnnulus` and
+  {forward}`TauCeti.MvPowerSeries.closedSubdisc_inter_closedUnitDiscAnnulus`: the rational subdisc
+  and annulus cover the closed unit disc and meet on the circle at their common radius. The annulus
+  uses {name}`TauCeti.AffinoidSubdomain.closedSuperlevel` for the coordinate $`X`.
+* {forward}`TauCeti.StrongAdmissibleOpen.covers_ltOne_closedSublevelPow` and
+  {forward}`TauCeti.MvPowerSeries.covers_openUnitDisc_closedSubdisc`: strong exhaustion by
+  $`\{|f|^n \le \|\varpi\|\}`.
+* {forward}`TauCeti.MvPowerSeries.exists_pointNorm_X_pow_eq_norm`,
+  {forward}`TauCeti.MvPowerSeries.openUnitDisc_union_unitCircle`, and
+  {forward}`TauCeti.MvPowerSeries.not_covers_openUnitDisc_unitCircle`: set cover vs.
+  non-admissibility.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
   Ch. 7 and §§9.1.2, 9.1.4.
 -/
 
@@ -64,8 +72,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   {A : Type u} [CommRing A] [Algebra K A]
 
 omit [IsUltrametricDist K] [CompleteSpace K] in
-/-- For any `0 < ‖ϖ‖ < 1`, the strict sublevel locus `{|f| < 1}` is the union over `n ≥ 1` of the
-closed sublevel sets `{|f|ⁿ ≤ ‖ϖ‖}`. -/
+/-- For any $`0 < \|\varpi\| < 1`, the strict sublevel locus $`\{|f| < 1\}` is the union over
+$`n \ge 1` of the closed sublevel sets $`\{|f|^n \le \|\varpi\|\}`. -/
 theorem ltOne_eq_biUnion_closedSublevelPow (f : A) {ϖ : K} (hϖ₀ : 0 < ‖ϖ‖) (hϖ₁ : ‖ϖ‖ < 1) :
     {x : MaximalSpectrum A | pointNorm K x f < 1} =
       ⋃ n ∈ {n : ℕ | 1 ≤ n}, {x : MaximalSpectrum A | pointNorm K x f ^ n ≤ ‖ϖ‖} := by
@@ -76,8 +84,8 @@ theorem ltOne_eq_biUnion_closedSublevelPow (f : A) {ϖ : K} (hϖ₀ : 0 < ‖ϖ�
   exact ⟨m + 1, Nat.succ_pos m,
     (pow_le_pow_of_le_one (pointNorm_nonneg f) hx.le (Nat.le_succ m)).trans hm.le⟩
 
-/-- For any `0 < ‖ϖ‖`, the family of closed sublevel sets `{|f|ⁿ ≤ ‖ϖ‖}` (`n ≥ 1`) is affinoid-test
-refined on `{|f| < 1}`. -/
+/-- For any $`0 < \|\varpi\|`, the family of closed sublevel sets $`\{|f|^n \le \|\varpi\|\}`
+($`n \ge 1`) is affinoid-test refined on $`\{|f| < 1\}`. -/
 theorem isAffinoidTestRefined_ltOne (f : A) {ϖ : K} (hϖ₀ : 0 < ‖ϖ‖) :
     IsAffinoidTestRefined K {x : MaximalSpectrum A | pointNorm K x f < 1}
       ((fun n : ℕ ↦ {x : MaximalSpectrum A | pointNorm K x f ^ n ≤ ‖ϖ‖}) '' {n : ℕ | 1 ≤ n}) := by
@@ -96,7 +104,8 @@ theorem isAffinoidTestRefined_ltOne (f : A) {ϖ : K} (hϖ₀ : 0 < ‖ϖ‖) :
 
 namespace StrongAdmissibleOpen
 
-/-- The strict sublevel locus `{x ∈ Sp A : |f(x)| < 1}` as a strong-admissible open of `Sp A`. -/
+/-- The strict sublevel locus $`\{x \in \operatorname{Sp} A : |f(x)| < 1\}` as a strong-admissible
+open of $`\operatorname{Sp} A`. -/
 noncomputable def ltOne (hA : IsAffinoidAlgebra K A) (f : A) : StrongAdmissibleOpen K A :=
   let hϖ := NormedField.exists_norm_lt_one K
   have hϖ₀ : 0 < ‖hϖ.choose‖ := hϖ.choose_spec.1
@@ -115,8 +124,8 @@ theorem coe_ltOne (hA : IsAffinoidAlgebra K A) (f : A) :
 theorem mem_ltOne (hA : IsAffinoidAlgebra K A) (f : A) (x : MaximalSpectrum A) :
     x ∈ ltOne hA f ↔ pointNorm K x f < 1 := Iff.rfl
 
-/-- For any `0 < ‖ϖ‖ < 1`, the rational subdomains `{|f|ⁿ ≤ ‖ϖ‖}` (`n ≥ 1`) form a
-strong-admissible cover of `{|f| < 1}`. -/
+/-- For any $`0 < \|\varpi\| < 1`, the rational subdomains $`\{|f|^n \le \|\varpi\|\}` ($`n \ge 1`)
+form a strong-admissible cover of $`\{|f| < 1\}`. -/
 theorem covers_ltOne_closedSublevelPow [hA : Fact (IsAffinoidAlgebra K A)] (f : A) {ϖ : K}
     (hϖ₀ : 0 < ‖ϖ‖) (hϖ₁ : ‖ϖ‖ < 1) :
     (strongGTopology (K := K) (A := A)).Covers (ltOne hA.out f)
@@ -145,10 +154,11 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 local notation "T₁" => IsRestricted.subring (R := K) (fun _ : Fin 1 ↦ 1)
 
-/-- The coordinate variable `X₀` of the one-variable Tate algebra `K⟨X⟩`. -/
+/-- The coordinate variable $`X_0` of the one-variable Tate algebra $`K\langle X\rangle`. -/
 noncomputable def unitDiscCoord : T₁ := ⟨X 0, isRestricted_X _ 0⟩
 
-/-- The open unit disc `{x ∈ Sp K⟨X⟩ : |X(x)| < 1}` as a strong-admissible open of `Sp K⟨X⟩`. -/
+/-- The open unit disc $`\{x \in \operatorname{Sp} K\langle X\rangle : |X(x)| < 1\}` as a
+strong-admissible open of $`\operatorname{Sp} K\langle X\rangle`. -/
 noncomputable def openUnitDisc : StrongAdmissibleOpen K T₁ :=
   StrongAdmissibleOpen.ltOne isAffinoidAlgebra_tate unitDiscCoord
 
@@ -157,8 +167,8 @@ theorem coe_openUnitDisc :
     (openUnitDisc (K := K) : Set (MaximalSpectrum T₁)) =
       {x | pointNorm K x unitDiscCoord < 1} := (rfl)
 
-/-- The closed subdisc `{x ∈ Sp K⟨X⟩ : |X(x)|ⁿ ≤ ‖ϖ‖}` (`ϖ ≠ 0`) as a rational affinoid subdomain
-of `Sp K⟨X⟩`. -/
+/-- The closed subdisc $`\{x \in \operatorname{Sp} K\langle X\rangle : |X(x)|^n \le \|\varpi\|\}`
+($`\varpi \ne 0`) as a rational affinoid subdomain of $`\operatorname{Sp} K\langle X\rangle`. -/
 noncomputable def closedSubdisc {ϖ : K} (hϖ : ϖ ≠ 0) (n : ℕ) : AffinoidSubdomain K T₁ :=
   AffinoidSubdomain.closedSublevelPow isAffinoidAlgebra_tate unitDiscCoord hϖ n
 
@@ -168,7 +178,8 @@ theorem coe_closedSubdisc {ϖ : K} (hϖ : ϖ ≠ 0) (n : ℕ) :
       {x | pointNorm K x unitDiscCoord ^ n ≤ ‖ϖ‖} :=
   AffinoidSubdomain.coe_closedSublevelPow _ _ hϖ n
 
-/-- The unit circle `{x ∈ Sp K⟨X⟩ : |X(x)| = 1}` as a Laurent affinoid subdomain of `Sp K⟨X⟩`. -/
+/-- The unit circle $`\{x \in \operatorname{Sp} K\langle X\rangle : |X(x)| = 1\}` as a Laurent
+affinoid subdomain of $`\operatorname{Sp} K\langle X\rangle`. -/
 noncomputable def unitCircle : AffinoidSubdomain K T₁ :=
   AffinoidSubdomain.eqOne isAffinoidAlgebra_tate unitDiscCoord
 
@@ -178,25 +189,26 @@ theorem coe_unitCircle :
       {x | pointNorm K x unitDiscCoord = 1} :=
   AffinoidSubdomain.coe_eqOne _ _
 
-/-- For any `0 < ‖ϖ‖ < 1`, the closed subdiscs `{|X|ⁿ ≤ ‖ϖ‖}` (`n ≥ 1`) form a strong-admissible
-cover of the open unit disc in `Sp K⟨X⟩` [BGR, §9.1.4]. -/
+/-- For any $`0 < \|\varpi\| < 1`, the closed subdiscs $`\{|X|^n \le \|\varpi\|\}` ($`n \ge 1`) form
+a strong-admissible cover of the open unit disc in $`\operatorname{Sp} K\langle X\rangle` \[BGR,
+§9.1.4\]. -/
 theorem covers_openUnitDisc_closedSubdisc {ϖ : K} (hϖ₀ : 0 < ‖ϖ‖) (hϖ₁ : ‖ϖ‖ < 1) :
     (StrongAdmissibleOpen.strongGTopology (K := K) (A := T₁)).Covers openUnitDisc
       ((fun n : ℕ ↦ (closedSubdisc (norm_pos_iff.mp hϖ₀) n).toStrongAdmissibleOpen) ''
         {n : ℕ | 1 ≤ n}) :=
   StrongAdmissibleOpen.covers_ltOne_closedSublevelPow unitDiscCoord hϖ₀ hϖ₁
 
-/-- Every classical point of `Sp K⟨X⟩` satisfies `|X(x)| ≤ 1`. -/
+/-- Every classical point of $`\operatorname{Sp} K\langle X\rangle` satisfies $`|X(x)| \le 1`. -/
 theorem pointNorm_unitDiscCoord_le_one (x : MaximalSpectrum T₁) :
     pointNorm K x unitDiscCoord ≤ 1 :=
   isAffinoidAlgebra_tate.isPowerBounded_iff_forall_pointNorm_le_one.mp (isPowerBounded_X 0) x
 
-/-- The closed annulus with inner radius `‖ϖ‖` in the unit disc, represented by the rational
-domain `R(ϖ / X)` for `ϖ ≠ 0`. -/
+/-- The closed annulus with inner radius $`\|\varpi\|` in the unit disc, represented by the rational
+domain $`R(\varpi / X)` for $`\varpi \ne 0`. -/
 noncomputable def closedUnitDiscAnnulus {ϖ : K} (hϖ : ϖ ≠ 0) : AffinoidSubdomain K T₁ :=
   AffinoidSubdomain.closedSuperlevel isAffinoidAlgebra_tate unitDiscCoord hϖ
 
-/-- The classical points of `closedUnitDiscAnnulus hϖ` satisfy `‖ϖ‖ ≤ |X| ≤ 1`. -/
+/-- The classical points of {lean}`closedUnitDiscAnnulus hϖ` satisfy $`\|\varpi\| \le |X| \le 1`. -/
 @[simp]
 theorem coe_closedUnitDiscAnnulus {ϖ : K} (hϖ : ϖ ≠ 0) :
     (closedUnitDiscAnnulus hϖ : Set (MaximalSpectrum T₁)) =
@@ -205,8 +217,8 @@ theorem coe_closedUnitDiscAnnulus {ϖ : K} (hϖ : ϖ ≠ 0) :
   ext x
   exact ⟨fun hx ↦ ⟨hx, pointNorm_unitDiscCoord_le_one x⟩, And.left⟩
 
-/-- The rational subdisc `|X| ≤ ‖ϖ‖` and annulus `‖ϖ‖ ≤ |X| ≤ 1` cover the closed unit disc
-for any nonzero radius parameter `ϖ` [BGR, Ch. 7]. -/
+/-- The rational subdisc $`|X| \le \|\varpi\|` and annulus $`\|\varpi\| \le |X| \le 1` cover the
+closed unit disc for any nonzero radius parameter {lean}`ϖ` \[BGR, Ch. 7\]. -/
 theorem closedSubdisc_union_closedUnitDiscAnnulus {ϖ : K} (hϖ : ϖ ≠ 0) :
     (closedSubdisc hϖ 1 : Set (MaximalSpectrum T₁)) ∪
       (closedUnitDiscAnnulus hϖ : Set (MaximalSpectrum T₁)) = Set.univ :=
@@ -214,7 +226,7 @@ theorem closedSubdisc_union_closedUnitDiscAnnulus {ϖ : K} (hϖ : ϖ ≠ 0) :
     isAffinoidAlgebra_tate unitDiscCoord hϖ
 
 /-- The rational subdisc and annulus at a common nonzero radius meet on the circle
-`|X| = ‖ϖ‖` [BGR, Ch. 7]. -/
+$`|X| = \|\varpi\|` \[BGR, Ch. 7\]. -/
 theorem closedSubdisc_inter_closedUnitDiscAnnulus {ϖ : K} (hϖ : ϖ ≠ 0) :
     (closedSubdisc hϖ 1 : Set (MaximalSpectrum T₁)) ∩
       (closedUnitDiscAnnulus hϖ : Set (MaximalSpectrum T₁)) =
@@ -222,21 +234,24 @@ theorem closedSubdisc_inter_closedUnitDiscAnnulus {ϖ : K} (hϖ : ϖ ≠ 0) :
   AffinoidSubdomain.closedSublevelPow_one_inter_closedSuperlevel
     isAffinoidAlgebra_tate unitDiscCoord hϖ
 
-/-- The open unit disc and the unit circle are disjoint in `Sp K⟨X⟩`. -/
+/-- The open unit disc and the unit circle are disjoint in $`\operatorname{Sp} K\langle X\rangle`.
+-/
 theorem disjoint_openUnitDisc_unitCircle :
     Disjoint (openUnitDisc (K := K) : Set (MaximalSpectrum T₁))
       (unitCircle (K := K) : Set (MaximalSpectrum T₁)) :=
   Set.disjoint_left.mpr fun _ hxlt hxeq ↦ by
     rw [coe_openUnitDisc] at hxlt; rw [coe_unitCircle] at hxeq; exact hxlt.ne hxeq
 
-/-- The open unit disc and the unit circle cover `Sp K⟨X⟩` set-theoretically. -/
+/-- The open unit disc and the unit circle cover $`\operatorname{Sp} K\langle X\rangle`
+set-theoretically. -/
 theorem openUnitDisc_union_unitCircle :
     (openUnitDisc (K := K) : Set (MaximalSpectrum T₁)) ∪
       (unitCircle (K := K) : Set (MaximalSpectrum T₁)) = Set.univ := by
   ext x; simp [lt_or_eq_of_le (pointNorm_unitDiscCoord_le_one x)]
 
-/-- For any `ϖ : K` with `‖ϖ‖ ≤ 1` and `n ≥ 1`, the closed unit disc `Sp K⟨X⟩` contains a classical
-point `x` at which `|X(x)|ⁿ = ‖ϖ‖`. -/
+/-- For any $`\varpi : K` with $`\|\varpi\| \le 1` and $`n \ge 1`, the closed unit disc
+$`\operatorname{Sp} K\langle X\rangle` contains a classical point $`x` at which
+$`|X(x)|^n = \|\varpi\|`. -/
 theorem exists_pointNorm_X_pow_eq_norm {ϖ : K} (hϖ : ‖ϖ‖ ≤ 1) {n : ℕ} (hn : 1 ≤ n) :
     ∃ x : MaximalSpectrum T₁, pointNorm K x unitDiscCoord ^ n = ‖ϖ‖ := by
   let g : K[X] := Polynomial.X ^ n - Polynomial.C ϖ
@@ -289,8 +304,9 @@ private theorem exists_lt_one_forall_pointNorm_le (R' : Finset (AffinoidSubdomai
       unitDiscCoord (supSeminorm_nonneg _)).mp le_rfl x hx).trans
       (Finset.le_max' S _ (Finset.mem_union_left _ (Finset.mem_image_of_mem _ hW)))
 
-/-- Although `{openUnitDisc, unitCircle}` covers `Sp K⟨X⟩` as sets, it is **not** an admissible
-cover in `strongGTopology` [BGR, §9.1.2]. -/
+/-- Although the pair {name}`openUnitDisc`, {name}`unitCircle` covers
+$`\operatorname{Sp} K\langle X\rangle` as sets, it is *not* an admissible cover in
+{name (full := TauCeti.StrongAdmissibleOpen.strongGTopology)}`strongGTopology` \[BGR, §9.1.2\]. -/
 theorem not_covers_openUnitDisc_unitCircle :
     ¬ (StrongAdmissibleOpen.strongGTopology (K := K) (A := T₁)).Covers ⊤
       {openUnitDisc, unitCircle.toStrongAdmissibleOpen} := by

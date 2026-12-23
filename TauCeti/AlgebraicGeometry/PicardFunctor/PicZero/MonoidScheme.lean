@@ -8,55 +8,64 @@ module
 public import TauCeti.AlgebraicGeometry.GroupScheme.Mumford.BaseChange
 public import TauCeti.AlgebraicGeometry.PicardFunctor.BaseChange
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The translation-invariant rigidified Picard functor of a monoid scheme
 
-Let `G` be a monoid scheme over `S`, rigidified along its unit section `e`. For a scheme `T` over
-`S`, the rigidified Picard functor sends `T` to the group of classes of line bundles on
-`G_T = T ×_S G` rigidified along `e_T`. This file defines its subfunctor `Pic⁰`: a rigidified
-class `ξ` lies in `Pic⁰(T)` when, for every point `t : Spec Ω ⟶ T` with values in an algebraically
-closed field, the restriction `ξ_t` of `ξ` to the geometric fibre `G_t = Spec Ω ×_S G` has trivial
-normalized Mumford class `m^*ξ_t ⊗ p₁^*ξ_t⁻¹ ⊗ p₂^*ξ_t⁻¹ ⊗ π^*e^*ξ_t` on `G_t ×_Ω G_t`.
-Restricting this class to `G_t × {x}` shows that such `ξ_t` is invariant under translation by every
-`Ω`-point `x` of `G_t`, `t_x^*ξ_t ≅ ξ_t`; for an abelian variety the converse is the seesaw
-theorem. No condition is imposed on `ξ` over `T` beyond its geometric fibres, so infinitesimal
-deformations of trivial classes over nonreduced `T` are kept.
+Let $`G` be a monoid scheme over $`S`, rigidified along its unit section $`e`. For a scheme $`T`
+over $`S`, the rigidified Picard functor sends $`T` to the group of classes of line bundles on
+$`G_T = T \times_S G` rigidified along $`e_T`. This file defines its subfunctor
+$`\operatorname{Pic}^0`: a rigidified class $`\xi` lies in $`\operatorname{Pic}^0(T)` when, for
+every point $`t : \operatorname{Spec} \Omega \longrightarrow T` with values in an algebraically
+closed field, the restriction $`\xi_t` of $`\xi` to the geometric fibre
+$`G_t = \operatorname{Spec} \Omega \times_S G` has trivial normalized Mumford class
+$`m^*\xi_t \otimes p_1^*\xi_t^{-1} \otimes p_2^*\xi_t^{-1} \otimes \pi^*e^*\xi_t` on
+$`G_t \times_\Omega G_t`. Restricting this class to $`G_t \times \{x\}` shows that such $`\xi_t` is
+invariant under translation by every $`\Omega`-point $`x` of $`G_t`, $`t_x^*\xi_t \cong \xi_t`; for
+an abelian variety the converse is the seesaw theorem. No condition is imposed on $`\xi` over $`T`
+beyond its geometric fibres, so infinitesimal deformations of trivial classes over nonreduced $`T`
+are kept.
 
-For an abelian variety `A` over an algebraically closed field, the line bundles with trivial
-Mumford class are exactly those in the identity component of the Picard scheme
-(Mumford, *Abelian Varieties*, §8 and §13). So for an abelian scheme `A/S` this is the
-functor `Pic⁰_{A/S}` of rigidified line bundles lying fibrewise in the identity component, which
-the dual abelian scheme represents; that comparison with the identity component of a represented
-Picard scheme is not proved here.
+For an abelian variety $`A` over an algebraically closed field, the line bundles with trivial
+Mumford class are exactly those in the identity component of the Picard scheme (Mumford, _Abelian
+Varieties_, §8 and §13). So for an abelian scheme $`A/S` this is the functor
+$`\operatorname{Pic}^0_{A/S}` of rigidified line bundles lying fibrewise in the identity component,
+which the dual abelian scheme represents; that comparison with the identity component of a
+represented Picard scheme is not proved here.
 
-The definition is stable under pullback, so `Pic⁰` is a presheaf of commutative groups with an
-inclusion into the rigidified Picard functor, a monomorphism injective on every test scheme, and
-a universal property for morphisms landing in it. At a geometric point `g : Spec Ω ⟶ S` its
-value is exactly the kernel of the Mumford class of the fibre
-(`mem_rigidifiedPicardZeroSubgroup_mk_iff`): the condition at all
-other points with values in algebraically closed fields follows from the one at `g`, because
-the Mumford class commutes with restriction to fibres. Formation of `Pic⁰` commutes with
-arbitrary base change `S' ⟶ S` (`rigidifiedPicardZeroFunctorBaseChangeIso`).
+The definition is stable under pullback, so $`\operatorname{Pic}^0` is a presheaf of commutative
+groups with an inclusion into the rigidified Picard functor, a monomorphism injective on every test
+scheme, and a universal property for morphisms landing in it. At a geometric point
+$`g : \operatorname{Spec} \Omega \longrightarrow S` its value is exactly the kernel of the Mumford
+class of the fibre
+({forward (full := TauCeti.GroupScheme.mem_rigidifiedPicardZeroSubgroup_mk_iff)}`mem_rigidifiedPicardZeroSubgroup_mk_iff`):
+the condition at all other points with values in algebraically closed fields follows from the one at
+$`g`, because the Mumford class commutes with restriction to fibres. Formation of
+$`\operatorname{Pic}^0` commutes with arbitrary base change $`S' \longrightarrow S`
+({forward (full := TauCeti.GroupScheme.rigidifiedPicardZeroFunctorBaseChangeIso)}`rigidifiedPicardZeroFunctorBaseChangeIso`).
 
 ## Main declarations
 
-* `TauCeti.GroupScheme.rigidifiedPicardZeroSubgroup`: the subgroup of rigidified classes on
-  `G_T` whose restrictions to all geometric fibres have trivial Mumford class;
-* `TauCeti.GroupScheme.rigidifiedPicardZeroFunctor`: these subgroups as a presheaf of
-  commutative groups, with inclusion `TauCeti.GroupScheme.rigidifiedPicardZeroFunctorι` and
-  lifts `TauCeti.GroupScheme.rigidifiedPicardZeroFunctor.lift`;
-* `TauCeti.GroupScheme.mem_rigidifiedPicardZeroSubgroup_mk_iff`: over a geometric point of the
-  base, membership is triviality of the Mumford class;
-* `TauCeti.GroupScheme.rigidifiedPicardZeroFunctorBaseChangeIso`: base change of `Pic⁰`, the
-  restriction of `TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeIso`.
+* {forward}`TauCeti.GroupScheme.rigidifiedPicardZeroSubgroup`: the subgroup of rigidified classes on
+  $`G_T` whose restrictions to all geometric fibres have trivial Mumford class;
+* {forward}`TauCeti.GroupScheme.rigidifiedPicardZeroFunctor`: these subgroups as a presheaf of
+  commutative groups, with inclusion {forward}`TauCeti.GroupScheme.rigidifiedPicardZeroFunctorι` and
+  lifts {forward}`TauCeti.GroupScheme.rigidifiedPicardZeroFunctor.lift`;
+* {forward}`TauCeti.GroupScheme.mem_rigidifiedPicardZeroSubgroup_mk_iff`: over a geometric point of
+  the base, membership is triviality of the Mumford class;
+* {forward}`TauCeti.GroupScheme.rigidifiedPicardZeroFunctorBaseChangeIso`: base change of
+  $`\operatorname{Pic}^0`, the restriction of
+  {name}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeIso`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §8 (the group `Pic⁰` of translation-invariant line bundles)
-  and §13 (its identification with the identity component of the Picard scheme).
-* G. Faltings and C.-L. Chai, *Degeneration of Abelian Varieties*, Chapter I, §1.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* D. Mumford, _Abelian Varieties_, §8 (the group $`\operatorname{Pic}^0` of translation-invariant
+  line bundles) and §13 (its identification with the identity component of the Picard scheme).
+* G. Faltings and C.-L. Chai, _Degeneration of Abelian Varieties_, Chapter I, §1.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.5.
 -/
 
@@ -75,11 +84,12 @@ attribute [local instance] baseChangeMonObj
 
 variable {S : Scheme.{u}} (G : Over S) [MonObj G]
 
-/-- **The translation-invariant rigidified classes.** For a scheme `T` over `S`, the subgroup of
-classes of line bundles on `G_T = T ×_S G` rigidified along the unit section whose restriction to
-every geometric fibre `Spec Ω ×_S G`, for `t : Spec Ω ⟶ T` with `Ω` algebraically closed, has
-trivial Mumford class. For an abelian scheme these are the rigidified classes lying fibrewise in
-`Pic⁰`. -/
+/-- *The translation-invariant rigidified classes.* For a scheme {lean}`T` over {lean}`S`, the
+subgroup of classes of line bundles on $`G_T = T \times_S G` rigidified along the unit section whose
+restriction to every geometric fibre $`\operatorname{Spec} \Omega \times_S G`, for
+$`t : \operatorname{Spec} \Omega \longrightarrow T` with $`\Omega` algebraically closed, has trivial
+Mumford class. For an abelian scheme these are the rigidified classes lying fibrewise in
+$`\operatorname{Pic}^0`. -/
 def rigidifiedPicardZeroSubgroup (T : Over S) :
     Subgroup (RigidifiedLineBundleClass
       (baseChangeSection G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) T)) where
@@ -96,8 +106,8 @@ def rigidifiedPicardZeroSubgroup (T : Over S) :
     rw [RigidifiedLineBundleClass.toLineBundleClass_inv, LineBundleClass.pullback_inv, map_inv,
       ha Ω t, inv_one]
 
-/-- A rigidified class lies in `Pic⁰` exactly when its restriction to every geometric fibre has
-trivial Mumford class. -/
+/-- A rigidified class lies in $`\operatorname{Pic}^0` exactly when its restriction to every
+geometric fibre has trivial Mumford class. -/
 lemma mem_rigidifiedPicardZeroSubgroup_iff {T : Over S}
     {a : RigidifiedLineBundleClass
       (baseChangeSection G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) T)} :
@@ -108,9 +118,9 @@ lemma mem_rigidifiedPicardZeroSubgroup_iff {T : Over S}
             (RigidifiedLineBundleClass.toLineBundleClass a)) = 1 :=
   Iff.rfl
 
-/-- A rigidified class on `G_T` whose Mumford class on `G_T ×_T G_T` is trivial lies in `Pic⁰`:
-the Mumford class of its restriction to each geometric fibre is the restriction of its Mumford
-class. -/
+/-- A rigidified class on $`G_T` whose Mumford class on $`G_T \times_T G_T` is trivial lies in
+$`\operatorname{Pic}^0`: the Mumford class of its restriction to each geometric fibre is the
+restriction of its Mumford class. -/
 lemma mem_rigidifiedPicardZeroSubgroup_of_mumfordClass_eq_one {T : Over S}
     {a : RigidifiedLineBundleClass
       (baseChangeSection G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) T)}
@@ -119,10 +129,11 @@ lemma mem_rigidifiedPicardZeroSubgroup_of_mumfordClass_eq_one {T : Over S}
     a ∈ rigidifiedPicardZeroSubgroup G T := fun _ _ _ t ↦ by
   rw [← pullback_map_mumfordClass_baseChange, ha, LineBundleClass.pullback_one]
 
-/-- **`Pic⁰` at a geometric point.** Over a point `g : Spec Ω ⟶ S` with values in an
-algebraically closed field, a rigidified class on the fibre `Spec Ω ×_S G` lies in `Pic⁰` exactly
-when its Mumford class is trivial: the conditions at the other geometric points of `Spec Ω` follow
-by restriction. -/
+/-- *$`\operatorname{Pic}^0` at a geometric point.* Over a point
+$`g : \operatorname{Spec} \Omega \longrightarrow S` with values in an algebraically closed field, a
+rigidified class on the fibre $`\operatorname{Spec} \Omega \times_S G` lies in
+$`\operatorname{Pic}^0` exactly when its Mumford class is trivial: the conditions at the other
+geometric points of $`\operatorname{Spec} \Omega` follow by restriction. -/
 @[simp]
 theorem mem_rigidifiedPicardZeroSubgroup_mk_iff {Ω : Type u} [Field Ω] [IsAlgClosed Ω]
     (g : Spec (.of Ω) ⟶ S)
@@ -135,7 +146,7 @@ theorem mem_rigidifiedPicardZeroSubgroup_mk_iff {Ω : Type u} [Field Ω] [IsAlgC
   · have h := ha Ω (𝟙 (Over.mk g).left)
     rwa [fiberToBaseChange_id, mumfordClass_pullback_congrHom_eq_one_iff] at h
 
-/-- Pullback along a morphism of test schemes preserves `Pic⁰`. -/
+/-- Pullback along a morphism of test schemes preserves $`\operatorname{Pic}^0`. -/
 lemma pullback_mem_rigidifiedPicardZeroSubgroup {T T' : Over S} (φ : T' ⟶ T)
     {a : RigidifiedLineBundleClass
       (baseChangeSection G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) T)}
@@ -149,9 +160,10 @@ lemma pullback_mem_rigidifiedPicardZeroSubgroup {T T' : Over S} (φ : T' ⟶ T)
     mumfordClass_pullback_congrHom_eq_one_iff]
   exact ha Ω (t' ≫ φ.left)
 
-/-- **The translation-invariant rigidified Picard functor** `Pic⁰` of a monoid scheme. It sends a
-scheme `T` over `S` to the group of rigidified line-bundle classes on `G_T` whose restrictions to
-all geometric fibres have trivial Mumford class, and a morphism of test schemes to pullback. -/
+/-- *The translation-invariant rigidified Picard functor* $`\operatorname{Pic}^0` of a monoid
+scheme. It sends a scheme $`T` over {lean}`S` to the group of rigidified line-bundle classes on
+$`G_T` whose restrictions to all geometric fibres have trivial Mumford class, and a morphism of test
+schemes to pullback. -/
 def rigidifiedPicardZeroFunctor : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1} where
   obj T := CommGrpCat.of (rigidifiedPicardZeroSubgroup G T.unop)
   map φ := CommGrpCat.ofHom <|
@@ -172,13 +184,14 @@ def rigidifiedPicardZeroFunctor : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1} where
     refine (RigidifiedLineBundleClass.pullback_comp ?_ (by simp) _ _ _ a.val).symm
     rw [← Over.comp_left, ← Functor.map_comp, ← unop_comp]
 
-/-- The value of `Pic⁰` at `T` is the subgroup of translation-invariant rigidified classes. -/
+/-- The value of $`\operatorname{Pic}^0` at {lean}`T` is the subgroup of translation-invariant
+rigidified classes. -/
 lemma rigidifiedPicardZeroFunctor_obj (T : (Over S)ᵒᵖ) :
     (rigidifiedPicardZeroFunctor G).obj T =
       CommGrpCat.of (rigidifiedPicardZeroSubgroup G T.unop) :=
   (rfl)
 
-/-- A translation-invariant rigidified class regarded as a section of `Pic⁰`. -/
+/-- A translation-invariant rigidified class regarded as a section of $`\operatorname{Pic}^0`. -/
 def rigidifiedPicardZeroFunctor.mk {T : (Over S)ᵒᵖ}
     (a : RigidifiedLineBundleClass
       (baseChangeSection G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) T.unop))
@@ -186,7 +199,7 @@ def rigidifiedPicardZeroFunctor.mk {T : (Over S)ᵒᵖ}
     (rigidifiedPicardZeroFunctor G).obj T :=
   ⟨a, ha⟩
 
-/-- `Pic⁰` acts on sections by pullback of rigidified classes. -/
+/-- $`\operatorname{Pic}^0` acts on sections by pullback of rigidified classes. -/
 @[simp]
 lemma rigidifiedPicardZeroFunctor_map_mk {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T')
     (a : RigidifiedLineBundleClass
@@ -199,13 +212,13 @@ lemma rigidifiedPicardZeroFunctor_map_mk {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T')
         (pullback_mem_rigidifiedPicardZeroSubgroup G φ.unop ha) :=
   Subtype.ext (RigidifiedLineBundleClass.pullbackHom_apply _ a)
 
-/-- The inclusion of `Pic⁰` into the rigidified Picard functor. -/
+/-- The inclusion of $`\operatorname{Pic}^0` into the rigidified Picard functor. -/
 def rigidifiedPicardZeroFunctorι :
     rigidifiedPicardZeroFunctor G ⟶
       rigidifiedPicardFunctor G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) where
   app T := CommGrpCat.ofHom (rigidifiedPicardZeroSubgroup G T.unop).subtype
 
-/-- The inclusion of `Pic⁰` forgets the proof of translation invariance. -/
+/-- The inclusion of $`\operatorname{Pic}^0` forgets the proof of translation invariance. -/
 @[simp]
 lemma rigidifiedPicardZeroFunctorι_app_mk {T : (Over S)ᵒᵖ}
     (a : RigidifiedLineBundleClass
@@ -214,24 +227,25 @@ lemma rigidifiedPicardZeroFunctorι_app_mk {T : (Over S)ᵒᵖ}
     (rigidifiedPicardZeroFunctorι G).app T (rigidifiedPicardZeroFunctor.mk G a ha) = a :=
   (rfl)
 
-/-- The inclusion of `Pic⁰` is injective on every test scheme. -/
+/-- The inclusion of $`\operatorname{Pic}^0` is injective on every test scheme. -/
 lemma rigidifiedPicardZeroFunctorι_app_injective (T : (Over S)ᵒᵖ) :
     Function.Injective ((rigidifiedPicardZeroFunctorι G).app T) :=
   Subtype.val_injective
 
-/-- The inclusion of `Pic⁰` into the rigidified Picard functor is a monomorphism. -/
+/-- The inclusion of $`\operatorname{Pic}^0` into the rigidified Picard functor is a monomorphism.
+-/
 instance rigidifiedPicardZeroFunctorι_mono : Mono (rigidifiedPicardZeroFunctorι G) :=
   suffices ∀ T, Mono ((rigidifiedPicardZeroFunctorι G).app T) from NatTrans.mono_of_mono_app _
   fun T ↦ ConcreteCategory.mono_of_injective _ (rigidifiedPicardZeroFunctorι_app_injective G T)
 
-/-- The image of a section of `Pic⁰` is translation-invariant. -/
+/-- The image of a section of $`\operatorname{Pic}^0` is translation-invariant. -/
 lemma rigidifiedPicardZeroFunctorι_app_mem {T : (Over S)ᵒᵖ}
     (a : (rigidifiedPicardZeroFunctor G).obj T) :
     (rigidifiedPicardZeroFunctorι G).app T a ∈ rigidifiedPicardZeroSubgroup G T.unop :=
   a.property
 
-/-- Lift a morphism into the rigidified Picard functor (restricted along `H`) whose sections are
-all translation-invariant to a morphism into `Pic⁰`. -/
+/-- Lift a morphism into the rigidified Picard functor (restricted along {lean}`H`) whose sections
+are all translation-invariant to a morphism into $`\operatorname{Pic}^0`. -/
 def rigidifiedPicardZeroFunctor.lift {C : Type*} [Category C] {H : C ⥤ (Over S)ᵒᵖ}
     {F : C ⥤ CommGrpCat.{u + 1}}
     (α : F ⟶ H ⋙ rigidifiedPicardFunctor G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom))
@@ -241,7 +255,7 @@ def rigidifiedPicardZeroFunctor.lift {C : Type*} [Category C] {H : C ⥤ (Over S
   naturality _ _ φ := CommGrpCat.ext fun c ↦ Subtype.ext <|
     NatTrans.naturality_apply α φ c
 
-/-- The lift of `α` followed by the inclusion of `Pic⁰` is `α`. -/
+/-- The lift of {lean}`α` followed by the inclusion of $`\operatorname{Pic}^0` is {lean}`α`. -/
 @[reassoc (attr := simp)]
 lemma rigidifiedPicardZeroFunctor.lift_comp_ι {C : Type*} [Category C] {H : C ⥤ (Over S)ᵒᵖ}
     {F : C ⥤ CommGrpCat.{u + 1}}
@@ -251,8 +265,8 @@ lemma rigidifiedPicardZeroFunctor.lift_comp_ι {C : Type*} [Category C] {H : C �
         Functor.whiskerLeft H (rigidifiedPicardZeroFunctorι G) = α :=
   (rfl)
 
-/-- Two morphisms into `Pic⁰` (restricted along `H`) are equal once they agree after the
-inclusion into the rigidified Picard functor. -/
+/-- Two morphisms into $`\operatorname{Pic}^0` (restricted along {lean}`H`) are equal once they
+agree after the inclusion into the rigidified Picard functor. -/
 @[ext]
 lemma rigidifiedPicardZeroFunctor.hom_ext {C : Type*} [Category C] {H : C ⥤ (Over S)ᵒᵖ}
     {F : C ⥤ CommGrpCat.{u + 1}} {α β : F ⟶ H ⋙ rigidifiedPicardZeroFunctor G}
@@ -266,8 +280,9 @@ section BaseChange
 
 variable {S' : Scheme.{u}} (g : S' ⟶ S)
 
-/-- The fibre over `t` of the base change of `G_{S'}` to `T` is the fibre over `t` of the base
-change of `G` to `T`, regarded over `S`, and triviality of Mumford classes corresponds. -/
+/-- The fibre over {lean}`t` of the base change of $`G_{S'}` to {lean}`T` is the fibre over
+{lean}`t` of the base change of {lean}`G` to {lean}`T`, regarded over {lean}`S`, and triviality of
+Mumford classes corresponds. -/
 private lemma mumfordClass_fiber_baseChange_eq_one_iff {T : Over S'} {Ω : Type u} [Field Ω]
     (t : Spec (.of Ω) ⟶ T.left)
     (c : LineBundleClass (pullback T.hom (Over.mk (pullback.fst g G.hom)).hom)) :
@@ -285,11 +300,12 @@ private lemma mumfordClass_fiber_baseChange_eq_one_iff {T : Over S'} {Ω : Type 
   -- The shared lemma names the projection `pullback.fst g G.hom` rather than its `Over.mk`.
   exact Iff.rfl
 
-/-- **`Pic⁰` commutes with base change.** For a scheme `T` over `S'`, pullback along
-`T ×_S G ≅ T ×_{S'} G_{S'}` identifies the rigidified classes on the base change of
-`G_{S'} = S' ×_S G` to `T` with those on the base change of `G` to `T` regarded over `S`
-(`rigidifiedPicardFunctorBaseChangeIso`). A class is translation-invariant on the geometric
-fibres of `G_{S'}` exactly when its image is so on those of `G`. -/
+/-- *$`\operatorname{Pic}^0` commutes with base change.* For a scheme {lean}`T` over {lean}`S'`,
+pullback along $`T \times_S G \cong T \times_{S'} G_{S'}` identifies the rigidified classes on the
+base change of $`G_{S'} = S' \times_S G` to {lean}`T` with those on the base change of {lean}`G` to
+{lean}`T` regarded over {lean}`S` ({name}`rigidifiedPicardFunctorBaseChangeIso`). A class is
+translation-invariant on the geometric fibres of $`G_{S'}` exactly when its image is so on those of
+{lean}`G`. -/
 theorem pullback_mem_rigidifiedPicardZeroSubgroup_map_iff (T : Over S')
     (a : RigidifiedLineBundleClass (baseChangeSection (pullback.fst g G.hom)
       (baseChangeSection G.hom η[G].left (η[G].w.trans Over.tensorUnit_hom) (Over.mk g))
@@ -309,7 +325,8 @@ theorem pullback_mem_rigidifiedPicardZeroSubgroup_map_iff (T : Over S')
     (RigidifiedLineBundleClass.toLineBundleClass_pullback _ a))).trans
       (mumfordClass_fiber_baseChange_eq_one_iff G g t _)
 
-/-- The base-change comparison of rigidified Picard functors carries `Pic⁰` into `Pic⁰`. -/
+/-- The base-change comparison of rigidified Picard functors carries $`\operatorname{Pic}^0` into
+$`\operatorname{Pic}^0`. -/
 private lemma rigidifiedPicardFunctorBaseChangeIso_hom_app_mem {T : (Over S')ᵒᵖ}
     (c : (rigidifiedPicardZeroFunctor (Over.mk (pullback.fst g G.hom))).obj T) :
     (rigidifiedPicardFunctorBaseChangeIso G.hom g η[G].left
@@ -322,8 +339,8 @@ private lemma rigidifiedPicardFunctorBaseChangeIso_hom_app_mem {T : (Over S')ᵒ
   exact hb ▸ (pullback_mem_rigidifiedPicardZeroSubgroup_map_iff G g T.unop _).mpr
     (rigidifiedPicardZeroFunctorι_app_mem _ c)
 
-/-- The inverse base-change comparison of rigidified Picard functors carries `Pic⁰` into
-`Pic⁰`. -/
+/-- The inverse base-change comparison of rigidified Picard functors carries $`\operatorname{Pic}^0`
+into $`\operatorname{Pic}^0`. -/
 private lemma rigidifiedPicardFunctorBaseChangeIso_inv_app_mem {T : (Over S')ᵒᵖ}
     (c : ((Over.map g).op ⋙ rigidifiedPicardZeroFunctor G).obj T) :
     (rigidifiedPicardFunctorBaseChangeIso G.hom g η[G].left
@@ -339,10 +356,11 @@ private lemma rigidifiedPicardFunctorBaseChangeIso_inv_app_mem {T : (Over S')ᵒ
   exact (pullback_mem_rigidifiedPicardZeroSubgroup_map_iff G g T.unop _).mp
     (hb ▸ rigidifiedPicardZeroFunctorι_app_mem G c)
 
-/-- **Base change of `Pic⁰`.** For `g : S' ⟶ S`, the translation-invariant rigidified Picard
-functor of the base change `G_{S'} = S' ×_S G` is that of `G` restricted to schemes over `S'`
-along `Over.map g`. It is the restriction of `rigidifiedPicardFunctorBaseChangeIso`
-(`rigidifiedPicardZeroFunctorBaseChangeIso_hom_comp_ι`). -/
+/-- *Base change of $`\operatorname{Pic}^0`.* For $`g : S' \longrightarrow S`, the
+translation-invariant rigidified Picard functor of the base change $`G_{S'} = S' \times_S G` is that
+of {lean}`G` restricted to schemes over {lean}`S'` along {lean}`Over.map g`. It is the restriction
+of {name}`rigidifiedPicardFunctorBaseChangeIso`
+({forward}`rigidifiedPicardZeroFunctorBaseChangeIso_hom_comp_ι`). -/
 def rigidifiedPicardZeroFunctorBaseChangeIso :
     rigidifiedPicardZeroFunctor (Over.mk (pullback.fst g G.hom)) ≅
       (Over.map g).op ⋙ rigidifiedPicardZeroFunctor G where
@@ -366,8 +384,8 @@ def rigidifiedPicardZeroFunctorBaseChangeIso :
     exact (rigidifiedPicardFunctorBaseChangeIso G.hom g η[G].left
       (η[G].w.trans Over.tensorUnit_hom)).inv_hom_id_app_apply T _
 
-/-- `rigidifiedPicardZeroFunctorBaseChangeIso` is the restriction of the base-change comparison
-`rigidifiedPicardFunctorBaseChangeIso` of the rigidified Picard functors. -/
+/-- {name}`rigidifiedPicardZeroFunctorBaseChangeIso` is the restriction of the base-change
+comparison {name}`rigidifiedPicardFunctorBaseChangeIso` of the rigidified Picard functors. -/
 @[reassoc (attr := simp)]
 lemma rigidifiedPicardZeroFunctorBaseChangeIso_hom_comp_ι :
     (rigidifiedPicardZeroFunctorBaseChangeIso G g).hom ≫
@@ -377,8 +395,8 @@ lemma rigidifiedPicardZeroFunctorBaseChangeIso_hom_comp_ι :
           (η[G].w.trans Over.tensorUnit_hom)).hom :=
   rigidifiedPicardZeroFunctor.lift_comp_ι G _ _
 
-/-- The inverse of `rigidifiedPicardZeroFunctorBaseChangeIso` is the restriction of the inverse of
-the base-change comparison `rigidifiedPicardFunctorBaseChangeIso`. -/
+/-- The inverse of {name}`rigidifiedPicardZeroFunctorBaseChangeIso` is the restriction of the
+inverse of the base-change comparison {name}`rigidifiedPicardFunctorBaseChangeIso`. -/
 @[reassoc (attr := simp)]
 lemma rigidifiedPicardZeroFunctorBaseChangeIso_inv_comp_ι :
     (rigidifiedPicardZeroFunctorBaseChangeIso G g).inv ≫

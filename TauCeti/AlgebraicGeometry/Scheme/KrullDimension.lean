@@ -16,43 +16,49 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import Mathlib.RingTheory.KrullDimension.Polynomial
 import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 import TauCeti.RingTheory.KrullDimension.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Krull dimension of schemes and extension of the base field
 
 The Krull dimension of a scheme is the topological Krull dimension of its underlying space. This
 file computes it from an open cover and shows that it is unchanged by extending the base field:
-if `X` is locally of finite type over a field `K` and `L / K` is a field extension, then
-`X ×_{Spec K} Spec L` has the same Krull dimension as `X`.
+if $`X` is locally of finite type over a field $`K` and $`L / K` is a field extension, then
+$`X \times_{\operatorname{Spec} K} \operatorname{Spec} L` has the same Krull dimension as $`X`.
 
-The affine case is the commutative-algebra statement `dim (A ⊗[K] L) = dim A` for a finitely
-generated `K`-algebra `A` (`TauCeti.ringKrullDim_tensorProduct_field_of_finiteType`); the general
-case follows by covering `X` with affine opens, whose base changes cover the fibre product.
+The affine case is the commutative-algebra statement $`\dim (A \otimes_{K} L) = \dim A` for a
+finitely generated $`K`-algebra $`A`
+({name}`TauCeti.ringKrullDim_tensorProduct_field_of_finiteType`); the general case follows by
+covering $`X` with affine opens, whose base changes cover the fibre product.
 
 This is the input for the stability of fibrewise dimension bounds of morphisms under base change:
 the fibre of a base change is the base change of a fibre along an extension of residue fields.
-Likewise `X` is pure-dimensional of dimension `d` exactly when `X ×_{Spec K} Spec L` is: on affine
-charts, the irreducible components of `Spec (L ⊗[K] A)` lie over those of `Spec A` and have the
-same dimension (`TauCeti.isPureDimensional_primeSpectrum_tensorProduct_iff`).
+Likewise $`X` is pure-dimensional of dimension $`d` exactly when
+$`X \times_{\operatorname{Spec} K} \operatorname{Spec} L` is: on affine charts, the irreducible
+components of $`\operatorname{Spec} (L \otimes_{K} A)` lie over those of $`\operatorname{Spec} A`
+and have the same dimension ({name}`TauCeti.isPureDimensional_primeSpectrum_tensorProduct_iff`).
 
-On a scheme locally of finite type over a field, a nonempty open part `Z ∩ U` of an irreducible
-closed subset `Z` has the Krull dimension of `Z`. On an affine chart this is the corresponding
+On a scheme locally of finite type over a field, a nonempty open part $`Z \cap U` of an irreducible
+closed subset $`Z` has the Krull dimension of $`Z`. On an affine chart this is the corresponding
 statement for spectra of finitely generated algebras
-(`TauCeti.topologicalKrullDim_inter_eq_of_finiteType`), and `Z` is covered by the charts it meets.
-This is the input for the locality of pure-dimensionality on such schemes. Combined with Krull's
-principal ideal theorem on the chart
-(`TauCeti.topologicalKrullDim_le_topologicalKrullDim_inter_zeroLocus_singleton_add_one`), it shows
-that a closed subset cut out on an affine chart by one function lowers the dimension of an
+({name}`TauCeti.topologicalKrullDim_inter_eq_of_finiteType`), and $`Z` is covered by the charts it
+meets. This is the input for the locality of pure-dimensionality on such schemes. Combined with
+Krull's principal ideal theorem on the chart
+({name}`TauCeti.topologicalKrullDim_le_topologicalKrullDim_inter_zeroLocus_singleton_add_one`), it
+shows that a closed subset cut out on an affine chart by one function lowers the dimension of an
 irreducible closed subset meeting it there by at most one.
 
 On an irreducible scheme locally of finite type over a field, the local ring at every closed point
-has the dimension of the scheme. On an affine chart `Spec A` this is the statement that every
-maximal ideal of the finitely generated irreducible algebra `A` has height `dim A`
-(`TauCeti.height_eq_ringKrullDim_of_isMaximal`), and the chart has the dimension of the scheme.
+has the dimension of the scheme. On an affine chart $`\operatorname{Spec} A` this is the statement
+that every maximal ideal of the finitely generated irreducible algebra $`A` has height $`\dim A`
+({name}`TauCeti.height_eq_ringKrullDim_of_isMaximal`), and the chart has the dimension of the
+scheme.
 
 A quasi-compact scheme locally of finite type over a field, for instance a projective space,
 has finite Krull dimension: it is covered by finitely many spectra of finitely generated
-algebras (`TauCeti.finiteRingKrullDim_of_finiteType`). A preimmersion is a homeomorphism onto
+algebras ({name}`TauCeti.finiteRingKrullDim_of_finiteType`). A preimmersion is a homeomorphism onto
 its image, so it identifies the Krull dimension of its source with that of its image.
 
 A locally closed subset of such a finite-type scheme has the dimension of its closure,
@@ -63,51 +69,55 @@ an irreducibility assumption on the group.
 
 ## Main declarations
 
-* `topologicalKrullDim_preimage_pullback_fst_eq_of_field`: the preimage of a closed subset under
-  extension of the ground field has the same dimension as the subset.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_Spec`: the Krull dimension of an affine scheme
-  `Spec R` equals `ringKrullDim R`.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_iSup_openCover`: the Krull dimension of a
-  scheme is the supremum of the Krull dimensions of the members of an open cover.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_range_of_isPreimmersion`: the image of a
+* {forward (full := TauCeti.AlgebraicGeometry.topologicalKrullDim_preimage_pullback_fst_eq_of_field)}`topologicalKrullDim_preimage_pullback_fst_eq_of_field`:
+  the preimage of a closed subset under extension of the ground field has the same dimension as the
+  subset.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_Spec`: the Krull dimension of an affine
+  scheme $`\operatorname{Spec} R` equals $`\operatorname{ringKrullDim}(R)`.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_iSup_openCover`: the Krull dimension of
+  a scheme is the supremum of the Krull dimensions of the members of an open cover.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_range_of_isPreimmersion`: the image of a
   preimmersion has the Krull dimension of its source.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_opens_eq_iSup_ringKrullDim_stalk`: the Krull
-  dimension of an open subscheme is the supremum of the dimensions of its local rings.
-* `TauCeti.AlgebraicGeometry.Scheme.coheight_lt_top`: coheights are finite on a locally
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_opens_eq_iSup_ringKrullDim_stalk`: the
+  Krull dimension of an open subscheme is the supremum of the dimensions of its local rings.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.coheight_lt_top`: coheights are finite on a locally
   Noetherian scheme.
-* `TauCeti.AlgebraicGeometry.Scheme.coheight_eq_of_ringKrullDim_stalk_eq`: a point whose local
-  ring has Krull dimension `n` has coheight `n`.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_preimage_SpecMap_eq_ringKrullDim_fiber`: the
-  fibre over `p` of `Spec S ⟶ Spec R` has the Krull dimension of the fibre ring `κ(p) ⊗[R] S`.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType`: a quasi-compact
-  scheme locally of finite type over a field has finite Krull dimension.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_Spec_mvPolynomial`: affine space in finitely
-  many variables `σ` over a Noetherian ring `R` has dimension `dim R + |σ|`.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_pullback_Spec_map_of_field`: the Krull dimension
-  of a scheme locally of finite type over a field is invariant under extension of the base field.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_isPullback_Spec_map_of_field`: the same
-  invariance for a base change given by a cartesian square.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_inter_eq_of_locallyOfFiniteType`: on a scheme
-  locally of finite type over a field, a nonempty open part of an irreducible closed subset has
-  the dimension of that subset.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_le_topologicalKrullDim_inter_add_one`: one local
-  equation lowers the dimension of an irreducible closed subset by at most one.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenEmbedding_of_locallyOfFiniteType`:
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.coheight_eq_of_ringKrullDim_stalk_eq`: a point whose
+  local ring has Krull dimension $`n` has coheight $`n`.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_preimage_SpecMap_eq_ringKrullDim_fiber`:
+  the fibre over $`p` of $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` has the
+  Krull dimension of the fibre ring $`\kappa(p) \otimes_{R} S`.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_ne_top_of_locallyOfFiniteType`: a
+  quasi-compact scheme locally of finite type over a field has finite Krull dimension.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_Spec_mvPolynomial`: affine space in
+  finitely many variables $`\sigma` over a Noetherian ring $`R` has dimension $`\dim R + |\sigma|`.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_pullback_Spec_map_of_field`: the Krull
+  dimension of a scheme locally of finite type over a field is invariant under extension of the base
+  field.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_isPullback_Spec_map_of_field`: the
+  same invariance for a base change given by a cartesian square.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_inter_eq_of_locallyOfFiniteType`: on a
+  scheme locally of finite type over a field, a nonempty open part of an irreducible closed subset
+  has the dimension of that subset.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_le_topologicalKrullDim_inter_add_one`: one
+  local equation lowers the dimension of an irreducible closed subset by at most one.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_of_isOpenEmbedding_of_locallyOfFiniteType`:
   a nonempty open subspace of an irreducible scheme locally of finite type over a field has the
   dimension of the scheme.
-* `TauCeti.AlgebraicGeometry.isPureDimensional_pullback_Spec_map_iff_of_field`: pure-dimensionality
-  of a scheme locally of finite type over a field is invariant under extension of the base field.
-* `TauCeti.AlgebraicGeometry.ringKrullDim_stalk_eq_topologicalKrullDim_of_isClosed`: on an
+* {forward}`TauCeti.AlgebraicGeometry.isPureDimensional_pullback_Spec_map_iff_of_field`:
+  pure-dimensionality of a scheme locally of finite type over a field is invariant under extension
+  of the base field.
+* {forward}`TauCeti.AlgebraicGeometry.ringKrullDim_stalk_eq_topologicalKrullDim_of_isClosed`: on an
   irreducible scheme locally of finite type over a field, the local ring at a closed point has the
   dimension of the scheme.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_of_isLocallyClosed`: a locally closed
-  subset of a finite-type scheme over a field has the dimension of its closure.
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_sdiff_lt_of_isLocallyClosed`: the boundary
-  of a nonempty locally closed subset has strictly smaller dimension than the subset.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_of_isLocallyClosed`: a locally
+  closed subset of a finite-type scheme over a field has the dimension of its closure.
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_closure_sdiff_lt_of_isLocallyClosed`: the
+  boundary of a nonempty locally closed subset has strictly smaller dimension than the subset.
 
 On any scheme, a closed set on which the local rings all have the same finite Krull dimension
 consists of closed points, since a proper generization has a local ring of smaller dimension
-(`TauCeti.AlgebraicGeometry.Scheme.isClosed_singleton_of_ringKrullDim_stalk_eq`).
+({forward}`TauCeti.AlgebraicGeometry.Scheme.isClosed_singleton_of_ringKrullDim_stalk_eq`).
 
 ## References
 
@@ -125,7 +135,7 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- The Krull dimension of an affine scheme `Spec R` equals `ringKrullDim R`. -/
+/-- The Krull dimension of an affine scheme {lean}`Spec R` equals {lean}`ringKrullDim R`. -/
 @[simp]
 theorem topologicalKrullDim_Spec (R : CommRingCat.{u}) :
     topologicalKrullDim (Spec R) = ringKrullDim R :=
@@ -146,8 +156,8 @@ theorem topologicalKrullDim_range_of_isPreimmersion {X Y : Scheme.{u}} (f : X �
     [IsPreimmersion f] : topologicalKrullDim (Set.range f) = topologicalKrullDim X :=
   f.isEmbedding.toHomeomorph.symm.isHomeomorph.topologicalKrullDim_eq
 
-/-- The Krull dimension of an open subscheme `U` of `X` is the supremum of the Krull dimensions
-of the local rings of `X` at the points of `U`. -/
+/-- The Krull dimension of an open subscheme {lean}`U` of {lean}`X` is the supremum of the Krull
+dimensions of the local rings of {lean}`X` at the points of {lean}`U`. -/
 theorem topologicalKrullDim_opens_eq_iSup_ringKrullDim_stalk {X : Scheme.{u}} (U : X.Opens) :
     topologicalKrullDim U = ⨆ x : U, ringKrullDim (X.presheaf.stalk x) := by
   -- `U` is the underlying space of the open subscheme `U.toScheme`, whose point `x` is sent to
@@ -163,14 +173,14 @@ theorem Scheme.coheight_lt_top {X : Scheme.{u}} [IsLocallyNoetherian X] (x : X) 
   have h := ringKrullDim_lt_top (R := X.presheaf.stalk x)
   rwa [ringKrullDim_stalk_eq_coheight, ← WithBot.coe_top, WithBot.coe_lt_coe] at h
 
-/-- A point whose local ring has Krull dimension `n` has coheight `n`. -/
+/-- A point whose local ring has Krull dimension {lean}`n` has coheight {lean}`n`. -/
 theorem Scheme.coheight_eq_of_ringKrullDim_stalk_eq {X : Scheme.{u}} {x : X} {n : ℕ∞}
     (h : ringKrullDim (X.presheaf.stalk x) = n) : Order.coheight x = n :=
   WithBot.coe_injective ((ringKrullDim_stalk_eq_coheight x).symm.trans h)
 
-/-- **Points of constant finite local dimension are closed.** If the local rings at the points of
-a closed set `Z` all have the same finite Krull dimension, every point of `Z` is closed: a proper
-specialization of a point has a local ring of larger dimension. -/
+/-- *Points of constant finite local dimension are closed.* If the local rings at the points of a
+closed set {lean}`Z` all have the same finite Krull dimension, every point of {lean}`Z` is closed: a
+proper specialization of a point has a local ring of larger dimension. -/
 theorem Scheme.isClosed_singleton_of_ringKrullDim_stalk_eq {X : Scheme.{u}} {Z : Set X}
     (hZ : IsClosed Z) {n : ℕ∞} (hn : n ≠ ⊤)
     (h : ∀ y ∈ Z, ringKrullDim (X.presheaf.stalk y) = n) {x : X} (hx : x ∈ Z) :
@@ -185,8 +195,9 @@ theorem Scheme.isClosed_singleton_of_ringKrullDim_stalk_eq {X : Scheme.{u}} {Z :
   rw [hx', Scheme.coheight_eq_of_ringKrullDim_stalk_eq (h y hyZ)] at this
   exact lt_irrefl _ this
 
-/-- The set-theoretic fibre over `p` of the morphism `Spec S ⟶ Spec R` induced by an `R`-algebra
-`S` has the Krull dimension of the fibre ring `κ(p) ⊗[R] S`. -/
+/-- The set-theoretic fibre over {lean}`p` of the morphism
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` induced by an {lean}`R`-algebra
+{lean}`S` has the Krull dimension of the fibre ring $`\kappa(p) \otimes_{R} S`. -/
 theorem topologicalKrullDim_preimage_SpecMap_eq_ringKrullDim_fiber (R S : Type u) [CommRing R]
     [CommRing S] [Algebra R S] (p : PrimeSpectrum R) :
     topologicalKrullDim ((Spec.map (CommRingCat.ofHom (algebraMap R S))) ⁻¹' {p}) =
@@ -224,8 +235,10 @@ theorem topologicalKrullDim_ne_top_of_locallyOfFiniteType {K : Type u} [Field K]
     rw [← hi]
     exact hchart i
 
-/-- For a finitely generated algebra `A` over a field `K` and a field extension `L / K`, the fibre
-product `Spec A ×_{Spec K} Spec L` has the Krull dimension of `A`. -/
+/-- For a finitely generated algebra {lean}`A` over a field {lean}`K` and a field extension
+$`L / K`, the fibre product
+$`\operatorname{Spec} A \times_{\operatorname{Spec} K} \operatorname{Spec} L` has the Krull
+dimension of {lean}`A`. -/
 theorem topologicalKrullDim_pullback_Spec_algebraMap (K L A : Type u) [Field K] [Field L]
     [CommRing A] [Algebra K L] [Algebra K A] [Algebra.FiniteType K A] :
     topologicalKrullDim (pullback (Spec.map (CommRingCat.ofHom (algebraMap K A)))
@@ -235,15 +248,16 @@ theorem topologicalKrullDim_pullback_Spec_algebraMap (K L A : Type u) [Field K] 
     (ringKrullDim_eq_of_ringEquiv (Algebra.TensorProduct.comm K A L).toRingEquiv).trans
       (ringKrullDim_tensorProduct_field_of_finiteType L A)
 
-/-- **The dimension of affine space.** Over a Noetherian ring `R`, the affine space
-`Spec R[x_i]` in finitely many variables `σ` has dimension `dim R + |σ|`. -/
+/-- *The dimension of affine space.* Over a Noetherian ring {lean}`R`, the affine space
+$`\operatorname{Spec} R[x_i]` in finitely many variables {lean}`σ` has dimension
+$`\dim R + |\sigma|`. -/
 theorem topologicalKrullDim_Spec_mvPolynomial (σ R : Type*) [Finite σ] [CommRing R]
     [IsNoetherianRing R] :
     topologicalKrullDim (Spec (.of (MvPolynomial σ R))) = ringKrullDim R + Nat.card σ :=
   (topologicalKrullDim_Spec _).trans MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite
 
-/-- The Krull dimension of an affine scheme locally of finite type over a field `K` is invariant
-under extension of the base field. -/
+/-- The Krull dimension of an affine scheme locally of finite type over a field {lean}`K` is
+invariant under extension of the base field. -/
 private theorem topologicalKrullDim_pullback_Spec_of_field {K L : Type u} [Field K] [Field L]
     [Algebra K L] {A : CommRingCat.{u}} (g : Spec A ⟶ Spec (.of K)) [hg : LocallyOfFiniteType g] :
     topologicalKrullDim (pullback g (Spec.map (CommRingCat.ofHom (algebraMap K L))) : Scheme.{u}) =
@@ -255,7 +269,7 @@ private theorem topologicalKrullDim_pullback_Spec_of_field {K L : Type u} [Field
   exact (topologicalKrullDim_pullback_Spec_algebraMap K L A).trans
     (topologicalKrullDim_Spec A).symm
 
-/-- The Krull dimension of a scheme locally of finite type over a field `K` is invariant under
+/-- The Krull dimension of a scheme locally of finite type over a field {lean}`K` is invariant under
 extension of the base field. -/
 theorem topologicalKrullDim_pullback_Spec_map_of_field {K L : Type u} [Field K] [Field L]
     [Algebra K L] {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] :
@@ -293,9 +307,10 @@ theorem topologicalKrullDim_preimage_pullback_fst_eq_of_field {k : Type u} [Fiel
     _ = _ := (topologicalKrullDim_range_of_isPreimmersion I.subschemeι).symm.trans
       (congrArg (fun W : Set G.left ↦ topologicalKrullDim W) hr)
 
-/-- **Dimension under extension of the base field, for a cartesian square.** If `X'` is the base
-change of a scheme `X` locally of finite type over a field `K` along `Spec K' ⟶ Spec K`, then
-`X'` has the Krull dimension of `X`. -/
+/-- *Dimension under extension of the base field, for a cartesian square.* If {lean}`X'` is the base
+change of a scheme {lean}`X` locally of finite type over a field {lean}`K` along
+$`\operatorname{Spec} K' \longrightarrow \operatorname{Spec} K`, then {lean}`X'` has the Krull
+dimension of {lean}`X`. -/
 theorem topologicalKrullDim_eq_of_isPullback_Spec_map_of_field {K K' : Type u} [Field K]
     [Field K'] [Algebra K K'] {X X' : Scheme.{u}} {πX : X' ⟶ X} {sX' : X' ⟶ Spec (.of K')}
     {sX : X ⟶ Spec (.of K)} [LocallyOfFiniteType sX]
@@ -304,8 +319,8 @@ theorem topologicalKrullDim_eq_of_isPullback_Spec_map_of_field {K K' : Type u} [
   rw [h.isoPullback.hom.homeomorph.isHomeomorph.topologicalKrullDim_eq,
     topologicalKrullDim_pullback_Spec_map_of_field]
 
-/-- On a scheme locally of finite type over a field, a nonempty open part `Z ∩ U` of an
-irreducible closed subset `Z` has the Krull dimension of `Z`. -/
+/-- On a scheme locally of finite type over a field, a nonempty open part $`Z \cap U` of an
+irreducible closed subset {lean}`Z` has the Krull dimension of {lean}`Z`. -/
 theorem topologicalKrullDim_inter_eq_of_locallyOfFiniteType {K : Type u} [Field K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] {Z U : Set X}
     (hZ : IsIrreducible Z) (hZc : IsClosed Z) (hU : IsOpen U) (hZU : (Z ∩ U).Nonempty) :
@@ -342,10 +357,10 @@ theorem topologicalKrullDim_inter_eq_of_locallyOfFiniteType {K : Type u} [Field 
         (((he i).isEmbedding.comp IsEmbedding.subtypeVal).codRestrict (Z ∩ U)
           fun y ↦ y.property).isInducing.topologicalKrullDim_le
 
-/-- **Cutting by one local equation.** Let `X` be a scheme locally of finite type over a field and
-`Z ⊆ X` an irreducible closed subset. Suppose a subset `H` of `X` is cut out on an affine chart
-`g : Spec A ⟶ X` by one function `a`, that is `g⁻¹ H = V(a)`, and that `Z ∩ H` meets the chart.
-Then `dim Z ≤ dim (Z ∩ H) + 1`. -/
+/-- *Cutting by one local equation.* Let {lean}`X` be a scheme locally of finite type over a field
+and $`Z \subseteq X` an irreducible closed subset. Suppose a subset {lean}`H` of {lean}`X` is cut
+out on an affine chart {lean}`g : Spec A ⟶ X` by one function {lean}`a`, that is $`g^{-1} H = V(a)`,
+and that $`Z \cap H` meets the chart. Then $`\dim Z \le \dim (Z \cap H) + 1`. -/
 theorem topologicalKrullDim_le_topologicalKrullDim_inter_add_one
     {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f]
     {A : CommRingCat.{u}} (g : Spec A ⟶ X) [IsOpenImmersion g] (a : A) {Z H : Set X}
@@ -389,8 +404,8 @@ theorem topologicalKrullDim_eq_of_isOpenEmbedding_of_locallyOfFiniteType
   rw [(Homeomorph.Set.univ X).symm.isHomeomorph.topologicalKrullDim_eq, ← hdim]
   exact hg.toHomeomorph.isHomeomorph.topologicalKrullDim_eq
 
-/-- The spectrum of a finitely generated algebra over a field `K` is pure-dimensional of dimension
-`d` exactly when its base change to a field extension `L / K` is. -/
+/-- The spectrum of a finitely generated algebra over a field {lean}`K` is pure-dimensional of
+dimension {lean}`d` exactly when its base change to a field extension $`L / K` is. -/
 private theorem isPureDimensional_pullback_Spec_iff_of_field {K L : Type u} [Field K] [Field L]
     [Algebra K L] {A : CommRingCat.{u}} (g : Spec A ⟶ Spec (.of K)) [hg : LocallyOfFiniteType g]
     {d : ℕ} :
@@ -405,8 +420,8 @@ private theorem isPureDimensional_pullback_Spec_iff_of_field {K L : Type u} [Fie
     (PrimeSpectrum.homeomorphOfRingEquiv (Algebra.TensorProduct.comm K A L).toRingEquiv
       |>.isPureDimensional_iff).trans (isPureDimensional_primeSpectrum_tensorProduct_iff L)
 
-/-- A scheme locally of finite type over a field `K` is pure-dimensional of dimension `d` exactly
-when its base change to a field extension `L / K` is. -/
+/-- A scheme locally of finite type over a field {lean}`K` is pure-dimensional of dimension
+{lean}`d` exactly when its base change to a field extension $`L / K` is. -/
 theorem isPureDimensional_pullback_Spec_map_iff_of_field {K L : Type u} [Field K] [Field L]
     [Algebra K L] {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] {d : ℕ} :
     IsPureDimensional d (pullback f (Spec.map (CommRingCat.ofHom (algebraMap K L))) : Scheme.{u})
@@ -428,8 +443,8 @@ theorem isPureDimensional_pullback_Spec_map_iff_of_field {K L : Type u} [Field K
   have : LocallyOfFiniteType (𝒰.f i ≫ f) := inferInstance
   exact isPureDimensional_pullback_Spec_iff_of_field (A := X.affineOpenCover.X i) (hg := this) _
 
-/-- On an irreducible scheme `X` locally of finite type over a field, the local ring at a closed
-point has the Krull dimension of `X`. -/
+/-- On an irreducible scheme {lean}`X` locally of finite type over a field, the local ring at a
+closed point has the Krull dimension of {lean}`X`. -/
 theorem ringKrullDim_stalk_eq_topologicalKrullDim_of_isClosed {K : Type u} [Field K]
     {X : Scheme.{u}} (f : X ⟶ Spec (.of K)) [LocallyOfFiniteType f] [IrreducibleSpace X] {x : X}
     (hx : IsClosed {x}) :

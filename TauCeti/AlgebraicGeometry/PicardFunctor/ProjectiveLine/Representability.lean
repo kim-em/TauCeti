@@ -9,6 +9,8 @@ public import Mathlib.CategoryTheory.Sites.LocallyBijective
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ProjectiveLine.Injective
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Scheme
 
+set_option doc.verso true
+
 /-!
 # The Picard scheme of the projective line
 
@@ -34,7 +36,7 @@ local notation "π" => (projectiveLine k ↘ S₀)
 local notation "J" => Scheme.fppfTopology.over S₀
 
 /-- The degree-indexed coproduct represents the relative Picard sheaf of the projective line.
-On the summand indexed by `n`, this isomorphism classifies the twist of degree `n`. -/
+On the summand indexed by $`n`, this isomorphism classifies the twist of degree $`n`. -/
 def relativePicardCoproductIso :
     uliftYoneda.{u + 1}.obj (sigmaConstOver (S := S₀) ℤ) ≅
       (relativePicardFppfSheaf π).obj ⋙ forget AddCommGrpCat := by
@@ -80,8 +82,8 @@ theorem degreeCoproductIsoPicardScheme_def :
   unfold degreeCoproductIsoPicardScheme
   rfl
 
-/-- The degree `n` section of the representing scheme corresponds to the class of the
-degree `n` twisting sheaf pulled back to the test scheme. -/
+/-- The degree {lean}`n` section of the representing scheme corresponds to the class of the
+degree {lean}`n` twisting sheaf pulled back to the test scheme. -/
 @[simp↓]
 theorem relativePicardRepresentableBy_homEquiv_comp_ι {T : Over S₀}
     (g : T ⟶ Over.mk (𝟙 S₀)) (n : ℤ) :
@@ -102,7 +104,8 @@ theorem relativePicardRepresentableBy_homEquiv_comp_ι {T : Over S₀}
       rw [relativePicardCoproductMap_eq_picardClassCoproductMap]
       exact picardClassCoproductMap_app_comp_ι π (twistingSheafClass k) g n
 
-/-- The bare inclusion of the degree `n` copy represents the class of the degree `n` twist. -/
+/-- The bare inclusion of the degree {lean}`n` copy represents the class of the degree {lean}`n`
+twist. -/
 @[simp↓]
 theorem relativePicardRepresentableBy_homEquiv_ι (n : ℤ) :
     (relativePicardRepresentableBy k).homEquiv (sigmaConstOverι n) =

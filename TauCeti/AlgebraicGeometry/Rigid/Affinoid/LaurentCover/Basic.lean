@@ -9,22 +9,24 @@ public import TauCeti.RingTheory.Affinoid.Subdomain.Laurent
 public import TauCeti.RingTheory.Huber.WeightedRestrictedSeries.Laurent.Cover
 import TauCeti.RingTheory.Affinoid.Subdomain.Flat
 
+set_option doc.verso true
+
 /-!
 # The classical two-piece Laurent cover
 
-For an affinoid algebra `A` and `f : A`, the domains `|f| ≤ 1` and `|f| ≥ 1`
+For an affinoid algebra $`A` and $`f : A`, the domains $`|f| \le 1` and $`|f| \ge 1`
 cover the classical spectrum. Their coordinate algebras and the overlap retain all
 nilpotents. The difference of restrictions, with sign second minus first, is surjective;
-its kernel is the image of `A`.
+its kernel is the image of $`A`.
 
 We compare the native Gauss-normed Laurent fractions with the quotient presentations
-in `TauCeti.Huber.exact_algebraMap_laurentCoverDiff`. Thus the classical exact sequence
+in {name}`TauCeti.Huber.exact_algebraMap_laurentCoverDiff`. Thus the classical exact sequence
 uses the same algebraic Laurent-series decomposition as the adic theory.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§8.2.1–8.2.2.
-* T. Wedhorn, *Adic Spaces*, Lemma 8.33.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§8.2.1–8.2.2.
+* T. Wedhorn, _Adic Spaces_, Lemma 8.33.
 -/
 
 public section
@@ -105,7 +107,7 @@ private theorem map_overlapIdeal (f : A) :
   simp [coe_restrictedMvPowerSeriesGaussAlgEquiv, ← Ideal.span_insert]
 
 /-- The Huber double-quotient presentation of the overlap is the native Laurent fraction
-algebra with relations `X = f` and `fY = 1`, compatibly with the ambient algebra. -/
+algebra with relations $`X = f` and $`fY = 1`, compatibly with the ambient algebra. -/
 noncomputable def huberOverlapAlgEquiv (f : A) :
     laurentCoverOverlap A f ≃ₐ[A]
       LaurentFraction (fun _ : Fin 1 ↦ f) (fun _ : Fin 1 ↦ f) := by
@@ -153,13 +155,13 @@ local notation "L(" f ")" => LaurentFraction (fun _ : Fin 1 ↦ f) (Fin.elim0 : 
 local notation "G(" f ")" => LaurentFraction (Fin.elim0 : Fin 0 → A) (fun _ : Fin 1 ↦ f)
 local notation "O(" f ")" => LaurentFraction (fun _ : Fin 1 ↦ f) (fun _ : Fin 1 ↦ f)
 
-/-- Restriction from the piece `|f| ≤ 1` to `|f| = 1`, as a map of native Laurent
+/-- Restriction from the piece $`|f| \le 1` to $`|f| = 1`, as a map of native Laurent
 fraction algebras. It is the identity on the ambient algebra. -/
 noncomputable def leToOverlap (f : A) : L(f) →ₐ[A] O(f) :=
   (huberOverlapAlgEquiv f).toAlgHom.comp
     ((laurentCoverLeToOverlap A f).comp (huberLeAlgEquiv f).symm.toAlgHom)
 
-/-- Restriction from the piece `|f| ≥ 1` to `|f| = 1`, as a map of native Laurent
+/-- Restriction from the piece $`|f| \ge 1` to $`|f| = 1`, as a map of native Laurent
 fraction algebras. It is the identity on the ambient algebra. -/
 noncomputable def geToOverlap (f : A) : G(f) →ₐ[A] O(f) :=
   (huberOverlapAlgEquiv f).toAlgHom.comp
@@ -229,7 +231,7 @@ theorem diff_huberLeAlgEquiv_huberGeAlgEquiv (f : A)
 
 variable [CompleteSpace A]
 
-/-- **Surjectivity in the classical Laurent sequence.** Every section on the overlap
+/-- *Surjectivity in the classical Laurent sequence.* Every section on the overlap
 is a difference of restrictions of sections on the two Laurent pieces. No affinoidness
 hypothesis is needed for this algebraic assertion. -/
 theorem diff_surjective (f : A) : Function.Surjective (diff f) := by
@@ -239,8 +241,8 @@ theorem diff_surjective (f : A) : Function.Surjective (diff f) := by
   refine ⟨(huberLeAlgEquiv f u, huberGeAlgEquiv f v), ?_⟩
   rw [diff_huberLeAlgEquiv_huberGeAlgEquiv, huv, AlgEquiv.apply_symm_apply, neg_neg]
 
-/-- **Exactness in the classical Laurent sequence.** Sections on the two pieces with
-equal restrictions to the overlap are precisely the restrictions of one element of `A`.
+/-- *Exactness in the classical Laurent sequence.* Sections on the two pieces with
+equal restrictions to the overlap are precisely the restrictions of one element of {lean}`A`.
 The statement applies to complete ultrametric normed rings, including the zero ring. -/
 theorem exact_algebraMap_diff (f : A) :
     Function.Exact (algebraMap A (L(f) × G(f))) (diff f) := by
@@ -266,8 +268,8 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [NormedAlgebra K A] (hA : IsAffinoidAlgebra K A)
 
 include hA in
-/-- **Injectivity in the classical Laurent sequence.** The restrictions to `|f| ≤ 1`
-and `|f| ≥ 1` jointly detect every element, including nilpotents. -/
+/-- *Injectivity in the classical Laurent sequence.* The restrictions to $`|f| \le 1`
+and $`|f| \ge 1` jointly detect every element, including nilpotents. -/
 theorem algebraMap_injective (f : A) :
     Function.Injective (algebraMap A (L(f) × G(f))) := by
   apply IsAffinoidSubdomainMap.prod_injective
@@ -279,7 +281,7 @@ theorem algebraMap_injective (f : A) :
   · exact Or.inr (by simpa [mem_laurentDomain] using hx)
 
 include hA in
-/-- **Gluing on the classical two-piece Laurent cover.** A compatible pair of sections
+/-- *Gluing on the classical two-piece Laurent cover.* A compatible pair of sections
 comes from a unique element of the ambient affinoid algebra. -/
 theorem existsUnique_gluing (f : A) (u : L(f)) (v : G(f))
     (h : leToOverlap f u = geToOverlap f v) :

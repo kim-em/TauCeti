@@ -14,6 +14,8 @@ import Mathlib.CategoryTheory.Filtered.Final
 import Mathlib.AlgebraicGeometry.Group.Affine
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 
+set_option doc.verso true
+
 /-!
 # Affine pointed neighbourhoods of an étale geometric point
 

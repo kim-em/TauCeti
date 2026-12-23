@@ -8,45 +8,52 @@ module
 public import Mathlib.AlgebraicGeometry.Group.Affine
 public import Mathlib.AlgebraicGeometry.Restrict
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Punctured affine space
 
-For a commutative ring `R` and an index type `ι`, the punctured affine space over `R` is the
-open subscheme of `𝔸^ι_R = Spec R[Xᵢ]` on which the coordinates `Xᵢ` do not all vanish, that is,
-the complement of the zero section. For finite `ι` it is quasi-affine, and for `ι` with at least
-two elements over a nonzero ring it is not affine: the punctured plane `𝔸²_R \ 0` is the
-standard example.
+For a commutative ring $`R` and an index type $`\iota`, the punctured affine space over $`R` is the
+open subscheme of $`\mathbb{A}^{\iota}_R = \operatorname{Spec} R[X_i]` on which the coordinates
+$`X_i` do not all vanish, that is, the complement of the zero section. For finite $`\iota` it is
+quasi-affine, and for $`\iota` with at least two elements over a nonzero ring it is not affine: the
+punctured plane $`\mathbb{A}^2_R \setminus 0` is the standard example.
 
-Following Mathlib's `AlgebraicGeometry.AffineSpace`, the index type lives in `Type v` and the base
-ring in `Type (max u v)`, so that the coordinate ring `R[Xᵢ]` lies in the universe of `R` and
-punctured affine space is a scheme over `Spec R` in the universe of its test algebras; this covers
-`𝔸ⁿ_R \ 0`, indexed by `Fin n`, over a ring in any universe.
+Following Mathlib's
+{name (scope := "Mathlib.AlgebraicGeometry.AffineSpace")}`AlgebraicGeometry.AffineSpace`, the index
+type lives in {forward_lean}`Type v` and the base ring in {forward_lean}`Type (max u v)`, so that
+the coordinate ring $`R[X_i]` lies in the universe of $`R` and punctured affine space is a scheme
+over $`\operatorname{Spec} R` in the universe of its test algebras; this covers
+$`\mathbb{A}^n_R \setminus 0`, indexed by {forward_lean}`Fin n`, over a ring in any universe.
 
-Its points with values in an `R`-algebra `A` are the unimodular vectors `v : ι → A`, those whose
-entries generate the unit ideal. This file constructs the scheme and the bijection between its
-`A`-points and unimodular vectors, natural in `A`; its fppf sheaf of points is
-`TauCeti.CommAlgCat.pointsSheaf (puncturedAffineSpace R ι)`.
-The punctured plane appears as the quotient of `SL₂` by its upper unipotent subgroup, through the
-first column of a matrix.
+Its points with values in an $`R`-algebra $`A` are the unimodular vectors $`v : \iota \to A`, those
+whose entries generate the unit ideal. This file constructs the scheme and the bijection between its
+$`A`-points and unimodular vectors, natural in $`A`; its fppf sheaf of points is
+{name (scope := "TauCeti.Algebra.Category.CommAlgCat.Fppf")}`TauCeti.CommAlgCat.pointsSheaf`
+applied to {forward}`TauCeti.puncturedAffineSpace`. The punctured plane appears as the quotient of
+$`\operatorname{SL}_2` by its upper unipotent subgroup, through the first column of a matrix.
 
 ## Main declarations
 
-* `TauCeti.puncturedAffineSpaceOpens`: the open subset of `Spec R[Xᵢ]` where some coordinate is
-  invertible.
-* `TauCeti.puncturedAffineSpace`: the punctured affine space as a scheme over `Spec R`.
-* `TauCeti.PuncturedAffineSpace.instCompactSpace`,
-  `TauCeti.PuncturedAffineSpace.instQuasiSeparatedSpace`: for finite `ι` punctured affine space
-  is quasi-compact, and it is always quasi-separated.
-* `TauCeti.PuncturedAffineSpace.range_specMap_subset_iff`: a morphism `Spec A ⟶ Spec R[Xᵢ]`
-  factors through the punctured affine space exactly when the coordinates generate the unit
-  ideal of `A`.
-* `TauCeti.PuncturedAffineSpace.homEquiv`: morphisms `Spec A ⟶ 𝔸^ι_R \ 0` over `Spec R` are
-  unimodular vectors in `A`.
+* {forward}`TauCeti.puncturedAffineSpaceOpens`: the open subset of $`\operatorname{Spec} R[X_i]`
+  where some coordinate is invertible.
+* {forward}`TauCeti.puncturedAffineSpace`: the punctured affine space as a scheme over
+  $`\operatorname{Spec} R`.
+* {forward}`TauCeti.PuncturedAffineSpace.instCompactSpace`,
+  {forward}`TauCeti.PuncturedAffineSpace.instQuasiSeparatedSpace`: for finite $`\iota` punctured
+  affine space is quasi-compact, and it is always quasi-separated.
+* {forward}`TauCeti.PuncturedAffineSpace.range_specMap_subset_iff`: a morphism
+  $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R[X_i]` factors through the punctured
+  affine space exactly when the coordinates generate the unit ideal of $`A`.
+* {forward}`TauCeti.PuncturedAffineSpace.homEquiv`: morphisms
+  $`\operatorname{Spec} A \longrightarrow \mathbb{A}^{\iota}_R \setminus 0` over
+  $`\operatorname{Spec} R` are unimodular vectors in $`A`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Exercise I.3.6 (the punctured plane is quasi-affine but
+* R. Hartshorne, _Algebraic Geometry_, Exercise I.3.6 (the punctured plane is quasi-affine but
   not affine).
 -/
 
@@ -60,20 +67,20 @@ universe u v
 
 variable (R : Type (max u v)) [CommRing R] (ι : Type v)
 
-/-- The open subset of `𝔸^ι_R = Spec R[Xᵢ]` where the coordinates do not all vanish: the
-complement of the zero locus of the coordinates. -/
+/-- The open subset of $`\mathbb{A}^{\iota}_R = \operatorname{Spec} R[X_i]` where the coordinates do
+not all vanish: the complement of the zero locus of the coordinates. -/
 noncomputable def puncturedAffineSpaceOpens : (Spec (.of (MvPolynomial ι R))).Opens :=
   ⟨(PrimeSpectrum.zeroLocus (Set.range (MvPolynomial.X : ι → MvPolynomial ι R)))ᶜ,
     (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl⟩
 
-/-- A prime of `R[Xᵢ]` lies in the punctured affine space exactly when it does not contain every
+/-- A prime of $`R[X_i]` lies in the punctured affine space exactly when it does not contain every
 coordinate. -/
 theorem mem_puncturedAffineSpaceOpens_iff (x : Spec (.of (MvPolynomial ι R))) :
     x ∈ puncturedAffineSpaceOpens R ι ↔
       x ∉ PrimeSpectrum.zeroLocus (Set.range (MvPolynomial.X : ι → MvPolynomial ι R)) :=
   Iff.rfl
 
-/-- Punctured affine space is the union of the basic opens `D(Xᵢ)` of the coordinates. -/
+/-- Punctured affine space is the union of the basic opens $`D(X_i)` of the coordinates. -/
 theorem puncturedAffineSpaceOpens_eq_iSup_basicOpen :
     puncturedAffineSpaceOpens R ι = ⨆ i, (Spec (.of (MvPolynomial ι R))).basicOpen
       ((Scheme.ΓSpecIso (.of (MvPolynomial ι R))).inv (MvPolynomial.X i)) := by
@@ -91,8 +98,9 @@ theorem puncturedAffineSpaceOpens_eq_iSup_basicOpen :
   simp only [hmem]
   exact (not_congr ((PrimeSpectrum.mem_zeroLocus x _).trans Set.range_subset_iff)).trans not_forall
 
-/-- **Punctured affine space** `𝔸^ι_R \ 0`, the open subscheme of `Spec R[Xᵢ]` where the
-coordinates do not all vanish, as a scheme over `Spec R`.
+/-- *Punctured affine space* $`\mathbb{A}^{\iota}_R \setminus 0`, the open subscheme of
+$`\operatorname{Spec} R[X_i]` where the coordinates do not all vanish, as a scheme over
+$`\operatorname{Spec} R`.
 
 The body is exposed so that its underlying scheme and structure morphism compute: morphisms into
 it are built from morphisms into the open subscheme. -/
@@ -102,7 +110,8 @@ it are built from morphisms into the open subscheme. -/
 
 namespace PuncturedAffineSpace
 
-/-- The open immersion of punctured affine space into affine space, over `Spec R`. -/
+/-- The open immersion of punctured affine space into affine space, over $`\operatorname{Spec} R`.
+-/
 noncomputable def toAffineSpace :
     puncturedAffineSpace R ι ⟶ (algSpec (.of R)).obj (op (CommAlgCat.of R (MvPolynomial ι R))) :=
   Over.homMk (puncturedAffineSpaceOpens R ι).ι
@@ -119,7 +128,7 @@ theorem toAffineSpace_left :
   (rfl)
 
 /-- For finitely many coordinates, punctured affine space is quasi-compact: it is the union of the
-finitely many basic opens `D(Xᵢ)` of the affine scheme `𝔸^ι_R`. -/
+finitely many basic opens $`D(X_i)` of the affine scheme $`\mathbb{A}^{\iota}_R`. -/
 instance instCompactSpace [Finite ι] : CompactSpace (puncturedAffineSpace R ι).left := by
   have h : IsCompact (puncturedAffineSpaceOpens R ι : Set (Spec (.of (MvPolynomial ι R)))) := by
     rw [puncturedAffineSpaceOpens_eq_iSup_basicOpen, TopologicalSpace.Opens.coe_iSup]
@@ -127,15 +136,16 @@ instance instCompactSpace [Finite ι] : CompactSpace (puncturedAffineSpace R ι)
   exact isCompact_iff_compactSpace.mp h
 
 /-- Punctured affine space is quasi-separated, as an open subscheme of the affine scheme
-`𝔸^ι_R`. -/
+$`\mathbb{A}^{\iota}_R`. -/
 instance instQuasiSeparatedSpace : QuasiSeparatedSpace (puncturedAffineSpace R ι).left :=
   (puncturedAffineSpaceOpens R ι).isOpen.isOpenEmbedding_subtypeVal.quasiSeparatedSpace
 
 variable {R ι}
 
-/-- **Points of punctured affine space.** A morphism `Spec A ⟶ Spec R[Xᵢ]`, given by a ring map
-`φ : R[Xᵢ] → A`, factors through punctured affine space exactly when the images of the
-coordinates generate the unit ideal of `A`. -/
+/-- *Points of punctured affine space.* A morphism
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} R[X_i]`, given by a ring map
+$`\varphi : R[X_i] \to A`, factors through punctured affine space exactly when the images of the
+coordinates generate the unit ideal of {lean}`A`. -/
 theorem range_specMap_subset_iff {A : Type (max u v)} [CommRing A] (φ : MvPolynomial ι R →+* A) :
     Set.range (Spec.map (CommRingCat.ofHom φ)) ⊆ puncturedAffineSpaceOpens R ι ↔
       Ideal.span (Set.range (φ ∘ MvPolynomial.X)) = ⊤ := by
@@ -152,8 +162,8 @@ instance : Mono (toAffineSpace R ι) :=
 
 variable {A B : CommAlgCat.{max u v} R}
 
-/-- The `R`-algebra map `R[Xᵢ] → A` corresponding to a point of punctured affine space, viewed as
-a point of affine space. -/
+/-- The {lean}`R`-algebra map $`R[X_i] \to A` corresponding to a point of punctured affine space,
+viewed as a point of affine space. -/
 noncomputable def coordinateAlgHom
     (s : (algSpec (.of R)).obj (op A) ⟶ puncturedAffineSpace R ι) :
     MvPolynomial ι R →ₐ[R] A :=
@@ -178,8 +188,8 @@ theorem span_range_coordinateAlgHom_X
   rintro _ ⟨x, rfl⟩
   exact ⟨s.left x, (Scheme.Hom.comp_apply _ _ _).symm⟩
 
-/-- Evaluation at a unimodular vector is a morphism `Spec A ⟶ 𝔸^ι_R` landing in punctured affine
-space. -/
+/-- Evaluation at a unimodular vector is a morphism
+$`\operatorname{Spec} A \longrightarrow \mathbb{A}^{\iota}_R` landing in punctured affine space. -/
 theorem range_specMap_aeval_subset (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) :
     Set.range
         (Spec.map (CommRingCat.ofHom (MvPolynomial.aeval (R := R) v : MvPolynomial ι R →+* A))) ⊆
@@ -201,7 +211,8 @@ private theorem toOpens_ι (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) 
       ((algSpec (.of R)).map (CommAlgCat.ofHom (MvPolynomial.aeval (R := R) v)).op).left :=
   (IsOpenImmersion.lift_fac _ _ _).trans (algSpec_map_left_ofAlgHom R _).symm
 
-/-- The morphism `Spec A ⟶ 𝔸^ι_R \ 0` attached to a unimodular vector of `A`. -/
+/-- The morphism $`\operatorname{Spec} A \longrightarrow \mathbb{A}^{\iota}_R \setminus 0` attached
+to a unimodular vector of {lean}`A`. -/
 noncomputable def ofUnimodular (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) :
     (algSpec (.of R)).obj (op A) ⟶ puncturedAffineSpace R ι :=
   Over.homMk (toOpens v hv) <| by
@@ -209,15 +220,15 @@ noncomputable def ofUnimodular (v : ι → A) (hv : Ideal.span (Set.range v) = �
       (toOpens_ι v hv)
     exact ((Category.assoc _ _ _).symm.trans h).trans (Over.w _)
 
-/-- The point attached to a unimodular vector `v` is, in affine space, the spectrum of evaluation
-at `v`. -/
+/-- The point attached to a unimodular vector {lean}`v` is, in affine space, the spectrum of
+evaluation at {lean}`v`. -/
 theorem ofUnimodular_comp_toAffineSpace (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) :
     ofUnimodular v hv ≫ toAffineSpace R ι =
       (algSpec (.of R)).map (CommAlgCat.ofHom (MvPolynomial.aeval (R := R) v)).op :=
   Over.OverMorphism.ext (toOpens_ι v hv)
 
-/-- The coordinate algebra map of the point attached to a unimodular vector `v` is evaluation
-at `v`. -/
+/-- The coordinate algebra map of the point attached to a unimodular vector {lean}`v` is evaluation
+at {lean}`v`. -/
 @[simp]
 theorem coordinateAlgHom_ofUnimodular (v : ι → A) (hv : Ideal.span (Set.range v) = ⊤) :
     coordinateAlgHom (ofUnimodular v hv) = MvPolynomial.aeval (R := R) v := by
@@ -236,9 +247,10 @@ theorem ofUnimodular_coordinateAlgHom
   exact (MvPolynomial.aeval_unique (R := R) _).symm
 
 variable (R ι A) in
-/-- **The points of punctured affine space are the unimodular vectors.** Morphisms
-`Spec A ⟶ 𝔸^ι_R \ 0` over `Spec R` correspond to vectors `v : ι → A` whose entries generate the
-unit ideal, through the coordinates of `𝔸^ι_R`. -/
+/-- *The points of punctured affine space are the unimodular vectors.* Morphisms
+$`\operatorname{Spec} A \longrightarrow \mathbb{A}^{\iota}_R \setminus 0` over
+$`\operatorname{Spec} R` correspond to vectors $`v : \iota \to A` whose entries generate the unit
+ideal, through the coordinates of $`\mathbb{A}^{\iota}_R`. -/
 noncomputable def homEquiv :
     ((algSpec (.of R)).obj (op A) ⟶ puncturedAffineSpace R ι) ≃
       {v : ι → A // Ideal.span (Set.range v) = ⊤} where
@@ -247,7 +259,7 @@ noncomputable def homEquiv :
   left_inv s := ofUnimodular_coordinateAlgHom s
   right_inv v := Subtype.ext <| funext fun i ↦ by simp
 
-/-- The `i`-th coordinate of a point of punctured affine space. -/
+/-- The {lean}`i`-th coordinate of a point of punctured affine space. -/
 @[simp]
 theorem coe_homEquiv_apply
     (s : (algSpec (.of R)).obj (op A) ⟶ puncturedAffineSpace R ι) (i : ι) :
@@ -260,7 +272,7 @@ theorem homEquiv_symm_apply (v : {v : ι → A // Ideal.span (Set.range v) = ⊤
   (rfl)
 
 /-- The coordinates of a point of punctured affine space are natural in the value algebra:
-restricting along `f : A ⟶ B` applies `f` to each coordinate. -/
+restricting along $`f : A \longrightarrow B` applies {lean}`f` to each coordinate. -/
 @[simp]
 theorem coordinateAlgHom_comp (f : A ⟶ B)
     (s : (algSpec (.of R)).obj (op A) ⟶ puncturedAffineSpace R ι) :

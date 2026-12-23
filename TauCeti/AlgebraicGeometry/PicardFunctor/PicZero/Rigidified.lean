@@ -6,44 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree-zero rigidified Picard functor
 
-Let `f : X ⟶ S` be a smooth proper geometrically connected family of curves with a section
-`x₀`. Forgetting the rigidification identifies rigidified line-bundle classes on every base
-change of `X` with the relative Picard presheaf. This file restricts that comparison to the
+Let $`f : X \longrightarrow S` be a smooth proper geometrically connected family of curves with a
+section $`x_0`. Forgetting the rigidification identifies rigidified line-bundle classes on every
+base change of $`X` with the relative Picard presheaf. This file restricts that comparison to the
 classes having degree zero on every geometric fibre.
 
 The degree-zero rigidified classes form a subgroup
-`rigidifiedPicardDegreeZeroSubgroup f x₀ hx₀ T` on every test scheme `T`. Pullback makes
-these subgroups into the commutative-group-valued functor
-`rigidifiedPicardDegreeZeroFunctor f x₀ hx₀`. The restricted comparison is the natural
-isomorphism `rigidifiedPicardDegreeZeroFunctorIso`; its compatibility with both inclusions says
-that it is the degree-zero part of `rigidifiedPicardFunctorIso`, rather than merely an abstract
-isomorphism of groups.
+{forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroSubgroup` (of $`f`, $`x_0`, the
+section property and $`T`) on every test scheme $`T`. Pullback makes these subgroups into the
+commutative-group-valued functor
+{forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroFunctor` (of $`f`, $`x_0` and the
+section property). The restricted comparison is the natural isomorphism
+{forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroFunctorIso)}`rigidifiedPicardDegreeZeroFunctorIso`;
+its compatibility with both inclusions says that it is the degree-zero part of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroFunctor)}`rigidifiedPicardFunctorIso`,
+rather than merely an abstract isomorphism of groups.
 
-This is the pointed description of functorial `Pic⁰` used when a rational point normalizes a
-Poincaré bundle. Representability and the identification with the identity component of a Picard
-scheme require further geometric input and are not asserted here.
+This is the pointed description of functorial $`\operatorname{Pic}^0` used when a rational point
+normalizes a Poincaré bundle. Representability and the identification with the identity component of
+a Picard scheme require further geometric input and are not asserted here.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroSubgroup`: rigidified classes whose image
-  in the relative Picard presheaf has degree zero on every geometric fibre;
-* `TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroFunctor`: these classes as a presheaf of
-  commutative groups;
-* `TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroFunctorIso`: the natural comparison with
-  `relativePicardDegreeZeroFunctor`, with components `rigidifiedPicardDegreeZeroToRelative` and
-  `relativePicardDegreeZeroToRigidified`;
-* `TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroToRelative_comp_
-    relativePicardDegreeZeroFunctorι` and its inverse counterpart: compatibility of the comparison
-  with the inclusions into the full rigidified and relative Picard presheaves.
+* {forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroSubgroup`: rigidified classes whose
+  image in the relative Picard presheaf has degree zero on every geometric fibre;
+* {forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroFunctor`: these classes as a
+  presheaf of commutative groups;
+* {forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroFunctorIso`: the natural comparison
+  with
+  {forward_lean (ns := TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroFunctor)}`relativePicardDegreeZeroFunctor`,
+  with components
+  {forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroToRelative)}`rigidifiedPicardDegreeZeroToRelative`
+  and
+  {forward (full := TauCeti.AlgebraicGeometry.relativePicardDegreeZeroToRigidified)}`relativePicardDegreeZeroToRigidified`;
+* {forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardDegreeZeroToRelative_comp_relativePicardDegreeZeroFunctorι`
+  and its inverse counterpart: compatibility of the comparison with the inclusions into the full
+  rigidified and relative Picard presheaves.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Sections 9.2 and 9.5.
 -/
 
@@ -62,8 +72,8 @@ noncomputable section
 variable {S X : Scheme.{u}} (f : X ⟶ S) (x₀ : S ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 S)
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
 
-/-- The subgroup of rigidified line-bundle classes whose image in `Pic(X_T) / Pic(T)` has degree
-zero on every geometric fibre. -/
+/-- The subgroup of rigidified line-bundle classes whose image in
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` has degree zero on every geometric fibre. -/
 def rigidifiedPicardDegreeZeroSubgroup (T : (Over S)ᵒᵖ) :
     Subgroup ((rigidifiedPicardFunctor f x₀ hx₀).obj T) :=
   (relativePicardDegreeZeroSubgroup f T).comap
@@ -102,7 +112,7 @@ lemma rigidifiedPicardDegreeZero_map_mem {T T' : (Over S)ᵒᵖ} (g : T ⟶ T')
   rw [mem_relativePicardDegreeZeroSubgroup_iff] at ha ⊢
   exact (relativePicardDegreeZeroSubfunctor f).map g ha
 
-/-- **The degree-zero rigidified Picard functor.** It sends a test scheme `T` over `S` to the
+/-- *The degree-zero rigidified Picard functor.* It sends a test scheme $`T` over {lean}`S` to the
 subgroup of rigidified line-bundle classes having degree zero on every geometric fibre, and a
 morphism of test schemes to pullback. -/
 def rigidifiedPicardDegreeZeroFunctor : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1} where
@@ -116,8 +126,8 @@ def rigidifiedPicardDegreeZeroFunctor : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1} wh
   map_comp g h := CommGrpCat.ext fun a ↦ Subtype.ext <|
     ConcreteCategory.congr_hom ((rigidifiedPicardFunctor f x₀ hx₀).map_comp g h) a.val
 
-/-- The value of the degree-zero rigidified Picard functor at `T` is the subgroup of rigidified
-classes having degree zero on every geometric fibre. -/
+/-- The value of the degree-zero rigidified Picard functor at {lean}`T` is the subgroup of
+rigidified classes having degree zero on every geometric fibre. -/
 lemma rigidifiedPicardDegreeZeroFunctor_obj (T : (Over S)ᵒᵖ) :
     (rigidifiedPicardDegreeZeroFunctor f x₀ hx₀).obj T =
       CommGrpCat.of (rigidifiedPicardDegreeZeroSubgroup f x₀ hx₀ T) := by
@@ -249,9 +259,9 @@ private lemma relativePicardDegreeZeroToRigidified_app_apply (T : (Over S)ᵒᵖ
       relativePicardDegreeZeroToRigidifiedHom f x₀ hx₀ T c :=
   rfl
 
-/-- **Rigidified degree-zero classes are functorial `Pic⁰`.** Forgetting the rigidification
-identifies the degree-zero rigidified Picard functor naturally, as a presheaf of commutative
-groups, with the degree-zero relative Picard functor. -/
+/-- *Rigidified degree-zero classes are functorial $`\operatorname{Pic}^0`.* Forgetting the
+rigidification identifies the degree-zero rigidified Picard functor naturally, as a presheaf of
+commutative groups, with the degree-zero relative Picard functor. -/
 def rigidifiedPicardDegreeZeroFunctorIso :
     rigidifiedPicardDegreeZeroFunctor f x₀ hx₀ ≅ relativePicardDegreeZeroFunctor f :=
   { hom := rigidifiedPicardDegreeZeroToRelative f x₀ hx₀
@@ -295,7 +305,7 @@ theorem relativePicardDegreeZeroToRigidified_comp_rigidifiedPicardDegreeZeroFunc
     relativePicardDegreeZeroToRigidified_app_apply,
     rigidifiedPicardDegreeZeroFunctorι_app_toRigidifiedHom]
 
-/-- The forward map of `rigidifiedPicardDegreeZeroFunctorIso` forgets the rigidification. -/
+/-- The forward map of {name}`rigidifiedPicardDegreeZeroFunctorIso` forgets the rigidification. -/
 @[simp]
 lemma rigidifiedPicardDegreeZeroFunctorIso_hom :
     (rigidifiedPicardDegreeZeroFunctorIso f x₀ hx₀).hom =
@@ -303,7 +313,7 @@ lemma rigidifiedPicardDegreeZeroFunctorIso_hom :
   unfold rigidifiedPicardDegreeZeroFunctorIso
   rfl
 
-/-- The inverse map of `rigidifiedPicardDegreeZeroFunctorIso` restores the normalized
+/-- The inverse map of {name}`rigidifiedPicardDegreeZeroFunctorIso` restores the normalized
 rigidification. -/
 @[simp]
 lemma rigidifiedPicardDegreeZeroFunctorIso_inv :

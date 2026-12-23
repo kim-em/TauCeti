@@ -9,25 +9,29 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.BaseChange
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Basic
 public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the degree-zero Picard fppf sheaf
 
-For a smooth proper geometrically connected family of curves, formation of the degree-zero
-Picard fppf sheaf commutes with arbitrary base change. The comparison is the sheafification
-of `relativePicardDegreeZeroFunctorBaseChangeIso`. Restriction along `Over.map` commutes with
-sheafification because this functor is both continuous and cocontinuous.
+For a smooth proper geometrically connected family of curves, formation of the degree-zero Picard
+fppf sheaf commutes with arbitrary base change. The comparison is the sheafification of
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativePicardDegreeZeroFunctorBaseChangeIso`.
+Restriction along {name}`CategoryTheory.Over.map` commutes with sheafification because this functor
+is both continuous and cocontinuous.
 
 The comparison respects the canonical maps from degree-zero Picard classes. Under the inclusions
-into the full Picard fppf sheaf it agrees with `relativePicardFppfSheafBaseChangeIso`.
-If an `S`-scheme
-represents the degree-zero Picard fppf sheaf, its base change represents the sheaf of the
-base-changed family. This does not assume a section of the family or construct a representing
+into the full Picard fppf sheaf it agrees with
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativePicardFppfSheafBaseChangeIso`. If an
+$`S`-scheme represents the degree-zero Picard fppf sheaf, its base change represents the sheaf of
+the base-changed family. This does not assume a section of the family or construct a representing
 scheme.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Exercises 4.4 and 6.21.
 -/
 
@@ -159,7 +163,7 @@ def relativePicardDegreeZeroFppfSheafBaseChangeRepresentableBy {P : Over S}
           (relativePicardDegreeZeroFppfSheafBaseChangeIso f g)).symm _)
 
 /-- The base-changed representation is obtained from the original representation by the
-`Over.map`–`Over.pullback` adjunction and the canonical Picard sheaf comparison. -/
+{name}`Over.map`–{name}`Over.pullback` adjunction and the canonical Picard sheaf comparison. -/
 @[simp]
 theorem relativePicardDegreeZeroFppfSheafBaseChangeRepresentableBy_homEquiv
     {P : Over S}

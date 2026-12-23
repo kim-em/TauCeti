@@ -9,25 +9,30 @@ public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Abelian
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.GlobalGeneration
 public import TauCeti.AlgebraicGeometry.Modules.Tensor.Product
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Invertible.FinitePresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite presentations by twisting sheaves on `Proj`
+# Finite presentations by twisting sheaves on $`\operatorname{Proj}`
 
-On a compact, locally Noetherian projective spectrum `Proj 𝒜` covered by degree-one standard opens
-`D₊(f i)` (in particular on `Proj (Sym_R M)` for a finite module `M` over a Noetherian ring `R`),
-Serre's global generation theorem presents any quasi-coherent sheaf `F` of finite type as a
-quotient of `𝒪^{⊕I} ⊗ 𝒪(-r)` for all sufficiently large `r`
-(`AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf`). Since
-`𝒪^{⊕I} ⊗ 𝒪(-r)` is finitely presented on `Proj 𝒜` and the category of finitely presented
-modules is abelian on a locally Noetherian scheme
-(`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_kernel`), the kernel of such an
-epimorphism is again finitely presented (hence quasi-coherent of finite type).
+On a compact, locally Noetherian projective spectrum $`\operatorname{Proj} \mathcal{A}` covered by
+degree-one standard opens $`D_+(f i)` (in particular on
+$`\operatorname{Proj}(\operatorname{Sym}_R M)` for a finite module $`M` over a Noetherian ring
+$`R`), Serre's global generation theorem presents any quasi-coherent sheaf $`F` of finite type as a
+quotient of $`\mathcal{O}^{\oplus I} \otimes \mathcal{O}(-r)` for all sufficiently large $`r`
+({name}`AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf`). Since
+$`\mathcal{O}^{\oplus I} \otimes \mathcal{O}(-r)` is finitely presented on
+$`\operatorname{Proj} \mathcal{A}` and the category of finitely presented modules is abelian on a
+locally Noetherian scheme ({name}`AlgebraicGeometry.Scheme.Modules.isFinitePresentation_kernel`),
+the kernel of such an epimorphism is again finitely presented (hence quasi-coherent of finite type).
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf_kernel`: for all
-  sufficiently large `r`, `F` receives an epimorphism from `𝒪^{⊕I} ⊗ 𝒪(-r)` with finite `I` whose
-  kernel is finitely presented.
+* {forward}`AlgebraicGeometry.Proj.eventually_exists_epi_free_tensor_twistingSheaf_kernel`: for all
+  sufficiently large $`r`, $`F` receives an epimorphism from
+  $`\mathcal{O}^{\oplus I} \otimes \mathcal{O}(-r)` with finite $`I` whose kernel is finitely
+  presented.
 -/
 
 public section
@@ -44,9 +49,10 @@ universe u
 variable {A : Type u} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   {𝒜 : ℕ → σ} [GradedRing 𝒜]
 
-/-- On `Proj 𝒜` (when compact, locally Noetherian, and covered by degree-one standard opens), any
-finite-type quasi-coherent sheaf `F` admits, for all sufficiently large `r`, an epimorphism
-`𝒪^{⊕I} ⊗ 𝒪(-r) ⟶ F` with finite `I` whose kernel is finitely presented. -/
+/-- On {lean}`Proj 𝒜` (when compact, locally Noetherian, and covered by degree-one standard opens),
+any finite-type quasi-coherent sheaf {lean}`F` admits, for all sufficiently large $`r`, an
+epimorphism $`\mathcal{O}^{\oplus I} \otimes \mathcal{O}(-r) \longrightarrow F` with finite $`I`
+whose kernel is finitely presented. -/
 theorem eventually_exists_epi_free_tensor_twistingSheaf_kernel
     [CompactSpace (Proj 𝒜)] [IsLocallyNoetherian (Proj 𝒜)]
     {ι : Type*} (f : ι → A) (hf : ∀ i, f i ∈ 𝒜 1) (hcover : ⨆ i, basicOpen 𝒜 (f i) = ⊤)

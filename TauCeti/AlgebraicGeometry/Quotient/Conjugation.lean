@@ -8,46 +8,53 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Coaction
 public import TauCeti.AlgebraicGeometry.Quotient.ComoduleAlgebra
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The conjugation quotient `Conj_H = H // H`
+# The conjugation quotient $`\operatorname{Conj}_H = H /\!/ H`
 
-Let `H = Spec O(H)` be an affine group over a commutative ring `R`, acting on itself by
-conjugation (`TauCeti.HopfAlgebra.conjugationComoduleAlgebra`). Its **conjugation quotient** is the
-affine quotient `Conj_H = H // H = Spec O(H)^H` of this action
-(`TauCeti.HopfAlgebra.conjugationQuotient`), and the quotient morphism
-`χ_H : H ⟶ Conj_H` (`TauCeti.HopfAlgebra.conjugationQuotientMap`) is induced by the inclusion of
-the conjugation-invariant functions `TauCeti.HopfAlgebra.conjugationInvariants`.
+Let $`H = \operatorname{Spec} O(H)` be an affine group over a commutative ring $`R`, acting on
+itself by conjugation ({name}`TauCeti.HopfAlgebra.conjugationComoduleAlgebra`). Its *conjugation
+quotient* is the affine quotient $`\operatorname{Conj}_H = H /\!/ H = \operatorname{Spec} O(H)^H` of
+this action ({forward}`TauCeti.HopfAlgebra.conjugationQuotient`), and the quotient morphism
+$`\chi_H : H \longrightarrow \operatorname{Conj}_H`
+({forward}`TauCeti.HopfAlgebra.conjugationQuotientMap`) is induced by the inclusion of the
+conjugation-invariant functions {name}`TauCeti.HopfAlgebra.conjugationInvariants`.
 
 The quotient morphism is invariant under conjugation
-(`TauCeti.HopfAlgebra.conjugationCoact_conjugationQuotientMap`). On points with values in any
-commutative `R`-algebra `K'`, in particular any field over the base, this says
-`χ_H(g h g⁻¹) = χ_H(h)` for `g, h ∈ H(K')`
-(`TauCeti.HopfAlgebra.comp_val_conjugationInvariants_conj`), so `χ_H` is constant on
-`H(K')`-conjugacy classes. Every conjugation-invariant morphism from `H` to an affine scheme
-factors uniquely through `χ_H`
-(`TauCeti.HopfAlgebra.existsUnique_conjugationQuotientMap_comp_eq`).
+({forward}`TauCeti.HopfAlgebra.conjugationCoact_conjugationQuotientMap`). On points with values in
+any commutative $`R`-algebra $`K'`, in particular any field over the base, this says
+$`\chi_H(g h g^{-1}) = \chi_H(h)` for $`g, h \in H(K')`
+({name}`TauCeti.HopfAlgebra.comp_val_conjugationInvariants_conj`), so $`\chi_H` is constant on
+$`H(K')`-conjugacy classes. Every conjugation-invariant morphism from $`H` to an affine scheme
+factors uniquely through $`\chi_H`
+({forward}`TauCeti.HopfAlgebra.existsUnique_conjugationQuotientMap_comp_eq`).
 
-For `H` linearly reductive over a field, in particular reductive in characteristic zero, `χ_H` is
-surjective (`TauCeti.HopfAlgebra.surjective_conjugationQuotientMap`); finite generation of the
-invariants and the lifting of algebraically closed points are in
-`TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Invariants`. For `H` connected reductive over a
-field, `Conj_H(K)` for algebraically closed `K` is the set of semisimple conjugacy classes; this
-is not proved here.
+For $`H` linearly reductive over a field, in particular reductive in characteristic zero, $`\chi_H`
+is surjective ({forward}`TauCeti.HopfAlgebra.surjective_conjugationQuotientMap`); finite generation
+of the invariants and the lifting of algebraically closed points are in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Hopf.Conjugation.Invariants`. For $`H` connected
+reductive over a field, $`\operatorname{Conj}_H(K)` for algebraically closed $`K` is the set of
+semisimple conjugacy classes; this is not proved here.
 
 ## Main declarations
 
-* `TauCeti.HopfAlgebra.conjugationQuotient`: the conjugation quotient `Conj_H = H // H`.
-* `TauCeti.HopfAlgebra.conjugationQuotientMap`: the quotient morphism `χ_H : H ⟶ Conj_H`.
-* `TauCeti.HopfAlgebra.conjugationCoact_conjugationQuotientMap`: `χ_H` is conjugation invariant.
-* `TauCeti.HopfAlgebra.existsUnique_conjugationQuotientMap_comp_eq`: the affine-target universal
-  property of `χ_H`.
-* `TauCeti.HopfAlgebra.surjective_conjugationQuotientMap`: `χ_H` is surjective for linearly
-  reductive `H`.
+* {forward}`TauCeti.HopfAlgebra.conjugationQuotient`: the conjugation quotient
+  $`\operatorname{Conj}_H = H /\!/ H`.
+* {forward}`TauCeti.HopfAlgebra.conjugationQuotientMap`: the quotient morphism
+  $`\chi_H : H \longrightarrow \operatorname{Conj}_H`.
+* {forward}`TauCeti.HopfAlgebra.conjugationCoact_conjugationQuotientMap`: $`\chi_H` is conjugation
+  invariant.
+* {forward}`TauCeti.HopfAlgebra.existsUnique_conjugationQuotientMap_comp_eq`: the affine-target
+  universal property of $`\chi_H`.
+* {forward}`TauCeti.HopfAlgebra.surjective_conjugationQuotientMap`: $`\chi_H` is surjective for
+  linearly reductive $`H`.
 
 ## References
 
-* R. Steinberg, *Regular elements of semisimple algebraic groups*, Publ. Math. IHÉS **25** (1965),
+* R. Steinberg, _Regular elements of semisimple algebraic groups_, Publ. Math. IHÉS *25* (1965),
   §6.
 * G. Böckle, M. Harris, C. Khare, J. A. Thorne, arXiv:1609.03491v2, §3 (the paragraph before
   Proposition 3.2, and Proposition 3.2).
@@ -64,33 +71,34 @@ universe u v
 
 variable (R : Type*) (H : Type u) [CommRing R] [CommRing H] [_root_.HopfAlgebra R H]
 
-/-- The **conjugation quotient** `Conj_H = H // H = Spec O(H)^H` of an affine group `H`: the
-affine quotient of `H` by its conjugation action on itself. -/
+/-- The *conjugation quotient* $`\operatorname{Conj}_H = H /\!/ H = \operatorname{Spec} O(H)^H` of
+an affine group {lean}`H`: the affine quotient of {lean}`H` by its conjugation action on itself. -/
 noncomputable abbrev conjugationQuotient : Scheme.{u} :=
   letI := conjugationComoduleAlgebra (R := R) (H := H)
   ComoduleAlgebra.AffineQuotient.quotient R H H
 
-/-- The quotient morphism `χ_H : H ⟶ Conj_H` of the conjugation action, induced by the inclusion
-of the conjugation-invariant functions. -/
+/-- The quotient morphism $`\chi_H : H \longrightarrow \operatorname{Conj}_H` of the conjugation
+action, induced by the inclusion of the conjugation-invariant functions. -/
 noncomputable def conjugationQuotientMap : Spec (CommRingCat.of H) ⟶ conjugationQuotient R H :=
   letI := conjugationComoduleAlgebra (R := R) (H := H)
   ComoduleAlgebra.AffineQuotient.projection R H H
 
-/-- The quotient morphism `χ_H` is the affine-quotient morphism of the conjugation action. -/
+/-- The quotient morphism $`\chi_H` is the affine-quotient morphism of the conjugation action. -/
 theorem conjugationQuotientMap_def :
     conjugationQuotientMap R H =
       letI := conjugationComoduleAlgebra (R := R) (H := H)
       ComoduleAlgebra.AffineQuotient.projection R H H :=
   (rfl)
 
-/-- The coordinate ring of `Conj_H` is the ring of conjugation-invariant functions. -/
+/-- The coordinate ring of $`\operatorname{Conj}_H` is the ring of conjugation-invariant functions.
+-/
 theorem conjugationQuotient_eq :
     conjugationQuotient R H = Spec (CommRingCat.of (conjugationInvariants R H)) := by
   rw [conjugationInvariants_def]
 
-/-- **The quotient morphism `χ_H` is conjugation invariant**: composing it with the conjugation
-action `Spec (H ⊗[R] H) ⟶ H` or with the projection `Spec (H ⊗[R] H) ⟶ H` gives the same
-morphism. -/
+/-- *The quotient morphism $`\chi_H` is conjugation invariant*: composing it with the conjugation
+action $`\operatorname{Spec} (H \otimes_{R} H) \longrightarrow H` or with the projection
+$`\operatorname{Spec} (H \otimes_{R} H) \longrightarrow H` gives the same morphism. -/
 @[reassoc]
 theorem conjugationCoact_conjugationQuotientMap :
     Spec.map (CommRingCat.ofHom (conjugationCoactAlgHom R H).toRingHom) ≫
@@ -104,8 +112,8 @@ theorem conjugationCoact_conjugationQuotientMap :
 
 variable {R H}
 
-/-- **`χ_H` is a categorical quotient in affine schemes**: every conjugation-invariant morphism
-from `H` to an affine scheme factors uniquely through `χ_H`. -/
+/-- *$`\chi_H` is a categorical quotient in affine schemes*: every conjugation-invariant morphism
+from {lean}`H` to an affine scheme factors uniquely through $`\chi_H`. -/
 theorem existsUnique_conjugationQuotientMap_comp_eq {Y : Scheme.{u}} [IsAffine Y]
     (f : Spec (CommRingCat.of H) ⟶ Y)
     (hf : Spec.map (CommRingCat.ofHom (conjugationCoactAlgHom R H).toRingHom) ≫ f =
@@ -117,8 +125,9 @@ theorem existsUnique_conjugationQuotientMap_comp_eq {Y : Scheme.{u}} [IsAffine Y
   rw [← conjugationComoduleAlgebra_coactAlgHom] at hf
   exact ComoduleAlgebra.AffineQuotient.existsUnique_desc f hf
 
-/-- **The conjugacy quotient map of a linearly reductive group is surjective**: for `H` linearly
-reductive over a field `k`, every point of `Conj_H` lifts along `χ_H : H ⟶ Conj_H`. -/
+/-- *The conjugacy quotient map of a linearly reductive group is surjective*: for {lean}`H` linearly
+reductive over a field {lean}`k`, every point of $`\operatorname{Conj}_H` lifts along
+$`\chi_H : H \longrightarrow \operatorname{Conj}_H`. -/
 theorem surjective_conjugationQuotientMap {k : Type v} [Field k] [_root_.HopfAlgebra k H]
     (hH : Coalgebra.IsLinearlyReductive.{v, u, v} k H) :
     Surjective (conjugationQuotientMap k H) := by

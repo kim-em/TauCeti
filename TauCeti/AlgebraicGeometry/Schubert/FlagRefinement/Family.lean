@@ -9,21 +9,29 @@ public import TauCeti.AlgebraicGeometry.Scheme.LiftEquiv
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Forget
 public import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
 import TauCeti.Algebra.Algebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing families of flag refinements over an affine base
 
-Fix a flag `F` of quotient ranks `q ∘ e` over an `R`-algebra `A`, and let
-`Spec A ⟶ flagScheme R M (q ∘ e)` be the point classifying it. On any test algebra `B` over
-`A`, `refinementsEquiv` identifies the lifts of the induced `B`-point through the forgetful
-morphism with `Refinements F B`, the flags of ranks `q` in `B ⊗[R] M` whose kernel at each
-retained index `e i` is the extension of scalars of `F i` to `B`.
+Fix a flag $`F` of quotient ranks $`q \circ e` over an $`R`-algebra $`A`, and let
+$`\operatorname{Spec} A \longrightarrow \operatorname{flagScheme}(R, M, q \circ e)` be the point
+classifying it. On any test algebra $`B` over $`A`,
+{forward (full := TauCeti.AlgebraicGeometry.FlagRefinement.refinementsEquiv)}`refinementsEquiv`
+identifies the lifts of the induced $`B`-point through the forgetful morphism with
+{forward}`TauCeti.AlgebraicGeometry.FlagRefinement.Refinements` of $`F` and $`B`, the flags of ranks
+$`q` in $`B \otimes_{R} M` whose kernel at each retained index $`e(i)` is the extension of scalars
+of $`F(i)` to $`B`.
 
-If these refinements are naturally classified by flags in an `A`-module `N`, then
-`flagFamilyEquiv` and `AffineLiftEquiv.isPullback_lift` identify the flag scheme of `N`
-with the pullback of the forgetful morphism along the point classifying `F`.
+If these refinements are naturally classified by flags in an $`A`-module $`N`, then
+{forward (full := TauCeti.AlgebraicGeometry.FlagRefinement.flagFamilyEquiv)}`flagFamilyEquiv` and
+{name (full := TauCeti.AlgebraicGeometry.AffineLiftEquiv.isPullback_lift)}`AffineLiftEquiv.isPullback_lift`
+identify the flag scheme of $`N` with the pullback of the forgetful morphism along the point
+classifying $`F`.
 
-Adapted from Richard Eager's `Grassmannians.Refinement.Family`.
+Adapted from Richard Eager's Grassmannians.Refinement.Family module.
 -/
 
 public section
@@ -37,9 +45,9 @@ noncomputable section
 
 universe u v w
 
-/-- The flags of ranks `q` in `B ⊗[R] M` whose kernel at each index `e i` is the extension of
-scalars of `F i` to `B`. When `e` repeats an index, the corresponding kernels of `F` must have
-equal extensions. -/
+/-- The flags of ranks {lean}`q` in $`B \otimes_{R} M` whose kernel at each index $`e(i)` is the
+extension of scalars of $`F(i)` to {lean}`B`. When {lean}`e` repeats an index, the corresponding
+kernels of {lean}`F` must have equal extensions. -/
 abbrev Refinements {R : Type v} {A : Type u} {M : Type w} [CommRing R] [CommRing A]
     [Algebra R A] [AddCommGroup M] [Module R M] {n m : ℕ} {q : Fin n → ℕ} {e : Fin m → Fin n}
     (F : GrassmannianFlag A (A ⊗[R] M) (q ∘ e)) (B : Type u) [CommRing B] [Algebra R B]
@@ -56,9 +64,9 @@ local notation "y" => Over.Hom.left (flagSchemeHomEquiv.symm F)
 
 variable {B : Type u} [CommRing B] [Algebra R B] [Algebra A B] [IsScalarTower R A B]
 
-/-- The `B`-points of the fiber of the forgetful morphism over the point classifying `F`
-correspond to the flags of ranks `q` in `B ⊗[R] M` whose kernel at each retained index `e i`
-is the extension of scalars of `F i` to `B`. -/
+/-- The {lean}`B`-points of the fiber of the forgetful morphism over the point classifying {lean}`F`
+correspond to the flags of ranks {lean}`q` in $`B \otimes_{R} M` whose kernel at each retained index
+$`e(i)` is the extension of scalars of $`F(i)` to {lean}`B`. -/
 def refinementsEquiv (B : Type u) [CommRing B] [Algebra R B] [Algebra A B] [IsScalarTower R A B] :
     {b : Spec (.of B) ⟶ (flagScheme R M q).left //
       b ≫ g = Spec.algebraMap A B ≫ y} ≃ Refinements F B where
@@ -87,8 +95,8 @@ def refinementsEquiv (B : Type u) [CommRing B] [Algebra R B] [Algebra A B] [IsSc
     apply Subtype.ext
     simp only [Over.homMk_eta, Equiv.apply_symm_apply]
 
-/-- The underlying flag of a lift is the flag in `B ⊗[R] M` classified by its `B`-point
-over `Spec R`. -/
+/-- The underlying flag of a lift is the flag in $`B \otimes_{R} M` classified by its
+{lean}`B`-point over $`\operatorname{Spec} R`. -/
 @[simp]
 theorem refinementsEquiv_apply_val (b : {b : Spec (.of B) ⟶ (flagScheme R M q).left //
     b ≫ g = Spec.algebraMap A B ≫ y}) :
@@ -114,9 +122,9 @@ variable {N : Type u} [AddCommGroup N] [Module A N] {k : ℕ} (r : Fin k → ℕ
     (∀ i, S'.val i = map φ (S.val i)) →
       ∀ i, (E C S').val.val i = map (φ.restrictScalars R) ((E B S).val.val i))
 
-/-- A natural classification of refinements by flags in `N` makes its flag scheme a
-parameter scheme for lifts of the family. On an `A`-algebra `B`, it gives `B` the `R`-algebra
-structure obtained by restricting scalars along `A`. -/
+/-- A natural classification of refinements by flags in {lean}`N` makes its flag scheme a parameter
+scheme for lifts of the family. On an {lean}`A`-algebra $`B`, it gives $`B` the {lean}`R`-algebra
+structure obtained by restricting scalars along {lean}`A`. -/
 def flagFamilyEquiv : AffineLiftEquiv (flagScheme A N r) g y where
   equiv B _ _ := by
     letI : Algebra R B := Algebra.restrictScalars R A B
@@ -137,10 +145,10 @@ def flagFamilyEquiv : AffineLiftEquiv (flagScheme A N r) g y where
       nat B C φ _ _ (flagSchemeHomEquiv_apply_of_comp φ b c hc), toSchemeHom_map,
       AlgHom.coe_restrictScalars]
 
-/-- For any `R`-algebra structure on `B` forming a scalar tower `R → A → B`, the
-classification on affine points first extracts the parameter flag, applies `E` for that
+/-- For any {lean}`R`-algebra structure on {lean}`B` forming a scalar tower $`R \to A \to B`, the
+classification on affine points first extracts the parameter flag, applies {lean}`E` for that
 structure, and then returns the lift classified by the refinement through the inverse of
-`refinementsEquiv` for that structure. -/
+{name}`refinementsEquiv` for that structure. -/
 @[simp]
 theorem flagFamilyEquiv_equiv :
     (flagFamilyEquiv he F r E nat).equiv B =

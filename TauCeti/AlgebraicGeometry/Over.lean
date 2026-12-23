@@ -14,9 +14,9 @@ set_option doc.verso true
 /-!
 # Properties of schemes viewed over a base
 
-The bundled object {name}`AlgebraicGeometry.Scheme.asOver` of $`X` over $`S` retains local finite type of the structure morphism and
-compactness of the underlying scheme. The instances below transfer these properties from
-the unbundled scheme and its structure morphism.
+The bundled object {name}`AlgebraicGeometry.Scheme.asOver` of $`X` over $`S` retains local finite
+type of the structure morphism and compactness of the underlying scheme. The instances below
+transfer these properties from the unbundled scheme and its structure morphism.
 
 The canonical residue-field point at $`t` also lifts to a morphism over the base by
 {forward}`CategoryTheory.Over.fromSpecResidueFieldOver`.

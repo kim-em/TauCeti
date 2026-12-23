@@ -19,6 +19,8 @@ public import Mathlib.Algebra.Field.Defs
 import Mathlib.RingTheory.Jacobson.Ring
 import Mathlib.RingTheory.TensorProduct.Finite
 
+set_option doc.verso true
+
 /-!
 # Projectivity after extension of scalars
 

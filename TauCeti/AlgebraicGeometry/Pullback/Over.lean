@@ -17,36 +17,53 @@ import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import TauCeti.AlgebraicGeometry.Restrict
 import TauCeti.CategoryTheory.Comma.Over.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change in the over category of schemes
 
-Mathlib proves stability of `LocallyOfFiniteType` and `QuasiCompact` under `Limits.pullback`,
-which yields `LocallyOfFiniteType (pullback.snd Y.hom f)` and `CompactSpace (pullback Y.hom f)`
-directly. Because `CategoryTheory.Over.pullback` is not reducible, typeclass search on objects of
-`Over S'` obtained via `(Over.pullback f).obj Y` does not unfold the underlying scheme or
-structure morphism automatically. This file registers the corresponding instances on
-`((Over.pullback f).obj Y).hom` and `((Over.pullback f).obj Y).left` for arbitrary base-change
-morphisms of schemes.
+Mathlib proves stability of {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`LocallyOfFiniteType`
+and {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`QuasiCompact` under
+{name (full := CategoryTheory.Limits.pullback)}`Limits.pullback`, which yields
+{lean}`∀ {S S' : AlgebraicGeometry.Scheme} (Y : CategoryTheory.Over S) (f : S' ⟶ S), AlgebraicGeometry.LocallyOfFiniteType (CategoryTheory.Limits.pullback.snd Y.hom f)`
+and
+{lean}`fun {S S' : AlgebraicGeometry.Scheme} (Y : CategoryTheory.Over S) (f : S' ⟶ S) => CompactSpace (CategoryTheory.Limits.pullback Y.hom f : AlgebraicGeometry.Scheme)`
+directly. Because {name}`CategoryTheory.Over.pullback` is not
+reducible, typeclass search on objects of {name}`CategoryTheory.Over` $`S'` obtained via
+{lean}`fun {S S' : AlgebraicGeometry.Scheme} (f : S' ⟶ S) (Y : CategoryTheory.Over S) => (CategoryTheory.Over.pullback f).obj Y`
+does not unfold the underlying scheme or structure morphism automatically. This file registers the
+corresponding instances on
+{lean}`fun {S S' : AlgebraicGeometry.Scheme} (f : S' ⟶ S) (Y : CategoryTheory.Over S) => ((CategoryTheory.Over.pullback f).obj Y).hom`
+and
+{lean}`fun {S S' : AlgebraicGeometry.Scheme} (f : S' ⟶ S) (Y : CategoryTheory.Over S) => ((CategoryTheory.Over.pullback f).obj Y).left`
+for arbitrary base-change morphisms of schemes.
 
-The left-ordered presentation `Over.mk (pullback.fst g f)` inherits properness,
-relative smooth dimension, and geometric connectedness from `f`.
+The left-ordered presentation
+{lean}`fun {X Y Z : AlgebraicGeometry.Scheme} (f : X ⟶ Z) (g : Y ⟶ Z) => CategoryTheory.Over.mk (CategoryTheory.Limits.pullback.fst g f)`
+inherits properness, relative smooth dimension, and geometric connectedness from $`f`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.locallyOfFiniteType_over_pullback_obj_hom`: base change along any
-  morphism of schemes preserves `LocallyOfFiniteType` on structure morphisms in `Over`.
-* `TauCeti.AlgebraicGeometry.compactSpace_over_pullback_obj_left`: base change along a
-  quasi-compact morphism of schemes preserves `CompactSpace` on underlying schemes in `Over`.
+* {forward}`TauCeti.AlgebraicGeometry.locallyOfFiniteType_over_pullback_obj_hom`: base change along
+  any morphism of schemes preserves
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`LocallyOfFiniteType` on structure morphisms in
+  {name}`CategoryTheory.Over`.
+* {forward}`TauCeti.AlgebraicGeometry.compactSpace_over_pullback_obj_left`: base change along a
+  quasi-compact morphism of schemes preserves {name}`CompactSpace` on underlying schemes in
+  {name}`CategoryTheory.Over`.
 * The scoped diagram-object instances transfer compactness and quasi-separatedness to the
   underlying diagrams of slice schemes, including after base change.
-* `Over.Hom.pullbackMapLeftIsoMorphismRestrict` compares base change along an open immersion
-  with restriction via `Scheme.Hom.morphismRestrictArrowIso`.
-* `Over.Hom.isIso_pullback_map_iff_of_isOpenImmersion` applies this comparison to isomorphisms.
-* `Over.pullback_map_injective_of_isSchemeTheoreticallyDominant` uses schematic density and
-  separatedness to prove injectivity on morphisms.
-* `Over.universallyClosed_whiskerLeft_left`: left whiskering preserves universal closedness
-  on the underlying morphisms.
+* {forward (full := CategoryTheory.Over.Hom.pullbackMapLeftIsoMorphismRestrict)}`Over.Hom.pullbackMapLeftIsoMorphismRestrict`
+  compares base change along an open immersion with restriction via
+  {name (full := AlgebraicGeometry.Scheme.Hom.morphismRestrictArrowIso)}`Scheme.Hom.morphismRestrictArrowIso`.
+* {forward (full := CategoryTheory.Over.Hom.isIso_pullback_map_iff_of_isOpenImmersion)}`Over.Hom.isIso_pullback_map_iff_of_isOpenImmersion`
+  applies this comparison to isomorphisms.
+* {forward (full := CategoryTheory.Over.pullback_map_injective_of_isSchemeTheoreticallyDominant)}`Over.pullback_map_injective_of_isSchemeTheoreticallyDominant`
+  uses schematic density and separatedness to prove injectivity on morphisms.
+* {forward (full := CategoryTheory.Over.universallyClosed_whiskerLeft_left)}`Over.universallyClosed_whiskerLeft_left`:
+  left whiskering preserves universal closedness on the underlying morphisms.
 -/
 
 public section
@@ -84,8 +101,8 @@ namespace CategoryTheory.Over.Hom
 
 variable {T S : Scheme.{u}} {X Y : Over S} (m : X ⟶ Y) (j : T ⟶ S) [IsOpenImmersion j]
 
-/-- The underlying arrow of base change along an open immersion `j` is isomorphic to
-the restriction of the underlying arrow of `m` over the inverse image of `j.opensRange`. -/
+/-- The underlying arrow of base change along an open immersion {lean}`j` is isomorphic to the
+restriction of the underlying arrow of {lean}`m` over the inverse image of {lean}`j.opensRange`. -/
 noncomputable def pullbackMapLeftIsoMorphismRestrict :
     Arrow.mk ((Over.pullback j).map m).left ≅ Arrow.mk (m.left ∣_ Y.hom ⁻¹ᵁ j.opensRange) :=
   let sq := Over.isPullback_pullback_map_left j m
@@ -94,7 +111,7 @@ noncomputable def pullbackMapLeftIsoMorphismRestrict :
       morphismRestrictEq m.left
         (Scheme.preimage_opensRange_of_isPullback (IsPullback.of_hasPullback Y.hom j).flip).symm
 
-/-- The inverse comparison on sources respects the projections to `X.left`. -/
+/-- The inverse comparison on sources respects the projections to {lean}`X.left`. -/
 @[reassoc (attr := simp)]
 theorem pullbackMapLeftIsoMorphismRestrict_inv_left_fst :
     (m.pullbackMapLeftIsoMorphismRestrict j).inv.left ≫ pullback.fst X.hom j =
@@ -109,7 +126,7 @@ theorem pullbackMapLeftIsoMorphismRestrict_inv_left_fst :
       Scheme.Hom.morphismRestrictArrowIso_hom_left_comp]
   exact h _ _
 
-/-- The inverse comparison on targets respects the projections to `Y.left`. -/
+/-- The inverse comparison on targets respects the projections to {lean}`Y.left`. -/
 @[reassoc (attr := simp)]
 theorem pullbackMapLeftIsoMorphismRestrict_inv_right_fst :
     (m.pullbackMapLeftIsoMorphismRestrict j).inv.right ≫ pullback.fst Y.hom j =
@@ -124,8 +141,8 @@ theorem pullbackMapLeftIsoMorphismRestrict_inv_right_fst :
       Scheme.Hom.morphismRestrictArrowIso_hom_right_comp]
   exact h _ _
 
-/-- Base change of `m` along the open immersion `j` is an isomorphism exactly when its
-underlying morphism restricts to an isomorphism over the inverse image of `j.opensRange`. -/
+/-- Base change of {lean}`m` along the open immersion {lean}`j` is an isomorphism exactly when its
+underlying morphism restricts to an isomorphism over the inverse image of {lean}`j.opensRange`. -/
 theorem isIso_pullback_map_iff_of_isOpenImmersion :
     IsIso ((Over.pullback j).map m) ↔ IsIso (m.left ∣_ Y.hom ⁻¹ᵁ j.opensRange) := by
   have h : IsIso ((Over.pullback j).map m).left ↔ IsIso ((Over.pullback j).map m) := by
@@ -167,22 +184,22 @@ instance geometricallyConnected_over_mk_pullback_fst_hom {S T X : Scheme.{u}}
     GeometricallyConnected (Over.mk (pullback.fst g f)).hom :=
   inferInstanceAs (GeometricallyConnected (pullback.fst g f))
 
-/-- Base change along any morphism of schemes preserves `LocallyOfFiniteType` of the structure
-morphism of an object in `Over S`. -/
+/-- Base change along any morphism of schemes preserves {name}`LocallyOfFiniteType` of the structure
+morphism of an object in {lean}`Over S`. -/
 instance locallyOfFiniteType_over_pullback_obj_hom {S S' : Scheme.{u}} (f : S' ⟶ S)
     (Y : Over S) [LocallyOfFiniteType Y.hom] :
     LocallyOfFiniteType ((Over.pullback f).obj Y).hom := by
   dsimp only [Over.pullback, Over.mk_hom]
   infer_instance
 
-/-- The base change of a proper structure morphism in `Over` is proper. -/
+/-- The base change of a proper structure morphism in {name}`Over` is proper. -/
 instance isProper_over_pullback_obj_hom {S S' : Scheme.{u}} (f : S' ⟶ S)
     (Y : Over S) [IsProper Y.hom] :
     IsProper ((Over.pullback f).obj Y).hom := by
   dsimp only [Over.pullback, Over.mk_hom]
   infer_instance
 
-/-- The base change of a locally finitely presented structure morphism in `Over` is
+/-- The base change of a locally finitely presented structure morphism in {name}`Over` is
 locally finitely presented. -/
 instance locallyOfFinitePresentation_over_pullback_obj_hom {S S' : Scheme.{u}} (f : S' ⟶ S)
     (Y : Over S) [LocallyOfFinitePresentation Y.hom] :
@@ -190,28 +207,28 @@ instance locallyOfFinitePresentation_over_pullback_obj_hom {S S' : Scheme.{u}} (
   dsimp only [Over.pullback, Over.mk_hom]
   infer_instance
 
-/-- The base change of a quasi-compact structure morphism in `Over` is quasi-compact. -/
+/-- The base change of a quasi-compact structure morphism in {name}`Over` is quasi-compact. -/
 instance quasiCompact_over_pullback_obj_hom {S S' : Scheme.{u}} (f : S' ⟶ S)
     (Y : Over S) [QuasiCompact Y.hom] :
     QuasiCompact ((Over.pullback f).obj Y).hom := by
   dsimp only [Over.pullback, Over.mk_hom]
   infer_instance
 
-/-- The base change of a quasi-separated structure morphism in `Over` is quasi-separated. -/
+/-- The base change of a quasi-separated structure morphism in {name}`Over` is quasi-separated. -/
 instance quasiSeparated_over_pullback_obj_hom {S S' : Scheme.{u}} (f : S' ⟶ S)
     (Y : Over S) [QuasiSeparated Y.hom] :
     QuasiSeparated ((Over.pullback f).obj Y).hom := by
   dsimp only [Over.pullback, Over.mk_hom]
   infer_instance
 
-/-- A base change of a quasi-compact object in `Over` to a quasi-compact scheme has
+/-- A base change of a quasi-compact object in {name}`Over` to a quasi-compact scheme has
 quasi-compact underlying space. -/
 instance compactSpace_over_pullback_obj_left_of_quasiCompact {S S' : Scheme.{u}}
     (f : S' ⟶ S) (Y : Over S) [QuasiCompact Y.hom] [CompactSpace S'] :
     CompactSpace ((Over.pullback f).obj Y).left :=
   QuasiCompact.compactSpace_of_compactSpace ((Over.pullback f).obj Y).hom
 
-/-- A base change of a quasi-separated object in `Over` to a quasi-separated scheme has
+/-- A base change of a quasi-separated object in {name}`Over` to a quasi-separated scheme has
 quasi-separated underlying space. -/
 instance quasiSeparatedSpace_over_pullback_obj_left_of_quasiSeparated {S S' : Scheme.{u}}
     (f : S' ⟶ S) (Y : Over S) [QuasiSeparated Y.hom] [QuasiSeparatedSpace S'] :
@@ -219,7 +236,7 @@ instance quasiSeparatedSpace_over_pullback_obj_left_of_quasiSeparated {S S' : Sc
   quasiSeparatedSpace_of_quasiSeparated ((Over.pullback f).obj Y).hom
 
 /-- Base change along a quasi-compact morphism of schemes preserves quasi-compactness of the
-underlying topological space of an object in `Over S`. -/
+underlying topological space of an object in {lean}`Over S`. -/
 instance compactSpace_over_pullback_obj_left {S S' : Scheme.{u}} (f : S' ⟶ S) [QuasiCompact f]
     (Y : Over S) [CompactSpace Y.left] :
     CompactSpace ((Over.pullback f).obj Y).left := by

@@ -12,59 +12,67 @@ public import TauCeti.Topology.KrullDimension.Irreducible
 import TauCeti.AlgebraicGeometry.IdealSheaf.SubschemeMap
 import TauCeti.AlgebraicGeometry.Pullback.Carrier
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of schemes that are constant on a closed subset
 
-Let `f : X ⟶ Y` be a morphism of schemes and `Z` a closed subset of `X`. This file compares
-three ways of saying that `f` is constant on `Z`:
+Let $`f : X \longrightarrow Y` be a morphism of schemes and $`Z` a closed subset of $`X`. This file
+compares three ways of saying that $`f` is constant on $`Z`:
 
-* set-theoretically, the image `f '' Z` has at most one point;
-* dimension-theoretically, the closure of `f '' Z` has Krull dimension zero;
-* scheme-theoretically, the restriction of `f` to the reduced induced closed subscheme on `Z`
-  factors through the spectrum `Spec κ(y)` of the residue field of a point `y` of `Y`, and when
-  `Y` is locally of finite type over an algebraically closed field `K`, through a `K`-point of `Y`.
+* set-theoretically, the image $`f '' Z` has at most one point;
+* dimension-theoretically, the closure of $`f '' Z` has Krull dimension zero;
+* scheme-theoretically, the restriction of $`f` to the reduced induced closed subscheme on $`Z`
+  factors through the spectrum $`\operatorname{Spec} \kappa(y)` of the residue field of a point $`y`
+  of $`Y`, and when $`Y` is locally of finite type over an algebraically closed field $`K`, through
+  a $`K`-point of $`Y`.
 
-When `f` is locally of finite type and `Y` is a Jacobson scheme, for instance when `X` and `Y` are
-locally of finite type over a field, the set-theoretic and scheme-theoretic descriptions agree for
-nonempty closed subsets `Z`, and all three agree when `Z` is moreover irreducible. (Without
-irreducibility the dimension condition is weaker: two distinct closed points have image of
-dimension zero under the identity.) The input is that such a morphism maps closed
-points to closed points (`AlgebraicGeometry.Scheme.Hom.closedPoints_subset_preimage_closedPoints`),
-and that every nonempty closed subset of `X` contains a closed point. Thus a morphism constant on
-a nonempty closed subset maps it to a closed point `y`, and the morphism `Spec κ(y) ⟶ Y` is then a
-closed immersion through which the restriction to the reduced subscheme lifts.
+When $`f` is locally of finite type and $`Y` is a Jacobson scheme, for instance when $`X` and $`Y`
+are locally of finite type over a field, the set-theoretic and scheme-theoretic descriptions agree
+for nonempty closed subsets $`Z`, and all three agree when $`Z` is moreover irreducible. (Without
+irreducibility the dimension condition is weaker: two distinct closed points have image of dimension
+zero under the identity.) The input is that such a morphism maps closed points to closed points
+({name}`AlgebraicGeometry.Scheme.Hom.closedPoints_subset_preimage_closedPoints`), and that every
+nonempty closed subset of $`X` contains a closed point. Thus a morphism constant on a nonempty
+closed subset maps it to a closed point $`y`, and the morphism
+$`\operatorname{Spec} \kappa(y) \longrightarrow Y` is then a closed immersion through which the
+restriction to the reduced subscheme lifts.
 
-A morphism whose source has a field of global sections and whose image lies in an affine open
-`U` has at most one image point, because `U` is isomorphic to `Spec Γ(U)` and the map from `X`
-to `Spec Γ(U)` factors through the one-point scheme `Spec Γ(X)`.
+A morphism whose source has a field of global sections and whose image lies in an affine open $`U`
+has at most one image point, because $`U` is isomorphic to $`\operatorname{Spec} \Gamma(U)` and the
+map from $`X` to $`\operatorname{Spec} \Gamma(U)` factors through the one-point scheme
+$`\operatorname{Spec} \Gamma(X)`.
 
 Applied to an irreducible component of a geometric fibre of a family of curves, these give the
 equivalent descriptions of a component contracted by a map from the curve.
 
-Constancy also survives base change from an algebraically closed field `K` to a one-point scheme
-over `K`, such as the spectrum of a field extension. The image of a closed subset on which `f` is
-constant is a closed point `y` of `Y`, which is the image of a `K`-point `σ` because `κ(y) = K`.
-Over a one-point scheme `T`, the fibre of `Y ×_K T ⟶ Y` over `y` is a single point, since it is
-the fibre product of `σ` with that projection, which is `Spec K ×_K T ≅ T`. So the base change of
-`f` is constant on the preimage of the closed subset.
+Constancy also survives base change from an algebraically closed field $`K` to a one-point scheme
+over $`K`, such as the spectrum of a field extension. The image of a closed subset on which $`f` is
+constant is a closed point $`y` of $`Y`, which is the image of a $`K`-point $`\sigma` because
+$`\kappa(y) = K`. Over a one-point scheme $`T`, the fibre of $`Y \times_K T \longrightarrow Y` over
+$`y` is a single point, since it is the fibre product of $`\sigma` with that projection, which is
+$`\operatorname{Spec} K \times_K T \cong T`. So the base change of $`f` is constant on the preimage
+of the closed subset.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_range_of_isField_globalSections`: a morphism whose
-  source has a field of global sections and whose image lies in an affine open has at most one
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_range_of_isField_globalSections`: a morphism
+  whose source has a field of global sections and whose image lies in an affine open has at most one
   image point.
-* `AlgebraicGeometry.Scheme.Hom.exists_isClosed_singleton_image_eq`: a morphism constant on a
-  nonempty locally closed subset maps it to a closed point.
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_image_iff_topologicalKrullDim_closure_eq_zero`:
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isClosed_singleton_image_eq`: a morphism constant on
+  a nonempty locally closed subset maps it to a closed point.
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_image_iff_topologicalKrullDim_closure_eq_zero`:
   constancy on an irreducible locally closed subset is dimension zero of the closure of its image.
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_image_iff_exists_subschemeι_comp_eq`: constancy on
-  a nonempty closed subset is factorization of the restriction through some `Spec κ(y)`.
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_image_iff_exists_subschemeι_comp_eq_section`: over
-  an algebraically closed field `K`, constancy is factorization through a `K`-point of `Y`.
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_preimage_range_pullback_fst`: after base change to a
-  one-point scheme, the fibre over a point in the image of a section is a single point.
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_image_preimage_of_subsingleton_image`: over an
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_image_iff_exists_subschemeι_comp_eq`:
+  constancy on a nonempty closed subset is factorization of the restriction through some
+  $`\operatorname{Spec} \kappa(y)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_image_iff_exists_subschemeι_comp_eq_section`:
+  over an algebraically closed field $`K`, constancy is factorization through a $`K`-point of $`Y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_preimage_range_pullback_fst`: after base
+  change to a one-point scheme, the fibre over a point in the image of a section is a single point.
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_image_preimage_of_subsingleton_image`: over an
   algebraically closed field, constancy on a locally closed subset survives base change to a
   one-point scheme, for instance the spectrum of a field extension.
 
@@ -72,9 +80,9 @@ the fibre product of `σ` with that projection, which is `Spec K ×_K T ≅ T`. 
 
 * [The Stacks Project, Lemma 01TB](https://stacks.math.columbia.edu/tag/01TB): morphisms locally
   of finite type into a Jacobson scheme preserve closed points.
-* `AlgebraicGeometry.Scheme.Hom.subsingleton_range_of_isField_globalSections` is adapted from
-  [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/Scheme/Sections.lean`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.subsingleton_range_of_isField_globalSections` is adapted
+  from [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
+  [QPainleve/AlgebraicGeometry/Scheme/Sections.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/Scheme/Sections.lean).
 -/
 
 public section
@@ -105,7 +113,7 @@ theorem subsingleton_range_of_isField_globalSections
   exact congrArg U.ι ((ConcreteCategory.bijective_of_isIso U.toScheme.toSpecΓ.base).injective hxy)
 
 /-- A morphism locally of finite type into a Jacobson scheme which is constant on a nonempty
-locally closed subset `Z` maps `Z` to a closed point. -/
+locally closed subset {lean}`Z` maps {lean}`Z` to a closed point. -/
 theorem exists_isClosed_singleton_image_eq [JacobsonSpace Y] [LocallyOfFiniteType f]
     {Z : Set X} (hZ : IsLocallyClosed Z) (hne : Z.Nonempty) (h : (f '' Z).Subsingleton) :
     ∃ y, IsClosed {y} ∧ f '' Z = {y} := by
@@ -115,7 +123,8 @@ theorem exists_isClosed_singleton_image_eq [JacobsonSpace Y] [LocallyOfFiniteTyp
     h.eq_singleton_of_mem (Set.mem_image_of_mem f hxZ)⟩
 
 /-- A morphism locally of finite type into a Jacobson scheme is constant on an irreducible locally
-closed subset `Z` if and only if the closure of the image of `Z` has Krull dimension zero. -/
+closed subset {lean}`Z` if and only if the closure of the image of {lean}`Z` has Krull dimension
+zero. -/
 theorem subsingleton_image_iff_topologicalKrullDim_closure_eq_zero [JacobsonSpace Y]
     [LocallyOfFiniteType f] {Z : Set X} (hZ : IsLocallyClosed Z) (hZi : IsIrreducible Z) :
     (f '' Z).Subsingleton ↔ topologicalKrullDim (closure (f '' Z)) = 0 := by
@@ -126,8 +135,9 @@ theorem subsingleton_image_iff_topologicalKrullDim_closure_eq_zero [JacobsonSpac
   rw [hZy, hy.closure_eq]
   exact Set.subsingleton_singleton
 
-/-- If `f` maps a closed subset `Z` into a closed point `y`, then the restriction of `f` to the
-reduced induced closed subscheme on `Z` factors through `Spec κ(y) ⟶ Y`. -/
+/-- If {lean}`f` maps a closed subset {lean}`Z` into a closed point {lean}`y`, then the restriction
+of {lean}`f` to the reduced induced closed subscheme on {lean}`Z` factors through
+$`\operatorname{Spec} \kappa(y) \longrightarrow Y`. -/
 theorem exists_subschemeι_comp_eq_of_image_subset {Z : Closeds X} {y : Y} (hy : IsClosed {y})
     (h : f '' Z ⊆ {y}) :
     ∃ g : (IdealSheafData.vanishingIdeal Z).subscheme ⟶ Spec (Y.residueField y),
@@ -144,9 +154,9 @@ theorem exists_subschemeι_comp_eq_of_image_subset {Z : Closeds X} {y : Y} (hy :
           (Y.fromSpecResidueField y).range_subset_ker_support))))
   exact ⟨IsClosedImmersion.lift _ _ H, (IsClosedImmersion.lift_fac _ _ H).symm⟩
 
-/-- A morphism locally of finite type into a Jacobson scheme is constant on a nonempty closed
-subset `Z` if and only if its restriction to the reduced induced closed subscheme on `Z` factors
-through `Spec κ(y) ⟶ Y` for some point `y`. -/
+/-- A morphism locally of finite type into a Jacobson scheme is constant on a nonempty closed subset
+{lean}`Z` if and only if its restriction to the reduced induced closed subscheme on {lean}`Z`
+factors through $`\operatorname{Spec} \kappa(y) \longrightarrow Y` for some point $`y`. -/
 theorem subsingleton_image_iff_exists_subschemeι_comp_eq [JacobsonSpace Y] [LocallyOfFiniteType f]
     {Z : Closeds X} (hne : (Z : Set X).Nonempty) :
     (f '' Z).Subsingleton ↔ ∃ (y : Y) (g : (IdealSheafData.vanishingIdeal Z).subscheme ⟶
@@ -163,10 +173,10 @@ theorem subsingleton_image_iff_exists_subschemeι_comp_eq [JacobsonSpace Y] [Loc
     exact (range_fromSpecResidueField y ▸ Set.subsingleton_singleton).anti
       (Set.range_comp_subset_range _ _)
 
-/-- Over an algebraically closed field `K`, a morphism `f : X ⟶ Y` locally of finite type, with
-`Y` locally of finite type over `K`, is constant on a nonempty closed subset `Z` if and only if its
-restriction to the reduced induced closed subscheme on `Z` is the constant morphism through a
-`K`-point `σ` of `Y`. -/
+/-- Over an algebraically closed field {lean}`K`, a morphism $`f : X \longrightarrow Y` locally of
+finite type, with {lean}`Y` locally of finite type over {lean}`K`, is constant on a nonempty closed
+subset {lean}`Z` if and only if its restriction to the reduced induced closed subscheme on {lean}`Z`
+is the constant morphism through a {lean}`K`-point $`\sigma` of {lean}`Y`. -/
 theorem subsingleton_image_iff_exists_subschemeι_comp_eq_section {K : Type u} [Field K]
     [IsAlgClosed K] (p : Y ⟶ Spec (.of K)) [LocallyOfFiniteType p] [LocallyOfFiniteType f]
     {Z : Closeds X} (hne : (Z : Set X).Nonempty) :
@@ -192,10 +202,10 @@ theorem subsingleton_image_iff_exists_subschemeι_comp_eq_section {K : Type u} [
     simp only [comp_apply]
     exact congr(σ $(Subsingleton.elim _ _))
 
-/-- Let `q : X ⟶ S` have a section `σ`. After base change along a morphism `g : T ⟶ S` from a
-one-point scheme, for instance the spectrum of a field, the fibre of `X ×_S T ⟶ X` over the image
-of `σ` has at most one point: it is the fibre product of `σ` with that projection, which is
-`S ×_S T ≅ T`. -/
+/-- Let $`q : X \longrightarrow S` have a section {lean}`σ`. After base change along a morphism
+$`g : T \longrightarrow S` from a one-point scheme, for instance the spectrum of a field, the fibre
+of $`X \times_S T \longrightarrow X` over the image of {lean}`σ` has at most one point: it is the
+fibre product of {lean}`σ` with that projection, which is $`S \times_S T \cong T`. -/
 theorem subsingleton_preimage_range_pullback_fst {S T : Scheme.{u}} (q : X ⟶ S) (g : T ⟶ S)
     [Subsingleton T] {σ : S ⟶ X} (hσ : σ ≫ q = 𝟙 S) :
     (pullback.fst q g ⁻¹' Set.range σ).Subsingleton := by
@@ -205,10 +215,12 @@ theorem subsingleton_preimage_range_pullback_fst {S T : Scheme.{u}} (q : X ⟶ S
   have : Subsingleton ↥(pullback σ (pullback.fst q g)) := e.hom.homeomorph.subsingleton
   exact Set.subsingleton_range _
 
-/-- Let `K` be an algebraically closed field, `q : Y ⟶ Spec K` locally of finite type, and
-`f : X ⟶ Y` locally of finite type. Let `f' : X' ⟶ Y ×_K T` lie over `f` along `p : X' ⟶ X`, where
-`T` is a one-point scheme over `K`, for instance the spectrum of a field extension of `K`. If `f` is
-constant on a locally closed subset `Z` of `X`, then `f'` is constant on its preimage `p ⁻¹' Z`. -/
+/-- Let {lean}`K` be an algebraically closed field, $`q : Y \longrightarrow \operatorname{Spec} K`
+locally of finite type, and $`f : X \longrightarrow Y` locally of finite type. Let
+$`f' : X' \longrightarrow Y \times_K T` lie over {lean}`f` along $`p : X' \longrightarrow X`, where
+{lean}`T` is a one-point scheme over {lean}`K`, for instance the spectrum of a field extension of
+{lean}`K`. If {lean}`f` is constant on a locally closed subset {lean}`Z` of {lean}`X`, then
+{lean}`f'` is constant on its preimage {lean}`p ⁻¹' Z`. -/
 theorem subsingleton_image_preimage_of_subsingleton_image {K : Type u} [Field K] [IsAlgClosed K]
     {X' T : Scheme.{u}} (q : Y ⟶ Spec (.of K)) [LocallyOfFiniteType q] [LocallyOfFiniteType f]
     (g : T ⟶ Spec (.of K)) [Subsingleton T] (p : X' ⟶ X) (f' : X' ⟶ pullback q g)

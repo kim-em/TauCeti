@@ -12,24 +12,28 @@ public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.TargetLocal
 import TauCeti.AlgebraicGeometry.Morphisms.Integral.TargetLocal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphism properties of relative spectra
 
-The structure morphism `Spec_X(A) ⟶ X` of a quasi-coherent algebra has finite type, finite
-presentation, finiteness, flatness, étaleness, integrality, or the closed-immersion property
-exactly when its sections algebra has the corresponding property over each affine open of `X`
-(`CategoryTheory.CommMon.relativeSpecToBase_iff` reduces any Zariski-local property to these
-affine charts). In particular, if the unit `𝒪_X ⟶ A` is an isomorphism, the structure morphism
-is an isomorphism (`CategoryTheory.CommMon.isIso_relativeSpecToBase_of_isIso_one`). These
-criteria let one check a geometric property directly on the algebra from which the relative
-spectrum is built.
+The structure morphism $`\operatorname{Spec}_X(A) \longrightarrow X` of a quasi-coherent algebra has
+finite type, finite presentation, finiteness, flatness, étaleness, integrality, or the
+closed-immersion property exactly when its sections algebra has the corresponding property over each
+affine open of $`X` ({forward}`CategoryTheory.CommMon.relativeSpecToBase_iff` reduces any
+Zariski-local property to these affine charts). In particular, if the unit
+$`\mathcal{O}_X \longrightarrow A` is an isomorphism, the structure morphism is an isomorphism
+({forward}`CategoryTheory.CommMon.isIso_relativeSpecToBase_of_isIso_one`). These criteria let one
+check a geometric property directly on the algebra from which the relative spectrum is built.
 
-The finite-type and finite-presentation criteria use Mathlib's `LocallyOfFiniteType` and
-`LocallyOfFinitePresentation`: the structure morphism is already affine, hence quasi-compact
-and separated, so these are also the global finite-type and finite-presentation conditions.
-The proofs use the existing relative-spectrum chart pullbacks and Mathlib's criteria for
-morphisms of affine schemes.
+The finite-type and finite-presentation criteria use Mathlib's
+{name (full := AlgebraicGeometry.LocallyOfFiniteType)}`LocallyOfFiniteType` and
+{name (full := AlgebraicGeometry.LocallyOfFinitePresentation)}`LocallyOfFinitePresentation`: the
+structure morphism is already affine, hence quasi-compact and separated, so these are also the
+global finite-type and finite-presentation conditions. The proofs use the existing relative-spectrum
+chart pullbacks and Mathlib's criteria for morphisms of affine schemes.
 
 ## References
 
@@ -55,8 +59,9 @@ noncomputable section
 
 variable {X : Scheme.{u}} (A : CommMon X.Modules) [A.X.IsQuasicoherent]
 
-/-- A Zariski-local property of morphisms holds for the structure morphism `Spec_X(A) ⟶ X` exactly
-when it holds for `Spec` of the structure map `Γ(X, U) ⟶ Γ(A, U)` on every affine open `U`. -/
+/-- A Zariski-local property of morphisms holds for the structure morphism
+$`\operatorname{Spec}_X(A) \longrightarrow X` exactly when it holds for {name}`Spec` of the
+structure map $`\Gamma(X, U) \longrightarrow \Gamma(A, U)` on every affine open $`U`. -/
 lemma relativeSpecToBase_iff (P : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtTarget P] :
     P A.relativeSpecToBase ↔
@@ -72,10 +77,11 @@ lemma relativeSpecToBase_iff (P : MorphismProperty Scheme.{u})
     toSectionsPresheaf_app]
   rfl
 
-/-- **The relative spectrum of a trivial algebra is the base.** If the unit `𝒪_X ⟶ A` of a
-quasi-coherent commutative `𝒪_X`-algebra is an isomorphism, the structure morphism
-`Spec_X A ⟶ X` is an isomorphism: over an affine open `U`, it is `Spec` of the structure map
-`Γ(X, U) ⟶ Γ(A, U)`, which is bijective. -/
+/-- *The relative spectrum of a trivial algebra is the base.* If the unit
+$`\mathcal{O}_X \longrightarrow A` of a quasi-coherent commutative $`\mathcal{O}_X`-algebra is an
+isomorphism, the structure morphism $`\operatorname{Spec}_X A \longrightarrow X` is an isomorphism:
+over an affine open $`U`, it is {name}`Spec` of the structure map
+$`\Gamma(X, U) \longrightarrow \Gamma(A, U)`, which is bijective. -/
 theorem isIso_relativeSpecToBase_of_isIso_one [IsIso η[A.X]] :
     IsIso A.relativeSpecToBase :=
   (MorphismProperty.isomorphisms.iff _).mp <|

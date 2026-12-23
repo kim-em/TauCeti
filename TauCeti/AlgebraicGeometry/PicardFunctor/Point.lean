@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Rigidified.Basic
 
+set_option doc.verso true
+
 /-!
 # The distinguished point of the rigidified Picard functor
 
@@ -17,7 +19,7 @@ classes.
 
 ## Reference
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
 -/
 
 public section
@@ -36,7 +38,7 @@ noncomputable section
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) (x₀ : S ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 S)
 
-/-- The class of the canonically rigidified trivial line bundle over a base change of `X`. -/
+/-- The class of the canonically rigidified trivial line bundle over a base change of {lean}`X`. -/
 def rigidifiedPicardPoint (T : (Over S)ᵒᵖ) :
     (rigidifiedPicardFunctor f x₀ hx₀).obj T :=
   RigidifiedLineBundleClass.mk
@@ -55,7 +57,7 @@ lemma toLineBundleClass_rigidifiedPicardPoint (T : (Over S)ᵒᵖ) :
   rw [rigidifiedPicardPoint_eq]
   exact RigidifiedLineBundleClass.toLineBundleClass_trivial
 
-/-- Pullback along a morphism over `S` preserves the distinguished rigidified class. -/
+/-- Pullback along a morphism over {lean}`S` preserves the distinguished rigidified class. -/
 lemma rigidifiedPicardPoint_map {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T') :
     (rigidifiedPicardFunctor f x₀ hx₀).map φ (rigidifiedPicardPoint f x₀ hx₀ T) =
       rigidifiedPicardPoint f x₀ hx₀ T' := by

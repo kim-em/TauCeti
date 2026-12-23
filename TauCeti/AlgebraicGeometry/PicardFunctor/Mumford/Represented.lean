@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Mumford
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Scheme
 import TauCeti.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Represented Mumford morphisms
 
@@ -18,10 +20,13 @@ universal projections and the represented morphism is a monoid homomorphism.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, Chapter I, Theorem 5.5.
-* The represented construction and its two classifying formulas follow `abelMorphism` in
-  `TauCeti.AlgebraicGeometry.PicardFunctor.Abel.PicardScheme` and the represented Abel–Jacobi
-  construction `abelJacobi` in `TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Represented`.
+* J. S. Milne, _Abelian Varieties_, Chapter I, Theorem 5.5.
+* The represented construction and its two classifying formulas follow
+  {name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Abel.PicardScheme")}`AlgebraicGeometry.abelMorphism`
+  in {module -checked}`TauCeti.AlgebraicGeometry.PicardFunctor.Abel.PicardScheme` and the
+  represented Abel–Jacobi construction
+  {name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Represented")}`AlgebraicGeometry.abelJacobi`
+  in {module -checked}`TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Represented`.
 -/
 
 public section

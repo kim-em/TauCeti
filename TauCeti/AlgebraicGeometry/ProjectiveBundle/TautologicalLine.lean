@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.Basic
 public import TauCeti.AlgebraicGeometry.VectorBundle.Dual.Pullback
 
+set_option doc.verso true
+
 /-!
 # The tautological line of a projective bundle
 
@@ -15,7 +17,7 @@ The dual of the universal quotient is a monomorphism from the inverse tautologic
 line into the pullback of the dual bundle. The map stays monic after every pullback.
 For the projective bundle of a dual, the bidual is identified with the original bundle.
 The classifying-map formula identifying its pullback with the dual of the chosen quotient
-is in `ProjectiveBundle/Classifying.lean`.
+is in {module -checked}`TauCeti.AlgebraicGeometry.ProjectiveBundle.Classifying`.
 -/
 
 public noncomputable section

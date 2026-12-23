@@ -8,52 +8,60 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.BaseChange
 public import TauCeti.AlgebraicGeometry.RelativeProj.Basic
 public import TauCeti.AlgebraicGeometry.Sites.SmallAffineZariski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of relative Proj
 
-Let `g : X ⟶ Y` be a morphism of schemes and `A = ⨁ₙ Aₙ` a graded quasicoherent algebra on `Y`.
-For affine opens `U` of `Y` and `V ≤ g⁻¹ U` of `X`, the graded sections of `g^* A` over `V`
-are obtained from those of `A` over `U` by extending coefficients along
-`g.appLE U V : Γ(Y, U) → Γ(X, V)`.
+Let $`g : X \longrightarrow Y` be a morphism of schemes and $`A = \bigoplus_n A_n` a graded
+quasicoherent algebra on $`Y`. For affine opens $`U` of $`Y` and $`V \le g^{-1} U` of $`X`, the
+graded sections of $`g^* A` over $`V` are obtained from those of $`A` over $`U` by extending
+coefficients along $`\operatorname{appLE}_g(U, V) : \Gamma(Y, U) \to \Gamma(X, V)`.
 
-The base-change theorem `GradedQuasicoherentAlgebra.isBaseChange_pullbackGradedSections` and base
-change for projective spectra give cartesian squares
+The base-change theorem
+{name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isBaseChange_pullbackGradedSections)}`GradedQuasicoherentAlgebra.isBaseChange_pullbackGradedSections`
+and base change for projective spectra give cartesian squares
 
-`Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj (⨁ n, Γ(Aₙ, U))`, `Spec Γ(X, V) ⟶ Spec Γ(Y, U)`.
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj}(\bigoplus_n \Gamma(A_n, U))`,
+$`\operatorname{Spec} \Gamma(X, V) \longrightarrow \operatorname{Spec} \Gamma(Y, U)`.
 
 The chart morphisms commute with restrictions and glue to
-`relativeProjPullbackHom : Proj_X(g^* A) ⟶ Proj_Y(A)`. The resulting square over `g` is
-cartesian (`isPullback_relativeProjPullbackHom`). There is no flatness, finite-generation or
-degree-one-generation hypothesis, and the degree-zero component of `A` need not be the structure
-sheaf.
+$`\operatorname{relativeProjPullbackHom} : \operatorname{Proj}_X(g^* A) \longrightarrow \operatorname{Proj}_Y(A)`.
+The resulting square over $`g` is cartesian
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom)}`isPullback_relativeProjPullbackHom`).
+There is no flatness, finite-generation or degree-one-generation hypothesis, and the degree-zero
+component of $`A` need not be the structure sheaf.
 
 ## Main declarations
 
-* `GradedQuasicoherentAlgebra.irrelevant_le_map_pullbackGradedSectionsGradedHom`: the irrelevant
-  ideal of the pulled-back graded sections is contained in the image ideal, so `Proj.map` exists.
-* `GradedQuasicoherentAlgebra.isPullback_proj_pullbackGradedSections`: the square of projective
-  spectra and coefficient spectra is cartesian.
-* `GradedQuasicoherentAlgebra.relativeProjPullbackHom`: the projection from the relative Proj of
-  the pulled-back algebra, characterized on charts by
-  `relativeProjCover_f_relativeProjPullbackHom`.
-* `GradedQuasicoherentAlgebra.relativeProj_pullback_hom_ext`: morphisms out of the relative Proj of
-  the pulled-back algebra agree once they agree on the charts over affine pairs.
-* `GradedQuasicoherentAlgebra.exists_mem_opensRange_relativeProjCover_f`: the charts over affine
-  pairs cover the relative Proj of the pulled-back algebra.
-* `GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom`: relative Proj commutes with
-  arbitrary base change.
-* `GradedQuasicoherentAlgebra.relativeProjToBase_preimage_le_relativeProjPullbackHom_preimage`:
-  the preimage of an open `V ≤ g⁻¹ U` in the relative Proj of the pulled-back algebra lies in the
-  preimage of the preimage of `U` in the relative Proj of `A`.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.irrelevant_le_map_pullbackGradedSectionsGradedHom)}`GradedQuasicoherentAlgebra.irrelevant_le_map_pullbackGradedSectionsGradedHom`:
+  the irrelevant ideal of the pulled-back graded sections is contained in the image ideal, so
+  {name (full := AlgebraicGeometry.Proj.map)}`Proj.map` exists.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPullback_proj_pullbackGradedSections)}`GradedQuasicoherentAlgebra.isPullback_proj_pullbackGradedSections`:
+  the square of projective spectra and coefficient spectra is cartesian.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjPullbackHom)}`GradedQuasicoherentAlgebra.relativeProjPullbackHom`:
+  the projection from the relative Proj of the pulled-back algebra, characterized on charts by
+  {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjCover_f_relativeProjPullbackHom)}`relativeProjCover_f_relativeProjPullbackHom`.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProj_pullback_hom_ext)}`GradedQuasicoherentAlgebra.relativeProj_pullback_hom_ext`:
+  morphisms out of the relative Proj of the pulled-back algebra agree once they agree on the charts
+  over affine pairs.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.exists_mem_opensRange_relativeProjCover_f)}`GradedQuasicoherentAlgebra.exists_mem_opensRange_relativeProjCover_f`:
+  the charts over affine pairs cover the relative Proj of the pulled-back algebra.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom)}`GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom`:
+  relative Proj commutes with arbitrary base change.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.relativeProjToBase_preimage_le_relativeProjPullbackHom_preimage)}`GradedQuasicoherentAlgebra.relativeProjToBase_preimage_le_relativeProjPullbackHom_preimage`:
+  the preimage of an open $`V \le g^{-1} U` in the relative Proj of the pulled-back algebra lies in
+  the preimage of the preimage of $`U` in the relative Proj of $`A`.
 
 ## References
 
 * [The Stacks Project, Lemma 27.16.10](https://stacks.math.columbia.edu/tag/01O3).
 
-The chart comparison and its gluing are adapted from the
-[relative Proj base-change formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/8bf602f6c2bed52e7e390df1ba2c2de30f8a6dfb)
-by `roed-math`.
+The chart comparison and its gluing are adapted from the [relative Proj base-change
+formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/8bf602f6c2bed52e7e390df1ba2c2de30f8a6dfb)
+by [roed-math](https://github.com/roed-math).
 -/
 
 public section
@@ -75,10 +83,11 @@ section
 variable {X Y : Scheme.{u}} (A : GradedQuasicoherentAlgebra Y) (g : X ⟶ Y) {U : Y.Opens}
   {V : X.Opens} (hV : V ≤ g ⁻¹ᵁ U)
 
-/-- For affine opens `U` of `Y` and `V ≤ g⁻¹ U` of `X`, the irrelevant ideal of the sections of
-`g^* A` over `V` is contained in the ideal generated by the pullback of the irrelevant ideal of the
-sections of `A` over `U`, so that `Proj.map` gives
-`Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj (⨁ n, Γ(Aₙ, U))`. -/
+/-- For affine opens {lean}`U` of {lean}`Y` and $`V \le g^{-1} U` of {lean}`X`, the irrelevant ideal
+of the sections of $`g^* A` over {lean}`V` is contained in the ideal generated by the pullback of
+the irrelevant ideal of the sections of {lean}`A` over {lean}`U`, so that {name}`Proj.map` gives
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj}(\bigoplus_n \Gamma(A_n, U))`.
+-/
 theorem irrelevant_le_map_pullbackGradedSectionsGradedHom (hU : IsAffineOpen U)
     (hV' : IsAffineOpen V) :
     HomogeneousIdeal.irrelevant (((pullback g).obj A).obj.gradedSectionsGrading V) ≤
@@ -90,10 +99,11 @@ theorem irrelevant_le_map_pullbackGradedSectionsGradedHom (hU : IsAffineOpen U)
   exact HomogeneousIdeal.irrelevant_le_map_of_isBaseChange _ _ _
     (isBaseChange_pullbackGradedSections g A hV hU hV')
 
-/-- **The charts of the relative `Proj` of a pulled-back graded algebra.** For affine opens `U` of
-`Y` and `V ≤ g⁻¹ U` of `X`, the square
+/-- *The charts of the relative {name}`Proj` of a pulled-back graded algebra.* For affine opens
+{lean}`U` of {lean}`Y` and $`V \le g^{-1} U` of {lean}`X`, the square
 
-`Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj (⨁ n, Γ(Aₙ, U))`, `Spec Γ(X, V) ⟶ Spec Γ(Y, U)`
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj}(\bigoplus_n \Gamma(A_n, U))`,
+{lean}`Spec Γ(X, V) ⟶ Spec Γ(Y, U)`
 
 formed by pullback of sections and the coefficient projections is cartesian. -/
 theorem isPullback_proj_pullbackGradedSections (hU : IsAffineOpen U) (hV' : IsAffineOpen V) :
@@ -113,8 +123,9 @@ section
 
 variable {X Y : Scheme.{u}} (A : GradedQuasicoherentAlgebra Y) (g : X ⟶ Y)
 
-/-- The morphisms from the charts of the relative `Proj` of `g^* A` to the chart
-`Proj (⨁ n, Γ(Aₙ, U))` commute with the transition maps of the relative `Proj` of `g^* A`. -/
+/-- The morphisms from the charts of the relative {name}`Proj` of $`g^* A` to the chart
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` commute with the transition maps of the
+relative {name}`Proj` of $`g^* A`. -/
 @[reassoc]
 theorem relativeProjGluingData_functor_map_comp_proj_map {U : Y.Opens} (hU : IsAffineOpen U)
     {V' V : X.AffineZariskiSite} (i : V' ⟶ V) (hV : V.toOpens ≤ g ⁻¹ᵁ U) :
@@ -127,9 +138,9 @@ theorem relativeProjGluingData_functor_map_comp_proj_map {U : Y.Opens} (hU : IsA
   exact (Proj.map_comp ..).symm.trans (Proj.map_congr
     (restrictGradedSectionsGradedHom_comp_pullbackGradedSectionsGradedHom g A hV _) _ _)
 
-/-- The morphisms from a chart `Proj (⨁ n, Γ(g^* Aₙ, V))` of the relative `Proj` of `g^* A` to the
-charts of the relative `Proj` of `A` commute with the transition maps of the relative `Proj`
-of `A`. -/
+/-- The morphisms from a chart $`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V))` of the
+relative {name}`Proj` of $`g^* A` to the charts of the relative {name}`Proj` of {lean}`A` commute
+with the transition maps of the relative {name}`Proj` of {lean}`A`. -/
 @[reassoc]
 theorem proj_map_comp_relativeProjGluingData_functor_map {U' U : Y.AffineZariskiSite} (j : U' ⟶ U)
     {V : X.Opens} (hV' : IsAffineOpen V) (hV : V ≤ g ⁻¹ᵁ U'.toOpens) :
@@ -143,9 +154,10 @@ theorem proj_map_comp_relativeProjGluingData_functor_map {U' U : Y.AffineZariski
   exact (Proj.map_comp ..).symm.trans (Proj.map_congr
     (pullbackGradedSectionsGradedHom_comp_restrictGradedSectionsGradedHom g A _ hV) _ _)
 
-/-- The morphisms `Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj (⨁ n, Γ(Aₙ, U)) ⟶ Proj_Y(A)` induced by pullback
-of sections, over the pairs of affine opens `V ≤ g⁻¹ U`, commute with the transition maps of the
-relative `Proj` of `g^* A`. -/
+/-- The morphisms
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj}(\bigoplus_n \Gamma(A_n, U)) \longrightarrow \operatorname{Proj}_Y(A)`
+induced by pullback of sections, over the pairs of affine opens $`V \le g^{-1} U`, commute with the
+transition maps of the relative {name}`Proj` of $`g^* A`. -/
 private theorem relativeProjGluingData_functor_map_comp_proj_map_comp_relativeProjCover_f
     {V V' : X.AffineZariskiSite} {U U' : Y.AffineZariskiSite} (hVV' : V ≤ V') (hUU' : U ≤ U')
     (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) (hV' : V'.toOpens ≤ g ⁻¹ᵁ U'.toOpens) :
@@ -253,10 +265,12 @@ private noncomputable instance : (relativeProjPullbackCover A g).LocallyDirected
       (homOfLE (leOfHom hij).1 : (_ : X.AffineZariskiSite) ⟶ _))
     infer_instance
 
-/-- **The projection from the relative `Proj` of `g^* A` to that of `A`.** On the chart
-`Proj (⨁ n, Γ(g^* Aₙ, V))` over an affine open `V ≤ g⁻¹ U` of `X`, with `U` an affine open of `Y`,
-it is the morphism `Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj (⨁ n, Γ(Aₙ, U))` induced by pullback of
-sections, followed by the chart of the relative `Proj` of `A` over `U`. -/
+/-- *The projection from the relative {name}`Proj` of $`g^* A` to that of {lean}`A`.* On the chart
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V))` over an affine open $`V \le g^{-1} U` of
+{lean}`X`, with $`U` an affine open of {lean}`Y`, it is the morphism
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj}(\bigoplus_n \Gamma(A_n, U))`
+induced by pullback of sections, followed by the chart of the relative {name}`Proj` of {lean}`A`
+over $`U`. -/
 noncomputable def relativeProjPullbackHom :
     ((pullback g).obj A).obj.relativeProj ⟶ A.obj.relativeProj :=
   (relativeProjPullbackCover A g).glueMorphismsOfLocallyDirected
@@ -267,8 +281,9 @@ noncomputable def relativeProjPullbackHom :
     relativeProjGluingData_functor_map_comp_proj_map_comp_relativeProjCover_f A g
       (leOfHom hij).1 (leOfHom hij).2 i.property j.property
 
-/-- On the chart `Proj (⨁ n, Γ(g^* Aₙ, V))` over an affine open `V ≤ g⁻¹ U`, the projection
-`relativeProjPullbackHom` is induced by pullback of sections from `U`. -/
+/-- On the chart $`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V))` over an affine open
+$`V \le g^{-1} U`, the projection {name}`relativeProjPullbackHom` is induced by pullback of sections
+from {lean}`U`. -/
 @[reassoc]
 theorem relativeProjCover_f_relativeProjPullbackHom (V : X.AffineZariskiSite)
     (U : Y.AffineZariskiSite) (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
@@ -280,9 +295,9 @@ theorem relativeProjCover_f_relativeProjPullbackHom (V : X.AffineZariskiSite)
     (fun hij ↦ relativeProjGluingData_functor_map_comp_proj_map_comp_relativeProjCover_f A g
       (leOfHom hij).1 (leOfHom hij).2 _ _) ⟨(V, U), hV⟩
 
-/-- Two morphisms out of the relative `Proj` of `g^* A` agree once they agree on the charts
-`Proj (⨁ n, Γ(g^* Aₙ, V))` over the affine opens `V` of `X` with `V ≤ g⁻¹ U` for some affine open
-`U` of `Y`. -/
+/-- Two morphisms out of the relative {name}`Proj` of $`g^* A` agree once they agree on the charts
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V))` over the affine opens $`V` of {lean}`X` with
+$`V \le g^{-1} U` for some affine open $`U` of {lean}`Y`. -/
 theorem relativeProj_pullback_hom_ext {Z : Scheme.{u}}
     {f₁ f₂ : ((pullback g).obj A).obj.relativeProj ⟶ Z}
     (h : ∀ (V : X.AffineZariskiSite) (U : Y.AffineZariskiSite), V.toOpens ≤ g ⁻¹ᵁ U.toOpens →
@@ -291,8 +306,8 @@ theorem relativeProj_pullback_hom_ext {Z : Scheme.{u}}
     f₁ = f₂ :=
   (relativeProjPullbackCover A g).hom_ext _ _ fun p ↦ h p.val.1 p.val.2 p.property
 
-/-- The charts of the relative `Proj` of `g^* A` over the affine opens of `X` lying over some
-affine open of `Y` cover it. -/
+/-- The charts of the relative {name}`Proj` of $`g^* A` over the affine opens of {lean}`X` lying
+over some affine open of {lean}`Y` cover it. -/
 theorem exists_mem_opensRange_relativeProjCover_f (x : ((pullback g).obj A).obj.relativeProj) :
     ∃ V ∈ {V : X.AffineZariskiSite | ∃ U : Y.AffineZariskiSite, V.toOpens ≤ g ⁻¹ᵁ U.toOpens},
       x ∈ (((pullback g).obj A).obj.relativeProjCover.f V).opensRange := by
@@ -302,9 +317,9 @@ theorem exists_mem_opensRange_relativeProjCover_f (x : ((pullback g).obj A).obj.
   rw [← CommMon.relativeProjToBase_preimage _ V]
   exact hx
 
-/-- **The relative `Proj` of `g^* A` is the base change of the relative `Proj` of `A`**: the
-square formed by the projection `relativeProjPullbackHom`, the structure morphisms and `g` is
-cartesian. -/
+/-- *The relative {name}`Proj` of $`g^* A` is the base change of the relative {name}`Proj` of
+{lean}`A`*: the square formed by the projection {name}`relativeProjPullbackHom`, the structure
+morphisms and {lean}`g` is cartesian. -/
 theorem isPullback_relativeProjPullbackHom :
     IsPullback ((pullback g).obj A).obj.relativeProjToBase (relativeProjPullbackHom A g) g
       A.obj.relativeProjToBase := by
@@ -323,15 +338,15 @@ theorem isPullback_relativeProjPullbackHom :
     ((Category.comp_id _).trans (hchart.isoPullback_hom_fst_assoc _).symm)
     (Category.id_comp _).symm (by simp)
 
-/-- The projection `relativeProjPullbackHom` lies over `g`. -/
+/-- The projection {name}`relativeProjPullbackHom` lies over {lean}`g`. -/
 @[reassoc (attr := simp)]
 theorem relativeProjPullbackHom_relativeProjToBase :
     relativeProjPullbackHom A g ≫ A.obj.relativeProjToBase =
       ((pullback g).obj A).obj.relativeProjToBase ≫ g :=
   (A.isPullback_relativeProjPullbackHom g).w.symm
 
-/-- The preimage in the relative `Proj` of `g^* A` of an open `V ≤ g⁻¹ U` lies in the preimage of
-the preimage of `U` in the relative `Proj` of `A`. -/
+/-- The preimage in the relative {name}`Proj` of $`g^* A` of an open $`V \le g^{-1} U` lies in the
+preimage of the preimage of {lean}`U` in the relative {name}`Proj` of {lean}`A`. -/
 theorem relativeProjToBase_preimage_le_relativeProjPullbackHom_preimage {V : X.Opens}
     {U : Y.Opens} (hV : V ≤ g ⁻¹ᵁ U) :
     ((pullback g).obj A).obj.relativeProjToBase ⁻¹ᵁ V ≤

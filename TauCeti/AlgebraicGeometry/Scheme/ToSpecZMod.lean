@@ -8,27 +8,32 @@ module
 public import Mathlib.AlgebraicGeometry.AffineScheme
 public import Mathlib.Algebra.Ring.ULift
 public import Mathlib.Data.ZMod.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The structure morphism to `Spec ℤ/n`
+# The structure morphism to $`\operatorname{Spec} \mathbb{Z}/n`
 
-A scheme `X` in which `n` vanishes, that is, with `(n : Γ(X, ⊤)) = 0`, is a scheme over
-`Spec ℤ/n`: the ring map `ℤ/n → Γ(X, ⊤)` gives a morphism `X ⟶ Spec ℤ/n`. It is the only morphism
-from `X` to `Spec ℤ/n`, since there is at most one ring map out of `ℤ/n`. For a prime `p` this is
-the structure morphism `X ⟶ Spec 𝔽_p` of a scheme in characteristic `p`.
+A scheme $`X` in which $`n` vanishes, that is, with $`(n : \Gamma(X, \top)) = 0`, is a scheme over
+$`\operatorname{Spec} \mathbb{Z}/n`: the ring map $`\mathbb{Z}/n \to \Gamma(X, \top)` gives a
+morphism $`X \longrightarrow \operatorname{Spec} \mathbb{Z}/n`. It is the only morphism from $`X` to
+$`\operatorname{Spec} \mathbb{Z}/n`, since there is at most one ring map out of $`\mathbb{Z}/n`. For
+a prime $`p` this is the structure morphism $`X \longrightarrow \operatorname{Spec} \mathbb{F}_p` of
+a scheme in characteristic $`p`.
 
-`ℤ/n` is lifted to universe `u` by `ULift`, so that its spectrum is a scheme in the universe of
-`X`.
+$`\mathbb{Z}/n` is lifted to universe $`u` by {name}`ULift`, so that its spectrum is a scheme in the
+universe of $`X`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.toSpecZMod`: the morphism `X ⟶ Spec ℤ/n` of a scheme in which `n`
-  vanishes.
+* {forward}`AlgebraicGeometry.Scheme.toSpecZMod`: the morphism
+  $`X \longrightarrow \operatorname{Spec} \mathbb{Z}/n` of a scheme in which $`n` vanishes.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.subsingleton_hom_spec_zmod`: there is at most one morphism
-  `X ⟶ Spec ℤ/n`.
+* {forward}`AlgebraicGeometry.Scheme.subsingleton_hom_spec_zmod`: there is at most one morphism
+  $`X \longrightarrow \operatorname{Spec} \mathbb{Z}/n`.
 -/
 
 public section
@@ -41,14 +46,16 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u}) {n : ℕ}
 
-/-- The morphism `X ⟶ Spec ℤ/n` of a scheme in which `n` vanishes, induced by the ring map
-`ℤ/n → Γ(X, ⊤)`. For a prime `p` it is the structure morphism `X ⟶ Spec 𝔽_p`. -/
+/-- The morphism $`X \longrightarrow \operatorname{Spec} \mathbb{Z}/n` of a scheme in which
+{lean}`n` vanishes, induced by the ring map $`\mathbb{Z}/n \to \Gamma(X, \top)`. For a prime $`p` it
+is the structure morphism $`X \longrightarrow \operatorname{Spec} \mathbb{F}_p`. -/
 noncomputable def toSpecZMod (hX : (n : Γ(X, ⊤)) = 0) : X ⟶ Spec (.of (ULift.{u} (ZMod n))) :=
   X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom <|
     (ZMod.castHom (ringChar.dvd hX) Γ(X, ⊤)).comp ULift.ringEquiv.toRingHom)
 
-/-- There is at most one morphism from a scheme to `Spec ℤ/n`, since there is at most one ring map
-out of `ℤ/n`. In particular every such morphism is `AlgebraicGeometry.Scheme.toSpecZMod`. -/
+/-- There is at most one morphism from a scheme to $`\operatorname{Spec} \mathbb{Z}/n`, since there
+is at most one ring map out of $`\mathbb{Z}/n`. In particular every such morphism is
+{name}`AlgebraicGeometry.Scheme.toSpecZMod`. -/
 instance subsingleton_hom_spec_zmod : Subsingleton (X ⟶ Spec (.of (ULift.{u} (ZMod n)))) := by
   refine ⟨fun f g ↦ ext_of_isAffine ?_⟩
   rw [← cancel_epi (ΓSpecIso (.of (ULift.{u} (ZMod n)))).inv]

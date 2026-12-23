@@ -9,6 +9,9 @@ public import TauCeti.AlgebraicGeometry.Scheme.CodimensionOnePoint
 public import TauCeti.AlgebraicGeometry.Scheme.Place.Basic
 
 import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A place determines its center on a separated scheme
@@ -19,14 +22,14 @@ places identifies their valuation rings inside the function field. Separatedness
 the two maps from the spectrum of this ring to the scheme, and hence their closed-point images.
 
 In particular the map sending a codimension-one point to its place is injective
-(`CodimensionOnePoint.toPlace_injective`). This is the injectivity step in comparing the points
-of a nonsingular proper curve with the places of its function field, needed to compare divisor
-and principal-parts constructions.
+({forward (full := TauCeti.AlgebraicGeometry.CodimensionOnePoint.toPlace_injective)}`CodimensionOnePoint.toPlace_injective`).
+This is the injectivity step in comparing the points of a nonsingular proper curve with the places
+of its function field, needed to compare divisor and principal-parts constructions.
 
 ## References
 
 * The Stacks Project, Lemma 26.22.1 (Tag 01KZ), uniqueness in the valuative criterion.
-* R. Hartshorne, *Algebraic Geometry*, Chapter I, Section 6.
+* R. Hartshorne, _Algebraic Geometry_, Chapter I, Section 6.
 -/
 
 public section

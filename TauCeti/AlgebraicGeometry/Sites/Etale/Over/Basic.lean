@@ -9,24 +9,30 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import Mathlib.CategoryTheory.Sites.Equivalence
 public import TauCeti.AlgebraicGeometry.Morphisms.Etale.Basic
 public import TauCeti.CategoryTheory.MorphismProperty.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality and localization of the small étale site
 
-For a morphism of schemes `f : X ⟶ Y`, base change defines `f.smallEtaleBaseChange : Y.Etale ⥤
-X.Etale` (`smallEtaleBaseChangeId`, `smallEtaleBaseChangeComp`). For étale `j : X ⟶ Y`,
-postcomposition `j.smallEtaleMap : X.Etale ⥤ Y.Etale` is left adjoint to `j.smallEtaleBaseChange`
-(`j.smallEtaleMapBaseChangeAdj`) and is both continuous and cocontinuous.
+For a morphism of schemes $`f : X \longrightarrow Y`, base change defines
+`f.smallEtaleBaseChange : Y.Etale ⥤ X.Etale`
+({forward (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeId)}`smallEtaleBaseChangeId`,
+{forward (full := AlgebraicGeometry.Scheme.Hom.smallEtaleBaseChangeComp)}`smallEtaleBaseChangeComp`).
+For étale $`j : X \longrightarrow Y`, postcomposition `j.smallEtaleMap : X.Etale ⥤ Y.Etale` is left
+adjoint to `j.smallEtaleBaseChange` (`j.smallEtaleMapBaseChangeAdj`) and is both continuous and
+cocontinuous.
 
 For `U : S.Etale`, `AlgebraicGeometry.Scheme.Etale.iteratedSliceEquiv : Over U ≌ U.left.Etale`
-identifies `(smallEtaleTopology S).over U` with `smallEtaleTopology U.left`, inducing
-`AlgebraicGeometry.Scheme.Etale.overSheafEquiv` and identifying restriction to `Over U` with
-`U.hom.smallEtaleMap.sheafPushforwardContinuous`
-(`AlgebraicGeometry.Scheme.Etale.overPullbackCompOverSheafEquivIso`).
+identifies {forward_lean (ns := AlgebraicGeometry.Scheme.Etale)}`(smallEtaleTopology S).over U` with
+`smallEtaleTopology U.left`, inducing {forward}`AlgebraicGeometry.Scheme.Etale.overSheafEquiv` and
+identifying restriction to `Over U` with `U.hom.smallEtaleMap.sheafPushforwardContinuous`
+({forward}`AlgebraicGeometry.Scheme.Etale.overPullbackCompOverSheafEquivIso`).
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé VII, §1.5.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé VII, §1.5.
 -/
 
 public section
@@ -45,8 +51,8 @@ section Map
 
 variable (j : X ⟶ Y) [Etale j]
 
-/-- Postcomposition along an étale morphism `j : X ⟶ Y`, sending an étale `X`-scheme `W ⟶ X` to
-`W ⟶ X ⟶ Y`. -/
+/-- Postcomposition along an étale morphism $`j : X \longrightarrow Y`, sending an étale
+{lean}`X`-scheme $`W \longrightarrow X` to $`W \longrightarrow X \longrightarrow Y`. -/
 -- Exposed so `(j.smallEtaleMap.obj W).left` reduces to `W.left` in dependent morphism types.
 @[expose]
 noncomputable def smallEtaleMap : X.Etale ⥤ Y.Etale :=
@@ -84,7 +90,8 @@ lemma smallEtaleMap_map_left {V W : X.Etale} (g : V ⟶ W) :
 
 end Map
 
-/-- Postcomposition along the identity morphism on `X` is naturally isomorphic to `𝟭 X.Etale`. -/
+/-- Postcomposition along the identity morphism on {lean}`X` is naturally isomorphic to
+{lean}`𝟭 X.Etale`. -/
 noncomputable def smallEtaleMapId (X : Scheme.{u}) : smallEtaleMap (𝟙 X) ≅ 𝟭 X.Etale :=
   MorphismProperty.Over.mapId ⊤ X
 
@@ -133,8 +140,8 @@ section BaseChange
 
 variable (f : X ⟶ Y)
 
-/-- Base change along `f : X ⟶ Y`, from schemes étale over `Y` to schemes étale over `X`: an étale
-`V ⟶ Y` is sent to `V ×_Y X ⟶ X`. -/
+/-- Base change along $`f : X \longrightarrow Y`, from schemes étale over {lean}`Y` to schemes étale
+over {lean}`X`: an étale $`V \longrightarrow Y` is sent to `V ×_Y X ⟶ X`. -/
 -- Exposed so `(f.smallEtaleBaseChange.obj V).left` and `.hom` reduce in dependent types.
 @[expose]
 noncomputable def smallEtaleBaseChange : Y.Etale ⥤ X.Etale :=
@@ -154,14 +161,15 @@ lemma smallEtaleBaseChange_map_left {V W : Y.Etale} (g : V ⟶ W) :
       pullback.lift (pullback.fst V.hom f ≫ g.left) (pullback.snd V.hom f)
         (by simp [pullback.condition]) := (rfl)
 
-/-- On underlying schemes, `f.smallEtaleBaseChange.map g` is `pullback.map` along `g.left` and
-`𝟙 X`. -/
+/-- On underlying schemes, {lean}`f.smallEtaleBaseChange.map g` is {name}`pullback.map` along
+{lean}`g.left` and {lean}`𝟙 X`. -/
 lemma smallEtaleBaseChange_map_left_eq_pullback_map {V W : Y.Etale} (g : V ⟶ W) :
     (f.smallEtaleBaseChange.map g).left =
       pullback.map V.hom f W.hom f g.left (𝟙 X) (𝟙 Y) (by simp) (by simp) :=
   MorphismProperty.Over.pullback_map_left_eq_pullback_map _ _ f g
 
-/-- On underlying schemes over `X`, `smallEtaleBaseChange f` is base change along `f`. -/
+/-- On underlying schemes over {lean}`X`, {lean}`smallEtaleBaseChange f` is base change along
+{lean}`f`. -/
 noncomputable def smallEtaleBaseChangeCompForgetIso :
     f.smallEtaleBaseChange ⋙ Etale.forget X ≅ Etale.forget Y ⋙ CategoryTheory.Over.pullback f :=
   Iso.refl _
@@ -180,8 +188,8 @@ section Adj
 
 variable (j : X ⟶ Y) [Etale j]
 
-/-- For an étale morphism `j : X ⟶ Y`, postcomposition `j.smallEtaleMap` is left adjoint to base
-change `j.smallEtaleBaseChange`. -/
+/-- For an étale morphism $`j : X \longrightarrow Y`, postcomposition {lean}`j.smallEtaleMap` is
+left adjoint to base change {lean}`j.smallEtaleBaseChange`. -/
 noncomputable def smallEtaleMapBaseChangeAdj : j.smallEtaleMap ⊣ j.smallEtaleBaseChange :=
   MorphismProperty.Over.mapPullbackAdj @Etale ⊤ j ‹Etale j› trivial
 
@@ -196,7 +204,8 @@ lemma smallEtaleMapBaseChangeAdj_counit_app_left (V : Y.Etale) :
 
 end Adj
 
-/-- Base change along `𝟙 X` on small étale sites is naturally isomorphic to `𝟭 X.Etale`. -/
+/-- Base change along {lean}`𝟙 X` on small étale sites is naturally isomorphic to {lean}`𝟭 X.Etale`.
+-/
 noncomputable def smallEtaleBaseChangeId (X : Scheme.{u}) :
     smallEtaleBaseChange (𝟙 X) ≅ 𝟭 X.Etale :=
   conjugateIsoEquiv (smallEtaleMapBaseChangeAdj (𝟙 X)) .id (smallEtaleMapId X).symm
@@ -220,8 +229,8 @@ lemma smallEtaleBaseChangeId_inv_app_left (X : Scheme.{u}) (V : X.Etale) :
     ((MorphismProperty.Over.w ((smallEtaleBaseChangeId X).inv.app V)).trans
       (pullback.lift_snd _ _ _).symm)
 
-/-- Base change along a composite `fg = f ≫ g` on small étale sites is naturally isomorphic to base
-change along `g` followed by base change along `f`. -/
+/-- Base change along a composite $`fg = f \gg g` on small étale sites is naturally isomorphic to
+base change along {lean}`g` followed by base change along {lean}`f`. -/
 -- Exposed so projection lemmas for arbitrary factorizations `fg = f ≫ g` can unfold it.
 @[expose]
 noncomputable def smallEtaleBaseChangeComp (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z := f ≫ g)
@@ -271,12 +280,13 @@ end Hom
 
 namespace Etale
 
-/-- The identity of `S`, as an object of the small étale site of `S`, is a terminal object. -/
+/-- The identity of {lean}`S`, as an object of the small étale site of {lean}`S`, is a terminal
+object. -/
 noncomputable def mkIdTerminal (S : Scheme.{u}) : IsTerminal (Etale.mk (𝟙 S)) :=
   IsTerminal.isTerminalOfObj (Etale.forget S) _ CategoryTheory.Over.mkIdTerminal
 
-/-- Pulling back a morphism in `S.Etale` whose underlying morphism of schemes is surjective yields
-a first projection whose underlying morphism of schemes is surjective. -/
+/-- Pulling back a morphism in {lean}`S.Etale` whose underlying morphism of schemes is surjective
+yields a first projection whose underlying morphism of schemes is surjective. -/
 instance surjective_pullback_fst {S : Scheme.{u}} {U V W : S.Etale}
     (f : U ⟶ W) (g : V ⟶ W) [Surjective g.left] :
     Surjective (Limits.pullback.fst f g).left :=
@@ -288,8 +298,8 @@ instance surjective_pullback_fst {S : Scheme.{u}} {U V W : S.Etale}
 
 variable {S : Scheme.{u}} (U : S.Etale)
 
-/-- The slice category `CategoryTheory.Over U` of `S.Etale` over `U` is equivalent to the small
-étale category `U.left.Etale`. -/
+/-- The slice category {lean}`CategoryTheory.Over U` of {lean}`S.Etale` over {lean}`U` is equivalent
+to the small étale category {lean}`U.left.Etale`. -/
 -- The body is exposed so `U.iteratedSliceEquiv.functor`/`.inverse` reduce in dependent types.
 @[expose]
 noncomputable def iteratedSliceEquiv : CategoryTheory.Over U ≌ U.left.Etale :=
@@ -319,8 +329,8 @@ lemma iteratedSliceEquiv_inverse_obj_hom_left (W : U.left.Etale) :
 lemma iteratedSliceEquiv_inverse_map_left_left {V W : U.left.Etale} (g : V ⟶ W) :
     (U.iteratedSliceEquiv.inverse.map g).left.left = g.left := (rfl)
 
-/-- Postcomposing `U.iteratedSliceEquiv.inverse` with `CategoryTheory.Over.forget U` recovers
-postcomposition `U.hom.smallEtaleMap`. -/
+/-- Postcomposing {lean}`U.iteratedSliceEquiv.inverse` with {lean}`CategoryTheory.Over.forget U`
+recovers postcomposition {lean}`U.hom.smallEtaleMap`. -/
 noncomputable def iteratedSliceEquivInverseCompForgetIso :
     U.iteratedSliceEquiv.inverse ⋙ CategoryTheory.Over.forget U ≅
       (U.hom : U.left ⟶ S).smallEtaleMap :=
@@ -336,8 +346,8 @@ lemma iteratedSliceEquivInverseCompForgetIso_inv_app_left (W : U.left.Etale) :
     (U.iteratedSliceEquivInverseCompForgetIso.inv.app W).left = 𝟙 W.left :=
   MorphismProperty.Over.iteratedSliceBackwardCompForgetIso_inv_app_left U W
 
-/-- Postcomposing `U.iteratedSliceEquiv.functor` with `U.hom.smallEtaleMap` recovers
-`CategoryTheory.Over.forget U`. -/
+/-- Postcomposing {lean}`U.iteratedSliceEquiv.functor` with {lean}`U.hom.smallEtaleMap` recovers
+{lean}`CategoryTheory.Over.forget U`. -/
 noncomputable def iteratedSliceEquivFunctorCompMapIso :
     U.iteratedSliceEquiv.functor ⋙ (U.hom : U.left ⟶ S).smallEtaleMap ≅
       CategoryTheory.Over.forget U :=
@@ -353,8 +363,9 @@ lemma iteratedSliceEquivFunctorCompMapIso_inv_app_left (V : CategoryTheory.Over 
     (U.iteratedSliceEquivFunctorCompMapIso.inv.app V).left = 𝟙 V.left.left :=
   MorphismProperty.Over.iteratedSliceForwardCompMapIso_inv_app_left U V
 
-/-- `U.iteratedSliceEquiv.inverse : U.left.Etale ⥤ CategoryTheory.Over U` identifies
-`smallEtaleTopology U.left` with the localized topology `(smallEtaleTopology S).over U`. -/
+/-- {lean}`U.iteratedSliceEquiv.inverse : U.left.Etale ⥤ CategoryTheory.Over U` identifies
+{lean}`smallEtaleTopology U.left` with the localized topology {lean}`(smallEtaleTopology S).over U`.
+-/
 instance isDenseSubsite_iteratedSliceEquiv_inverse :
     U.iteratedSliceEquiv.inverse.IsDenseSubsite
       (smallEtaleTopology U.left) ((smallEtaleTopology S).over U) where
@@ -366,8 +377,8 @@ instance isDenseSubsite_iteratedSliceEquiv_inverse :
     simp_rw [iteratedSliceEquiv_inverse_map_left_left]
     exact Iff.rfl
 
-/-- For `U : S.Etale`, postcomposition `U.hom.smallEtaleMap` is continuous for the small étale
-topologies. -/
+/-- For {lean}`U : S.Etale`, postcomposition {lean}`U.hom.smallEtaleMap` is continuous for the small
+étale topologies. -/
 instance isContinuous_hom_smallEtaleMap :
     U.hom.smallEtaleMap.IsContinuous (smallEtaleTopology U.left) (smallEtaleTopology S) :=
   have := Functor.isContinuous_comp U.iteratedSliceEquiv.inverse (CategoryTheory.Over.forget U)
@@ -375,8 +386,8 @@ instance isContinuous_hom_smallEtaleMap :
   Functor.isContinuous_of_iso U.iteratedSliceEquivInverseCompForgetIso
     (smallEtaleTopology U.left) (smallEtaleTopology S)
 
-/-- For `U : S.Etale`, postcomposition `U.hom.smallEtaleMap` is cocontinuous for the small étale
-topologies. -/
+/-- For {lean}`U : S.Etale`, postcomposition {lean}`U.hom.smallEtaleMap` is cocontinuous for the
+small étale topologies. -/
 instance isCocontinuous_hom_smallEtaleMap :
     U.hom.smallEtaleMap.IsCocontinuous (smallEtaleTopology U.left) (smallEtaleTopology S) :=
   have := isCocontinuous_comp (L := smallEtaleTopology S)
@@ -390,14 +401,14 @@ namespace Hom
 
 variable {X Y : Scheme.{u}} (j : X ⟶ Y) [Etale j]
 
-/-- Postcomposition `j.smallEtaleMap` along an étale morphism is continuous for the small étale
-topologies. -/
+/-- Postcomposition {lean}`j.smallEtaleMap` along an étale morphism is continuous for the small
+étale topologies. -/
 instance isContinuous_smallEtaleMap :
     j.smallEtaleMap.IsContinuous (smallEtaleTopology X) (smallEtaleTopology Y) :=
   (Etale.mk j).isContinuous_hom_smallEtaleMap
 
-/-- Postcomposition `j.smallEtaleMap` along an étale morphism is cocontinuous for the small étale
-topologies. -/
+/-- Postcomposition {lean}`j.smallEtaleMap` along an étale morphism is cocontinuous for the small
+étale topologies. -/
 instance isCocontinuous_smallEtaleMap :
     j.smallEtaleMap.IsCocontinuous (smallEtaleTopology X) (smallEtaleTopology Y) :=
   (Etale.mk j).isCocontinuous_hom_smallEtaleMap
@@ -408,14 +419,14 @@ namespace Etale
 
 variable {S : Scheme.{u}} (U : S.Etale) (A : Type*) [Category* A]
 
-/-- Sheaves on the localized small étale site `(Over U, (smallEtaleTopology S).over U)` are
-equivalent to sheaves on the small étale site of `U.left`. -/
+/-- Sheaves on the localized small étale site {lean}`(Over U, (smallEtaleTopology S).over U)` are
+equivalent to sheaves on the small étale site of {lean}`U.left`. -/
 noncomputable abbrev overSheafEquiv :
     Sheaf ((smallEtaleTopology S).over U) A ≌ Sheaf (smallEtaleTopology U.left) A :=
   U.iteratedSliceEquiv.sheafCongr ((smallEtaleTopology S).over U) (smallEtaleTopology U.left) A
 
-/-- The forward functor of `U.overSheafEquiv A` is pushforward of sheaves along
-`U.iteratedSliceEquiv.inverse`. -/
+/-- The forward functor of {lean}`U.overSheafEquiv A` is pushforward of sheaves along
+{lean}`U.iteratedSliceEquiv.inverse`. -/
 noncomputable def overSheafEquivFunctorIso :
     (U.overSheafEquiv A).functor ≅
       U.iteratedSliceEquiv.inverse.sheafPushforwardContinuous A
@@ -434,8 +445,8 @@ lemma overSheafEquivFunctorIso_inv_app_hom_app (F : Sheaf ((smallEtaleTopology S
     ((U.overSheafEquivFunctorIso A).inv.app F).hom.app W =
       𝟙 (F.obj.obj (U.iteratedSliceEquiv.inverse.op.obj W)) := (rfl)
 
-/-- The inverse functor of `U.overSheafEquiv A` is pushforward of sheaves along
-`U.iteratedSliceEquiv.functor`. -/
+/-- The inverse functor of {lean}`U.overSheafEquiv A` is pushforward of sheaves along
+{lean}`U.iteratedSliceEquiv.functor`. -/
 noncomputable def overSheafEquivInverseIso :
     (U.overSheafEquiv A).inverse ≅
       U.iteratedSliceEquiv.functor.sheafPushforwardContinuous A
@@ -454,8 +465,9 @@ lemma overSheafEquivInverseIso_inv_app_hom_app (F : Sheaf (smallEtaleTopology U.
     ((U.overSheafEquivInverseIso A).inv.app F).hom.app V =
       𝟙 (F.obj.obj (U.iteratedSliceEquiv.functor.op.obj V)) := (rfl)
 
-/-- Restricting a sheaf on `S.Etale` to `CategoryTheory.Over U` and transporting across
-`U.overSheafEquiv A` agrees naturally with sheaf pushforward along `U.hom.smallEtaleMap`. -/
+/-- Restricting a sheaf on {lean}`S.Etale` to {lean}`CategoryTheory.Over U` and transporting across
+{lean}`U.overSheafEquiv A` agrees naturally with sheaf pushforward along
+{lean}`U.hom.smallEtaleMap`. -/
 noncomputable def overPullbackCompOverSheafEquivIso :
     (smallEtaleTopology S).overPullback A U ⋙ (U.overSheafEquiv A).functor ≅
       (U.hom : U.left ⟶ S).smallEtaleMap.sheafPushforwardContinuous A
@@ -487,16 +499,17 @@ lemma overPullbackCompOverSheafEquivIso_inv_app_hom_app
     ObjectProperty.FullSubcategory.comp_hom, overSheafEquivFunctorIso_inv_app_hom_app]
   exact Category.comp_id _
 
-/-- On an étale sheaf `F` on `S`, transporting `F.over U` across `U.overSheafEquiv A` identifies
-with `((U.hom : U.left ⟶ S).smallEtaleMap.sheafPushforwardContinuous A _ _).obj F`. -/
+/-- On an étale sheaf {lean}`F` on {lean}`S`, transporting {lean}`F.over U` across
+{lean}`U.overSheafEquiv A` identifies with
+`((U.hom : U.left ⟶ S).smallEtaleMap.sheafPushforwardContinuous A _ _).obj F`. -/
 noncomputable abbrev overSheafEquivObjOverIso (F : Sheaf (smallEtaleTopology S) A) :
     (U.overSheafEquiv A).functor.obj (F.over U) ≅
       ((U.hom : U.left ⟶ S).smallEtaleMap.sheafPushforwardContinuous A
         (smallEtaleTopology U.left) (smallEtaleTopology S)).obj F :=
   (U.overPullbackCompOverSheafEquivIso A).app F
 
-/-- Pushforward along `U.iteratedSliceEquiv.inverse` is an equivalence of sheaf categories: it is
-the forward functor of `U.overSheafEquiv A`. -/
+/-- Pushforward along {lean}`U.iteratedSliceEquiv.inverse` is an equivalence of sheaf categories: it
+is the forward functor of {lean}`U.overSheafEquiv A`. -/
 instance isEquivalence_sheafPushforwardContinuous_iteratedSliceEquiv_inverse :
     (U.iteratedSliceEquiv.inverse.sheafPushforwardContinuous A (smallEtaleTopology U.left)
       ((smallEtaleTopology S).over U)).IsEquivalence :=

@@ -8,34 +8,39 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.BigZariski
 public import Mathlib.Topology.Sheaves.SheafCondition.UniqueGluing
 public import TauCeti.AlgebraicGeometry.Sites.Big.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The big presheaf of a module is a Zariski sheaf
 
-Let `S` be a scheme and `F` an `𝒪_S`-module. The presheaf of modules
-`AlgebraicGeometry.Scheme.Modules.bigPresheaf F : (T, h) ↦ Γ(T, h^* F)` on the big site `Over S`
-is a sheaf for the Zariski topology
-(`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_zariskiTopology`).
-No quasi-coherence is needed: for an open cover `U` of an `S`-scheme `T`, global sections of the
-pullback of `F` to the `S`-scheme `U i` are the sections of `h^* F` over `U i`
-(`AlgebraicGeometry.Scheme.Modules.bijective_bigSectionsRestrictLE_ι`), so the sheaf condition
-for the cover is the sheaf condition of the `𝒪_T`-module `h^* F`.
+Let $`S` be a scheme and $`F` an $`\mathcal{O}_S`-module. The presheaf of modules
+{name}`AlgebraicGeometry.Scheme.Modules.bigPresheaf` $`F`, which sends $`(T, h)` to
+$`\Gamma(T, h^* F)`, on the big site
+{forward_lean (ns := CategoryTheory)}`Over (S : AlgebraicGeometry.Scheme)` is a sheaf for the
+Zariski topology ({forward}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_zariskiTopology`).
+No quasi-coherence is needed: for an open cover $`U` of an $`S`-scheme $`T`, global sections of the
+pullback of $`F` to the $`S`-scheme $`U(i)` are the sections of $`h^* F` over $`U(i)`
+({name}`AlgebraicGeometry.Scheme.Modules.bijective_bigSectionsRestrictLE_ι`), so the sheaf condition
+for the cover is the sheaf condition of the $`\mathcal{O}_T`-module $`h^* F`.
 
 The Zariski sheaf property is one of the two inputs of fpqc descent of sections of quasi-coherent
 modules (Stacks, Lemma 35.8.1), the other being descent along a single faithfully flat map of
-affine schemes; Mathlib's `AlgebraicGeometry.isSheaf_propQCTopology_iff` (Stacks, Tag 022H)
+affine schemes; Mathlib's {name}`AlgebraicGeometry.isSheaf_propQCTopology_iff` (Stacks, Tag 022H)
 reduces fpqc sheaves on schemes to these two cases.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.isSheafFor_bigPresheaf_ofArrows_ι`: the sheaf condition for
-  the inclusions of the members of an open cover of an `S`-scheme.
-* `AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_zariskiTopology`: `bigPresheaf F` is a
-  sheaf for the Zariski topology on `Over S`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isSheafFor_bigPresheaf_ofArrows_ι`: the sheaf condition
+  for the inclusions of the members of an open cover of an $`S`-scheme.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_zariskiTopology`:
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`bigPresheaf F` is a sheaf for the Zariski
+  topology on {forward_lean (ns := CategoryTheory)}`Over (S : AlgebraicGeometry.Scheme)`.
 
 ## References
 
-* The Stacks Project, Section 35.8, *Quasi-coherent sheaves and topologies*, Lemma 35.8.1.
+* The Stacks Project, Section 35.8, _Quasi-coherent sheaves and topologies_, Lemma 35.8.1.
 -/
 
 public section
@@ -48,8 +53,9 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {S : Scheme.{u}} (F : S.Modules)
 
-/-- For an open cover `U` of an `S`-scheme `T`, the presheaf `(T', h') ↦ Γ(T', h'^* F)` satisfies
-the sheaf condition for the family of inclusions of the `S`-schemes `U i` into `T`. -/
+/-- For an open cover {lean}`U` of an {lean}`S`-scheme {lean}`T`, the presheaf
+$`(T', h') \mapsto \Gamma(T', h'^* F)` satisfies the sheaf condition for the family of inclusions of
+the {lean}`S`-schemes $`U(i)` into {lean}`T`. -/
 theorem isSheafFor_bigPresheaf_ofArrows_ι (T : Over S) {ι : Type*} {U : ι → T.left.Opens}
     (hU : TopologicalSpace.IsOpenCover U) :
     Presieve.IsSheafFor (F.bigPresheaf.presheaf ⋙ CategoryTheory.forget AddCommGrpCat)
@@ -84,9 +90,9 @@ theorem isSheafFor_bigPresheaf_ofArrows_ι (T : Over S) {ι : Type*} {U : ι →
     exact (bigSectionsRestrict_homMk_ι F T (U i) t').symm.trans
       ((bigPresheaf_presheaf_comp_forget_map_apply F _ t').symm.trans (h' i))
 
-/-- **The big presheaf of a module is a Zariski sheaf.** For every `𝒪_S`-module `F`, the presheaf
-of abelian groups `(T, h) ↦ Γ(T, h^* F)` underlying `bigPresheaf F` is a sheaf for the Zariski
-topology on the big site `Over S`. -/
+/-- *The big presheaf of a module is a Zariski sheaf.* For every $`\mathcal{O}_S`-module {lean}`F`,
+the presheaf of abelian groups $`(T, h) \mapsto \Gamma(T, h^* F)` underlying {lean}`bigPresheaf F`
+is a sheaf for the Zariski topology on the big site {lean}`Over S`. -/
 theorem isSheaf_bigPresheaf_zariskiTopology :
     Presheaf.IsSheaf (zariskiTopology.over S) F.bigPresheaf.presheaf := by
   refine Presheaf.isSheaf_of_isSheaf_comp _ _ (CategoryTheory.forget AddCommGrpCat.{u}) ?_

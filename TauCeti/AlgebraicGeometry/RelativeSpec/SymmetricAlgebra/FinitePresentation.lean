@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.FiniteType
 public import Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation
 
+set_option doc.verso true
+
 /-!
 # Finite presentation of relative spectra of symmetric algebras
 
@@ -37,8 +39,8 @@ instance locallyOfFinitePresentation_specSymmetricAlgebraOver {R : CommRingCat.{
   exact (LocallyOfFinitePresentation.SpecMap_iff _).mpr
     (RingHom.finitePresentation_algebraMap.mpr (SymmetricAlgebra.instFinitePresentation R M))
 
-/-- The structure morphism of `Spec_X (Sym F)` is locally of finite presentation if the
-quasicoherent module `F` is of finite presentation. -/
+/-- The structure morphism of $`\operatorname{Spec}_X(\operatorname{Sym} F)` is locally of finite
+presentation if the quasicoherent module {lean}`F` is of finite presentation. -/
 instance locallyOfFinitePresentation_relativeSpecSymmetricAlgebra {X : Scheme.{u}}
     (F : QuasicoherentSheaf X) [F.obj.IsFinitePresentation] :
     LocallyOfFinitePresentation ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F))).hom := by

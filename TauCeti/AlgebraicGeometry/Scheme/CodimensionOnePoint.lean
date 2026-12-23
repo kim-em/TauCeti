@@ -11,46 +11,49 @@ public import Mathlib.Order.KrullDimension
 import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 import Mathlib.Topology.KrullDimension
 import TauCeti.RingTheory.Ideal.Height
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Codimension-one points of a scheme
 
 A point of a scheme has codimension one when its coheight for the specialization order is one,
-equivalently when it is the generic point of an irreducible closed subset of codimension one.
-This file introduces the subtype of such points. A codimension-one point has no codimension-one
+equivalently when it is the generic point of an irreducible closed subset of codimension one. This
+file introduces the subtype of such points. A codimension-one point has no codimension-one
 generization other than itself. This identifies the codimension-one points in a union of prime
-divisors as their generic points. For an irreducible scheme with Noetherian underlying space,
-a nonempty open subset contains all but finitely many codimension-one points, by
-Mathlib's `NoetherianSpace.finite_coheight_one_of_closure_ne_univ` applied to the closed
-complement.
+divisors as their generic points. For an irreducible scheme with Noetherian underlying space, a
+nonempty open subset contains all but finitely many codimension-one points, by Mathlib's
+{name (full := TopologicalSpace.NoetherianSpace.finite_coheight_one_of_closure_ne_univ)}`NoetherianSpace.finite_coheight_one_of_closure_ne_univ`
+applied to the closed complement.
 
 Codimension-one points index prime divisors, and they arise as centres of places of the function
 field. The common definition and facts in this file are independent of either theory.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint`: the codimension-one points of a scheme.
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint.eq_of_specializes`: a codimension-one
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint`: the codimension-one points of a scheme.
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.eq_of_specializes`: a codimension-one
   generization of a codimension-one point is equal to it.
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint.coe_ne_of_ringKrullDim_stalk_ne_one`: a
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.coe_ne_of_ringKrullDim_stalk_ne_one`: a
   codimension-one point differs from every point whose local ring does not have dimension one.
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint.notMem_iff_mem_range_of_compl_eq_iUnion_closure`:
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.notMem_iff_mem_range_of_compl_eq_iUnion_closure`:
   if the complement of an open is a union of prime divisors, its codimension-one points are their
   generic points.
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint.finite_setOfPred_notMem`: a nonempty open of an
-  irreducible scheme with Noetherian underlying space misses only finitely many codimension-one
-  points.
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint.exists_mem_finite_notMem`: every point of a
-  locally Noetherian irreducible scheme has an open neighbourhood containing only finitely many
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.finite_setOfPred_notMem`: a nonempty open
+  of an irreducible scheme with Noetherian underlying space misses only finitely many
+  codimension-one points.
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.exists_mem_finite_notMem`: every point of
+  a locally Noetherian irreducible scheme has an open neighbourhood containing only finitely many
   codimension-one points outside a given nonempty open.
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint.exists_mem_forall_notMem_specializes`: every point
-  of a locally Noetherian irreducible scheme has an open neighbourhood whose codimension-one points
-  outside a given nonempty open are all generizations of the point.
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint.mem_minimalPrimes_of_notMem_basicOpen` and
-  `TauCeti.AlgebraicGeometry.CodimensionOnePoint.ofMemMinimalPrimes`: for a nonzerodivisor `a` of a
-  Noetherian ring `R`, the codimension-one points of `Spec R` outside `D(a)` are the primes minimal
-  over `a`.
-* `TauCeti.AlgebraicGeometry.CodimensionOnePoint.mapOfIsOpenImmersion`: pushforward of a
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.exists_mem_forall_notMem_specializes`:
+  every point of a locally Noetherian irreducible scheme has an open neighbourhood whose
+  codimension-one points outside a given nonempty open are all generizations of the point.
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.mem_minimalPrimes_of_notMem_basicOpen` and
+  {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.ofMemMinimalPrimes`: for a nonzerodivisor
+  $`a` of a Noetherian ring $`R`, the codimension-one points of $`\operatorname{Spec} R` outside
+  $`D(a)` are the primes minimal over $`a`.
+* {forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.mapOfIsOpenImmersion`: pushforward of a
   codimension-one point along an open immersion, with its injectivity, range characterization,
   and functoriality lemmas.
 -/
@@ -89,8 +92,9 @@ theorem coe_ne_of_ringKrullDim_stalk_ne_one {X : Scheme.{u}} (x : CodimensionOne
   rintro rfl
   exact hp (by rw [ringKrullDim_stalk_eq_coheight, x.property, WithBot.coe_one])
 
-/-- A codimension-one point lies outside an open subset `U` exactly when it is the generic point
-of one of the prime divisors `closure {Dᵢ}` whose union is the complement of `U`. -/
+/-- A codimension-one point lies outside an open subset {lean}`U` exactly when it is the generic
+point of one of the prime divisors $`\operatorname{closure}\{D_i\}` whose union is the complement of
+{lean}`U`. -/
 theorem notMem_iff_mem_range_of_compl_eq_iUnion_closure {X : Scheme.{u}} {U : X.Opens} {ι : Type*}
     {D : ι → CodimensionOnePoint X} (h : (U : Set X)ᶜ = ⋃ i, closure {(D i : X)})
     (x : CodimensionOnePoint X) : (x : X) ∉ U ↔ x ∈ Set.range D := by
@@ -123,30 +127,32 @@ def mapOfIsOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     (y : CodimensionOnePoint U) : CodimensionOnePoint X :=
   ⟨j y, (coheight_eq_of_isOpenImmersion j).trans y.property⟩
 
-/-- Coercing `CodimensionOnePoint.mapOfIsOpenImmersion j y` to `X` gives `j y`. -/
+/-- Coercing {lean}`CodimensionOnePoint.mapOfIsOpenImmersion j y` to {lean}`X` gives {lean}`j y`. -/
 @[simp] theorem coe_mapOfIsOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     (y : CodimensionOnePoint U) : (mapOfIsOpenImmersion j y : X) = j y := (rfl)
 
-/-- `CodimensionOnePoint.mapOfIsOpenImmersion j` is injective. -/
+/-- {lean}`CodimensionOnePoint.mapOfIsOpenImmersion j` is injective. -/
 theorem mapOfIsOpenImmersion_injective {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] :
     Function.Injective (mapOfIsOpenImmersion j) :=
   fun _ _ h ↦ Subtype.ext (j.isOpenEmbedding.injective (congrArg Subtype.val h))
 
-/-- `CodimensionOnePoint.mapOfIsOpenImmersion j` is injective in simp normal form. -/
+/-- {lean}`CodimensionOnePoint.mapOfIsOpenImmersion j` is injective in simp normal form. -/
 @[simp] theorem mapOfIsOpenImmersion_eq_iff {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     {y₁ y₂ : CodimensionOnePoint U} :
     mapOfIsOpenImmersion j y₁ = mapOfIsOpenImmersion j y₂ ↔ y₁ = y₂ :=
   (mapOfIsOpenImmersion_injective j).eq_iff
 
-/-- A codimension-one point lies in the range of `mapOfIsOpenImmersion j` iff its underlying point
-lies in `Set.range j` (not `@[simp]`; see `range_mapOfIsOpenImmersion`). -/
+/-- A codimension-one point lies in the range of {lean}`mapOfIsOpenImmersion j` iff its underlying
+point lies in {lean}`Set.range j` (not {attr}`@[simp]`; see {forward}`range_mapOfIsOpenImmersion`).
+-/
 theorem mem_range_mapOfIsOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j]
     {η : CodimensionOnePoint X} :
     η ∈ Set.range (mapOfIsOpenImmersion j) ↔ (η : X) ∈ Set.range j :=
   ⟨fun ⟨y, hy⟩ ↦ ⟨y, congrArg Subtype.val hy⟩, fun ⟨u, hu⟩ ↦
     ⟨⟨u, (coheight_eq_of_isOpenImmersion j).symm.trans (hu.symm ▸ η.property)⟩, Subtype.ext hu⟩⟩
 
-/-- The range of `mapOfIsOpenImmersion j` is the preimage of `Set.range j` under coercion. -/
+/-- The range of {lean}`mapOfIsOpenImmersion j` is the preimage of {lean}`Set.range j` under
+coercion. -/
 @[simp] theorem range_mapOfIsOpenImmersion {U X : Scheme.{u}} (j : U ⟶ X) [IsOpenImmersion j] :
     Set.range (mapOfIsOpenImmersion j) = Subtype.val ⁻¹' Set.range j :=
   Set.ext fun _ ↦ mem_range_mapOfIsOpenImmersion j
@@ -180,10 +186,10 @@ def isoCongr {X Y : Scheme.{u}} (e : X ≅ Y) : CodimensionOnePoint X ≃ Codime
     (y : CodimensionOnePoint Y) : ((isoCongr e).symm y : X) = e.inv y := by
   exact coe_mapOfIsOpenImmersion e.inv y
 
-/-- Every point `x` of a locally Noetherian irreducible scheme has an open neighbourhood containing
-only finitely many codimension-one points outside a nonempty open `U`: an affine neighbourhood of
-`x` has Noetherian underlying space, so `CodimensionOnePoint.finite_setOfPred_notMem` applies to
-it. -/
+/-- Every point {lean}`x` of a locally Noetherian irreducible scheme has an open neighbourhood
+containing only finitely many codimension-one points outside a nonempty open {lean}`U`: an affine
+neighbourhood of {lean}`x` has Noetherian underlying space, so
+{name}`CodimensionOnePoint.finite_setOfPred_notMem` applies to it. -/
 theorem exists_mem_finite_notMem {X : Scheme.{u}} [IrreducibleSpace X] [IsLocallyNoetherian X]
     (U : X.Opens) [Nonempty U] (x : X) :
     ∃ V : X.Opens, x ∈ V ∧ {y : CodimensionOnePoint X | (y : X) ∈ V ∧ (y : X) ∉ U}.Finite := by
@@ -202,10 +208,10 @@ theorem exists_mem_finite_notMem {X : Scheme.{u}} [IrreducibleSpace X] [IsLocall
   obtain ⟨z, hz⟩ := (mem_range_mapOfIsOpenImmersion V.ι).mpr (by rwa [Scheme.Opens.range_ι])
   exact ⟨z, fun hzU ↦ hyU (hz ▸ hzU), hz⟩
 
-/-- Every point `x` of a locally Noetherian irreducible scheme has an open neighbourhood whose
-codimension-one points outside a nonempty open `U` are all generizations of `x`: a neighbourhood
-of `x` contains only finitely many codimension-one points outside `U`, and the closures of those
-not specializing to `x` can be removed. -/
+/-- Every point {lean}`x` of a locally Noetherian irreducible scheme has an open neighbourhood whose
+codimension-one points outside a nonempty open {lean}`U` are all generizations of {lean}`x`: a
+neighbourhood of {lean}`x` contains only finitely many codimension-one points outside {lean}`U`, and
+the closures of those not specializing to {lean}`x` can be removed. -/
 theorem exists_mem_forall_notMem_specializes {X : Scheme.{u}} [IrreducibleSpace X]
     [IsLocallyNoetherian X] (U : X.Opens) [Nonempty U] (x : X) : ∃ W : X.Opens, x ∈ W ∧
       ∀ y : CodimensionOnePoint X, (y : X) ∈ W → (y : X) ∉ U → (y : X) ⤳ x := by
@@ -227,8 +233,8 @@ section BasicOpen
 
 variable {R : Type u} [CommRing R] [IsNoetherianRing R] {a : R}
 
-/-- For a nonzerodivisor `a` of a Noetherian ring `R`, a codimension-one point of `Spec R` outside
-`D(a)` is a prime minimal over `a`. -/
+/-- For a nonzerodivisor {lean}`a` of a Noetherian ring {lean}`R`, a codimension-one point of
+$`\operatorname{Spec} R` outside $`D(a)` is a prime minimal over {lean}`a`. -/
 theorem mem_minimalPrimes_of_notMem_basicOpen (ξ : CodimensionOnePoint (Spec (.of R)))
     (ha : a ∈ nonZeroDivisors R) (hξ : (ξ : Spec (.of R)) ∉ PrimeSpectrum.basicOpen a) :
     ξ.val.asIdeal ∈ (Ideal.span {a}).minimalPrimes := by
@@ -238,22 +244,24 @@ theorem mem_minimalPrimes_of_notMem_basicOpen (ξ : CodimensionOnePoint (Spec (.
     (by rw [(idealHeight_eq_coheight (.of R) ξ).trans ξ.property]
         exact Ideal.one_le_height_span_singleton_of_mem_nonZeroDivisors ha)
 
-/-- For a nonzerodivisor `a` of a Noetherian ring `R`, a prime `P` minimal over `a` as a
-codimension-one point of `Spec R`, by Krull's principal ideal theorem. It lies outside `D(a)`,
-see `TauCeti.AlgebraicGeometry.CodimensionOnePoint.ofMemMinimalPrimes_notMem_basicOpen`. -/
+/-- For a nonzerodivisor {lean}`a` of a Noetherian ring {lean}`R`, a prime {lean}`P` minimal over
+{lean}`a` as a codimension-one point of $`\operatorname{Spec} R`, by Krull's principal ideal
+theorem. It lies outside $`D(a)`, see
+{forward}`TauCeti.AlgebraicGeometry.CodimensionOnePoint.ofMemMinimalPrimes_notMem_basicOpen`. -/
 def ofMemMinimalPrimes (ha : a ∈ nonZeroDivisors R) {P : Ideal R}
     (hP : P ∈ (Ideal.span {a}).minimalPrimes) : CodimensionOnePoint (Spec (.of R)) :=
   ⟨⟨P, hP.1.1⟩, (idealHeight_eq_coheight (.of R) ⟨P, hP.1.1⟩).symm.trans <|
     Ideal.height_eq_one_of_mem_minimalPrimes_span_singleton
       (fun _ hq h ↦ notMem_nonZeroDivisors_of_mem_mem_minimalPrimes h hq ha) hP⟩
 
-/-- The prime of `CodimensionOnePoint.ofMemMinimalPrimes ha hP` is `P`. -/
+/-- The prime of {lean}`CodimensionOnePoint.ofMemMinimalPrimes ha hP` is {lean}`P`. -/
 @[simp] theorem asIdeal_ofMemMinimalPrimes (ha : a ∈ nonZeroDivisors R) {P : Ideal R}
     (hP : P ∈ (Ideal.span {a}).minimalPrimes) :
     (ofMemMinimalPrimes ha hP).val.asIdeal = P :=
   (rfl)
 
-/-- A prime minimal over `a`, as a codimension-one point of `Spec R`, lies outside `D(a)`. -/
+/-- A prime minimal over {lean}`a`, as a codimension-one point of $`\operatorname{Spec} R`, lies
+outside $`D(a)`. -/
 theorem ofMemMinimalPrimes_notMem_basicOpen (ha : a ∈ nonZeroDivisors R) {P : Ideal R}
     (hP : P ∈ (Ideal.span {a}).minimalPrimes) :
     (ofMemMinimalPrimes ha hP : Spec (.of R)) ∉ PrimeSpectrum.basicOpen a := fun h ↦

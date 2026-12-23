@@ -8,17 +8,20 @@ module
 public import Mathlib.AlgebraicGeometry.ResidueField
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible coefficient orders on schemes
 
-A coefficient order is invertible on a scheme when it is a unit in every local
-ring. The class `Scheme.IsInvertibleOn` records this condition for torsion coefficients.
-We give equivalent tests using global sections, affine opens, residue characteristics,
-and the existence of the structure morphism to `Spec ℤ[1/n]`. On a nonempty scheme
-over a field, invertibility is equivalent to the order being nonzero in that field.
-The local tests impose no Noetherian or quasi-compactness assumptions and apply also
-to the empty scheme.
+A coefficient order is invertible on a scheme when it is a unit in every local ring. The class
+{forward (full := AlgebraicGeometry.Scheme.IsInvertibleOn)}`Scheme.IsInvertibleOn` records this
+condition for torsion coefficients. We give equivalent tests using global sections, affine opens,
+residue characteristics, and the existence of the structure morphism to
+$`\operatorname{Spec} \mathbb{Z}[1/n]`. On a nonempty scheme over a field, invertibility is
+equivalent to the order being nonzero in that field. The local tests impose no Noetherian or
+quasi-compactness assumptions and apply also to the empty scheme.
 
 Invertibility pulls back along every scheme morphism, is detected by surjective
 morphisms, and can be checked on any open cover. Divisors of an invertible order are
@@ -27,10 +30,12 @@ universe-lifted so that its spectrum has the same universe as the scheme.
 
 ## References
 
-* The Stacks Project, Section 59.28, *Kummer theory* (tag 03PK), for the invertibility
+* The Stacks Project, Section 59.28, _Kummer theory_ (tag 03PK), for the invertibility
   hypothesis on torsion orders.
-* Mathlib's `RingedSpace.isUnit_of_isUnit_germ` and the universal property of localization
-  supply the local-to-global and factorization constructions.
+* Mathlib's
+  {name (full := AlgebraicGeometry.RingedSpace.isUnit_of_isUnit_germ)}`RingedSpace.isUnit_of_isUnit_germ`
+  and the universal property of localization supply the local-to-global and factorization
+  constructions.
 -/
 
 public section
@@ -201,13 +206,14 @@ theorem isInvertibleOn_iff_ne_zero {k : Type u} [Field k] [Nonempty X]
   rw [isInvertibleOn_iff_of_surjective f (Function.surjective_to_subsingleton f),
     isInvertibleOn_Spec_iff, isUnit_iff_ne_zero]
 
-/-- Over a field of characteristic `p`, invertibility on a nonempty scheme is equivalent
-to nondivisibility by `p`, also when `p = 0`. -/
+/-- Over a field of characteristic {lean}`p`, invertibility on a nonempty scheme is equivalent
+to nondivisibility by {lean}`p`, also when $`p = 0`. -/
 theorem isInvertibleOn_iff_not_dvd {k : Type u} [Field k] [Nonempty X]
     (f : X ⟶ Spec (.of k)) (p : ℕ) [CharP k p] : IsInvertibleOn n X ↔ ¬p ∣ n := by
   rw [isInvertibleOn_iff_ne_zero n X f, ne_eq, CharP.cast_eq_zero_iff k p]
 
-/-- The canonical morphism to `Spec ℤ[1/n]` when `n` is invertible on `X`. -/
+/-- The canonical morphism to $`\operatorname{Spec} \mathbb{Z}[1/n]` when {lean}`n` is invertible on
+{lean}`X`. -/
 noncomputable def toSpecIntLocalization [IsInvertibleOn n X] :
     X ⟶ Spec (.of (Localization.Away (n : ULift.{u} ℤ))) :=
   X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom <|
@@ -215,7 +221,7 @@ noncomputable def toSpecIntLocalization [IsInvertibleOn n X] :
       (g := (Int.castRingHom Γ(X, ⊤)).comp ULift.ringEquiv.toRingHom)
       (by simpa using (isInvertibleOn_iff_isUnit n X).mp inferInstance))
 
-/-- There is at most one morphism to `Spec ℤ[1/n]`. -/
+/-- There is at most one morphism to $`\operatorname{Spec} \mathbb{Z}[1/n]`. -/
 instance subsingleton_hom_Spec_intLocalization :
     Subsingleton (X ⟶ Spec (.of (Localization.Away (n : ULift.{u} ℤ)))) := by
   refine ⟨fun f g ↦ ext_of_isAffine ?_⟩
@@ -225,8 +231,9 @@ instance subsingleton_hom_Spec_intLocalization :
   exact congrArg CommRingCat.Hom.hom
     (CommRingCat.isInitial.hom_ext (CommRingCat.ofHom _) (CommRingCat.ofHom _))
 
-/-- An order is invertible exactly when the scheme admits its unique structure morphism
-to `Spec ℤ[1/n]`; its composite to `Spec ℤ` is necessarily the structure morphism. -/
+/-- An order is invertible exactly when the scheme admits its unique structure morphism to
+$`\operatorname{Spec} \mathbb{Z}[1/n]`; its composite to $`\operatorname{Spec} \mathbb{Z}` is
+necessarily the structure morphism. -/
 theorem isInvertibleOn_iff_nonempty_hom_Spec_intLocalization :
     IsInvertibleOn n X ↔
       Nonempty (X ⟶ Spec (.of (Localization.Away (n : ULift.{u} ℤ)))) := by

@@ -9,53 +9,60 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.SymmetricAlgebra.Sections
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective bundle of a quasi-coherent module
 
-For a quasi-coherent module `E` on a scheme `S`, the *projective bundle*
+For a quasi-coherent module $`E` on a scheme $`S`, the _projective bundle_
 
-`P(E) = Proj_S (Sym E) ⟶ S`
+$`P(E) = \operatorname{Proj}_S(\operatorname{Sym} E) \longrightarrow S`
 
-is the relative `Proj` of the graded symmetric algebra of `E`. We use the quotient convention: a
-point of `P(E)` with values in `T` over `f : T ⟶ S` is an invertible quotient of `f^* E`, and
-`P(E)` carries the tautological quotient
+is the relative $`\operatorname{Proj}` of the graded symmetric algebra of $`E`. We use the quotient
+convention: a point of $`P(E)` with values in $`T` over $`f : T \longrightarrow S` is an invertible
+quotient of $`f^* E`, and $`P(E)` carries the tautological quotient
 
-`π^* E ⟶ 𝒪(1)`,
+$`\pi^* E \longrightarrow \mathcal{O}(1)`,
 
-adjoint to the map `E ≅ Sym¹ E ⟶ π_* 𝒪(1)` sending a section `e` over an affine open `U` to the
-fraction `e / 1` on the chart `Proj (Sym Γ(E, U))`.
+adjoint to the map $`E \cong \operatorname{Sym}^1 E \longrightarrow \pi_* \mathcal{O}(1)` sending a
+section $`e` over an affine open $`U` to the fraction $`e / 1` on the chart
+$`\operatorname{Proj} (\operatorname{Sym} \Gamma(E, U))`.
 
-Since `Sym E` is generated in degree one, every twisting sheaf `𝒪(m)`, `m ∈ ℤ`, of `P(E)` is
-invertible, and the tautological quotient is an epimorphism: on the chart `D₊(e)` of a section
-`e` of `E`, the image `e / 1` of the pullback of `e` generates `𝒪(1)`. No finiteness hypothesis on
-`E` is needed.
+Since $`\operatorname{Sym} E` is generated in degree one, every twisting sheaf $`\mathcal{O}(m)`,
+$`m \in \mathbb{Z}`, of $`P(E)` is invertible, and the tautological quotient is an epimorphism: on
+the chart $`D_+(e)` of a section $`e` of $`E`, the image $`e / 1` of the pullback of $`e` generates
+$`\mathcal{O}(1)`. No finiteness hypothesis on $`E` is needed.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle S E`: the projective bundle `P(E)`.
-* `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.projection S E`: the structure
-  morphism `π : P(E) ⟶ S`.
-* `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.twistingSheaf S E m`: the twisting
-  sheaf `𝒪(m)` of `P(E)`, as an invertible sheaf.
-* `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.universalQuotient S E`: the
-  tautological quotient `π^* E ⟶ 𝒪(1)`.
+* {forward}`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle` applied to $`S` and $`E`:
+  the projective bundle $`P(E)`.
+* {forward}`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.projection` applied to $`S`
+  and $`E`: the structure morphism $`\pi : P(E) \longrightarrow S`.
+* {forward}`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.twistingSheaf` applied to
+  $`S`, $`E` and $`m`: the twisting sheaf $`\mathcal{O}(m)` of $`P(E)`, as an invertible sheaf.
+* {forward}`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.universalQuotient` applied
+  to $`S` and $`E`: the tautological quotient $`\pi^* E \longrightarrow \mathcal{O}(1)`.
 
 ## Main results
 
-In the namespace `TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`:
+In the namespace {forward}`TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle`:
 
-* `universalQuotient_app_pullbackSections`: the tautological quotient sends the pullback of a
-  section `e` of `E` over an affine open `U` to the section of `𝒪(1)` that is `e / 1` on the chart
-  over `U`.
-* `π_app_universalQuotient_app_pullbackSectionsLE`: on an affine-base chart, the quotient
-  sends the pullback of a section to the corresponding degree-one fraction.
-* `epi_universalQuotient`: the tautological quotient is an epimorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.universalQuotient_app_pullbackSections)}`universalQuotient_app_pullbackSections`:
+  the tautological quotient sends the pullback of a section $`e` of $`E` over an affine open $`U` to
+  the section of $`\mathcal{O}(1)` that is $`e / 1` on the chart over $`U`.
+* {forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.π_app_universalQuotient_app_pullbackSectionsLE)}`π_app_universalQuotient_app_pullbackSectionsLE`:
+  on an affine-base chart, the quotient sends the pullback of a section to the corresponding
+  degree-one fraction.
+* {forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.epi_universalQuotient)}`epi_universalQuotient`:
+  the tautological quotient is an epimorphism.
 
 ## References
 
 * [The Stacks Project, Section 27.21, Projective bundles](https://stacks.math.columbia.edu/tag/01OA)
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §4.1.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §4.1.
 -/
 
 public section
@@ -72,45 +79,51 @@ universe u
 
 variable (S : Scheme.{u}) (E : S.Modules) [E.IsQuasicoherent]
 
-/-- The **projective bundle** `P(E) = Proj_S (Sym E)` of a quasi-coherent module `E` on `S`, in the
-quotient convention: the relative `Proj` of the graded symmetric algebra of `E`. -/
+/-- The *projective bundle* $`P(E) = \operatorname{Proj}_S(\operatorname{Sym} E)` of a
+quasi-coherent module {lean}`E` on {lean}`S`, in the quotient convention: the relative {name}`Proj`
+of the graded symmetric algebra of {lean}`E`. -/
 @[expose, stacks 01OA]
 def projectiveBundle : Scheme.{u} :=
   ((gradedSymmetricAlgebra S).obj ⟨E, inferInstance⟩).obj.relativeProj
 
 namespace projectiveBundle
 
-/-- The structure morphism `π : P(E) ⟶ S` of the projective bundle. It is exposed because the
-statements about `universalQuotient` below are typed through `relativeProjToBase`; use
-`projection_def` to rewrite it. -/
+/-- The structure morphism $`\pi : P(E) \longrightarrow S` of the projective bundle. It is exposed
+because the statements about {forward}`universalQuotient` below are typed through
+{name (full := CategoryTheory.CommMon.relativeProjToBase)}`relativeProjToBase`; use
+{forward}`projection_def` to rewrite it. -/
 @[expose]
 def projection : projectiveBundle S E ⟶ S :=
   ((gradedSymmetricAlgebra S).obj ⟨E, inferInstance⟩).obj.relativeProjToBase
 
-/-- The structure morphism of `P(E)` is the structure morphism of the relative `Proj` of `Sym E`. -/
+/-- The structure morphism of $`P(E)` is the structure morphism of the relative {name}`Proj` of
+$`\operatorname{Sym} E`. -/
 theorem projection_def :
     projection S E = ((gradedSymmetricAlgebra S).obj ⟨E, inferInstance⟩).obj.relativeProjToBase :=
   (rfl)
 
-/-- The **twisting sheaf** `𝒪(m)` of the projective bundle `P(E)`, for `m ∈ ℤ`. It is invertible
-because `Sym E` is generated in degree one. It is exposed because the statements about
-`universalQuotient` below are typed through `relativeProjTwistingSheaf`; use `twistingSheaf_obj` to
-rewrite it. -/
+/-- The *twisting sheaf* $`\mathcal{O}(m)` of the projective bundle $`P(E)`, for
+$`m \in \mathbb{Z}`. It is invertible because $`\operatorname{Sym} E` is generated in degree one. It
+is exposed because the statements about {forward}`universalQuotient` below are typed through
+{name (full := CategoryTheory.CommMon.relativeProjTwistingSheaf)}`relativeProjTwistingSheaf`; use
+{forward}`twistingSheaf_obj` to rewrite it. -/
 @[expose]
 def twistingSheaf (m : ℤ) : InvertibleSheaf (projectiveBundle S E) :=
   ⟨((gradedSymmetricAlgebra S).obj ⟨E, inferInstance⟩).obj.relativeProjTwistingSheaf m,
     isInvertible_relativeProjTwistingSheaf_gradedSymmetricAlgebra _ m⟩
 
-/-- The underlying module of the twisting sheaf `𝒪(m)` of `P(E)` is the twisting sheaf of the
-relative `Proj` of `Sym E`. -/
+/-- The underlying module of the twisting sheaf $`\mathcal{O}(m)` of $`P(E)` is the twisting sheaf
+of the relative {name}`Proj` of $`\operatorname{Sym} E`. -/
 theorem twistingSheaf_obj (m : ℤ) :
     (twistingSheaf S E m).obj =
       ((gradedSymmetricAlgebra S).obj ⟨E, inferInstance⟩).obj.relativeProjTwistingSheaf m :=
   (rfl)
 
-/-- The **tautological quotient** `π^* E ⟶ 𝒪(1)` of the projective bundle: the morphism adjoint to
-the map `E ≅ Sym¹ E ⟶ π_* 𝒪(1)` that sends a section `e` of `E` over an affine open `U` to the
-section of `𝒪(1)` that is `e / 1` on the chart `Proj (Sym Γ(E, U))` over `U`. -/
+/-- The *tautological quotient* $`\pi^* E \longrightarrow \mathcal{O}(1)` of the projective bundle:
+the morphism adjoint to the map
+$`E \cong \operatorname{Sym}^1 E \longrightarrow \pi_* \mathcal{O}(1)` that sends a section $`e` of
+{lean}`E` over an affine open $`U` to the section of $`\mathcal{O}(1)` that is $`e / 1` on the chart
+$`\operatorname{Proj} (\operatorname{Sym} \Gamma(E, U))` over $`U`. -/
 def universalQuotient :
     (Scheme.Modules.pullback (projection S E)).obj E ⟶ (twistingSheaf S E 1).obj :=
   ((Scheme.Modules.pullbackPushforwardAdjunction (projection S E)).homEquiv _ _).symm
@@ -118,8 +131,9 @@ def universalQuotient :
       ((gradedSymmetricAlgebra S).obj ⟨E, inferInstance⟩).obj.relativeProjToTwistingSheaf
         Nat.cast_one)
 
-/-- The morphism `E ⟶ π_* 𝒪(1)` adjoint to the tautological quotient is the composite of
-`E ≅ Sym¹ E` with the graded map `Sym¹ E ⟶ π_* 𝒪(1)`. -/
+/-- The morphism $`E \longrightarrow \pi_* \mathcal{O}(1)` adjoint to the tautological quotient is
+the composite of $`E \cong \operatorname{Sym}^1 E` with the graded map
+$`\operatorname{Sym}^1 E \longrightarrow \pi_* \mathcal{O}(1)`. -/
 theorem homEquiv_universalQuotient :
     (Scheme.Modules.pullbackPushforwardAdjunction (projection S E)).homEquiv _ _
         (universalQuotient S E) =
@@ -128,10 +142,11 @@ theorem homEquiv_universalQuotient :
           Nat.cast_one :=
   Equiv.apply_symm_apply _ _
 
-/-- **The tautological quotient on pulled-back sections**: it sends the pullback of a section `e` of
-`E` over an open `U` to the image of `e` under `E ≅ Sym¹ E ⟶ π_* 𝒪(1)`. Over an affine open `U`, the
-latter is the section of `𝒪(1)` that is `e / 1` on the chart over `U`
-(`CategoryTheory.CommMon.π_app_relativeProjToTwistingSheaf_app`). -/
+/-- *The tautological quotient on pulled-back sections*: it sends the pullback of a section
+{lean}`e` of {lean}`E` over an open {lean}`U` to the image of {lean}`e` under
+$`E \cong \operatorname{Sym}^1 E \longrightarrow \pi_* \mathcal{O}(1)`. Over an affine open
+{lean}`U`, the latter is the section of $`\mathcal{O}(1)` that is $`e / 1` on the chart over
+{lean}`U` ({name}`CategoryTheory.CommMon.π_app_relativeProjToTwistingSheaf_app`). -/
 theorem universalQuotient_app_pullbackSections (U : S.Opens) (e : Γ(E, U)) :
     (universalQuotient S E).app _ (Scheme.Hom.pullbackSections (projection S E) E U e) =
       (((gradedSymmetricAlgebra S).obj ⟨E, inferInstance⟩).obj.relativeProjToTwistingSheaf
@@ -141,7 +156,7 @@ theorem universalQuotient_app_pullbackSections (U : S.Opens) (e : Γ(E, U)) :
   rw [Scheme.Hom.pullbackSections_apply]
   exact h
 
-/-- The graded symmetric algebra of the quasi-coherent module `E`. -/
+/-- The graded symmetric algebra of the quasi-coherent module {lean}`E`. -/
 abbrev symAlg : CommMon (GradedObject ℕ S.Modules) :=
   ((gradedSymmetricAlgebra S).obj ⟨E, inferInstance⟩).obj
 
@@ -152,7 +167,7 @@ abbrev chartDegreeOne (U : S.AffineZariskiSite) (e : Γ(E, U.toOpens)) :
   ⟨DirectSum.of _ 1 ((gradedSymmetricAlgebraXOneIso ⟨E, inferInstance⟩).inv.app U.toOpens e),
     (symAlg S E).of_mem_gradedSectionsGrading 1 _⟩
 
-/-- Every homogeneous degree-one element on the chart comes from a section of `E`. -/
+/-- Every homogeneous degree-one element on the chart comes from a section of {lean}`E`. -/
 theorem chartDegreeOne_surjective (U : S.AffineZariskiSite) :
     Function.Surjective (chartDegreeOne S E U) := by
   let k := gradedSymmetricAlgebraXOneIso (⟨E, inferInstance⟩ : QuasicoherentSheaf S)
@@ -173,8 +188,9 @@ theorem adjoin_range_chartDegreeOne_eq_top (U : S.AffineZariskiSite) :
   exact (congrArg (Algebra.adjoin Γ(S, U.toOpens)) hrange).trans
     (adjoin_gradedSectionsGrading_one_gradedSymmetricAlgebra_eq_top ⟨E, inferInstance⟩ U.property)
 
-/-- On the chart over an affine open `U`, the tautological quotient sends the pullback of a section
-`e` of `E` over `U` to the section `b / 1` of `𝒪(1)`, where `b` is the image of `e` in `Sym¹ E`. -/
+/-- On the chart over an affine open {lean}`U`, the tautological quotient sends the pullback of a
+section {lean}`e` of {lean}`E` over {lean}`U` to the section $`b / 1` of $`\mathcal{O}(1)`, where
+$`b` is the image of {lean}`e` in $`\operatorname{Sym}^1 E`. -/
 theorem π_app_universalQuotient_app_pullbackSectionsLE (U : S.AffineZariskiSite)
     (e : Γ(E, U.toOpens)) {W : (projectiveBundle S E).Opens}
     (hW : W ≤ projection S E ⁻¹ᵁ U.toOpens) :
@@ -202,10 +218,11 @@ theorem π_app_universalQuotient_app_pullbackSectionsLE (U : S.AffineZariskiSite
     (CommMon.π_app_relativeProjToTwistingSheaf_app _ Nat.cast_one U _)).trans
       (Proj.res_toTwistingSheaf _ _ _)
 
-/-- **The image of a pulled-back section generates `𝒪(1)` on its chart.** Let `e` be a section of
-`E` over an affine open `U` and `b` its image in `Sym¹ E`. On every open `W` inside the image of the
-standard open `D₊(b)` of the chart over `U`, every section of `𝒪(1)` is a regular multiple of the
-image of the pullback of `e` under the tautological quotient. -/
+/-- *The image of a pulled-back section generates $`\mathcal{O}(1)` on its chart.* Let {lean}`e` be
+a section of {lean}`E` over an affine open {lean}`U` and {lean}`b` its image in
+$`\operatorname{Sym}^1 E`. On every open {lean}`W` inside the image of the standard open $`D_+(b)`
+of the chart over {lean}`U`, every section of $`\mathcal{O}(1)` is a regular multiple of the image
+of the pullback of {lean}`e` under the tautological quotient. -/
 private theorem surjective_smul_universalQuotient_app_pullbackSectionsLE
     (U : S.AffineZariskiSite) (e : Γ(E, U.toOpens)) {W : (projectiveBundle S E).Opens}
     (hW : W ≤ colimit.ι (symAlg S E).relativeProjGluingData.functor U ''ᵁ Proj.basicOpen _
@@ -245,9 +262,10 @@ private theorem surjective_smul_universalQuotient_app_pullbackSectionsLE
     (ConcreteCategory.bijective_of_isIso (ι.app W))).2 t
   exact ⟨r, (key r).trans hr⟩
 
-/-- **The tautological quotient `π^* E ⟶ 𝒪(1)` is an epimorphism.** Every point of `P(E)` lies on
-the chart `D₊(b)` of a section `b` of `Sym¹ E ≅ E` over an affine open `U` of `S`, and there the
-image `b / 1` of the pullback of `b` generates `𝒪(1)`. -/
+/-- *The tautological quotient $`\pi^* E \longrightarrow \mathcal{O}(1)` is an epimorphism.* Every
+point of $`P(E)` lies on the chart $`D_+(b)` of a section $`b` of $`\operatorname{Sym}^1 E \cong E`
+over an affine open $`U` of {lean}`S`, and there the image $`b / 1` of the pullback of $`b`
+generates $`\mathcal{O}(1)`. -/
 instance epi_universalQuotient : Epi (universalQuotient S E) := by
   refine Scheme.Modules.Hom.epi_of_forall_exists_surjective_smul _ fun x ↦ ?_
   obtain ⟨U, y, rfl⟩ : ∃ U : S.AffineZariskiSite, ∃ y : Proj ((symAlg S E).gradedSectionsGrading

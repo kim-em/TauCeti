@@ -8,14 +8,20 @@ module
 public import Mathlib.AlgebraicGeometry.Sites.EtalePoint
 public import Mathlib.Topology.Sheaves.Stalks
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strict local rings of schemes
 
-`Scheme.strictLocalRing` is the fibre of the structure presheaf at
-`Scheme.pointSmallEtale`. The open neighbourhoods of the image point give
-`Scheme.stalkToEtaleFiber`, the comparison from the stalk of a restricted étale presheaf.
-For the structure presheaf this yields `Scheme.stalkToStrictLocalRing`.
+{forward (full := AlgebraicGeometry.Scheme.strictLocalRing)}`Scheme.strictLocalRing` is the fibre of
+the structure presheaf at
+{name (full := AlgebraicGeometry.Scheme.pointSmallEtale)}`Scheme.pointSmallEtale`. The open
+neighbourhoods of the image point give
+{forward (full := AlgebraicGeometry.Scheme.stalkToEtaleFiber)}`Scheme.stalkToEtaleFiber`, the
+comparison from the stalk of a restricted étale presheaf. For the structure presheaf this yields
+{forward (full := AlgebraicGeometry.Scheme.stalkToStrictLocalRing)}`Scheme.stalkToStrictLocalRing`.
 
 See [Stacks Project, Definition 59.33.2](https://stacks.math.columbia.edu/tag/03PS).
 -/
@@ -30,14 +36,14 @@ namespace AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}} {Ω : Type u} [Field Ω]
 
-/-- The strict local ring at a geometric point `s : Spec Ω ⟶ S`, the colimit of the
-rings of sections of its étale neighbourhoods. -/
+/-- The strict local ring at a geometric point $`s : \operatorname{Spec} \Omega \longrightarrow S`,
+the colimit of the rings of sections of its étale neighbourhoods. -/
 noncomputable abbrev strictLocalRing (S : Scheme.{u}) [IsSepClosed Ω]
     (s : Spec (.of Ω) ⟶ S) : CommRingCat.{u} :=
   (pointSmallEtale s).presheafFiber.obj ((Etale.forget S ⋙ Over.forget S).op ⋙ Scheme.Γ)
 
-/-- If the image of the unique point of `Spec Ω` lies in `U`, the canonical lift
-to `U` is a morphism over `S`. -/
+/-- If the image of the unique point of $`\operatorname{Spec} \Omega` lies in {lean}`U`, the
+canonical lift to {lean}`U` is a morphism over {lean}`S`. -/
 noncomputable def Opens.liftSpecOfMem (U : S.Opens)
     {s : Spec (.of Ω) ⟶ S} (hs : s default ∈ U) : Over.mk s ⟶ Over.mk U.ι :=
   let hr : Set.range s ⊆ Set.range U.ι :=
@@ -45,13 +51,15 @@ noncomputable def Opens.liftSpecOfMem (U : S.Opens)
       (Opens.range_ι U).symm ▸ (Subsingleton.elim default y ▸ hs)
   Over.homMk (IsOpenImmersion.lift U.ι s hr) (IsOpenImmersion.lift_fac _ _ _)
 
-/-- The underlying map of `liftSpecOfMem` followed by the open immersion is `s`. -/
+/-- The underlying map of
+{name (full := AlgebraicGeometry.Scheme.Opens.liftSpecOfMem)}`liftSpecOfMem` followed by the open
+immersion is {lean}`s`. -/
 @[reassoc (attr := simp)]
 lemma Opens.liftSpecOfMem_left_ι (U : S.Opens) {s : Spec (.of Ω) ⟶ S}
     (hs : s default ∈ U) : (U.liftSpecOfMem hs).left ≫ U.ι = s :=
   Over.w (U.liftSpecOfMem hs)
 
-/-- The lift of a field-valued point to an open is the unique morphism over `S`. -/
+/-- The lift of a field-valued point to an open is the unique morphism over {lean}`S`. -/
 lemma Opens.eq_liftSpecOfMem (U : S.Opens) {s : Spec (.of Ω) ⟶ S}
     (hs : s default ∈ U) (f : Over.mk s ⟶ Over.mk U.ι) :
     f = U.liftSpecOfMem hs := by
@@ -109,15 +117,15 @@ lemma germ_stalkToEtaleFiber (S : Scheme.{u}) (s : Spec (.of Ω) ⟶ S)
 
 end
 
-/-- The comparison from the Zariski stalk at the image of `s` to `S.strictLocalRing s` induced
-by viewing each open neighbourhood of the image as an étale neighbourhood of `s`. -/
+/-- The comparison from the Zariski stalk at the image of {lean}`s` to {lean}`S.strictLocalRing s`
+induced by viewing each open neighbourhood of the image as an étale neighbourhood of {lean}`s`. -/
 noncomputable def stalkToStrictLocalRing (S : Scheme.{u}) (s : Spec (.of Ω) ⟶ S) :
     S.presheaf.stalk (s default) ⟶ S.strictLocalRing s :=
   (TopCat.Presheaf.stalkFunctor CommRingCat (s default)).map S.restrictFunctorΓ.inv ≫
     S.stalkToEtaleFiber s ((Etale.forget S ⋙ Over.forget S).op ⋙ Scheme.Γ)
 
-/-- After `stalkToStrictLocalRing`, a Zariski germ over `U` is the étale germ given by
-the canonical lift of `s` to `U`. -/
+/-- After {name}`stalkToStrictLocalRing`, a Zariski germ over {lean}`U` is the étale germ given by
+the canonical lift of {lean}`s` to {lean}`U`. -/
 @[reassoc (attr := simp)]
 lemma germ_stalkToStrictLocalRing (S : Scheme.{u}) (s : Spec (.of Ω) ⟶ S)
     (U : S.Opens) (hs : s default ∈ U) :

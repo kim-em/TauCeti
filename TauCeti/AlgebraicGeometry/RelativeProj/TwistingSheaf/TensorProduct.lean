@@ -7,56 +7,71 @@ module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensor products of the twisting sheaves of a relative `Proj`
+# Tensor products of the twisting sheaves of a relative $`\operatorname{Proj}`
 
-Let `A` be a graded algebra on a scheme `X` with quasi-coherent homogeneous components. The
-twisting sheaves `𝒪(n)` of the relative `Proj` of `A` are glued from the twisting sheaves of the
-charts `Proj (⨁ n, Γ(Aₙ, U))` over the affine opens `U` of `X`
-(`CategoryTheory.CommMon.relativeProjTwistingSheaf`), so a section of `𝒪(n)` over an open `W` is a
-family of sections of the twisting sheaves of the charts over the preimages of `W`, compatible
-under the transition maps. Multiplying these families chartwise gives a multiplication
-`Γ(W, 𝒪(m)) × Γ(W, 𝒪(n)) → Γ(W, 𝒪(m + n))`, since the transition maps of the charts are
-multiplicative (`AlgebraicGeometry.Proj.twistingSheafMap_app_mul`), and hence a morphism
-`𝒪(m) ⊗ 𝒪(n) ⟶ 𝒪(m + n)` of sheaves of modules on the relative `Proj`.
+Let $`A` be a graded algebra on a scheme $`X` with quasi-coherent homogeneous components. The
+twisting sheaves $`\mathcal{O}(n)` of the relative $`\operatorname{Proj}` of $`A` are glued from the
+twisting sheaves of the charts $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over the affine
+opens $`U` of $`X` ({name}`CategoryTheory.CommMon.relativeProjTwistingSheaf`), so a section of
+$`\mathcal{O}(n)` over an open $`W` is a family of sections of the twisting sheaves of the charts
+over the preimages of $`W`, compatible under the transition maps. Multiplying these families
+chartwise gives a multiplication
+$`\Gamma(W, \mathcal{O}(m)) \times \Gamma(W, \mathcal{O}(n)) \to \Gamma(W, \mathcal{O}(m + n))`,
+since the transition maps of the charts are multiplicative
+({name}`AlgebraicGeometry.Proj.twistingSheafMap_app_mul`), and hence a morphism
+$`\mathcal{O}(m) \otimes \mathcal{O}(n) \longrightarrow \mathcal{O}(m + n)` of sheaves of modules on
+the relative $`\operatorname{Proj}`.
 
-When the standard opens `D₊(f)` of the elements `f` of degree one cover every chart, for instance
-when `A` is generated in degree one, this morphism is an isomorphism. On an open `W` of the image
-of the chart over `U` whose preimage lies in such a `D₊(f)`, the projection to the chart identifies
-the sections of `𝒪(n)` over `W` with those of the chart's `𝒪(n)`, which are free of rank one on
-the basis section `fⁿ`; as these basis sections multiply to each other, multiplication of sections
-over `W` is bijective on tensor products. Hence the classes of the invertible sheaves `𝒪(n)` in
-the group of line-bundle classes satisfy `[𝒪(n)] = [𝒪(1)] ^ n` for every `n ∈ ℤ`, that is
-`𝒪(n) ≅ 𝒪(1)^{⊗ n}`. The argument is the one for the projective spectrum of a graded ring in
-`TauCeti/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/TensorProduct.lean`, applied chartwise.
+When the standard opens $`D_+(f)` of the elements $`f` of degree one cover every chart, for instance
+when $`A` is generated in degree one, this morphism is an isomorphism. On an open $`W` of the image
+of the chart over $`U` whose preimage lies in such a $`D_+(f)`, the projection to the chart
+identifies the sections of $`\mathcal{O}(n)` over $`W` with those of the chart's $`\mathcal{O}(n)`,
+which are free of rank one on the basis section $`f^n`; as these basis sections multiply to each
+other, multiplication of sections over $`W` is bijective on tensor products. Hence the classes of
+the invertible sheaves $`\mathcal{O}(n)` in the group of line-bundle classes satisfy
+$`[\mathcal{O}(n)] = [\mathcal{O}(1)]^n` for every $`n \in \mathbb{Z}`, that is
+$`\mathcal{O}(n) \cong \mathcal{O}(1)^{\otimes n}`. The argument is the one for the projective
+spectrum of a graded ring in
+{module}`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct`, applied
+chartwise.
 
 ## Main definitions
 
-* `CategoryTheory.CommMon.relativeProjTwistingSheafMul A W m n`: multiplication of sections
-  `Γ(W, 𝒪(m)) × Γ(W, 𝒪(n)) → Γ(W, 𝒪(m + n))` of the twisting sheaves of the relative `Proj`,
-  characterized by `CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMul`.
-* `CategoryTheory.CommMon.relativeProjTwistingSheafTensorPresheafHom A m n`: multiplication, as a
-  morphism from the sectionwise tensor product of `𝒪(m)` and `𝒪(n)` to `𝒪(m + n)`.
-* `CategoryTheory.CommMon.relativeProjTwistingSheafTensorProductIso`: the isomorphism
-  `𝒪(m) ⊗ 𝒪(n) ≅ 𝒪(m + n)` when the degree-one standard opens cover every chart, with
-  `CategoryTheory.CommMon.relativeProjTwistingSheafTensorProductIso_hom_tmul` describing it on
-  pure tensors.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMul` applied to $`A`, $`W`, $`m` and
+  $`n`: multiplication of sections
+  $`\Gamma(W, \mathcal{O}(m)) \times \Gamma(W, \mathcal{O}(n)) \to \Gamma(W, \mathcal{O}(m + n))` of
+  the twisting sheaves of the relative $`\operatorname{Proj}`, characterized by
+  {forward}`CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMul`.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafTensorPresheafHom` applied to $`A`, $`m`
+  and $`n`: multiplication, as a morphism from the sectionwise tensor product of $`\mathcal{O}(m)`
+  and $`\mathcal{O}(n)` to $`\mathcal{O}(m + n)`.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafTensorProductIso`: the isomorphism
+  $`\mathcal{O}(m) \otimes \mathcal{O}(n) \cong \mathcal{O}(m + n)` when the degree-one standard
+  opens cover every chart, with
+  {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafTensorProductIso_hom_tmul` describing it
+  on pure tensors.
 
 ## Main results
 
-* `CategoryTheory.CommMon.relativeProjTwistingSheafMul_assoc`,
-  `CategoryTheory.CommMon.relativeProjTwistingSheafMul_comm`: the multiplication of sections is
-  associative and commutative, up to the identifications of twisting sheaves of equal degree.
-* `CategoryTheory.CommMon.lineBundleClass_relativeProjTwistingSheaf_eq_zpow`: when `A` is generated
-  in degree one, `[𝒪(n)] = [𝒪(1)] ^ n` in the group of line-bundle classes of the relative `Proj`;
-  `CategoryTheory.CommMon.lineBundleClass_relativeProjTwistingSheaf_eq_zpow_of_iSup_eq_top` under
-  the weaker hypothesis that the degree-one standard opens cover every chart.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMul_assoc`,
+  {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMul_comm`: the multiplication of
+  sections is associative and commutative, up to the identifications of twisting sheaves of equal
+  degree.
+* {forward}`CategoryTheory.CommMon.lineBundleClass_relativeProjTwistingSheaf_eq_zpow`: when $`A` is
+  generated in degree one, $`[\mathcal{O}(n)] = [\mathcal{O}(1)]^n` in the group of line-bundle
+  classes of the relative $`\operatorname{Proj}`;
+  {forward}`CategoryTheory.CommMon.lineBundleClass_relativeProjTwistingSheaf_eq_zpow_of_iSup_eq_top`
+  under the weaker hypothesis that the degree-one standard opens cover every chart.
 
 ## References
 
 * [The Stacks Project, Lemma 27.16.11](https://stacks.math.columbia.edu/tag/01O4)
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.12.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.12.
 -/
 
 public section
@@ -77,21 +92,22 @@ section Mul
 
 variable {W : A.relativeProj.Opens}
 
-/-- The preimage of an open `W` of the relative `Proj` in the chart over `U`. -/
+/-- The preimage of an open {lean}`W` of the relative {name}`Proj` in the chart over {lean}`U`. -/
 private abbrev chartOpen (W : A.relativeProj.Opens) (U : X.AffineZariskiSite) :
     (Proj (A.gradedSectionsGrading U.toOpens)).Opens :=
   colimit.ι A.relativeProjGluingData.functor U ⁻¹ᵁ W
 
-/-- Multiplication of sections of the twisting sheaves of the chart over `U`, over the preimage
-of `W`. -/
+/-- Multiplication of sections of the twisting sheaves of the chart over {lean}`U`, over the
+preimage of {lean}`W`. -/
 private def chartMul (W : A.relativeProj.Opens) (U : X.AffineZariskiSite) (m n : ℤ)
     (s : Γ(Proj.twistingSheaf (A.gradedSectionsGrading U.toOpens) m, chartOpen A W U))
     (t : Γ(Proj.twistingSheaf (A.gradedSectionsGrading U.toOpens) n, chartOpen A W U)) :
     Γ(Proj.twistingSheaf (A.gradedSectionsGrading U.toOpens) (m + n), chartOpen A W U) :=
   mul (A.gradedSectionsGrading U.toOpens) (chartOpen A W U) m n s t
 
-/-- The image of a section of `𝒪(n)` over `W` in the chart over `U`: a section of the twisting
-sheaf `𝒪(n)` of `Proj (⨁ n, Γ(Aₙ, U))` over the preimage of `W`. -/
+/-- The image of a section of $`\mathcal{O}(n)` over {lean}`W` in the chart over {lean}`U`: a
+section of the twisting sheaf $`\mathcal{O}(n)` of
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over the preimage of {lean}`W`. -/
 private def chartSection (n : ℤ) (U : X.AffineZariskiSite)
     (s : Γ(A.relativeProjTwistingSheaf n, W)) :
     Γ(Proj.twistingSheaf (A.gradedSectionsGrading U.toOpens) n, chartOpen A W U) :=
@@ -116,7 +132,7 @@ private theorem transition_mul {U V : X.AffineZariskiSite} (i : U ⟶ V) (m n : 
     (A.irrelevant_le_map_restrictGradedSections_toOpensFunctor i) _ _ s t
 
 /-- The products, in the charts, of the images of two sections of twisting sheaves of the relative
-`Proj` are compatible under the transition maps, hence the images of a single section. -/
+{name}`Proj` are compatible under the transition maps, hence the images of a single section. -/
 private theorem exists_chartSection_eq_mul (m n : ℤ) (s : Γ(A.relativeProjTwistingSheaf m, W))
     (t : Γ(A.relativeProjTwistingSheaf n, W)) :
     ∃ u : Γ(A.relativeProjTwistingSheaf (m + n), W), ∀ U,
@@ -131,7 +147,8 @@ private theorem exists_chartSection_eq_mul (m n : ℤ) (s : Γ(A.relativeProjTwi
       ((A.relativeProjTwistingSheafGlueData n).transition_app_π_app i W t))
   exact (A.relativeProjTwistingSheafGlueData (m + n)).exists_π_app (U := W) _ key
 
-/-- The restriction of a function on an open `W` of the relative `Proj` to the chart over `U`. -/
+/-- The restriction of a function on an open {lean}`W` of the relative {name}`Proj` to the chart
+over {lean}`U`. -/
 private def chartRes (U : X.AffineZariskiSite) (r : Γ(A.relativeProj, W)) :
     Γ(Proj (A.gradedSectionsGrading U.toOpens), chartOpen A W U) :=
   (colimit.ι A.relativeProjGluingData.functor U).app W r
@@ -142,14 +159,14 @@ private theorem chartSection_add (k : ℤ) (U : X.AffineZariskiSite)
     chartSection A k U (s + s') = chartSection A k U s + chartSection A k U s' :=
   map_add _ s s'
 
-/-- The image in the chart over `U` of the product of a section by a function `r` is the product
-by the restriction of `r` to the chart. -/
+/-- The image in the chart over {lean}`U` of the product of a section by a function {lean}`r` is the
+product by the restriction of {lean}`r` to the chart. -/
 private theorem chartSection_smul (k : ℤ) (U : X.AffineZariskiSite) (r : Γ(A.relativeProj, W))
     (s : Γ(A.relativeProjTwistingSheaf k, W)) :
     chartSection A k U (r • s) = chartRes A U r • chartSection A k U s :=
   Scheme.Modules.Hom.app_smul _ r s
 
-/-- The image in the chart over `U` of the restriction of a section is the restriction of its
+/-- The image in the chart over {lean}`U` of the restriction of a section is the restriction of its
 image. -/
 private theorem chartSection_res (k : ℤ) (U : X.AffineZariskiSite) {W' : A.relativeProj.Opens}
     (i : W' ⟶ W) (s : Γ(A.relativeProjTwistingSheaf k, W)) :
@@ -159,8 +176,8 @@ private theorem chartSection_res (k : ℤ) (U : X.AffineZariskiSite) {W' : A.rel
           i).op (chartSection A k U s) :=
   NatTrans.naturality_apply ((A.relativeProjTwistingSheafGlueData k).π U).mapPresheaf i.op s
 
-/-- The product of two sections of twisting sheaves of the relative `Proj`, before bundling it as
-a bilinear map. -/
+/-- The product of two sections of twisting sheaves of the relative {name}`Proj`, before bundling it
+as a bilinear map. -/
 private def mulAux (m n : ℤ) (s : Γ(A.relativeProjTwistingSheaf m, W))
     (t : Γ(A.relativeProjTwistingSheaf n, W)) : Γ(A.relativeProjTwistingSheaf (m + n), W) :=
   (exists_chartSection_eq_mul A m n s t).choose
@@ -172,17 +189,18 @@ private theorem chartSection_mulAux (m n : ℤ) (U : X.AffineZariskiSite)
       chartMul A W U m n (chartSection A m U s) (chartSection A n U t) :=
   (exists_chartSection_eq_mul A m n s t).choose_spec U
 
-/-- Sections of the twisting sheaves of the relative `Proj` agree if their images in all charts
-agree. -/
+/-- Sections of the twisting sheaves of the relative {name}`Proj` agree if their images in all
+charts agree. -/
 private theorem ext_chartSection {k : ℤ} {s s' : Γ(A.relativeProjTwistingSheaf k, W)}
     (h : ∀ U, chartSection A k U s = chartSection A k U s') : s = s' :=
   (A.relativeProjTwistingSheafGlueData k).π_ext h
 
 end Mul
 
-/-- **Multiplication of sections of the twisting sheaves of a relative `Proj`**: the bilinear map
-`Γ(W, 𝒪(m)) × Γ(W, 𝒪(n)) → Γ(W, 𝒪(m + n))` multiplying, in the chart `Proj (⨁ n, Γ(Aₙ, U))`
-over every affine open `U` of `X`, the images of the sections. -/
+/-- *Multiplication of sections of the twisting sheaves of a relative {name}`Proj`*: the bilinear
+map $`\Gamma(W, \mathcal{O}(m)) \times \Gamma(W, \mathcal{O}(n)) \to \Gamma(W, \mathcal{O}(m + n))`
+multiplying, in the chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over every affine
+open $`U` of {lean}`X`, the images of the sections. -/
 def _root_.CategoryTheory.CommMon.relativeProjTwistingSheafMul (W : A.relativeProj.Opens)
     (m n : ℤ) :
     Γ(A.relativeProjTwistingSheaf m, W) →ₗ[Γ(A.relativeProj, W)]
@@ -208,9 +226,10 @@ private theorem chartSection_relativeProjTwistingSheafMul (U : X.AffineZariskiSi
       chartMul A W U m n (chartSection A m U s) (chartSection A n U t) :=
   chartSection_mulAux A m n U s t
 
-/-- **The product of sections is computed in the charts**: in the chart `Proj (⨁ n, Γ(Aₙ, U))`
-over an affine open `U` of `X`, the image of the product of two sections of twisting sheaves of
-the relative `Proj` is the product of their images. -/
+/-- *The product of sections is computed in the charts*: in the chart
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` over an affine open {lean}`U` of {lean}`X`, the
+image of the product of two sections of twisting sheaves of the relative {name}`Proj` is the product
+of their images. -/
 @[simp]
 theorem _root_.CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMul (U : X.AffineZariskiSite)
     (s : Γ(A.relativeProjTwistingSheaf m, W)) (t : Γ(A.relativeProjTwistingSheaf n, W)) :
@@ -223,7 +242,7 @@ theorem _root_.CategoryTheory.CommMon.π_app_relativeProjTwistingSheafMul (U : X
         (((A.relativeProjTwistingSheafGlueData n).π U).app W t) :=
   chartSection_relativeProjTwistingSheafMul U s t
 
-/-- The multiplication of sections of twisting sheaves of a relative `Proj` commutes with
+/-- The multiplication of sections of twisting sheaves of a relative {name}`Proj` commutes with
 restriction. -/
 @[simp]
 theorem _root_.CategoryTheory.CommMon.res_relativeProjTwistingSheafMul {W' : A.relativeProj.Opens}
@@ -239,8 +258,8 @@ theorem _root_.CategoryTheory.CommMon.res_relativeProjTwistingSheafMul {W' : A.r
         (chartSection_res A n U i t).symm).trans
       (chartSection_relativeProjTwistingSheafMul U _ _).symm
 
-/-- **Multiplication of sections of the twisting sheaves of a relative `Proj` is associative**, up
-to the identification of `𝒪((l + m) + n)` with `𝒪(l + (m + n))`. -/
+/-- *Multiplication of sections of the twisting sheaves of a relative {name}`Proj` is associative*,
+up to the identification of $`\mathcal{O}((l + m) + n)` with $`\mathcal{O}(l + (m + n))`. -/
 theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafMul_assoc {l : ℤ}
     (s : Γ(A.relativeProjTwistingSheaf l, W)) (t : Γ(A.relativeProjTwistingSheaf m, W))
     (u : Γ(A.relativeProjTwistingSheaf n, W)) :
@@ -253,8 +272,8 @@ theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafMul_assoc {l : �
         CommMon.π_app_relativeProjTwistingSheafMul, CommMon.π_app_relativeProjTwistingSheafMul]
       exact Proj.twistingSheaf.mul_assoc_apply _ _ _ x
 
-/-- **Multiplication of sections of the twisting sheaves of a relative `Proj` is commutative**, up
-to the identification of `𝒪(n + m)` with `𝒪(m + n)`. -/
+/-- *Multiplication of sections of the twisting sheaves of a relative {name}`Proj` is commutative*,
+up to the identification of $`\mathcal{O}(n + m)` with $`\mathcal{O}(m + n)`. -/
 theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafMul_comm
     (s : Γ(A.relativeProjTwistingSheaf m, W)) (t : Γ(A.relativeProjTwistingSheaf n, W)) :
     Scheme.Modules.Hom.app (eqToHom (congrArg A.relativeProjTwistingSheaf (add_comm n m))) W
@@ -270,7 +289,8 @@ end MulCharts
 variable (m n : ℤ)
 
 /-- Multiplication of sections, as a morphism of presheaves of modules from the sectionwise tensor
-product of the twisting sheaves `𝒪(m)` and `𝒪(n)` of a relative `Proj` to `𝒪(m + n)`. -/
+product of the twisting sheaves $`\mathcal{O}(m)` and $`\mathcal{O}(n)` of a relative {name}`Proj`
+to $`\mathcal{O}(m + n)`. -/
 def _root_.CategoryTheory.CommMon.relativeProjTwistingSheafTensorPresheafHom :
     PresheafOfModulesOfCommRing.Monoidal.tensorObj (R := A.relativeProj.sheaf.obj)
       (A.relativeProjTwistingSheaf m).val (A.relativeProjTwistingSheaf n).val ⟶
@@ -284,8 +304,9 @@ def _root_.CategoryTheory.CommMon.relativeProjTwistingSheafTensorPresheafHom :
   naturality i := ModuleCat.MonoidalCategory.tensor_ext fun s t ↦
     (A.res_relativeProjTwistingSheafMul i.unop s t).symm
 
-/-- Over an open `W`, the multiplication morphism is the linear map
-`Γ(W, 𝒪(m)) ⊗ Γ(W, 𝒪(n)) → Γ(W, 𝒪(m + n))` induced by multiplication of sections. -/
+/-- Over an open {lean}`W`, the multiplication morphism is the linear map
+$`\Gamma(W, \mathcal{O}(m)) \otimes \Gamma(W, \mathcal{O}(n)) \to \Gamma(W, \mathcal{O}(m + n))`
+induced by multiplication of sections. -/
 @[simp]
 theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafTensorPresheafHom_app
     (W : A.relativeProj.Opens) :
@@ -294,8 +315,9 @@ theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafTensorPresheafHom
       TensorProduct.lift (A.relativeProjTwistingSheafMul W m n) :=
   TensorProduct.ext' fun _ _ ↦ rfl
 
-/-- Over an open `W`, the multiplication morphism sends an element of
-`Γ(W, 𝒪(m)) ⊗ Γ(W, 𝒪(n))` to its image under the map induced by multiplication of sections. -/
+/-- Over an open {lean}`W`, the multiplication morphism sends an element of
+$`\Gamma(W, \mathcal{O}(m)) \otimes \Gamma(W, \mathcal{O}(n))` to its image under the map induced by
+multiplication of sections. -/
 theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafTensorPresheafHom_app_apply
     (W : A.relativeProj.Opens)
     (w : Γ(A.relativeProjTwistingSheaf m, W) ⊗[Γ(A.relativeProj, W)]
@@ -308,25 +330,26 @@ section Chart
 
 variable {A} {m n : ℤ} {U : X.AffineZariskiSite} {W : A.relativeProj.Opens}
 
-/-- Over an open inside the image of the chart over `U`, sections of `𝒪(k)` are determined by
-their images in the chart, and every section of the chart's `𝒪(k)` is such an image. -/
+/-- Over an open inside the image of the chart over {lean}`U`, sections of $`\mathcal{O}(k)` are
+determined by their images in the chart, and every section of the chart's $`\mathcal{O}(k)` is such
+an image. -/
 private theorem bijective_chartSection (k : ℤ)
     (hW : W ≤ (colimit.ι A.relativeProjGluingData.functor U).opensRange) :
     Function.Bijective (chartSection A k U (W := W)) :=
   (A.relativeProjTwistingSheafGlueData k).bijective_π_app
     (A.bijective_relativeProjTwistingSheafGlueData_map_app k) hW
 
-/-- Over an open inside the image of the chart over `U`, restriction of functions to the chart is
-bijective, since the chart is an open immersion. -/
+/-- Over an open inside the image of the chart over {lean}`U`, restriction of functions to the chart
+is bijective, since the chart is an open immersion. -/
 private theorem bijective_chartRes
     (hW : W ≤ (colimit.ι A.relativeProjGluingData.functor U).opensRange) :
     Function.Bijective (chartRes A U (W := W)) := by
   have := (colimit.ι A.relativeProjGluingData.functor U).isIso_app W hW
   exact ConcreteCategory.bijective_of_isIso ((colimit.ι A.relativeProjGluingData.functor U).app W)
 
-/-- Over an open `W` inside the image of the chart over `U` whose preimage lies in the standard
-open `D₊(f)` of an element `f` of degree one, the section of `𝒪(k)` whose image in the chart is
-the basis section `fᵏ`. -/
+/-- Over an open {lean}`W` inside the image of the chart over {lean}`U` whose preimage lies in the
+standard open $`D_+(f)` of an element {lean}`f` of degree one, the section of $`\mathcal{O}(k)`
+whose image in the chart is the basis section $`f^k`. -/
 private def chartGen (f : A.gradedSectionsGrading U.toOpens 1)
     (hW : W ≤ (colimit.ι A.relativeProjGluingData.functor U).opensRange)
     (hf : chartOpen A W U ≤ Proj.basicOpen (A.gradedSectionsGrading U.toOpens) f.val) (k : ℤ) :
@@ -341,7 +364,7 @@ private theorem chartSection_chartGen (f : A.gradedSectionsGrading U.toOpens 1)
         :=
   (Equiv.ofBijective _ (bijective_chartSection k hW)).apply_symm_apply _
 
-/-- The sections of `𝒪(k)` over `W` are free of rank one on the section `fᵏ`. -/
+/-- The sections of $`\mathcal{O}(k)` over {lean}`W` are free of rank one on the section $`f^k`. -/
 private theorem bijective_smul_chartGen (f : A.gradedSectionsGrading U.toOpens 1)
     (hW : W ≤ (colimit.ι A.relativeProjGluingData.functor U).opensRange)
     (hf : chartOpen A W U ≤ Proj.basicOpen (A.gradedSectionsGrading U.toOpens) f.val) (k : ℤ) :
@@ -355,7 +378,7 @@ private theorem bijective_smul_chartGen (f : A.gradedSectionsGrading U.toOpens 1
   rw [h]
   exact (LinearEquiv.bijective _).comp (bijective_chartRes hW)
 
-/-- The sections `fᵐ` and `fⁿ` multiply to `fᵐ⁺ⁿ`. -/
+/-- The sections $`f^m` and $`f^n` multiply to $`f^{m+n}`. -/
 private theorem mul_chartGen (f : A.gradedSectionsGrading U.toOpens 1)
     (hW : W ≤ (colimit.ι A.relativeProjGluingData.functor U).opensRange)
     (hf : chartOpen A W U ≤ Proj.basicOpen (A.gradedSectionsGrading U.toOpens) f.val) :
@@ -368,7 +391,8 @@ private theorem mul_chartGen (f : A.gradedSectionsGrading U.toOpens 1)
       (mul_chartGenerator n f.val f.property _ hf m).trans (chartSection_chartGen f hW hf
           (m + n)).symm
 
-/-- The trivialization `r ↦ r • fᵏ` of the sections of `𝒪(k)` over `W`. -/
+/-- The trivialization $`r \mapsto r \cdot f^k` of the sections of $`\mathcal{O}(k)` over {lean}`W`.
+-/
 private def chartLinearEquiv (f : A.gradedSectionsGrading U.toOpens 1)
     (hW : W ≤ (colimit.ι A.relativeProjGluingData.functor U).opensRange)
     (hf : chartOpen A W U ≤ Proj.basicOpen (A.gradedSectionsGrading U.toOpens) f.val) (k : ℤ) :
@@ -383,9 +407,9 @@ private theorem chartLinearEquiv_apply (f : A.gradedSectionsGrading U.toOpens 1)
     chartLinearEquiv f hW hf k r = r • chartGen f hW hf k :=
   (rfl)
 
-/-- Over an open `W` inside the image of the chart over `U` whose preimage lies in a degree-one
-standard open `D₊(f)`, multiplication of sections induces a bijection
-`Γ(W, 𝒪(m)) ⊗ Γ(W, 𝒪(n)) → Γ(W, 𝒪(m + n))`. -/
+/-- Over an open {lean}`W` inside the image of the chart over {lean}`U` whose preimage lies in a
+degree-one standard open $`D_+(f)`, multiplication of sections induces a bijection
+$`\Gamma(W, \mathcal{O}(m)) \otimes \Gamma(W, \mathcal{O}(n)) \to \Gamma(W, \mathcal{O}(m + n))`. -/
 private theorem bijective_lift_relativeProjTwistingSheafMul
     (f : A.gradedSectionsGrading U.toOpens 1)
     (hW : W ≤ (colimit.ι A.relativeProjGluingData.functor U).opensRange)
@@ -414,9 +438,9 @@ variable (h : ∀ U : X.Opens, IsAffineOpen U →
   ⨆ f : A.gradedSectionsGrading U 1, Proj.basicOpen (A.gradedSectionsGrading U) f = ⊤)
 include h
 
-/-- If the degree-one standard opens cover every chart, every point of an open `W` of the
-relative `Proj` has a neighbourhood in `W` over which multiplication of sections of twisting
-sheaves is bijective on tensor products. -/
+/-- If the degree-one standard opens cover every chart, every point of an open {lean}`W` of the
+relative {name}`Proj` has a neighbourhood in {lean}`W` over which multiplication of sections of
+twisting sheaves is bijective on tensor products. -/
 private theorem exists_le_bijective_lift {W : A.relativeProj.Opens} {x : A.relativeProj}
     (hx : x ∈ W) : ∃ W' ≤ W, x ∈ W' ∧
       Function.Bijective (TensorProduct.lift (A.relativeProjTwistingSheafMul W' m n)) := by
@@ -475,9 +499,9 @@ private theorem isIso_sheafification_map_relativeProjTwistingSheafTensorPresheaf
   rw [← PresheafOfModules.inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms]
   exact (Opens.grothendieckTopology A.relativeProj).W_of_isLocallyBijective _
 
-/-- **Multiplication identifies `𝒪(m) ⊗ 𝒪(n)` with `𝒪(m + n)` on a relative `Proj`** when, over
-every affine open `U` of `X`, the standard opens of the elements of degree one cover the chart
-`Proj (⨁ n, Γ(Aₙ, U))`. -/
+/-- *Multiplication identifies $`\mathcal{O}(m) \otimes \mathcal{O}(n)` with $`\mathcal{O}(m + n)`
+on a relative {name}`Proj`* when, over every affine open $`U` of {lean}`X`, the standard opens of
+the elements of degree one cover the chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`. -/
 def _root_.CategoryTheory.CommMon.relativeProjTwistingSheafTensorProductIso :
     TauCeti.SheafOfModules.tensorProduct A.relativeProj.sheaf (A.relativeProjTwistingSheaf m)
       (A.relativeProjTwistingSheaf n) ≅ A.relativeProjTwistingSheaf (m + n) :=
@@ -496,8 +520,9 @@ private theorem relativeProjTwistingSheafTensorProductIso_hom :
         (TauCeti.SheafOfModules.sheafificationIso A.relativeProj.ringCatSheaf _).hom :=
   (rfl)
 
-/-- On a pure tensor `s ⊗ t` of sections over `W`, sent into `𝒪(m) ⊗ 𝒪(n)` by the unit of
-sheafification, the isomorphism `𝒪(m) ⊗ 𝒪(n) ≅ 𝒪(m + n)` is multiplication of sections. -/
+/-- On a pure tensor $`s \otimes t` of sections over {lean}`W`, sent into
+$`\mathcal{O}(m) \otimes \mathcal{O}(n)` by the unit of sheafification, the isomorphism
+$`\mathcal{O}(m) \otimes \mathcal{O}(n) \cong \mathcal{O}(m + n)` is multiplication of sections. -/
 theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafTensorProductIso_hom_tmul
     (W : A.relativeProj.Opens) (s : Γ(A.relativeProjTwistingSheaf m, W))
     (t : Γ(A.relativeProjTwistingSheaf n, W)) :
@@ -544,10 +569,11 @@ theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafTensorProductIso_
 
 end Cover
 
-/-- **`𝒪(n) ≅ 𝒪(1)^{⊗ n}` on a relative `Proj`.** If, over every affine open `U` of `X`, the
-standard opens of the elements of degree one cover the chart `Proj (⨁ n, Γ(Aₙ, U))`, then all
-twisting sheaves of the relative `Proj` are invertible, and the class of `𝒪(n)` in the group of
-line-bundle classes is the `n`-th power of the class of `𝒪(1)`, for every `n ∈ ℤ`. -/
+/-- *$`\mathcal{O}(n) \cong \mathcal{O}(1)^{\otimes n}` on a relative {name}`Proj`.* If, over every
+affine open $`U` of {lean}`X`, the standard opens of the elements of degree one cover the chart
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`, then all twisting sheaves of the relative
+{name}`Proj` are invertible, and the class of $`\mathcal{O}(n)` in the group of line-bundle classes
+is the {lean}`n`-th power of the class of $`\mathcal{O}(1)`, for every $`n \in \mathbb{Z}`. -/
 theorem
     _root_.CategoryTheory.CommMon.lineBundleClass_relativeProjTwistingSheaf_eq_zpow_of_iSup_eq_top
     (h : ∀ U : X.Opens, IsAffineOpen U →
@@ -569,9 +595,10 @@ theorem
   have := φ.map_zpow (Multiplicative.ofAdd 1) n
   rwa [← ofAdd_zsmul, zsmul_one] at this
 
-/-- **`𝒪(n) ≅ 𝒪(1)^{⊗ n}` on the relative `Proj` of an algebra generated in degree one**: if `A`
-is generated in degree one, then the class of `𝒪(n)` in the group of line-bundle classes of the
-relative `Proj` is the `n`-th power of the class of `𝒪(1)`, for every `n ∈ ℤ`. -/
+/-- *$`\mathcal{O}(n) \cong \mathcal{O}(1)^{\otimes n}` on the relative {name}`Proj` of an algebra
+generated in degree one*: if {lean}`A` is generated in degree one, then the class of
+$`\mathcal{O}(n)` in the group of line-bundle classes of the relative {name}`Proj` is the
+{lean}`n`-th power of the class of $`\mathcal{O}(1)`, for every $`n \in \mathbb{Z}`. -/
 @[stacks 01O4 "second part"]
 theorem _root_.CategoryTheory.CommMon.lineBundleClass_relativeProjTwistingSheaf_eq_zpow
     (h : A.IsGeneratedInDegreeOne) (n : ℤ) :

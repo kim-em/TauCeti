@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Segre
 import TauCeti.CategoryTheory.MorphismProperty.Limits
 import Mathlib.CategoryTheory.ObjectProperty.FiniteProducts
 
+set_option doc.verso true
+
 /-!
 # Finite products of projective embeddings
 

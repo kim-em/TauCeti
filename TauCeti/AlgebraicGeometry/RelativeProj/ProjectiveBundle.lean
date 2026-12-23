@@ -8,13 +8,17 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.Basic
 public import TauCeti.AlgebraicGeometry.RelativeProj.ClosedImmersion
 
+set_option doc.verso true
+
 /-!
 # The canonical closed immersion of relative Proj into a projective bundle
 
-Let `A` be a graded quasi-coherent algebra on `S` generated in degree one. The graded morphism
-`Sym A₁ ⟶ A` extending the identity on `A₁` induces a closed immersion
-`relativeProjToProjectiveBundle : Proj_S(A) ⟶ P(A₁)` over `S`. This expresses
-`isClosedImmersion_relativeProjMap_gradedSymmetricAlgebraLift` in the projective bundle API.
+Let $`A` be a graded quasi-coherent algebra on $`S` generated in degree one. The graded morphism
+$`\operatorname{Sym} A_1 \longrightarrow A` extending the identity on $`A_1` induces a closed
+immersion relativeProjToProjectiveBundle $`\colon \operatorname{Proj}_S(A) \longrightarrow P(A_1)`
+over $`S`. This expresses
+{name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isClosedImmersion_relativeProjMap_gradedSymmetricAlgebraLift)}`isClosedImmersion_relativeProjMap_gradedSymmetricAlgebraLift`
+in the projective bundle API.
 -/
 
 public section
@@ -30,7 +34,7 @@ open _root_.AlgebraicGeometry ProjectiveBundles projectiveBundle
 variable {S : Scheme.{u}} (A : GradedQuasicoherentAlgebra S) (h : A.obj.IsGeneratedInDegreeOne)
 
 /-- The canonical embedding of relative Proj into the projective bundle of its degree-one
-part, induced by `Sym A₁ ⟶ A`. -/
+part, induced by $`\operatorname{Sym} A_1 \longrightarrow A`. -/
 noncomputable def relativeProjToProjectiveBundle :
     A.obj.relativeProj ⟶ projectiveBundle S (degreeOne.obj A).obj :=
   CommMon.relativeProjMap (gradedSymmetricAlgebraLift (𝟙 (degreeOne.obj A))).hom

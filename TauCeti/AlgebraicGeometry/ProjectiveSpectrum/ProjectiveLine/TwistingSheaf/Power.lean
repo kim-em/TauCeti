@@ -11,6 +11,8 @@ import TauCeti.AlgebraicGeometry.Modules.Pushforward.Basic
 import TauCeti.Algebra.Category.ModuleCat.Sheaf.Hom
 import TauCeti.Data.Fin.Rev
 
+set_option doc.verso true
+
 /-!
 # Twisting sheaves and coordinate powers
 
@@ -193,14 +195,14 @@ private lemma powerTwistingHom_isIso {n : ℕ} (hn : 0 < n) :
   exact powerTwistingHom_generator R hn i
 
 /-- For a positive exponent, the chart-normalized comparison of the pullback of
-`𝒪(1)` with `𝒪(n)`. -/
+$`\mathcal{O}(1)` with $`\mathcal{O}(n)`. -/
 def pullbackCoordinatePowerTwistingSheafOneIso {n : ℕ} (hn : 0 < n) :
     (pullback (F n)).obj (O 1) ≅ O (n : ℤ) :=
   have := powerTwistingHom_isIso R hn
   asIso (powerTwistingHom R hn)
 
 /-- The degree-one comparison sends a pulled-back chart generator to the corresponding
-generator of `𝒪(n)`. -/
+generator of $`\mathcal{O}(n)`. -/
 @[simp]
 theorem pullbackCoordinatePowerTwistingSheafOneIso_hom_app_generator
     {n : ℕ} (hn : 0 < n) (i : Fin 2) :

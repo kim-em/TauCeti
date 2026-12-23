@@ -7,31 +7,34 @@ module
 
 public import TauCeti.AlgebraicGeometry.Schubert.RelativeFlag.Forget
 public import TauCeti.AlgebraicGeometry.Grassmannian.Relative.Tilde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flags of the sheaf associated to a module
 
-For any module `M` over a commutative ring `R`, the relative flag bundle of `M~` over
-`Spec R` is the flag scheme of `M`. This isomorphism
-(`ModuleCat.flagBundleTildeIso`) identifies the projection to each
-relative Grassmannian with the projection to the Grassmannian of `M` via
-`AlgebraicGeometry.Scheme.Modules.grassmannianTildeIso`. It commutes with forgetting steps.
+For any module $`M` over a commutative ring $`R`, the relative flag bundle of $`\widetilde{M}` over
+$`\operatorname{Spec} R` is the flag scheme of $`M`. This isomorphism
+({forward}`ModuleCat.flagBundleTildeIso`) identifies the projection to each
+relative Grassmannian with the projection to the Grassmannian of $`M` via
+{name}`AlgebraicGeometry.Scheme.Modules.grassmannianTildeIso`. It commutes with forgetting steps.
 The list of quotient ranks may be empty and repetitions are allowed.
 
-`ModuleCat.flagBundleTildeSectionEquiv` identifies sections over the identity of `Spec R`
-with flags of kernels in `M` whose quotients are finite projective of the prescribed ranks.
-This correspondence respects retaining any monotone list of steps. For a tuple of quotient
-points in `M`, `ModuleCat.existsUnique_flagBundleTildeSection_iff` gives the exact condition
-for a unique section with those projections. In rank three, for example, a line and a plane
-lift together precisely when the line lies in the plane.
+{forward}`ModuleCat.flagBundleTildeSectionEquiv` identifies sections over the identity of
+$`\operatorname{Spec} R` with flags of kernels in $`M` whose quotients are finite projective of the
+prescribed ranks. This correspondence respects retaining any monotone list of steps. For a tuple of
+quotient points in $`M`, {forward}`ModuleCat.existsUnique_flagBundleTildeSection_iff` gives the
+exact condition for a unique section with those projections. In rank three, for example, a line and
+a plane lift together precisely when the line lies in the plane.
 
 The comparison adapts the single-quotient construction in
-`TauCeti.AlgebraicGeometry.Grassmannian.Relative.Tilde`.
+{module}`TauCeti.AlgebraicGeometry.Grassmannian.Relative.Tilde`.
 For quotient flags with nested kernels and representability see A. Grothendieck and
 J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), (9.9.2)–(9.9.3),
 pp. 396–398. See (9.9.8) for forgetting a subsequence. EGA orders quotient ranks
 increasingly. Here kernels grow with the index, so for increasing subbundle dimensions
-`a i` in a rank `N` bundle we use decreasing quotient ranks `N - a i`. We compare the
+$`a(i)` in a rank $`N` bundle we use decreasing quotient ranks $`N - a(i)`. We compare the
 two existing schemes over an affine base. The forgetful formulas also allow repeating
 an index.
 -/
@@ -48,25 +51,26 @@ namespace ModuleCat
 
 variable {R : CommRingCat.{u}} (M : ModuleCat.{u} R) {n : ℕ} (q : Fin n → ℕ)
 
-/-- Changing rings along `R ≅ Γ(Spec R, ⊤)` gives an isomorphism of flag schemes. -/
+/-- Changing rings along {lean}`R ≅ Γ(Spec R, ⊤)` gives an isomorphism of flag schemes. -/
 instance isIso_flagSchemeHom_tildeToTop :
     IsIso ((isBaseChange_tildeToTop M).flagSchemeHom q) :=
   (isBaseChange_tildeToTop M).isIso_flagSchemeHom q bijective_algebraMap_Spec_top
 
-/-- The flag bundle of the associated sheaf of `M` is the flag scheme of `M`. -/
+/-- The flag bundle of the associated sheaf of {lean}`M` is the flag scheme of {lean}`M`. -/
 noncomputable def flagBundleTildeIso :
     (tilde M).flagBundle q ≅ (flagScheme R M q).left :=
   (asIso ((tilde M).flagBundleι q ⟨⊤, isAffineOpen_top _⟩)).symm ≪≫
     asIso ((isBaseChange_tildeToTop M).flagSchemeHom q)
 
-/-- On the chart over the whole base the comparison is induced by `M → Γ(M~, ⊤)`. -/
+/-- On the chart over the whole base the comparison is induced by
+$`M \to \Gamma(\widetilde{M}, \top)`. -/
 @[reassoc (attr := simp)]
 theorem flagBundleι_flagBundleTildeIso_hom :
     (tilde M).flagBundleι q ⟨⊤, isAffineOpen_top _⟩ ≫ (flagBundleTildeIso M q).hom =
       (isBaseChange_tildeToTop M).flagSchemeHom q := by
   simp [flagBundleTildeIso]
 
-/-- The comparison is over `Spec R`. -/
+/-- The comparison is over {lean}`Spec R`. -/
 @[reassoc (attr := simp)]
 theorem flagBundleTildeIso_hom_toSpec :
     (flagBundleTildeIso M q).hom ≫ (flagScheme R M q).hom = (tilde M).flagBundleToBase q := by
@@ -77,13 +81,14 @@ theorem flagBundleTildeIso_hom_toSpec :
   -- `CommRingCat.of R`, which is `R` by structure eta.
   rfl
 
-/-- The inverse comparison is over `Spec R`. -/
+/-- The inverse comparison is over {lean}`Spec R`. -/
 @[reassoc (attr := simp)]
 theorem flagBundleTildeIso_inv_toBase :
     (flagBundleTildeIso M q).inv ≫ (tilde M).flagBundleToBase q = (flagScheme R M q).hom := by
   rw [Iso.inv_comp_eq, flagBundleTildeIso_hom_toSpec]
 
-/-- The comparison identifies each projected quotient with the same step of the flag of `M`. -/
+/-- The comparison identifies each projected quotient with the same step of the flag of {lean}`M`.
+-/
 @[reassoc (attr := simp)]
 theorem flagBundleTildeIso_hom_flagSchemeπ (i : Fin n) :
     (flagBundleTildeIso M q).hom ≫ flagSchemeπ R M q i =
@@ -100,7 +105,7 @@ theorem flagBundleTildeIso_inv_flagBundleπ (i : Fin n) :
   rw [Iso.inv_comp_eq]
   simp
 
-/-- Passing to the flag scheme of `M` commutes with retaining any monotone list of steps. -/
+/-- Passing to the flag scheme of {lean}`M` commutes with retaining any monotone list of steps. -/
 @[reassoc (attr := simp)]
 theorem flagBundleTildeIso_hom_flagSchemeForget {m : ℕ} {e : Fin m → Fin n} (he : Monotone e) :
     (flagBundleTildeIso M q).hom ≫ (flagSchemeForget R M q he).left =
@@ -117,7 +122,8 @@ theorem flagBundleTildeIso_inv_flagBundleForget {m : ℕ} {e : Fin m → Fin n} 
   rw [Iso.inv_comp_eq]
   simp
 
-/-- Sections of the flag bundle of `M~` are flags of kernels in `M` with quotient ranks `q`. -/
+/-- Sections of the flag bundle of $`\widetilde{M}` are flags of kernels in {lean}`M` with quotient
+ranks {lean}`q`. -/
 noncomputable def flagBundleTildeSectionEquiv :
     (Over.mk (𝟙 (Spec R)) ⟶ Over.mk ((tilde M).flagBundleToBase q)) ≃
       GrassmannianFlag R M q :=
@@ -132,14 +138,14 @@ noncomputable def flagBundleTildeSectionEquiv :
   ((Iso.homCongr e h).trans (flagSchemeHomEquiv (A := R))).trans
     (GrassmannianFlag.baseChangeSelfEquiv q).symm
 
-/-- A section obtained from a flag is its classifying map over `Spec R` followed by the
+/-- A section obtained from a flag is its classifying map over {lean}`Spec R` followed by the
 inverse comparison. -/
 theorem flagBundleTildeSectionEquiv_symm_apply_left (F : GrassmannianFlag R M q) :
     ((flagBundleTildeSectionEquiv M q).symm F).left =
       (flagSchemeHomEquiv.symm (F.baseChange R)).left ≫ (flagBundleTildeIso M q).inv := by
   simp [flagBundleTildeSectionEquiv]
 
-/-- The map classifying a flag projects to the map classifying its `i`th quotient. -/
+/-- The map classifying a flag projects to the map classifying its {lean}`i`th quotient. -/
 @[reassoc (attr := simp)]
 theorem flagBundleTildeSectionEquiv_symm_apply_flagBundleπ (F : GrassmannianFlag R M q)
     (i : Fin n) :
@@ -150,7 +156,7 @@ theorem flagBundleTildeSectionEquiv_symm_apply_flagBundleπ (F : GrassmannianFla
     flagBundleTildeIso_inv_flagBundleπ, flagSchemeHomEquiv_symm_apply_π_assoc,
     GrassmannianFlag.baseChange_val]
 
-/-- Projecting a section to the Grassmannian of `M` classifies its `i`th quotient. -/
+/-- Projecting a section to the Grassmannian of {lean}`M` classifies its {lean}`i`th quotient. -/
 @[simp]
 theorem toSchemeHom_baseChange_flagBundleTildeSectionEquiv_apply
     (x : Over.mk (𝟙 (Spec R)) ⟶ Over.mk ((tilde M).flagBundleToBase q)) (i : Fin n) :
@@ -173,8 +179,8 @@ theorem flagBundleTildeSectionEquiv_symm_apply_flagBundleForget (F : Grassmannia
   apply flagSchemeHomEquiv.injective
   simp
 
-/-- A section has step `P` if and only if its projection to the Grassmannian of `M` is the
-classifying morphism of `P` extended along the identity of `R`. -/
+/-- A section has step {lean}`P` if and only if its projection to the Grassmannian of {lean}`M` is
+the classifying morphism of {lean}`P` extended along the identity of {lean}`R`. -/
 theorem flagBundleTildeSectionEquiv_apply_val_eq_iff
     (x : Over.mk (𝟙 (Spec R)) ⟶ Over.mk ((tilde M).flagBundleToBase q))
     (i : Fin n) (P : G(q i, M; R)) :

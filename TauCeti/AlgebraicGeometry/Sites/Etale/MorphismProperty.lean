@@ -15,14 +15,19 @@ import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.SourceDescent
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.SourceDescent
 import TauCeti.AlgebraicGeometry.Morphisms.StalkMap
 import TauCeti.AlgebraicGeometry.Sites.Etale.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties of morphisms étale local on the source and the target
 
-Let `P` be a property of morphisms of schemes which is local at the source and local at the target
-for the étale precoverage `Scheme.etalePrecoverage`, and stable under postcomposition with open
-immersions (`P.RespectsRight @IsOpenImmersion`). Then `P` is stable under precomposition and
-postcomposition with étale morphisms and under base change along étale morphisms, and for a
+Let $`P` be a property of morphisms of schemes which is local at the source and local at the target
+for the étale precoverage
+{name (full := AlgebraicGeometry.Scheme.etalePrecoverage)}`Scheme.etalePrecoverage`, and stable
+under postcomposition with open immersions ({name}`CategoryTheory.MorphismProperty.RespectsRight`
+for $`P` and {name}`AlgebraicGeometry.IsOpenImmersion`). Then $`P` is stable under precomposition
+and postcomposition with étale morphisms and under base change along étale morphisms, and for a
 commutative square
 
 ```
@@ -33,8 +38,8 @@ v        v
 X --f--> Y
 ```
 
-with `q` and `e` étale, `P f` implies `P h`, and conversely when `q` is surjective (Stacks,
-Lemma 35.32.6 (04R2)). So `P` is étale local on the source-and-target in the sense of Stacks,
+with $`q` and $`e` étale, $`P(f)` implies $`P(h)`, and conversely when $`q` is surjective (Stacks,
+Lemma 35.32.6 (04R2)). So $`P` is étale local on the source-and-target in the sense of Stacks,
 Definition 35.32.3 (04QZ). This is what makes a property of morphisms of schemes extend to
 morphisms of algebraic spaces through étale charts, independently of the charts.
 
@@ -43,44 +48,47 @@ postcomposition with open immersions is used for postcomposition with étale mor
 
 Smooth, flat, étale morphisms and morphisms locally of finite presentation satisfy the three
 hypotheses. The locality at the target comes from fppf descent, through
-`CategoryTheory.MorphismProperty.isLocalAtTarget_precoverage_of_descendsAlong`, and the locality at
-the source from the descent of these properties along surjective flat or smooth morphisms of the
-source. Morphisms locally of finite type satisfy the locality at the target and the stability under
-postcomposition with open immersions; their locality at the source for the étale topology rests on
-the descent of finite type along étale surjections of the source, which is not proved here.
+{name}`CategoryTheory.MorphismProperty.isLocalAtTarget_precoverage_of_descendsAlong`, and the
+locality at the source from the descent of these properties along surjective flat or smooth
+morphisms of the source. Morphisms locally of finite type satisfy the locality at the target and the
+stability under postcomposition with open immersions; their locality at the source for the étale
+topology rests on the descent of finite type along étale surjections of the source, which is not
+proved here.
 
 ## Main results
 
-* `CategoryTheory.MorphismProperty.respects_etale_of_isLocal`: stability under precomposition
-  and postcomposition with étale morphisms.
-* `CategoryTheory.MorphismProperty.isStableUnderBaseChangeAgainst_etale_of_isLocalAtTarget`:
+* {forward}`CategoryTheory.MorphismProperty.respects_etale_of_isLocal`: stability under
+  precomposition and postcomposition with étale morphisms.
+* {forward}`CategoryTheory.MorphismProperty.isStableUnderBaseChangeAgainst_etale_of_isLocalAtTarget`:
   stability under base change along étale morphisms.
-* `CategoryTheory.MorphismProperty.of_etale_commSq` and
-  `CategoryTheory.MorphismProperty.iff_of_etale_surjective_commSq`: the two implications for a
-  commutative square with étale vertical sides.
+* {forward}`CategoryTheory.MorphismProperty.of_etale_commSq` and
+  {forward}`CategoryTheory.MorphismProperty.iff_of_etale_surjective_commSq`: the two implications
+  for a commutative square with étale vertical sides.
 * the instances `MorphismProperty.IsLocalAtSource P Scheme.etalePrecoverage`,
   `MorphismProperty.IsLocalAtTarget P Scheme.etalePrecoverage` and
-  `MorphismProperty.RespectsRight P @IsOpenImmersion` for `P` smooth, flat, étale and locally of
-  finite presentation, and the last two for `P` locally of finite type. For `P` étale, locally of
+  `MorphismProperty.RespectsRight P @IsOpenImmersion` for $`P` smooth, flat, étale and locally of
+  finite presentation, and the last two for $`P` locally of finite type. For $`P` étale, locally of
   finite presentation or locally of finite type, the two-sided
-  `MorphismProperty.Respects P @IsOpenImmersion` is also recorded, as Mathlib does for smooth and
-  flat morphisms.
+  {lean}`CategoryTheory.MorphismProperty.Respects P @AlgebraicGeometry.IsOpenImmersion` is also
+  recorded, as Mathlib does for smooth and flat morphisms.
 
 ## Implementation notes
 
-Postcomposition with an étale morphism `e : V ⟶ Y` is the substantial part. Locally on `V` and `Y`,
-`e` is standard étale (`Algebra.IsEtaleAt.exists_isStandardEtale`), so separated with geometric
-fibres of bounded cardinality. By induction on that bound, factor `e` through its open image
-`O ⊆ Y` and use locality at the target along the étale covering `e' : V ⟶ O`: the base change of
-`h ≫ e'` along `e'` is checked on the open and closed diagonal of `V ×_O V`, where it is a base
-change of `h`, and on its complement, over which the bound drops by one.
+Postcomposition with an étale morphism $`e : V \longrightarrow Y` is the substantial part. Locally
+on $`V` and $`Y`, $`e` is standard étale ({name}`Algebra.IsEtaleAt.exists_isStandardEtale`), so
+separated with geometric fibres of bounded cardinality. By induction on that bound, factor $`e`
+through its open image $`O \subseteq Y` and use locality at the target along the étale covering
+$`e' : V \longrightarrow O`: the base change of $`h \gg e'` along $`e'` is checked on the open and
+closed diagonal of $`V \times_O V`, where it is a base change of $`h`, and on its complement, over
+which the bound drops by one.
 
 This bounded-geometric-fibres induction and the statements of
-`CategoryTheory.MorphismProperty.respects_etale_of_isLocal`,
-`CategoryTheory.MorphismProperty.of_etale_commSq` and
-`CategoryTheory.MorphismProperty.iff_of_etale_surjective_commSq` are adapted from the closed
-Tau Ceti GitHub PR #42682 (branch `roadmap/isalgebraicspace-pullback-worker-60` of
-`mo271/TauCeti`, commit `198e214`), by another Tau Ceti contributor.
+{forward}`CategoryTheory.MorphismProperty.respects_etale_of_isLocal`,
+{forward}`CategoryTheory.MorphismProperty.of_etale_commSq` and
+{forward}`CategoryTheory.MorphismProperty.iff_of_etale_surjective_commSq` are adapted from the
+closed Tau Ceti GitHub PR #42682 (branch `roadmap/isalgebraicspace-pullback-worker-60` of
+[mo271/TauCeti](https://github.com/mo271/TauCeti), commit `198e214`), by another Tau Ceti
+contributor.
 
 ## References
 
@@ -137,9 +145,9 @@ private theorem of_isPullback_of_etale_of_isLocalAtTarget
   have := isStableUnderBaseChangeAgainst_etale_of_isLocalAtTarget (P := P)
   (IsStableUnderBaseChangeAgainst.isStableUnderBaseChangeAlong (P := P) e ‹_›).of_isPullback sq hf
 
-/-- **Stacks, Lemma 35.32.6 (04R2), descent to an étale square.** Let `q ≫ f = h ≫ e` be a
-commutative square of schemes with `q` and `e` étale. If `P` is local at the source and at the
-target for the étale precoverage, then `P f` implies `P h`. -/
+/-- *Stacks, Lemma 35.32.6 (04R2), descent to an étale square.* Let $`q \gg f = h \gg e` be a
+commutative square of schemes with {lean}`q` and {lean}`e` étale. If {lean}`P` is local at the
+source and at the target for the étale precoverage, then {lean}`P f` implies {lean}`P h`. -/
 @[stacks 04R2 "from the bottom to the top of an étale square"]
 theorem of_etale_commSq [P.IsLocalAtSource Scheme.etalePrecoverage]
     [P.IsLocalAtTarget Scheme.etalePrecoverage] {U V X Y : Scheme.{u}} {f : X ⟶ Y} {h : U ⟶ V}
@@ -152,15 +160,16 @@ theorem of_etale_commSq [P.IsLocalAtSource Scheme.etalePrecoverage]
   simpa using RespectsLeft.precomp (Q := @Etale) _ ‹Etale (pullback.lift q h w)› _
     (of_isPullback_of_etale_of_isLocalAtTarget (.of_hasPullback f e) hf)
 
-/-- Geometric fibres of `e : V ⟶ Y` of cardinality at most `d`: for every field `Ω` in the universe
-of the schemes and every `Ω`-point `y` of `Y`, the `Ω`-points of `V` over `y` are at most `d`. -/
+/-- Geometric fibres of $`e : V \longrightarrow Y` of cardinality at most {lean}`d`: for every field
+$`\Omega` in the universe of the schemes and every $`\Omega`-point $`y` of {lean}`Y`, the
+$`\Omega`-points of {lean}`V` over $`y` are at most {lean}`d`. -/
 private def BoundedGeometricFibers {V Y : Scheme.{u}} (e : V ⟶ Y) (d : ℕ) : Prop :=
   ∀ (Ω : Type u) [Field Ω] (y : Spec (.of Ω) ⟶ Y),
     Finite {v : Spec (.of Ω) ⟶ V // v ≫ e = y} ∧
       Nat.card {v : Spec (.of Ω) ⟶ V // v ≫ e = y} ≤ d
 
 /-- A standard étale morphism of affine schemes has bounded geometric fibres: a point over a field
-`Ω` is a root in `Ω` of the monic polynomial of a standard étale presentation. -/
+$`\Omega` is a root in $`\Omega` of the monic polynomial of a standard étale presentation. -/
 private lemma boundedGeometricFibers_of_isStandardEtale {R S : Type u} [CommRing R] [CommRing S]
     [Algebra R S] [Algebra.IsStandardEtale R S] :
     ∃ d, BoundedGeometricFibers (Spec.algebraMap R S) d := by
@@ -187,8 +196,9 @@ private lemma boundedGeometricFibers_of_isStandardEtale {R S : Type u} [CommRing
   exact (Multiset.toFinset_card_le p.roots).trans
     ((Polynomial.card_roots' p).trans Polynomial.natDegree_map_le)
 
-/-- Off the diagonal of `V ×_O V`, the second projection to `V` has geometric fibres bounded by one
-less than those of `e' : V ⟶ O`: the point of the diagonal is missing from each fibre. -/
+/-- Off the diagonal of $`V \times_O V`, the second projection to {lean}`V` has geometric fibres
+bounded by one less than those of $`e' : V \longrightarrow O`: the point of the diagonal is missing
+from each fibre. -/
 private lemma boundedGeometricFibers_compl_diagonal {V O : Scheme.{u}} (e' : V ⟶ O)
     {d : ℕ} (hb : BoundedGeometricFibers e' (d + 1))
     (W₂ : (pullback e' e').Opens)
@@ -233,9 +243,9 @@ private lemma boundedGeometricFibers_compl_diagonal {V O : Scheme.{u}} (e' : V �
   rw [Nat.card_eq_fintype_card] at hcard ⊢
   omega
 
-/-- An étale separated morphism `e : V ⟶ Y` with geometric fibres bounded by `d` factors through
-its open image `O ⊆ Y` as an étale, separated, surjective morphism `e' : V ⟶ O` with the same
-bound. -/
+/-- An étale separated morphism $`e : V \longrightarrow Y` with geometric fibres bounded by
+{lean}`d` factors through its open image $`O \subseteq Y` as an étale, separated, surjective
+morphism $`e' : V \longrightarrow O` with the same bound. -/
 private lemma exists_etale_surjective_factorization {V Y : Scheme.{u}} (e : V ⟶ Y)
     [Etale e] [IsSeparated e] {d : ℕ} (hb : BoundedGeometricFibers e d) :
     ∃ (O : Y.Opens) (e' : V ⟶ O.toScheme),
@@ -259,7 +269,7 @@ private lemma exists_etale_surjective_factorization {V Y : Scheme.{u}} (e : V �
   exact ⟨Finite.of_injective ψ hinj, (Nat.card_le_card_of_injective ψ hinj).trans hcard⟩
 
 /-- Postcomposition with an étale separated morphism with bounded geometric fibres, by induction on
-the bound `d`. -/
+the bound {lean}`d`. -/
 private lemma comp_of_boundedGeometricFibers [IsZariskiLocalAtSource P]
     [P.IsLocalAtTarget Scheme.etalePrecoverage] [P.RespectsRight @IsOpenImmersion] :
     ∀ (d : ℕ) {U V Y : Scheme.{u}} (h : U ⟶ V) (e : V ⟶ Y) [Etale e] [IsSeparated e],
@@ -312,9 +322,9 @@ private lemma comp_of_boundedGeometricFibers [IsZariskiLocalAtSource P]
           (W₂.ι ≫ pullback.snd e' e') (boundedGeometricFibers_compl_diagonal e' hb' W₂ rfl)
           (of_isPullback_of_etale_of_isLocalAtTarget sq₂ hh)
 
-/-- Around every point of the source of an étale morphism `e : V ⟶ Y` there are open subschemes of
-`V` and `Y` between which `e` restricts to a standard étale morphism of affine schemes, which is
-separated with bounded geometric fibres. -/
+/-- Around every point of the source of an étale morphism $`e : V \longrightarrow Y` there are open
+subschemes of {lean}`V` and {lean}`Y` between which {lean}`e` restricts to a standard étale morphism
+of affine schemes, which is separated with bounded geometric fibres. -/
 private lemma exists_standardEtale_open_nhds {V Y : Scheme.{u}} (e : V ⟶ Y) [Etale e] (v : V) :
     ∃ (W_V W_Y : Scheme.{u}) (jV : W_V ⟶ V) (_ : IsOpenImmersion jV) (jY : W_Y ⟶ Y)
       (e₀ : W_V ⟶ W_Y) (d : ℕ),
@@ -361,10 +371,10 @@ private lemma exists_standardEtale_open_nhds {V Y : Scheme.{u}} (e : V ⟶ Y) [E
   exact ⟨_, _, jV, inferInstance, hUY.fromSpec, e₀, d, inferInstance, he₀, inferInstance,
     hjV_mem, hcomm, hd⟩
 
-/-- **Stacks, Lemma 35.32.6 (04R2), postcomposition with étale morphisms.** If `P` is local at the
-source for the Zariski precoverage, local at the target for the étale precoverage, and stable under
-postcomposition with open immersions, then `P` is stable under postcomposition with étale
-morphisms. -/
+/-- *Stacks, Lemma 35.32.6 (04R2), postcomposition with étale morphisms.* If {lean}`P` is local at
+the source for the Zariski precoverage, local at the target for the étale precoverage, and stable
+under postcomposition with open immersions, then {lean}`P` is stable under postcomposition with
+étale morphisms. -/
 @[stacks 04R2 "postcomposition with étale morphisms"]
 theorem respectsRight_etale_of_isLocal [IsZariskiLocalAtSource P]
     [P.IsLocalAtTarget Scheme.etalePrecoverage] [P.RespectsRight @IsOpenImmersion] :
@@ -386,9 +396,10 @@ theorem respectsRight_etale_of_isLocal [IsZariskiLocalAtSource P]
     exact IsZariskiLocalAtSource.of_openCover
       (Scheme.Cover.mkOfCovers U W_U p fun u ↦ ⟨u, hmem u⟩) hP
 
-/-- **Stacks, Lemma 35.32.6 (04R2), composition with étale morphisms.** If `P` is local at the
+/-- *Stacks, Lemma 35.32.6 (04R2), composition with étale morphisms.* If {lean}`P` is local at the
 source and at the target for the étale precoverage and stable under postcomposition with open
-immersions, then `P` is stable under precomposition and postcomposition with étale morphisms. -/
+immersions, then {lean}`P` is stable under precomposition and postcomposition with étale morphisms.
+-/
 @[stacks 04R2]
 theorem respects_etale_of_isLocal [P.IsLocalAtSource Scheme.etalePrecoverage]
     [P.IsLocalAtTarget Scheme.etalePrecoverage] [P.RespectsRight @IsOpenImmersion] :
@@ -398,10 +409,10 @@ theorem respects_etale_of_isLocal [P.IsLocalAtSource Scheme.etalePrecoverage]
   { toRespectsLeft := respectsLeft_etale_of_isLocalAtSource
     toRespectsRight := respectsRight_etale_of_isLocal }
 
-/-- **Stacks, Lemma 35.32.6 (04R2), descent from an étale square.** Let `q ≫ f = h ≫ e` be a
-commutative square of schemes with `q` étale and surjective and `e` étale. If `P` is local at the
-source and at the target for the étale precoverage and stable under postcomposition with open
-immersions, then `P h` implies `P f`. -/
+/-- *Stacks, Lemma 35.32.6 (04R2), descent from an étale square.* Let $`q \gg f = h \gg e` be a
+commutative square of schemes with {lean}`q` étale and surjective and {lean}`e` étale. If {lean}`P`
+is local at the source and at the target for the étale precoverage and stable under postcomposition
+with open immersions, then {lean}`P h` implies {lean}`P f`. -/
 @[stacks 04R2 "from the top to the bottom of an étale square"]
 theorem of_etale_surjective_commSq [P.IsLocalAtSource Scheme.etalePrecoverage]
     [P.IsLocalAtTarget Scheme.etalePrecoverage] [P.RespectsRight @IsOpenImmersion]
@@ -415,9 +426,10 @@ theorem of_etale_surjective_commSq [P.IsLocalAtSource Scheme.etalePrecoverage]
     ((Scheme.singleton_mem_precoverage_iff (P := @Etale) q).2 ⟨‹Surjective q›.surj, ‹_›⟩)
     (by rintro _ _ ⟨⟩; exact hqf)
 
-/-- **Stacks, Lemma 35.32.6 (04R2).** Let `q ≫ f = h ≫ e` be a commutative square of schemes with
-`q` étale and surjective and `e` étale. If `P` is local at the source and at the target for the
-étale precoverage and stable under postcomposition with open immersions, then `P f ↔ P h`. -/
+/-- *Stacks, Lemma 35.32.6 (04R2).* Let $`q \gg f = h \gg e` be a commutative square of schemes with
+{lean}`q` étale and surjective and {lean}`e` étale. If {lean}`P` is local at the source and at the
+target for the étale precoverage and stable under postcomposition with open immersions, then
+{lean}`P f ↔ P h`. -/
 @[stacks 04R2]
 theorem iff_of_etale_surjective_commSq (P : MorphismProperty Scheme.{u})
     [P.IsLocalAtSource Scheme.etalePrecoverage] [P.IsLocalAtTarget Scheme.etalePrecoverage]
@@ -430,9 +442,10 @@ end CategoryTheory.MorphismProperty
 
 /-! ### Smooth, flat and étale morphisms, and morphisms locally of finite presentation or type
 
-Instance search does not apply the instances stated for a bundled `MorphismProperty` to the
-predicates `@Smooth`, `@Flat`, `@Etale` and `@LocallyOfFinitePresentation`, whose binders differ, so
-each instance below names its property as a `MorphismProperty` first. -/
+Instance search does not apply the instances stated for a bundled {name}`MorphismProperty` to the
+predicates {lean}`@Smooth`, {lean}`@Flat`, {lean}`@Etale` and {lean}`@LocallyOfFinitePresentation`,
+whose binders differ, so each instance below names its property as a {name}`MorphismProperty` first.
+-/
 
 namespace AlgebraicGeometry
 

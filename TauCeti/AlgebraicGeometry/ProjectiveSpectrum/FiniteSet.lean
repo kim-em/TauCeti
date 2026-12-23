@@ -19,6 +19,9 @@ import TauCeti.Algebra.DirectSum.Component
 import TauCeti.RingTheory.Ideal.Operations
 import TauCeti.Topology.KrullDimension.ClosedCover
 import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common affine neighborhoods in projective spectra
@@ -28,7 +31,7 @@ homogeneous element avoiding the entire set. Its affine basic open can be chosen
 prescribed open. Affine morphisms and locally closed immersions into projective spectra
 therefore admit common affine neighbourhoods of finite subsets inside prescribed opens.
 Iterating the avoidance on the generic points of irreducible components covers a Noetherian
-scheme of dimension below `n` mapping to a projective spectrum by the preimages of `n` such
+scheme of dimension below $`n` mapping to a projective spectrum by the preimages of $`n` such
 basic opens.
 
 In homogeneous coordinates, the singleton case gives a form of positive degree that vanishes
@@ -44,34 +47,37 @@ group orbits in projective and quasi-projective quotients.
 
 ## Main results
 
-* `ProjectiveSpectrum.exists_homogeneous_mem_notMem_of_finset`: a homogeneous ideal not contained
-  in any of finitely many relevant primes contains a positive-degree element avoiding them all.
-* `ProjectiveSpectrum.exists_homogeneous_notMem_of_finset`: one positive-degree homogeneous
+* {forward}`ProjectiveSpectrum.exists_homogeneous_mem_notMem_of_finset`: a homogeneous ideal not
+  contained in any of finitely many relevant primes contains a positive-degree element avoiding them
+  all.
+* {forward}`ProjectiveSpectrum.exists_homogeneous_notMem_of_finset`: one positive-degree homogeneous
   section avoiding every point in a finite set.
-* `ProjectiveSpectrum.exists_basicOpen_superset_le` and
-  `AlgebraicGeometry.Proj.exists_homogeneous_basicOpen_superset_le`: a positive-degree homogeneous
-  basic open around a finite set inside a prescribed open. The singleton case gives
-  `AlgebraicGeometry.Proj.isBasis_basicOpen_pos` via Mathlib's `Opens.isBasis_iff_nbhd`.
-* `TauCeti.ProjectiveSpectrum.exists_isHomogeneous_aeval_ne_zero_and_preimage_subset`
+* {forward}`ProjectiveSpectrum.exists_basicOpen_superset_le` and
+  {forward}`AlgebraicGeometry.Proj.exists_homogeneous_basicOpen_superset_le`: a positive-degree
+  homogeneous basic open around a finite set inside a prescribed open. The singleton case gives
+  {forward}`AlgebraicGeometry.Proj.isBasis_basicOpen_pos` via Mathlib's
+  {name (full := TopologicalSpace.Opens.isBasis_iff_nbhd)}`Opens.isBasis_iff_nbhd`.
+* {forward}`TauCeti.ProjectiveSpectrum.exists_isHomogeneous_aeval_ne_zero_and_preimage_subset`
   gives a positive-degree homogeneous polynomial vanishing on the preimage of a closed set
   and nonzero at a chosen point outside that preimage.
-* `AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_superset_of_isAffineHom_proj` and
-  `AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_superset_of_isImmersion_proj`: common affine
-  neighbourhoods inside prescribed source opens for affine morphisms and immersions into `Proj`.
-* `AlgebraicGeometry.Scheme.Hom.exists_iSup_preimage_basicOpen_eq_top_of_topologicalKrullDim_lt`:
-  a Noetherian scheme of dimension below `n` mapping to `Proj` is covered by the preimages of `n`
-  positive-degree homogeneous basic opens.
-* `AlgebraicGeometry.Scheme.Hom.exists_finite_homogeneous_cover_of_finite_fibers`: finitely many
-  pullbacks of same-degree homogeneous basic opens whose fibre-containment loci cover the base.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_superset_of_isAffineHom_proj` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_superset_of_isImmersion_proj`: common
+  affine neighbourhoods inside prescribed source opens for affine morphisms and immersions into
+  $`\operatorname{Proj}`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_iSup_preimage_basicOpen_eq_top_of_topologicalKrullDim_lt`:
+  a Noetherian scheme of dimension below $`n` mapping to $`\operatorname{Proj}` is covered by the
+  preimages of $`n` positive-degree homogeneous basic opens.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_finite_homogeneous_cover_of_finite_fibers`: finitely
+  many pullbacks of same-degree homogeneous basic opens whose fibre-containment loci cover the base.
 
 ## References
 
 * [The Stacks Project, Tag 01ZY](https://stacks.math.columbia.edu/tag/01ZY): finite subsets of
-  locally closed subschemes of `Proj` have affine neighborhoods. The homogeneous prime-avoidance
-  construction here also places the neighborhood inside a prescribed open.
+  locally closed subschemes of $`\operatorname{Proj}` have affine neighborhoods. The homogeneous
+  prime-avoidance construction here also places the neighborhood inside a prescribed open.
 * Adapted from QPainleve (Apache-2.0),
-  [`ProjectiveSpectrum/AffineCover/Basic.lean`](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/AffineCover/Basic.lean),
-  the induction on dimension in `exists_basicOpen_ι_cover_of_dim_lt`.
+  [the file ProjectiveSpectrum/AffineCover/Basic.lean](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/AffineCover/Basic.lean),
+  the induction on dimension in the source's lemma on basic-open covers of dimension below a bound.
 -/
 
 public section
@@ -84,9 +90,9 @@ variable [AddSubmonoidClass σ A] {𝒜 : ℕ → σ} [GradedRing 𝒜]
 
 namespace ProjectiveSpectrum
 
-/-- A homogeneous ideal missing `x` contains a positive-degree homogeneous element vanishing
-at every point of a finite set none of whose primes is contained in the prime of `x`,
-while not vanishing at `x`. -/
+/-- A homogeneous ideal missing {lean}`x` contains a positive-degree homogeneous element vanishing
+at every point of a finite set none of whose primes is contained in the prime of {lean}`x`,
+while not vanishing at {lean}`x`. -/
 theorem exists_homogeneous_mem_notMem_of_finset_not_le (x : ProjectiveSpectrum 𝒜)
     (points : Finset (ProjectiveSpectrum 𝒜)) (hsep : ∀ y ∈ points, ¬ y ≤ x)
     {I : HomogeneousIdeal 𝒜} (hI : ¬ I ≤ x.asHomogeneousIdeal) :
@@ -235,14 +241,14 @@ open scoped AlgebraicGeometry
 
 variable [AddSubgroupClass σ A] {𝒜 : ℕ → σ} [GradedRing 𝒜]
 
-/-- A finite set of `Proj` has a basic-open neighbourhood defined by a homogeneous element
+/-- A finite set of {name}`Proj` has a basic-open neighbourhood defined by a homogeneous element
 of positive degree inside any prescribed open containing the set. -/
 theorem AlgebraicGeometry.Proj.exists_homogeneous_basicOpen_superset_le
     {s : Set (Proj 𝒜)} {W : (Proj 𝒜).Opens} (hs : s.Finite) (hsW : s ⊆ W) :
     ∃ n > 0, ∃ a ∈ 𝒜 n, s ⊆ Proj.basicOpen 𝒜 a ∧ Proj.basicOpen 𝒜 a ≤ W :=
   ProjectiveSpectrum.exists_basicOpen_superset_le hs hsW
 
-/-- The standard opens of positive-degree homogeneous elements form a basis for `Proj 𝒜`
+/-- The standard opens of positive-degree homogeneous elements form a basis for {lean}`Proj 𝒜`
 ([Stacks, Section 10.57](https://stacks.math.columbia.edu/tag/00JM)). -/
 theorem AlgebraicGeometry.Proj.isBasis_basicOpen_pos (𝒜 : ℕ → σ) [GradedRing 𝒜] :
     TopologicalSpace.Opens.IsBasis (Set.range fun i : Σ k : ℕ+, 𝒜 k ↦ Proj.basicOpen 𝒜 i.2) := by
@@ -277,10 +283,10 @@ theorem AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_superset_of_isImmersion
   exact f.exists_isAffineOpen_superset_of_isImmersion hs hsW
     ⟨Proj.basicOpen 𝒜 a, Proj.isAffineOpen_basicOpen 𝒜 a ha hn, hsa, haV⟩
 
-/-- A Noetherian scheme of dimension below `n` mapping to a projective spectrum is covered by the
-preimages of the basic opens of `n` homogeneous elements of positive degree. When the morphism is
-affine, these preimages are affine, so for instance a projective scheme of dimension `d` over any
-field, finite or not, is covered by `d + 1` affine opens. -/
+/-- A Noetherian scheme of dimension below {lean}`n` mapping to a projective spectrum is covered by
+the preimages of the basic opens of {lean}`n` homogeneous elements of positive degree. When the
+morphism is affine, these preimages are affine, so for instance a projective scheme of dimension
+$`d` over any field, finite or not, is covered by $`d + 1` affine opens. -/
 theorem AlgebraicGeometry.Scheme.Hom.exists_iSup_preimage_basicOpen_eq_top_of_topologicalKrullDim_lt
     {X : Scheme} [TopologicalSpace.NoetherianSpace X] (f : X ⟶ Proj 𝒜) {n : ℕ}
     (hdim : topologicalKrullDim X < n) :
@@ -330,10 +336,10 @@ theorem AlgebraicGeometry.Scheme.Hom.exists_iSup_preimage_basicOpen_eq_top_of_to
 
 universe u v
 
-/-- Let `Y ⟶ X` be universally closed with finite fibres and compact target. For an affine morphism
-`Y ⟶ Proj 𝒜`, finitely many homogeneous elements of one positive degree give affine
-opens of `Y` that contain every fibre in one member. The loci of fibres contained in
-these opens form an open cover of `X`. -/
+/-- Let $`Y \longrightarrow X` be universally closed with finite fibres and compact target. For an
+affine morphism {lean}`Y ⟶ Proj 𝒜`, finitely many homogeneous elements of one positive degree give
+affine opens of {lean}`Y` that contain every fibre in one member. The loci of fibres contained in
+these opens form an open cover of {lean}`X`. -/
 theorem AlgebraicGeometry.Scheme.Hom.exists_finite_homogeneous_cover_of_finite_fibers
     {A : Type u} {σ : Type v} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
     {𝒜 : ℕ → σ} [GradedRing 𝒜]

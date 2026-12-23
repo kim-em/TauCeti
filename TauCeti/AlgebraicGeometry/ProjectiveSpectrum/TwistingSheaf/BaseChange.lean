@@ -9,50 +9,59 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.BasicOp
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Functor
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Pullback
 public import TauCeti.RingTheory.TensorProduct.IsBaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the sections of twisting sheaves over standard opens
 
-Let `f : 𝒜 →+*ᵍ ℬ` be a graded ring homomorphism over a coefficient extension `R → S` which is a
-base change in every degree: each component `𝒜ⱼ → ℬⱼ` exhibits `ℬⱼ` as `S ⊗[R] 𝒜ⱼ`. For `a`
-homogeneous of positive degree, this file proves that pulling back sections of the twisting sheaf
-`𝒪(n)` along `Proj.map f`,
+Let $`f \colon \mathcal{A} \to \mathcal{B}` be a graded ring homomorphism over a coefficient
+extension $`R \to S` which is a base change in every degree: each component
+$`\mathcal{A}_j \to \mathcal{B}_j` exhibits $`\mathcal{B}_j` as $`S \otimes_{R} \mathcal{A}_j`. For
+$`a` homogeneous of positive degree, this file proves that pulling back sections of the twisting
+sheaf $`\mathcal{O}(n)` along {name (full := AlgebraicGeometry.Proj.map)}`Proj.map` $`f`,
 
-`Γ(D₊(a), 𝒪_{Proj 𝒜}(n)) → Γ(D₊(f a), 𝒪_{Proj ℬ}(n))`,
+$`\Gamma(D_+(a), \mathcal{O}_{\operatorname{Proj} \mathcal{A}}(n)) \to \Gamma(D_+(f a), \mathcal{O}_{\operatorname{Proj} \mathcal{B}}(n))`,
 
-is a base change along the map of functions `Γ(D₊(a), 𝒪) → Γ(D₊(f a), 𝒪)`
-(`AlgebraicGeometry.Proj.twistingSheaf.isBaseChange_comap_basicOpen`), for every `n ∈ ℤ`. For
-`n = 0` this is the base change of homogeneous localizations
-`HomogeneousLocalization.Away.baseChangeEquiv`; the argument here works with the description of
-the sections over `D₊(a)` as fractions `r / aᵏ` (`exists_eq_const_basicOpen`) and of their
-vanishing (`const_eq_zero_iff`).
+is a base change along the map of functions
+$`\Gamma(D_+(a), \mathcal{O}) \to \Gamma(D_+(f a), \mathcal{O})`
+({forward}`AlgebraicGeometry.Proj.twistingSheaf.isBaseChange_comap_basicOpen`), for every
+$`n \in \mathbb{Z}`. For $`n = 0` this is the base change of homogeneous localizations
+{name}`HomogeneousLocalization.Away.baseChangeEquiv`; the argument here works with the description
+of the sections over $`D_+(a)` as fractions $`r / a^k`
+({name (full := AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen)}`exists_eq_const_basicOpen`)
+and of their vanishing
+({name (full := AlgebraicGeometry.Proj.twistingSheaf.const_eq_zero_iff)}`const_eq_zero_iff`).
 
-Since the sections of the pullback `(Proj.map f)^* 𝒪(n)` over the affine open `D₊(f a)` are also
-the base change of `Γ(D₊(a), 𝒪(n))`, the comparison `(Proj.map f)^* 𝒪(n) ⟶ 𝒪(n)`
-(`AlgebraicGeometry.Proj.pullbackTwistingSheafMap`) is bijective over every `D₊(f a)`, hence an
-isomorphism, when `f` exhibits `B` as the base change `S ⊗[R] A`
-(`AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap_of_isBaseChange`). Unlike
-`AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap`, this needs no element of degree one:
-`𝒪(n)` need not be invertible. It is the affine input for the compatibility of the relative
-`Proj` with base change on twisting sheaves.
+Since the sections of the pullback $`\operatorname{Proj.map}(f)^{*} \mathcal{O}(n)` over the affine
+open $`D_+(f a)` are also the base change of $`\Gamma(D_+(a), \mathcal{O}(n))`, the
+comparison $`\operatorname{Proj.map}(f)^{*} \mathcal{O}(n) \to \mathcal{O}(n)`
+({name}`AlgebraicGeometry.Proj.pullbackTwistingSheafMap`) is bijective over every $`D_+(f a)`, hence
+an isomorphism, when $`f` exhibits $`B` as the base change $`S \otimes_{R} A`
+({forward}`AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap_of_isBaseChange`). Unlike
+{name}`AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap`, this needs no element of degree one:
+$`\mathcal{O}(n)` need not be invertible. It is the affine input for the compatibility of the
+relative $`\operatorname{Proj}` with base change on twisting sheaves.
 
-The proof puts an element of `Γ(D₊(f a), 𝒪) ⊗ Γ(D₊(a), 𝒪(n))` over a common denominator `aᵏ`,
-with numerator in `S ⊗[R] 𝒜ⱼ`. Injectivity then reduces to the injectivity of `S ⊗[R] 𝒜ⱼ → ℬⱼ`.
+The proof puts an element of $`\Gamma(D_+(f a), \mathcal{O}) \otimes \Gamma(D_+(a), \mathcal{O}(n))`
+over a common denominator $`a^k`, with numerator in $`S \otimes_{R} \mathcal{A}_j`. Injectivity then
+reduces to the injectivity of $`S \otimes_{R} \mathcal{A}_j \to \mathcal{B}_j`.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.twistingSheaf.isBaseChange_comap_basicOpen`: on standard opens, pulling
-  back sections of `𝒪(n)` along a degreewise base change is a base change.
-* `AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap_of_isBaseChange`: along a base change
-  of graded rings, the twisting sheaves pull back to the twisting sheaves.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.isBaseChange_comap_basicOpen`: on standard opens,
+  pulling back sections of $`\mathcal{O}(n)` along a degreewise base change is a base change.
+* {forward}`AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap_of_isBaseChange`: along a base
+  change of graded rings, the twisting sheaves pull back to the twisting sheaves.
 
 ## References
 
 * [Stacks, Lemma 27.11.6 (01N2)](https://stacks.math.columbia.edu/tag/01N2)
 
-Adapted from the
-[relative Proj base-change formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/8bf602f6c2bed52e7e390df1ba2c2de30f8a6dfb)
-by `roed-math`.
+Adapted from the [relative Proj base-change
+formalization](https://github.com/roed-math/TauCeti-w2-fresh/tree/8bf602f6c2bed52e7e390df1ba2c2de30f8a6dfb)
+by [roed-math](https://github.com/roed-math).
 -/
 
 public section
@@ -71,21 +80,22 @@ section
 variable {A : Type*} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   {𝒜 : ℕ → σ} [GradedRing 𝒜] {n : ℤ} {a : A} {d : ℕ}
 
-/-- The section `r / aᵏ` of `𝒪(n)` over `D₊(a)`, for `r` homogeneous of degree `k d + n`. -/
+/-- The section $`r / a^k` of $`\mathcal{O}(n)` over $`D_+(a)`, for {lean}`r` homogeneous of degree
+$`k d + n`. -/
 private abbrev fracPow (ha : a ∈ 𝒜 d) (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n) (r : A)
     (hr : r ∈ 𝒜 j) : Γ(twistingSheaf 𝒜 n, basicOpen 𝒜 a) :=
   const h r (a ^ k) hr (by simpa [mul_comm] using SetLike.pow_mem_graded k ha) (basicOpen 𝒜 a)
     fun x hx hak ↦ hx (x.isPrime.mem_of_pow_mem k hak)
 
-/-- The fractions `r / aᵏ`, `r ∈ 𝒜 j`, as an additive map. -/
+/-- The fractions $`r / a^k`, $`r \in \mathcal{A} j`, as an additive map. -/
 private def fracPowHom (ha : a ∈ 𝒜 d) (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n) :
     𝒜 j →+ Γ(twistingSheaf 𝒜 n, basicOpen 𝒜 a) where
   toFun r := fracPow ha k j h r r.property
   map_zero' := const_zero ..
   map_add' _ _ := (const_add ..).symm
 
-/-- The function `y / aˡ` on `D₊(a)` multiplies the section `x / aᵏ` of `𝒪(n)` to
-`(y x) / aˡ⁺ᵏ`. -/
+/-- The function $`y / a^l` on $`D_+(a)` multiplies the section $`x / a^k` of $`\mathcal{O}(n)` to
+$`(y x) / a^{l+k}`. -/
 private theorem awayToSection_mk_smul_fracPow (ha : a ∈ 𝒜 d) (l k j : ℕ)
     (h : (j : ℤ) = (k * d : ℕ) + n) (h' : ((l * d + j : ℕ) : ℤ) = ((l + k) * d : ℕ) + n)
     (y x : A) (hy : y ∈ 𝒜 (l * d)) (hx : x ∈ 𝒜 j) :
@@ -110,7 +120,7 @@ variable {R S : Type*} {A B : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {a : A} {d : ℕ} (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ)
 
 variable (ℬ) in
-/-- The image of `s : S` as a function on `D₊(b)`. -/
+/-- The image of $`s : S` as a function on $`D_+(b)`. -/
 private abbrev coeff (b : B) : S →+* Γ(Proj ℬ, basicOpen ℬ b) :=
   (awayToSection ℬ b).hom.comp (algebraMap S (Away ℬ b))
 
@@ -119,7 +129,7 @@ variable [Algebra Γ(Proj 𝒜, basicOpen 𝒜 a) Γ(Proj ℬ, basicOpen ℬ (f 
     (map f hf).appLE _ _ (map_preimage_basicOpen f hf a).ge c)
 
 include halg hφ in
-/-- The scalar `r : R` acts on `D₊(f a)` through either coefficient ring. -/
+/-- The scalar $`r : R` acts on $`D_+(f a)` through either coefficient ring. -/
 private theorem coeff_smul (r : R) (s : S) :
     coeff ℬ (f a) (r • s) =
       algebraMap Γ(Proj 𝒜, basicOpen 𝒜 a) _ (awayToSection 𝒜 a (Away.mk 𝒜 ha 0 (algebraMap R A r)
@@ -137,7 +147,7 @@ private theorem coeff_smul (r : R) (s : S) :
     Algebra.smul_def]
 
 include halg hφ in
-/-- Scalars of `R` move across the tensor product of the fractions `s ⊗ r / aᵏ`. -/
+/-- Scalars of {lean}`R` move across the tensor product of the fractions $`s \otimes r / a^k`. -/
 private theorem coeff_smul_tmul (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n) (r : R) (s : S)
     (x : 𝒜 j) :
     coeff ℬ (f a) (r • s) ⊗ₜ[Γ(Proj 𝒜, basicOpen 𝒜 a)] fracPowHom ha k j h x =
@@ -149,7 +159,10 @@ private theorem coeff_smul_tmul (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n) 
   exact (awayToSection_mk_smul_fracPow ha 0 k j h (by simpa using h) _ _ _ x.property).trans
     (const_ext (by simp [Algebra.smul_def]))
 
-/-- The elements `∑ s ⊗ r / aᵏ` of `Γ(D₊(f a), 𝒪) ⊗ Γ(D₊(a), 𝒪(n))`, for `∑ s ⊗ r ∈ S ⊗[R] 𝒜ⱼ`. -/
+/-- The elements $`\sum s \otimes r / a^k` of
+$`\Gamma(D_+(f a), \mathcal{O}) \otimes \Gamma(D_+(a), \mathcal{O}(n))`, for
+$`\sum s \otimes r \in S \otimes_{R} \mathcal{A}_j`.
+-/
 private def theta (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n) :
     S ⊗[R] 𝒜 j →+ Γ(Proj ℬ, basicOpen ℬ (f a)) ⊗[Γ(Proj 𝒜, basicOpen 𝒜 a)]
       Γ(twistingSheaf 𝒜 n, basicOpen 𝒜 a) :=
@@ -164,12 +177,13 @@ private theorem theta_tmul (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n) (s : 
     theta f hf φ hφ ha n halg k j h (s ⊗ₜ x) = coeff ℬ (f a) s ⊗ₜ fracPowHom ha k j h x :=
   TensorProduct.liftAddHom_tmul ..
 
-/-- Multiplication by `aᴺ`, from `𝒜ⱼ` to `𝒜_J`, `J = N d + j`. -/
+/-- Multiplication by $`a^N`, from $`\mathcal{A}_j` to $`\mathcal{A}_J`, $`J = N d + j`. -/
 private def mulPow (N j J : ℕ) (hJ : N * d + j = J) : 𝒜 j →ₗ[R] 𝒜 J :=
   (LinearEquiv.ofEq _ _ (congrArg 𝒜 hJ)).toLinearMap ∘ₗ DirectSum.gMulLHom R (fun i ↦ 𝒜 i)
     ⟨a ^ N, by simpa [mul_comm] using SetLike.pow_mem_graded N ha⟩
 
-/-- Raising the denominator `aᵏ` to `aᵏ⁺ᴺ` does not change the elements `∑ s ⊗ r / aᵏ`. -/
+/-- Raising the denominator $`a^k` to $`a^{k+N}` does not change the elements
+$`\sum s \otimes r / a^k`. -/
 private theorem theta_mulPow (k j N J K : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n)
     (hJ : N * d + j = J) (hK : k + N = K) (h' : (J : ℤ) = (K * d : ℕ) + n) (t : S ⊗[R] 𝒜 j) :
     theta f hf φ hφ ha n halg K J h' ((mulPow ha N j J hJ).baseChange S t) =
@@ -187,7 +201,7 @@ private theorem theta_mulPow (k j N J K : ℕ) (h : (j : ℤ) = (k * d : ℕ) + 
 
 omit [GradedAlgebra ℬ] [Algebra Γ(Proj 𝒜, basicOpen 𝒜 a) Γ(Proj ℬ, basicOpen ℬ (f a))] in
 include hφ in
-/-- The numerators of `mulPow` are multiplied by `(f a)ᴺ` in `B`. -/
+/-- The numerators of {name}`mulPow` are multiplied by $`f(a)^N` in {lean}`B`. -/
 private theorem coe_liftBaseChange_mulPow (N j J : ℕ) (hJ : N * d + j = J)
     (t : S ⊗[R] 𝒜 j) :
     (((φ J).liftBaseChange S ((mulPow ha N j J hJ).baseChange S t) : ℬ J) : B) =
@@ -202,7 +216,7 @@ private theorem coe_liftBaseChange_mulPow (N j J : ℕ) (hJ : N * d + j = J)
 
 omit [Algebra Γ(Proj 𝒜, basicOpen 𝒜 a) Γ(Proj ℬ, basicOpen ℬ (f a))] in
 include hφ in
-/-- The function `(∑ s • f y) / (f a)ˡ` on `D₊(f a)` is `∑ s • (y / aˡ)`. -/
+/-- The function $`(\sum s \cdot f(y)) / f(a)^l` on $`D_+(f a)` is $`\sum s \cdot (y / a^l)`. -/
 private theorem awayToSection_mk_liftBaseChange (l : ℕ) (s : S) (y : 𝒜 (l * d)) :
     awayToSection ℬ (f a) (Away.mk ℬ (Graded.map_mem f ha) l _
         ((φ (l * d)).liftBaseChange S (s ⊗ₜ y)).property) =
@@ -215,7 +229,7 @@ private theorem awayToSection_mk_liftBaseChange (l : ℕ) (s : S) (y : 𝒜 (l *
     Localization.smul_mk, LinearMap.liftBaseChange_tmul, Submodule.coe_smul, hφ]
 
 include halg in
-/-- A product `(∑ s • f y) / (f a)ˡ ⊗ x / aᵏ` is `∑ s ⊗ y x / aˡ⁺ᵏ`. -/
+/-- A product $`(\sum s \cdot f(y)) / f(a)^l \otimes x / a^k` is $`\sum s \otimes y x / a^{l+k}`. -/
 private theorem awayToSection_mk_tmul_eq_theta (l k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n)
     (hJ : ((l * d + j : ℕ) : ℤ) = ((l + k) * d : ℕ) + n) (x : A) (hx : x ∈ 𝒜 j)
     (u : S ⊗[R] 𝒜 (l * d)) :
@@ -241,7 +255,8 @@ private theorem awayToSection_mk_tmul_eq_theta (l k j : ℕ) (h : (j : ℤ) = (k
     exact awayToSection_mk_smul_fracPow ha l k j h hJ y x y.property hx
 
 include hd in
-/-- Every element of `Γ(D₊(f a), 𝒪) ⊗ Γ(D₊(a), 𝒪(n))` is of the form `∑ s ⊗ r / aᵏ`. -/
+/-- Every element of $`\Gamma(D_+(f a), \mathcal{O}) \otimes \Gamma(D_+(a), \mathcal{O}(n))` is of
+the form $`\sum s \otimes r / a^k`. -/
 private theorem exists_eq_theta
     (hsurj : ∀ j, Function.Surjective ((φ j).liftBaseChange S))
     (z : Γ(Proj ℬ, basicOpen ℬ (f a)) ⊗[Γ(Proj 𝒜, basicOpen 𝒜 a)]
@@ -278,7 +293,8 @@ variable [Module Γ(Proj 𝒜, basicOpen 𝒜 a) Γ(twistingSheaf ℬ n, basicOp
   (hψ : ∀ s, ψ s = comap f hf (fun _ hy ↦ (map_preimage_basicOpen f hf a).ge hy) s)
 
 include hψ in
-/-- The base change of `ψ` sends `∑ s ⊗ r / aᵏ` to the fraction `(∑ s • f r) / (f a)ᵏ`. -/
+/-- The base change of {lean}`ψ` sends $`\sum s \otimes r / a^k` to the fraction
+$`(\sum s \cdot f(r)) / f(a)^k`. -/
 private theorem liftBaseChange_theta (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n)
     (t : S ⊗[R] 𝒜 j) :
     ψ.liftBaseChange _ (theta f hf φ hφ ha n halg k j h t) =
@@ -298,11 +314,13 @@ private theorem liftBaseChange_theta (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) 
     exact const_ext (by simp [hφ, Algebra.smul_def])
 
 include hφ ha halg hψ hd in
-/-- **Pulling back sections of `𝒪(n)` over a standard open is a base change.** Let `f : 𝒜 →+*ᵍ ℬ`
-be a graded ring homomorphism over `R → S` which exhibits each `ℬⱼ` as the base change
-`S ⊗[R] 𝒜ⱼ` (through the components `φ j` of `f`), and let `a ∈ 𝒜_d`, `d > 0`. Then the pullback
-of sections `Γ(D₊(a), 𝒪_{Proj 𝒜}(n)) → Γ(D₊(f a), 𝒪_{Proj ℬ}(n))` along `Proj.map f`, given as
-`ψ`, exhibits its target as the base change along `Γ(D₊(a), 𝒪) → Γ(D₊(f a), 𝒪)`. -/
+/-- *Pulling back sections of $`\mathcal{O}(n)` over a standard open is a base change.* Let
+{lean}`f : 𝒜 →+*ᵍ ℬ` be a graded ring homomorphism over $`R \to S` which exhibits each
+$`\mathcal{B}_j` as the base change $`S \otimes_{R} \mathcal{A}_j` (through the components
+$`\varphi j` of {lean}`f`), and let $`a \in \mathcal{A}_d`, $`d > 0`. Then the pullback of sections
+$`\Gamma(D_+(a), \mathcal{O}_{\operatorname{Proj} \mathcal{A}}(n)) \to \Gamma(D_+(f a), \mathcal{O}_{\operatorname{Proj} \mathcal{B}}(n))`
+along {lean}`Proj.map f`, given as {lean}`ψ`, exhibits its target as the base change along
+$`\Gamma(D_+(a), \mathcal{O}) \to \Gamma(D_+(f a), \mathcal{O})`. -/
 theorem isBaseChange_comap_basicOpen (hbc : ∀ j, IsBaseChange S (φ j)) :
     IsBaseChange Γ(Proj ℬ, basicOpen ℬ (f a)) ψ := by
   rw [IsBaseChange.iff_liftBaseChange_bijective]
@@ -335,9 +353,10 @@ variable {R S : Type*} {A B : Type u} [CommRing R] [CommRing S] [Algebra R S]
   {𝒜 : ℕ → Submodule R A} [GradedAlgebra 𝒜] {ℬ : ℕ → Submodule S B} [GradedAlgebra ℬ]
   (f : 𝒜 →+*ᵍ ℬ) (hf : HomogeneousIdeal.irrelevant ℬ ≤ (HomogeneousIdeal.irrelevant 𝒜).map f)
 
-/-- Over the preimage `D₊(f a)` of a standard open `D₊(a)`, `a` homogeneous of positive degree,
-the comparison of twisting sheaves along a degreewise base change is bijective on sections: both
-`Γ(D₊(f a), (Proj.map f)^* 𝒪(n))` and `Γ(D₊(f a), 𝒪(n))` are base changes of `Γ(D₊(a), 𝒪(n))`. -/
+/-- Over the preimage $`D_+(f a)` of a standard open $`D_+(a)`, {lean}`a` homogeneous of positive
+degree, the comparison of twisting sheaves along a degreewise base change is bijective on sections:
+both $`\Gamma(D_+(f a), \operatorname{Proj.map}(f)^{*} \mathcal{O}(n))` and
+$`\Gamma(D_+(f a), \mathcal{O}(n))` are base changes of $`\Gamma(D_+(a), \mathcal{O}(n))`. -/
 private theorem bijective_pullbackTwistingSheafMap_app_basicOpen_of_isBaseChange
     (φ : ∀ j, 𝒜 j →ₗ[R] ℬ j) (hφ : ∀ j x, (φ j x : B) = f x) (hbc : ∀ j, IsBaseChange S (φ j))
     {a : A} {d : ℕ} (ha : a ∈ 𝒜 d) (hd : 0 < d) (n : ℤ) :
@@ -379,10 +398,12 @@ private theorem bijective_pullbackTwistingSheafMap_app_basicOpen_of_isBaseChange
           ((map f hf).pullbackSectionsLE_self _ _ s)).trans
         (pullbackTwistingSheafMap_app_pullbackSections f hf n _ s)).mpr hψ
 
-/-- **Twisting sheaves pull back to twisting sheaves along a base change.** If a graded ring
-homomorphism `f : 𝒜 →+*ᵍ ℬ` over the coefficient extension `R → S` exhibits `B` as the base change
-`S ⊗[R] A`, then the comparison `(Proj.map f)^* 𝒪_{Proj 𝒜}(n) ⟶ 𝒪_{Proj ℬ}(n)` is an isomorphism
-for every `n : ℤ`. No element of degree one is needed. -/
+/-- *Twisting sheaves pull back to twisting sheaves along a base change.* If a graded ring
+homomorphism {lean}`f : 𝒜 →+*ᵍ ℬ` over the coefficient extension $`R \to S` exhibits {lean}`B` as
+the base change $`S \otimes_{R} A`, then the comparison
+$`\operatorname{Proj.map}(f)^{*} \mathcal{O}_{\operatorname{Proj} \mathcal{A}}(n) \to
+\mathcal{O}_{\operatorname{Proj} \mathcal{B}}(n)` is an isomorphism for every $`n : \mathbb{Z}`. No
+element of degree one is needed. -/
 @[stacks 01N2]
 theorem isIso_pullbackTwistingSheafMap_of_isBaseChange
     (hfR : ∀ r : R, f (algebraMap R A r) = algebraMap R B r)

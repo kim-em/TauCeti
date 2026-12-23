@@ -8,38 +8,44 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import TauCeti.AlgebraicGeometry.Quotient.Affine
 public import TauCeti.RingTheory.Invariant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine invariant quotients by finite groups
 
-For a finite group acting on a commutative ring `A`, the invariant-spectrum projection is
-integral and surjective, and its topological fibres are precisely the orbits of prime ideals.
-Likewise, two points of `Spec A` with values in a domain which have the same image in the quotient
-differ by an element of the group.
-If `A` is of finite type over its fixed subring, the projection is finite; in particular,
-this holds when `A` is of finite type over an invariant base semiring `R`.
-These results supplement the affine-target universal property in
-`TauCeti.AlgebraicGeometry.Quotient.Affine`.
+For a finite group acting on a commutative ring $`A`, the invariant-spectrum projection is integral
+and surjective, and its topological fibres are precisely the orbits of prime ideals. Likewise, two
+points of $`\operatorname{Spec} A` with values in a domain which have the same image in the quotient
+differ by an element of the group. If $`A` is of finite type over its fixed subring, the projection
+is finite; in particular, this holds when $`A` is of finite type over an invariant base semiring
+$`R`. These results supplement the affine-target universal property in
+{module}`TauCeti.AlgebraicGeometry.Quotient.Affine`.
 
 Neither flatness nor finite presentation of the quotient projection is asserted.
 
 ## Main results
 
 * The projection is integral and surjective for finite groups.
-* `isFinite_projection`: the projection is finite when `A` is of finite type over its
-  fixed subring.
-* `isFinite_projection_of_finiteType`: finiteness over an invariant base semiring suffices.
-* `isQuotientMap_projection`: the projection is a topological quotient map.
-* `projection_eq_iff_exists_smul`: its fibres are prime-ideal orbits.
-* `exists_comp_specComap_eq`: points with values in a domain and the same image in the quotient
-  differ by the action of a group element.
+* {forward (full := TauCeti.AffineInvariantQuotient.isFinite_projection)}`isFinite_projection`: the
+  projection is finite when $`A` is of finite type over its fixed subring.
+* {forward (full := TauCeti.AffineInvariantQuotient.isFinite_projection_of_finiteType)}`isFinite_projection_of_finiteType`:
+  finiteness over an invariant base semiring suffices.
+* {forward (full := TauCeti.AffineInvariantQuotient.isQuotientMap_projection)}`isQuotientMap_projection`:
+  the projection is a topological quotient map.
+* {forward (full := TauCeti.AffineInvariantQuotient.projection_eq_iff_exists_smul)}`projection_eq_iff_exists_smul`:
+  its fibres are prime-ideal orbits.
+* {forward (full := TauCeti.AffineInvariantQuotient.exists_comp_specComap_eq)}`exists_comp_specComap_eq`:
+  points with values in a domain and the same image in the quotient differ by the action of a group
+  element.
 
 ## References
 
-* Formal sources: Mathlib's `Algebra.IsInvariant.isIntegral` and
-  `Algebra.IsInvariant.exists_smul_of_under_eq`, and Tau Ceti's
-  `TauCeti.Algebra.IsInvariant.exists_comp_eq_of_comp_algebraMap_eq`.
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §1.
+* Formal sources: Mathlib's {name}`Algebra.IsInvariant.isIntegral` and
+  {name}`Algebra.IsInvariant.exists_smul_of_under_eq`, and Tau Ceti's
+  {name}`TauCeti.Algebra.IsInvariant.exists_comp_eq_of_comp_algebraMap_eq`.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §1.
 -/
 
 public section
@@ -67,14 +73,15 @@ instance : Surjective (projection A G) := by
   let := Algebra.IsInvariant.isIntegral (FixedPoints.subring A G) A G
   exact ⟨Algebra.IsIntegral.comap_surjective _ _⟩
 
-/-- The quotient projection is finite when `A` is of finite type over its fixed subring. -/
+/-- The quotient projection is finite when {lean}`A` is of finite type over its fixed subring. -/
 theorem isFinite_projection [Algebra.FiniteType (FixedPoints.subring A G) A] :
     IsFinite (projection A G) := by
   rw [projection_def]
   let := Algebra.IsInvariant.isIntegral (FixedPoints.subring A G) A G
   exact IsFinite.SpecMap_iff _ |>.mpr (RingHom.finite_algebraMap.mpr Algebra.IsIntegral.finite)
 
-/-- The quotient projection is finite when `A` is of finite type over an invariant base `R`. -/
+/-- The quotient projection is finite when {lean}`A` is of finite type over an invariant base
+{lean}`R`. -/
 theorem isFinite_projection_of_finiteType (R : Type w) [CommSemiring R] [Algebra R A]
     [SMulCommClass G R A] [Algebra.FiniteType R A] : IsFinite (projection A G) := by
   let : Algebra.FiniteType (FixedPoints.subring A G) A :=
@@ -106,9 +113,9 @@ theorem projection_eq_iff_exists_smul (x y : PrimeSpectrum A) :
     simpa only [hg, PrimeSpectrum.asIdeal_smul] using
       (Ideal.under_smul (FixedPoints.subring A G) x.asIdeal g).symm
 
-/-- **Points of the affine invariant quotient are orbits.** Two morphisms from the spectrum of a
-domain to `Spec A` with the same image in the quotient differ by the action of an element of
-`G`. -/
+/-- *Points of the affine invariant quotient are orbits.* Two morphisms from the spectrum of a
+domain to $`\operatorname{Spec} A` with the same image in the quotient differ by the action of an
+element of {lean}`G`. -/
 theorem exists_comp_specComap_eq {K : Type u} [CommRing K] [IsDomain K]
     {x₁ x₂ : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of A)}
     (h : x₁ ≫ projection A G = x₂ ≫ projection A G) :

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.RationalPoint.Frobenius
 public import TauCeti.RingTheory.PowerSeries.EulerTransform
 public import TauCeti.RingTheory.PowerSeries.Log.Basic
 
+set_option doc.verso true
+
 /-!
 # Point-count zeta series and integral Euler products
 
@@ -19,10 +21,13 @@ uses the Euler transform on integral power series.
 
 ## References
 
-* [P. Deligne, *La conjecture de Weil. I*](https://www.numdam.org/item/PMIHES_1974__43__273_0/),
+* [P. Deligne, _La conjecture de Weil. I_](https://www.numdam.org/item/PMIHES_1974__43__273_0/),
   Publ. Math. IHÉS 43 (1974), (1.1.2), (1.4.1), and (1.5.2).
-* AxiomMath, *Weil*, `Weil/AlgebraicGeometry/EtaleCohomology/Trace/ZetaEulerProduct.lean`,
-  commit `27cdb2049be62ee2911429b47f54774078450e32`.
+* AxiomMath, _Weil_,
+  [Weil/AlgebraicGeometry/EtaleCohomology/Trace/ZetaEulerProduct.lean][Weil-ZetaEulerProduct],
+  commit 27cdb2049be62ee2911429b47f54774078450e32.
+
+[Weil-ZetaEulerProduct]: https://github.com/AxiomMath/Weil/blob/27cdb2049be62ee2911429b47f54774078450e32/Weil/AlgebraicGeometry/EtaleCohomology/Trace/ZetaEulerProduct.lean
 -/
 
 public section
@@ -36,10 +41,10 @@ universe u
 
 variable {k : Type u} [Field k] {Y : Scheme.{u}} (a : Y ⟶ Spec (.of k))
 
-/-- The formal exponential of the point-count series with coefficient `a.pointCount n / n` in
-positive degree `n` and constant coefficient zero. For a finite-type scheme over a finite field
-this is the Hasse–Weil zeta series. Over an infinite field `k`, `pointCount` gives the same number
-of `k`-valued points at every degree. -/
+/-- The formal exponential of the point-count series with coefficient {lean}`a.pointCount` applied
+to $`n`, divided by $`n`, in positive degree $`n` and constant coefficient zero. For a finite-type
+scheme over a finite field this is the Hasse–Weil zeta series. Over an infinite field {lean}`k`,
+{name}`pointCount` gives the same number of {lean}`k`-valued points at every degree. -/
 noncomputable def pointCountZetaSeries : ℚ⟦X⟧ :=
   (exp ℚ).subst (PowerSeries.mk fun n : ℕ ↦ (n : ℚ)⁻¹ • (a.pointCount n : ℚ))
 
@@ -60,15 +65,15 @@ theorem pointCountZetaSeries_def : a.pointCountZetaSeries =
   rw [pointCountZetaSeries_def]
   exact logOf_subst_exp (by simp)
 
-/-- The logarithmic derivative of the point-count zeta series has coefficient `a.pointCount (n + 1)`
-in degree `n`. -/
+/-- The logarithmic derivative of the point-count zeta series has coefficient {lean}`a.pointCount`
+applied to $`n + 1` in degree $`n`. -/
 theorem derivative_pointCountZetaSeries : d⁄dX a.pointCountZetaSeries =
     (PowerSeries.mk fun n : ℕ ↦ (a.pointCount (n + 1) : ℚ)) * a.pointCountZetaSeries :=
   ((logOf_eq_mk_iff a.constantCoeff_pointCountZetaSeries fun n ↦ (a.pointCount n : ℚ)).mp
     a.logOf_pointCountZetaSeries).symm
 
 /-- Given the closed-point divisor-sum comparison, the point-count zeta series is the image of
-any integral Euler product with those exponents under `ℤ → ℚ`. -/
+any integral Euler product with those exponents under $`\mathbb{Z} \to \mathbb{Q}`. -/
 theorem pointCountZetaSeries_eq_map_of_hasProd {e : ℕ → ℤ} {F : ℤ⟦X⟧}
     (hprod : HasProd (fun r : ℕ+ ↦ expand r r.ne_zero ↑(invOneSubPow ℤ 1 ^ e r)) F)
     (hcount : ∀ n : ℕ, n ≠ 0 → ∑ d ∈ n.divisors, (d : ℤ) * e d = (a.pointCount n : ℤ)) :
@@ -76,8 +81,8 @@ theorem pointCountZetaSeries_eq_map_of_hasProd {e : ℕ → ℤ} {F : ℤ⟦X⟧
   rw [pointCountZetaSeries_def]
   simpa only [Int.cast_natCast] using subst_exp_eq_map_of_hasProd hprod hcount
 
-/-- The `n`-th coefficient of the point-count zeta series agrees with the rationalized
-partial Euler product through degree `n`, given the divisor-sum formula for point counts. -/
+/-- The {lean}`n`-th coefficient of the point-count zeta series agrees with the rationalized
+partial Euler product through degree {lean}`n`, given the divisor-sum formula for point counts. -/
 theorem coeff_pointCountZetaSeries_eq_coeff_map_prod {e : ℕ → ℤ}
     (hcount : ∀ n : ℕ, n ≠ 0 → ∑ d ∈ n.divisors, (d : ℤ) * e d = (a.pointCount n : ℤ))
     (n : ℕ) : coeff n a.pointCountZetaSeries =

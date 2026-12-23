@@ -7,11 +7,13 @@ module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Krull dimension of projective space over a field
 
-If a vector space `M` over `k` has dimension `n + 1`, the projective spectrum of its symmetric
-algebra has Krull dimension at most `n`.
+If a vector space $`M` over $`k` has dimension $`n + 1`, the projective spectrum of its symmetric
+algebra has Krull dimension at most $`n`.
 -/
 
 public section
@@ -22,7 +24,8 @@ universe u
 
 namespace TauCeti.SymmetricAlgebra
 
-/-- If `M` has dimension `n + 1` over `k`, then `Proj (Sym M)` has Krull dimension at most `n`. -/
+/-- If {lean}`M` has dimension $`n + 1` over {lean}`k`, then
+$`\operatorname{Proj}(\operatorname{Sym} M)` has Krull dimension at most {lean}`n`. -/
 theorem topologicalKrullDim_proj_le_of_finrank_eq_succ {k M : Type u} [Field k]
     [AddCommMonoid M] [Module k M] {n : ℕ} (h : Module.finrank k M = n + 1) :
     topologicalKrullDim (Proj (homogeneousSubmodule k M)) ≤ (n : ℕ) := by

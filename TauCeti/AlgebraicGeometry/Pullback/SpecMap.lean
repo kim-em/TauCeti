@@ -9,52 +9,64 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.Algebra.Polynomial.AlgebraMap
 import Mathlib.RingTheory.PolynomialAlgebra
 import Mathlib.RingTheory.TensorProduct.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pullback of schemes along `Spec.map`
+# Pullback of schemes along {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map`
 
-Mathlib's `CategoryTheory.Over.pullbackId` and `CategoryTheory.Over.pullbackComp` compare the
-pullback functors on `Over` categories along an identity morphism and along a composite. This
-file reads those comparisons through `Spec`: `Spec.map` takes an identity ring map to an
-identity morphism of schemes and a composite `f ≫ g` to `Spec.map g ≫ Spec.map f`, so pullback
-along `Spec.map (𝟙 R)` is the identity functor on schemes over `Spec R`, and pullback along
-`Spec.map (f ≫ g)` is the composite of pullback along `Spec.map f` with pullback along
-`Spec.map g`.
+Mathlib's {name}`CategoryTheory.Over.pullbackId` and {name}`CategoryTheory.Over.pullbackComp`
+compare the pullback functors on {name (full := CategoryTheory.Over)}`Over` categories along an
+identity morphism and along a composite. This file reads those comparisons through
+$`\operatorname{Spec}`: {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map` takes an
+identity ring map to an identity morphism of schemes and a composite $`f \gg g` to
+$`\operatorname{Spec}(g) \gg \operatorname{Spec}(f)`, so pullback along
+$`\operatorname{Spec}(\mathbb{1}_R)` is the identity functor on schemes over
+$`\operatorname{Spec} R`, and pullback along $`\operatorname{Spec}(f \gg g)` is the composite of
+pullback along {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map f` with pullback along
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map g`.
 
 These two comparisons mention neither affineness nor group objects: they are statements about
 arbitrary schemes over an affine base, and they are the underlying comparisons of the base-change
 functors on affine group schemes in
-`TauCeti/AlgebraicGeometry/AffineGroupScheme/BaseChange/Basic.lean`.
+{module -checked}`TauCeti.AlgebraicGeometry.AffineGroupScheme.BaseChange.Basic`.
 
-The same pullback along `Spec.map` of a ring map `k → K` carries affine charts: if `Spec A` is an
-open subscheme of `X` over `Spec k`, then `Spec (A ⊗[k] K)` is an open subscheme of the base
-change `X ×_k Spec K`, over `Spec K`.
+The same pullback along {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`Spec.map` of a ring map
+$`k \to K` carries affine charts: if $`\operatorname{Spec} A` is an open subscheme of $`X` over
+$`\operatorname{Spec} k`, then $`\operatorname{Spec} (A \otimes_{k} K)` is an open subscheme of the
+base change $`X \times_{k} \operatorname{Spec} K`, over $`\operatorname{Spec} K`.
 
-Extension of coefficients `R[X] → S[X]` along an `R`-algebra `S` is a pushout of commutative
-rings, so `Spec S[X]` is the base change `Spec R[X] ×_{Spec R} Spec S` of the affine line.
+Extension of coefficients $`R[X] \to S[X]` along an $`R`-algebra $`S` is a pushout of commutative
+rings, so $`\operatorname{Spec} S[X]` is the base change
+$`\operatorname{Spec} R[X] \times_{\operatorname{Spec} R} \operatorname{Spec} S` of the affine line.
 
-A split scheme `Spec (ι → L)` stays split after base change to a commutative `L`-algebra `F`,
-with model `Spec (ι → F)` and compatibility with both pullback projections.
+A split scheme $`\operatorname{Spec} (\iota \to L)` stays split after base change to a commutative
+$`L`-algebra $`F`, with model $`\operatorname{Spec} (\iota \to F)` and compatibility with both
+pullback projections.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Over.pullbackSpecMapId`: pullback along `Spec.map (𝟙 R)` is the
-  identity functor.
-* `TauCeti.AlgebraicGeometry.Over.pullbackSpecMapComp`: pullback along `Spec.map (f ≫ g)` is a
-  composite of pullbacks.
-* `TauCeti.AlgebraicGeometry.exists_isOpenImmersion_tensorProduct_of_isPullback`: the base change
-  of an affine chart is an affine chart of the base change.
-* `TauCeti.AlgebraicGeometry.isPullback_SpecMap_polynomial`: `Spec S[X]` is the base change of
-  `Spec R[X]` along `Spec S ⟶ Spec R`.
-* `TauCeti.AlgebraicGeometry.overSpecIsoOfAlgEquiv`: an `R`-algebra isomorphism identifies the
-  spectra over `Spec R`.
-* `TauCeti.AlgebraicGeometry.pullbackSpecIsoOfAlgEquiv`: an algebra equivalence
+* {forward}`TauCeti.AlgebraicGeometry.Over.pullbackSpecMapId`: pullback along
+  $`\operatorname{Spec}(\mathbb{1}_R)` is the identity functor.
+* {forward}`TauCeti.AlgebraicGeometry.Over.pullbackSpecMapComp`: pullback along
+  $`\operatorname{Spec}(f \gg g)` is a composite of pullbacks.
+* {forward}`TauCeti.AlgebraicGeometry.exists_isOpenImmersion_tensorProduct_of_isPullback`: the base
+  change of an affine chart is an affine chart of the base change.
+* {forward}`TauCeti.AlgebraicGeometry.isPullback_SpecMap_polynomial`: $`\operatorname{Spec} S[X]` is
+  the base change of $`\operatorname{Spec} R[X]` along
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.overSpecIsoOfAlgEquiv`: an $`R`-algebra isomorphism identifies
+  the spectra over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.pullbackSpecIsoOfAlgEquiv`: an algebra equivalence
   identifies an affine base change over its new base.
-* `CategoryTheory.IsPullback.exists_split`: a scheme split over a commutative ring stays split
-  after affine base change, with the same finite index type.
-* `TauCeti.AlgebraicGeometry.tensorProductChart`: affine charts `Spec A ⟶ X` and `Spec B ⟶ Y`
-  over an affine chart `Spec C ⟶ Z` give an affine chart `Spec (A ⊗[C] B)` of a fibre product of
-  `X ⟶ Z ⟵ Y`.
+* {forward}`CategoryTheory.IsPullback.exists_split`: a scheme split over a commutative ring stays
+  split after affine base change, with the same finite index type.
+* {forward}`TauCeti.AlgebraicGeometry.tensorProductChart`: affine charts
+  $`\operatorname{Spec} A \longrightarrow X` and $`\operatorname{Spec} B \longrightarrow Y` over an
+  affine chart $`\operatorname{Spec} C \longrightarrow Z` give an affine chart
+  $`\operatorname{Spec} (A \otimes_{C} B)` of a fibre product of
+  $`X \longrightarrow Z \longleftarrow Y`.
 -/
 
 public section
@@ -70,21 +82,23 @@ universe u v
 
 variable {R S T : CommRingCat.{u}}
 
-/-- Pullback along `Spec.map (𝟙 R)` is the identity functor on schemes over `Spec R`. -/
+/-- Pullback along {lean}`Spec.map (𝟙 R)` is the identity functor on schemes over {lean}`Spec R`. -/
 noncomputable def Over.pullbackSpecMapId :
     Over.pullback (Spec.map (𝟙 R)) ≅ 𝟭 (Over (Spec R)) :=
   eqToIso (by simp only [Spec.map_id]) ≪≫ Over.pullbackId
 
-/-- Pullback along `Spec.map (f ≫ g)` is pullback along `Spec.map f` followed by pullback along
-`Spec.map g`. -/
+/-- Pullback along {lean}`Spec.map (f ≫ g)` is pullback along {lean}`Spec.map f` followed by
+pullback along {lean}`Spec.map g`. -/
 noncomputable def Over.pullbackSpecMapComp (f : R ⟶ S) (g : S ⟶ T) :
     Over.pullback (Spec.map (f ≫ g)) ≅
       Over.pullback (Spec.map f) ⋙ Over.pullback (Spec.map g) :=
   eqToIso (by simp only [Spec.map_comp]) ≪≫ Over.pullbackComp (Spec.map g) (Spec.map f)
 
-/-- **The base change of an affine chart is an affine chart of the base change.** Let
-`φ : Spec A ⟶ X` be an open immersion of schemes over `Spec k`, and let `Y = X ×_k Spec K` be a
-base change of `X`. Then `Spec (A ⊗[k] K)` is an open subscheme of `Y`, over `Spec K`. -/
+/-- *The base change of an affine chart is an affine chart of the base change.* Let
+$`\varphi : \operatorname{Spec} A \longrightarrow X` be an open immersion of schemes over
+$`\operatorname{Spec} k`, and let $`Y = X \times_{k} \operatorname{Spec} K` be a base change of
+{lean}`X`. Then $`\operatorname{Spec} (A \otimes_{k} K)` is an open subscheme of {lean}`Y`, over
+$`\operatorname{Spec} K`. -/
 theorem exists_isOpenImmersion_tensorProduct_of_isPullback {k A K : Type u} [CommRing k]
     [CommRing A] [CommRing K] [Algebra k A] [Algebra k K] {X Y : Scheme.{u}}
     {f : X ⟶ Spec (.of k)} {φ : Spec (.of A) ⟶ X} [IsOpenImmersion φ]
@@ -102,9 +116,12 @@ section Polynomial
 
 open scoped Polynomial
 
-/-- **Base change of the affine line**: for an `R`-algebra `S`, the square formed by extension of
-coefficients `Spec S[X] ⟶ Spec R[X]`, the structure morphisms and `Spec S ⟶ Spec R` is a
-pullback, that is, `Spec S[X] = Spec R[X] ×_{Spec R} Spec S`. -/
+/-- *Base change of the affine line*: for an {lean}`R`-algebra {lean}`S`, the square formed by
+extension of coefficients $`\operatorname{Spec} S[X] \longrightarrow \operatorname{Spec} R[X]`, the
+structure morphisms and $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is a
+pullback, that is,
+$`\operatorname{Spec} S[X] = \operatorname{Spec} R[X] \times_{\operatorname{Spec} R} \operatorname{Spec} S`.
+-/
 lemma isPullback_SpecMap_polynomial (R S : Type u) [CommRing R] [CommRing S] [Algebra R S] :
     IsPullback (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap R S))))
       (Spec.map (CommRingCat.ofHom (algebraMap S S[X])))
@@ -128,8 +145,8 @@ theorem SpecMap_polynomial_comp_algebraMap {R S : Type u} [CommRing R] [CommRing
 
 end Polynomial
 
-/-- An `R`-algebra isomorphism `B ≃ₐ[R] C` identifies `Spec B` with `Spec C` as schemes over
-`Spec R`. -/
+/-- An {lean}`R`-algebra isomorphism {lean}`B ≃ₐ[R] C` identifies $`\operatorname{Spec} B` with
+$`\operatorname{Spec} C` as schemes over $`\operatorname{Spec} R`. -/
 noncomputable def overSpecIsoOfAlgEquiv {R B C : Type u} [CommRing R] [CommRing B] [CommRing C]
     [Algebra R B] [Algebra R C] (e : B ≃ₐ[R] C) :
     Over.mk (Spec.algebraMap R B) ≅ Over.mk (Spec.algebraMap R C) :=
@@ -141,7 +158,7 @@ noncomputable def overSpecIsoOfAlgEquiv {R B C : Type u} [CommRing R] [CommRing 
     ext r
     exact e.symm.commutes r)
 
-/-- The underlying map of `overSpecIsoOfAlgEquiv e` is the spectrum map of `e.symm`. -/
+/-- The underlying map of {lean}`overSpecIsoOfAlgEquiv e` is the spectrum map of {lean}`e.symm`. -/
 @[simp]
 theorem overSpecIsoOfAlgEquiv_hom_left {R B C : Type u} [CommRing R] [CommRing B] [CommRing C]
     [Algebra R B] [Algebra R C] (e : B ≃ₐ[R] C) :
@@ -181,10 +198,13 @@ theorem pullbackSpecIsoOfAlgEquiv_hom_left (R B T C : Type u)
         (pullbackSpecIso R T B).hom ≫ Spec.map (CommRingCat.ofHom e.symm.toRingHom) :=
   (rfl)
 
-/-- **A split scheme stays split after base change.** If `s : S ⟶ Spec L` is identified with
-`Spec (ι → L) ⟶ Spec L`, then every base change `s' : S' ⟶ Spec F` of `s` along
-`Spec F ⟶ Spec L` is identified with `Spec (ι → F) ⟶ Spec F`, compatibly with the projection
-to `S`. -/
+/-- *A split scheme stays split after base change.* If
+$`s : S \longrightarrow \operatorname{Spec} L` is identified with
+$`\operatorname{Spec} (\iota \to L) \longrightarrow \operatorname{Spec} L`, then every base change
+$`s' : S' \longrightarrow \operatorname{Spec} F` of {lean}`s` along
+$`\operatorname{Spec} F \longrightarrow \operatorname{Spec} L` is identified with
+$`\operatorname{Spec} (\iota \to F) \longrightarrow \operatorname{Spec} F`, compatibly with the
+projection to {lean}`S`. -/
 theorem _root_.CategoryTheory.IsPullback.exists_split {L F : Type (max u v)}
     [CommRing L] [CommRing F] [Algebra L F] {ι : Type v} [Finite ι]
     {S S' : Scheme.{max u v}} {s : S ⟶ Spec (.of L)} {s' : S' ⟶ Spec (.of F)} {p : S' ⟶ S}
@@ -227,8 +247,10 @@ variable {X Y Z P : Scheme.{u}} {g₁ : X ⟶ Z} {g₂ : Y ⟶ Z} {p₁ : P ⟶ 
   (hA : Spec.map (CommRingCat.ofHom (algebraMap C A)) ≫ iC = iA ≫ g₁)
   (hB : Spec.map (CommRingCat.ofHom (algebraMap C B)) ≫ iC = iB ≫ g₂)
 
-/-- The affine chart `Spec (A ⊗[C] B) ⟶ P` of a fibre product `P` of `X ⟶ Z ⟵ Y`, built from
-affine charts `Spec A ⟶ X` and `Spec B ⟶ Y` lying over an affine chart `Spec C ⟶ Z`. -/
+/-- The affine chart $`\operatorname{Spec} (A \otimes_{C} B) \longrightarrow P` of a fibre product
+{lean}`P` of $`X \longrightarrow Z \longleftarrow Y`, built from affine charts
+$`\operatorname{Spec} A \longrightarrow X` and $`\operatorname{Spec} B \longrightarrow Y` lying over
+an affine chart $`\operatorname{Spec} C \longrightarrow Z`. -/
 noncomputable def tensorProductChart : Spec (.of (A ⊗[C] B)) ⟶ P :=
   (pullbackSpecIso C A B).inv ≫ pullback.map _ _ _ _ iA iB iC hA hB ≫ hP.isoPullback.inv
 
@@ -238,13 +260,15 @@ instance [IsOpenImmersion iA] [IsOpenImmersion iB] [IsOpenImmersion iC] :
   unfold tensorProductChart
   infer_instance
 
-/-- The first projection of the tensor-product chart is the chart of `X` on the left factor. -/
+/-- The first projection of the tensor-product chart is the chart of {lean}`X` on the left factor.
+-/
 @[reassoc (attr := simp)]
 theorem tensorProductChart_fst : tensorProductChart hP hA hB ≫ p₁ =
     Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) ≫ iA := by
   simp [tensorProductChart]
 
-/-- The second projection of the tensor-product chart is the chart of `Y` on the right factor. -/
+/-- The second projection of the tensor-product chart is the chart of {lean}`Y` on the right factor.
+-/
 @[reassoc (attr := simp)]
 theorem tensorProductChart_snd : tensorProductChart hP hA hB ≫ p₂ = Spec.map (CommRingCat.ofHom
     (Algebra.TensorProduct.includeRight (R := C) (A := A) (B := B)).toRingHom) ≫ iB := by

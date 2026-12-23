@@ -11,10 +11,12 @@ public import TauCeti.RingTheory.AdjoinRoot.StandardTameCover.Basic
 import Mathlib.AlgebraicGeometry.Morphisms.Flat
 import TauCeti.RingTheory.AdjoinRoot.Basic
 
+set_option doc.verso true
+
 /-!
 # The root of a power polynomial on its spectrum
 
-The standard root algebra extracts an `n`-th root of a unit on its spectrum. This is the affine
+The standard root algebra extracts an $`n`-th root of a unit on its spectrum. This is the affine
 computation shared by the étale and fppf Kummer sequences.
 -/
 
@@ -40,7 +42,7 @@ theorem surjective_specMap_standardTameCover (R : CommRingCat.{u}) (t : R) {n : 
     exact ((flat_and_surjective_SpecMap_iff _).2
       (RingHom.faithfullyFlat_algebraMap_iff.2 inferInstance)).2
 
-/-- The image of the given unit on the spectrum of the root algebra has an `n`-th root in
+/-- The image of the given unit on the spectrum of the root algebra has an {lean}`n`-th root in
 the global units. In degree zero the defining relation makes the image equal to one. -/
 theorem exists_pow_eq_specMap_standardTameCover {R : CommRingCat.{u}} (t : Rˣ) (n : ℕ) :
     ∃ v : Γ(Spec (CommRingCat.of (standardTameCover R (t : R) n)), ⊤)ˣ,

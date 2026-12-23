@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Basic
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Monoid
 public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Additivity of the Abel map
 
@@ -17,8 +19,8 @@ of the sum is the tensor product of the individual ideal sheaves, so the Abel ma
 sum to the product of their classes in the relative Picard presheaf. This identifies the
 group law that the Abel maps from symmetric powers must respect.
 
-The construction follows Kleiman, *The Picard scheme*, Section 9.3, and the Stacks Project,
-*Divisors*, Section "Effective Cartier divisors".
+The construction follows Kleiman, _The Picard scheme_, Section 9.3, and the Stacks Project,
+_Divisors_, Section "Effective Cartier divisors".
 -/
 
 public section

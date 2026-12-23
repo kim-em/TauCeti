@@ -8,22 +8,25 @@ module
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.RingTheory.LocalProperties.IntegrallyClosed
 public import TauCeti.RingTheory.Japanese
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrally closed sections of affine opens
 
-If the ring of sections over an affine open `V` is a domain, it is integrally closed exactly
-when the local rings at the points of `V` are: these local rings are its localizations at primes,
+If the ring of sections over an affine open $`V` is a domain, it is integrally closed exactly
+when the local rings at the points of $`V` are: these local rings are its localizations at primes,
 and integral closedness of a domain can be checked at its maximal ideals.
 
 ## Main results
 
-* `AlgebraicGeometry.IsAffineOpen.isDomain_and_isIntegrallyClosed_stalk_iff`: normality of a
-  stalk is equivalent to normality of the corresponding localization of affine sections.
-* `AlgebraicGeometry.IsAffineOpen.isIntegrallyClosed_iff_forall_stalk`: a domain of sections
-  over an affine open is integrally closed iff its local rings are.
-* `AlgebraicGeometry.Scheme.Hom.isDomain_stalk_of_isOpenImmersion` and
-  `AlgebraicGeometry.Scheme.Hom.isDomain_and_isIntegrallyClosed_stalk_iff_of_isOpenImmersion`:
+* {forward}`AlgebraicGeometry.IsAffineOpen.isDomain_and_isIntegrallyClosed_stalk_iff`: normality of
+  a stalk is equivalent to normality of the corresponding localization of affine sections.
+* {forward}`AlgebraicGeometry.IsAffineOpen.isIntegrallyClosed_iff_forall_stalk`: a domain of
+  sections over an affine open is integrally closed iff its local rings are.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isDomain_stalk_of_isOpenImmersion` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isDomain_and_isIntegrallyClosed_stalk_iff_of_isOpenImmersion`:
   open immersions preserve the domain and integral-closure conditions on stalks.
 -/
 
@@ -67,8 +70,8 @@ theorem IsAffineOpen.isDomain_and_isIntegrallyClosed_stalk_iff {V : T.Opens}
   exact and_congr e.toMulEquiv.isDomain_iff
     ⟨fun _ ↦ .of_equiv e.toRingEquiv, fun _ ↦ .of_equiv e.symm.toRingEquiv⟩
 
-/-- The domain of sections over an affine open `V` is integrally closed exactly when the local
-rings at the points of `V` are: these local rings are its localizations at primes, and its
+/-- The domain of sections over an affine open {lean}`V` is integrally closed exactly when the local
+rings at the points of {lean}`V` are: these local rings are its localizations at primes, and its
 localizations at maximal ideals are among them. -/
 theorem IsAffineOpen.isIntegrallyClosed_iff_forall_stalk {V : T.Opens} [IsDomain Γ(T, V)]
     (hV : IsAffineOpen V) :

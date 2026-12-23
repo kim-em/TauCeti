@@ -8,43 +8,53 @@ module
 public import TauCeti.AlgebraicGeometry.Fibers
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Cover.Action
 public import TauCeti.FieldTheory.Galois.AbsoluteGaloisGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Galois action on the étale cohomology of a scalar extension
 
-Let `X` be a scheme over a commutative ring `R`, `Ω` an `R`-algebra and
-`X_Ω = X ×_{Spec R} Spec Ω` the scalar extension (`TauCeti.genericFiber R Ω`), with projection
-`pr : X_Ω ⟶ X`. An `R`-algebra automorphism `σ` of `Ω` gives the automorphism
-`σ_X = id_X × Spec σ` of `X_Ω` over `X` (`TauCeti.genericFiberAut`), and hence, for an abelian
-sheaf `F` on the small étale site of `X`, the automorphism `ρ(σ) := (σ_X)^♮` of
-`Hⁿ(X_Ω, pr⁻¹ F)`: pull back along `σ_X`, then identify `σ_X⁻¹ pr⁻¹ F` with `pr⁻¹ F`
-(`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverAction`).
+Let $`X` be a scheme over a commutative ring $`R`, $`\Omega` an $`R`-algebra and
+$`X_{\Omega} = X \times_{\operatorname{Spec} R} \operatorname{Spec} \Omega` the scalar extension
+({name}`TauCeti.genericFiber` applied to R and Ω), with projection
+$`pr : X_{\Omega} \longrightarrow X`. An $`R`-algebra automorphism $`\sigma` of $`\Omega` gives the
+automorphism $`\sigma_X = id_X \times \operatorname{Spec} \sigma` of $`X_{\Omega}` over $`X`
+({name}`TauCeti.genericFiberAut`), and hence, for an abelian sheaf $`F` on the small étale site of
+$`X`, the automorphism $`\rho(\sigma) := (\sigma_X)^\natural` of $`H^n(X_{\Omega}, pr^{-1} F)`: pull
+back along $`\sigma_X`, then identify $`\sigma_X^{-1} pr^{-1} F` with $`pr^{-1} F`
+({name}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverAction`).
 
-Both `σ ↦ σ_X` and `a ↦ a^♮` reverse composition, `(στ)_X = τ_X ∘ σ_X` and
-`(a ∘ b)^♮ = b^♮ ∘ a^♮`, so `ρ(στ) = ρ(σ) ρ(τ)`: `ρ` is a left action of `Aut_R(Ω)` on
-`Hⁿ(X_Ω, pr⁻¹ F)` by additive automorphisms, natural in `F` and compatible with the connecting
-homomorphisms of short exact sequences of sheaves on `X`.
+Both $`\sigma \mapsto \sigma_X` and $`a \mapsto a^\natural` reverse composition,
+$`(\sigma\tau)_X = \tau_X \circ \sigma_X` and $`(a \circ b)^\natural = b^\natural \circ a^\natural`,
+so $`\rho(\sigma\tau) = \rho(\sigma) \rho(\tau)`: $`\rho` is a left action of
+$`\operatorname{Aut}_R(\Omega)` on $`H^n(X_{\Omega}, pr^{-1} F)` by additive automorphisms, natural
+in $`F` and compatible with the connecting homomorphisms of short exact sequences of sheaves on
+$`X`.
 
-For a field `k` and `Ω = k^sep = SeparableClosure k`, composing with restriction from the absolute
-Galois group `G_k = Field.absoluteGaloisGroup k` gives the Galois action of `G_k` on the étale
-cohomology `Hⁿ(X_{k^sep}, pr⁻¹ F)` of the base change of a `k`-scheme to `k^sep`. For
-`Ω = AlgebraicClosure k` the group `Aut_k(Ω)` is `G_k` itself, and the same construction acts on
-the étale cohomology of the base change of `X` to an algebraic closure of `k`.
+For a field $`k` and $`\Omega = k^{sep}` = {name}`SeparableClosure` $`k`, composing with restriction
+from the absolute Galois group $`G_k` = {name}`Field.absoluteGaloisGroup` $`k` gives the Galois
+action of $`G_k` on the étale cohomology $`H^n(X_{k^{sep}}, pr^{-1} F)` of the base change of a
+$`k`-scheme to $`k^{sep}`. For $`\Omega` = {name}`AlgebraicClosure` $`k` the group
+$`\operatorname{Aut}_k(\Omega)` is $`G_k` itself, and the same construction acts on the étale
+cohomology of the base change of $`X` to an algebraic closure of $`k`.
 
 ## Main declarations
 
-* `TauCeti.smallEtaleGaloisAction R Ω toBase F n`: the left action
-  `Aut_R(Ω) →* AddMonoid.End (Hⁿ(X_Ω, pr⁻¹ F))`, `σ ↦ (σ_X)^♮`.
-* `TauCeti.smallEtaleGaloisAction_naturality`, `TauCeti.smallEtaleGaloisAction_δ`: naturality in
-  the coefficient sheaf and compatibility with connecting homomorphisms.
-* `TauCeti.smallEtaleAbsoluteGaloisAction k toBase F n`: the action of
-  `Field.absoluteGaloisGroup k` on `Hⁿ(X_{k^sep}, pr⁻¹ F)` through restriction to `k^sep`.
+* {forward}`TauCeti.smallEtaleGaloisAction` applied to R, Ω, toBase, F and n: the left action the
+  monoid homomorphism from $`\operatorname{Aut}_R(\Omega)` to {name}`AddMonoid.End` of
+  $`H^n(X_{\Omega}, pr^{-1} F)`, $`\sigma \mapsto (\sigma_X)^\natural`.
+* {forward}`TauCeti.smallEtaleGaloisAction_naturality`, {forward}`TauCeti.smallEtaleGaloisAction_δ`:
+  naturality in the coefficient sheaf and compatibility with connecting homomorphisms.
+* {forward}`TauCeti.smallEtaleAbsoluteGaloisAction` applied to k, toBase, F and n: the action of
+  {name}`Field.absoluteGaloisGroup` k on $`H^n(X_{k^{sep}}, pr^{-1} F)`
+  through restriction to $`k^{sep}`.
 
 ## References
 
-* A. J. de Jong and M. van der Put, *Étale cohomology of rigid analytic spaces*, Documenta Math.
+* A. J. de Jong and M. van der Put, _Étale cohomology of rigid analytic spaces_, Documenta Math.
   1 (1996), §3.6.
-* J. S. Milne, *Lectures on Étale Cohomology*, Theorem 14.9 and Remark 14.10.
+* J. S. Milne, _Lectures on Étale Cohomology_, Theorem 14.9 and Remark 14.10.
 * The Stacks Project, Tag 03QW.
 -/
 
@@ -65,18 +75,22 @@ variable {X : Scheme.{u}} (toBase : X ⟶ Spec (.of R))
 variable [HasExt.{w} (Sheaf ((genericFiber R Ω toBase).left.smallEtaleTopology) AddCommGrpCat.{u})]
 variable (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
 
-/-- **The Galois action on the étale cohomology of a scalar extension.** For a scheme `X` over `R`,
-an `R`-algebra `Ω` and an abelian sheaf `F` on the small étale site of `X`, the left action of the
-`R`-algebra automorphisms of `Ω` on `Hⁿ(X_Ω, pr⁻¹ F)`, where `pr : X_Ω ⟶ X` is the projection of
-the scalar extension: `σ` acts by `(σ_X)^♮`, the pullback along `σ_X = id_X × Spec σ` followed by
-the identification `σ_X⁻¹ pr⁻¹ F ≅ pr⁻¹ F`. It is a homomorphism, `ρ(στ) = ρ(σ) ρ(τ)`, because
-`σ ↦ σ_X` and `a ↦ a^♮` both reverse composition. -/
+/-- *The Galois action on the étale cohomology of a scalar extension.* For a scheme {lean}`X` over
+{lean}`R`, an {lean}`R`-algebra {lean}`Ω` and an abelian sheaf {lean}`F` on the small étale site of
+{lean}`X`, the left action of the {lean}`R`-algebra automorphisms of {lean}`Ω` on
+$`H^n(X_{\Omega}, pr^{-1} F)`, where $`pr : X_{\Omega} \longrightarrow X` is the projection of the
+scalar extension: $`\sigma` acts by $`(\sigma_X)^\natural`, the pullback along
+$`\sigma_X = id_X \times \operatorname{Spec} \sigma` followed by the identification
+$`\sigma_X^{-1} pr^{-1} F \cong pr^{-1} F`. It is a homomorphism,
+$`\rho(\sigma\tau) = \rho(\sigma) \rho(\tau)`, because $`\sigma \mapsto \sigma_X` and
+$`a \mapsto a^\natural` both reverse composition. -/
 def smallEtaleGaloisAction (n : ℕ) :
     (Ω ≃ₐ[R] Ω) →* AddMonoid.End
       (Sheaf.H (((genericFiberι R Ω toBase).smallEtalePullback AddCommGrpCat.{u}).obj F) n) :=
   ((genericFiberι R Ω toBase).smallEtaleCoverActionHom F n).comp (genericFiberAut R Ω toBase)
 
-/-- `σ` acts by the cover action `(σ_X)^♮` of `σ_X = genericFiberMap R σ toBase`. -/
+/-- {lean}`σ` acts by the cover action $`(\sigma_X)^\natural` of $`\sigma_X` =
+{lean}`genericFiberMap R (σ : Ω →ₐ[R] Ω) toBase`. -/
 lemma smallEtaleGaloisAction_apply {n : ℕ} (σ : Ω ≃ₐ[R] Ω)
     (x : Sheaf.H (((genericFiberι R Ω toBase).smallEtalePullback AddCommGrpCat.{u}).obj F) n) :
     smallEtaleGaloisAction R Ω toBase F n σ x =
@@ -84,7 +98,7 @@ lemma smallEtaleGaloisAction_apply {n : ℕ} (σ : Ω ≃ₐ[R] Ω)
         (genericFiberMap_genericFiberι R _ toBase) F n x := by
   simp [smallEtaleGaloisAction]
 
-/-- The Galois action is natural in the coefficient sheaf on `X`. -/
+/-- The Galois action is natural in the coefficient sheaf on {lean}`X`. -/
 theorem smallEtaleGaloisAction_naturality (σ : Ω ≃ₐ[R] Ω)
     {F₁ F₂ : Sheaf X.smallEtaleTopology AddCommGrpCat.{u}} (f : F₁ ⟶ F₂) {n : ℕ}
     (x : Sheaf.H (((genericFiberι R Ω toBase).smallEtalePullback AddCommGrpCat.{u}).obj F₁) n) :
@@ -97,7 +111,7 @@ theorem smallEtaleGaloisAction_naturality (σ : Ω ≃ₐ[R] Ω)
   exact Scheme.Hom.smallEtaleCoverAction_naturality _ _ _ f x
 
 /-- The Galois action commutes with the connecting homomorphisms of a short exact sequence of
-abelian sheaves on `X`, pulled back to `X_Ω`. -/
+abelian sheaves on {lean}`X`, pulled back to $`X_{\Omega}`. -/
 theorem smallEtaleGaloisAction_δ (σ : Ω ≃ₐ[R] Ω)
     {S : ShortComplex (Sheaf X.smallEtaleTopology AddCommGrpCat.{u})} (hS : S.ShortExact)
     (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
@@ -120,11 +134,13 @@ variable [HasExt.{w}
   (Sheaf ((genericFiber k (SeparableClosure k) toBase).left.smallEtaleTopology) AddCommGrpCat.{u})]
 variable (F : Sheaf X.smallEtaleTopology AddCommGrpCat.{u})
 
-/-- **The Galois action on the étale cohomology of `X_{k^sep}`.** For a scheme `X` over a
-field `k` and an abelian sheaf `F` on the small étale site of `X`, the left action of the absolute
-Galois group `G_k = Field.absoluteGaloisGroup k` on `Hⁿ(X_{k^sep}, pr⁻¹ F)`, where
-`X_{k^sep} = X ×_{Spec k} Spec k^sep` for the separable closure `k^sep = SeparableClosure k`:
-`σ` acts through its restriction `σ|_{k^sep}` by `ρ(σ) = (σ|_{k^sep})_X^♮`. -/
+/-- *The Galois action on the étale cohomology of $`X_{k^{sep}}`.* For a scheme {lean}`X` over a
+field {lean}`k` and an abelian sheaf {lean}`F` on the small étale site of {lean}`X`, the left action
+of the absolute Galois group $`G_k` = {name}`Field.absoluteGaloisGroup` $`k` on
+$`H^n(X_{k^{sep}}, pr^{-1} F)`, where
+$`X_{k^{sep}} = X \times_{\operatorname{Spec} k} \operatorname{Spec} k^{sep}` for the separable
+closure $`k^{sep}` = {lean}`SeparableClosure k`: $`\sigma` acts through its restriction
+$`\sigma|_{k^{sep}}` by $`\rho(\sigma) = (\sigma|_{k^{sep}})_X^\natural`. -/
 def smallEtaleAbsoluteGaloisAction (n : ℕ) :
     Field.absoluteGaloisGroup k →* AddMonoid.End
       (Sheaf.H (((genericFiberι k (SeparableClosure k) toBase).smallEtalePullback
@@ -132,7 +148,8 @@ def smallEtaleAbsoluteGaloisAction (n : ℕ) :
   (smallEtaleGaloisAction k (SeparableClosure k) toBase F n).comp
     (absoluteGaloisGroupRestrictEquiv k).toMonoidHom
 
-/-- `σ ∈ G_k` acts on `Hⁿ(X_{k^sep}, pr⁻¹ F)` as its restriction to `k^sep` does. -/
+/-- $`\sigma \in G_k` acts on $`H^n(X_{k^{sep}}, pr^{-1} F)` as its restriction to $`k^{sep}` does.
+-/
 lemma smallEtaleAbsoluteGaloisAction_apply {n : ℕ} (σ : Field.absoluteGaloisGroup k)
     (x : Sheaf.H (((genericFiberι k (SeparableClosure k) toBase).smallEtalePullback
       AddCommGrpCat.{u}).obj F) n) :

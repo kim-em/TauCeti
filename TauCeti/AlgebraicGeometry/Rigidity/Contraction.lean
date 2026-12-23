@@ -13,49 +13,55 @@ import TauCeti.AlgebraicGeometry.Morphisms.Finite.ContractedCurve
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
 import TauCeti.AlgebraicGeometry.Morphisms.Proper
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of contractions
 
-Let `f : X ⟶ Y` be a contraction, a proper morphism with `𝒪_Y ≅ f_* 𝒪_X`, of schemes over a
-base `S`, and let `g : X ⟶ Z` be a morphism over `S` to a scheme separated and locally of finite
-type over `S`. If `g` maps every integral curve contained in a fibre of `f` over a closed point of
-`Y` to a single point of `Z`, then `g` factors uniquely through `f`
-(`AlgebraicGeometry.Scheme.Hom.existsUnique_comp_eq_of_isContraction`). The test is on curves, not
-on whole fibres, and only the fibres over closed points of `Y` are tested. Consequently two
-contractions of `X` that contract each other's curves are isomorphic under `X`
-(`AlgebraicGeometry.Scheme.Hom.exists_iso_of_isContraction`).
+Let $`f : X \longrightarrow Y` be a contraction, a proper morphism with
+$`\mathcal{O}_Y \cong f_* \mathcal{O}_X`, of schemes over a base $`S`, and let
+$`g : X \longrightarrow Z` be a morphism over $`S` to a scheme separated and locally of finite type
+over $`S`. If $`g` maps every integral curve contained in a fibre of $`f` over a closed point of
+$`Y` to a single point of $`Z`, then $`g` factors uniquely through $`f`
+({forward}`AlgebraicGeometry.Scheme.Hom.existsUnique_comp_eq_of_isContraction`). The test is on
+curves, not on whole fibres, and only the fibres over closed points of $`Y` are tested. Consequently
+two contractions of $`X` that contract each other's curves are isomorphic under $`X`
+({forward}`AlgebraicGeometry.Scheme.Hom.exists_iso_of_isContraction`).
 
-The descended morphism is constructed from the scheme-theoretic image `Γ` of
-`(f, g) : X ⟶ Y ×_S Z`. Its projection `π : Γ ⟶ Y` is proper. If `π` had an infinite fibre over a
-closed point `y`, that fibre would contain an integral curve (by
-`AlgebraicGeometry.Scheme.Hom.exists_curve_in_fiber_of_not_isFinite`), and a curve in the fibre
-`X_y` maps onto it (`AlgebraicGeometry.Scheme.Hom.exists_isCurveOver_subscheme_of_surjective`).
-That curve is contracted by `g`, but the fibre of `Y ×_S Z` over `y` is locally quasi-finite
-over `Z` (`AlgebraicGeometry.Scheme.Hom.locallyQuasiFinite_fiberι_comp_pullbackSnd`), because the
-residue field `κ(y)` of a closed point is finite over that of its image in `S`. So the curve
+The descended morphism is constructed from the scheme-theoretic image $`\Gamma` of
+$`(f, g) : X \longrightarrow Y \times_S Z`. Its projection $`\pi : \Gamma \longrightarrow Y` is
+proper. If $`\pi` had an infinite fibre over a closed point $`y`, that fibre would contain an
+integral curve (by {name}`AlgebraicGeometry.Scheme.Hom.exists_curve_in_fiber_of_not_isFinite`), and
+a curve in the fibre $`X_y` maps onto it
+({name}`AlgebraicGeometry.Scheme.Hom.exists_isCurveOver_subscheme_of_surjective`). That curve is
+contracted by $`g`, but the fibre of $`Y \times_S Z` over $`y` is locally quasi-finite over $`Z`
+({name}`AlgebraicGeometry.Scheme.Hom.locallyQuasiFinite_fiberι_comp_pullbackSnd`), because the
+residue field $`\kappa(y)` of a closed point is finite over that of its image in $`S`. So the curve
 would map to finitely many points, which is impossible
-(`AlgebraicGeometry.Scheme.Hom.not_subsingleton_range_comp_of_locallyQuasiFinite`). Hence `π`
-is finite. Since `X ⟶ Γ` is injective on sections and the composite `X ⟶ Γ ⟶ Y` is `f`, the
-map `𝒪_Y ⟶ π_* 𝒪_Γ` is an isomorphism. So `π` is an affine contraction, hence an isomorphism
-(`TauCeti.AlgebraicGeometry.isContraction_iff_isIso`), and the factorization is
-`π⁻¹` followed by the projection to `Z`. Uniqueness holds because a contraction is an
-epimorphism.
+({name}`AlgebraicGeometry.Scheme.Hom.not_subsingleton_range_comp_of_locallyQuasiFinite`). Hence
+$`\pi` is finite. Since $`X \longrightarrow \Gamma` is injective on sections and the composite
+$`X \longrightarrow \Gamma \longrightarrow Y` is $`f`, the map
+$`\mathcal{O}_Y \longrightarrow \pi_* \mathcal{O}_\Gamma` is an isomorphism. So $`\pi` is an affine
+contraction, hence an isomorphism ({name}`TauCeti.AlgebraicGeometry.isContraction_iff_isIso`), and
+the factorization is $`\pi^{-1}` followed by the projection to $`Z`. Uniqueness holds because a
+contraction is an epimorphism.
 
-No Noetherian hypothesis on `S` and no connectedness of the fibres of `f` is used; `Y` is assumed
-quasi-compact, so that finiteness of `π` can be tested over closed points.
+No Noetherian hypothesis on $`S` and no connectedness of the fibres of $`f` is used; $`Y` is assumed
+quasi-compact, so that finiteness of $`\pi` can be tested over closed points.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.existsUnique_comp_eq_of_isContraction`: a morphism contracting
-  the curves in the closed fibres of a contraction factors uniquely through it.
-* `AlgebraicGeometry.Scheme.Hom.exists_iso_of_isContraction`: two contractions of `X`, separated
-  and locally of finite type over `S`, each contracting the curves in the closed fibres of the
-  other, are isomorphic under `X` and over `S`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.existsUnique_comp_eq_of_isContraction`: a morphism
+  contracting the curves in the closed fibres of a contraction factors uniquely through it.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_iso_of_isContraction`: two contractions of $`X`,
+  separated and locally of finite type over $`S`, each contracting the curves in the closed fibres
+  of the other, are isomorphic under $`X` and over $`S`.
 
 ## References
 
-* S. Schröer, *There is no Enriques surface over the integers*, Annals of Mathematics 197 (2023),
+* S. Schröer, _There is no Enriques surface over the integers_, Annals of Mathematics 197 (2023),
   proof of Theorem 1.3, for this rigidity property of contractions and its proof through the
   graph of the morphism.
 -/
@@ -72,8 +78,9 @@ variable {X Y Z S : Scheme.{u}}
 
 variable (f : X ⟶ Y) (p : Y ⟶ S) (q : Z ⟶ S) (g : X ⟶ Z)
 
-/-- The projection to `Y` of the scheme-theoretic image of `(f, g) : X ⟶ Y ×_S Z` is finite when
-`g` contracts the curves in the fibres of `f` over closed points. -/
+/-- The projection to {lean}`Y` of the scheme-theoretic image of
+$`(f, g) : X \longrightarrow Y \times_S Z` is finite when {lean}`g` contracts the curves in the
+fibres of {lean}`f` over closed points. -/
 private theorem isFinite_imageι_lift_comp_fst [IsProper f] [LocallyOfFiniteType p]
     [IsSeparated q] [LocallyOfFiniteType q] [CompactSpace Y] (hg : f ≫ p = g ≫ q)
     (H : ∀ y : Y, IsClosed ({y} : Set Y) → ∀ (C : Scheme.{u}) (i : C ⟶ f.fiber y),
@@ -129,10 +136,12 @@ private theorem isFinite_imageι_lift_comp_fst [IsProper f] [LocallyOfFiniteType
 
 namespace Scheme.Hom
 
-/-- **Rigidity of contractions.** Let `f : X ⟶ Y` be a contraction and `g : X ⟶ Z` a morphism,
-both over a base `S`, with `Y` quasi-compact and locally of finite type over `S` and `Z` separated
-and locally of finite type over `S`. If `g` maps every integral curve contained in a fibre of `f`
-over a closed point of `Y` to a single point of `Z`, then `g` factors uniquely through `f`. -/
+/-- *Rigidity of contractions.* Let $`f : X \longrightarrow Y` be a contraction and
+$`g : X \longrightarrow Z` a morphism, both over a base {lean}`S`, with {lean}`Y` quasi-compact and
+locally of finite type over {lean}`S` and {lean}`Z` separated and locally of finite type over
+{lean}`S`. If {lean}`g` maps every integral curve contained in a fibre of {lean}`f` over a closed
+point of {lean}`Y` to a single point of {lean}`Z`, then {lean}`g` factors uniquely through
+{lean}`f`. -/
 theorem existsUnique_comp_eq_of_isContraction [IsContraction f] [LocallyOfFiniteType p]
     [IsSeparated q] [LocallyOfFiniteType q] [CompactSpace Y] (hg : f ≫ p = g ≫ q)
     (H : ∀ y : Y, IsClosed ({y} : Set Y) → ∀ (C : Scheme.{u}) (i : C ⟶ f.fiber y),
@@ -165,9 +174,10 @@ theorem existsUnique_comp_eq_of_isContraction [IsContraction f] [LocallyOfFinite
   · rw [← cancel_epi f, hh, ← hφ]
     simp [φ]
 
-/-- Two contractions `f₁ : X ⟶ Y₁` and `f₂ : X ⟶ Y₂` over `S`, with `Y₁` and `Y₂` quasi-compact,
-separated and locally of finite type over `S`, are isomorphic under `X` and over `S` as soon as
-each maps every integral curve in a fibre of the other over a closed point to a single point. -/
+/-- Two contractions $`f_1 : X \longrightarrow Y_1` and $`f_2 : X \longrightarrow Y_2` over
+{lean}`S`, with {lean}`Y₁` and {lean}`Y₂` quasi-compact, separated and locally of finite type over
+{lean}`S`, are isomorphic under {lean}`X` and over {lean}`S` as soon as each maps every integral
+curve in a fibre of the other over a closed point to a single point. -/
 theorem exists_iso_of_isContraction {Y₁ Y₂ : Scheme.{u}} (f₁ : X ⟶ Y₁) (f₂ : X ⟶ Y₂)
     [IsContraction f₁] [IsContraction f₂] (p₁ : Y₁ ⟶ S) (p₂ : Y₂ ⟶ S) [IsSeparated p₁]
     [LocallyOfFiniteType p₁] [IsSeparated p₂] [LocallyOfFiniteType p₂] [CompactSpace Y₁]

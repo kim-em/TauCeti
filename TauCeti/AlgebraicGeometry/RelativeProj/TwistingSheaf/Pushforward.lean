@@ -7,42 +7,47 @@ module
 
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.TensorProduct
 public import TauCeti.AlgebraicGeometry.Modules.Sections
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded map from a graded algebra to the direct images of its twisting sheaves
 
-Let `A` be a graded algebra on a scheme `X` with quasi-coherent homogeneous components, and let
-`p : Proj_X(A) ⟶ X` be its relative `Proj`. This file constructs, for `j : ℕ`, the morphism of
-`𝒪_X`-modules
+Let $`A` be a graded algebra on a scheme $`X` with quasi-coherent homogeneous components, and let
+$`p : \operatorname{Proj}_X(A) \longrightarrow X` be its relative $`\operatorname{Proj}`. This file
+constructs, for $`j : \mathbb{N}`, the morphism of $`\mathcal{O}_X`-modules
 
-`Aⱼ ⟶ p_* 𝒪(j)`
+$`A_j \longrightarrow p_* \mathcal{O}(j)`
 
-(`CategoryTheory.CommMon.relativeProjToTwistingSheaf`), the degree-`j` component of the graded map
-`A ⟶ ⨁_{n ≥ 0} p_* 𝒪(n)`. Over an affine open `U` of `X`, it sends a section `a ∈ Γ(Aⱼ, U)` to the
-section of `𝒪(j)` over `p⁻¹ U` whose image in the chart `Proj (⨁ n, Γ(Aₙ, U))` is the fraction
-`a / 1` (`AlgebraicGeometry.Proj.toTwistingSheaf`). These sections are compatible with restriction
-between affine opens, because the transition maps of the twisting sheaves of the charts send `a / 1`
-to the fraction of the restriction of `a`, and they are linear over `Γ(X, U)`, because functions
-pulled back from `U` to the chart are the constants `r / 1`. As the affine opens of `X` are
-cover-dense, they extend to a morphism of sheaves of modules on `X`. The components are
-multiplicative: they carry the multiplication `Aᵢ ⊗ Aⱼ ⟶ Aᵢ₊ⱼ` to the multiplication of sections
-of the twisting sheaves.
+({forward}`CategoryTheory.CommMon.relativeProjToTwistingSheaf`), the degree-$`j` component of the
+graded map $`A \longrightarrow \bigoplus_{n \ge 0} p_* \mathcal{O}(n)`. Over an affine open $`U` of
+$`X`, it sends a section $`a \in \Gamma(A_j, U)` to the section of $`\mathcal{O}(j)` over
+$`p^{-1} U` whose image in the chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` is the
+fraction $`a / 1` ({name}`AlgebraicGeometry.Proj.toTwistingSheaf`). These sections are compatible
+with restriction between affine opens, because the transition maps of the twisting sheaves of the
+charts send $`a / 1` to the fraction of the restriction of $`a`, and they are linear over
+$`\Gamma(X, U)`, because functions pulled back from $`U` to the chart are the constants $`r / 1`. As
+the affine opens of $`X` are cover-dense, they extend to a morphism of sheaves of modules on $`X`.
+The components are multiplicative: they carry the multiplication
+$`A_i \otimes A_j \longrightarrow A_{i+j}` to the multiplication of sections of the twisting
+sheaves.
 
 ## Main definitions
 
-* `CategoryTheory.CommMon.relativeProjToTwistingSheaf A h`: the morphism `Aⱼ ⟶ p_* 𝒪(n)` for
-  `h : j = n`, characterized over affine opens by
-  `CategoryTheory.CommMon.π_app_relativeProjToTwistingSheaf_app`.
+* {forward}`CategoryTheory.CommMon.relativeProjToTwistingSheaf` applied to $`A` and $`h`: the
+  morphism $`A_j \longrightarrow p_* \mathcal{O}(n)` for $`h : j = n`, characterized over affine
+  opens by {forward}`CategoryTheory.CommMon.π_app_relativeProjToTwistingSheaf_app`.
 
 ## Main results
 
-* `CategoryTheory.CommMon.relativeProjTwistingSheafMul_relativeProjToTwistingSheaf_app`: the
-  components are compatible with the multiplications of `A` and of the twisting sheaves.
+* {forward}`CategoryTheory.CommMon.relativeProjTwistingSheafMul_relativeProjToTwistingSheaf_app`:
+  the components are compatible with the multiplications of $`A` and of the twisting sheaves.
 
 ## References
 
 * [The Stacks Project, Lemma 27.15.5](https://stacks.math.columbia.edu/tag/01NR)
-* R. Hartshorne, *Algebraic Geometry*, Section II.7, before Proposition II.7.10.
+* R. Hartshorne, _Algebraic Geometry_, Section II.7, before Proposition II.7.10.
 -/
 
 public section
@@ -63,7 +68,8 @@ section Affine
 
 variable {j : ℕ} {n : ℤ} (h : (j : ℤ) = n)
 
-/-- A section of `Aⱼ` over `U`, as a homogeneous element of degree `j` of `⨁ n, Γ(Aₙ, U)`. -/
+/-- A section of $`A_j` over {lean}`U`, as a homogeneous element of degree {lean}`j` of
+$`\bigoplus n, \Gamma(A_n, U)`. -/
 private def ofGrade (U : X.Opens) : Γ(A.X j, U) →+ A.gradedSectionsGrading U j :=
   ((DirectSum.lof Γ(X, U) ℕ (fun n ↦ Γ(A.X n, U)) j).codRestrict _
     (A.of_mem_gradedSectionsGrading j)).toAddMonoidHom
@@ -73,14 +79,14 @@ private theorem coe_ofGrade (U : X.Opens) (a : Γ(A.X j, U)) :
     (ofGrade A U a : ⨁ n, Γ(A.X n, U)) = DirectSum.of _ j a :=
   (rfl)
 
-/-- The preimage of an affine open `U` under the structure morphism of the relative `Proj`, viewed
-in the chart over `U`. -/
+/-- The preimage of an affine open {lean}`U` under the structure morphism of the relative
+{name}`Proj`, viewed in the chart over {lean}`U`. -/
 private abbrev chartPreimage (U : X.AffineZariskiSite) :
     (Proj (A.gradedSectionsGrading U.toOpens)).Opens :=
   colimit.ι A.relativeProjGluingData.functor U ⁻¹ᵁ (A.relativeProjToBase ⁻¹ᵁ U.toOpens)
 
-/-- Over the preimage of an affine open `U`, the sections of `𝒪(n)` are the sections of the
-twisting sheaf of the chart over `U`. -/
+/-- Over the preimage of an affine open {lean}`U`, the sections of $`\mathcal{O}(n)` are the
+sections of the twisting sheaf of the chart over {lean}`U`. -/
 private def chartAddEquiv (n : ℤ) (U : X.AffineZariskiSite) :
     Γ(A.relativeProjTwistingSheaf n, A.relativeProjToBase ⁻¹ᵁ U.toOpens) ≃+
       Γ(Proj.twistingSheaf (A.gradedSectionsGrading U.toOpens) n, chartPreimage A U) :=
@@ -89,8 +95,8 @@ private def chartAddEquiv (n : ℤ) (U : X.AffineZariskiSite) :
       (A.bijective_relativeProjTwistingSheafGlueData_map_app n)
       (A.relativeProjToBase_preimage U).le)
 
-/-- The section of `𝒪(n)` over the preimage of an affine open `U` whose image in the chart over
-`U` is `a / 1`. -/
+/-- The section of $`\mathcal{O}(n)` over the preimage of an affine open {lean}`U` whose image in
+the chart over {lean}`U` is $`a / 1`. -/
 private def affineHom (U : X.AffineZariskiSite) :
     Γ(A.X j, U.toOpens) →+ Γ(A.relativeProjTwistingSheaf n, A.relativeProjToBase ⁻¹ᵁ U.toOpens) :=
   (chartAddEquiv A n U).symm.toAddMonoidHom.comp
@@ -111,8 +117,8 @@ private theorem π_app_affineHom (U : X.AffineZariskiSite) (a : Γ(A.X j, U.toOp
       Proj.toTwistingSheaf _ h (chartPreimage A U) (ofGrade A U.toOpens a) :=
   chartAddEquiv_affineHom A h U a
 
-/-- The sections of `𝒪(n)` with chart image `a / 1` are compatible with restriction between
-affine opens. -/
+/-- The sections of $`\mathcal{O}(n)` with chart image $`a / 1` are compatible with restriction
+between affine opens. -/
 private theorem affineHom_naturality {U V : X.AffineZariskiSite} (i : V ⟶ U)
     (a : Γ(A.X j, U.toOpens)) :
     ((Scheme.Modules.pushforward A.relativeProjToBase).obj
@@ -147,7 +153,8 @@ private theorem affineHom_naturality {U V : X.AffineZariskiSite} (i : V ⟶ U)
     ((A.restrictGradedSectionsGradedHom_apply _ _).trans
       (A.restrictGradedSections_of ((toOpensFunctor X).map i) j a))))
 
-/-- The sections of `𝒪(n)` with chart image `a / 1` are linear over the functions on `U`. -/
+/-- The sections of $`\mathcal{O}(n)` with chart image $`a / 1` are linear over the functions on
+{lean}`U`. -/
 private theorem affineHom_smul (U : X.AffineZariskiSite) (r : Γ(X, U.toOpens))
     (a : Γ(A.X j, U.toOpens)) :
     affineHom A h U (r • a) = A.relativeProjToBase.app U.toOpens r • affineHom A h U a := by
@@ -176,8 +183,8 @@ private theorem affineHom_smul (U : X.AffineZariskiSite) (r : Γ(X, U.toOpens))
   exact (congrArg (Localization.mk · 1) hof).trans
     ((congrArg (Localization.mk _ ·) (one_mul 1).symm).trans (Localization.mk_mul ..).symm)
 
-/-- The sections of `𝒪(n)` with chart image `a / 1`, as a morphism of abelian presheaves on the
-affine opens of `X`. -/
+/-- The sections of $`\mathcal{O}(n)` with chart image $`a / 1`, as a morphism of abelian presheaves
+on the affine opens of {lean}`X`. -/
 private def affineNatTrans :
     (toOpensFunctor X).op ⋙ (A.X j).presheaf ⟶
       (toOpensFunctor X).op ⋙ ((Scheme.Modules.pushforward A.relativeProjToBase).obj
@@ -192,8 +199,8 @@ section Hom
 
 variable {j : ℕ} {n : ℤ} (h : (j : ℤ) = n)
 
-/-- The extension of `affineNatTrans` to all opens of `X`, using that the affine opens are
-cover-dense and that `p_* 𝒪(n)` is a sheaf. -/
+/-- The extension of {name}`affineNatTrans` to all opens of {lean}`X`, using that the affine opens
+are cover-dense and that $`p_* \mathcal{O}(n)` is a sheaf. -/
 private def presheafHom :
     (A.X j).presheaf ⟶ ((Scheme.Modules.pushforward A.relativeProjToBase).obj
       (A.relativeProjTwistingSheaf n)).presheaf :=
@@ -217,19 +224,20 @@ private theorem presheafHom_smul (V : X.Opens) (r : Γ(X, V)) (a : Γ(A.X j, V))
     ((affineHom_smul A h ⟨U, hU⟩ _ _).trans
       (congrArg _ (presheafHom_app_affine A h ⟨U, hU⟩ _).symm))
 
-/-- **The graded map from `A` to the direct images of the twisting sheaves**: for `j = n`, the
-morphism of `𝒪_X`-modules `Aⱼ ⟶ p_* 𝒪(n)` to the direct image of `𝒪(n)` along the structure
-morphism `p` of the relative `Proj`. Over an affine open `U` of `X`, it sends `a ∈ Γ(Aⱼ, U)` to
-the section of `𝒪(n)` over `p⁻¹ U` whose image in the chart `Proj (⨁ n, Γ(Aₙ, U))` is `a / 1`
-(`CategoryTheory.CommMon.π_app_relativeProjToTwistingSheaf_app`). -/
+/-- *The graded map from {lean}`A` to the direct images of the twisting sheaves*: for $`j = n`, the
+morphism of $`\mathcal{O}_X`-modules $`A_j \longrightarrow p_* \mathcal{O}(n)` to the direct image
+of $`\mathcal{O}(n)` along the structure morphism $`p` of the relative {name}`Proj`. Over an affine
+open $`U` of {lean}`X`, it sends $`a \in \Gamma(A_j, U)` to the section of $`\mathcal{O}(n)` over
+$`p^{-1} U` whose image in the chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` is
+$`a / 1` ({forward}`CategoryTheory.CommMon.π_app_relativeProjToTwistingSheaf_app`). -/
 @[stacks 01NR "the graded map"]
 def _root_.CategoryTheory.CommMon.relativeProjToTwistingSheaf :
     A.X j ⟶ (Scheme.Modules.pushforward A.relativeProjToBase).obj (A.relativeProjTwistingSheaf n) :=
   ⟨PresheafOfModules.homMk (presheafHom A h) fun V r a ↦ presheafHom_smul A h V.unop r a⟩
 
-/-- **The graded map is `a ↦ a / 1` on the charts**: over an affine open `U` of `X`, the image in
-the chart `Proj (⨁ n, Γ(Aₙ, U))` of the section of `𝒪(n)` attached to `a ∈ Γ(Aⱼ, U)` is the
-fraction `a / 1`. -/
+/-- *The graded map is $`a \mapsto a / 1` on the charts*: over an affine open {lean}`U` of
+{lean}`X`, the image in the chart $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))` of the
+section of $`\mathcal{O}(n)` attached to $`a \in \Gamma(A_j, U)` is the fraction $`a / 1`. -/
 -- Not a simp lemma: `Scheme.Modules.pushforward_obj_obj` already rewrites its left-hand side.
 theorem _root_.CategoryTheory.CommMon.π_app_relativeProjToTwistingSheaf_app
     (U : X.AffineZariskiSite) (a : Γ(A.X j, U.toOpens)) :
@@ -247,8 +255,8 @@ section Mul
 
 variable {i j : ℕ} {m n : ℤ} (hi : (i : ℤ) = m) (hj : (j : ℤ) = n)
 
-/-- Over an affine open, the graded map is multiplicative, as `a / 1` times `b / 1` is
-`(a * b) / 1` in the charts. -/
+/-- Over an affine open, the graded map is multiplicative, as $`a / 1` times $`b / 1` is
+$`(a \cdot b) / 1` in the charts. -/
 private theorem relativeProjTwistingSheafMul_relativeProjToTwistingSheaf_app_affine
     (U : X.AffineZariskiSite) (a : Γ(A.X i, U.toOpens)) (b : Γ(A.X j, U.toOpens)) :
     A.relativeProjTwistingSheafMul (A.relativeProjToBase ⁻¹ᵁ U.toOpens) m n
@@ -273,9 +281,9 @@ private theorem relativeProjTwistingSheafMul_relativeProjToTwistingSheaf_app_aff
     (colimit.ι A.relativeProjGluingData.functor U ⁻¹ᵁ (A.relativeProjToBase ⁻¹ᵁ U.toOpens)))
     (Subtype.ext (DirectSum.of_mul_of (A := fun n ↦ Γ(A.X n, U.toOpens)) a b))
 
-/-- **The graded map is multiplicative**: the product of the sections of `𝒪(m)` and `𝒪(n)`
-attached to `a ∈ Γ(Aᵢ, V)` and `b ∈ Γ(Aⱼ, V)` is the section of `𝒪(m + n)` attached to their
-product in `Γ(Aᵢ₊ⱼ, V)`. -/
+/-- *The graded map is multiplicative*: the product of the sections of $`\mathcal{O}(m)` and
+$`\mathcal{O}(n)` attached to $`a \in \Gamma(A_i, V)` and $`b \in \Gamma(A_j, V)` is the section of
+$`\mathcal{O}(m + n)` attached to their product in $`\Gamma(A_{i+j}, V)`. -/
 theorem _root_.CategoryTheory.CommMon.relativeProjTwistingSheafMul_relativeProjToTwistingSheaf_app
     (V : X.Opens) (a : Γ(A.X i, V)) (b : Γ(A.X j, V)) :
     A.relativeProjTwistingSheafMul (A.relativeProjToBase ⁻¹ᵁ V) m n

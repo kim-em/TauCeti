@@ -10,83 +10,104 @@ public import Mathlib.AlgebraicGeometry.Morphisms.RingHomProperties
 public import TauCeti.CategoryTheory.Comma.Over
 import Mathlib.AlgebraicGeometry.PullbackCarrier
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting local properties of scheme morphisms
 
-For a morphism of schemes `f : X ⟶ Y` and an open `U` of `Y`, Mathlib's `f ∣_ U` is the
-restriction `f ⁻¹ᵁ U ⟶ U`. A property local on the target passes from this restriction to
-every smaller open, and from the restrictions over a family of opens to their union. A property
-local on the source holds for a morphism that has it on an open neighbourhood of every point of
-its source, and for a morphism out of a binary coproduct that has it on both summands. An open
-immersion restricts to an isomorphism over opens in its range.
-Restricting the source to an open equal to the full preimage gives a pullback square, which
-transfers properties stable under base change to `Scheme.Hom.resLE`. Between affine opens, a
-property attached to a ring-hom property holds for `Scheme.Hom.resLE` iff the ring-hom property
-holds for `Scheme.Hom.appLE`. Dually, in a pullback square of the inclusion of an open `U` along
-`f`, pullback of functions along the top morphism identifies the functions on `f ⁻¹ᵁ U` with the
+For a morphism of schemes $`f : X \longrightarrow Y` and an open $`U` of $`Y`, Mathlib's
+{forward_lean}`f ∣_ U` is the restriction {forward_lean (ns := AlgebraicGeometry)}`f ⁻¹ᵁ U ⟶ U`. A
+property local on the target passes from this restriction to every smaller open, and from the
+restrictions over a family of opens to their union. A property local on the source holds for a
+morphism that has it on an open neighbourhood of every point of its source, and for a morphism out
+of a binary coproduct that has it on both summands. An open immersion restricts to an isomorphism
+over opens in its range. Restricting the source to an open equal to the full preimage gives a
+pullback square, which transfers properties stable under base change to
+{name (full := AlgebraicGeometry.Scheme.Hom.resLE)}`Scheme.Hom.resLE`. Between affine opens, a
+property attached to a ring-hom property holds for
+{name (full := AlgebraicGeometry.Scheme.Hom.resLE)}`Scheme.Hom.resLE` iff the ring-hom property
+holds for {name (full := AlgebraicGeometry.Scheme.Hom.appLE)}`Scheme.Hom.appLE`. Dually, in a
+pullback square of the inclusion of an open $`U` along $`f`, pullback of functions along the top
+morphism identifies the functions on {forward_lean (ns := AlgebraicGeometry)}`f ⁻¹ᵁ U` with the
 global functions of the base change.
 
-For a source open contained in the preimage of a base open, `Scheme.Hom.resLEPullbackMap`
-identifies the base-changed source inclusion as an open immersion. A slice object whose
-structure map lands in an open lifts to the slice over that open, and morphisms to objects
-over the open lift along the same inclusion.
+For a source open contained in the preimage of a base open,
+{forward (full := AlgebraicGeometry.Scheme.Hom.resLEPullbackMap)}`Scheme.Hom.resLEPullbackMap`
+identifies the base-changed source inclusion as an open immersion. A slice object whose structure
+map lands in an open lifts to the slice over that open, and morphisms to objects over the open lift
+along the same inclusion.
 
 ## Main results
 
-* `AlgebraicGeometry.morphismRestrictRestrictOfLE`: for opens `V ≤ U`, restricting `f` over `U`
-  and then over the preimage of `V` is isomorphic to restricting `f` over `V`.
-* `AlgebraicGeometry.IsZariskiLocalAtTarget.morphismRestrict_of_isPullback`: a target-local
+* {forward}`AlgebraicGeometry.morphismRestrictRestrictOfLE`: for opens $`V \le U`, restricting $`f`
+  over $`U` and then over the preimage of $`V` is isomorphic to restricting $`f` over $`V`.
+* {forward}`AlgebraicGeometry.IsZariskiLocalAtTarget.morphismRestrict_of_isPullback`: a target-local
   property of a pullback along an open immersion holds over the image of the immersion.
-* `AlgebraicGeometry.IsZariskiLocalAtTarget.restrict_of_le`: a property local on the target
-  passes from `f ∣_ U` to `f ∣_ V` when `V ≤ U`.
-* `AlgebraicGeometry.IsZariskiLocalAtTarget.restrict_iSup`: a property local on the target passes
-  from `f ∣_ U i` for every `i` to `f ∣_ ⨆ i, U i`.
-* `AlgebraicGeometry.IsZariskiLocalAtSource.of_forall_exists_ι_comp`: a property local on the
-  source holds for `f` if every point of `X` has an open neighbourhood `U` with `P (U.ι ≫ f)`.
-* `AlgebraicGeometry.IsZariskiLocalAtSource.coprodDesc`: a property local on the source holds for
-  `coprod.desc f g` when it holds for `f` and for `g`.
-* `AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_of_le_opensRange`: an open immersion
+* {forward}`AlgebraicGeometry.IsZariskiLocalAtTarget.restrict_of_le`: a property local on the target
+  passes from {forward_lean}`f ∣_ U` to {forward_lean}`f ∣_ V` when $`V \le U`.
+* {forward}`AlgebraicGeometry.IsZariskiLocalAtTarget.restrict_iSup`: a property local on the target
+  passes from $`f|_{U_i}` for every $`i` to $`f|_{\sup_i U_i}`.
+* {forward}`AlgebraicGeometry.IsZariskiLocalAtSource.of_forall_exists_ι_comp`: a property local on
+  the source holds for $`f` if every point of $`X` has an open neighbourhood $`U` with
+  $`P(f \circ \iota_U)`.
+* {forward}`AlgebraicGeometry.IsZariskiLocalAtSource.coprodDesc`: a property local on the source
+  holds for {name}`CategoryTheory.Limits.coprod.desc` of $`f` and $`g` when it holds for $`f` and
+  for $`g`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_of_le_opensRange`: an open immersion
   restricts to an isomorphism over every open contained in its range.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_resLE_of_eq`: the restriction of `f` to an open `U`
-  of the target and an open `V` of the source equal to `f ⁻¹ᵁ U` is a pullback of `f`.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_resLEPullbackMap`: the comparison map for a
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_resLE_of_eq`: the restriction of $`f` to an open
+  $`U` of the target and an open $`V` of the source equal to
+  {forward_lean (ns := AlgebraicGeometry)}`f ⁻¹ᵁ U` is a pullback of $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_resLEPullbackMap`: the comparison map for a
   base-changed restriction is a pullback of the source open inclusion.
-* `AlgebraicGeometry.Scheme.Hom.range_resLEPullbackMap`: the range of the comparison map is the
-  preimage of the source open under the ambient pullback projection.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_resLEPullbackMap_naturality`: the comparison maps
-  form a pullback square along each morphism of test schemes over the base open.
-* `CategoryTheory.Over.liftToOpenIso`: the lift of a slice object through an open inclusion
+* {forward}`AlgebraicGeometry.Scheme.Hom.range_resLEPullbackMap`: the range of the comparison map is
+  the preimage of the source open under the ambient pullback projection.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_resLEPullbackMap_naturality`: the comparison
+  maps form a pullback square along each morphism of test schemes over the base open.
+* {forward}`CategoryTheory.Over.liftToOpenIso`: the lift of a slice object through an open inclusion
   maps back to an object isomorphic to the original one.
-* `CategoryTheory.Over.liftToOpenHom`: a morphism to an object over the open induces a
+* {forward}`CategoryTheory.Over.liftToOpenHom`: a morphism to an object over the open induces a
   canonical morphism in the slice over the open.
-* `AlgebraicGeometry.Scheme.Hom.range_pullbackFst_resLE`: the base change of `r : T ⟶ U` along the
-  restriction `f ⁻¹ᵁ U ⟶ U` of `f` has image the part of `T` over the range of `f`.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_morphismRestrict_homOfLE`: for opens `V ≤ U`, `f ∣_ V`
-  is the pullback of `f ∣_ U` along the inclusion `V ⟶ U`.
-* `AlgebraicGeometry.IsAffineOpen.isPullback_morphismRestrict_isoSpec`: over an affine open `U`,
-  the restriction of `f` to `f ⁻¹ᵁ U`, as a morphism to `Spec Γ(Y, U)`, is the base change of `f`
-  along `Spec Γ(Y, U) ⟶ Y`.
-* `AlgebraicGeometry.Scheme.Hom.isPullback_pullback_fst_preimage`: the preimage of an open `U` of
-  the source of `f` under `X ×_Y T ⟶ X` is the base change of `U` along `T ⟶ Y`.
-* `AlgebraicGeometry.Scheme.Hom.exists_dense_open_of_comp_iso`: a property respecting isomorphisms
-  that holds for the restriction of `f ≫ e.hom` over a dense open, for an isomorphism `e`, holds for
-  the restriction of `f` over a dense open.
-* `AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_of_isIso_comp`: if an open immersion `ι`
-  contains `f ⁻¹ᵁ V` in its range and `(ι ≫ f) ∣_ V` is an isomorphism, so is `f ∣_ V`.
-* `AlgebraicGeometry.Scheme.Hom.isIso_pullbackFst_morphismRestrict`: being an isomorphism over an
-  open is preserved by base change.
-* `AlgebraicGeometry.Scheme.Hom.isIso_pullbackFst_of_preimage_eq_top`: if `f⁻¹(U)` is all of `X`
-  and `φ` is an isomorphism over `U`, the base change `X ×_Y S' ⟶ X` is an isomorphism.
-* `AlgebraicGeometry.Scheme.Hom.existsUnique_apply_eq_of_isIso_morphismRestrict`: if `f` restricts
-  to an isomorphism over `U`, every point of `U` has a unique preimage under `f`.
-* `AlgebraicGeometry.HasRingHomProperty.resLE_iff`: for affine opens `V ⊆ f ⁻¹ᵁ U`, a property
-  attached to a ring-hom property `Q` holds for `f.resLE U V` iff `Q` holds for `f.appLE U V`.
-* `CategoryTheory.CommSq.appLE_app_topIso_hom`: in a commutative square over the inclusion of an
-  open `U`, the two ways of pulling a function on `U` back to the source of the square agree.
-* `CategoryTheory.IsPullback.isIso_appLE`: in a pullback square of the inclusion of an open `U`
-  along `f`, pullback along the top morphism identifies the functions on `f ⁻¹ᵁ U` with the
-  global functions of the base change.
+* {forward}`AlgebraicGeometry.Scheme.Hom.range_pullbackFst_resLE`: the base change of
+  $`r : T \longrightarrow U` along the restriction
+  {forward_lean (ns := AlgebraicGeometry)}`f ⁻¹ᵁ U ⟶ U` of $`f` has image the part of $`T` over the
+  range of $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_morphismRestrict_homOfLE`: for opens $`V \le U`,
+  {forward_lean}`f ∣_ V` is the pullback of {forward_lean}`f ∣_ U` along the inclusion
+  $`V \longrightarrow U`.
+* {forward}`AlgebraicGeometry.IsAffineOpen.isPullback_morphismRestrict_isoSpec`: over an affine open
+  $`U`, the restriction of $`f` to {forward_lean (ns := AlgebraicGeometry)}`f ⁻¹ᵁ U`, as a morphism
+  to $`\operatorname{Spec} \Gamma(Y, U)`, is the base change of $`f` along
+  $`\operatorname{Spec} \Gamma(Y, U) \longrightarrow Y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isPullback_pullback_fst_preimage`: the preimage of an open
+  $`U` of the source of $`f` under $`X \times_Y T \longrightarrow X` is the base change of $`U`
+  along $`T \longrightarrow Y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_dense_open_of_comp_iso`: a property respecting
+  isomorphisms that holds for the restriction of $`e \circ f` over a dense open, for an isomorphism
+  $`e`, holds for the restriction of $`f` over a dense open.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_morphismRestrict_of_isIso_comp`: if an open immersion
+  $`\iota` contains {forward_lean (ns := AlgebraicGeometry)}`f ⁻¹ᵁ V` in its range and
+  $`(f \circ \iota)|_V` is an isomorphism, so is {forward_lean}`f ∣_ V`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_pullbackFst_morphismRestrict`: being an isomorphism
+  over an open is preserved by base change.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_pullbackFst_of_preimage_eq_top`: if $`f^{-1}(U)` is
+  all of $`X` and $`\varphi` is an isomorphism over $`U`, the base change
+  $`X \times_Y S' \longrightarrow X` is an isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.existsUnique_apply_eq_of_isIso_morphismRestrict`: if $`f`
+  restricts to an isomorphism over $`U`, every point of $`U` has a unique preimage under $`f`.
+* {forward}`AlgebraicGeometry.HasRingHomProperty.resLE_iff`: for affine opens
+  $`V \subseteq f^{-1}(U)`, a property attached to a ring-hom property $`Q` holds for
+  {name (full := AlgebraicGeometry.Scheme.Hom.resLE)}`Scheme.Hom.resLE` applied to $`f`, $`U` and
+  $`V` iff $`Q` holds for {name (full := AlgebraicGeometry.Scheme.Hom.appLE)}`Scheme.Hom.appLE`
+  applied to $`f`, $`U` and $`V`.
+* {forward}`CategoryTheory.CommSq.appLE_app_topIso_hom`: in a commutative square over the inclusion
+  of an open $`U`, the two ways of pulling a function on $`U` back to the source of the square
+  agree.
+* {forward}`CategoryTheory.IsPullback.isIso_appLE`: in a pullback square of the inclusion of an open
+  $`U` along $`f`, pullback along the top morphism identifies the functions on
+  {forward_lean (ns := AlgebraicGeometry)}`f ⁻¹ᵁ U` with the global functions of the base change.
 -/
 
 public section
@@ -115,8 +136,8 @@ theorem Scheme.Hom.opensRange_preimage_ι_comp (U : Y.Opens)
   rw [Scheme.Hom.coe_opensRange, ← morphismRestrict_ι, ← Scheme.Hom.coe_opensRange,
     Scheme.Hom.opensRange_comp_of_isIso, Scheme.Opens.opensRange_ι]
 
-/-- Over an open `U` where `f` is an isomorphism, the part of a source open `D`
-lying over `U` is the full preimage of some open contained in `U`. -/
+/-- Over an open {lean}`U` where {lean}`f` is an isomorphism, the part of a source open {lean}`D`
+lying over {lean}`U` is the full preimage of some open contained in {lean}`U`. -/
 theorem Scheme.Hom.exists_le_and_preimage_eq_inf_of_isIso_morphismRestrict
     (U : Y.Opens) (D : X.Opens) [IsIso (f ∣_ U)] :
     ∃ V : Y.Opens, V ≤ U ∧ f ⁻¹ᵁ V = (f ⁻¹ᵁ U) ⊓ D := by
@@ -136,8 +157,8 @@ theorem Scheme.Hom.exists_le_and_preimage_eq_inf_of_isIso_morphismRestrict
       rw [Scheme.Hom.preimage_image_eq]
     _ = _ := by rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
 
-/-- For opens `V ≤ U` of the target, restricting `f` over `U` and then over the preimage of `V`
-is isomorphic to restricting `f` over `V`. -/
+/-- For opens $`V \le U` of the target, restricting {lean}`f` over {lean}`U` and then over the
+preimage of {lean}`V` is isomorphic to restricting {lean}`f` over {lean}`V`. -/
 noncomputable def morphismRestrictRestrictOfLE {U V : Y.Opens} (hVU : V ≤ U) :
     Arrow.mk (f ∣_ U ∣_ U.ι ⁻¹ᵁ V) ≅ Arrow.mk (f ∣_ V) :=
   morphismRestrictRestrict f _ _ ≪≫ morphismRestrictEq f (by
@@ -156,16 +177,16 @@ theorem IsZariskiLocalAtTarget.morphismRestrict_of_isPullback
   rw [Iso.refl_hom, Category.comp_id]
   exact hbc.isoPullback_hom_snd
 
-/-- A property local on the target passes from the restriction over `U` to the restriction
-over every open `V ≤ U`. -/
+/-- A property local on the target passes from the restriction over {lean}`U` to the restriction
+over every open $`V \le U`. -/
 theorem IsZariskiLocalAtTarget.restrict_of_le (P : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtTarget P] {f : X ⟶ Y} {U V : Y.Opens} (h : P (f ∣_ U)) (hVU : V ≤ U) :
     P (f ∣_ V) :=
   (P.arrow_mk_iso_iff (morphismRestrictRestrictOfLE f hVU)).mp
     (IsZariskiLocalAtTarget.restrict h _)
 
-/-- A property local on the target that holds for the restrictions of `f` over a family of opens
-holds for the restriction of `f` over their union. -/
+/-- A property local on the target that holds for the restrictions of {lean}`f` over a family of
+opens holds for the restriction of {lean}`f` over their union. -/
 theorem IsZariskiLocalAtTarget.restrict_iSup (P : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtTarget P] {f : X ⟶ Y} {ι : Sort*} {U : ι → Y.Opens}
     (h : ∀ i, P (f ∣_ U i)) : P (f ∣_ ⨆ i, U i) := by
@@ -197,8 +218,8 @@ theorem IsZariskiLocalAtSource.coprodDesc {P : MorphismProperty Scheme.{u}}
   of_openCover (coprodOpenCover.{u, u} A B) fun i ↦ by
     rcases i with ⟨⟩ | ⟨⟩ <;> simpa [coprodOpenCover]
 
-/-- An open immersion `f` restricts to an isomorphism over every open `V` contained in its
-range. -/
+/-- An open immersion {lean}`f` restricts to an isomorphism over every open {lean}`V` contained in
+its range. -/
 theorem Scheme.Hom.isIso_morphismRestrict_of_le_opensRange [IsOpenImmersion f] {V : Y.Opens}
     (hV : V ≤ f.opensRange) : IsIso (f ∣_ V) := by
   refine (isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, ⟨fun y ↦ ?_⟩⟩
@@ -206,8 +227,9 @@ theorem Scheme.Hom.isIso_morphismRestrict_of_le_opensRange [IsOpenImmersion f] {
   exact ⟨⟨z, (Scheme.Hom.mem_preimage _).mpr (hz ▸ y.property)⟩,
     Subtype.ext ((morphismRestrict_base_coe _ _ _).trans hz)⟩
 
-/-- Restricting `f` over an open `U` of the target, with source the open `V = f ⁻¹ᵁ U` (up to a
-propositional equality), gives a pullback of `f` along the inclusion of `U`. -/
+/-- Restricting {lean}`f` over an open {lean}`U` of the target, with source the open
+{lean}`V = f ⁻¹ᵁ U` (up to a propositional equality), gives a pullback of {lean}`f` along the
+inclusion of {lean}`U`. -/
 theorem Scheme.Hom.isPullback_resLE_of_eq (U : Y.Opens) {V : X.Opens} (h : V = f ⁻¹ᵁ U) :
     IsPullback (f.resLE U V h.le) V.ι U.ι f := by
   subst h
@@ -229,9 +251,10 @@ theorem _root_.CategoryTheory.IsPullback.restrictSource
     IsPullback (g'.resLE V (g' ⁻¹ᵁ V) le_rfl) ((g' ⁻¹ᵁ V).ι ≫ f') (V.ι ≫ f) g :=
   (g'.isPullback_resLE_of_eq V rfl).paste_vert H
 
-/-- Let `U` be an open of the target of `f : X ⟶ Y` and `r : T ⟶ U` a morphism. The base change
-of `r` along the restriction `f ⁻¹ᵁ U ⟶ U` of `f` maps into `T` with image the part of `T` over
-the range of `f`. -/
+/-- Let {lean}`U` be an open of the target of $`f : X \longrightarrow Y` and
+$`r : T \longrightarrow U` a morphism. The base change of {lean}`r` along the restriction
+{forward_lean}`f ⁻¹ᵁ U ⟶ U` of {lean}`f` maps into {lean}`T` with image the part of {lean}`T` over
+the range of {lean}`f`. -/
 theorem Scheme.Hom.range_pullbackFst_resLE {T : Scheme.{u}} (U : Y.Opens) (r : T ⟶ U.toScheme) :
     Set.range (Limits.pullback.fst r (f.resLE U (f ⁻¹ᵁ U) le_rfl)) =
       (r ≫ U.ι) ⁻¹' Set.range f := by
@@ -250,8 +273,8 @@ theorem Scheme.Hom.range_pullbackFst_resLE {T : Scheme.{u}} (U : Y.Opens) (r : T
       exact (r v).property
     exact ⟨(⟨x, hxO⟩ : (f ⁻¹ᵁ U).toScheme), U.ι.isOpenEmbedding.injective ((hg _).trans hx)⟩
 
-/-- For opens `V ≤ U` of the target, restricting `f` over `V` is the pullback of restricting it
-over `U` along the inclusion `V ⟶ U`. -/
+/-- For opens $`V \le U` of the target, restricting {lean}`f` over {lean}`V` is the pullback of
+restricting it over {lean}`U` along the inclusion $`V \longrightarrow U`. -/
 theorem Scheme.Hom.isPullback_morphismRestrict_homOfLE {U V : Y.Opens} (hVU : V ≤ U) :
     IsPullback (X.homOfLE (f.preimage_mono hVU)) (f ∣_ V) (f ∣_ U) (Y.homOfLE hVU) := by
   -- Paste onto the pullback square of `f ∣_ U` over `U.ι`.
@@ -260,9 +283,9 @@ theorem Scheme.Hom.isPullback_morphismRestrict_homOfLE {U V : Y.Opens} (hVU : V 
   rw [Scheme.homOfLE_ι, Scheme.homOfLE_ι]
   exact isPullback_morphismRestrict f V
 
-/-- Over an affine open `U` of the target, the restriction of `f` to `f ⁻¹ᵁ U`, viewed as a
-morphism to `Spec Γ(Y, U)` through `hU.isoSpec`, is the base change of `f` along
-`hU.fromSpec : Spec Γ(Y, U) ⟶ Y`. -/
+/-- Over an affine open {lean}`U` of the target, the restriction of {lean}`f` to {lean}`f ⁻¹ᵁ U`,
+viewed as a morphism to {lean}`Spec Γ(Y, U)` through {lean}`hU.isoSpec`, is the base change of
+{lean}`f` along {lean}`hU.fromSpec : Spec Γ(Y, U) ⟶ Y`. -/
 theorem IsAffineOpen.isPullback_morphismRestrict_isoSpec {U : Y.Opens} (hU : IsAffineOpen U) :
     IsPullback (f ⁻¹ᵁ U).ι (f ∣_ U ≫ hU.isoSpec.hom) f hU.fromSpec := by
   have H := (isPullback_morphismRestrict f U).flip.paste_vert
@@ -270,18 +293,20 @@ theorem IsAffineOpen.isPullback_morphismRestrict_isoSpec {U : Y.Opens} (hU : IsA
       (g := hU.fromSpec) ⟨by simp [hU.isoSpec_hom_fromSpec]⟩)
   rwa [Category.comp_id] at H
 
-/-- The preimage of an open `U` of `X` under the first projection `pr : X ×_Y T ⟶ X` is the base
-change of `U` along `t : T ⟶ Y`: the square with `pr ∣_ U`, the inclusion of `pr⁻¹(U)` followed by
-the second projection, the inclusion of `U` followed by `f`, and `t` is a pullback square. -/
+/-- The preimage of an open {lean}`U` of {lean}`X` under the first projection
+$`pr : X \times_Y T \longrightarrow X` is the base change of {lean}`U` along
+$`t : T \longrightarrow Y`: the square with $`pr|_U`, the inclusion of $`pr^{-1}(U)` followed by the
+second projection, the inclusion of {lean}`U` followed by {lean}`f`, and {lean}`t` is a pullback
+square. -/
 theorem Scheme.Hom.isPullback_pullback_fst_preimage (U : X.Opens) {T : Scheme.{u}}
     (t : T ⟶ Y) :
     IsPullback (Limits.pullback.fst f t ∣_ U)
       ((Limits.pullback.fst f t ⁻¹ᵁ U).ι ≫ Limits.pullback.snd f t) (U.ι ≫ f) t :=
   (isPullback_morphismRestrict _ U).paste_vert (.of_hasPullback f t)
 
-/-- A property respecting isomorphisms that holds for the restriction of `f ≫ e.hom` over a
-dense open, for an isomorphism of targets `e`, holds for the restriction of `f` over the preimage
-of that open, which is dense. -/
+/-- A property respecting isomorphisms that holds for the restriction of {lean}`f ≫ e.hom` over a
+dense open, for an isomorphism of targets {lean}`e`, holds for the restriction of {lean}`f` over the
+preimage of that open, which is dense. -/
 theorem Scheme.Hom.exists_dense_open_of_comp_iso (P : MorphismProperty Scheme.{u})
     [P.RespectsIso] {Z : Scheme.{u}} (e : Y ≅ Z)
     (h : ∃ U : Z.Opens, Dense (U : Set Z) ∧ P ((f ≫ e.hom) ∣_ U)) :
@@ -291,8 +316,9 @@ theorem Scheme.Hom.exists_dense_open_of_comp_iso (P : MorphismProperty Scheme.{u
   rw [morphismRestrict_comp] at hP
   exact (P.cancel_right_of_respectsIso _ _).mp hP
 
-/-- If the range of an open immersion `ι` contains `f ⁻¹ᵁ V` and `(ι ≫ f) ∣_ V` is an
-isomorphism, then so is `f ∣_ V`: over `V`, the morphism `f` is `ι ≫ f` up to an isomorphism. -/
+/-- If the range of an open immersion {lean}`ι` contains {lean}`f ⁻¹ᵁ V` and {lean}`(ι ≫ f) ∣_ V` is
+an isomorphism, then so is {lean}`f ∣_ V`: over {lean}`V`, the morphism {lean}`f` is $`\iota \gg f`
+up to an isomorphism. -/
 theorem Scheme.Hom.isIso_morphismRestrict_of_isIso_comp {Z : Scheme.{u}} (ι : Z ⟶ X)
     [IsOpenImmersion ι] {V : Y.Opens} (hV : f ⁻¹ᵁ V ≤ ι.opensRange)
     (h : IsIso ((ι ≫ f) ∣_ V)) : IsIso (f ∣_ V) := by
@@ -302,8 +328,9 @@ theorem Scheme.Hom.isIso_morphismRestrict_of_isIso_comp {Z : Scheme.{u}} (ι : Z
   -- `(ι ≫ f) ⁻¹ᵁ V` rather than `ι ⁻¹ᵁ f ⁻¹ᵁ V`, which instance search does not unfold.
   exact @IsIso.of_isIso_comp_left _ _ _ _ _ (ι ∣_ f ⁻¹ᵁ V) (f ∣_ V) _ h
 
-/-- If `φ : S' ⟶ Y` is an isomorphism over `U`, then the projection `X ×_Y S' ⟶ X` is an
-isomorphism over `f⁻¹(U)`: it is the base change of `φ⁻¹(U) ≅ U` along `f⁻¹(U) ⟶ U`. -/
+/-- If $`\varphi : S' \longrightarrow Y` is an isomorphism over {lean}`U`, then the projection
+$`X \times_Y S' \longrightarrow X` is an isomorphism over $`f^{-1}(U)`: it is the base change of
+$`\varphi^{-1}(U) \cong U` along $`f^{-1}(U) \longrightarrow U`. -/
 theorem Scheme.Hom.isIso_pullbackFst_morphismRestrict {S' : Scheme.{u}} (φ : S' ⟶ Y)
     {U : Y.Opens} (hU : IsIso (φ ∣_ U)) : IsIso (Limits.pullback.fst f φ ∣_ (f ⁻¹ᵁ U)) := by
   have s := (isPullback_morphismRestrict (Limits.pullback.fst f φ) (f ⁻¹ᵁ U)).flip.paste_horiz
@@ -311,16 +338,16 @@ theorem Scheme.Hom.isIso_pullbackFst_morphismRestrict {S' : Scheme.{u}} (φ : S'
   rw [← morphismRestrict_ι] at s
   exact (s.of_right' (isPullback_morphismRestrict φ U).flip).isIso_snd_of_isIso
 
-/-- If `f⁻¹(U)` is all of `X` and `φ : S' ⟶ Y` is an isomorphism over `U`, then the projection
-`X ×_Y S' ⟶ X` is an isomorphism. -/
+/-- If $`f^{-1}(U)` is all of {lean}`X` and $`\varphi : S' \longrightarrow Y` is an isomorphism over
+{lean}`U`, then the projection $`X \times_Y S' \longrightarrow X` is an isomorphism. -/
 theorem Scheme.Hom.isIso_pullbackFst_of_preimage_eq_top {S' : Scheme.{u}} (φ : S' ⟶ Y)
     {U : Y.Opens} (h : f ⁻¹ᵁ U = ⊤) (hU : IsIso (φ ∣_ U)) : IsIso (Limits.pullback.fst f φ) := by
   have := f.isIso_pullbackFst_morphismRestrict φ hU
   exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme)
     (fun _ : Unit ↦ f ⁻¹ᵁ U) (by simp [h]) fun _ ↦ this
 
-/-- If the restriction of `f` over `U` is an isomorphism, every point in `U` has a
-unique preimage in the whole source of `f`. -/
+/-- If the restriction of {lean}`f` over {lean}`U` is an isomorphism, every point in {lean}`U` has a
+unique preimage in the whole source of {lean}`f`. -/
 theorem Scheme.Hom.existsUnique_apply_eq_of_isIso_morphismRestrict (U : Y.Opens)
     [IsIso (f ∣_ U)] {x : Y} (hx : x ∈ U) : ∃! y : X, f y = x := by
   have hf : Function.Bijective (f ∣_ U) := by
@@ -334,9 +361,9 @@ theorem Scheme.Hom.existsUnique_apply_eq_of_isIso_morphismRestrict (U : Y.Opens)
     Subtype.ext ((morphismRestrict_base_coe f U ⟨z, hzU⟩).trans hz)
   exact congrArg Subtype.val (huniq ⟨z, hzU⟩ hz')
 
-/-- Let `V ⊆ f⁻¹ U` with `U` and `V` affine, and let `P` be a morphism property attached to the
-ring-hom property `Q`. Then `P` holds for the restriction `V ⟶ U` of `f` iff `Q` holds for
-`f.appLE U V : Γ(Y, U) ⟶ Γ(X, V)`. -/
+/-- Let $`V \subseteq f^{-1} U` with {lean}`U` and {lean}`V` affine, and let {lean}`P` be a morphism
+property attached to the ring-hom property $`Q`. Then {lean}`P` holds for the restriction
+$`V \longrightarrow U` of {lean}`f` iff $`Q` holds for {lean}`f.appLE U V : Γ(Y, U) ⟶ Γ(X, V)`. -/
 theorem HasRingHomProperty.resLE_iff (P : MorphismProperty Scheme.{u})
     {Q : ∀ {R S : Type u} [CommRing R] [CommRing S], (R →+* S) → Prop} [HasRingHomProperty P Q]
     {f : X ⟶ Y} {U : Y.Opens} (hU : IsAffineOpen U) {V : X.Opens} (hV : IsAffineOpen V)
@@ -536,14 +563,15 @@ open AlgebraicGeometry
 
 variable {Z Y T : Scheme.{u}} {U : T.Opens} {j : Z ⟶ Y} {g : Z ⟶ U} {f : Y ⟶ T}
 
-/-- In a commutative square over the inclusion of an open `U`, the top morphism `j` maps all of
-its source into `f ⁻¹ᵁ U`. -/
+/-- In a commutative square over the inclusion of an open {lean}`U`, the top morphism {lean}`j` maps
+all of its source into {lean}`f ⁻¹ᵁ U`. -/
 theorem CommSq.top_le_preimage_preimage (h : CommSq j g f U.ι) : ⊤ ≤ j ⁻¹ᵁ f ⁻¹ᵁ U := by
   rw [← Scheme.Hom.comp_preimage, h.w, Scheme.Hom.comp_preimage, Scheme.Opens.ι_preimage_self]
   exact (Scheme.Hom.preimage_top g).ge
 
-/-- In a commutative square over the inclusion of an open `U`, pulling a function on `U` back to
-the source along `g` is pulling it back along `f` to `f ⁻¹ᵁ U` and then along `j`. -/
+/-- In a commutative square over the inclusion of an open {lean}`U`, pulling a function on {lean}`U`
+back to the source along {lean}`g` is pulling it back along {lean}`f` to {lean}`f ⁻¹ᵁ U` and then
+along {lean}`j`. -/
 theorem CommSq.appLE_app_topIso_hom (h : CommSq j g f U.ι) (r : Γ(U, ⊤)) :
     j.appLE (f ⁻¹ᵁ U) ⊤ h.top_le_preimage_preimage (f.app U (U.topIso.hom r)) = g.appTop r := by
   have hι : U.ι.appLE U ⊤ U.ι_preimage_self.ge (U.topIso.hom r) = r := by
@@ -557,8 +585,8 @@ theorem CommSq.appLE_app_topIso_hom (h : CommSq j g f U.ι) (r : Γ(U, ⊤)) :
     CommRingCat.comp_apply, hι]
   exact congr($((Scheme.Hom.app_eq_appLE _).symm) r)
 
-/-- In a pullback square of the inclusion of an open `U` along `f`, pullback of functions along
-the top morphism `j` is an isomorphism `Γ(Y, f ⁻¹ᵁ U) ≅ Γ(Z, ⊤)`. -/
+/-- In a pullback square of the inclusion of an open {lean}`U` along {lean}`f`, pullback of
+functions along the top morphism {lean}`j` is an isomorphism {lean}`Γ(Y, f ⁻¹ᵁ U) ≅ Γ(Z, ⊤)`. -/
 theorem IsPullback.isIso_appLE (h : IsPullback j g f U.ι) :
     IsIso (j.appLE (f ⁻¹ᵁ U) ⊤ h.toCommSq.top_le_preimage_preimage) := by
   -- Through the pullback square of `f ∣_ U`, `j` is an isomorphism onto `f ⁻¹ᵁ U` followed by

@@ -8,12 +8,14 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Polynomial
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Products
 
+set_option doc.verso true
+
 /-!
 # Products of projective schemes
 
 Finite products over an affine base of projective schemes are projective. The result uses the
 finite polynomial projective embeddings and the iterated Segre embedding constructed by
-`AlgebraicGeometry.Proj.exists_isClosedImmersion_finite_product`.
+{name}`AlgebraicGeometry.Proj.exists_isClosedImmersion_finite_product`.
 
 The binary case is also stated for the scheme fibre product, with any structure morphism for
 which its first projection is a morphism over the base.
@@ -29,8 +31,8 @@ namespace AlgebraicGeometry.Scheme
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-/-- A finite product in the category of schemes over `Spec R` of schemes projective over `R`
-is projective over `R`. This includes the empty product. -/
+/-- A finite product in the category of schemes over $`\operatorname{Spec} R` of schemes projective
+over {lean}`R` is projective over {lean}`R`. This includes the empty product. -/
 instance IsProjectiveOver.product (R : Type u) [CommRing R] {ι : Type v} [Finite ι]
     (X : ι → Over (Spec (.of R))) [∀ i, (X i).left.IsProjectiveOver R] :
     (∏ᶜ X).left.IsProjectiveOver R := by

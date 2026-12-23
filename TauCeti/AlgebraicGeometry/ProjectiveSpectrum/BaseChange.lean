@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.BaseChang
 public import Mathlib.AlgebraicGeometry.Morphisms.Affine
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import Mathlib.AlgebraicGeometry.Pullbacks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of projective spectra
@@ -19,26 +22,31 @@ ring. The comparison identifies the scheme fiber product, including its structur
 rather than only its points. This permits projective constructions to be transported through
 nonflat closed fibres as well as flat families.
 
-The construction combines `Proj.map` for coefficient inclusion, the homogeneous chart
-comparison `HomogeneousLocalization.Away.baseChangeEquiv`, and Mathlib's
-`pullbackSpecIso` and local criterion `Scheme.isPullback_of_openCover`.
+The construction combines {name (full := AlgebraicGeometry.Proj.map)}`Proj.map` for coefficient
+inclusion, the homogeneous chart comparison {name}`HomogeneousLocalization.Away.baseChangeEquiv`,
+and Mathlib's {forward_lean (ns := AlgebraicGeometry.Proj)}`pullbackSpecIso` and local criterion
+{name (full := AlgebraicGeometry.Scheme.isPullback_of_openCover)}`Scheme.isPullback_of_openCover`.
 
-The base change need not be presented as the tensor product itself: a graded ring homomorphism
-`f : 𝒜 →+*ᵍ ℬ` over `R → S` exhibiting `B` as the base change of `A` (`IsBaseChange S f`) also
-gives a cartesian square of projective spectra (`Proj.isPullback_map_of_isBaseChange`). This is the
-form in which affine-local `Proj` constructions, such as the charts of a relative `Proj`, are
-compared over a localization of the base.
+The base change need not be presented as the tensor product itself: a graded ring homomorphism $`f`
+from $`\mathcal{A}` to $`\mathcal{B}` over $`R \to S` exhibiting $`B` as the base change of $`A`
+({name}`IsBaseChange` for $`S` and $`f`) also gives a cartesian square of projective spectra
+({forward (full := AlgebraicGeometry.Proj.isPullback_map_of_isBaseChange)}`Proj.isPullback_map_of_isBaseChange`).
+This is the form in which affine-local $`\operatorname{Proj}` constructions, such as the charts of a
+relative $`\operatorname{Proj}`, are compared over a localization of the base.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.isPullback_baseChange`: `Proj` of `S ⊗[R] A` is the base change of
-  `Proj A` along `Spec S ⟶ Spec R`.
-* `AlgebraicGeometry.Proj.isPullback_map_of_isBaseChange`: the same for a graded ring homomorphism
-  exhibiting `B` as the base change of `A`.
-* `AlgebraicGeometry.Proj.isAffineHom_baseChangeProjection`: the projection
-  `Proj (S ⊗[R] A) ⟶ Proj A` is affine.
-* `AlgebraicGeometry.Proj.isClosedImmersion_baseChangeProjection`: for a surjective `R → S`, the
-  projection `Proj (S ⊗[R] A) ⟶ Proj A` is a closed immersion.
+* {forward}`AlgebraicGeometry.Proj.isPullback_baseChange`: $`\operatorname{Proj}` of
+  $`S \otimes_{R} A` is the base change of $`\operatorname{Proj} A` along
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`.
+* {forward}`AlgebraicGeometry.Proj.isPullback_map_of_isBaseChange`: the same for a graded ring
+  homomorphism exhibiting $`B` as the base change of $`A`.
+* {forward}`AlgebraicGeometry.Proj.isAffineHom_baseChangeProjection`: the projection
+  $`\operatorname{Proj} (S \otimes_{R} A) \longrightarrow \operatorname{Proj} A` is affine.
+* {forward}`AlgebraicGeometry.Proj.isClosedImmersion_baseChangeProjection`: for a surjective
+  $`R \to S`, the projection
+  $`\operatorname{Proj} (S \otimes_{R} A) \longrightarrow \operatorname{Proj} A` is a closed
+  immersion.
 
 ## References
 
@@ -212,14 +220,17 @@ theorem baseChangeIso_hom_snd :
       toSpecCoeff (fun n ↦ (𝒜 n).baseChange S) :=
   (isPullback_baseChange 𝒜 S).isoPullback_hom_snd
 
-/-- The coefficient projection `Proj (S ⊗[R] A) ⟶ Proj A` is affine, as the base change of
-`Spec S ⟶ Spec R`. -/
+/-- The coefficient projection
+$`\operatorname{Proj} (S \otimes_{R} A) \longrightarrow \operatorname{Proj} A` is affine, as the
+base change of $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`. -/
 instance isAffineHom_baseChangeProjection : IsAffineHom (baseChangeProjection 𝒜 S) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_baseChange 𝒜 S).flip
     (inferInstanceAs (IsAffineHom (Spec.map (CommRingCat.ofHom (algebraMap R S)))))
 
-/-- If `R → S` is surjective, the coefficient projection `Proj (S ⊗[R] A) ⟶ Proj A`, the base
-change of the closed immersion `Spec S ⟶ Spec R`, is a closed immersion. -/
+/-- If $`R \to S` is surjective, the coefficient projection
+$`\operatorname{Proj} (S \otimes_{R} A) \longrightarrow \operatorname{Proj} A`, the base change of
+the closed immersion $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, is a closed
+immersion. -/
 theorem isClosedImmersion_baseChangeProjection (h : Function.Surjective (algebraMap R S)) :
     IsClosedImmersion (baseChangeProjection 𝒜 S) :=
   MorphismProperty.IsStableUnderBaseChange.of_isPullback (isPullback_baseChange 𝒜 S).flip
@@ -232,13 +243,14 @@ variable {S} {B : Type u} [CommRing B] [Algebra R B] [Algebra S B] [IsScalarTowe
   (hfR : ∀ r : R, f (algebraMap R A r) = algebraMap R B r)
   (hf : IsBaseChange S ({ toRingHom := f.toRingHom, commutes' := hfR } : A →ₐ[R] B).toLinearMap)
 
-/-- **`Proj` commutes with base change.** If a graded ring homomorphism `f : 𝒜 →+*ᵍ ℬ` over the
-coefficient extension `R → S` exhibits `B` as the base change `S ⊗[R] A`, then the square
+/-- *{name}`Proj` commutes with base change.* If a graded ring homomorphism {lean}`f : 𝒜 →+*ᵍ ℬ`
+over the coefficient extension $`R \to S` exhibits {lean}`B` as the base change $`S \otimes_{R} A`,
+then the square
 
-`Proj ℬ ⟶ Proj 𝒜`, `Spec S ⟶ Spec R`
+{lean}`Proj ℬ ⟶ Proj 𝒜`, $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
 
-formed by `Proj.map f` and the coefficient projections is cartesian. This is
-`Proj.isPullback_baseChange` for an arbitrary presentation of the base change. -/
+formed by {lean}`Proj.map f` and the coefficient projections is cartesian. This is
+{name}`Proj.isPullback_baseChange` for an arbitrary presentation of the base change. -/
 theorem isPullback_map_of_isBaseChange :
     IsPullback (map f (HomogeneousIdeal.irrelevant_le_map_of_isBaseChange 𝒜 f hfR hf))
       (toSpecCoeff ℬ) (toSpecCoeff 𝒜) (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by

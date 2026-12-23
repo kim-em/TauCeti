@@ -10,6 +10,9 @@ public import TauCeti.RingTheory.Huber.OpenMapping
 import TauCeti.Topology.Algebra.Module.TensorProduct
 import TauCeti.Analysis.Normed.Group.Quotient
 import Mathlib.Topology.Baire.CompleteMetrizable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strictness of the finite-module Laurent sequence
@@ -19,22 +22,24 @@ strictly exact. Its augmentation is a closed embedding and its differential, sec
 restriction minus first restriction, is an open quotient map. Thus compatible local sections
 glue continuously, not merely algebraically.
 
-We allow complete Hausdorff topological modules with countably generated additive
-uniformities, nonarchimedean additive topologies, and continuous coefficient-algebra actions.
-The finite-module topology
-theorem identifies these topologies with the canonical module topologies. In particular,
-the results apply to compatible complete ultrametric module norms, without requiring equality
-of chosen norms, projectivity, or reducedness. Apply
-`TauCeti.exists_complete_norm_of_module_finite` separately to the module and its three Laurent
-scalar extensions to obtain such norms; `isClosedEmbedding_moduleAugmentation` and
-`isOpenQuotientMap_moduleDiff` then supply strictness.
+We allow complete Hausdorff topological modules with countably generated additive uniformities,
+nonarchimedean additive topologies, and continuous coefficient-algebra actions. The finite-module
+topology theorem identifies these topologies with the canonical module topologies. In particular,
+the results apply to compatible complete ultrametric module norms, without requiring equality of
+chosen norms, projectivity, or reducedness. Apply
+{name (scope := "TauCeti.Analysis.Normed.Module.Finite.QuotientNorm")}`TauCeti.exists_complete_norm_of_module_finite`
+separately to the module and its three Laurent scalar extensions to obtain such norms;
+{forward (full := TauCeti.LaurentCover.isClosedEmbedding_moduleAugmentation)}`isClosedEmbedding_moduleAugmentation`
+and
+{forward (full := TauCeti.LaurentCover.isOpenQuotientMap_moduleDiff)}`isOpenQuotientMap_moduleDiff`
+then supply strictness.
 
 The tensors are algebraic scalar extensions by the Laurent coordinate algebras, not completed
 tensors of arbitrary Banach modules. No topology is imposed on infinitely generated modules.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§3.7.2 and 8.2.1–8.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§3.7.2 and 8.2.1–8.2.2.
 -/
 
 public section
@@ -89,7 +94,7 @@ variable [TopologicalSpace (L(f) ⊗[A] M)] [IsTopologicalAddGroup (L(f) ⊗[A] 
     [ContinuousSMul O(f) (O(f) ⊗[A] M)]
 
 /-- The finite-module Laurent differential is continuous when the two source modules carry
-compatible Hausdorff Baire topologies. No bound on the norm of `f` is required. -/
+compatible Hausdorff Baire topologies. No bound on the norm of {lean}`f` is required. -/
 theorem continuous_moduleDiff (hA : IsAffinoidAlgebra K A) :
     Continuous (moduleDiff M f) := by
   have := hA.isRestricted_subring.isClosed_ideal
@@ -132,7 +137,7 @@ variable [UniformSpace (L(f) ⊗[A] M)] [IsTopologicalAddGroup (L(f) ⊗[A] M)]
     [TopologicalSpace (O(f) ⊗[A] M)] [IsTopologicalAddGroup (O(f) ⊗[A] M)]
     [T2Space (O(f) ⊗[A] M)] [ContinuousSMul O(f) (O(f) ⊗[A] M)]
 
-/-- **Closedness and strictness of the Laurent augmentation.** A finite module is identified
+/-- *Closedness and strictness of the Laurent augmentation.* A finite module is identified
 topologically with the closed space of compatible pairs on the two Laurent pieces. -/
 theorem isClosedEmbedding_moduleAugmentation
     [UniformSpace M] [IsUniformAddGroup M] [CompleteSpace M] [(𝓤 M).IsCountablyGenerated]
@@ -153,7 +158,7 @@ theorem isClosedEmbedding_moduleAugmentation
       hc.continuousAt hclosed, moduleAugmentation_injective M hA f⟩, hclosed⟩
 
 omit [IsTopologicalAddGroup (L(f) ⊗[A] M)] [IsTopologicalAddGroup (G(f) ⊗[A] M)] in
-/-- **Strictness of the Laurent differential.** The overlap module carries the quotient
+/-- *Strictness of the Laurent differential.* The overlap module carries the quotient
 topology for the difference of restrictions, including when some pieces are zero. -/
 theorem isOpenQuotientMap_moduleDiff
     [IsUniformAddGroup (L(f) ⊗[A] M)] [NonarchimedeanAddGroup (L(f) ⊗[A] M)]

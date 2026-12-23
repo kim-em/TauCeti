@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.MonoidScheme
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Over.MonHom
 
+set_option doc.verso true
+
 /-!
 # Pullback of the translation-invariant rigidified Picard functor
 
@@ -17,9 +19,9 @@ with pullback along the induced homomorphism on every geometric fibre.
 
 ## References
 
-* `relativePicardDegreeZeroFppfSheafPullback` in
-  `TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Pullback` for the analogous
-  pullback on degree-zero Picard classes.
+* {name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Pullback")}`AlgebraicGeometry.Scheme.relativePicardDegreeZeroFppfSheafPullback`
+  in {module -checked}`TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Pullback` for the
+  analogous pullback on degree-zero Picard classes.
 -/
 
 public section
@@ -84,7 +86,8 @@ theorem rigidifiedPicardZeroFunctorPullback_comp_ι (f : G ⟶ H) [IsMonHom f] :
   unfold rigidifiedPicardZeroFunctorPullback
   exact rigidifiedPicardZeroFunctor.lift_comp_ι _ _ _
 
-/-- The underlying rigidified class of a pulled-back `Pic⁰` class is the rigidified pullback. -/
+/-- The underlying rigidified class of a pulled-back $`\operatorname{Pic}^0` class is the rigidified
+pullback. -/
 @[simp]
 theorem rigidifiedPicardZeroFunctorPullback_ι_app (f : G ⟶ H) [IsMonHom f]
     (T : (Over S)ᵒᵖ) (a : (rigidifiedPicardZeroFunctor H).obj T) :

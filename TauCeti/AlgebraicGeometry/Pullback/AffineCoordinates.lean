@@ -15,6 +15,8 @@ public import TauCeti.AlgebraicGeometry.Pullback.SpecMap
 public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Affine
 public import Mathlib.RingTheory.TensorProduct.Maps
 
+set_option doc.verso true
+
 /-!
 # Affine coordinates in base-changed families
 

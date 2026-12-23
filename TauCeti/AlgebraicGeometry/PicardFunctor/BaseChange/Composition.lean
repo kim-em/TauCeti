@@ -9,13 +9,15 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.BaseChange
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Pullback
 import TauCeti.CategoryTheory.Comma.Over.Pullback
 
+set_option doc.verso true
+
 /-!
 # Successive base changes of relative Picard functors
 
 The direct and iterated comparisons of relative Picard classes agree after the canonical
 identifications of the two families and of the test schemes over the original base.
 
-See S. L. Kleiman, *The Picard scheme*, Exercise 4.4, for the base-change comparison.
+See S. L. Kleiman, _The Picard scheme_, Exercise 4.4, for the base-change comparison.
 -/
 
 public section
@@ -46,8 +48,8 @@ private theorem lineBundleClass_pullback_baseChange_comp (T : Over S'')
   exact congrArg (fun k ↦ LineBundleClass.pullback k a)
     (Over.pullback_map_mapComp_inv_app_left_comp f g h T)
 
-/-- The direct and successive base-change comparisons of relative Picard presheaves coincide
-after identifying the pullback families and transporting the restriction along `Over.mapComp`. -/
+/-- The direct and successive base-change comparisons of relative Picard presheaves coincide after
+identifying the pullback families and transporting the restriction along {name}`Over.mapComp`. -/
 theorem relativePicardPresheafBaseChangeIso_hom_comp :
     relativePicardPresheafPullback
         (Over.homMk (pullbackRightPullbackFstIso g f h).inv (by simp) :

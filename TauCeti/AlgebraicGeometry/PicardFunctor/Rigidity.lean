@@ -8,42 +8,49 @@ module
 public import TauCeti.AlgebraicGeometry.BaseChangeSection
 public import TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Automorphisms
 public import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rigidity of the rigidified Picard functor
 
-Let `f : X ⟶ S` be a morphism of schemes with a section `x₀`, and let `T` be a scheme over `S`.
-The objects of the rigidified Picard functor of `(X, x₀)` at `T` are line bundles on
-`X_T = T ×_S X` rigidified along the base-changed section `x₀_T`. A rigidified line bundle has no
-automorphisms other than the identity once every global function on `X_T` is pulled back from
-`T`. This holds when `f` is quasi-compact and quasi-separated with `f_* 𝒪_X = 𝒪_S` and `T` is flat
-over `S`, because `f_* 𝒪_X = 𝒪_S` is stable under flat base change
-(`TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_flat`).
+Let $`f : X \longrightarrow S` be a morphism of schemes with a section $`x_0`, and let $`T` be a
+scheme over $`S`. The objects of the rigidified Picard functor of $`(X, x_0)` at $`T` are line
+bundles on $`X_T = T \times_S X` rigidified along the base-changed section $`{x_0}_T`. A rigidified
+line bundle has no automorphisms other than the identity once every global function on $`X_T` is
+pulled back from $`T`. This holds when $`f` is quasi-compact and quasi-separated with
+$`f_* \mathcal{O}_X = \mathcal{O}_S` and $`T` is flat over $`S`, because
+$`f_* \mathcal{O}_X = \mathcal{O}_S` is stable under flat base change
+({name}`TauCeti.AlgebraicGeometry.isIso_app_pullback_fst_of_flat`).
 
-Over a field every scheme is flat, so for a proper integral scheme `X` over a field `K` with a
-`K`-rational point `x₀`, line bundles on `X_T` rigidified along `x₀_T` have no nontrivial
-automorphisms for every scheme `T` over `K`. This is the setting of the Jacobian of a curve, where
+Over a field every scheme is flat, so for a proper integral scheme $`X` over a field $`K` with a
+$`K`-rational point $`x_0`, line bundles on $`X_T` rigidified along $`{x_0}_T` have no nontrivial
+automorphisms for every scheme $`T` over $`K`. This is the setting of the Jacobian of a curve, where
 it means that an isomorphism between two objects of the rigidified Picard functor is unique when
 it exists.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundle.autSubgroup_eq_bot_of_flat`: rigidity over a
-  flat base change, when `f` is quasi-compact and quasi-separated with `f_* 𝒪_X = 𝒪_S`;
-* `TauCeti.AlgebraicGeometry.RigidifiedLineBundle.autSubgroup_eq_bot_of_universallyClosed`:
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundle.autSubgroup_eq_bot_of_flat`: rigidity
+  over a flat base change, when $`f` is quasi-compact and quasi-separated with
+  $`f_* \mathcal{O}_X = \mathcal{O}_S`;
+* {forward}`TauCeti.AlgebraicGeometry.RigidifiedLineBundle.autSubgroup_eq_bot_of_universallyClosed`:
   rigidity over every base change, for a proper (more generally, universally closed and
   quasi-separated) integral scheme over a field with a rational point.
-* `HasTrivialRigidifiedAutomorphisms`: every line bundle rigidified along a base-changed
-  section has only the identity rigidified automorphism.
-* `hasTrivialRigidifiedAutomorphisms_of_surjective_appTop`: universal surjectivity on global
-  functions suffices.
-* `hasTrivialRigidifiedAutomorphisms_of_universallyClosed`: the rigidity hypothesis for a
-  universally closed, quasi-separated integral scheme over a field with a rational point.
+* {forward (full := TauCeti.AlgebraicGeometry.HasTrivialRigidifiedAutomorphisms)}`HasTrivialRigidifiedAutomorphisms`:
+  every line bundle rigidified along a base-changed section has only the identity rigidified
+  automorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.hasTrivialRigidifiedAutomorphisms_of_surjective_appTop)}`hasTrivialRigidifiedAutomorphisms_of_surjective_appTop`:
+  universal surjectivity on global functions suffices.
+* {forward (full := TauCeti.AlgebraicGeometry.hasTrivialRigidifiedAutomorphisms_of_universallyClosed)}`hasTrivialRigidifiedAutomorphisms_of_universallyClosed`:
+  the rigidity hypothesis for a universally closed, quasi-separated integral scheme over a field
+  with a rational point.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 -/
 
@@ -61,10 +68,10 @@ universe u
 
 namespace RigidifiedLineBundle
 
-/-- **Rigidity over a flat base change.** Let `f : X ⟶ S` be quasi-compact and quasi-separated
-with `f_* 𝒪_X = 𝒪_S`, and let `x₀` be a section of `f`. For every scheme `T` flat over `S`, a line
-bundle on `T ×_S X` rigidified along the base-changed section has no automorphisms other than the
-identity. -/
+/-- *Rigidity over a flat base change.* Let $`f : X \longrightarrow S` be quasi-compact and
+quasi-separated with $`f_* \mathcal{O}_X = \mathcal{O}_S`, and let {lean}`x₀` be a section of
+{lean}`f`. For every scheme {lean}`T` flat over {lean}`S`, a line bundle on $`T \times_S X`
+rigidified along the base-changed section has no automorphisms other than the identity. -/
 theorem autSubgroup_eq_bot_of_flat {S X : Scheme.{u}} (f : X ⟶ S) [QuasiCompact f]
     [QuasiSeparated f] (hf : ∀ V : S.affineOpens, IsIso (f.app V)) (x₀ : S ⟶ X)
     (hx₀ : x₀ ≫ f = 𝟙 S) (T : Over S) [Flat T.hom]
@@ -73,10 +80,11 @@ theorem autSubgroup_eq_bot_of_flat {S X : Scheme.{u}} (f : X ⟶ S) [QuasiCompac
   exact P.autSubgroup_eq_bot_of_comp_eq_id (baseChangeSection_fst f x₀ hx₀ T)
     ((ConcreteCategory.isIso_iff_bijective _).mp this).2
 
-/-- **Rigidity for a proper integral scheme with a rational point.** Let `X` be integral,
-universally closed and quasi-separated over a field `K` (for instance proper), with a `K`-rational
-point `x₀`. For every scheme `T` over `K`, a line bundle on `T ×_K X` rigidified along the
-base-changed point has no automorphisms other than the identity. -/
+/-- *Rigidity for a proper integral scheme with a rational point.* Let {lean}`X` be integral,
+universally closed and quasi-separated over a field {lean}`K` (for instance proper), with a
+{lean}`K`-rational point {lean}`x₀`. For every scheme {lean}`T` over {lean}`K`, a line bundle on
+$`T \times_K X` rigidified along the base-changed point has no automorphisms other than the
+identity. -/
 theorem autSubgroup_eq_bot_of_universallyClosed {K : Type u} [Field K] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [IsIntegral X] [UniversallyClosed f] [QuasiSeparated f]
     (x₀ : Spec (.of K) ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 (Spec (.of K))) (T : Over (Spec (.of K)))
@@ -89,7 +97,7 @@ end RigidifiedLineBundle
 
 variable {S X : Scheme.{u}} (f : X ⟶ S) (s : S ⟶ X) (hs : s ≫ f = 𝟙 S)
 
-/-- Every rigidified line bundle on every base change along `f` has trivial rigidified
+/-- Every rigidified line bundle on every base change along {lean}`f` has trivial rigidified
 automorphisms. -/
 def HasTrivialRigidifiedAutomorphisms : Prop :=
   ∀ (T : Over S) (P : RigidifiedLineBundle (baseChangeSection f s hs T)), P.autSubgroup = ⊥

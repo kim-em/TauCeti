@@ -19,41 +19,58 @@ import TauCeti.AlgebraicGeometry.Sites.Fppf.Covering
 import TauCeti.CategoryTheory.Limits.Shapes.IsTerminal
 import TauCeti.CategoryTheory.Sites.Subsheaf
 import TauCeti.CategoryTheory.Subfunctor.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree components of the relative Picard fppf sheaf
 
-Let `f : X ⟶ S` be a morphism of schemes and `Pic_{X/S}` its relative Picard fppf sheaf, the
-fppf sheafification of `T ↦ Pic(X_T) / Pic(T)`. A section of `Pic_{X/S}` over a test scheme `T`
-need not be the class of a line bundle on `X_T`; it is only one fppf-locally on `T`. This file
-nevertheless reads off its degree on each geometric fibre, and cuts out the subsheaf `Picᵈ_{X/S}`
-of sections of degree `d` on every geometric fibre. Here the degree of a line bundle `L` on a
-fibre over `K` is its Euler-characteristic degree `χ(L) - χ(𝒪)`, computed from `H⁰` and `H¹`
-(`LineBundleClass.eulerDegree`). It is the usual degree when the fibres are proper curves; for
-other `f` it is still defined, but can take junk values.
+Let $`f : X \longrightarrow S` be a morphism of schemes and $`\operatorname{Pic}_{X/S}` its relative
+Picard fppf sheaf, the fppf sheafification of
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. A section of
+$`\operatorname{Pic}_{X/S}` over a test scheme $`T` need not be the class of a line bundle on
+$`X_T`; it is only one fppf-locally on $`T`. This file nevertheless reads off its degree on each
+geometric fibre, and cuts out the subsheaf $`\operatorname{Pic}^d_{X/S}` of sections of degree $`d`
+on every geometric fibre. Here the degree of a line bundle $`L` on a fibre over $`K` is its
+Euler-characteristic degree $`\chi(L) - \chi(\mathcal{O})`, computed from $`H^0` and $`H^1`
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree)}`LineBundleClass.eulerDegree`).
+It is the usual degree when the fibres are proper curves; for other $`f` it is still defined, but
+can take junk values.
 
-The point is that fppf covers of the spectrum of an algebraically closed field `K` split
-(`AlgebraicGeometry.Scheme.eq_top_of_mem_fppfTopology_over_of_isAlgClosed`). Hence over a
-geometric point `Spec K ⟶ S` the sheafification map `Pic(X_K) / Pic(Spec K) → Pic_{X/S}(Spec K)`
-is bijective (`relativePicardToFppfSheaf_app_bijective_of_isAlgClosed`), and the restriction of a
-section `σ` over `T` to a geometric point `ξ : Spec K ⟶ T` is the class of an actual line bundle
-on the fibre `X_ξ`. Its degree is the fibre degree `relativePicardFppfSheafFiberDegree f ξ σ`.
-It is the fibre degree `relativePicardFiberDegree` on actual classes
-(`relativePicardFppfSheafFiberDegree_toFppfSheaf`), natural in `T`
-(`relativePicardFppfSheafFiberDegree_map`), and additive for a smooth proper geometrically
-connected family of curves.
+The point is that fppf covers of the spectrum of an algebraically closed field $`K` split
+({name}`AlgebraicGeometry.Scheme.eq_top_of_mem_fppfTopology_over_of_isAlgClosed`). Hence over a
+geometric point $`\operatorname{Spec} K \longrightarrow S` the sheafification map
+$`\operatorname{Pic}(X_K) / \operatorname{Pic}(\operatorname{Spec} K) \to \operatorname{Pic}_{X/S}(\operatorname{Spec} K)`
+is bijective
+({name (full := TauCeti.AlgebraicGeometry.relativePicardToFppfSheaf_app_bijective_of_isAlgClosed)}`relativePicardToFppfSheaf_app_bijective_of_isAlgClosed`),
+and the restriction of a section $`\sigma` over $`T` to a geometric point
+$`\xi : \operatorname{Spec} K \longrightarrow T` is the class of an actual line bundle on the fibre
+$`X_{\xi}`. Its degree is the fibre degree
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativePicardFppfSheafFiberDegree f ξ σ`. It is
+the fibre degree
+{forward_lean (ns := TauCeti.AlgebraicGeometry.picardSheafPoints)}`relativePicardFiberDegree` on
+actual classes
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafFiberDegree_toFppfSheaf)}`relativePicardFppfSheafFiberDegree_toFppfSheaf`),
+natural in $`T`
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafFiberDegree_map)}`relativePicardFppfSheafFiberDegree_map`),
+and additive for a smooth proper geometrically connected family of curves.
 
-The degree component `relativePicardDegreeFppfSubfunctor f d` consists of the sections whose
-fibre degree is `d` at every geometric point. It is a subsheaf: a geometric point of `T` factors
-through every fppf cover of `T`, since the cover splits over it
-(`isSheaf_relativePicardDegreeFppfSubfunctor`). The class of a line bundle on `X_T` lies in
-`Picᵈ_{X/S}(T)` exactly when it has degree `d` on every geometric fibre of `X_T ⟶ T`, and the
-zero section lies in `Pic⁰`. Over a nonempty test scheme the components are disjoint. For `f`
-quasi-compact and separated, the components commute with base change `S' ⟶ S` through
-`relativePicardFppfSheafBaseChangeIso`. At a point `Spec L ⟶ S` with values in a field, with
-quasi-compact and quasi-separated fibre, the class of a line bundle on the fibre lies in
-`Picᵈ_{X/S}` exactly when its Euler-characteristic degree `LineBundleClass.eulerDegree` over `L`
-is `d`, since extending the ground field does not change it.
+The degree component
+{forward_lean (ns := TauCeti.AlgebraicGeometry.picardSheafPoints)}`relativePicardDegreeFppfSubfunctor f d`
+consists of the sections whose fibre degree is $`d` at every geometric point. It is a subsheaf: a
+geometric point of $`T` factors through every fppf cover of $`T`, since the cover splits over it
+({forward (full := TauCeti.AlgebraicGeometry.isSheaf_relativePicardDegreeFppfSubfunctor)}`isSheaf_relativePicardDegreeFppfSubfunctor`).
+The class of a line bundle on $`X_T` lies in $`\operatorname{Pic}^d_{X/S}(T)` exactly when it has
+degree $`d` on every geometric fibre of $`X_T \longrightarrow T`, and the zero section lies in
+$`\operatorname{Pic}^0`. Over a nonempty test scheme the components are disjoint. For $`f`
+quasi-compact and separated, the components commute with base change $`S' \longrightarrow S` through
+{forward_lean (ns := TauCeti.AlgebraicGeometry.picardSheafPoints)}`relativePicardFppfSheafBaseChangeIso`.
+At a point $`\operatorname{Spec} L \longrightarrow S` with values in a field, with quasi-compact and
+quasi-separated fibre, the class of a line bundle on the fibre lies in $`\operatorname{Pic}^d_{X/S}`
+exactly when its Euler-characteristic degree
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree)}`LineBundleClass.eulerDegree`
+over $`L` is $`d`, since extending the ground field does not change it.
 
 An isomorphism over the base preserves fibre degrees, without finiteness hypotheses, and
 identifies the corresponding degree components. For a quasi-compact and
@@ -62,55 +79,59 @@ fppf covering morphism implies uniqueness over the original test scheme.
 
 For a smooth proper geometrically connected family of curves:
 
-* addition sends `Picᵈ × Picᵉ` to `Picᵈ⁺ᵉ`, negation sends `Picᵈ` to `Pic⁻ᵈ`, and
-  multiplication by `n` sends `Picᵈ` to `Picⁿᵈ`;
-* the class of a relative effective Cartier divisor of degree `d` lies in `Picᵈ`; in particular
-  every `Picᵈ` has a section over `X` itself, `d` times the class of the graph of the diagonal
-  (`relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty`);
-* `Pic⁰` is the image of the degree-zero Picard sheaf `relativePicardDegreeZeroFppfSheaf f`
-  (`range_relativePicardDegreeZeroFppfSheafι`), which it identifies with `Pic⁰`
-  (`relativePicardDegreeZeroFppfSheafIso`).
+* addition sends $`\operatorname{Pic}^d \times \operatorname{Pic}^e` to $`\operatorname{Pic}^{d+e}`,
+  negation sends $`\operatorname{Pic}^d` to $`\operatorname{Pic}^{-d}`, and multiplication by $`n`
+  sends $`\operatorname{Pic}^d` to $`\operatorname{Pic}^{nd}`;
+* the class of a relative effective Cartier divisor of degree $`d` lies in $`\operatorname{Pic}^d`;
+  in particular every $`\operatorname{Pic}^d` has a section over $`X` itself, $`d` times the class
+  of the graph of the diagonal
+  ({forward (full := TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty)}`relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty`);
+* $`\operatorname{Pic}^0` is the image of the degree-zero Picard sheaf
+  $`\operatorname{relativePicardDegreeZeroFppfSheaf}(f)`
+  ({forward (full := TauCeti.AlgebraicGeometry.range_relativePicardDegreeZeroFppfSheafι)}`range_relativePicardDegreeZeroFppfSheafι`),
+  which it identifies with $`\operatorname{Pic}^0`
+  ({forward (full := TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheafIso)}`relativePicardDegreeZeroFppfSheafIso`).
 
-Over a disconnected test scheme a section can have different degrees on different components,
-and then lies in no `Picᵈ`: the components cover `Pic_{X/S}` only once the degree is known to be
-locally constant.
+Over a disconnected test scheme a section can have different degrees on different components, and
+then lies in no $`\operatorname{Pic}^d`: the components cover $`\operatorname{Pic}_{X/S}` only once
+the degree is known to be locally constant.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativePicardFppfSheafFiberDegree`: the degree of a section of the
-  relative Picard fppf sheaf on the fibre over a geometric point;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSubfunctor`: the degree-`d` component
-  `Picᵈ_{X/S}`, as a subfunctor of the relative Picard fppf sheaf;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSheaf`: the same component as an fppf sheaf
-  of sets;
-* `TauCeti.AlgebraicGeometry.relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor`
-  `_iff`: membership of an actual line-bundle class;
-* `TauCeti.AlgebraicGeometry.add_mem_relativePicardDegreeFppfSubfunctor_obj`: degrees add;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeTranslateEquiv`,
-  `TauCeti.AlgebraicGeometry.relativePicardDegreeTranslateIso`: translation by a local class
-  on a test scheme and natural translation by a section over the base;
-* `TauCeti.AlgebraicGeometry.relativePicardFppfSheafFiberDegree_pullback_of_isIso`,
-  `TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSubfunctorPullbackIso`: invariance of fibre
-  degree and degree components under an isomorphism over the base;
-* `TauCeti.AlgebraicGeometry.subsingleton_relativePicardDegreeFppfSubfunctor_obj_of_fppf_cover`:
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFppfSheafFiberDegree`: the degree of a section
+  of the relative Picard fppf sheaf on the fibre over a geometric point;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSubfunctor`: the degree-$`d` component
+  $`\operatorname{Pic}^d_{X/S}`, as a subfunctor of the relative Picard fppf sheaf;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSheaf`: the same component as an fppf
+  sheaf of sets;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff`:
+  membership of an actual line-bundle class;
+* {forward}`TauCeti.AlgebraicGeometry.add_mem_relativePicardDegreeFppfSubfunctor_obj`: degrees add;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeTranslateEquiv`,
+  {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeTranslateIso`: translation by a local
+  class on a test scheme and natural translation by a section over the base;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFppfSheafFiberDegree_pullback_of_isIso`,
+  {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSubfunctorPullbackIso`: invariance of
+  fibre degree and degree components under an isomorphism over the base;
+* {forward}`TauCeti.AlgebraicGeometry.subsingleton_relativePicardDegreeFppfSubfunctor_obj_of_fppf_cover`:
   descent of uniqueness along an fppf covering morphism;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty`: `Picᵈ` has
-  a section over `X`;
-* `TauCeti.AlgebraicGeometry.range_relativePicardDegreeZeroFppfSheafι`,
-  `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheafIso`: `Pic⁰` is the degree-zero
-  Picard sheaf;
-* `TauCeti.AlgebraicGeometry.relativePicardFppfSheafBaseChangeIso_hom_app_mem_relativePicardDegree`
-  `FppfSubfunctor_iff`: base change of the components.
-* `TauCeti.AlgebraicGeometry.relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor`
-  `_iff_eulerDegree_eq`, `TauCeti.AlgebraicGeometry.picardSheafPoints.ofLineBundleClass_mem_`
-  `relativePicardDegreeFppfSubfunctor_iff`: at a field-valued point, and for the section attached
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty`:
+  $`\operatorname{Pic}^d` has a section over $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.range_relativePicardDegreeZeroFppfSheafι`,
+  {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheafIso`: $`\operatorname{Pic}^0`
+  is the degree-zero Picard sheaf;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFppfSheafBaseChangeIso_hom_app_mem_relativePicardDegreeFppfSubfunctor_iff`:
+  base change of the components.
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff_eulerDegree_eq`,
+  {forward}`TauCeti.AlgebraicGeometry.picardSheafPoints.ofLineBundleClass_mem_relativePicardDegreeFppfSubfunctor_iff`:
+  at a field-valued point, and for the section attached
   to a line bundle on a scheme over a field, the degree component is read off from the degree.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, proof of Theorem 9.4.8.
-* V. Dimitrov, Z. Gao, P. Habegger, *Uniformity in Mordell–Lang for curves*, Ann. of Math. 194
+* V. Dimitrov, Z. Gao, P. Habegger, _Uniformity in Mordell–Lang for curves_, Ann. of Math. 194
   (2021), Section 6.1.
 -/
 
@@ -132,13 +153,14 @@ section GeometricPoint
 
 variable {K : Type u} [Field K] [IsAlgClosed K]
 
-/-- **The fibre degree of a section of the relative Picard fppf sheaf** at a geometric point
-`ξ : Spec K ⟶ T` of a test scheme `T`: the restriction of the section to `ξ` is the class of a
-line bundle on the fibre `Spec K ×_S X` (`exists_relativePicardToFppfSheaf_app_eq_of_isAlgClosed`),
-and this is the Euler-characteristic degree `χ(L) - χ(𝒪)` from `H⁰` and `H¹`
-(`LineBundleClass.eulerDegree`) of that line bundle, the usual degree when the fibre is a proper
-curve. On the class of a line bundle on `X_T` it is the fibre degree
-`relativePicardFiberDegree` (`relativePicardFppfSheafFiberDegree_toFppfSheaf`). -/
+/-- *The fibre degree of a section of the relative Picard fppf sheaf* at a geometric point
+$`\xi : \operatorname{Spec} K \longrightarrow T` of a test scheme {lean}`T`: the restriction of the
+section to {lean}`ξ` is the class of a line bundle on the fibre $`\operatorname{Spec} K \times_S X`
+({name}`exists_relativePicardToFppfSheaf_app_eq_of_isAlgClosed`), and this is the
+Euler-characteristic degree $`\chi(L) - \chi(\mathcal{O})` from $`H^0` and $`H^1`
+({name}`LineBundleClass.eulerDegree`) of that line bundle, the usual degree when the fibre is a
+proper curve. On the class of a line bundle on $`X_T` it is the fibre degree
+{name}`relativePicardFiberDegree` ({forward}`relativePicardFppfSheafFiberDegree_toFppfSheaf`). -/
 def relativePicardFppfSheafFiberDegree {T : (Over S)ᵒᵖ} (ξ : Spec (.of K) ⟶ T.unop.left)
     (σ : (relativePicardFppfSheaf f).obj.obj T) : ℤ :=
   relativePicardFiberDegree f (T := op (Over.mk (ξ ≫ T.unop.hom))) (𝟙 _)
@@ -146,10 +168,11 @@ def relativePicardFppfSheafFiberDegree {T : (Over S)ᵒᵖ} (ξ : Spec (.of K) �
       ((relativePicardFppfSheaf f).obj.map
         (Over.homMk ξ : Over.mk (ξ ≫ T.unop.hom) ⟶ T.unop).op σ)).choose)
 
-/-- **Computing the fibre degree from a local representative.** Let `σ` be a section of the
-relative Picard fppf sheaf over `T` and `ξ : Spec K ⟶ T` a geometric point. If `ξ` factors as
-`ζ` followed by `ψ : T' ⟶ T`, and the restriction of `σ` along `ψ` is the class of a line bundle
-`a` on `X_{T'}`, then the fibre degree of `σ` at `ξ` is the fibre degree of `a` at `ζ`. -/
+/-- *Computing the fibre degree from a local representative.* Let {lean}`σ` be a section of the
+relative Picard fppf sheaf over {lean}`T` and $`\xi : \operatorname{Spec} K \longrightarrow T` a
+geometric point. If {lean}`ξ` factors as {lean}`ζ` followed by $`\psi : T' \longrightarrow T`, and
+the restriction of {lean}`σ` along {lean}`ψ` is the class of a line bundle {lean}`a` on $`X_{T'}`,
+then the fibre degree of {lean}`σ` at {lean}`ξ` is the fibre degree of {lean}`a` at {lean}`ζ`. -/
 theorem relativePicardFppfSheafFiberDegree_eq_of_map_eq {T : (Over S)ᵒᵖ}
     (ξ : Spec (.of K) ⟶ T.unop.left) (σ : (relativePicardFppfSheaf f).obj.obj T) {T' : Over S}
     (ψ : T' ⟶ T.unop)
@@ -191,9 +214,10 @@ theorem relativePicardFppfSheafFiberDegree_eq_of_map_eq {T : (Over S)ᵒᵖ}
   exact (relativePicardFiberDegree_map f χ.op (𝟙 _) (QuotientGroup.mk a)).trans
     (congrArg (relativePicardFiberDegree f · (QuotientGroup.mk a)) hζ')
 
-/-- **Computing the fibre degree at the geometric point itself.** If the restriction of a section
-`σ` over `T` to the geometric point `ξ : Spec K ⟶ T` is the class of a line bundle `a` on the
-fibre, then the fibre degree of `σ` at `ξ` is the fibre degree of `a`. -/
+/-- *Computing the fibre degree at the geometric point itself.* If the restriction of a section
+{lean}`σ` over {lean}`T` to the geometric point $`\xi : \operatorname{Spec} K \longrightarrow T` is
+the class of a line bundle {lean}`a` on the fibre, then the fibre degree of {lean}`σ` at {lean}`ξ`
+is the fibre degree of {lean}`a`. -/
 theorem relativePicardFppfSheafFiberDegree_eq_of_restrict_eq {T : (Over S)ᵒᵖ}
     (ξ : Spec (.of K) ⟶ T.unop.left) (σ : (relativePicardFppfSheaf f).obj.obj T)
     (a : LineBundleClass (pullback (ξ ≫ T.unop.hom) f))
@@ -207,8 +231,8 @@ theorem relativePicardFppfSheafFiberDegree_eq_of_restrict_eq {T : (Over S)ᵒᵖ
   relativePicardFppfSheafFiberDegree_eq_of_map_eq f ξ σ
     (Over.homMk ξ : Over.mk (ξ ≫ T.unop.hom) ⟶ T.unop) (𝟙 _) (by simp) a ha
 
-/-- The fibre degree of the class of a line bundle on `X_T` is its fibre degree
-`relativePicardFiberDegree`. -/
+/-- The fibre degree of the class of a line bundle on $`X_T` is its fibre degree
+{name}`relativePicardFiberDegree`. -/
 @[simp]
 theorem relativePicardFppfSheafFiberDegree_toFppfSheaf {T : (Over S)ᵒᵖ}
     (ξ : Spec (.of K) ⟶ T.unop.left) (a : LineBundleClass (pullback T.unop.hom f)) :
@@ -217,9 +241,10 @@ theorem relativePicardFppfSheafFiberDegree_toFppfSheaf {T : (Over S)ᵒᵖ}
       relativePicardFiberDegree f ξ (QuotientGroup.mk a) :=
   relativePicardFppfSheafFiberDegree_eq_of_map_eq f ξ _ (𝟙 T.unop) ξ (by simp) a (by simp)
 
-/-- **Naturality of the fibre degree.** For a morphism `T' ⟶ T` of test schemes and a geometric
-point `ξ : Spec K ⟶ T'`, the fibre degree at `ξ` of the restriction of a section to `T'` is its
-fibre degree at the composite point `Spec K ⟶ T' ⟶ T`. -/
+/-- *Naturality of the fibre degree.* For a morphism $`T' \longrightarrow T` of test schemes and a
+geometric point $`\xi : \operatorname{Spec} K \longrightarrow T'`, the fibre degree at {lean}`ξ` of
+the restriction of a section to {lean}`T'` is its fibre degree at the composite point
+$`\operatorname{Spec} K \longrightarrow T' \longrightarrow T`. -/
 theorem relativePicardFppfSheafFiberDegree_map {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T')
     (ξ : Spec (.of K) ⟶ T'.unop.left) (σ : (relativePicardFppfSheaf f).obj.obj T) :
     relativePicardFppfSheafFiberDegree f ξ ((relativePicardFppfSheaf f).obj.map φ σ) =
@@ -243,7 +268,7 @@ theorem relativePicardFppfSheafFiberDegree_zero {T : (Over S)ᵒᵖ}
 
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
 
-/-- **The fibre degree is additive** for a smooth proper geometrically connected family of
+/-- *The fibre degree is additive* for a smooth proper geometrically connected family of
 curves. -/
 @[simp]
 theorem relativePicardFppfSheafFiberDegree_add {T : (Over S)ᵒᵖ} (ξ : Spec (.of K) ⟶ T.unop.left)
@@ -285,15 +310,16 @@ end GeometricPoint
 
 section Component
 
-/-- **The degree-`d` component `Picᵈ_{X/S}`** of the relative Picard fppf sheaf of `f : X ⟶ S`:
-at a test scheme `T`, the sections whose fibre degree is `d` at every geometric point
-`Spec K ⟶ T`. It is a subsheaf (`isSheaf_relativePicardDegreeFppfSubfunctor`).
+/-- *The degree-{lean}`d` component $`\operatorname{Pic}^d_{X/S}`* of the relative Picard fppf sheaf
+of $`f : X \longrightarrow S`: at a test scheme $`T`, the sections whose fibre degree is {lean}`d`
+at every geometric point $`\operatorname{Spec} K \longrightarrow T`. It is a subsheaf
+({forward}`isSheaf_relativePicardDegreeFppfSubfunctor`).
 
-The fibre degree is the Euler-characteristic degree `χ(L) - χ(𝒪)` from `H⁰` and `H¹`
-(`LineBundleClass.eulerDegree`) of a line bundle on a geometric fibre. It is the usual degree
-when the fibres are proper curves, so for a family of curves this is the sheaf of classes of
-degree `d`. A section of degree `0` on one component of a
-disconnected `T` and of degree `1` on another lies in no component. -/
+The fibre degree is the Euler-characteristic degree $`\chi(L) - \chi(\mathcal{O})` from $`H^0` and
+$`H^1` ({name}`LineBundleClass.eulerDegree`) of a line bundle on a geometric fibre. It is the usual
+degree when the fibres are proper curves, so for a family of curves this is the sheaf of classes of
+degree {lean}`d`. A section of degree $`0` on one component of a disconnected $`T` and of degree
+$`1` on another lies in no component. -/
 def relativePicardDegreeFppfSubfunctor (d : ℤ) :
     Subfunctor ((relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat) where
   obj T := {σ | ∀ (K : Type u) [Field K] [IsAlgClosed K] (ξ : Spec (.of K) ⟶ T.unop.left),
@@ -302,8 +328,8 @@ def relativePicardDegreeFppfSubfunctor (d : ℤ) :
     -- A section of the composite functor is a section of the fppf sheaf, restricted along `φ`.
     (relativePicardFppfSheafFiberDegree_map f φ ξ σ).trans (hσ K _)
 
-/-- A section of the relative Picard fppf sheaf lies in `Picᵈ_{X/S}` exactly when its fibre
-degree is `d` at every geometric point. -/
+/-- A section of the relative Picard fppf sheaf lies in $`\operatorname{Pic}^d_{X/S}` exactly when
+its fibre degree is {lean}`d` at every geometric point. -/
 @[simp]
 theorem mem_relativePicardDegreeFppfSubfunctor_obj_iff {d : ℤ} {T : (Over S)ᵒᵖ}
     (σ : (relativePicardFppfSheaf f).obj.obj T) :
@@ -312,9 +338,9 @@ theorem mem_relativePicardDegreeFppfSubfunctor_obj_iff {d : ℤ} {T : (Over S)�
         relativePicardFppfSheafFiberDegree f ξ σ = d :=
   Iff.rfl
 
-/-- **Membership of an actual class.** The class of a line bundle on `X_T` lies in
-`Picᵈ_{X/S}(T)` exactly when it has degree `d` on the fibre of `X_T ⟶ T` over every geometric
-point of `T`. -/
+/-- *Membership of an actual class.* The class of a line bundle on $`X_T` lies in
+$`\operatorname{Pic}^d_{X/S}(T)` exactly when it has degree {lean}`d` on the fibre of
+$`X_T \longrightarrow T` over every geometric point of {lean}`T`. -/
 theorem relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff {d : ℤ}
     {T : (Over S)ᵒᵖ} (a : LineBundleClass (pullback T.unop.hom f)) :
     (relativePicardToFppfSheaf f).app T (relativePicardAddPresheafMk f T a) ∈
@@ -324,9 +350,9 @@ theorem relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff
   simp only [mem_relativePicardDegreeFppfSubfunctor_obj_iff,
     relativePicardFppfSheafFiberDegree_toFppfSheaf]
 
-/-- **`Picᵈ_{X/S}` is an fppf subsheaf.** A section that lies in `Picᵈ_{X/S}` fppf-locally lies
-in it: a geometric point of the test scheme factors through every fppf cover, since the cover
-splits over it. -/
+/-- *$`\operatorname{Pic}^d_{X/S}` is an fppf subsheaf.* A section that lies in
+$`\operatorname{Pic}^d_{X/S}` fppf-locally lies in it: a geometric point of the test scheme factors
+through every fppf cover, since the cover splits over it. -/
 theorem isSheaf_relativePicardDegreeFppfSubfunctor (d : ℤ) :
     Presieve.IsSheaf (Scheme.fppfTopology.over S)
       (relativePicardDegreeFppfSubfunctor f d).toFunctor := by
@@ -345,8 +371,8 @@ theorem isSheaf_relativePicardDegreeFppfSubfunctor (d : ℤ) :
         (relativePicardFppfSheafFiberDegree_map f ι.op (𝟙 _) σ).symm
     _ = d := hι K (𝟙 _)
 
-/-- A Picard section has degree `d` if and only if its restriction along a covering singleton
-has degree `d`. -/
+/-- A Picard section has degree {lean}`d` if and only if its restriction along a covering singleton
+has degree {lean}`d`. -/
 theorem mem_relativePicardDegreeFppfSubfunctor_obj_iff_of_cover {U V : Over S} (j : U ⟶ V)
     (hcover : Sieve.generate (Presieve.singleton j) ∈ (Scheme.fppfTopology.over S) V)
     {d : ℤ} (s : (relativePicardFppfSheaf f).obj.obj (op V)) :
@@ -357,25 +383,25 @@ theorem mem_relativePicardDegreeFppfSubfunctor_obj_iff_of_cover {U V : Over S} (
     ((relativePicardFppfSheaf f).isSheaf_obj_comp (forget AddCommGrpCat))
     (isSheaf_relativePicardDegreeFppfSubfunctor f d) j hcover s
 
-/-- **The degree-`d` component `Picᵈ_{X/S}`** of the relative Picard fppf sheaf, as an fppf sheaf
-of sets on schemes over `S`. -/
+/-- *The degree-{lean}`d` component $`\operatorname{Pic}^d_{X/S}`* of the relative Picard fppf
+sheaf, as an fppf sheaf of sets on schemes over {lean}`S`. -/
 def relativePicardDegreeFppfSheaf (d : ℤ) : Sheaf (Scheme.fppfTopology.over S) (Type (u + 1)) :=
   ⟨(relativePicardDegreeFppfSubfunctor f d).toFunctor,
     (isSheaf_iff_isSheaf_of_type _ _).2 (isSheaf_relativePicardDegreeFppfSubfunctor f d)⟩
 
-/-- The underlying presheaf of `relativePicardDegreeFppfSheaf f d` is the subfunctor
-`relativePicardDegreeFppfSubfunctor f d`. -/
+/-- The underlying presheaf of {lean}`relativePicardDegreeFppfSheaf f d` is the subfunctor
+{lean}`relativePicardDegreeFppfSubfunctor f d`. -/
 @[simp]
 theorem relativePicardDegreeFppfSheaf_obj (d : ℤ) :
     (relativePicardDegreeFppfSheaf f d).obj = (relativePicardDegreeFppfSubfunctor f d).toFunctor :=
   (rfl)
 
-/-- The zero section lies in `Pic⁰_{X/S}`. -/
+/-- The zero section lies in $`\operatorname{Pic}^0_{X/S}`. -/
 theorem zero_mem_relativePicardDegreeFppfSubfunctor_obj (T : (Over S)ᵒᵖ) :
     (0 : (relativePicardFppfSheaf f).obj.obj T) ∈ (relativePicardDegreeFppfSubfunctor f 0).obj T :=
   fun _ _ _ ξ ↦ relativePicardFppfSheafFiberDegree_zero f ξ
 
-/-- **The components are disjoint** over a nonempty test scheme. -/
+/-- *The components are disjoint* over a nonempty test scheme. -/
 theorem eq_of_mem_relativePicardDegreeFppfSubfunctor_obj {d e : ℤ} {T : (Over S)ᵒᵖ}
     [Nonempty T.unop.left] {σ : (relativePicardFppfSheaf f).obj.obj T}
     (hd : σ ∈ (relativePicardDegreeFppfSubfunctor f d).obj T)
@@ -385,8 +411,9 @@ theorem eq_of_mem_relativePicardDegreeFppfSubfunctor_obj {d e : ℤ} {T : (Over 
 
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
 
-/-- **Degrees add**: for a smooth proper geometrically connected family of curves, the sum of a
-section of `Picᵈ_{X/S}` and a section of `Picᵉ_{X/S}` lies in `Picᵈ⁺ᵉ_{X/S}`. -/
+/-- *Degrees add*: for a smooth proper geometrically connected family of curves, the sum of a
+section of $`\operatorname{Pic}^d_{X/S}` and a section of $`\operatorname{Pic}^e_{X/S}` lies in
+$`\operatorname{Pic}^{d+e}_{X/S}`. -/
 theorem add_mem_relativePicardDegreeFppfSubfunctor_obj {d e : ℤ} {T : (Over S)ᵒᵖ}
     {σ τ : (relativePicardFppfSheaf f).obj.obj T}
     (hσ : σ ∈ (relativePicardDegreeFppfSubfunctor f d).obj T)
@@ -394,15 +421,15 @@ theorem add_mem_relativePicardDegreeFppfSubfunctor_obj {d e : ℤ} {T : (Over S)
     σ + τ ∈ (relativePicardDegreeFppfSubfunctor f (d + e)).obj T := fun K _ _ ξ ↦ by
   rw [relativePicardFppfSheafFiberDegree_add, hσ K ξ, hτ K ξ]
 
-/-- Negation sends `Picᵈ_{X/S}` to `Pic⁻ᵈ_{X/S}`. -/
+/-- Negation sends $`\operatorname{Pic}^d_{X/S}` to $`\operatorname{Pic}^{-d}_{X/S}`. -/
 theorem neg_mem_relativePicardDegreeFppfSubfunctor_obj {d : ℤ} {T : (Over S)ᵒᵖ}
     {σ : (relativePicardFppfSheaf f).obj.obj T}
     (hσ : σ ∈ (relativePicardDegreeFppfSubfunctor f d).obj T) :
     -σ ∈ (relativePicardDegreeFppfSubfunctor f (-d)).obj T := fun K _ _ ξ ↦ by
   rw [relativePicardFppfSheafFiberDegree_neg, hσ K ξ]
 
-/-- The difference of a section of `Picᵈ_{X/S}` and a section of `Picᵉ_{X/S}` lies in
-`Picᵈ⁻ᵉ_{X/S}`. -/
+/-- The difference of a section of $`\operatorname{Pic}^d_{X/S}` and a section of
+$`\operatorname{Pic}^e_{X/S}` lies in $`\operatorname{Pic}^{d-e}_{X/S}`. -/
 theorem sub_mem_relativePicardDegreeFppfSubfunctor_obj {d e : ℤ} {T : (Over S)ᵒᵖ}
     {σ τ : (relativePicardFppfSheaf f).obj.obj T}
     (hσ : σ ∈ (relativePicardDegreeFppfSubfunctor f d).obj T)
@@ -414,7 +441,7 @@ section Translation
 
 variable (d : ℤ) {e : ℤ} (d' : ℤ) (h : d + e = d')
 
-/-- Translation by a degree-`e` class on a test scheme, with inverse given by subtraction. -/
+/-- Translation by a degree-{lean}`e` class on a test scheme, with inverse given by subtraction. -/
 def relativePicardDegreeTranslateEquiv {T : (Over S)ᵒᵖ}
     (t : (relativePicardDegreeFppfSubfunctor f e).toFunctor.obj T) :
     (relativePicardDegreeFppfSubfunctor f d).toFunctor.obj T ≃
@@ -451,7 +478,8 @@ theorem relativePicardDegreeTranslateEquiv_symm_apply_val {T : (Over S)ᵒᵖ}
 
 variable (c : (relativePicardDegreeFppfSubfunctor f e).toFunctor.obj (op (Over.mk (𝟙 S))))
 
-/-- Translation by a degree-`e` section identifies the components of degree `d` and `d + e`. -/
+/-- Translation by a degree-{lean}`e` section identifies the components of degree {lean}`d` and
+$`d + e`. -/
 def relativePicardDegreeTranslateIso :
     (relativePicardDegreeFppfSubfunctor f d).toFunctor ≅
       (relativePicardDegreeFppfSubfunctor f d').toFunctor :=
@@ -520,7 +548,8 @@ theorem relativePicardDegreeTranslateIso_inv_app_val_ofLineBundleClass
 
 end Translation
 
-/-- Integer multiples: `n` times a section of `Picᵈ_{X/S}` lies in `Picⁿᵈ_{X/S}`. -/
+/-- Integer multiples: {lean}`n` times a section of $`\operatorname{Pic}^d_{X/S}` lies in
+$`\operatorname{Pic}^{nd}_{X/S}`. -/
 theorem zsmul_mem_relativePicardDegreeFppfSubfunctor_obj {d : ℤ} {T : (Over S)ᵒᵖ}
     {σ : (relativePicardFppfSheaf f).obj.obj T}
     (hσ : σ ∈ (relativePicardDegreeFppfSubfunctor f d).obj T) (n : ℤ) :
@@ -532,9 +561,9 @@ theorem zsmul_mem_relativePicardDegreeFppfSubfunctor_obj {d : ℤ} {T : (Over S)
   | pred n ih =>
     simpa [sub_smul, sub_mul] using sub_mem_relativePicardDegreeFppfSubfunctor_obj f ih hσ
 
-/-- **Divisors of degree `d` give sections of `Picᵈ_{X/S}`.** For a relative effective Cartier
-divisor `D` of degree `d` on `X_T`, the class of `𝒪(D)`, the dual of its ideal sheaf, lies in
-`Picᵈ_{X/S}(T)`. -/
+/-- *Divisors of degree {lean}`d` give sections of $`\operatorname{Pic}^d_{X/S}`.* For a relative
+effective Cartier divisor {lean}`D` of degree {lean}`d` on $`X_T`, the class of $`\mathcal{O}(D)`,
+the dual of its ideal sheaf, lies in $`\operatorname{Pic}^d_{X/S}(T)`. -/
 theorem relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_of_mem {d : ℕ}
     {T : (Over S)ᵒᵖ} {D : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T}
     (hD : D ∈ (relativeEffectiveCartierDegreeSubfunctor f d).obj T) :
@@ -545,9 +574,10 @@ theorem relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_of_
   (relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff f _).2
     fun _ _ _ ξ ↦ by simpa using relativePicardFiberDegree_abelMap_app_of_mem f ξ hD
 
-/-- **`Picᵈ_{X/S}` has a section over `X`.** Over the test scheme `X ⟶ S`, the diagonal is a
-section of `X ×_S X ⟶ X`, and `d` times the class of its graph, a relative effective Cartier
-divisor of degree one, lies in `Picᵈ_{X/S}(X)`. -/
+/-- *$`\operatorname{Pic}^d_{X/S}` has a section over {lean}`X`.* Over the test scheme
+$`X \longrightarrow S`, the diagonal is a section of $`X \times_S X \longrightarrow X`, and
+{lean}`d` times the class of its graph, a relative effective Cartier divisor of degree one, lies in
+$`\operatorname{Pic}^d_{X/S}(X)`. -/
 theorem relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty (d : ℤ) :
     ((relativePicardDegreeFppfSubfunctor f d).obj (op (Over.mk f))).Nonempty := by
   have h := zsmul_mem_relativePicardDegreeFppfSubfunctor_obj f
@@ -563,7 +593,7 @@ section DegreeZero
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
 
 /-- The image in the relative Picard fppf sheaf of a section of the degree-zero Picard presheaf
-lies in `Pic⁰_{X/S}`. -/
+lies in $`\operatorname{Pic}^0_{X/S}`. -/
 private lemma relativePicardToFppfSheaf_app_relativePicardDegreeZeroAddPresheafι_app_mem
     {T : (Over S)ᵒᵖ} (c : (relativePicardDegreeZeroAddPresheaf f).obj T) :
     (relativePicardToFppfSheaf f).app T ((relativePicardDegreeZeroAddPresheafι f).app T c) ∈
@@ -578,7 +608,7 @@ private lemma relativePicardToFppfSheaf_app_relativePicardDegreeZeroAddPresheaf�
   rw [← ha] at hc
   exact (mem_relativePicardDegreeZeroSubfunctor_obj_iff f).1 hc
 
-/-- The image of the inclusion `relativePicardDegreeZeroFppfSheafι` is a subsheaf: it is
+/-- The image of the inclusion {name}`relativePicardDegreeZeroFppfSheafι` is a subsheaf: it is
 isomorphic to the degree-zero Picard sheaf, as the inclusion is a monomorphism. -/
 private lemma isSheaf_range_relativePicardDegreeZeroFppfSheafι :
     Presieve.IsSheaf (Scheme.fppfTopology.over S)
@@ -593,8 +623,8 @@ private lemma isSheaf_range_relativePicardDegreeZeroFppfSheafι :
   exact Presieve.isSheaf_iso _ (asIso (Subfunctor.toRange _))
     ((relativePicardDegreeZeroFppfSheaf f).isSheaf_obj_comp (forget AddCommGrpCat))
 
-/-- A section of `Pic⁰_{X/S}` that is the class of a line bundle lies in the image of the
-degree-zero Picard sheaf. -/
+/-- A section of $`\operatorname{Pic}^0_{X/S}` that is the class of a line bundle lies in the image
+of the degree-zero Picard sheaf. -/
 private lemma relativePicardToFppfSheaf_app_mem_range_relativePicardDegreeZeroFppfSheafι
     {T : (Over S)ᵒᵖ} (a : LineBundleClass (pullback T.unop.hom f))
     (ha : (relativePicardToFppfSheaf f).app T (relativePicardAddPresheafMk f T a) ∈
@@ -613,10 +643,11 @@ private lemma relativePicardToFppfSheaf_app_mem_range_relativePicardDegreeZeroFp
       (congrArg _ (relativePicardDegreeZeroAddPresheafι_app_addEquiv_ofMul f _ a
         (relativePicardDegreeZeroFunctorι_app_mk f _ ha')))⟩
 
-/-- **The degree-zero Picard sheaf is the component `Pic⁰_{X/S}`.** For a smooth proper
-geometrically connected family of curves, the inclusion `relativePicardDegreeZeroFppfSheafι` of
-the fppf sheafification of the degree-zero Picard presheaf into the relative Picard fppf sheaf has
-image the degree-zero component `relativePicardDegreeFppfSubfunctor f 0`. -/
+/-- *The degree-zero Picard sheaf is the component $`\operatorname{Pic}^0_{X/S}`.* For a smooth
+proper geometrically connected family of curves, the inclusion
+{name}`relativePicardDegreeZeroFppfSheafι` of the fppf sheafification of the degree-zero Picard
+presheaf into the relative Picard fppf sheaf has image the degree-zero component
+{lean}`relativePicardDegreeFppfSubfunctor f 0`. -/
 theorem range_relativePicardDegreeZeroFppfSheafι :
     Subfunctor.range (Functor.whiskerRight (relativePicardDegreeZeroFppfSheafι f).hom
       (forget AddCommGrpCat)) = relativePicardDegreeFppfSubfunctor f 0 := by
@@ -644,9 +675,9 @@ theorem range_relativePicardDegreeZeroFppfSheafι :
     rw [hx] at this
     exact this
 
-/-- The degree-zero Picard sheaf maps bijectively onto `Pic⁰_{X/S}`: the corestriction of the
-inclusion `relativePicardDegreeZeroFppfSheafι`, a monomorphism with image `Pic⁰_{X/S}`, is an
-isomorphism. -/
+/-- The degree-zero Picard sheaf maps bijectively onto $`\operatorname{Pic}^0_{X/S}`: the
+corestriction of the inclusion {name}`relativePicardDegreeZeroFppfSheafι`, a monomorphism with image
+$`\operatorname{Pic}^0_{X/S}`, is an isomorphism. -/
 instance isIso_lift_relativePicardDegreeZeroFppfSheafι :
     IsIso (Subfunctor.lift (Functor.whiskerRight (relativePicardDegreeZeroFppfSheafι f).hom
       (forget AddCommGrpCat)) (range_relativePicardDegreeZeroFppfSheafι f).le) := by
@@ -661,9 +692,9 @@ instance isIso_lift_relativePicardDegreeZeroFppfSheafι :
     exact inferInstanceAs (IsIso (Subfunctor.toRange _))
   exact key _ (range_relativePicardDegreeZeroFppfSheafι f)
 
-/-- The sections of the degree-zero Picard sheaf `relativePicardDegreeZeroFppfSheaf f` are the
-sections of the component `Pic⁰_{X/S}`, through the inclusion
-`relativePicardDegreeZeroFppfSheafι`. -/
+/-- The sections of the degree-zero Picard sheaf {lean}`relativePicardDegreeZeroFppfSheaf f` are the
+sections of the component $`\operatorname{Pic}^0_{X/S}`, through the inclusion
+{name}`relativePicardDegreeZeroFppfSheafι`. -/
 def relativePicardDegreeZeroFppfSheafIso :
     (relativePicardDegreeZeroFppfSheaf f).obj ⋙ forget AddCommGrpCat ≅
       (relativePicardDegreeFppfSubfunctor f 0).toFunctor :=
@@ -672,16 +703,16 @@ def relativePicardDegreeZeroFppfSheafIso :
 -- The two lemmas below are not `@[simp]`: `simp` rewrites the type of the sections of `Pic⁰_{X/S}`
 -- by `Subfunctor.toFunctor_obj` and `Functor.comp_obj`, after which their left-hand sides no
 -- longer match.
-/-- The isomorphism `relativePicardDegreeZeroFppfSheafIso f` is the inclusion
-`relativePicardDegreeZeroFppfSheafι`. -/
+/-- The isomorphism {lean}`relativePicardDegreeZeroFppfSheafIso f` is the inclusion
+{name}`relativePicardDegreeZeroFppfSheafι`. -/
 lemma relativePicardDegreeZeroFppfSheafIso_hom_app_val {T : (Over S)ᵒᵖ}
     (a : (relativePicardDegreeZeroFppfSheaf f).obj.obj T) :
     ((relativePicardDegreeZeroFppfSheafIso f).hom.app T a).val =
       (relativePicardDegreeZeroFppfSheafι f).hom.app T a :=
   (rfl)
 
-/-- The inclusion `relativePicardDegreeZeroFppfSheafι` sends the section corresponding to `σ`
-under `relativePicardDegreeZeroFppfSheafIso f` to `σ`. -/
+/-- The inclusion {name}`relativePicardDegreeZeroFppfSheafι` sends the section corresponding to
+{lean}`σ` under {lean}`relativePicardDegreeZeroFppfSheafIso f` to {lean}`σ`. -/
 lemma relativePicardDegreeZeroFppfSheafι_hom_app_relativePicardDegreeZeroFppfSheafIso_inv_app
     {T : (Over S)ᵒᵖ} (σ : (relativePicardDegreeFppfSubfunctor f 0).toFunctor.obj T) :
     (relativePicardDegreeZeroFppfSheafι f).hom.app T
@@ -828,10 +859,10 @@ section BaseChange
 
 variable {S' : Scheme.{u}} (g : S' ⟶ S) [QuasiCompact f] [IsSeparated f]
 
-/-- **Base change preserves the fibre degree.** For `f` quasi-compact and separated and
-`g : S' ⟶ S`, the fibre degree at a geometric point of a section of the relative Picard fppf
-sheaf of `X' = S' ×_S X ⟶ S'` is the fibre degree of its image under the base-change comparison
-`relativePicardFppfSheafBaseChangeIso`. -/
+/-- *Base change preserves the fibre degree.* For {lean}`f` quasi-compact and separated and
+$`g : S' \longrightarrow S`, the fibre degree at a geometric point of a section of the relative
+Picard fppf sheaf of $`X' = S' \times_S X \longrightarrow S'` is the fibre degree of its image under
+the base-change comparison {name}`relativePicardFppfSheafBaseChangeIso`. -/
 @[simp]
 theorem relativePicardFppfSheafFiberDegree_baseChangeIso_hom_app {K : Type u} [Field K]
     [IsAlgClosed K] {T : (Over S')ᵒᵖ} (ξ : Spec (.of K) ⟶ T.unop.left)
@@ -857,10 +888,11 @@ theorem relativePicardFppfSheafFiberDegree_baseChangeIso_hom_app {K : Type u} [F
       (relativePicardFiberDegree_relativePicardPresheafBaseChangeIso_hom_app f g
         (T := op (Over.mk (ξ ≫ T.unop.hom))) (𝟙 _) (QuotientGroup.mk a))
 
-/-- **Base change of the degree components.** Under the base-change comparison
-`relativePicardFppfSheafBaseChangeIso`, a section of the relative Picard fppf sheaf of
-`X' = S' ×_S X ⟶ S'` lies in `Picᵈ_{X'/S'}` exactly when its image lies in `Picᵈ_{X/S}`: the
-component `Picᵈ_{X/S}` restricted to schemes over `S'` is `Picᵈ_{X'/S'}`. -/
+/-- *Base change of the degree components.* Under the base-change comparison
+{name}`relativePicardFppfSheafBaseChangeIso`, a section of the relative Picard fppf sheaf of
+$`X' = S' \times_S X \longrightarrow S'` lies in $`\operatorname{Pic}^d_{X'/S'}` exactly when its
+image lies in $`\operatorname{Pic}^d_{X/S}`: the component $`\operatorname{Pic}^d_{X/S}` restricted
+to schemes over {lean}`S'` is $`\operatorname{Pic}^d_{X'/S'}`. -/
 theorem relativePicardFppfSheafBaseChangeIso_hom_app_mem_relativePicardDegreeFppfSubfunctor_iff
     {d : ℤ} {T : (Over S')ᵒᵖ} (σ : (relativePicardFppfSheaf (pullback.fst g f)).obj.obj T) :
     (relativePicardFppfSheafBaseChangeIso f g).hom.hom.app T σ ∈
@@ -870,8 +902,8 @@ theorem relativePicardFppfSheafBaseChangeIso_hom_app_mem_relativePicardDegreeFpp
     iff_of_eq (congrArg (· = d)
       (relativePicardFppfSheafFiberDegree_baseChangeIso_hom_app f g (T := T) ξ σ))
 
-/-- For a fixed test scheme `T`, uniqueness in a degree component on its pullback along an
-fppf covering morphism implies uniqueness on `T`. -/
+/-- For a fixed test scheme {lean}`T`, uniqueness in a degree component on its pullback along an
+fppf covering morphism implies uniqueness on {lean}`T`. -/
 theorem subsingleton_relativePicardDegreeFppfSubfunctor_obj_of_fppf_cover
     [Flat g] [Surjective g] [LocallyOfFinitePresentation g] (d : ℤ)
     (T : Over S)
@@ -898,12 +930,13 @@ section FieldPoint
 variable {L : Type u} [Field L] (g : Spec (.of L) ⟶ S) [CompactSpace ↥(pullback g f)]
   [QuasiSeparatedSpace ↥(pullback g f)]
 
-/-- **`Picᵈ_{X/S}` at a field-valued point.** For a point `g : Spec L ⟶ S` whose fibre
-`X_L = Spec L ×_S X` is quasi-compact and quasi-separated, the class of a line bundle on `X_L`
-lies in `Picᵈ_{X/S}` at `g` exactly when its Euler-characteristic degree
-`LineBundleClass.eulerDegree` over `L` is `d`; on a proper curve this is its usual degree.
-Extending the ground field to a geometric point does not change this degree, and the field `L`
-need not be perfect or algebraically closed. -/
+/-- *$`\operatorname{Pic}^d_{X/S}` at a field-valued point.* For a point
+$`g : \operatorname{Spec} L \longrightarrow S` whose fibre $`X_L = \operatorname{Spec} L \times_S X`
+is quasi-compact and quasi-separated, the class of a line bundle on $`X_L` lies in
+$`\operatorname{Pic}^d_{X/S}` at {lean}`g` exactly when its Euler-characteristic degree
+{name}`LineBundleClass.eulerDegree` over {lean}`L` is {lean}`d`; on a proper curve this is its usual
+degree. Extending the ground field to a geometric point does not change this degree, and the field
+{lean}`L` need not be perfect or algebraically closed. -/
 theorem relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff_eulerDegree_eq
     {d : ℤ} (a : LineBundleClass (pullback g f)) :
     (relativePicardToFppfSheaf f).app (op (Over.mk g)) (relativePicardAddPresheafMk f _ a) ∈
@@ -914,10 +947,13 @@ theorem relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff
   exact forall_relativePicardFiberDegree_mk_eq_iff_eulerDegree_eq f g a
 
 open scoped FieldValuedPullback in
-/-- **The degree of the section attached to a line bundle.** For a quasi-compact quasi-separated
-scheme `X` over a field `k`, the section `ofLineBundleClass` of `Pic_{X/k}` attached to a
-line-bundle class `a` on `X` lies in `Picᵈ_{X/k}(k)` exactly when the Euler-characteristic degree
-`a.eulerDegree k` is `d`; on a proper curve over `k` this is the usual degree of `a`. -/
+/-- *The degree of the section attached to a line bundle.* For a quasi-compact quasi-separated
+scheme {lean}`X` over a field {lean}`k`, the section
+{name (full := TauCeti.AlgebraicGeometry.picardSheafPoints.ofLineBundleClass)}`ofLineBundleClass` of
+$`\operatorname{Pic}_{X/k}` attached to a line-bundle class {lean}`a` on {lean}`X` lies in
+$`\operatorname{Pic}^d_{X/k}(k)` exactly when the Euler-characteristic degree
+{lean}`a.eulerDegree k` is {lean}`d`; on a proper curve over {lean}`k` this is the usual degree of
+{lean}`a`. -/
 theorem picardSheafPoints.ofLineBundleClass_mem_relativePicardDegreeFppfSubfunctor_iff
     {k : Type u} [Field k] [X.Over (Spec (.of k))] [QuasiCompact (X ↘ Spec (.of k))]
     [QuasiSeparated (X ↘ Spec (.of k))] {d : ℤ} (a : LineBundleClass X) :

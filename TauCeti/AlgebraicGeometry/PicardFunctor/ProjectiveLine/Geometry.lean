@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ProjectiveLine.Representability
 public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 
+set_option doc.verso true
+
 /-!
 # Geometry of the Picard scheme of the projective line
 
@@ -31,7 +33,7 @@ variable (k : Type u) [Field k]
 local notation "S₀" => Spec (CommRingCat.of k)
 local notation "π" => (projectiveLine k ↘ S₀)
 
-/-- The morphism from the copy of the base classifying twists of degree `n`. -/
+/-- The morphism from the copy of the base classifying twists of degree {lean}`n`. -/
 def picardSchemeDegreeι (n : ℤ) : Over.mk (𝟙 S₀) ⟶ picardScheme π :=
   sigmaConstOverι n ≫ (degreeCoproductIsoPicardScheme k).hom
 
@@ -48,7 +50,8 @@ theorem picardSchemeRepresentableBy_homEquiv_comp_picardSchemeDegreeι {T : Over
     picardSchemeRepresentableBy_homEquiv_comp_isoOfRepresentableBy_hom,
     relativePicardRepresentableBy_homEquiv_comp_ι]
 
-/-- The canonical Picard representation sends the bare degree `n` inclusion to the twist class. -/
+/-- The canonical Picard representation sends the bare degree {lean}`n` inclusion to the twist
+class. -/
 @[simp↓]
 theorem picardSchemeRepresentableBy_homEquiv_picardSchemeDegreeι (n : ℤ) :
     (picardSchemeRepresentableBy π).homEquiv (picardSchemeDegreeι k n) =

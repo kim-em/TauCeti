@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Limits.Coproduct.Constant
 public import TauCeti.CategoryTheory.Sites.Over.Basic
 public import Mathlib.AlgebraicGeometry.Sites.BigZariski
 
+set_option doc.verso true
+
 /-!
 # Picard classes on a coproduct of copies of the base
 
@@ -52,9 +54,9 @@ private theorem exists_picardClassCoproduct_section
       ∀ i, (relativePicardFppfSheaf f).obj.map (sigmaConstOverι (S := S) i).op s = a i :=
   existsUnique_section_sigmaConstOver (isSheaf_sigmaPresheaf_relativePicardFppfSheaf f) a
 
-/-- The map to the relative Picard sheaf which classifies the prescribed line bundle on
-each summand of the coproduct. The projection of `S ×[_S] X` to `X` transports a line
-bundle on `X` to each copy of the base. -/
+/-- The map to the relative Picard sheaf which classifies the prescribed line bundle on each summand
+of the coproduct. The projection of $`S \times_S X` (that is, {lean}`pullback (𝟙 S) f`) to {lean}`X`
+transports a line bundle on {lean}`X` to each copy of the base. -/
 def picardClassCoproductMap (L : ι → LineBundleClass X) :
     uliftYoneda.{u + 1}.obj (sigmaConstOver (S := S) ι) ⟶
       (relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat := by

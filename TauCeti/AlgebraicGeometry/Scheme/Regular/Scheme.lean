@@ -11,6 +11,9 @@ public import TauCeti.RingTheory.RegularLocalRing.Normal
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.Regular
 public import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular schemes
@@ -21,32 +24,35 @@ immersions and smooth morphisms and can be checked on affine neighbourhoods of e
 It is also equivalent to regularity of every affine-open section ring. The spectrum of a
 ring is regular exactly when the ring is regular, and regular schemes are normal. Normality
 follows from the affine criterion and the ring-level theorem
-`TauCeti.IsRegularRing.isIntegrallyClosed`. Conversely, in dimension at most one a locally
+{name}`TauCeti.IsRegularRing.isIntegrallyClosed`. Conversely, in dimension at most one a locally
 Noetherian normal scheme is regular, since its local rings are fields or discrete valuation
 rings.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.IsRegular`: regularity of a scheme.
-* `TauCeti.AlgebraicGeometry.isRegular_iff_forall_stalk`: the stalkwise characterization.
-* `TauCeti.AlgebraicGeometry.IsRegular.of_isOpenImmersion`: open subschemes are regular.
-* `TauCeti.AlgebraicGeometry.IsRegular.of_smooth`: schemes smooth over a regular scheme are regular.
-* `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isIso_morphismRestrict`: over an
-  open where a morphism is an isomorphism, it identifies the regularity of local rings.
-* `TauCeti.AlgebraicGeometry.IsRegular.of_isIso_morphismRestrict`: a scheme covered by a regular
-  open subscheme and by an open isomorphic to an open with regular local rings is regular.
-* `TauCeti.AlgebraicGeometry.isRegular_iff_openCover`: regularity is local on an open cover.
-* `TauCeti.AlgebraicGeometry.IsRegular.openCover`: cover components are regular.
-* `TauCeti.AlgebraicGeometry.isRegular_iff_forall_exists_affineOpens`:
-  the affine-neighbourhood criterion.
-* `TauCeti.AlgebraicGeometry.isRegular_iff_forall_affineOpens`: the affine-open criterion.
-* `TauCeti.AlgebraicGeometry.IsRegular.component_regular`: regular affine-open section rings.
-* `TauCeti.AlgebraicGeometry.isRegular_Spec_iff`: regularity of an affine scheme.
-* `TauCeti.AlgebraicGeometry.IsRegular.isNormal`: regular schemes are normal.
-* `TauCeti.AlgebraicGeometry.IsRegular.of_isNormalScheme_of_topologicalKrullDim_le_one`: a locally
-  Noetherian normal scheme of dimension at most one is regular.
-* `TauCeti.AlgebraicGeometry.IsRegular.of_isLocallyArtinian`: a reduced locally Artinian scheme is
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular`: regularity of a scheme.
+* {forward}`TauCeti.AlgebraicGeometry.isRegular_iff_forall_stalk`: the stalkwise characterization.
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular.of_isOpenImmersion`: open subschemes are regular.
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular.of_smooth`: schemes smooth over a regular scheme are
   regular.
+* {forward}`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isIso_morphismRestrict`: over
+  an open where a morphism is an isomorphism, it identifies the regularity of local rings.
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular.of_isIso_morphismRestrict`: a scheme covered by a
+  regular open subscheme and by an open isomorphic to an open with regular local rings is regular.
+* {forward}`TauCeti.AlgebraicGeometry.isRegular_iff_openCover`: regularity is local on an open
+  cover.
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular.openCover`: cover components are regular.
+* {forward}`TauCeti.AlgebraicGeometry.isRegular_iff_forall_exists_affineOpens`:
+  the affine-neighbourhood criterion.
+* {forward}`TauCeti.AlgebraicGeometry.isRegular_iff_forall_affineOpens`: the affine-open criterion.
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular.component_regular`: regular affine-open section
+  rings.
+* {forward}`TauCeti.AlgebraicGeometry.isRegular_Spec_iff`: regularity of an affine scheme.
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular.isNormal`: regular schemes are normal.
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular.of_isNormalScheme_of_topologicalKrullDim_le_one`: a
+  locally Noetherian normal scheme of dimension at most one is regular.
+* {forward}`TauCeti.AlgebraicGeometry.IsRegular.of_isLocallyArtinian`: a reduced locally Artinian
+  scheme is regular.
 
 
 ## References
@@ -97,8 +103,9 @@ theorem IsRegular.of_smooth {target : Scheme.{u}} (morphism : X ⟶ target) [Smo
   have : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian morphism
   exact ⟨isRegularLocalRing_stalk_of_smooth morphism⟩
 
-/-- If `f' : Y' ⟶ B` restricts to an isomorphism over an open `V` containing `f' p`, the local
-ring of `Y'` at `p` is regular exactly when the local ring of `B` at `f' p` is. -/
+/-- If $`f' : Y' \longrightarrow B` restricts to an isomorphism over an open {lean}`V` containing
+{lean}`f' p`, the local ring of {lean}`Y'` at {lean}`p` is regular exactly when the local ring of
+{lean}`B` at {lean}`f' p` is. -/
 theorem isRegularLocalRing_stalk_iff_of_isIso_morphismRestrict {Y' B : Scheme.{u}} (f' : Y' ⟶ B)
     (V : B.Opens) [IsIso (f' ∣_ V)] {p : Y'} (hp : f' p ∈ V) :
     IsRegularLocalRing (Y'.presheaf.stalk p) ↔ IsRegularLocalRing (B.presheaf.stalk (f' p)) := by
@@ -111,9 +118,10 @@ theorem isRegularLocalRing_stalk_iff_of_isIso_morphismRestrict {Y' B : Scheme.{u
   -- `(f' ⁻¹ᵁ V).ι p'` is `p` by `Scheme.Opens.ι_apply`, which holds by `rfl`.
   exact isRegularLocalRing_stalk_iff_of_isOpenImmersion (f' ⁻¹ᵁ V).ι p'
 
-/-- A scheme `Y'` covered by an open immersion `ι` from a regular scheme and by the inverse image of
-an open `V` over which `f' : Y' ⟶ B` is an isomorphism is regular as soon as `B` has regular local
-rings at the points of `V` and `Y'` is locally Noetherian. -/
+/-- A scheme {lean}`Y'` covered by an open immersion {lean}`ι` from a regular scheme and by the
+inverse image of an open {lean}`V` over which $`f' : Y' \longrightarrow B` is an isomorphism is
+regular as soon as {lean}`B` has regular local rings at the points of {lean}`V` and {lean}`Y'` is
+locally Noetherian. -/
 theorem IsRegular.of_isIso_morphismRestrict {Y Y' B : Scheme.{u}} [IsRegular Y]
     [IsLocallyNoetherian Y'] (ι : Y ⟶ Y') [IsOpenImmersion ι] (f' : Y' ⟶ B) (V : B.Opens)
     [IsIso (f' ∣_ V)] (hcov : ι.opensRange ⊔ f' ⁻¹ᵁ V = ⊤)

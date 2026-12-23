@@ -8,25 +8,36 @@ module
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.CategoryTheory.Sites.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct and inverse images of sheaves on big sites
 
-Let `J` be a Grothendieck topology on schemes, such as the étale or the fppf topology, and
-`f : Y ⟶ X` a morphism of schemes. Base change `Over.pullback f : Over X ⥤ Over Y` is continuous
-for the induced topologies on the big sites, so restriction along it is the direct image of big
-`J`-sheaves `f.bigPushforward J A`, sending a sheaf `F` on `Y`-schemes to `T ↦ F(T ×_X Y)`. The
-inverse image is Mathlib's `J.overMapPullback A f`, the restriction along `Over.map f`, left
-adjoint to the direct image (`f.bigAdjunction J A`) since `Over.map f ⊣ Over.pullback f`.
+Let $`J` be a Grothendieck topology on schemes, such as the étale or the fppf topology, and
+$`f : Y \longrightarrow X` a morphism of schemes. Base change
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback`
+$`f : \operatorname{Over}(X) \to \operatorname{Over}(Y)` is continuous for the induced topologies on
+the big sites, so restriction along it is the direct image of big $`J`-sheaves
+{forward}`AlgebraicGeometry.Scheme.Hom.bigPushforward` of $`f`, $`J` and $`A`, sending a sheaf $`F`
+on $`Y`-schemes to $`T \mapsto F(T \times_X Y)`. The inverse image is Mathlib's
+{name}`CategoryTheory.GrothendieckTopology.overMapPullback` of $`J`, $`A` and $`f`, the restriction
+along {name (full := CategoryTheory.Over.map)}`Over.map` $`f`, left adjoint to the direct image
+({forward}`AlgebraicGeometry.Scheme.Hom.bigAdjunction` of $`f`, $`J` and $`A`) since
+{name (full := CategoryTheory.Over.map)}`Over.map` $`f` is left adjoint to
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback` $`f`
+({name}`CategoryTheory.Over.mapPullbackAdj`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.bigPushforward`: the direct image of big `J`-sheaves along a
-  morphism of schemes.
-* `AlgebraicGeometry.Scheme.Hom.bigAdjunction`: the inverse image
-  `GrothendieckTopology.overMapPullback` is left adjoint to the direct image.
-* `AlgebraicGeometry.Scheme.Hom.bigPullbackConstantSheafIso`: inverse image preserves constant
-  sheaves whenever the sites admit weak sheafification.
+* {forward}`AlgebraicGeometry.Scheme.Hom.bigPushforward`: the direct image of big $`J`-sheaves along
+  a morphism of schemes.
+* {forward}`AlgebraicGeometry.Scheme.Hom.bigAdjunction`: the inverse image
+  {name (full := CategoryTheory.GrothendieckTopology.overMapPullback)}`GrothendieckTopology.overMapPullback`
+  is left adjoint to the direct image.
+* {forward}`AlgebraicGeometry.Scheme.Hom.bigPullbackConstantSheafIso`: inverse image preserves
+  constant sheaves whenever the sites admit weak sheafification.
 -/
 
 public section
@@ -40,16 +51,16 @@ namespace AlgebraicGeometry.Scheme
 variable (J : GrothendieckTopology Scheme.{u}) (A : Type u') [Category.{v'} A]
   {X Y : Scheme.{u}} (f : Y ⟶ X)
 
-/-- The direct image of big `J`-sheaves along `f : Y ⟶ X`: a sheaf `F` on `Y`-schemes gives the
-sheaf `T ↦ F(T ×_X Y)` on `X`-schemes, the restriction along base change `Over.pullback f`, which
-is continuous for the induced topologies. -/
+/-- The direct image of big {lean}`J`-sheaves along $`f : Y \longrightarrow X`: a sheaf $`F` on
+{lean}`Y`-schemes gives the sheaf $`T \mapsto F(T \times_X Y)` on {lean}`X`-schemes, the restriction
+along base change {lean}`Over.pullback f`, which is continuous for the induced topologies. -/
 noncomputable abbrev Hom.bigPushforward : Sheaf (J.over Y) A ⥤ Sheaf (J.over X) A :=
   (Over.pullback f).sheafPushforwardContinuous A (J.over X) (J.over Y)
 
-/-- The inverse image of big `J`-sheaves along `f`, Mathlib's `J.overMapPullback A f` (a sheaf `G`
-on `X`-schemes gives the sheaf `V ↦ G(V)` on `Y`-schemes, regarding a `Y`-scheme as an `X`-scheme
-via `f`), is left adjoint to the direct image, as `Over.map f` is left adjoint to
-`Over.pullback f`. -/
+/-- The inverse image of big {lean}`J`-sheaves along {lean}`f`, Mathlib's
+{lean}`J.overMapPullback A f` (a sheaf $`G` on {lean}`X`-schemes gives the sheaf $`V \mapsto G(V)`
+on {lean}`Y`-schemes, regarding a {lean}`Y`-scheme as an {lean}`X`-scheme via {lean}`f`), is left
+adjoint to the direct image, as {lean}`Over.map f` is left adjoint to {lean}`Over.pullback f`. -/
 noncomputable abbrev Hom.bigAdjunction : J.overMapPullback A f ⊣ f.bigPushforward J A :=
   (Over.mapPullbackAdj f).sheafPushforwardContinuous (J.over Y) (J.over X)
 
@@ -61,8 +72,8 @@ instance overMapPullback_isLeftAdjoint : (J.overMapPullback A f).IsLeftAdjoint :
 
 variable [HasWeakSheafify (J.over X) A] [HasWeakSheafify (J.over Y) A]
 
-/-- The constant sheaf on `Y` with value `M` is the inverse image of the constant sheaf on `X`
-with the same value. -/
+/-- The constant sheaf on {lean}`Y` with value {lean}`M` is the inverse image of the constant sheaf
+on {lean}`X` with the same value. -/
 noncomputable def Hom.bigPullbackConstantSheafIso (M : A) :
     (constantSheaf (J.over Y) A).obj M ≅
       (J.overMapPullback A f).obj ((constantSheaf (J.over X) A).obj M) := by

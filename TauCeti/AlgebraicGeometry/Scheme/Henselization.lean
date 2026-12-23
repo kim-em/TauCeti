@@ -8,29 +8,34 @@ module
 public import Mathlib.AlgebraicGeometry.Stalk
 public import TauCeti.RingTheory.Henselization.IndEtale
 public import TauCeti.RingTheory.Henselization.Local
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Henselizations of the local rings of a scheme
 
-The henselization `𝒪ʰ_{X,x}` of the local ring of a scheme `X` at a point `x` is the
-henselization of `𝒪_{X,x}` along its maximal ideal. It comes with a local homomorphism
-`𝒪_{X,x} → 𝒪ʰ_{X,x}` and hence a morphism `Spec 𝒪ʰ_{X,x} ⟶ X`, and it is ind-étale over the
-sections of every affine open containing `x`.
+The henselization $`\mathcal{O}^h_{X,x}` of the local ring of a scheme $`X` at a point $`x` is the
+henselization of $`\mathcal{O}_{X,x}` along its maximal ideal. It comes with a local homomorphism
+$`\mathcal{O}_{X,x} \to \mathcal{O}^h_{X,x}` and hence a morphism
+$`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X`, and it is ind-étale over the sections
+of every affine open containing $`x`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.henselization X x`: the henselization `𝒪ʰ_{X,x}` of the local ring
-  of `X` at `x`, along its maximal ideal.
-* `AlgebraicGeometry.Scheme.toHenselization X x`: the structure map `𝒪_{X,x} → 𝒪ʰ_{X,x}`.
-* `AlgebraicGeometry.Scheme.fromSpecHenselization X x`: the canonical morphism
-  `Spec 𝒪ʰ_{X,x} ⟶ X`.
+* {forward_lean}`AlgebraicGeometry.Scheme.henselization X x`: the henselization
+  $`\mathcal{O}^h_{X,x}` of the local ring of $`X` at $`x`, along its maximal ideal.
+* {forward_lean}`AlgebraicGeometry.Scheme.toHenselization X x`: the structure map
+  $`\mathcal{O}_{X,x} \to \mathcal{O}^h_{X,x}`.
+* {forward_lean}`AlgebraicGeometry.Scheme.fromSpecHenselization X x`: the canonical morphism
+  $`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.indEtale_henselization`: `𝒪ʰ_{X,x}` is ind-étale over the sections
-  of every affine open containing `x`.
-* `AlgebraicGeometry.Scheme.fromSpecHenselization_closedPoint`: `Spec 𝒪ʰ_{X,x} ⟶ X` sends the
-  closed point to `x`.
+* {forward}`AlgebraicGeometry.Scheme.indEtale_henselization`: $`\mathcal{O}^h_{X,x}` is ind-étale
+  over the sections of every affine open containing $`x`.
+* {forward}`AlgebraicGeometry.Scheme.fromSpecHenselization_closedPoint`:
+  $`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X` sends the closed point to $`x`.
 -/
 
 public section
@@ -43,33 +48,34 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X : Scheme.{u}}
 
-/-- The henselization `𝒪ʰ_{X,x}` of the local ring `𝒪_{X,x}` of a scheme at a point, along its
-maximal ideal. -/
+/-- The henselization $`\mathcal{O}^h_{X,x}` of the local ring $`\mathcal{O}_{X,x}` of a scheme at a
+point, along its maximal ideal. -/
 noncomputable abbrev henselization (X : Scheme.{u}) (x : X) : CommRingCat.{u} :=
   .of (TauCeti.Henselization.algebra (maximalIdeal (X.presheaf.stalk x)))
 
-/-- The structure map `𝒪_{X,x} → 𝒪ʰ_{X,x}`. -/
+/-- The structure map $`\mathcal{O}_{X,x} \to \mathcal{O}^h_{X,x}`. -/
 noncomputable abbrev toHenselization (X : Scheme.{u}) (x : X) :
     X.presheaf.stalk x ⟶ henselization X x :=
   CommRingCat.ofHom (algebraMap (X.presheaf.stalk x)
     (TauCeti.Henselization.algebra (maximalIdeal (X.presheaf.stalk x))))
 
-/-- The structure map `𝒪_{X,x} → 𝒪ʰ_{X,x}` is a local homomorphism. -/
+/-- The structure map $`\mathcal{O}_{X,x} \to \mathcal{O}^h_{X,x}` is a local homomorphism. -/
 instance (X : Scheme.{u}) (x : X) : IsLocalHom (toHenselization X x).hom :=
   TauCeti.Henselization.isLocalHom_algebraMap _
 
-/-- The sections of `X` over an open `W` act on the henselization at a point of `W` through the
-local ring at that point. -/
+/-- The sections of {lean}`X` over an open {lean}`W` act on the henselization at a point of
+{lean}`W` through the local ring at that point. -/
 noncomputable instance (W : X.Opens) (x : W) : Algebra Γ(X, W) (henselization X x) :=
   (X.presheaf.germ W x x.property ≫ toHenselization X x).hom.toAlgebra
 
-/-- The action of `Γ(X, W)` on `𝒪ʰ_{X,x}` factors through the local ring `𝒪_{X,x}`. -/
+/-- The action of $`\Gamma(X, W)` on $`\mathcal{O}^h_{X,x}` factors through the local ring
+$`\mathcal{O}_{X,x}`. -/
 instance (W : X.Opens) (x : W) :
     IsScalarTower Γ(X, W) (X.presheaf.stalk x) (henselization X x) :=
   .of_algebraMap_eq fun _ ↦ rfl
 
-/-- The henselization `𝒪ʰ_{X,x}` is ind-étale over the ring of sections of every affine open
-containing `x`: it is the henselization of a localization of that ring. -/
+/-- The henselization $`\mathcal{O}^h_{X,x}` is ind-étale over the ring of sections of every affine
+open containing {lean}`x`: it is the henselization of a localization of that ring. -/
 theorem indEtale_henselization {W : X.Opens} (hW : IsAffineOpen W) (x : W) :
     TauCeti.Algebra.IndEtale Γ(X, W) (henselization X x) :=
   have := hW.isLocalization_stalk x
@@ -79,17 +85,21 @@ theorem indEtale_henselization {W : X.Opens} (hW : IsAffineOpen W) (x : W) :
     TauCeti.Henselization.indEtale _
   .comp (S := X.presheaf.stalk x) _
 
-/-- The canonical morphism `Spec 𝒪ʰ_{X,x} ⟶ X`, through `Spec 𝒪_{X,x}`. -/
+/-- The canonical morphism $`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X`, through
+$`\operatorname{Spec} \mathcal{O}_{X,x}`. -/
 noncomputable def fromSpecHenselization (X : Scheme.{u}) (x : X) :
     Spec (henselization X x) ⟶ X :=
   Spec.map (toHenselization X x) ≫ X.fromSpecStalk x
 
-/-- The canonical morphism `Spec 𝒪ʰ_{X,x} ⟶ X` is `Spec 𝒪ʰ_{X,x} ⟶ Spec 𝒪_{X,x} ⟶ X`. -/
+/-- The canonical morphism $`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X` is
+$`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow \operatorname{Spec} \mathcal{O}_{X,x} \longrightarrow X`.
+-/
 theorem fromSpecHenselization_def (X : Scheme.{u}) (x : X) :
     fromSpecHenselization X x = Spec.map (toHenselization X x) ≫ X.fromSpecStalk x :=
   (rfl)
 
-/-- The canonical morphism `Spec 𝒪ʰ_{X,x} ⟶ X` sends the closed point to `x`. -/
+/-- The canonical morphism $`\operatorname{Spec} \mathcal{O}^h_{X,x} \longrightarrow X` sends the
+closed point to {lean}`x`. -/
 @[simp]
 theorem fromSpecHenselization_closedPoint (X : Scheme.{u}) (x : X) :
     fromSpecHenselization X x (closedPoint (henselization X x)) = x := by

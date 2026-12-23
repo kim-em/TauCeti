@@ -8,33 +8,41 @@ module
 public import Mathlib.Algebra.Module.LocalizedModule.Away
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.BasicOpen
 public import TauCeti.AlgebraicGeometry.Modules.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The twisting sheaves are quasi-coherent
 
-Let `A = ⨁ᵢ 𝒜 i` be an `ℕ`-graded commutative ring. This file proves that the twisting sheaves
-`𝒪(n)` on `Proj A` are quasi-coherent, for every `n ∈ ℤ` and without assuming that `A` is generated
-in degree one (`AlgebraicGeometry.Proj.isQuasicoherent_twistingSheaf`).
+Let $`A = \bigoplus_i \mathcal{A}_i` be an $`\mathbb{N}`-graded commutative ring. This file proves
+that the twisting sheaves $`\mathcal{O}(n)` on $`\operatorname{Proj} A` are quasi-coherent, for
+every $`n \in \mathbb{Z}` and without assuming that $`A` is generated in degree one
+({forward}`AlgebraicGeometry.Proj.isQuasicoherent_twistingSheaf`).
 
-The standard opens `D₊(f)`, for `f` homogeneous of positive degree `d`, are affine and cover
-`Proj A`. A function on `D₊(f)` is a fraction `a = g / fᵏ` with `g` homogeneous of degree `k d`,
-and it is invertible exactly on `D₊(fg)` (`AlgebraicGeometry.Proj.basicOpen_awayToSection_mk`).
-Using the description of the sections of `𝒪(n)` over standard opens as fractions
-(`AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen` and
-`AlgebraicGeometry.Proj.twistingSheaf.const_eq_zero_iff`), we show that the restriction
-`Γ(D₊(f), 𝒪(n)) → Γ(D₊(fg), 𝒪(n))` is the localization at `a`. Quasi-coherence then follows from
-the affine-local criterion `AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isLocalizedModule`.
+The standard opens $`D_+(f)`, for $`f` homogeneous of positive degree $`d`, are affine and cover
+$`\operatorname{Proj} A`. A function on $`D_+(f)` is a fraction $`a = g / f^k` with $`g` homogeneous
+of degree $`k d`, and it is invertible exactly on $`D_+(fg)`
+({name}`AlgebraicGeometry.Proj.basicOpen_awayToSection_mk`). Using the description of the sections
+of $`\mathcal{O}(n)` over standard opens as fractions
+({name}`AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen` and
+{name}`AlgebraicGeometry.Proj.twistingSheaf.const_eq_zero_iff`), we show that the restriction
+$`\Gamma(D_+(f), \mathcal{O}(n)) \to \Gamma(D_+(fg), \mathcal{O}(n))` is the localization at $`a`.
+Quasi-coherence then follows from the affine-local criterion
+{name}`AlgebraicGeometry.Scheme.Modules.isQuasicoherent_of_isLocalizedModule`.
 
-Since quasi-coherence is local, this is the input needed to show that the twisting sheaves `𝒪(n)`
-of a relative `Proj`, which restrict to the twisting sheaves of its charts, are quasi-coherent.
+Since quasi-coherence is local, this is the input needed to show that the twisting sheaves
+$`\mathcal{O}(n)` of a relative $`\operatorname{Proj}`, which restrict to the twisting sheaves of
+its charts, are quasi-coherent.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.isQuasicoherent_twistingSheaf`: `𝒪(n)` is quasi-coherent.
+* {forward}`AlgebraicGeometry.Proj.isQuasicoherent_twistingSheaf`: $`\mathcal{O}(n)` is
+  quasi-coherent.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.11(b).
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.11(b).
 * [Stacks, Lemma 27.10.3 (01MM)](https://stacks.math.columbia.edu/tag/01MM)
 -/
 
@@ -53,9 +61,10 @@ variable {𝒜 : ℕ → σ} [GradedRing 𝒜] {n : ℤ}
 
 namespace twistingSheaf
 
-/-- A section `c` of the structure sheaf over `U` acts on the sections of `𝒪(n)` over a basic
-open `(Proj 𝒜).basicOpen b ≤ U` through its restriction (`Scheme.Modules.moduleBasicOpen`), that
-is pointwise through its values in the homogeneous localizations. -/
+/-- A section {lean}`c` of the structure sheaf over {lean}`U` acts on the sections of
+$`\mathcal{O}(n)` over a basic open {lean}`(Proj 𝒜).basicOpen b ≤ U` through its restriction
+({name}`Scheme.Modules.moduleBasicOpen`), that is pointwise through its values in the homogeneous
+localizations. -/
 private theorem smul_basicOpen_apply {U : (Proj 𝒜).Opens} (b c : Γ(Proj 𝒜, U))
     (t : Γ(twistingSheaf 𝒜 n, (Proj 𝒜).basicOpen b)) (x : (Proj 𝒜).basicOpen b) :
     (c • t).val x = (c.val ⟨x.val, (Proj 𝒜).basicOpen_le b x.property⟩).val * t.val x :=
@@ -63,7 +72,7 @@ private theorem smul_basicOpen_apply {U : (Proj 𝒜).Opens} (b c : Γ(Proj 𝒜
 
 variable {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) {k : ℕ} {g : A} (hg : g ∈ 𝒜 (k • d))
 
-/-- The powers of the function `g / fᵏ` on `D₊(f)` take the values `(g / fᵏ)ᴺ` in the
+/-- The powers of the function $`g / f^k` on $`D_+(f)` take the values $`(g / f^k)^N` in the
 localizations. -/
 private theorem val_awayToSection_mk_pow_apply (N : ℕ) (y : basicOpen 𝒜 f) :
     (((awayToSection 𝒜 f (Away.mk 𝒜 hf k g hg)) ^ N).val y).val =
@@ -71,8 +80,8 @@ private theorem val_awayToSection_mk_pow_apply (N : ℕ) (y : basicOpen 𝒜 f) 
   (congrArg val (Proj.pow_apply _ _ _ N)).trans
     ((val_pow _ _).trans (congrArg (· ^ N) (val_awayToSection_mk_apply ..)))
 
-/-- Every section of `𝒪(n)` over the locus `D₊(fg)` where `a = g / fᵏ` is invertible becomes,
-after multiplication by a power of `a`, the restriction of a section over `D₊(f)`. -/
+/-- Every section of $`\mathcal{O}(n)` over the locus $`D_+(fg)` where $`a = g / f^k` is invertible
+becomes, after multiplication by a power of $`a`, the restriction of a section over $`D_+(f)`. -/
 private theorem exists_pow_smul_eq_basicOpenRestrict (hd : 0 < d)
     (t : Γ(twistingSheaf 𝒜 n, (Proj 𝒜).basicOpen (awayToSection 𝒜 f (Away.mk 𝒜 hf k g hg)))) :
     ∃ (m : ℕ) (s : Γ(twistingSheaf 𝒜 n, basicOpen 𝒜 f)),
@@ -98,8 +107,8 @@ private theorem exists_pow_smul_eq_basicOpenRestrict (hd : 0 < d)
     Localization.r_iff_exists]
   exact ⟨1, by simp; ring⟩
 
-/-- A section of `𝒪(n)` over `D₊(f)` vanishing on the locus `D₊(fg)` where `a = g / fᵏ` is
-invertible is killed by a power of `a`. -/
+/-- A section of $`\mathcal{O}(n)` over $`D_+(f)` vanishing on the locus $`D_+(fg)` where
+$`a = g / f^k` is invertible is killed by a power of $`a`. -/
 private theorem exists_pow_smul_eq_zero (hd : 0 < d) (s : Γ(twistingSheaf 𝒜 n, basicOpen 𝒜 f))
     (hs : (twistingSheaf 𝒜 n).basicOpenRestrict (awayToSection 𝒜 f (Away.mk 𝒜 hf k g hg)) s = 0) :
     ∃ N : ℕ, awayToSection 𝒜 f (Away.mk 𝒜 hf k g hg) ^ N • s = 0 := by
@@ -126,10 +135,11 @@ private theorem exists_pow_smul_eq_zero (hd : 0 < d) (s : Γ(twistingSheaf 𝒜 
     IsLocalization.mk'_eq_zero_iff]
   exact ⟨⟨f ^ N, fun h ↦ x.property (x.val.isPrime.mem_of_pow_mem N h)⟩, by linear_combination hN⟩
 
-/-- For `f` homogeneous of positive degree and a function `a` on `D₊(f)`, the restriction of
-sections of `𝒪(n)` from `D₊(f)` to the locus `(Proj 𝒜).basicOpen a` where `a` is invertible is
-the localization at `a`. Once `isQuasicoherent_twistingSheaf` is available, this is a case of
-`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict`. -/
+/-- For {lean}`f` homogeneous of positive degree and a function {lean}`a` on $`D_+(f)`, the
+restriction of sections of $`\mathcal{O}(n)` from $`D_+(f)` to the locus
+{lean}`(Proj 𝒜).basicOpen a` where {lean}`a` is invertible is the localization at {lean}`a`. Once
+{forward}`isQuasicoherent_twistingSheaf` is available, this is a case of
+{name}`AlgebraicGeometry.Scheme.Modules.isLocalizedModule_basicOpenRestrict`. -/
 private theorem isLocalizedModule_basicOpenRestrict (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (a : Γ(Proj 𝒜, basicOpen 𝒜 f)) :
     IsLocalizedModule.Away a ((twistingSheaf 𝒜 n).basicOpenRestrict a) := by
@@ -143,7 +153,7 @@ private theorem isLocalizedModule_basicOpenRestrict (hf : f ∈ 𝒜 d) (hd : 0 
 end twistingSheaf
 
 variable (𝒜 n) in
-/-- **The twisting sheaves `𝒪(n)` are quasi-coherent.** -/
+/-- *The twisting sheaves $`\mathcal{O}(n)` are quasi-coherent.* -/
 instance isQuasicoherent_twistingSheaf : (twistingSheaf 𝒜 n).IsQuasicoherent :=
   -- the standard opens `D₊(f)`, `f` homogeneous of positive degree, form an affine open cover
   Scheme.Modules.isQuasicoherent_of_isLocalizedModule (ι := {p : A × ℕ // 0 < p.2 ∧ p.1 ∈ 𝒜 p.2})

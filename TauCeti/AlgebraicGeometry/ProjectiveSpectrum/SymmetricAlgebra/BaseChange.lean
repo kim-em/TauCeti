@@ -11,34 +11,45 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.BaseChange
 
 public import TauCeti.LinearAlgebra.TensorProduct.Pi.BaseChange
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.LinearAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective spectra of scalar-extended symmetric algebras
 
-The graded equivalence between `S ⊗[R] Sym(M)` and `Sym(S ⊗[R] M)` induces an isomorphism
-of their projective spectra, contravariantly. This compares the two graded presentations
-and is an input to constructing algebraic families of projective linear transformations.
+The graded equivalence between $`S \otimes_{R} \operatorname{Sym}(M)` and
+$`\operatorname{Sym}(S \otimes_{R} M)` induces an isomorphism of their projective spectra,
+contravariantly. This compares the two graded presentations and is an input to constructing
+algebraic families of projective linear transformations.
 
-The convention is `Proj(Sym M)`: `M` is the module of linear homogeneous coordinates.
-For the projective space of lines in a finite locally free module `V`, take `M = V∨`.
-No finite generation or freeness is needed for the comparison of projective spectra.
+The convention is $`\operatorname{Proj}(\operatorname{Sym} M)`: $`M` is the module of linear
+homogeneous coordinates. For the projective space of lines in a finite locally free module $`V`,
+take $`M = V\lor`. No finite generation or freeness is needed for the comparison of projective
+spectra.
 
-One side is `Proj` of the scalar-extended graded ring. Composing with `Proj.baseChangeIso`
-gives `Proj.symmetricAlgebraBaseChangeIso`, identifying the scheme fiber product over
-`Spec R` for arbitrary coefficient extensions, with lemmas for both projections.
-Stated with the structure morphisms `TauCeti.SymmetricAlgebra.projToSpec`, this says that
-`Proj(Sym(S ⊗[R] M))` is the base change of `Proj(Sym M)` along `Spec S ⟶ Spec R`
-(`Proj.isPullback_symmetricAlgebra_baseChange`).
-For finite free coordinate modules presented as `ι → R`, the result also admits a
-reindexed coordinate presentation via `Proj.symmetricAlgebraPiBaseChangeMap`
-(`Proj.isPullback_symmetricAlgebraPiBaseChangeMap`).
-The construction combines `Proj.mapIso` with the graded symmetric-algebra base-change maps.
-The comparison commutes with `Proj.toSpecZero`, and the degree-zero comparison preserves
-the scalar copy of `S` in both presentations.
+One side is $`\operatorname{Proj}` of the scalar-extended graded ring. Composing with
+{name (full := AlgebraicGeometry.Proj.baseChangeIso)}`Proj.baseChangeIso` gives
+{forward (full := AlgebraicGeometry.Proj.symmetricAlgebraBaseChangeIso)}`Proj.symmetricAlgebraBaseChangeIso`,
+identifying the scheme fiber product over $`\operatorname{Spec} R` for arbitrary coefficient
+extensions, with lemmas for both projections. Stated with the structure morphisms
+{name}`TauCeti.SymmetricAlgebra.projToSpec`, this says that
+$`\operatorname{Proj}(\operatorname{Sym}(S \otimes_{R} M))` is the base change of
+$`\operatorname{Proj}(\operatorname{Sym} M)` along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+({forward (full := AlgebraicGeometry.Proj.isPullback_symmetricAlgebra_baseChange)}`Proj.isPullback_symmetricAlgebra_baseChange`).
+For finite free coordinate modules presented as $`\iota \to R`, the result also admits a reindexed
+coordinate presentation via
+{forward (full := AlgebraicGeometry.Proj.symmetricAlgebraPiBaseChangeMap)}`Proj.symmetricAlgebraPiBaseChangeMap`
+({forward (full := AlgebraicGeometry.Proj.isPullback_symmetricAlgebraPiBaseChangeMap)}`Proj.isPullback_symmetricAlgebraPiBaseChangeMap`).
+The construction combines {name (full := AlgebraicGeometry.Proj.mapIso)}`Proj.mapIso` with the
+graded symmetric-algebra base-change maps. The comparison commutes with
+{name (full := AlgebraicGeometry.Proj.toSpecZero)}`Proj.toSpecZero`, and the degree-zero comparison
+preserves the scalar copy of $`S` in both presentations.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f, projective actions and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f, projective actions and homogeneous spaces.
 -/
 
 public section
@@ -54,7 +65,7 @@ variable (R S M : Type u) [CommRing R] [CommRing S] [Algebra R S]
   [AddCommMonoid M] [Module R M]
 
 /-- The canonical graded symmetric-algebra base-change equivalence induces an isomorphism of
-projective spectra. The tensor-product grading places `S` in degree zero. -/
+projective spectra. The tensor-product grading places {lean}`S` in degree zero. -/
 noncomputable def symmetricAlgebraScalarTensorIso :
     Proj (homogeneousSubmodule S (S ⊗[R] M)) ≅
       Proj (fun n ↦ (homogeneousSubmodule R M n).baseChange S) :=
@@ -142,7 +153,7 @@ theorem symmetricAlgebraBaseChangeIso_inv_toSpecCoeff :
   rw [← symmetricAlgebraBaseChangeIso_hom_snd R S M, Iso.inv_hom_id_assoc]
 
 /-- The coefficient structure map of the projective spectrum of a symmetric algebra is
-`TauCeti.SymmetricAlgebra.projToSpec`. -/
+{name}`TauCeti.SymmetricAlgebra.projToSpec`. -/
 theorem toSpecCoeff_homogeneousSubmodule :
     toSpecCoeff (homogeneousSubmodule R M) = projToSpec R M := by
   rw [toSpecCoeff_def, projToSpec_def]
@@ -154,9 +165,10 @@ theorem over_eq_toSpecCoeff_homogeneousSubmodule :
       toSpecCoeff (homogeneousSubmodule R M) :=
   (over_eq_projToSpec R M).trans (toSpecCoeff_homogeneousSubmodule R M).symm
 
-/-- The projective space `Proj(Sym(S ⊗[R] M))` is the base change of `Proj(Sym M)` along
-`Spec S ⟶ Spec R`: the square formed by the coefficient projection and the structure morphisms
-`TauCeti.SymmetricAlgebra.projToSpec` is cartesian. -/
+/-- The projective space $`\operatorname{Proj}(\operatorname{Sym}(S \otimes_{R} M))` is the base
+change of $`\operatorname{Proj}(\operatorname{Sym} M)` along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`: the square formed by the coefficient
+projection and the structure morphisms {name}`TauCeti.SymmetricAlgebra.projToSpec` is cartesian. -/
 theorem isPullback_symmetricAlgebra_baseChange :
     IsPullback ((symmetricAlgebraScalarTensorIso R S M).hom ≫
         baseChangeProjection (homogeneousSubmodule R M) S)

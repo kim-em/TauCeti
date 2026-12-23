@@ -8,22 +8,26 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Power
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 import Mathlib.RingTheory.Polynomial.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Endomorphisms of the projective line over the relative Frobenius
 
-Let `R` be a reduced commutative ring of exponential characteristic `p`. An endomorphism `g` of
-`ℙ¹_R` with `g ≫ F = F`, for `F` the coordinate power of exponent `p` (the relative
-Frobenius `[x₀ : x₁] ↦ [x₀ ^ p : x₁ ^ p]`), is the identity
-(`TauCeti.AlgebraicGeometry.projectiveLine.eq_id_of_comp_coordinatePower_eq`).
+Let $`R` be a reduced commutative ring of exponential characteristic $`p`. An endomorphism $`g` of
+$`\mathbb{P}^1_R` with $`g \gg F = F`, for $`F` the coordinate power of exponent $`p` (the relative
+Frobenius $`[x_0 : x_1] \mapsto [x_0^p : x_1^p]`), is the identity
+({forward}`TauCeti.AlgebraicGeometry.projectiveLine.eq_id_of_comp_coordinatePower_eq`).
 
-Since `F` pulls each standard chart back to itself, `g` maps the chart `D₊(X₁) = Spec R[t]` into
-itself, by an `R`-algebra endomorphism `φ` of `R[t]` with `φ(t) ^ p = t ^ p`. Then
-`(φ(t) - t) ^ p = 0`, so `φ(t) = t` because `R[t]` is reduced, and `φ` is the identity. The chart is
-schematically dense, so `g` is the identity.
+Since $`F` pulls each standard chart back to itself, $`g` maps the chart
+$`D_+(X_1) = \operatorname{Spec} R[t]` into itself, by an $`R`-algebra endomorphism $`\varphi` of
+$`R[t]` with $`\varphi(t)^p = t^p`. Then $`(\varphi(t) - t)^p = 0`, so $`\varphi(t) = t` because
+$`R[t]` is reduced, and $`\varphi` is the identity. The chart is schematically dense, so $`g` is the
+identity.
 
-Reducedness cannot be dropped: over the dual numbers `R[ε]` of a ring of characteristic `p`, the
-translation `t ↦ t + ε` commutes with `F` and is not the identity.
+Reducedness cannot be dropped: over the dual numbers $`R[\varepsilon]` of a ring of characteristic
+$`p`, the translation $`t \mapsto t + \varepsilon` commutes with $`F` and is not the identity.
 -/
 
 public section
@@ -38,9 +42,9 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- **An endomorphism of `ℙ¹_R` over the relative Frobenius is the identity**, over a reduced ring
-of exponential characteristic `p`: if `g ≫ F = F` for the coordinate power `F` of exponent `p`,
-then `g = 𝟙`. -/
+/-- *An endomorphism of $`\mathbb{P}^1_R` over the relative Frobenius is the identity*, over a
+reduced ring of exponential characteristic {lean}`p`: if $`g \gg F = F` for the coordinate power
+$`F` of exponent {lean}`p`, then $`g = 𝟙`. -/
 theorem eq_id_of_comp_coordinatePower_eq [IsReduced R] (p : ℕ) [ExpChar R p]
     (g : projectiveLine R ⟶ projectiveLine R)
     (hF : g ≫ coordinatePower R p = coordinatePower R p) : g = 𝟙 _ := by

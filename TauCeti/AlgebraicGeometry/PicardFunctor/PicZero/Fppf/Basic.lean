@@ -8,38 +8,41 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Basic
 public import Mathlib.Algebra.Category.Grp.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree-zero relative Picard fppf sheaf
 
-For a smooth proper geometrically connected family of curves `f : X ⟶ S`, the degree-zero
-relative Picard presheaf consists of the line-bundle classes having degree zero on every
+For a smooth proper geometrically connected family of curves $`f : X \longrightarrow S`, the
+degree-zero relative Picard presheaf consists of the line-bundle classes having degree zero on every
 geometric fibre. This file defines its fppf sheafification and embeds it into the relative Picard
 fppf sheaf.
 
 The inclusion is a monomorphism: the degree-zero presheaf is a subgroup presheaf of the relative
-Picard presheaf, and sheafification of additive commutative groups preserves finite limits and
-hence monomorphisms. The resulting subsheaf is the functorial `Pic⁰` used before representability.
-Identifying it with an open-and-closed identity component of a representing Picard scheme needs
-the geometric representability and local-constancy theorems and is not asserted here.
+Picard presheaf, and sheafification of additive commutative groups preserves finite limits and hence
+monomorphisms. The resulting subsheaf is the functorial $`\operatorname{Pic}^0` used before
+representability. Identifying it with an open-and-closed identity component of a representing Picard
+scheme needs the geometric representability and local-constancy theorems and is not asserted here.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheaf`: the fppf sheafification of the
-  degree-zero relative Picard presheaf;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroToFppfSheaf`: its sheafification map;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroToFppfSheafOfMul`: the same map on the
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheaf`: the fppf sheafification of
+  the degree-zero relative Picard presheaf;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroToFppfSheaf`: its sheafification map;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroToFppfSheafOfMul`: the same map on the
   underlying multiplicatively written degree-zero Picard functor;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroToFppfSheafAddHom`: the same map as an
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroToFppfSheafAddHom`: the same map as an
   additive homomorphism on sections of the multiplicatively written degree-zero presheaf;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheafι`: the monomorphism from the
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheafι`: the monomorphism from the
   degree-zero sheaf to the relative Picard fppf sheaf, compatible with the sheafification maps;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheafHomEquiv`: the universal property
-  of the degree-zero sheafification.
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFppfSheafHomEquiv`: the universal
+  property of the degree-zero sheafification.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Sections 9.4--9.5.
 * The Stacks Project, Tag 0B9R.
 -/
@@ -158,7 +161,7 @@ instance : Mono (relativePicardDegreeZeroAddPresheafι f) := by
   unfold relativePicardDegreeZeroAddPresheafι
   infer_instance
 
-/-- The **degree-zero relative Picard fppf sheaf** of a smooth proper geometrically connected
+/-- The *degree-zero relative Picard fppf sheaf* of a smooth proper geometrically connected
 family of curves, obtained by sheafifying the presheaf of classes having degree zero on every
 geometric fibre. -/
 def relativePicardDegreeZeroFppfSheaf :
@@ -229,8 +232,8 @@ lemma relativePicardDegreeZeroToFppfSheafAddHom_eq_of_ι_eq {T : (Over S)ᵒᵖ}
     (relativePicardDegreeZeroFunctorι_app_injective f T h)
 
 /-- The canonical map from the multiplicatively written degree-zero Picard presheaf to the
-underlying presheaf of sets of its additive fppf sheafification. It sends a section `c` to the
-sheafification image of `Additive.ofMul c`. -/
+underlying presheaf of sets of its additive fppf sheafification. It sends a section $`c` to the
+sheafification image of {forward_lean}`Additive.ofMul c`. -/
 def relativePicardDegreeZeroToFppfSheafOfMul :
     relativePicardDegreeZeroFunctor f ⋙ forget CommGrpCat ⟶
       (relativePicardDegreeZeroFppfSheaf f).obj ⋙ forget AddCommGrpCat where
@@ -344,9 +347,9 @@ theorem relativePicardDegreeZeroFppfSheafι_hom_app_toFppfSheaf {T : (Over S)ᵒ
   ConcreteCategory.congr_hom (NatTrans.congr_app
     (relativePicardDegreeZeroToFppfSheaf_comp_relativePicardDegreeZeroFppfSheafι_hom f) T) c
 
-/-- **Universal property of the degree-zero relative Picard fppf sheaf.** Maps from its
-sheafification to an fppf sheaf `F` are naturally equivalent to maps from the additive
-degree-zero presheaf to the underlying presheaf of `F`. -/
+/-- *Universal property of the degree-zero relative Picard fppf sheaf.* Maps from its
+sheafification to an fppf sheaf {lean}`F` are naturally equivalent to maps from the additive
+degree-zero presheaf to the underlying presheaf of {lean}`F`. -/
 def relativePicardDegreeZeroFppfSheafHomEquiv
     (F : Sheaf (Scheme.fppfTopology.over S) AddCommGrpCat.{u + 1}) :
     (relativePicardDegreeZeroFppfSheaf f ⟶ F) ≃

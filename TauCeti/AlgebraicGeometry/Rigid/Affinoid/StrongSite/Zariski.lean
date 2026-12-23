@@ -9,25 +9,31 @@ public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.StrongSite.Basic
 public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.Subdomain
 
 import TauCeti.RingTheory.Affinoid.Subdomain.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zariski open covers and idempotents on the strong affinoid site
 
-Following [BGR, §9.1.4, Corollaries 7 and 8], the strong classical affinoid G-topology on
-`Sp A = MaximalSpectrum A` is finer than the Zariski topology:
+Following \[BGR, §9.1.4, Corollaries 7 and 8\], the strong classical affinoid G-topology on
+$`\operatorname{Sp} A` = {name}`MaximalSpectrum` $`A` is finer than the Zariski topology:
 
-* Every principal Zariski open `D(f) = MaximalSpectrum.basicOpen f` is exhausted by the rational
-  domains `R(ϖⁿ / f)` for `0 < ‖ϖ‖ < 1` (`isAffinoidTestRefined_basicOpen_rationalDomain`), making
-  `D(f)` strong-admissible open (`StrongAdmissibleOpen.basicOpen`).
-* Every Zariski open and Zariski open cover of `Sp A` is strong-admissible
-  (`StrongAdmissibleOpen.zariskiContinuousMap`).
-* Every idempotent `e ∈ A` yields a strong-admissible clopen cover `{D(e), D(1 - e)}` of `Sp A` by
-  the disjoint affinoid subdomains `AffinoidSubdomain.ofIsIdempotentElem`
-  (`StrongAdmissibleOpen.covers_ofIsIdempotentElem`).
+* Every principal Zariski open $`D(f)` = {name}`MaximalSpectrum.basicOpen` $`f` is exhausted by the
+  rational domains $`R(\varpi^n / f)` for $`0 < \|\varpi\| < 1`
+  ({forward (full := TauCeti.isAffinoidTestRefined_basicOpen_rationalDomain)}`isAffinoidTestRefined_basicOpen_rationalDomain`),
+  making $`D(f)` strong-admissible open
+  ({forward (full := TauCeti.StrongAdmissibleOpen.basicOpen)}`StrongAdmissibleOpen.basicOpen`).
+* Every Zariski open and Zariski open cover of $`\operatorname{Sp} A` is strong-admissible
+  ({forward (full := TauCeti.StrongAdmissibleOpen.zariskiContinuousMap)}`StrongAdmissibleOpen.zariskiContinuousMap`).
+* Every idempotent $`e \in A` yields a strong-admissible clopen cover $`\{D(e), D(1 - e)\}` of
+  $`\operatorname{Sp} A` by the disjoint affinoid subdomains
+  {name (full := TauCeti.AffinoidSubdomain.ofIsIdempotentElem)}`AffinoidSubdomain.ofIsIdempotentElem`
+  ({forward (full := TauCeti.StrongAdmissibleOpen.covers_ofIsIdempotentElem)}`StrongAdmissibleOpen.covers_ofIsIdempotentElem`).
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §9.1.4,
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §9.1.4,
   Corollary 7 and Corollary 8.
 -/
 
@@ -44,8 +50,8 @@ section Zariski
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type u} [CommRing A] [Algebra K A]
 
-/-- A principal Zariski open `D(f)` is exhausted by the rational domains `R(ϖⁿ / f)` for any
-`‖ϖ‖ < 1`. -/
+/-- A principal Zariski open $`D(f)` is exhausted by the rational domains $`R(\varpi^n / f)` for any
+$`\|\varpi\| < 1`. -/
 theorem basicOpen_eq_iUnion_rationalDomain (hA : IsAffinoidAlgebra K A) (f : A)
     {ϖ : K} (hϖ₁ : ‖ϖ‖ < 1) :
     (MaximalSpectrum.basicOpen f : Set (MaximalSpectrum A)) =
@@ -59,8 +65,8 @@ theorem basicOpen_eq_iUnion_rationalDomain (hA : IsAffinoidAlgebra K A) (f : A)
     (lt_of_le_of_ne (pointNorm_nonneg f) (Ne.symm (hA.pointNorm_eq_zero_iff.not.mpr hx))) hϖ₁
   exact ⟨n, hx, hn.le⟩
 
-/-- The rational exhaustion `R(ϖⁿ / f)` of `MaximalSpectrum.basicOpen f` is affinoid-test
-refined. -/
+/-- The rational exhaustion $`R(\varpi^n / f)` of {lean}`MaximalSpectrum.basicOpen f` is
+affinoid-test refined. -/
 theorem isAffinoidTestRefined_basicOpen_rationalDomain (f : A) {ϖ : K} (hϖ₁ : ‖ϖ‖ < 1) :
     IsAffinoidTestRefined K (MaximalSpectrum.basicOpen f : Set (MaximalSpectrum A))
       (Set.range fun n : ℕ ↦ rationalDomain K f (fun _ : Fin 1 ↦ algebraMap K A (ϖ ^ n))) := by
@@ -91,7 +97,8 @@ theorem isAffinoidTestRefined_basicOpen_rationalDomain (f : A) {ϖ : K} (hϖ₁ 
     _ = pointNorm K y (φ f) * (‖ϖ‖ ^ n * supSeminorm K u) := by ring
     _ ≤ pointNorm K y (φ f) := mul_le_of_le_one_right (pointNorm_nonneg _) hn
 
-/-- Any Zariski open cover of a subset `U ⊆ Sp A` is affinoid-test refined. -/
+/-- Any Zariski open cover of a subset $`U \subseteq \operatorname{Sp} A` is affinoid-test refined.
+-/
 theorem isAffinoidTestRefined_opens_of_subset {U : Set (MaximalSpectrum A)}
     {S : Set (Opens (MaximalSpectrum A))}
     (hUS : U ⊆ ⋃₀ (((↑) : Opens (MaximalSpectrum A) → Set (MaximalSpectrum A)) '' S)) :
@@ -134,7 +141,7 @@ theorem isAffinoidTestRefined_opens_of_subset {U : Set (MaximalSpectrum A)}
 
 namespace StrongAdmissibleOpen
 
-/-- Every principal Zariski open `D(f)` is strong-admissible open [BGR, §9.1.4, Corollary 7]. -/
+/-- Every principal Zariski open $`D(f)` is strong-admissible open \[BGR, §9.1.4, Corollary 7\]. -/
 noncomputable def basicOpen (hA : IsAffinoidAlgebra K A) (f : A) :
     StrongAdmissibleOpen K A where
   carrier := MaximalSpectrum.basicOpen f
@@ -180,7 +187,8 @@ section Site
 
 variable [hA : Fact (IsAffinoidAlgebra K A)]
 
-/-- Every Zariski open subset of `Sp A` is strong-admissible open [BGR, §9.1.4, Corollary 7]. -/
+/-- Every Zariski open subset of $`\operatorname{Sp} A` is strong-admissible open \[BGR, §9.1.4,
+Corollary 7\]. -/
 noncomputable def ofOpens (U : Opens (MaximalSpectrum A)) : StrongAdmissibleOpen K A :=
   ⟨U, exists_affinoid_cover_opens hA.out U⟩
 
@@ -188,7 +196,7 @@ noncomputable def ofOpens (U : Opens (MaximalSpectrum A)) : StrongAdmissibleOpen
 theorem coe_ofOpens (U : Opens (MaximalSpectrum A)) :
     (ofOpens (K := K) U : Set (MaximalSpectrum A)) = U := (rfl)
 
-/-- **Admissibility of Zariski opens and Zariski covers** [BGR, §9.1.4, Corollary 7]. -/
+/-- *Admissibility of Zariski opens and Zariski covers* \[BGR, §9.1.4, Corollary 7\]. -/
 noncomputable def zariskiContinuousMap :
     (strongGTopology (K := K) (A := A)).ContinuousMap
       (GTopology.topological (MaximalSpectrum A)) where
@@ -209,8 +217,8 @@ theorem coe_zariskiContinuousMap : ⇑(zariskiContinuousMap (K := K) (A := A)) =
 theorem zariskiContinuousMap_comap :
     (zariskiContinuousMap (K := K) (A := A)).comap = ofOpens := (rfl)
 
-/-- Every idempotent `e ∈ A` gives a strong-admissible clopen cover `{D(e), D(1 - e)}` of `Sp A`
-by disjoint affinoid subdomains. -/
+/-- Every idempotent $`e \in A` gives a strong-admissible clopen cover $`\{D(e), D(1 - e)\}` of
+$`\operatorname{Sp} A` by disjoint affinoid subdomains. -/
 theorem covers_ofIsIdempotentElem {e : A} (he : IsIdempotentElem e) :
     strongGTopology.Covers ⊤
       {(AffinoidSubdomain.ofIsIdempotentElem hA.out he).toStrongAdmissibleOpen,

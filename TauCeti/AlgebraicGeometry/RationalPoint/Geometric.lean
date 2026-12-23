@@ -10,44 +10,55 @@ public import Mathlib.FieldTheory.Galois.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.AlgebraicGeometry.RationalPoint.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.LocallyQuasiFinite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric points of a scheme locally quasi-finite over a field
 
-Let `f : X ⟶ Spec K` be locally quasi-finite, for instance finite, and let `Ω` be an
-algebraically closed field over `K`. A *geometric point* of `X` with values in `Ω` is a morphism
-`Spec Ω ⟶ X` over `Spec K`.
+Let $`f : X \longrightarrow \operatorname{Spec} K` be locally quasi-finite, for instance finite, and
+let $`\Omega` be an algebraically closed field over $`K`. A _geometric point_ of $`X` with values in
+$`\Omega` is a morphism $`\operatorname{Spec} \Omega \longrightarrow X` over
+$`\operatorname{Spec} K`.
 
-The residue field of every point `x` of `X` is a finite extension of `K`, so it embeds into `Ω`
-over `K`, and `x` is the image of a geometric point
-(`Scheme.Hom.exists_comp_eq_and_apply_eq_of_isAlgClosed`). Like `Spec K`, the scheme `X` is
-locally Artinian (`IsLocallyArtinian.of_locallyQuasiFinite`), so it is discrete.
+The residue field of every point $`x` of $`X` is a finite extension of $`K`, so it embeds into
+$`\Omega` over $`K`, and $`x` is the image of a geometric point
+({forward (full := AlgebraicGeometry.Scheme.Hom.exists_comp_eq_and_apply_eq_of_isAlgClosed)}`Scheme.Hom.exists_comp_eq_and_apply_eq_of_isAlgClosed`).
+Like $`\operatorname{Spec} K`, the scheme $`X` is locally Artinian
+({name (full := AlgebraicGeometry.IsLocallyArtinian.of_locallyQuasiFinite)}`IsLocallyArtinian.of_locallyQuasiFinite`),
+so it is discrete.
 
-Together these read connectedness off geometric points: when `f` has a section `s`, the scheme `X`
-is connected exactly when its only geometric point is the one through `s`
-(`Scheme.Hom.connectedSpace_iff_forall_eq_comp_of_isAlgClosed`). For instance, a finite group
-scheme over a field is connected exactly when it has no geometric point other than the identity.
-The field `Ω` must be algebraically closed, not merely separably closed: for a purely inseparable
-extension `K' ≠ K`, the disjoint union of `Spec K` and `Spec K'`, with the section through
-`Spec K`, is not connected, but `K'` has no embedding over `K` into a separable closure of `K`, so
-the only point with values in a separable closure is the one through the section.
+Together these read connectedness off geometric points: when $`f` has a section $`s`, the scheme
+$`X` is connected exactly when its only geometric point is the one through $`s`
+({forward (full := AlgebraicGeometry.Scheme.Hom.connectedSpace_iff_forall_eq_comp_of_isAlgClosed)}`Scheme.Hom.connectedSpace_iff_forall_eq_comp_of_isAlgClosed`).
+For instance, a finite group scheme over a field is connected exactly when it has no geometric point
+other than the identity. The field $`\Omega` must be algebraically closed, not merely separably
+closed: for a purely inseparable extension $`K' \ne K`, the disjoint union of
+$`\operatorname{Spec} K` and $`\operatorname{Spec} K'`, with the section through
+$`\operatorname{Spec} K`, is not connected, but $`K'` has no embedding over $`K` into a separable
+closure of $`K`, so the only point with values in a separable closure is the one through the
+section.
 
-For an arbitrary field `Ω` over `K`, the same finiteness of residue fields bounds the Galois
-symmetry of points with values in `Ω`: a point `Spec Ω ⟶ X` over `Spec K` corresponds to a point
-`y` of `X` with an embedding `κ(y) → Ω` over `K`, so it is fixed by every element of `Gal(Ω/K)`
-fixing the image of `κ(y)`, a finite extension of `K`
-(`Scheme.Hom.exists_finiteDimensional_forall_mem_fixingSubgroup_SpecMap_comp_eq`).
+For an arbitrary field $`\Omega` over $`K`, the same finiteness of residue fields bounds the Galois
+symmetry of points with values in $`\Omega`: a point $`\operatorname{Spec} \Omega \longrightarrow X`
+over $`\operatorname{Spec} K` corresponds to a point $`y` of $`X` with an embedding
+$`\kappa(y) \to \Omega` over $`K`, so it is fixed by every element of
+$`\operatorname{Gal}(\Omega/K)` fixing the image of $`\kappa(y)`, a finite extension of $`K`
+({forward (full := AlgebraicGeometry.Scheme.Hom.exists_finiteDimensional_forall_mem_fixingSubgroup_SpecMap_comp_eq)}`Scheme.Hom.exists_finiteDimensional_forall_mem_fixingSubgroup_SpecMap_comp_eq`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_comp_eq_and_apply_eq_of_isAlgClosed`: every point of a
-  scheme locally quasi-finite over `K` is the image of a geometric point with values in `Ω`.
-* `AlgebraicGeometry.Scheme.Hom.connectedSpace_iff_forall_eq_comp_of_isAlgClosed`: a scheme
-  locally quasi-finite over `K` with a section `s` is connected if and only if every geometric
-  point with values in `Ω` factors through `s`.
-* `AlgebraicGeometry.Scheme.Hom.exists_finiteDimensional_forall_mem_fixingSubgroup_SpecMap_comp_eq`:
-  for any field `Ω` over `K`, a point of a scheme locally quasi-finite over `K` with values in `Ω`
-  is fixed by the elements of `Gal(Ω/K)` fixing a finite extension of `K` in `Ω`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_and_apply_eq_of_isAlgClosed`: every point of
+  a scheme locally quasi-finite over $`K` is the image of a geometric point with values in
+  $`\Omega`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.connectedSpace_iff_forall_eq_comp_of_isAlgClosed`: a scheme
+  locally quasi-finite over $`K` with a section $`s` is connected if and only if every geometric
+  point with values in $`\Omega` factors through $`s`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_finiteDimensional_forall_mem_fixingSubgroup_SpecMap_comp_eq`:
+  for any field $`\Omega` over $`K`, a point of a scheme locally quasi-finite over $`K` with values
+  in $`\Omega` is fixed by the elements of $`\operatorname{Gal}(\Omega/K)` fixing a finite extension
+  of $`K` in $`\Omega`.
 
 ## References
 
@@ -63,10 +74,14 @@ universe u
 
 namespace AlgebraicGeometry.Scheme.Hom
 
-/-- **A point of a locally quasi-finite `K`-scheme with values in `Ω` is fixed by the fixing
-subgroup of a finite extension of `K` in `Ω`.** If `f : X ⟶ Spec K` is locally quasi-finite and
-`t : Spec Ω ⟶ X` lifts `Spec Ω ⟶ Spec K` along `f`, then there is a finite-dimensional
-intermediate field `L` of `Ω/K` such that `Spec σ ≫ t = t` for every `σ ∈ L.fixingSubgroup`. -/
+/-- *A point of a locally quasi-finite {lean}`K`-scheme with values in {lean}`Ω` is fixed by the
+fixing subgroup of a finite extension of {lean}`K` in {lean}`Ω`.* If
+$`f : X \longrightarrow \operatorname{Spec} K` is locally quasi-finite and
+$`t : \operatorname{Spec} \Omega \longrightarrow X` lifts
+$`\operatorname{Spec} \Omega \longrightarrow \operatorname{Spec} K` along {lean}`f`, then there is a
+finite-dimensional intermediate field $`L` of $`\Omega/K` such that
+$`\operatorname{Spec} \sigma \gg t = t` for every $`\sigma` in
+{name}`IntermediateField.fixingSubgroup` of $`L`. -/
 theorem exists_finiteDimensional_forall_mem_fixingSubgroup_SpecMap_comp_eq
     {K Ω : Type u} [Field K] [Field Ω] [Algebra K Ω] {X : Scheme.{u}}
     (f : X ⟶ Spec (.of K)) [LocallyQuasiFinite f] (t : Spec (.of Ω) ⟶ X)
@@ -117,9 +132,10 @@ theorem exists_finiteDimensional_forall_mem_fixingSubgroup_SpecMap_comp_eq
 variable {K Ω : Type u} [Field K] [Field Ω] [IsAlgClosed Ω] [Algebra K Ω] {X : Scheme.{u}}
   (f : X ⟶ Spec (.of K)) [LocallyQuasiFinite f]
 
-/-- **Points of a scheme quasi-finite over a field are images of geometric points.** If
-`f : X ⟶ Spec K` is locally quasi-finite and `Ω` is an algebraically closed field over `K`, every
-point `x` of `X` is the image of a morphism `Spec Ω ⟶ X` over `Spec K`. -/
+/-- *Points of a scheme quasi-finite over a field are images of geometric points.* If
+$`f : X \longrightarrow \operatorname{Spec} K` is locally quasi-finite and {lean}`Ω` is an
+algebraically closed field over {lean}`K`, every point {lean}`x` of {lean}`X` is the image of a
+morphism $`\operatorname{Spec} \Omega \longrightarrow X` over $`\operatorname{Spec} K`. -/
 theorem exists_comp_eq_and_apply_eq_of_isAlgClosed (x : X) :
     ∃ g : Spec (.of Ω) ⟶ X, g ≫ f = Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ∧
       ∀ p, g p = x := by
@@ -140,10 +156,11 @@ theorem exists_comp_eq_and_apply_eq_of_isAlgClosed (x : X) :
   ext a
   exact ψ.commutes a
 
-/-- **Connectedness is read off geometric points.** Let `f : X ⟶ Spec K` be locally quasi-finite,
-with a section `s`, and let `Ω` be an algebraically closed field over `K`. Then `X` is connected if
-and only if every morphism `Spec Ω ⟶ X` over `Spec K` factors through `s`, that is, `X` has a
-single geometric point with values in `Ω`. -/
+/-- *Connectedness is read off geometric points.* Let $`f : X \longrightarrow \operatorname{Spec} K`
+be locally quasi-finite, with a section {lean}`s`, and let {lean}`Ω` be an algebraically closed
+field over {lean}`K`. Then {lean}`X` is connected if and only if every morphism
+$`\operatorname{Spec} \Omega \longrightarrow X` over $`\operatorname{Spec} K` factors through
+{lean}`s`, that is, {lean}`X` has a single geometric point with values in {lean}`Ω`. -/
 theorem connectedSpace_iff_forall_eq_comp_of_isAlgClosed {s : Spec (.of K) ⟶ X}
     (hs : s ≫ f = 𝟙 _) :
     ConnectedSpace X ↔ ∀ g : Spec (.of Ω) ⟶ X,

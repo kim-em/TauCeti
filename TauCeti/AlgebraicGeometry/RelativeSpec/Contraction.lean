@@ -9,53 +9,71 @@ public import Mathlib.CategoryTheory.Monoidal.Mod
 public import TauCeti.AlgebraicGeometry.AffineSpace.Ring
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.Scaling
 public import TauCeti.AlgebraicGeometry.RelativeSpec.UniversalProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The contraction action on the relative spectrum of a graded algebra
 
-Let `A = (Aₙ)ₙ` be a graded quasicoherent algebra on a scheme `X`. The relative spectrum
-`C = Spec_X (⨁ₙ Aₙ)` carries an action of the multiplicative monoid of the affine line
-`𝔸¹_X = 𝔸(PUnit; X)`, the *contraction*: a point `t : T ⟶ C` over `X` pulls back regular
-functions along an algebra map `⨁ₙ Aₙ ⟶ q_* 𝒪_T` (`relativeSpecHomIso`), and for a function
-`c : T ⟶ 𝔸¹_X` the point `c • t` is the one whose algebra map is multiplied by `cⁿ` on the
-summand `Aₙ` (`GradedQuasicoherentAlgebra.scaleHom`). On an affine open `Spec R` of `X` this is the
-coaction `⨁ₙ Aₙ → R[t] ⊗_R ⨁ₙ Aₙ`, `a ↦ tⁿ ⊗ a` for `a` of degree `n`. When `A` is a cone algebra,
-`C` is a cone in the sense of Fulton and of Behrend–Fantechi, and this is its `𝔸¹`-action.
+Let $`A = (A_n)_n` be a graded quasicoherent algebra on a scheme $`X`. The relative spectrum
+$`C = \operatorname{Spec}_X(\bigoplus_n A_n)` carries an action of the multiplicative monoid of the
+affine line $`\mathbb{A}^1_X = \mathbb{A}(\operatorname{PUnit}; X)`, the _contraction_: a point
+$`t : T \longrightarrow C` over $`X` pulls back regular functions along an algebra map
+$`\bigoplus_n A_n \longrightarrow q_* \mathcal{O}_T`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecHomIso`), and for a function
+$`c : T \longrightarrow \mathbb{A}^1_X` the point $`c \cdot t` is the one whose algebra map is
+multiplied by $`c^n` on the summand $`A_n`
+({name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.scaleHom)}`GradedQuasicoherentAlgebra.scaleHom`).
+On an affine open $`\operatorname{Spec} R` of $`X` this is the coaction
+$`\bigoplus_n A_n \to R[t] \otimes_R \bigoplus_n A_n`, $`a \mapsto t^n \otimes a` for $`a` of degree
+$`n`. When $`A` is a cone algebra, $`C` is a cone in the sense of Fulton and of Behrend–Fantechi,
+and this is its $`\mathbb{A}^1`-action.
 
-By the Yoneda lemma the contraction is a morphism `𝔸¹_X ×_X C ⟶ C` over `X`
-(`gradedRelativeSpecSMul`), an action of the monoid object `𝔸¹_X` of `Over X` (Mathlib's
-`ModObj`). Morphisms of graded algebras induce equivariant morphisms of relative spectra.
+By the Yoneda lemma the contraction is a morphism $`\mathbb{A}^1_X \times_X C \longrightarrow C`
+over $`X`
+({forward (full := TauCeti.AlgebraicGeometry.gradedRelativeSpecSMul)}`gradedRelativeSpecSMul`), an
+action of the monoid object $`\mathbb{A}^1_X` of {name}`CategoryTheory.Over` $`X` (Mathlib's
+{name}`CategoryTheory.ModObj`). Morphisms of graded algebras induce equivariant morphisms of
+relative spectra.
 
-When the unit `𝒪_X ⟶ A₀` is an isomorphism, for instance for a cone algebra, `C` has a *vertex*
-`X ⟶ C` over `X` (`gradedRelativeSpecVertex`), the relative spectrum of the augmentation
-`⨁ₙ Aₙ ⟶ A₀ = 𝒪_X`. Contracting any point by `0` lands on the vertex, the vertex is fixed by the
-action, and morphisms of graded algebras preserve vertices. For `A = Sym F` the contraction is the
-scalar multiplication of the linear scheme `Spec_X (Sym F)` and the vertex is its zero section
-(`gradedRelativeSpecSMul_gradedSymmetricAlgebra` and
-`gradedRelativeSpecVertex_gradedSymmetricAlgebra`, proved where the linear structure is
-available).
+When the unit $`\mathcal{O}_X \longrightarrow A_0` is an isomorphism, for instance for a cone
+algebra, $`C` has a _vertex_ $`X \longrightarrow C` over $`X`
+({forward (full := TauCeti.AlgebraicGeometry.gradedRelativeSpecVertex)}`gradedRelativeSpecVertex`),
+the relative spectrum of the augmentation $`\bigoplus_n A_n \longrightarrow A_0 = \mathcal{O}_X`.
+Contracting any point by $`0` lands on the vertex, the vertex is fixed by the action, and morphisms
+of graded algebras preserve vertices. For $`A = \operatorname{Sym} F` the contraction is the scalar
+multiplication of the linear scheme $`\operatorname{Spec}_X(\operatorname{Sym} F)` and the vertex is
+its zero section
+({name (scope := "TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Module")}`TauCeti.AlgebraicGeometry.gradedRelativeSpecSMul_gradedSymmetricAlgebra`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Grading")}`TauCeti.AlgebraicGeometry.gradedRelativeSpecVertex_gradedSymmetricAlgebra`,
+proved where the linear structure is available).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.gradedRelativeSpecSMul`: the contraction
-  `𝔸¹_X ×_X Spec_X (⨁ₙ Aₙ) ⟶ Spec_X (⨁ₙ Aₙ)`, characterized on points by
-  `relativeSpecHomIso_hom_app_app_lift_comp_gradedRelativeSpecSMul`;
-* `TauCeti.AlgebraicGeometry.modObjGradedRelativeSpec`: it is an action of the monoid object
-  `𝔸¹_X`;
-* `TauCeti.AlgebraicGeometry.isModHom_relativeSpec_map_toQuasicoherentAlgebra_map`: morphisms of
-  graded algebras induce equivariant morphisms;
-* `TauCeti.AlgebraicGeometry.gradedRelativeSpecVertex`: the vertex, characterized on points by
-  `relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecVertex`;
-* `TauCeti.AlgebraicGeometry.lift_zero_comp_gradedRelativeSpecSMul`: `0 • t` is the vertex;
-* `TauCeti.AlgebraicGeometry.lift_toUnit_comp_gradedRelativeSpecVertex_comp_gradedRelativeSpecSMul`:
+* {forward}`TauCeti.AlgebraicGeometry.gradedRelativeSpecSMul`: the contraction
+  $`\mathbb{A}^1_X \times_X \operatorname{Spec}_X(\bigoplus_n A_n) \longrightarrow \operatorname{Spec}_X(\bigoplus_n A_n)`,
+  characterized on points by
+  {forward (full := TauCeti.AlgebraicGeometry.relativeSpecHomIso_hom_app_app_lift_comp_gradedRelativeSpecSMul)}`relativeSpecHomIso_hom_app_app_lift_comp_gradedRelativeSpecSMul`;
+* {forward}`TauCeti.AlgebraicGeometry.modObjGradedRelativeSpec`: it is an action of the monoid
+  object $`\mathbb{A}^1_X`;
+* {forward}`TauCeti.AlgebraicGeometry.isModHom_relativeSpec_map_toQuasicoherentAlgebra_map`:
+  morphisms of graded algebras induce equivariant morphisms;
+* {forward}`TauCeti.AlgebraicGeometry.gradedRelativeSpecVertex`: the vertex, characterized on points
+  by
+  {forward (full := TauCeti.AlgebraicGeometry.relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecVertex)}`relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecVertex`;
+* {forward}`TauCeti.AlgebraicGeometry.lift_zero_comp_gradedRelativeSpecSMul`: $`0 \cdot t` is the
+  vertex;
+* {forward}`TauCeti.AlgebraicGeometry.lift_toUnit_comp_gradedRelativeSpecVertex_comp_gradedRelativeSpecSMul`:
   the vertex is fixed by the action;
-* `TauCeti.AlgebraicGeometry.gradedRelativeSpecVertex_comp_relativeSpec_map`: morphisms of
+* {forward}`TauCeti.AlgebraicGeometry.gradedRelativeSpecVertex_comp_relativeSpec_map`: morphisms of
   graded algebras preserve vertices.
 
 ## References
 
-* W. Fulton, *Intersection Theory*, 2nd ed., Appendix B.5 (cones).
-* K. Behrend and B. Fantechi, *The intrinsic normal cone*, Invent. Math. 128 (1997), §1.
+* W. Fulton, _Intersection Theory_, 2nd ed., Appendix B.5 (cones).
+* K. Behrend and B. Fantechi, _The intrinsic normal cone_, Invent. Math. 128 (1997), §1.
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1), for the linear case.
 -/
 
@@ -73,9 +91,10 @@ noncomputable section
 
 variable {X : Scheme.{u}} (A : GradedQuasicoherentAlgebra X)
 
-/-- **The contraction action.** The morphism `𝔸¹_X ×_X Spec_X (⨁ₙ Aₙ) ⟶ Spec_X (⨁ₙ Aₙ)` over
-`X` whose algebra map is that of the second projection multiplied by `cⁿ` on the summand `Aₙ`,
-where `c` is the function given by the first projection. -/
+/-- *The contraction action.* The morphism
+$`\mathbb{A}^1_X \times_X \operatorname{Spec}_X(\bigoplus_n A_n) \longrightarrow \operatorname{Spec}_X(\bigoplus_n A_n)`
+over {lean}`X` whose algebra map is that of the second projection multiplied by $`c^n` on the
+summand $`A_n`, where $`c` is the function given by the first projection. -/
 def gradedRelativeSpecSMul :
     𝔸(PUnit.{u + 1}; X).asOver X ⊗ (MorphismProperty.Over.forget _ _ X).obj
         ((relativeSpec X).obj (op (toQuasicoherentAlgebra.obj A))) ⟶
@@ -92,8 +111,9 @@ theorem relativeSpecHomIso_hom_app_app_gradedRelativeSpecSMul :
         (AffineSpace.homAsOverEquiv _ (fst _ _) .unit) :=
   relativeSpecHomIso_hom_app_app_inv_app_app _ _ _
 
-/-- The algebra map of a morphism `f` into `𝔸¹_X ×_X Spec_X (⨁ₙ Aₙ)` followed by the contraction
-is the algebra map of its second component scaled by its first component. -/
+/-- The algebra map of a morphism {lean}`f` into
+$`\mathbb{A}^1_X \times_X \operatorname{Spec}_X(\bigoplus_n A_n)` followed by the contraction is the
+algebra map of its second component scaled by its first component. -/
 theorem relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecSMul {T : Over X}
     (f : T ⟶ 𝔸(PUnit.{u + 1}; X).asOver X ⊗ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op (toQuasicoherentAlgebra.obj A)))) :
@@ -106,8 +126,9 @@ theorem relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecSMul {T : Over X}
     (AffineSpace.homAsOverEquiv_comp f (fst _ _) .unit).symm
 
 open scoped CommRingObj in
-/-- **`Spec_X (⨁ₙ Aₙ)` is acted on by the affine line.** The contraction
-`gradedRelativeSpecSMul` is an action of the multiplicative monoid object `𝔸¹_X` of `Over X`. -/
+/-- *$`\operatorname{Spec}_X(\bigoplus_n A_n)` is acted on by the affine line.* The contraction
+{name}`gradedRelativeSpecSMul` is an action of the multiplicative monoid object $`\mathbb{A}^1_X` of
+{lean}`Over X`. -/
 instance modObjGradedRelativeSpec :
     ModObj (𝔸(PUnit.{u + 1}; X).asOver X) ((MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op (toQuasicoherentAlgebra.obj A)))) where
@@ -142,7 +163,8 @@ instance modObjGradedRelativeSpec :
       associator_hom_snd_snd, h, AffineSpace.homAsOverEquiv_mul, Pi.mul_apply]
     exact (scaleHom_scaleHom A _ _ _ _).symm
 
-/-- The action of `𝔸¹_X` on `Spec_X (⨁ₙ Aₙ)` is `gradedRelativeSpecSMul`. -/
+/-- The action of $`\mathbb{A}^1_X` on $`\operatorname{Spec}_X(\bigoplus_n A_n)` is
+{name}`gradedRelativeSpecSMul`. -/
 @[simp]
 lemma smul_gradedRelativeSpec :
     γ[𝔸(PUnit.{u + 1}; X).asOver X, (MorphismProperty.Over.forget _ _ X).obj
@@ -150,9 +172,10 @@ lemma smul_gradedRelativeSpec :
       gradedRelativeSpecSMul A :=
   (rfl)
 
-/-- **Contracting points.** For a scheme `q : T ⟶ X` over `X`, a function `a : T ⟶ 𝔸¹_X` and a
-point `t : T ⟶ Spec_X (⨁ₙ Aₙ)`, the algebra map of `a • t` is that of `t` multiplied by `aⁿ` on
-the summand `Aₙ`. -/
+/-- *Contracting points.* For a scheme $`q : T \longrightarrow X` over {lean}`X`, a function
+$`a : T \longrightarrow \mathbb{A}^1_X` and a point
+$`t : T \longrightarrow \operatorname{Spec}_X(\bigoplus_n A_n)`, the algebra map of $`a \cdot t` is
+that of {lean}`t` multiplied by $`a^n` on the summand $`A_n`. -/
 theorem relativeSpecHomIso_hom_app_app_lift_comp_gradedRelativeSpecSMul {T : Over X}
     (a : T ⟶ 𝔸(PUnit.{u + 1}; X).asOver X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
@@ -162,9 +185,10 @@ theorem relativeSpecHomIso_hom_app_app_lift_comp_gradedRelativeSpecSMul {T : Ove
         (AffineSpace.homAsOverEquiv T a .unit) := by
   rw [relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecSMul, lift_fst, lift_snd]
 
-/-- **Morphisms of graded algebras are equivariant.** For a morphism `f : A ⟶ A'` of graded
-quasicoherent algebras, the induced morphism `Spec_X (⨁ₙ A'ₙ) ⟶ Spec_X (⨁ₙ Aₙ)` commutes with
-the contractions. -/
+/-- *Morphisms of graded algebras are equivariant.* For a morphism $`f : A \longrightarrow A'` of
+graded quasicoherent algebras, the induced morphism
+$`\operatorname{Spec}_X(\bigoplus_n A'_n) \longrightarrow \operatorname{Spec}_X(\bigoplus_n A_n)`
+commutes with the contractions. -/
 instance isModHom_relativeSpec_map_toQuasicoherentAlgebra_map {A' : GradedQuasicoherentAlgebra X}
     (f : A ⟶ A') :
     IsModHom (𝔸(PUnit.{u + 1}; X).asOver X) ((MorphismProperty.Over.forget _ _ X).map
@@ -183,8 +207,9 @@ section Vertex
 
 variable [IsIso A.obj.toMon.one]
 
-/-- **The vertex.** If the unit `𝒪_X ⟶ A₀` is an isomorphism, the section `X ⟶ Spec_X (⨁ₙ Aₙ)`
-over `X` given by the augmentation `⨁ₙ Aₙ ⟶ A₀ = 𝒪_X`, which kills every summand of positive
+/-- *The vertex.* If the unit $`\mathcal{O}_X \longrightarrow A_0` is an isomorphism, the section
+$`X \longrightarrow \operatorname{Spec}_X(\bigoplus_n A_n)` over {lean}`X` given by the augmentation
+$`\bigoplus_n A_n \longrightarrow A_0 = \mathcal{O}_X`, which kills every summand of positive
 degree. -/
 def gradedRelativeSpecVertex : 𝟙_ (Over X) ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op (toQuasicoherentAlgebra.obj A))) :=
@@ -199,8 +224,9 @@ theorem relativeSpecHomIso_hom_app_app_gradedRelativeSpecVertex :
       augmentation A (𝟙_ (Over X)).hom.pushforwardStructureAlgebra :=
   relativeSpecHomIso_hom_app_app_inv_app_app _ _ _
 
-/-- For a scheme `q : T ⟶ X` over `X`, the algebra map of the point `T ⟶ X ⟶ Spec_X (⨁ₙ Aₙ)`
-through the vertex is the augmentation `⨁ₙ Aₙ ⟶ q_* 𝒪_T`. -/
+/-- For a scheme $`q : T \longrightarrow X` over {lean}`X`, the algebra map of the point
+$`T \longrightarrow X \longrightarrow \operatorname{Spec}_X(\bigoplus_n A_n)` through the vertex is
+the augmentation $`\bigoplus_n A_n \longrightarrow q_* \mathcal{O}_T`. -/
 theorem relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecVertex {T : Over X}
     (g : T ⟶ 𝟙_ (Over X)) :
     ((relativeSpecHomIso X).hom.app _).app (op T) (g ≫ gradedRelativeSpecVertex A) =
@@ -210,8 +236,9 @@ theorem relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecVertex {T : Over X
     (augmentation_comp A _)
 
 open scoped CommRingObj in
-/-- **Contracting by zero gives the vertex.** For every point `t : T ⟶ Spec_X (⨁ₙ Aₙ)`, the
-point `0 • t` factors through the vertex. -/
+/-- *Contracting by zero gives the vertex.* For every point
+$`t : T \longrightarrow \operatorname{Spec}_X(\bigoplus_n A_n)`, the point $`0 \cdot t` factors
+through the vertex. -/
 @[simp]
 theorem lift_zero_comp_gradedRelativeSpecSMul {T : Over X}
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
@@ -224,7 +251,7 @@ theorem lift_zero_comp_gradedRelativeSpecSMul {T : Over X}
     relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecVertex]
   exact scaleHom_zero A _ _
 
-/-- **The vertex is fixed by the contraction.** -/
+/-- *The vertex is fixed by the contraction.* -/
 @[simp]
 theorem lift_toUnit_comp_gradedRelativeSpecVertex_comp_gradedRelativeSpecSMul {T : Over X}
     (a : T ⟶ 𝔸(PUnit.{u + 1}; X).asOver X) :
@@ -235,7 +262,7 @@ theorem lift_toUnit_comp_gradedRelativeSpecVertex_comp_gradedRelativeSpecSMul {T
     relativeSpecHomIso_hom_app_app_comp_gradedRelativeSpecVertex]
   exact scaleHom_augmentation A _ _
 
-/-- **Morphisms of graded algebras preserve vertices.** -/
+/-- *Morphisms of graded algebras preserve vertices.* -/
 @[reassoc (attr := simp)]
 theorem gradedRelativeSpecVertex_comp_relativeSpec_map {A' : GradedQuasicoherentAlgebra X}
     [IsIso A'.obj.toMon.one] (f : A ⟶ A') :

@@ -7,29 +7,38 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.GlobalSections
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication by a global section of a twisting sheaf
 
-Let `A` be an `ℕ`-graded commutative ring. A global section `s` of the twisting sheaf `𝒪(j)` on
-`Proj A` defines a morphism of sheaves of modules `𝒪(m) ⟶ 𝒪(m + j)` for every `m : ℤ`, multiplying
-a section over an open `U` by the restriction of `s` to `U`
-(`AlgebraicGeometry.Proj.twistingSheaf.mulSection`). It is additive in `s`, and multiplying `s` by
-a global function `a` composes it with multiplication by `a`. Taking `s = r / 1` for a homogeneous
-element `r` of degree `j` gives multiplication maps on the cohomology of the twisting sheaves.
+Let $`A` be an $`\mathbb{N}`-graded commutative ring. A global section $`s` of the twisting sheaf
+$`\mathcal{O}(j)` on $`\operatorname{Proj} A` defines a morphism of sheaves of modules
+$`\mathcal{O}(m) \longrightarrow \mathcal{O}(m + j)` for every $`m : \mathbb{Z}`, multiplying a
+section over an open $`U` by the restriction of $`s` to $`U`
+({forward}`AlgebraicGeometry.Proj.twistingSheaf.mulSection`). It is additive in $`s`, and
+multiplying $`s` by a global function $`a` composes it with multiplication by $`a`. Taking
+$`s = r / 1` for a homogeneous element $`r` of degree $`j` gives multiplication maps on the
+cohomology of the twisting sheaves.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Proj.twistingSheaf.mulSection`: multiplication by a global section `s` of
-  `𝒪(j)`, as a morphism `𝒪(m) ⟶ 𝒪(m + j)`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.mulSection`: multiplication by a global section
+  $`s` of $`\mathcal{O}(j)`, as a morphism $`\mathcal{O}(m) \longrightarrow \mathcal{O}(m + j)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.twistingSheaf.mulSection_one`: multiplication by the unit section.
-* `AlgebraicGeometry.Proj.twistingSheaf.mulSection_comp`: composition multiplies the sections.
-* `AlgebraicGeometry.Proj.twistingSheaf.mulSection_add`: `mulSection` is additive in the section.
-* `AlgebraicGeometry.Proj.twistingSheaf.mulSection_smul`: multiplication by `a • s` is
-  multiplication by `s` followed by multiplication by the global function `a`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.mulSection_one`: multiplication by the unit
+  section.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.mulSection_comp`: composition multiplies the
+  sections.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.mulSection_add`:
+  {forward (full := AlgebraicGeometry.Proj.twistingSheaf.mulSection)}`mulSection` is additive in the
+  section.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.mulSection_smul`: multiplication by $`a \cdot s` is
+  multiplication by $`s` followed by multiplication by the global function $`a`.
 -/
 
 public section
@@ -45,8 +54,10 @@ namespace AlgebraicGeometry.Proj.twistingSheaf
 variable {A : Type u} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   {𝒜 : ℕ → σ} [GradedRing 𝒜]
 
-/-- Multiplication by a global section `s` of `𝒪(j)`, as a morphism `𝒪(m) ⟶ 𝒪(m + j)` of sheaves
-of modules on `Proj A`: over every open it multiplies a section by the restriction of `s`. -/
+/-- Multiplication by a global section {lean}`s` of $`\mathcal{O}(j)`, as a morphism
+$`\mathcal{O}(m) \longrightarrow \mathcal{O}(m + j)` of sheaves of modules on
+$`\operatorname{Proj} A`: over every open it multiplies a section by the restriction of {lean}`s`.
+-/
 def mulSection (m : ℤ) {j : ℤ} (s : Γ(twistingSheaf 𝒜 j, ⊤)) :
     twistingSheaf 𝒜 m ⟶ twistingSheaf 𝒜 (m + j) where
   val.app U := ModuleCat.ofHom (X := (twistingSheaf 𝒜 m).val.obj U)
@@ -54,7 +65,8 @@ def mulSection (m : ℤ) {j : ℤ} (s : Γ(twistingSheaf 𝒜 j, ⊤)) :
     ((mul 𝒜 U.unop m j).flip ((twistingSheaf 𝒜 j).presheaf.map U.unop.leTop.op s))
   val.naturality _ := rfl
 
-/-- Over an open `U`, `mulSection m s` multiplies a section by the restriction of `s` to `U`. -/
+/-- Over an open {lean}`U`, {lean}`mulSection m s` multiplies a section by the restriction of
+{lean}`s` to {lean}`U`. -/
 @[simp]
 theorem mulSection_app (m : ℤ) {j : ℤ} (s : Γ(twistingSheaf 𝒜 j, ⊤)) (U : (Proj 𝒜).Opens)
     (t : Γ(twistingSheaf 𝒜 m, U)) :
@@ -71,8 +83,8 @@ theorem mulSection_add (m : ℤ) {j : ℤ} (s s' : Γ(twistingSheaf 𝒜 j, ⊤)
     t.val x * s.val ⟨x.val, trivial⟩ + t.val x * s'.val ⟨x.val, trivial⟩
   ring
 
-/-- Multiplication by `a • s`, for a global function `a`, is multiplication by `s` followed by
-multiplication by `a`. -/
+/-- Multiplication by $`a \cdot s`, for a global function {lean}`a`, is multiplication by {lean}`s`
+followed by multiplication by {lean}`a`. -/
 theorem mulSection_smul (m : ℤ) {j : ℤ} (a : Γ(Proj 𝒜, ⊤)) (s : Γ(twistingSheaf 𝒜 j, ⊤)) :
     mulSection m (a • s) = mulSection m s ≫ (twistingSheaf 𝒜 (m + j)).globalSectionsSmul a := by
   ext U t x

@@ -7,38 +7,44 @@ module
 
 public import TauCeti.AlgebraicGeometry.Morphisms.MaximallyPFinite
 public import TauCeti.AlgebraicGeometry.Sites.Alteration.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maximally `P`-finite morphisms of alterations
+# Maximally $`P`-finite morphisms of alterations
 
-Every morphism of alt/S has finite residue field extensions at the component-generic points of
-its source, so in alt/S a morphism `f : X ⟶ Y` is maximally `P`-finite
-(`AlgebraicGeometry.Scheme.Hom.IsMaximallyPFinite`) exactly when every component-generic point of
-`Y` in its image is the image of a component-generic point of `X` of `P`-number generic degree.
+Every morphism of alt/S has finite residue field extensions at the component-generic points of its
+source, so in alt/S a morphism $`f : X \longrightarrow Y` is maximally $`P`-finite
+({name}`AlgebraicGeometry.Scheme.Hom.IsMaximallyPFinite`) exactly when every component-generic point
+of $`Y` in its image is the image of a component-generic point of $`X` of $`P`-number generic
+degree.
 
-When `P` contains no prime, or every prime but at most one, as for `ℓ′ = {ℓ}ᶜ` with `ℓ` prime and
-for the degenerate values `ℓ = 1` and `ℓ = ∞`, maximal `P`-finiteness is stable under base change
-in alt/S. The fibre product `(X ×_Z Y)^md` of alt/S keeps only the closure of the generic fibre of
-the ordinary fibre product, but this contains every point over a component-generic point of `S`.
-These points include the points of `P`-number degree supplied by
-`AlgebraicGeometry.Scheme.Hom.exists_isPNumber_residueDegree_pullback_snd`, and they are
-component-generic points of `(X ×_Z Y)^md` because it is finite over the generic points of `S`.
-Base change of the generating proper surjective coverings is what the topology of
-`ℓ′`-alterations on alt/S is built from.
+When $`P` contains no prime, or every prime but at most one, as for
+$`\mathcal{l}' = \{\mathcal{l}\}^{c}` with $`\mathcal{l}` prime and for the degenerate values
+$`\mathcal{l} = 1` and $`\mathcal{l} = \infty`, maximal $`P`-finiteness is stable under base change
+in alt/S. The fibre product $`(X \times_Z Y)^{\mathrm{md}}` of alt/S keeps only the closure of the
+generic fibre of the ordinary fibre product, but this contains every point over a component-generic
+point of $`S`. These points include the points of $`P`-number degree supplied by
+{name}`AlgebraicGeometry.Scheme.Hom.exists_isPNumber_residueDegree_pullback_snd`, and they are
+component-generic points of $`(X \times_Z Y)^{\mathrm{md}}` because it is finite over the generic
+points of $`S`. Base change of the generating proper surjective coverings is what the topology of
+$`\mathcal{l}'`-alterations on alt/S is built from.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Alt.isMaximallyPFinite_iff`: maximal `P`-finiteness of a morphism of
-  alt/S is the existence of points of `P`-number degree.
-* `AlgebraicGeometry.Scheme.Alt.isMaximallyPFinite_pullbackSnd`: the base change
-  `(X ×_Z Y)^md ⟶ Y` of a maximally `P`-finite morphism `X ⟶ Z` is maximally `P`-finite.
-* `AlgebraicGeometry.Scheme.Alt.isMaximallyPFinite_of_isPullback`: the same for any fibre product
-  square of alt/S.
+* {forward}`AlgebraicGeometry.Scheme.Alt.isMaximallyPFinite_iff`: maximal $`P`-finiteness of a
+  morphism of alt/S is the existence of points of $`P`-number degree.
+* {forward}`AlgebraicGeometry.Scheme.Alt.isMaximallyPFinite_pullbackSnd`: the base change
+  $`(X \times_Z Y)^{\mathrm{md}} \longrightarrow Y` of a maximally $`P`-finite morphism
+  $`X \longrightarrow Z` is maximally $`P`-finite.
+* {forward}`AlgebraicGeometry.Scheme.Alt.isMaximallyPFinite_of_isPullback`: the same for any fibre
+  product square of alt/S.
 
 ## References
 
-* F. Orgogozo, *Topologies adaptées à l'uniformisation locale*, Exposé II, Lemma 1.2.7, in
-  *Travaux de Gabber*, Astérisque **363–364** (2014).
+* F. Orgogozo, _Topologies adaptées à l'uniformisation locale_, Exposé II, Lemma 1.2.7, in
+  _Travaux de Gabber_, Astérisque *363–364* (2014).
 -/
 
 public section
@@ -58,8 +64,9 @@ theorem residueDegree_pos {X Y : S.Alt} (f : X ⟶ Y) {x : X.left}
   (hom_isFiniteOverGenericPoints f).residueDegree_pos
     (f.hom.left.isMaximallyDominating_iff.mp (hom_isMaximallyDominating f) x hx)
 
-/-- A morphism of alt/S is maximally `P`-finite exactly when every component-generic point of its
-target in its image is the image of a component-generic point of `P`-number generic degree. -/
+/-- A morphism of alt/S is maximally {lean}`P`-finite exactly when every component-generic point of
+its target in its image is the image of a component-generic point of {lean}`P`-number generic
+degree. -/
 theorem isMaximallyPFinite_iff {X Y : S.Alt} (f : X ⟶ Y) :
     f.hom.left.IsMaximallyPFinite P ↔ ∀ y ∈ genericPoints Y.left, y ∈ range f.hom.left →
       ∃ x ∈ genericPoints X.left, f.hom.left x = y ∧ IsPNumber P (f.hom.left.residueDegree x) :=
@@ -67,9 +74,10 @@ theorem isMaximallyPFinite_iff {X Y : S.Alt} (f : X ⟶ Y) :
 
 variable [IsLocallyNoetherian S] {X Y Z : S.Alt} (f : X ⟶ Z) (g : Y ⟶ Z)
 
-/-- **Base change in alt/S.** Suppose that `P` contains no prime, or every prime but at most one.
-If `f : X ⟶ Z` is a maximally `P`-finite morphism of alt/S, then so is its base change
-`(X ×_Z Y)^md ⟶ Y` along any `g : Y ⟶ Z`. -/
+/-- *Base change in alt/S.* Suppose that {lean}`P` contains no prime, or every prime but at most
+one. If $`f : X \longrightarrow Z` is a maximally {lean}`P`-finite morphism of alt/S, then so is its
+base change $`(X \times_Z Y)^{\mathrm{md}} \longrightarrow Y` along any $`g : Y \longrightarrow Z`.
+-/
 theorem isMaximallyPFinite_pullbackSnd
     (hP : {q | q.Prime} ∩ P = ∅ ∨ ({q | q.Prime} \ P).Subsingleton)
     (hf : f.hom.left.IsMaximallyPFinite P) : (pullbackSnd f g).hom.left.IsMaximallyPFinite P := by
@@ -95,9 +103,9 @@ theorem isMaximallyPFinite_pullbackSnd
   · simpa using hdt
 
 variable {f g} in
-/-- **Fibre product squares in alt/S.** Suppose that `P` contains no prime, or every prime but at
-most one. In a fibre product square of alt/S, the side parallel to a maximally `P`-finite
-morphism is maximally `P`-finite. -/
+/-- *Fibre product squares in alt/S.* Suppose that {lean}`P` contains no prime, or every prime but
+at most one. In a fibre product square of alt/S, the side parallel to a maximally {lean}`P`-finite
+morphism is maximally {lean}`P`-finite. -/
 theorem isMaximallyPFinite_of_isPullback {W : S.Alt} {fst : W ⟶ X} {snd : W ⟶ Y}
     (h : IsPullback fst snd f g)
     (hP : {q | q.Prime} ∩ P = ∅ ∨ ({q | q.Prime} \ P).Subsingleton)

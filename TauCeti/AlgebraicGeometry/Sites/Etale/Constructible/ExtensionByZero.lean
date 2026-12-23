@@ -11,33 +11,38 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.ExtensionByZero
 public import TauCeti.AlgebraicGeometry.Sites.Etale.FiniteLisse.Products
 public import TauCeti.AlgebraicGeometry.Sites.Etale.GeometricPoint
 public import TauCeti.CategoryTheory.Sites.Point.ConstantSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructibility of extensions by zero
 
-Let `j : Y ⟶ X` be a quasi-compact open immersion and `F` a constructible étale sheaf of
-`Λ`-modules on `Y`. The extension by zero `j_! F` is constructible on `X`. On an affine open `V`
-of `X`, the trace `j(Y) ∩ V` is a retrocompact open of `V`; on it `j_! F` restricts to `F`
-(`j^* j_! ≅ 𝟭`), and on the closed complement it pulls back to zero, which is finite lisse. The
-open–closed gluing `CategoryTheory.Sheaf.IsConstructibleOn.of_isFiniteLisse_sdiffι` concludes.
+Let $`j : Y \longrightarrow X` be a quasi-compact open immersion and $`F` a constructible étale
+sheaf of $`\Lambda`-modules on $`Y`. The extension by zero $`j_! F` is constructible on $`X`. On an
+affine open $`V` of $`X`, the trace $`j(Y) \cap V` is a retrocompact open of $`V`; on it $`j_! F`
+restricts to $`F` ($`j^* j_! \cong \mathbb{1}`), and on the closed complement it pulls back to zero,
+which is finite lisse. The open–closed gluing
+{name}`CategoryTheory.Sheaf.IsConstructibleOn.of_isFiniteLisse_sdiffι` concludes.
 
-Extension by zero does not preserve locally constant sheaves: when the image of `j` is not closed,
-`j_!` of a nonzero constant sheaf is not locally constant, whatever the allowed values, since an
+Extension by zero does not preserve locally constant sheaves: when the image of $`j` is not closed,
+$`j_!` of a nonzero constant sheaf is not locally constant, whatever the allowed values, since an
 étale neighbourhood of a point in the closure of the image but outside it has a point where the
 stalk is zero and one where it is not.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.constructibleSheaf_smallEtaleExtensionByZero`: extension by
+* {forward}`AlgebraicGeometry.Scheme.Hom.constructibleSheaf_smallEtaleExtensionByZero`: extension by
   zero along a quasi-compact open immersion preserves constructible sheaves.
-* `AlgebraicGeometry.Scheme.Hom.not_isLocallyConstantIn_smallEtaleExtensionByZero_constantSheaf`
-  and `AlgebraicGeometry.Scheme.Hom.not_isFiniteLisse_smallEtaleExtensionByZero_constantSheaf`: if
-  a point lies in the closure of the image of an open immersion `j` but not in the image, then
-  `j_!` of a nonzero constant sheaf is not locally constant, in particular not finite lisse.
+* {forward}`AlgebraicGeometry.Scheme.Hom.not_isLocallyConstantIn_smallEtaleExtensionByZero_constantSheaf`
+  and
+  {forward}`AlgebraicGeometry.Scheme.Hom.not_isFiniteLisse_smallEtaleExtensionByZero_constantSheaf`:
+  if a point lies in the closure of the image of an open immersion $`j` but not in the image, then
+  $`j_!` of a nonzero constant sheaf is not locally constant, in particular not finite lisse.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, Section 59.71, Constructible sheaves.
 -/
 
@@ -53,9 +58,9 @@ open CategoryTheory.Sheaf TauCeti.AlgebraicGeometry.Scheme
 
 variable {X Y : Scheme.{u}} {Λ : Type u} [Ring Λ]
 
-/-- **Extension by zero preserves constructibility.** For a quasi-compact open immersion
-`j : Y ⟶ X` and a constructible étale sheaf of `Λ`-modules `F` on `Y`, the extension by zero
-`j_! F` is constructible on `X`. -/
+/-- *Extension by zero preserves constructibility.* For a quasi-compact open immersion
+$`j : Y \longrightarrow X` and a constructible étale sheaf of {lean}`Λ`-modules {lean}`F` on
+{lean}`Y`, the extension by zero $`j_! F` is constructible on {lean}`X`. -/
 theorem constructibleSheaf_smallEtaleExtensionByZero (j : Y ⟶ X) [IsOpenImmersion j]
     [QuasiCompact j] {F : Sheaf (smallEtaleTopology Y) (ModuleCat.{u} Λ)}
     (hF : Y.constructibleSheaf Λ F) :
@@ -86,11 +91,12 @@ theorem constructibleSheaf_smallEtaleExtensionByZero (j : Y ⟶ X) [IsOpenImmers
     subst hy
     exact hx.1
 
-/-- **Extension by zero is not locally constant across the boundary.** Let `j : Y ⟶ X` be an open
-immersion and `x` a point in the closure of the image of `j` but not in the image. For a nonzero
-`Λ`-module `M`, the extension by zero `j_! M` of the constant sheaf on `M` is not locally constant,
-with values in any property `P` of modules: an étale neighbourhood of `x` on which it were constant
-would have zero stalk over `x` and stalk `M` over a point of the image of `j`. -/
+/-- *Extension by zero is not locally constant across the boundary.* Let $`j : Y \longrightarrow X`
+be an open immersion and {lean}`x` a point in the closure of the image of {lean}`j` but not in the
+image. For a nonzero {lean}`Λ`-module {lean}`M`, the extension by zero $`j_! M` of the constant
+sheaf on {lean}`M` is not locally constant, with values in any property {lean}`P` of modules: an
+étale neighbourhood of {lean}`x` on which it were constant would have zero stalk over {lean}`x` and
+stalk {lean}`M` over a point of the image of {lean}`j`. -/
 theorem not_isLocallyConstantIn_smallEtaleExtensionByZero_constantSheaf (j : Y ⟶ X)
     [IsOpenImmersion j] {x : X} (hx : x ∈ closure (Set.range j)) (hxj : x ∉ Set.range j)
     (M : ModuleCat.{u} Λ) [Nontrivial M] (P : ObjectProperty (ModuleCat.{u} Λ)) :
@@ -131,8 +137,9 @@ theorem not_isLocallyConstantIn_smallEtaleExtensionByZero_constantSheaf (j : Y �
   exact not_subsingleton M
     (ModuleCat.isZero_iff_subsingleton.mp (hN0.of_iso (eM.symm ≪≫ (hN p₁).some)))
 
-/-- **Extension by zero is not lisse across the boundary.** Under the hypotheses of
-`not_isLocallyConstantIn_smallEtaleExtensionByZero_constantSheaf`, `j_! M` is not finite lisse. -/
+/-- *Extension by zero is not lisse across the boundary.* Under the hypotheses of
+{name}`not_isLocallyConstantIn_smallEtaleExtensionByZero_constantSheaf`, $`j_! M` is not finite
+lisse. -/
 theorem not_isFiniteLisse_smallEtaleExtensionByZero_constantSheaf (j : Y ⟶ X)
     [IsOpenImmersion j] {x : X} (hx : x ∈ closure (Set.range j)) (hxj : x ∉ Set.range j)
     (M : ModuleCat.{u} Λ) [Nontrivial M] :

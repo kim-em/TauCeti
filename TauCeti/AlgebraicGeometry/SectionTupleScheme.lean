@@ -9,25 +9,33 @@ public import Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks
 public import Mathlib.CategoryTheory.MorphismProperty.Limits
 public import TauCeti.AlgebraicGeometry.BaseChangeSection
 public import TauCeti.CategoryTheory.Limits.Shapes.WidePullback.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scheme of tuples of sections
 
-Let `g : Z ⟶ S` be a morphism of schemes and `ι` a finite type. The `ι`-fold fibre power
-`Z ×_S ⋯ ×_S Z` (`sectionTupleScheme g ι`) is the scheme of `ι`-tuples of sections of `g`: its
-`T`-points over `S` are the families `x : ι → (T ⟶ Z)` of `T`-points of `Z` over `S`, that is,
-the families of sections of `Z_T ⟶ T`. Over it lives the universal family of sections
-(`universalSection`) of the base change of `Z`.
+Let $`g : Z \longrightarrow S` be a morphism of schemes and $`\iota` a finite type. The
+$`\iota`-fold fibre power $`Z \times_S \cdots \times_S Z`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`sectionTupleScheme g ι`) is the scheme
+of $`\iota`-tuples of sections of $`g`: its $`T`-points over $`S` are the families
+$`x : \iota \to (T \longrightarrow Z)` of $`T`-points of $`Z` over $`S`, that is, the families of
+sections of $`Z_T \longrightarrow T`. Over it lives the universal family of sections
+({forward (full := TauCeti.AlgebraicGeometry.universalSection)}`universalSection`) of the base
+change of $`Z`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.sectionTupleScheme g ι`: the scheme of `ι`-tuples of sections of
-  `g`, the fibre power of `Z` over `S`.
-* `TauCeti.AlgebraicGeometry.universalSection g ι i`: the universal `i`-th section over it.
-* `TauCeti.AlgebraicGeometry.sectionTuplePair` and `TauCeti.AlgebraicGeometry.sectionTupleMapOfFun`:
-  projection to a pair of factors and contravariant reindexing.
-* `TauCeti.AlgebraicGeometry.sectionTupleMapOfFun_mem_of_injective`: multiplicative morphism
-  properties stable under base change pass to forgetful maps.
+* {forward_lean}`TauCeti.AlgebraicGeometry.sectionTupleScheme g ι`: the scheme of
+  $`\iota`-tuples of sections of $`g`, the fibre power of $`Z` over $`S`.
+* {forward_lean}`TauCeti.AlgebraicGeometry.universalSection g ι i`: the universal $`i`-th section
+  over it.
+* {forward}`TauCeti.AlgebraicGeometry.sectionTuplePair` and
+  {forward}`TauCeti.AlgebraicGeometry.sectionTupleMapOfFun`: projection to a pair of factors and
+  contravariant reindexing.
+* {forward}`TauCeti.AlgebraicGeometry.sectionTupleMapOfFun_mem_of_injective`: multiplicative
+  morphism properties stable under base change pass to forgetful maps.
 -/
 
 public section
@@ -42,25 +50,27 @@ open _root_.AlgebraicGeometry
 
 variable {Z S : Scheme.{u}} (g : Z ⟶ S) (ι : Type) [Finite ι]
 
-/-- The **scheme of `ι`-tuples of sections** of `g : Z ⟶ S`: the `ι`-fold fibre power
-`Z ×_S ⋯ ×_S Z`. Its `T`-points over `S` are the families of `T`-points of `Z` over `S`
-(`WidePullback.lift`), that is, the families of sections of the base change `Z_T ⟶ T`. -/
+/-- The *scheme of {lean}`ι`-tuples of sections* of $`g : Z \longrightarrow S`: the {lean}`ι`-fold
+fibre power $`Z \times_S \cdots \times_S Z`. Its $`T`-points over {lean}`S` are the families of
+$`T`-points of {lean}`Z` over {lean}`S` ({name}`WidePullback.lift`), that is, the families of
+sections of the base change $`Z_T \longrightarrow T`. -/
 noncomputable abbrev sectionTupleScheme : Scheme.{u} :=
   widePullback S (fun _ : ι ↦ Z) fun _ ↦ g
 
-/-- The **universal `i`-th section** over the scheme of tuples of sections: the section of the
-base change of `Z` to `sectionTupleScheme g ι` given by the `i`-th projection. -/
+/-- The *universal {lean}`i`-th section* over the scheme of tuples of sections: the section of the
+base change of {lean}`Z` to {lean}`sectionTupleScheme g ι` given by the {lean}`i`-th projection. -/
 noncomputable def universalSection (i : ι) :
     sectionTupleScheme g ι ⟶ pullback (WidePullback.base fun _ : ι ↦ g) g :=
   graphSection (T := Over.mk (WidePullback.base _)) (Over.homMk (WidePullback.π _ i))
 
-/-- The universal section is a section of the base change of `g`. -/
+/-- The universal section is a section of the base change of {lean}`g`. -/
 @[reassoc (attr := simp)]
 theorem universalSection_fst (i : ι) :
     universalSection g ι i ≫ pullback.fst _ g = 𝟙 _ :=
   graphSection_fst _
 
-/-- The universal `i`-th section followed by the projection to `Z` is the `i`-th projection. -/
+/-- The universal {lean}`i`-th section followed by the projection to {lean}`Z` is the {lean}`i`-th
+projection. -/
 @[reassoc (attr := simp)]
 theorem universalSection_snd (i : ι) :
     universalSection g ι i ≫ pullback.snd _ g = WidePullback.π _ i :=
@@ -74,7 +84,8 @@ section Pair
 
 variable (J : Type) [Finite J]
 
-/-- Projection of `sectionTupleScheme ν J` onto the `(i, j)` pair of factors in `Y ×_X Y`. -/
+/-- Projection of {lean}`sectionTupleScheme ν J` onto the $`(i, j)` pair of factors in
+$`Y \times_X Y`. -/
 noncomputable def sectionTuplePair (i j : J) : sectionTupleScheme ν J ⟶ pullback ν ν :=
   pullback.lift (WidePullback.π _ i) (WidePullback.π _ j) (by simp [WidePullback.π_arrow])
 
@@ -100,7 +111,7 @@ section Maps
 
 variable {J J' J'' : Type} [Finite J] [Finite J'] [Finite J'']
 
-/-- Contravariant map on `sectionTupleScheme ν` induced by `f : J' → J`. -/
+/-- Contravariant map on {lean}`sectionTupleScheme ν` induced by $`f : J' \to J`. -/
 noncomputable def sectionTupleMapOfFun (f : J' → J) :
     sectionTupleScheme ν J ⟶ sectionTupleScheme ν J' :=
   widePullbackMapOfFun (fun _ : J ↦ ν) f
@@ -148,7 +159,8 @@ theorem sectionTupleIsoOfEquiv_inv (e : J' ≃ J) :
 
 end Maps
 
-/-- Adding one factor to `sectionTupleScheme ν I` gives `pullback (WidePullback.base _) ν`. -/
+/-- Adding one factor to {lean}`sectionTupleScheme ν I` gives
+{lean}`pullback (WidePullback.base (fun _ : I ↦ ν)) ν`. -/
 noncomputable def sectionTupleOptionIso (I : Type) [Finite I] :
     sectionTupleScheme ν (Option I) ≅ pullback (WidePullback.base (fun _ : I ↦ ν)) ν :=
   widePullbackOptionIso (fun _ : Option I ↦ ν)
@@ -180,8 +192,8 @@ theorem sectionTupleOptionIso_inv_π_some (I : Type) [Finite I] (i : I) :
       pullback.fst _ ν ≫ WidePullback.π _ i :=
   widePullbackOptionIso_inv_π_some (fun _ : Option I ↦ ν) i
 
-/-- Any multiplicative morphism property stable under base change passes from `ν` to every
-forgetful map `sectionTupleMapOfFun ν e` along an injection `e : J' ↪ J`. -/
+/-- Any multiplicative morphism property stable under base change passes from {lean}`ν` to every
+forgetful map {lean}`sectionTupleMapOfFun ν e` along an injection $`e : J' \hookrightarrow J`. -/
 theorem sectionTupleMapOfFun_mem_of_injective (P : MorphismProperty Scheme.{u})
     [P.IsMultiplicative] [P.IsStableUnderBaseChange] (hν : P ν)
     {J J' : Type} [Finite J] [Finite J'] (e : J' ↪ J) :

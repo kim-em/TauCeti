@@ -9,62 +9,70 @@ public import Mathlib.FieldTheory.SplittingField.Construction
 public import TauCeti.AlgebraicGeometry.RationalPoint.FixedField
 public import TauCeti.FieldTheory.Finite.SepClosedSubfield
 import Mathlib.FieldTheory.Finite.GaloisField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Point counts over the finite extensions of a finite field
 
-Let `k` be a finite field with `q` elements and `a : X ⟶ Spec k` a `k`-scheme. The zeta function
-of `X` is formed from the numbers of points of `X` with values in the extensions of `k` of degree
-`r`, for `r = 1, 2, …`. This file fixes these numbers as functions of `r` alone.
+Let $`k` be a finite field with $`q` elements and $`a : X \longrightarrow \operatorname{Spec} k` a
+$`k`-scheme. The zeta function of $`X` is formed from the numbers of points of $`X` with values in
+the extensions of $`k` of degree $`r`, for $`r = 1, 2, \ldots`. This file fixes these numbers as
+functions of $`r` alone.
 
-The extension of degree `r` of `k` is unique only up to a non-unique isomorphism, so
-`AlgebraicGeometry.Scheme.Hom.pointCount a r` uses one model of it in the universe of `k`: the
-splitting field of `X ^ (q ^ r) - X` over `k`. It is the number of points of `X` with values in
-that field (`AlgebraicGeometry.Scheme.Hom.numberOfRationalPoints`). The definition is stated for
-every field `k`, with `q = Nat.card k`, but it has the meaning above only for finite `k`. For
-infinite `k` the convention of `Nat.card` gives `q = 0`, so for `r ≠ 0` the polynomial is `1 - X`,
-its splitting field is `k`, and the definition gives the number of `k`-valued points at every `r`;
-it has no degree-`r` meaning there. The theorems about extensions assume `k` finite.
+The extension of degree $`r` of $`k` is unique only up to a non-unique isomorphism, so
+{forward}`AlgebraicGeometry.Scheme.Hom.pointCount` of $`a` at $`r` uses one model of it in the
+universe of $`k`: the splitting field of $`X^{q^r} - X` over $`k`. It is the number of points of
+$`X` with values in that field ({name}`AlgebraicGeometry.Scheme.Hom.numberOfRationalPoints`). The
+definition is stated for every field $`k`, with {forward_lean}`q = Nat.card k`, but it has the
+meaning above only for finite $`k`. For infinite $`k` the convention of {name}`Nat.card` gives
+$`q = 0`, so for $`r \ne 0` the polynomial is $`1 - X`, its splitting field is $`k`, and the
+definition gives the number of $`k`-valued points at every $`r`; it has no degree-$`r` meaning
+there. The theorems about extensions assume $`k` finite.
 
-The model does not matter: for every finite extension `E / k` of degree `d`, `E` has `q ^ d`
-elements, hence is a splitting field of `X ^ (q ^ d) - X` over `k`, hence is `k`-isomorphic to
-the model, and the point count does not change under such isomorphisms. So the count at `d` is
-the number of `E`-valued points
-(`AlgebraicGeometry.Scheme.Hom.pointCount_eq_numberOfRationalPoints`).
+The model does not matter: for every finite extension $`E / k` of degree $`d`, $`E` has $`q^d`
+elements, hence is a splitting field of $`X^{q^d} - X` over $`k`, hence is $`k`-isomorphic to
+the model, and the point count does not change under such isomorphisms. So the count at $`d` is
+the number of $`E`-valued points
+({forward}`AlgebraicGeometry.Scheme.Hom.pointCount_eq_numberOfRationalPoints`).
 
-Applied to the fixed field of the `r`-th power of the arithmetic Frobenius `x ↦ x ^ q` of an
-algebraic closure `L` of `k`, which has degree `r` over `k` for `r ≠ 0`, this gives the
-description of the count by Frobenius fixed points: the count at `r ≠ 0` is the number of
-`L`-valued points of `X` fixed by the `r`-th power of the arithmetic Frobenius
-(`Scheme.Hom.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`),
-or equivalently by the `r`-th power of the geometric Frobenius, its inverse. No finiteness
-hypothesis is put on `X`: with the convention of `Nat.card`, both sides are `0` when there are
-infinitely many points. At `r = 0` the polynomial `X ^ (q ^ 0) - X` is zero, its splitting field
-is `k`, and the count is the number of `k`-valued points
-(`AlgebraicGeometry.Scheme.Hom.pointCount_zero`); the fixed-point formula fails there, since the
-fixed field of the identity is the infinite field `L`.
+Applied to the fixed field of the $`r`-th power of the arithmetic Frobenius $`x \mapsto x^q` of an
+algebraic closure $`L` of $`k`, which has degree $`r` over $`k` for $`r \ne 0`, this gives the
+description of the count by Frobenius fixed points: the count at $`r \ne 0` is the number of
+$`L`-valued points of $`X` fixed by the $`r`-th power of the arithmetic Frobenius
+({forward (full := AlgebraicGeometry.Scheme.Hom.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow)}`Scheme.Hom.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`),
+or equivalently by the $`r`-th power of the geometric Frobenius, its inverse. No finiteness
+hypothesis is put on $`X`: with the convention of {name}`Nat.card`, both sides are $`0` when there
+are infinitely many points. At $`r = 0` the polynomial $`X^{q^0} - X` is zero, its splitting field
+is $`k`, and the count is the number of $`k`-valued points
+({forward}`AlgebraicGeometry.Scheme.Hom.pointCount_zero`); the fixed-point formula fails there,
+since the fixed field of the identity is the infinite field $`L`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.pointCount a r`: the number of points of `a : X ⟶ Spec k` with
-  values in the splitting field of `X ^ (q ^ r) - X` over `k`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pointCount` of $`a` at $`r`: the number of points of
+  $`a : X \longrightarrow \operatorname{Spec} k` with values in the splitting field of
+  $`X^{q^r} - X` over $`k`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.pointCount_eq_numberOfRationalPoints`: over a finite field, the
-  count at the degree of a finite extension `E` is the number of `E`-valued points.
-* `Scheme.Hom.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow` and
-  `Scheme.Hom.pointCount_eq_natCard_fixedPoints_inv_frobeniusAlgEquivOfAlgebraic_pow`: for
-  `r ≠ 0` the count at `r` is the number of points with values in a separably closed algebraic
-  extension that are fixed by the `r`-th power of the arithmetic, or geometric, Frobenius.
-* `AlgebraicGeometry.Scheme.Hom.pointCount_pullback`: the counts are multiplicative in fibre
-  products over `k`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pointCount_eq_numberOfRationalPoints`: over a finite field,
+  the count at the degree of a finite extension $`E` is the number of $`E`-valued points.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow)}`Scheme.Hom.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.pointCount_eq_natCard_fixedPoints_inv_frobeniusAlgEquivOfAlgebraic_pow)}`Scheme.Hom.pointCount_eq_natCard_fixedPoints_inv_frobeniusAlgEquivOfAlgebraic_pow`:
+  for $`r \ne 0` the count at $`r` is the number of points with values in a separably closed
+  algebraic extension that are fixed by the $`r`-th power of the arithmetic, or geometric,
+  Frobenius.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pointCount_pullback`: the counts are multiplicative in
+  fibre products over $`k`.
 
 ## References
 
 * The Stacks Project, proof of Theorem 64.16.1 (Tag 03UG), step 2, for the points over a finite
   field as fixed points of Frobenius.
-* P. Deligne, *Cohomologie étale (SGA 4½)*, Rapport, §1, for the zeta function of a scheme over a
+* P. Deligne, _Cohomologie étale (SGA 4½)_, Rapport, §1, for the zeta function of a scheme over a
   finite field and its point counts.
 -/
 
@@ -78,24 +86,25 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {k : Type u} [Field k] {X : Scheme.{u}}
 
-/-- For a finite field `k`, the number of points of a `k`-scheme `a : X ⟶ Spec k` over the
-extension of degree `r` of `k`, modelled by the splitting field of `X ^ (q ^ r) - X` over `k`,
-where `q = Nat.card k`. This does not depend on the model of the extension
-(`AlgebraicGeometry.Scheme.Hom.pointCount_eq_numberOfRationalPoints`). The definition is stated
-for every field, but for infinite `k` the convention of `Nat.card` gives `q = 0`, so for `r ≠ 0`
-the polynomial is `1 - X` and the value is the number of `k`-valued points at every `r`, with no
-degree-`r` meaning. -/
+/-- For a finite field {lean}`k`, the number of points of a {lean}`k`-scheme
+$`a : X \longrightarrow \operatorname{Spec} k` over the extension of degree {lean}`r` of {lean}`k`,
+modelled by the splitting field of $`X^{q^r} - X` over {lean}`k`, where
+{forward_lean}`q = Nat.card k`. This does not depend on the model of the extension
+({forward}`AlgebraicGeometry.Scheme.Hom.pointCount_eq_numberOfRationalPoints`). The definition is
+stated for every field, but for infinite {lean}`k` the convention of {name}`Nat.card` gives
+$`q = 0`, so for $`r \ne 0` the polynomial is $`1 - X` and the value is the number of
+{lean}`k`-valued points at every {lean}`r`, with no degree-{lean}`r` meaning. -/
 noncomputable def pointCount (a : X ⟶ Spec (.of k)) (r : ℕ) : ℕ :=
   a.numberOfRationalPoints (SplittingField (Polynomial.X ^ Nat.card k ^ r - Polynomial.X : k[X]))
 
-/-- Unfolding lemma for `pointCount`. -/
+/-- Unfolding lemma for {name}`pointCount`. -/
 theorem pointCount_def (a : X ⟶ Spec (.of k)) (r : ℕ) :
     a.pointCount r = a.numberOfRationalPoints
       (SplittingField (Polynomial.X ^ Nat.card k ^ r - Polynomial.X : k[X])) :=
   (rfl)
 
-/-- At `r = 0` the polynomial `X ^ (q ^ 0) - X` is zero, whose splitting field is `k`, so the
-count is the number of `k`-valued points. This holds for every field `k`. -/
+/-- At $`r = 0` the polynomial $`X^{q^0} - X` is zero, whose splitting field is {lean}`k`, so the
+count is the number of {lean}`k`-valued points. This holds for every field {lean}`k`. -/
 @[simp]
 theorem pointCount_zero (a : X ⟶ Spec (.of k)) :
     a.pointCount 0 = a.numberOfRationalPoints k := by
@@ -104,9 +113,10 @@ theorem pointCount_zero (a : X ⟶ Spec (.of k)) :
   rw [pointCount_def, numberOfRationalPoints_congr
     (IsSplittingField.algEquiv k (Polynomial.X ^ Nat.card k ^ 0 - Polynomial.X : k[X])) a]
 
-/-- **The point count does not depend on the model of the extension.** For a finite field `k` and
-a finite extension `E / k`, the count at the degree of `E` is the number of `E`-valued points:
-`E` is a splitting field of `X ^ (q ^ d) - X` over `k`, where `d` is its degree. -/
+/-- *The point count does not depend on the model of the extension.* For a finite field {lean}`k`
+and a finite extension $`E / k`, the count at the degree of {lean}`E` is the number of
+{lean}`E`-valued points: {lean}`E` is a splitting field of $`X^{q^d} - X` over {lean}`k`, where $`d`
+is its degree. -/
 theorem pointCount_eq_numberOfRationalPoints [Finite k] (E : Type u) [Field E] [Algebra k E]
     [Module.Finite k E] (a : X ⟶ Spec (.of k)) :
     a.pointCount (Module.finrank k E) = a.numberOfRationalPoints E := by
@@ -119,17 +129,19 @@ theorem pointCount_eq_numberOfRationalPoints [Finite k] (E : Type u) [Field E] [
   rw [pointCount_def, numberOfRationalPoints_congr (IsSplittingField.algEquiv E
     (Polynomial.X ^ Nat.card k ^ Module.finrank k E - Polynomial.X : k[X])) a]
 
-/-- Over a finite field `k`, the count at `r = 1` is the number of `k`-valued points. -/
+/-- Over a finite field {lean}`k`, the count at $`r = 1` is the number of {lean}`k`-valued points.
+-/
 @[simp]
 theorem pointCount_one [Finite k] (a : X ⟶ Spec (.of k)) :
     a.pointCount 1 = a.numberOfRationalPoints k := by
   simpa using a.pointCount_eq_numberOfRationalPoints k
 
-/-- **Point counts are fixed points of Frobenius.** Let `k` be a finite field with `q` elements
-and `L` a separably closed algebraic extension of `k`, for instance an algebraic closure. For
-`r ≠ 0`, the count at `r` is the number of `L`-valued points of `X` fixed by the `r`-th power of
-the arithmetic Frobenius `x ↦ x ^ q` of `L`, acting on a point `x` by `Spec.map σ ≫ x`. No
-finiteness hypothesis is put on `X`. -/
+/-- *Point counts are fixed points of Frobenius.* Let {lean}`k` be a finite field with $`q` elements
+and {lean}`L` a separably closed algebraic extension of {lean}`k`, for instance an algebraic
+closure. For $`r \ne 0`, the count at {lean}`r` is the number of {lean}`L`-valued points of
+{name}`X` fixed by the {lean}`r`-th power of the arithmetic Frobenius $`x \mapsto x^q` of {lean}`L`,
+acting on a point $`x` by {forward_lean}`Spec.map σ ≫ x`. No finiteness hypothesis is put on
+{name}`X`. -/
 theorem pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow [Fintype k]
     (L : Type u) [Field L] [Algebra k L] [Algebra.IsAlgebraic k L] [IsSepClosed L]
     (a : X ⟶ Spec (.of k)) {r : ℕ} (hr : r ≠ 0) :
@@ -145,9 +157,9 @@ theorem pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow [Fint
     ← a.pointCount_eq_numberOfRationalPoints (fixedField _), h]
 
 /-- The geometric form of
-`AlgebraicGeometry.Scheme.Hom.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`:
-for `r ≠ 0`, the count at `r` is also the number of `L`-valued points fixed by the `r`-th power of
-the geometric Frobenius, the inverse of the arithmetic Frobenius. -/
+{name}`AlgebraicGeometry.Scheme.Hom.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`:
+for $`r \ne 0`, the count at {lean}`r` is also the number of {lean}`L`-valued points fixed by the
+{lean}`r`-th power of the geometric Frobenius, the inverse of the arithmetic Frobenius. -/
 theorem pointCount_eq_natCard_fixedPoints_inv_frobeniusAlgEquivOfAlgebraic_pow [Fintype k]
     (L : Type u) [Field L] [Algebra k L] [Algebra.IsAlgebraic k L] [IsSepClosed L]
     (a : X ⟶ Spec (.of k)) {r : ℕ} (hr : r ≠ 0) :
@@ -159,13 +171,13 @@ theorem pointCount_eq_natCard_fixedPoints_inv_frobeniusAlgEquivOfAlgebraic_pow [
   simp_rw [AlgEquiv.SpecMap_inv_comp_eq_self_iff]
   exact a.pointCount_eq_natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow L hr
 
-/-- The spectrum of `k` has exactly one point over each extension of `k`. -/
+/-- The spectrum of {lean}`k` has exactly one point over each extension of {lean}`k`. -/
 @[simp]
 theorem pointCount_id (r : ℕ) : pointCount (𝟙 (Spec (.of k))) r = 1 :=
   numberOfRationalPoints_id
 
-/-- **Point counts are multiplicative in fibre products.** The count of `X ×_k Y` at `r` is the
-product of the counts of `X` and of `Y` at `r`. -/
+/-- *Point counts are multiplicative in fibre products.* The count of $`X \times_k Y` at {lean}`r`
+is the product of the counts of {name}`X` and of {lean}`Y` at {lean}`r`. -/
 theorem pointCount_pullback {Y : Scheme.{u}} (a : X ⟶ Spec (.of k)) (b : Y ⟶ Spec (.of k))
     (r : ℕ) : (pullback.fst a b ≫ a).pointCount r = a.pointCount r * b.pointCount r :=
   numberOfRationalPoints_pullback a b

@@ -9,54 +9,64 @@ public import TauCeti.AlgebraicGeometry.Geometrically.Integral
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ComponentTorsor.Basic
 public import TauCeti.AlgebraicGeometry.PicardFunctor.SheafPoints
 public import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of the Picard components over a field with a rational point
 
-Let `f : X ⟶ S` be a morphism of schemes whose degree-`d` Picard component `Picᵈ_{X/S}` is
-represented by `picardComponent f d`, and let `g : Spec k ⟶ S` be a point with values in a field
-`k` whose fibre `X_k = Spec k ×_S X` is integral, universally closed and quasi-separated over `k`
-and has a `k`-rational point `σ`. Then the `k`-points of `Picᵈ_{X/S}`, the morphisms
-`Spec k ⟶ picardComponent f d` over `S`, are exactly the line-bundle classes of degree `d` on the
-curve `X_k` (`TauCeti.AlgebraicGeometry.picardComponentEquivOfSection`).
+Let $`f : X \longrightarrow S` be a morphism of schemes whose degree-$`d` Picard component
+$`\operatorname{Pic}^d_{X/S}` is represented by $`\operatorname{picardComponent}(f, d)`, and let
+$`g : \operatorname{Spec} k \longrightarrow S` be a point with values in a field $`k` whose fibre
+$`X_k = \operatorname{Spec} k \times_S X` is integral, universally closed and quasi-separated over
+$`k` and has a $`k`-rational point $`\sigma`. Then the $`k`-points of $`\operatorname{Pic}^d_{X/S}`,
+the morphisms $`\operatorname{Spec} k \longrightarrow \operatorname{picardComponent}(f, d)` over
+$`S`, are exactly the line-bundle classes of degree $`d` on the curve $`X_k`
+({forward}`TauCeti.AlgebraicGeometry.picardComponentEquivOfSection`).
 
-Indeed a `k`-point of `Picᵈ_{X/S}` is a section of the relative Picard fppf sheaf over `g` of
-degree `d` on the geometric fibres. With the rational point `σ`, the sections of the relative
-Picard sheaf over `g` are the line-bundle classes on `X_k`
-(`TauCeti.AlgebraicGeometry.relativePicardFppfSheafObjMulEquivOfSection`), and such a class has
-degree `d` on the geometric fibres exactly when its Euler-characteristic degree over `k` is `d`
-(`relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff_eulerDegree_eq`).
+Indeed a $`k`-point of $`\operatorname{Pic}^d_{X/S}` is a section of the relative Picard fppf sheaf
+over $`g` of degree $`d` on the geometric fibres. With the rational point $`\sigma`, the sections of
+the relative Picard sheaf over $`g` are the line-bundle classes on $`X_k`
+({name}`TauCeti.AlgebraicGeometry.relativePicardFppfSheafObjMulEquivOfSection`), and such a class
+has degree $`d` on the geometric fibres exactly when its Euler-characteristic degree over $`k` is
+$`d`
+({name (full := TauCeti.AlgebraicGeometry.relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff_eulerDegree_eq)}`relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_iff_eulerDegree_eq`).
 
 For a smooth proper geometrically connected family of curves the comparison respects the group
-structures: the `k`-points of the group scheme `Pic⁰_{X/S}` form, under tensor product, the
-group of degree-zero line-bundle classes on `X_k`
-(`TauCeti.AlgebraicGeometry.picardComponentZeroToLineBundleClassOfSection`, injective with range
-the classes of degree zero), and the action of `Pic⁰_{X/S}` on `Picᵈ_{X/S}` is tensor product of
-line-bundle classes (`TauCeti.AlgebraicGeometry.coe_picardComponentEquivOfSection_smul`). So a
-representing scheme of `Pic⁰_{X/S}`, such as a Jacobian, has as `k`-points the degree-zero divisor
-classes of `X_k` over every field `k` where the curve has a rational point, even though `X` itself
-need not have one. Without the rational point the comparison fails: a `k`-point of `Picᵈ_{X/S}`
-need not be the class of a line bundle on `X_k`; for the pointless real conic, `Pic¹_{X/ℝ}` has an
-`ℝ`-point while every line bundle on `X` has even degree.
+structures: the $`k`-points of the group scheme $`\operatorname{Pic}^0_{X/S}` form, under tensor
+product, the group of degree-zero line-bundle classes on $`X_k`
+({forward}`TauCeti.AlgebraicGeometry.picardComponentZeroToLineBundleClassOfSection`, injective with
+range the classes of degree zero), and the action of $`\operatorname{Pic}^0_{X/S}` on
+$`\operatorname{Pic}^d_{X/S}` is tensor product of line-bundle classes
+({forward}`TauCeti.AlgebraicGeometry.coe_picardComponentEquivOfSection_smul`). So a representing
+scheme of $`\operatorname{Pic}^0_{X/S}`, such as a Jacobian, has as $`k`-points the degree-zero
+divisor classes of $`X_k` over every field $`k` where the curve has a rational point, even though
+$`X` itself need not have one. Without the rational point the comparison fails: a $`k`-point of
+$`\operatorname{Pic}^d_{X/S}` need not be the class of a line bundle on $`X_k`; for the pointless
+real conic, $`\operatorname{Pic}^1_{X/\mathbb{R}}` has an $`\mathbb{R}`-point while every line
+bundle on $`X` has even degree.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.picardComponentEquivOfSection`: the `k`-points of `Picᵈ_{X/S}` are
-  the line-bundle classes of degree `d` on `X_k`;
-* `TauCeti.AlgebraicGeometry.picardComponentZeroToLineBundleClassOfSection`: the injective group
-  homomorphism from the `k`-points of `Pic⁰_{X/S}` to `Pic(X_k)`, whose range is the degree-zero
-  classes (`TauCeti.AlgebraicGeometry.mem_range_picardComponentZeroToLineBundleClassOfSection_iff`);
-* `TauCeti.AlgebraicGeometry.coe_picardComponentEquivOfSection_smul`: the comparison carries the
-  action of `Pic⁰_{X/S}` on `Picᵈ_{X/S}` to tensor product of line-bundle classes.
+* {forward}`TauCeti.AlgebraicGeometry.picardComponentEquivOfSection`: the $`k`-points of
+  $`\operatorname{Pic}^d_{X/S}` are the line-bundle classes of degree $`d` on $`X_k`;
+* {forward}`TauCeti.AlgebraicGeometry.picardComponentZeroToLineBundleClassOfSection`: the injective
+  group homomorphism from the $`k`-points of $`\operatorname{Pic}^0_{X/S}` to
+  $`\operatorname{Pic}(X_k)`, whose range is the degree-zero classes
+  ({forward}`TauCeti.AlgebraicGeometry.mem_range_picardComponentZeroToLineBundleClassOfSection_iff`);
+* {forward}`TauCeti.AlgebraicGeometry.coe_picardComponentEquivOfSection_smul`: the comparison
+  carries the action of $`\operatorname{Pic}^0_{X/S}` on $`\operatorname{Pic}^d_{X/S}` to tensor
+  product of line-bundle classes.
 
 ## References
 
-* J. S. Milne, *Jacobian varieties*, in *Arithmetic Geometry* (Storrs, 1984), Theorem 1.1, and
-  *Abelian varieties* (2008), Part III, Theorem 1.6, for the Jacobian as the representing object
+* J. S. Milne, _Jacobian varieties_, in _Arithmetic Geometry_ (Storrs, 1984), Theorem 1.1, and
+  _Abelian varieties_ (2008), Part III, Theorem 1.6, for the Jacobian as the representing object
   of the degree-zero divisor classes over every field where the curve has a rational point.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
-* B. Poonen, M. Stoll, *The Cassels–Tate pairing on polarized abelian varieties*, Ann. of Math.
+* B. Poonen, M. Stoll, _The Cassels–Tate pairing on polarized abelian varieties_, Ann. of Math.
   150 (1999), Section 2.
 -/
 
@@ -75,14 +85,15 @@ noncomputable section
 variable {S X : Scheme.{u}} (f : X ⟶ S) {k : Type u} [Field k] (g : Spec (.of k) ⟶ S)
   (σ : Spec (.of k) ⟶ pullback g f) (hσ : σ ≫ pullback.fst g f = 𝟙 _)
 
-/-! ### The points of `Picᵈ` -/
+/-! ### The points of $`\operatorname{Pic}^d` -/
 
 section Degree
 
 variable [UniversallyClosed (pullback.fst g f)] [QuasiSeparated (pullback.fst g f)]
 
-/-- A line-bundle class on the fibre `X_k` lies in `Picᵈ_{X/S}` at `g` exactly when its
-Euler-characteristic degree over `k` is `d`: the fibre is quasi-compact and quasi-separated. -/
+/-- A line-bundle class on the fibre $`X_k` lies in $`\operatorname{Pic}^d_{X/S}` at {lean}`g`
+exactly when its Euler-characteristic degree over {lean}`k` is {lean}`d`: the fibre is quasi-compact
+and quasi-separated. -/
 private lemma toFppfSheaf_mk_mem_iff (d : ℤ) (a : LineBundleClass (pullback g f)) :
     (relativePicardToFppfSheaf f).app (op (Over.mk g)) (relativePicardAddPresheafMk f _ a) ∈
         (relativePicardDegreeFppfSubfunctor f d).obj (op (Over.mk g)) ↔
@@ -98,13 +109,15 @@ variable [IsIntegral (pullback g f)]
 
 variable (d : ℤ) [HasPicardComponent f d]
 
-/-- **The `k`-points of `Picᵈ` over a field with a rational point.** Let `g : Spec k ⟶ S` be a
-point with values in a field whose fibre `X_k = Spec k ×_S X` is integral, universally closed and
-quasi-separated over `k` and has a `k`-rational point `σ`. If the degree-`d` component
-`Picᵈ_{X/S}` is represented by `picardComponent f d`, then the `k`-points of
-`picardComponent f d` over `S` are the line-bundle classes on `X_k` of degree `d` over `k`. A
-point goes to the line-bundle class of the section of the Picard sheaf that it represents
-(`relativePicardToFppfSheaf_app_mk_picardComponentEquivOfSection`). -/
+/-- *The {lean}`k`-points of $`\operatorname{Pic}^d` over a field with a rational point.* Let
+$`g : \operatorname{Spec} k \longrightarrow S` be a point with values in a field whose fibre
+$`X_k = \operatorname{Spec} k \times_S X` is integral, universally closed and quasi-separated over
+{lean}`k` and has a {lean}`k`-rational point {lean}`σ`. If the degree-{lean}`d` component
+$`\operatorname{Pic}^d_{X/S}` is represented by {lean}`picardComponent f d`, then the
+{lean}`k`-points of {lean}`picardComponent f d` over {lean}`S` are the line-bundle classes on $`X_k`
+of degree {lean}`d` over {lean}`k`. A point goes to the line-bundle class of the section of the
+Picard sheaf that it represents
+({forward}`relativePicardToFppfSheaf_app_mk_picardComponentEquivOfSection`). -/
 def picardComponentEquivOfSection :
     (Over.mk g ⟶ picardComponent f d) ≃
       {a : LineBundleClass (pullback g f) //
@@ -128,17 +141,18 @@ def picardComponentEquivOfSection :
     rw [← relativePicardFppfSheafObjMulEquivOfSection_symm_apply f g σ hσ,
       MulEquiv.apply_symm_apply]
 
-/-- `picardComponentEquivOfSection` reads a `k`-point of `Picᵈ_{X/S}` on `X_k` through the
-identification `relativePicardFppfSheafObjMulEquivOfSection` of the sections of the Picard sheaf
-over `g` with `Pic(X_k)`. -/
+/-- {name}`picardComponentEquivOfSection` reads a {lean}`k`-point of $`\operatorname{Pic}^d_{X/S}`
+on $`X_k` through the identification {name}`relativePicardFppfSheafObjMulEquivOfSection` of the
+sections of the Picard sheaf over {lean}`g` with $`\operatorname{Pic}(X_k)`. -/
 lemma coe_picardComponentEquivOfSection_apply (φ : Over.mk g ⟶ picardComponent f d) :
     (picardComponentEquivOfSection f g σ hσ d φ).val =
       relativePicardFppfSheafObjMulEquivOfSection f g σ hσ
         (.ofAdd ((picardComponentRepresentableBy f d).homEquiv φ).val) :=
   (rfl)
 
-/-- `picardComponentEquivOfSection` sends a `k`-point of `Picᵈ_{X/S}` to a line-bundle class on
-`X_k` whose section of the Picard sheaf is the one the point represents. -/
+/-- {name}`picardComponentEquivOfSection` sends a {lean}`k`-point of $`\operatorname{Pic}^d_{X/S}`
+to a line-bundle class on $`X_k` whose section of the Picard sheaf is the one the point represents.
+-/
 @[simp]
 lemma relativePicardToFppfSheaf_app_mk_picardComponentEquivOfSection
     (φ : Over.mk g ⟶ picardComponent f d) :
@@ -152,8 +166,9 @@ lemma relativePicardToFppfSheaf_app_mk_picardComponentEquivOfSection
 -- `ComponentTorsor/Basic.lean`: `simp` rewrites the type of the sections of `Picᵈ_{X/S}` by
 -- `Subfunctor.toFunctor_obj` and `Functor.comp_obj`, after which the left-hand side no longer
 -- matches.
-/-- The `k`-point of `Picᵈ_{X/S}` corresponding to a line-bundle class of degree `d` on `X_k`
-under `picardComponentEquivOfSection` represents its class in the Picard sheaf. -/
+/-- The {lean}`k`-point of $`\operatorname{Pic}^d_{X/S}` corresponding to a line-bundle class of
+degree {lean}`d` on $`X_k` under {name}`picardComponentEquivOfSection` represents its class in the
+Picard sheaf. -/
 lemma picardComponentRepresentableBy_homEquiv_picardComponentEquivOfSection_symm_val
     (a : {a : LineBundleClass (pullback g f) //
       letI : (pullback g f).Over (Spec (.of k)) := ⟨pullback.fst g f⟩
@@ -167,20 +182,23 @@ lemma picardComponentRepresentableBy_homEquiv_picardComponentEquivOfSection_symm
 
 end Degree
 
-/-! ### The group of points of `Pic⁰` and its action on the points of `Picᵈ` -/
+/-! ### The group of points of $`\operatorname{Pic}^0` and its action on the points of
+$`\operatorname{Pic}^d` -/
 
 section Group
 
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
   [HasPicardComponent f 0]
 
-/-- **The `k`-points of `Pic⁰` over a field with a rational point form a group of line-bundle
-classes.** For a smooth proper geometrically connected family of curves `f` whose `Pic⁰_{X/S}` is
-represented by `picardComponent f 0`, and a point `g : Spec k ⟶ S` with values in a field whose
-fibre `X_k` has a `k`-rational point `σ`, sending a `k`-point of `Pic⁰_{X/S}` to its line-bundle
-class (`picardComponentEquivOfSection`) is a group homomorphism to `Pic(X_k)`. It is injective
-(`picardComponentZeroToLineBundleClassOfSection_injective`), with range the classes of degree zero
-(`mem_range_picardComponentZeroToLineBundleClassOfSection_iff`). -/
+/-- *The {lean}`k`-points of $`\operatorname{Pic}^0` over a field with a rational point form a group
+of line-bundle classes.* For a smooth proper geometrically connected family of curves {lean}`f`
+whose $`\operatorname{Pic}^0_{X/S}` is represented by {lean}`picardComponent f 0`, and a point
+$`g : \operatorname{Spec} k \longrightarrow S` with values in a field whose fibre $`X_k` has a
+{lean}`k`-rational point {lean}`σ`, sending a {lean}`k`-point of $`\operatorname{Pic}^0_{X/S}` to
+its line-bundle class ({name}`picardComponentEquivOfSection`) is a group homomorphism to
+$`\operatorname{Pic}(X_k)`. It is injective
+({forward}`picardComponentZeroToLineBundleClassOfSection_injective`), with range the classes of
+degree zero ({forward}`mem_range_picardComponentZeroToLineBundleClassOfSection_iff`). -/
 def picardComponentZeroToLineBundleClassOfSection :
     (Over.mk g ⟶ picardComponent f 0) →* LineBundleClass (pullback g f) where
   toFun φ := (picardComponentEquivOfSection f g σ hσ 0 φ).val
@@ -192,21 +210,21 @@ def picardComponentZeroToLineBundleClassOfSection :
       picardComponentRepresentableBy_homEquiv_mul_val, ofAdd_add]
     exact map_mul _ _ _
 
-/-- `picardComponentZeroToLineBundleClassOfSection` is `picardComponentEquivOfSection` in degree
-zero. -/
+/-- {name}`picardComponentZeroToLineBundleClassOfSection` is {name}`picardComponentEquivOfSection`
+in degree zero. -/
 @[simp]
 lemma picardComponentZeroToLineBundleClassOfSection_apply (φ : Over.mk g ⟶ picardComponent f 0) :
     picardComponentZeroToLineBundleClassOfSection f g σ hσ φ =
       (picardComponentEquivOfSection f g σ hσ 0 φ).val :=
   (rfl)
 
-/-- The `k`-points of `Pic⁰_{X/S}` embed in `Pic(X_k)`. -/
+/-- The {lean}`k`-points of $`\operatorname{Pic}^0_{X/S}` embed in $`\operatorname{Pic}(X_k)`. -/
 theorem picardComponentZeroToLineBundleClassOfSection_injective :
     Function.Injective (picardComponentZeroToLineBundleClassOfSection f g σ hσ) := fun _ _ h ↦
   (picardComponentEquivOfSection f g σ hσ 0).injective (Subtype.ext h)
 
-/-- The line-bundle classes on `X_k` coming from `k`-points of `Pic⁰_{X/S}` are exactly the
-classes of degree zero. -/
+/-- The line-bundle classes on $`X_k` coming from {lean}`k`-points of $`\operatorname{Pic}^0_{X/S}`
+are exactly the classes of degree zero. -/
 theorem mem_range_picardComponentZeroToLineBundleClassOfSection_iff
     (a : LineBundleClass (pullback g f)) :
     a ∈ (picardComponentZeroToLineBundleClassOfSection f g σ hσ).range ↔
@@ -219,9 +237,10 @@ theorem mem_range_picardComponentZeroToLineBundleClassOfSection_iff
 
 variable (d : ℤ) [HasPicardComponent f d]
 
-/-- **The action of `Pic⁰` on `Picᵈ` is tensor product of line-bundle classes.** Under
-`picardComponentEquivOfSection`, the action of a `k`-point `m` of `Pic⁰_{X/S}` on a `k`-point `x`
-of `Picᵈ_{X/S}` is the tensor product of their line-bundle classes on `X_k`. -/
+/-- *The action of $`\operatorname{Pic}^0` on $`\operatorname{Pic}^d` is tensor product of
+line-bundle classes.* Under {name}`picardComponentEquivOfSection`, the action of a {lean}`k`-point
+{lean}`m` of $`\operatorname{Pic}^0_{X/S}` on a {lean}`k`-point {lean}`x` of
+$`\operatorname{Pic}^d_{X/S}` is the tensor product of their line-bundle classes on $`X_k`. -/
 theorem coe_picardComponentEquivOfSection_smul (m : Over.mk g ⟶ picardComponent f 0)
     (x : Over.mk g ⟶ picardComponent f d) :
     (picardComponentEquivOfSection f g σ hσ d (m • x)).val =

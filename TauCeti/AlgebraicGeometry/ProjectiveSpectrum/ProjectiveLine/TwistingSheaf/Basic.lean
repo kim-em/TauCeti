@@ -11,6 +11,8 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Pullbac
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.NonvanishingLocus
 import TauCeti.AlgebraicGeometry.LineBundle.HomogeneousCoordinates
 
+set_option doc.verso true
+
 /-!
 # Twisting sheaves on the projective line
 
@@ -94,7 +96,7 @@ theorem pullbackBaseChangeProjectionTwistingSheafIso_hom_app_generator (m : ℤ)
   exact generator_under_pullbackCongr R S m i _ (baseChangeProjection_eq_map R S)
 
 /-- On the overlap, the generator at the other coordinate equals the chosen generator times
-the `n`th power of the restricted affine coordinate. -/
+the {lean}`n`th power of the restricted affine coordinate. -/
 theorem chartGenerator_transition (n : ℕ) (i : Fin 2) (V : (P).Opens)
     (hi : V ≤ D i) (hj : V ≤ D i.rev) :
     Proj.twistingSheaf.chartGenerator (n : ℤ) (coord R i.rev) (coord_mem R i.rev) V hj =
@@ -103,8 +105,8 @@ theorem chartGenerator_transition (n : ℕ) (i : Fin 2) (V : (P).Opens)
   rw [affineCoordinate_def, awayEquivPolynomial_symm_X]
   exact Proj.twistingSheaf.chartGenerator_transition n (coord_mem R i) (coord_mem R i.rev) V hi hj
 
-/-- On the overlap, the degree `-n` generator at coordinate `i` equals the other generator times
-the `n`th power of the restricted affine coordinate. -/
+/-- On the overlap, the degree $`-n` generator at coordinate {lean}`i` equals the other generator
+times the {lean}`n`th power of the restricted affine coordinate. -/
 theorem chartGenerator_neg_transition (n : ℕ) (i : Fin 2) (V : (P).Opens)
     (hi : V ≤ D i) (hj : V ≤ D i.rev) :
     Proj.twistingSheaf.chartGenerator (-(n : ℤ)) (coord R i) (coord_mem R i) V hi =
@@ -198,7 +200,7 @@ variable (k : Type u) [Field k]
 
 local notation "𝒜" => SymmetricAlgebra.homogeneousSubmodule k (Fin 2 → k)
 
-/-- At the origin of the `i`th chart, exactly the `i`th coordinate section survives. -/
+/-- At the origin of the {lean}`i`th chart, exactly the {lean}`i`th coordinate section survives. -/
 @[simp↓] -- Match the coordinate pullback before simplifying its dependent open argument.
 theorem polynomialPoint_zero_pullbackSections_coordinateSection_eq_zero_iff (i j : Fin 2) :
     (polynomialPoint k (RingHom.id k) i 0).pullbackSections (twistingLineBundleOne k).obj ⊤

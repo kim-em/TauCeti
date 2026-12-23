@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.RelativeSpec.AffineFunctions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering an affine morphism from its function algebra
 
-For an affine morphism `p : V ⟶ X`, the relative spectrum of the actual function algebra
-`p_* 𝒪_V` is canonically isomorphic to `V`, over `X`. On an affine open `U` of `X`, the
-isomorphism is the usual affine identification of `p⁻¹ U` with the spectrum of its regular
-functions. These identifications glue and are natural in morphisms over the base.
+For an affine morphism $`p : V \longrightarrow X`, the relative spectrum of the actual function
+algebra $`p_* \mathcal{O}_V` is canonically isomorphic to $`V`, over $`X`. On an affine open $`U` of
+$`X`, the isomorphism is the usual affine identification of $`p^{-1} U` with the spectrum of its
+regular functions. These identifications glue and are natural in morphisms over the base.
 
-The resulting `relativeSpecCounit` is the geometric counit for the correspondence between
-quasi-coherent algebras and affine morphisms. No affineness assumption on the base is needed.
+The resulting {forward (full := TauCeti.AlgebraicGeometry.relativeSpecCounit)}`relativeSpecCounit`
+is the geometric counit for the correspondence between quasi-coherent algebras and affine morphisms.
+No affineness assumption on the base is needed.
 
 ## References
 
 * The Stacks Project, Tag 01LL (relative spectrum).
 * The local isomorphism argument follows Mathlib's
-  `Scheme.AffineZariskiSite.isColimitCocone` in
-  `Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski`.
+  {name (full := AlgebraicGeometry.Scheme.AffineZariskiSite.isColimitCocone)}`Scheme.AffineZariskiSite.isColimitCocone`
+  in {module}`Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski`.
 -/
 
 public section
@@ -39,8 +43,8 @@ noncomputable section
 
 variable {X V W : Scheme.{u}} (p : V ⟶ X) [IsAffineHom p]
 
-/-- The affine chart of the relative spectrum of `p_* 𝒪_V`, mapped to `V` using the
-identification of its sections with regular functions on `p⁻¹ U`. -/
+/-- The affine chart of the relative spectrum of $`p_* \mathcal{O}_V`, mapped to {lean}`V` using the
+identification of its sections with regular functions on $`p^{-1} U`. -/
 private def functionChart (U : X.AffineZariskiSite) :
     Spec (CommRingCat.of Γ(p.pushforwardStructureAlgebra.X, U.val)) ⟶ V :=
   Spec.map (p.pushforwardStructureAlgebraPresheafIso.inv.app (op U.val)) ≫
@@ -231,8 +235,8 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.relativeSpecFunctionsToScheme_naturali
   rw [← Spec.map_comp_assoc, hring]
   simp only [Spec.map_comp_assoc, hspec, Category.assoc]
 
-/-- The inverse form of `Scheme.Hom.relativeSpecFunctionsToScheme_naturality`: a scheme morphism
-over the base is, through the identifications with the relative spectra of the function
+/-- The inverse form of {name}`Scheme.Hom.relativeSpecFunctionsToScheme_naturality`: a scheme
+morphism over the base is, through the identifications with the relative spectra of the function
 algebras, the relative spectrum of pullback of functions. -/
 @[reassoc]
 lemma _root_.AlgebraicGeometry.Scheme.Hom.inv_relativeSpecFunctionsToScheme_naturality
@@ -244,7 +248,7 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.inv_relativeSpecFunctionsToScheme_natu
 
 variable (p)
 
-/-- The canonical isomorphism recovering an affine scheme over `X` from its function algebra.
+/-- The canonical isomorphism recovering an affine scheme over {lean}`X` from its function algebra.
 Its forward map is the gluing of the ordinary affine identifications on inverse images. -/
 def _root_.AlgebraicGeometry.Scheme.Hom.relativeSpecFunctionsIso :
     p.pushforwardStructureAlgebra.relativeSpec ≅ V :=
@@ -264,7 +268,7 @@ lemma _root_.AlgebraicGeometry.Scheme.Hom.relativeSpecFunctionsIso_inv :
 
 namespace AlgebraicGeometry
 
-/-- The geometric counit: an affine scheme over `X` is naturally the relative spectrum of
+/-- The geometric counit: an affine scheme over {lean}`X` is naturally the relative spectrum of
 its actual quasi-coherent algebra of regular functions. -/
 def relativeSpecCounit (X : Scheme.{u}) :
     affineFunctions X ⋙ relativeSpec X ≅ 𝟭 (AffineSchemeOver X) :=

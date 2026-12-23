@@ -15,40 +15,50 @@ public import Mathlib.CategoryTheory.Sites.Abelian
 public import TauCeti.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf
 public import TauCeti.CategoryTheory.Sites.CofinalSmallCovers
 public import TauCeti.CategoryTheory.Sites.Precoverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheafification on the big Zariski, étale and fppf sites
 
-The category of schemes in `Type u` has its objects in `Type (u + 1)`, and so have its slices
-`Over S`. Hence Mathlib's sheafification of presheaves with values in the universe of the objects of
-the site does not apply to presheaves on it with values in `Type u`. These have a sheafification
-nonetheless for the topology given by the jointly surjective families of morphisms in `P`, when `P`
-generates a topology containing the Zariski topology and implies locally of finite type, as for the
-Zariski, the étale and the fppf topology: every covering of a scheme `X` is refined by a covering
-with members `Spec A ⟶ X` locally of finite type, and up to isomorphism over `X` these are indexed
-by a type in `Type u`.
+The category of schemes in {forward_lean}`Type u` has its objects in {forward_lean}`Type (u + 1)`,
+and so have its slices {forward_lean (ns := CategoryTheory)}`Over (S : AlgebraicGeometry.Scheme)`.
+Hence Mathlib's sheafification of presheaves with values in the universe of the objects of the site
+does not apply to presheaves on it with values in {forward_lean}`Type u`. These have a
+sheafification nonetheless for the topology given by the jointly surjective families of morphisms in
+$`P`, when $`P` generates a topology containing the Zariski topology and implies locally of finite
+type, as for the Zariski, the étale and the fppf topology: every covering of a scheme $`X` is
+refined by a covering with members $`\operatorname{Spec} A \longrightarrow X` locally of finite
+type, and up to isomorphism over $`X` these are indexed by a type in {forward_lean}`Type u`.
 
-For the big Zariski, étale and fppf sites of a scheme `S`, and for their slices at every
-`U : Over S`, the instances of `CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers` give
-`HasSheafify` and `WEqualsLocallyBijective` for presheaves with values in `Type u`.
+For the big Zariski, étale and fppf sites of a scheme $`S`, and for their slices at every $`U` in
+{forward_lean (ns := CategoryTheory)}`Over (S : AlgebraicGeometry.Scheme)`, the instances of
+{name}`CategoryTheory.GrothendieckTopology.HasCofinalSmallCovers` give
+{name (full := CategoryTheory.HasSheafify)}`HasSheafify` and
+{name (full := CategoryTheory.GrothendieckTopology.WEqualsLocallyBijective)}`WEqualsLocallyBijective`
+for presheaves with values in {forward_lean}`Type u`.
 
-Presheaves of abelian groups in the next universe `AddCommGrpCat.{u + 1}` have a sheafification for
-every topology on `Over S`, by Mathlib's plus construction, whose colimits over covering sieves are
-then small. Since `Over S` is essentially small relative to `Type (u + 1)`, the abelian sheaves
-with these values form a Grothendieck abelian category
-(`CategoryTheory.Sheaf.instIsGrothendieckAbelianAddCommGrpCat`), so they have injective resolutions
-and `Ext` groups in `Type (u + 1)`; this is the coefficient category of cohomology on big sites.
+Presheaves of abelian groups in the next universe {forward_lean}`AddCommGrpCat.{u + 1}` have a
+sheafification for every topology on
+{forward_lean (ns := CategoryTheory)}`Over (S : AlgebraicGeometry.Scheme)`, by Mathlib's plus
+construction, whose colimits over covering sieves are then small. Since
+{forward_lean (ns := CategoryTheory)}`Over (S : AlgebraicGeometry.Scheme)` is essentially small
+relative to {forward_lean}`Type (u + 1)`, the abelian sheaves with these values form a Grothendieck
+abelian category ({name}`CategoryTheory.Sheaf.instIsGrothendieckAbelianAddCommGrpCat`), so they have
+injective resolutions and $`\operatorname{Ext}` groups in {forward_lean}`Type (u + 1)`; this is the
+coefficient category of cohomology on big sites.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.exists_family_Spec_locallyOfFiniteType`: up to isomorphism, the affine
-  schemes locally of finite type over `X` are indexed by a type in `Type u`.
-* `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_grothendieckTopology`: the topology given by `P`
-  has cofinal `u`-small covers.
-* `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_zariskiTopology`,
-  `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_etaleTopology`,
-  `AlgebraicGeometry.Scheme.hasCofinalSmallCovers_fppfTopology`: the Zariski, étale and fppf
-  topologies.
+* {forward}`AlgebraicGeometry.Scheme.exists_family_Spec_locallyOfFiniteType`: up to isomorphism, the
+  affine schemes locally of finite type over $`X` are indexed by a type in {forward_lean}`Type u`.
+* {forward}`AlgebraicGeometry.Scheme.hasCofinalSmallCovers_grothendieckTopology`: the topology given
+  by $`P` has cofinal $`u`-small covers.
+* {forward}`AlgebraicGeometry.Scheme.hasCofinalSmallCovers_zariskiTopology`,
+  {forward}`AlgebraicGeometry.Scheme.hasCofinalSmallCovers_etaleTopology`,
+  {forward}`AlgebraicGeometry.Scheme.hasCofinalSmallCovers_fppfTopology`: the Zariski, étale and
+  fppf topologies.
 -/
 
 public section
@@ -59,8 +69,8 @@ open CategoryTheory MorphismProperty
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Up to isomorphism over `X`, the morphisms `Spec A ⟶ X` locally of finite type form a family
-indexed by a type in `Type u`. -/
+/-- Up to isomorphism over {lean}`X`, the morphisms $`\operatorname{Spec} A \longrightarrow X`
+locally of finite type form a family indexed by a type in {lean}`Type u`. -/
 theorem exists_family_Spec_locallyOfFiniteType (X : Scheme.{u}) :
     ∃ (ι : Type u) (A : ι → CommRingCat.{u}) (f : ∀ i, Spec (A i) ⟶ X),
       (∀ i, LocallyOfFiniteType (f i)) ∧ ∀ (B : CommRingCat.{u}) (b : Spec B ⟶ X),
@@ -77,8 +87,8 @@ theorem exists_family_Spec_locallyOfFiniteType (X : Scheme.{u}) :
   exact ⟨e.functor.obj (affineOverMk (P := W) b hb),
     Scheme.Spec.mapIso ((CostructuredArrow.proj _ _).mapIso g), CostructuredArrow.w g.hom⟩
 
-/-- If `P` implies locally of finite type and the topology generated by its jointly surjective
-families contains the Zariski topology, it has cofinal `u`-small covers: those by affine schemes
+/-- If {lean}`P` implies locally of finite type and the topology generated by its jointly surjective
+families contains the Zariski topology, it has cofinal $`u`-small covers: those by affine schemes
 locally of finite type. -/
 theorem hasCofinalSmallCovers_grothendieckTopology (P : MorphismProperty Scheme.{u})
     (hP : zariskiTopology ≤ grothendieckTopology P) (hP' : P ≤ @LocallyOfFiniteType) :
@@ -108,18 +118,18 @@ theorem hasCofinalSmallCovers_grothendieckTopology (P : MorphismProperty Scheme.
       exact R.downward_closed (R.downward_closed (hfR _ (Sieve.ofArrows_mk _ _ i)) _) _
     exact ⟨_, g.hom, _, ⟨(⟨k, hk⟩ : { k // R (a k) })⟩, hg⟩
 
-/-- The Zariski topology on schemes has cofinal `u`-small covers. -/
+/-- The Zariski topology on schemes has cofinal $`u`-small covers. -/
 instance hasCofinalSmallCovers_zariskiTopology : zariskiTopology.{u}.HasCofinalSmallCovers.{u} :=
   hasCofinalSmallCovers_grothendieckTopology @IsOpenImmersion le_rfl
     fun _ _ f (_ : IsOpenImmersion f) ↦ inferInstanceAs (LocallyOfFiniteType f)
 
-/-- The étale topology on schemes has cofinal `u`-small covers. -/
+/-- The étale topology on schemes has cofinal $`u`-small covers. -/
 instance hasCofinalSmallCovers_etaleTopology : etaleTopology.{u}.HasCofinalSmallCovers.{u} :=
   hasCofinalSmallCovers_grothendieckTopology @Etale
     zariskiTopology_le_etaleTopology
     fun _ _ f (_ : Etale f) ↦ inferInstanceAs (LocallyOfFiniteType f)
 
-/-- The fppf topology on schemes has cofinal `u`-small covers. -/
+/-- The fppf topology on schemes has cofinal $`u`-small covers. -/
 instance hasCofinalSmallCovers_fppfTopology : fppfTopology.{u}.HasCofinalSmallCovers.{u} :=
   hasCofinalSmallCovers_grothendieckTopology (@Flat ⊓ @LocallyOfFinitePresentation)
     (Precoverage.toGrothendieck_mono zariskiPrecoverage_le_fppfPrecoverage)

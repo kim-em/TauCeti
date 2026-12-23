@@ -7,6 +7,9 @@ module
 
 public import TauCeti.AlgebraicGeometry.Scheme.Regular.Locus
 public import TauCeti.RingTheory.RegularLocalRing.J2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Openness of the regular locus over a J-2 base
@@ -17,13 +20,17 @@ J-2 ring.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.isOpen_regularLocus_of_isJ2`: the source of a locally finite-type
-  morphism has open regular locus if its image is covered by affine opens with J-2 coordinate rings.
-* `AlgebraicGeometry.Scheme.Hom.isOpen_regularLocus_of_spec_isJ2`: a scheme locally of finite type
-  over the spectrum of a J-2 ring has open regular locus.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isOpen_regularLocus_of_isJ2`: the source of a locally
+  finite-type morphism has open regular locus if its image is covered by affine opens with J-2
+  coordinate rings.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isOpen_regularLocus_of_spec_isJ2`: a scheme locally of
+  finite type over the spectrum of a J-2 ring has open regular locus.
 
-The chart argument uses Mathlib's `Scheme.Hom.finiteType_appLE` and Tau Ceti's
-`Scheme.Hom.preimage_regularLocus` and `TauCeti.Excellence.IsJ2.isOpen_regularLocus_of_finiteType`.
+The chart argument uses Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Hom.finiteType_appLE)}`Scheme.Hom.finiteType_appLE` and Tau
+Ceti's
+{name (full := AlgebraicGeometry.Scheme.Hom.preimage_regularLocus)}`Scheme.Hom.preimage_regularLocus`
+and {name}`TauCeti.Excellence.IsJ2.isOpen_regularLocus_of_finiteType`.
 
 ## References
 

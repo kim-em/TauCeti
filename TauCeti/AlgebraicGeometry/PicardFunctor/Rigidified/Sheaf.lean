@@ -13,6 +13,9 @@ import Mathlib.AlgebraicGeometry.Sites.QuasiCompact
 import Mathlib.CategoryTheory.Sites.Coverage
 import Mathlib.CategoryTheory.Sites.Over
 import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-! # The rigidified Picard sheaf
 
@@ -20,8 +23,9 @@ Trivial rigidified automorphisms on every base change make the rigidified Picard
 fpqc sheaf, and hence an fppf sheaf. Universal surjectivity on global functions suffices.
 
 Under the same rigidity hypothesis, the relative Picard presheaf is an fppf sheaf and its
-sheafification map is an isomorphism. The comparison `rigidifiedPicardFppfIso` identifies
-rigidified classes with the relative Picard fppf sheaf.
+sheafification map is an isomorphism. The comparison
+{forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFppfIso)}`rigidifiedPicardFppfIso`
+identifies rigidified classes with the relative Picard fppf sheaf.
 -/
 
 public section

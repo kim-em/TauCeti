@@ -9,29 +9,35 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Etale
 public import Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen
 public import Mathlib.CategoryTheory.Functor.Flat
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Open subschemes as étale schemes
 
-Let `X` be a scheme. An open subscheme `U ⊆ X` is étale over `X`, which gives the functor
+Let $`X` be a scheme. An open subscheme $`U \subseteq X` is étale over $`X`, which gives the functor
 `AlgebraicGeometry.Scheme.opensToEtale X : X.Opens ⥤ X.Etale`. It has a left adjoint
-`AlgebraicGeometry.Scheme.etaleToOpens X`, sending an étale `X`-scheme `V` to its image, which is
-open because étale morphisms are open maps; a morphism `V ⟶ U` over `X` exists exactly when the
-image of `V` lies in `U`. The counit of this adjunction is an isomorphism, so `opensToEtale X` is
-fully faithful, and as a right adjoint it preserves limits, so it is representably flat.
+{forward_lean}`AlgebraicGeometry.Scheme.etaleToOpens X`, sending an étale $`X`-scheme $`V` to its
+image, which is open because étale morphisms are open maps; a morphism $`V \longrightarrow U` over
+$`X` exists exactly when the image of $`V` lies in $`U`. The counit of this adjunction is an
+isomorphism, so {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`opensToEtale X` is fully
+faithful, and as a right adjoint it preserves limits, so it is representably flat.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.opensToEtale`: open subschemes as étale `X`-schemes.
-* `AlgebraicGeometry.Scheme.etaleToOpens`: the image of an étale `X`-scheme.
-* `AlgebraicGeometry.Scheme.etaleToOpensAdjunction`: `etaleToOpens X ⊣ opensToEtale X`.
-* `AlgebraicGeometry.Scheme.fullyFaithfulOpensToEtale`: `opensToEtale X` is fully faithful.
-* `AlgebraicGeometry.Scheme.Hom.opensToEtaleCompSmallEtaleBaseChangeIso`: `U ×_X Y ≅ f⁻¹ U` as
-  étale `Y`-schemes, naturally in the open `U` of `X`.
+* {forward}`AlgebraicGeometry.Scheme.opensToEtale`: open subschemes as étale $`X`-schemes.
+* {forward}`AlgebraicGeometry.Scheme.etaleToOpens`: the image of an étale $`X`-scheme.
+* {forward}`AlgebraicGeometry.Scheme.etaleToOpensAdjunction`:
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`etaleToOpens X ⊣ opensToEtale X`.
+* {forward}`AlgebraicGeometry.Scheme.fullyFaithfulOpensToEtale`:
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`opensToEtale X` is fully faithful.
+* {forward}`AlgebraicGeometry.Scheme.Hom.opensToEtaleCompSmallEtaleBaseChangeIso`:
+  $`U \times_X Y \cong f^{-1}(U)` as étale $`Y`-schemes, naturally in the open $`U` of $`X`.
 
 ## References
 
-* The Stacks Project, Chapter *Étale Cohomology*, Section *Comparing topologies*.
+* The Stacks Project, Chapter _Étale Cohomology_, Section _Comparing topologies_.
 -/
 
 public section
@@ -44,7 +50,8 @@ namespace AlgebraicGeometry.Scheme
 
 variable (X : Scheme.{u})
 
-/-- An open subscheme `U` of `X`, as the étale `X`-scheme `U.ι : U ⟶ X`. -/
+/-- An open subscheme $`U` of {lean}`X`, as the étale {lean}`X`-scheme
+$`\iota_U : U \longrightarrow X`. -/
 @[expose, simps! obj_left obj_hom map_left]
 noncomputable def opensToEtale : X.Opens ⥤ X.Etale where
   obj U := Etale.mk U.ι
@@ -52,41 +59,43 @@ noncomputable def opensToEtale : X.Opens ⥤ X.Etale where
   map_id U := MorphismProperty.Over.Hom.ext (X.homOfLE_rfl U)
   map_comp i j := MorphismProperty.Over.Hom.ext (X.homOfLE_homOfLE i.le j.le).symm
 
-/-- The image of an étale `X`-scheme `V`, an open subset of `X` since étale morphisms are open
-maps. -/
+/-- The image of an étale {lean}`X`-scheme $`V`, an open subset of {lean}`X` since étale morphisms
+are open maps. -/
 noncomputable def etaleToOpens : X.Etale ⥤ X.Opens where
   obj V := ⟨Set.range V.hom, V.hom.isOpenMap.isOpen_range⟩
   map {V W} φ := homOfLE <| by
     rintro _ ⟨x, rfl⟩
     exact ⟨φ.left x, by rw [← Scheme.Hom.comp_apply, MorphismProperty.Over.w φ]⟩
 
-/-- The image of an étale `X`-scheme `V` is the set-theoretic range of `V ⟶ X`. -/
+/-- The image of an étale {lean}`X`-scheme {lean}`V` is the set-theoretic range of
+$`V \longrightarrow X`. -/
 @[simp]
 theorem coe_etaleToOpens_obj (V : X.Etale) :
     ((etaleToOpens X).obj V : Set X) = Set.range V.hom :=
   (rfl)
 
-/-- A point lies in the image of an étale `X`-scheme `V` when it is the image of a point of `V`. -/
+/-- A point lies in the image of an étale {lean}`X`-scheme {lean}`V` when it is the image of a point
+of {lean}`V`. -/
 @[simp]
 theorem mem_etaleToOpens_obj (V : X.Etale) (x : X) :
     x ∈ (etaleToOpens X).obj V ↔ ∃ y : V.left, V.hom y = x :=
   (Set.ext_iff.mp (coe_etaleToOpens_obj X V) x).trans Set.mem_range
 
-/-- The image of the open subscheme `U`, as an étale `X`-scheme, is `U`. -/
+/-- The image of the open subscheme {lean}`U`, as an étale {lean}`X`-scheme, is {lean}`U`. -/
 @[simp]
 theorem etaleToOpens_obj_opensToEtale_obj (U : X.Opens) :
     (etaleToOpens X).obj ((opensToEtale X).obj U) = U :=
   SetLike.coe_injective <| (coe_etaleToOpens_obj X _).trans U.range_ι
 
-/-- There is at most one morphism over `X` from an étale `X`-scheme to an open subscheme of `X`,
-since open immersions are monomorphisms. -/
+/-- There is at most one morphism over {lean}`X` from an étale {lean}`X`-scheme to an open subscheme
+of {lean}`X`, since open immersions are monomorphisms. -/
 instance subsingleton_hom_opensToEtale_obj (V : X.Etale) (U : X.Opens) :
     Subsingleton (V ⟶ (opensToEtale X).obj U) :=
   ⟨fun φ ψ ↦ MorphismProperty.Over.Hom.ext <| (cancel_mono (Scheme.Opens.ι U)).mp <|
     (MorphismProperty.Over.w φ).trans (MorphismProperty.Over.w ψ).symm⟩
 
-/-- An étale `X`-scheme `V` maps to the open subscheme `U` over `X` exactly when the image of `V`
-lies in `U`: the image functor is left adjoint to `opensToEtale X`. -/
+/-- An étale {lean}`X`-scheme $`V` maps to the open subscheme $`U` over {lean}`X` exactly when the
+image of $`V` lies in $`U`: the image functor is left adjoint to {lean}`opensToEtale X`. -/
 noncomputable def etaleToOpensAdjunction : etaleToOpens X ⊣ opensToEtale X :=
   Adjunction.mkOfHomEquiv
     { homEquiv (V : X.Etale) (U : X.Opens) :=
@@ -107,14 +116,14 @@ noncomputable def etaleToOpensAdjunction : etaleToOpens X ⊣ opensToEtale X :=
 instance isRightAdjoint_opensToEtale : (opensToEtale X).IsRightAdjoint :=
   (etaleToOpensAdjunction X).isRightAdjoint
 
-/-- The counit of `etaleToOpens X ⊣ opensToEtale X` is an isomorphism: the image of an open
-subscheme `U` is `U`. -/
+/-- The counit of {lean}`etaleToOpens X ⊣ opensToEtale X` is an isomorphism: the image of an open
+subscheme $`U` is $`U`. -/
 instance isIso_etaleToOpensAdjunction_counit : IsIso (etaleToOpensAdjunction X).counit :=
   have (U : X.Opens) : IsIso ((etaleToOpensAdjunction X).counit.app U) :=
     homOfLE_isIso_of_eq _ (etaleToOpens_obj_opensToEtale_obj X U)
   NatIso.isIso_of_isIso_app _
 
-/-- The functor `opensToEtale X` is fully faithful. -/
+/-- The functor {lean}`opensToEtale X` is fully faithful. -/
 noncomputable def fullyFaithfulOpensToEtale : (opensToEtale X).FullyFaithful :=
   (etaleToOpensAdjunction X).fullyFaithfulROfIsIsoCounit
 
@@ -131,8 +140,9 @@ namespace Hom
 
 variable {X Y : Scheme.{u}} (f : Y ⟶ X)
 
-/-- For `f : Y ⟶ X`, base change of the open subschemes of `X`, as étale `X`-schemes, along `f` is
-their preimage under `f`: `U ×_X Y ≅ f⁻¹ U` as étale `Y`-schemes, naturally in `U`. -/
+/-- For $`f : Y \longrightarrow X`, base change of the open subschemes of {lean}`X`, as étale
+{lean}`X`-schemes, along {lean}`f` is their preimage under {lean}`f`:
+$`U \times_X Y \cong f^{-1}(U)` as étale {lean}`Y`-schemes, naturally in $`U`. -/
 noncomputable def opensToEtaleCompSmallEtaleBaseChangeIso :
     opensToEtale X ⋙ f.smallEtaleBaseChange ≅ Opens.map f.base ⋙ opensToEtale Y :=
   NatIso.ofComponents
@@ -148,16 +158,16 @@ noncomputable def opensToEtaleCompSmallEtaleBaseChangeIso :
     -- Morphisms to an open subscheme of `Y` over `Y` are unique.
     fun _ ↦ (subsingleton_hom_opensToEtale_obj Y _ _).elim _ _
 
-/-- On underlying schemes, `opensToEtaleCompSmallEtaleBaseChangeIso f` at `U` is
-`U ×_X Y ≅ Y ×_X U ≅ f⁻¹ U`. -/
+/-- On underlying schemes, {lean}`opensToEtaleCompSmallEtaleBaseChangeIso f` at {lean}`U` is
+$`U \times_X Y \cong Y \times_X U \cong f^{-1}(U)`. -/
 @[simp]
 theorem opensToEtaleCompSmallEtaleBaseChangeIso_hom_app_left (U : X.Opens) :
     ((f.opensToEtaleCompSmallEtaleBaseChangeIso).hom.app U).left =
       (pullbackSymmetry U.ι f).hom ≫ (pullbackRestrictIsoRestrict f U).hom :=
   (rfl)
 
-/-- On underlying schemes, the inverse of `opensToEtaleCompSmallEtaleBaseChangeIso f` at `U` is
-`f⁻¹ U ≅ Y ×_X U ≅ U ×_X Y`. -/
+/-- On underlying schemes, the inverse of {lean}`opensToEtaleCompSmallEtaleBaseChangeIso f` at
+{lean}`U` is $`f^{-1}(U) \cong Y \times_X U \cong U \times_X Y`. -/
 @[simp]
 theorem opensToEtaleCompSmallEtaleBaseChangeIso_inv_app_left (U : X.Opens) :
     ((f.opensToEtaleCompSmallEtaleBaseChangeIso).inv.app U).left =

@@ -7,17 +7,21 @@ module
 
 public import Mathlib.AlgebraicGeometry.Pullbacks
 import Mathlib.AlgebraicGeometry.PullbackCarrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback pasting along an open immersion into a fibre product
 
-For an open immersion `i : V ⟶ X ×_S U` and a morphism `ψ : U' ⟶ U`, the pullback of `V → U`
-along `ψ` is open in `X ×_S U'`, by pasting the two pullback squares.
+For an open immersion $`i : V \longrightarrow X \times_S U` and a morphism
+$`\psi : U' \longrightarrow U`, the pullback of $`V \to U` along $`\psi` is open in
+$`X \times_S U'`, by pasting the two pullback squares.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Pullback.exists_isOpenImmersion_pullback_of_isOpenImmersion`: the open
-  immersion of `V ×_U U'` into `X ×_S U'`, compatible with both projections.
+* {forward}`AlgebraicGeometry.Scheme.Pullback.exists_isOpenImmersion_pullback_of_isOpenImmersion`:
+  the open immersion of $`V \times_U U'` into $`X \times_S U'`, compatible with both projections.
 -/
 
 public section
@@ -28,9 +32,9 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- Pullback pasting for an open immersion `i : V → pullback f φ`: the pullback of `V → U` along
-`ψ : U' → U` is an open immersion `j` into `pullback f (ψ ≫ φ)`, compatible with both
-projections. -/
+/-- Pullback pasting for an open immersion {lean}`i : V → pullback f φ`: the pullback of $`V \to U`
+along $`\psi : U' \to U` is an open immersion $`j` into {lean}`pullback f (ψ ≫ φ)`, compatible with
+both projections. -/
 theorem Scheme.Pullback.exists_isOpenImmersion_pullback_of_isOpenImmersion
     {X S U U' V : Scheme.{u}} (f : X ⟶ S) (φ : U ⟶ S) (i : V ⟶ pullback f φ)
     [IsOpenImmersion i] (ψ : U' ⟶ U) :

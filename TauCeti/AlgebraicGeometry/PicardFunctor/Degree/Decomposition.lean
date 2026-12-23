@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Degree.Locus
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Degree.LocallyConstant
 
+set_option doc.verso true
+
 /-!
 # Degree decomposition of the Picard scheme
 

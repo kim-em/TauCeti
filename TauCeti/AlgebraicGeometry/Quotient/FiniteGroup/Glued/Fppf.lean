@@ -8,58 +8,65 @@ module
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Fppf
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Basic
 import TauCeti.CategoryTheory.Extensive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free quotients of schemes with an invariant affine cover are fppf quotients
 
-Let a finite group `G` act on a scheme `X` by automorphisms, `σ : G →* Aut X`, such that the
-invariant affine opens of `X` cover it, and write `X ⟶ X/G` for the glued quotient projection of
-`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Basic`.
+Let a finite group $`G` act on a scheme $`X` by automorphisms, $`\sigma`, a monoid homomorphism from
+$`G` to $`\operatorname{Aut}(X)`, such that the invariant affine opens of $`X` cover it, and write
+$`X \longrightarrow X/G` for the glued quotient projection of
+{module}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Basic`.
 
-Call the action free when `X` is covered by invariant affine opens `U` such that for every `g ≠ 1`
-the sections `g • a - a` with `a` in `Γ(X, U)` generate the unit ideal; that is, no `g ≠ 1` has a
-fixed point scheme-theoretically. For a free action, the projection `X ⟶ X/G` is a finite étale
-`G`-torsor and `X/G` represents the fppf quotient sheaf of `X` by `G`. This is the constant-group
-case of SGA 3, Exposé V, Théorème 4.1, for schemes with an invariant affine open cover, without
-any separatedness hypothesis. A free action has an invariant affine cover; the statements still
-take a proof `hσ` of `TauCeti.InvariantQuotient.HasInvariantAffineCover σ` to name the projection,
-and by proof irrelevance every such proof names the same projection.
+Call the action free when $`X` is covered by invariant affine opens $`U` such that for every
+$`g \ne 1` the sections $`g \cdot a - a` with $`a` in $`\Gamma(X, U)` generate the unit ideal; that
+is, no $`g \ne 1` has a fixed point scheme-theoretically. For a free action, the projection
+$`X \longrightarrow X/G` is a finite étale $`G`-torsor and $`X/G` represents the fppf quotient sheaf
+of $`X` by $`G`. This is the constant-group case of SGA 3, Exposé V, Théorème 4.1, for schemes with
+an invariant affine open cover, without any separatedness hypothesis. A free action has an invariant
+affine cover; the statements still take a proof $`h\sigma` of
+{name}`TauCeti.InvariantQuotient.HasInvariantAffineCover` σ to name the projection, and by proof
+irrelevance every such proof names the same projection.
 
-Over the chart `Spec Γ(X, U)ᴳ` of each invariant affine open `U` of the family, the projection is
-the affine invariant quotient projection
-(`TauCeti.InvariantQuotient.isPullback_projection_fromSpec`), so the statements reduce to the
-affine ones (`TauCeti.AffineInvariantQuotient.etale_projection` and
-`TauCeti.AffineInvariantQuotient.isPullback_specAction_of_free`). Étaleness is local on the target
-(`TauCeti.InvariantQuotient.projection_of_forall_exists`). The torsor square, which identifies
-`∐_g X` with `X ×_{X/G} X` through the identity and `σ g` on the component of `g`, is local on the
-source of the projection (`AlgebraicGeometry.Scheme.isPullback_of_openCover`): over the chart
-`Spec Γ(X, U) ⟶ X`, finite coproducts are stable under base change
-(`CategoryTheory.FinitaryPreExtensive.isPullback_sigmaMap_sigmaDesc_id`), so the square restricts
-to the affine torsor square. The étale surjective projection generates an fppf covering sieve, and
-the fppf quotient statement follows from the kernel pair by
-`CategoryTheory.IsKernelPair.isColimitYonedaCofork`.
+Over the chart $`\operatorname{Spec} \Gamma(X, U)^G` of each invariant affine open $`U` of the
+family, the projection is the affine invariant quotient projection
+({name}`TauCeti.InvariantQuotient.isPullback_projection_fromSpec`), so the statements reduce to the
+affine ones ({name}`TauCeti.AffineInvariantQuotient.etale_projection` and
+{name}`TauCeti.AffineInvariantQuotient.isPullback_specAction_of_free`). Étaleness is local on the
+target ({name}`TauCeti.InvariantQuotient.projection_of_forall_exists`). The torsor square, which
+identifies $`\coprod_g X` with $`X \times_{X/G} X` through the identity and $`\sigma g` on the
+component of $`g`, is local on the source of the projection
+({name}`AlgebraicGeometry.Scheme.isPullback_of_openCover`): over the chart
+$`\operatorname{Spec} \Gamma(X, U) \longrightarrow X`, finite coproducts are stable under base
+change ({name}`CategoryTheory.FinitaryPreExtensive.isPullback_sigmaMap_sigmaDesc_id`), so the square
+restricts to the affine torsor square. The étale surjective projection generates an fppf covering
+sieve, and the fppf quotient statement follows from the kernel pair by
+{name}`CategoryTheory.IsKernelPair.isColimitYonedaCofork`.
 
 The proofs adapt those of the relative case over a base scheme in
-`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Fppf`: the étale, torsor-square and
-fppf-coequalizer arguments follow
-`CategoryTheory.CommMon.etale_invariantSubalgebraPresheaf_relativeSpecπ_of_free`,
-`CategoryTheory.CommMon.isPullback_invariantSubalgebraPresheaf_relativeSpecπ_of_free` and
-`CategoryTheory.CommMon.isColimitInvariantQuotientFppfYonedaCofork`.
+{module -checked}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Fppf`: the étale,
+torsor-square and fppf-coequalizer arguments follow
+{name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Fppf")}`CategoryTheory.CommMon.etale_invariantSubalgebraPresheaf_relativeSpecπ_of_free`,
+{name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Fppf")}`CategoryTheory.CommMon.isPullback_invariantSubalgebraPresheaf_relativeSpecπ_of_free`
+and
+{name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Fppf")}`CategoryTheory.CommMon.isColimitInvariantQuotientFppfYonedaCofork`.
 
 ## Main results
 
-* `TauCeti.InvariantQuotient.etale_projection_of_free` and
-  `TauCeti.InvariantQuotient.isFinite_projection_of_free`: for a free action, the projection is
-  finite étale.
-* `TauCeti.InvariantQuotient.isPullback_projection_of_free`: for a free action, `∐_g X` is the
-  kernel pair of the projection.
-* `TauCeti.InvariantQuotient.isColimitFppfYonedaCofork`: for a free action, `X/G` represents the
-  fppf quotient sheaf of `X` by `G`.
+* {forward}`TauCeti.InvariantQuotient.etale_projection_of_free` and
+  {forward}`TauCeti.InvariantQuotient.isFinite_projection_of_free`: for a free action, the
+  projection is finite étale.
+* {forward}`TauCeti.InvariantQuotient.isPullback_projection_of_free`: for a free action,
+  $`\coprod_g X` is the kernel pair of the projection.
+* {forward}`TauCeti.InvariantQuotient.isColimitFppfYonedaCofork`: for a free action, $`X/G`
+  represents the fppf quotient sheaf of $`X` by $`G`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4, Théorème 4.1.
-* D. Mumford, *Abelian Varieties*, §7, Theorem 1.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4, Théorème 4.1.
+* D. Mumford, _Abelian Varieties_, §7, Theorem 1.
 -/
 
 public section
@@ -78,8 +85,8 @@ variable {X : Scheme.{u}} {G : Type v} [Group G] [Finite G] {σ : G →* Aut X}
 
 include hG
 
-/-- The open cover of `X` by the spectra of the invariant affine opens over which the action is
-free. -/
+/-- The open cover of {lean}`X` by the spectra of the invariant affine opens over which the action
+is free. -/
 private noncomputable def freeCover : X.OpenCover :=
   Scheme.Cover.mkOfCovers {U : InvariantAffineOpens σ //
       letI := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -89,7 +96,7 @@ private noncomputable def freeCover : X.OpenCover :=
       obtain ⟨p, rfl⟩ := U.property.1.range_fromSpec.ge hxU
       exact ⟨⟨U, hU⟩, p, rfl⟩
 
-/-- For a free action, the quotient projection `X ⟶ X/G` is étale. -/
+/-- For a free action, the quotient projection $`X \longrightarrow X/G` is étale. -/
 theorem etale_projection_of_free : Etale (projection σ hσ) := by
   have := HasRingHomProperty.instIsZariskiLocalAtTarget @Etale.{u} (Q := RingHom.Etale)
   refine projection_of_forall_exists hσ (P := @Etale) fun x ↦ ?_
@@ -97,14 +104,14 @@ theorem etale_projection_of_free : Etale (projection σ hσ) := by
   let := Scheme.sectionsMulSemiringAction σ U.property.2
   exact ⟨U, hxU, AffineInvariantQuotient.etale_projection hU⟩
 
-/-- For a free action, the quotient projection `X ⟶ X/G` is finite. -/
+/-- For a free action, the quotient projection $`X \longrightarrow X/G` is finite. -/
 theorem isFinite_projection_of_free : IsFinite (projection σ hσ) := by
   have := etale_projection_of_free hσ hG
   exact (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨inferInstance, inferInstance⟩
 
-/-- **The torsor square of a free quotient.** For a free action, the identity and the automorphism
-`σ g` on the component of `g` exhibit `∐_g X` as the kernel pair `X ×_{X/G} X` of the quotient
-projection. -/
+/-- *The torsor square of a free quotient.* For a free action, the identity and the automorphism
+$`\sigma g` on the component of $`g` exhibit $`\coprod_g X` as the kernel pair $`X \times_{X/G} X`
+of the quotient projection. -/
 theorem isPullback_projection_of_free :
     IsPullback (Sigma.desc fun _ : G ↦ 𝟙 X) (Sigma.desc fun g : G ↦ (σ g).asIso.hom)
       (projection σ hσ) (projection σ hσ) := by
@@ -137,10 +144,10 @@ theorem isPullback_projection_of_free :
   · exact (fromSpec_projection hσ U).symm.trans (Category.id_comp _).symm
   · simp
 
-/-- **The fppf quotient of a free action.** For a free action, under the Yoneda embedding into fppf
-sheaves, the quotient projection `X ⟶ X/G` is the coequalizer of the two maps `∐_g X ⇉ X` given by
-the identity and by `σ g` on the component of `g`. Thus `X/G` represents the fppf quotient sheaf of
-`X` by `G`. -/
+/-- *The fppf quotient of a free action.* For a free action, under the Yoneda embedding into fppf
+sheaves, the quotient projection $`X \longrightarrow X/G` is the coequalizer of the two maps
+$`\coprod_g X \rightrightarrows X` given by the identity and by $`\sigma g` on the component of
+$`g`. Thus $`X/G` represents the fppf quotient sheaf of {lean}`X` by {lean}`G`. -/
 noncomputable def isColimitFppfYonedaCofork :
     IsColimit (Cofork.ofπ (Scheme.fppfTopology.yoneda.map (projection σ hσ))
         (by simp only [← Functor.map_comp, (isPullback_projection_of_free hσ hG).w]) :

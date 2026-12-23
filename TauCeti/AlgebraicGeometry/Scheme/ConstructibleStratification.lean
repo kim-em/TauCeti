@@ -12,57 +12,79 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 public import TauCeti.Topology.Stratification.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constructible stratifications of schemes
 
-For an open subset `U` of a scheme `X`, a *constructible stratification* of `U` is a finite family
-of immersions `Z i ⟶ X` whose images are pairwise disjoint, cover `U`, and are constructible
-subsets of `U` (SGA 4, Exposé IX, §2). Constructible étale sheaves are the sheaves which,
-on every affine open, become locally constant of finite type on the strata of such a
+For an open subset $`U` of a scheme $`X`, a _constructible stratification_ of $`U` is a finite
+family of immersions $`Z i \longrightarrow X` whose images are pairwise disjoint, cover $`U`, and
+are constructible subsets of $`U` (SGA 4, Exposé IX, §2). Constructible étale sheaves are the
+sheaves which, on every affine open, become locally constant of finite type on the strata of such a
 stratification.
 
 This file provides the stratifications themselves and the operations on them needed to show that
 such a condition is stable under pullback and can be checked locally on a quasi-compact
 quasi-separated open:
 
-* `AlgebraicGeometry.Scheme.ConstructibleStratification`: the structure of a constructible
-  stratification of an open `U`.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.single`: the stratification of `U` by the
-  single stratum `U`.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.pullback`: the pullback of a stratification
-  of `U ⊆ X` along `g : Y ⟶ X`, a stratification of `g ⁻¹ᵁ U`.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.restrict`: the restriction of a
-  stratification of `U` to an open `V ≤ U`.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.map`: the image of a stratification under
-  an open immersion.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.range_f_single`, `range_f_pullback`,
-  `range_f_restrict` and `range_f_map`: the images of the strata of these stratifications.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.Factors` and
-  `AlgebraicGeometry.Scheme.ConstructibleStratification.Refines`: a morphism factoring through a
-  stratum, and a stratification each of whose strata factors through a stratum of another one;
-  `restrict_refines` says that restriction refines.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.exists_of_iSup_eq`: stratifications of the
-  members of a finite cover of `U` by retrocompact opens glue to a stratification of `U` each of
-  whose strata factors through a stratum of one of the given stratifications.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.extend`: for opens `W ≤ U` with `W`
-  retrocompact in `U`, the stratification of `U` made of a stratification of `W` together with the
-  reduced closed subscheme on `U \ W`; `range_f_extend_none` and `range_f_extend_some` give the
-  images of its strata.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.existsUnique_mem_range`: every point of `U`
-  lies in exactly one stratum.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.inf`: the common refinement of two
-  stratifications of `U`, whose strata are the fibre products of their strata; `inf_refines_left`,
-  `inf_refines_right` and `Refines.inf` say that it is their greatest common refinement, and
-  `Refines.pullback` says that pullback preserves refinement.
-* `AlgebraicGeometry.Scheme.ConstructibleStratification.toFiniteStratification`: the finite locally
-  closed stratification of `U` by the nonempty images of the strata, which sends `single` to `⊤`,
-  `inf` to `⊓`, `restrict` and `pullback` to `TauCeti.FiniteStratification.comap`, and refinement
-  to the order (`Refines.toFiniteStratification_le`).
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification`: the structure of a constructible
+  stratification of an open $`U`.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.single`: the stratification of $`U`
+  by the single stratum $`U`.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.pullback`: the pullback of a
+  stratification of $`U \subseteq X` along $`g : Y \longrightarrow X`, a stratification of
+  {forward_lean (ns := AlgebraicGeometry.Scheme.ConstructibleStratification)}`g ⁻¹ᵁ U`.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.restrict`: the restriction of a
+  stratification of $`U` to an open $`V \le U`.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.map`: the image of a stratification
+  under an open immersion.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.range_f_single`,
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.range_f_pullback)}`range_f_pullback`,
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.range_f_restrict)}`range_f_restrict`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.range_f_map)}`range_f_map`:
+  the images of the strata of these stratifications.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.Factors` and
+  {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.Refines`: a morphism factoring
+  through a stratum, and a stratification each of whose strata factors through a stratum of another
+  one;
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.restrict_refines)}`restrict_refines`
+  says that restriction refines.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.exists_of_iSup_eq`: stratifications
+  of the members of a finite cover of $`U` by retrocompact opens glue to a stratification of $`U`
+  each of whose strata factors through a stratum of one of the given stratifications.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.extend`: for opens $`W \le U` with
+  $`W` retrocompact in $`U`, the stratification of $`U` made of a stratification of $`W` together
+  with the reduced closed subscheme on $`U \setminus W`;
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.range_f_extend_none)}`range_f_extend_none`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.range_f_extend_some)}`range_f_extend_some`
+  give the images of its strata.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.existsUnique_mem_range`: every
+  point of $`U` lies in exactly one stratum.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.inf`: the common refinement of two
+  stratifications of $`U`, whose strata are the fibre products of their strata;
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.inf_refines_left)}`inf_refines_left`,
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.inf_refines_right)}`inf_refines_right`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.Refines.inf)}`Refines.inf`
+  say that it is their greatest common refinement, and
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.Refines.pullback)}`Refines.pullback`
+  says that pullback preserves refinement.
+* {forward}`AlgebraicGeometry.Scheme.ConstructibleStratification.toFiniteStratification`: the finite
+  locally closed stratification of $`U` by the nonempty images of the strata, which sends
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.single)}`single` to
+  $`\top`, $`\inf` to $`\sqcap`,
+  {forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.restrict)}`restrict` and
+  {forward_lean (ns := AlgebraicGeometry.Scheme.ConstructibleStratification.Refines)}`pullback` to
+  {name}`TauCeti.FiniteStratification.comap`, and refinement to the order
+  ({forward (full := AlgebraicGeometry.Scheme.ConstructibleStratification.Refines.toFiniteStratification_le)}`Refines.toFiniteStratification_le`).
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, Section 59.71, Constructible sheaves.
 -/
 
@@ -76,23 +98,23 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y : Scheme.{u}}
 
-/-- A *constructible stratification* of an open `U` of a scheme `X`: a finite family of immersions
-`f i : Z i ⟶ X` with pairwise disjoint images covering `U`, each image a constructible subset of
-`U`. -/
+/-- A _constructible stratification_ of an open {lean}`U` of a scheme {lean}`X`: a finite family of
+immersions $`f i : Z i \longrightarrow X` with pairwise disjoint images covering {lean}`U`, each
+image a constructible subset of {lean}`U`. -/
 structure ConstructibleStratification (X : Scheme.{u}) (U : X.Opens) where
   /-- The index type of the strata. -/
   ι : Type
   [finite : Finite ι]
   /-- The strata. -/
   Z : ι → Scheme.{u}
-  /-- The immersion of each stratum into `X`. -/
+  /-- The immersion of each stratum into {lean}`X`. -/
   f (i : ι) : Z i ⟶ X
   [isImmersion (i : ι) : IsImmersion (f i)]
   /-- The images of distinct strata are disjoint. -/
   pairwise_disjoint_range : Pairwise fun i j ↦ Disjoint (Set.range (f i)) (Set.range (f j))
-  /-- The images of the strata cover `U`. -/
+  /-- The images of the strata cover {lean}`U`. -/
   iUnion_range : ⋃ i, Set.range (f i) = U
-  /-- The image of each stratum is a constructible subset of `U`. -/
+  /-- The image of each stratum is a constructible subset of {lean}`U`. -/
   isConstructible_range (i : ι) : IsConstructible ((U : Set X) ↓∩ Set.range (f i))
 
 namespace ConstructibleStratification
@@ -104,17 +126,18 @@ variable {U : X.Opens} (S : X.ConstructibleStratification U)
 lemma range_subset (i : S.ι) : Set.range (S.f i) ⊆ U :=
   S.iUnion_range ▸ Set.subset_iUnion (fun i ↦ Set.range (S.f i)) i
 
-/-- A point of `X` lies in some stratum of a stratification of `U` if and only if it lies in `U`. -/
+/-- A point of {lean}`X` lies in some stratum of a stratification of {lean}`U` if and only if it
+lies in {lean}`U`. -/
 lemma exists_mem_range_iff {x : X} : (∃ i, x ∈ Set.range (S.f i)) ↔ x ∈ U := by
   rw [← SetLike.mem_coe, ← S.iUnion_range, Set.mem_iUnion]
 
-/-- Every point of `U` lies in exactly one stratum of a stratification of `U`. -/
+/-- Every point of {lean}`U` lies in exactly one stratum of a stratification of {lean}`U`. -/
 lemma existsUnique_mem_range {x : X} (hx : x ∈ U) : ∃! i, x ∈ Set.range (S.f i) := by
   simpa only [Set.mem_univ, true_and] using pairwiseDisjoint_unique
     (f := fun i ↦ Set.range (S.f i)) (S.pairwise_disjoint_range.set_pairwise Set.univ)
     (by simpa only [Set.mem_univ, Set.iUnion_true, S.iUnion_range, SetLike.mem_coe] using hx)
 
-/-- The stratification of an open `U` by the single stratum `U`. -/
+/-- The stratification of an open {lean}`U` by the single stratum {lean}`U`. -/
 @[expose, simps Z f]
 noncomputable def single (U : X.Opens) : X.ConstructibleStratification U where
   ι := Unit
@@ -125,8 +148,9 @@ noncomputable def single (U : X.Opens) : X.ConstructibleStratification U where
   isConstructible_range _ := by simp only [Opens.range_ι, Subtype.coe_preimage_self,
     IsConstructible.univ]
 
-/-- The pullback of a constructible stratification of `U` along `g : Y ⟶ X`: its strata are the
-fibre products `Z i ×_X Y`, immersed into `Y` by the second projection. -/
+/-- The pullback of a constructible stratification of {lean}`U` along $`g : Y \longrightarrow X`:
+its strata are the fibre products $`Z(i) \times_X Y`, immersed into {lean}`Y` by the second
+projection. -/
 @[expose, simps Z f]
 noncomputable def pullback (g : Y ⟶ X) : Y.ConstructibleStratification (g ⁻¹ᵁ U) where
   ι := S.ι
@@ -147,8 +171,8 @@ noncomputable def pullback (g : Y ⟶ X) : Y.ConstructibleStratification (g ⁻�
     rw [heq]
     exact (g ∣_ U).isConstructible_preimage (S.isConstructible_range i)
 
-/-- The restriction of a constructible stratification of `U` to an open `V ≤ U`: its strata are
-the fibre products `Z i ×_X V`. -/
+/-- The restriction of a constructible stratification of {lean}`U` to an open $`V \le U`: its strata
+are the fibre products $`Z(i) \times_X V`. -/
 @[expose, simps Z f]
 noncomputable def restrict {V : X.Opens} (hVU : V ≤ U) : X.ConstructibleStratification V where
   ι := S.ι
@@ -167,8 +191,9 @@ noncomputable def restrict {V : X.Opens} (hVU : V ≤ U) : X.ConstructibleStrati
     simp only [Set.mem_preimage, Pullback.range_fst_comp, Opens.range_ι, Set.mem_inter_iff,
       x.property, and_true]
 
-/-- The image of a constructible stratification of an open `W` of `Y` under an open immersion
-`j : Y ⟶ X`: the same strata, immersed into `X` through `j`, stratify `j ''ᵁ W`. -/
+/-- The image of a constructible stratification of an open {lean}`W` of {lean}`Y` under an open
+immersion $`j : Y \longrightarrow X`: the same strata, immersed into {lean}`X` through {lean}`j`,
+stratify {lean}`j ''ᵁ W`. -/
 @[expose, simps Z f]
 noncomputable def map {W : Y.Opens} (S : Y.ConstructibleStratification W) (j : Y ⟶ X)
     [IsOpenImmersion j] : X.ConstructibleStratification (j ''ᵁ W) where
@@ -195,29 +220,32 @@ noncomputable def map {W : Y.Opens} (S : Y.ConstructibleStratification W) (j : Y
 
 /-! ### Images of the strata -/
 
-/-- The single stratum of `single U` has image `U`. -/
+/-- The single stratum of {lean}`single U` has image {lean}`U`. -/
 lemma range_f_single (U : X.Opens) (i : (single U).ι) : Set.range ((single U).f i) = U :=
   U.range_ι
 
-/-- The strata of `S.pullback g` have the preimages under `g` of the strata of `S` as images. -/
+/-- The strata of {lean}`S.pullback g` have the preimages under {lean}`g` of the strata of {lean}`S`
+as images. -/
 lemma range_f_pullback (g : Y ⟶ X) (i : S.ι) :
     Set.range ((S.pullback g).f i) = g ⁻¹' Set.range (S.f i) :=
   Pullback.range_snd (S.f i) g
 
-/-- The strata of `S.restrict hVU` have the traces on `V` of the strata of `S` as images. -/
+/-- The strata of {lean}`S.restrict hVU` have the traces on {lean}`V` of the strata of {lean}`S` as
+images. -/
 lemma range_f_restrict {V : X.Opens} (hVU : V ≤ U) (i : S.ι) :
     Set.range ((S.restrict hVU).f i) = Set.range (S.f i) ∩ V :=
   (Pullback.range_fst_comp (S.f i) V.ι).trans (congrArg _ V.range_ι)
 
-/-- The strata of `S.map j` have the images under `j` of the strata of `S` as images. -/
+/-- The strata of {lean}`S.map j` have the images under {lean}`j` of the strata of {lean}`S` as
+images. -/
 lemma range_f_map {W : Y.Opens} (S : Y.ConstructibleStratification W) (j : Y ⟶ X)
     [IsOpenImmersion j] (i : S.ι) : Set.range ((S.map j).f i) = j '' Set.range (S.f i) :=
   Set.range_comp (⇑j) (⇑(S.f i))
 
 /-! ### Refinement -/
 
-/-- A morphism `g : Z ⟶ X` *factors through* a constructible stratification `S` when it factors
-through the immersion of one of its strata. -/
+/-- A morphism $`g : Z \longrightarrow X` _factors through_ a constructible stratification {lean}`S`
+when it factors through the immersion of one of its strata. -/
 def Factors {Z : Scheme.{u}} (g : Z ⟶ X) : Prop :=
   ∃ (i : S.ι) (h : Z ⟶ S.Z i), h ≫ S.f i = g
 
@@ -226,8 +254,8 @@ lemma factors_iff {Z : Scheme.{u}} {g : Z ⟶ X} :
     S.Factors g ↔ ∃ (i : S.ι) (h : Z ⟶ S.Z i), h ≫ S.f i = g :=
   Iff.rfl
 
-/-- A constructible stratification `T` of `V` *refines* a constructible stratification `S` of `U`
-when every stratum of `T` factors through a stratum of `S`. -/
+/-- A constructible stratification {lean}`T` of {lean}`V` _refines_ a constructible stratification
+{lean}`S` of {lean}`U` when every stratum of {lean}`T` factors through a stratum of {lean}`S`. -/
 def Refines {V : X.Opens} (T : X.ConstructibleStratification V)
     (S : X.ConstructibleStratification U) : Prop :=
   ∀ j, S.Factors (T.f j)
@@ -237,11 +265,11 @@ lemma refines_iff {V : X.Opens} {T : X.ConstructibleStratification V} :
     T.Refines S ↔ ∀ j, S.Factors (T.f j) :=
   Iff.rfl
 
-/-- The restriction of `S` to an open `V ≤ U` refines `S`. -/
+/-- The restriction of {lean}`S` to an open $`V \le U` refines {lean}`S`. -/
 lemma restrict_refines {V : X.Opens} (hVU : V ≤ U) : (S.restrict hVU).Refines S :=
   fun i ↦ ⟨i, Limits.pullback.fst _ _, rfl⟩
 
-/-- The pullback along `g` of a refinement is a refinement of the pullback. -/
+/-- The pullback along {lean}`g` of a refinement is a refinement of the pullback. -/
 lemma Refines.pullback {V : X.Opens} {T : X.ConstructibleStratification V} (h : T.Refines S)
     (g : Y ⟶ X) : (T.pullback g).Refines (S.pullback g) := by
   intro j
@@ -251,8 +279,9 @@ lemma Refines.pullback {V : X.Opens} {T : X.ConstructibleStratification V} (h : 
 
 /-! ### Common refinement -/
 
-/-- The common refinement of two constructible stratifications of `U`: its strata are the fibre
-products over `X` of the strata of the two, whose images are the intersections of their images. -/
+/-- The common refinement of two constructible stratifications of {lean}`U`: its strata are the
+fibre products over {lean}`X` of the strata of the two, whose images are the intersections of their
+images. -/
 @[expose, simps Z f]
 noncomputable def inf (T : X.ConstructibleStratification U) : X.ConstructibleStratification U where
   ι := S.ι × T.ι
@@ -274,12 +303,13 @@ noncomputable def inf (T : X.ConstructibleStratification U) : X.ConstructibleStr
     simp only [Pullback.range_fst_comp, Set.preimage_inter]
     exact (S.isConstructible_range p.1).inter (T.isConstructible_range p.2)
 
-/-- The strata of the common refinement also map to `X` through the strata of `T`. -/
+/-- The strata of the common refinement also map to {lean}`X` through the strata of {lean}`T`. -/
 lemma inf_f_eq_snd (T : X.ConstructibleStratification U) (p : S.ι × T.ι) :
     (S.inf T).f p = Limits.pullback.snd _ _ ≫ T.f p.2 :=
   Limits.pullback.condition
 
-/-- The strata of `S.inf T` have the intersections of the strata of `S` and `T` as images. -/
+/-- The strata of {lean}`S.inf T` have the intersections of the strata of {lean}`S` and {lean}`T` as
+images. -/
 lemma range_f_inf (T : X.ConstructibleStratification U) (p : S.ι × T.ι) :
     Set.range ((S.inf T).f p) = Set.range (S.f p.1) ∩ Set.range (T.f p.2) :=
   Pullback.range_fst_comp _ _
@@ -290,7 +320,7 @@ lemma inf_refines_left (T : X.ConstructibleStratification U) : (S.inf T).Refines
 lemma inf_refines_right (T : X.ConstructibleStratification U) : (S.inf T).Refines T :=
   fun p ↦ ⟨p.2, Limits.pullback.snd _ _, (S.inf_f_eq_snd T p).symm⟩
 
-/-- A stratification refining both `S` and `T` refines their common refinement. -/
+/-- A stratification refining both {lean}`S` and {lean}`T` refines their common refinement. -/
 lemma Refines.inf {V : X.Opens} {T : X.ConstructibleStratification U}
     {R : X.ConstructibleStratification V} (hS : R.Refines S) (hT : R.Refines T) :
     R.Refines (S.inf T) := by
@@ -302,8 +332,8 @@ lemma Refines.inf {V : X.Opens} {T : X.ConstructibleStratification U}
 
 /-! ### The stratification by the images of the strata -/
 
-/-- The finite locally closed stratification of `U` whose strata are the nonempty images of the
-strata of `S`. -/
+/-- The finite locally closed stratification of {lean}`U` whose strata are the nonempty images of
+the strata of {lean}`S`. -/
 noncomputable def toFiniteStratification : TauCeti.FiniteStratification U :=
   TauCeti.FiniteStratification.ofErase
     (Set.finite_range fun i ↦ U.ι ⁻¹' Set.range (S.f i)).toFinset
@@ -318,13 +348,14 @@ noncomputable def toFiniteStratification : TauCeti.FiniteStratification U :=
       simp only [Set.Finite.mem_toFinset, Set.forall_mem_range]
       exact fun i ↦ (S.f i).isLocallyClosed_range.preimage U.ι.continuous)
 
-/-- The strata of `S.toFiniteStratification` are the nonempty images of the strata of `S`. -/
+/-- The strata of {lean}`S.toFiniteStratification` are the nonempty images of the strata of
+{lean}`S`. -/
 @[simp]
 lemma mem_toFiniteStratification_parts {s : Set U} :
     s ∈ S.toFiniteStratification.parts ↔ s.Nonempty ∧ ∃ i, U.ι ⁻¹' Set.range (S.f i) = s := by
   simp [toFiniteStratification]
 
-/-- A refinement gives a finer stratification of `U` by the images of the strata. -/
+/-- A refinement gives a finer stratification of {lean}`U` by the images of the strata. -/
 lemma Refines.toFiniteStratification_le {T : X.ConstructibleStratification U} (h : T.Refines S) :
     T.toFiniteStratification ≤ S.toFiniteStratification := by
   refine TauCeti.FiniteStratification.le_def.2 fun s hs ↦ ?_
@@ -336,7 +367,8 @@ lemma Refines.toFiniteStratification_le {T : X.ConstructibleStratification U} (h
   exact ⟨_, S.mem_toFiniteStratification_parts.2 ⟨hs.mono (Set.preimage_mono hji), i, rfl⟩,
     Set.preimage_mono hji⟩
 
-/-- The images of the strata of `single U` form the single-stratum stratification of `U`. -/
+/-- The images of the strata of {lean}`single U` form the single-stratum stratification of
+{lean}`U`. -/
 @[simp]
 lemma toFiniteStratification_single (U : X.Opens) : (single U).toFiniteStratification = ⊤ := by
   ext s
@@ -349,7 +381,7 @@ lemma toFiniteStratification_single (U : X.Opens) : (single U).toFiniteStratific
     exact ⟨⟨x, trivial⟩, (), Set.eq_univ_of_forall fun y ↦ y.property⟩
 
 /-- The images of the strata of the common refinement form the common refinement of the
-stratifications of `U` by the images of the strata. -/
+stratifications of {lean}`U` by the images of the strata. -/
 @[simp]
 lemma toFiniteStratification_inf (T : X.ConstructibleStratification U) :
     (S.inf T).toFiniteStratification = S.toFiniteStratification ⊓ T.toFiniteStratification := by
@@ -363,9 +395,10 @@ lemma toFiniteStratification_inf (T : X.ConstructibleStratification U) :
   · rintro ⟨hs, _, ⟨-, i, rfl⟩, _, ⟨-, j, rfl⟩, rfl⟩
     exact ⟨hs, (i, j), by rw [S.range_f_inf T (i, j), Set.preimage_inter]⟩
 
-/-- If the images of the strata of a stratification `T` of an open `V` of `Y` are the preimages
-under a morphism `φ : V ⟶ U` of the images of the strata of `S`, then the stratification of `V` by
-the images of the strata of `T` is the pullback along `φ` of that of `S`. -/
+/-- If the images of the strata of a stratification {lean}`T` of an open {lean}`V` of {lean}`Y` are
+the preimages under a morphism $`\varphi : V \longrightarrow U` of the images of the strata of
+{lean}`S`, then the stratification of {lean}`V` by the images of the strata of {lean}`T` is the
+pullback along {lean}`φ` of that of {lean}`S`. -/
 lemma toFiniteStratification_eq_comap {V : Y.Opens} (T : Y.ConstructibleStratification V)
     (φ : (V : Scheme) ⟶ U)
     (h : Set.range (fun j ↦ V.ι ⁻¹' Set.range (T.f j)) =
@@ -382,8 +415,8 @@ lemma toFiniteStratification_eq_comap {V : Y.Opens} (T : Y.ConstructibleStratifi
   · rintro ⟨hs, _, ⟨-, i, rfl⟩, rfl⟩
     exact ⟨hs, h.superset ⟨i, rfl⟩⟩
 
-/-- The images of the strata of the restriction to `V` form the pullback of the stratification of
-`U` by the images of the strata along the inclusion of `V` in `U`. -/
+/-- The images of the strata of the restriction to {lean}`V` form the pullback of the stratification
+of {lean}`U` by the images of the strata along the inclusion of {lean}`V` in {lean}`U`. -/
 @[simp]
 lemma toFiniteStratification_restrict {V : X.Opens} (hVU : V ≤ U) :
     (S.restrict hVU).toFiniteStratification =
@@ -396,8 +429,8 @@ lemma toFiniteStratification_restrict {V : X.Opens} (hVU : V ≤ U) :
     exact and_iff_left x.property
   exact S.toFiniteStratification_eq_comap _ _ (congrArg Set.range (funext h))
 
-/-- The images of the strata of the pullback along `g` form the pullback of the stratification of
-`U` by the images of the strata along `g`. -/
+/-- The images of the strata of the pullback along {lean}`g` form the pullback of the stratification
+of {lean}`U` by the images of the strata along {lean}`g`. -/
 @[simp]
 lemma toFiniteStratification_pullback (g : Y ⟶ X) :
     (S.pullback g).toFiniteStratification =
@@ -413,19 +446,20 @@ section Glue
 
 /-! ### Gluing along a finite enumerated cover
 
-For opens `V m` indexed by `Fin n` with stratifications `S m`, the glued strata are the parts of
-the strata of `S m` lying outside the earlier members `V l`, `l < m`, with their reduced closed
-subscheme structures. -/
+For opens $`V(m)` indexed by {forward_lean}`Fin n` with stratifications $`S(m)`, the glued strata
+are the parts of the strata of $`S(m)` lying outside the earlier members $`V(l)`, $`l < m`, with
+their reduced closed subscheme structures. -/
 
 variable {n : ℕ} {V : Fin n → X.Opens} (S : ∀ m, X.ConstructibleStratification (V m))
 
-/-- The union of the members of the cover preceding the `m`-th. -/
+/-- The union of the members of the cover preceding the {lean}`m`-th. -/
 private def before (V : Fin n → X.Opens) (m : Fin n) : Set X := ⋃ l < m, (V l : Set X)
 
 private lemma isOpen_before (m : Fin n) : IsOpen (before V m) :=
   isOpen_iUnion fun l ↦ isOpen_iUnion fun _ ↦ (V l).isOpen
 
-/-- The immersion into `X` of the reduced closed subscheme of the stratum `(S m).Z i` lying
+/-- The immersion into {lean}`X` of the reduced closed subscheme of the stratum
+{name (full := AlgebraicGeometry.Scheme.ConstructibleStratification.Z)}`Z` $`i` of $`S(m)` lying
 outside the earlier members of the cover. -/
 private noncomputable def glueι (p : Σ m, (S m).ι) :
     (IdealSheafData.vanishingIdeal
@@ -454,7 +488,7 @@ private lemma pairwise_disjoint_range_glueι :
   · exact Set.disjoint_left.mpr fun x hx hx' ↦
       hx.2 (Set.mem_iUnion₂.mpr ⟨m', hm, (S m').range_subset i' hx'.1⟩)
 
-/-- A point of `U` lies in a stratum over the first member of the cover containing it. -/
+/-- A point of {lean}`U` lies in a stratum over the first member of the cover containing it. -/
 private lemma iUnion_range_glueι (hVU : ⨆ m, V m = U) :
     ⋃ p, Set.range (glueι S p) = U := by
   refine subset_antisymm (Set.iUnion_subset fun p ↦ ?_) fun x hx ↦ ?_
@@ -471,9 +505,9 @@ private lemma iUnion_range_glueι (hVU : ⨆ m, V m = U) :
     obtain ⟨l, hl, hxl⟩ := Set.mem_iUnion₂.mp hxW
     exact hmin l hxl hl
 
-/-- The trace on `U` of each glued stratum is constructible: the trace of the stratum of `S m` is
-the image of a constructible subset of the retrocompact open `V m`, and the trace of the earlier
-members is a finite union of retrocompact opens. -/
+/-- The trace on {lean}`U` of each glued stratum is constructible: the trace of the stratum of
+$`S(m)` is the image of a constructible subset of the retrocompact open $`V(m)`, and the trace of
+the earlier members is a finite union of retrocompact opens. -/
 private lemma isConstructible_range_glueι (hVU : ⨆ m, V m = U)
     (hV : ∀ m, IsRetrocompact ((U : Set X) ↓∩ (V m : Set X))) (p : Σ m, (S m).ι) :
     IsConstructible ((U : Set X) ↓∩ Set.range (glueι S p)) := by
@@ -500,10 +534,11 @@ section Extend
 
 variable {W : X.Opens}
 
-/-- **Adding a closed stratum.** For opens `W ≤ U` such that the trace of `W` on `U` is
-retrocompact, a constructible stratification `T` of `W` extends to a constructible stratification
-of `U` whose strata are those of `T` (indexed by `some i`) together with the reduced closed
-subscheme on `U \ W` (indexed by `none`, immersed by `U.ι.sdiffι W`). -/
+/-- *Adding a closed stratum.* For opens $`W \le U` such that the trace of {lean}`W` on {lean}`U` is
+retrocompact, a constructible stratification {lean}`T` of {lean}`W` extends to a constructible
+stratification of {lean}`U` whose strata are those of {lean}`T` (indexed by {forward_lean}`some i`)
+together with the reduced closed subscheme on $`U \setminus W` (indexed by {name}`none`, immersed by
+{lean}`U.ι.sdiffι W`). -/
 @[expose]
 noncomputable def extend (T : X.ConstructibleStratification W) (hWU : W ≤ U)
     (hW : IsRetrocompact ((U : Set X) ↓∩ (W : Set X))) : X.ConstructibleStratification U where
@@ -562,20 +597,21 @@ lemma extend_f_none : (T.extend hWU hW).f none = U.ι.sdiffι W := rfl
 @[simp]
 lemma extend_f_some (i : T.ι) : (T.extend hWU hW).f (some i) = T.f i := rfl
 
-/-- The new stratum of `T.extend hWU hW` has image `U \ W`. -/
+/-- The new stratum of {lean}`T.extend hWU hW` has image $`U \setminus W`. -/
 lemma range_f_extend_none : Set.range ((T.extend hWU hW).f none) = (U : Set X) \ W :=
   (Hom.range_sdiffι U.ι W).trans (congrArg (· \ _) U.range_ι)
 
-/-- The strata of `T.extend hWU hW` indexed by `some i` have the images of the strata of `T`. -/
+/-- The strata of {lean}`T.extend hWU hW` indexed by {lean}`some i` have the images of the strata of
+{lean}`T`. -/
 lemma range_f_extend_some (i : T.ι) :
     Set.range ((T.extend hWU hW).f (some i)) = Set.range (T.f i) :=
   rfl
 
 end Extend
 
-/-- Constructible stratifications of the members `V k` of a finite cover of `U` by opens whose
-traces on `U` are retrocompact glue to a constructible stratification of `U`, each of whose strata
-factors through a stratum of one of the given stratifications. -/
+/-- Constructible stratifications of the members $`V(k)` of a finite cover of {lean}`U` by opens
+whose traces on {lean}`U` are retrocompact glue to a constructible stratification of {lean}`U`, each
+of whose strata factors through a stratum of one of the given stratifications. -/
 theorem exists_of_iSup_eq {κ : Type*} [Finite κ] {V : κ → X.Opens} (hVU : ⨆ k, V k = U)
     (hV : ∀ k, IsRetrocompact ((U : Set X) ↓∩ (V k : Set X)))
     (S : ∀ k, X.ConstructibleStratification (V k)) :

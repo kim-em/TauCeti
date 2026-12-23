@@ -9,58 +9,73 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Integral
 public import TauCeti.Algebra.Coalgebra.Comodule.LinearlyReductive
 import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.StableIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The affine quotient `X // G` of an affine scheme by an affine group action
+# The affine quotient $`X // G` of an affine scheme by an affine group action
 
-Let `H` be a commutative `R`-bialgebra and `A` a commutative `H`-comodule algebra, so that the
-affine monoid scheme `G = Spec H` acts on `X = Spec A` on the right. The **affine quotient**
-`X // G = Spec A^{co H}` is the spectrum of the coinvariants `TauCeti.ComoduleAlgebra.coinvariants`,
-with quotient morphism `X ⟶ X // G` induced by the inclusion of the invariant functions.
+Let $`H` be a commutative $`R`-bialgebra and $`A` a commutative $`H`-comodule algebra, so that the
+affine monoid scheme $`G = \operatorname{Spec} H` acts on $`X = \operatorname{Spec} A` on the right.
+The *affine quotient* $`X // G = \operatorname{Spec} A^{co H}` is the spectrum of the coinvariants
+{name}`TauCeti.ComoduleAlgebra.coinvariants`, with quotient morphism $`X \longrightarrow X // G`
+induced by the inclusion of the invariant functions.
 
 The quotient morphism is invariant: it has the same composite with the action
-`Spec (A ⊗[R] H) ⟶ X` and with the projection `Spec (A ⊗[R] H) ⟶ X`
-(`TauCeti.ComoduleAlgebra.AffineQuotient.act_projection`). Every invariant morphism from `X` to
-an affine scheme factors uniquely through it
-(`TauCeti.ComoduleAlgebra.AffineQuotient.existsUnique_desc`): `X // G` is a categorical quotient
-in affine schemes. No hypothesis on `G` is needed for this.
+$`\operatorname{Spec} (A \otimes_{R} H) \longrightarrow X` and with the projection
+$`\operatorname{Spec} (A \otimes_{R} H) \longrightarrow X`
+({forward}`TauCeti.ComoduleAlgebra.AffineQuotient.act_projection`). Every invariant morphism from
+$`X` to an affine scheme factors uniquely through it
+({forward}`TauCeti.ComoduleAlgebra.AffineQuotient.existsUnique_desc`): $`X // G` is a categorical
+quotient in affine schemes. No hypothesis on $`G` is needed for this.
 
-For a reductive group over a field `k` and `A` finitely generated over `k`, `X // G` is the
-geometric-invariant-theory quotient of Seshadri. Its finite generation over `k` (which needs `A`
-finitely generated over `k`), the description of its geometric points by closed orbits, and the
-universal property for non-affine targets use reductivity and are not proved here. For `H`
-linearly reductive over a field `k` and `A` finitely generated over `k`, finite generation of
-`A^{co H}` over `k` is `TauCeti.ComoduleAlgebra.finiteType_coinvariants`. For `H` linearly
-reductive over a field, the projection is surjective
-(`TauCeti.ComoduleAlgebra.AffineQuotient.surjective_projection_of_isLinearlyReductive`); the
-images of closed stable subsets and the lifting of algebraically closed points are in
-`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.StableIdeal`.
+For a reductive group over a field $`k` and $`A` finitely generated over $`k`, $`X // G` is the
+geometric-invariant-theory quotient of Seshadri. Its finite generation over $`k` (which needs $`A`
+finitely generated over $`k`), the description of its geometric points by closed orbits, and the
+universal property for non-affine targets use reductivity and are not proved here. For $`H` linearly
+reductive over a field $`k` and $`A` finitely generated over $`k`, finite generation of $`A^{co H}`
+over $`k` is {name}`TauCeti.ComoduleAlgebra.finiteType_coinvariants`. For $`H` linearly reductive
+over a field, the projection is surjective
+({forward}`TauCeti.ComoduleAlgebra.AffineQuotient.surjective_projection_of_isLinearlyReductive`);
+the images of closed stable subsets and the lifting of algebraically closed points are in
+{module}`TauCeti.Algebra.Bialgebra.ComoduleAlgebra.StableIdeal`.
 
-The construction and the proof of the universal property follow the affine invariant quotient of
-a ring by a monoid action, `TauCeti.AffineInvariantQuotient` in
-`TauCeti.AlgebraicGeometry.Quotient.Affine` (its `quotient`, `projection`, `desc` and
-`existsUnique_desc`), with the fixed subring replaced by the coinvariants of a coaction.
+The construction and the proof of the universal property follow the affine invariant quotient of a
+ring by a monoid action,
+{name (scope := "TauCeti.AlgebraicGeometry.Quotient.Affine")}`TauCeti.AffineInvariantQuotient` in
+{module -checked}`TauCeti.AlgebraicGeometry.Quotient.Affine` (its
+{forward (full := TauCeti.ComoduleAlgebra.AffineQuotient.quotient)}`quotient`,
+{forward (full := TauCeti.ComoduleAlgebra.AffineQuotient.projection)}`projection`,
+{forward (full := TauCeti.ComoduleAlgebra.AffineQuotient.desc)}`desc` and
+{forward (full := TauCeti.ComoduleAlgebra.AffineQuotient.existsUnique_desc)}`existsUnique_desc`),
+with the fixed subring replaced by the coinvariants of a coaction.
 
 ## Main declarations
 
-* `TauCeti.ComoduleAlgebra.AffineQuotient.quotient`: the affine quotient `Spec A^{co H}`.
-* `TauCeti.ComoduleAlgebra.AffineQuotient.projection`: the quotient morphism.
-* `TauCeti.ComoduleAlgebra.AffineQuotient.act_projection`: the quotient morphism is invariant.
-* `TauCeti.ComoduleAlgebra.AffineQuotient.desc`: descent of an invariant morphism to an affine
-  target.
-* `TauCeti.ComoduleAlgebra.AffineQuotient.existsUnique_desc`: the affine-target universal
+* {forward}`TauCeti.ComoduleAlgebra.AffineQuotient.quotient`: the affine quotient
+  $`\operatorname{Spec} A^{co H}`.
+* {forward}`TauCeti.ComoduleAlgebra.AffineQuotient.projection`: the quotient morphism.
+* {forward}`TauCeti.ComoduleAlgebra.AffineQuotient.act_projection`: the quotient morphism is
+  invariant.
+* {forward}`TauCeti.ComoduleAlgebra.AffineQuotient.desc`: descent of an invariant morphism to an
+  affine target.
+* {forward}`TauCeti.ComoduleAlgebra.AffineQuotient.existsUnique_desc`: the affine-target universal
   property.
 
 For a finite locally free group scheme, the projection is integral and surjective
-(`isIntegralHom_projection`, `surjective_projection`), including for non-free actions.
-It is finite when `A` is of finite type over the coinvariants (`isFinite_projection`), in
-particular when `A` is of finite type over `R` (`isFinite_projection_of_finiteType`).
+({forward (full := TauCeti.ComoduleAlgebra.AffineQuotient.isIntegralHom_projection)}`isIntegralHom_projection`,
+{forward (full := TauCeti.ComoduleAlgebra.AffineQuotient.surjective_projection)}`surjective_projection`),
+including for non-free actions. It is finite when $`A` is of finite type over the coinvariants
+({forward (full := TauCeti.ComoduleAlgebra.AffineQuotient.isFinite_projection)}`isFinite_projection`),
+in particular when $`A` is of finite type over $`R`
+({forward (full := TauCeti.ComoduleAlgebra.AffineQuotient.isFinite_projection_of_finiteType)}`isFinite_projection_of_finiteType`).
 
 ## References
 
-* C. S. Seshadri, *Geometric reductivity over arbitrary base*, Adv. Math. **26** (1977), 225–274,
+* C. S. Seshadri, _Geometric reductivity over arbitrary base_, Adv. Math. *26* (1977), 225–274,
   Theorem 3.
-* D. Mumford, J. Fogarty, F. Kirwan, *Geometric Invariant Theory*, third edition, Springer (1994),
+* D. Mumford, J. Fogarty, F. Kirwan, _Geometric Invariant Theory_, third edition, Springer (1994),
   Chapter 0, §2 and Chapter 1, §2.
 * G. Böckle, M. Harris, C. Khare, J. A. Thorne, arXiv:1609.03491v2, §3 (the paragraph before
   Proposition 3.2, and Proposition 3.2).
@@ -78,21 +93,24 @@ universe u
 variable (R : Type*) (H A : Type u) [CommRing R] [CommRing H] [Bialgebra R H]
   [CommRing A] [Algebra R A] [ComoduleAlgebra R H A]
 
-/-- The **affine quotient** `X // G = Spec A^{co H}` of `X = Spec A` by the action of
-`G = Spec H`: the spectrum of the coinvariants. -/
+/-- The *affine quotient* $`X // G = \operatorname{Spec} A^{co H}` of $`X = \operatorname{Spec} A`
+by the action of $`G = \operatorname{Spec} H`: the spectrum of the coinvariants. -/
 noncomputable abbrev quotient : Scheme.{u} :=
   Spec (CommRingCat.of (coinvariants R H A))
 
-/-- The quotient morphism `X ⟶ X // G`, induced by the inclusion of the invariant functions. -/
+/-- The quotient morphism $`X \longrightarrow X // G`, induced by the inclusion of the invariant
+functions. -/
 noncomputable def projection : Spec (CommRingCat.of A) ⟶ quotient R H A :=
   Spec.algebraMap (coinvariants R H A) A
 
 /-- The defining equation for the quotient morphism. -/
 theorem projection_def : projection R H A = Spec.algebraMap (coinvariants R H A) A := (rfl)
 
-/-- **The quotient morphism is invariant**: composing it with the action
-`Spec (coact) : Spec (A ⊗[R] H) ⟶ X` or with the projection
-`Spec (a ↦ a ⊗ 1) : Spec (A ⊗[R] H) ⟶ X` gives the same morphism. -/
+/-- *The quotient morphism is invariant*: composing it with the action
+$`\operatorname{Spec}(\operatorname{coact}) : \operatorname{Spec}(A \otimes_{R} H) \longrightarrow X`
+or with the projection
+$`\operatorname{Spec} (a \mapsto a \otimes 1) : \operatorname{Spec} (A \otimes_{R} H) \longrightarrow X`
+gives the same morphism. -/
 @[reassoc]
 theorem act_projection :
     Spec.map (CommRingCat.ofHom (coactAlgHom R H A).toRingHom) ≫ projection R H A =
@@ -124,7 +142,7 @@ private theorem preimage_mem_coinvariants {Y : Scheme.{u}} [IsAffine Y]
   rw [mem_coinvariants]
   simpa using ha
 
-/-- **Descent of an invariant morphism to an affine target** through the affine quotient. -/
+/-- *Descent of an invariant morphism to an affine target* through the affine quotient. -/
 noncomputable def desc {Y : Scheme.{u}} [IsAffine Y] (f : Spec (CommRingCat.of A) ⟶ Y)
     (hf : Spec.map (CommRingCat.ofHom (coactAlgHom R H A).toRingHom) ≫ f =
       Spec.map (CommRingCat.ofHom
@@ -162,7 +180,7 @@ theorem hom_ext {Y : Scheme.{u}} [IsAffine Y] {f g : quotient R H A ⟶ Y}
     Subtype.val_injective ⊤ (isAffineOpen_top Y) (by simp) (by simp)
   exact hfg
 
-/-- **The affine quotient is a categorical quotient in affine schemes**: every invariant morphism
+/-- *The affine quotient is a categorical quotient in affine schemes*: every invariant morphism
 to an affine scheme factors uniquely through the quotient morphism. -/
 theorem existsUnique_desc {Y : Scheme.{u}} [IsAffine Y] (f : Spec (CommRingCat.of A) ⟶ Y)
     (hf : Spec.map (CommRingCat.ofHom (coactAlgHom R H A).toRingHom) ≫ f =
@@ -201,7 +219,7 @@ instance surjective_projection : Surjective (projection R H A) := by
   exact ⟨Algebra.IsIntegral.comap_surjective _ _⟩
 
 /-- For a finite locally free group scheme, the projection to the affine quotient is finite
-when `A` is of finite type over the coinvariants. -/
+when {lean}`A` is of finite type over the coinvariants. -/
 theorem isFinite_projection [Algebra.FiniteType (coinvariants R H A) A] :
     IsFinite (projection R H A) := by
   let := isIntegral_coinvariants (R := R) (H := H) (A := A)
@@ -224,8 +242,8 @@ universe v
 variable {k : Type v} [Field k] {H A : Type u} [CommRing H] [Bialgebra k H]
   [CommRing A] [Algebra k A] [ComoduleAlgebra k H A]
 
-/-- **The affine quotient by a linearly reductive group is surjective**: every point of
-`X // G` lifts to `X`, without a freeness or finiteness hypothesis. -/
+/-- *The affine quotient by a linearly reductive group is surjective*: every point of
+$`X // G` lifts to $`X`, without a freeness or finiteness hypothesis. -/
 theorem surjective_projection_of_isLinearlyReductive
     (hH : Coalgebra.IsLinearlyReductive.{v, u, v} k H) : Surjective (projection k H A) := by
   rw [projection_def]

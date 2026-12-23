@@ -9,42 +9,47 @@ public import TauCeti.AlgebraicGeometry.Modules.Tilde.Hartogs
 public import TauCeti.RingTheory.Etale.Normal
 import TauCeti.RingTheory.Localization.Integral
 import Mathlib.RingTheory.LocalProperties.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normality from the Hartogs property
 
-Let `W` be an open subset of `Spec B` such that every section of `Spec B` over `W` comes from a
-unique element of `B`, and such that `B_q` is integrally closed at every point `q` of `W`. Then `B`
-is integrally closed in each localization `E` of `B` at nonzerodivisors. Indeed, an
-element `x / t` of `E` which is integral over `B` lies in `B_q` for every `q ∈ W`, these local
-fractions glue to a section of `Spec B` over `W`, and the element `c` of `B` restricting to this
-section satisfies `c t = x`, because `c t - x` vanishes at every point of `W`.
+Let $`W` be an open subset of $`\operatorname{Spec} B` such that every section of
+$`\operatorname{Spec} B` over $`W` comes from a unique element of $`B`, and such that $`B_q` is
+integrally closed at every point $`q` of $`W`. Then $`B` is integrally closed in each localization
+$`E` of $`B` at nonzerodivisors. Indeed, an element $`x / t` of $`E` which is integral over $`B`
+lies in $`B_q` for every $`q \in W`, these local fractions glue to a section of
+$`\operatorname{Spec} B` over $`W`, and the element $`c` of $`B` restricting to this section
+satisfies $`c t = x`, because $`c t - x` vanishes at every point of $`W`.
 
 Combined with the normality of a ring integrally closed in a reduced Artinian ring
-(`IsIntegrallyClosedIn.isDomain_localization_atPrime`), this gives normality of a finite
-torsion-free algebra `B` over an integrally closed domain `A` which is étale over `A` at the points
-of `W`: the generic fibre of `B` over `A` is a reduced Artinian localization of `B`.
+({name}`IsIntegrallyClosedIn.isDomain_localization_atPrime`), this gives normality of a finite
+torsion-free algebra $`B` over an integrally closed domain $`A` which is étale over $`A` at the
+points of $`W`: the generic fibre of $`B` over $`A` is a reduced Artinian localization of $`B`.
 
-The typical `W` is the preimage in `Spec B` of the punctured spectrum of a local ring `A`. For a
-finite étale cover `V` of the punctured spectrum of a Noetherian local ring of depth at least two,
-`V` is the restriction of the spectrum of `B = Γ(V, 𝒪_V)`
-(`TauCeti.IsLocalRing.isPullback_puncturedSpectrum_toSpecΓ`), so restriction of sections of
-`Spec B` to this preimage is bijective. If moreover `A` is an integrally closed domain and `B` is
-finite and torsion free over `A` and étale over `A` at every prime not lying over the maximal ideal,
-the étale form shows that `B` is normal. This is the
-normality of `Γ(V, 𝒪_V)` in Stacks, Lemma 58.20.3 (0BM9), where it follows from the normality of
-`V`.
+The typical $`W` is the preimage in $`\operatorname{Spec} B` of the punctured spectrum of a local
+ring $`A`. For a finite étale cover $`V` of the punctured spectrum of a Noetherian local ring of
+depth at least two, $`V` is the restriction of the spectrum of $`B = \Gamma(V, \mathcal{O}_V)`
+({name (scope := "TauCeti.AlgebraicGeometry.PuncturedSpectrum.Sections")}`TauCeti.IsLocalRing.isPullback_puncturedSpectrum_toSpecΓ`),
+so restriction of sections of $`\operatorname{Spec} B` to this preimage is bijective. If moreover
+$`A` is an integrally closed domain and $`B` is finite and torsion free over $`A` and étale over
+$`A` at every prime not lying over the maximal ideal, the étale form shows that $`B` is normal. This
+is the normality of $`\Gamma(V, \mathcal{O}_V)` in Stacks, Lemma 58.20.3 (0BM9), where it follows
+from the normality of $`V`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.Spec.isIntegrallyClosedIn_of_presheaf_map_leTop_bijective`: `B` is
-  integrally closed in its localizations at nonzerodivisors.
-* `TauCeti.AlgebraicGeometry.Spec.isIntegrallyClosed_of_presheaf_map_leTop_bijective`: `B` is
-  integrally closed in its total ring of fractions.
-* `TauCeti.AlgebraicGeometry.Spec.isReduced_of_presheaf_map_leTop_injective`: `B` is reduced.
-* `TauCeti.AlgebraicGeometry.Spec.isDomain_and_isIntegrallyClosed_localization_atPrime_of_isEtaleAt`
-  (the étale form): a finite torsion-free algebra over an integrally closed domain, étale
-  at the points of `W`, is normal.
+* {forward}`TauCeti.AlgebraicGeometry.Spec.isIntegrallyClosedIn_of_presheaf_map_leTop_bijective`:
+  $`B` is integrally closed in its localizations at nonzerodivisors.
+* {forward}`TauCeti.AlgebraicGeometry.Spec.isIntegrallyClosed_of_presheaf_map_leTop_bijective`: $`B`
+  is integrally closed in its total ring of fractions.
+* {forward}`TauCeti.AlgebraicGeometry.Spec.isReduced_of_presheaf_map_leTop_injective`: $`B` is
+  reduced.
+* {forward}`TauCeti.AlgebraicGeometry.Spec.isDomain_and_isIntegrallyClosed_localization_atPrime_of_isEtaleAt`
+  (the étale form): a finite torsion-free algebra over an integrally closed domain, étale at the
+  points of $`W`, is normal.
 
 ## References
 
@@ -64,9 +69,9 @@ namespace TauCeti.AlgebraicGeometry.Spec
 variable {B : Type u} [CommRing B] {T : Submonoid B} {E : Type*} [CommRing E] [Algebra B E]
   [IsLocalization T E]
 
-/-- Two solutions `b / u` of the equation `t z = x` near a prime `q`, in the sense of
-`TauCeti.IsLocalization.exists_mul_eq_mul_of_isIntegral_mk'`, agree in `B_q`, because `t` is a
-nonzerodivisor. -/
+/-- Two solutions $`b / u` of the equation $`t z = x` near a prime $`q`, in the sense of
+{name}`TauCeti.IsLocalization.exists_mul_eq_mul_of_isIntegral_mk'`, agree in $`B_q`, because
+{lean}`t` is a nonzerodivisor. -/
 private theorem mul_mul_eq_of_mul_eq_mul {t x b₁ u₁ w₁ b₂ u₂ w₂ : B} (ht : t ∈ B⁰)
     (h₁ : w₁ * (b₁ * t) = w₁ * (u₁ * x)) (h₂ : w₂ * (b₂ * t) = w₂ * (u₂ * x)) :
     w₁ * w₂ * (b₁ * u₂) = w₁ * w₂ * (b₂ * u₁) := by
@@ -74,8 +79,8 @@ private theorem mul_mul_eq_of_mul_eq_mul {t x b₁ u₁ w₁ b₂ u₂ w₂ : B}
   refine mem_nonZeroDivisors_iff_right.mp ht _ ?_
   linear_combination (u₂ * w₂) * h₁ - (u₁ * w₁) * h₂
 
-/-- The form of `isIntegrallyClosedIn_of_presheaf_map_leTop_bijective` for the structure sheaf of
-`Spec B` viewed on the topological space `PrimeSpectrum B`. -/
+/-- The form of {forward}`isIntegrallyClosedIn_of_presheaf_map_leTop_bijective` for the structure
+sheaf of $`\operatorname{Spec} B` viewed on the topological space {lean}`PrimeSpectrum B`. -/
 private theorem isIntegrallyClosedIn_of_toOpenₗ_bijective (hT : T ≤ B⁰)
     (U : Opens (PrimeSpectrum.Top B))
     (hU : ∀ p : PrimeSpectrum B, p ∈ U → IsIntegrallyClosed (Localization.AtPrime p.asIdeal))
@@ -126,9 +131,10 @@ private theorem isIntegrallyClosedIn_of_toOpenₗ_bijective (hT : T ≤ B⁰)
   simp only [Submonoid.smul_def, OneMemClass.coe_one, smul_eq_mul, one_mul, mul_zero]
   linear_combination (w q * t) * hv + v * hbu q
 
-/-- Let `W` be an open subset of `Spec B` such that restriction of sections of `Spec B` to `W` is
-bijective and `B_q` is integrally closed at every point `q` of `W`. Then `B` is integrally closed
-in every localization of `B` at a submonoid of nonzerodivisors. -/
+/-- Let {lean}`W` be an open subset of $`\operatorname{Spec} B` such that restriction of sections of
+$`\operatorname{Spec} B` to {lean}`W` is bijective and $`B_q` is integrally closed at every point
+$`q` of {lean}`W`. Then {lean}`B` is integrally closed in every localization of {lean}`B` at a
+submonoid of nonzerodivisors. -/
 theorem isIntegrallyClosedIn_of_presheaf_map_leTop_bijective (hT : T ≤ B⁰)
     (W : (Spec (.of B)).Opens)
     (hW : ∀ p : PrimeSpectrum B, p ∈ W → IsIntegrallyClosed (Localization.AtPrime p.asIdeal))
@@ -137,8 +143,9 @@ theorem isIntegrallyClosedIn_of_presheaf_map_leTop_bijective (hT : T ≤ B⁰)
   isIntegrallyClosedIn_of_toOpenₗ_bijective hT W hW
     ((Spec.presheaf_map_leTop_bijective_iff W).mp hbij)
 
-/-- Let `W` be an open subset of `Spec B` such that restriction of sections of `Spec B` to `W` is
-injective and `B_q` is reduced at every point `q` of `W`. Then `B` is reduced. -/
+/-- Let {lean}`W` be an open subset of $`\operatorname{Spec} B` such that restriction of sections of
+$`\operatorname{Spec} B` to {lean}`W` is injective and $`B_q` is reduced at every point $`q` of
+{lean}`W`. Then {lean}`B` is reduced. -/
 theorem isReduced_of_presheaf_map_leTop_injective (W : (Spec (.of B)).Opens)
     (hW : ∀ p : PrimeSpectrum B, p ∈ W → IsReduced (Localization.AtPrime p.asIdeal))
     (hinj : Function.Injective ((Spec (.of B)).presheaf.map W.leTop.op)) : IsReduced B := by
@@ -155,9 +162,9 @@ theorem isReduced_of_presheaf_map_leTop_injective (W : (Spec (.of B)).Opens)
   exact (LocalizedModule.mk_eq.mpr ⟨c, by simp [Submonoid.smul_def, hc]⟩).trans
     (LocalizedModule.zero_mk 1)
 
-/-- Let `W` be an open subset of `Spec B` such that restriction of sections of `Spec B` to `W` is
-bijective and `B_q` is integrally closed at every point `q` of `W`. Then `B` is integrally closed
-in its total ring of fractions. -/
+/-- Let {lean}`W` be an open subset of $`\operatorname{Spec} B` such that restriction of sections of
+$`\operatorname{Spec} B` to {lean}`W` is bijective and $`B_q` is integrally closed at every point
+$`q` of {lean}`W`. Then {lean}`B` is integrally closed in its total ring of fractions. -/
 theorem isIntegrallyClosed_of_presheaf_map_leTop_bijective (W : (Spec (.of B)).Opens)
     (hW : ∀ p : PrimeSpectrum B, p ∈ W → IsIntegrallyClosed (Localization.AtPrime p.asIdeal))
     (hbij : Function.Bijective ((Spec (.of B)).presheaf.map W.leTop.op)) :
@@ -166,10 +173,11 @@ theorem isIntegrallyClosed_of_presheaf_map_leTop_bijective (W : (Spec (.of B)).O
     (isIntegrallyClosedIn_of_presheaf_map_leTop_bijective le_rfl W hW hbij)
 
 open scoped TensorProduct in
-/-- Let `A` be an integrally closed domain and `B` a finite, finitely presented, torsion-free
-`A`-algebra. Let `W` be an open subset of `Spec B` at whose points `B` is étale over `A`, and such
-that restriction of sections of `Spec B` to `W` is bijective. Then every localization of `B` at a
-prime is an integrally closed domain. -/
+/-- Let {lean}`A` be an integrally closed domain and {lean}`B` a finite, finitely presented,
+torsion-free {lean}`A`-algebra. Let {lean}`W` be an open subset of $`\operatorname{Spec} B` at whose
+points {lean}`B` is étale over {lean}`A`, and such that restriction of sections of
+$`\operatorname{Spec} B` to {lean}`W` is bijective. Then every localization of {lean}`B` at a prime
+is an integrally closed domain. -/
 theorem isDomain_and_isIntegrallyClosed_localization_atPrime_of_isEtaleAt {A : Type*}
     [CommRing A] [IsDomain A] [IsIntegrallyClosed A] [Algebra A B] [Module.Finite A B]
     [Algebra.FinitePresentation A B] [Module.IsTorsionFree A B] (W : (Spec (.of B)).Opens)

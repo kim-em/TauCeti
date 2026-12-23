@@ -7,14 +7,18 @@ module
 
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Unit
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Counit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative-Spec anti-equivalence
 
-Quasi-coherent commutative algebras on a scheme correspond contravariantly to schemes affine
-over it. The functors are `relativeSpec` and `affineFunctions`, the latter taking the actual
-pushforward of the structure sheaf. The unit identifies an algebra with functions on its
-relative spectrum; the counit recovers an affine morphism from its function algebra.
+Quasi-coherent commutative algebras on a scheme correspond contravariantly to schemes affine over
+it. The functors are {forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpec` and
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`affineFunctions`, the latter taking the actual
+pushforward of the structure sheaf. The unit identifies an algebra with functions on its relative
+spectrum; the counit recovers an affine morphism from its function algebra.
 
 The triangle identities make these recovery isomorphisms compatible with both functors.
 The anti-equivalence allows questions about affine schemes over the base to be translated into
@@ -23,7 +27,7 @@ questions about quasi-coherent commutative algebras, with the direction of morph
 ## References
 
 * The Stacks Project, Tag 01LQ (relative spectrum as a functor).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.3.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.3.
 -/
 
 public section
@@ -168,9 +172,9 @@ lemma affineFunctions_map_relativeSpecCounit_hom_app (V : AffineSchemeOver X) :
 
 variable {X}
 
-/-- Faithfulness of `relativeSpec X` at the level of underlying algebra morphisms: two morphisms of
-quasicoherent commutative algebras on `X` are equal when they induce the same morphism between
-relative spectra. -/
+/-- Faithfulness of {lean}`relativeSpec X` at the level of underlying algebra morphisms: two
+morphisms of quasicoherent commutative algebras on {lean}`X` are equal when they induce the same
+morphism between relative spectra. -/
 theorem eq_of_relativeSpecMap_eq {B₁ B₂ : QuasicoherentAlgebra X} {u v : B₁ ⟶ B₂}
     (h : CommMon.relativeSpecMap u.hom = CommMon.relativeSpecMap v.hom) :
     u = v := by
@@ -179,9 +183,10 @@ theorem eq_of_relativeSpecMap_eq {B₁ B₂ : QuasicoherentAlgebra X} {u v : B�
     exact h
   exact Quiver.Hom.op_inj ((relativeSpec X).map_injective hmap)
 
-/-- Fullness of `relativeSpec X` at the level of underlying scheme morphisms: any morphism
-`Spec_X B₁ ⟶ Spec_X B₂` over `X` is `CommMon.relativeSpecMap ψ.hom` for some algebra morphism
-`ψ : B₂ ⟶ B₁`. -/
+/-- Fullness of {lean}`relativeSpec X` at the level of underlying scheme morphisms: any morphism
+$`\operatorname{Spec}_X B_1 \longrightarrow \operatorname{Spec}_X B_2` over {lean}`X` is
+{name}`CommMon.relativeSpecMap` applied to ψ.hom, the underlying morphism of $`\psi` for some
+algebra morphism $`\psi : B_2 \longrightarrow B_1`. -/
 theorem exists_relativeSpecMap_eq (B₁ B₂ : QuasicoherentAlgebra X)
     (g : B₁.obj.relativeSpec ⟶ B₂.obj.relativeSpec)
     (hg : g ≫ B₂.obj.relativeSpecToBase = B₁.obj.relativeSpecToBase) :

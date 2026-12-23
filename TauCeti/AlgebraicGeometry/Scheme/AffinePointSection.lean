@@ -16,6 +16,8 @@ import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 import TauCeti.AlgebraicGeometry.Scheme.SectionsBaseChange
 import TauCeti.RingTheory.TensorProduct.PolynomialUnits
 
+set_option doc.verso true
+
 /-!
 # Rational points of affine parameter schemes
 

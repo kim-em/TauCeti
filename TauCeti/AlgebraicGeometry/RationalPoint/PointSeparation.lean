@@ -8,28 +8,32 @@ module
 public import TauCeti.AlgebraicGeometry.RationalPoint.IdealSheaf
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.PointSeparation
 public import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.RiemannRoch.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points of a curve of positive genus are separated by their ideal sheaves
 
-Let `Y` be a smooth proper integral curve over a field `K` with positive genus. Two rational
-points `s` and `t` of `Y` whose ideal line bundles `𝒪(-s)` and `𝒪(-t)` are isomorphic coincide.
+Let $`Y` be a smooth proper integral curve over a field $`K` with positive genus. Two rational
+points $`s` and $`t` of $`Y` whose ideal line bundles $`\mathcal{O}(-s)` and $`\mathcal{O}(-t)` are
+isomorphic coincide.
 
-The ideal sheaf of a rational point `s` hitting the closed point `p` is `𝒪(-p)`
-(`AlgebraicGeometry.Scheme.Hom.kerSheafIsoNegPoint`), so isomorphic ideal sheaves make the two
+The ideal sheaf of a rational point $`s` hitting the closed point $`p` is $`\mathcal{O}(-p)`
+({name}`AlgebraicGeometry.Scheme.Hom.kerSheafIsoNegPoint`), so isomorphic ideal sheaves make the two
 points linearly equivalent as Weil divisors. Linearly equivalent rational points on a curve of
 positive genus are equal
-(`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eq_of_linearlyEquivalent_ofPoint_of_genus_pos`), and
-a section of `Y ⟶ Spec K` is determined by its underlying point.
+({name}`TauCeti.AlgebraicGeometry.SchemeWeilDivisor.eq_of_linearlyEquivalent_ofPoint_of_genus_pos`),
+and a section of $`Y \longrightarrow \operatorname{Spec} K` is determined by its underlying point.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Hom.eq_of_mk_toInvertibleSheaf_eq_of_genus_pos`: two rational points
-  of a smooth proper curve of positive genus whose ideal sheaves are isomorphic coincide.
+* {forward}`AlgebraicGeometry.Scheme.Hom.eq_of_mk_toInvertibleSheaf_eq_of_genus_pos`: two rational
+  points of a smooth proper curve of positive genus whose ideal sheaves are isomorphic coincide.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter IV, Section 1: on a curve of positive genus
+* R. Hartshorne, _Algebraic Geometry_, Chapter IV, Section 1: on a curve of positive genus
   distinct points are not linearly equivalent.
 -/
 
@@ -48,9 +52,10 @@ open TauCeti.AlgebraicGeometry
 variable {K : Type u} [Field K] {Y : Scheme.{u}} [Y.Over (Spec (.of K))] [IsIntegral Y]
   [IsProper (Y ↘ Spec (.of K))] [SmoothOfRelativeDimension 1 (Y ↘ Spec (.of K))]
 
-/-- **Rational points of a curve of positive genus are separated by their ideal sheaves.** Let
-`Y` be a smooth proper integral curve over a field `K` with positive genus. If two rational points
-`s` and `t` have isomorphic ideal line bundles `𝒪(-s) ≅ 𝒪(-t)`, then `s = t`. -/
+/-- *Rational points of a curve of positive genus are separated by their ideal sheaves.* Let
+{lean}`Y` be a smooth proper integral curve over a field {lean}`K` with positive genus. If two
+rational points {lean}`s` and {lean}`t` have isomorphic ideal line bundles
+$`\mathcal{O}(-s) \cong \mathcal{O}(-t)`, then $`s = t`. -/
 theorem eq_of_mk_toInvertibleSheaf_eq_of_genus_pos
     (hg : haveI := finiteDimensional_cohomology_one_trivial_of_smooth K Y; 0 < Y.genus K)
     {s t : Spec (.of K) ⟶ Y} (hs : s ≫ (Y ↘ Spec (.of K)) = 𝟙 (Spec (.of K)))

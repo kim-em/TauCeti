@@ -9,28 +9,33 @@ public import TauCeti.Algebra.Category.FGModuleCat.Basic
 public import TauCeti.AlgebraicGeometry.Sites.Etale.ModuleSheaf
 public import TauCeti.CategoryTheory.Sites.LocallyConstant.FiniteProducts
 
+set_option doc.verso true
+
 /-!
 # Finite products of finite lisse sheaves
 
-Let `S` be a scheme and `Λ` a ring. The finite lisse étale sheaves of `Λ`-modules on `S`
-(`CategoryTheory.Sheaf.IsFiniteLisse`) form a property of objects of
-`Sheaf (smallEtaleTopology S) (ModuleCat.{u} Λ)` which contains the zero sheaf and is closed under
-isomorphisms and finite products, hence under finite biproducts. For two finite lisse sheaves
-trivialized over two étale covers, the product is trivialized over their common refinement, with
-value the product of the two finitely generated modules
-(`CategoryTheory.Sheaf.IsLocallyConstantIn.prod`).
+Let $`S` be a scheme and $`\Lambda` a ring. The finite lisse étale sheaves of $`\Lambda`-modules on
+$`S` ({name}`CategoryTheory.Sheaf.IsFiniteLisse`) form a property of objects of
+$`\operatorname{Sheaf}(\operatorname{smallEtaleTopology}(S), \operatorname{ModuleCat}(\Lambda))`
+which contains the zero sheaf and is closed under isomorphisms and finite products, hence under
+finite biproducts. For two finite lisse sheaves trivialized over two étale covers, the product is
+trivialized over their common refinement, with value the product of the two finitely generated
+modules ({name}`CategoryTheory.Sheaf.IsLocallyConstantIn.prod`).
 
 ## Main declarations
 
-* The instances `ContainsZero` and `IsClosedUnderFiniteProducts` for the object property
-  `CategoryTheory.Sheaf.IsFiniteLisse`; it is closed under isomorphisms by the instance for
-  `CategoryTheory.Sheaf.IsLocallyConstantIn`. Binary products, binary biproducts and zero sheaves
-  are then finite lisse by the generic lemmas `ObjectProperty.prop_prod`,
-  `ObjectProperty.prop_biprod_of_isClosedUnderBinaryProducts` and `ObjectProperty.prop_of_isZero`.
+* The instances {name (full := CategoryTheory.ObjectProperty.ContainsZero)}`ContainsZero` and
+  {name (full := CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts)}`IsClosedUnderFiniteProducts`
+  for the object property {name}`CategoryTheory.Sheaf.IsFiniteLisse`; it is closed under
+  isomorphisms by the instance for {name}`CategoryTheory.Sheaf.IsLocallyConstantIn`. Binary
+  products, binary biproducts and zero sheaves are then finite lisse by the generic lemmas
+  {name (full := CategoryTheory.ObjectProperty.prop_prod)}`ObjectProperty.prop_prod`,
+  {name (full := CategoryTheory.ObjectProperty.prop_biprod_of_isClosedUnderBinaryProducts)}`ObjectProperty.prop_biprod_of_isClosedUnderBinaryProducts`
+  and {name (full := CategoryTheory.ObjectProperty.prop_of_isZero)}`ObjectProperty.prop_of_isZero`.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, Section 59.64, Locally constant sheaves.
 -/
 

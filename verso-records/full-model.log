@@ -3135,3 +3135,5 @@
 2026-12-23 03:34:28 pause: avail 32 GB, swap free 17 GB, load 476
 2026-12-23 03:58:22 chunk 6 done in 1556s: 500 files, chunk cost $21.35, escalated 40, errors 0; total 11778 files, $703.13
 2026-12-23 03:58:23 chunk 7: 500 files from TauCeti/AlgebraicGeometry/Morphisms/Flat/Dimension.lean to TauCeti/AlgebraicGeometry/Scheme/DominantPart.lean
+2026-12-23 04:26:43 chunk 7 done in 1700s: 500 files, chunk cost $24.89, escalated 73, errors 0; total 12278 files, $728.02
+2026-12-23 04:26:44 chunk 8: 500 files from TauCeti/AlgebraicGeometry/Scheme/DualNumber/Graph.lean to TauCeti/AlgebraicTopology/Cellular/GroupRing.lean

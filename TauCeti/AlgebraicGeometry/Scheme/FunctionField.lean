@@ -9,40 +9,43 @@ public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 public import TauCeti.AlgebraicGeometry.Scheme.KrullDimension
 public import TauCeti.FieldTheory.FunctionField.Basic
 import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function field of an integral scheme of finite type over a field
 
-Let `X` be an integral scheme locally of finite type over a field `k`. The function field `k(X)`
-is the fraction field of `Γ(X, U)` for every nonempty affine open `U`, and `Γ(X, U)` is a finitely
-generated `k`-algebra. Hence `k(X)` is essentially of finite type over `k`, and its transcendence
-degree is the Krull dimension of `Γ(X, U)` (Noether normalization), which is the dimension of `U`,
-which is the dimension of `X`:
+Let $`X` be an integral scheme locally of finite type over a field $`k`. The function field $`k(X)`
+is the fraction field of $`\Gamma(X, U)` for every nonempty affine open $`U`, and $`\Gamma(X, U)` is
+a finitely generated $`k`-algebra. Hence $`k(X)` is essentially of finite type over $`k`, and its
+transcendence degree is the Krull dimension of $`\Gamma(X, U)` (Noether normalization), which is the
+dimension of $`U`, which is the dimension of $`X`:
 
-`dim X = trdeg_k k(X)`.
+$`\dim X = \operatorname{trdeg}_k k(X)`.
 
-In particular, `X` is a curve (has dimension one) exactly when `k(X)` is an algebraic function
-field of one variable over `k`. This is what lets the function-field theory (places, repartitions,
+In particular, $`X` is a curve (has dimension one) exactly when $`k(X)` is an algebraic function
+field of one variable over $`k`. This is what lets the function-field theory (places, repartitions,
 Weil differentials, the Riemann–Roch theorem of function fields) be applied to integral curves.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.essFiniteType_functionField`: `k(X)` is essentially of finite
-  type over `k`;
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_toNat_trdeg_functionField`:
-  `dim X = trdeg_k k(X)`;
-* `TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_toNat_height_genericPoint`:
-  `dim X` is the finite height of its generic point;
-* `AlgebraicGeometry.Scheme.Hom.exists_topologicalKrullDim_eq_natCast`: the dimension of an
+* {forward}`TauCeti.AlgebraicGeometry.essFiniteType_functionField`: $`k(X)` is essentially of finite
+  type over $`k`;
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_toNat_trdeg_functionField`:
+  $`\dim X = \operatorname{trdeg}_k k(X)`;
+* {forward}`TauCeti.AlgebraicGeometry.topologicalKrullDim_eq_toNat_height_genericPoint`:
+  $`\dim X` is the finite height of its generic point;
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_topologicalKrullDim_eq_natCast`: the dimension of an
   integral scheme locally of finite type over a field is finite;
-* `TauCeti.AlgebraicGeometry.isFunctionField_functionField_iff`: `k(X)` is an algebraic
-  function field over `k` if and only if `X` has dimension one;
-  `isFunctionField_functionField_of_forall_coheight_le_one_of_coheight_eq_one` reads the
-  dimension off the codimensions of the points.
+* {forward}`TauCeti.AlgebraicGeometry.isFunctionField_functionField_iff`: $`k(X)` is an algebraic
+  function field over $`k` if and only if $`X` has dimension one;
+  {forward (full := TauCeti.AlgebraicGeometry.isFunctionField_functionField_of_forall_coheight_le_one_of_coheight_eq_one)}`isFunctionField_functionField_of_forall_coheight_le_one_of_coheight_eq_one`
+  reads the dimension off the codimensions of the points.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter I, Proposition 1.8A and Exercise II.3.20.
+* R. Hartshorne, _Algebraic Geometry_, Chapter I, Proposition 1.8A and Exercise II.3.20.
 * [Stacks Project, Tag 00P0](https://stacks.math.columbia.edu/tag/00P0) (dimension and
   transcendence degree of finitely generated domains)
 -/
@@ -60,8 +63,9 @@ universe u
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))] [IsIntegral X]
   [LocallyOfFiniteType (X ↘ Spec (.of k))]
 
-/-- An integral scheme locally of finite type over `k` has a finitely generated `k`-algebra with
-fraction field `k(X)` and Krull dimension `dim X`: the sections over any nonempty affine open. -/
+/-- An integral scheme locally of finite type over {lean}`k` has a finitely generated
+{lean}`k`-algebra with fraction field $`k(X)` and Krull dimension $`\dim X`: the sections over any
+nonempty affine open. -/
 private lemma exists_finiteType_isFractionRing_functionField :
     ∃ (A : Type u) (_ : CommRing A) (_ : IsDomain A) (_ : Algebra k A)
       (_ : Algebra A X.functionField) (_ : IsScalarTower k A X.functionField)
@@ -89,16 +93,17 @@ private lemma exists_finiteType_isFractionRing_functionField :
     ((IsAffineOpen.isoSpec hU).hom.homeomorph.isHomeomorph.topologicalKrullDim_eq.trans
       (PrimeSpectrum.topologicalKrullDim_eq_ringKrullDim _))
 
-/-- The function field of an integral scheme locally of finite type over a field `k` is
-essentially of finite type over `k`: it is a localization of a finitely generated `k`-algebra. -/
+/-- The function field of an integral scheme locally of finite type over a field {lean}`k` is
+essentially of finite type over {lean}`k`: it is a localization of a finitely generated
+{lean}`k`-algebra. -/
 instance essFiniteType_functionField : Algebra.EssFiniteType k X.functionField := by
   obtain ⟨A, _, _, _, _, _, _, _, -⟩ := exists_finiteType_isFractionRing_functionField k (X := X)
   have : Algebra.EssFiniteType A X.functionField :=
     .of_isLocalization X.functionField (nonZeroDivisors A)
   exact .comp k A X.functionField
 
-/-- **Dimension is transcendence degree.** An integral scheme locally of finite type over a field
-`k` has dimension the transcendence degree of its function field over `k`. -/
+/-- *Dimension is transcendence degree.* An integral scheme locally of finite type over a field
+{lean}`k` has dimension the transcendence degree of its function field over {lean}`k`. -/
 theorem topologicalKrullDim_eq_toNat_trdeg_functionField :
     topologicalKrullDim X = (Algebra.trdeg k X.functionField).toNat := by
   obtain ⟨A, _, _, _, _, _, _, _, hdim⟩ := exists_finiteType_isFractionRing_functionField k (X := X)
@@ -116,17 +121,17 @@ theorem topologicalKrullDim_eq_toNat_height_genericPoint :
   rw [hh, ENat.toNat_natCast]
   exact topologicalKrullDim_eq_toNat_trdeg_functionField k
 
-/-- **Curves have algebraic function fields.** An integral scheme locally of finite type over a
-field `k` has dimension one exactly when its function field is an algebraic function field of one
-variable over `k`. -/
+/-- *Curves have algebraic function fields.* An integral scheme locally of finite type over a field
+{lean}`k` has dimension one exactly when its function field is an algebraic function field of one
+variable over {lean}`k`. -/
 theorem isFunctionField_functionField_iff :
     IsFunctionField k X.functionField ↔ topologicalKrullDim X = 1 := by
   rw [isFunctionField_iff_trdeg_eq_one, topologicalKrullDim_eq_toNat_trdeg_functionField k,
     Nat.cast_eq_one, Cardinal.toNat_eq_one]
 
-/-- An integral scheme locally of finite type over `k` all of whose points have codimension at
+/-- An integral scheme locally of finite type over {lean}`k` all of whose points have codimension at
 most one, one of them exactly one, is a curve: its function field is an algebraic function field
-of one variable over `k`. -/
+of one variable over {lean}`k`. -/
 theorem isFunctionField_functionField_of_forall_coheight_le_one_of_coheight_eq_one
     (hX : ∀ y : X, Order.coheight y ≤ 1) {x₀ : X} (hx₀ : Order.coheight x₀ = 1) :
     IsFunctionField k X.functionField := by

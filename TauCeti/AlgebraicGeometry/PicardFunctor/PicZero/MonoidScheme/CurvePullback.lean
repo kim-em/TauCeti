@@ -11,26 +11,30 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Pullback
 import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.LocallyConstant
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Grp.RepresentableBy
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree-zero Picard pullback along curve morphisms
 
-Suppose the translation-invariant rigidified Picard functor of a monoid scheme is
-represented by a preconnected locally Noetherian scheme. A morphism from a smooth
-proper geometrically connected curve family pulls these classes back to classes of degree
-zero by `mem_relativePicardDegreeZeroSubfunctor_of_representableBy`.
+Suppose the translation-invariant rigidified Picard functor of a monoid scheme is represented by a
+preconnected locally Noetherian scheme. A morphism from a smooth proper geometrically connected
+curve family pulls these classes back to classes of degree zero by
+{name (full := TauCeti.AlgebraicGeometry.mem_relativePicardDegreeZeroSubfunctor_of_representableBy)}`mem_relativePicardDegreeZeroSubfunctor_of_representableBy`.
 
-The map `picardZeroPullback` comes with its inclusion and test-scheme evaluation laws,
-including the formula for a pointed morphism in terms of rigidified pullback. When the
-degree-zero fppf Picard sheaf is represented by a scheme,
-`Functor.RepresentableBy.picardZeroPullbackMap` is the
-induced morphism to that scheme, characterized by its `homEquiv` formulas at arbitrary
-test schemes and at the universal class. Pullback is compatible with composition by
-monoid homomorphisms, and the represented map preserves the monoid laws.
+The map {forward (full := TauCeti.GroupScheme.picardZeroPullback)}`picardZeroPullback` comes with
+its inclusion and test-scheme evaluation laws, including the formula for a pointed morphism in terms
+of rigidified pullback. When the degree-zero fppf Picard sheaf is represented by a scheme,
+{forward (full := CategoryTheory.Functor.RepresentableBy.picardZeroPullbackMap)}`Functor.RepresentableBy.picardZeroPullbackMap`
+is the induced morphism to that scheme, characterized by its
+{name (full := CategoryTheory.Functor.RepresentableBy.homEquiv)}`homEquiv` formulas at arbitrary
+test schemes and at the universal class. Pullback is compatible with composition by monoid
+homomorphisms, and the represented map preserves the monoid laws.
 
 ## References
 
-* J. S. Milne, *Jacobian Varieties*, Lemmas 6.8 and 6.9.
+* J. S. Milne, _Jacobian Varieties_, Lemmas 6.8 and 6.9.
 -/
 
 public section
@@ -133,9 +137,9 @@ variable {S X : Scheme.{u}} {G P J : Over S} [MonObj G]
   (g : Over.mk f ⟶ G)
   (hJ : ((relativePicardDegreeZeroFppfSheaf f).obj ⋙ forget AddCommGrpCat).RepresentableBy J)
 
-/-- The morphism from the scheme representing translation-invariant rigidified Picard classes of `G`
-to the scheme representing the degree-zero fppf Picard sheaf of `f`, induced by a morphism `g`
-from the curve family to `G`. -/
+/-- The morphism from the scheme representing translation-invariant rigidified Picard classes of
+{lean}`G` to the scheme representing the degree-zero fppf Picard sheaf of {lean}`f`, induced by a
+morphism {lean}`g` from the curve family to {lean}`G`. -/
 def picardZeroPullbackMap : P ⟶ J :=
   hP.homOfNatTrans hJ (Functor.whiskerRight (picardZeroPullback ⟨hP⟩ g) (forget CommGrpCat) ≫
     relativePicardDegreeZeroToFppfSheafOfMul f)

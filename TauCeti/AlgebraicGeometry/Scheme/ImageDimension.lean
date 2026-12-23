@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 public import TauCeti.Topology.KrullDimension.Image
 
+set_option doc.verso true
+
 /-!
 # Dimension of the closure of an image over a field
 

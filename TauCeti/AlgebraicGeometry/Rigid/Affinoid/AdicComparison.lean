@@ -15,51 +15,57 @@ import Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.GlobalSections
 import TauCeti.AlgebraicGeometry.AdicSpace.Spa.StructurePresheaf.Rational.Basic
 import TauCeti.CategoryTheory.Sites.SheafCohomology.Cech.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical and adic Čech complexes of rational covers
 
-Let `A` be an affinoid algebra over a complete nonarchimedean field `K`, with a complete
+Let $`A` be an affinoid algebra over a complete nonarchimedean field $`K`, with a complete
 ultrametric algebra norm. Its maximal ideals are the classical points of the adic spectrum
-`X = Spa(A, A°)` (`TauCeti.ValuationSpectrum.maximalSpectrumToSpa`). The classical points of a
-rational open `R(T/s) ⊆ X` form the classical rational domain
-`{x | |s(x)| ≠ 0, |t(x)| ≤ |s(x)| for t ∈ T}`
-(`TauCeti.ValuationSpectrum.maximalSpectrumToSpa_mem_spaBasicOpen_iff`). So every rational open
-`V` has a classical trace `AffinoidSubdomain.ofSpaRationalOpen`, an affinoid subdomain of `Sp A`.
+$`X = \operatorname{Spa}(A, A^\circ)` ({name}`TauCeti.ValuationSpectrum.maximalSpectrumToSpa`). The
+classical points of a rational open $`R(T/s) \subseteq X` form the classical rational domain
+$`\{x \mid |s(x)| \neq 0,\ |t(x)| \le |s(x)| \text{ for } t \in T\}`
+({name}`TauCeti.ValuationSpectrum.maximalSpectrumToSpa_mem_spaBasicOpen_iff`). So every rational
+open $`V` has a classical trace
+{forward (full := TauCeti.AffinoidSubdomain.ofSpaRationalOpen)}`AffinoidSubdomain.ofSpaRationalOpen`,
+an affinoid subdomain of $`\operatorname{Sp} A`.
 
 This file compares the coordinate presheaf of the classical affinoid subdomains,
-`TauCeti.AffinoidSubdomain.presheaf`, with the structure presheaf of `X`. On the rational opens,
-regarded as a meet-semilattice with top, both are presheaves of abelian groups, and they are
-naturally isomorphic: on `V = R(T/s)`, both are identified with the rational fraction algebra
-`A⟨T/s⟩`, by the universal property of affinoid subdomains on the classical side and by
-`TauCeti.RationalFraction.completionLocEquiv` and
-`TauCeti.ValuationSpectrum.presentationLimitRationalIso` on the adic side. These identifications
-commute with the maps from `A`, and on the classical side maps out of `A⟨T/s⟩` are determined by
-their restrictions to `A`; this gives naturality.
+{name}`TauCeti.AffinoidSubdomain.presheaf`, with the structure presheaf of $`X`. On the rational
+opens, regarded as a meet-semilattice with top, both are presheaves of abelian groups, and they are
+naturally isomorphic: on $`V = R(T/s)`, both are identified with the rational fraction algebra
+$`A\langle T/s\rangle`, by the universal property of affinoid subdomains on the classical side and
+by {name}`TauCeti.RationalFraction.completionLocEquiv` and
+{name}`TauCeti.ValuationSpectrum.presentationLimitRationalIso` on the adic side. These
+identifications commute with the maps from $`A`, and on the classical side maps out of
+$`A\langle T/s\rangle` are determined by their restrictions to $`A`; this gives naturality.
 
-Taking traces of rational opens preserves finite intersections and the whole space, so it
-preserves the finite products in the Čech complexes. Hence the classical Čech complex of the
-traces of a family of rational opens is exact exactly when the adic Čech complex of the family
-is (`TauCeti.AffinoidSubdomain.quasiIso_cechAugmentation_ofSpaRationalOpen_iff`). This transports
-acyclicity theorems for rational covers of `X` to classical affinoid covers. No covering
+Taking traces of rational opens preserves finite intersections and the whole space, so it preserves
+the finite products in the Čech complexes. Hence the classical Čech complex of the traces of a
+family of rational opens is exact exactly when the adic Čech complex of the family is
+({forward}`TauCeti.AffinoidSubdomain.quasiIso_cechAugmentation_ofSpaRationalOpen_iff`). This
+transports acyclicity theorems for rational covers of $`X` to classical affinoid covers. No covering
 hypothesis is involved in the comparison itself.
 
 ## Main definitions
 
-* `TauCeti.AffinoidSubdomain.ofSpaRationalOpen`: the classical points of a rational open of
-  `Spa(A, A°)`, as an affinoid subdomain of `Sp A`.
+* {forward}`TauCeti.AffinoidSubdomain.ofSpaRationalOpen`: the classical points of a rational open of
+  $`\operatorname{Spa}(A, A^\circ)`, as an affinoid subdomain of $`\operatorname{Sp} A`.
 
 ## Main results
 
-* `TauCeti.AffinoidSubdomain.quasiIso_cechAugmentation_ofSpaRationalOpen_iff`: the augmented
-  Čech complex of the classical coordinate presheaf for the traces of a family of rational opens
-  is exact if and only if the augmented Čech complex of the adic structure presheaf for the family
-  is.
+* {forward}`TauCeti.AffinoidSubdomain.quasiIso_cechAugmentation_ofSpaRationalOpen_iff`: the
+  augmented Čech complex of the classical coordinate presheaf for the traces of a family of rational
+  opens is exact if and only if the augmented Čech complex of the adic structure presheaf for the
+  family is.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §§7.2.2 and 8.2.
-* [T. Wedhorn, *Adic Spaces*][wedhorn_adic] (arXiv:1910.05934v1), Example 6.38, Example 7.58,
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §§7.2.2 and
+  8.2.
+* {cite "wedhorn_adic"}[T. Wedhorn, _Adic Spaces_] (arXiv:1910.05934v1), Example 6.38, Example 7.58,
   §8.1 and Lemma 8.34.
 -/
 
@@ -100,8 +106,9 @@ private theorem insert_range_enum {T : Finset A} {s : A} (hs : s ∈ T) :
 
 /-! ### The sections over a rational open
 
-For each rational open `V` choose a presentation `V = R(T/s)` with `s ∈ T` and `T` generating the
-unit ideal. The sections of both presheaves over `V` are identified with `A⟨T/s⟩`. -/
+For each rational open $`V` choose a presentation $`V = R(T/s)` with $`s \in T` and $`T` generating
+the unit ideal. The sections of both presheaves over $`V` are identified with
+$`A\langle T/s\rangle`. -/
 
 section Presentation
 
@@ -168,8 +175,8 @@ end Presentation
 
 variable [hA : Fact (IsAffinoidAlgebra K A)]
 
-/-- The classical points of `R(T/s)` form the classical rational domain with denominator `s` and
-the elements of `T` as numerators. -/
+/-- The classical points of $`R(T/s)` form the classical rational domain with denominator {lean}`s`
+and the elements of {lean}`T` as numerators. -/
 private theorem preimage_spaBasicOpen (T : Finset A) (s : A) :
     maximalSpectrumToSpa K hA.out.isTopologicallyFiniteType ⁻¹'
         (spaBasicOpen (powerBoundedSubring A) T s : Set (spa (powerBoundedSubring A))) =
@@ -180,10 +187,12 @@ private theorem preimage_spaBasicOpen (T : Finset A) (s : A) :
   refine and_congr_right fun _ ↦ ⟨fun h i ↦ h _ (T.equivFin.symm i).property, fun h t ht ↦ ?_⟩
   simpa [enum] using h (T.equivFin ⟨t, ht⟩)
 
-/-- **The classical trace of a rational open.** The classical points of a rational open `V` of
-`Spa(A, A°)`, regarded as a set of maximal ideals of the affinoid algebra `A`. If `V = R(T/s)`,
-this is the classical rational domain `{x | |s(x)| ≠ 0, |t(x)| ≤ |s(x)| for t ∈ T}`, represented
-by the rational fraction algebra `A⟨T/s⟩`, so it is an affinoid subdomain. -/
+/-- *The classical trace of a rational open.* The classical points of a rational open {lean}`V` of
+$`\operatorname{Spa}(A, A^\circ)`, regarded as a set of maximal ideals of the affinoid algebra
+{lean}`A`. If $`V = R(T/s)`, this is the classical rational domain
+$`\{x \mid |s(x)| \neq 0,\ |t(x)| \le |s(x)| \text{ for } t \in T\}`, represented by the rational
+fraction algebra $`A\langle T/s\rangle`, so it is an affinoid subdomain.
+-/
 noncomputable def ofSpaRationalOpen {V : Opens (spa (powerBoundedSubring A))}
     (hV : V ∈ spaRationalOpens (powerBoundedSubring A)) : AffinoidSubdomain K A where
   carrier := maximalSpectrumToSpa K hA.out.isTopologicallyFiniteType ⁻¹' V
@@ -194,8 +203,8 @@ noncomputable def ofSpaRationalOpen {V : Opens (spa (powerBoundedSubring A))}
     rw [preimage_spaBasicOpen]
     exact RationalFraction.isAffinoidSubdomainMap hA.out (by rwa [insert_range_enum hs])
 
-/-- A maximal ideal lies in the classical trace of `V` exactly when its classical point lies
-in `V`. -/
+/-- A maximal ideal lies in the classical trace of {lean}`V` exactly when its classical point lies
+in {lean}`V`. -/
 @[simp]
 theorem mem_ofSpaRationalOpen {V : Opens (spa (powerBoundedSubring A))}
     (hV : V ∈ spaRationalOpens (powerBoundedSubring A)) (x : MaximalSpectrum A) :
@@ -241,8 +250,8 @@ private theorem isAffinoidSubdomainMap_pres {V : Opens (spa (powerBoundedSubring
     (f := enum (num K hV)) (by rw [insert_range_enum (den_mem hV)]; exact span_num hV)
   rwa [← preimage_spaBasicOpen, ← eq_spaBasicOpen hV] at h
 
-/-- `TauCeti.RationalFraction.completionLocEquiv` for a numerator set which is only
-propositionally of the form `insert g (Set.range f)`. -/
+/-- {name}`TauCeti.RationalFraction.completionLocEquiv` for a numerator set which is only
+propositionally of the form {lean}`insert g (Set.range f)`. -/
 private noncomputable def completionLocEquivOfEq (P : PairOfDefinition A) {g : A} {m : ℕ}
     {f : Fin m → A} {T : Set A} (hT : insert g (Set.range f) = T)
     (hden : P.HasDenominatorPower T g (Localization.Away g)) (h : Ideal.span T = ⊤) :
@@ -271,8 +280,8 @@ local notation "Ab'" => forget₂ CommRingCat RingCat ⋙ forget₂ RingCat AddC
 
 variable (P : PairOfDefinition A)
 
-/-- The classical and adic sections over a rational open `V = R(T/s)`, as commutative rings:
-both are identified with `A⟨T/s⟩`. -/
+/-- The classical and adic sections over a rational open $`V = R(T/s)`, as commutative rings:
+both are identified with $`A\langle T/s\rangle`. -/
 private noncomputable def sectionsIso {V : Opens (spa (powerBoundedSubring A))}
     (hV : V ∈ spaRationalOpens (powerBoundedSubring A)) :
     CommRingCat.of (ofSpaRationalOpen (K := K) hV).sections ≅
@@ -293,8 +302,8 @@ private noncomputable def sectionsIso {V : Opens (spa (powerBoundedSubring A))}
     (F).mapIso (eqToIso (congrArg (presentationLimit (P := P) (powerBoundedSubring A))
       (eq_spaBasicOpen (K := K) hV).symm))
 
-/-- The structure map from `A` to the sections of the presentation limit over `V`, as a morphism
-of commutative rings. -/
+/-- The structure map from {lean}`A` to the sections of the presentation limit over {lean}`V`, as a
+morphism of commutative rings. -/
 private noncomputable def toSectionsAdic (V : Opens (spa (powerBoundedSubring A))) :
     CommRingCat.of A ⟶ (F).obj (presentationLimit (P := P) (powerBoundedSubring A) V) :=
   (forget₂ _root_.TopCommRingCat CommRingCat).map
@@ -311,7 +320,7 @@ private theorem toSectionsAdic_comp_map {V W : Opens (spa (powerBoundedSubring A
   exact (Category.assoc _ _ _).trans <| congrArg _ (((F).map_comp _ _).symm.trans
     (congrArg (F).map (toPresentationLimit_comp_presentationLimitMap _ h)))
 
-/-- The identification of sections over a rational open commutes with the maps from `A`. -/
+/-- The identification of sections over a rational open commutes with the maps from {lean}`A`. -/
 private theorem toSections_comp_sectionsIso_hom {V : Opens (spa (powerBoundedSubring A))}
     (hV : V ∈ spaRationalOpens (powerBoundedSubring A)) :
     CommRingCat.ofHom (ofSpaRationalOpen (K := K) hV).toSections.toRingHom ≫
@@ -350,7 +359,7 @@ private theorem toSections_comp_sectionsIso_hom {V : Opens (spa (powerBoundedSub
   -- is applied by `exact` rather than by rewriting.
   exact (Category.assoc _ _ _).trans (congrArg _ h₂)
 
-/-- **Naturality of the identification of sections.** Under the identifications of sections
+/-- *Naturality of the identification of sections.* Under the identifications of sections
 over rational opens, classical restriction is adic restriction. -/
 private theorem sectionsIso_hom_naturality {V W : Opens (spa (powerBoundedSubring A))}
     (hV : V ∈ spaRationalOpens (powerBoundedSubring A))
@@ -387,7 +396,7 @@ private theorem sectionsIso_hom_naturality {V W : Opens (spa (powerBoundedSubrin
 /-! ### The comparison of presheaves on rational opens -/
 
 variable (A) in
-/-- The rational opens of `Spa(A, A°)`. -/
+/-- The rational opens of $`\operatorname{Spa}(A, A^\circ)`. -/
 private def RatOpen : Type u :=
   {V : Opens (spa (powerBoundedSubring A)) // V ∈ spaRationalOpens (powerBoundedSubring A)}
 
@@ -398,7 +407,7 @@ private noncomputable instance [IsHuberRing A] : OrderTop (RatOpen A) :=
   Subtype.orderTop (top_mem_spaRationalOpens _)
 
 /-- The sections of the presentation limit, as an abelian group, are the values of
-`presentationLimitAddCommGrpPresheaf`. -/
+{name}`presentationLimitAddCommGrpPresheaf`. -/
 private noncomputable def adicIso (V : Set.Iic (⊤ : Opens (spa (powerBoundedSubring A)))) :
     (Ab').obj ((F).obj (presentationLimit (P := P) (powerBoundedSubring A) V.val)) ≅
       (presentationLimitAddCommGrpPresheaf P (powerBoundedSubring A) ⊤).obj (Opposite.op V) :=
@@ -430,9 +439,9 @@ private noncomputable def inclHom :
   map_inf' _ _ := rfl
   map_top' := rfl
 
-/-- **The classical and adic presheaves agree on rational opens.** On the rational opens of
-`Spa(A, A°)`, the classical coordinate presheaf of the traces and the adic structure presheaf
-are naturally isomorphic as presheaves of abelian groups. -/
+/-- *The classical and adic presheaves agree on rational opens.* On the rational opens of
+$`\operatorname{Spa}(A, A^\circ)`, the classical coordinate presheaf of the traces and the adic
+structure presheaf are naturally isomorphic as presheaves of abelian groups. -/
 private noncomputable def addCommGrpIso :
     (OrderHom.ofClass (traceHom K (A := A))).toFunctor.op ⋙ presheaf ⋙ Ab ≅
       (OrderHom.ofClass (inclHom (A := A))).toFunctor.op ⋙
@@ -461,12 +470,14 @@ private noncomputable def addCommGrpIso :
 
 end Huber
 
-/-- **Classical and adic Čech complexes of rational opens agree.** Let `A` be an affinoid algebra
-with a complete ultrametric algebra norm, `P` a pair of definition of `A` and `V` a family of
-rational opens of `Spa(A, A°)`. The augmented Čech complex of the classical coordinate presheaf,
-as a presheaf of abelian groups on the affinoid subdomains of `Sp A`, for the classical traces of
-the `V i` is exact if and only if the augmented Čech complex of the adic structure presheaf, on
-the opens of `Spa(A, A°)`, for the `V i` is exact. The family need not cover. -/
+/-- *Classical and adic Čech complexes of rational opens agree.* Let {lean}`A` be an affinoid
+algebra with a complete ultrametric algebra norm, {lean}`P` a pair of definition of {lean}`A` and
+{lean}`V` a family of rational opens of $`\operatorname{Spa}(A, A^\circ)`. The augmented Čech
+complex of the classical coordinate presheaf, as a presheaf of abelian groups on the affinoid
+subdomains of $`\operatorname{Sp} A`, for the classical traces of the $`V_i` is exact if and only if
+the augmented Čech complex of the adic structure presheaf, on the opens of
+$`\operatorname{Spa}(A, A^\circ)`, for the $`V_i` is exact. The family need not cover.
+-/
 theorem quasiIso_cechAugmentation_ofSpaRationalOpen_iff {ι : Type u}
     {V : ι → Opens (spa (powerBoundedSubring A))}
     (hV : ∀ i, V i ∈ spaRationalOpens (powerBoundedSubring A)) :

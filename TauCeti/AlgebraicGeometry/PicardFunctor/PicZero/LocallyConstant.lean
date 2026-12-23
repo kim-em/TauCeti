@@ -7,32 +7,39 @@ module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.BaseChange
 public import TauCeti.AlgebraicGeometry.Curves.Degree.LocallyConstant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local constancy of the fibre degree over a locally Noetherian scheme
 
-Let `f : X ⟶ S` be a proper smooth morphism of relative dimension one, a family of curves, and
-`T` a scheme over `S`. A section `c` of the relative Picard presheaf `T ↦ Pic(X_T) / Pic(T)` has a
-degree on the fibre over every field-valued point `ξ : Spec Ω ⟶ T`
-(`TauCeti.AlgebraicGeometry.relativePicardFiberDegree`). It only depends on the image of `ξ`
-(`TauCeti.AlgebraicGeometry.relativePicardFiberDegree_eq_fromSpecResidueField`), so it is a
-function on the points of `T`. This file shows that this function is locally constant when `T` is
-locally Noetherian (`TauCeti.AlgebraicGeometry.isLocallyConstant_relativePicardFiberDegree`).
-Equivalently, there is a locally constant `d : T → ℤ` such that the degree of `c` at every
-field-valued point is the value of `d` at its image
-(`exists_locallyConstant_relativePicardFiberDegree_of_isLocallyNoetherian`).
-The base `S` is arbitrary, the fibres need not be connected, and no section of `f` is assumed.
-On a preconnected locally Noetherian test scheme, all field-valued fibre degrees agree
-(`relativePicardFiberDegree_eq_of_preconnected`). A morphism of commutative-group-valued
-presheaves from a preconnected locally Noetherian representing scheme therefore lands in
-degree zero (`mem_relativePicardDegreeZeroSubfunctor_of_representableBy`); this is used to
-construct the degree-zero Picard pullback.
+Let $`f : X \longrightarrow S` be a proper smooth morphism of relative dimension one, a family of
+curves, and $`T` a scheme over $`S`. A section $`c` of the relative Picard presheaf
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` has a degree on the fibre over every
+field-valued point $`\xi : \operatorname{Spec} \Omega \longrightarrow T`
+({name}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree`). It only depends on the image of
+$`\xi` ({name}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree_eq_fromSpecResidueField`), so it
+is a function on the points of $`T`. This file shows that this function is locally constant when
+$`T` is locally Noetherian
+({forward}`TauCeti.AlgebraicGeometry.isLocallyConstant_relativePicardFiberDegree`). Equivalently,
+there is a locally constant $`d : T \to \mathbb{Z}` such that the degree of $`c` at every
+field-valued point is the value of $`d` at its image
+({forward (full := TauCeti.AlgebraicGeometry.exists_locallyConstant_relativePicardFiberDegree_of_isLocallyNoetherian)}`exists_locallyConstant_relativePicardFiberDegree_of_isLocallyNoetherian`).
+The base $`S` is arbitrary, the fibres need not be connected, and no section of $`f` is assumed. On
+a preconnected locally Noetherian test scheme, all field-valued fibre degrees agree
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFiberDegree_eq_of_preconnected)}`relativePicardFiberDegree_eq_of_preconnected`).
+A morphism of commutative-group-valued presheaves from a preconnected locally Noetherian
+representing scheme therefore lands in degree zero
+({forward (full := TauCeti.AlgebraicGeometry.mem_relativePicardDegreeZeroSubfunctor_of_representableBy)}`mem_relativePicardDegreeZeroSubfunctor_of_representableBy`);
+this is used to construct the degree-zero Picard pullback.
 
-Near a point of `T`, choose an affine open `Spec R` of `T`, with `R` Noetherian, on which `c` is
-the class of a line bundle `L` on `X_R = Spec R ×_S X`. The fibre of `X_T` over a point `p` of
-`Spec R` is the fibre `X_R ×_R κ(p)` of the family of curves `X_R ⟶ Spec R`, and the degree of `L`
-on these fibres is locally constant in `p`
-(`TauCeti.AlgebraicGeometry.LineBundleClass.isLocallyConstant_eulerDegree_fiber`).
+Near a point of $`T`, choose an affine open $`\operatorname{Spec} R` of $`T`, with $`R` Noetherian,
+on which $`c` is the class of a line bundle $`L` on $`X_R = \operatorname{Spec} R \times_S X`. The
+fibre of $`X_T` over a point $`p` of $`\operatorname{Spec} R` is the fibre $`X_R \times_R \kappa(p)`
+of the family of curves $`X_R \longrightarrow \operatorname{Spec} R`, and the degree of $`L` on
+these fibres is locally constant in $`p`
+({name}`TauCeti.AlgebraicGeometry.LineBundleClass.isLocallyConstant_eulerDegree_fiber`).
 
 The degree is what separates the relative Picard functor of a family of curves into its pieces of
 fixed degree, and local constancy makes these pieces open and closed in every locally Noetherian
@@ -40,7 +47,7 @@ test scheme.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, arXiv:math/0504020, proof of Theorem 4.8.
+* S. Kleiman, _The Picard scheme_, arXiv:math/0504020, proof of Theorem 4.8.
 -/
 
 public section
@@ -55,9 +62,11 @@ noncomputable section
 
 variable {S X : Scheme.{u}} (f : X ⟶ S)
 
-/-- The fibre degree at the point `Spec κ(q) ⟶ Spec R` of a prime `q` of `R`, over a scheme
-`g : Spec R ⟶ S`, is the degree on the fibre over `q` of the family `X_R = Spec R ×_S X` over
-`Spec R`. -/
+/-- The fibre degree at the point
+$`\operatorname{Spec} \kappa(q) \longrightarrow \operatorname{Spec} R` of a prime {lean}`q` of
+{lean}`R`, over a scheme $`g : \operatorname{Spec} R \longrightarrow S`, is the degree on the fibre
+over {lean}`q` of the family $`X_R = \operatorname{Spec} R \times_S X` over
+$`\operatorname{Spec} R`. -/
 private lemma relativePicardFiberDegree_specMap_algebraMap {R : Type u} [CommRing R]
     (g : Spec (.of R) ⟶ S) (a : LineBundleClass (pullback g f)) (q : PrimeSpectrum R) :
     relativePicardFiberDegree f (T := op (Over.mk g))
@@ -109,10 +118,11 @@ private lemma isLocallyConstant_relativePicardFiberDegree_spec {R : Type u} [Com
   exact (relativePicardFiberDegree_comp f (Ω := (Spec (.of R)).residueField q) _ _ _).trans
     (relativePicardFiberDegree_specMap_algebraMap f g a q)
 
-/-- **The fibre degree is locally constant over a locally Noetherian scheme.** For a proper smooth
-morphism `f : X ⟶ S` of relative dimension one and a locally Noetherian scheme `T` over `S`, the
-degree of a section of `T ↦ Pic(X_T) / Pic(T)` on the fibre over the residue field of a point
-`t` of `T` is a locally constant function of `t`. -/
+/-- *The fibre degree is locally constant over a locally Noetherian scheme.* For a proper smooth
+morphism $`f : X \longrightarrow S` of relative dimension one and a locally Noetherian scheme
+{lean}`T` over {lean}`S`, the degree of a section of
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` on the fibre over the residue field of
+a point $`t` of {lean}`T` is a locally constant function of $`t`. -/
 theorem isLocallyConstant_relativePicardFiberDegree (T : Over S) [IsLocallyNoetherian T.left]
     (c : (relativePicardPresheaf f).obj (op T)) :
     IsLocallyConstant fun t : T.left ↦
@@ -143,10 +153,12 @@ theorem isLocallyConstant_relativePicardFiberDegree (T : Over S) [IsLocallyNoeth
   rw [hq, hq]
   exact hconst q hq'
 
-/-- **The fibre degree is a locally constant function** on a locally Noetherian scheme `T` over
-`S`, for a proper smooth morphism `f : X ⟶ S` of relative dimension one: there is a locally
-constant `d : T → ℤ` such that the degree of a section of `T ↦ Pic(X_T) / Pic(T)` on the fibre over
-every field-valued point `ξ : Spec Ω ⟶ T` is the value of `d` at the image of `ξ`. -/
+/-- *The fibre degree is a locally constant function* on a locally Noetherian scheme {lean}`T` over
+{lean}`S`, for a proper smooth morphism $`f : X \longrightarrow S` of relative dimension one: there
+is a locally constant $`d : T \to \mathbb{Z}` such that the degree of a section of
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` on the fibre over every field-valued
+point $`\xi : \operatorname{Spec} \Omega \longrightarrow T` is the value of $`d` at the image of
+$`\xi`. -/
 theorem exists_locallyConstant_relativePicardFiberDegree_of_isLocallyNoetherian (T : Over S)
     [IsLocallyNoetherian T.left] (c : (relativePicardPresheaf f).obj (op T)) :
     ∃ d : LocallyConstant T.left ℤ, ∀ (Ω : Type u) [Field Ω] (ξ : Spec (.of Ω) ⟶ T.left)

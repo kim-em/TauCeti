@@ -9,24 +9,29 @@ public import TauCeti.AlgebraicGeometry.GoodReduction.Witt
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.LinearAction
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Smooth
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Projective spaces over `ℚ` have everywhere Witt good reduction
+# Projective spaces over $`\mathbb{Q}` have everywhere Witt good reduction
 
-For a finite-dimensional `ℚ`-vector space `V`, the projective space `Proj (Sym V)` over `ℚ` is the
-generic fibre of the projective space `ℙⁿ⁻¹_ℤ = Proj (Sym ℤⁿ)` with `n = dim V`, which is smooth
-(`TauCeti.SymmetricAlgebra.instSmoothProjToSpec`) and proper over `ℤ`. Hence `Proj (Sym V)` has
-Witt good reduction at every prime
-(`TauCeti.SymmetricAlgebra.hasEverywhereWittGoodReduction_proj`). This covers `ℙⁿ_ℚ` for
-every `n ≥ 0`, and also the empty scheme for `V = 0`.
+For a finite-dimensional $`\mathbb{Q}`-vector space $`V`, the projective space
+$`\operatorname{Proj}(\operatorname{Sym} V)` over $`\mathbb{Q}` is the generic fibre of the
+projective space
+$`\mathbb{P}^{n-1}_{\mathbb{Z}} = \operatorname{Proj}(\operatorname{Sym} \mathbb{Z}^n)` with
+$`n = \dim V`, which is smooth ({name}`TauCeti.SymmetricAlgebra.instSmoothProjToSpec`) and proper
+over $`\mathbb{Z}`. Hence $`\operatorname{Proj}(\operatorname{Sym} V)` has Witt good reduction at
+every prime ({forward}`TauCeti.SymmetricAlgebra.hasEverywhereWittGoodReduction_proj`). This covers
+$`\mathbb{P}^n_{\mathbb{Q}}` for every $`n \ge 0`, and also the empty scheme for $`V = 0`.
 
-Since `ℙⁿ_ℚ` has the nonzero Hodge groups `Hⁱ(ℙⁿ, Ωⁱ)` for `i ≤ n`, the vanishing of `Hʲ(X, Ωⁱ)`
-in low degrees for smooth proper `ℚ`-schemes with everywhere good reduction can only hold for
-`i ≠ j`.
+Since $`\mathbb{P}^n_{\mathbb{Q}}` has the nonzero Hodge groups $`H^i(\mathbb{P}^n, \Omega^i)` for
+$`i \le n`, the vanishing of $`H^j(X, \Omega^i)` in low degrees for smooth proper
+$`\mathbb{Q}`-schemes with everywhere good reduction can only hold for $`i \ne j`.
 
 ## References
 
-* J.-M. Fontaine, *Schémas propres et lisses sur Z*, Proceedings of the Indo-French Conference on
+* J.-M. Fontaine, _Schémas propres et lisses sur Z_, Proceedings of the Indo-French Conference on
   Geometry (Bombay, 1989), Hindustan Book Agency (1993), 43–56; Theorem 1 and Remark (a).
 -/
 
@@ -37,10 +42,11 @@ open scoped TensorProduct
 
 namespace TauCeti.SymmetricAlgebra
 
-/-- **Projective spaces over `ℚ` have everywhere Witt good reduction.** For a finite-dimensional
-`ℚ`-vector space `V`, the projective space `Proj (Sym V)` is the generic fibre of the smooth proper
-`ℤ`-scheme `Proj (Sym ℤⁿ)` (that is, `ℙⁿ⁻¹_ℤ`), `n = dim V`, so it has Witt good reduction at
-every prime. -/
+/-- *Projective spaces over $`\mathbb{Q}` have everywhere Witt good reduction.* For a
+finite-dimensional $`\mathbb{Q}`-vector space {lean}`V`, the projective space
+$`\operatorname{Proj}(\operatorname{Sym} V)` is the generic fibre of the smooth proper
+$`\mathbb{Z}`-scheme $`\operatorname{Proj}(\operatorname{Sym} \mathbb{Z}^n)` (that is,
+$`\mathbb{P}^{n-1}_{\mathbb{Z}}`), $`n = \dim V`, so it has Witt good reduction at every prime. -/
 theorem hasEverywhereWittGoodReduction_proj (V : Type) [AddCommGroup V] [Module ℚ V]
     [FiniteDimensional ℚ V] :
     HasEverywhereWittGoodReduction (Proj (homogeneousSubmodule ℚ V) ↘ Spec (.of ℚ)) := by

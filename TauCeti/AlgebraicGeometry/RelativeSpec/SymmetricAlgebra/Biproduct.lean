@@ -6,30 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative spectrum of the symmetric algebra of a direct sum
 
-For quasicoherent sheaves `F` and `G` on a scheme `X`, the linear scheme
-`𝕍(F ⊕ G) = Spec_X (Sym (F ⊕ G))` is the fibre product `𝕍(F) ×_X 𝕍(G)`, with projections the
-relative spectra of the symmetric algebras of the inclusions `F ⟶ F ⊕ G ⟵ G` (Stacks Project,
-Tag 01M1, and EGA II, 1.7). On points this is the statement that a module map
-`F ⊕ G ⟶ q_* 𝒪_T` is the same as a pair of module maps `F ⟶ q_* 𝒪_T` and `G ⟶ q_* 𝒪_T`: by the
-universal property `relativeSpecSymmetricAlgebraHomEquiv`, these are the points of `𝕍(F ⊕ G)`,
-`𝕍(F)` and `𝕍(G)` over a scheme `q : T ⟶ X`. The direct sum is given by any bilimit bicone in
-the category of quasicoherent sheaves, for instance the chosen biproduct `F ⊞ G`.
+For quasicoherent sheaves $`F` and $`G` on a scheme $`X`, the linear scheme
+$`\mathbb{V}(F \oplus G) = \operatorname{Spec}_X (\operatorname{Sym} (F \oplus G))` is the fibre
+product $`\mathbb{V}(F) \times_X \mathbb{V}(G)`, with projections the relative spectra of the
+symmetric algebras of the inclusions $`F \longrightarrow F \oplus G \longleftarrow G` (Stacks
+Project, Tag 01M1, and EGA II, 1.7). On points this is the statement that a module map
+$`F \oplus G \longrightarrow q_* \mathcal{O}_T` is the same as a pair of module maps
+$`F \longrightarrow q_* \mathcal{O}_T` and $`G \longrightarrow q_* \mathcal{O}_T`: by the universal
+property {forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecSymmetricAlgebraHomEquiv`,
+these are the points of $`\mathbb{V}(F \oplus G)`, $`\mathbb{V}(F)` and $`\mathbb{V}(G)` over a
+scheme $`q : T \longrightarrow X`. The direct sum is given by any bilimit bicone in the category of
+quasicoherent sheaves, for instance the chosen biproduct $`F \boxplus G`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraBinaryFanIsLimit`: `Spec_X (Sym (F ⊕ G))`
-  is the product of `Spec_X (Sym F)` and `Spec_X (Sym G)` in schemes over `X`;
-* `TauCeti.AlgebraicGeometry.isPullback_relativeSpec_map_symmetricAlgebra_map_inl_inr`: the same
-  statement as a pullback square of schemes.
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraBinaryFanIsLimit`:
+  $`\operatorname{Spec}_X (\operatorname{Sym} (F \oplus G))` is the product of
+  $`\operatorname{Spec}_X(\operatorname{Sym} F)` and $`\operatorname{Spec}_X(\operatorname{Sym} G)`
+  in schemes over $`X`;
+* {forward}`TauCeti.AlgebraicGeometry.isPullback_relativeSpec_map_symmetricAlgebra_map_inl_inr`: the
+  same statement as a pullback square of schemes.
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section
@@ -46,13 +54,16 @@ noncomputable section
 
 variable {X : Scheme.{u}} {F G : QuasicoherentSheaf X} {b : BinaryBicone F G}
 
-/-- **The relative spectrum of the symmetric algebra of a direct sum is a fibre product.** For a
-direct sum `F ⊕ G` of quasicoherent sheaves on `X`, given by a bilimit bicone `b`,
-`Spec_X (Sym (F ⊕ G))` is the product of `Spec_X (Sym F)` and `Spec_X (Sym G)` in schemes over `X`,
-with projections the relative spectra of the symmetric algebras of the inclusions
-`F ⟶ F ⊕ G ⟵ G`. A pair of points of `Spec_X (Sym F)` and `Spec_X (Sym G)` over `T` lifts to the
-point of `Spec_X (Sym (F ⊕ G))` whose module map `F ⊕ G ⟶ q_* 𝒪_T` restricts to their module
-maps on `F` and `G`. -/
+/-- *The relative spectrum of the symmetric algebra of a direct sum is a fibre product.* For a
+direct sum $`F \oplus G` of quasicoherent sheaves on {lean}`X`, given by a bilimit bicone {lean}`b`,
+$`\operatorname{Spec}_X (\operatorname{Sym} (F \oplus G))` is the product of
+$`\operatorname{Spec}_X(\operatorname{Sym} F)` and $`\operatorname{Spec}_X(\operatorname{Sym} G)` in
+schemes over {lean}`X`, with projections the relative spectra of the symmetric algebras of the
+inclusions $`F \longrightarrow F \oplus G \longleftarrow G`. A pair of points of
+$`\operatorname{Spec}_X(\operatorname{Sym} F)` and $`\operatorname{Spec}_X(\operatorname{Sym} G)`
+over $`T` lifts to the point of $`\operatorname{Spec}_X (\operatorname{Sym} (F \oplus G))` whose
+module map $`F \oplus G \longrightarrow q_* \mathcal{O}_T` restricts to their module maps on
+{lean}`F` and {lean}`G`. -/
 def relativeSpecSymmetricAlgebraBinaryFanIsLimit (hb : b.IsBilimit) :
     IsLimit (BinaryFan.mk
       ((MorphismProperty.Over.forget _ _ X).map
@@ -86,9 +97,13 @@ def relativeSpecSymmetricAlgebraBinaryFanIsLimit (hb : b.IsBilimit) :
           (hc.fac (BinaryCofan.mk (relativeSpecSymmetricAlgebraHomEquiv F T t₁)
             (relativeSpecSymmetricAlgebraHomEquiv G T t₂)) ⟨.right⟩).symm))
 
-/-- For a direct sum `F ⊕ G` of quasicoherent sheaves on `X`, given by a bilimit bicone `b`, the
-square of schemes formed by `Spec_X (Sym (F ⊕ G))`, `Spec_X (Sym F)`, `Spec_X (Sym G)` and `X` is a
-pullback square: `Spec_X (Sym (F ⊕ G)) ≅ Spec_X (Sym F) ×_X Spec_X (Sym G)`. -/
+/-- For a direct sum $`F \oplus G` of quasicoherent sheaves on {lean}`X`, given by a bilimit bicone
+{lean}`b`, the square of schemes formed by
+$`\operatorname{Spec}_X (\operatorname{Sym} (F \oplus G))`,
+$`\operatorname{Spec}_X(\operatorname{Sym} F)`, $`\operatorname{Spec}_X(\operatorname{Sym} G)` and
+{lean}`X` is a pullback square:
+$`\operatorname{Spec}_X (\operatorname{Sym} (F \oplus G)) \cong \operatorname{Spec}_X(\operatorname{Sym} F) \times_X \operatorname{Spec}_X(\operatorname{Sym} G)`.
+-/
 theorem isPullback_relativeSpec_map_symmetricAlgebra_map_inl_inr (hb : b.IsBilimit) :
     IsPullback ((relativeSpec X).map ((symmetricAlgebra X).map b.inl).op).left
       ((relativeSpec X).map ((symmetricAlgebra X).map b.inr).op).left

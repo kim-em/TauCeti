@@ -8,22 +8,24 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ChartEquality
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Naturality
 
+set_option doc.verso true
+
 /-!
 # Local unit rescaling and equality of projective morphisms
 
 Two systems of global homogeneous coordinates on an affine scheme define the same
-projective morphism precisely when, on an affine open cover, their degree-`n`
-coordinates differ by the `n`th power of a unit. The degree-one coordinates of the
+projective morphism precisely when, on an affine open cover, their degree-$`n`
+coordinates differ by the $`n`th power of a unit. The degree-one coordinates of the
 first system must generate the unit ideal. The units may vary between opens.
 
-This criterion compares scheme morphisms, including their structure-sheaf maps. It
-therefore detects infinitesimal fibers and applies to nonreduced schemes. It combines
-the degree-one chart criterion `Proj.SpecMap_awayLift_awayι_eq_iff` with descent of
-equality along an open cover.
+This criterion compares scheme morphisms, including their structure-sheaf maps. It therefore detects
+infinitesimal fibers and applies to nonreduced schemes. It combines the degree-one chart criterion
+{name (full := AlgebraicGeometry.Proj.SpecMap_awayLift_awayι_eq_iff)}`Proj.SpecMap_awayLift_awayι_eq_iff`
+with descent of equality along an open cover.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section

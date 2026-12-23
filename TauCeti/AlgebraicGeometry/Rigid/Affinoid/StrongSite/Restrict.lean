@@ -7,23 +7,36 @@ module
 
 public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.StrongSite.Basic
 public import TauCeti.Topology.GTopology.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction of the strong affinoid G-topology to an affinoid subdomain
 
-Let `φ : A →ₐ[K] B` represent an affinoid subdomain `U ⊆ Sp A` (`IsAffinoidSubdomainMap φ U`).
-Following [BGR, §9.1.4, Proposition 5], `Sp B ≃ U` identifies `strongGTopology` on `Sp B` with
-`strongGTopology.restrict U`:
+Let a $`K`-algebra homomorphism $`\varphi` from $`A` to $`B` represent an affinoid subdomain
+$`U \subseteq \operatorname{Sp} A`
+({name (full := TauCeti.IsAffinoidSubdomainMap)}`IsAffinoidSubdomainMap` for $`φ` and $`U`).
+Following \[BGR, §9.1.4, Proposition 5\], $`\operatorname{Sp} B \simeq U` identifies
+{name (full := TauCeti.StrongAdmissibleOpen.strongGTopology)}`strongGTopology` on
+$`\operatorname{Sp} B` with the restriction to $`U` of the one on $`\operatorname{Sp} A`
+({name (full := TauCeti.GTopology.restrict)}`GTopology.restrict`):
 
-* Pushing forward along `Sp B → Sp A` preserves affinoid-test refined families
-  (`IsAffinoidSubdomainMap.image_isAffinoidTestRefined`) and identifies strong-admissible opens of
-  `Sp B` order-isomorphically with `Set.Iic U` (`strongAdmissibleOpenOrderIso`).
-* Together with `AlgHom.strongAffinoidMap`, this yields mutually inverse continuous maps
-  `IsAffinoidSubdomainMap.strongToRestrict` and `IsAffinoidSubdomainMap.strongRestrictTo`.
+* Pushing forward along $`\operatorname{Sp} B \to \operatorname{Sp} A` preserves affinoid-test
+  refined families
+  ({forward (full := TauCeti.IsAffinoidSubdomainMap.image_isAffinoidTestRefined)}`IsAffinoidSubdomainMap.image_isAffinoidTestRefined`)
+  and identifies strong-admissible opens of $`\operatorname{Sp} B` order-isomorphically with
+  {name}`Set.Iic` of $`U`
+  ({forward (full := TauCeti.IsAffinoidSubdomainMap.strongAdmissibleOpenOrderIso)}`strongAdmissibleOpenOrderIso`).
+* Together with {name}`AlgHom.strongAffinoidMap`, this yields mutually inverse continuous maps
+  {forward (full := TauCeti.IsAffinoidSubdomainMap.strongToRestrict)}`IsAffinoidSubdomainMap.strongToRestrict`
+  and
+  {forward (full := TauCeti.IsAffinoidSubdomainMap.strongRestrictTo)}`IsAffinoidSubdomainMap.strongRestrictTo`.
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert], §9.1.4, Prop. 5.
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_], §9.1.4, Prop.
+  5.
 -/
 
 public section
@@ -65,8 +78,8 @@ theorem image_isAffinoidTestRefined (hA : IsAffinoidAlgebra K A)
   obtain ⟨s, hs, hPs⟩ := hRℱ P hP
   exact ⟨_, ⟨s, hs, rfl⟩, fun z hz ↦ ⟨hD.maximalSpectrumComap χ z, hPs hz, hcomp z⟩⟩
 
-/-- Push a strong-admissible open of `Sp B` forward along an affinoid subdomain map `φ : A →ₐ[K] B`
-to a strong-admissible open of `Sp A`. -/
+/-- Push a strong-admissible open of $`\operatorname{Sp} B` forward along an affinoid subdomain map
+{lean}`φ : A →ₐ[K] B` to a strong-admissible open of $`\operatorname{Sp} A`. -/
 noncomputable def mapStrongAdmissibleOpen (hA : IsAffinoidAlgebra K A)
     {φ : A →ₐ[K] B} {U : Set (MaximalSpectrum A)} (hφ : IsAffinoidSubdomainMap φ U)
     (W : StrongAdmissibleOpen K B) : StrongAdmissibleOpen K A where
@@ -113,8 +126,9 @@ namespace IsAffinoidSubdomainMap
 variable {φ : A →ₐ[K] B} {U : StrongAdmissibleOpen K A}
   (hφ : IsAffinoidSubdomainMap φ (StrongAdmissibleOpen.setEmbedding U))
 
-/-- Strong-admissible opens of `Sp B` correspond order-isomorphically to strong-admissible opens of
-`Sp A` contained in `U` [BGR, §9.1.4, Proposition 5]. -/
+/-- Strong-admissible opens of $`\operatorname{Sp} B` correspond order-isomorphically to
+strong-admissible opens of $`\operatorname{Sp} A` contained in {lean}`U` \[BGR, §9.1.4, Proposition
+5\]. -/
 noncomputable def strongAdmissibleOpenOrderIso : StrongAdmissibleOpen K B ≃o Set.Iic U :=
   let _ : Fact (IsAffinoidAlgebra K B) := ⟨hφ.isAffinoidAlgebra⟩
   { toFun W := ⟨hφ.mapStrongAdmissibleOpen hA.out W, Set.mem_Iic.mpr <| SetLike.coe_subset_coe.mp <|
@@ -138,7 +152,10 @@ theorem coe_strongAdmissibleOpenOrderIso_apply (W : StrongAdmissibleOpen K B) :
 
 variable [hB : Fact (IsAffinoidAlgebra K B)]
 
-/-- The continuous map from `strongGTopology` on `Sp B` to `strongGTopology.restrict U`. -/
+/-- The continuous map from
+{name (full := TauCeti.StrongAdmissibleOpen.strongGTopology)}`strongGTopology` on
+$`\operatorname{Sp} B` to
+{lean}`(StrongAdmissibleOpen.strongGTopology (K := K) (A := A)).restrict U`. -/
 noncomputable def strongToRestrict :
     (StrongAdmissibleOpen.strongGTopology (K := K) (A := B)).ContinuousMap
       ((StrongAdmissibleOpen.strongGTopology (K := K) (A := A)).restrict U) :=
@@ -154,8 +171,10 @@ theorem strongToRestrict_apply_eq_maximalSpectrumEquiv (y : MaximalSpectrum B) :
     hφ.strongToRestrict y = hφ.maximalSpectrumEquiv hA.out y :=
   Subtype.ext <| (hφ.coe_strongToRestrict_apply y).trans (hφ.coe_maximalSpectrumEquiv hA.out y).symm
 
-/-- The inverse continuous map from `strongGTopology.restrict U` to `strongGTopology` on `Sp B`
-[BGR, §9.1.4, Proposition 5]. -/
+/-- The inverse continuous map from
+{lean}`(StrongAdmissibleOpen.strongGTopology (K := K) (A := A)).restrict U` to
+{name (full := TauCeti.StrongAdmissibleOpen.strongGTopology)}`strongGTopology` on
+$`\operatorname{Sp} B` \[BGR, §9.1.4, Proposition 5\]. -/
 noncomputable def strongRestrictTo :
     ((StrongAdmissibleOpen.strongGTopology (K := K) (A := A)).restrict U).ContinuousMap
       (StrongAdmissibleOpen.strongGTopology (K := K) (A := B)) where

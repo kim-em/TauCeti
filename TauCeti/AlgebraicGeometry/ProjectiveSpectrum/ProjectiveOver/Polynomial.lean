@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.Basic
 import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 
+set_option doc.verso true
+
 /-!
 # Polynomial projective embeddings
 
@@ -27,8 +29,8 @@ namespace AlgebraicGeometry.Scheme.IsProjectiveOver
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-/-- A projective scheme over `R` admits a closed immersion over `R` into a polynomial projective
-space on finitely many coordinates. -/
+/-- A projective scheme over {lean}`R` admits a closed immersion over {lean}`R` into a polynomial
+projective space on finitely many coordinates. -/
 theorem exists_isClosedImmersion_polynomial (R : Type u) [CommRing R] {X : Scheme.{u}}
     [X.Over (Spec (.of R))] [X.IsProjectiveOver R] :
     ∃ (σ : Type u) (_ : Finite σ)

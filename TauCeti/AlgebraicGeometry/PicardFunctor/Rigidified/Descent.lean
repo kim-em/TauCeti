@@ -16,19 +16,22 @@ import TauCeti.CategoryTheory.Sites.Over.Pullback
 import TauCeti.CategoryTheory.Comma.Over.ChosenPullback
 import TauCeti.AlgebraicGeometry.LineBundle.Rigidified.Automorphisms
 import Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fpqc descent of rigidified Picard classes
 
-Trivial rigidified automorphisms on every base change make the overlap isomorphisms unique.
-This provides descent data from a compatible family of rigidified Picard classes.
-`existsUnique_rigidifiedLineBundleClass_amalgamation` gives a unique amalgamation for such
-a family over an fpqc cover.
+Trivial rigidified automorphisms on every base change make the overlap isomorphisms unique. This
+provides descent data from a compatible family of rigidified Picard classes.
+{forward (full := TauCeti.AlgebraicGeometry.RigidifiedPicardDescent.existsUnique_rigidifiedLineBundleClass_amalgamation)}`existsUnique_rigidifiedLineBundleClass_amalgamation`
+gives a unique amalgamation for such a family over an fpqc cover.
 
 ## References
 
 * The Stacks Project, Tag 0B9N.
-* S. Kleiman, *The Picard scheme*, Section 9.2.
+* S. Kleiman, _The Picard scheme_, Section 9.2.
 -/
 
 public section

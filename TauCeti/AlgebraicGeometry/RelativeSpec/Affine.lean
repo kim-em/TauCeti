@@ -7,17 +7,21 @@ module
 
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Functor
 
+set_option doc.verso true
+
 /-!
 # Relative Spec over an affine scheme
 
-For a quasi-coherent commutative algebra `A` on an affine scheme `X`, the relative spectrum
-is canonically `Spec Γ(A.X, ⊤)`. The inverse of this identification is the chart inclusion
-over the whole base. It respects the structure morphism to `X` and is natural in algebra
-morphisms, identifying relative Spec on an affine base with the usual contravariant spectrum
+For a quasi-coherent commutative algebra $`A` on an affine scheme $`X`, the relative spectrum
+is canonically $`\operatorname{Spec} \Gamma(A, \top)`. The inverse of this identification is the
+chart inclusion over the whole base. It respects the structure morphism to $`X` and is natural in
+algebra morphisms, identifying relative Spec on an affine base with the usual contravariant spectrum
 of the algebra of global sections.
 
-The construction uses `CommMon.isPullback_relativeSpecCover`: the chart over the whole base
-is an isomorphism because it is the pullback of the isomorphism `X.topIso.hom`.
+The construction uses
+{name (full := CategoryTheory.CommMon.isPullback_relativeSpecCover)}`CommMon.isPullback_relativeSpecCover`:
+the chart over the whole base is an isomorphism because it is the pullback of the isomorphism the
+forward map ({name}`CategoryTheory.Iso.hom`) of {name}`AlgebraicGeometry.Scheme.topIso` for $`X`.
 
 ## References
 

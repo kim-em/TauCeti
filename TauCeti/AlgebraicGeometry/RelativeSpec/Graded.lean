@@ -8,43 +8,51 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.DirectSum
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Equivalence
 public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Categorical.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graded relative Spec
 
-A grading of an affine scheme `p : V ⟶ X` over `X` is a nonnegatively graded quasicoherent
-algebra `A = (Aₙ)ₙ` on `X` together with an isomorphism of quasicoherent algebras
-`p_* 𝒪_V ≅ ⨁ₙ Aₙ`. Affine schemes over `X` equipped with a grading form the category
-`GradedAffineSchemeOver X`: the categorical pullback of the coordinate-algebra functor
-`affineFunctions X` along the direct-sum functor `A ↦ ⨁ₙ Aₙ`. A morphism consists of a morphism
-of schemes over `X` and a graded algebra morphism between the gradings, in the opposite
-direction, which induces the pullback of regular functions along the morphism of schemes.
+A grading of an affine scheme $`p : V \longrightarrow X` over $`X` is a nonnegatively graded
+quasicoherent algebra $`A = (A_n)_n` on $`X` together with an isomorphism of quasicoherent algebras
+$`p_* \mathcal{O}_V \cong \bigoplus_n A_n`. Affine schemes over $`X` equipped with a grading form
+the category {forward_lean (ns := TauCeti.AlgebraicGeometry)}`GradedAffineSchemeOver X`: the
+categorical pullback of the coordinate-algebra functor
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`affineFunctions X` along the direct-sum functor
+$`A \mapsto \bigoplus_n A_n`. A morphism consists of a morphism of schemes over $`X` and a graded
+algebra morphism between the gradings, in the opposite direction, which induces the pullback of
+regular functions along the morphism of schemes.
 
 Since relative Spec is an anti-equivalence between quasicoherent algebras and affine schemes over
-`X`, relative Spec with the grading retained,
-`A ↦ (Spec_X (⨁ₙ Aₙ), A, p_* 𝒪 ≅ ⨁ₙ Aₙ)`, is an anti-equivalence
-`gradedRelativeSpecEquiv X : (GradedQuasicoherentAlgebra X)ᵒᵖ ≌ GradedAffineSchemeOver X`. Its
-inverse reads off the grading, and forgetting the grading recovers relative Spec of the
-direct-sum algebra. This is the setting for linear schemes such as `Spec_X (Sym F)`, graded by
-the symmetric powers of a quasicoherent sheaf `F`.
+$`X`, relative Spec with the grading retained,
+$`A \mapsto (\operatorname{Spec}_X(\bigoplus_n A_n), A, p_* \mathcal{O} \cong \bigoplus_n A_n)`, is
+an anti-equivalence
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`(gradedRelativeSpecEquiv X : (GradedQuasicoherentAlgebra X)ᵒᵖ ≌ GradedAffineSchemeOver X)`.
+Its inverse reads off the grading, and forgetting the grading recovers relative Spec of the
+direct-sum algebra. This is the setting for linear schemes such as
+$`\operatorname{Spec}_X(\operatorname{Sym} F)`, graded by the symmetric powers of a quasicoherent
+sheaf $`F`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.GradedAffineSchemeOver`: affine schemes over `X` with a grading of
-  their function algebra;
-* `TauCeti.AlgebraicGeometry.gradedRelativeSpec`: relative Spec of the direct-sum algebra, with
-  its grading;
-* `TauCeti.AlgebraicGeometry.gradedRelativeSpecEquiv`: graded relative Spec is an
+* {forward}`TauCeti.AlgebraicGeometry.GradedAffineSchemeOver`: affine schemes over $`X` with a
+  grading of their function algebra;
+* {forward}`TauCeti.AlgebraicGeometry.gradedRelativeSpec`: relative Spec of the direct-sum algebra,
+  with its grading;
+* {forward}`TauCeti.AlgebraicGeometry.gradedRelativeSpecEquiv`: graded relative Spec is an
   anti-equivalence, with identity unit and with counit given on underlying schemes by relative
   Spec of the grading isomorphism followed by the relative-Spec counit;
-* `TauCeti.AlgebraicGeometry.gradedRelativeSpecForgetIso`: forgetting the grading of
-  `gradedRelativeSpec X` gives relative Spec of the direct-sum algebra.
+* {forward}`TauCeti.AlgebraicGeometry.gradedRelativeSpecForgetIso`: forgetting the grading of
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`gradedRelativeSpec X` gives relative Spec of the
+  direct-sum algebra.
 
 ## References
 
 * The Stacks Project, [Tag 01LQ](https://stacks.math.columbia.edu/tag/01LQ) (relative spectrum as
   a functor).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.3.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.3.
 -/
 
 public section
@@ -59,20 +67,21 @@ noncomputable section
 
 variable (X : Scheme.{u})
 
-/-- Affine schemes over `X` with a nonnegative grading of their function algebra: triples of an
-affine scheme `p : V ⟶ X` over `X`, a graded quasicoherent algebra `A = (Aₙ)ₙ`, and an
-isomorphism `p_* 𝒪_V ≅ ⨁ₙ Aₙ` of quasicoherent algebras. A morphism is a morphism of schemes over
-`X` together with a graded algebra morphism of the gradings, in the opposite direction, such that
-the two agree as morphisms of function algebras. -/
+/-- Affine schemes over {lean}`X` with a nonnegative grading of their function algebra: triples of
+an affine scheme $`p : V \longrightarrow X` over {lean}`X`, a graded quasicoherent algebra
+$`A = (A_n)_n`, and an isomorphism $`p_* \mathcal{O}_V \cong \bigoplus_n A_n` of quasicoherent
+algebras. A morphism is a morphism of schemes over {lean}`X` together with a graded algebra morphism
+of the gradings, in the opposite direction, such that the two agree as morphisms of function
+algebras. -/
 abbrev GradedAffineSchemeOver : Type (u + 1) :=
   CategoricalPullback (affineFunctions X)
     (GradedQuasicoherentAlgebra.toQuasicoherentAlgebra (X := X)).op
 
 /-- Graded relative Spec is an anti-equivalence between graded quasicoherent algebras and graded
-affine schemes over `X`. The functor sends `A` to the relative spectrum of `⨁ₙ Aₙ`, graded through
-the relative-Spec unit `p_* 𝒪 ≅ ⨁ₙ Aₙ`, and the inverse reads off the grading. The unit is the
-identity, and the counit is, on underlying schemes, relative Spec of the grading isomorphism
-followed by the relative-Spec counit. -/
+affine schemes over {lean}`X`. The functor sends $`A` to the relative spectrum of
+$`\bigoplus_n A_n`, graded through the relative-Spec unit $`p_* \mathcal{O} \cong \bigoplus_n A_n`,
+and the inverse reads off the grading. The unit is the identity, and the counit is, on underlying
+schemes, relative Spec of the grading isomorphism followed by the relative-Spec counit. -/
 -- Exposed, like `sndEquiv`, since the characteristic equation of the structural isomorphism is
 -- typed through the components of the image objects.
 @[expose]
@@ -108,22 +117,22 @@ lemma gradedRelativeSpecEquiv_inverse :
       π₂ (affineFunctions X) GradedQuasicoherentAlgebra.toQuasicoherentAlgebra.op :=
   rfl
 
-/-- The scheme underlying the graded relative spectrum of `A` is the relative spectrum of the
-direct-sum algebra `⨁ₙ Aₙ`. -/
+/-- The scheme underlying the graded relative spectrum of {lean}`A` is the relative spectrum of the
+direct-sum algebra $`\bigoplus_n A_n`. -/
 @[simp]
 lemma gradedRelativeSpec_obj_fst (A : (GradedQuasicoherentAlgebra X)ᵒᵖ) :
     ((gradedRelativeSpec X).obj A).fst =
       (relativeSpec X).obj (op (GradedQuasicoherentAlgebra.toQuasicoherentAlgebra.obj A.unop)) :=
   rfl
 
-/-- The grading of the graded relative spectrum of `A` is `A`. -/
+/-- The grading of the graded relative spectrum of {lean}`A` is {lean}`A`. -/
 @[simp]
 lemma gradedRelativeSpec_obj_snd (A : (GradedQuasicoherentAlgebra X)ᵒᵖ) :
     ((gradedRelativeSpec X).obj A).snd = A :=
   rfl
 
-/-- The grading of the graded relative spectrum of `A` identifies its function algebra with
-`⨁ₙ Aₙ` through the relative-Spec unit. -/
+/-- The grading of the graded relative spectrum of {lean}`A` identifies its function algebra with
+$`\bigoplus_n A_n` through the relative-Spec unit. -/
 @[simp]
 lemma gradedRelativeSpec_obj_iso (A : (GradedQuasicoherentAlgebra X)ᵒᵖ) :
     ((gradedRelativeSpec X).obj A).iso =
@@ -157,8 +166,9 @@ lemma gradedRelativeSpecEquiv_unitIso_inv_app (A : (GradedQuasicoherentAlgebra X
     (gradedRelativeSpecEquiv X).unitIso.inv.app A = 𝟙 A :=
   rfl
 
-/-- On underlying schemes, the counit at a graded affine scheme `(V, A, φ)` is relative Spec of
-`φ`, followed by the relative-Spec counit `Spec_X (p_* 𝒪_V) ⟶ V`. -/
+/-- On underlying schemes, the counit at a graded affine scheme $`(V, A, \varphi)` is relative Spec
+of $`\varphi`, followed by the relative-Spec counit
+$`\operatorname{Spec}_X(p_* \mathcal{O}_V) \longrightarrow V`. -/
 @[simp]
 lemma gradedRelativeSpecEquiv_counitIso_hom_app_fst (V : GradedAffineSchemeOver X) :
     ((gradedRelativeSpecEquiv X).counitIso.hom.app V).fst =
@@ -171,8 +181,10 @@ lemma gradedRelativeSpecEquiv_counitIso_hom_app_snd (V : GradedAffineSchemeOver 
     ((gradedRelativeSpecEquiv X).counitIso.hom.app V).snd = 𝟙 V.snd :=
   rfl
 
-/-- On underlying schemes, the inverse counit at a graded affine scheme `(V, A, φ)` is the
-inverse relative-Spec counit `V ⟶ Spec_X (p_* 𝒪_V)`, followed by relative Spec of `φ⁻¹`. -/
+/-- On underlying schemes, the inverse counit at a graded affine scheme $`(V, A, \varphi)` is the
+inverse relative-Spec counit $`V \longrightarrow \operatorname{Spec}_X(p_* \mathcal{O}_V)`, followed
+by relative Spec of $`\varphi^{-1}`.
+-/
 @[simp]
 lemma gradedRelativeSpecEquiv_counitIso_inv_app_fst (V : GradedAffineSchemeOver X) :
     ((gradedRelativeSpecEquiv X).counitIso.inv.app V).fst =
@@ -202,13 +214,13 @@ def gradedRelativeSpecForgetIso :
       GradedQuasicoherentAlgebra.toQuasicoherentAlgebra.op ⋙ relativeSpec X :=
   Iso.refl _
 
-/-- The comparison `gradedRelativeSpecForgetIso` is the identity on each object. -/
+/-- The comparison {name}`gradedRelativeSpecForgetIso` is the identity on each object. -/
 @[simp]
 lemma gradedRelativeSpecForgetIso_hom_app (A : (GradedQuasicoherentAlgebra X)ᵒᵖ) :
     (gradedRelativeSpecForgetIso X).hom.app A = 𝟙 _ :=
   (rfl)
 
-/-- The inverse comparison `gradedRelativeSpecForgetIso` is the identity on each object. -/
+/-- The inverse comparison {name}`gradedRelativeSpecForgetIso` is the identity on each object. -/
 @[simp]
 lemma gradedRelativeSpecForgetIso_inv_app (A : (GradedQuasicoherentAlgebra X)ᵒᵖ) :
     (gradedRelativeSpecForgetIso X).inv.app A = 𝟙 _ :=

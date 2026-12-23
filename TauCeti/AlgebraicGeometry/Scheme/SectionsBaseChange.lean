@@ -11,38 +11,44 @@ public import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.Localization.BaseChange
 import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change for sections of the structure sheaf
 
-Let `X` be a scheme over a commutative ring `R`, let `R → R'` be a ring map, and let
-`Y = X ×_R R'` be the base change, given as a pullback square `H` over `Spec R' ⟶ Spec R`, with
-projection `g : Y ⟶ X`. The sections of the structure sheaf over opens are algebras over the base
-ring through `Scheme.baseRingToStructurePresheaf`. This file records that pulling back sections
-along `g` is compatible with these base-ring maps, and packages it as an `R`-linear map
-`Γ(X, W) → Γ(Y, W')`, where `R` acts on `Γ(Y, W')` through `R → R'`.
+Let $`X` be a scheme over a commutative ring $`R`, let $`R \to R'` be a ring map, and let
+$`Y = X \times_R R'` be the base change, given as a pullback square $`H` over
+$`\operatorname{Spec} R' \longrightarrow \operatorname{Spec} R`, with projection
+$`g : Y \longrightarrow X`. The sections of the structure sheaf over opens are algebras over the
+base ring through
+{name (full := AlgebraicGeometry.Scheme.baseRingToStructurePresheaf)}`Scheme.baseRingToStructurePresheaf`.
+This file records that pulling back sections along $`g` is compatible with these base-ring maps, and
+packages it as an $`R`-linear map $`\Gamma(X, W) \to \Gamma(Y, W')`, where $`R` acts on
+$`\Gamma(Y, W')` through $`R \to R'`.
 
-When `R → R'` is flat and `W` is quasi-compact and quasi-separated, Mathlib's
-`AlgebraicGeometry.isIso_pushoutSection_of_isQuasiSeparated_of_flat_right` says that
-`Γ(Y, g⁻¹ W) = R' ⊗_R Γ(X, W)`. This file restates it in terms of the base-ring maps, as a pushout
-square of commutative rings and as `IsBaseChange` for the linear map above.
+When $`R \to R'` is flat and $`W` is quasi-compact and quasi-separated, Mathlib's
+{name}`AlgebraicGeometry.isIso_pushoutSection_of_isQuasiSeparated_of_flat_right` says that
+$`\Gamma(Y, g^{-1} W) = R' \otimes_R \Gamma(X, W)`. This file restates it in terms of the base-ring
+maps, as a pushout square of commutative rings and as {name}`IsBaseChange` for the linear map above.
 
 ## Main definitions and results
 
-* `TauCeti.AlgebraicGeometry.baseRingToStructurePresheaf_app_comp_appLE`: pulling back sections
-  along `g` commutes with the base-ring maps in a commuting square.
-* `TauCeti.AlgebraicGeometry.appTop_baseRingToGlobalSections_of_isPullback`: the same on global
-  sections, for the base-ring maps to global functions.
-* `TauCeti.AlgebraicGeometry.isPushout_baseRingToStructurePresheaf_app_of_flat`: flat base change
-  for sections of the structure sheaf, as a pushout square of commutative rings.
-* `TauCeti.AlgebraicGeometry.sectionsBaseChange`: pulling back sections along `g`, as an `R`-linear
-  map.
-* `TauCeti.AlgebraicGeometry.isBaseChange_sectionsBaseChange`: flat base change for sections of
-  the structure sheaf, as `IsBaseChange`.
-* `TauCeti.AlgebraicGeometry.affineSectionsTensorEquiv`: the tensor-product equivalence
+* {forward}`TauCeti.AlgebraicGeometry.baseRingToStructurePresheaf_app_comp_appLE`: pulling back
+  sections along $`g` commutes with the base-ring maps in a commuting square.
+* {forward}`TauCeti.AlgebraicGeometry.appTop_baseRingToGlobalSections_of_isPullback`: the same on
+  global sections, for the base-ring maps to global functions.
+* {forward}`TauCeti.AlgebraicGeometry.isPushout_baseRingToStructurePresheaf_app_of_flat`: flat base
+  change for sections of the structure sheaf, as a pushout square of commutative rings.
+* {forward}`TauCeti.AlgebraicGeometry.sectionsBaseChange`: pulling back sections along $`g`, as an
+  $`R`-linear map.
+* {forward}`TauCeti.AlgebraicGeometry.isBaseChange_sectionsBaseChange`: flat base change for
+  sections of the structure sheaf, as {name}`IsBaseChange`.
+* {forward}`TauCeti.AlgebraicGeometry.affineSectionsTensorEquiv`: the tensor-product equivalence
   for sections over an affine open, with no flatness assumption.
-* `TauCeti.AlgebraicGeometry.exists_appTop_eq_mul_of_isPullback`: denominator clearing for global
-  sections after base change to a localization.
+* {forward}`TauCeti.AlgebraicGeometry.exists_appTop_eq_mul_of_isPullback`: denominator clearing for
+  global sections after base change to a localization.
 
 ## References
 
@@ -89,8 +95,8 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}} [X.Over (Spec (.of R))]
     (Spec.map (CommRingCat.ofHom (algebraMap R R'))))
 
 include H in
-/-- The base change `g` carries the action of the base ring `R` on global functions to the action
-of `R'`, through `algebraMap R R'`. -/
+/-- The base change {lean}`g` carries the action of the base ring {lean}`R` on global functions to
+the action of {lean}`R'`, through {lean}`algebraMap R R'`. -/
 lemma appTop_baseRingToGlobalSections_of_isPullback (r : R) :
     g.appTop (Scheme.Modules.baseRingToGlobalSections R X r) =
       Scheme.Modules.baseRingToGlobalSections R' Y (algebraMap R R' r) := by
@@ -102,9 +108,9 @@ lemma appTop_baseRingToGlobalSections_of_isPullback (r : R) :
   exact h
 
 include H in
-/-- **Flat base change for sections of the structure sheaf**, as a pushout square of commutative
-rings: for a flat ring map `R → R'` and a quasi-compact quasi-separated open `W` of `X`,
-`Γ(Y, g⁻¹ W) = R' ⊗_R Γ(X, W)`. -/
+/-- *Flat base change for sections of the structure sheaf*, as a pushout square of commutative
+rings: for a flat ring map $`R \to R'` and a quasi-compact quasi-separated open {lean}`W` of
+{lean}`X`, $`\Gamma(Y, g^{-1} W) = R' \otimes_R \Gamma(X, W)`. -/
 lemma isPushout_baseRingToStructurePresheaf_app_of_flat [Module.Flat R R'] {W : X.Opens}
     (hW : IsCompact (W : Set X)) (hW' : IsQuasiSeparated (W : Set X)) {W' : Y.Opens}
     (hW'eq : W' = g ⁻¹ᵁ W) :
@@ -126,9 +132,10 @@ lemma isPushout_baseRingToStructurePresheaf_app_of_flat [Module.Flat R R'] {W : 
   · simp only [Scheme.baseRingToStructurePresheaf_app_eq_appLE, Iso.hom_inv_id_assoc,
       Iso.refl_hom, Category.comp_id]
 
-/-- Pulling back sections of the structure sheaf along the base change `g`, as an `R`-linear map.
-Here `R` and `R'` act on sections through `Scheme.baseRingToStructurePresheaf`, and `R` acts on
-the sections of `Y` through `R → R'`. -/
+/-- Pulling back sections of the structure sheaf along the base change {lean}`g`, as an
+{lean}`R`-linear map. Here {lean}`R` and {lean}`R'` act on sections through
+{name}`Scheme.baseRingToStructurePresheaf`, and {lean}`R` acts on the sections of {lean}`Y` through
+$`R \to R'`. -/
 def sectionsBaseChange {W : X.Opens} {W' : Y.Opens} (hW : W' ≤ g ⁻¹ᵁ W) :
     letI : Algebra R Γ(X, W) := ((X.baseRingToStructurePresheaf R).app (op W)).hom.toAlgebra
     letI : Algebra R' Γ(Y, W') := ((Y.baseRingToStructurePresheaf R').app (op W')).hom.toAlgebra
@@ -144,7 +151,7 @@ def sectionsBaseChange {W : X.Opens} {W' : Y.Opens} (hW : W' ≤ g ⁻¹ᵁ W) :
       exact congrArg (· * _)
         congr($(baseRingToStructurePresheaf_app_comp_appLE H.w hW) r) }
 
-/-- `sectionsBaseChange` pulls back sections along `g`. -/
+/-- {name}`sectionsBaseChange` pulls back sections along {lean}`g`. -/
 @[simp]
 lemma sectionsBaseChange_apply {W : X.Opens} {W' : Y.Opens} (hW : W' ≤ g ⁻¹ᵁ W) :
     letI : Algebra R Γ(X, W) := ((X.baseRingToStructurePresheaf R).app (op W)).hom.toAlgebra
@@ -155,9 +162,9 @@ lemma sectionsBaseChange_apply {W : X.Opens} {W' : Y.Opens} (hW : W' ≤ g ⁻¹
   rfl
 
 include H in
-/-- **Flat base change for sections of the structure sheaf**: for a flat ring map `R → R'` and a
-quasi-compact quasi-separated open `W` of `X`, pulling back sections exhibits `Γ(Y, g⁻¹ W)` as
-the base change `R' ⊗_R Γ(X, W)`. -/
+/-- *Flat base change for sections of the structure sheaf*: for a flat ring map $`R \to R'` and a
+quasi-compact quasi-separated open {lean}`W` of {lean}`X`, pulling back sections exhibits
+$`\Gamma(Y, g^{-1} W)` as the base change $`R' \otimes_R \Gamma(X, W)`. -/
 theorem isBaseChange_sectionsBaseChange [Module.Flat R R'] {W : X.Opens}
     (hW : IsCompact (W : Set X)) (hW' : IsQuasiSeparated (W : Set X)) {W' : Y.Opens}
     (hW'eq : W' = g ⁻¹ᵁ W) :
@@ -211,7 +218,7 @@ theorem affineSectionsTensorEquiv_tmul {U : X.Opens}
 
 end
 
-/-- After base change from `R` to a localization `R'`, multiplying a global section by a
+/-- After base change from {lean}`R` to a localization {lean}`R'`, multiplying a global section by a
 denominator makes it the pullback of a global section of the original qcqs scheme. -/
 theorem exists_appTop_eq_mul_of_isPullback {R R' : Type u} [CommRing R] [CommRing R']
     [Algebra R R'] {X Y : Scheme.{u}} [CompactSpace X] [QuasiSeparatedSpace X]

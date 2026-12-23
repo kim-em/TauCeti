@@ -11,80 +11,106 @@ public import TauCeti.AlgebraicGeometry.LineBundle.LocalRing
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Relative
 public import Mathlib.CategoryTheory.Subfunctor.Basic
 public import Mathlib.FieldTheory.IsAlgClosed.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree-zero subfunctor of the relative Picard presheaf
 
-Let `f : X ⟶ S` be a morphism of schemes and `T` a scheme over `S`, with base change
-`X_T = T ×_S X`. A point `ξ : Spec Ω ⟶ T` with values in a field `Ω` has the fibre
-`X_ξ = Spec Ω ×_S X`, a scheme over `Ω` mapping to `X_T`. The **fibre degree** of a line-bundle
-class `a` on `X_T` at `ξ` is the Euler-characteristic degree `χ(a|_{X_ξ}) - χ(𝒪_{X_ξ})` over `Ω`
-of its restriction to `X_ξ` (`LineBundleClass.eulerDegree`). Since every line bundle on `Spec Ω`
-is trivial, the fibre degree does not see classes pulled back from `T`, so it is defined on the
-relative Picard presheaf `T ↦ Pic(X_T) / Pic(T)` (`relativePicardFiberDegree`). It is natural:
-the fibre degree of the pullback of a class along `T' ⟶ T` at `ξ'` is the fibre degree of the
-class at the composite point `Spec Ω ⟶ T' ⟶ T` (`relativePicardFiberDegree_map`).
+Let $`f : X \longrightarrow S` be a morphism of schemes and $`T` a scheme over $`S`, with base
+change $`X_T = T \times_S X`. A point $`\xi : \operatorname{Spec} \Omega \longrightarrow T` with
+values in a field $`\Omega` has the fibre $`X_{\xi} = \operatorname{Spec} \Omega \times_S X`, a
+scheme over $`\Omega` mapping to $`X_T`. The *fibre degree* of a line-bundle class $`a` on $`X_T` at
+$`\xi` is the Euler-characteristic degree $`\chi(a|_{X_{\xi}}) - \chi(\mathcal{O}_{X_{\xi}})` over
+$`\Omega` of its restriction to $`X_{\xi}`
+({name (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree)}`LineBundleClass.eulerDegree`).
+Since every line bundle on $`\operatorname{Spec} \Omega` is trivial, the fibre degree does not see
+classes pulled back from $`T`, so it is defined on the relative Picard presheaf
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFiberDegree)}`relativePicardFiberDegree`).
+It is natural: the fibre degree of the pullback of a class along $`T' \longrightarrow T` at $`\xi'`
+is the fibre degree of the class at the composite point
+$`\operatorname{Spec} \Omega \longrightarrow T' \longrightarrow T`
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFiberDegree_map)}`relativePicardFiberDegree_map`).
 
-The classes whose fibre degree vanishes at every geometric point, that is at every point with
-values in an algebraically closed field, therefore form a subfunctor
-`relativePicardDegreeZeroSubfunctor` of the relative Picard presheaf. When `f` is a smooth proper
-curve with geometrically connected fibres, this is the functor `Pic⁰_{X/S}` of line bundles of
-degree zero on every geometric fibre, before representability.
+The classes whose fibre degree vanishes at every geometric point, that is at every point with values
+in an algebraically closed field, therefore form a subfunctor
+{forward (full := TauCeti.AlgebraicGeometry.relativePicardDegreeZeroSubfunctor)}`relativePicardDegreeZeroSubfunctor`
+of the relative Picard presheaf. When $`f` is a smooth proper curve with geometrically connected
+fibres, this is the functor $`\operatorname{Pic}^0_{X/S}` of line bundles of degree zero on every
+geometric fibre, before representability.
 
-On a fibre which is a proper integral curve over `Ω` with discrete valuation rings as
-codimension-one local rings, the fibre degree is additive (`relativePicardFiberDegree_mul`), by
-Riemann–Roch on that curve, and a class has fibre degree zero there exactly when its restriction
-lies in `Pic⁰` of the fibre, `LineBundleClass.picZero` (`relativePicardFiberDegree_mk_eq_zero_iff`).
+On a fibre which is a proper integral curve over $`\Omega` with discrete valuation rings as
+codimension-one local rings, the fibre degree is additive
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mul)}`relativePicardFiberDegree_mul`),
+by Riemann–Roch on that curve, and a class has fibre degree zero there exactly when its restriction
+lies in $`\operatorname{Pic}^0` of the fibre,
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.picZero)}`LineBundleClass.picZero`
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mk_eq_zero_iff)}`relativePicardFiberDegree_mk_eq_zero_iff`).
 Every field-valued fibre of a smooth proper geometrically connected family of curves is such a
-curve, so for such `f` the fibre degree is additive at every point
-(`relativePicardFiberDegree_mul_of_smooth`) and the degree-zero subfunctor is closed under
-products and inverses (`mul_mem_relativePicardDegreeZeroSubfunctor_obj`,
-`inv_mem_relativePicardDegreeZeroSubfunctor_obj`). It is then a presheaf of commutative groups
-`relativePicardDegreeZeroFunctor`, with inclusion `relativePicardDegreeZeroFunctorι` into the
-relative Picard presheaf. By additivity, a section of `Pic(X_T) / Pic(T)` killed by a nonzero
-integer `n` has degree zero on every geometric fibre, so the `n`-torsion of `Pic⁰_{X/S}(T)` is
-that of `Pic(X_T) / Pic(T)`. When `Pic(T)` is trivial, this is also the `n`-torsion of
-`Pic(X_T)`. For a scheme over a field which is not a
-proper curve, `LineBundleClass.eulerDegree` takes the same junk values as the truncated Euler
-characteristic `Scheme.Modules.eulerCharBelow`; the definitions here make sense in general, but
-they are only the degree and `Pic⁰` for families of curves. Local constancy of the degree in flat
-families and representability are not treated here.
+curve, so for such $`f` the fibre degree is additive at every point
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mul_of_smooth)}`relativePicardFiberDegree_mul_of_smooth`)
+and the degree-zero subfunctor is closed under products and inverses
+({forward (full := TauCeti.AlgebraicGeometry.mul_mem_relativePicardDegreeZeroSubfunctor_obj)}`mul_mem_relativePicardDegreeZeroSubfunctor_obj`,
+{forward (full := TauCeti.AlgebraicGeometry.inv_mem_relativePicardDegreeZeroSubfunctor_obj)}`inv_mem_relativePicardDegreeZeroSubfunctor_obj`).
+It is then a presheaf of commutative groups
+{forward (full := TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor)}`relativePicardDegreeZeroFunctor`,
+with inclusion
+{forward (full := TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctorι)}`relativePicardDegreeZeroFunctorι`
+into the relative Picard presheaf. By additivity, a section of
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` killed by a nonzero integer $`n` has degree zero
+on every geometric fibre, so the $`n`-torsion of $`\operatorname{Pic}^0_{X/S}(T)` is that of
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. When $`\operatorname{Pic}(T)` is trivial, this
+is also the $`n`-torsion of $`\operatorname{Pic}(X_T)`. For a scheme over a field which is not a
+proper curve,
+{name (full := TauCeti.AlgebraicGeometry.LineBundleClass.eulerDegree)}`LineBundleClass.eulerDegree`
+takes the same junk values as the truncated Euler characteristic
+{name (full := AlgebraicGeometry.Scheme.Modules.eulerCharBelow)}`Scheme.Modules.eulerCharBelow`; the
+definitions here make sense in general, but they are only the degree and $`\operatorname{Pic}^0` for
+families of curves. Local constancy of the degree in flat families and representability are not
+treated here.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativePicardFiberDegree`: the degree on the fibre over a point
-  `Spec Ω ⟶ T` of a section of `T ↦ Pic(X_T) / Pic(T)`;
-* `TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mk`: its value on the class of a line
-  bundle on `X_T`;
-* `TauCeti.AlgebraicGeometry.relativePicardFiberDegree_map`: its naturality in `T`;
-* `TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mul`: its additivity on a fibre which is
-  a curve;
-* `TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mk_eq_zero_iff`: on a fibre which is a
-  curve, degree zero is membership in `Pic⁰` of the fibre;
-* `TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mul_of_smooth`: its additivity at every
-  point, for a smooth proper geometrically connected family of curves;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroSubfunctor`: the subfunctor of classes of
-  degree zero on every geometric fibre;
-* `TauCeti.AlgebraicGeometry.mul_mem_relativePicardDegreeZeroSubfunctor_obj`,
-  `TauCeti.AlgebraicGeometry.inv_mem_relativePicardDegreeZeroSubfunctor_obj`: for a smooth proper
-  geometrically connected family of curves, it is closed under products and inverses.
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor`: for such a family, `Pic⁰_{X/S}`
-  as a presheaf of commutative groups, with inclusion
-  `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctorι` into the relative Picard presheaf,
-  sections built by `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor.mk`, and morphisms
-  into it lifted by `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor.lift` and compared
-  by `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor.hom_ext`.
-* `TauCeti.AlgebraicGeometry.mem_relativePicardDegreeZeroSubfunctor_obj_of_zpow_eq_one`: for such
-  a family, a section of `Pic(X_T) / Pic(T)` killed by a nonzero integer lies in `Pic⁰_{X/S}(T)`;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroTorsionMulEquiv`: hence, for every nonzero
-  integer `n`, the `n`-torsion of `Pic⁰_{X/S}(T)` is the `n`-torsion of `Pic(X_T) / Pic(T)`;
-* `TauCeti.AlgebraicGeometry.relativePicardDegreeZeroTorsionLineBundleClassMulEquiv`: when
-  `Pic(T)` is trivial, the `n`-torsion of `Pic⁰_{X/S}(T)` is `Pic(X_T)[n]`.
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree`: the degree on the fibre over a
+  point $`\operatorname{Spec} \Omega \longrightarrow T` of a section of
+  $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mk`: its value on the class of a
+  line bundle on $`X_T`;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree_map`: its naturality in $`T`;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mul`: its additivity on a fibre
+  which is a curve;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mk_eq_zero_iff`: on a fibre which is
+  a curve, degree zero is membership in $`\operatorname{Pic}^0` of the fibre;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree_mul_of_smooth`: its additivity at
+  every point, for a smooth proper geometrically connected family of curves;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroSubfunctor`: the subfunctor of classes
+  of degree zero on every geometric fibre;
+* {forward}`TauCeti.AlgebraicGeometry.mul_mem_relativePicardDegreeZeroSubfunctor_obj`,
+  {forward}`TauCeti.AlgebraicGeometry.inv_mem_relativePicardDegreeZeroSubfunctor_obj`: for a smooth
+  proper geometrically connected family of curves, it is closed under products and inverses.
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor`: for such a family,
+  $`\operatorname{Pic}^0_{X/S}` as a presheaf of commutative groups, with inclusion
+  {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctorι` into the relative Picard
+  presheaf, sections built by
+  {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor.mk`, and morphisms into it
+  lifted by {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor.lift` and compared
+  by {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroFunctor.hom_ext`.
+* {forward}`TauCeti.AlgebraicGeometry.mem_relativePicardDegreeZeroSubfunctor_obj_of_zpow_eq_one`:
+  for such a family, a section of $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` killed by a
+  nonzero integer lies in $`\operatorname{Pic}^0_{X/S}(T)`;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroTorsionMulEquiv`: hence, for every
+  nonzero integer $`n`, the $`n`-torsion of $`\operatorname{Pic}^0_{X/S}(T)` is the $`n`-torsion of
+  $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardDegreeZeroTorsionLineBundleClassMulEquiv`: when
+  $`\operatorname{Pic}(T)` is trivial, the $`n`-torsion of $`\operatorname{Pic}^0_{X/S}(T)` is
+  $`\operatorname{Pic}(X_T)[n]`.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.4.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.4.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.5.
 -/
 
@@ -103,14 +129,16 @@ noncomputable section
 
 variable {S X : Scheme.{u}} (f : X ⟶ S)
 
-/-- The Euler-characteristic degree over `Ω` of a line-bundle class on `Spec Ω ×_S X`, for a
-morphism `g : Spec Ω ⟶ S`. -/
+/-- The Euler-characteristic degree over {lean}`Ω` of a line-bundle class on
+$`\operatorname{Spec} \Omega \times_S X`, for a morphism
+$`g : \operatorname{Spec} \Omega \longrightarrow S`. -/
 private def baseChangeEulerDegree {Ω : Type u} [Field Ω] (g : Spec (.of Ω) ⟶ S)
     (a : LineBundleClass (pullback g f)) : ℤ :=
   letI : (pullback g f).Over (Spec (.of Ω)) := ⟨pullback.fst g f⟩
   LineBundleClass.eulerDegree Ω a
 
-/-- The degree of a line-bundle class on `X_T` restricted to the fibre over `ξ : Spec Ω ⟶ T`. -/
+/-- The degree of a line-bundle class on $`X_T` restricted to the fibre over
+$`\xi : \operatorname{Spec} \Omega \longrightarrow T`. -/
 private def fiberDegree {T : Over S} {Ω : Type u} [Field Ω] (ξ : Spec (.of Ω) ⟶ T.left)
     (a : LineBundleClass (pullback T.hom f)) : ℤ :=
   baseChangeEulerDegree f (ξ ≫ T.hom) (LineBundleClass.pullback (fiberToBaseChange f ξ) a)
@@ -127,11 +155,13 @@ private lemma fiberDegree_mul_pullback_fst {T : Over S} {Ω : Type u} [Field Ω]
     pullback.lift_fst, ← LineBundleClass.pullback_comp, hb, LineBundleClass.pullback_one,
     mul_one]
 
-/-- **The degree on the fibre over a point `ξ : Spec Ω ⟶ T`** of a section of the relative
-Picard presheaf `T ↦ Pic(X_T) / Pic(T)`: the Euler-characteristic degree over `Ω` of the
-restriction of a representing line-bundle class to the fibre `Spec Ω ×_S X` of `X_T` over `ξ`
-(`relativePicardFiberDegree_mk`). It is well defined because line-bundle classes pulled back from
-`T` are trivial on the fibre. -/
+/-- *The degree on the fibre over a point $`\xi : \operatorname{Spec} \Omega \longrightarrow T`* of
+a section of the relative Picard presheaf
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`: the Euler-characteristic degree over
+{lean}`Ω` of the restriction of a representing line-bundle class to the fibre
+$`\operatorname{Spec} \Omega \times_S X` of $`X_T` over {lean}`ξ`
+({forward}`relativePicardFiberDegree_mk`). It is well defined because line-bundle classes pulled
+back from {lean}`T` are trivial on the fibre. -/
 def relativePicardFiberDegree {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
     (ξ : Spec (.of Ω) ⟶ T.unop.left) : (relativePicardPresheaf f).obj T → ℤ :=
   fun c ↦ Quotient.liftOn' (c : LineBundleClass (pullback T.unop.hom f) ⧸
@@ -142,15 +172,16 @@ def relativePicardFiberDegree {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
         rw [← LineBundleClass.pullbackHom_apply, hc, mul_inv_cancel_left]
       rw [hb, fiberDegree_mul_pullback_fst]
 
-/-- The fibre degree of the image in `Pic(X_T) / Pic(T)` of a line-bundle class on `X_T` is the
-fibre degree of that class. -/
+/-- The fibre degree of the image in $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` of a
+line-bundle class on $`X_T` is the fibre degree of that class. -/
 private lemma relativePicardFiberDegree_mk_eq_fiberDegree {T : (Over S)ᵒᵖ} {Ω : Type u}
     [Field Ω] (ξ : Spec (.of Ω) ⟶ T.unop.left) (a : LineBundleClass (pullback T.unop.hom f)) :
     relativePicardFiberDegree f ξ (QuotientGroup.mk a) = fiberDegree f ξ a :=
   (rfl)
 
-/-- The fibre degree of the class of a line bundle on `X_T` at `ξ : Spec Ω ⟶ T` is the
-Euler-characteristic degree over `Ω` of its pullback to the fibre `Spec Ω ×_S X`. -/
+/-- The fibre degree of the class of a line bundle on $`X_T` at
+$`\xi : \operatorname{Spec} \Omega \longrightarrow T` is the Euler-characteristic degree over
+{lean}`Ω` of its pullback to the fibre $`\operatorname{Spec} \Omega \times_S X`. -/
 @[simp]
 lemma relativePicardFiberDegree_mk {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
     (ξ : Spec (.of Ω) ⟶ T.unop.left) (a : LineBundleClass (pullback T.unop.hom f)) :
@@ -161,7 +192,8 @@ lemma relativePicardFiberDegree_mk {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
   rw [relativePicardFiberDegree_mk_eq_fiberDegree, fiberDegree, baseChangeEulerDegree,
     fiberToBaseChange]
 
-/-- The identity of `Pic(X_T) / Pic(T)` has degree zero on every fibre. -/
+/-- The identity of $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` has degree zero on every
+fibre. -/
 @[simp]
 lemma relativePicardFiberDegree_one {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
     (ξ : Spec (.of Ω) ⟶ T.unop.left) :
@@ -173,8 +205,9 @@ lemma relativePicardFiberDegree_one {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω
       rw [relativePicardFiberDegree_mk, LineBundleClass.pullback_one,
         LineBundleClass.eulerDegree_one]
 
-/-- Additivity of the fibre degree at `ξ : Spec Ω ⟶ T` on `Pic(X_T) / Pic(T)` reduces to
-additivity of the degree on the fibre `Spec Ω ×_S X`. -/
+/-- Additivity of the fibre degree at $`\xi : \operatorname{Spec} \Omega \longrightarrow T` on
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` reduces to additivity of the degree on the fibre
+$`\operatorname{Spec} \Omega \times_S X`. -/
 private lemma relativePicardFiberDegree_mul_of_baseChangeEulerDegree_mul {T : (Over S)ᵒᵖ}
     {Ω : Type u} [Field Ω] (ξ : Spec (.of Ω) ⟶ T.unop.left)
     (h : ∀ a b : LineBundleClass (pullback (ξ ≫ T.unop.hom) f),
@@ -193,10 +226,12 @@ private lemma relativePicardFiberDegree_mul_of_baseChangeEulerDegree_mul {T : (O
       simp only [relativePicardFiberDegree_mk_eq_fiberDegree, fiberDegree,
         LineBundleClass.pullback_mul, h]
 
-/-- **The fibre degree is additive on a fibre which is a curve.** If the fibre
-`X_ξ = Spec Ω ×_S X` over `ξ : Spec Ω ⟶ T` is a proper integral curve over `Ω` whose
-codimension-one local rings are discrete valuation rings and whose `H¹(X_ξ, 𝒪)` is
-finite-dimensional, then the fibre degree at `ξ` is additive on `Pic(X_T) / Pic(T)`. -/
+/-- *The fibre degree is additive on a fibre which is a curve.* If the fibre
+$`X_{\xi} = \operatorname{Spec} \Omega \times_S X` over
+$`\xi : \operatorname{Spec} \Omega \longrightarrow T` is a proper integral curve over {lean}`Ω`
+whose codimension-one local rings are discrete valuation rings and whose
+$`H^1(X_{\xi}, \mathcal{O})` is finite-dimensional, then the fibre degree at {lean}`ξ` is additive
+on $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. -/
 lemma relativePicardFiberDegree_mul {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
     (ξ : Spec (.of Ω) ⟶ T.unop.left) [IsIntegral (pullback (ξ ≫ T.unop.hom) f)]
     [∀ y : CodimensionOnePoint (pullback (ξ ≫ T.unop.hom) f),
@@ -217,10 +252,11 @@ lemma relativePicardFiberDegree_mul {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω
   exact relativePicardFiberDegree_mul_of_baseChangeEulerDegree_mul f ξ
     (LineBundleClass.eulerDegree_mul Ω hX) c d
 
-/-- **The fibre degree of a family of curves is additive.** For a smooth proper geometrically
-connected morphism `f` of relative dimension one, the fibre degree at every point
-`ξ : Spec Ω ⟶ T` is additive on `Pic(X_T) / Pic(T)`, since every field-valued fibre of `f` is a
-connected smooth proper curve (`LineBundleClass.eulerDegree_mul_fieldValuedBaseChange`). -/
+/-- *The fibre degree of a family of curves is additive.* For a smooth proper geometrically
+connected morphism {lean}`f` of relative dimension one, the fibre degree at every point
+$`\xi : \operatorname{Spec} \Omega \longrightarrow T` is additive on
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, since every field-valued fibre of {lean}`f` is a
+connected smooth proper curve ({name}`LineBundleClass.eulerDegree_mul_fieldValuedBaseChange`). -/
 lemma relativePicardFiberDegree_mul_of_smooth [IsProper f] [SmoothOfRelativeDimension 1 f]
     [GeometricallyConnected f] {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
     (ξ : Spec (.of Ω) ⟶ T.unop.left) (c d : (relativePicardPresheaf f).obj T) :
@@ -239,7 +275,8 @@ lemma relativePicardFiberDegree_inv_of_smooth [IsProper f] [SmoothOfRelativeDime
     relativePicardFiberDegree_one]
 
 /-- For a smooth proper geometrically connected family of curves, the fibre degree of an integer
-power of a section of `Pic(X_T) / Pic(T)` is the corresponding multiple of its fibre degree. -/
+power of a section of $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` is the corresponding
+multiple of its fibre degree. -/
 theorem relativePicardFiberDegree_zpow_of_smooth [IsProper f] [SmoothOfRelativeDimension 1 f]
     [GeometricallyConnected f] {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
     (ξ : Spec (.of Ω) ⟶ T.unop.left) (c : (relativePicardPresheaf f).obj T) (n : ℤ) :
@@ -249,11 +286,13 @@ theorem relativePicardFiberDegree_zpow_of_smooth [IsProper f] [SmoothOfRelativeD
       rw [relativePicardFiberDegree_mul_of_smooth, ofAdd_add]
   simpa [φ] using congrArg Multiplicative.toAdd (map_zpow φ c n)
 
-/-- **On a fibre which is a curve, degree zero is membership in `Pic⁰` of the fibre.** If the
-fibre `X_ξ = Spec Ω ×_S X` over `ξ : Spec Ω ⟶ T` is a proper integral curve over `Ω` whose
-codimension-one local rings are discrete valuation rings and whose `H¹(X_ξ, 𝒪)` is
-finite-dimensional, then the class of a line bundle on `X_T` has fibre degree zero at `ξ` exactly
-when its restriction to `X_ξ` lies in `Pic⁰ X_ξ` (`LineBundleClass.picZero`). -/
+/-- *On a fibre which is a curve, degree zero is membership in $`\operatorname{Pic}^0` of the
+fibre.* If the fibre $`X_{\xi} = \operatorname{Spec} \Omega \times_S X` over
+$`\xi : \operatorname{Spec} \Omega \longrightarrow T` is a proper integral curve over {lean}`Ω`
+whose codimension-one local rings are discrete valuation rings and whose
+$`H^1(X_{\xi}, \mathcal{O})` is finite-dimensional, then the class of a line bundle on $`X_T` has
+fibre degree zero at {lean}`ξ` exactly when its restriction to $`X_{\xi}` lies in
+$`\operatorname{Pic}^0 X_{\xi}` ({name}`LineBundleClass.picZero`). -/
 lemma relativePicardFiberDegree_mk_eq_zero_iff {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
     (ξ : Spec (.of Ω) ⟶ T.unop.left) [IsIntegral (pullback (ξ ≫ T.unop.hom) f)]
     [∀ y : CodimensionOnePoint (pullback (ξ ≫ T.unop.hom) f),
@@ -275,9 +314,10 @@ lemma relativePicardFiberDegree_mk_eq_zero_iff {T : (Over S)ᵒᵖ} {Ω : Type u
         LineBundleClass.picZero Ω (pullback (ξ ≫ T.unop.hom) f) := by
   rw [LineBundleClass.mem_picZero_iff, toMul_ofMul, relativePicardFiberDegree_mk]
 
-/-- **Naturality of the fibre degree.** For a morphism `T' ⟶ T` over `S` and a point
-`ξ' : Spec Ω ⟶ T'`, the fibre degree at `ξ'` of the pullback of a section from `T` to `T'` is
-its fibre degree at the composite point `Spec Ω ⟶ T' ⟶ T`. -/
+/-- *Naturality of the fibre degree.* For a morphism $`T' \longrightarrow T` over {lean}`S` and a
+point $`\xi' : \operatorname{Spec} \Omega \longrightarrow T'`, the fibre degree at {lean}`ξ'` of the
+pullback of a section from {lean}`T` to {lean}`T'` is its fibre degree at the composite point
+$`\operatorname{Spec} \Omega \longrightarrow T' \longrightarrow T`. -/
 lemma relativePicardFiberDegree_map {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T') {Ω : Type u} [Field Ω]
     (ξ' : Spec (.of Ω) ⟶ T'.unop.left) (c : (relativePicardPresheaf f).obj T) :
     relativePicardFiberDegree f ξ' ((relativePicardPresheaf f).map φ c) =
@@ -289,14 +329,16 @@ lemma relativePicardFiberDegree_map {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T') {Ω 
     ← LineBundleClass.pullback_comp]
   exact LineBundleClass.apply_pullback_congrHom_hom _ (baseChangeEulerDegree f) _
 
-/-- **The degree-zero subfunctor `Pic⁰_{X/S}`** of the relative Picard presheaf
-`T ↦ Pic(X_T) / Pic(T)` of `f : X ⟶ S`: at a scheme `T` over `S`, the classes whose
-fibre degree vanishes at every geometric point `Spec Ω ⟶ T`, with `Ω` algebraically closed. It is
-a subfunctor by naturality of the fibre degree (`relativePicardFiberDegree_map`).
+/-- *The degree-zero subfunctor $`\operatorname{Pic}^0_{X/S}`* of the relative Picard presheaf
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` of $`f : X \longrightarrow S`: at a
+scheme $`T` over {lean}`S`, the classes whose fibre degree vanishes at every geometric point
+$`\operatorname{Spec} \Omega \longrightarrow T`, with $`\Omega` algebraically closed. It is a
+subfunctor by naturality of the fibre degree ({name}`relativePicardFiberDegree_map`).
 
 The fibre degree is the degree of a line bundle on a fibre that is a proper curve, where it is
-additive (`relativePicardFiberDegree_mul`). So this is `Pic⁰_{X/S}` for families of such curves. For
-other `f`, the condition inherits the junk values of `LineBundleClass.eulerDegree`. -/
+additive ({name}`relativePicardFiberDegree_mul`). So this is $`\operatorname{Pic}^0_{X/S}` for
+families of such curves. For other {lean}`f`, the condition inherits the junk values of
+{name}`LineBundleClass.eulerDegree`. -/
 def relativePicardDegreeZeroSubfunctor :
     Subfunctor (relativePicardPresheaf f ⋙ forget CommGrpCat) where
   obj T := {c | ∀ (Ω : Type u) [Field Ω] [IsAlgClosed Ω] (ξ : Spec (.of Ω) ⟶ T.unop.left),
@@ -305,8 +347,9 @@ def relativePicardDegreeZeroSubfunctor :
     rw [← hc Ω (ξ' ≫ φ.unop.left)]
     exact relativePicardFiberDegree_map f φ ξ' c
 
-/-- A section of `T ↦ Pic(X_T) / Pic(T)` lies in `Pic⁰_{X/S}` exactly when its fibre degree
-vanishes at every geometric point of `T`. -/
+/-- A section of $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` lies in
+$`\operatorname{Pic}^0_{X/S}` exactly when its fibre degree vanishes at every geometric point of
+{lean}`T`. -/
 @[simp]
 lemma mem_relativePicardDegreeZeroSubfunctor_obj_iff {T : (Over S)ᵒᵖ}
     {c : (relativePicardPresheaf f).obj T} :
@@ -315,13 +358,14 @@ lemma mem_relativePicardDegreeZeroSubfunctor_obj_iff {T : (Over S)ᵒᵖ}
         relativePicardFiberDegree f ξ c = 0 :=
   Iff.rfl
 
-/-- The identity of `Pic(X_T) / Pic(T)` lies in `Pic⁰_{X/S}`. -/
+/-- The identity of $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` lies in
+$`\operatorname{Pic}^0_{X/S}`. -/
 lemma one_mem_relativePicardDegreeZeroSubfunctor_obj (T : (Over S)ᵒᵖ) :
     (1 : (relativePicardPresheaf f).obj T) ∈ (relativePicardDegreeZeroSubfunctor f).obj T :=
   fun _ _ _ ξ ↦ relativePicardFiberDegree_one f ξ
 
-/-- For a smooth proper geometrically connected family of curves, `Pic⁰_{X/S}` is closed under
-products in `Pic(X_T) / Pic(T)`. -/
+/-- For a smooth proper geometrically connected family of curves, $`\operatorname{Pic}^0_{X/S}` is
+closed under products in $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. -/
 lemma mul_mem_relativePicardDegreeZeroSubfunctor_obj [IsProper f]
     [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f] {T : (Over S)ᵒᵖ}
     {c d : (relativePicardPresheaf f).obj T} (hc : c ∈ (relativePicardDegreeZeroSubfunctor f).obj T)
@@ -329,17 +373,17 @@ lemma mul_mem_relativePicardDegreeZeroSubfunctor_obj [IsProper f]
     c * d ∈ (relativePicardDegreeZeroSubfunctor f).obj T := fun Ω _ _ ξ ↦ by
   rw [relativePicardFiberDegree_mul_of_smooth, hc Ω ξ, hd Ω ξ, add_zero]
 
-/-- For a smooth proper geometrically connected family of curves, `Pic⁰_{X/S}` is closed under
-inverses in `Pic(X_T) / Pic(T)`. -/
+/-- For a smooth proper geometrically connected family of curves, $`\operatorname{Pic}^0_{X/S}` is
+closed under inverses in $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. -/
 lemma inv_mem_relativePicardDegreeZeroSubfunctor_obj [IsProper f]
     [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f] {T : (Over S)ᵒᵖ}
     {c : (relativePicardPresheaf f).obj T} (hc : c ∈ (relativePicardDegreeZeroSubfunctor f).obj T) :
     c⁻¹ ∈ (relativePicardDegreeZeroSubfunctor f).obj T := fun Ω _ _ ξ ↦ by
   rw [relativePicardFiberDegree_inv_of_smooth, hc Ω ξ, neg_zero]
 
-/-- **Torsion classes have degree zero.** For a smooth proper geometrically connected family of
-curves, a section of `Pic(X_T) / Pic(T)` killed by a nonzero integer has degree zero on every
-geometric fibre, so it lies in `Pic⁰_{X/S}(T)`. -/
+/-- *Torsion classes have degree zero.* For a smooth proper geometrically connected family of
+curves, a section of $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)` killed by a nonzero integer
+has degree zero on every geometric fibre, so it lies in $`\operatorname{Pic}^0_{X/S}(T)`. -/
 theorem mem_relativePicardDegreeZeroSubfunctor_obj_of_zpow_eq_one [IsProper f]
     [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f] {T : (Over S)ᵒᵖ}
     {c : (relativePicardPresheaf f).obj T} {n : ℤ} (hn : n ≠ 0) (hc : c ^ n = 1) :
@@ -353,9 +397,10 @@ section Smooth
 
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
 
-/-- For a smooth proper geometrically connected family of curves, `Pic⁰_{X/S}(T)` as a subgroup
-of `Pic(X_T) / Pic(T)`: the classes of degree zero on every geometric fibre, that is the sections
-of `relativePicardDegreeZeroSubfunctor` at `T`. -/
+/-- For a smooth proper geometrically connected family of curves, $`\operatorname{Pic}^0_{X/S}(T)`
+as a subgroup of $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`: the classes of degree zero on
+every geometric fibre, that is the sections of {name}`relativePicardDegreeZeroSubfunctor` at
+{lean}`T`. -/
 def relativePicardDegreeZeroSubgroup (T : (Over S)ᵒᵖ) :
     Subgroup ((relativePicardPresheaf f).obj T) where
   carrier := (relativePicardDegreeZeroSubfunctor f).obj T
@@ -363,18 +408,20 @@ def relativePicardDegreeZeroSubgroup (T : (Over S)ᵒᵖ) :
   one_mem' := one_mem_relativePicardDegreeZeroSubfunctor_obj f T
   inv_mem' := inv_mem_relativePicardDegreeZeroSubfunctor_obj f
 
-/-- A section of `T ↦ Pic(X_T) / Pic(T)` lies in the subgroup `Pic⁰_{X/S}(T)` exactly when it is
-a section of the degree-zero subfunctor. -/
+/-- A section of $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` lies in the subgroup
+$`\operatorname{Pic}^0_{X/S}(T)` exactly when it is a section of the degree-zero subfunctor. -/
 @[simp]
 lemma mem_relativePicardDegreeZeroSubgroup_iff {T : (Over S)ᵒᵖ}
     {c : (relativePicardPresheaf f).obj T} :
     c ∈ relativePicardDegreeZeroSubgroup f T ↔ c ∈ (relativePicardDegreeZeroSubfunctor f).obj T :=
   Iff.rfl
 
-/-- **The degree-zero Picard functor `Pic⁰_{X/S}`** of a smooth proper geometrically connected
-family of curves `f : X ⟶ S`, as a presheaf of commutative groups on schemes over `S`: it sends
-`T` to the subgroup `relativePicardDegreeZeroSubgroup f T` of `Pic(X_T) / Pic(T)`, and a morphism
-over `S` to the restriction of the pullback map of the relative Picard presheaf. -/
+/-- *The degree-zero Picard functor $`\operatorname{Pic}^0_{X/S}`* of a smooth proper geometrically
+connected family of curves $`f : X \longrightarrow S`, as a presheaf of commutative groups on
+schemes over {lean}`S`: it sends $`T` to the subgroup
+$`\operatorname{relativePicardDegreeZeroSubgroup}(f, T)` of
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, and a morphism over {lean}`S` to the restriction
+of the pullback map of the relative Picard presheaf. -/
 def relativePicardDegreeZeroFunctor : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1} where
   obj T := CommGrpCat.of (relativePicardDegreeZeroSubgroup f T)
   map φ := CommGrpCat.ofHom <|
@@ -385,15 +432,16 @@ def relativePicardDegreeZeroFunctor : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1} wher
   map_comp φ ψ := CommGrpCat.ext fun c ↦ Subtype.ext <|
     ConcreteCategory.congr_hom ((relativePicardPresheaf f).map_comp φ ψ) c.val
 
-/-- The value of the degree-zero Picard functor at `T` is the subgroup `Pic⁰_{X/S}(T)` of
-`Pic(X_T) / Pic(T)`. -/
+/-- The value of the degree-zero Picard functor at {lean}`T` is the subgroup
+$`\operatorname{Pic}^0_{X/S}(T)` of $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. -/
 lemma relativePicardDegreeZeroFunctor_obj (T : (Over S)ᵒᵖ) :
     (relativePicardDegreeZeroFunctor f).obj T =
       CommGrpCat.of (relativePicardDegreeZeroSubgroup f T) := by
   unfold relativePicardDegreeZeroFunctor; rfl
 
-/-- The section of `Pic⁰_{X/S}` at `T` given by a section of `T ↦ Pic(X_T) / Pic(T)` of degree
-zero on every geometric fibre. -/
+/-- The section of $`\operatorname{Pic}^0_{X/S}` at {lean}`T` given by a section of
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` of degree zero on every geometric
+fibre. -/
 def relativePicardDegreeZeroFunctor.mk {T : (Over S)ᵒᵖ} (c : (relativePicardPresheaf f).obj T)
     (hc : c ∈ (relativePicardDegreeZeroSubfunctor f).obj T) :
     (relativePicardDegreeZeroFunctor f).obj T :=
@@ -409,9 +457,9 @@ def relativePicardDegreeZeroFunctor.mkHom {T : (Over S)ᵒᵖ} {G : Type*} [Mono
   map_one' := Subtype.ext φ.map_one
   map_mul' a b := Subtype.ext (φ.map_mul a b)
 
-/-- The degree-zero Picard functor `Pic⁰_{X/S}` acts on the section
-`relativePicardDegreeZeroFunctor.mk f c hc` by the pullback map of the relative Picard presheaf
-`T ↦ Pic(X_T) / Pic(T)`. -/
+/-- The degree-zero Picard functor $`\operatorname{Pic}^0_{X/S}` acts on the section
+{lean}`relativePicardDegreeZeroFunctor.mk f c hc` by the pullback map of the relative Picard
+presheaf $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. -/
 @[simp]
 lemma relativePicardDegreeZeroFunctor_map_mk {T T' : (Over S)ᵒᵖ} (φ : T ⟶ T')
     (c : (relativePicardPresheaf f).obj T)
@@ -421,14 +469,15 @@ lemma relativePicardDegreeZeroFunctor_map_mk {T T' : (Over S)ᵒᵖ} (φ : T ⟶
         ((relativePicardDegreeZeroSubfunctor f).map φ hc) := by
   unfold relativePicardDegreeZeroFunctor relativePicardDegreeZeroFunctor.mk; rfl
 
-/-- The inclusion of the degree-zero Picard functor `Pic⁰_{X/S}` into the relative Picard
-presheaf `T ↦ Pic(X_T) / Pic(T)`, as a morphism of presheaves of commutative groups. -/
+/-- The inclusion of the degree-zero Picard functor $`\operatorname{Pic}^0_{X/S}` into the relative
+Picard presheaf $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, as a morphism of
+presheaves of commutative groups. -/
 def relativePicardDegreeZeroFunctorι :
     relativePicardDegreeZeroFunctor f ⟶ relativePicardPresheaf f where
   app T := CommGrpCat.ofHom (relativePicardDegreeZeroSubgroup f T).subtype
 
-/-- The inclusion `relativePicardDegreeZeroFunctorι` sends the section
-`relativePicardDegreeZeroFunctor.mk f c hc` of `Pic⁰_{X/S}` to `c`. -/
+/-- The inclusion {name}`relativePicardDegreeZeroFunctorι` sends the section
+{lean}`relativePicardDegreeZeroFunctor.mk f c hc` of $`\operatorname{Pic}^0_{X/S}` to {lean}`c`. -/
 @[simp]
 lemma relativePicardDegreeZeroFunctorι_app_mk {T : (Over S)ᵒᵖ}
     (c : (relativePicardPresheaf f).obj T)
@@ -447,8 +496,10 @@ lemma relativePicardDegreeZeroFunctorι_app_mkHom {T : (Over S)ᵒᵖ} {G : Type
   unfold relativePicardDegreeZeroFunctor.mkHom
   exact relativePicardDegreeZeroFunctorι_app_mk f _ _
 
-/-- The inclusion `relativePicardDegreeZeroFunctorι` sends a section of `Pic⁰_{X/S}` to a section
-of `T ↦ Pic(X_T) / Pic(T)` of degree zero on every geometric fibre. -/
+/-- The inclusion {name}`relativePicardDegreeZeroFunctorι` sends a section of
+$`\operatorname{Pic}^0_{X/S}` to a section of
+$`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` of degree zero on every geometric
+fibre. -/
 lemma relativePicardDegreeZeroFunctorι_app_mem {T : (Over S)ᵒᵖ}
     (c : (relativePicardDegreeZeroFunctor f).obj T) :
     (relativePicardDegreeZeroFunctorι f).app T c ∈
@@ -456,15 +507,15 @@ lemma relativePicardDegreeZeroFunctorι_app_mem {T : (Over S)ᵒᵖ}
   unfold relativePicardDegreeZeroFunctorι relativePicardDegreeZeroFunctor at *
   exact c.property
 
-/-- The inclusion `relativePicardDegreeZeroFunctorι` is injective on sections. -/
+/-- The inclusion {name}`relativePicardDegreeZeroFunctorι` is injective on sections. -/
 lemma relativePicardDegreeZeroFunctorι_app_injective (T : (Over S)ᵒᵖ) :
     Function.Injective ((relativePicardDegreeZeroFunctorι f).app T) := by
   unfold relativePicardDegreeZeroFunctorι relativePicardDegreeZeroFunctor
   exact Subtype.val_injective
 
-/-- Lift a morphism `α : F ⟶ H ⋙ relativePicardPresheaf f` of presheaves of commutative groups
+/-- Lift a morphism {lean}`α : F ⟶ H ⋙ relativePicardPresheaf f` of presheaves of commutative groups
 whose sections all have degree zero on every geometric fibre to a morphism into the degree-zero
-Picard functor `Pic⁰_{X/S}` (restricted along `H`). -/
+Picard functor $`\operatorname{Pic}^0_{X/S}` (restricted along {lean}`H`). -/
 def relativePicardDegreeZeroFunctor.lift {C : Type*} [Category C] {H : C ⥤ (Over S)ᵒᵖ}
     {F : C ⥤ CommGrpCat.{u + 1}} (α : F ⟶ H ⋙ relativePicardPresheaf f)
     (hα : ∀ T c, α.app T c ∈ (relativePicardDegreeZeroSubfunctor f).obj (H.obj T)) :
@@ -483,8 +534,8 @@ def relativePicardDegreeZeroFunctor.lift {C : Type*} [Category C] {H : C ⥤ (Ov
       relativePicardDegreeZeroFunctorι_app_mkHom, relativePicardDegreeZeroFunctorι_app_mkHom]
     exact NatTrans.naturality_apply α φ c
 
-/-- The lift `relativePicardDegreeZeroFunctor.lift f α hα` sends a section `c` to a section of
-`Pic⁰_{X/S}` whose image under the inclusion is `α.app T c`. -/
+/-- The lift {lean}`relativePicardDegreeZeroFunctor.lift f α hα` sends a section {lean}`c` to a
+section of $`\operatorname{Pic}^0_{X/S}` whose image under the inclusion is {lean}`α.app T c`. -/
 -- Not `@[simp]`: `simp` rewrites `(H ⋙ relativePicardDegreeZeroFunctor f).obj T` in the implicit
 -- type arguments of the left-hand side by `Functor.comp_obj`, so it is not in simp-normal form.
 lemma relativePicardDegreeZeroFunctorι_app_lift_app {C : Type*} [Category C]
@@ -495,8 +546,8 @@ lemma relativePicardDegreeZeroFunctorι_app_lift_app {C : Type*} [Category C]
         ((relativePicardDegreeZeroFunctor.lift f α hα).app T c) = α.app T c :=
   relativePicardDegreeZeroFunctorι_app_mkHom f _ _ c
 
-/-- The lift `relativePicardDegreeZeroFunctor.lift f α hα` followed by the inclusion of
-`Pic⁰_{X/S}` is `α`. -/
+/-- The lift {lean}`relativePicardDegreeZeroFunctor.lift f α hα` followed by the inclusion of
+$`\operatorname{Pic}^0_{X/S}` is {lean}`α`. -/
 @[reassoc (attr := simp)]
 lemma relativePicardDegreeZeroFunctor.lift_comp_ι {C : Type*} [Category C]
     {H : C ⥤ (Over S)ᵒᵖ} {F : C ⥤ CommGrpCat.{u + 1}} (α : F ⟶ H ⋙ relativePicardPresheaf f)
@@ -506,8 +557,8 @@ lemma relativePicardDegreeZeroFunctor.lift_comp_ι {C : Type*} [Category C]
   ext T c
   exact relativePicardDegreeZeroFunctorι_app_lift_app f α hα T c
 
-/-- Two morphisms into `Pic⁰_{X/S}` (restricted along `H`) are equal once they agree after the
-inclusion into the relative Picard presheaf. -/
+/-- Two morphisms into $`\operatorname{Pic}^0_{X/S}` (restricted along {lean}`H`) are equal once
+they agree after the inclusion into the relative Picard presheaf. -/
 @[ext]
 lemma relativePicardDegreeZeroFunctor.hom_ext {C : Type*} [Category C] {H : C ⥤ (Over S)ᵒᵖ}
     {F : C ⥤ CommGrpCat.{u + 1}} {α β : F ⟶ H ⋙ relativePicardDegreeZeroFunctor f}
@@ -517,9 +568,9 @@ lemma relativePicardDegreeZeroFunctor.hom_ext {C : Type*} [Category C] {H : C �
     relativePicardDegreeZeroFunctorι_app_injective f (H.obj T)
       (ConcreteCategory.congr_hom (NatTrans.congr_app h T) c)
 
-/-- For a morphism `α : F ⟶ relativePicardPresheaf f` of presheaves on `(Over S)ᵒᵖ`, the lift
-`relativePicardDegreeZeroFunctor.lift f α hα` (along `H := 𝟭 _`) followed by the inclusion of
-`Pic⁰_{X/S}` is `α`. -/
+/-- For a morphism {lean}`α : F ⟶ relativePicardPresheaf f` of presheaves on {lean}`(Over S)ᵒᵖ`, the
+lift {lean}`relativePicardDegreeZeroFunctor.lift f (H := 𝟭 _) α hα` (along the identity functor)
+followed by the inclusion of $`\operatorname{Pic}^0_{X/S}` is {lean}`α`. -/
 @[reassoc (attr := simp)]
 lemma relativePicardDegreeZeroFunctor.lift_comp_ι' {F : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1}}
     (α : F ⟶ relativePicardPresheaf f)
@@ -528,8 +579,8 @@ lemma relativePicardDegreeZeroFunctor.lift_comp_ι' {F : (Over S)ᵒᵖ ⥤ Comm
         F ⟶ relativePicardDegreeZeroFunctor f) ≫ relativePicardDegreeZeroFunctorι f = α :=
   relativePicardDegreeZeroFunctor.lift_comp_ι f (H := 𝟭 _) α hα
 
-/-- Two morphisms into `Pic⁰_{X/S}` are equal once they agree after the inclusion into the
-relative Picard presheaf. -/
+/-- Two morphisms into $`\operatorname{Pic}^0_{X/S}` are equal once they agree after the inclusion
+into the relative Picard presheaf. -/
 @[ext]
 lemma relativePicardDegreeZeroFunctor.hom_ext' {F : (Over S)ᵒᵖ ⥤ CommGrpCat.{u + 1}}
     {α β : F ⟶ relativePicardDegreeZeroFunctor f}
@@ -568,9 +619,10 @@ lemma relativePicardDegreeZeroSubfunctorIsoFunctor_hom_app {T : (Over S)ᵒᵖ}
       relativePicardDegreeZeroFunctor.mk f c.val c.property := by
   rfl
 
-/-- **The `n`-torsion of `Pic⁰_{X/S}(T)` is the `n`-torsion of `Pic(X_T) / Pic(T)`** for a smooth
-proper geometrically connected family of curves and a nonzero integer `n`. The equivalence is
-the inclusion `relativePicardDegreeZeroFunctorι`. -/
+/-- *The {lean}`n`-torsion of $`\operatorname{Pic}^0_{X/S}(T)` is the {lean}`n`-torsion of
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`* for a smooth proper geometrically connected
+family of curves and a nonzero integer {lean}`n`. The equivalence is the inclusion
+{name}`relativePicardDegreeZeroFunctorι`. -/
 def relativePicardDegreeZeroTorsionMulEquiv (T : (Over S)ᵒᵖ) {n : ℤ} (hn : n ≠ 0) :
     (zpowGroupHom n : (relativePicardDegreeZeroFunctor f).obj T →* _).ker ≃*
       (zpowGroupHom n : (relativePicardPresheaf f).obj T →* _).ker :=
@@ -596,8 +648,8 @@ def relativePicardDegreeZeroTorsionMulEquiv (T : (Over S)ᵒᵖ) {n : ℤ} (hn :
         rw [map_zpow, hιc, hd, map_one])
       exact ⟨⟨c, MonoidHom.mem_ker.mpr hc⟩, Subtype.ext hιc⟩⟩
 
-/-- The torsion comparison `relativePicardDegreeZeroTorsionMulEquiv` is the inclusion of
-`Pic⁰_{X/S}(T)` into `Pic(X_T) / Pic(T)`. -/
+/-- The torsion comparison {name}`relativePicardDegreeZeroTorsionMulEquiv` is the inclusion of
+$`\operatorname{Pic}^0_{X/S}(T)` into $`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. -/
 @[simp]
 lemma coe_relativePicardDegreeZeroTorsionMulEquiv_apply (T : (Over S)ᵒᵖ) {n : ℤ} (hn : n ≠ 0)
     (c : (zpowGroupHom n : (relativePicardDegreeZeroFunctor f).obj T →* _).ker) :
@@ -605,7 +657,8 @@ lemma coe_relativePicardDegreeZeroTorsionMulEquiv_apply (T : (Over S)ᵒᵖ) {n 
       (relativePicardDegreeZeroFunctorι f).app T c :=
   (rfl)
 
-/-- The inverse torsion comparison keeps the underlying section of `Pic(X_T) / Pic(T)`. -/
+/-- The inverse torsion comparison keeps the underlying section of
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`. -/
 @[simp]
 lemma coe_relativePicardDegreeZeroTorsionMulEquiv_symm_apply (T : (Over S)ᵒᵖ) {n : ℤ}
     (hn : n ≠ 0) (d : (zpowGroupHom n : (relativePicardPresheaf f).obj T →* _).ker) :
@@ -624,11 +677,12 @@ section Torsion
 
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
 
-/-- **The `n`-torsion of `Pic⁰_{X/S}(T)` is `Pic(X_T)[n]` when `Pic(T)` is trivial**, for a smooth
-proper geometrically connected family of curves and a nonzero integer `n`. This applies to the
-spectrum of any field `L`: the `n`-torsion of the sections of `Pic⁰_{X/S}` at `Spec L ⟶ S` is the
-`n`-torsion of the Picard group of the fibre `X_L`, with no rational point and no condition on
-the characteristic. -/
+/-- *The {lean}`n`-torsion of $`\operatorname{Pic}^0_{X/S}(T)` is $`\operatorname{Pic}(X_T)[n]` when
+$`\operatorname{Pic}(T)` is trivial*, for a smooth proper geometrically connected family of curves
+and a nonzero integer {lean}`n`. This applies to the spectrum of any field $`L`: the
+{lean}`n`-torsion of the sections of $`\operatorname{Pic}^0_{X/S}` at
+$`\operatorname{Spec} L \longrightarrow S` is the {lean}`n`-torsion of the Picard group of the fibre
+$`X_L`, with no rational point and no condition on the characteristic. -/
 def relativePicardDegreeZeroTorsionLineBundleClassMulEquiv (T : (Over S)ᵒᵖ)
     [Subsingleton (LineBundleClass T.unop.left)] {n : ℤ} (hn : n ≠ 0) :
     (zpowGroupHom n : (relativePicardDegreeZeroFunctor f).obj T →* _).ker ≃*
@@ -642,8 +696,8 @@ def relativePicardDegreeZeroTorsionLineBundleClassMulEquiv (T : (Over S)ᵒᵖ)
           ⟨(relativePicardPresheafObjMulEquiv f T).symm a, by rw [← map_zpow, ha, map_one],
             MulEquiv.apply_symm_apply _ a⟩⟩
 
-/-- The torsion comparison `relativePicardDegreeZeroTorsionLineBundleClassMulEquiv` sends a
-section of `Pic⁰_{X/S}(T)` to its line-bundle class on `X_T`. -/
+/-- The torsion comparison {name}`relativePicardDegreeZeroTorsionLineBundleClassMulEquiv` sends a
+section of $`\operatorname{Pic}^0_{X/S}(T)` to its line-bundle class on $`X_T`. -/
 @[simp]
 lemma coe_relativePicardDegreeZeroTorsionLineBundleClassMulEquiv_apply (T : (Over S)ᵒᵖ)
     [Subsingleton (LineBundleClass T.unop.left)] {n : ℤ} (hn : n ≠ 0)
@@ -653,8 +707,10 @@ lemma coe_relativePicardDegreeZeroTorsionLineBundleClassMulEquiv_apply (T : (Ove
       relativePicardPresheafObjMulEquiv f T ((relativePicardDegreeZeroFunctorι f).app T c) := by
   simp [relativePicardDegreeZeroTorsionLineBundleClassMulEquiv]
 
-/-- The inverse of `relativePicardDegreeZeroTorsionLineBundleClassMulEquiv` sends an `n`-torsion
-line-bundle class on `X_T` to its image in `Pic(X_T) / Pic(T)`, as a section of `Pic⁰_{X/S}(T)`. -/
+/-- The inverse of {name}`relativePicardDegreeZeroTorsionLineBundleClassMulEquiv` sends an
+{lean}`n`-torsion line-bundle class on $`X_T` to its image in
+$`\operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, as a section of
+$`\operatorname{Pic}^0_{X/S}(T)`. -/
 @[simp]
 lemma coe_relativePicardDegreeZeroTorsionLineBundleClassMulEquiv_symm_apply (T : (Over S)ᵒᵖ)
     [Subsingleton (LineBundleClass T.unop.left)] {n : ℤ} (hn : n ≠ 0)

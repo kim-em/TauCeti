@@ -8,24 +8,26 @@ module
 public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.Algebra.Polynomial.Expand
 
+set_option doc.verso true
+
 /-!
 # Coefficient Frobenius on finite cutoffs
 
-Substitution of `u ^ p` for `u` acts linearly on coefficient vectors. For lattice stability
+Substitution of $`u^p` for $`u` acts linearly on coefficient vectors. For lattice stability
 tests the target must accommodate the new exponents, while the coefficients themselves stay
-fixed. We use `LinearMap.lsum` to place each source coordinate in the target and compare the
-result with `Polynomial.expand` on polynomial representatives.
+fixed. We use {name}`LinearMap.lsum` to place each source coordinate in the target and compare the
+result with {name}`Polynomial.expand` on polynomial representatives.
 -/
 
 public section
 
 namespace TauCeti.AlgebraicGeometry.ProjectiveBundles
 
-/-- The target exponent of a source monomial under substitution by the `p`th power. -/
+/-- The target exponent of a source monomial under substitution by the {lean}`p`th power. -/
 def coefficientFrobeniusIndex (p : ℕ) {N : ℕ} (j : Fin N) : Fin (p * N + 1) :=
   ⟨p * j.val, Nat.lt_succ_of_le (Nat.mul_le_mul_left p j.isLt.le)⟩
 
-/-- The target exponent is the source exponent multiplied by `p`. -/
+/-- The target exponent is the source exponent multiplied by {lean}`p`. -/
 @[simp]
 theorem val_coefficientFrobeniusIndex (p : ℕ) {N : ℕ} (j : Fin N) :
     (coefficientFrobeniusIndex p j).val = p * j.val := by
@@ -35,9 +37,9 @@ section Semiring
 
 variable (R : Type*) [Semiring R] (p N : ℕ)
 
-/-- Transport the coefficients of degrees below `N` along `j ↦ p * j`, adding coefficients
-whose exponents coincide. The target includes degree `p * N` so it contains degree zero
-even when `p = 0`. -/
+/-- Transport the coefficients of degrees below {lean}`N` along $`j \mapsto p \cdot j`, adding
+coefficients whose exponents coincide. The target includes degree $`p \cdot N` so it contains degree
+zero even when $`p = 0`. -/
 noncomputable def coefficientFrobeniusCutoff : (Fin N → R) →ₗ[R] Fin (p * N + 1) → R :=
   LinearMap.lsum R (fun _ : Fin N => R) ℕ fun j =>
     LinearMap.single R (fun _ : Fin (p * N + 1) => R)
@@ -45,7 +47,7 @@ noncomputable def coefficientFrobeniusCutoff : (Fin N → R) →ₗ[R] Fin (p * 
 
 variable {R N}
 
-/-- A monomial retains its coefficient at the new exponent, even for `p = 0`. -/
+/-- A monomial retains its coefficient at the new exponent, even for $`p = 0`. -/
 @[simp]
 theorem coefficientFrobeniusCutoff_single (j : Fin N) (x : R) :
     coefficientFrobeniusCutoff R p N (Pi.single j x) =
@@ -59,7 +61,7 @@ theorem coefficientFrobeniusCutoff_apply (v : Fin N → R) (k : Fin (p * N + 1))
   simp [coefficientFrobeniusCutoff, LinearMap.sum_apply, Finset.sum_apply,
     Pi.single_apply, Fin.ext_iff, eq_comm]
 
-/-- At `p = 0`, substitution evaluates at one and collects all coefficients in degree zero. -/
+/-- At $`p = 0`, substitution evaluates at one and collects all coefficients in degree zero. -/
 @[simp]
 theorem coefficientFrobeniusCutoff_zero_apply (v : Fin N → R) (k : Fin (0 * N + 1)) :
     coefficientFrobeniusCutoff R 0 N v k = ∑ j, v j := by
@@ -87,7 +89,7 @@ end Semiring
 
 open Polynomial
 
-/-- Substitution by `X ^ p` on polynomial representatives realizes the finite transport,
+/-- Substitution by $`X^p` on polynomial representatives realizes the finite transport,
 including the case of coincident exponents. -/
 theorem expand_sum_monomial_eq_sum_coefficientFrobeniusCutoff
     {R : Type*} [CommSemiring R] (p : ℕ) {N : ℕ} (v : Fin N → R) :

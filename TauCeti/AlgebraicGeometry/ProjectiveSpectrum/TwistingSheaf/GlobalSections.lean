@@ -12,55 +12,65 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.BasicOp
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global sections of the twisting sheaves on projective space
 
-Let `M` be a free `R`-module with a basis indexed by a type `κ` with at least two elements, and let
-`A = Sym M ≅ R[Xᵢ | i ∈ κ]`, graded by degree, so that `Proj A` is projective space over `R` with
-the basis vectors as homogeneous coordinates. This file computes the global sections of the
-twisting sheaves `𝒪(n)` on `Proj A`, over any commutative ring `R`:
+Let $`M` be a free $`R`-module with a basis indexed by a type $`\kappa` with at least two elements,
+and let $`A = \operatorname{Sym} M \cong R[X_i | i \in \kappa]`, graded by degree, so that
+$`\operatorname{Proj} A` is projective space over $`R` with the basis vectors as homogeneous
+coordinates. This file computes the global sections of the twisting sheaves $`\mathcal{O}(n)` on
+$`\operatorname{Proj} A`, over any commutative ring $`R`:
 
-* for `n ≥ 0`, the map `A_n → Γ(Proj A, 𝒪(n))`, `r ↦ r / 1`, is an `R`-linear bijection, so the
-  global sections of `𝒪(n)` are the forms of degree `n`;
-* for `n < 0`, `𝒪(n)` has no nonzero global sections;
-* for `m, n ≥ 0`, the global sections of `𝒪(m) ⊗ 𝒪(n)` are sums of products `s ⊗ t` of global
-  sections of `𝒪(m)` and `𝒪(n)`, since every form of degree `m + n` is a sum of products of forms
-  of degrees `m` and `n`.
+* for $`n \ge 0`, the map $`A_n \to \Gamma(\operatorname{Proj} A, \mathcal{O}(n))`,
+  $`r \mapsto r / 1`, is an $`R`-linear bijection, so the global sections of $`\mathcal{O}(n)` are
+  the forms of degree $`n`;
+* for $`n < 0`, $`\mathcal{O}(n)` has no nonzero global sections;
+* for $`m, n \ge 0`, the global sections of $`\mathcal{O}(m) \otimes \mathcal{O}(n)` are sums of
+  products $`s \otimes t` of global sections of $`\mathcal{O}(m)` and $`\mathcal{O}(n)`, since every
+  form of degree $`m + n` is a sum of products of forms of degrees $`m` and $`n`.
 
-This is Hartshorne, Proposition II.5.13, the degreewise form of Theorem III.5.1(a). The
-hypothesis that `κ` has two elements cannot be dropped: for a single coordinate, `Proj A` is
-`Spec R` and every `𝒪(n)` is trivial, with global sections `R` also for `n < 0`.
+This is Hartshorne, Proposition II.5.13, the degreewise form of Theorem III.5.1(a). The hypothesis
+that $`\kappa` has two elements cannot be dropped: for a single coordinate, $`\operatorname{Proj} A`
+is $`\operatorname{Spec} R` and every $`\mathcal{O}(n)` is trivial, with global sections $`R` also
+for $`n < 0`.
 
-On the standard open `D₊(Xᵢ)`, a global section `s` is a fraction `rᵢ / Xᵢ ^ kᵢ`
-(`AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen`). Since the coordinates are
-nonzerodivisors in `A`, these fractions agreeing on the overlaps `D₊(Xᵢ Xⱼ)` amounts to
-`Xⱼ ^ kⱼ * rᵢ = Xᵢ ^ kᵢ * rⱼ` in `A`. For two distinct coordinates `X₀ = Xᵢ` and `X₁ = Xⱼ` this
-gives `X₀ ^ k₀ ∣ X₁ ^ k₁ * r₀`, hence `X₀ ^ k₀ ∣ r₀`
-(`SymmetricAlgebra.ι_basis_pow_dvd_ι_basis_pow_mul_iff`). Writing `r₀ = X₀ ^ k₀ * q`, every `rᵢ` is
-`Xᵢ ^ kᵢ * q`, so `s` is the function `q / 1` on the cover by the `D₊(Xᵢ)`. Comparing homogeneous
-components, `q` is a form of degree `n` when `n ≥ 0`, and `q = 0` when `n < 0`.
+On the standard open $`D_+(X_i)`, a global section $`s` is a fraction $`r_i / X_i^{k_i}`
+({name}`AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen`). Since the coordinates are
+nonzerodivisors in $`A`, these fractions agreeing on the overlaps $`D_+(X_i X_j)` amounts to
+$`X_j^{k_j} r_i = X_i^{k_i} r_j` in $`A`. For two distinct coordinates $`X_0 = X_i` and $`X_1 = X_j`
+this gives $`X_0^{k_0} \mid X_1^{k_1} r_0`, hence $`X_0^{k_0} \mid r_0`
+({name}`SymmetricAlgebra.ι_basis_pow_dvd_ι_basis_pow_mul_iff`). Writing $`r_0 = X_0^{k_0} q`, every
+$`r_i` is $`X_i^{k_i} q`, so $`s` is the function $`q / 1` on the cover by the $`D_+(X_i)`.
+Comparing homogeneous components, $`q` is a form of degree $`n` when $`n \ge 0`, and $`q = 0` when
+$`n < 0`.
 
 ## Main results
 
-* `TauCeti.SymmetricAlgebra.bijective_toTwistingSheaf_top`: for `j : ℕ`, the map
-  `A_j → Γ(Proj A, 𝒪(j))` is bijective.
-* `TauCeti.SymmetricAlgebra.homogeneousSubmoduleLinearEquivTwistingSheafTop`: the resulting
-  `R`-linear isomorphism `A_j ≃ₗ[R] Γ(Proj A, 𝒪(j))`; the base ring acts on global sections
-  through the constants `c / 1` (`TauCeti.SymmetricAlgebra.val_baseRingToGlobalSections_apply`).
-* `TauCeti.SymmetricAlgebra.twistingSheaf_top_eq_zero_of_neg`: for `n < 0`, every global section
-  of `𝒪(n)` vanishes.
-* `TauCeti.SymmetricAlgebra.surjective_sectionsFunctor_μ_twistingSheaf`: for `m, n : ℕ`, the
-  tensor map `Γ(Proj A, 𝒪(m)) ⊗ Γ(Proj A, 𝒪(n)) → Γ(Proj A, 𝒪(m) ⊗ 𝒪(n))` is surjective.
+* {forward}`TauCeti.SymmetricAlgebra.bijective_toTwistingSheaf_top`: for $`j : \mathbb{N}`, the map
+  $`A_j \to \Gamma(\operatorname{Proj} A, \mathcal{O}(j))` is bijective.
+* {forward}`TauCeti.SymmetricAlgebra.homogeneousSubmoduleLinearEquivTwistingSheafTop`: the resulting
+  $`R`-linear isomorphism $`A_j \simeq_{R} \Gamma(\operatorname{Proj} A, \mathcal{O}(j))`; the base
+  ring acts on global sections through the constants $`c / 1`
+  ({forward}`TauCeti.SymmetricAlgebra.val_baseRingToGlobalSections_apply`).
+* {forward}`TauCeti.SymmetricAlgebra.twistingSheaf_top_eq_zero_of_neg`: for $`n < 0`, every global
+  section of $`\mathcal{O}(n)` vanishes.
+* {forward}`TauCeti.SymmetricAlgebra.surjective_sectionsFunctor_μ_twistingSheaf`: for
+  $`m, n : \mathbb{N}`, the tensor map
+  $`\Gamma(\operatorname{Proj} A, \mathcal{O}(m)) \otimes \Gamma(\operatorname{Proj} A, \mathcal{O}(n)) \to \Gamma(\operatorname{Proj} A, \mathcal{O}(m) \otimes \mathcal{O}(n))`
+  is surjective.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition II.5.13 and
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition II.5.13 and
   Theorem III.5.1(a).
 * [Stacks, Lemma 30.8.1 (01XS)](https://stacks.math.columbia.edu/tag/01XS)
-* `TauCeti.SymmetricAlgebra.surjective_sectionsFunctor_μ_twistingSheaf` is adapted from
+* {forward}`TauCeti.SymmetricAlgebra.surjective_sectionsFunctor_μ_twistingSheaf` is adapted from
   [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0),
-  `QPainleve/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/Multiplication.lean`.
+  [QPainleve/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/Multiplication.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/TwistingSheaf/Multiplication.lean).
 -/
 
 public section
@@ -78,9 +88,9 @@ variable {R : Type u} {M : Type u} [CommRing R] [AddCommMonoid M] [Module R M] {
 
 local notation "𝒜" => homogeneousSubmodule R M
 
-/-- On the overlap `D₊(Xᵢ Xⱼ)`, two fractions `rᵢ / Xᵢ ^ kᵢ` and `rⱼ / Xⱼ ^ kⱼ` of a section agree
-exactly when `Xⱼ ^ kⱼ * rᵢ = Xᵢ ^ kᵢ * rⱼ`: the coordinates are nonzerodivisors, so the
-localization `A_{XᵢXⱼ}` does not identify more. -/
+/-- On the overlap $`D_+(X_i X_j)`, two fractions $`r_i / X_i^{k_i}` and $`r_j / X_j^{k_j}` of a
+section agree exactly when $`X_j^{k_j} r_i = X_i^{k_i} r_j`: the coordinates are nonzerodivisors, so
+the localization $`A_{X_iX_j}` does not identify more. -/
 private theorem mul_eq_mul_of_restrict_eq (b : Module.Basis κ R M) {n : ℤ} {i j : κ}
     {kᵢ kⱼ jᵢ jⱼ : ℕ}
     (hᵢ : (jᵢ : ℤ) = (kᵢ * 1 : ℕ) + n) (hⱼ : (jⱼ : ℤ) = (kⱼ * 1 : ℕ) + n)
@@ -110,9 +120,9 @@ private theorem mul_eq_mul_of_restrict_eq (b : Module.Basis κ R M) {n : ℤ} {i
   exact sub_eq_zero.mp ((((isRegular_ι_basis b i).mul (isRegular_ι_basis b j)).pow N
     ).left.mul_left_eq_zero_iff.mp hN)
 
-/-- **Every global section of `𝒪(n)` is a function `q / 1`.** For a coordinate `Xᵢ` there are a
-`k` and an element `q` of `A` such that `Xᵢ ^ k * q` is a form of degree `k + n` and the section
-takes the value `q / 1` at every point. -/
+/-- *Every global section of $`\mathcal{O}(n)` is a function $`q / 1`.* For a coordinate $`X_i`
+there are a $`k` and an element $`q` of $`A` such that $`X_i^k \cdot q` is a form of degree $`k + n`
+and the section takes the value $`q / 1` at every point. -/
 private theorem exists_forall_apply_eq (b : Module.Basis κ R M) [Nontrivial κ] {n : ℤ}
     (i : κ) (s : Γ(Proj.twistingSheaf 𝒜 n, ⊤)) :
     ∃ (k j : ℕ) (_ : (j : ℤ) = k + n) (q : _root_.SymmetricAlgebra R M),
@@ -144,9 +154,9 @@ private theorem exists_forall_apply_eq (b : Module.Basis κ R M) [Nontrivial κ]
     (Localization.mk_eq_mk_iff.mpr (Localization.r_iff_exists.mpr ⟨1, ?_⟩)))
   simp [hrq l, mul_comm]
 
-/-- **Twisting sheaves of negative degree have no global sections** on projective space: for
-`n < 0`, every global section of `𝒪(n)` on `Proj (Sym M)`, with `M` free of rank at least two,
-vanishes. -/
+/-- *Twisting sheaves of negative degree have no global sections* on projective space: for $`n < 0`,
+every global section of $`\mathcal{O}(n)` on $`\operatorname{Proj}(\operatorname{Sym} M)`, with
+{lean}`M` free of rank at least two, vanishes. -/
 theorem twistingSheaf_top_eq_zero_of_neg {n : ℤ} (hn : n < 0) (b : Module.Basis κ R M)
     [Nontrivial κ] (s : Γ(Proj.twistingSheaf 𝒜 n, ⊤)) : s = 0 := by
   obtain ⟨i⟩ := (inferInstance : Nonempty κ)
@@ -160,9 +170,10 @@ theorem twistingSheaf_top_eq_zero_of_neg {n : ℤ} (hn : n < 0) (b : Module.Basi
   ext y
   simp [hs, ((isRegular_ι_basis b i).pow k).left.mul_left_eq_zero_iff.mp hq0, Localization.mk_zero]
 
-/-- **The global sections of `𝒪(j)` on projective space are the forms of degree `j`**: for
-`M` free of rank at least two, the map `r ↦ r / 1` from the homogeneous elements of degree `j` of
-`Sym M` to `Γ(Proj (Sym M), 𝒪(j))` is bijective. -/
+/-- *The global sections of $`\mathcal{O}(j)` on projective space are the forms of degree
+{lean}`j`*: for {lean}`M` free of rank at least two, the map $`r \mapsto r / 1` from the homogeneous
+elements of degree {lean}`j` of {lean}`Sym M` to
+$`\Gamma(\operatorname{Proj}(\operatorname{Sym} M), \mathcal{O}(j))` is bijective. -/
 theorem bijective_toTwistingSheaf_top (j : ℕ) (b : Module.Basis κ R M) [Nontrivial κ] :
     Function.Bijective (Proj.toTwistingSheaf 𝒜 (rfl : (j : ℤ) = j) ⊤) := by
   obtain ⟨i⟩ := (inferInstance : Nonempty κ)
@@ -188,8 +199,8 @@ theorem bijective_toTwistingSheaf_top (j : ℕ) (b : Module.Basis κ R M) [Nontr
     refine ⟨⟨q, hqj ▸ (DirectSum.decompose 𝒜 q j).property⟩, Proj.twistingSheaf.ext fun y ↦ ?_⟩
     exact (Proj.toTwistingSheaf_apply_apply ..).trans (hs y).symm
 
-/-- The base ring acts on the global functions on `Proj (Sym M)` as constants: the image of `c`
-takes the value `c / 1` in the localization at every point. -/
+/-- The base ring acts on the global functions on $`\operatorname{Proj}(\operatorname{Sym} M)` as
+constants: the image of {lean}`c` takes the value $`c / 1` in the localization at every point. -/
 theorem val_baseRingToGlobalSections_apply (c : R) (x : (⊤ : (Proj 𝒜).Opens)) :
     ((Scheme.Modules.baseRingToGlobalSections R (Proj 𝒜) c).val x).val =
       Localization.mk (algebraMap R (_root_.SymmetricAlgebra R M) c) 1 := by
@@ -197,16 +208,18 @@ theorem val_baseRingToGlobalSections_apply (c : R) (x : (⊤ : (Proj 𝒜).Opens
     ← Proj.toSpecCoeff_def]
   exact Proj.val_toSpecCoeff_appTop_apply _ c x
 
-/-- The global sections `r / 1` of `𝒪(n)` on `Proj (Sym M)` are linear over the base ring. -/
+/-- The global sections $`r / 1` of $`\mathcal{O}(n)` on
+$`\operatorname{Proj}(\operatorname{Sym} M)` are linear over the base ring. -/
 theorem toTwistingSheaf_top_smul {n : ℤ} {j : ℕ} (h : (j : ℤ) = n) (c : R) (r : 𝒜 j) :
     Proj.toTwistingSheaf 𝒜 h ⊤ (c • r) = c • Proj.toTwistingSheaf 𝒜 h ⊤ r := by
   rw [Scheme.Modules.base_smul_globalSections, Scheme.Modules.baseRingToGlobalSections_apply,
     over_eq_projToSpec, projToSpec_def, ← Proj.toSpecCoeff_def,
     Proj.toSpecCoeff_appTop_smul_toTwistingSheaf]
 
-/-- **The global sections of `𝒪(j)` on projective space are the forms of degree `j`**, as an
-`R`-linear isomorphism `A_j ≃ₗ[R] Γ(Proj A, 𝒪(j))` sending `r` to `r / 1`, for `A = Sym M` and `M`
-free of rank at least two. -/
+/-- *The global sections of $`\mathcal{O}(j)` on projective space are the forms of degree
+{lean}`j`*, as an {lean}`R`-linear isomorphism
+$`A_j \simeq_{R} \Gamma(\operatorname{Proj} A, \mathcal{O}(j))` sending $`r` to $`r / 1`, for
+$`A = \operatorname{Sym} M` and {lean}`M` free of rank at least two. -/
 def homogeneousSubmoduleLinearEquivTwistingSheafTop (j : ℕ) (b : Module.Basis κ R M)
     [Nontrivial κ] : 𝒜 j ≃ₗ[R] Γ(Proj.twistingSheaf 𝒜 j, ⊤) :=
   LinearEquiv.ofBijective
@@ -223,11 +236,13 @@ theorem homogeneousSubmoduleLinearEquivTwistingSheafTop_apply (j : ℕ) (b : Mod
   (rfl)
 
 open Functor.LaxMonoidal in
-/-- **Products of global sections of twisting sheaves.** For `M` free of rank at least two and
-`m, n : ℕ`, every global section of `𝒪(m) ⊗ 𝒪(n)` on `Proj (Sym M)` is a sum of tensor products
-`s ⊗ t` of global sections of `𝒪(m)` and `𝒪(n)`: the tensor map of the sections functor is
-surjective. Under `𝒪(m) ⊗ 𝒪(n) ≅ 𝒪(m + n)` it is multiplication of forms, and every form of
-degree `m + n` is a sum of products of forms of degrees `m` and `n`. -/
+/-- *Products of global sections of twisting sheaves.* For {lean}`M` free of rank at least two and
+$`m, n : \mathbb{N}`, every global section of $`\mathcal{O}(m) \otimes \mathcal{O}(n)` on
+$`\operatorname{Proj}(\operatorname{Sym} M)` is a sum of tensor products $`s \otimes t` of global
+sections of $`\mathcal{O}(m)` and $`\mathcal{O}(n)`: the tensor map of the sections functor is
+surjective. Under $`\mathcal{O}(m) \otimes \mathcal{O}(n) \cong \mathcal{O}(m + n)` it is
+multiplication of forms, and every form of degree $`m + n` is a sum of products of forms of degrees
+{lean}`m` and {lean}`n`. -/
 theorem surjective_sectionsFunctor_μ_twistingSheaf (m n : ℕ) (b : Module.Basis κ R M)
     [Nontrivial κ] :
     Function.Surjective

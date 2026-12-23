@@ -14,6 +14,8 @@ import TauCeti.AlgebraicGeometry.PicardFunctor.Degree.Component
 import TauCeti.AlgebraicGeometry.PicardFunctor.SheafPoints
 import TauCeti.AlgebraicGeometry.RationalPoint.IdealSheaf
 
+set_option doc.verso true
+
 /-!
 # Field-valued points of the genus-one Abel–Jacobi map
 
@@ -24,7 +26,7 @@ map on field-valued points. In genus one, positive-genus point separation gives 
 
 ## References
 
-* J. S. Milne, *Jacobian Varieties*, Section 2.
+* J. S. Milne, _Jacobian Varieties_, Section 2.
 -/
 
 public section

@@ -9,21 +9,25 @@ public import TauCeti.AlgebraicGeometry.Frobenius.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.ToSpecZMod
 public import Mathlib.Algebra.CharP.Algebra
 public import Mathlib.AlgebraicGeometry.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intrinsic characteristic of schemes
 
-`TauCeti.AlgebraicGeometry.SchemeCharP X p` means that every local ring of `X` has characteristic
-`p`. For prime `p` this is equivalent to the vanishing of `p` in global sections, in every
-ring of sections, and to the existence of a (necessarily unique) map to `Spec 𝔽_p`.
-The empty scheme is included: its section rings are zero rings, so we assert vanishing of
-`p` there, not `CharP` of its section rings. Nonempty opens do have characteristic `p`.
+{forward_lean}`TauCeti.AlgebraicGeometry.SchemeCharP X p` means that every local ring of $`X` has
+characteristic $`p`. For prime $`p` this is equivalent to the vanishing of $`p` in global sections,
+in every ring of sections, and to the existence of a (necessarily unique) map to
+$`\operatorname{Spec} \mathbb{F}_p`. The empty scheme is included: its section rings are zero rings,
+so we assert vanishing of $`p` there, not {name}`CharP` of its section rings. Nonempty opens do have
+characteristic $`p`.
 
 The global-sections characterization supplies exactly the hypothesis of
-`AlgebraicGeometry.Scheme.frobenius`; no second Frobenius construction is introduced.
-Characteristic is inherited along arbitrary scheme morphisms, hence by open restrictions
-and arbitrary base changes. The target `Spec 𝔽_p` uses `ULift` to remain in the universe
-of `X`.
+{name}`AlgebraicGeometry.Scheme.frobenius`; no second Frobenius construction is introduced.
+Characteristic is inherited along arbitrary scheme morphisms, hence by open restrictions and
+arbitrary base changes. The target $`\operatorname{Spec} \mathbb{F}_p` uses {name}`ULift` to remain
+in the universe of $`X`.
 
 ## References
 
@@ -38,8 +42,8 @@ universe u
 
 namespace TauCeti.AlgebraicGeometry
 
-/-- A scheme has characteristic `p` if every one of its local rings has characteristic `p`.
-In particular the empty scheme has every characteristic. -/
+/-- A scheme has characteristic {lean}`p` if every one of its local rings has characteristic
+{lean}`p`. In particular the empty scheme has every characteristic. -/
 class SchemeCharP (X : Scheme.{u}) (p : ℕ) : Prop where
   charP_stalk (x : X) : CharP (X.presheaf.stalk x) p
 
@@ -88,18 +92,18 @@ theorem iff_of_iso (e : X ≅ Y) : SchemeCharP X p ↔ SchemeCharP Y p := by
 
 variable [Fact p.Prime]
 
-/-- For prime `p`, stalkwise characteristic is equivalent to global vanishing of `p`. -/
+/-- For prime {lean}`p`, stalkwise characteristic is equivalent to global vanishing of {lean}`p`. -/
 theorem iff_natCast_eq_zero : SchemeCharP X p ↔ (p : Γ(X, ⊤)) = 0 := by
   refine ⟨fun h ↦ h.natCast_eq_zero ⊤, fun h ↦ ⟨fun x ↦ ?_⟩⟩
   apply (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr
   simpa using congr((X.presheaf.germ ⊤ x (by trivial)) $h)
 
-/-- For prime `p`, it suffices, and is necessary, that `p` vanish on every open. -/
+/-- For prime {lean}`p`, it suffices, and is necessary, that {lean}`p` vanish on every open. -/
 theorem iff_forall_natCast_eq_zero :
     SchemeCharP X p ↔ ∀ U : X.Opens, (p : Γ(X, U)) = 0 :=
   ⟨fun h ↦ h.natCast_eq_zero, fun h ↦ iff_natCast_eq_zero.mpr (h ⊤)⟩
 
-/-- Characteristic `p` can be checked on all affine opens. -/
+/-- Characteristic {lean}`p` can be checked on all affine opens. -/
 theorem iff_affineOpens : SchemeCharP X p ↔
     ∀ U : X.Opens, IsAffineOpen U → (p : Γ(X, U)) = 0 := by
   refine ⟨fun h U _ ↦ h.natCast_eq_zero U, fun h ↦ ⟨fun x ↦ ?_⟩⟩
@@ -108,11 +112,11 @@ theorem iff_affineOpens : SchemeCharP X p ↔
   apply (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr
   simpa using congr((X.presheaf.germ U x hx) $(h U hU))
 
-/-- A scheme over a characteristic-`p` scheme has characteristic `p`. -/
+/-- A scheme over a characteristic-{lean}`p` scheme has characteristic {lean}`p`. -/
 theorem of_hom (hY : SchemeCharP Y p) (f : X ⟶ Y) : SchemeCharP X p :=
   iff_natCast_eq_zero.mpr (Scheme.natCast_eq_zero_of_hom f (hY.natCast_eq_zero ⊤))
 
-/-- The spectrum of a ring has characteristic `p` exactly when `p` vanishes in the ring.
+/-- The spectrum of a ring has characteristic {lean}`p` exactly when {lean}`p` vanishes in the ring.
 This also applies to the zero ring. -/
 theorem spec_iff_natCast_eq_zero (R : CommRingCat.{u}) :
     SchemeCharP (Spec R) p ↔ (p : R) = 0 := by
@@ -127,7 +131,7 @@ theorem spec_iff (R : CommRingCat.{u}) [Nontrivial R] :
     SchemeCharP (Spec R) p ↔ CharP R p := by
   rw [spec_iff_natCast_eq_zero, CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)]
 
-/-- For prime `p`, intrinsic characteristic is equivalent to the existence of a structure
+/-- For prime {lean}`p`, intrinsic characteristic is equivalent to the existence of a structure
 map to the prime field. Such a map is unique, including on the empty scheme. -/
 theorem iff_structureMap : SchemeCharP X p ↔
     Nonempty (X ⟶ Spec (CommRingCat.of (ULift.{u} (ZMod p)))) := by
@@ -158,7 +162,7 @@ instance (U : X.Opens) [SchemeCharP X p] : SchemeCharP U p :=
 
 variable [Fact p.Prime]
 
-/-- The base change of a characteristic-`p` scheme has characteristic `p`, with no
+/-- The base change of a characteristic-{lean}`p` scheme has characteristic {lean}`p`, with no
 condition on the morphism used to change base. -/
 instance (f : X ⟶ S) (g : Y ⟶ S) [h : SchemeCharP X p] :
     SchemeCharP (Limits.pullback f g) p :=

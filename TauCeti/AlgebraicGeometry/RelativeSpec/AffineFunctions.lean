@@ -9,35 +9,39 @@ public import TauCeti.AlgebraicGeometry.Modules.Algebra.Functoriality
 public import TauCeti.AlgebraicGeometry.Modules.Algebra.Quasicoherent
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coordinate algebra of an affine scheme over a base
 
-A scheme `p : V ⟶ X` over `X` has a commutative `𝒪ₓ`-algebra of regular functions, carried by
-the actual pushforward `p_* 𝒪_V` (`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebra`),
-and a morphism `g : V ⟶ W` over `X` pulls back regular functions
-(`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap`). When the structure morphism is
-quasi-compact quasi-separated (e.g. affine), the algebra of regular functions is quasi-coherent
-(`AlgebraicGeometry.Scheme.Hom.isQuasicoherent_pushforwardStructureAlgebra`, in
-`TauCeti/AlgebraicGeometry/Modules/Algebra/Quasicoherent.lean`); on affine schemes over `X` this
+A scheme $`p : V \longrightarrow X` over $`X` has a commutative $`\mathcal{O}_x`-algebra of regular
+functions, carried by the actual pushforward $`p_* \mathcal{O}_V`
+({name}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebra`), and a morphism
+$`g : V \longrightarrow W` over $`X` pulls back regular functions
+({name}`AlgebraicGeometry.Scheme.Hom.pushforwardStructureAlgebraMap`). When the structure morphism
+is quasi-compact quasi-separated (e.g. affine), the algebra of regular functions is quasi-coherent
+({name}`AlgebraicGeometry.Scheme.Hom.isQuasicoherent_pushforwardStructureAlgebra`, in
+{module}`TauCeti.AlgebraicGeometry.Modules.Algebra.Quasicoherent`); on affine schemes over $`X` this
 defines the functor
 
-`affineFunctions X : AffineSchemeOver X ⥤ (QuasicoherentAlgebra X)ᵒᵖ`
+$`\operatorname{affineFunctions}(X) : \operatorname{AffineSchemeOver}(X) \to \operatorname{QuasicoherentAlgebra}(X)^{\mathrm{op}}`
 
-in the direction opposite to `TauCeti.AlgebraicGeometry.relativeSpec X`. These are the two
-functors of the anti-equivalence between quasi-coherent commutative `𝒪ₓ`-algebras and affine
-schemes over `X`.
+in the direction opposite to {forward_lean}`TauCeti.AlgebraicGeometry.relativeSpec X`. These are the
+two functors of the anti-equivalence between quasi-coherent commutative $`\mathcal{O}_x`-algebras
+and affine schemes over $`X`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.affineFunctions X`: the coordinate-algebra functor from affine
-  schemes over `X` to quasi-coherent commutative `𝒪ₓ`-algebras.
+* {forward_lean}`TauCeti.AlgebraicGeometry.affineFunctions X`: the coordinate-algebra functor from
+  affine schemes over $`X` to quasi-coherent commutative $`\mathcal{O}_x`-algebras.
 
 ## References
 
 * The Stacks Project, [Tag 01LL](https://stacks.math.columbia.edu/tag/01LL) (relative
   spectrum).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.3.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.3.
 -/
 
 public section
@@ -54,9 +58,9 @@ variable {X V : Scheme.{u}}
 
 namespace AlgebraicGeometry
 
-/-- The coordinate-algebra functor: an affine scheme `p : V ⟶ X` over `X` goes to its
-quasi-coherent algebra of regular functions `p_* 𝒪_V`, and a morphism over `X` goes to pullback
-of regular functions along it. -/
+/-- The coordinate-algebra functor: an affine scheme $`p : V \longrightarrow X` over {lean}`X` goes
+to its quasi-coherent algebra of regular functions $`p_* \mathcal{O}_V`, and a morphism over
+{lean}`X` goes to pullback of regular functions along it. -/
 @[expose]
 def affineFunctions (X : Scheme.{u}) : AffineSchemeOver X ⥤ (QuasicoherentAlgebra X)ᵒᵖ where
   obj V := op ⟨V.hom.pushforwardStructureAlgebra,
@@ -71,13 +75,15 @@ def affineFunctions (X : Scheme.{u}) : AffineSchemeOver X ⥤ (QuasicoherentAlge
     exact ObjectProperty.hom_ext _ (Scheme.Hom.pushforwardStructureAlgebraMap_comp g.left g'.left
       (MorphismProperty.Over.w g) (MorphismProperty.Over.w g'))
 
-/-- The coordinate algebra of `p : V ⟶ X` is the function algebra `p_* 𝒪_V`. -/
+/-- The coordinate algebra of $`p : V \longrightarrow X` is the function algebra
+$`p_* \mathcal{O}_V`. -/
 @[simp]
 lemma affineFunctions_obj_unop_obj (V : AffineSchemeOver X) :
     ((affineFunctions X).obj V).unop.obj = V.hom.pushforwardStructureAlgebra :=
   (rfl)
 
-/-- The coordinate-algebra functor sends a morphism over `X` to pullback of regular functions. -/
+/-- The coordinate-algebra functor sends a morphism over {lean}`X` to pullback of regular functions.
+-/
 @[simp]
 lemma affineFunctions_map_unop_hom {V W : AffineSchemeOver X} (g : V ⟶ W) :
     ((affineFunctions X).map g).unop.hom =

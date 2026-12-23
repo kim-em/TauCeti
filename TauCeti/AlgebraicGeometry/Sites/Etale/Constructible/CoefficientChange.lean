@@ -8,20 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.Sites.Etale.CoefficientChange
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Constructible
 
+set_option doc.verso true
+
 /-!
 # Change of coefficients for constructible étale sheaves
 
-Extension of scalars and restriction along a finite ring map preserve constructibility.
-The same stratification works before and after the change of coefficients, since
-`Functor.composeAndSheafifyCompSheafPullbackIso` compares the two operations on each stratum.
-Applying this on affine opens avoids any finiteness assumption on the scheme.
+Extension of scalars and restriction along a finite ring map preserve constructibility. The same
+stratification works before and after the change of coefficients, since
+{name (full := CategoryTheory.Functor.composeAndSheafifyCompSheafPullbackIso)}`Functor.composeAndSheafifyCompSheafPullbackIso`
+compares the two operations on each stratum. Applying this on affine opens avoids any finiteness
+assumption on the scheme.
 
-See also `CategoryTheory.Sheaf.IsFiniteLisse.extendScalars` and
-`CategoryTheory.Sheaf.IsFiniteLisse.restrictScalars` for the locally constant case.
+See also {name}`CategoryTheory.Sheaf.IsFiniteLisse.extendScalars` and
+{name}`CategoryTheory.Sheaf.IsFiniteLisse.restrictScalars` for the locally constant case.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, Section 59.71, Constructible sheaves.
 -/
 

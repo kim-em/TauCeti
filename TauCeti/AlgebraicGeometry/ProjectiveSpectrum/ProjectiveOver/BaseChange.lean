@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Base change of projective schemes
 

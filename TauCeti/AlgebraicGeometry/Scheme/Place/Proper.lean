@@ -8,40 +8,44 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.Place.Injective
 public import Mathlib.AlgebraicGeometry.ValuativeCriterion
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Places have unique centers on proper curves
 
-Let `X` be an integral scheme of dimension at most one over a field whose structure morphism
+Let $`X` be an integral scheme of dimension at most one over a field whose structure morphism
 satisfies the existence part of the valuative criterion, a proper curve for instance. If the
 local ring at every codimension-one point is a discrete valuation ring, then every normalized
-place of the function field of `X` is attached to a codimension-one point; if `X` is moreover
+place of the function field of $`X` is attached to a codimension-one point; if $`X` is moreover
 separated, the codimension-one points are canonically equivalent to those places.
 
-Existence is the valuative criterion, applied to the valuation ring of a place. The closed point
-of the resulting lift cannot map to the generic point of `X`, since that would put the whole
-function field in the valuation ring. The dimension bound therefore makes the image a
-codimension-one point. Its local ring maps into the valuation ring, which identifies the
-associated normalized place. Injectivity is `CodimensionOnePoint.toPlace_injective`, which rests
-on the uniqueness part of the valuative criterion.
+Existence is the valuative criterion, applied to the valuation ring of a place. The closed point of
+the resulting lift cannot map to the generic point of $`X`, since that would put the whole function
+field in the valuation ring. The dimension bound therefore makes the image a codimension-one point.
+Its local ring maps into the valuation ring, which identifies the associated normalized place.
+Injectivity is
+{name (full := TauCeti.AlgebraicGeometry.CodimensionOnePoint.toPlace_injective)}`CodimensionOnePoint.toPlace_injective`,
+which rests on the uniqueness part of the valuative criterion.
 
 This equivalence permits divisor and principal-parts constructions indexed by codimension-one
 points of a proper curve to be reindexed by function-field places.
 
 ## Main results
 
-* `CodimensionOnePoint.exists_toPlace_eq_of_lift`: a morphism from the spectrum of the valuation
-  ring of a place that restricts to the generic point sends the closed point to the centre of the
-  place;
-* `CodimensionOnePoint.toPlace_surjective`: every place of the function field of such a curve is
-  attached to a codimension-one point;
-* `CodimensionOnePoint.equivPlace`: the resulting equivalence between codimension-one points and
-  places.
+* {forward (full := TauCeti.AlgebraicGeometry.CodimensionOnePoint.exists_toPlace_eq_of_lift)}`CodimensionOnePoint.exists_toPlace_eq_of_lift`:
+  a morphism from the spectrum of the valuation ring of a place that restricts to the generic point
+  sends the closed point to the centre of the place;
+* {forward (full := TauCeti.AlgebraicGeometry.CodimensionOnePoint.toPlace_surjective)}`CodimensionOnePoint.toPlace_surjective`:
+  every place of the function field of such a curve is attached to a codimension-one point;
+* {forward (full := TauCeti.AlgebraicGeometry.CodimensionOnePoint.equivPlace)}`CodimensionOnePoint.equivPlace`:
+  the resulting equivalence between codimension-one points and places.
 
 ## References
 
 * The Stacks Project, Lemma 29.42.1 (Tag 0BX5), the valuative criterion for properness.
-* R. Hartshorne, *Algebraic Geometry*, Chapter I, Section 6.
+* R. Hartshorne, _Algebraic Geometry_, Chapter I, Section 6.
 -/
 
 public section
@@ -60,8 +64,8 @@ variable {k : Type u} [Field k] {X : Scheme.{u}} [IsIntegral X] [X.Over (Spec (.
   [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))]
 
 omit [∀ x : CodimensionOnePoint X, IsDiscreteValuationRing (X.presheaf.stalk (x : X))] in
-/-- If the stalk at `x` maps into the valuation ring of a place, then `x` is not the generic point:
-there the stalk is the whole function field. -/
+/-- If the stalk at {lean}`x` maps into the valuation ring of a place, then {lean}`x` is not the
+generic point: there the stalk is the whole function field. -/
 private lemma ne_genericPoint_of_algebraMap_mem_integers (P : Place k X.functionField) {x : X}
     (hmem : ∀ a : X.presheaf.stalk x, algebraMap (X.presheaf.stalk x) X.functionField a ∈
       P.integers) : x ≠ genericPoint X := by
@@ -77,10 +81,11 @@ private lemma ne_genericPoint_of_algebraMap_mem_integers (P : Place k X.function
   have h := hmem (e.inv f)
   rwa [halg, Iso.inv_hom_id_apply (C := CommRingCat) e f] at h
 
-/-- **The closed point of a lift is the centre of the place.** If a morphism `l : Spec 𝒪_P ⟶ X`
-from the spectrum of the valuation ring of a place `P` of `k(X)` restricts to the generic point on
-`Spec k(X)`, then on a scheme of dimension at most one the image of the closed point of `Spec 𝒪_P`
-is a codimension-one point whose place is `P`. -/
+/-- *The closed point of a lift is the centre of the place.* If a morphism
+$`l : \operatorname{Spec} \mathcal{O}_P \longrightarrow X` from the spectrum of the valuation ring
+of a place {lean}`P` of $`k(X)` restricts to the generic point on $`\operatorname{Spec} k(X)`, then
+on a scheme of dimension at most one the image of the closed point of
+$`\operatorname{Spec} \mathcal{O}_P` is a codimension-one point whose place is {lean}`P`. -/
 theorem exists_toPlace_eq_of_lift (hdim : ∀ x : X, coheight x ≤ 1)
     (P : Place k X.functionField) (l : Spec (.of P.integers) ⟶ X)
     (hlK : Spec.map (CommRingCat.ofHom (algebraMap P.integers X.functionField)) ≫ l =
@@ -113,8 +118,8 @@ theorem exists_toPlace_eq_of_lift (hdim : ∀ x : X, coheight x ≤ 1)
   obtain ⟨a, rfl⟩ := (X.mem_toPlace_integers_iff_exists_stalk (k := k) x _).mp hf
   exact hmem a
 
-/-- Every normalized place of the function field of an integral curve over `k` is attached to a
-codimension-one point, as soon as the structure morphism satisfies the existence part of the
+/-- Every normalized place of the function field of an integral curve over {lean}`k` is attached to
+a codimension-one point, as soon as the structure morphism satisfies the existence part of the
 valuative criterion. A proper curve is the motivating instance. -/
 theorem toPlace_surjective (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))
     (hdim : ∀ x : X, coheight x ≤ 1) :
@@ -133,7 +138,7 @@ theorem toPlace_surjective (hex : ValuativeCriterion.Existence (X ↘ Spec (.of 
   obtain ⟨y, -, hy⟩ := exists_toPlace_eq_of_lift hdim P l hlK
   exact ⟨y, hy⟩
 
-/-- The codimension-one points of a separated integral curve over `k` whose structure morphism
+/-- The codimension-one points of a separated integral curve over {lean}`k` whose structure morphism
 satisfies the existence part of the valuative criterion, a proper curve for instance, are
 canonically equivalent to the normalized places of its function field. -/
 def equivPlace [X.IsSeparated] (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))
@@ -142,7 +147,7 @@ def equivPlace [X.IsSeparated] (hex : ValuativeCriterion.Existence (X ↘ Spec (
   Equiv.ofBijective (fun x ↦ X.toPlace (k := k) (x : X))
     ⟨toPlace_injective, toPlace_surjective hex hdim⟩
 
-/-- The point-to-place equivalence is induced by `Scheme.toPlace`. -/
+/-- The point-to-place equivalence is induced by {name}`Scheme.toPlace`. -/
 @[simp]
 theorem equivPlace_apply [X.IsSeparated]
     (hex : ValuativeCriterion.Existence (X ↘ Spec (.of k)))

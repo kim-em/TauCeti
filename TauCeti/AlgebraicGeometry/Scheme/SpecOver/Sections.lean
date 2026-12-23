@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Group.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections and algebra-valued points over an affine base
 
-The self-algebra of a commutative ring `R` gives the tensor unit over `Spec R`
-(`Scheme.Spec_asOver_self_eq_tensorUnit`). For a monoid scheme over this base,
-`specSectionsMulEquiv` identifies its monoid of sections with its monoid of
-`R`-valued points.
+The self-algebra of a commutative ring $`R` gives the tensor unit over $`\operatorname{Spec} R`
+({forward (full := AlgebraicGeometry.Scheme.Spec_asOver_self_eq_tensorUnit)}`Scheme.Spec_asOver_self_eq_tensorUnit`).
+For a monoid scheme over this base,
+{forward (full := AlgebraicGeometry.specSectionsMulEquiv)}`specSectionsMulEquiv` identifies its
+monoid of sections with its monoid of $`R`-valued points.
 -/
 
 public section
@@ -27,8 +31,8 @@ namespace AlgebraicGeometry
 
 variable (R : Type u) [CommRing R]
 
-/-- The affine scheme `Spec R` over itself via its self-algebra is the tensor unit
-in the category of schemes over `Spec R`. -/
+/-- The affine scheme $`\operatorname{Spec} R` over itself via its self-algebra is the tensor unit
+in the category of schemes over $`\operatorname{Spec} R`. -/
 theorem Scheme.Spec_asOver_self_eq_tensorUnit :
     (Spec (.of R)).asOver (Spec (.of R)) = 𝟙_ (Over (Spec (.of R))) := by
   simp only [Scheme.asOver, OverClass.asOver, specOverSpec_over, Algebra.algebraMap_self,
@@ -37,8 +41,8 @@ theorem Scheme.Spec_asOver_self_eq_tensorUnit :
 
 variable (G : Over (Spec (.of R))) [MonObj G]
 
-/-- The sections of a monoid scheme over `Spec R` are its points with values in
-the identity `R`-algebra. -/
+/-- The sections of a monoid scheme over $`\operatorname{Spec} R` are its points with values in
+the identity {lean}`R`-algebra. -/
 noncomputable def specSectionsMulEquiv :
     (𝟙_ (Over (Spec (.of R))) ⟶ G) ≃* ((Spec (.of R)).asOver (Spec (.of R)) ⟶ G) :=
   ((yonedaMonObj G).mapIso

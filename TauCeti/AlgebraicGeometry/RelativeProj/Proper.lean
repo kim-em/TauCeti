@@ -10,52 +10,63 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Proper
 public import TauCeti.AlgebraicGeometry.RelativeProj.Basic
 public import TauCeti.AlgebraicGeometry.RelativeProj.ClosedImmersion
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Properness of the relative `Proj`
+# Properness of the relative $`\operatorname{Proj}`
 
-Let `A = ⨁ₙ Aₙ` be a graded algebra on a scheme `X` with quasi-coherent homogeneous components, and
-let `Proj_X(A) ⟶ X` be its relative `Proj` (`CategoryTheory.CommMon.relativeProjToBase`). Over an
-affine open `U` of `X` this morphism is the coefficient morphism
-`Proj (⨁ n, Γ(Aₙ, U)) ⟶ Spec Γ(X, U)`, so every property of morphisms that is local on the target
-can be checked on these charts
-(`CategoryTheory.CommMon.relativeProjToBase_iff_forall_isAffineOpen`). Combined with the
+Let $`A = \bigoplus_n A_n` be a graded algebra on a scheme $`X` with quasi-coherent homogeneous
+components, and let $`\operatorname{Proj}_X(A) \longrightarrow X` be its relative
+$`\operatorname{Proj}` ({name}`CategoryTheory.CommMon.relativeProjToBase`). Over an affine open $`U`
+of $`X` this morphism is the coefficient morphism
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Spec} \Gamma(X, U)`,
+so every property of morphisms that is local on the target can be checked on these charts
+({forward}`CategoryTheory.CommMon.relativeProjToBase_iff_forall_isAffineOpen`). Combined with the
 corresponding properties of the projective spectrum of a graded ring, in
-`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Proper`, this gives:
+{module}`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Proper`, this gives:
 
-* the relative `Proj` is always separated over `X`;
-* it is quasi-compact over `X` when `⨁ n, Γ(Aₙ, U)` is a finitely generated `Γ(A₀, U)`-algebra for
-  every affine open `U`;
-* it is locally of finite type over `X` when `A` is of finite type, that is, when `⨁ n, Γ(Aₙ, U)`
-  is a finitely generated `Γ(X, U)`-algebra for every affine open `U`;
-* it is proper over `X` when moreover `A₀` is finite, that is, when `Γ(A₀, U)` is a finite
-  `Γ(X, U)`-module for every affine open `U`. This covers the case `A₀ = 𝒪_X` of blowups and of
-  `Proj` of section algebras of invertible sheaves.
+* the relative $`\operatorname{Proj}` is always separated over $`X`;
+* it is quasi-compact over $`X` when $`\bigoplus n, \Gamma(A_n, U)` is a finitely generated
+  $`\Gamma(A_0, U)`-algebra for every affine open $`U`;
+* it is locally of finite type over $`X` when $`A` is of finite type, that is, when
+  $`\bigoplus n, \Gamma(A_n, U)` is a finitely generated $`\Gamma(X, U)`-algebra for every affine
+  open $`U`;
+* it is proper over $`X` when moreover $`A_0` is finite, that is, when $`\Gamma(A_0, U)` is a finite
+  $`\Gamma(X, U)`-module for every affine open $`U`. This covers the case $`A_0 = \mathcal{O}_X` of
+  blowups and of $`\operatorname{Proj}` of section algebras of invertible sheaves.
 
-In particular, for a quasicoherent sheaf `F` of finite type, `Proj_X(Sym F) ⟶ X` is proper. If `A`
-is generated in degree one (`CategoryTheory.CommMon.IsGeneratedInDegreeOne`), then `Proj_X(A)` is a
-closed subscheme of `Proj_X(Sym A₁)` over `X`
-(`TauCeti.AlgebraicGeometry.RelativeProj.ClosedImmersion`; Stacks, Lemmas 27.11.3 and 27.11.5
-(01N0, 01N1), on affine charts), so `Proj_X(A) ⟶ X` is proper when `A₁` is of finite type. In that
-case this closed immersion exhibits `Proj_X(A) ⟶ X` as a projective morphism in the sense of
-Stacks, Definition 29.43.1 (01W8).
+In particular, for a quasicoherent sheaf $`F` of finite type,
+$`\operatorname{Proj}_X(\operatorname{Sym} F) \longrightarrow X` is proper. If $`A` is generated in
+degree one ({name}`CategoryTheory.CommMon.IsGeneratedInDegreeOne`), then $`\operatorname{Proj}_X(A)`
+is a closed subscheme of $`\operatorname{Proj}_X(\operatorname{Sym} A_1)` over $`X`
+({module}`TauCeti.AlgebraicGeometry.RelativeProj.ClosedImmersion`; Stacks, Lemmas 27.11.3 and
+27.11.5 (01N0, 01N1), on affine charts), so $`\operatorname{Proj}_X(A) \longrightarrow X` is proper
+when $`A_1` is of finite type. In that case this closed immersion exhibits
+$`\operatorname{Proj}_X(A) \longrightarrow X` as a projective morphism in the sense of Stacks,
+Definition 29.43.1 (01W8).
 
 ## Main results
 
-* `CategoryTheory.CommMon.relativeProjToBase_iff_forall_isAffineOpen`: a property of morphisms that
-  is local on the target holds for `Proj_X(A) ⟶ X` exactly when it holds for every chart
-  `Proj (⨁ n, Γ(Aₙ, U)) ⟶ Spec Γ(X, U)`.
-* `CategoryTheory.CommMon.isSeparated_relativeProjToBase`: the relative `Proj` is separated.
-* `CategoryTheory.CommMon.quasiCompact_relativeProjToBase`: the relative `Proj` of an algebra of
-  finite type over its degree-zero part is quasi-compact.
-* `CategoryTheory.CommMon.locallyOfFiniteType_relativeProjToBase`: the relative `Proj` of an
-  algebra of finite type is locally of finite type.
-* `CategoryTheory.CommMon.isProper_relativeProjToBase`: the relative `Proj` of an algebra of finite
-  type with finite degree-zero part is proper.
-* `TauCeti.AlgebraicGeometry.isProper_relativeProjToBase_gradedSymmetricAlgebra`: `Proj_X(Sym F)`
-  is proper over `X` for a quasicoherent `F` of finite type.
-* `CategoryTheory.CommMon.isProper_relativeProjToBase_of_isGeneratedInDegreeOne`: `Proj_X(A)`
-  is proper over `X` when `A` is generated in degree one and `A₁` is of finite type.
+* {forward}`CategoryTheory.CommMon.relativeProjToBase_iff_forall_isAffineOpen`: a property of
+  morphisms that is local on the target holds for $`\operatorname{Proj}_X(A) \longrightarrow X`
+  exactly when it holds for every chart
+  $`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Spec} \Gamma(X, U)`.
+* {forward}`CategoryTheory.CommMon.isSeparated_relativeProjToBase`: the relative
+  $`\operatorname{Proj}` is separated.
+* {forward}`CategoryTheory.CommMon.quasiCompact_relativeProjToBase`: the relative
+  $`\operatorname{Proj}` of an algebra of finite type over its degree-zero part is quasi-compact.
+* {forward}`CategoryTheory.CommMon.locallyOfFiniteType_relativeProjToBase`: the relative
+  $`\operatorname{Proj}` of an algebra of finite type is locally of finite type.
+* {forward}`CategoryTheory.CommMon.isProper_relativeProjToBase`: the relative $`\operatorname{Proj}`
+  of an algebra of finite type with finite degree-zero part is proper.
+* {forward}`TauCeti.AlgebraicGeometry.isProper_relativeProjToBase_gradedSymmetricAlgebra`:
+  $`\operatorname{Proj}_X(\operatorname{Sym} F)` is proper over $`X` for a quasicoherent $`F` of
+  finite type.
+* {forward}`CategoryTheory.CommMon.isProper_relativeProjToBase_of_isGeneratedInDegreeOne`:
+  $`\operatorname{Proj}_X(A)` is proper over $`X` when $`A` is generated in degree one and $`A_1` is
+  of finite type.
 
 ## References
 
@@ -63,8 +74,8 @@ Stacks, Definition 29.43.1 (01W8).
 * [The Stacks Project, Lemma 27.11.3 (01N0)](https://stacks.math.columbia.edu/tag/01N0)
 * [The Stacks Project, Lemma 27.11.5 (01N1)](https://stacks.math.columbia.edu/tag/01N1)
 * [The Stacks Project, Definition 29.43.1 (01W8)](https://stacks.math.columbia.edu/tag/01W8)
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.7.10, for the case of an algebra with
-  `A₀ = 𝒪_X` generated by a coherent `A₁` over a Noetherian scheme.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.7.10, for the case of an algebra with
+  $`A_0 = \mathcal{O}_X` generated by a coherent $`A_1` over a Noetherian scheme.
 -/
 
 public section
@@ -78,8 +89,9 @@ universe u
 variable {X : Scheme.{u}} (A : CommMon (GradedObject ℕ X.Modules)) [∀ n, (A.X n).IsQuasicoherent]
 
 /-- A property of morphisms that is local on the target holds for the structure morphism of the
-relative `Proj` exactly when it holds for the coefficient morphism
-`Proj (⨁ n, Γ(Aₙ, U)) ⟶ Spec Γ(X, U)` over every affine open `U` of `X`. -/
+relative {name}`Proj` exactly when it holds for the coefficient morphism
+$`\operatorname{Proj} (\bigoplus n, \Gamma(A_n, U)) \longrightarrow \operatorname{Spec} \Gamma(X, U)`
+over every affine open $`U` of {name}`X`. -/
 theorem relativeProjToBase_iff_forall_isAffineOpen (P : MorphismProperty Scheme.{u})
     [IsZariskiLocalAtTarget P] :
     P A.relativeProjToBase ↔
@@ -88,13 +100,13 @@ theorem relativeProjToBase_iff_forall_isAffineOpen (P : MorphismProperty Scheme.
     Subtype.forall]
   exact forall₂_congr fun _ hU ↦ A.relativeProjToBase_morphismRestrict_iff P hU
 
-/-- **The relative `Proj` is separated** over the base. -/
+/-- *The relative {name}`Proj` is separated* over the base. -/
 instance isSeparated_relativeProjToBase : IsSeparated A.relativeProjToBase :=
   (A.relativeProjToBase_iff_forall_isAffineOpen @IsSeparated).mpr fun _ _ ↦ inferInstance
 
 variable {A}
 
-/-- The relative `Proj` of a graded algebra of finite type over its degree-zero part is
+/-- The relative {name}`Proj` of a graded algebra of finite type over its degree-zero part is
 quasi-compact over the base. -/
 theorem quasiCompact_relativeProjToBase (h : ∀ U : X.Opens, IsAffineOpen U →
       Algebra.FiniteType (A.gradedSectionsGrading U 0) (⨁ n, Γ(A.X n, U))) :
@@ -103,7 +115,7 @@ theorem quasiCompact_relativeProjToBase (h : ∀ U : X.Opens, IsAffineOpen U →
     have := h U hU
     inferInstance
 
-/-- The relative `Proj` of a graded algebra of finite type is locally of finite type over the
+/-- The relative {name}`Proj` of a graded algebra of finite type is locally of finite type over the
 base. -/
 theorem locallyOfFiniteType_relativeProjToBase
     (h : ∀ U : X.Opens, IsAffineOpen U → Algebra.FiniteType Γ(X, U) (⨁ n, Γ(A.X n, U))) :
@@ -118,8 +130,9 @@ theorem locallyOfFiniteType_relativeProjToBase
     have := h U hU
     inferInstance
 
-/-- **The relative `Proj` is proper.** If the graded algebra `A` is of finite type and its
-degree-zero part `A₀` is finite over `X`, then `Proj_X(A) ⟶ X` is proper. -/
+/-- *The relative {name}`Proj` is proper.* If the graded algebra {lean}`A` is of finite type and its
+degree-zero part $`A_0` is finite over {name}`X`, then $`\operatorname{Proj}_X(A) \longrightarrow X`
+is proper. -/
 theorem isProper_relativeProjToBase
     (h : ∀ U : X.Opens, IsAffineOpen U → Algebra.FiniteType Γ(X, U) (⨁ n, Γ(A.X n, U)))
     (h₀ : ∀ U : X.Opens, IsAffineOpen U → Module.Finite Γ(X, U) Γ(A.X 0, U)) :
@@ -141,8 +154,8 @@ universe u
 
 variable {X : Scheme.{u}}
 
-/-- For a quasicoherent sheaf `F` of finite type on `X`, the structure morphism
-`Proj_X(Sym F) ⟶ X` is proper. -/
+/-- For a quasicoherent sheaf {lean}`F` of finite type on {lean}`X`, the structure morphism
+$`\operatorname{Proj}_X(\operatorname{Sym} F) \longrightarrow X` is proper. -/
 instance isProper_relativeProjToBase_gradedSymmetricAlgebra (F : QuasicoherentSheaf X)
     [F.obj.IsFiniteType] :
     IsProper ((gradedSymmetricAlgebra X).obj F).obj.relativeProjToBase :=
@@ -150,8 +163,8 @@ instance isProper_relativeProjToBase_gradedSymmetricAlgebra (F : QuasicoherentSh
     (fun _ hU ↦ finiteType_gradedSections_gradedSymmetricAlgebra F hU) fun _ _ ↦ inferInstance
 
 open GradedQuasicoherentAlgebra in
-/-- If `A` is generated in degree one and `A₁` is of finite type, then `Proj_X(A) ⟶ X`
-is proper. -/
+/-- If {lean}`A` is generated in degree one and $`A_1` is of finite type, then
+$`\operatorname{Proj}_X(A) \longrightarrow X` is proper. -/
 theorem _root_.CategoryTheory.CommMon.isProper_relativeProjToBase_of_isGeneratedInDegreeOne
     {A : CommMon (GradedObject ℕ X.Modules)} [∀ n, (A.X n).IsQuasicoherent]
     (h : A.IsGeneratedInDegreeOne) [(A.X 1).IsFiniteType] :

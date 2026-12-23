@@ -42,11 +42,12 @@ from $`u` and of $`A_\infty` away from $`u^{-1}`
 ({name}`Units.isLocalization_away_integralClosure_adjoin_insert_inv`,
 {name}`Units.isLocalization_away_inv_integralClosure_adjoin_insert_inv`). So
 $`\operatorname{Spec} A_0\infty` is an open subscheme of $`\operatorname{Spec} A_0` and of
-$`\operatorname{Spec} A_\infty`, and `projectiveLineNormalization R u` is the pushout of these two
-open immersions. It is a quasi-compact scheme over $`\operatorname{Spec} R`, covered by its two
-affine charts, which meet exactly in $`\operatorname{Spec} A_0\infty`. When $`B` is a domain it is
-an integral scheme, and when moreover $`B` is the fraction field of $`A_0` its function field is
-$`B`.
+$`\operatorname{Spec} A_\infty`, and
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`projectiveLineNormalization R u` is the pushout of
+these two open immersions. It is a quasi-compact scheme over $`\operatorname{Spec} R`, covered by
+its two affine charts, which meet exactly in $`\operatorname{Spec} A_0\infty`. When $`B` is a
+domain it is an integral scheme, and when moreover $`B` is the fraction field of $`A_0` its
+function field is $`B`.
 
 For a one-variable function field $`F` over the fraction field of a Dedekind domain $`R` and a
 transcendental $`t \in F`, this is the model $`X_{F,t}` of $`F` over $`\operatorname{Spec} R`
@@ -88,7 +89,9 @@ base.
   exactly in $`\operatorname{Spec} A_0\infty`.
 * {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.range_ιFinite_union_range_ιInfinity`:
   the charts cover the scheme.
-* the instances `CompactSpace (projectiveLineNormalization R u)` and, for a domain $`B`,
+* the instances
+  {forward_lean (ns := TauCeti.AlgebraicGeometry)}`CompactSpace (projectiveLineNormalization R u)`
+  and, for a domain $`B`,
   {name}`AlgebraicGeometry.IsIntegral` for
   {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization` of $`R` and $`u`.
 * {forward}`TauCeti.AlgebraicGeometry.projectiveLineNormalization.functionFieldEquiv_germToFunctionField`:

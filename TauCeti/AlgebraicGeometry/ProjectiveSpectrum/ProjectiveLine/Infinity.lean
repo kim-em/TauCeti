@@ -11,34 +11,38 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 import TauCeti.AlgebraicGeometry.IdealSheaf.Comap
 import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 import TauCeti.AlgebraicGeometry.IdealSheaf.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ideal sheaf of the point at infinity
 
-The infinity section `[0 : 1]` of the projective line `ℙ¹_R` is a closed immersion. Its ideal sheaf
-`I∞` cuts out the complement of the chart `D₊(X₀)`, the affine line. It pulls back to the unit ideal
-on that chart, and to the ideal `(X ^ k)` on the opposite chart `D₊(X₁)` for its power `I∞ ^ k`,
-`X` being the coordinate `x₀ / x₁` that vanishes at infinity. Hence, over a nontrivial ring, the
-powers of `I∞` strictly decrease: `I∞ ^ a ≤ I∞ ^ b` exactly when `b ≤ a`.
+The infinity section $`[0 : 1]` of the projective line $`\mathbb{P}^1_R` is a closed immersion. Its
+ideal sheaf $`I_\infty` cuts out the complement of the chart $`D_+(X_0)`, the affine line. It pulls
+back to the unit ideal on that chart, and to the ideal $`(X^k)` on the opposite chart $`D_+(X_1)`
+for its power $`I_\infty^k`, $`X` being the coordinate $`x_0 / x_1` that vanishes at infinity.
+Hence, over a nontrivial ring, the powers of $`I_\infty` strictly decrease:
+$`I_\infty^a \le I_\infty^b` exactly when $`b \le a`.
 
 The affine-line chart is dense, so the point at infinity has empty interior. Over a nontrivial ring
 the point at infinity is nonempty, hence not open.
 
-The coordinate power `[x₀ : x₁] ↦ [x₀ ^ n : x₁ ^ n]` pulls `I∞` back to `I∞ ^ n`: on `D₊(X₁)` it
-is `X ↦ X ^ n`, which sends the ideal `(X)` to `(X ^ n)`.
+The coordinate power $`[x_0 : x_1] \mapsto [x_0^n : x_1^n]` pulls $`I_\infty` back to $`I_\infty^n`:
+on $`D_+(X_1)` it is $`X \mapsto X^n`, which sends the ideal $`(X)` to $`(X^n)`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.projectiveLine.compl_support_ker_infinitySection`: the complement of
-  the point at infinity is the affine line.
-* `TauCeti.AlgebraicGeometry.projectiveLine.interior_support_ker_infinitySection`: the point at
-  infinity has empty interior.
-* `TauCeti.AlgebraicGeometry.projectiveLine.not_isOpen_support_ker_infinitySection`: over a
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.compl_support_ker_infinitySection`: the
+  complement of the point at infinity is the affine line.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.interior_support_ker_infinitySection`: the
+  point at infinity has empty interior.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.not_isOpen_support_ker_infinitySection`: over a
   nontrivial ring, the point at infinity is not open.
-* `TauCeti.AlgebraicGeometry.projectiveLine.ker_infinitySection_pow_le_pow_iff`: the powers of
-  `I∞` strictly decrease.
-* `TauCeti.AlgebraicGeometry.projectiveLine.comap_coordinatePower_ker_infinitySection`: the
-  coordinate power of exponent `n` pulls `I∞` back to `I∞ ^ n`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.ker_infinitySection_pow_le_pow_iff`: the powers
+  of $`I_\infty` strictly decrease.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.comap_coordinatePower_ker_infinitySection`: the
+  coordinate power of exponent $`n` pulls $`I_\infty` back to $`I_\infty^n`.
 -/
 
 public section
@@ -62,8 +66,8 @@ theorem compl_support_ker_infinitySection :
   simpa [Scheme.Hom.support_ker, (infinitySection R).isClosedEmbedding.isClosed_range.closure_eq]
     using congrArg compl (range_infinitySection R)
 
-/-- **The point at infinity has empty interior** in `ℙ¹_R`: its complement, the affine-line chart,
-is dense. -/
+/-- *The point at infinity has empty interior* in $`\mathbb{P}^1_R`: its complement, the affine-line
+chart, is dense. -/
 @[simp]
 theorem interior_support_ker_infinitySection :
     interior ((infinitySection R).ker.support : Set (projectiveLine R)) = ∅ := by
@@ -72,8 +76,8 @@ theorem interior_support_ker_infinitySection :
   -- The chart is dominant, being scheme-theoretically dominant and quasi-compact.
   exact (polynomialChartι R 0).denseRange
 
-/-- **The point at infinity is not open** in `ℙ¹_R` over a nontrivial ring: it is nonempty, with
-empty interior. -/
+/-- *The point at infinity is not open* in $`\mathbb{P}^1_R` over a nontrivial ring: it is nonempty,
+with empty interior. -/
 theorem not_isOpen_support_ker_infinitySection [Nontrivial R] :
     ¬ IsOpen ((infinitySection R).ker.support : Set (projectiveLine R)) := fun h ↦
   -- Over a nontrivial ring the infinity section has a point.
@@ -86,8 +90,8 @@ theorem comap_polynomialChartι_zero_ker_infinitySection :
     (infinitySection R).ker.comap (polynomialChartι R 0) = ⊤ := by
   rw [comap_eq_top_iff, compl_support_ker_infinitySection, Scheme.Hom.preimage_opensRange]
 
-/-- On the chart `D₊(X₁)`, the ideal sheaf of the point at infinity is the ideal `(X)` of the
-origin, the coordinate `X` vanishing at infinity. -/
+/-- On the chart $`D_+(X_1)`, the ideal sheaf of the point at infinity is the ideal $`(X)` of the
+origin, the coordinate {name}`X` vanishing at infinity. -/
 @[simp]
 theorem comap_polynomialChartι_one_ker_infinitySection :
     (infinitySection R).ker.comap (polynomialChartι R 1) =
@@ -99,16 +103,16 @@ theorem comap_polynomialChartι_one_ker_infinitySection :
   rw [← ker_eq_comap_of_isPullback_of_isOpenImmersion _ h, Scheme.Hom.ker_Spec_map]
   simp [ker_evalRingHom]
 
-/-- On the chart `D₊(X₁)`, the `k`-th power of the ideal sheaf of the point at infinity is the
-ideal `(X ^ k)`. -/
+/-- On the chart $`D_+(X_1)`, the {lean}`k`-th power of the ideal sheaf of the point at infinity is
+the ideal $`(X^k)`. -/
 theorem comap_polynomialChartι_one_ker_infinitySection_pow (k : ℕ) :
     ((infinitySection R).ker ^ k).comap (polynomialChartι R 1) =
       ofIdealSpec (R := .of R[X]) (Ideal.span {X ^ k}) := by
   rw [comap_pow, comap_polynomialChartι_one_ker_infinitySection]
   simp only [ofIdealSpec, ← ofIdealTop_pow, ← Ideal.map_pow, Ideal.span_singleton_pow]
 
-/-- **The powers of the ideal sheaf of the point at infinity strictly decrease** over a nontrivial
-ring: `I∞ ^ a ≤ I∞ ^ b` exactly when `b ≤ a`. -/
+/-- *The powers of the ideal sheaf of the point at infinity strictly decrease* over a nontrivial
+ring: $`I_\infty^a \le I_\infty^b` exactly when $`b \le a`. -/
 theorem ker_infinitySection_pow_le_pow_iff [Nontrivial R] {a b : ℕ} :
     (infinitySection R).ker ^ a ≤ (infinitySection R).ker ^ b ↔ b ≤ a := by
   refine ⟨fun h ↦ ?_, Scheme.IdealSheafData.pow_le_pow_right _⟩
@@ -119,9 +123,9 @@ theorem ker_infinitySection_pow_le_pow_iff [Nontrivial R] {a b : ℕ} :
   by_contra hab
   simpa using X_pow_dvd_iff.mp hdvd a (not_le.mp hab)
 
-/-- **The coordinate power of exponent `n` pulls the point at infinity back to `n` times itself**:
-`[x₀ : x₁] ↦ [x₀ ^ n : x₁ ^ n]` pulls the ideal sheaf `I∞` of the infinity section back to
-`I∞ ^ n`. -/
+/-- *The coordinate power of exponent {lean}`n` pulls the point at infinity back to {lean}`n` times
+itself*: $`[x_0 : x_1] \mapsto [x_0^n : x_1^n]` pulls the ideal sheaf $`I_\infty` of the infinity
+section back to $`I_\infty^n`. -/
 @[simp]
 theorem comap_coordinatePower_ker_infinitySection (n : ℕ) :
     (infinitySection R).ker.comap (coordinatePower R n) = (infinitySection R).ker ^ n := by

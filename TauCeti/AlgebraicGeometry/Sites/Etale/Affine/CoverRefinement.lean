@@ -12,6 +12,8 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.LimitCover
 import TauCeti.CategoryTheory.Sites.Grothendieck
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
 
+set_option doc.verso true
+
 /-!
 # Refinements of limit covers by affine étale stage covers
 

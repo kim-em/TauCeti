@@ -8,25 +8,32 @@ module
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Basic
 public import TauCeti.RingTheory.Grassmannian.Interval.Basic
 import TauCeti.Logic.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flags between two kernels
 
-Suppose `U ≤ V` are Grassmannian kernels in an `A`-module `M` with quotient ranks
-`e + d` and `d`. A flag of quotient ranks `q` in `V / U` specifies intermediate kernels
-of coranks `q i + d` in `M`. For instance, when `V / U` has rank three and `d = 1`, a line
-in a plane in the quotient gives nested kernels of coranks three and two in `M`.
+Suppose $`U \le V` are Grassmannian kernels in an $`A`-module $`M` with quotient ranks
+$`e + d` and $`d`. A flag of quotient ranks $`q` in $`V / U` specifies intermediate kernels
+of coranks $`q(i) + d` in $`M`. For instance, when $`V / U` has rank three and $`d = 1`, a line
+in a plane in the quotient gives nested kernels of coranks three and two in $`M`.
 
-Given `h : U.toSubmodule ≤ V.toSubmodule` and any test algebra `B`,
-`U.flagIntervalFlagEquiv V h q B` identifies flags in `B ⊗[A] (V / U)`
-with such flags in `B ⊗[A] M` bounded by the extensions of `U` and `V` (`FlagBetween`).
-For a tower `R → A → B` and kernels in `A ⊗[R] M`, `flagIntervalMapFlagEquiv` gives
-the intermediate flag directly in `B ⊗[R] M`. At each step these are `flagIntervalEquiv`
-and `flagIntervalMapEquiv`, respectively. Two steps agree after a change of test algebra
-if and only if their corresponding intermediate steps agree after that change.
+Given a proof $`h` that $`U \le V` as submodules and any test algebra $`B`,
+{forward}`Module.Grassmannian.flagIntervalFlagEquiv` applied to $`U`, $`V`, $`h`, $`q` and $`B`
+identifies flags in $`B \otimes_{A} (V / U)` with such flags in $`B \otimes_{A} M` bounded by the
+extensions of $`U` and $`V` ({forward (full := Module.Grassmannian.FlagBetween)}`FlagBetween`). For
+a tower $`R \to A \to B` and kernels in $`A \otimes_{R} M`,
+{forward (full := Module.Grassmannian.flagIntervalMapFlagEquiv)}`flagIntervalMapFlagEquiv` gives the
+intermediate flag directly in $`B \otimes_{R} M`. At each step these are
+{name (full := Module.Grassmannian.flagIntervalEquiv)}`flagIntervalEquiv` and
+{name (full := Module.Grassmannian.flagIntervalMapEquiv)}`flagIntervalMapEquiv`, respectively. Two
+steps agree after a change of test algebra if and only if their corresponding intermediate steps
+agree after that change.
 
-Adapted from Richard Eager's `Grassmannians.Refinement.Steps` and
-`Grassmannians.Refinement.Blocks`. Compare Qingyuan Jiang, *Derived Grassmannians
+Adapted from Richard Eager's Steps module (Grassmannians.Refinement.Steps) and
+Blocks module (Grassmannians.Refinement.Blocks). Compare Qingyuan Jiang, *Derived Grassmannians
 and derived Schur functors*, Corollary 4.34(3) (arXiv:2212.10488v3), in the classical
 case. Here the kernels grow along the list, reversing Jiang's order of quotient ranks.
 -/
@@ -42,7 +49,8 @@ noncomputable section
 
 universe u v w
 
-/-- Flags bounded by `U` and `V`, with quotient ranks `q i + d` in the ambient module. -/
+/-- Flags bounded by {lean}`U` and {lean}`V`, with quotient ranks $`q(i) + d` in the ambient module.
+-/
 abbrev FlagBetween {A M : Type*} [CommRing A] [AddCommGroup M] [Module A M]
     {d e n : ℕ} (U : G(e, M; A)) (V : G(d, M; A)) (q : Fin n → ℕ) :=
   {W : GrassmannianFlag A M (fun i ↦ q i + d) // ∀ i,
@@ -122,8 +130,8 @@ variable {R : Type u} {A : Type w} {M : Type v} [CommRing R] [CommRing A] [Algeb
   {d e n : ℕ} (U : G(e + d, A ⊗[R] M; A)) (V : G(d, A ⊗[R] M; A))
   (h : U.toSubmodule ≤ V.toSubmodule) (q : Fin n → ℕ)
 
-/-- For kernels in `A ⊗[R] M`, a flag in the extended interval quotient classifies
-intermediate kernels in `B ⊗[R] M`. -/
+/-- For kernels in $`A \otimes_{R} M`, a flag in the extended interval quotient classifies
+intermediate kernels in $`B \otimes_{R} M`. -/
 def flagIntervalMapFlagEquiv :
     GrassmannianFlag B (B ⊗[A] flagIntervalModule U V h) q ≃
       FlagBetween (map (IsScalarTower.toAlgHom R A B) U) (map (IsScalarTower.toAlgHom R A B) V) q :=
@@ -149,8 +157,8 @@ theorem flagIntervalMapFlagEquiv_symm_apply_val
       (flagIntervalMapEquiv B U V h (q i)).symm ⟨W.val.val i, W.property i⟩ := by
   simp [flagIntervalMapFlagEquiv, flagBetweenEquivOfLeIff, Equiv.subtypePiEquivPi]
 
-/-- For a family over `A`, an intermediate step agrees after mapping over `R` exactly
-when the corresponding step in the interval quotient agrees after mapping over `A`. -/
+/-- For a family over {lean}`A`, an intermediate step agrees after mapping over {lean}`R` exactly
+when the corresponding step in the interval quotient agrees after mapping over {lean}`A`. -/
 theorem flagIntervalMapFlagEquiv_apply_val_eq_map_iff {C : Type w} [CommRing C]
     [Algebra R C] [Algebra A C] [IsScalarTower R A C] (f : B →ₐ[A] C)
     (S : GrassmannianFlag B (B ⊗[A] flagIntervalModule U V h) q)

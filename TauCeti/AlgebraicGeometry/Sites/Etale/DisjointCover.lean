@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.Sites.Etale
 import Mathlib.AlgebraicGeometry.LimitsOver
 import Mathlib.CategoryTheory.Limits.FunctorCategory.Basic
 import TauCeti.AlgebraicGeometry.Sites.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections on a disjoint open cover of an étale scheme
@@ -22,18 +25,20 @@ relations. This is the product of sections used for the strict-henselization fib
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Etale.isLimitSheafSectionsDisjointCover`: evaluation over a
+* {forward}`AlgebraicGeometry.Scheme.Etale.isLimitSheafSectionsDisjointCover`: evaluation over a
   disjoint monomorphic étale cover is a product in the functor category on sheaves.
-* `AlgebraicGeometry.Scheme.Etale.sheafSectionsDisjointCoverIso`: the natural restriction
+* {forward}`AlgebraicGeometry.Scheme.Etale.sheafSectionsDisjointCoverIso`: the natural restriction
   isomorphism to a chosen product.
-* `AlgebraicGeometry.Scheme.Etale.isLimitSheafSectionsSigma` and
-  `AlgebraicGeometry.Scheme.Etale.isLimitSheafSectionsSpecPi`: the coproduct and
+* {forward}`AlgebraicGeometry.Scheme.Etale.isLimitSheafSectionsSigma` and
+  {forward}`AlgebraicGeometry.Scheme.Etale.isLimitSheafSectionsSpecPi`: the coproduct and
   finite product ring cases.
-* `AlgebraicGeometry.Scheme.Etale.hasCoproductsOfShape`: the small étale site has coproducts of
-  small families, from Mathlib's coproducts in `P.Over ⊤ X`; `sigmaLeftIso` identifies the
-  underlying scheme of `∐ V` with the coproduct of the underlying schemes.
-* `AlgebraicGeometry.Scheme.Etale.isLimitSectionsSigma`: restriction to the pieces of `∐ V`
-  exhibits the sections of any sheaf as a product.
+* {forward}`AlgebraicGeometry.Scheme.Etale.hasCoproductsOfShape`: the small étale site has
+  coproducts of small families, from Mathlib's coproducts in
+  {name}`CategoryTheory.MorphismProperty.Over` $`P` $`\top` $`X` (the $`P`-morphisms over $`X`);
+  {forward (full := AlgebraicGeometry.Scheme.Etale.sigmaLeftIso)}`sigmaLeftIso` identifies the
+  underlying scheme of $`\coprod V` with the coproduct of the underlying schemes.
+* {forward}`AlgebraicGeometry.Scheme.Etale.isLimitSectionsSigma`: restriction to the pieces of
+  $`\coprod V` exhibits the sections of any sheaf as a product.
 -/
 
 public noncomputable section
@@ -64,7 +69,7 @@ private theorem disjointCover_compatible {ι : Type*} {U : X.Etale} {V : ι → 
     exact (F.isTerminalOfBotCover W (Scheme.bot_mem_smallGrothendieckTopology W)).hom_ext _ _
 
 /-- Restriction to the pieces of a disjoint open cover in the small étale site
-is a product cone for any sheaf of objects of `A`. -/
+is a product cone for any sheaf of objects of {lean}`A`. -/
 def isLimitSectionsDisjointCover {ι : Type*} {U : X.Etale} {V : ι → X.Etale}
     (f : ∀ i, V i ⟶ U) [∀ i, Mono (f i).left]
     (hcover : ⋃ i, Set.range (f i).left = Set.univ)
@@ -216,14 +221,15 @@ section EtaleCoproduct
 variable {ι : Type*} [Small.{u} ι] (V : ι → X.Etale)
 
 /-- The small étale site has coproducts of small families. This is Mathlib's instance for
-`P.Over ⊤ X` with `P` local at the source, applied by name: instance search sees neither through
-`Scheme.Etale` nor that `Etale` is local at the source. -/
+{name}`CategoryTheory.MorphismProperty.Over` $`P` $`\top` $`X` (the $`P`-morphisms over $`X`) with
+$`P` local at the source, applied by name: instance search sees neither through {name}`Scheme.Etale`
+nor that {name}`Etale` is local at the source. -/
 instance hasCoproductsOfShape : HasCoproductsOfShape ι X.Etale :=
   have : IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
     HasRingHomProperty.instIsZariskiLocalAtSource (Q := RingHom.Etale)
   instHasCoproductsOfShapeOverSchemeTopMorphismPropertyOfSmall _
 
-/-- The forgetful functor to schemes over `X` preserves coproducts of small families. -/
+/-- The forgetful functor to schemes over {lean}`X` preserves coproducts of small families. -/
 instance preservesColimitsOfShape_forget :
     PreservesColimitsOfShape (Discrete ι) (Etale.forget X) :=
   have : IsZariskiLocalAtSource @AlgebraicGeometry.Etale.{u} :=
@@ -238,7 +244,7 @@ underlying schemes. -/
 def sigmaLeftIso : (∐ V).left ≅ ∐ fun i ↦ (V i).left :=
   PreservesCoproduct.iso (Etale.forget X ⋙ Over.forget X) V
 
-/-- Under `sigmaLeftIso`, the underlying scheme map of a coproduct inclusion is the coproduct
+/-- Under {name}`sigmaLeftIso`, the underlying scheme map of a coproduct inclusion is the coproduct
 inclusion of the underlying schemes. -/
 @[reassoc]
 theorem sigmaι_left (i : ι) :
@@ -246,22 +252,22 @@ theorem sigmaι_left (i : ι) :
   rw [sigmaLeftIso, PreservesCoproduct.iso_inv]
   exact (ι_comp_sigmaComparison (Etale.forget X ⋙ Over.forget X) V i).symm
 
-/-- The comparison `sigmaLeftIso` sends the underlying scheme map of a coproduct inclusion to the
-coproduct inclusion of the underlying schemes. -/
+/-- The comparison {name}`sigmaLeftIso` sends the underlying scheme map of a coproduct inclusion to
+the coproduct inclusion of the underlying schemes. -/
 @[reassoc (attr := simp)]
 theorem ι_sigmaLeftIso_hom (i : ι) :
     (Sigma.ι V i).left ≫ (sigmaLeftIso V).hom = Sigma.ι (fun j ↦ (V j).left) i := by
   rw [sigmaι_left, Category.assoc, Iso.inv_hom_id, Category.comp_id]
 
-/-- Under `sigmaLeftIso`, the underlying scheme map of `Sigma.desc` is the induced map out of the
-coproduct of the underlying schemes. -/
+/-- Under {name}`sigmaLeftIso`, the underlying scheme map of {name}`Sigma.desc` is the induced map
+out of the coproduct of the underlying schemes. -/
 @[reassoc]
 theorem sigmaDesc_left {U : X.Etale} (f : ∀ i, V i ⟶ U) :
     (Sigma.desc f).left = (sigmaLeftIso V).hom ≫ Sigma.desc fun i ↦ (f i).left := by
   rw [← Iso.inv_comp_eq, sigmaLeftIso, PreservesCoproduct.iso_inv]
   exact sigmaComparison_map_desc (Etale.forget X ⋙ Over.forget X) V U f
 
-/-- A finite coproduct of affine étale `X`-schemes is affine. -/
+/-- A finite coproduct of affine étale {lean}`X`-schemes is affine. -/
 instance isAffine_sigma_left [Finite ι] [∀ i, IsAffine (V i).left] :
     IsAffine (∐ V).left :=
   .of_isIso (sigmaLeftIso V).hom

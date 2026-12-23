@@ -7,29 +7,35 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Cover.Map
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback.Assoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition law for morphisms of covers on étale cohomology
 
-Let `h ≫ p = p' ≫ g` and `h' ≫ p' = p'' ≫ g'` be commutative squares of schemes, with
-`p : Y ⟶ X`, `p' : Y' ⟶ X'` and `p'' : Y'' ⟶ X''`. Pasting them gives the square
-`(h' ≫ h) ≫ p = p'' ≫ (g' ≫ g)`, and the maps of covers compose:
-`(h ∘ h')^♯ = h'^♯ ∘ h^♯` on `Hⁿ(Y, p⁻¹ F)`, up to the identification
-`g'⁻¹ g⁻¹ F ≅ (g ∘ g')⁻¹ F` of `smallEtalePullbackComp` on coefficients
-(`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_comp`).
+Let $`h \gg p = p' \gg g` and $`h' \gg p' = p'' \gg g'` be commutative squares of schemes, with
+$`p : Y \longrightarrow X`, $`p' : Y' \longrightarrow X'` and $`p'' : Y'' \longrightarrow X''`.
+Pasting them gives the square $`(h' \gg h) \gg p = p'' \gg (g' \gg g)`, and the maps of covers
+compose: $`(h \circ h')^\sharp = h'^\sharp \circ h^\sharp` on $`H^n(Y, p^{-1} F)`, up to the
+identification $`g'^{-1} g^{-1} F \cong (g \circ g')^{-1} F` of
+{forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`smallEtalePullbackComp` on coefficients
+({forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverMap_comp`).
 
-This is the general `CategoryTheory.Sheaf.H.coverMap_comp_apply`, transported along the
-composition comparisons `(h ∘ h')⁻¹ ≅ h'⁻¹ h⁻¹` on the top and `(g ∘ g')⁻¹ ≅ g'⁻¹ g⁻¹` on the
-bottom. Two inputs are needed. The coefficient comparison of the pasted square is the pasting of
-the coefficient comparisons of the two squares
-(`AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso_hom_app_comp`); after writing every
+This is the general {name}`CategoryTheory.Sheaf.H.coverMap_comp_apply`, transported along the
+composition comparisons $`(h \circ h')^{-1} \cong h'^{-1} h^{-1}` on the top and
+$`(g \circ g')^{-1} \cong g'^{-1} g^{-1}` on the bottom. Two inputs are needed. The coefficient
+comparison of the pasted square is the pasting of the coefficient comparisons of the two squares
+({name}`AlgebraicGeometry.Scheme.Hom.smallEtalePullbackSquareIso_hom_app_comp`); after writing every
 comparison through the diagonals of the squares, this is three instances of the associativity of
-inverse image (`sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app`). The identifications of
-the constant sheaves compose (`smallEtalePullbackConstantSheafIso_comp`).
+inverse image
+({name (full := AlgebraicGeometry.Scheme.Hom.sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app)}`sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app`).
+The identifications of the constant sheaves compose
+({name (full := AlgebraicGeometry.Scheme.Hom.smallEtalePullbackConstantSheafIso_comp)}`smallEtalePullbackConstantSheafIso_comp`).
 
 ## References
 
-* A. J. de Jong and M. van der Put, *Étale cohomology of rigid analytic spaces*, Documenta Math.
+* A. J. de Jong and M. van der Put, _Étale cohomology of rigid analytic spaces_, Documenta Math.
   1 (1996), §3.6.
 -/
 
@@ -48,10 +54,11 @@ variable {X Y X' Y' X'' Y'' : Scheme.{u}} (p : Y ⟶ X) (p' : Y' ⟶ X') (p'' : 
 
 noncomputable section
 
-/-- **Composition law for morphisms of covers**: for squares `h ≫ p = p' ≫ g` and
-`h' ≫ p' = p'' ≫ g'`, the map of the pasted square `(h' ≫ h) ≫ p = p'' ≫ (g' ≫ g)` is
-`(h ∘ h')^♯ = h'^♯ ∘ h^♯`, followed by the identification `g'⁻¹ g⁻¹ F ≅ (g ∘ g')⁻¹ F` of
-`smallEtalePullbackComp` on coefficients (de Jong–van der Put, §3.6). -/
+/-- *Composition law for morphisms of covers*: for squares $`h \gg p = p' \gg g` and
+$`h' \gg p' = p'' \gg g'`, the map of the pasted square $`(h' \gg h) \gg p = p'' \gg (g' \gg g)` is
+$`(h \circ h')^\sharp = h'^\sharp \circ h^\sharp`, followed by the identification
+$`g'^{-1} g^{-1} F \cong (g \circ g')^{-1} F` of {name}`smallEtalePullbackComp` on coefficients (de
+Jong–van der Put, §3.6). -/
 theorem smallEtaleCoverMap_comp
     [HasExt.{w} (Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u})]
     [HasExt.{w} (Sheaf (smallEtaleTopology Y') AddCommGrpCat.{u})]

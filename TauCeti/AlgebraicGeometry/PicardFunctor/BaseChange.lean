@@ -11,50 +11,63 @@ public import Mathlib.CategoryTheory.Sites.CoverLifting
 public import Mathlib.CategoryTheory.Sites.Over
 public import TauCeti.CategoryTheory.Adjunction.Representable
 public import TauCeti.CategoryTheory.Sites.CoverLifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of the relative Picard presheaf and fppf sheaf
 
-Let `f : X ⟶ S` be a morphism of schemes and `g : S' ⟶ S` a morphism of bases, with base change
-`f' : X' = S' ×_S X ⟶ S'` (`pullback.fst g f`). A scheme `T` over `S'` is a scheme over `S`
-through `g` (`Over.map g`), and the two base changes of `X` agree:
-`T ×_{S'} X' = T ×_{S'} (S' ×_S X) ≅ T ×_S X` (`pullbackRightPullbackFstIso`), compatibly with
-the projections to `T`. Pullback along this isomorphism identifies `Pic(T ×_{S'} X') / Pic(T)`
-with `Pic(T ×_S X) / Pic(T)`, naturally in `T`. So the relative Picard presheaf of `f'` is the
-restriction of the relative Picard presheaf of `f` to schemes over `S'`
-(`relativePicardPresheafBaseChangeIso`). Since restriction along `Over.map g` commutes with fppf
+Let $`f : X \longrightarrow S` be a morphism of schemes and $`g : S' \longrightarrow S` a morphism
+of bases, with base change $`f' : X' = S' \times_S X \longrightarrow S'`
+({name (full := CategoryTheory.Limits.pullback.fst)}`pullback.fst` of $`g` and $`f`). A scheme $`T`
+over $`S'` is a scheme over $`S` through $`g` ({name (full := CategoryTheory.Over.map)}`Over.map`
+$`g`), and the two base changes of $`X` agree:
+$`T \times_{S'} X' = T \times_{S'} (S' \times_S X) \cong T \times_S X`
+({name (full := CategoryTheory.Limits.pullbackRightPullbackFstIso)}`pullbackRightPullbackFstIso`),
+compatibly with the projections to $`T`. Pullback along this isomorphism identifies
+$`\operatorname{Pic}(T \times_{S'} X') / \operatorname{Pic}(T)` with
+$`\operatorname{Pic}(T \times_S X) / \operatorname{Pic}(T)`, naturally in $`T`. So the relative
+Picard presheaf of $`f'` is the restriction of the relative Picard presheaf of $`f` to schemes over
+$`S'`
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardPresheafBaseChangeIso)}`relativePicardPresheafBaseChangeIso`).
+Since restriction along {name (full := CategoryTheory.Over.map)}`Over.map` $`g` commutes with fppf
 sheafification, the same holds for the relative Picard fppf sheaves
-(`relativePicardFppfSheafBaseChangeIso`).
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafBaseChangeIso)}`relativePicardFppfSheafBaseChangeIso`).
 
-When `f` has a section `x₀`, its base change `x₀' : S' ⟶ X'` is a section of `f'`, and the
-same holds for the rigidified Picard functors (`rigidifiedPicardFunctorBaseChangeIso`). The
-restriction functor `Over.map g` is left adjoint to `Over.pullback g`, so if an `S`-scheme `P`
-represents the rigidified Picard functor of `(X, x₀)`, then `P_{S'} = P ×_S S'` represents that
-of `(X', x₀')` (`rigidifiedPicardFunctorBaseChangeRepresentableBy`). In particular, for a
-pointed scheme over a field `k` and a field extension `K` of `k`, the base change to `K` of a
-`k`-scheme representing its rigidified Picard functor represents that of its base change to `K`.
+When $`f` has a section $`x_0`, its base change $`x_0' : S' \longrightarrow X'` is a section of
+$`f'`, and the same holds for the rigidified Picard functors
+({forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeIso)}`rigidifiedPicardFunctorBaseChangeIso`).
+The restriction functor {name (full := CategoryTheory.Over.map)}`Over.map` $`g` is left adjoint to
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback` $`g`, so if an $`S`-scheme $`P`
+represents the rigidified Picard functor of $`(X, x_0)`, then $`P_{S'} = P \times_S S'` represents
+that of $`(X', x_0')`
+({forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeRepresentableBy)}`rigidifiedPicardFunctorBaseChangeRepresentableBy`).
+In particular, for a pointed scheme over a field $`k` and a field extension $`K` of $`k`, the base
+change to $`K` of a $`k`-scheme representing its rigidified Picard functor represents that of its
+base change to $`K`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativePicardPresheafBaseChangeIso`: the relative Picard presheaf
-  of `S' ×_S X ⟶ S'` is the relative Picard presheaf of `X ⟶ S` restricted along
-  `Over.map g`;
-* `TauCeti.AlgebraicGeometry.relativePicardAddPresheafBaseChangeIso`: the same in additive
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardPresheafBaseChangeIso`: the relative Picard
+  presheaf of $`S' \times_S X \longrightarrow S'` is the relative Picard presheaf of
+  $`X \longrightarrow S` restricted along {name (full := CategoryTheory.Over.map)}`Over.map` $`g`;
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardAddPresheafBaseChangeIso`: the same in additive
   notation;
-* `TauCeti.AlgebraicGeometry.relativePicardFppfSheafBaseChangeIso`: the same for the relative
-  Picard fppf sheaves; on the class of a line bundle it is the class of its pullback
-  (`relativePicardFppfSheafBaseChangeIso_hom_app_toFppfSheaf_mk`);
-* `TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeIso`: the same for the rigidified
-  Picard functors, with the base-changed section; it is pullback of rigidified classes
-  (`rigidifiedPicardFunctorBaseChangeIso_hom_app_apply`);
-* `TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeRepresentableBy`,
-  `TauCeti.AlgebraicGeometry.isRepresentable_rigidifiedPicardFunctor_baseChange`: a representing
-  scheme of the rigidified Picard functor base changes to a representing scheme.
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFppfSheafBaseChangeIso`: the same for the
+  relative Picard fppf sheaves; on the class of a line bundle it is the class of its pullback
+  ({forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafBaseChangeIso_hom_app_toFppfSheaf_mk)}`relativePicardFppfSheafBaseChangeIso_hom_app_toFppfSheaf_mk`);
+* {forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeIso`: the same for the
+  rigidified Picard functors, with the base-changed section; it is pullback of rigidified classes
+  ({forward (full := TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeIso_hom_app_apply)}`rigidifiedPicardFunctorBaseChangeIso_hom_app_apply`);
+* {forward}`TauCeti.AlgebraicGeometry.rigidifiedPicardFunctorBaseChangeRepresentableBy`,
+  {forward}`TauCeti.AlgebraicGeometry.isRepresentable_rigidifiedPicardFunctor_baseChange`: a
+  representing scheme of the rigidified Picard functor base changes to a representing scheme.
 
 ## References
 
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1.
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1.
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 -/
 
@@ -74,16 +87,17 @@ noncomputable section
 
 variable {S S' X : Scheme.{u}} (f : X ⟶ S) (g : S' ⟶ S)
 
-/-- Pullback along `T ×_S X ≅ T ×_{S'} (S' ×_S X)` identifies the line-bundle classes pulled back
-from `T` on both sides. -/
+/-- Pullback along $`T \times_S X \cong T \times_{S'} (S' \times_S X)` identifies the line-bundle
+classes pulled back from {lean}`T` on both sides. -/
 private lemma range_pullbackHom_baseChange (T : Over S') :
     (LineBundleClass.pullbackHom (pullback.fst T.hom (pullback.fst g f))).range.map
         (LineBundleClass.pullbackHom (pullbackRightPullbackFstIso g f T.hom).inv) =
       (LineBundleClass.pullbackHom (pullback.fst (T.hom ≫ g) f)).range := by
   rw [MonoidHom.map_range, LineBundleClass.pullbackHom_comp, pullbackRightPullbackFstIso_inv_fst]
 
-/-- The component at `T` of `relativePicardPresheafBaseChangeIso`: pullback along
-`T ×_S X ≅ T ×_{S'} (S' ×_S X)` on `Pic(-) / Pic(T)`. -/
+/-- The component at {lean}`T` of {forward}`relativePicardPresheafBaseChangeIso`: pullback along
+$`T \times_S X \cong T \times_{S'} (S' \times_S X)` on
+$`\operatorname{Pic}(-) / \operatorname{Pic}(T)`. -/
 private def relativePicardBaseChangeMulEquiv (T : Over S') :
     LineBundleClass (pullback T.hom (pullback.fst g f)) ⧸
         (LineBundleClass.pullbackHom (pullback.fst T.hom (pullback.fst g f))).range ≃*
@@ -104,8 +118,8 @@ private lemma relativePicardBaseChangeMulEquiv_mk (T : Over S')
   (QuotientGroup.congr_mk _ _ _ _ a).trans
     (congrArg QuotientGroup.mk (LineBundleClass.pullbackHom_apply _ a))
 
-/-- Pullback along `T ×_S X ≅ T ×_{S'} (S' ×_S X)` commutes with the pullbacks along morphisms
-`T ⟶ T'` of schemes over `S'`. -/
+/-- Pullback along $`T \times_S X \cong T \times_{S'} (S' \times_S X)` commutes with the pullbacks
+along morphisms $`T \longrightarrow T'` of schemes over {lean}`S'`. -/
 private lemma relativePicardBaseChangeMulEquiv_naturality {T T' : (Over S')ᵒᵖ} (φ : T ⟶ T')
     (a : LineBundleClass (pullback T.unop.hom (pullback.fst g f))) :
     relativePicardBaseChangeMulEquiv f g T'.unop
@@ -118,11 +132,14 @@ private lemma relativePicardBaseChangeMulEquiv_naturality {T T' : (Over S')ᵒ�
   congr 2
   exact Over.pullbackRightPullbackFstIso_inv_comp_pullback_map f g φ.unop
 
-/-- **Base change of the relative Picard presheaf.** For `f : X ⟶ S` and `g : S' ⟶ S`, the
-relative Picard presheaf `T ↦ Pic(T ×_{S'} X') / Pic(T)` of the base change
-`X' = S' ×_S X ⟶ S'` is the relative Picard presheaf `T ↦ Pic(T ×_S X) / Pic(T)` of `f`,
-restricted to schemes over `S'` along `Over.map g`. The isomorphism is pullback along
-`T ×_S X ≅ T ×_{S'} X'` (`relativePicardPresheafBaseChangeIso_hom_app_mk`). -/
+/-- *Base change of the relative Picard presheaf.* For $`f : X \longrightarrow S` and
+$`g : S' \longrightarrow S`, the relative Picard presheaf
+$`T \mapsto \operatorname{Pic}(T \times_{S'} X') / \operatorname{Pic}(T)` of the base change
+$`X' = S' \times_S X \longrightarrow S'` is the relative Picard presheaf
+$`T \mapsto \operatorname{Pic}(T \times_S X) / \operatorname{Pic}(T)` of {lean}`f`, restricted to
+schemes over {lean}`S'` along {lean}`Over.map g`. The isomorphism is pullback along
+$`T \times_S X \cong T \times_{S'} X'` ({forward}`relativePicardPresheafBaseChangeIso_hom_app_mk`).
+-/
 def relativePicardPresheafBaseChangeIso :
     relativePicardPresheaf (pullback.fst g f) ≅ (Over.map g).op ⋙ relativePicardPresheaf f :=
   NatIso.ofComponents (fun T ↦ (relativePicardBaseChangeMulEquiv f g T.unop).toCommGrpIso) (by
@@ -134,8 +151,8 @@ def relativePicardPresheafBaseChangeIso :
     -- `exact` checks the unfolding at default transparency.
     exact relativePicardBaseChangeMulEquiv_naturality f g φ a)
 
-/-- `relativePicardPresheafBaseChangeIso` sends the class of a line bundle on `T ×_{S'} X'` to
-the class of its pullback along `T ×_S X ≅ T ×_{S'} X'`. -/
+/-- {name}`relativePicardPresheafBaseChangeIso` sends the class of a line bundle on
+$`T \times_{S'} X'` to the class of its pullback along $`T \times_S X \cong T \times_{S'} X'`. -/
 -- Not `@[simp]`: `simp` rewrites the codomain `((Over.map g).op ⋙ _).obj T` inside the type of the
 -- coercion by `Functor.comp_obj`, after which this left-hand side no longer matches.
 lemma relativePicardPresheafBaseChangeIso_hom_app_mk (T : (Over S')ᵒᵖ)
@@ -148,9 +165,9 @@ lemma relativePicardPresheafBaseChangeIso_hom_app_mk (T : (Over S')ᵒᵖ)
   -- `relativePicardBaseChangeMulEquiv` only after unfolding at default transparency.
   relativePicardBaseChangeMulEquiv_mk f g T.unop a
 
-/-- **Base change of the additive relative Picard presheaf**: `relativePicardPresheafBaseChangeIso`
-in additive notation. It is the presheaf comparison sheafified by
-`relativePicardFppfSheafBaseChangeIso`. -/
+/-- *Base change of the additive relative Picard presheaf*:
+{name}`relativePicardPresheafBaseChangeIso` in additive notation. It is the presheaf comparison
+sheafified by {forward}`relativePicardFppfSheafBaseChangeIso`. -/
 def relativePicardAddPresheafBaseChangeIso :
     relativePicardAddPresheaf (pullback.fst g f) ≅ (Over.map g).op ⋙ relativePicardAddPresheaf f :=
   eqToIso (relativePicardAddPresheaf_eq _) ≪≫
@@ -170,8 +187,8 @@ theorem relativePicardAddPresheafBaseChangeIso_hom_def :
   simp only [relativePicardAddPresheafBaseChangeIso, Iso.trans_hom, eqToIso.hom,
     Functor.isoWhiskerRight_hom, Functor.isoWhiskerLeft_hom]
 
-/-- `relativePicardAddPresheafBaseChangeIso` sends the class of a line bundle on `T ×_{S'} X'` to
-the class of its pullback along `T ×_S X ≅ T ×_{S'} X'`. -/
+/-- {name}`relativePicardAddPresheafBaseChangeIso` sends the class of a line bundle on
+$`T \times_{S'} X'` to the class of its pullback along $`T \times_S X \cong T \times_{S'} X'`. -/
 lemma relativePicardAddPresheafBaseChangeIso_hom_app_mk (T : (Over S')ᵒᵖ)
     (a : LineBundleClass (pullback T.unop.hom (pullback.fst g f))) :
     (relativePicardAddPresheafBaseChangeIso f g).hom.app T
@@ -188,11 +205,12 @@ lemma relativePicardAddPresheafBaseChangeIso_hom_app_mk (T : (Over S')ᵒᵖ)
   exact congrArg _
     (congrArg Additive.ofMul (relativePicardPresheafBaseChangeIso_hom_app_mk f g T a))
 
-/-- **Base change of the relative Picard fppf sheaf.** For `f : X ⟶ S` and `g : S' ⟶ S`, the
-relative Picard fppf sheaf of the base change `S' ×_S X ⟶ S'` is the relative Picard fppf sheaf
-of `f` restricted to schemes over `S'` along `Over.map g`. It is the base change comparison of
-the relative Picard presheaves (`relativePicardPresheafBaseChangeIso`) after sheafification, as
-restriction along `Over.map g` commutes with fppf sheafification. -/
+/-- *Base change of the relative Picard fppf sheaf.* For $`f : X \longrightarrow S` and
+$`g : S' \longrightarrow S`, the relative Picard fppf sheaf of the base change
+$`S' \times_S X \longrightarrow S'` is the relative Picard fppf sheaf of {lean}`f` restricted to
+schemes over {lean}`S'` along {lean}`Over.map g`. It is the base change comparison of the relative
+Picard presheaves ({name}`relativePicardPresheafBaseChangeIso`) after sheafification, as restriction
+along {lean}`Over.map g` commutes with fppf sheafification. -/
 def relativePicardFppfSheafBaseChangeIso :
     relativePicardFppfSheaf (pullback.fst g f) ≅
       (Over.map g).sheafPushforwardContinuous AddCommGrpCat.{u + 1}
@@ -238,8 +256,8 @@ theorem relativePicardToFppfSheaf_comp_baseChangeIso_hom :
   -- unfolding `sheafPushforwardContinuous`, so the compatibility applies by `exact`, not `rw`.
   exact Functor.toSheafify_comp_sheafifyMap_comp_sheafificationCompatibility_hom_assoc _ _ _ _ _ _
 
-/-- On the class of a line bundle on `T ×_{S'} X'`, the sheaf comparison is the class of its
-pullback along `T ×_S X ≅ T ×_{S'} X'`. -/
+/-- On the class of a line bundle on $`T \times_{S'} X'`, the sheaf comparison is the class of its
+pullback along $`T \times_S X \cong T \times_{S'} X'`. -/
 @[simp]
 theorem relativePicardFppfSheafBaseChangeIso_hom_app_toFppfSheaf_mk {T : (Over S')ᵒᵖ}
     (a : LineBundleClass (pullback T.unop.hom (pullback.fst g f))) :
@@ -255,10 +273,11 @@ theorem relativePicardFppfSheafBaseChangeIso_hom_app_toFppfSheaf_mk {T : (Over S
 
 variable (x₀ : S ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 S)
 
-/-- **Base change of the rigidified Picard functor.** For a section `x₀` of `f : X ⟶ S` and
-`g : S' ⟶ S`, the rigidified Picard functor of the base change `X' = S' ×_S X ⟶ S'` with the
-base-changed section `x₀' : S' ⟶ X'` is the rigidified Picard functor of `(X, x₀)` restricted to
-schemes over `S'` along `Over.map g`. -/
+/-- *Base change of the rigidified Picard functor.* For a section {lean}`x₀` of
+$`f : X \longrightarrow S` and $`g : S' \longrightarrow S`, the rigidified Picard functor of the
+base change $`X' = S' \times_S X \longrightarrow S'` with the base-changed section
+$`x_0' : S' \longrightarrow X'` is the rigidified Picard functor of $`(X, x_0)` restricted to
+schemes over {lean}`S'` along {lean}`Over.map g`. -/
 def rigidifiedPicardFunctorBaseChangeIso :
     rigidifiedPicardFunctor (pullback.fst g f) (baseChangeSection f x₀ hx₀ (Over.mk g))
         (baseChangeSection_fst f x₀ hx₀ (Over.mk g)) ≅
@@ -288,8 +307,9 @@ private lemma rigidifiedPicardFunctorIso_hom_app_baseChangeIso_hom_app (T : (Ove
     (rigidifiedPicardFunctorIso_hom_app_apply _ _ _ T a)).trans
       (relativePicardPresheafBaseChangeIso_hom_app_mk f g T _)
 
-/-- `rigidifiedPicardFunctorBaseChangeIso` is pullback of rigidified line-bundle classes along
-`T ×_S X ≅ T ×_{S'} X'`, which carries the base-changed section of `X'` to that of `X`. -/
+/-- {name}`rigidifiedPicardFunctorBaseChangeIso` is pullback of rigidified line-bundle classes along
+$`T \times_S X \cong T \times_{S'} X'`, which carries the base-changed section of $`X'` to that of
+{lean}`X`. -/
 -- Not `@[simp]`, for the reason given at `relativePicardPresheafBaseChangeIso_hom_app_mk`.
 lemma rigidifiedPicardFunctorBaseChangeIso_hom_app_apply (T : (Over S')ᵒᵖ)
     (a : RigidifiedLineBundleClass (baseChangeSection (pullback.fst g f)
@@ -306,10 +326,10 @@ lemma rigidifiedPicardFunctorBaseChangeIso_hom_app_apply (T : (Over S')ᵒᵖ)
     (RigidifiedLineBundleClass.toLineBundleClass_pullback _ a)).symm.trans
       (rigidifiedPicardFunctorIso_hom_app_apply f x₀ hx₀ _ _).symm
 
-/-- **A representing scheme of the rigidified Picard functor base changes to a representing
-scheme.** If the `S`-scheme `P` represents the rigidified Picard functor of `(X, x₀)`, then
-`P_{S'} = P ×_S S'` represents the rigidified Picard functor of the base change
-`(S' ×_S X, x₀')` over `S'`. -/
+/-- *A representing scheme of the rigidified Picard functor base changes to a representing scheme.*
+If the {lean}`S`-scheme {lean}`P` represents the rigidified Picard functor of $`(X, x_0)`, then
+$`P_{S'} = P \times_S S'` represents the rigidified Picard functor of the base change
+$`(S' \times_S X, x_0')` over {lean}`S'`. -/
 def rigidifiedPicardFunctorBaseChangeRepresentableBy {P : Over S}
     (e : (rigidifiedPicardFunctor f x₀ hx₀ ⋙ forget CommGrpCat).RepresentableBy P) :
     (rigidifiedPicardFunctor (pullback.fst g f) (baseChangeSection f x₀ hx₀ (Over.mk g))
@@ -319,8 +339,8 @@ def rigidifiedPicardFunctorBaseChangeRepresentableBy {P : Over S}
     ((Functor.associator _ _ _).symm ≪≫
       Functor.isoWhiskerRight (rigidifiedPicardFunctorBaseChangeIso f g x₀ hx₀).symm _)
 
-/-- If the rigidified Picard functor of `(X, x₀)` is representable, so is that of its base change
-along any `g : S' ⟶ S`. -/
+/-- If the rigidified Picard functor of $`(X, x_0)` is representable, so is that of its base change
+along any $`g : S' \longrightarrow S`. -/
 theorem isRepresentable_rigidifiedPicardFunctor_baseChange
     [(rigidifiedPicardFunctor f x₀ hx₀ ⋙ forget CommGrpCat).IsRepresentable] :
     (rigidifiedPicardFunctor (pullback.fst g f) (baseChangeSection f x₀ hx₀ (Over.mk g))

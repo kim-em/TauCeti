@@ -10,6 +10,9 @@ public import Mathlib.AlgebraicGeometry.Noetherian
 public import Mathlib.RingTheory.RegularLocalRing.Defs
 import TauCeti.AlgebraicGeometry.Morphisms.StalkMap
 import TauCeti.RingTheory.RegularLocalRing.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular local rings of schemes
@@ -19,24 +22,24 @@ regularity of the local rings at every point of the open. In particular, a Noeth
 regular exactly when the local rings of its spectrum are regular. Open immersions identify local
 rings, so they preserve and reflect their regularity.
 
-More generally, a flat, formally unramified morphism `f : X ⟶ Y` locally of finite type (for
-instance an étale morphism) induces at each point `x` a flat local homomorphism
-`𝒪_{Y, f x} ⟶ 𝒪_{X, x}` under which the maximal ideal of the source generates the
-maximal ideal of the target, and which preserves and reflects Noetherianity
-(`AlgebraicGeometry.Scheme.Hom.map_maximalIdeal_stalkMap_of_formallyUnramified`,
-`AlgebraicGeometry.Scheme.Hom.isNoetherianRing_stalk_iff_of_flat_of_locallyOfFiniteType`). Between
-Noetherian local rings such a homomorphism both preserves and reflects regularity
-(`TauCeti.isRegularLocalRing_iff_of_flat_of_map_maximalIdeal_eq`).
+More generally, a flat, formally unramified morphism $`f : X \longrightarrow Y` locally of finite
+type (for instance an étale morphism) induces at each point $`x` a flat local homomorphism
+$`\mathcal{O}_{Y, f x} \longrightarrow \mathcal{O}_{X, x}` under which the maximal ideal of the
+source generates the maximal ideal of the target, and which preserves and reflects Noetherianity
+({name}`AlgebraicGeometry.Scheme.Hom.map_maximalIdeal_stalkMap_of_formallyUnramified`,
+{name}`AlgebraicGeometry.Scheme.Hom.isNoetherianRing_stalk_iff_of_flat_of_locallyOfFiniteType`).
+Between Noetherian local rings such a homomorphism both preserves and reflects regularity
+({name}`TauCeti.isRegularLocalRing_iff_of_flat_of_map_maximalIdeal_eq`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_isRegularRing`
-* `TauCeti.AlgebraicGeometry.isRegularRing_iff_isRegularLocalRing_stalk`
-* `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_Spec_iff`
-* `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_Spec`
-* `TauCeti.AlgebraicGeometry.isRegularRing_iff_isRegularLocalRing_stalk_Spec`
-* `TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion`
-* `AlgebraicGeometry.Scheme.Hom.isRegularLocalRing_stalk_iff_of_flat_of_formallyUnramified`
+* {forward}`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_of_isRegularRing`
+* {forward}`TauCeti.AlgebraicGeometry.isRegularRing_iff_isRegularLocalRing_stalk`
+* {forward}`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_Spec_iff`
+* {forward}`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_Spec`
+* {forward}`TauCeti.AlgebraicGeometry.isRegularRing_iff_isRegularLocalRing_stalk_Spec`
+* {forward}`TauCeti.AlgebraicGeometry.isRegularLocalRing_stalk_iff_of_isOpenImmersion`
+* {forward}`AlgebraicGeometry.Scheme.Hom.isRegularLocalRing_stalk_iff_of_flat_of_formallyUnramified`
 -/
 
 public section
@@ -49,8 +52,8 @@ namespace TauCeti
 
 namespace AlgebraicGeometry
 
-/-- If the sections over an affine open `U` form a regular ring, the local rings at the points of
-`U` are regular. -/
+/-- If the sections over an affine open {lean}`U` form a regular ring, the local rings at the points
+of {lean}`U` are regular. -/
 theorem isRegularLocalRing_stalk_of_isRegularRing {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) [IsRegularRing Γ(X, U)] {x : X} (hx : x ∈ U) :
     IsRegularLocalRing (X.presheaf.stalk x) := by
@@ -59,8 +62,8 @@ theorem isRegularLocalRing_stalk_of_isRegularRing {X : Scheme.{u}} {U : X.Opens}
   exact .of_ringEquiv (IsLocalization.algEquiv (hU.primeIdealOf ⟨x, hx⟩).asIdeal.primeCompl
     (Localization.AtPrime (hU.primeIdealOf ⟨x, hx⟩).asIdeal) (X.presheaf.stalk x)).toRingEquiv
 
-/-- The sections over an affine open `U` with Noetherian ring of sections form a regular ring
-exactly when the local rings at the points of `U` are regular. -/
+/-- The sections over an affine open {lean}`U` with Noetherian ring of sections form a regular ring
+exactly when the local rings at the points of {lean}`U` are regular. -/
 theorem isRegularRing_iff_isRegularLocalRing_stalk {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) [IsNoetherianRing Γ(X, U)] :
     IsRegularRing Γ(X, U) ↔ ∀ x ∈ U, IsRegularLocalRing (X.presheaf.stalk x) := by
@@ -76,8 +79,9 @@ theorem isRegularRing_iff_isRegularLocalRing_stalk {X : Scheme.{u}} {U : X.Opens
   exact .of_ringEquiv (IsLocalization.algEquiv p.primeCompl
     (X.presheaf.stalk (hU.fromSpec y)) (Localization.AtPrime p)).toRingEquiv
 
-/-- The local ring of `Spec R` at `x` is the localization of `R` at the prime `x`
-(Mathlib `AlgebraicGeometry.Spec.stalkIso`), so one is regular exactly when the other is. -/
+/-- The local ring of {lean}`Spec R` at {lean}`x` is the localization of {lean}`R` at the prime
+{lean}`x` (Mathlib {name}`AlgebraicGeometry.Spec.stalkIso`), so one is regular exactly when the
+other is. -/
 theorem isRegularLocalRing_stalk_Spec_iff (R : CommRingCat.{u}) (x : PrimeSpectrum R) :
     IsRegularLocalRing ((Spec R).presheaf.stalk x) ↔
       IsRegularLocalRing (Localization.AtPrime x.asIdeal) :=
@@ -96,8 +100,8 @@ theorem isRegularRing_iff_isRegularLocalRing_stalk_Spec (R : CommRingCat.{u})
   ⟨fun _ _ ↦ inferInstance, fun h ↦ isRegularRing_iff.mpr fun p _ ↦
     (isRegularLocalRing_stalk_Spec_iff R ⟨p, ‹_›⟩).mp (h _)⟩
 
-/-- An open immersion `f : X ⟶ Y` identifies the local ring of `X` at `x` with the local ring of
-`Y` at `f x`, so one is regular exactly when the other is. -/
+/-- An open immersion $`f : X \longrightarrow Y` identifies the local ring of {lean}`X` at {lean}`x`
+with the local ring of {lean}`Y` at {lean}`f x`, so one is regular exactly when the other is. -/
 theorem isRegularLocalRing_stalk_iff_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
     [IsOpenImmersion f] (x : X) :
     IsRegularLocalRing (Y.presheaf.stalk (f x)) ↔ IsRegularLocalRing (X.presheaf.stalk x) :=
@@ -113,9 +117,9 @@ namespace AlgebraicGeometry.Scheme.Hom
 variable {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f] [FormallyUnramified f] [LocallyOfFiniteType f]
   (x : X)
 
-/-- A flat, formally unramified morphism `f : X ⟶ Y` locally of finite type (in particular an
-étale morphism) preserves and reflects regularity of local rings: the local ring of `Y` at `f x`
-is regular exactly when the local ring of `X` at `x` is. -/
+/-- A flat, formally unramified morphism $`f : X \longrightarrow Y` locally of finite type (in
+particular an étale morphism) preserves and reflects regularity of local rings: the local ring of
+{lean}`Y` at {lean}`f x` is regular exactly when the local ring of {lean}`X` at {lean}`x` is. -/
 theorem isRegularLocalRing_stalk_iff_of_flat_of_formallyUnramified :
     IsRegularLocalRing (Y.presheaf.stalk (f x)) ↔ IsRegularLocalRing (X.presheaf.stalk x) := by
   let := (f.stalkMap x).hom.toAlgebra

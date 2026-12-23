@@ -11,66 +11,83 @@ import TauCeti.AlgebraicGeometry.Descent.GeometricFibers
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
 import TauCeti.AlgebraicGeometry.RationalPoint.Over
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative rigidity lemma over an arbitrary base scheme
 
-Let `S` be an arbitrary scheme and let `X`, `Y`, `Z` be schemes over `S` such that:
-* `X ⟶ S` is proper and geometrically integral, and satisfies `X.hom_* 𝒪_X = 𝒪_S` (it suffices to
-  require `Γ(S, V) ≅ Γ(X, X.hom⁻¹ V)` on affine opens `V` of `S`);
-* `Y ⟶ S` is flat and geometrically integral;
-* `Z ⟶ S` is separated.
+Let $`S` be an arbitrary scheme and let $`X`, $`Y`, $`Z` be schemes over $`S` such that:
+* $`X \longrightarrow S` is proper and geometrically integral, and satisfies
+  $`(X \longrightarrow S)_* \mathcal{O}_X = \mathcal{O}_S` (it suffices to require
+  $`\Gamma(S, V) \cong \Gamma(X, (X \longrightarrow S)^{-1}(V))` on affine opens $`V` of $`S`);
+* $`Y \longrightarrow S` is flat and geometrically integral;
+* $`Z \longrightarrow S` is separated.
 
-Suppose `f : X ×_S Y ⟶ Z` is a morphism over `S` whose restriction to one slice `X ×_S {y₀}` along
-a section `y₀` of `Y ⟶ S` is a constant section `z₀` of `Z ⟶ S`. The **relative rigidity lemma**
-asserts that `f` factors uniquely through the second projection `pr₂ : X ×_S Y ⟶ Y` as a morphism
-over `S` (`TauCeti.AlgebraicGeometry.existsUnique_snd_comp_eq_of_flat`). No section of `X ⟶ S`, no
-reducedness of `S`, and no Noetherian hypothesis are required. When `X ⟶ S` also admits a section
-`x₀`, the descended morphism is `y ↦ f(x₀, y)`, so `f(x, y) = f(x₀, y)`
-(`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_flat`).
+Suppose $`f : X \times_S Y \longrightarrow Z` is a morphism over $`S` whose restriction to one slice
+$`X \times_S \{y_0\}` along a section $`y_0` of $`Y \longrightarrow S` is a constant section $`z_0`
+of $`Z \longrightarrow S`. The *relative rigidity lemma* asserts that $`f` factors uniquely through
+the second projection $`\operatorname{pr}_2 : X \times_S Y \longrightarrow Y` as a morphism over
+$`S` ({forward}`TauCeti.AlgebraicGeometry.existsUnique_snd_comp_eq_of_flat`). No section of
+$`X \longrightarrow S`, no reducedness of $`S`, and no Noetherian hypothesis are required. When
+$`X \longrightarrow S` also admits a section $`x_0`, the descended morphism is
+$`y \mapsto f(x_0, y)`, so $`f(x, y) = f(x_0, y)`
+({forward}`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_flat`).
 
-The proof combines contraction descent (`AlgebraicGeometry.Scheme.Hom.descOfIsQuotientMap`) with
-the rigidity lemma over algebraically closed fields
-(`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_isIntegral`):
-1. Because `X ⟶ S` is proper and surjective (`GeometricallyIntegral` implies `Surjective`) and
-   `Y ⟶ S` is flat, flat base change for `X.hom_* 𝒪_X = 𝒪_S`
-   (`TauCeti.AlgebraicGeometry.isIso_app_pullback_snd_of_flat`) shows that the second projection
-   `c : X ×_S Y ⟶ Y` is universally closed, surjective, and satisfies `c_* 𝒪_{X ×_S Y} = 𝒪_Y`.
-2. By `AlgebraicGeometry.Scheme.Hom.factorsThrough_iff_forall_isAlgClosed_subsingleton_range`, to
-   descend `f` uniquely along `c` it suffices to show that for every algebraically closed field `K`
-   and every `K`-valued point `y : Spec K ⟶ Y`, the restriction of `f` to the geometric fibre of
-   `c` over `y` has at most one image point (`factorsThrough_snd_left_of_isProper`, which needs
-   neither flatness of `Y ⟶ S` nor `X.hom_* 𝒪_X = 𝒪_S`).
-3. Base-changing `X`, `Y`, `Z`, and `f` to `Spec K` along `y ≫ Y.hom` produces a proper
-   geometrically integral scheme `X_K` over the algebraically closed field `K` (which has a
-   `K`-rational point by Hilbert's Nullstellensatz) and an integral product `X_K ×_K Y_K`. Applying
-   `eq_snd_comp_lift_comp_of_isIntegral` over `Spec K` shows that `f_K` factors through `Y_K`, so
-   its restriction to the fibre over `y` factors through the one-point scheme `Spec K`.
+The proof combines contraction descent ({name}`AlgebraicGeometry.Scheme.Hom.descOfIsQuotientMap`)
+with the rigidity lemma over algebraically closed fields
+({name}`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_isIntegral`):
+1. Because $`X \longrightarrow S` is proper and surjective
+   ({name (full := AlgebraicGeometry.GeometricallyIntegral)}`GeometricallyIntegral` implies
+   {name (full := AlgebraicGeometry.Surjective)}`Surjective`) and $`Y \longrightarrow S` is flat,
+   flat base change for $`(X \longrightarrow S)_* \mathcal{O}_X = \mathcal{O}_S`
+   ({name}`TauCeti.AlgebraicGeometry.isIso_app_pullback_snd_of_flat`) shows that the second
+   projection $`c : X \times_S Y \longrightarrow Y` is universally closed, surjective, and satisfies
+   $`c_* \mathcal{O}_{X \times_S Y} = \mathcal{O}_Y`.
+2. By {name}`AlgebraicGeometry.Scheme.Hom.factorsThrough_iff_forall_isAlgClosed_subsingleton_range`,
+   to descend $`f` uniquely along $`c` it suffices to show that for every algebraically closed field
+   $`K` and every $`K`-valued point $`y : \operatorname{Spec} K \longrightarrow Y`, the restriction
+   of $`f` to the geometric fibre of $`c` over $`y` has at most one image point
+   ({forward (full := TauCeti.AlgebraicGeometry.factorsThrough_snd_left_of_isProper)}`factorsThrough_snd_left_of_isProper`,
+   which needs neither flatness of $`Y \longrightarrow S` nor
+   $`(X \longrightarrow S)_* \mathcal{O}_X = \mathcal{O}_S`).
+3. Base-changing $`X`, $`Y`, $`Z`, and $`f` to $`\operatorname{Spec} K` along the composite of $`y`
+   with $`Y \longrightarrow S` produces a proper geometrically integral scheme $`X_K` over the
+   algebraically closed field $`K` (which has a $`K`-rational point by Hilbert's Nullstellensatz)
+   and an integral product $`X_K \times_K Y_K`. Applying
+   {name (full := TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_isIntegral)}`eq_snd_comp_lift_comp_of_isIntegral`
+   over $`\operatorname{Spec} K` shows that $`f_K` factors through $`Y_K`, so its restriction to the
+   fibre over $`y` factors through the one-point scheme $`\operatorname{Spec} K`.
 
-Over a field `K`, flatness of `Y` and `X.hom_* 𝒪_X = 𝒪_{Spec K}` hold automatically, yielding the
-section-free specialization `TauCeti.AlgebraicGeometry.existsUnique_snd_comp_eq` as well as
-`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp`.
+Over a field $`K`, flatness of $`Y` and
+$`(X \longrightarrow \operatorname{Spec} K)_* \mathcal{O}_X = \mathcal{O}_{\operatorname{Spec} K}`
+hold automatically, yielding the section-free specialization
+{forward}`TauCeti.AlgebraicGeometry.existsUnique_snd_comp_eq` as well as
+{forward}`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.factorsThrough_snd_left_of_isProper`: set-theoretic constancy of `f`
-  along the fibres of `X ×_S Y ⟶ Y` (without flatness or structure-sheaf hypotheses).
-* `TauCeti.AlgebraicGeometry.existsUnique_snd_comp_eq_of_flat`: the relative rigidity lemma over an
-  arbitrary scheme `S`, without requiring a section of `X ⟶ S`.
-* `TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_flat`: the explicit factorization
-  `f = snd X Y ≫ lift (toUnit Y ≫ x₀) (𝟙 Y) ≫ f` when `X ⟶ S` has a section `x₀`.
-* `TauCeti.AlgebraicGeometry.existsUnique_fst_comp_eq_of_flat` and
-  `TauCeti.AlgebraicGeometry.eq_fst_comp_lift_comp_of_flat`: the symmetric statements factoring
-  through the first projection `X ×_S Y ⟶ X`.
-* `TauCeti.AlgebraicGeometry.existsUnique_snd_comp_eq` and
-  `TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp`: the section-free and pointed rigidity lemmas
-  over an arbitrary field `K`.
+* {forward}`TauCeti.AlgebraicGeometry.factorsThrough_snd_left_of_isProper`: set-theoretic constancy
+  of $`f` along the fibres of $`X \times_S Y \longrightarrow Y` (without flatness or structure-sheaf
+  hypotheses).
+* {forward}`TauCeti.AlgebraicGeometry.existsUnique_snd_comp_eq_of_flat`: the relative rigidity lemma
+  over an arbitrary scheme $`S`, without requiring a section of $`X \longrightarrow S`.
+* {forward}`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_flat`: the explicit factorization
+  $`f = \operatorname{snd}(X, Y) \gg \operatorname{lift}(\operatorname{toUnit}(Y) \gg x_0, \mathbb{1}_Y) \gg f`
+  when $`X \longrightarrow S` has a section $`x_0`.
+* {forward}`TauCeti.AlgebraicGeometry.existsUnique_fst_comp_eq_of_flat` and
+  {forward}`TauCeti.AlgebraicGeometry.eq_fst_comp_lift_comp_of_flat`: the symmetric statements
+  factoring through the first projection $`X \times_S Y \longrightarrow X`.
+* {forward}`TauCeti.AlgebraicGeometry.existsUnique_snd_comp_eq` and
+  {forward}`TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp`: the section-free and pointed rigidity
+  lemmas over an arbitrary field $`K`.
 
 ## References
 
 * [The Stacks Project, Tag 0BF6](https://stacks.math.columbia.edu/tag/0BF6).
-* D. Mumford, J. Fogarty, F. Kirwan, *Geometric Invariant Theory*, Proposition 6.1.
-* S. Bosch, W. Lütkebohmert, M. Raynaud, *Néron Models*, Section 8.1, Lemma 2.
+* D. Mumford, J. Fogarty, F. Kirwan, _Geometric Invariant Theory_, Proposition 6.1.
+* S. Bosch, W. Lütkebohmert, M. Raynaud, _Néron Models_, Section 8.1, Lemma 2.
 -/
 
 public section
@@ -89,10 +106,13 @@ section Relative
 
 variable {S : Scheme.{u}}
 
-/-- Let `X`, `Y`, `Z` be schemes over `S`, with `X` proper and geometrically integral over `S`,
-`Y` geometrically integral over `S`, and `Z` separated over `S`. If `f : X ×_S Y ⟶ Z` collapses
-the slice over a section `y₀` of `Y` to a section `z₀` of `Z`, the underlying map of `f` is
-constant on the fibres of the second projection. This uses only the geometric fibres over `S`. -/
+/-- Let {lean}`X`, {lean}`Y`, {lean}`Z` be schemes over {lean}`S`, with {lean}`X` proper and
+geometrically integral over {lean}`S`, {lean}`Y` geometrically integral over {lean}`S`, and
+{lean}`Z` separated over {lean}`S`. If $`f : X \times_S Y \longrightarrow Z` collapses the slice
+over a section {lean}`y₀` of {lean}`Y` to a section {lean}`z₀` of {lean}`Z`, the underlying map of
+{lean}`f` is constant on the fibres of the second projection. This uses only the geometric fibres
+over {lean}`S`.
+-/
 theorem factorsThrough_snd_left_of_isProper {X Y Z : Over S}
     [IsProper X.hom] [GeometricallyIntegral X.hom]
     [GeometricallyIntegral Y.hom] [IsSeparated Z.hom]
@@ -138,11 +158,14 @@ theorem factorsThrough_snd_left_of_isProper {X Y Z : Over S}
     Subsingleton.elim (pullback.snd (pullback.snd X.hom Y.hom) y a)
       (pullback.snd (pullback.snd X.hom Y.hom) y b)]
 
-/-- **The relative rigidity lemma.** Let `X`, `Y`, `Z` be schemes over an arbitrary base scheme `S`,
-with `X` proper and geometrically integral over `S` satisfying `X.hom_* 𝒪_X = 𝒪_S`, `Y` flat,
-geometrically integral over `S`, and `Z` separated over `S`. If `f : X ×_S Y ⟶ Z` collapses the
-slice `X ×_S {y₀}` along a section `y₀` of `Y` to a section `z₀` of `Z`, then `f` factors uniquely
-through the second projection `X ×_S Y ⟶ Y` in `Over S`. No section of `X ⟶ S` is required. -/
+/-- *The relative rigidity lemma.* Let {lean}`X`, {lean}`Y`, {lean}`Z` be schemes over an arbitrary
+base scheme {lean}`S`, with {lean}`X` proper and geometrically integral over {lean}`S` satisfying
+$`(X \longrightarrow S)_* \mathcal{O}_X = \mathcal{O}_S`, {lean}`Y` flat, geometrically integral
+over {lean}`S`, and {lean}`Z` separated over {lean}`S`. If $`f : X \times_S Y \longrightarrow Z`
+collapses the slice $`X \times_S \{y_0\}` along a section {lean}`y₀` of {lean}`Y` to a section
+{lean}`z₀` of {lean}`Z`, then {lean}`f` factors uniquely through the second projection
+$`X \times_S Y \longrightarrow Y` in {lean}`Over S`. No section of $`X \longrightarrow S` is
+required. -/
 theorem existsUnique_snd_comp_eq_of_flat {X Y Z : Over S}
     [IsProper X.hom] [GeometricallyIntegral X.hom]
     (hX : ∀ V : S.affineOpens, IsIso (X.hom.app V))
@@ -165,9 +188,9 @@ theorem existsUnique_snd_comp_eq_of_flat {X Y Z : Over S}
     fun g hg ↦ Over.OverMorphism.ext
       (c.eq_descOfIsQuotientMap hq hc f.left hconst (congrArg Over.Hom.left hg))⟩
 
-/-- **The relative rigidity lemma with a section.** Under the hypotheses of
-`existsUnique_snd_comp_eq_of_flat`, if `X ⟶ S` also has a section `x₀`, then
-`f(x, y) = f(x₀, y)`, that is, `f = snd X Y ≫ lift (toUnit Y ≫ x₀) (𝟙 Y) ≫ f`. -/
+/-- *The relative rigidity lemma with a section.* Under the hypotheses of
+{name}`existsUnique_snd_comp_eq_of_flat`, if $`X \longrightarrow S` also has a section {lean}`x₀`,
+then $`f(x, y) = f(x_0, y)`, that is, {lean}`f = snd X Y ≫ lift (toUnit Y ≫ x₀) (𝟙 Y) ≫ f`. -/
 theorem eq_snd_comp_lift_comp_of_flat {X Y Z : Over S}
     [IsProper X.hom] [GeometricallyIntegral X.hom]
     (hX : ∀ V : S.affineOpens, IsIso (X.hom.app V))
@@ -180,11 +203,12 @@ theorem eq_snd_comp_lift_comp_of_flat {X Y Z : Over S}
     rw [← hg, lift_snd_assoc, Category.id_comp]
   rw [← hgx₀, hg]
 
-/-- **The relative rigidity lemma, first projection.** Symmetric form of
-`existsUnique_snd_comp_eq_of_flat`: if `Y` is proper and geometrically integral over `S` with
-`Y.hom_* 𝒪_Y = 𝒪_S`, `X` is flat and geometrically integral over `S`, `Z`
-is separated over `S`, and `f : X ×_S Y ⟶ Z` collapses `{x₀} ×_S Y` to
-`z₀`, then `f` factors uniquely through `fst X Y`. -/
+/-- *The relative rigidity lemma, first projection.* Symmetric form of
+{name}`existsUnique_snd_comp_eq_of_flat`: if {lean}`Y` is proper and geometrically integral over
+{lean}`S` with $`(Y \longrightarrow S)_* \mathcal{O}_Y = \mathcal{O}_S`, {lean}`X` is flat and
+geometrically integral over {lean}`S`, {lean}`Z` is separated over {lean}`S`, and
+$`f : X \times_S Y \longrightarrow Z` collapses $`\{x_0\} \times_S Y` to {lean}`z₀`, then {lean}`f`
+factors uniquely through {lean}`fst X Y`. -/
 theorem existsUnique_fst_comp_eq_of_flat {X Y Z : Over S}
     [Flat X.hom] [GeometricallyIntegral X.hom]
     [IsProper Y.hom] [GeometricallyIntegral Y.hom]
@@ -202,8 +226,8 @@ theorem existsUnique_fst_comp_eq_of_flat {X Y Z : Over S}
     rw [← cancel_epi (β_ Y X).hom, ← Category.assoc, braiding_hom_fst, hg]
   · rw [← hg', ← Category.assoc, braiding_hom_fst]
 
-/-- **The relative rigidity lemma with a section, first projection.** Symmetric form of
-`eq_snd_comp_lift_comp_of_flat`. -/
+/-- *The relative rigidity lemma with a section, first projection.* Symmetric form of
+{name}`eq_snd_comp_lift_comp_of_flat`. -/
 theorem eq_fst_comp_lift_comp_of_flat {X Y Z : Over S}
     [Flat X.hom] [GeometricallyIntegral X.hom]
     [IsProper Y.hom] [GeometricallyIntegral Y.hom]
@@ -222,10 +246,11 @@ section Field
 
 variable {K : Type u} [Field K]
 
-/-- **The section-free rigidity lemma over a field.** Let `X` be proper and geometrically integral
-over `K`, let `Y` be geometrically integral over `K`, and let `Z` be separated over `K`.
-If `f : X ×_K Y ⟶ Z` collapses the fibre over a rational point `y₀` to a rational point `z₀`,
-then `f` factors uniquely through `snd X Y`, even if `X` has no rational point. -/
+/-- *The section-free rigidity lemma over a field.* Let {lean}`X` be proper and geometrically
+integral over {lean}`K`, let {lean}`Y` be geometrically integral over {lean}`K`, and let {lean}`Z`
+be separated over {lean}`K`. If $`f : X \times_K Y \longrightarrow Z` collapses the fibre over a
+rational point {lean}`y₀` to a rational point {lean}`z₀`, then {lean}`f` factors uniquely through
+{lean}`snd X Y`, even if {lean}`X` has no rational point. -/
 theorem existsUnique_snd_comp_eq {X Y Z : Over (Spec (.of K))}
     [IsProper X.hom] [GeometricallyIntegral X.hom]
     [GeometricallyIntegral Y.hom] [IsSeparated Z.hom]
@@ -235,10 +260,11 @@ theorem existsUnique_snd_comp_eq {X Y Z : Over (Spec (.of K))}
   existsUnique_snd_comp_eq_of_flat
     (fun V ↦ X.hom.isIso_app_of_universallyClosed_of_geometricallyIntegral V) f y₀ z₀ hf
 
-/-- **The rigidity lemma over a field.** Let `X` be proper and geometrically integral over `K`,
-let `Y` be geometrically integral over `K`, and let `Z` be separated over `K`. If
-`f : X ×_K Y ⟶ Z` collapses the fibre over a rational point `y₀` to a rational point `z₀`,
-then `f(x, y) = f(x₀, y)` for any rational point `x₀` of `X`. -/
+/-- *The rigidity lemma over a field.* Let {lean}`X` be proper and geometrically integral over
+{lean}`K`, let {lean}`Y` be geometrically integral over {lean}`K`, and let {lean}`Z` be separated
+over {lean}`K`. If $`f : X \times_K Y \longrightarrow Z` collapses the fibre over a rational point
+{lean}`y₀` to a rational point {lean}`z₀`, then $`f(x, y) = f(x_0, y)` for any rational point
+{lean}`x₀` of {lean}`X`. -/
 theorem eq_snd_comp_lift_comp {X Y Z : Over (Spec (.of K))}
     [IsProper X.hom] [GeometricallyIntegral X.hom]
     [GeometricallyIntegral Y.hom] [IsSeparated Z.hom]

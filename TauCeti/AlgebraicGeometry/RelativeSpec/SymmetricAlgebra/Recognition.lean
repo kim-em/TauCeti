@@ -9,58 +9,76 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Mod
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Points
 public import TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Scalar
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.LinearPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing linear morphisms of affine linear spectra
 
-For arbitrary modules `M` and `N` over a commutative ring `R`, a scheme morphism
-`Spec (Sym M) ⟶ Spec (Sym N)` over `Spec R` is induced by a unique linear map `N → M`
-if its action on points commutes with multiplication by `X` at the constant extension of
-the universal point to `(Sym_R M)[X]` (`TauCeti.SymmetricAlgebra.PreservesUniversalSMul`).
-This one equality forces additivity and equivariance under every scalar in every test
-algebra. No characteristic or finiteness hypothesis is needed.
+For arbitrary modules $`M` and $`N` over a commutative ring $`R`, a scheme morphism
+$`\operatorname{Spec}(\operatorname{Sym} M) \longrightarrow \operatorname{Spec}(\operatorname{Sym} N)`
+over $`\operatorname{Spec} R` is induced by a unique linear map $`N \to M` if its action on points
+commutes with multiplication by $`X` at the constant extension of the universal point to
+$`(\operatorname{Sym}_R M)[X]` ({name}`TauCeti.SymmetricAlgebra.PreservesUniversalSMul`). This one
+equality forces additivity and equivariance under every scalar in every test algebra. No
+characteristic or finiteness hypothesis is needed.
 
-`specSymmetricAlgebraHomEquiv` (in `Points.lean`) identifies affine-scheme points with linear
-functionals, naturally in the test algebra. The recognition theorem transports
-`TauCeti.SymmetricAlgebra.existsUnique_linearMap_of_preservesUniversalSMul` along this
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`specSymmetricAlgebraHomEquiv` (in
+{module}`TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Points`) identifies affine-scheme
+points with linear functionals, naturally in the test algebra. The recognition theorem transports
+{name}`TauCeti.SymmetricAlgebra.existsUnique_linearMap_of_preservesUniversalSMul` along this
 identification.
 
-The same holds for the relative spectra `𝕍(F) = Spec_{Spec R} (Sym F)` of quasicoherent sheaves on
-`Spec R`, with the scalar condition replaced by the module structure of `𝕍(F)` over the affine line
-`𝔸¹_{Spec R}` (`modObjRelativeSpecSymmetricAlgebra`): a morphism `𝕍(F) ⟶ 𝕍(F')` over `Spec R`
-commuting with the actions of `𝔸¹_{Spec R}` is the relative spectrum of `Sym a` for a unique
-`a : F' ⟶ F` (`existsUnique_relativeSpec_map_of_isModHom`). Under the comparison
-`Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)` (`relativeSpecSymmetricAlgebraTildeIsoSpec`), points over
-`Spec S` become `R`-linear maps `M → S` (the comparison lemmas of `Points.lean`) and the action of
-`c ∈ S` becomes multiplication by `c`
-(`specSymmetricAlgebraHomEquiv_smul_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom` in
-`Scalar.lean`), so this follows from the affine criterion above.
+The same holds for the relative spectra
+$`\mathbb{V}(F) = \operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} F)` of
+quasicoherent sheaves on $`\operatorname{Spec} R`, with the scalar condition replaced by the module
+structure of $`\mathbb{V}(F)` over the affine line $`\mathbb{A}^1_{\operatorname{Spec} R}`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`modObjRelativeSpecSymmetricAlgebra`): a morphism
+$`\mathbb{V}(F) \longrightarrow \mathbb{V}(F')` over $`\operatorname{Spec} R` commuting with the
+actions of $`\mathbb{A}^1_{\operatorname{Spec} R}` is the relative spectrum of
+$`\operatorname{Sym} a` for a unique $`a : F' \longrightarrow F`
+({forward (full := TauCeti.AlgebraicGeometry.existsUnique_relativeSpec_map_of_isModHom)}`existsUnique_relativeSpec_map_of_isModHom`).
+Under the comparison
+$`\operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec} (\operatorname{Sym}_R M)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecSymmetricAlgebraTildeIsoSpec`), points
+over $`\operatorname{Spec} S` become $`R`-linear maps $`M \to S` (the comparison lemmas of
+{module}`TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Points`) and the action of
+$`c \in S` becomes multiplication by $`c`
+({name (full := TauCeti.AlgebraicGeometry.specSymmetricAlgebraHomEquiv_smul_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom)}`specSymmetricAlgebraHomEquiv_smul_comp_relativeSpecSymmetricAlgebraTildeIsoSpec_hom`
+in {module}`TauCeti.AlgebraicGeometry.RelativeSpec.SymmetricAlgebra.Scalar`), so this follows from
+the affine criterion above.
 
-The morphisms `Spec_X (Sym a)` are the underlying morphisms of the morphisms of linear schemes
-`(linearSpec X).obj (op F) ⟶ (linearSpec X).obj (op F')`, that is of the morphisms preserving
-the gradings of the coordinate algebras, since `linearSpec X` is full (`linearSpecEquiv`). Over
-`Spec R` the results here therefore identify the morphisms commuting with scalar multiplication
-with the grading-preserving ones. They assume an affine base, as they are deduced from the
-comparison with `Spec (Sym_R M)`.
+The morphisms $`\operatorname{Spec}_X(\operatorname{Sym} a)` are the underlying morphisms of the
+morphisms of linear schemes
+$`\operatorname{linearSpec}(X)(F) \longrightarrow \operatorname{linearSpec}(X)(F')`, that is of the
+morphisms preserving the gradings of the coordinate algebras, since $`\operatorname{linearSpec}(X)`
+is full
+({name (scope := "TauCeti.AlgebraicGeometry.VectorBundle.LinearScheme")}`TauCeti.AlgebraicGeometry.linearSpecEquiv`).
+Over $`\operatorname{Spec} R` the results here therefore identify the morphisms commuting with
+scalar multiplication with the grading-preserving ones. They assume an affine base, as they
+are deduced from the comparison with $`\operatorname{Spec}(\operatorname{Sym}_R M)`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.specSymmetricAlgebraPointsMap`: the action of a morphism
-  `Spec (Sym_R M) ⟶ Spec (Sym_R N)` on linear points;
-* `TauCeti.AlgebraicGeometry.existsUnique_specSymmetricAlgebraMap_of_preservesUniversalSMul`
+* {forward}`TauCeti.AlgebraicGeometry.specSymmetricAlgebraPointsMap`: the action of a morphism
+  $`\operatorname{Spec}(\operatorname{Sym}_R M) \longrightarrow \operatorname{Spec}(\operatorname{Sym}_R N)`
+  on linear points;
+* {forward}`TauCeti.AlgebraicGeometry.existsUnique_specSymmetricAlgebraMap_of_preservesUniversalSMul`
   recognizes morphisms of affine linear spectra by a single scalar identity.
-* `specSymmetricAlgebraPointsMap_app_smul_of_isModHom`: a morphism commuting with the actions of
-  the affine line commutes with scalars on points;
-* `TauCeti.AlgebraicGeometry.existsUnique_relativeSpec_map_tilde_of_isModHom` and
-  `TauCeti.AlgebraicGeometry.existsUnique_relativeSpec_map_of_isModHom`: a morphism
-  `Spec_{Spec R} (Sym F) ⟶ Spec_{Spec R} (Sym F')` commuting with the actions of the affine line is
-  the relative spectrum of `Sym a` for a unique `a : F' ⟶ F`, and
-  `TauCeti.AlgebraicGeometry.isModHom_iff_exists_relativeSpec_map` states the equivalence.
+* {forward (full := TauCeti.AlgebraicGeometry.specSymmetricAlgebraPointsMap_app_smul_of_isModHom)}`specSymmetricAlgebraPointsMap_app_smul_of_isModHom`:
+  a morphism commuting with the actions of the affine line commutes with scalars on points;
+* {forward}`TauCeti.AlgebraicGeometry.existsUnique_relativeSpec_map_tilde_of_isModHom` and
+  {forward}`TauCeti.AlgebraicGeometry.existsUnique_relativeSpec_map_of_isModHom`: a morphism
+  $`\operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} F) \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} F')`
+  commuting with the actions of the affine line is the relative spectrum of $`\operatorname{Sym} a`
+  for a unique $`a : F' \longrightarrow F`, and
+  {forward}`TauCeti.AlgebraicGeometry.isModHom_iff_exists_relativeSpec_map` states the equivalence.
 
 ## References
 
 * The Stacks Project, Tag 01M1 (vector bundles).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.7.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.7.
 -/
 
 public section
@@ -114,7 +132,8 @@ theorem specSymmetricAlgebraPointsMap_injective :
   have hp' := (specSymmetricAlgebraHomEquiv N S).injective hp
   simpa only [p, Equiv.symm_apply_apply, Category.id_comp] using hp'
 
-/-- The transformation induced by the spectrum of `Sym f` is precomposition with `f`. -/
+/-- The transformation induced by the spectrum of $`\operatorname{Sym} f` is precomposition with
+{lean}`f`. -/
 @[simp]
 theorem specSymmetricAlgebraPointsMap_specSymmetricAlgebraMap (f : N →ₗ[R] M) :
     specSymmetricAlgebraPointsMap (specSymmetricAlgebraMap f) =
@@ -127,8 +146,8 @@ theorem specSymmetricAlgebraPointsMap_specSymmetricAlgebraMap (f : N →ₗ[R] M
     specSymmetricAlgebraHomEquiv_comp_specSymmetricAlgebraMap (R := R),
     Equiv.apply_symm_apply, SymmetricAlgebra.linearPointsMap_app_apply R f]
 
-/-- A morphism is the spectrum of the map induced by `f` exactly when its action on points
-is precomposition with `f`. -/
+/-- A morphism is the spectrum of the map induced by {lean}`f` exactly when its action on points
+is precomposition with {lean}`f`. -/
 theorem specSymmetricAlgebraPointsMap_eq_linearPointsMap_iff (f : N →ₗ[R] M) :
     specSymmetricAlgebraPointsMap ψ = SymmetricAlgebra.linearPointsMap R f ↔
       ψ = specSymmetricAlgebraMap f := by
@@ -136,7 +155,7 @@ theorem specSymmetricAlgebraPointsMap_eq_linearPointsMap_iff (f : N →ₗ[R] M)
     specSymmetricAlgebraPointsMap_injective.eq_iff]
 
 /-- A morphism of affine linear spectra is induced by a unique linear map if it commutes
-with multiplication by `X` at the constant extension of the universal point. -/
+with multiplication by $`X` at the constant extension of the universal point. -/
 theorem existsUnique_specSymmetricAlgebraMap_of_preservesUniversalSMul
     (hψ : SymmetricAlgebra.PreservesUniversalSMul R (specSymmetricAlgebraPointsMap ψ)) :
     ∃! f : N →ₗ[R] M, ψ = specSymmetricAlgebraMap f :=
@@ -163,10 +182,13 @@ open MonoidalCategory CartesianMonoidalCategory
 
 variable {R : CommRingCat.{u}} {M N : ModuleCat.{u} R}
 
-/-- **Module morphisms act linearly on points.** Under `Spec_{Spec R} (Sym M~) ≅ Spec (Sym_R M)`, a
-morphism `Spec_{Spec R} (Sym M~) ⟶ Spec_{Spec R} (Sym N~)` over `Spec R` commuting with the actions
-of the affine line becomes a morphism `Spec (Sym_R M) ⟶ Spec (Sym_R N)` whose action on points
-commutes with every scalar of every commutative test algebra. -/
+/-- *Module morphisms act linearly on points.* Under
+$`\operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} \widetilde{M}) \cong \operatorname{Spec} (\operatorname{Sym}_R M)`,
+a morphism
+$`\operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} \widetilde{M}) \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} \widetilde{N})`
+over {lean}`Spec R` commuting with the actions of the affine line becomes a morphism
+$`\operatorname{Spec}(\operatorname{Sym}_R M) \longrightarrow \operatorname{Spec}(\operatorname{Sym}_R N)`
+whose action on points commutes with every scalar of every commutative test algebra. -/
 theorem specSymmetricAlgebraPointsMap_app_smul_of_isModHom
     (g : (MorphismProperty.Over.forget _ _ (Spec R)).obj ((relativeSpec (Spec R)).obj
         (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M)))) ⟶
@@ -212,10 +234,12 @@ theorem specSymmetricAlgebraPointsMap_app_smul_of_isModHom
         congrArg (fun x ↦ c • specSymmetricAlgebraHomEquiv N S x)
           ((Category.assoc _ _ _).trans (Category.assoc _ _ _))
 
-/-- **Linear morphisms of linear spectra over `Spec R`.** For `R`-modules `M` and `N`, a morphism
-`Spec_{Spec R} (Sym M~) ⟶ Spec_{Spec R} (Sym N~)` over `Spec R` that commutes with the actions of
-the affine line `𝔸¹_{Spec R}` is the relative spectrum of `Sym f~` for a unique linear map
-`f : N ⟶ M`. -/
+/-- *Linear morphisms of linear spectra over {lean}`Spec R`.* For {lean}`R`-modules {lean}`M` and
+{lean}`N`, a morphism
+$`\operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} \widetilde{M}) \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} \widetilde{N})`
+over {lean}`Spec R` that commutes with the actions of the affine line
+$`\mathbb{A}^1_{\operatorname{Spec} R}` is the relative spectrum of
+$`\operatorname{Sym} \widetilde{f}` for a unique linear map $`f : N \longrightarrow M`. -/
 theorem existsUnique_relativeSpec_map_tilde_of_isModHom
     (g : (MorphismProperty.Over.forget _ _ (Spec R)).obj ((relativeSpec (Spec R)).obj
         (op ((symmetricAlgebra (Spec R)).obj ((tildeEquiv (R := R)).functor.obj M)))) ⟶
@@ -242,10 +266,12 @@ theorem existsUnique_relativeSpec_map_tilde_of_isModHom
       ((Category.assoc _ _ _).trans (h.trans (Category.assoc _ _ _).symm)))
   · exact (congrArg (fun x ↦ eM.inv ≫ x ≫ eN.hom) hf').trans (hm f')
 
-/-- **Linear morphisms of linear spectra over `Spec R`.** For quasicoherent sheaves `F` and `F'` on
-`Spec R`, a morphism `Spec_{Spec R} (Sym F) ⟶ Spec_{Spec R} (Sym F')` over `Spec R` that commutes
-with the actions of the affine line `𝔸¹_{Spec R}` is the relative spectrum of `Sym a` for a unique
-`a : F' ⟶ F`. -/
+/-- *Linear morphisms of linear spectra over {lean}`Spec R`.* For quasicoherent sheaves {lean}`F`
+and {lean}`F'` on {lean}`Spec R`, a morphism
+$`\operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} F) \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} F')`
+over {lean}`Spec R` that commutes with the actions of the affine line
+$`\mathbb{A}^1_{\operatorname{Spec} R}` is the relative spectrum of $`\operatorname{Sym} a` for a
+unique $`a : F' \longrightarrow F`. -/
 theorem existsUnique_relativeSpec_map_of_isModHom {F F' : QuasicoherentSheaf (Spec R)}
     (g : (MorphismProperty.Over.forget _ _ (Spec R)).obj
         ((relativeSpec (Spec R)).obj (op ((symmetricAlgebra (Spec R)).obj F))) ⟶
@@ -298,9 +324,10 @@ theorem existsUnique_relativeSpec_map_of_isModHom {F F' : QuasicoherentSheaf (Sp
     rw [hf₀] at hb
     simp [hb, b]
 
-/-- Over `Spec R`, a morphism `Spec_{Spec R} (Sym F) ⟶ Spec_{Spec R} (Sym F')` commutes with the
-actions of the affine line exactly when it is the relative spectrum of `Sym a` for some
-`a : F' ⟶ F`. -/
+/-- Over {lean}`Spec R`, a morphism
+$`\operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} F) \longrightarrow \operatorname{Spec}_{\operatorname{Spec} R} (\operatorname{Sym} F')`
+commutes with the actions of the affine line exactly when it is the relative spectrum of
+$`\operatorname{Sym} a` for some $`a : F' \longrightarrow F`. -/
 theorem isModHom_iff_exists_relativeSpec_map {F F' : QuasicoherentSheaf (Spec R)}
     (g : (MorphismProperty.Over.forget _ _ (Spec R)).obj
         ((relativeSpec (Spec R)).obj (op ((symmetricAlgebra (Spec R)).obj F))) ⟶

@@ -7,43 +7,56 @@ module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.BaseChange
 public import TauCeti.AlgebraicGeometry.RelativeProj.BaseChange.TwistingSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisting sheaves of a relative `Proj` commute with base change
+# The twisting sheaves of a relative $`\operatorname{Proj}` commute with base change
 
-Let `g : X ⟶ Y` be a morphism of schemes, `A` a graded quasicoherent algebra on `Y`, and
-`h : Proj_X(g^* A) ⟶ Proj_Y(A)` the projection `relativeProjPullbackHom A g`, which makes the
-relative `Proj` of `g^* A` the base change of that of `A` along `g`
-(`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom`). This
-file proves that the comparison of twisting sheaves
-`h^* 𝒪_A(n) ⟶ 𝒪_{g^* A}(n)` (`relativeProjPullbackTwistingSheafHom`) is an isomorphism for every
-`n ∈ ℤ` (`isIso_relativeProjPullbackTwistingSheafHom`), with no flatness, finiteness or
-degree-one hypothesis, and whatever the degree-zero part of `A`.
+Let $`g : X \longrightarrow Y` be a morphism of schemes, $`A` a graded quasicoherent algebra on
+$`Y`, and $`h : \operatorname{Proj}_X(g^* A) \longrightarrow \operatorname{Proj}_Y(A)` the
+projection
+{forward_lean (ns := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra)}`relativeProjPullbackHom A g`,
+which makes the relative $`\operatorname{Proj}` of $`g^* A` the base change of that of $`A` along
+$`g`
+({name}`TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isPullback_relativeProjPullbackHom`).
+This file proves that the comparison of twisting sheaves
+$`h^* \mathcal{O}_A(n) \longrightarrow \mathcal{O}_{g^* A}(n)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra)}`relativeProjPullbackTwistingSheafHom`)
+is an isomorphism for every $`n \in \mathbb{Z}`
+({forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isIso_relativeProjPullbackTwistingSheafHom)}`isIso_relativeProjPullbackTwistingSheafHom`),
+with no flatness, finiteness or degree-one hypothesis, and whatever the degree-zero part of $`A`.
 
 Isomorphisms of modules are local, so it suffices to pull the comparison back to the charts
-`ι_V : Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj_X(g^* A)` over the affine opens `V ≤ g⁻¹ U` of `X`, with
-`U` an affine open of `Y`. Followed by the restriction isomorphism of `𝒪_{g^* A}(n)` on the chart,
-the pulled-back comparison is the transpose of the chart comparison
-`relativeProjTwistingSheafChartHom`. Moving the transposes across the commutative square
-`ι_V ≫ h = Proj.map _ ≫ ι_U`
-(`AlgebraicGeometry.Scheme.Modules.isIso_homEquiv_symm_homEquiv_symm_of_comm`), this transpose is
-the pullback of the restriction isomorphism of `𝒪_A(n)` on the chart over `U`, followed by the
-comparison of twisting sheaves along `Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj (⨁ n, Γ(Aₙ, U))`. Since
-the graded ring of sections of `g^* A` over `V` is the base change of that of `A` over `U`
-(`isBaseChange_pullbackGradedSections`), the latter is an isomorphism by
-`AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap_of_isBaseChange`.
+$`\iota_V : \operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj}_X(g^* A)`
+over the affine opens $`V \le g^{-1} U` of $`X`, with $`U` an affine open of $`Y`. Followed by the
+restriction isomorphism of $`\mathcal{O}_{g^* A}(n)` on the chart, the pulled-back comparison is the
+transpose of the chart comparison
+{forward_lean (ns := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra)}`relativeProjTwistingSheafChartHom`.
+Moving the transposes across the commutative square $`\iota_V \gg h = p \gg \iota_U`, with $`p` a
+map {name}`AlgebraicGeometry.Proj.map`
+({name}`AlgebraicGeometry.Scheme.Modules.isIso_homEquiv_symm_homEquiv_symm_of_comm`), this transpose
+is the pullback of the restriction isomorphism of $`\mathcal{O}_A(n)` on the chart over $`U`,
+followed by the comparison of twisting sheaves along
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj}(\bigoplus_n \Gamma(A_n, U))`.
+Since the graded ring of sections of $`g^* A` over $`V` is the base change of that of $`A` over $`U`
+({name (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isBaseChange_pullbackGradedSections)}`isBaseChange_pullbackGradedSections`),
+the latter is an isomorphism by
+{name}`AlgebraicGeometry.Proj.isIso_pullbackTwistingSheafMap_of_isBaseChange`.
 
 ## Main results
 
-* `GradedQuasicoherentAlgebra.isIso_relativeProjPullbackTwistingSheafHom`: the comparison
-  `h^* 𝒪_A(n) ⟶ 𝒪_{g^* A}(n)` is an isomorphism.
+* {forward (full := TauCeti.AlgebraicGeometry.GradedQuasicoherentAlgebra.isIso_relativeProjPullbackTwistingSheafHom)}`GradedQuasicoherentAlgebra.isIso_relativeProjPullbackTwistingSheafHom`:
+  the comparison $`h^* \mathcal{O}_A(n) \longrightarrow \mathcal{O}_{g^* A}(n)` is an isomorphism.
 
 ## Implementation notes
 
-The transposes are computed in separate lemmas: the charts of the relative `Proj` are indexed by
-the index type of its open cover, which is `Scheme.AffineZariskiSite` only after unfolding, so
-the kernel needs long definitional unfoldings to identify the same morphisms written through the
-cover and through the gluing diagram, and a single proof exceeds its time limit.
+The transposes are computed in separate lemmas: the charts of the relative $`\operatorname{Proj}`
+are indexed by the index type of its open cover, which is
+{name (full := AlgebraicGeometry.Scheme.AffineZariskiSite)}`Scheme.AffineZariskiSite` only after
+unfolding, so the kernel needs long definitional unfoldings to identify the same morphisms written
+through the cover and through the gluing diagram, and a single proof exceeds its time limit.
 
 ## References
 
@@ -62,11 +75,12 @@ universe u
 
 variable {X Y : Scheme.{u}} (A : GradedQuasicoherentAlgebra Y) (g : X ⟶ Y) (n : ℤ)
 
-/-- Transport of the invertibility of a transpose `f^* M ⟶ N` along equalities of its data. The
-same transposes are written through the charts of the relative `Proj`, through the gluing diagram
-and through `Proj` of the graded sections. The kernel compares two such transposes by unfolding
-both, which takes minutes, but compares their data one at a time quickly. The uses below name the
-schemes `X` and `X'` so that they are written exactly as in the statements being compared. -/
+/-- Transport of the invertibility of a transpose $`f^* M \longrightarrow N` along equalities of its
+data. The same transposes are written through the charts of the relative {name}`Proj`, through the
+gluing diagram and through {name}`Proj` of the graded sections. The kernel compares two such
+transposes by unfolding both, which takes minutes, but compares their data one at a time quickly.
+The uses below name the schemes {lean}`X` and {lean}`X'` so that they are written exactly as in the
+statements being compared. -/
 private theorem isIso_homEquiv_symm_congr {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y} {f' : X' ⟶ Y'}
     {M : Y.Modules} {M' : Y'.Modules} {N : X.Modules} {N' : X'.Modules}
     {x : M ⟶ (Scheme.Modules.pushforward f).obj N}
@@ -81,8 +95,9 @@ private theorem isIso_homEquiv_symm_congr {X Y X' Y' : Scheme.{u}} {f : X ⟶ Y}
   cases hx
   exact h
 
-/-- The morphism of twisting sheaves along `Proj (⨁ n, Γ(g^* Aₙ, V)) ⟶ Proj (⨁ n, Γ(Aₙ, U))` is
-adjoint to an isomorphism, since this morphism is a base change. -/
+/-- The morphism of twisting sheaves along
+$`\operatorname{Proj}(\bigoplus_n \Gamma(g^* A_n, V)) \longrightarrow \operatorname{Proj}(\bigoplus_n \Gamma(A_n, U))`
+is adjoint to an isomorphism, since this morphism is a base change. -/
 private theorem isIso_homEquiv_symm_twistingSheafMap {V : X.AffineZariskiSite}
     {U : Y.AffineZariskiSite} (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
     IsIso (((Scheme.Modules.pullbackPushforwardAdjunction
@@ -102,8 +117,8 @@ private theorem isIso_homEquiv_symm_twistingSheafMap {V : X.AffineZariskiSite}
   rwa [← (Equiv.symm_apply_eq _).mpr ((Proj.unit_app_comp_pushforward_map_pullbackTwistingSheafMap
     _ _ n).symm.trans (Adjunction.homEquiv_unit _ _ _ _).symm)] at h
 
-/-- The transpose of the chart comparison over `V ≤ g⁻¹ U`, along `h` and then along the chart
-`ι_V`, is an isomorphism. -/
+/-- The transpose of the chart comparison over $`V \le g^{-1} U`, along $`h` and then along the
+chart $`\iota_V`, is an isomorphism. -/
 private theorem isIso_homEquiv_symm_relativeProjTwistingSheafChartHom {V : X.AffineZariskiSite}
     {U : Y.AffineZariskiSite} (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
     IsIso (((Scheme.Modules.pullbackPushforwardAdjunction
@@ -130,8 +145,9 @@ private theorem isIso_homEquiv_symm_relativeProjTwistingSheafChartHom {V : X.Aff
   rw [relativeProjTwistingSheafChartHom_app_apply]
   rfl
 
-/-- The comparison of twisting sheaves followed by the projection to the chart over `V` is adjoint
-to an isomorphism, for an affine open `V` of `X` lying over an affine open of `Y`. -/
+/-- The comparison of twisting sheaves followed by the projection to the chart over {lean}`V` is
+adjoint to an isomorphism, for an affine open {lean}`V` of {lean}`X` lying over an affine open of
+{lean}`Y`. -/
 private theorem isIso_homEquiv_symm_relativeProjPullbackTwistingSheafHom_comp_π
     {V : X.AffineZariskiSite} {U : Y.AffineZariskiSite} (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens) :
     IsIso (((Scheme.Modules.pullbackPushforwardAdjunction
@@ -143,10 +159,11 @@ private theorem isIso_homEquiv_symm_relativeProjPullbackTwistingSheafHom_comp_π
     (A.isIso_homEquiv_symm_relativeProjTwistingSheafChartHom g n hV)
     rfl rfl .rfl .rfl .rfl (heq_of_eq (relativeProjPullbackTwistingSheafHom_π A g n hV).symm)
 
-/-- **The twisting sheaves of a relative `Proj` commute with base change.** For a morphism
-`g : X ⟶ Y` and a graded quasicoherent algebra `A` on `Y`, the comparison
-`h^* 𝒪_A(n) ⟶ 𝒪_{g^* A}(n)` along the projection `h : Proj_X(g^* A) ⟶ Proj_Y(A)` is an isomorphism
-for every `n ∈ ℤ`. -/
+/-- *The twisting sheaves of a relative {name}`Proj` commute with base change.* For a morphism
+$`g : X \longrightarrow Y` and a graded quasicoherent algebra {lean}`A` on {lean}`Y`, the comparison
+$`h^* \mathcal{O}_A(n) \longrightarrow \mathcal{O}_{g^* A}(n)` along the projection
+$`h : \operatorname{Proj}_X(g^* A) \longrightarrow \operatorname{Proj}_Y(A)` is an isomorphism for
+every $`n \in \mathbb{Z}`. -/
 instance isIso_relativeProjPullbackTwistingSheafHom :
     IsIso (relativeProjPullbackTwistingSheafHom A g n) := by
   refine (Scheme.Modules.isIso_iff_of_isOpenCover_opensRange

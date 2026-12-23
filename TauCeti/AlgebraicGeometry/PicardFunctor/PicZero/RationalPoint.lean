@@ -7,31 +7,37 @@ module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ComponentTorsor.RationalPoint
 import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.FieldPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Torsion points of `Pic⁰` over a field with a rational point
+# Torsion points of $`\operatorname{Pic}^0` over a field with a rational point
 
-Let `f : X ⟶ S` be a smooth proper geometrically connected family of curves whose degree-zero
-Picard component `Pic⁰_{X/S}` is represented by the group scheme `picardComponent f 0`, and let
-`g : Spec k ⟶ S` be a point with values in a field `k` whose fibre `X_k = Spec k ×_S X` has a
-`k`-rational point. For every nonzero integer `n`, the `n`-torsion of the group of
-`k`-points of `Pic⁰_{X/S}`, the morphisms `Spec k ⟶ picardComponent f 0` over `S`, is the
-`n`-torsion `Pic(X_k)[n]` of the Picard group of the curve `X_k`
-(`TauCeti.AlgebraicGeometry.picardComponentZeroTorsionMulEquivOfSection`).
+Let $`f : X \longrightarrow S` be a smooth proper geometrically connected family of curves whose
+degree-zero Picard component $`\operatorname{Pic}^0_{X/S}` is represented by the group scheme
+$`\operatorname{picardComponent}(f, 0)`, and let $`g : \operatorname{Spec} k \longrightarrow S` be a
+point with values in a field $`k` whose fibre $`X_k = \operatorname{Spec} k \times_S X` has a
+$`k`-rational point. For every nonzero integer $`n`, the $`n`-torsion of the group of $`k`-points of
+$`\operatorname{Pic}^0_{X/S}`, the morphisms
+$`\operatorname{Spec} k \longrightarrow \operatorname{picardComponent}(f, 0)` over $`S`, is the
+$`n`-torsion $`\operatorname{Pic}(X_k)[n]` of the Picard group of the curve $`X_k`
+({forward}`TauCeti.AlgebraicGeometry.picardComponentZeroTorsionMulEquivOfSection`).
 
-With a rational point on `X_k`, the `k`-points of `Pic⁰_{X/S}` form the subgroup of degree-zero
-classes of `Pic(X_k)` (`TauCeti.AlgebraicGeometry.picardComponentZeroToLineBundleClassOfSection`);
-it contains `Pic(X_k)[n]`, since a torsion class has degree zero
-(`TauCeti.AlgebraicGeometry.mem_relativePicardDegreeZeroSubfunctor_obj_of_zpow_eq_one`).
+With a rational point on $`X_k`, the $`k`-points of $`\operatorname{Pic}^0_{X/S}` form the subgroup
+of degree-zero classes of $`\operatorname{Pic}(X_k)`
+({name}`TauCeti.AlgebraicGeometry.picardComponentZeroToLineBundleClassOfSection`); it contains
+$`\operatorname{Pic}(X_k)[n]`, since a torsion class has degree zero
+({name}`TauCeti.AlgebraicGeometry.mem_relativePicardDegreeZeroSubfunctor_obj_of_zpow_eq_one`).
 
 This is how the torsion points of a representing group scheme, which a Galois extension makes
 rational, become torsion line bundles on the curve, as in the proof of the semistable reduction
-theorem. Without the rational point the comparison fails: `k`-points of `Pic⁰_{X/S}` need not be
-classes of line bundles on `X_k`.
+theorem. Without the rational point the comparison fails: $`k`-points of
+$`\operatorname{Pic}^0_{X/S}` need not be classes of line bundles on $`X_k`.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Section 9.2.
 * The Stacks Project, [Tag 0CDN](https://stacks.math.columbia.edu/tag/0CDN).
 -/
@@ -54,13 +60,15 @@ variable {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f] [SmoothOfRelativeDimensio
 variable {k : Type u} [Field k] (g : Spec (.of k) ⟶ S)
   (σ : Spec (.of k) ⟶ pullback g f) (hσ : σ ≫ pullback.fst g f = 𝟙 _)
 
-/-- **Torsion points of `Pic⁰` over a field with a rational point are torsion line bundles.** Let
-`f : X ⟶ S` be a smooth proper geometrically connected family of curves whose `Pic⁰_{X/S}` is
-represented by `picardComponent f 0`, and `g : Spec k ⟶ S` a point with values in a field whose
-fibre `X_k` is integral with a `k`-rational point `σ`. For every nonzero integer `n`, the
-`n`-torsion of the group of `k`-points of `Pic⁰_{X/S}` is the `n`-torsion of `Pic(X_k)`. A point
-goes to the line-bundle class of the section of the Picard sheaf that it represents
-(`relativePicardToFppfSheaf_app_mk_picardComponentZeroTorsionMulEquivOfSection`). -/
+/-- *Torsion points of $`\operatorname{Pic}^0` over a field with a rational point are torsion line
+bundles.* Let $`f : X \longrightarrow S` be a smooth proper geometrically connected family of curves
+whose $`\operatorname{Pic}^0_{X/S}` is represented by {lean}`picardComponent f 0`, and
+$`g : \operatorname{Spec} k \longrightarrow S` a point with values in a field whose fibre $`X_k` is
+integral with a {lean}`k`-rational point {lean}`σ`. For every nonzero integer {lean}`n`, the
+{lean}`n`-torsion of the group of {lean}`k`-points of $`\operatorname{Pic}^0_{X/S}` is the
+{lean}`n`-torsion of $`\operatorname{Pic}(X_k)`. A point goes to the line-bundle class of the
+section of the Picard sheaf that it represents
+({forward}`relativePicardToFppfSheaf_app_mk_picardComponentZeroTorsionMulEquivOfSection`). -/
 def picardComponentZeroTorsionMulEquivOfSection {n : ℤ} (hn : n ≠ 0) :
     (zpowGroupHom n : (Over.mk g ⟶ picardComponent f 0) →* _).ker ≃*
       (zpowGroupHom n : LineBundleClass (pullback g f) →* _).ker :=
@@ -88,8 +96,9 @@ def picardComponentZeroTorsionMulEquivOfSection {n : ℤ} (hn : n ≠ 0) :
       rw [zpowGroupHom_apply, map_zpow, hφ, map_one, ← zpowGroupHom_apply,
         MonoidHom.mem_ker.mp a.prop]⟩
 
-/-- `picardComponentZeroTorsionMulEquivOfSection` sends a torsion point of `Pic⁰_{X/S}` to a
-line-bundle class on `X_k` whose section of the Picard sheaf is the one the point represents. -/
+/-- {name}`picardComponentZeroTorsionMulEquivOfSection` sends a torsion point of
+$`\operatorname{Pic}^0_{X/S}` to a line-bundle class on $`X_k` whose section of the Picard sheaf is
+the one the point represents. -/
 @[simp]
 lemma relativePicardToFppfSheaf_app_mk_picardComponentZeroTorsionMulEquivOfSection {n : ℤ}
     (hn : n ≠ 0) (φ : (zpowGroupHom n : (Over.mk g ⟶ picardComponent f 0) →* _).ker) :
@@ -108,8 +117,9 @@ lemma relativePicardToFppfSheaf_app_mk_picardComponentZeroTorsionMulEquivOfSecti
 -- `ComponentTorsor/Basic.lean`: `simp` rewrites the type of the sections of `Pic⁰_{X/S}` by
 -- `Subfunctor.toFunctor_obj` and `Functor.comp_obj`, after which the left-hand side no longer
 -- matches (the `simpNF` linter rejects the attribute).
-/-- The torsion point of `Pic⁰_{X/S}` corresponding to an `n`-torsion line bundle on `X_k` under
-`picardComponentZeroTorsionMulEquivOfSection` represents its class in the Picard sheaf. -/
+/-- The torsion point of $`\operatorname{Pic}^0_{X/S}` corresponding to an {lean}`n`-torsion line
+bundle on $`X_k` under {name}`picardComponentZeroTorsionMulEquivOfSection` represents its class in
+the Picard sheaf. -/
 lemma picardComponentRepresentableBy_homEquiv_picardComponentZeroTorsionMulEquivOfSection_symm_val
     {n : ℤ} (hn : n ≠ 0) (a : (zpowGroupHom n : LineBundleClass (pullback g f) →* _).ker) :
     ((picardComponentRepresentableBy f 0).homEquiv

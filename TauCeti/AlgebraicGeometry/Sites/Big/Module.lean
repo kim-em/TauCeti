@@ -9,48 +9,60 @@ public import TauCeti.AlgebraicGeometry.Descent.QuasicoherentSheaf.Basic
 public import TauCeti.AlgebraicGeometry.Modules.Pullback.Sections
 public import TauCeti.AlgebraicGeometry.Modules.Sections
 public import TauCeti.AlgebraicGeometry.Sites.Big.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The presheaf of modules of a module on the big site
 
-Let `S` be a scheme and `F` an `𝒪_S`-module. On the big site `Over S`, the assignment
-`(T, h) ↦ Γ(T, h^* F)` is a presheaf of modules over the big structure sheaf
-`T ↦ Γ(T, 𝒪_T)` (`AlgebraicGeometry.Scheme.bigRingCatSheaf`): a morphism `f : T ⟶ T'` of
-`S`-schemes pulls a section of `h'^* F` back to a section of `f^* h'^* F ≅ h^* F`, and this is
-semilinear along `f^♯ : Γ(T', 𝒪) ⟶ Γ(T, 𝒪)`. For quasi-coherent `F` this is the presheaf of
-modules underlying the big-site module `F^a` (Stacks, Section 35.8), whose sheaf property for the
-fpqc topology is Stacks, Lemma 35.8.1; that sheaf property is proved in
-`TauCeti.AlgebraicGeometry.Sites.Big.Sheaf.Basic`, which defines `F^a` as
-`AlgebraicGeometry.Scheme.Modules.bigSheaf F`.
+Let $`S` be a scheme and $`F` an $`\mathcal{O}_S`-module. On the big site
+{name (full := CategoryTheory.Over)}`Over` $`S`, the assignment $`(T, h) \mapsto \Gamma(T, h^* F)`
+is a presheaf of modules over the big structure sheaf $`T \mapsto \Gamma(T, \mathcal{O}_T)`
+({name}`AlgebraicGeometry.Scheme.bigRingCatSheaf`): a morphism $`f : T \longrightarrow T'` of
+$`S`-schemes pulls a section of $`h'^* F` back to a section of $`f^* h'^* F \cong h^* F`, and this
+is semilinear along $`f^\sharp : \Gamma(T', \mathcal{O}) \longrightarrow \Gamma(T, \mathcal{O})`.
+For quasi-coherent $`F` this is the presheaf of modules underlying the big-site module $`F^a`
+(Stacks, Section 35.8), whose sheaf property for the fpqc topology is Stacks, Lemma 35.8.1; that
+sheaf property is proved in {module -checked}`TauCeti.AlgebraicGeometry.Sites.Big.Sheaf.Basic`,
+which defines $`F^a` as
+{name (scope := "TauCeti.AlgebraicGeometry.Sites.Big.Sheaf.Basic")}`AlgebraicGeometry.Scheme.Modules.bigSheaf`
+$`F`.
 
 The restriction maps are compatible with identities and composition because global sections of
-`h^* F` are morphisms `h^* 𝒪_S ⟶ h^* F` (`AlgebraicGeometry.Scheme.Modules.bigSectionsEquiv`),
-and under this identification restriction is the pullback of morphisms that Mathlib's
-`CategoryTheory.Pseudofunctor.presheafHom` performs for the pullback pseudofunctor of modules
-(`AlgebraicGeometry.Scheme.Modules.bigSectionsEquiv_bigSectionsRestrict`). The underlying
-presheaf of sets is therefore Mathlib's presheaf of morphisms from `𝒪_S` to `F`
-(`AlgebraicGeometry.Scheme.Modules.bigPresheafCompForgetIso`). So for a topology for which the
-pseudofunctor is a prestack, this presheaf of sets is a sheaf.
+$`h^* F` are morphisms $`h^* \mathcal{O}_S \longrightarrow h^* F`
+({forward}`AlgebraicGeometry.Scheme.Modules.bigSectionsEquiv`), and under this identification
+restriction is the pullback of morphisms that Mathlib's
+{name}`CategoryTheory.Pseudofunctor.presheafHom` performs for the pullback pseudofunctor of modules
+({forward}`AlgebraicGeometry.Scheme.Modules.bigSectionsEquiv_bigSectionsRestrict`). The underlying
+presheaf of sets is therefore Mathlib's presheaf of morphisms from $`\mathcal{O}_S` to $`F`
+({forward}`AlgebraicGeometry.Scheme.Modules.bigPresheafCompForgetIso`). So for a topology for which
+the pseudofunctor is a prestack, this presheaf of sets is a sheaf.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.bigSectionsRestrict`: the semilinear restriction map
-  `Γ(T', h'^* F) ⟶ Γ(T, h^* F)` along a morphism of `S`-schemes.
-* `AlgebraicGeometry.Scheme.Modules.bigSectionsRestrictLE`: the restriction map of local sections
-  `Γ(h^* F, U) ⟶ Γ(h'^* F, U')` along a morphism of `S`-schemes, which along the inclusion of an
-  open `V` identifies sections over `V` with the global sections of the `S`-scheme `V`.
-* `AlgebraicGeometry.Scheme.Modules.bigOpenAddEquiv`: for an open `W` of an `S`-scheme `(T, h)`,
-  the sections of `h^* F` over `W` are additively the global sections of the pullback of `F` to
-  the `S`-scheme `W`.
-* `AlgebraicGeometry.Scheme.Modules.bigPresheaf`: the presheaf of modules
-  `(T, h) ↦ Γ(T, h^* F)` over `bigRingCatSheaf S`.
-* `AlgebraicGeometry.Scheme.bigPresheafFunctor`: `F ↦ bigPresheaf F` as a functor on `𝒪_S`-modules.
-* `AlgebraicGeometry.Scheme.Modules.bigPresheafCompForgetIso`: the underlying presheaf of sets
-  is `Pseudofunctor.presheafHom` of the pullback pseudofunctor, from `𝒪_S` to `F`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigSectionsRestrict`: the semilinear restriction map
+  $`\Gamma(T', h'^* F) \longrightarrow \Gamma(T, h^* F)` along a morphism of $`S`-schemes.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigSectionsRestrictLE`: the restriction map of local
+  sections $`\Gamma(h^* F, U) \longrightarrow \Gamma(h'^* F, U')` along a morphism of $`S`-schemes,
+  which along the inclusion of an open $`V` identifies sections over $`V` with the global sections
+  of the $`S`-scheme $`V`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigOpenAddEquiv`: for an open $`W` of an $`S`-scheme
+  $`(T, h)`, the sections of $`h^* F` over $`W` are additively the global sections of the pullback
+  of $`F` to the $`S`-scheme $`W`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigPresheaf`: the presheaf of modules
+  $`(T, h) \mapsto \Gamma(T, h^* F)` over
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`bigRingCatSheaf S`.
+* {forward}`AlgebraicGeometry.Scheme.bigPresheafFunctor`: $`F \mapsto`
+  {forward}`AlgebraicGeometry.Scheme.Modules.bigPresheaf` $`F` as a functor on
+  $`\mathcal{O}_S`-modules.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigPresheafCompForgetIso`: the underlying presheaf of
+  sets is {name (full := CategoryTheory.Pseudofunctor.presheafHom)}`Pseudofunctor.presheafHom` of
+  the pullback pseudofunctor, from $`\mathcal{O}_S` to $`F`.
 
 ## References
 
-* The Stacks Project, Section 35.8, *Quasi-coherent sheaves and topologies*, in particular
+* The Stacks Project, Section 35.8, _Quasi-coherent sheaves and topologies_, in particular
   [Lemma 35.8.8 (03DR)](https://stacks.math.columbia.edu/tag/03DR).
 -/
 
@@ -68,24 +80,27 @@ namespace Modules
 
 variable {S : Scheme.{u}} (F : S.Modules)
 
-/-- Global sections of the pullback `h^* F` to an `S`-scheme `(T, h)` are the morphisms
-`h^* 𝒪_S ⟶ h^* F`, through `h^* 𝒪_S ≅ 𝒪_T` and `Hom(𝒪_T, h^* F) ≃ Γ(T, h^* F)`. -/
+/-- Global sections of the pullback $`h^* F` to an {lean}`S`-scheme $`(T, h)` are the morphisms
+$`h^* \mathcal{O}_S \longrightarrow h^* F`, through $`h^* \mathcal{O}_S \cong \mathcal{O}_T` and
+$`\operatorname{Hom}(\mathcal{O}_T, h^* F) \simeq \Gamma(T, h^* F)`. -/
 noncomputable def bigSectionsEquiv (T : Over S) :
     Γ((pullback T.hom).obj F, ⊤) ≃
       ((pullback T.hom).obj (𝟙_ S.Modules) ⟶ (pullback T.hom).obj F) :=
   ((pullback T.hom).obj F).unitHomEquivTop.symm.trans
     ((pullbackObjUnitIso T.hom).homFromEquiv).symm
 
-/-- A morphism `h^* 𝒪_S ⟶ h^* F` corresponds to its value on the section `1`. -/
+/-- A morphism $`h^* \mathcal{O}_S \longrightarrow h^* F` corresponds to its value on the section
+$`1`. -/
 lemma bigSectionsEquiv_symm_apply (T : Over S)
     (φ : (pullback T.hom).obj (𝟙_ S.Modules) ⟶ (pullback T.hom).obj F) :
     (bigSectionsEquiv F T).symm φ =
       φ.app ⊤ ((pullbackObjUnitIso T.hom).inv.app ⊤ (1 : Γ(T.left, ⊤))) :=
   unitHomEquivTop_apply _ ((pullbackObjUnitIso T.hom).inv ≫ φ)
 
-/-- The restriction map `Γ(T', h'^* F) ⟶ Γ(T, h^* F)` of the big site along a morphism
-`f : T ⟶ T'` of `S`-schemes: pull a section back along `f` and identify
-`f^* h'^* F ≅ (f ≫ h')^* F = h^* F`. It is semilinear along `f^♯ : Γ(T', 𝒪) ⟶ Γ(T, 𝒪)`. -/
+/-- The restriction map $`\Gamma(T', h'^* F) \longrightarrow \Gamma(T, h^* F)` of the big site along
+a morphism $`f : T \longrightarrow T'` of {lean}`S`-schemes: pull a section back along {lean}`f` and
+identify $`f^* h'^* F \cong (f \gg h')^* F = h^* F`. It is semilinear along
+$`f^\sharp : \Gamma(T', \mathcal{O}) \longrightarrow \Gamma(T, \mathcal{O})`. -/
 noncomputable def bigSectionsRestrict {T T' : Over S} (f : T ⟶ T') :
     Γ((pullback T'.hom).obj F, ⊤) →ₛₗ[f.left.appTop.hom] Γ((pullback T.hom).obj F, ⊤) where
   toFun s := ((pullbackComp f.left T'.hom).hom.app F ≫ (pullbackCongr (Over.w f)).hom.app F).app ⊤
@@ -105,8 +120,9 @@ lemma bigSectionsRestrict_apply {T T' : Over S} (f : T ⟶ T')
         (f.left.pullbackSections ((pullback T'.hom).obj F) ⊤ s) :=
   (rfl)
 
-/-- Under `bigSectionsEquiv`, restriction along `f` is the pullback of morphisms along `f.left`
-performed by Mathlib's `Pseudofunctor.presheafHom` of the pullback pseudofunctor of modules. -/
+/-- Under {name}`bigSectionsEquiv`, restriction along {lean}`f` is the pullback of morphisms along
+{lean}`f.left` performed by Mathlib's {name}`Pseudofunctor.presheafHom` of the pullback
+pseudofunctor of modules. -/
 lemma bigSectionsEquiv_bigSectionsRestrict {T T' : Over S} (f : T ⟶ T')
     (s : Γ((pullback T'.hom).obj F, ⊤)) :
     bigSectionsEquiv F T (bigSectionsRestrict F f s) =
@@ -147,12 +163,13 @@ lemma bigSectionsRestrict_comp {T T' T'' : Over S} (f : T ⟶ T') (g : T' ⟶ T'
       T.hom).symm.trans
         (by rw [← bigSectionsEquiv_bigSectionsRestrict, ← bigSectionsEquiv_bigSectionsRestrict])))
 
-/-- The restriction map of local sections along a morphism `b : X' ⟶ X` of `S`-schemes, with
-structure morphisms `h` and `h' = b ≫ h`: a section of `h^* F` over `U ⊆ X` is pulled back along
-`b` to a section of `b^* h^* F` over `U' ⊆ b⁻¹ U` and then read in `h'^* F ≅ b^* h^* F`. On global
-sections it is `bigSectionsRestrict` (`bigSectionsRestrict_eq_bigSectionsRestrictLE`), and along
-the inclusion of an open `V` it identifies sections over `V` with the global sections of the
-`S`-scheme `V` (`bijective_bigSectionsRestrictLE_ι`). -/
+/-- The restriction map of local sections along a morphism $`b : X' \longrightarrow X` of
+{lean}`S`-schemes, with structure morphisms {lean}`h` and $`h' = b \gg h`: a section of $`h^* F`
+over $`U \subseteq X` is pulled back along {lean}`b` to a section of $`b^* h^* F` over
+$`U' \subseteq b^{-1} U` and then read in $`h'^* F \cong b^* h^* F`. On global sections it is
+{name}`bigSectionsRestrict` ({forward}`bigSectionsRestrict_eq_bigSectionsRestrictLE`), and along the
+inclusion of an open $`V` it identifies sections over $`V` with the global sections of the
+{lean}`S`-scheme $`V` ({forward}`bijective_bigSectionsRestrictLE_ι`). -/
 noncomputable def bigSectionsRestrictLE {X X' : Scheme.{u}} {h : X ⟶ S} {h' : X' ⟶ S}
     (b : X' ⟶ X) (w : b ≫ h = h') (U : X.Opens) (U' : X'.Opens) (hU : U' ≤ b ⁻¹ᵁ U)
     (s : Γ((pullback h).obj F, U)) : Γ((pullback h').obj F, U') :=
@@ -201,7 +218,8 @@ lemma bigSectionsRestrict_naturality {G : S.Modules} (φ : F ⟶ G) {T T' : Over
   rw [bigSectionsRestrict_eq_bigSectionsRestrictLE, bigSectionsRestrict_eq_bigSectionsRestrictLE]
   exact bigSectionsRestrictLE_naturality φ f.left (Over.w f) ⊤ ⊤ _ s
 
-/-- Restricting a section to a smaller open before restricting it along `b` changes nothing. -/
+/-- Restricting a section to a smaller open before restricting it along {lean}`b` changes nothing.
+-/
 lemma bigSectionsRestrictLE_map {X X' : Scheme.{u}} {h : X ⟶ S} {h' : X' ⟶ S}
     (b : X' ⟶ X) (w : b ≫ h = h') {U₀ U : X.Opens} (i : U₀ ⟶ U) (U' : X'.Opens)
     (hU₀ : U' ≤ b ⁻¹ᵁ U₀) (s : Γ((pullback h).obj F, U)) :
@@ -244,9 +262,10 @@ lemma bigSectionsRestrictLE_congr {X X' : Scheme.{u}} {h : X ⟶ S} {h' : X' ⟶
   subst hb
   rfl
 
-/-- Local restriction along the inclusion of an open `V` of `X` is a bijection from the sections
-of `h^* F` over `V` to the global sections of the pullback of `F` to the `S`-scheme `V`, whose
-structure morphism `h'` is any morphism equal to `V.ι ≫ h`. -/
+/-- Local restriction along the inclusion of an open {lean}`V` of {lean}`X` is a bijection from the
+sections of $`h^* F` over {lean}`V` to the global sections of the pullback of {lean}`F` to the
+{lean}`S`-scheme {lean}`V`, whose structure morphism {lean}`h'` is any morphism equal to
+{lean}`V.ι ≫ h`. -/
 lemma bijective_bigSectionsRestrictLE_ι {X : Scheme.{u}} (h : X ⟶ S) (V : X.Opens)
     {h' : V.toScheme ⟶ S} (w : V.ι ≫ h = h') :
     Function.Bijective (bigSectionsRestrictLE F V.ι w V ⊤ (by simp) :
@@ -255,8 +274,8 @@ lemma bijective_bigSectionsRestrictLE_ι {X : Scheme.{u}} (h : X ⟶ S) (V : X.O
     (((pullbackComp V.ι h).hom.app F ≫ (pullbackCongr w).hom.app F).app ⊤)).comp
       (bijective_pullbackSectionsLE_ι _ V ⊤ rfl)
 
-/-- Restricting a global section to the `S`-scheme given by an open `V` is restricting it to `V`
-and then identifying sections over `V` with global sections of `V`. -/
+/-- Restricting a global section to the {lean}`S`-scheme given by an open {lean}`V` is restricting
+it to {lean}`V` and then identifying sections over {lean}`V` with global sections of {lean}`V`. -/
 lemma bigSectionsRestrict_homMk_ι (T : Over S) (V : T.left.Opens)
     (y : Γ((pullback T.hom).obj F, ⊤)) :
     bigSectionsRestrict F (Over.homMk V.ι : Over.mk (V.ι ≫ T.hom) ⟶ T) y =
@@ -265,9 +284,9 @@ lemma bigSectionsRestrict_homMk_ι (T : Over S) (V : T.left.Opens)
   rw [bigSectionsRestrict_eq_bigSectionsRestrictLE, bigSectionsRestrictLE_map]
   exact bigSectionsRestrictLE_congr F (Over.homMk_left _ _) _ _ _ _ _
 
-/-- For opens `W ≤ V` of `T`, restriction from the `S`-scheme `V` to the `S`-scheme `W` is, under
-the identifications of `bijective_bigSectionsRestrictLE_ι`, restriction of sections from `V` to
-`W`. -/
+/-- For opens $`W \le V` of {lean}`T`, restriction from the {lean}`S`-scheme {lean}`V` to the
+{lean}`S`-scheme {lean}`W` is, under the identifications of
+{name}`bijective_bigSectionsRestrictLE_ι`, restriction of sections from {lean}`V` to {lean}`W`. -/
 lemma bigSectionsRestrict_homMk_homOfLE (T : Over S) {V W : T.left.Opens} (hWV : W ≤ V)
     {hV : V.toScheme ⟶ S} {hW : W.toScheme ⟶ S} (wV : V.ι ≫ T.hom = hV)
     (wW : W.ι ≫ T.hom = hW) (s : Γ((pullback T.hom).obj F, V)) :
@@ -282,9 +301,10 @@ lemma bigSectionsRestrict_homMk_homOfLE (T : Over S) {V W : T.left.Opens} (hWV :
   rw [bigSectionsRestrictLE_map]
 
 variable {F} in
-/-- Local restriction along `b` commutes with a morphism `φ : h₁^* F ⟶ h₂^* G`, which acts on the
-restricted sections through its pullback `pullHom φ b` along `b`, read as a morphism
-`h₁'^* F ⟶ h₂'^* G` of sheaves of modules (`modulesPullHom`). -/
+/-- Local restriction along {lean}`b` commutes with a morphism
+$`\varphi : h_1^* F \longrightarrow h_2^* G`, which acts on the restricted sections through its
+pullback $`\operatorname{pullHom}(\varphi, b)` along {lean}`b`, read as a morphism
+$`h_1'^* F \longrightarrow h_2'^* G` of sheaves of modules ({name}`modulesPullHom`). -/
 lemma bigSectionsRestrictLE_app {G : S.Modules} {X X' : Scheme.{u}} {h₁ h₂ : X ⟶ S}
     {h₁' h₂' : X' ⟶ S} (b : X' ⟶ X) (w₁ : b ≫ h₁ = h₁') (w₂ : b ≫ h₂ = h₂')
     (φ : (pullback h₁).obj F ⟶ (pullback h₂).obj G) (U : X.Opens) (U' : X'.Opens)
@@ -300,8 +320,8 @@ lemma bigSectionsRestrictLE_app {G : S.Modules} {X X' : Scheme.{u}} {h₁ h₂ :
     simp
   exact congr($(key).app U' (b.pullbackSectionsLE ((pullback h₁).obj F) U U' hU s)).symm
 
-/-- Undoing the identification `b^* h^* F ≅ (b ≫ h)^* F` in a local restriction along `b` gives
-back the pulled-back section. -/
+/-- Undoing the identification $`b^* h^* F \cong (b \gg h)^* F` in a local restriction along
+{lean}`b` gives back the pulled-back section. -/
 lemma pullbackComp_inv_app_bigSectionsRestrictLE {X X' : Scheme.{u}} (h : X ⟶ S) (b : X' ⟶ X)
     (U : X.Opens) (U' : X'.Opens) (hU : U' ≤ b ⁻¹ᵁ U) (s : Γ((pullback h).obj F, U)) :
     ((pullbackComp b h).inv.app F).app U' (bigSectionsRestrictLE F b rfl U U' hU s) =
@@ -310,8 +330,9 @@ lemma pullbackComp_inv_app_bigSectionsRestrictLE {X X' : Scheme.{u}} (h : X ⟶ 
     Category.comp_id, ← Iso.app_hom, ← Iso.app_inv, Iso.modules_hom_inv_id_app_apply]
 
 variable {F} in
-/-- Restriction on the big site along `f : T ⟶ T'` commutes with a morphism
-`φ : h'^* F ⟶ h'^* G`, which acts on the restricted sections through `pullHom φ f.left`. -/
+/-- Restriction on the big site along $`f : T \longrightarrow T'` commutes with a morphism
+$`\varphi : h'^* F \longrightarrow h'^* G`, which acts on the restricted sections through
+{name}`pullHom` applied to {lean}`φ` and {lean}`f.left`. -/
 lemma bigSectionsRestrict_app {G : S.Modules} {T T' : Over S} (f : T ⟶ T')
     (φ : (pullback T'.hom).obj F ⟶ (pullback T'.hom).obj G) (s : Γ((pullback T'.hom).obj F, ⊤)) :
     bigSectionsRestrict G f (φ.app ⊤ s) =
@@ -324,8 +345,8 @@ lemma bigSectionsRestrict_app {G : S.Modules} {T T' : Over S} (f : T ⟶ T')
   -- sheaves of modules.
   rfl
 
-/-- Local restriction along `b` of the pullback along `h` of a section of `F` is its pullback along
-`h' = b ≫ h`. -/
+/-- Local restriction along {lean}`b` of the pullback along {lean}`h` of a section of {lean}`F` is
+its pullback along $`h' = b \gg h`. -/
 lemma bigSectionsRestrictLE_pullbackSectionsLE {X X' : Scheme.{u}} {h : X ⟶ S} {h' : X' ⟶ S}
     (b : X' ⟶ X) (w : b ≫ h = h') (U : S.Opens) (V : X.Opens) (V' : X'.Opens)
     (hV : V ≤ h ⁻¹ᵁ U) (hV' : V' ≤ b ⁻¹ᵁ V) (hV'' : V' ≤ h' ⁻¹ᵁ U) (s : Γ(F, U)) :
@@ -334,8 +355,9 @@ lemma bigSectionsRestrictLE_pullbackSectionsLE {X X' : Scheme.{u}} {h : X ⟶ S}
   rw [bigSectionsRestrictLE_apply, Hom.comp_app, ConcreteCategory.comp_apply,
     Hom.pullbackSectionsLE_comp_hom, Hom.pullbackSectionsLE_congr]
 
-/-- Restriction on the big site along `f : T ⟶ T'` of the pullback of a section of `F` over an open
-`U` of `S` containing the image of `T'` is its pullback to `T`. -/
+/-- Restriction on the big site along $`f : T \longrightarrow T'` of the pullback of a section of
+{lean}`F` over an open {lean}`U` of {lean}`S` containing the image of {lean}`T'` is its pullback to
+{lean}`T`. -/
 lemma bigSectionsRestrict_pullbackSectionsLE {T T' : Over S} (f : T ⟶ T') (U : S.Opens)
     (hU : ⊤ ≤ T'.hom ⁻¹ᵁ U) (hU' : ⊤ ≤ T.hom ⁻¹ᵁ U) (s : Γ(F, U)) :
     bigSectionsRestrict F f (T'.hom.pullbackSectionsLE F U ⊤ hU s) =
@@ -343,8 +365,9 @@ lemma bigSectionsRestrict_pullbackSectionsLE {T T' : Over S} (f : T ⟶ T') (U :
   rw [bigSectionsRestrict_eq_bigSectionsRestrictLE]
   exact bigSectionsRestrictLE_pullbackSectionsLE F f.left (Over.w f) U ⊤ ⊤ hU _ hU' s
 
-/-- For an `S`-scheme `(T, h)` and an open `W` of `T`, the sections of `h^* F` over `W` are
-additively identified with the global sections of the pullback of `F` to the `S`-scheme `W`. -/
+/-- For an {lean}`S`-scheme $`(T, h)` and an open {lean}`W` of {lean}`T`, the sections of $`h^* F`
+over {lean}`W` are additively identified with the global sections of the pullback of {lean}`F` to
+the {lean}`S`-scheme {lean}`W`. -/
 noncomputable def bigOpenAddEquiv (T : Over S) (W : T.left.Opens) :
     Γ((pullback T.hom).obj F, W) ≃+ Γ((pullback (W.ι ≫ T.hom)).obj F, ⊤) :=
   AddEquiv.ofBijective (AddMonoidHom.mk' (bigSectionsRestrictLE F W.ι rfl W ⊤ (by simp))
@@ -362,8 +385,9 @@ lemma bigOpenAddEquiv_smul (T : Over S) (W : T.left.Opens) (r : Γ(T.left, W))
       (W.ι.appLE W ⊤ (by simp)).hom r • bigOpenAddEquiv F T W s := by
   simp only [bigOpenAddEquiv_apply, bigSectionsRestrictLE_apply, map_smulₛₗ, Hom.app_smul]
 
-/-- Restricting the section `(h'^* 𝒪_S ≅ 𝒪_{T'})⁻¹ 1` of the big site along `f : T ⟶ T'` gives
-the section `(h^* 𝒪_S ≅ 𝒪_T)⁻¹ 1`. -/
+/-- Restricting the section $`(h'^* \mathcal{O}_S \cong \mathcal{O}_{T'})^{-1}(1)` of the big site
+along $`f : T \longrightarrow T'` gives the section
+$`(h^* \mathcal{O}_S \cong \mathcal{O}_T)^{-1}(1)`. -/
 lemma bigSectionsRestrict_pullbackObjUnitIso_inv_one {T T' : Over S} (f : T ⟶ T') :
     bigSectionsRestrict (𝟙_ S.Modules) f
         ((pullbackObjUnitIso T'.hom).inv.app ⊤ (1 : Γ(T'.left, ⊤))) =
@@ -376,9 +400,9 @@ lemma bigSectionsRestrict_pullbackObjUnitIso_inv_one {T T' : Over S} (f : T ⟶ 
   rw [← e, ← e]
   exact bigSectionsRestrict_pullbackSectionsLE _ f ⊤ le_top le_top _
 
-/-- The presheaf of modules `(T, h) ↦ Γ(T, h^* F)` over the big structure sheaf of `S`, with
-restriction maps `bigSectionsRestrict`. For quasi-coherent `F` it is the module `F^a` on the big
-site of `S`. -/
+/-- The presheaf of modules $`(T, h) \mapsto \Gamma(T, h^* F)` over the big structure sheaf of
+{lean}`S`, with restriction maps {name}`bigSectionsRestrict`. For quasi-coherent {lean}`F` it is the
+module $`F^a` on the big site of {lean}`S`. -/
 -- Exposed so that the sections of `bigPresheaf F` over `(T, h)` are by definition `Γ(T, h^* F)`,
 -- the module in which consumers state facts about them.
 @[expose]
@@ -401,17 +425,18 @@ lemma bigPresheaf_map_apply {T T' : Over S} (f : T ⟶ T') (s : Γ((pullback T'.
     F.bigPresheaf.map f.op s = bigSectionsRestrict F f s :=
   (rfl)
 
-/-- The restriction maps of the underlying presheaf of sets of `bigPresheaf F` are
-`bigSectionsRestrict`. -/
+/-- The restriction maps of the underlying presheaf of sets of {lean}`bigPresheaf F` are
+{name}`bigSectionsRestrict`. -/
 lemma bigPresheaf_presheaf_comp_forget_map_apply {T T' : Over S} (f : T ⟶ T')
     (s : (F.bigPresheaf.presheaf ⋙ CategoryTheory.forget AddCommGrpCat).obj (op T')) :
     (F.bigPresheaf.presheaf ⋙ CategoryTheory.forget AddCommGrpCat).map f.op s =
       bigSectionsRestrict F f s :=
   (rfl)
 
-/-- The underlying presheaf of sets of `bigPresheaf F` is Mathlib's presheaf of morphisms from
-`𝒪_S` to `F` for the pullback pseudofunctor of modules, `T ↦ Hom(h^* 𝒪_S, h^* F)`. A topology for
-which the pseudofunctor is a prestack therefore makes it a sheaf. -/
+/-- The underlying presheaf of sets of {lean}`bigPresheaf F` is Mathlib's presheaf of morphisms from
+$`\mathcal{O}_S` to {lean}`F` for the pullback pseudofunctor of modules,
+$`T \mapsto \operatorname{Hom}(h^* \mathcal{O}_S, h^* F)`. A topology for which the pseudofunctor is
+a prestack therefore makes it a sheaf. -/
 noncomputable def bigPresheafCompForgetIso :
     F.bigPresheaf.presheaf ⋙ CategoryTheory.forget AddCommGrpCat ≅
       modulesPseudofunctor.presheafHom (𝟙_ S.Modules) F :=
@@ -425,8 +450,9 @@ lemma bigPresheafCompForgetIso_hom_app (T : Over S) (s : Γ((pullback T.hom).obj
 
 end Modules
 
-/-- The functor `F ↦ bigPresheaf F` from `𝒪_S`-modules to presheaves of modules over the big
-structure sheaf of `S`. A morphism `φ : F ⟶ G` acts on `Γ(T, h^* F)` through `h^* φ`. -/
+/-- The functor $`F \mapsto` {forward}`AlgebraicGeometry.Scheme.Modules.bigPresheaf` $`F` from
+$`\mathcal{O}_S`-modules to presheaves of modules over the big structure sheaf of {lean}`S`. A
+morphism $`\varphi : F \longrightarrow G` acts on $`\Gamma(T, h^* F)` through $`h^* \varphi`. -/
 -- Exposed, like `Modules.bigPresheaf`, so that its values are by definition `bigPresheaf F`.
 @[expose]
 noncomputable def bigPresheafFunctor (S : Scheme.{u}) :

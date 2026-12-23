@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ComponentTorsor.Basic
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Pullback
 
+set_option doc.verso true
+
 /-!
 # Pullback on the degree-zero components of the Picard scheme
 

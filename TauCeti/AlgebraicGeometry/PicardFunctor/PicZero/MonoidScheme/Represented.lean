@@ -10,22 +10,27 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
 public import TauCeti.CategoryTheory.Yoneda
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
 
+set_option doc.verso true
+
 /-!
 # Pullback between represented rigidified Picard functors
 
 Given representing schemes for the translation-invariant rigidified Picard functors,
 pullback of line bundles is represented by a homomorphism reversing the original monoid
-homomorphism. Its value on the universal class corresponding to `𝟙 Q` gives the comparison
+homomorphism. Its value on the universal class corresponding to $`\mathbb{1}_Q` gives the comparison
 between the pulled-back
 normalized universal families.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, I §8, Theorem 8.9.
-* `poincareLineBundle`, `mk_poincareLineBundle`, and `mk_pullback_poincareLineBundle` in
-  `TauCeti.AlgebraicGeometry.PicardFunctor.Poincare` for the universal family.
-* `relativePicardDegreeZeroRepresentedPullback` in
-  `TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Pullback` for the represented map.
+* J. S. Milne, _Abelian Varieties_, I §8, Theorem 8.9.
+* {name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Poincare")}`poincareLineBundle`,
+  {name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Poincare")}`mk_poincareLineBundle`, and
+  {name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.Poincare")}`mk_pullback_poincareLineBundle`
+  in {module -checked}`TauCeti.AlgebraicGeometry.PicardFunctor.Poincare` for the universal family.
+* {name (scope := "TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Pullback")}`relativePicardDegreeZeroRepresentedPullback`
+  in {module -checked}`TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.Pullback` for the
+  represented map.
 -/
 
 public section
@@ -41,8 +46,8 @@ noncomputable section
 
 variable {S : Scheme.{u}} {G H : Over S} [MonObj G] [MonObj H] {P Q : Over S}
 
-/-- The morphism representing pullback on `Pic⁰`, from the representative of the target's
-functor to the representative of the source's functor. -/
+/-- The morphism representing pullback on $`\operatorname{Pic}^0`, from the representative of the
+target's functor to the representative of the source's functor. -/
 def rigidifiedPicardZeroPullbackMap
     (hP : (rigidifiedPicardZeroFunctor G ⋙ forget CommGrpCat).RepresentableBy P)
     (hQ : (rigidifiedPicardZeroFunctor H ⋙ forget CommGrpCat).RepresentableBy Q)
@@ -124,15 +129,16 @@ section NormalizedFamilies
 
 variable (hP : (rigidifiedPicardZeroFunctor G ⋙ forget CommGrpCat).RepresentableBy P)
 
-/-- A normalized universal family for a represented translation-invariant rigidified Picard
-functor, obtained by choosing a representative of the universal class corresponding to `𝟙 P`. -/
+/-- A normalized universal family for a represented translation-invariant rigidified Picard functor,
+obtained by choosing a representative of the universal class corresponding to {lean}`𝟙 P`. -/
 def rigidifiedPicardZeroUniversalBundle :
     RigidifiedLineBundle (baseChangeSection G.hom η[G].left
       (η[G].w.trans Over.tensorUnit_hom) P) :=
   (RigidifiedLineBundleClass.mk_surjective
     ((rigidifiedPicardZeroFunctorι G).app (op P) (hP.homEquiv' (𝟙 P)))).choose
 
-/-- The class of the normalized universal family is the universal class corresponding to `𝟙 P`. -/
+/-- The class of the normalized universal family is the universal class corresponding to
+{lean}`𝟙 P`. -/
 theorem mk_rigidifiedPicardZeroUniversalBundle :
     RigidifiedLineBundleClass.mk (rigidifiedPicardZeroUniversalBundle hP) =
       (rigidifiedPicardZeroFunctorι G).app (op P) (hP.homEquiv' (𝟙 P)) :=

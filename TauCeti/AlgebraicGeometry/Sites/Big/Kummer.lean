@@ -13,63 +13,75 @@ public import TauCeti.CategoryTheory.Sites.ShortExact
 
 import TauCeti.AlgebraicGeometry.Morphisms.FinitePresentation.Basic
 import TauCeti.AlgebraicGeometry.Scheme.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Kummer sequence on the big étale and fppf sites
 
-Let `S` be a scheme and `n` a natural number invertible on `S`. This file proves that the
-sequence `0 → μ_n → 𝔾_m → 𝔾_m → 0`, whose second map is the `n`-th power map, is exact on the big
-étale site `Over S` (Stacks, Lemma 59.28.1 (03PL)): `μ_n` is the kernel of the `n`-th power map,
-and the `n`-th power map is an epimorphism of étale sheaves.
+Let $`S` be a scheme and $`n` a natural number invertible on $`S`. This file proves that the
+sequence $`0 \to \mu_n \to \mathbb{G}_m \to \mathbb{G}_m \to 0`, whose second map is the $`n`-th
+power map, is exact on the big étale site
+{forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.Over (S : Scheme)` (Stacks, Lemma 59.28.1
+(03PL)): $`\mu_n` is the kernel of the $`n`-th power map, and the $`n`-th power map is an
+epimorphism of étale sheaves.
 
-On the big fppf site the sequence is exact for every positive `n`, including exponents
+On the big fppf site the sequence is exact for every positive $`n`, including exponents
 divisible by a residue characteristic. The affine root algebras are finite free of positive rank
 and finitely
 presented, so their spectra give an fppf cover (Stacks, Lemma 59.28.3 (040N)). The same argument
 gives local surjectivity for every finer topology and exactness whenever the fpqc sheaves restrict.
 
 The kernel part holds on every site coarser than the fpqc site
-(`AlgebraicGeometry.Scheme.isLimitMuKernelForkMap`, in
-`TauCeti.AlgebraicGeometry.Sites.Big.StructureSheaf`). The surjectivity is étale
-local: a unit `s` of `Γ(T, 𝒪_T)` acquires an `n`-th root on the Kummer cover
-`Spec R[x]/(x ^ n - s) ⟶ Spec R` of each affine open `Spec R` of `T`
-(`TauCeti.FiniteEtaleScheme.kummerCover`), which is a finite étale surjection because `n` is
-invertible. These covers together form an étale cover of `T`
-(`AlgebraicGeometry.Scheme.exists_etale_cover_pow_eq`). The surjectivity statements hold for
-every topology finer than the étale topology, and the sheaf statements for every such topology
+({name}`AlgebraicGeometry.Scheme.isLimitMuKernelForkMap`, in
+{module}`TauCeti.AlgebraicGeometry.Sites.Big.StructureSheaf`). The surjectivity is étale local: a
+unit $`s` of $`\Gamma(T, \mathcal{O}_T)` acquires an $`n`-th root on the Kummer cover
+$`\operatorname{Spec} R[x]/(x^n - s) \longrightarrow \operatorname{Spec} R` of each affine open
+$`\operatorname{Spec} R` of $`T` ({name}`TauCeti.FiniteEtaleScheme.kummerCover`), which is a finite
+étale surjection because $`n` is invertible. These covers together form an étale cover of $`T`
+({forward}`AlgebraicGeometry.Scheme.exists_etale_cover_pow_eq`). The surjectivity statements hold
+for every topology finer than the étale topology, and the sheaf statements for every such topology
 coarser than the fpqc topology, such as the étale topology itself.
 
-The two parts assemble into the Kummer sequence `AlgebraicGeometry.Scheme.kummerSequence`, a
-short exact sequence of sheaves of abelian groups (`kummerSequence_shortExact`). The big étale
-site is too large for sheafification into abelian groups of the same universe, so its sheaves are
-not known to form an abelian category; exactness instead uses that a locally surjective morphism
-of abelian sheaves is the cokernel of its kernel
-(`CategoryTheory.ShortComplex.shortExact_of_isLocallySurjective`). The Kummer sequence is
-compatible with change of base: along `f : T ⟶ S` it restricts to the Kummer sequence of `T`
-(`kummerSequenceOverMapPullbackIso`).
+The two parts assemble into the Kummer sequence {forward}`AlgebraicGeometry.Scheme.kummerSequence`,
+a short exact sequence of sheaves of abelian groups
+({forward (full := AlgebraicGeometry.Scheme.kummerSequence_shortExact)}`kummerSequence_shortExact`).
+The big étale site is too large for sheafification into abelian groups of the same universe, so its
+sheaves are not known to form an abelian category; exactness instead uses that a locally surjective
+morphism of abelian sheaves is the cokernel of its kernel
+({name}`CategoryTheory.ShortComplex.shortExact_of_isLocallySurjective`). The Kummer sequence is
+compatible with change of base: along $`f : T \longrightarrow S` it restricts to the Kummer sequence
+of $`T`
+({forward (full := AlgebraicGeometry.Scheme.kummerSequenceOverMapPullbackIso)}`kummerSequenceOverMapPullbackIso`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_etale_cover_pow_eq`: if `n` is invertible on a scheme `X`, every
-  unit of `Γ(X, 𝒪_X)` is an `n`-th power on the members of some étale cover of `X`.
-* `AlgebraicGeometry.Scheme.exists_fppf_cover_pow_eq` and
-  `AlgebraicGeometry.Scheme.isLocallySurjective_powHom_fppf`: positive powers are fppf locally
-  surjective.
-* `AlgebraicGeometry.Scheme.kummerSequence_fppf_shortExact`: the Kummer sequence is short exact
-  on every refinement of the big fppf site admitting restriction of the fpqc sheaves, for any
+* {forward}`AlgebraicGeometry.Scheme.exists_etale_cover_pow_eq`: if $`n` is invertible on a scheme
+  $`X`, every unit of $`\Gamma(X, \mathcal{O}_X)` is an $`n`-th power on the members of some étale
+  cover of $`X`.
+* {forward}`AlgebraicGeometry.Scheme.exists_fppf_cover_pow_eq` and
+  {forward}`AlgebraicGeometry.Scheme.isLocallySurjective_powHom_fppf`: positive powers are fppf
+  locally surjective.
+* {forward}`AlgebraicGeometry.Scheme.kummerSequence_fppf_shortExact`: the Kummer sequence is short
+  exact on every refinement of the big fppf site admitting restriction of the fpqc sheaves, for any
   positive exponent.
-* `AlgebraicGeometry.Scheme.isLocallySurjective_powHom`: for `n` invertible on `S`, the `n`-th power
-  map of `𝔾_m` is locally surjective for every topology on schemes finer than the étale topology.
-* `AlgebraicGeometry.Scheme.epi_sheafPushforwardContinuous_map_powHom`: for `n` invertible on `S`,
-  the `n`-th power map of `𝔾_m`, regarded as a map of sheaves for such a topology coarser than
-  the fpqc topology, for instance the étale topology, is an epimorphism.
-* `AlgebraicGeometry.Scheme.kummerSequence`: the Kummer sequence `0 → μ_n → 𝔾_m → 𝔾_m → 0` on
-  the site `Over S` for a topology coarser than the fpqc topology.
-* `AlgebraicGeometry.Scheme.kummerSequence_shortExact`: for `n` invertible on `S` and a topology
-  between the étale and the fpqc topology, the Kummer sequence is short exact.
-* `AlgebraicGeometry.Scheme.kummerSequenceOverMapPullbackIso`: the restriction of the Kummer
-  sequence of `S` along `f : T ⟶ S` is the Kummer sequence of `T`, so it is short exact as well
-  (`kummerSequence_map_overMapPullback_shortExact`).
+* {forward}`AlgebraicGeometry.Scheme.isLocallySurjective_powHom`: for $`n` invertible on $`S`, the
+  $`n`-th power map of $`\mathbb{G}_m` is locally surjective for every topology on schemes finer
+  than the étale topology.
+* {forward}`AlgebraicGeometry.Scheme.epi_sheafPushforwardContinuous_map_powHom`: for $`n` invertible
+  on $`S`, the $`n`-th power map of $`\mathbb{G}_m`, regarded as a map of sheaves for such a
+  topology coarser than the fpqc topology, for instance the étale topology, is an epimorphism.
+* {forward}`AlgebraicGeometry.Scheme.kummerSequence`: the Kummer sequence
+  $`0 \to \mu_n \to \mathbb{G}_m \to \mathbb{G}_m \to 0` on the site
+  {forward_lean (ns := AlgebraicGeometry)}`CategoryTheory.Over (S : Scheme)` for a topology coarser
+  than the fpqc topology.
+* {forward}`AlgebraicGeometry.Scheme.kummerSequence_shortExact`: for $`n` invertible on $`S` and a
+  topology between the étale and the fpqc topology, the Kummer sequence is short exact.
+* {forward}`AlgebraicGeometry.Scheme.kummerSequenceOverMapPullbackIso`: the restriction of the
+  Kummer sequence of $`S` along $`f : T \longrightarrow S` is the Kummer sequence of $`T`, so it is
+  short exact as well
+  ({forward (full := AlgebraicGeometry.Scheme.kummerSequence_map_overMapPullback_shortExact)}`kummerSequence_map_overMapPullback_shortExact`).
 
 ## References
 
@@ -85,9 +97,10 @@ universe u
 
 namespace AlgebraicGeometry.Scheme
 
-/-- **Units have `n`-th roots étale locally.** If `n` is invertible on a scheme `X`, then every
-unit `s` of `Γ(X, 𝒪_X)` becomes an `n`-th power on each member of some étale cover of `X`: the
-Kummer covers that extract an `n`-th root of `s` over the affine opens of `X`. -/
+/-- *Units have {lean}`n`-th roots étale locally.* If {lean}`n` is invertible on a scheme {name}`X`,
+then every unit {lean}`s` of $`\Gamma(X, \mathcal{O}_X)` becomes an {lean}`n`-th power on each
+member of some étale cover of {name}`X`: the Kummer covers that extract an {lean}`n`-th root of
+{lean}`s` over the affine opens of {name}`X`. -/
 @[stacks 03PL "surjectivity of the `n`-th power map"]
 theorem exists_etale_cover_pow_eq {X : Scheme.{u}} {n : ℕ} (hn : IsUnit (n : Γ(X, ⊤)))
     (s : Γ(X, ⊤)ˣ) :
@@ -113,8 +126,8 @@ theorem exists_etale_cover_pow_eq {X : Scheme.{u}} {n : ℕ} (hn : IsUnit (n : �
   -- `𝒰.f i` is by definition the composite `(K i).obj.hom ≫ 𝒱.f i`.
   exact (congr($(Hom.comp_appTop (K i).obj.hom (𝒱.f i)) (s : Γ(X, ⊤)))).symm
 
-/-- **Units have positive-degree roots fppf locally.** Restrict to an affine open cover,
-then adjoin a root of the monic polynomial `X ^ n - t` over each affine. -/
+/-- *Units have positive-degree roots fppf locally.* Restrict to an affine open cover,
+then adjoin a root of the monic polynomial $`X^n - t` over each affine. -/
 @[stacks 040N "Local surjectivity of the power map"]
 theorem exists_fppf_cover_pow_eq {X : Scheme.{u}} {n : ℕ} (hn : n ≠ 0)
     (s : Γ(X, ⊤)ˣ) :
@@ -158,8 +171,9 @@ theorem exists_fppf_cover_pow_eq {X : Scheme.{u}} {n : ℕ} (hn : n ≠ 0)
 
 variable (S : Scheme.{u}) {n : ℕ}
 
-/-- A morphism `f : T' ⟶ T` of the big site lies in the image sieve of the `n`-th power map at
-a unit `s` on `T` as soon as the pullback of `s` along `f` is an `n`-th power. -/
+/-- A morphism $`f : T' \longrightarrow T` of the big site lies in the image sieve of the
+{lean}`n`-th power map at a unit {lean}`s` on {lean}`T` as soon as the pullback of {lean}`s` along
+{lean}`f` is an {lean}`n`-th power. -/
 private lemma imageSieve_powHom_arrows {T T' : Over S} (f : T' ⟶ T)
     (s : Additive Γ(T.left, ⊤)ˣ) (v : Γ(T'.left, ⊤)ˣ)
     (hv : v ^ n = Units.map f.left.appTop.hom.toMonoidHom s.toMul) :
@@ -183,9 +197,10 @@ private theorem isLocallySurjective_powHom_of_cover {P : Precoverage Scheme.{u}}
     rw [Sieve.overEquiv_iff]
     exact imageSieve_powHom_arrows S _ s v hv
 
-/-- **The `n`-th power map of `𝔾_m` is étale locally surjective.** For `n` invertible on `S`, the
-`n`-th power map `𝔾_m ⟶ 𝔾_m` on the big site `Over S` is locally surjective for every topology on
-schemes finer than the étale topology. -/
+/-- *The {lean}`n`-th power map of $`\mathbb{G}_m` is étale locally surjective.* For {lean}`n`
+invertible on {lean}`S`, the {lean}`n`-th power map $`\mathbb{G}_m \longrightarrow \mathbb{G}_m` on
+the big site {lean}`Over S` is locally surjective for every topology on schemes finer than the étale
+topology. -/
 theorem isLocallySurjective_powHom {J : GrothendieckTopology Scheme.{u}}
     (hJ : etaleTopology ≤ J) (hn : IsUnit (n : Γ(S, ⊤))) :
     Presheaf.IsLocallySurjective (J.over S) (powHom S n).hom :=
@@ -193,17 +208,17 @@ theorem isLocallySurjective_powHom {J : GrothendieckTopology Scheme.{u}}
     have hnT : IsUnit (n : Γ(T.left, ⊤)) := by simpa using hn.map T.hom.appTop.hom
     exact exists_etale_cover_pow_eq hnT s
 
-/-- The positive-degree power map of `𝔾_m` is locally surjective for any
+/-- The positive-degree power map of $`\mathbb{G}_m` is locally surjective for any
 topology finer than the big fppf topology. -/
 theorem isLocallySurjective_powHom_fppf {J : GrothendieckTopology Scheme.{u}}
     (hJ : fppfTopology ≤ J) (hn : n ≠ 0) :
     Presheaf.IsLocallySurjective (J.over S) (powHom S n).hom :=
   isLocallySurjective_powHom_of_cover S hJ fun _ s ↦ exists_fppf_cover_pow_eq hn s
 
-/-- **Surjectivity in the Kummer sequence.** For `n` invertible on `S` and a topology `J` on
-schemes between the étale and the fpqc topology, such as the étale topology itself, the `n`-th
-power map `𝔾_m ⟶ 𝔾_m`, regarded as a map of sheaves on the site `Over S` for `J`, is an
-epimorphism. -/
+/-- *Surjectivity in the Kummer sequence.* For {lean}`n` invertible on {lean}`S` and a topology
+{lean}`J` on schemes between the étale and the fpqc topology, such as the étale topology itself, the
+{lean}`n`-th power map $`\mathbb{G}_m \longrightarrow \mathbb{G}_m`, regarded as a map of sheaves on
+the site {lean}`Over S` for {lean}`J`, is an epimorphism. -/
 @[stacks 03PL]
 theorem epi_sheafPushforwardContinuous_map_powHom {J : GrothendieckTopology Scheme.{u}}
     [(𝟭 (Over S)).IsContinuous (J.over S) (fpqcTopology.over S)]
@@ -220,10 +235,11 @@ section KummerSequence
 variable (J : GrothendieckTopology Scheme.{u})
   [(𝟭 (Over S)).IsContinuous (J.over S) (fpqcTopology.over S)] (n : ℕ)
 
-/-- **The Kummer sequence** `0 → μ_n → 𝔾_m → 𝔾_m → 0` of `S`, whose second map is the `n`-th
-power map, as a complex of sheaves of abelian groups on the site `Over S` for a topology `J` on
-schemes coarser than the fpqc topology, such as the étale topology. It is short exact when `n` is
-invertible on `S` and `J` is finer than the étale topology (`kummerSequence_shortExact`). -/
+/-- *The Kummer sequence* $`0 \to \mu_n \to \mathbb{G}_m \to \mathbb{G}_m \to 0` of {lean}`S`, whose
+second map is the {lean}`n`-th power map, as a complex of sheaves of abelian groups on the site
+{lean}`Over S` for a topology {lean}`J` on schemes coarser than the fpqc topology, such as the étale
+topology. It is short exact when {lean}`n` is invertible on {lean}`S` and {lean}`J` is finer than
+the étale topology ({forward}`kummerSequence_shortExact`). -/
 @[expose]
 noncomputable def kummerSequence : ShortComplex (Sheaf (J.over S) AddCommGrpCat.{u}) :=
   (ShortComplex.mk (muToGm S n) (powHom S n) (muToGm_comp_powHom S n)).map
@@ -259,10 +275,10 @@ lemma kummerSequence_g : (kummerSequence S J n).g =
       (fpqcTopology.over S)).map (powHom S n) :=
   (rfl)
 
-/-- **The Kummer sequence is exact.** For `n` invertible on `S` and a topology `J` on schemes
-between the étale and the fpqc topology, such as the étale topology itself, the Kummer sequence
-`0 → μ_n → 𝔾_m → 𝔾_m → 0` is a short exact sequence of sheaves of abelian groups on the site
-`Over S` for `J`. -/
+/-- *The Kummer sequence is exact.* For {lean}`n` invertible on {lean}`S` and a topology {lean}`J`
+on schemes between the étale and the fpqc topology, such as the étale topology itself, the Kummer
+sequence $`0 \to \mu_n \to \mathbb{G}_m \to \mathbb{G}_m \to 0` is a short exact sequence of sheaves
+of abelian groups on the site {lean}`Over S` for {lean}`J`. -/
 @[stacks 03PL]
 theorem kummerSequence_shortExact (hJ : etaleTopology ≤ J) (hn : IsUnit (n : Γ(S, ⊤))) :
     (kummerSequence S J n).ShortExact := by
@@ -270,7 +286,7 @@ theorem kummerSequence_shortExact (hJ : etaleTopology ≤ J) (hn : IsUnit (n : �
   -- The kernel fork of `kummerSequence` is the image of the kernel fork of `μ_n` on the fpqc site.
   exact ShortComplex.shortExact_of_isLocallySurjective (isLimitMuKernelForkMap S J n)
 
-/-- **The fppf Kummer sequence is exact** for every positive exponent and every
+/-- *The fppf Kummer sequence is exact* for every positive exponent and every
 finer topology admitting restriction of the fpqc sheaves. This includes exponents
 divisible by a residue characteristic. -/
 @[stacks 040N]
@@ -283,8 +299,9 @@ theorem kummerSequence_fppf_shortExact (hJ : fppfTopology ≤ J) (hn : n ≠ 0) 
 variable {S} {T : Scheme.{u}} (f : T ⟶ S)
   [(𝟭 (Over T)).IsContinuous (J.over T) (fpqcTopology.over T)]
 
-/-- The Kummer complex `μ_n ⟶ 𝔾_m ⟶ 𝔾_m` on the big fpqc site of `S` restricts, along
-`f : T ⟶ S`, to the Kummer complex on the big fpqc site of `T`. -/
+/-- The Kummer complex $`\mu_n \longrightarrow \mathbb{G}_m \longrightarrow \mathbb{G}_m` on the big
+fpqc site of {lean}`S` restricts, along $`f : T \longrightarrow S`, to the Kummer complex on the big
+fpqc site of {lean}`T`. -/
 private noncomputable def fpqcKummerOverMapPullbackIso :
     (ShortComplex.mk (muToGm S n) (powHom S n) (muToGm_comp_powHom S n)).map
         (fpqcTopology.overMapPullback AddCommGrpCat.{u} f) ≅
@@ -292,9 +309,10 @@ private noncomputable def fpqcKummerOverMapPullbackIso :
   ShortComplex.isoMk (muOverMapPullbackIso f n) (GmOverMapPullbackIso f) (GmOverMapPullbackIso f)
     (muOverMapPullbackIso_hom_comp_muToGm f n) (GmOverMapPullbackIso_hom_comp_powHom f n)
 
-/-- **The Kummer sequence restricts to the Kummer sequence.** For a morphism `f : T ⟶ S`, the
-restriction of the Kummer sequence of `S` along `f`, from the site `Over S` to the site `Over T`
-(the slice of `Over S` at `T`), is the Kummer sequence of `T`. -/
+/-- *The Kummer sequence restricts to the Kummer sequence.* For a morphism
+$`f : T \longrightarrow S`, the restriction of the Kummer sequence of {lean}`S` along {lean}`f`,
+from the site {lean}`Over S` to the site {lean}`Over T` (the slice of {lean}`Over S` at {lean}`T`),
+is the Kummer sequence of {lean}`T`. -/
 noncomputable def kummerSequenceOverMapPullbackIso :
     (kummerSequence S J n).map (J.overMapPullback AddCommGrpCat.{u} f) ≅
       kummerSequence T J n :=
@@ -383,10 +401,10 @@ lemma kummerSequenceOverMapPullbackIso_inv_τ₃ :
     Functor.comp_obj]
   exact Category.comp_id _
 
-/-- **The restricted Kummer sequence is exact.** For a morphism `f : T ⟶ S`, a natural number `n`
-invertible on `T` (for instance, invertible on `S`) and a topology `J` on schemes between the
-étale and the fpqc topology, the restriction of the Kummer sequence of `S` along `f` to the site
-`Over T` is short exact. -/
+/-- *The restricted Kummer sequence is exact.* For a morphism $`f : T \longrightarrow S`, a natural
+number {lean}`n` invertible on {lean}`T` (for instance, invertible on {lean}`S`) and a topology
+{lean}`J` on schemes between the étale and the fpqc topology, the restriction of the Kummer sequence
+of {lean}`S` along {lean}`f` to the site {lean}`Over T` is short exact. -/
 theorem kummerSequence_map_overMapPullback_shortExact (hJ : etaleTopology ≤ J)
     (hn : IsUnit (n : Γ(T, ⊤))) :
     ((kummerSequence S J n).map (J.overMapPullback AddCommGrpCat.{u} f)).ShortExact :=

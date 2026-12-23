@@ -9,36 +9,41 @@ public import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme
 public import Mathlib.AlgebraicGeometry.Properties
 public import Mathlib.RingTheory.KrullDimension.Basic
 import TauCeti.Topology.KrullDimension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Krull dimension of `Proj`
+# The Krull dimension of $`\operatorname{Proj}`
 
-For an `ℕ`-graded commutative ring `A`, the projective spectrum `Proj A` has Krull dimension at
-most `dim A - 1`: `topologicalKrullDim (Proj 𝒜) + 1 ≤ ringKrullDim A`.
+For an $`\mathbb{N}`-graded commutative ring $`A`, the projective spectrum $`\operatorname{Proj} A`
+has Krull dimension at most $`\dim A - 1`:
+$`\operatorname{topologicalKrullDim}(\operatorname{Proj} \mathcal{A}) + 1 \le \operatorname{ringKrullDim}(A)`.
 
-A point of `Proj A` is a relevant homogeneous prime `p`, one not containing the irrelevant ideal
-`A₊`. Its generizations in `Proj A` are smaller relevant homogeneous primes, so a chain of
-generizations of length `n` is a chain of primes of `A` of length `n` ending in `p`. The ideal
-`p + A₊` is proper, because its degree-zero part is the degree-zero part of `p`, and it strictly
-contains `p`. A maximal ideal containing it extends the chain by one step.
+A point of $`\operatorname{Proj} A` is a relevant homogeneous prime $`p`, one not containing the
+irrelevant ideal $`A_+`. Its generizations in $`\operatorname{Proj} A` are smaller relevant
+homogeneous primes, so a chain of generizations of length $`n` is a chain of primes of $`A` of
+length $`n` ending in $`p`. The ideal $`p + A_+` is proper, because its degree-zero part is the
+degree-zero part of $`p`, and it strictly contains $`p`. A maximal ideal containing it extends the
+chain by one step.
 
-For the projective space of lines in a vector space `V` of dimension `n` over a field, `A` is a
-polynomial ring in `n` variables and the bound says that this projective space has dimension at
-most `n - 1`. This is the ambient bound used to recognize dense orbits in projective spaces by
+For the projective space of lines in a vector space $`V` of dimension $`n` over a field, $`A` is a
+polynomial ring in $`n` variables and the bound says that this projective space has dimension at
+most $`n - 1`. This is the ambient bound used to recognize dense orbits in projective spaces by
 their dimension.
 
 ## Main results
 
-* `ProjectiveSpectrum.sup_irrelevant_ne_top`: a relevant homogeneous prime and the irrelevant
-  ideal generate a proper ideal.
-* `AlgebraicGeometry.Proj.coheight_add_one_le_ringKrullDim`: the codimension of a point of
-  `Proj A` is less than `dim A`.
-* `AlgebraicGeometry.Proj.topologicalKrullDim_add_one_le_ringKrullDim`:
-  `topologicalKrullDim (Proj 𝒜) + 1 ≤ ringKrullDim A`.
+* {forward}`ProjectiveSpectrum.sup_irrelevant_ne_top`: a relevant homogeneous prime and the
+  irrelevant ideal generate a proper ideal.
+* {forward}`AlgebraicGeometry.Proj.coheight_add_one_le_ringKrullDim`: the codimension of a point of
+  $`\operatorname{Proj} A` is less than $`\dim A`.
+* {forward}`AlgebraicGeometry.Proj.topologicalKrullDim_add_one_le_ringKrullDim`:
+  $`\operatorname{topologicalKrullDim}(\operatorname{Proj} \mathcal{A}) + 1 \le \operatorname{ringKrullDim}(A)`.
 
 ## References
 
-* Stacks Project, Tag 00JS (Krull dimension) and Tag 00JM (`Proj` of a graded ring).
+* Stacks Project, Tag 00JS (Krull dimension) and Tag 00JM ($`\operatorname{Proj}` of a graded ring).
 -/
 
 public section
@@ -72,9 +77,9 @@ end ProjectiveSpectrum
 
 namespace AlgebraicGeometry.Proj
 
-/-- The codimension of a point of `Proj A`, for the specialization order, is less than the Krull
-dimension of `A`: a chain of generizations of the point is a chain of primes of `A`, which a
-maximal ideal containing the irrelevant ideal extends by one step. -/
+/-- The codimension of a point of $`\operatorname{Proj} A`, for the specialization order, is less
+than the Krull dimension of {lean}`A`: a chain of generizations of the point is a chain of primes of
+{lean}`A`, which a maximal ideal containing the irrelevant ideal extends by one step. -/
 theorem coheight_add_one_le_ringKrullDim (x : Proj 𝒜) :
     (coheight x : WithBot ℕ∞) + 1 ≤ ringKrullDim A := by
   let f : Proj 𝒜 → (PrimeSpectrum A)ᵒᵈ := fun y ↦
@@ -106,8 +111,8 @@ theorem coheight_add_one_le_ringKrullDim (x : Proj 𝒜) :
         exact_mod_cast height_add_one_le hlt
     _ ≤ ringKrullDim A := height_le_krullDim _
 
-/-- **The Krull dimension of `Proj`.** The projective spectrum of an `ℕ`-graded commutative ring
-`A` has Krull dimension at most `dim A - 1`. -/
+/-- *The Krull dimension of {name}`Proj`.* The projective spectrum of an $`\mathbb{N}`-graded
+commutative ring {lean}`A` has Krull dimension at most $`\dim A - 1`. -/
 theorem topologicalKrullDim_add_one_le_ringKrullDim :
     topologicalKrullDim (Proj 𝒜) + 1 ≤ ringKrullDim A := by
   rw [TauCeti.topologicalKrullDim_eq_iSup_coheight]

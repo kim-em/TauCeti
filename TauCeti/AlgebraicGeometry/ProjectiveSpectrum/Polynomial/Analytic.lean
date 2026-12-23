@@ -11,6 +11,8 @@ public import Mathlib.RingTheory.MvPolynomial.Homogeneous
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Topology.Connected.Clopen
 
+set_option doc.verso true
+
 /-!
 # Zariski closure of an analytic projective image
 
@@ -42,8 +44,8 @@ variable {R σ X Y G : Type*} [CommRing R] [TopologicalSpace X] [TopologicalSpac
 variable (𝕜 E B) in
 /-- Each source point admits a chart and analytic coordinate germs representing the map
 there. A tuple represents a projective point when the homogeneous forms vanishing on
-the tuple are exactly those in the point's homogeneous prime. The coefficient ring `R`
-may differ from the analytic field `𝕜` and the ring `B` of coordinate values. -/
+the tuple are exactly those in the point's homogeneous prime. The coefficient ring {lean}`R`
+may differ from the analytic field {lean}`𝕜` and the ring {lean}`B` of coordinate values. -/
 def HasAnalyticCoordinates (Φ : X → ProjectiveSpectrum (homogeneousSubmodule σ R)) : Prop :=
   ∀ x, ∃ (e : OpenPartialHomeomorph X E) (v : E → σ → B), x ∈ e.source ∧
     (∀ i, AnalyticAt 𝕜 (v · i) (e x)) ∧ ∀ᶠ z in 𝓝 (e x),

@@ -10,25 +10,31 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import TauCeti.AlgebraicGeometry.Sites.Big.StructureSheaf
 public import TauCeti.CategoryTheory.Sites.AbelianSheafToGrpSheaf
 public import TauCeti.CategoryTheory.Sites.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative group as a sheaf of groups on a big site
 
-The abelian sheaf `AlgebraicGeometry.Scheme.Gm S`, the multiplicative group `T ↦ Γ(T, 𝒪_T)ˣ` on
-the big fpqc site of a scheme `S`, is a sheaf for every topology `J` coarser than the fpqc
-topology. This file records it as a sheaf of groups on the big `J`-site, the form in which it acts
-on torsors (`CategoryTheory.Sheaf.Torsor`), and identifies its sections over an `S`-scheme `T`
-with the units of `Γ(T, 𝒪_T)`, the restriction maps being the maps of units induced by pullback
-of functions.
+The abelian sheaf {forward_lean}`AlgebraicGeometry.Scheme.Gm S`, the multiplicative group
+$`T \mapsto \Gamma(T, \mathcal{O}_T)^x` on the big fpqc site of a scheme $`S`, is a sheaf for every
+topology $`J` coarser than the fpqc topology. This file records it as a sheaf of groups on the big
+$`J`-site, the form in which it acts on torsors
+({name (scope := "TauCeti.CategoryTheory.Sites.NonabelianCohomology.Torsor.Basic")}`CategoryTheory.Sheaf.Torsor`),
+and identifies its sections over an $`S`-scheme $`T` with the units of $`\Gamma(T, \mathcal{O}_T)`,
+the restriction maps being the maps of units induced by pullback of functions.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.isSheaf_Gm_of_le`: `𝔾_m` is a sheaf for every topology coarser than
-  the fpqc topology.
-* `AlgebraicGeometry.Scheme.GmGrp S J hJ`: `𝔾_m` as a sheaf of groups on the big `J`-site of `S`.
-* `AlgebraicGeometry.Scheme.GmGrpObjEquiv`: its sections over `T` are the units of `Γ(T, 𝒪_T)`.
-* `AlgebraicGeometry.Scheme.GmULift`: the multiplicative group as an abelian sheaf with coefficients
-  in the object universe of the big site.
+* {forward}`AlgebraicGeometry.Scheme.isSheaf_Gm_of_le`: $`\mathbb{G}_m` is a sheaf for every
+  topology coarser than the fpqc topology.
+* {forward}`AlgebraicGeometry.Scheme.GmGrp` applied to $`S`, $`J` and $`hJ`: $`\mathbb{G}_m` as a
+  sheaf of groups on the big $`J`-site of $`S`.
+* {forward}`AlgebraicGeometry.Scheme.GmGrpObjEquiv`: its sections over $`T` are the units of
+  $`\Gamma(T, \mathcal{O}_T)`.
+* {forward}`AlgebraicGeometry.Scheme.GmULift`: the multiplicative group as an abelian sheaf with
+  coefficients in the object universe of the big site.
 -/
 
 public section
@@ -41,14 +47,14 @@ namespace AlgebraicGeometry.Scheme
 
 variable (S : Scheme.{u}) {J : GrothendieckTopology Scheme.{u}}
 
-/-- The abelian sheaf `𝔾_m : T ↦ Γ(T, 𝒪_T)ˣ` on the big fpqc site of `S` is a sheaf for every
-topology coarser than the fpqc topology. -/
+/-- The abelian sheaf $`\mathbb{G}_m : T \mapsto \Gamma(T, \mathcal{O}_T)^x` on the big fpqc site of
+{lean}`S` is a sheaf for every topology coarser than the fpqc topology. -/
 lemma isSheaf_Gm_of_le (hJ : J ≤ fpqcTopology) : Presheaf.IsSheaf (J.over S) (Gm S).obj :=
   fun E ↦ Presieve.isSheaf_of_le _ (GrothendieckTopology.over_mono hJ S) ((Gm S).property E)
 
 variable (J) in
-/-- The multiplicative group `𝔾_m : T ↦ Γ(T, 𝒪_T)ˣ` as a sheaf of groups on the big site of `S`
-for a topology `J` coarser than the fpqc topology. -/
+/-- The multiplicative group $`\mathbb{G}_m : T \mapsto \Gamma(T, \mathcal{O}_T)^x` as a sheaf of
+groups on the big site of {lean}`S` for a topology {lean}`J` coarser than the fpqc topology. -/
 -- An abbreviation, so that statements about its sections see the sheaf of groups underlying the
 -- abelian sheaf `Gm S` (`GmGrpObjEquiv`).
 noncomputable abbrev GmGrp (hJ : J ≤ fpqcTopology) : Sheaf (J.over S) GrpCat.{u} :=
@@ -56,7 +62,8 @@ noncomputable abbrev GmGrp (hJ : J ≤ fpqcTopology) : Sheaf (J.over S) GrpCat.{
 
 variable {S} {hJ : J ≤ fpqcTopology}
 
-/-- The sections of `𝔾_m` over an `S`-scheme `T` are the units of `Γ(T, 𝒪_T)`. -/
+/-- The sections of $`\mathbb{G}_m` over an {lean}`S`-scheme {lean}`T` are the units of
+$`\Gamma(T, \mathcal{O}_T)`. -/
 noncomputable def GmGrpObjEquiv (T : Over S) : Γ(T.left, ⊤)ˣ ≃* (GmGrp S J hJ).obj.obj (op T) :=
   (MulEquiv.multiplicativeAdditive _).symm.trans
     (abelianSheafToGrpSheafObjEquiv ⟨(Gm S).obj, isSheaf_Gm_of_le S hJ⟩ (op T))
@@ -67,14 +74,15 @@ theorem GmGrpObjEquiv_apply (T : Over S) (r : Γ(T.left, ⊤)ˣ) :
       abelianSheafToGrpSheafObjEquiv ⟨(Gm S).obj, isSheaf_Gm_of_le S hJ⟩ (op T)
         (.ofAdd (.ofMul r)) := (rfl)
 
-/-- The restriction maps of `𝔾_m` are the maps of units induced by pullback of functions. -/
+/-- The restriction maps of $`\mathbb{G}_m` are the maps of units induced by pullback of functions.
+-/
 @[simp]
 lemma GmGrp_map_GmGrpObjEquiv {T T' : Over S} (f : T ⟶ T') (a : Γ(T'.left, ⊤)ˣ) :
     (GmGrp S J hJ).obj.map f.op (GmGrpObjEquiv T' a) =
       GmGrpObjEquiv T (Units.map f.left.appTop.hom a) :=
   abelianSheafToGrpSheaf_map_abelianSheafToGrpSheafObjEquiv _ _ _
 
-/-- The multiplicative group on the big `J`-site, with coefficients in the object universe. -/
+/-- The multiplicative group on the big {lean}`J`-site, with coefficients in the object universe. -/
 noncomputable def GmULift (S : Scheme.{u}) (J : GrothendieckTopology Scheme.{u})
     (hJ : J ≤ fpqcTopology) : Sheaf (J.over S) AddCommGrpCat.{u + 1} :=
   (sheafCompose _ AddCommGrpCat.uliftFunctor.{u + 1}).obj

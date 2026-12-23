@@ -6,17 +6,23 @@ Authors: Richard Eager, The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Scheme.AffinePoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing pullbacks from lifts of an affine family
 
-Let `y : Spec A ⟶ Y` be a family and `f : X ⟶ Y` a morphism. Suppose a scheme `P` over
-`Spec A` classifies the lifts of `y` through `f` on all test algebras, naturally in the
-test algebra; such a classification is an `AffineLiftEquiv P f y`. Then
-`AffineLiftEquiv.lift` sends parameters to their lifts, and
-`AffineLiftEquiv.isPullback_lift` gives the universal property over arbitrary test schemes.
+Let $`y : \operatorname{Spec} A \longrightarrow Y` be a family and $`f : X \longrightarrow Y` a
+morphism. Suppose a scheme $`P` over $`\operatorname{Spec} A` classifies the lifts of $`y` through
+$`f` on all test algebras, naturally in the test algebra; such a classification is an
+{forward (full := TauCeti.AlgebraicGeometry.AffineLiftEquiv)}`AffineLiftEquiv` for $`P`, $`f` and
+$`y`. Then {forward (full := TauCeti.AlgebraicGeometry.AffineLiftEquiv.lift)}`AffineLiftEquiv.lift`
+sends parameters to their lifts, and
+{forward (full := TauCeti.AlgebraicGeometry.AffineLiftEquiv.isPullback_lift)}`AffineLiftEquiv.isPullback_lift`
+gives the universal property over arbitrary test schemes.
 
-Adapted from Richard Eager's `Grassmannians.Refinement.Family`.
+Adapted from Richard Eager's Grassmannians.Refinement.Family module.
 -/
 
 public section
@@ -29,8 +35,8 @@ universe u
 
 variable {A : Type u} [CommRing A] {X Y : Scheme.{u}}
 
-/-- A classification of lifts of `y` through `f` by the affine points of `P` over `Spec A`.
-Naturality is required only for the forward maps. -/
+/-- A classification of lifts of {lean}`y` through {lean}`f` by the affine points of {lean}`P` over
+$`\operatorname{Spec} A`. Naturality is required only for the forward maps. -/
 structure AffineLiftEquiv (P : Over (Spec (.of A))) (f : X ⟶ Y) (y : Spec (.of A) ⟶ Y) where
   /-- Parameters correspond to lifts over every test algebra, including nonreduced ones. -/
   equiv (B : Type u) [CommRing B] [Algebra A B] :
@@ -61,8 +67,8 @@ theorem comp_lift {B : Type u} [CommRing B] [Algebra A B]
     b.left ≫ E.lift = (E.equiv B b).val := by
   rw [lift, Scheme.comp_homOfAffinePointsOver _ _ _ _ (Over.w b), Over.homMk_eta]
 
-/-- Evaluating the universal lift at a point `b : Spec B ⟶ P.left` over `Spec A` recovers the
-lift classified by `b`. -/
+/-- Evaluating the universal lift at a point {lean}`(b : Spec (.of B) ⟶ P.left)` over
+$`\operatorname{Spec} A` recovers the lift classified by {lean}`b`. -/
 @[reassoc]
 theorem comp_lift_of_comp_hom_eq {B : Type u} [CommRing B] [Algebra A B]
     (b : Spec (.of B) ⟶ P.left) (hb : b ≫ P.hom = Spec.algebraMap A B) :

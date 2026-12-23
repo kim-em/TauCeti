@@ -13,100 +13,124 @@ public import Mathlib.FieldTheory.IsSepClosed
 public import TauCeti.AlgebraicGeometry.ResidueDegree
 import TauCeti.FieldTheory.IntermediateField.Adjoin.EqTop
 import TauCeti.FieldTheory.IsSepClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Residue fields of schemes and their behaviour under base change
 
-This file records how the condition `(N : κ(x)) ≠ 0`, that a natural number `N` is invertible in
-the residue field at a point `x`, carries over between schemes. It is the form in which "`N` is
-invertible on the base" enters the theory of level structures on elliptic curves.
+This file records how the condition $`(N : \kappa(x)) \ne 0`, that a natural number $`N` is
+invertible in the residue field at a point $`x`, carries over between schemes. It is the form in
+which "$`N` is invertible on the base" enters the theory of level structures on elliptic curves.
 
-It also provides the geometric point `Spec κ(x)ᵃˡᵍ ⟶ X` over a point `x`, through which such
-conditions are checked after base change to an algebraically closed field, and computes the
-canonical morphism `Spec κ(x) ⟶ X` on the opens containing `x`. On affine schemes,
-the values of the coordinate ring generate each residue field, so algebra generators
-give residue-field generators even after restricting the source to an open subscheme.
+It also provides the geometric point $`\operatorname{Spec} \kappa(x)^{alg} \longrightarrow X` over a
+point $`x`, through which such conditions are checked after base change to an algebraically closed
+field, and computes the canonical morphism $`\operatorname{Spec} \kappa(x) \longrightarrow X` on the
+opens containing $`x`. On affine schemes, the values of the coordinate ring generate each residue
+field, so algebra generators give residue-field generators even after restricting the source to an
+open subscheme.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.fromSpecAlgebraicClosure X x`: the morphism `Spec κ(x)ᵃˡᵍ ⟶ X` from
-  the spectrum of an algebraic closure of the residue field at `x`, whose image is `{x}`.
+* {forward_lean}`AlgebraicGeometry.Scheme.fromSpecAlgebraicClosure X x`: the morphism
+  $`\operatorname{Spec} \kappa(x)^{alg} \longrightarrow X` from the spectrum of an algebraic closure
+  of the residue field at $`x`, whose image is $`\{x\}`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.natCast_residueField_ne_zero_iff`: `N` is invertible in the
-  residue field at `x` iff it is invertible in the residue field at `f x`, for any morphism `f`.
-* `AlgebraicGeometry.Spec.natCast_residueField_ne_zero_iff`: `N` is invertible in the residue field
-  of `Spec K` at any point iff it is invertible in the field `K`.
-* `AlgebraicGeometry.Scheme.intCast_residueField_ne_zero_of_isUnit`: an integer invertible on `X`
-  is nonzero in every residue field of `X`.
-* `AlgebraicGeometry.Spec.isSepClosed_residueField`: the residue field of the spectrum of a
+* {forward}`AlgebraicGeometry.Scheme.Hom.natCast_residueField_ne_zero_iff`: $`N` is invertible in
+  the residue field at $`x` iff it is invertible in the residue field at $`f(x)`, for any morphism
+  $`f`.
+* {forward}`AlgebraicGeometry.Spec.natCast_residueField_ne_zero_iff`: $`N` is invertible in the
+  residue field of $`\operatorname{Spec} K` at any point iff it is invertible in the field $`K`.
+* {forward}`AlgebraicGeometry.Scheme.intCast_residueField_ne_zero_of_isUnit`: an integer invertible
+  on $`X` is nonzero in every residue field of $`X`.
+* {forward}`AlgebraicGeometry.Spec.isSepClosed_residueField`: the residue field of the spectrum of a
   separably closed field is separably closed.
-* `AlgebraicGeometry.Spec.exists_algebra_residueField`: the residue field of `Spec k` is a finite
-  `k`-algebra whose spectrum maps to `Spec k` by the canonical morphism.
-* `AlgebraicGeometry.Scheme.Hom.exists_comp_eq_specMap_comp_of_surjective`: a geometric point lifts
-  along a surjective morphism after an extension of algebraically closed fields.
-* `AlgebraicGeometry.Scheme.eq_of_SpecMap_comp_fromSpecResidueField`: maps out of `κ(x)` are
-  determined by their spectra composed with `Spec κ(x) ⟶ X`, since this morphism is a monomorphism.
-* `AlgebraicGeometry.Scheme.fromSpecResidueField_closedPoint_mem`: the closed point of
-  `Spec κ(x)` lies over every open containing `x`.
-* `AlgebraicGeometry.Scheme.fromSpecResidueField_preimage_eq_top`: the inverse image of an open
-  containing `x` under `Spec κ(x) ⟶ X` is everything.
-* `AlgebraicGeometry.Scheme.fromSpecResidueField_appLE`: on an open containing `x`, the morphism
-  `Spec κ(x) ⟶ X` sends a function to its value at `x`.
-* `AlgebraicGeometry.Scheme.residueFieldSectionsIso`: for an open `V` containing `x`, the functions
-  on the inverse image of `V` in `Spec κ(x)` are `κ(x)`, and `Spec κ(x) ⟶ X` acts on sections over
-  `V` by evaluation at `x` (`Scheme.fromSpecResidueField_app_residueFieldSectionsIso_hom`).
-* `RingHom.isIso_SpecMap_residueFieldMap_iff`: for a ring map `φ : R →+* S` and a prime
-  `x` of `S`, the residue field map of `Spec S ⟶ Spec R` at `x` is an isomorphism iff the map of
-  residue fields `κ(φ⁻¹ x) → κ(x)` is bijective. This translates conditions on residue fields
-  between schemes and rings, for instance for étale neighbourhoods built from algebras. For a
-  homomorphism of fields `φ : k →+* K` it is an isomorphism iff `φ` is surjective
-  (`RingHom.isIso_SpecMap_residueFieldMap_iff_surjective`).
-* `AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_lift`: a lift along `f` of a morphism
-  `Spec A ⟶ X` from a local ring, inducing an isomorphism of residue fields, sends the closed point
-  to a preimage of `x` at which `f` induces an isomorphism of residue fields.
-* `AlgebraicGeometry.Scheme.Spec.closure_range_Γevaluation_eq_top`: affine coordinate values
-  generate the residue field.
-* `AlgebraicGeometry.Scheme.Hom.Γevaluation_naturality_of_Spec`: affine coordinate values
+* {forward}`AlgebraicGeometry.Spec.exists_algebra_residueField`: the residue field of
+  $`\operatorname{Spec} k` is a finite $`k`-algebra whose spectrum maps to $`\operatorname{Spec} k`
+  by the canonical morphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_comp_eq_specMap_comp_of_surjective`: a geometric
+  point lifts along a surjective morphism after an extension of algebraically closed fields.
+* {forward}`AlgebraicGeometry.Scheme.eq_of_SpecMap_comp_fromSpecResidueField`: maps out of
+  $`\kappa(x)` are determined by their spectra composed with
+  $`\operatorname{Spec} \kappa(x) \longrightarrow X`, since this morphism is a monomorphism.
+* {forward}`AlgebraicGeometry.Scheme.fromSpecResidueField_closedPoint_mem`: the closed point of
+  $`\operatorname{Spec} \kappa(x)` lies over every open containing $`x`.
+* {forward}`AlgebraicGeometry.Scheme.fromSpecResidueField_preimage_eq_top`: the inverse image of an
+  open containing $`x` under $`\operatorname{Spec} \kappa(x) \longrightarrow X` is everything.
+* {forward}`AlgebraicGeometry.Scheme.fromSpecResidueField_appLE`: on an open containing $`x`, the
+  morphism $`\operatorname{Spec} \kappa(x) \longrightarrow X` sends a function to its value at $`x`.
+* {forward}`AlgebraicGeometry.Scheme.residueFieldSectionsIso`: for an open $`V` containing $`x`, the
+  functions on the inverse image of $`V` in $`\operatorname{Spec} \kappa(x)` are $`\kappa(x)`, and
+  $`\operatorname{Spec} \kappa(x) \longrightarrow X` acts on sections over $`V` by evaluation at
+  $`x`
+  ({forward (full := AlgebraicGeometry.Scheme.fromSpecResidueField_app_residueFieldSectionsIso_hom)}`Scheme.fromSpecResidueField_app_residueFieldSectionsIso_hom`).
+* {forward}`RingHom.isIso_SpecMap_residueFieldMap_iff`: for a ring map $`\varphi` from $`R` to $`S`
+  and a prime $`x` of $`S`, the residue field map of
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` at $`x` is an isomorphism iff the
+  map of residue fields $`\kappa(\varphi^{-1} x) \to \kappa(x)` is bijective. This translates
+  conditions on residue fields between schemes and rings, for instance for étale neighbourhoods
+  built from algebras. For a homomorphism of fields $`\varphi` from $`k` to $`K` it is an
+  isomorphism iff $`\varphi` is surjective
+  ({forward}`RingHom.isIso_SpecMap_residueFieldMap_iff_surjective`).
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_lift`: a lift along $`f` of a
+  morphism $`\operatorname{Spec} A \longrightarrow X` from a local ring, inducing an isomorphism of
+  residue fields, sends the closed point to a preimage of $`x` at which $`f` induces an isomorphism
+  of residue fields.
+* {forward}`AlgebraicGeometry.Scheme.Spec.closure_range_Γevaluation_eq_top`: affine coordinate
+  values generate the residue field.
+* {forward}`AlgebraicGeometry.Scheme.Hom.Γevaluation_naturality_of_Spec`: affine coordinate values
   commute with the induced maps on residue fields.
-* `AlgebraicGeometry.Scheme.Hom.ker_Γevaluation_residueFieldMap` and
-  `AlgebraicGeometry.Scheme.Hom.closure_range_Γevaluation_residueFieldMap_eq_top`: through
-  `g : Y ⟶ Spec R`, the values at `y` of the elements of `R` vanish exactly on the prime `g y`, and
-  generate `κ(y)` when `g` induces an isomorphism of residue fields at `y`.
-* `AlgebraicGeometry.Scheme.Hom.adjoin_residueField_eq_top_of_isIso_residueFieldMap`: algebra
-  generators give residue-field generators when the source morphism induces a residue-field
+* {forward}`AlgebraicGeometry.Scheme.Hom.ker_Γevaluation_residueFieldMap` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.closure_range_Γevaluation_residueFieldMap_eq_top`: through
+  $`g : Y \longrightarrow \operatorname{Spec} R`, the values at $`y` of the elements of $`R` vanish
+  exactly on the prime $`g(y)`, and generate $`\kappa(y)` when $`g` induces an isomorphism of
+  residue fields at $`y`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.adjoin_residueField_eq_top_of_isIso_residueFieldMap`:
+  algebra generators give residue-field generators when the source morphism induces a residue-field
   isomorphism.
-* `AlgebraicGeometry.Scheme.residueField_hom_ext`: on a quasi-affine scheme, a ring map out of the
-  residue field `κ(x)` is determined by its values on global functions evaluated at `x`.
-* `AlgebraicGeometry.Scheme.toSpecΓ_apply_asIdeal`: the point of `Spec Γ(X, ⊤)` under `x` is the
-  prime ideal of global functions vanishing at `x`.
-* `AlgebraicGeometry.Spec.map_algebraMap_residueField_closedPoint`: the closed point of
-  `Spec κ(p)` lies over the prime `p` of `R`.
-* `AlgebraicGeometry.IsAffineOpen.SpecMap_evaluation_fromSpec`: the point `Spec κ(x) ⟶ X` factors
-  through an affine open around `x` by evaluation at `x`.
-* `AlgebraicGeometry.IsAffineOpen.closure_range_evaluation`: the functions on an affine open around
-  `x` generate the residue field `κ(x)` as a field.
-* `AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_comp_eq_fromSpecResidueField`: a morphism
-  through which the point `Spec κ(x) ⟶ X` factors induces an isomorphism on residue fields.
+* {forward}`AlgebraicGeometry.Scheme.residueField_hom_ext`: on a quasi-affine scheme, a ring map out
+  of the residue field $`\kappa(x)` is determined by its values on global functions evaluated at
+  $`x`.
+* {forward}`AlgebraicGeometry.Scheme.toSpecΓ_apply_asIdeal`: the point of
+  $`\operatorname{Spec} \Gamma(X, \top)` under $`x` is the prime ideal of global functions vanishing
+  at $`x`.
+* {forward}`AlgebraicGeometry.Spec.map_algebraMap_residueField_closedPoint`: the closed point of
+  $`\operatorname{Spec} \kappa(p)` lies over the prime $`p` of $`R`.
+* {forward}`AlgebraicGeometry.IsAffineOpen.SpecMap_evaluation_fromSpec`: the point
+  $`\operatorname{Spec} \kappa(x) \longrightarrow X` factors through an affine open around $`x` by
+  evaluation at $`x`.
+* {forward}`AlgebraicGeometry.IsAffineOpen.closure_range_evaluation`: the functions on an affine
+  open around $`x` generate the residue field $`\kappa(x)` as a field.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIso_residueFieldMap_of_comp_eq_fromSpecResidueField`: a
+  morphism through which the point $`\operatorname{Spec} \kappa(x) \longrightarrow X` factors
+  induces an isomorphism on residue fields.
 
-The residue field map `f.residueFieldMap x` has source `κ(f x)`. When `f x` is known to equal a
-point `y` only propositionally, for instance when `f` is an automorphism fixing `x`, it is
-composed with `Scheme.residueFieldCongr` to give a map `κ(y) ⟶ κ(x)`. The lemmas
-`Scheme.Hom.residueFieldCongr_inv_residueFieldMap_comp` and its companions compute such composites
-without the casts that a direct rewrite of `f x` to `y` would produce.
+The residue field map {name (full := AlgebraicGeometry.Scheme.Hom.residueFieldMap)}`residueFieldMap`
+of $`f` at $`x` has source $`\kappa(f x)`. When $`f(x)` is known to equal a point $`y` only
+propositionally, for instance when $`f` is an automorphism fixing $`x`, it is composed with
+{name (full := AlgebraicGeometry.Scheme.residueFieldCongr)}`Scheme.residueFieldCongr` to give a map
+$`\kappa(y) \longrightarrow \kappa(x)`. The lemmas
+{forward (full := AlgebraicGeometry.Scheme.Hom.residueFieldCongr_inv_residueFieldMap_comp)}`Scheme.Hom.residueFieldCongr_inv_residueFieldMap_comp`
+and its companions compute such composites without the casts that a direct rewrite of $`f(x)` to
+$`y` would produce.
 
 A morphism surjective on stalks induces isomorphisms of residue fields. In a fibre product,
 if one of the two points has unchanged residue field over the base, the pair has a unique lift
 and the other projection preserves its residue field. These facts allow elementary étale
 neighbourhoods to be refined without splitting their distinguished points.
 
-The pullback arguments use Mathlib's `Scheme.Pullback.Triplet.tensor` description of the points
-over a pair as the spectrum of the tensor product of their residue fields.
+The pullback arguments use Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Pullback.Triplet.tensor)}`Scheme.Pullback.Triplet.tensor`
+description of the points over a pair as the spectrum of the tensor product of their residue fields.
 
 The two results on natural numbers only use that a ring homomorphism between fields, such as
-Mathlib's `Scheme.Hom.residueFieldMap` or `Scheme.Spec.residueFieldIsoOfField`, preserves natural
-number casts and is injective.
+Mathlib's {name (full := AlgebraicGeometry.Scheme.Hom.residueFieldMap)}`Scheme.Hom.residueFieldMap`
+or
+{name (full := AlgebraicGeometry.Scheme.Spec.residueFieldIsoOfField)}`Scheme.Spec.residueFieldIsoOfField`,
+preserves natural number casts and is injective.
 -/
 
 public section
@@ -117,20 +141,21 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- `N` is invertible in the residue field at `x` iff it is invertible in the residue field at
-`f x`. -/
+/-- {lean}`N` is invertible in the residue field at {lean}`x` iff it is invertible in the residue
+field at {lean}`f x`. -/
 theorem Scheme.Hom.natCast_residueField_ne_zero_iff {X Y : Scheme.{u}} (f : X ⟶ Y) {x : X}
     {N : ℕ} : (N : X.residueField x) ≠ 0 ↔ (N : Y.residueField (f x)) ≠ 0 := by
   rw [← map_natCast (f.residueFieldMap x).hom]
   exact map_ne_zero _
 
-/-- `N` is invertible in the residue field of `Spec K` iff it is invertible in the field `K`. -/
+/-- {lean}`N` is invertible in the residue field of $`\operatorname{Spec} K` iff it is invertible in
+the field {lean}`K`. -/
 theorem Spec.natCast_residueField_ne_zero_iff {K : Type u} [Field K] {N : ℕ}
     (s : Spec (.of K)) : (N : (Spec (.of K)).residueField s) ≠ 0 ↔ (N : K) ≠ 0 := by
   rw [← map_natCast (Scheme.Spec.residueFieldIsoOfField s).inv.hom]
   exact map_ne_zero _
 
-/-- An integer invertible on `X` is nonzero in every residue field of `X`. -/
+/-- An integer invertible on {lean}`X` is nonzero in every residue field of {lean}`X`. -/
 theorem Scheme.intCast_residueField_ne_zero_of_isUnit {X : Scheme.{u}} {n : ℤ}
     (hn : IsUnit (n : Γ(X, ⊤))) (x : X) : (n : X.residueField x) ≠ 0 := by
   have := hn.map (X.Γevaluation x).hom
@@ -138,15 +163,18 @@ theorem Scheme.intCast_residueField_ne_zero_of_isUnit {X : Scheme.{u}} {n : ℤ}
   exact this.ne_zero
 
 /-- The residue field of the spectrum of a separably closed field is separably closed: it is the
-field itself (`AlgebraicGeometry.Scheme.Spec.residueFieldIsoOfField`). -/
+field itself ({name}`AlgebraicGeometry.Scheme.Spec.residueFieldIsoOfField`). -/
 instance Spec.isSepClosed_residueField {K : Type u} [Field K] [IsSepClosed K]
     (s : Spec (.of K)) : IsSepClosed ((Spec (.of K)).residueField s) :=
   IsSepClosed.of_ringEquiv (Scheme.Spec.residueFieldIsoOfField s).symm.commRingCatIsoToRingEquiv
 
-/-- For a field `k` and the point `s` of `Spec k`, the residue field `κ(s)` carries a `k`-algebra
-structure under which it is finite-dimensional over `k` and the morphism `Spec κ(s) ⟶ Spec k` of
-its algebra map is the canonical morphism `Spec κ(s) ⟶ Spec k` of the residue field. This moves
-statements over `κ(s)` to statements over `k` through results about finite field extensions. -/
+/-- For a field {lean}`k` and the point {lean}`s` of $`\operatorname{Spec} k`, the residue field
+$`\kappa(s)` carries a {lean}`k`-algebra structure under which it is finite-dimensional over
+{lean}`k` and the morphism $`\operatorname{Spec} \kappa(s) \longrightarrow \operatorname{Spec} k` of
+its algebra map is the canonical morphism
+$`\operatorname{Spec} \kappa(s) \longrightarrow \operatorname{Spec} k` of the residue field. This
+moves statements over $`\kappa(s)` to statements over {lean}`k` through results about finite field
+extensions. -/
 theorem Spec.exists_algebra_residueField {k : Type u} [Field k] (s : Spec (.of k)) :
     ∃ _ : Algebra k ((Spec (.of k)).residueField s),
       FiniteDimensional k ((Spec (.of k)).residueField s) ∧
@@ -166,7 +194,7 @@ section residueFieldCongr
 variable {X Y Z : Scheme.{u}}
 
 /-- Transporting a residue class along an equality of points sends it to the residue
-of the stalk element transported by `stalkCongr`. -/
+of the stalk element transported by {name (full := TopCat.Presheaf.stalkCongr)}`stalkCongr`. -/
 theorem Scheme.residue_cast (X : Scheme) {x y : X} (h : x = y)
     (a : X.presheaf.stalk x) :
     (h ▸ IsLocalRing.residue _ a : X.residueField y) =
@@ -177,8 +205,8 @@ theorem Scheme.residue_cast (X : Scheme) {x y : X} (h : x = y)
   rfl
 
 
-/-- The residue field map of a composite, with sources identified along `f x = y` and `g y = z`,
-is the composite of the residue field maps. -/
+/-- The residue field map of a composite, with sources identified along {lean}`f x = y` and
+{lean}`g y = z`, is the composite of the residue field maps. -/
 theorem Scheme.Hom.residueFieldCongr_inv_residueFieldMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) {x : X}
     {y : Y} {z : Z} (hf : f x = y) (hg : g y = z) (hfg : (f ≫ g) x = z) :
     (Z.residueFieldCongr hfg).inv ≫ (f ≫ g).residueFieldMap x =
@@ -187,8 +215,10 @@ theorem Scheme.Hom.residueFieldCongr_inv_residueFieldMap_comp (f : X ⟶ Y) (g :
   subst hf hg
   simp
 
-/-- If `f x = y`, the map `Spec κ(x) ⟶ Spec κ(y)` induced by the transported residue field map
-commutes with the canonical morphisms to `X` and `Y` over `f`. -/
+/-- If {lean}`f x = y`, the map
+$`\operatorname{Spec} \kappa(x) \longrightarrow \operatorname{Spec} \kappa(y)` induced by the
+transported residue field map commutes with the canonical morphisms to {lean}`X` and {lean}`Y` over
+{lean}`f`. -/
 @[reassoc]
 theorem Scheme.Hom.SpecMap_residueFieldCongr_inv_residueFieldMap_fromSpecResidueField
     (f : X ⟶ Y) {x : X} {y : Y} (h : f x = y) :
@@ -197,7 +227,7 @@ theorem Scheme.Hom.SpecMap_residueFieldCongr_inv_residueFieldMap_fromSpecResidue
   subst y
   simp
 
-/-- Equal morphisms have equal residue field maps, with sources identified along `f x = y`. -/
+/-- Equal morphisms have equal residue field maps, with sources identified along {lean}`f x = y`. -/
 theorem Scheme.Hom.residueFieldCongr_inv_residueFieldMap_congr {f f' : X ⟶ Y} (e : f = f')
     {x : X} {y : Y} (h : f x = y) (h' : f' x = y) :
     (Y.residueFieldCongr h).inv ≫ f.residueFieldMap x =
@@ -205,16 +235,17 @@ theorem Scheme.Hom.residueFieldCongr_inv_residueFieldMap_congr {f f' : X ⟶ Y} 
   subst e
   rfl
 
-/-- The residue field map of the identity, with source identified along `x = x'`, is the
-identification `κ(x') ≅ κ(x)`. -/
+/-- The residue field map of the identity, with source identified along $`x = x'`, is the
+identification $`\kappa(x') \cong \kappa(x)`. -/
 theorem Scheme.residueFieldCongr_inv_residueFieldMap_id {x x' : X} (h : (𝟙 X : X ⟶ X) x = x') :
     (X.residueFieldCongr h).inv ≫ (𝟙 X : X ⟶ X).residueFieldMap x =
       (X.residueFieldCongr (h.symm : x' = x)).hom := by
   subst h
   simp
 
-/-- The residue field map at `x`, with source identified along `f x = y`, sends the value at `y`
-of a global function `a` to the value at `x` of its pullback `f^*(a)`. -/
+/-- The residue field map at {lean}`x`, with source identified along {lean}`f x = y`, sends the
+value at {lean}`y` of a global function {lean}`a` to the value at {lean}`x` of its pullback
+$`f^*(a)`. -/
 theorem Scheme.Hom.residueFieldCongr_inv_residueFieldMap_Γevaluation (f : X ⟶ Y) {x : X} {y : Y}
     (h : f x = y) (a : Γ(Y, ⊤)) :
     ((Y.residueFieldCongr h).inv ≫ f.residueFieldMap x) (Y.Γevaluation y a) =
@@ -224,8 +255,8 @@ theorem Scheme.Hom.residueFieldCongr_inv_residueFieldMap_Γevaluation (f : X ⟶
 
 end residueFieldCongr
 
-/-- The point of `Spec Γ(X, ⊤)` under `x` is the prime ideal of global functions vanishing at
-`x`. -/
+/-- The point of {lean}`Spec Γ(X, ⊤)` under {lean}`x` is the prime ideal of global functions
+vanishing at {lean}`x`. -/
 theorem Scheme.toSpecΓ_apply_asIdeal (X : Scheme.{u}) (x : X) :
     (X.toSpecΓ x).asIdeal = RingHom.ker (X.Γevaluation x).hom := by
   ext a
@@ -238,8 +269,8 @@ theorem Scheme.toSpecΓ_apply_asIdeal (X : Scheme.{u}) (x : X) :
   exact (not_not.symm.trans h.not.symm).trans
     (X.evaluation_eq_zero_iff_notMem_basicOpen x trivial a).symm
 
-/-- A ring map out of a residue field of `Spec R` is determined by its values on the elements
-of `R`. -/
+/-- A ring map out of a residue field of {lean}`Spec R` is determined by its values on the elements
+of {lean}`R`. -/
 theorem Spec.residueField_hom_ext {R : CommRingCat.{u}} {p : Spec R} {K : CommRingCat.{u}}
     {α β : (Spec R).residueField p ⟶ K}
     (h : (Spec R).Γevaluation p ≫ α = (Spec R).Γevaluation p ≫ β) : α = β := by
@@ -255,7 +286,8 @@ theorem Spec.residueField_hom_ext {R : CommRingCat.{u}} {p : Spec R} {K : CommRi
     congr($(Scheme.Spec.algebraMap_residueFieldIso_inv R p).hom a)
   simpa [e] using congr($(h').hom a)
 
-/-- The closed point of `Spec κ(p)` lies over `p` in `Spec R`. -/
+/-- The closed point of $`\operatorname{Spec} \kappa(p)` lies over {lean}`p` in
+$`\operatorname{Spec} R`. -/
 @[simp]
 theorem Spec.map_algebraMap_residueField_closedPoint {R : Type u} [CommRing R]
     (p : PrimeSpectrum R) :
@@ -266,8 +298,8 @@ theorem Spec.map_algebraMap_residueField_closedPoint {R : Type u} [CommRing R]
   -- as a point of `PrimeSpectrum κ(p)` rather than of `Spec (.of κ(p))`.
   (Spec.map_apply _ _).trans ((PrimeSpectrum.residueField_comap p).subset ⟨_, rfl⟩)
 
-/-- On a quasi-affine scheme, a ring map out of the residue field `κ(x)` is determined by its
-values on global functions evaluated at `x`. -/
+/-- On a quasi-affine scheme, a ring map out of the residue field $`\kappa(x)` is determined by its
+values on global functions evaluated at {lean}`x`. -/
 theorem Scheme.residueField_hom_ext {X : Scheme.{u}} [X.IsQuasiAffine] {x : X}
     {K : CommRingCat.{u}} {α β : X.residueField x ⟶ K}
     (h : X.Γevaluation x ≫ α = X.Γevaluation x ≫ β) : α = β := by
@@ -291,7 +323,7 @@ theorem isUnit_iff_forall_evaluation_ne_zero (X : Scheme.{u})
     exact (X.mem_basicOpen s x hx).mp
       ((X.evaluation_ne_zero_iff_mem_basicOpen x hx s).mp (hs ⟨x, hx⟩))
 
-/-- The values of the coordinates of `Spec R` at `x` generate its residue field. -/
+/-- The values of the coordinates of {lean}`Spec R` at {lean}`x` generate its residue field. -/
 @[simp↓]
 theorem Spec.closure_range_Γevaluation_eq_top (R : CommRingCat.{u}) (x : Spec R) :
     Subfield.closure (Set.range ((ΓSpecIso R).inv ≫ (Spec R).Γevaluation x)) = ⊤ := by
@@ -322,8 +354,8 @@ theorem Γevaluation_naturality_of_Spec {R S : CommRingCat.{u}} {Y : Scheme.{u}}
   simp only [ΓSpecIso_inv_naturality_assoc,
     ← Scheme.Hom.comp_appTop_assoc, hg, Scheme.Γevaluation_naturality]
 
-/-- Through `g : Y ⟶ Spec R`, the values at `y` of the elements of `R` vanish exactly on the
-prime `g y`. -/
+/-- Through {lean}`g : Y ⟶ Spec R`, the values at {lean}`y` of the elements of {lean}`R` vanish
+exactly on the prime {lean}`g y`. -/
 theorem ker_Γevaluation_residueFieldMap {R : CommRingCat.{u}} {Y : Scheme.{u}} (g : Y ⟶ Spec R)
     (y : Y) :
     RingHom.ker ((ΓSpecIso R).inv ≫ (Spec R).Γevaluation (g y) ≫ g.residueFieldMap y).hom =
@@ -340,9 +372,9 @@ theorem ker_Γevaluation_residueFieldMap {R : CommRingCat.{u}} {Y : Scheme.{u}} 
       (ConcreteCategory.bijective_of_isIso (Spec.residueFieldIso R (g y)).inv).injective]
   exact Ideal.algebraMap_residueField_eq_zero
 
-/-- Through `g : Y ⟶ Spec R` inducing an isomorphism of residue fields at `y`, the values at `y` of
-the elements of `R` generate the residue field `κ(y)`. This applies, for example, if `g` is an
-open immersion. -/
+/-- Through {lean}`g : Y ⟶ Spec R` inducing an isomorphism of residue fields at {lean}`y`, the
+values at {lean}`y` of the elements of {lean}`R` generate the residue field $`\kappa(y)`. This
+applies, for example, if {lean}`g` is an open immersion. -/
 theorem closure_range_Γevaluation_residueFieldMap_eq_top {R : CommRingCat.{u}} {Y : Scheme.{u}}
     (g : Y ⟶ Spec R) (y : Y) [IsIso (g.residueFieldMap y)] :
     Subfield.closure
@@ -353,9 +385,10 @@ theorem closure_range_Γevaluation_residueFieldMap_eq_top {R : CommRingCat.{u}} 
   exact RingHom.fieldRange_eq_top_iff.mpr
     (ConcreteCategory.bijective_of_isIso (g.residueFieldMap y)).surjective
 
-/-- The values of algebra generators of `B` over `A` generate the residue field at `y` over
-that at its image in `Spec A`, provided `g : Y ⟶ Spec B` identifies the residue fields at
-`y` and `g y`. This applies, for example, if `g` is an open immersion. -/
+/-- The values of algebra generators of {lean}`B` over {lean}`A` generate the residue field at
+{lean}`y` over that at its image in $`\operatorname{Spec} A`, provided
+$`g : Y \longrightarrow \operatorname{Spec} B` identifies the residue fields at {lean}`y` and
+{lean}`g y`. This applies, for example, if {lean}`g` is an open immersion. -/
 theorem adjoin_residueField_eq_top_of_isIso_residueFieldMap {A B : Type u}
     [CommRing A] [CommRing B] [Algebra A B] {Y : Scheme.{u}}
     (g : Y ⟶ Spec (.of B)) {h : Y ⟶ Spec (.of A)}
@@ -391,36 +424,41 @@ end Hom
 
 end Scheme
 
-/-- The geometric point of `X` over `x`: the morphism `Spec κ(x)ᵃˡᵍ ⟶ X` from the spectrum of an
-algebraic closure of the residue field at `x`, through `X.fromSpecResidueField x`. -/
+/-- The geometric point of {lean}`X` over {lean}`x`: the morphism
+$`\operatorname{Spec} \kappa(x)^{alg} \longrightarrow X` from the spectrum of an algebraic closure
+of the residue field at {lean}`x`, through {lean}`X.fromSpecResidueField x`. -/
 noncomputable def Scheme.fromSpecAlgebraicClosure (X : Scheme.{u}) (x : X) :
     Spec (.of (AlgebraicClosure (X.residueField x))) ⟶ X :=
   Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) _)) ≫ X.fromSpecResidueField x
 
-/-- The geometric point over `x` factors through `X.fromSpecResidueField x`. -/
+/-- The geometric point over {lean}`x` factors through {lean}`X.fromSpecResidueField x`. -/
 theorem Scheme.fromSpecAlgebraicClosure_def (X : Scheme.{u}) (x : X) :
     X.fromSpecAlgebraicClosure x =
       Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) _)) ≫
         X.fromSpecResidueField x :=
   (rfl)
 
-/-- Every point of `Spec κ(x)ᵃˡᵍ` maps to `x` under the geometric point over `x`. -/
+/-- Every point of $`\operatorname{Spec} \kappa(x)^{alg}` maps to {lean}`x` under the geometric
+point over {lean}`x`. -/
 @[simp]
 theorem Scheme.fromSpecAlgebraicClosure_apply (X : Scheme.{u}) (x : X)
     (p : Spec (.of (AlgebraicClosure (X.residueField x)))) :
     X.fromSpecAlgebraicClosure x p = x :=
   Scheme.fromSpecResidueField_apply x _
 
-/-- The geometric point over `x` has image exactly `{x}`. -/
+/-- The geometric point over {lean}`x` has image exactly $`\{x\}`. -/
 @[simp]
 theorem Scheme.range_fromSpecAlgebraicClosure (X : Scheme.{u}) (x : X) :
     Set.range (X.fromSpecAlgebraicClosure x) = {x} :=
   Set.range_eq_singleton (X.fromSpecAlgebraicClosure_apply x)
 
-/-- **Geometric points lift along surjective morphisms** after an extension of fields: for a
-surjective `g : T ⟶ S` and a point `x : Spec Ω ⟶ S`, there are an algebraically closed extension
-`Ω'` of `Ω` and a geometric point `y : Spec Ω' ⟶ T` over `Spec Ω' ⟶ Spec Ω ⟶ S`. Here `Ω'` is an
-algebraic closure of the residue field of a point of `Spec Ω ×_S T`. -/
+/-- *Geometric points lift along surjective morphisms* after an extension of fields: for a
+surjective $`g : T \longrightarrow S` and a point
+$`x : \operatorname{Spec} \Omega \longrightarrow S`, there are an algebraically closed extension
+$`\Omega'` of {lean}`Ω` and a geometric point $`y : \operatorname{Spec} \Omega' \longrightarrow T`
+over $`\operatorname{Spec} \Omega' \longrightarrow \operatorname{Spec} \Omega \longrightarrow S`.
+Here $`\Omega'` is an algebraic closure of the residue field of a point of
+$`\operatorname{Spec} \Omega \times_S T`. -/
 theorem Scheme.Hom.exists_comp_eq_specMap_comp_of_surjective {S T : Scheme.{u}} (g : T ⟶ S)
     [Surjective g] {Ω : Type u} [Field Ω] (x : Spec (.of Ω) ⟶ S) :
     ∃ (Ω' : Type u) (_ : Field Ω') (_ : IsAlgClosed Ω') (_ : Algebra Ω Ω')
@@ -433,8 +471,8 @@ theorem Scheme.Hom.exists_comp_eq_specMap_comp_of_surjective {S T : Scheme.{u}} 
   rw [show Spec.map (CommRingCat.ofHom (algebraMap Ω _)) = e ≫ Limits.pullback.fst x g from
     Spec.map_preimage _, Category.assoc, Category.assoc, Limits.pullback.condition]
 
-/-- Two ring maps out of the residue field `κ(x)` agree once their spectra agree after
-composition with the canonical morphism `Spec κ(x) ⟶ X`. -/
+/-- Two ring maps out of the residue field $`\kappa(x)` agree once their spectra agree after
+composition with the canonical morphism $`\operatorname{Spec} \kappa(x) \longrightarrow X`. -/
 theorem Scheme.eq_of_SpecMap_comp_fromSpecResidueField {X : Scheme.{u}} {x : X}
     {R : CommRingCat.{u}} {a b : X.residueField x ⟶ R}
     (h : Spec.map a ≫ X.fromSpecResidueField x = Spec.map b ≫ X.fromSpecResidueField x) :
@@ -464,11 +502,13 @@ theorem Scheme.Hom.isIso_residueFieldMap_of_comp {X Y Z : Scheme.{u}}
   exact h.of_comp_left (f.residueFieldMap x).hom.injective
 
 open IsLocalRing in
-/-- A lift of a morphism `Spec A ⟶ X` inducing an isomorphism of residue fields passes through a
-point with unchanged residue field: if `A` is local, `φ : 𝒪_{X,x} → A` is a local homomorphism
-inducing an isomorphism of residue fields, and `s : Spec A ⟶ U` lifts the morphism
-`Spec A ⟶ X` given by `φ` along `f`, then `s` maps the closed point to a preimage of `x` at which
-`f` induces an isomorphism of residue fields. -/
+/-- A lift of a morphism $`\operatorname{Spec} A \longrightarrow X` inducing an isomorphism of
+residue fields passes through a point with unchanged residue field: if {lean}`A` is local,
+$`\varphi : \mathcal{O}_{X,x} \to A` is a local homomorphism inducing an isomorphism of residue
+fields, and $`s : \operatorname{Spec} A \longrightarrow U` lifts the morphism
+$`\operatorname{Spec} A \longrightarrow X` given by {lean}`φ` along {lean}`f`, then {lean}`s` maps
+the closed point to a preimage of {lean}`x` at which {lean}`f` induces an isomorphism of residue
+fields. -/
 theorem Scheme.Hom.isIso_residueFieldMap_of_lift {X U : Scheme.{u}} (f : U ⟶ X) {x : X}
     {A : Type u} [CommRing A] [IsLocalRing A] (φ : X.presheaf.stalk x ⟶ CommRingCat.of A)
     [IsLocalHom φ.hom]
@@ -516,7 +556,7 @@ instance Triplet.isIso_tensorInl (T : Triplet f g) [IsIso (g.residueFieldMap T.y
   dsimp only [Triplet.tensorInl, Triplet.tensor]
   infer_instance
 
-/-- If the residue field of `y` is unchanged over the base, a pair `(x, y)` has at most one
+/-- If the residue field of $`y` is unchanged over the base, a pair $`(x, y)` has at most one
 lift to the fibre product. -/
 theorem eq_of_fst_eq_snd_eq_of_isIso {z z' : ↑(pullback f g)}
     (hx : pullback.fst f g z = pullback.fst f g z')
@@ -553,9 +593,9 @@ theorem isIso_residueFieldMap_fst (z : ↑(pullback f g))
   have hz : T.SpecTensorTo (SpecOfPoint z) = z := SpecTensorTo_SpecOfPoint z
   rwa [hz] at h
 
-/-- If `f` preserves the residue field at `pullback.fst f g z`, then its base change
-`pullback.snd f g` along `g` preserves the residue field at `z`: the mirror image of
-`isIso_residueFieldMap_fst`. -/
+/-- If {lean}`f` preserves the residue field at {lean}`pullback.fst f g z`, then its base change
+{lean}`pullback.snd f g` along {lean}`g` preserves the residue field at {lean}`z`: the mirror image
+of {name}`isIso_residueFieldMap_fst`. -/
 theorem isIso_residueFieldMap_snd (z : ↑(pullback f g))
     [IsIso (f.residueFieldMap (pullback.fst f g z))] :
     IsIso ((pullback.snd f g).residueFieldMap z) := by
@@ -575,19 +615,22 @@ section FromSpecResidueField
 
 variable {X : Scheme.{u}} (x : X)
 
-/-- The closed point of `Spec κ(x)` maps to `x`, so it lies over every open containing `x`. -/
+/-- The closed point of $`\operatorname{Spec} \kappa(x)` maps to {lean}`x`, so it lies over every
+open containing {lean}`x`. -/
 lemma Scheme.fromSpecResidueField_closedPoint_mem {V : X.Opens} (hx : x ∈ V) :
     X.fromSpecResidueField x (IsLocalRing.closedPoint (X.residueField x)) ∈ V := by
   convert hx using 1
   exact Scheme.fromSpecResidueField_apply x (IsLocalRing.closedPoint (X.residueField x))
 
-/-- The inverse image of an open containing `x` under `Spec κ(x) ⟶ X` is everything. -/
+/-- The inverse image of an open containing {lean}`x` under
+$`\operatorname{Spec} \kappa(x) \longrightarrow X` is everything. -/
 lemma Scheme.fromSpecResidueField_preimage_eq_top {V : X.Opens} (hx : x ∈ V) :
     X.fromSpecResidueField x ⁻¹ᵁ V = ⊤ :=
   Scheme.preimage_eq_top_of_closedPoint_mem _ (fromSpecResidueField_closedPoint_mem x hx)
 
-/-- On an open `V` containing `x`, the morphism `Spec κ(x) ⟶ X` sends a function to its value at
-`x`, as a global function on `Spec κ(x)`. -/
+/-- On an open {lean}`V` containing {lean}`x`, the morphism
+$`\operatorname{Spec} \kappa(x) \longrightarrow X` sends a function to its value at {lean}`x`, as a
+global function on $`\operatorname{Spec} \kappa(x)`. -/
 lemma Scheme.fromSpecResidueField_appLE {V : X.Opens} (hx : x ∈ V)
     (h : (⊤ : (Spec (X.residueField x)).Opens) ≤ X.fromSpecResidueField x ⁻¹ᵁ V) :
     (X.fromSpecResidueField x).appLE V ⊤ h =
@@ -603,22 +646,24 @@ lemma Scheme.fromSpecResidueField_appLE {V : X.Opens} (hx : x ∈ V)
   rw [Scheme.Hom.appLE, Category.assoc, Iso.trans_hom, Functor.mapIso_hom]
   congr 2
 
-/-- For an open `V` containing `x`, the functions on `ι⁻¹ V = Spec κ(x)` are `κ(x)`, where
-`ι : Spec κ(x) ⟶ X`. -/
+/-- For an open {lean}`V` containing {lean}`x`, the functions on
+$`\iota^{-1} V = \operatorname{Spec} \kappa(x)` are $`\kappa(x)`, where
+$`\iota : \operatorname{Spec} \kappa(x) \longrightarrow X`. -/
 noncomputable def Scheme.residueFieldSectionsIso {V : X.Opens} (hx : x ∈ V) :
     Γ(Spec (X.residueField x), X.fromSpecResidueField x ⁻¹ᵁ V) ≅ X.residueField x :=
   ((Spec (X.residueField x)).presheaf.mapIso
     (eqToIso (fromSpecResidueField_preimage_eq_top x hx)).op).symm ≪≫
     Scheme.ΓSpecIso (X.residueField x)
 
-/-- The inverse of `Scheme.residueFieldSectionsIso` is restriction from `⊤` to `ι⁻¹ V`. -/
+/-- The inverse of {name}`Scheme.residueFieldSectionsIso` is restriction from {lean}`(⊤ : X.Opens)`
+to $`\iota^{-1} V`. -/
 lemma Scheme.residueFieldSectionsIso_inv {V : X.Opens} (hx : x ∈ V) :
     (X.residueFieldSectionsIso x hx).inv = (Scheme.ΓSpecIso (X.residueField x)).inv ≫
       (Spec (X.residueField x)).presheaf.map (homOfLE le_top).op := by
   rw [residueFieldSectionsIso, Iso.trans_inv]
   rfl
 
-/-- The identifications `Scheme.residueFieldSectionsIso` commute with restriction. -/
+/-- The identifications {name}`Scheme.residueFieldSectionsIso` commute with restriction. -/
 @[reassoc (attr := simp)]
 lemma Scheme.residueFieldSectionsIso_map {U V : X.Opens} (hU : x ∈ U) (hV : x ∈ V)
     (j : X.fromSpecResidueField x ⁻¹ᵁ U ⟶ X.fromSpecResidueField x ⁻¹ᵁ V) :
@@ -628,8 +673,9 @@ lemma Scheme.residueFieldSectionsIso_map {U V : X.Opens} (hU : x ∈ U) (hV : x 
     ← Category.assoc]
   rfl
 
-/-- On an open `V` containing `x`, the morphism `ι : Spec κ(x) ⟶ X` acts on sections by
-evaluation at `x`. -/
+/-- On an open {lean}`V` containing {lean}`x`, the morphism
+$`\iota : \operatorname{Spec} \kappa(x) \longrightarrow X` acts on sections by evaluation at
+{lean}`x`. -/
 @[reassoc (attr := simp)]
 lemma Scheme.fromSpecResidueField_app_residueFieldSectionsIso_hom {V : X.Opens} (hx : x ∈ V) :
     (X.fromSpecResidueField x).app V ≫ (X.residueFieldSectionsIso x hx).hom =
@@ -649,9 +695,9 @@ open AlgebraicGeometry
 
 universe u
 
-/-- For a ring map `φ : R →+* S` and a point `x` of `Spec S`, the residue field map of
-`Spec.map φ` at `x` is an isomorphism iff the induced map `κ(p) → κ(x)` is bijective, where
-`p = φ⁻¹ x` is the image point. -/
+/-- For a ring map {lean}`φ : R →+* S` and a point {lean}`x` of $`\operatorname{Spec} S`, the
+residue field map of {forward_lean}`Spec.map φ` at {lean}`x` is an isomorphism iff the induced map
+$`\kappa(p) \to \kappa(x)` is bijective, where $`p = \varphi^{-1} x` is the image point. -/
 theorem isIso_SpecMap_residueFieldMap_iff {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S)
     (x : Spec (.of S)) (p : Ideal R) [p.IsPrime] (hp : p = x.asIdeal.comap φ) :
     haveI := x.isPrime
@@ -677,8 +723,9 @@ theorem isIso_SpecMap_residueFieldMap_iff {R S : Type u} [CommRing R] [CommRing 
   rw [key, isIso_comp_left_iff, isIso_comp_right_iff, ConcreteCategory.isIso_iff_bijective]
   rfl
 
-/-- For a homomorphism of fields `φ : k →+* K`, the residue field map of `Spec K ⟶ Spec k` at the
-point of `Spec K` is an isomorphism iff `φ` is surjective. -/
+/-- For a homomorphism of fields {lean}`φ : k →+* K`, the residue field map of
+$`\operatorname{Spec} K \longrightarrow \operatorname{Spec} k` at the point of
+$`\operatorname{Spec} K` is an isomorphism iff {lean}`φ` is surjective. -/
 theorem isIso_SpecMap_residueFieldMap_iff_surjective {k K : Type u} [Field k] [Field K]
     (φ : k →+* K) (x : Spec (.of K)) :
     IsIso ((Spec.map (CommRingCat.ofHom φ)).residueFieldMap x) ↔ Function.Surjective φ := by
@@ -699,9 +746,10 @@ namespace AlgebraicGeometry
 
 universe u
 
-/-- The map `Spec R ⟶ U ⊆ S` induced by the structure map of a `Γ(S, U)`-algebra `R` on an
-affine open `U` induces an isomorphism of residue fields at a point `u` as soon as the induced map
-`κ(p) → κ(u)` is bijective, where `u` lies over the prime `p` of `Γ(S, U)` corresponding to `s`. -/
+/-- The map $`\operatorname{Spec} R \longrightarrow U \subseteq S` induced by the structure map of a
+$`\Gamma(S, U)`-algebra {lean}`R` on an affine open {lean}`U` induces an isomorphism of residue
+fields at a point {lean}`u` as soon as the induced map $`\kappa(p) \to \kappa(u)` is bijective,
+where {lean}`u` lies over the prime $`p` of $`\Gamma(S, U)` corresponding to {lean}`s`. -/
 theorem IsAffineOpen.isIso_residueFieldMap_spec_algebraMap_comp_fromSpec {S : Scheme.{u}}
     {U : S.Opens} (hU : IsAffineOpen U) {s : S} (hs : s ∈ U) (R : Type u) [CommRing R]
     [Algebra Γ(S, U) R] (u : Spec ↧R)
@@ -721,8 +769,9 @@ theorem IsAffineOpen.isIso_residueFieldMap_spec_algebraMap_comp_fromSpec {S : Sc
     ((Spec.map (CommRingCat.ofHom (algebraMap Γ(S, U) R))) u)) := inferInstance
   exact IsIso.comp_isIso' h₁ this
 
-/-- On an affine open `U` around `x`, the canonical point `Spec κ(x) ⟶ X` is induced by the
-evaluation `Γ(X, U) ⟶ κ(x)` at `x`. -/
+/-- On an affine open {lean}`U` around {lean}`x`, the canonical point
+$`\operatorname{Spec} \kappa(x) \longrightarrow X` is induced by the evaluation
+$`\Gamma(X, U) \longrightarrow \kappa(x)` at {lean}`x`. -/
 @[reassoc (attr := simp)]
 theorem IsAffineOpen.SpecMap_evaluation_fromSpec {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) :
@@ -730,9 +779,10 @@ theorem IsAffineOpen.SpecMap_evaluation_fromSpec {X : Scheme.{u}} {U : X.Opens}
   rw [Scheme.fromSpecResidueField, ← hU.fromSpecStalk_eq_fromSpecStalk hx,
     IsAffineOpen.fromSpecStalk, ← Spec.map_comp_assoc, Scheme.germ_residue]
 
-/-- The functions on an affine open `U` around `x` generate the residue field `κ(x)` as a field:
-every element of `κ(x)` is a quotient of values at `x` of functions on `U`. This holds because the
-stalk at `x` is a localization of `Γ(X, U)`. -/
+/-- The functions on an affine open {lean}`U` around {lean}`x` generate the residue field
+$`\kappa(x)` as a field: every element of $`\kappa(x)` is a quotient of values at {lean}`x` of
+functions on {lean}`U`. This holds because the stalk at {lean}`x` is a localization of
+$`\Gamma(X, U)`. -/
 theorem IsAffineOpen.closure_range_evaluation {X : Scheme.{u}} {U : X.Opens}
     (hU : IsAffineOpen U) {x : X} (hx : x ∈ U) :
     Subfield.closure (Set.range (X.evaluation U x hx).hom) = ⊤ := by
@@ -752,8 +802,9 @@ theorem IsAffineOpen.closure_range_evaluation {X : Scheme.{u}} {U : X.Opens}
   rw [eq_div_of_mul_eq hb' hab']
   exact Subfield.div_mem _ (Subfield.subset_closure ⟨a, rfl⟩) (Subfield.subset_closure ⟨b, rfl⟩)
 
-/-- If the canonical point `Spec κ(x) ⟶ X` factors as `Q ≫ σ` through a morphism `σ : W ⟶ X`, then
-`σ` induces an isomorphism from `κ(x)` onto the residue field of `W` at the image `w` of `Q`. -/
+/-- If the canonical point $`\operatorname{Spec} \kappa(x) \longrightarrow X` factors as
+$`Q \gg \sigma` through a morphism $`\sigma : W \longrightarrow X`, then {lean}`σ` induces an
+isomorphism from $`\kappa(x)` onto the residue field of {lean}`W` at the image $`w` of {lean}`Q`. -/
 theorem Scheme.Hom.isIso_residueFieldMap_of_comp_eq_fromSpecResidueField {W X : Scheme.{u}}
     (σ : W ⟶ X) {x : X} (Q : Spec (.of (X.residueField x)) ⟶ W)
     (hQ : Q ≫ σ = X.fromSpecResidueField x) :

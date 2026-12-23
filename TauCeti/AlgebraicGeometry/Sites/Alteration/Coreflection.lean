@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Morphisms.FiniteType.DominantPart
 public import TauCeti.AlgebraicGeometry.Sites.Alteration.Basic
 
+set_option doc.verso true
+
 /-!
 # Alteration objects from the maximally dominating part
 
@@ -17,8 +19,8 @@ components and nilpotents; properness and surjectivity are not required.
 
 ## References
 
-* F. Orgogozo, *Topologies adaptées à l'uniformisation locale*, Exposé II,
-  Proposition 1.2.5, in *Travaux de Gabber*, Astérisque **363–364** (2014).
+* F. Orgogozo, _Topologies adaptées à l'uniformisation locale_, Exposé II,
+  Proposition 1.2.5, in _Travaux de Gabber_, Astérisque *363–364* (2014).
 -/
 
 public section

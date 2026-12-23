@@ -14,6 +14,8 @@ import TauCeti.AlgebraicGeometry.Fibers.Specialization
 import TauCeti.AlgebraicGeometry.Geometrically.GlobalSections
 import TauCeti.AlgebraicGeometry.Morphisms.Separated
 
+set_option doc.verso true
+
 /-!
 # Fibrewise rigidity along a section
 

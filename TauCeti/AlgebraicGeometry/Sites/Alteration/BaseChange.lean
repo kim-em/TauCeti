@@ -6,38 +6,45 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.Sites.Alteration.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Flat base change of alterations
 
-Let `g : S' ⟶ S` be a flat morphism of schemes. For an object `X` of the category alt/S, the
-reduced fibre product `(X ×_S S')_red` is an object of alt/S': flatness of `g` makes the
-projection `X ×_S S' ⟶ S'` maximally dominating and keeps its generic fibres finite. This gives a
-functor `AlgebraicGeometry.Scheme.Alt.baseChange g : S.Alt ⥤ S'.Alt`. No noetherian hypothesis is
-needed for the functor.
+Let $`g : S' \longrightarrow S` be a flat morphism of schemes. For an object $`X` of the category
+alt/S, the reduced fibre product $`(X \times_S S')_{\mathrm{red}}` is an object of alt/S': flatness
+of $`g` makes the projection $`X \times_S S' \longrightarrow S'` maximally dominating and keeps its
+generic fibres finite. This gives a functor
+{forward}`AlgebraicGeometry.Scheme.Alt.baseChange` $`g` from alt/S to alt/S'. No noetherian
+hypothesis is needed for the functor.
 
-The functor has a universal property: morphisms `T ⟶ (X ×_S S')_red` in alt/S' are the
-morphisms `T ⟶ X` of schemes lying over `g`, because `T` is reduced. It sends the terminal object
-`S_red` to a terminal object, and over a locally noetherian base `S` it sends the fibre products
-`(X ×_Z Y)^md` of alt/S to fibre products of alt/S', so it preserves finite limits. These are the
-properties along which covering families of the alteration topologies are pulled back.
+The functor has a universal property: morphisms $`T \longrightarrow (X \times_S S')_{\mathrm{red}}`
+in alt/S' are the morphisms $`T \longrightarrow X` of schemes lying over $`g`, because $`T` is
+reduced. It sends the terminal object $`S_{\mathrm{red}}` to a terminal object, and over a locally
+noetherian base $`S` it sends the fibre products $`(X \times_Z Y)^{\mathrm{md}}` of alt/S to fibre
+products of alt/S', so it preserves finite limits. These are the properties along which covering
+families of the alteration topologies are pulled back.
 
 ## Main definitions and results
 
-* `AlgebraicGeometry.Scheme.Alt.baseChange g`: the functor `X ↦ (X ×_S S')_red`, with the closed
-  immersion `AlgebraicGeometry.Scheme.Alt.baseChangeι` into the fibre product and the projection
-  `AlgebraicGeometry.Scheme.Alt.baseChangeFst` to `X`.
-* `AlgebraicGeometry.Scheme.Alt.baseChangeLift`: the morphism to a base change induced by a
-  morphism of schemes over `g`; `AlgebraicGeometry.Scheme.Alt.baseChange_hom_ext` is the uniqueness.
-* `AlgebraicGeometry.Scheme.Alt.isTerminalBaseChangeReduction`: the base change of `S_red` is
-  terminal in alt/S'.
-* `AlgebraicGeometry.Scheme.Alt.isPullback_baseChange_map`: base change carries fibre-product
-  squares of alt/S to fibre-product squares of alt/S'.
+* {forward}`AlgebraicGeometry.Scheme.Alt.baseChange` applied to $`g`: the functor
+  $`X \mapsto (X \times_S S')_{\mathrm{red}}`, with the closed immersion
+  {forward}`AlgebraicGeometry.Scheme.Alt.baseChangeι` into the fibre product and the projection
+  {forward}`AlgebraicGeometry.Scheme.Alt.baseChangeFst` to $`X`.
+* {forward}`AlgebraicGeometry.Scheme.Alt.baseChangeLift`: the morphism to a base change induced by a
+  morphism of schemes over $`g`; {forward}`AlgebraicGeometry.Scheme.Alt.baseChange_hom_ext` is the
+  uniqueness.
+* {forward}`AlgebraicGeometry.Scheme.Alt.isTerminalBaseChangeReduction`: the base change of
+  $`S_{\mathrm{red}}` is terminal in alt/S'.
+* {forward}`AlgebraicGeometry.Scheme.Alt.isPullback_baseChange_map`: base change carries
+  fibre-product squares of alt/S to fibre-product squares of alt/S'.
 
 ## References
 
-* F. Orgogozo, *Topologies adaptées à l'uniformisation locale*, Exposé II,
-  Proposition 1.2.3, in *Travaux de Gabber*, Astérisque **363–364** (2014).
+* F. Orgogozo, _Topologies adaptées à l'uniformisation locale_, Exposé II,
+  Proposition 1.2.3, in _Travaux de Gabber_, Astérisque *363–364* (2014).
 -/
 
 public section
@@ -50,9 +57,9 @@ namespace AlgebraicGeometry.Scheme.Alt
 
 variable {S S' : Scheme.{u}} (g : S' ⟶ S) [Flat g]
 
-/-- **Flat base change of alterations.** Along a flat morphism `g : S' ⟶ S`, an object `X` of
-alt/S gives the object `(X ×_S S')_red` of alt/S', and a morphism of alt/S gives the induced map of
-reduced fibre products. -/
+/-- *Flat base change of alterations.* Along a flat morphism $`g : S' \longrightarrow S`, an object
+$`X` of alt/S gives the object $`(X \times_S S')_{\mathrm{red}}` of alt/S', and a morphism of alt/S
+gives the induced map of reduced fibre products. -/
 noncomputable def baseChange : S.Alt ⥤ S'.Alt where
   obj X := mk ((pullback X.hom g).nilradical.subschemeι ≫ pullback.snd X.hom g)
     ((X.isMaximallyDominating.pullback_snd g).comp
@@ -75,8 +82,8 @@ noncomputable def baseChange : S.Alt ⥤ S'.Alt where
     apply (cancel_mono (pullback _ g).nilradical.subschemeι).mp
     apply pullback.hom_ext <;> simp
 
-/-- The closed immersion of the base change `(X ×_S S')_red` into the fibre product
-`X ×_S S'`. -/
+/-- The closed immersion of the base change $`(X \times_S S')_{\mathrm{red}}` into the fibre product
+$`X \times_S S'`. -/
 noncomputable def baseChangeι (X : S.Alt) : ((baseChange g).obj X).left ⟶ pullback X.hom g :=
   (pullback X.hom g).nilradical.subschemeι
 
@@ -95,12 +102,12 @@ lemma baseChangeι_snd (X : S.Alt) :
     baseChangeι g X ≫ pullback.snd X.hom g = ((baseChange g).obj X).hom :=
   (rfl)
 
-/-- The projection `(X ×_S S')_red ⟶ X` from the base change: the closed immersion into the fibre
-product followed by its first projection. -/
+/-- The projection $`(X \times_S S')_{\mathrm{red}} \longrightarrow X` from the base change: the
+closed immersion into the fibre product followed by its first projection. -/
 noncomputable def baseChangeFst (X : S.Alt) : ((baseChange g).obj X).left ⟶ X.left :=
   baseChangeι g X ≫ pullback.fst X.hom g
 
-/-- The projection from the base change lies over `g`. -/
+/-- The projection from the base change lies over {lean}`g`. -/
 @[reassoc (attr := simp)]
 lemma baseChangeFst_hom (X : S.Alt) :
     baseChangeFst g X ≫ X.hom = ((baseChange g).obj X).hom ≫ g := by
@@ -119,8 +126,9 @@ lemma baseChange_map_hom_left_baseChangeFst {X Y : S.Alt} (φ : X ⟶ Y) :
     ((baseChange g).map φ).hom.left ≫ baseChangeFst g Y = baseChangeFst g X ≫ φ.hom.left := by
   simp [baseChangeFst]
 
-/-- A morphism of schemes `a : T ⟶ X` from an object of alt/S' to an object of alt/S, lying over
-`g`, induces a morphism from `T` to the base change of `X` in alt/S'. -/
+/-- A morphism of schemes $`a : T \longrightarrow X` from an object of alt/S' to an object of alt/S,
+lying over {lean}`g`, induces a morphism from {lean}`T` to the base change of {lean}`X` in alt/S'.
+-/
 noncomputable def baseChangeLift {X : S.Alt} {T : S'.Alt} (a : T.left ⟶ X.left)
     (ha : a ≫ X.hom = T.hom ≫ g) : T ⟶ (baseChange g).obj X :=
   homMk (IsClosedImmersion.lift (baseChangeι g X) (pullback.lift a T.hom ha)
@@ -134,13 +142,13 @@ lemma baseChangeLift_baseChangeι {X : S.Alt} {T : S'.Alt} (a : T.left ⟶ X.lef
     (baseChangeLift g a ha).hom.left ≫ baseChangeι g X = pullback.lift a T.hom ha :=
   IsClosedImmersion.lift_fac _ _ _
 
-/-- The induced morphism to the base change recovers the given morphism to `X`. -/
+/-- The induced morphism to the base change recovers the given morphism to {lean}`X`. -/
 @[reassoc (attr := simp)]
 lemma baseChangeLift_baseChangeFst {X : S.Alt} {T : S'.Alt} (a : T.left ⟶ X.left)
     (ha : a ≫ X.hom = T.hom ≫ g) : (baseChangeLift g a ha).hom.left ≫ baseChangeFst g X = a := by
   simp [baseChangeFst]
 
-/-- Morphisms to a base change agree once their composites to `X` agree. -/
+/-- Morphisms to a base change agree once their composites to {lean}`X` agree. -/
 lemma baseChange_hom_ext {X : S.Alt} {T : S'.Alt} {φ ψ : T ⟶ (baseChange g).obj X}
     (h : φ.hom.left ≫ baseChangeFst g X = ψ.hom.left ≫ baseChangeFst g X) : φ = ψ := by
   ext
@@ -149,7 +157,7 @@ lemma baseChange_hom_ext {X : S.Alt} {T : S'.Alt} {φ ψ : T ⟶ (baseChange g).
   · simpa [baseChangeFst] using h
   · simp [(w φ).trans (w ψ).symm]
 
-/-- The base change of the terminal object `S_red` of alt/S is terminal in alt/S'. -/
+/-- The base change of the terminal object $`S_{\mathrm{red}}` of alt/S is terminal in alt/S'. -/
 noncomputable def isTerminalBaseChangeReduction : IsTerminal ((baseChange g).obj (reduction S)) :=
   IsTerminal.ofUniqueHom
     (fun T ↦ baseChangeLift g (IsClosedImmersion.lift S.nilradical.subschemeι (T.hom ≫ g)
@@ -164,8 +172,9 @@ instance : PreservesLimit (Functor.empty.{0} S.Alt) (baseChange g) :=
 
 variable [IsLocallyNoetherian S]
 
-/-- **Base change preserves fibre products.** Over a locally noetherian base, flat base change
-carries the fibre-product square `(X ×_Z Y)^md` of alt/S to a fibre-product square of alt/S'. -/
+/-- *Base change preserves fibre products.* Over a locally noetherian base, flat base change carries
+the fibre-product square $`(X \times_Z Y)^{\mathrm{md}}` of alt/S to a fibre-product square of
+alt/S'. -/
 theorem isPullback_baseChange_map {X Y Z : S.Alt} (f : X ⟶ Z) (h : Y ⟶ Z) :
     IsPullback ((baseChange g).map (pullbackFst f h)) ((baseChange g).map (pullbackSnd f h))
       ((baseChange g).map f) ((baseChange g).map h) := by

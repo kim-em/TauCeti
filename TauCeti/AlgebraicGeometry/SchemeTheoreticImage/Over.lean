@@ -9,16 +9,19 @@ public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.SubschemeMap
 import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.FlatBaseChange
 import TauCeti.CategoryTheory.Comma.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme-theoretic images over a common base
 
-A morphism of schemes over `S` factors over `S` through its scheme-theoretic image, with
-structure map given by the closed immersion into the original target followed by the target's
-structure map. This factorization is used to construct images of group scheme homomorphisms.
-For a quasi-compact morphism, `imageOverPullbackIso` identifies the image after flat base change
-and is compatible with both maps in the factorization. This comparison is used to transfer
-geometric integrality to scheme-theoretic images.
+A morphism of schemes over $`S` factors over $`S` through its scheme-theoretic image, with structure
+map given by the closed immersion into the original target followed by the target's structure map.
+This factorization is used to construct images of group scheme homomorphisms. For a quasi-compact
+morphism, {forward (full := CategoryTheory.Over.Hom.imageOverPullbackIso)}`imageOverPullbackIso`
+identifies the image after flat base change and is compatible with both maps in the factorization.
+This comparison is used to transfer geometric integrality to scheme-theoretic images.
 -/
 
 public section
@@ -31,7 +34,7 @@ universe u
 
 variable {S : Scheme.{u}} {G H : Over S}
 
-/-- The scheme-theoretic image of a morphism over `S`, equipped with its structure morphism
+/-- The scheme-theoretic image of a morphism over {lean}`S`, equipped with its structure morphism
 through the target. -/
 -- The dependent types of the two maps identify its underlying scheme with the schematic image.
 noncomputable abbrev imageOver (f : G ⟶ H) : Over S :=
@@ -61,7 +64,8 @@ noncomputable def toImageOver (f : G ⟶ H) : G ⟶ f.imageOver :=
 lemma toImageOver_left (f : G ⟶ H) : f.toImageOver.left = f.left.toImage :=
   (rfl)
 
-/-- The canonical map to the image followed by its inclusion recovers the morphism over `S`. -/
+/-- The canonical map to the image followed by its inclusion recovers the morphism over {lean}`S`.
+-/
 @[reassoc (attr := simp)]
 lemma toImageOver_imageιOver (f : G ⟶ H) : f.toImageOver ≫ f.imageιOver = f := by
   ext
@@ -118,7 +122,8 @@ private noncomputable def imageOverPullbackIsoScheme :
     imageιOver_left, eqToIso.hom]
   exact Scheme.IdealSheafData.eqToHom_subschemeι he
 
-/-- A quasi-compact morphism's scheme-theoretic image commutes with flat base change over `S`. -/
+/-- A quasi-compact morphism's scheme-theoretic image commutes with flat base change over {lean}`S`.
+-/
 noncomputable def imageOverPullbackIso :
     ((Over.pullback b).map f).imageOver ≅ (Over.pullback b).obj f.imageOver :=
   Over.isoMk (imageOverPullbackIsoScheme f b).1 <| by

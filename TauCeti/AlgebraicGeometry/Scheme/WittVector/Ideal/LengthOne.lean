@@ -8,31 +8,35 @@ module
 public import TauCeti.AlgebraicGeometry.IdealSheaf.Module
 public import TauCeti.AlgebraicGeometry.Scheme.WittVector.Ideal.Basic
 import TauCeti.CategoryTheory.Sites.EpiMono
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Witt ideal sheaf of length one
 
-Let `X` be a scheme, `p` a prime and `I` an ideal sheaf on `X`. Witt vectors of length one are
-their zeroth Witt coordinate, so the Witt ideal sheaf `W₁I` is the ideal sheaf `I` itself. This
-file constructs the isomorphism `W₁I ≅ I` of sheaves of abelian groups, where `I` is the
-`O_X`-module `AlgebraicGeometry.Scheme.IdealSheafData.sheaf` viewed as a sheaf of abelian groups,
-and computes it on sections through the zeroth Witt coordinate. With it, the Verschiebung sequence
-`0 → WₙI → W_{n+1}I → W₁I → 0` ends in `I`.
+Let $`X` be a scheme, $`p` a prime and $`I` an ideal sheaf on $`X`. Witt vectors of length one are
+their zeroth Witt coordinate, so the Witt ideal sheaf $`W_1I` is the ideal sheaf $`I` itself. This
+file constructs the isomorphism $`W_1I \cong I` of sheaves of abelian groups, where $`I` is the
+$`O_X`-module {name}`AlgebraicGeometry.Scheme.IdealSheafData.sheaf` viewed as a sheaf of abelian
+groups, and computes it on sections through the zeroth Witt coordinate. With it, the Verschiebung
+sequence $`0 \to W_nI \to W_{n+1}I \to W_1I \to 0` ends in $`I`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.IdealSheafData.truncatedWittIdealSheafOneIso`: the isomorphism
-  `W₁I ≅ I`, given on sections by the zeroth Witt coordinate.
+* {forward}`AlgebraicGeometry.Scheme.IdealSheafData.truncatedWittIdealSheafOneIso`: the isomorphism
+  $`W_1I \cong I`, given on sections by the zeroth Witt coordinate.
 
 ## Main results
 
-* `sheafι_app_truncatedWittIdealSheafOneIso_hom_app`,
-  `coeff_truncatedWittIdealSheafι_app_truncatedWittIdealSheafOneIso_inv_app` (in the namespace
-  `AlgebraicGeometry.Scheme.IdealSheafData`): the isomorphism and its inverse on sections.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.sheafι_app_truncatedWittIdealSheafOneIso_hom_app)}`sheafι_app_truncatedWittIdealSheafOneIso_hom_app`,
+  {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.coeff_truncatedWittIdealSheafι_app_truncatedWittIdealSheafOneIso_inv_app)}`coeff_truncatedWittIdealSheafι_app_truncatedWittIdealSheafOneIso_inv_app`
+  (in the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData`): the isomorphism and its
+  inverse on sections.
 
 ## References
 
-* P. Berthelot, S. Bloch and H. Esnault, *On Witt vector cohomology for singular varieties*,
+* P. Berthelot, S. Bloch and H. Esnault, _On Witt vector cohomology for singular varieties_,
   Compos. Math. 143 (2007), §2.
 -/
 
@@ -46,8 +50,8 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable (p : ℕ) [Fact p.Prime] {X : Scheme.{u}} (I : X.IdealSheafData)
 
-/-- The map `I → W₁O_X` sending a section of the ideal sheaf to the Witt vector of length one with
-this zeroth Witt coordinate. -/
+/-- The map $`I \to W_1O_X` sending a section of the ideal sheaf to the Witt vector of length one
+with this zeroth Witt coordinate. -/
 private noncomputable def sheafToTruncatedWittVectorOne :
     (SheafOfModules.toSheaf X.ringCatSheaf).obj I.sheaf ⟶
       X.truncatedWittVectorAddCommGrpSheaf p 1 :=
@@ -73,7 +77,7 @@ private theorem sheafToTruncatedWittVectorOne_hom_app_apply (U : X.Opens) (s : �
       (TruncatedWittVector.oneEquiv p Γ(X, U)).symm (Scheme.Modules.Hom.app I.sheafι U s) :=
   (rfl)
 
-/-- The map `I → W₁I` sending a section of the ideal sheaf to the Witt vector of length one with
+/-- The map $`I \to W_1I` sending a section of the ideal sheaf to the Witt vector of length one with
 this zeroth Witt coordinate. -/
 private noncomputable def sheafToTruncatedWittIdealSheafOne :
     (SheafOfModules.toSheaf X.ringCatSheaf).obj I.sheaf ⟶ I.truncatedWittIdealSheaf p 1 :=
@@ -121,14 +125,14 @@ private instance : Epi (I.sheafToTruncatedWittIdealSheafOne p) :=
 
 private instance : IsIso (I.sheafToTruncatedWittIdealSheafOne p) := isIso_of_mono_of_epi _
 
-/-- The Witt ideal sheaf `W₁I` of Witt vectors of length one is the ideal sheaf `I`, as a sheaf
-of abelian groups, by the zeroth Witt coordinate. -/
+/-- The Witt ideal sheaf $`W_1I` of Witt vectors of length one is the ideal sheaf {lean}`I`, as a
+sheaf of abelian groups, by the zeroth Witt coordinate. -/
 noncomputable def truncatedWittIdealSheafOneIso :
     I.truncatedWittIdealSheaf p 1 ≅ (SheafOfModules.toSheaf X.ringCatSheaf).obj I.sheaf :=
   (asIso (I.sheafToTruncatedWittIdealSheafOne p)).symm
 
-/-- The inverse of `W₁I ≅ I` sends a section of `I` to the Witt vector of length one with this
-zeroth Witt coordinate. -/
+/-- The inverse of $`W_1I \cong I` sends a section of {lean}`I` to the Witt vector of length one
+with this zeroth Witt coordinate. -/
 @[simp]
 theorem coeff_truncatedWittIdealSheafι_app_truncatedWittIdealSheafOneIso_inv_app (U : X.Opens)
     (s : Γ(I.sheaf, U)) :
@@ -139,7 +143,7 @@ theorem coeff_truncatedWittIdealSheafι_app_truncatedWittIdealSheafOneIso_inv_ap
     (I.truncatedWittIdealSheafι_app_sheafToTruncatedWittIdealSheafOne_app p U s)).trans
     (TruncatedWittVector.oneEquiv_symm_apply_coeff _)
 
-/-- The isomorphism `W₁I ≅ I` sends a section of `W₁I` to its zeroth Witt coordinate. -/
+/-- The isomorphism $`W_1I \cong I` sends a section of $`W_1I` to its zeroth Witt coordinate. -/
 @[simp]
 theorem sheafι_app_truncatedWittIdealSheafOneIso_hom_app (U : X.Opens)
     (y : (I.truncatedWittIdealSheaf p 1).obj.obj (op U)) :

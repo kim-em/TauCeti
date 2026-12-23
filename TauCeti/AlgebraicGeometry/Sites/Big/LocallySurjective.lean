@@ -12,38 +12,44 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Cokernels
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Colimits
 public import TauCeti.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.AlgebraicGeometry.Sites.Big.Sheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Epimorphisms of modules give locally surjective maps of big-site modules
 
-Let `S` be a scheme and `φ : F ⟶ G` an epimorphism of `𝒪_S`-modules. This file proves that the
-induced map of big-site modules `F^a ⟶ G^a`, `(T, h) ↦ (Γ(T, h^* F) ⟶ Γ(T, h^* G))`, is locally
-surjective for the Zariski topology on the big site `Over S`
-(`AlgebraicGeometry.Scheme.Modules.isLocallySurjective_bigPresheafFunctor_map`), hence for every
-finer topology, such as the étale, fppf and fpqc topologies
-(`AlgebraicGeometry.Scheme.Modules.isLocallySurjective_bigPresheafFunctor_map_of_le`). For
-quasi-coherent modules the map of big fpqc sheaves `bigSheaf F ⟶ bigSheaf G` is therefore
-locally surjective (`AlgebraicGeometry.Scheme.isLocallySurjective_bigSheafFunctor_map`). This is
-the surjectivity half of the right exactness of `F ↦ F^a`: right exact sequences of modules end
-in a locally surjective map of big-site modules.
+Let $`S` be a scheme and $`\varphi : F \longrightarrow G` an epimorphism of
+$`\mathcal{O}_S`-modules. This file proves that the induced map of big-site modules
+$`F^a \longrightarrow G^a`, $`(T, h) \mapsto (\Gamma(T, h^* F) \longrightarrow \Gamma(T, h^* G))`,
+is locally surjective for the Zariski topology on the big site $`\operatorname{Over} S`
+({forward}`AlgebraicGeometry.Scheme.Modules.isLocallySurjective_bigPresheafFunctor_map`), hence for
+every finer topology, such as the étale, fppf and fpqc topologies
+({forward}`AlgebraicGeometry.Scheme.Modules.isLocallySurjective_bigPresheafFunctor_map_of_le`). For
+quasi-coherent modules the map of big fpqc sheaves
+$`\operatorname{bigSheaf}(F) \longrightarrow \operatorname{bigSheaf}(G)` is therefore locally
+surjective ({forward}`AlgebraicGeometry.Scheme.isLocallySurjective_bigSheafFunctor_map`). This is
+the surjectivity half of the right exactness of $`F \mapsto F^a`: right exact sequences of modules
+end in a locally surjective map of big-site modules.
 
-The proof uses no quasi-coherence. For an `S`-scheme `(T, h)`, the pullback `h^* φ` is again an
-epimorphism, as `h^*` is a left adjoint, so it is locally surjective on the opens of `T`. The
-inclusions of the opens of `T` on which a section of `h^* G` lifts are morphisms of `S`-schemes,
-and they form a Zariski covering of `(T, h)`; over the `S`-scheme given by such an open `V`, the
-lift is a section of `F^a` mapping to the restriction of the given section, through the
-identification of sections of `h^* F` over `V` with global sections of the pullback of `F` to `V`
-(`AlgebraicGeometry.Scheme.Modules.bigSectionsRestrictLE`).
+The proof uses no quasi-coherence. For an $`S`-scheme $`(T, h)`, the pullback $`h^* \varphi` is
+again an epimorphism, as $`h^*` is a left adjoint, so it is locally surjective on the opens of $`T`.
+The inclusions of the opens of $`T` on which a section of $`h^* G` lifts are morphisms of
+$`S`-schemes, and they form a Zariski covering of $`(T, h)`; over the $`S`-scheme given by such an
+open $`V`, the lift is a section of $`F^a` mapping to the restriction of the given section, through
+the identification of sections of $`h^* F` over $`V` with global sections of the pullback of $`F` to
+$`V` ({name}`AlgebraicGeometry.Scheme.Modules.bigSectionsRestrictLE`).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.imageSieve_bigPresheafFunctor_map_mem_of_forall_exists`: a
-  section of `G^a` over `T` whose restrictions lift on the members of an open cover of `T` has a
-  Zariski-covering image sieve under `F^a ⟶ G^a`.
-* `AlgebraicGeometry.Scheme.Modules.isLocallySurjective_bigPresheafFunctor_map`: for an
-  epimorphism `φ` of `𝒪_S`-modules, `bigPresheaf F ⟶ bigPresheaf G` is locally surjective for the
-  Zariski topology on `Over S`.
-* `AlgebraicGeometry.Scheme.isLocallySurjective_bigSheafFunctor_map`: for an epimorphism of
+* {forward}`AlgebraicGeometry.Scheme.Modules.imageSieve_bigPresheafFunctor_map_mem_of_forall_exists`:
+  a section of $`G^a` over $`T` whose restrictions lift on the members of an open cover of $`T` has
+  a Zariski-covering image sieve under $`F^a \longrightarrow G^a`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isLocallySurjective_bigPresheafFunctor_map`: for an
+  epimorphism $`\varphi` of $`\mathcal{O}_S`-modules,
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Modules)}`bigPresheaf F ⟶ bigPresheaf G` is locally
+  surjective for the Zariski topology on $`\operatorname{Over} S`.
+* {forward}`AlgebraicGeometry.Scheme.isLocallySurjective_bigSheafFunctor_map`: for an epimorphism of
   quasi-coherent modules, the map of big fpqc sheaves is locally surjective.
 -/
 
@@ -59,11 +65,12 @@ namespace Modules
 
 variable {S : Scheme.{u}} {F G : S.Modules}
 
-/-- **Local lifts on an open cover give a Zariski-covering image sieve.** Let `φ : F ⟶ G` be a
-map of `𝒪_S`-modules and `s` a section of `G^a` over an `S`-scheme `T`, that is a global section
-of the pullback of `G` to `T`. If every point of `T` has an open neighbourhood `V` on which the
-restriction of `s` lifts along the pullback of `φ`, then the image sieve of `s` under
-`F^a ⟶ G^a` is a Zariski covering sieve of `T` in `Over S`. -/
+/-- *Local lifts on an open cover give a Zariski-covering image sieve.* Let
+$`\varphi : F \longrightarrow G` be a map of $`\mathcal{O}_S`-modules and {lean}`s` a section of
+$`G^a` over an {lean}`S`-scheme {lean}`T`, that is a global section of the pullback of {lean}`G` to
+{lean}`T`. If every point of {lean}`T` has an open neighbourhood $`V` on which the restriction of
+{lean}`s` lifts along the pullback of {lean}`φ`, then the image sieve of {lean}`s` under
+$`F^a \longrightarrow G^a` is a Zariski covering sieve of {lean}`T` in {lean}`Over S`. -/
 theorem imageSieve_bigPresheafFunctor_map_mem_of_forall_exists (φ : F ⟶ G) {T : Over S}
     (s : Γ((pullback T.hom).obj G, ⊤))
     (h : ∀ x : T.left, ∃ (V : T.left.Opens) (i : V ⟶ ⊤) (m : Γ((pullback T.hom).obj F, V)),
@@ -89,10 +96,11 @@ theorem imageSieve_bigPresheafFunctor_map_mem_of_forall_exists (φ : F ⟶ G) {T
   rw [hm x, Subsingleton.elim (i x) (homOfLE le_top)]
   exact (bigSectionsRestrict_homMk_ι G T (V x) s).symm
 
-/-- **Epimorphisms give locally surjective maps of big-site modules.** For an epimorphism
-`φ : F ⟶ G` of `𝒪_S`-modules, the induced map `bigPresheaf F ⟶ bigPresheaf G` of presheaves of
-modules on the big site `Over S` is locally surjective for the Zariski topology: every section of
-`G^a` over an `S`-scheme `T` lifts to `F^a` on the members of an open cover of `T`. -/
+/-- *Epimorphisms give locally surjective maps of big-site modules.* For an epimorphism
+$`\varphi : F \longrightarrow G` of $`\mathcal{O}_S`-modules, the induced map
+{lean}`bigPresheaf F ⟶ bigPresheaf G` of presheaves of modules on the big site {lean}`Over S` is
+locally surjective for the Zariski topology: every section of $`G^a` over an {lean}`S`-scheme $`T`
+lifts to $`F^a` on the members of an open cover of $`T`. -/
 theorem isLocallySurjective_bigPresheafFunctor_map (φ : F ⟶ G) [Epi φ] :
     PresheafOfModules.IsLocallySurjective (zariskiTopology.over S)
       ((bigPresheafFunctor S).map φ) where
@@ -109,9 +117,9 @@ theorem isLocallySurjective_bigPresheafFunctor_map (φ : F ⟶ G) [Epi φ] :
     rw [TauCeti.AlgebraicGeometry.Scheme.Modules.toSheaf_map_hom, mapPresheaf_app] at hm
     exact ⟨V, j, m, hxV, hm⟩
 
-/-- For an epimorphism `φ : F ⟶ G` of `𝒪_S`-modules, the map `bigPresheaf F ⟶ bigPresheaf G` is
-locally surjective for every topology on schemes finer than the Zariski topology, such as the
-étale, fppf and fpqc topologies. -/
+/-- For an epimorphism $`\varphi : F \longrightarrow G` of $`\mathcal{O}_S`-modules, the map
+{lean}`bigPresheaf F ⟶ bigPresheaf G` is locally surjective for every topology on schemes finer than
+the Zariski topology, such as the étale, fppf and fpqc topologies. -/
 theorem isLocallySurjective_bigPresheafFunctor_map_of_le {J : GrothendieckTopology Scheme.{u}}
     (hJ : zariskiTopology ≤ J) (φ : F ⟶ G) [Epi φ] :
     PresheafOfModules.IsLocallySurjective (J.over S) ((bigPresheafFunctor S).map φ) :=
@@ -121,9 +129,9 @@ theorem isLocallySurjective_bigPresheafFunctor_map_of_le {J : GrothendieckTopolo
 end Modules
 
 open TauCeti.AlgebraicGeometry in
-/-- **The big-site module functor sends epimorphisms to locally surjective maps.** For an
-epimorphism `φ` of quasi-coherent `𝒪_S`-modules, the map of big fpqc sheaves
-`bigSheaf F ⟶ bigSheaf G` is locally surjective. -/
+/-- *The big-site module functor sends epimorphisms to locally surjective maps.* For an
+epimorphism {lean}`φ` of quasi-coherent $`\mathcal{O}_S`-modules, the map of big fpqc sheaves
+$`\operatorname{bigSheaf}(F) \longrightarrow \operatorname{bigSheaf}(G)` is locally surjective. -/
 theorem isLocallySurjective_bigSheafFunctor_map {S : Scheme.{u}} {F G : QuasicoherentSheaf S}
     (φ : F ⟶ G) [Epi φ] :
     PresheafOfModules.IsLocallySurjective (fpqcTopology.over S)

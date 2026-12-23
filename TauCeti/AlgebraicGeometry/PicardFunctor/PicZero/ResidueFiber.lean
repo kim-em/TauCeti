@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.MonoidScheme
 import TauCeti.AlgebraicGeometry.ResidueField
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
+set_option doc.verso true
+
 /-!
 # Residue-field criteria for the rigidified Picard functor of a monoid scheme
 

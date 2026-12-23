@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.Affine.SourceTopology
 import Mathlib.CategoryTheory.Sites.CoverPreserving
 import TauCeti.CategoryTheory.Sites.Grothendieck
 
+set_option doc.verso true
+
 /-!
 # Base change of covers on the affine-source étale site
 

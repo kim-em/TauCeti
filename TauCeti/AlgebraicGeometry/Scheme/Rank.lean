@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.LocallyConstant
 public import TauCeti.RingTheory.Spectrum.Prime.Rank.Fiber
 
+set_option doc.verso true
+
 /-!
 # Affine covers by module rank fibres
 
@@ -29,8 +31,8 @@ namespace Module
 variable (A : Type*) [CommRing A] (Q : Type*) [AddCommGroup Q] [Module A Q]
   [FinitePresentation A Q] [Flat A Q] (d : ℕ)
 
-/-- The canonical morphism from the disjoint union of rank factors to `Spec A`.
-It is an isomorphism when `d` bounds the stalk ranks of `Q`. -/
+/-- The canonical morphism from the disjoint union of rank factors to $`\operatorname{Spec} A`.
+It is an isomorphism when {lean}`d` bounds the stalk ranks of {lean}`Q`. -/
 noncomputable def rankSpecCover :
     (∐ fun r : Fin (d + 1) ↦ Spec (.of (rankRing A Q r))) ⟶ Spec (.of A) :=
   LocallyConstant.specCover
@@ -46,8 +48,8 @@ theorem ι_rankSpecCover (r : Fin (d + 1)) :
     (rankLocallyConstant A Q)
     ⟨Fin.val, Fin.val_injective⟩ r
 
-/-- When `d` bounds the stalk ranks of `Q`, the canonical rank-factor cover is an isomorphism
-onto `Spec A`. -/
+/-- When {lean}`d` bounds the stalk ranks of {lean}`Q`, the canonical rank-factor cover is an
+isomorphism onto $`\operatorname{Spec} A`. -/
 theorem isIso_rankSpecCover
     (hd : ∀ p : PrimeSpectrum A, rankAtStalk Q p ≤ d) : IsIso (rankSpecCover A Q d) := by
   apply LocallyConstant.isIso_specCover

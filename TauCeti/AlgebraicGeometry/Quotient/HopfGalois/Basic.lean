@@ -8,41 +8,49 @@ module
 public import Mathlib.AlgebraicGeometry.EffectiveEpi
 public import Mathlib.AlgebraicGeometry.Pullbacks
 public import TauCeti.Algebra.Bialgebra.ComoduleAlgebra.Galois
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The base of a Hopf–Galois torsor is a categorical quotient of schemes
 
-Let `H` be a commutative `R`-bialgebra and `A` a commutative `H`-comodule algebra, so that the
-affine monoid scheme `G = Spec H` acts on `X = Spec A` by the morphism
-`act = Spec (coact) : Spec (A ⊗[R] H) ⟶ X`. Let `B` be an algebra over which `A` is faithfully
-flat, acting on `A` by coinvariants, and suppose that the Galois map
-`A ⊗[B] A → A ⊗[R] H` is bijective, so that `q : X ⟶ Y = Spec B` is a `G`-torsor:
-`X × G ≅ X ×_Y X` by `(x, g) ↦ (x, x g)`.
+Let $`H` be a commutative $`R`-bialgebra and $`A` a commutative $`H`-comodule algebra, so that the
+affine monoid scheme $`G = \operatorname{Spec} H` acts on $`X = \operatorname{Spec} A` by the
+morphism
+$`\operatorname{act} = \operatorname{Spec}(\operatorname{coact}) : \operatorname{Spec}(A \otimes_{R} H) \longrightarrow X`.
+Let $`B` be an algebra over which $`A` is faithfully flat, acting on $`A` by coinvariants, and
+suppose that the Galois map $`A \otimes_{B} A \to A \otimes_{R} H` is bijective, so that
+$`q : X \longrightarrow Y = \operatorname{Spec} B` is a $`G`-torsor:
+$`X \times G \cong X \times_Y X` by $`(x, g) \mapsto (x, x g)`.
 
-This file shows that `q` is then a categorical quotient of `X` by `G` in the category of all
-schemes: a morphism `f : X ⟶ Z` to an arbitrary scheme `Z` which is invariant, in the sense that
-`act ≫ f` and `pr ≫ f` agree on `Spec (A ⊗[R] H)`, where `pr` is the projection to `X`, factors
-uniquely through `q`. Over an affine target this is the algebraic statement
-`TauCeti.ComoduleAlgebra.existsUnique_comp_eq`.
+This file shows that $`q` is then a categorical quotient of $`X` by $`G` in the category of all
+schemes: a morphism $`f : X \longrightarrow Z` to an arbitrary scheme $`Z` which is invariant, in
+the sense that $`\operatorname{act} \gg f` and $`pr \gg f` agree on
+$`\operatorname{Spec} (A \otimes_{R} H)`, where $`pr` is the projection to $`X`, factors uniquely
+through $`q`. Over an affine target this is the algebraic statement
+{name}`TauCeti.ComoduleAlgebra.existsUnique_comp_eq`.
 
 The proof uses that a faithfully flat morphism of affine schemes is a regular epimorphism in the
-category of schemes (`AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine`): `q` is
-the coequalizer of the two projections of its kernel pair `X ×_Y X = Spec (A ⊗[B] A)`. Under the
-Galois isomorphism these projections become `pr` and `act`, so an invariant morphism coequalizes
-the kernel pair.
+category of schemes ({name}`AlgebraicGeometry.isRegularEpi_of_flat_of_surjective_of_isAffine`): $`q`
+is the coequalizer of the two projections of its kernel pair
+$`X \times_Y X = \operatorname{Spec} (A \otimes_{B} A)`. Under the Galois isomorphism these
+projections become $`pr` and $`\operatorname{act}`, so an invariant morphism coequalizes the kernel
+pair.
 
 ## Main results
 
-* `TauCeti.ComoduleAlgebra.isPullback_SpecMap_of_bijective_galoisMap`: a bijective Galois map
-  identifies the action and projection with the kernel pair, without faithful flatness.
-* `TauCeti.ComoduleAlgebra.existsUnique_SpecMap_comp_eq`: an invariant morphism from `Spec A` to
-  any scheme factors uniquely through `Spec A ⟶ Spec B`.
+* {forward}`TauCeti.ComoduleAlgebra.isPullback_SpecMap_of_bijective_galoisMap`: a bijective Galois
+  map identifies the action and projection with the kernel pair, without faithful flatness.
+* {forward}`TauCeti.ComoduleAlgebra.existsUnique_SpecMap_comp_eq`: an invariant morphism from
+  $`\operatorname{Spec} A` to any scheme factors uniquely through
+  $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} B`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé IV, §§3.4 and 5.1, and
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé IV, §§3.4 and 5.1, and
   Exposé V, §4.
-* S. Montgomery, *Hopf Algebras and Their Actions on Rings*, CBMS Regional Conference Series in
+* S. Montgomery, _Hopf Algebras and Their Actions on Rings_, CBMS Regional Conference Series in
   Mathematics 82, AMS, 1993, §8.1.
 -/
 
@@ -60,7 +68,8 @@ variable {R : Type*} {H A B : Type u} [CommSemiring R] [CommRing H] [Bialgebra R
   [IsScalarTower R B A]
 
 /-- A bijective Galois map identifies the action and projection with the kernel pair of
-`Spec A ⟶ Spec B`. Faithful flatness is not needed for this square. -/
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} B`. Faithful flatness is not needed for
+this square. -/
 theorem isPullback_SpecMap_of_bijective_galoisMap
     (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
     (hbij : Function.Bijective (galoisMap B hB)) :
@@ -77,8 +86,9 @@ theorem isPullback_SpecMap_of_bijective_galoisMap
     (by simp) (by simp) (by ext; simp)
     (by ext; simp [← Algebra.TensorProduct.one_def])
 
-/-- On the kernel pair `Spec (A ⊗[B] A)` of `Spec A ⟶ Spec B`, the two projections agree after
-an invariant morphism, once the Galois map is bijective. -/
+/-- On the kernel pair $`\operatorname{Spec} (A \otimes_{B} A)` of
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} B`, the two projections agree after an
+invariant morphism, once the Galois map is bijective. -/
 private theorem SpecMap_includeLeft_comp_eq
     (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
     (hbij : Function.Bijective (galoisMap B hB)) {Z : Scheme.{u}} (f : Spec (.of A) ⟶ Z)
@@ -103,11 +113,13 @@ private theorem SpecMap_includeLeft_comp_eq
   rw [← cancel_epi (Spec.map (CommRingCat.ofHom (galoisMap B hB).toRingHom)),
     ← Spec.map_comp_assoc, ← Spec.map_comp_assoc, hl, hr, hf]
 
-/-- **The base of a torsor is a categorical quotient.** Let `A` be a comodule algebra which is
-faithfully flat over an algebra `B` acting by coinvariants, with bijective Galois map. A morphism
-`f : Spec A ⟶ Z` to any scheme which is invariant under the action, in the sense that composing
-it with the action `Spec (coact)` and with the projection `Spec (a ↦ a ⊗ 1)` from
-`Spec (A ⊗[R] H)` gives the same morphism, factors uniquely through `Spec A ⟶ Spec B`. -/
+/-- *The base of a torsor is a categorical quotient.* Let {lean}`A` be a comodule algebra which is
+faithfully flat over an algebra {lean}`B` acting by coinvariants, with bijective Galois map. A
+morphism $`f : \operatorname{Spec} A \longrightarrow Z` to any scheme which is invariant under the
+action, in the sense that composing it with the action $`\operatorname{Spec} (\operatorname{coact})`
+and with the projection $`\operatorname{Spec} (a \mapsto a \otimes 1)` from
+$`\operatorname{Spec} (A \otimes_{R} H)` gives the same morphism, factors uniquely through
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} B`. -/
 theorem existsUnique_SpecMap_comp_eq [Module.FaithfullyFlat B A]
     (hB : ∀ b : B, algebraMap B A b ∈ coinvariants R H A)
     (hbij : Function.Bijective (galoisMap B hB)) {Z : Scheme.{u}} (f : Spec (.of A) ⟶ Z)

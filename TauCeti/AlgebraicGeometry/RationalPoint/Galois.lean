@@ -11,18 +11,20 @@ public import TauCeti.FieldTheory.KrullTopology
 import TauCeti.AlgebraicGeometry.AffineGroupScheme.HopfSpec
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 
+set_option doc.verso true
+
 /-!
 # Galois action on field-valued points
 
-An automorphism of a `K`-algebra `L` acts on the `L`-valued points of a scheme over `K` by
+An automorphism of a $`K`-algebra $`L` acts on the $`L`-valued points of a scheme over $`K` by
 precomposition with its spectrum morphism. The two contravariances give a left action, by monoid
-homomorphisms on the points of a monoid object. When `L/K` is a field extension this is the
+homomorphisms on the points of a monoid object. When $`L/K` is a field extension this is the
 Galois action on field-valued points.
 For a scheme locally of finite type and an algebraic extension, every point has a locally
 constant orbit map for the Krull topology: on an affine neighbourhood it is determined by
-finitely many coordinates in `L`. The affine neighbourhood comes from
-`CategoryTheory.Over.exists_finiteType_spec_map_comp_eq`, and local constancy uses
-`IsLocallyConstant.of_mul_eq_of_fixes`.
+finitely many coordinates in $`L`. The affine neighbourhood comes from
+{name}`CategoryTheory.Over.exists_finiteType_spec_map_comp_eq`, and local constancy uses
+{name}`IsLocallyConstant.of_mul_eq_of_fixes`.
 -/
 
 public section
@@ -37,8 +39,8 @@ section Action
 
 variable {K L : Type u} [CommRing K] [CommRing L] [Algebra K L] (X : Over (Spec (.of K)))
 
-/-- The action of the `K`-algebra automorphisms of `L` on the `L`-valued points of a scheme
-over `K`; for a field extension `L/K` this is the Galois action. -/
+/-- The action of the {lean}`K`-algebra automorphisms of {lean}`L` on the {lean}`L`-valued points of
+a scheme over {lean}`K`; for a field extension $`L/K` this is the Galois action. -/
 noncomputable scoped instance pointGaloisAction :
     MulAction (L ≃ₐ[K] L) (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K L))) ⟶ X) where
   smul σ x := (algSpec (.of K)).map (CommAlgCat.ofHom σ.toAlgHom).op ≫ x
@@ -63,14 +65,15 @@ noncomputable scoped instance pointGaloisAction :
     rw [h, op_comp, Functor.map_comp]
     exact Category.assoc _ _ x
 
-/-- The Galois action precomposes a point with the spectrum of the `K`-algebra
-automorphism `σ`. -/
+/-- The Galois action precomposes a point with the spectrum of the {lean}`K`-algebra
+automorphism {lean}`σ`. -/
 theorem pointGaloisAction_smul (σ : L ≃ₐ[K] L)
     (x : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K L))) ⟶ X) :
     σ • x = (algSpec (.of K)).map (CommAlgCat.ofHom σ.toAlgHom).op ≫ x :=
   (rfl)
 
-/-- On underlying scheme morphisms, the Galois action precomposes with `Spec σ`. -/
+/-- On underlying scheme morphisms, the Galois action precomposes with
+$`\operatorname{Spec} \sigma`. -/
 @[simp]
 theorem pointGaloisAction_smul_left (σ : L ≃ₐ[K] L)
     (x : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K L))) ⟶ X) :
@@ -84,7 +87,7 @@ theorem pointGaloisAction_smul_left (σ : L ≃ₐ[K] L)
   rw [TauCeti.algSpec_map_left_ofAlgHom, AlgEquiv.toAlgHom_toRingHom]
   rfl
 
-/-- The Galois action commutes with postcomposition by a morphism of schemes over `K`. -/
+/-- The Galois action commutes with postcomposition by a morphism of schemes over {lean}`K`. -/
 @[simp]
 theorem pointGaloisAction_smul_comp {Y : Over (Spec (.of K))} (σ : L ≃ₐ[K] L)
     (x : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K L))) ⟶ X) (f : X ⟶ Y) :
@@ -93,7 +96,7 @@ theorem pointGaloisAction_smul_comp {Y : Over (Spec (.of K))} (σ : L ≃ₐ[K] 
   exact Category.assoc _ _ _
 
 open scoped MonObj in
-/-- For a monoid object over `K`, the action on `L`-valued points is by monoid
+/-- For a monoid object over {lean}`K`, the action on {lean}`L`-valued points is by monoid
 homomorphisms, since precomposition preserves the pointwise product. -/
 noncomputable scoped instance pointGaloisMulDistribMulAction [MonObj X] :
     MulDistribMulAction (L ≃ₐ[K] L) (Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K L))) ⟶ X)
@@ -108,8 +111,9 @@ section Krull
 
 variable {K L : Type u} [Field K] [Field L] [Algebra K L] (X : Over (Spec (.of K)))
 
-/-- The orbit map `σ ↦ σ • x` of a point of a scheme locally of finite type over a field is
-locally constant for the Krull topology when the point takes values in an algebraic extension. -/
+/-- The orbit map $`\sigma \mapsto \sigma \cdot x` of a point of a scheme locally of finite type
+over a field is locally constant for the Krull topology when the point takes values in an algebraic
+extension. -/
 theorem isLocallyConstant_pointGaloisAction [LocallyOfFiniteType X.hom]
     [Algebra.IsIntegral K L]
     (x : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap K L))) ⟶ X) :

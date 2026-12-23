@@ -14,6 +14,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.Affine
 import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback
 import TauCeti.CategoryTheory.Sites.Descent.StrongTrans
 
+set_option doc.verso true
+
 /-!
 # Affine étale base change
 
@@ -91,7 +93,7 @@ noncomputable def affineEtaleBaseChange : Y.AffineEtale ⥤ X.AffineEtale :=
   (Y.affineEtaleSourceSpec ⋙ f.affineEtaleSourceBaseChange) ⋙
     X.affineEtaleSourceSpec.asEquivalence.inverse
 
-/-- After applying `Spec`, affine étale base change agrees with small étale base change. -/
+/-- After applying {name}`Spec`, affine étale base change agrees with small étale base change. -/
 noncomputable def affineEtaleBaseChangeSpecIso :
     f.affineEtaleBaseChange ⋙ AffineEtale.Spec X ≅
       AffineEtale.Spec Y ⋙ f.smallEtaleBaseChange :=

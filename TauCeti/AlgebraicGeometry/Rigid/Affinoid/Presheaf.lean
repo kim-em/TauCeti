@@ -9,15 +9,17 @@ public import TauCeti.RingTheory.Affinoid.Subdomain.Basic
 public import Mathlib.Algebra.Category.CommAlgCat.Basic
 public import Mathlib.CategoryTheory.Category.Preorder
 
+set_option doc.verso true
+
 /-!
 # The presheaf on classical affinoid subdomains
 
-The affinoid subdomains of `Sp A = MaximalSpectrum A` form a partially ordered set, with
-inclusions as morphisms. Choose a representing algebra for each subdomain. The universal
-property supplies restriction maps, and makes these into a presheaf of commutative
-`K`-algebras. Its sections on any subdomain are canonically isomorphic to any other
-representing algebra, compatibly with restrictions and with the maps from `A`.
-In particular the sections on the whole spectrum recover `A`, including its nilpotents.
+The affinoid subdomains of $`\operatorname{Sp}(A) = \operatorname{MaximalSpectrum}(A)` form a
+partially ordered set, with inclusions as morphisms. Choose a representing algebra for each
+subdomain. The universal property supplies restriction maps, and makes these into a presheaf of
+commutative $`K`-algebras. Its sections on any subdomain are canonically isomorphic to any other
+representing algebra, compatibly with restrictions and with the maps from $`A`. In particular the
+sections on the whole spectrum recover $`A`, including its nilpotents.
 
 This is a presheaf on affinoid subdomains, not on all subsets of the maximal spectrum.
 No sheaf condition or topology on the indexing category is asserted here. The construction
@@ -25,7 +27,7 @@ provides the coordinate algebras and restriction maps for affinoid-cover descent
 
 ## References
 
-* [Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*][bosch-guntzer-remmert],
+* {cite "bosch-guntzer-remmert"}[Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_],
   §§7.2.2 and 8.2, for affinoid subdomains and their presheaf of functions.
 -/
 
@@ -96,14 +98,14 @@ theorem isAffinoidSubdomainMap (U : AffinoidSubdomain K A) :
 theorem isAffinoidAlgebra (U : AffinoidSubdomain K A) : IsAffinoidAlgebra K U.sections :=
   U.isAffinoidSubdomainMap.isAffinoidAlgebra
 
-/-- The algebra of sections on an affinoid subdomain is affinoid, registered as a `Fact`
+/-- The algebra of sections on an affinoid subdomain is affinoid, registered as a {name}`Fact`
 instance. -/
 instance instFactIsAffinoidAlgebraSections (U : AffinoidSubdomain K A) :
     Fact (IsAffinoidAlgebra K U.sections) :=
   ⟨U.isAffinoidAlgebra⟩
 
-/-- Push an affinoid subdomain of `Sp U.sections` forward along `U.toSections` to an affinoid
-subdomain of `Sp A` contained in `U`. -/
+/-- Push an affinoid subdomain of {lean}`MaximalSpectrum U.sections` forward along
+{lean}`U.toSections` to an affinoid subdomain of $`\operatorname{Sp}(A)` contained in {lean}`U`. -/
 noncomputable def mapSubdomain (hA : IsAffinoidAlgebra K A) (U : AffinoidSubdomain K A)
     (W : AffinoidSubdomain K U.sections) : AffinoidSubdomain K A :=
   ofMap (U.isAffinoidSubdomainMap.comp hA W.isAffinoidSubdomainMap)
@@ -122,7 +124,8 @@ theorem mapSubdomain_le (hA : IsAffinoidAlgebra K A) (U : AffinoidSubdomain K A)
   exact (Set.image_subset_range _ _).trans
     U.isAffinoidSubdomainMap.range_maximalSpectrumComap_subset
 
-/-- Pushing forward a cover of `Sp U.sections` gives a family covering `U`. -/
+/-- Pushing forward a cover of {lean}`MaximalSpectrum U.sections` gives a family covering
+{lean}`U`. -/
 theorem sUnion_image_mapSubdomain (hA : IsAffinoidAlgebra K A) (U : AffinoidSubdomain K A)
     {Q : Set (AffinoidSubdomain K U.sections)}
     (hQ : ⋃₀ ((fun W : AffinoidSubdomain K U.sections ↦
@@ -167,13 +170,15 @@ theorem restrict_restrict {U V W : AffinoidSubdomain K A} (hUV : U ≤ V) (hVW :
     (f : W.sections) : restrict hUV (restrict hVW f) = restrict (hUV.trans hVW) f := by
   rw [← AlgHom.comp_apply, restrict_comp]
 
-/-- Restriction carries the extension `J 𝒪(V)` of an ideal `J` of `A` into `J 𝒪(U)`. -/
+/-- Restriction carries the extension $`J \mathcal{O}(V)` of an ideal {lean}`J` of {lean}`A` into
+$`J \mathcal{O}(U)`. -/
 theorem restrict_mem_map {U V : AffinoidSubdomain K A} (h : U ≤ V) {J : Ideal A}
     {f : V.sections} (hf : f ∈ J.map V.toSections) : restrict h f ∈ J.map U.toSections := by
   rw [← restrict_comp_toSections h, ← Ideal.map_mapₐ]
   exact Ideal.mem_map_of_mem _ hf
 
-/-- Restriction carries the extension `I 𝒪(V)` of an ideal `I` of `𝒪(W)` into `I 𝒪(U)`. -/
+/-- Restriction carries the extension $`I \mathcal{O}(V)` of an ideal {lean}`I` of $`\mathcal{O}(W)`
+into $`I \mathcal{O}(U)`. -/
 theorem restrict_mem_map_restrict {U V W : AffinoidSubdomain K A} (hUV : U ≤ V) (hVW : V ≤ W)
     {I : Ideal W.sections} {f : V.sections} (hf : f ∈ I.map (restrict hVW)) :
     restrict hUV f ∈ I.map (restrict (hUV.trans hVW)) := by
@@ -230,7 +235,7 @@ theorem sectionsAlgEquiv_symm_apply (U : AffinoidSubdomain K A) {B : Type u}
   apply (U.sectionsAlgEquiv h).injective
   simp
 
-/-- Comparison with other representing algebras commutes with restriction. The map `ψ`
+/-- Comparison with other representing algebras commutes with restriction. The map {lean}`ψ`
 need only commute with the ambient structure maps; uniqueness supplies the square. -/
 theorem sectionsAlgEquiv_restrict {U V : AffinoidSubdomain K A} (hUV : U ≤ V)
     {B C : Type u} [CommRing B] [Algebra K B] [CommRing C] [Algebra K C]

@@ -7,59 +7,67 @@ module
 
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Forget
 public import TauCeti.AlgebraicGeometry.Schubert.RelativeFlag.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Forgetting steps of flags in flag bundles
 
-Let `E` be a quasi-coherent `𝒪_X`-module on a scheme `X` and `q : Fin n → ℕ` a list of quotient
-ranks. For a monotone `e : Fin m → Fin n`, forgetting the steps of a flag that are not indexed by
-`e` gives the morphisms `TauCeti.AlgebraicGeometry.flagSchemeForget` of the flag schemes of the
-sections `Γ(E, U)` over the affine opens `U` of `X`. They commute with the comparison morphisms
-`AlgebraicGeometry.Scheme.Modules.flagBundleChartMap`
-(`AlgebraicGeometry.Scheme.Modules.flagBundleChartMap_flagSchemeForget`), because those are base
-changes, so they glue to a morphism `AlgebraicGeometry.Scheme.Modules.flagBundleForget` of flag
-bundles over `X`.
+Let $`E` be a quasi-coherent $`\mathcal{O}_X`-module on a scheme $`X` and
+{forward_lean}`(q : Fin n → ℕ)` a list of quotient ranks. For a monotone
+{forward_lean}`(e : Fin m → Fin n)`, forgetting the steps of a flag that are not indexed by $`e`
+gives the morphisms {name}`TauCeti.AlgebraicGeometry.flagSchemeForget` of the flag schemes of the
+sections $`\Gamma(E, U)` over the affine opens $`U` of $`X`. They commute with the comparison
+morphisms {name}`AlgebraicGeometry.Scheme.Modules.flagBundleChartMap`
+({forward}`AlgebraicGeometry.Scheme.Modules.flagBundleChartMap_flagSchemeForget`), because those are
+base changes, so they glue to a morphism
+{forward}`AlgebraicGeometry.Scheme.Modules.flagBundleForget` of flag bundles over $`X`.
 
-A family of retained flags `F : X ⟶ flagBundle E (q ∘ e)` admits a scheme of refinements,
-the pullback of the forgetful morphism along `F`. To identify this scheme with a flag bundle
-of a sheaf `G`, one can give a compatible insertion map on each affine open and check the
-pullback property there. The insertion is then unique with these restrictions.
+A family of retained flags $`F : X \longrightarrow \operatorname{flagBundle}(E, q \circ e)` admits a
+scheme of refinements, the pullback of the forgetful morphism along $`F`. To identify this scheme
+with a flag bundle of a sheaf $`G`, one can give a compatible insertion map on each affine open and
+check the pullback property there. The insertion is then unique with these restrictions.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Modules.flagBundleForget E q he`: the morphism
-  `flagBundle E q ⟶ flagBundle E (q ∘ e)` keeping the steps indexed by a monotone `e`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.flagBundleForget` (with arguments E, q, he): the
+  morphism
+  $`\operatorname{flagBundle}(E, q) \longrightarrow \operatorname{flagBundle}(E, q \circ e)` keeping
+  the steps indexed by a monotone $`e`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Modules.flagBundleι_flagBundleForget`: over an affine open `U`, the
-  forgetful morphism is the forgetful morphism of the flag schemes of `Γ(E, U)`.
-* `AlgebraicGeometry.Scheme.Modules.isPullback_flagBundleForget`: for an affine open `U`, the part
-  of `flagBundle E q` over the part of `flagBundle E (q ∘ e)` over `U` is the flag scheme of
-  `Γ(E, U)`.
-* `AlgebraicGeometry.Scheme.Modules.isPullback_flagBundleForget_iff`: a flag bundle represents the
-  refinements of a family precisely when the flag schemes of its sections do so on affine opens.
-* `AlgebraicGeometry.Scheme.Modules.existsUnique_isPullback_flagBundleForget_iff`: local insertion
-  maps give a unique global insertion with the pullback property exactly when they commute with
-  restriction and have the pullback property on each affine open.
-* `AlgebraicGeometry.Scheme.Modules.flagBundleForget_toBase` and
-  `AlgebraicGeometry.Scheme.Modules.flagBundleForget_flagBundleπ`: the forgetful morphisms lie over
-  `X`, and the `i`th step of the forgotten flag is the step `e i` of the original flag.
-* `AlgebraicGeometry.Scheme.Modules.flagBundleForget_id` and
-  `AlgebraicGeometry.Scheme.Modules.flagBundleForget_comp`: forgetful morphisms are functorial.
+* {forward}`AlgebraicGeometry.Scheme.Modules.flagBundleι_flagBundleForget`: over an affine open
+  $`U`, the forgetful morphism is the forgetful morphism of the flag schemes of $`\Gamma(E, U)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPullback_flagBundleForget`: for an affine open $`U`,
+  the part of $`\operatorname{flagBundle}(E, q)` over the part of
+  $`\operatorname{flagBundle}(E, q \circ e)` over $`U` is the flag scheme of $`\Gamma(E, U)`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isPullback_flagBundleForget_iff`: a flag bundle
+  represents the refinements of a family precisely when the flag schemes of its sections do so on
+  affine opens.
+* {forward}`AlgebraicGeometry.Scheme.Modules.existsUnique_isPullback_flagBundleForget_iff`: local
+  insertion maps give a unique global insertion with the pullback property exactly when they commute
+  with restriction and have the pullback property on each affine open.
+* {forward}`AlgebraicGeometry.Scheme.Modules.flagBundleForget_toBase` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.flagBundleForget_flagBundleπ`: the forgetful morphisms
+  lie over $`X`, and the $`i`th step of the forgotten flag is the step $`e(i)` of the original flag.
+* {forward}`AlgebraicGeometry.Scheme.Modules.flagBundleForget_id` and
+  {forward}`AlgebraicGeometry.Scheme.Modules.flagBundleForget_comp`: forgetful morphisms are
+  functorial.
 
 ## References
 
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique I* (Springer, 1971), 9.9, for
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique I_ (Springer, 1971), 9.9, for
   the morphisms of flag bundles forgetting steps.
 
 ## Source
 
-The construction is adapted from `Grassmannians.Refinement.relativeFlagForget` in Richard Eager's
-unpublished Lean formalization of Grassmannians. The refinement criteria adapt the gluing
-argument in his `Grassmannians.Refinement.GapGluing` and `Grassmannians.Refinement.GapComparison`
+The construction is adapted from the declaration Grassmannians.Refinement.relativeFlagForget in
+Richard Eager's unpublished Lean formalization of Grassmannians. The refinement criteria adapt the
+gluing argument in his Grassmannians.Refinement.GapGluing and Grassmannians.Refinement.GapComparison
 to the flag bundle of the given sheaf. The motivating example of a single block is the classical
-case of Q. Jiang, *Derived Grassmannians and derived Schur functors*,
+case of Q. Jiang, _Derived Grassmannians and derived Schur functors_,
 [arXiv:2212.10488v3](https://arxiv.org/abs/2212.10488v3), Corollary 4.34.
 -/
 
@@ -97,17 +105,18 @@ private lemma flagBundleChartMap_flagSchemeForget_flagBundleι (he : Monotone e)
       (flagSchemeForget Γ(X, V.val) Γ(E, V.val) q he).left ≫ flagBundleι E (q ∘ e) V := by
   rw [flagBundleChartMap_flagSchemeForget_assoc, flagBundleChartMap_flagBundleι]
 
-/-- The morphism of flag bundles along a monotone `e : Fin m → Fin n`, keeping the steps indexed
-by `e`. Over an affine open `U` it is the morphism `flagSchemeForget` of the flag schemes of
-`Γ(E, U)` (`AlgebraicGeometry.Scheme.Modules.flagBundleι_flagBundleForget`). -/
+/-- The morphism of flag bundles along a monotone {lean}`e : Fin m → Fin n`, keeping the steps
+indexed by {lean}`e`. Over an affine open $`U` it is the morphism {name}`flagSchemeForget` of the
+flag schemes of $`\Gamma(E, U)`
+({forward}`AlgebraicGeometry.Scheme.Modules.flagBundleι_flagBundleForget`). -/
 noncomputable def flagBundleForget (he : Monotone e) : flagBundle E q ⟶ flagBundle E (q ∘ e) :=
   (flagBundleOpenCover E q).glueMorphismsOfLocallyDirected
     (fun U : X.affineOpens ↦
       (flagSchemeForget Γ(X, U.val) Γ(E, U.val) q he).left ≫ flagBundleι E (q ∘ e) U)
     fun h ↦ flagBundleChartMap_flagSchemeForget_flagBundleι E q he (leOfHom h)
 
-/-- Over an affine open `U`, the forgetful morphism of flag bundles is the forgetful morphism of
-the flag schemes of `Γ(E, U)`. -/
+/-- Over an affine open {lean}`U`, the forgetful morphism of flag bundles is the forgetful morphism
+of the flag schemes of $`\Gamma(E, U)`. -/
 @[reassoc (attr := simp)]
 theorem flagBundleι_flagBundleForget (he : Monotone e) (U : X.affineOpens) :
     flagBundleι E q U ≫ flagBundleForget E q he =
@@ -115,14 +124,14 @@ theorem flagBundleι_flagBundleForget (he : Monotone e) (U : X.affineOpens) :
   flagBundleι_glueMorphismsOfLocallyDirected E q _
     (flagBundleChartMap_flagSchemeForget_flagBundleι E q he) U
 
-/-- The forgetful morphisms lie over `X`. -/
+/-- The forgetful morphisms lie over {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem flagBundleForget_toBase (he : Monotone e) :
     flagBundleForget E q he ≫ flagBundleToBase E (q ∘ e) = flagBundleToBase E q :=
   flagBundle_hom_ext fun U ↦ by
     rw [flagBundleι_flagBundleForget_assoc, flagBundleι_toBase, flagBundleι_toBase, Over.w_assoc]
 
-/-- The `i`th step of the forgotten flag is the step `e i` of the original flag. -/
+/-- The {lean}`i`th step of the forgotten flag is the step {lean}`e i` of the original flag. -/
 @[reassoc (attr := simp)]
 theorem flagBundleForget_flagBundleπ (he : Monotone e) (i : Fin m) :
     flagBundleForget E q he ≫ flagBundleπ E (q ∘ e) i = flagBundleπ E q (e i) :=
@@ -132,9 +141,10 @@ theorem flagBundleForget_flagBundleπ (he : Monotone e) (i : Fin m) :
     -- `(q ∘ e) i` is `q (e i)` by unfolding `Function.comp`, which `rw` does not do
     rfl
 
-/-- **The forgetful morphism over an affine open.** For an affine open `U` of `X`, the part of
-`flagBundle E q` over the part of `flagBundle E (q ∘ e)` over `U` is the flag scheme of `Γ(E, U)`,
-mapping to the flag scheme of `Γ(E, U)` with ranks `q ∘ e` by `flagSchemeForget`. -/
+/-- *The forgetful morphism over an affine open.* For an affine open {lean}`U` of {lean}`X`, the
+part of {lean}`flagBundle E q` over the part of {lean}`flagBundle E (q ∘ e)` over {lean}`U` is the
+flag scheme of $`\Gamma(E, U)`, mapping to the flag scheme of $`\Gamma(E, U)` with ranks
+$`q \circ e` by {name}`flagSchemeForget`. -/
 theorem isPullback_flagBundleForget (he : Monotone e) (U : X.affineOpens) :
     IsPullback (flagSchemeForget Γ(X, U.val) Γ(E, U.val) q he).left (flagBundleι E q U)
       (flagBundleι E (q ∘ e) U) (flagBundleForget E q he) := by
@@ -154,11 +164,11 @@ variable {E q} {G : X.Modules} [G.IsQuasicoherent] {l : ℕ} {r : Fin l → ℕ}
 
 include hs
 
-/-- **Recognizing refinements on affine opens.** Let `F` be a family of retained flags and
-`g` a proposed insertion of additional steps from the flag bundle of `G`. Given their local
-descriptions `s` and `a`, the square with the forgetful morphism is Cartesian precisely when
-the squares on the flag schemes over affine opens are Cartesian. For a single block of
-additional steps, `G` can be the successive quotient between the bounding subbundles. -/
+/-- *Recognizing refinements on affine opens.* Let {lean}`F` be a family of retained flags and
+{lean}`g` a proposed insertion of additional steps from the flag bundle of {lean}`G`. Given their
+local descriptions {lean}`s` and {lean}`a`, the square with the forgetful morphism is Cartesian
+precisely when the squares on the flag schemes over affine opens are Cartesian. For a single block
+of additional steps, {lean}`G` can be the successive quotient between the bounding subbundles. -/
 theorem isPullback_flagBundleForget_iff {g : flagBundle G r ⟶ flagBundle E q}
     (ha : ∀ U, flagBundleι G r U ≫ g = a U ≫ flagBundleι E q U) :
     IsPullback g (flagBundleToBase G r) (flagBundleForget E q he) F ↔
@@ -173,10 +183,11 @@ theorem isPullback_flagBundleForget_iff {g : flagBundle G r ⟶ flagBundle E q}
   apply (cancel_mono (flagBundleι E (q ∘ e) U)).mp
   simpa only [Category.assoc, h.w] using H.w
 
-/-- **Gluing affine refinements.** Suppose a family `F` of retained flags is given on every
-affine open by `s`. The local insertion maps `a` glue uniquely to a morphism exhibiting the
-flag bundle of `G` as the pullback along `F` if and only if they commute with restriction to
-smaller affine opens and each exhibits the corresponding pullback over the affine base. -/
+/-- *Gluing affine refinements.* Suppose a family {lean}`F` of retained flags is given on every
+affine open by {lean}`s`. The local insertion maps {lean}`a` glue uniquely to a morphism exhibiting
+the flag bundle of {lean}`G` as the pullback along {lean}`F` if and only if they commute with
+restriction to smaller affine opens and each exhibits the corresponding pullback over the affine
+base. -/
 theorem existsUnique_isPullback_flagBundleForget_iff :
     (∃! g : flagBundle G r ⟶ flagBundle E q,
       (∀ U, flagBundleι G r U ≫ g = a U ≫ flagBundleι E q U) ∧
@@ -213,8 +224,8 @@ theorem flagBundleForget_id : flagBundleForget E q monotone_id = 𝟙 (flagBundl
     -- `q ∘ id` is `q` by unfolding `Function.comp` and `id`, which `rw` does not do
     rfl
 
-/-- **Functoriality.** Forgetting steps along `e` and then along `e'` is forgetting steps along
-`e ∘ e'`. -/
+/-- *Functoriality.* Forgetting steps along {lean}`e` and then along {lean}`e'` is forgetting steps
+along $`e \circ e'`. -/
 @[reassoc (attr := simp)]
 theorem flagBundleForget_comp {l : ℕ} (he : Monotone e) {e' : Fin l → Fin m} (he' : Monotone e') :
     flagBundleForget E q he ≫ flagBundleForget E (q ∘ e) he' =

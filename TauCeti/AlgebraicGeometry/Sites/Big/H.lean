@@ -10,6 +10,8 @@ public import Mathlib.AlgebraicGeometry.Sites.BigZariski
 import TauCeti.CategoryTheory.Sites.FiniteRefinement
 import TauCeti.CategoryTheory.Sites.Precoverage
 
+set_option doc.verso true
+
 /-!
 # The big h-topology
 
@@ -23,8 +25,8 @@ choices of pullback squares, even for families with repeated arrows.
 
 ## References
 
-* Fabrice Orgogozo, *Descente cohomologique orientée*, Exposé XII-A, §2.1.3,
-  Astérisque **363–364** (2014), <https://www.numdam.org/item/AST_2014__363-364__235_0/>.
+* Fabrice Orgogozo, _Descente cohomologique orientée_, Exposé XII-A, §2.1.3,
+  Astérisque *363–364* (2014), {url}`https://www.numdam.org/item/AST_2014__363-364__235_0/`.
 -/
 
 public section

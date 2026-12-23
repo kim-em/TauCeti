@@ -11,52 +11,60 @@ import Mathlib.RingTheory.Noetherian.Nilpotent
 import TauCeti.AlgebraicGeometry.Frobenius.Basic
 import TauCeti.AlgebraicGeometry.IdealSheaf.Power
 import TauCeti.AlgebraicGeometry.IdealSheaf.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-inverted Witt vectors do not see nilpotents
 
-Let `X` be a scheme on which a prime `p` vanishes, `J` an ideal sheaf on `X` and
-`ι : V(J) ⟶ X` its closed subscheme. Restricting Witt vectors to `V(J)` induces the map
-`W(𝒪_X)[1/F] ⟶ ι_* W(𝒪_{V(J)})[1/F]` of sheaves of Frobenius-inverted Witt vectors
-(`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap` of `ι`). This file shows that it
-is an isomorphism exactly when `J` is nil of bounded exponent over every affine open: for every
-affine open `U` there is a `c` with `a ^ p ^ c = 0` for all `a ∈ J(U)`.
+Let $`X` be a scheme on which a prime $`p` vanishes, $`J` an ideal sheaf on $`X` and
+$`\iota : V(J) \longrightarrow X` its closed subscheme. Restricting Witt vectors to $`V(J)` induces
+the map $`W(\mathcal{O}_X)[1/F] \longrightarrow \iota_* W(\mathcal{O}_{V(J)})[1/F]` of sheaves of
+Frobenius-inverted Witt vectors
+({name}`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap` of $`\iota`). This file
+shows that it is an isomorphism exactly when $`J` is nil of bounded exponent over every affine open:
+for every affine open $`U` there is a $`c` with $`a^{p^c} = 0` for all $`a \in J(U)`.
 
-The exponent may depend on `U`. This is the difference with the isogeny convention, in which
-restricting `WO_X ⟶ ι_* WO_{V(J)}` is an isomorphism up to bounded torsion exactly when a single
-exponent works for all affine opens at once
-(`AlgebraicGeometry.Scheme.IdealSheafData.isoModSerre_wittVectorSheafRestrict_iff`): an
-isomorphism of sheaves is a local property, while being killed by one integer is not.
+The exponent may depend on $`U`. This is the difference with the isogeny convention, in which
+restricting $`W\mathcal{O}_X \longrightarrow \iota_* W\mathcal{O}_{V(J)}` is an isomorphism up to
+bounded torsion exactly when a single exponent works for all affine opens at once
+({name (scope := "TauCeti.AlgebraicGeometry.Scheme.WittVector.BoundedTorsion")}`AlgebraicGeometry.Scheme.IdealSheafData.isoModSerre_wittVectorSheafRestrict_iff`):
+an isomorphism of sheaves is a local property, while being killed by one integer is not.
 
 Consequently Frobenius-inverted Witt vectors do not see a nilpotent ideal sheaf, and on a locally
-noetherian scheme they do not see the nilradical: `W(𝒪_X)[1/F] ⟶ ι_* W(𝒪_{X_red})[1/F]` is an
+noetherian scheme they do not see the nilradical:
+$`W(\mathcal{O}_X)[1/F] \longrightarrow \iota_* W(\mathcal{O}_{X_{\mathrm{red}}})[1/F]` is an
 isomorphism. On a quasi-compact scheme this is the sheaf-level form of the insensitivity of
-Frobenius-inverted Witt vector cohomology to nilpotents (Bhatt–Scholze, Lemma 11.43). For an
-ideal sheaf that is nil but of unbounded exponent over some affine open the map is not an
-isomorphism.
+Frobenius-inverted Witt vector cohomology to nilpotents (Bhatt–Scholze, Lemma 11.43). For an ideal
+sheaf that is nil but of unbounded exponent over some affine open the map is not an isomorphism.
 
-The proof is sectionwise. Over an affine open `U`, the inverse image `ι⁻¹ U` is affine, and the
-map on sections is `W(f)[1/F]` for the surjection `f : Γ(X, U) → Γ(X, U) ⧸ J(U)`
-(`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap_app_comp_affineIso_hom`). By
-`TauCeti.WittVector.FrobeniusInverted.map_injective_iff` it is bijective exactly when the kernel
-`J(U)` is nil of bounded exponent. Isomorphisms of sheaves are detected on the basis of affine
-opens (`TopCat.Sheaf.isIso_iff_isIso_basis`).
+The proof is sectionwise. Over an affine open $`U`, the inverse image $`\iota^{-1} U` is affine, and
+the map on sections is $`W(f)[1/F]` for the surjection $`f : \Gamma(X, U) \to \Gamma(X, U) / J(U)`
+({name}`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap_app_comp_affineIso_hom`).
+By {name}`TauCeti.WittVector.FrobeniusInverted.map_injective_iff` it is bijective exactly when the
+kernel $`J(U)` is nil of bounded exponent. Isomorphisms of sheaves are detected on the basis of
+affine opens ({name}`TopCat.Sheaf.isIso_iff_isIso_basis`).
 
 ## Main results
 
-* `isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_iff` (in the namespace
-  `AlgebraicGeometry.Scheme.IdealSheafData`): `W(𝒪_X)[1/F] ⟶ ι_* W(𝒪_{V(J)})[1/F]` is an
-  isomorphism iff `J` is nil of bounded exponent over every affine open.
-* `isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_of_isNilpotent` (in the namespace
-  `AlgebraicGeometry.Scheme.IdealSheafData`): it is an isomorphism for a nilpotent ideal sheaf.
-* `AlgebraicGeometry.Scheme.isIso_frobeniusInvertedWittVectorSheafMap_nilradical_subschemeι`: on a
-  locally noetherian scheme, `W(𝒪_X)[1/F] ⟶ ι_* W(𝒪_{X_red})[1/F]` is an isomorphism.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_iff)}`isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_iff`
+  (in the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData`):
+  $`W(\mathcal{O}_X)[1/F] \longrightarrow \iota_* W(\mathcal{O}_{V(J)})[1/F]` is an isomorphism iff
+  $`J` is nil of bounded exponent over every affine open.
+* {forward (full := AlgebraicGeometry.Scheme.IdealSheafData.isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_of_isNilpotent)}`isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_of_isNilpotent`
+  (in the namespace {name}`AlgebraicGeometry.Scheme.IdealSheafData`): it is an isomorphism for a
+  nilpotent ideal sheaf.
+* {forward}`AlgebraicGeometry.Scheme.isIso_frobeniusInvertedWittVectorSheafMap_nilradical_subschemeι`:
+  on a locally noetherian scheme,
+  $`W(\mathcal{O}_X)[1/F] \longrightarrow \iota_* W(\mathcal{O}_{X_{\mathrm{red}}})[1/F]` is an
+  isomorphism.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), §11.5, Lemma 11.43.
-* P. Berthelot, S. Bloch and H. Esnault, *On Witt vector cohomology for singular varieties*,
+* P. Berthelot, S. Bloch and H. Esnault, _On Witt vector cohomology for singular varieties_,
   Compos. Math. 143 (2007), Proposition 2.1.
 -/
 
@@ -70,8 +78,9 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 variable (p : ℕ) [hp : Fact p.Prime] {X : Scheme.{u}}
 
-/-- Over an affine open `U`, the map `W(𝒪_X)[1/F] ⟶ ι_* W(𝒪_{V(J)})[1/F]` is bijective on
-sections exactly when `J(U)` is nil of bounded exponent. -/
+/-- Over an affine open {lean}`U`, the map
+$`W(\mathcal{O}_X)[1/F] \longrightarrow \iota_* W(\mathcal{O}_{V(J)})[1/F]` is bijective on sections
+exactly when $`J(U)` is nil of bounded exponent. -/
 private theorem isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_app_iff
     (hX : (p : Γ(X, ⊤)) = 0) (J : X.IdealSheafData) (U : X.AffineZariskiSite) :
     IsIso ((J.subschemeι.frobeniusInvertedWittVectorSheafMap p).hom.app (op U.toOpens)) ↔
@@ -107,10 +116,12 @@ private theorem isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_app_iff
     · rw [← ker_subschemeι_app] at hc
       exact (TauCeti.WittVector.FrobeniusInverted.map_injective_iff _).2 hc
 
-/-- **Frobenius-inverted Witt vectors do not see nilpotents of locally bounded exponent.** If `p`
-vanishes on `X`, the map `W(𝒪_X)[1/F] ⟶ ι_* W(𝒪_{V(J)})[1/F]` induced by the closed subscheme
-`ι : V(J) ⟶ X` is an isomorphism exactly when, over every affine open `U`, the ideal `J(U)` is nil
-of bounded exponent: some `c` has `a ^ p ^ c = 0` for every `a ∈ J(U)`. -/
+/-- *Frobenius-inverted Witt vectors do not see nilpotents of locally bounded exponent.* If
+{lean}`p` vanishes on {lean}`X`, the map
+$`W(\mathcal{O}_X)[1/F] \longrightarrow \iota_* W(\mathcal{O}_{V(J)})[1/F]` induced by the closed
+subscheme $`\iota : V(J) \longrightarrow X` is an isomorphism exactly when, over every affine open
+$`U`, the ideal $`J(U)` is nil of bounded exponent: some $`c` has $`a^{p^c} = 0` for every
+$`a \in J(U)`. -/
 theorem isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_iff (hX : (p : Γ(X, ⊤)) = 0)
     (J : X.IdealSheafData) :
     IsIso (J.subschemeι.frobeniusInvertedWittVectorSheafMap p) ↔
@@ -126,9 +137,9 @@ theorem isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_iff (hX : (p : Γ(
     (NatIso.isIso_app_of_isIso
       ((sheafToPresheaf _ _).map (J.subschemeι.frobeniusInvertedWittVectorSheafMap p)) _)
 
-/-- **Frobenius-inverted Witt vectors do not see a nilpotent ideal sheaf.** If `p` vanishes on `X`
-and the ideal sheaf `J` is nilpotent, then `W(𝒪_X)[1/F] ⟶ ι_* W(𝒪_{V(J)})[1/F]` is an
-isomorphism. -/
+/-- *Frobenius-inverted Witt vectors do not see a nilpotent ideal sheaf.* If {lean}`p` vanishes on
+{lean}`X` and the ideal sheaf {lean}`J` is nilpotent, then
+$`W(\mathcal{O}_X)[1/F] \longrightarrow \iota_* W(\mathcal{O}_{V(J)})[1/F]` is an isomorphism. -/
 theorem isIso_frobeniusInvertedWittVectorSheafMap_subschemeι_of_isNilpotent
     (hX : (p : Γ(X, ⊤)) = 0) {J : X.IdealSheafData} (hJ : IsNilpotent J) :
     IsIso (J.subschemeι.frobeniusInvertedWittVectorSheafMap p) := by
@@ -143,9 +154,11 @@ namespace AlgebraicGeometry.Scheme
 
 variable (p : ℕ) [hp : Fact p.Prime] (X : Scheme.{u})
 
-/-- **Frobenius-inverted Witt vectors do not see the nilradical.** On a locally noetherian scheme
-`X` on which `p` vanishes, the map `W(𝒪_X)[1/F] ⟶ ι_* W(𝒪_{X_red})[1/F]` induced by the reduced
-closed subscheme `ι : X_red ⟶ X`, cut out by the nilradical, is an isomorphism. -/
+/-- *Frobenius-inverted Witt vectors do not see the nilradical.* On a locally noetherian scheme
+{lean}`X` on which {lean}`p` vanishes, the map
+$`W(\mathcal{O}_X)[1/F] \longrightarrow \iota_* W(\mathcal{O}_{X_{\mathrm{red}}})[1/F]` induced by
+the reduced closed subscheme $`\iota : X_{\mathrm{red}} \longrightarrow X`, cut out by the
+nilradical, is an isomorphism. -/
 theorem isIso_frobeniusInvertedWittVectorSheafMap_nilradical_subschemeι [IsLocallyNoetherian X]
     (hX : (p : Γ(X, ⊤)) = 0) :
     IsIso (X.nilradical.subschemeι.frobeniusInvertedWittVectorSheafMap p) := by

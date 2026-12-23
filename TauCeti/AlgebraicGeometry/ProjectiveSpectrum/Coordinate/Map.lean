@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.GlobalCoordinates
 
+set_option doc.verso true
+
 /-!
 # Graded changes of global projective coordinates
 
@@ -18,7 +20,7 @@ orbit morphisms.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section

@@ -11,43 +11,48 @@ import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 import TauCeti.AlgebraicGeometry.Modules.Sheaf
 import TauCeti.RingTheory.Flat.Amitsur.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithfully flat descent of sections of the big presheaf of a quasi-coherent module
 
-Let `S` be a scheme and `F` a quasi-coherent `𝒪_S`-module. This file proves that the presheaf
-`AlgebraicGeometry.Scheme.Modules.bigPresheaf F : (T, h) ↦ Γ(T, h^* F)` on the big site `Over S`
-satisfies the sheaf condition for a single flat surjective morphism `f : T' ⟶ T` of affine
-`S`-schemes
-(`AlgebraicGeometry.Scheme.Modules.isSheafFor_bigPresheaf_singleton_of_flat_of_surjective`).
+Let $`S` be a scheme and $`F` a quasi-coherent $`\mathcal{O}_S`-module. This file proves that the
+presheaf $`\operatorname{bigPresheaf}(F) : (T, h) \mapsto \Gamma(T, h^* F)` on the big site
+{name}`CategoryTheory.Over` $`S` satisfies the sheaf condition for a single flat surjective morphism
+$`f : T' \longrightarrow T` of affine $`S`-schemes
+({forward}`AlgebraicGeometry.Scheme.Modules.isSheafFor_bigPresheaf_singleton_of_flat_of_surjective`).
 Together with the Zariski sheaf property
-(`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_zariskiTopology`) these are the two cases
-to which Mathlib's `AlgebraicGeometry.isSheaf_propQCTopology_iff` (Stacks, Tag 022H) reduces the
-fpqc sheaf property on schemes; this is fpqc descent of sections of quasi-coherent modules
-(Stacks, Lemma 35.8.1).
+({name (scope := "TauCeti.AlgebraicGeometry.Sites.Big.Zariski.Basic")}`AlgebraicGeometry.Scheme.Modules.isSheaf_bigPresheaf_zariskiTopology`)
+these are the two cases to which Mathlib's {name}`AlgebraicGeometry.isSheaf_propQCTopology_iff`
+(Stacks, Tag 022H) reduces the fpqc sheaf property on schemes; this is fpqc descent of sections of
+quasi-coherent modules (Stacks, Lemma 35.8.1).
 
-The proof computes sections over affine `S`-schemes. For a morphism `f : T ⟶ T'` of affine
-`S`-schemes, the restriction map identifies `Γ(T, h^* F)` with the extension of scalars
-`Γ(T, 𝒪) ⊗_{Γ(T', 𝒪)} Γ(T', h'^* F)` (`AlgebraicGeometry.Scheme.Modules.bigSectionsBaseChange`),
-by the affine base change of quasi-coherent sections
-`AlgebraicGeometry.Scheme.Hom.pullbackSectionsEquiv`. For `A = Γ(T, 𝒪) → A' = Γ(T', 𝒪)`
-faithfully flat and `M = Γ(T, h^* F)`, the sheaf condition along `f` is then compared, through
-the test scheme `Spec (A' ⊗_A A')` and its two projections to `T'`, with the exactness of the
-Amitsur sequence `M → A' ⊗_A M ⇉ A' ⊗_A (A' ⊗_A M)`
-(`Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one`).
+The proof computes sections over affine $`S`-schemes. For a morphism $`f : T \longrightarrow T'` of
+affine $`S`-schemes, the restriction map identifies $`\Gamma(T, h^* F)` with the extension of
+scalars $`\Gamma(T, \mathcal{O}) \otimes_{\Gamma(T', \mathcal{O})} \Gamma(T', h'^* F)`
+({forward}`AlgebraicGeometry.Scheme.Modules.bigSectionsBaseChange`), by the affine base change of
+quasi-coherent sections {name}`AlgebraicGeometry.Scheme.Hom.pullbackSectionsEquiv`. For
+$`A = \Gamma(T, \mathcal{O}) \to A' = \Gamma(T', \mathcal{O})` faithfully flat and
+$`M = \Gamma(T, h^* F)`, the sheaf condition along $`f` is then compared, through the test scheme
+$`\operatorname{Spec}(A' \otimes_A A')` and its two projections to $`T'`, with the exactness of the
+Amitsur sequence $`M \to A' \otimes_A M \rightrightarrows A' \otimes_A (A' \otimes_A M)`
+({name}`Module.FaithfullyFlat.exact_mk_one_lTensor_sub_mk_one`).
 
 ## Main declarations
 
-* `AlgebraicGeometry.Scheme.Modules.bigSectionsBaseChange`: for a morphism `f : T ⟶ T'` of
-  affine `S`-schemes, `Γ(T, 𝒪) ⊗_{Γ(T', 𝒪)} Γ(T', h'^* F) ≃ Γ(T, h^* F)`, sending `1 ⊗ s` to the
-  restriction of `s` along `f`.
-* `AlgebraicGeometry.Scheme.Modules.isSheafFor_bigPresheaf_singleton_of_flat_of_surjective`: the
-  sheaf condition for a single flat surjective morphism of affine `S`-schemes.
+* {forward}`AlgebraicGeometry.Scheme.Modules.bigSectionsBaseChange`: for a morphism
+  $`f : T \longrightarrow T'` of affine $`S`-schemes,
+  $`\Gamma(T, \mathcal{O}) \otimes_{\Gamma(T', \mathcal{O})} \Gamma(T', h'^* F) \simeq \Gamma(T, h^* F)`,
+  sending $`1 \otimes s` to the restriction of $`s` along $`f`.
+* {forward}`AlgebraicGeometry.Scheme.Modules.isSheafFor_bigPresheaf_singleton_of_flat_of_surjective`:
+  the sheaf condition for a single flat surjective morphism of affine $`S`-schemes.
 
 ## References
 
-* The Stacks Project, Section 35.8, *Quasi-coherent sheaves and topologies*, Lemma 35.8.1, and
-  Chapter *Descent*, Section *Descent for modules* (the Amitsur complex).
+* The Stacks Project, Section 35.8, _Quasi-coherent sheaves and topologies_, Lemma 35.8.1, and
+  Chapter _Descent_, Section _Descent for modules_ (the Amitsur complex).
 -/
 
 public section
@@ -61,10 +66,12 @@ namespace AlgebraicGeometry.Scheme.Modules
 
 variable {S : Scheme.{u}} (F : S.Modules) [F.IsQuasicoherent]
 
-/-- For a morphism `f : T ⟶ T'` of affine `S`-schemes with structure morphisms `h`,
-`h'`, the sections `Γ(T, h^* F)` of the big presheaf of a quasi-coherent `F` are the extension of
-scalars of `Γ(T', h'^* F)` along `f^♯ : Γ(T', 𝒪) ⟶ Γ(T, 𝒪)`. The equivalence sends `a ⊗ s` to
-`a` times the restriction of `s` along `f` (`bigSectionsBaseChange_tmul`). -/
+/-- For a morphism $`f : T \longrightarrow T'` of affine {lean}`S`-schemes with structure morphisms
+$`h`, $`h'`, the sections $`\Gamma(T, h^* F)` of the big presheaf of a quasi-coherent {lean}`F` are
+the extension of scalars of $`\Gamma(T', h'^* F)` along
+$`f^\sharp : \Gamma(T', \mathcal{O}) \longrightarrow \Gamma(T, \mathcal{O})`. The equivalence sends
+$`a \otimes s` to $`a` times the restriction of $`s` along {lean}`f`
+({forward}`bigSectionsBaseChange_tmul`). -/
 noncomputable def bigSectionsBaseChange {T T' : Over S} (f : T ⟶ T') [IsAffine T.left]
     [IsAffine T'.left] :
     (ModuleCat.extendScalars f.left.appTop.hom).obj
@@ -78,7 +85,8 @@ noncomputable def bigSectionsBaseChange {T T' : Over S} (f : T ⟶ T') [IsAffine
 
 -- These equations stay named rewrites, as for `Scheme.Hom.pullbackSectionsEquiv_one_tmul`:
 -- normalising the carrier of the scalar extension can change the tensor before `simp` matches.
-/-- `bigSectionsBaseChange` sends `1 ⊗ s` to the restriction of `s` along `f`. -/
+/-- {name}`bigSectionsBaseChange` sends $`1 \otimes s` to the restriction of {lean}`s` along
+{lean}`f`. -/
 lemma bigSectionsBaseChange_one_tmul {T T' : Over S} (f : T ⟶ T') [IsAffine T.left]
     [IsAffine T'.left] (s : Γ((pullback T'.hom).obj F, ⊤)) :
     bigSectionsBaseChange F f ((1 : Γ(T.left, ⊤)) ⊗ₜ[Γ(T'.left, ⊤), f.left.appTop.hom] s) =
@@ -89,7 +97,8 @@ lemma bigSectionsBaseChange_one_tmul {T T' : Over S} (f : T ⟶ T') [IsAffine T.
       (pullbackCongr (Over.w f)).app F) _) h).trans
     ((sectionsLinearEquiv_apply _ _ _).trans (bigSectionsRestrict_apply F f s).symm)
 
-/-- `bigSectionsBaseChange` sends `a ⊗ s` to `a` times the restriction of `s` along `f`. -/
+/-- {name}`bigSectionsBaseChange` sends $`a \otimes s` to {lean}`a` times the restriction of
+{lean}`s` along {lean}`f`. -/
 lemma bigSectionsBaseChange_tmul {T T' : Over S} (f : T ⟶ T') [IsAffine T.left]
     [IsAffine T'.left] (a : Γ(T.left, ⊤)) (s : Γ((pullback T'.hom).obj F, ⊤)) :
     bigSectionsBaseChange F f (a ⊗ₜ[Γ(T'.left, ⊤), f.left.appTop.hom] s) =
@@ -101,8 +110,8 @@ lemma bigSectionsBaseChange_tmul {T T' : Over S} (f : T ⟶ T') [IsAffine T.left
     (((bigSectionsBaseChange F f).map_smul a _).trans
       (congrArg (a • ·) (bigSectionsBaseChange_one_tmul F f s)))
 
-/-- Restricting `a ⊗ s` further along `g : T₀ ⟶ T` gives `g^♯ a` times the restriction of `s`
-along `g ≫ f`. -/
+/-- Restricting $`a \otimes s` further along $`g : T_0 \longrightarrow T` gives $`g^\sharp(a)` times
+the restriction of {lean}`s` along $`g \gg f`. -/
 lemma bigSectionsRestrict_bigSectionsBaseChange_tmul {T₀ T T' : Over S} (g : T₀ ⟶ T)
     (f : T ⟶ T') [IsAffine T.left] [IsAffine T'.left] (a : Γ(T.left, ⊤))
     (s : Γ((pullback T'.hom).obj F, ⊤)) :
@@ -112,11 +121,13 @@ lemma bigSectionsRestrict_bigSectionsBaseChange_tmul {T₀ T T' : Over S} (g : T
     (((bigSectionsRestrict F g).map_smulₛₗ a _).trans
       (congrArg (_ • ·) (bigSectionsRestrict_comp F g f s).symm))
 
-/-- Faithfully flat descent of sections: if two maps `g₁`, `g₂ : Z ⟶ T'` of affine `S`-schemes
-agree after composing with `f : T' ⟶ T`, and the global sections of `Z` are identified by `κ`
-with `Γ(T', 𝒪) ⊗[Γ(T, 𝒪)] Γ(T', 𝒪)` so that `g₁`, `g₂` induce the two inclusions, then sections
-`y` of `Γ(T', 𝒪) ⊗[Γ(T, 𝒪)] Γ(T, h^* F)` with equal restrictions along `g₁` and `g₂` lie in
-the kernel of the Amitsur differential. -/
+/-- Faithfully flat descent of sections: if two maps {lean}`g₁`, $`g_2 : Z \longrightarrow T'` of
+affine {lean}`S`-schemes agree after composing with $`f : T' \longrightarrow T`, and the global
+sections of {lean}`Z` are identified by {lean}`κ` with
+$`\Gamma(T', \mathcal{O}) \otimes_{\Gamma(T, \mathcal{O})} \Gamma(T', \mathcal{O})` so that
+{lean}`g₁`, {lean}`g₂` induce the two inclusions, then sections {lean}`y` of
+$`\Gamma(T', \mathcal{O}) \otimes_{\Gamma(T, \mathcal{O})} \Gamma(T, h^* F)` with equal restrictions
+along {lean}`g₁` and {lean}`g₂` lie in the kernel of the Amitsur differential. -/
 private theorem lTensor_mk_one_sub_mk_one_eq_zero_of_bigSectionsRestrict_eq {T T' Z : Over S}
     (f : T' ⟶ T) [IsAffine T.left] [IsAffine T'.left] [IsAffine Z.left] (g₁ g₂ : Z ⟶ T')
     (hg : g₁ ≫ f = g₂ ≫ f) :
@@ -186,10 +197,11 @@ private theorem lTensor_mk_one_sub_mk_one_eq_zero_of_bigSectionsRestrict_eq {T T
   exact (LinearMap.sub_apply _ _ y').trans (sub_eq_zero.mpr ((key₁ y₀).symm.trans
       ((congrArg (fun x ↦ J (eZ.symm x)) hy₀).trans (key₂ y₀))))
 
-/-- **Faithfully flat descent of sections along a map of affine schemes.** For a quasi-coherent
-`𝒪_S`-module `F` and a flat surjective morphism `f : T' ⟶ T` of `S`-schemes with `T` and `T'`
-affine, the presheaf `(T, h) ↦ Γ(T, h^* F)` underlying `bigPresheaf F` satisfies the sheaf
-condition for the single morphism `f`. -/
+/-- *Faithfully flat descent of sections along a map of affine schemes.* For a quasi-coherent
+$`\mathcal{O}_S`-module {lean}`F` and a flat surjective morphism $`f : T' \longrightarrow T` of
+{lean}`S`-schemes with {lean}`T` and {lean}`T'` affine, the presheaf
+$`(T, h) \mapsto \Gamma(T, h^* F)` underlying {lean}`bigPresheaf F` satisfies the sheaf condition
+for the single morphism {lean}`f`. -/
 theorem isSheafFor_bigPresheaf_singleton_of_flat_of_surjective {T T' : Over S} (f : T' ⟶ T)
     [IsAffine T.left] [IsAffine T'.left] [Flat f.left] [Surjective f.left] :
     Presieve.IsSheafFor (F.bigPresheaf.presheaf ⋙ CategoryTheory.forget AddCommGrpCat)

@@ -7,15 +7,17 @@ module
 
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 public import Mathlib.AlgebraicGeometry.Morphisms.Immersion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme structures on locally closed images
 
-A quasi-compact morphism with locally closed topological image factors through an
-immersion with exactly that image. The intermediate scheme is the scheme-theoretic
-image inside the coborder, the complement of `closure (Set.range f) \ Set.range f`.
-The first map is surjective and scheme-theoretically dominant; if the source is reduced,
-the intermediate scheme
+A quasi-compact morphism with locally closed topological image factors through an immersion with
+exactly that image. The intermediate scheme is the scheme-theoretic image inside the coborder, the
+complement of $`\overline{\operatorname{range}(f)} \setminus \operatorname{range}(f)`. The first map
+is surjective and scheme-theoretically dominant; if the source is reduced, the intermediate scheme
 is reduced as well. This gives a scheme structure on a locally closed orbit.
 
 The scheme structure is supplied by the morphism, including when the source
@@ -23,8 +25,9 @@ is nonreduced. Local closedness alone does not imply flatness.
 
 ## References
 
-* Mathlib's `Scheme.Hom.toImage` and `IsOpenImmersion.lift` constructions.
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f (orbit schemes).
+* Mathlib's {name (full := AlgebraicGeometry.Scheme.Hom.toImage)}`Scheme.Hom.toImage` and
+  {forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`IsOpenImmersion.lift` constructions.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f (orbit schemes).
 * The Stacks Project, Tag 01R5 (scheme-theoretic images).
 -/
 

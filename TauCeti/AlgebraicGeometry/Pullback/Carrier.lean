@@ -11,26 +11,33 @@ public import Mathlib.RingTheory.IntegralClosure.IsIntegral.Defs
 
 import Mathlib.RingTheory.Ideal.GoingUp
 import Mathlib.RingTheory.RingHom.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Underlying sets and residue fields of fibre products
 
 In any cartesian square of schemes, the topological image of either projection is the preimage of
-the image of the opposite morphism (`AlgebraicGeometry.Scheme.Pullback.range_fst_of_isPullback`
-and `AlgebraicGeometry.Scheme.Pullback.range_snd_of_isPullback`), extending Mathlib's
-`range_fst` and `range_snd` from chosen pullbacks to arbitrary cartesian squares. If moreover the
-second projection is injective on points, the fibre of the first projection over a point `x` has
-the same cardinality as the fibre of the opposite map over the image of `x`
-(`AlgebraicGeometry.Scheme.natCard_preimage_fst_singleton_of_isPullback`), as for the inverse
-image of a closed subscheme.
+the image of the opposite morphism
+({forward}`AlgebraicGeometry.Scheme.Pullback.range_fst_of_isPullback` and
+{forward}`AlgebraicGeometry.Scheme.Pullback.range_snd_of_isPullback`), extending Mathlib's
+{forward_lean (ns := AlgebraicGeometry.Scheme.Pullback)}`range_fst` and
+{forward_lean (ns := AlgebraicGeometry.Scheme.Pullback)}`range_snd` from chosen pullbacks to
+arbitrary cartesian squares. If moreover the second projection is injective on points, the fibre of
+the first projection over a point $`x` has the same cardinality as the fibre of the opposite map
+over the image of $`x`
+({forward}`AlgebraicGeometry.Scheme.natCard_preimage_fst_singleton_of_isPullback`), as for the
+inverse image of a closed subscheme.
 
-Let `t` be a point of `X ×_S Y` lying over `x ∈ X`, `y ∈ Y` and `s ∈ S`. Mathlib's
-`AlgebraicGeometry.Scheme.Pullback.ofPointTensor` is the canonical map
-`κ(x) ⊗[κ(s)] κ(y) ⟶ κ(t)`. In general `κ(t)` is only the fraction field of the image of this
-map. If `κ(x)` is integral over `κ(s)`, for instance if `X → S` is finite, or unramified and
-locally of finite type, then the map is surjective. So `κ(t)` is then generated as a ring by the
-images of `κ(x)` and `κ(y)`. The proof uses that `κ(x) ⊗[κ(s)] κ(y)` is integral over the field
-`κ(y)`, so all of its primes are maximal.
+Let $`t` be a point of $`X \times_S Y` lying over $`x \in X`, $`y \in Y` and $`s \in S`. Mathlib's
+{name}`AlgebraicGeometry.Scheme.Pullback.ofPointTensor` is the canonical map
+$`\kappa(x) \otimes_{\kappa(s)} \kappa(y) \longrightarrow \kappa(t)`. In general $`\kappa(t)` is
+only the fraction field of the image of this map. If $`\kappa(x)` is integral over $`\kappa(s)`, for
+instance if $`X \to S` is finite, or unramified and locally of finite type, then the map is
+surjective. So $`\kappa(t)` is then generated as a ring by the images of $`\kappa(x)` and
+$`\kappa(y)`. The proof uses that $`\kappa(x) \otimes_{\kappa(s)} \kappa(y)` is integral over the
+field $`\kappa(y)`, so all of its primes are maximal.
 
 For a base change of a finite étale cover, this shows that each residue field of the base change
 is a quotient of a base change of a residue field of the cover, as used in the proof of Stacks,
@@ -38,19 +45,21 @@ Lemma 58.31.1 (0EYD).
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Pullback.range_fst_of_isPullback` and
-  `AlgebraicGeometry.Scheme.Pullback.range_snd_of_isPullback`: the topological range of a
+* {forward}`AlgebraicGeometry.Scheme.Pullback.range_fst_of_isPullback` and
+  {forward}`AlgebraicGeometry.Scheme.Pullback.range_snd_of_isPullback`: the topological range of a
   projection in a cartesian square of schemes is the preimage of the opposite morphism's range.
-* `AlgebraicGeometry.Scheme.natCard_preimage_fst_singleton_of_isPullback`: if the second
+* {forward}`AlgebraicGeometry.Scheme.natCard_preimage_fst_singleton_of_isPullback`: if the second
   projection of a pullback square is injective, the fibres of the first projection have the same
   cardinality as the corresponding fibres of the opposite map.
-* `AlgebraicGeometry.Scheme.Pullback.ofPointTensor_surjective`: `κ(x) ⊗[κ(s)] κ(y) ⟶ κ(t)` is
-  surjective when `κ(x)` is integral over `κ(s)`.
-* `AlgebraicGeometry.Scheme.Pullback.closure_range_residueFieldMap_eq_top`: in that case `κ(t)`
-  is generated as a ring by the images of `κ(x)` and `κ(y)`.
-* `AlgebraicGeometry.Scheme.Pullback.surjective_liftEquiv_residueFieldMap`: consequently, for
-  rings `K ⟶ K'` such that `κ(t)` is a `K'`-algebra containing the image of `κ(y)`, the induced
-  map `K' ⊗[K] κ(x) ⟶ κ(t)` is surjective.
+* {forward}`AlgebraicGeometry.Scheme.Pullback.ofPointTensor_surjective`:
+  $`\kappa(x) \otimes_{\kappa(s)} \kappa(y) \longrightarrow \kappa(t)` is surjective when
+  $`\kappa(x)` is integral over $`\kappa(s)`.
+* {forward}`AlgebraicGeometry.Scheme.Pullback.closure_range_residueFieldMap_eq_top`: in that case
+  $`\kappa(t)` is generated as a ring by the images of $`\kappa(x)` and $`\kappa(y)`.
+* {forward}`AlgebraicGeometry.Scheme.Pullback.surjective_liftEquiv_residueFieldMap`: consequently,
+  for rings $`K \longrightarrow K'` such that $`\kappa(t)` is a $`K'`-algebra containing the image
+  of $`\kappa(y)`, the induced map $`K' \otimes_{K} \kappa(x) \longrightarrow \kappa(t)` is
+  surjective.
 -/
 
 public section
@@ -78,8 +87,9 @@ theorem range_snd_of_isPullback {P X Y S : Scheme.{u}} {fst : P ⟶ X} {snd : P 
 
 variable {X Y S : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S}
 
-/-- If `t` is a point of `X ×_S Y` over `x ∈ X` and `κ(x)` is integral over `κ(f x)`, then the
-canonical map `κ(x) ⊗[κ(s)] κ(y) ⟶ κ(t)` is surjective. -/
+/-- If {name}`t` is a point of $`X \times_S Y` over $`x \in X` and $`\kappa(x)` is integral over
+$`\kappa(f x)`, then the canonical map
+$`\kappa(x) \otimes_{\kappa(s)} \kappa(y) \longrightarrow \kappa(t)` is surjective. -/
 theorem ofPointTensor_surjective (t : ↑(pullback f g))
     (h : (f.residueFieldMap (pullback.fst f g t)).hom.IsIntegral) :
     Function.Surjective (ofPointTensor t) := by
@@ -112,9 +122,9 @@ theorem ofPointTensor_surjective (t : ↑(pullback f g))
       (RingHom.isIntegral_of_surjective _ fun x ↦ ⟨x, rfl⟩) h)) (SpecOfPoint t)
   rwa [SpecTensorTo_SpecOfPoint] at this
 
-/-- If `t` is a point of `X ×_S Y` over `x ∈ X` and `y ∈ Y`, and `κ(x)` is integral over
-`κ(f x)`, then the residue field `κ(t)` is generated as a ring by the images of `κ(x)` and
-`κ(y)`. -/
+/-- If {name}`t` is a point of $`X \times_S Y` over $`x \in X` and $`y \in Y`, and $`\kappa(x)` is
+integral over $`\kappa(f x)`, then the residue field $`\kappa(t)` is generated as a ring by the
+images of $`\kappa(x)` and $`\kappa(y)`. -/
 theorem closure_range_residueFieldMap_eq_top (t : ↑(pullback f g))
     (h : (f.residueFieldMap (pullback.fst f g t)).hom.IsIntegral) :
     Subring.closure (Set.range ((pullback.fst f g).residueFieldMap t) ∪
@@ -137,11 +147,12 @@ theorem closure_range_residueFieldMap_eq_top (t : ↑(pullback f g))
   -- `ConcreteCategory.hom` and `CommRingCat.Hom.hom` agree definitionally.
   rfl
 
-/-- Let `t` be a point of `X ×_S Y` over `x ∈ X`, with `κ(x)` integral over `κ(f x)`, let `K ⟶ K'`
-be rings, and let `ψ : κ(x) → κ(t)` be the residue field map of the first projection, as an
-algebra map over `K`. If `κ(t)` is a `K'`-algebra, compatibly with `K`, and every element in the
-image of the residue field map of the second projection comes from `K'`, then the induced
-`K'`-algebra map `K' ⊗[K] κ(x) → κ(t)` is surjective. -/
+/-- Let {name}`t` be a point of $`X \times_S Y` over $`x \in X`, with $`\kappa(x)` integral over
+$`\kappa(f x)`, let $`K \longrightarrow K'` be rings, and let $`\psi : \kappa(x) \to \kappa(t)` be
+the residue field map of the first projection, as an algebra map over {lean}`K`. If $`\kappa(t)` is
+a {lean}`K'`-algebra, compatibly with {lean}`K`, and every element in the image of the residue field
+map of the second projection comes from {lean}`K'`, then the induced {lean}`K'`-algebra map
+$`K' \otimes_{K} \kappa(x) \to \kappa(t)` is surjective. -/
 theorem surjective_liftEquiv_residueFieldMap (t : ↑(pullback f g))
     (h : (f.residueFieldMap (pullback.fst f g t)).hom.IsIntegral) {K K' : Type*} [CommRing K]
     [CommRing K'] [Algebra K K'] [Algebra K ((pullback f g).residueField t)]
@@ -168,9 +179,9 @@ theorem surjective_liftEquiv_residueFieldMap (t : ↑(pullback f g))
   rw [closure_range_residueFieldMap_eq_top t h] at hle
   exact fun z ↦ (AlgHom.mem_range _).mp (hle (Subring.mem_top z))
 
-/-- For two `T`-points `a` and `b` over the same map to `X'`, the pair lies at `t` in the
-range of the diagonal of `pullback.snd f g` iff its projection lies in the range of the
-diagonal of `f`. -/
+/-- For two {lean}`T`-points {lean}`a` and {lean}`b` over the same map to {lean}`X'`, the pair lies
+at {name}`t` in the range of the diagonal of {lean}`pullback.snd f g` iff its projection lies in the
+range of the diagonal of {lean}`f`. -/
 theorem mem_range_diagonal_baseChange_iff {Y X X' T : Scheme.{u}} (f : Y ⟶ X) (g : X' ⟶ X)
     {g₀ : T ⟶ X'}
     (a b : T ⟶ pullback f g) (ha : a ≫ pullback.snd f g = g₀) (hb : b ≫ pullback.snd f g = g₀)
@@ -194,9 +205,10 @@ universe u
 
 variable {P X Y S : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ S} {g : Y ⟶ S}
 
-/-- In a pullback square of schemes whose second projection `snd` is injective, the fibre of `fst`
-over `x` has the same cardinality as the fibre of `g` over `f x`: `snd` maps the first injectively
-onto the second (Mathlib's `Scheme.image_preimage_eq_of_isPullback`). -/
+/-- In a pullback square of schemes whose second projection {lean}`snd` is injective, the fibre of
+{lean}`fst` over {lean}`x` has the same cardinality as the fibre of {lean}`g` over {lean}`f x`:
+{lean}`snd` maps the first injectively onto the second (Mathlib's
+{name}`Scheme.image_preimage_eq_of_isPullback`). -/
 theorem natCard_preimage_fst_singleton_of_isPullback (H : IsPullback fst snd f g)
     (hsnd : Function.Injective snd) (x : X) :
     Nat.card (fst ⁻¹' {x}) = Nat.card (g ⁻¹' {f x}) := by

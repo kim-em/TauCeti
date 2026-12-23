@@ -7,38 +7,51 @@ module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Degree.Translation
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Period
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trivialising the components of the Picard scheme
 
-Let `f : X ⟶ S` be a smooth proper geometrically connected family of curves, for instance a smooth
-projective geometrically connected curve over a field `k` with `S = Spec k`, possibly without a
-rational point, and suppose that the degree-`d` component `Picᵈ_{X/S}` and the degree-zero component
-`Pic⁰_{X/S}` of its relative Picard fppf sheaf are representable. Then `Picᵈ_{X/S}` is a
-`Pic⁰_{X/S}`-torsor (`isTorsor_picardComponent`). This file constructs the trivialisation by a
-section.
+Let $`f : X \longrightarrow S` be a smooth proper geometrically connected family of curves, for
+instance a smooth projective geometrically connected curve over a field $`k` with
+$`S = \operatorname{Spec} k`, possibly without a rational point, and suppose that the degree-$`d`
+component $`\operatorname{Pic}^d_{X/S}` and the degree-zero component $`\operatorname{Pic}^0_{X/S}`
+of its relative Picard fppf sheaf are representable. Then $`\operatorname{Pic}^d_{X/S}` is a
+$`\operatorname{Pic}^0_{X/S}`-torsor
+({name (full := TauCeti.AlgebraicGeometry.isTorsor_picardComponent)}`isTorsor_picardComponent`).
+This file constructs the trivialisation by a section.
 
-* **A section trivialises `Picᵈ_{X/S}`.** A section `x` of `Picᵈ_{X/S}` over `S`, an `S`-rational
-  divisor class of degree `d`, gives the isomorphism `a ↦ a + x` from `Pic⁰_{X/S}` onto
-  `Picᵈ_{X/S}` (`picardComponentTrivialization`), equivariant for the action of `Pic⁰_{X/S}`.
-  Conversely an equivariant isomorphism `Pic⁰_{X/S} ≅ Picᵈ_{X/S}` sends the unit section to a
-  section. So `Picᵈ_{X/S}` is the trivial torsor exactly when it has a section, that is, exactly
-  when the period of `f` divides `d` (`exists_isModHom_iso_picardComponent_iff`); this is the
-  geometric counterpart of the vanishing of its class in `Sheaf.NonabelianH1`
-  (`mk_toTorsor_picardComponent_eq_one_iff`).
+* *A section trivialises $`\operatorname{Pic}^d_{X/S}`.* A section $`x` of
+  $`\operatorname{Pic}^d_{X/S}` over $`S`, an $`S`-rational divisor class of degree $`d`, gives the
+  isomorphism $`a \mapsto a + x` from $`\operatorname{Pic}^0_{X/S}` onto
+  $`\operatorname{Pic}^d_{X/S}`
+  ({forward (full := TauCeti.AlgebraicGeometry.picardComponentTrivialization)}`picardComponentTrivialization`),
+  equivariant for the action of $`\operatorname{Pic}^0_{X/S}`. Conversely an equivariant isomorphism
+  $`\operatorname{Pic}^0_{X/S} \cong \operatorname{Pic}^d_{X/S}` sends the unit section to a
+  section. So $`\operatorname{Pic}^d_{X/S}` is the trivial torsor exactly when it has a section,
+  that is, exactly when the period of $`f` divides $`d`
+  ({forward (full := TauCeti.AlgebraicGeometry.exists_isModHom_iso_picardComponent_iff)}`exists_isModHom_iso_picardComponent_iff`);
+  this is the geometric counterpart of the vanishing of its class in
+  {name (full := CategoryTheory.Sheaf.NonabelianH1)}`Sheaf.NonabelianH1`
+  ({name (full := TauCeti.AlgebraicGeometry.mk_toTorsor_picardComponent_eq_one_iff)}`mk_toTorsor_picardComponent_eq_one_iff`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.picardComponentTrivialization`: the isomorphism
-  `Pic⁰_{X/S} ≅ Picᵈ_{X/S}`, `a ↦ a + x`, of a section `x` of `Picᵈ_{X/S}`;
-* `TauCeti.AlgebraicGeometry.exists_isModHom_iso_picardComponent_iff`: `Picᵈ_{X/S}` is
-  isomorphic to `Pic⁰_{X/S}` as a `Pic⁰_{X/S}`-torsor exactly when the period divides `d`.
+* {forward}`TauCeti.AlgebraicGeometry.picardComponentTrivialization`: the isomorphism
+  $`\operatorname{Pic}^0_{X/S} \cong \operatorname{Pic}^d_{X/S}`, $`a \mapsto a + x`, of a section
+  $`x` of $`\operatorname{Pic}^d_{X/S}`;
+* {forward}`TauCeti.AlgebraicGeometry.exists_isModHom_iso_picardComponent_iff`:
+  $`\operatorname{Pic}^d_{X/S}` is isomorphic to $`\operatorname{Pic}^0_{X/S}` as a
+  $`\operatorname{Pic}^0_{X/S}`-torsor exactly when the period divides $`d`.
 
 ## References
 
-* B. Poonen, M. Stoll, *The Cassels–Tate pairing on polarized abelian varieties*, Ann. of Math.
-  150 (1999), Section 2, for the torsors `Picᵈ_{X/k}` and their trivialisation by a point.
-* J. S. Milne, *Abelian varieties*, Part III, Remark 1.11.
+* B. Poonen, M. Stoll, _The Cassels–Tate pairing on polarized abelian varieties_, Ann. of Math. 150
+  (1999), Section 2, for the torsors $`\operatorname{Pic}^d_{X/k}` and their trivialisation by a
+  point.
+* J. S. Milne, _Abelian varieties_, Part III, Remark 1.11.
 -/
 
 public section
@@ -62,8 +75,9 @@ section Trivialization
 
 variable {f d} (x : 𝟙_ (Over S) ⟶ picardComponent f d)
 
-/-- The **trivialisation of `Picᵈ_{X/S}` by a section** `x` over `S`: the isomorphism
-`a ↦ a + x` from `Pic⁰_{X/S}` onto `Picᵈ_{X/S}`, obtained by translating by the class of `x`. -/
+/-- The *trivialisation of $`\operatorname{Pic}^d_{X/S}` by a section* {lean}`x` over {lean}`S`: the
+isomorphism $`a \mapsto a + x` from $`\operatorname{Pic}^0_{X/S}` onto
+$`\operatorname{Pic}^d_{X/S}`, obtained by translating by the class of {lean}`x`. -/
 def picardComponentTrivialization : picardComponent f 0 ≅ picardComponent f d :=
   picardComponentTranslateIso f 0 d (zero_add d) ((picardComponentRepresentableBy f d).homEquiv x)
 
@@ -71,8 +85,8 @@ def picardComponentTrivialization : picardComponent f 0 ≅ picardComponent f d 
 -- `ComponentTorsor/Basic.lean`: `simp` rewrites the type of the sections of `Picᵈ_{X/S}` by
 -- `Subfunctor.toFunctor_obj` and `Functor.comp_obj`, after which the left-hand side no longer
 -- matches.
-/-- The trivialisation of `Picᵈ_{X/S}` by a section `x` sends the class `a` of degree zero to
-the class `a + x` of degree `d`. -/
+/-- The trivialisation of $`\operatorname{Pic}^d_{X/S}` by a section {lean}`x` sends the class
+{lean}`a` of degree zero to the class $`a + x` of degree {lean}`d`. -/
 theorem picardComponentRepresentableBy_homEquiv_comp_picardComponentTrivialization_hom_val
     {T : Over S} (a : T ⟶ picardComponent f 0) :
     ((picardComponentRepresentableBy f d).homEquiv
@@ -86,7 +100,7 @@ theorem picardComponentRepresentableBy_homEquiv_comp_picardComponentTrivializati
   have hT : Over.mkIdTerminal.from T = toUnit T := Over.mkIdTerminal.hom_ext _ _
   simp only [unop_op, hT, Subfunctor.toFunctor_map, TypeCat.ofHom_apply]
 
-/-- Translation by `x` from the degree-zero component is the orbit morphism of `x`. -/
+/-- Translation by {lean}`x` from the degree-zero component is the orbit morphism of {lean}`x`. -/
 theorem picardComponentTrivialization_hom :
     (picardComponentTrivialization x).hom = orbitMap (picardComponent f 0) x := by
   apply (picardComponentRepresentableBy f d).homEquiv.injective
@@ -96,16 +110,17 @@ theorem picardComponentTrivialization_hom :
     ← Category.id_comp (orbitMap (picardComponent f 0) x), comp_orbitMap,
     picardComponentRepresentableBy_homEquiv_smul_val]
 
-/-- The trivialisation of `Picᵈ_{X/S}` by a section `x` is equivariant for the action of
-`Pic⁰_{X/S}`. -/
+/-- The trivialisation of $`\operatorname{Pic}^d_{X/S}` by a section {lean}`x` is equivariant for
+the action of $`\operatorname{Pic}^0_{X/S}`. -/
 instance isModHom_picardComponentTrivialization_hom :
     IsModHom (picardComponent f 0) (picardComponentTrivialization x).hom := by
   rw [picardComponentTrivialization_hom]
   exact isModHom_orbitMap _ (picardComponentSMul_zero f) x
 
-/-- The trivialisation of `Picᵈ_{X/S}` by a section `x` sends the unit section of `Pic⁰_{X/S}`
-to `x`. Not `@[simp]`: `simp` unfolds the unit section `η` of `Pic⁰_{X/S}` through its
-representation, after which the left-hand side no longer matches. -/
+/-- The trivialisation of $`\operatorname{Pic}^d_{X/S}` by a section {lean}`x` sends the unit
+section of $`\operatorname{Pic}^0_{X/S}` to {lean}`x`. Not {attr}`@[simp]`: {tactic}`simp` unfolds
+the unit section $`\eta` of $`\operatorname{Pic}^0_{X/S}` through its representation, after which
+the left-hand side no longer matches. -/
 theorem one_comp_picardComponentTrivialization_hom :
     η[picardComponent f 0] ≫ (picardComponentTrivialization x).hom = x := by
   have hunit : η[picardComponent f 0] = (1 : 𝟙_ (Over S) ⟶ picardComponent f 0) := by
@@ -115,11 +130,12 @@ theorem one_comp_picardComponentTrivialization_hom :
 
 end Trivialization
 
-/-- **`Picᵈ_{X/S}` is the trivial `Pic⁰_{X/S}`-torsor exactly when the period divides `d`**
-(Poonen–Stoll, Section 2): there is an isomorphism `Pic⁰_{X/S} ≅ Picᵈ_{X/S}` equivariant for the
-action of `Pic⁰_{X/S}` if and only if the period of `f` divides `d`. A section `x` gives the
-isomorphism `a ↦ a + x` (`picardComponentTrivialization`), and an equivariant isomorphism sends the
-unit section to a section. -/
+/-- *$`\operatorname{Pic}^d_{X/S}` is the trivial $`\operatorname{Pic}^0_{X/S}`-torsor exactly when
+the period divides {lean}`d`* (Poonen–Stoll, Section 2): there is an isomorphism
+$`\operatorname{Pic}^0_{X/S} \cong \operatorname{Pic}^d_{X/S}` equivariant for the action of
+$`\operatorname{Pic}^0_{X/S}` if and only if the period of {lean}`f` divides {lean}`d`. A section
+$`x` gives the isomorphism $`a \mapsto a + x` ({name}`picardComponentTrivialization`), and an
+equivariant isomorphism sends the unit section to a section. -/
 theorem exists_isModHom_iso_picardComponent_iff :
     (∃ e : picardComponent f 0 ≅ picardComponent f d, IsModHom (picardComponent f 0) e.hom) ↔
       (curvePeriod f : ℤ) ∣ d := by

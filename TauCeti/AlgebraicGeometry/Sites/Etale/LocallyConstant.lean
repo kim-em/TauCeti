@@ -7,25 +7,33 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback
 public import TauCeti.CategoryTheory.Sites.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant sheaves on the small étale site
 
-Using the localization equivalence `Over V ≌ V.left.Etale` and `smallEtalePullback`, this file
-characterizes locally constant étale sheaves (`CategoryTheory.Sheaf.IsLocallyConstantIn`)
-geometrically and establishes their stability properties:
+Using the localization equivalence
+{forward_lean (ns := CategoryTheory.Sheaf)}`CategoryTheory.Over (V : AlgebraicGeometry.Scheme.Etale S) ≌ V.left.Etale`
+and
+{forward (full := CategoryTheory.Sheaf.IsLocallyConstantIn.smallEtalePullback)}`smallEtalePullback`,
+this file characterizes locally constant étale sheaves
+({name}`CategoryTheory.Sheaf.IsLocallyConstantIn`) geometrically and establishes their stability
+properties:
 
-* `CategoryTheory.Sheaf.locallyConstantSieve_smallEtaleTopology_iff` and
-  `CategoryTheory.Sheaf.isLocallyConstantIn_smallEtaleTopology_iff`: geometric characterization via
-  jointly surjective étale families trivializing `F`.
-* `CategoryTheory.Sheaf.IsLocallyConstantIn.smallEtalePullback`: stability under base change.
-* `CategoryTheory.Sheaf.isLocallyConstantIn_smallEtaleTopology_iff_of_etaleCover` (and
+* {forward}`CategoryTheory.Sheaf.locallyConstantSieve_smallEtaleTopology_iff` and
+  {forward}`CategoryTheory.Sheaf.isLocallyConstantIn_smallEtaleTopology_iff`: geometric
+  characterization via jointly surjective étale families trivializing $`F`.
+* {forward}`CategoryTheory.Sheaf.IsLocallyConstantIn.smallEtalePullback`: stability under base
+  change.
+* {forward}`CategoryTheory.Sheaf.isLocallyConstantIn_smallEtaleTopology_iff_of_etaleCover` (and
   specializations to surjective étale maps, open covers and covering sieves): étale and Zariski
   descent.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.1.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.1.
 * The Stacks Project, Section 59.64, Locally constant sheaves.
 -/
 
@@ -41,9 +49,10 @@ section EtaleCharacterization
 
 variable {S : Scheme.{u}} {A : Type*} [Category* A]
 
-/-- On the small étale site of `S`, a morphism `g : V ⟶ U` belongs to `F.locallyConstantSieve P U`
-if and only if the étale inverse image of `F` along `V.hom : V.left ⟶ S` is isomorphic to a
-constant sheaf with value `M` satisfying `P`. -/
+/-- On the small étale site of {lean}`S`, a morphism $`g : V \longrightarrow U` belongs to
+{lean}`F.locallyConstantSieve P U` if and only if the étale inverse image of {lean}`F` along
+{lean}`V.hom : V.left ⟶ S` is isomorphic to a constant sheaf with value $`M` satisfying {lean}`P`.
+-/
 lemma locallyConstantSieve_smallEtaleTopology_iff
     (F : Sheaf (smallEtaleTopology S) A) (P : ObjectProperty A) {U V : S.Etale} (g : V ⟶ U)
     [HasWeakSheafify (smallEtaleTopology S) A] [HasWeakSheafify (smallEtaleTopology V.left) A] :
@@ -58,9 +67,9 @@ lemma locallyConstantSieve_smallEtaleTopology_iff
   exact ⟨fun ⟨e⟩ ↦ ⟨e₁ ≪≫ (V.overSheafEquiv A).functor.mapIso e ≪≫ e₂⟩,
     fun ⟨e⟩ ↦ ⟨(V.overSheafEquiv A).fullyFaithfulFunctor.preimageIso (e₁.symm ≪≫ e ≪≫ e₂.symm)⟩⟩
 
-/-- An étale sheaf `F` on `S` is locally constant with values in `P` as soon as it becomes
-isomorphic to constant sheaves with values in `P` along a jointly surjective family of étale
-morphisms `u : ∀ i, U i ⟶ S`. -/
+/-- An étale sheaf {lean}`F` on {lean}`S` is locally constant with values in {lean}`P` as soon as it
+becomes isomorphic to constant sheaves with values in {lean}`P` along a jointly surjective family of
+étale morphisms {lean}`u : ∀ i, U i ⟶ S`. -/
 theorem IsLocallyConstantIn.of_etaleCover_constantSheaf {P : ObjectProperty A}
     {F : Sheaf (smallEtaleTopology S) A}
     {ι : Type*} {U : ι → Scheme.{u}} (u : ∀ i, U i ⟶ S) [∀ i, Etale (u i)]
@@ -84,10 +93,10 @@ theorem IsLocallyConstantIn.of_etaleCover_constantSheaf {P : ObjectProperty A}
 
 variable [∀ X : Scheme.{u}, HasWeakSheafify (smallEtaleTopology X) A]
 
-/-- **Geometric characterization of étale local constancy.** An étale sheaf `F` on `S` is locally
-constant with values in `P` if and only if there exists a `Type u`-indexed jointly surjective
-family of étale morphisms `u : ∀ i, U i ⟶ S` over each of which `(u i)^* F` is isomorphic to a
-constant sheaf with value `M` satisfying `P`. -/
+/-- *Geometric characterization of étale local constancy.* An étale sheaf {lean}`F` on {lean}`S` is
+locally constant with values in {lean}`P` if and only if there exists a {lean}`Type u`-indexed
+jointly surjective family of étale morphisms $`u_i : U_i \longrightarrow S` over each of which
+$`(u_i)^* F` is isomorphic to a constant sheaf with value $`M` satisfying {lean}`P`. -/
 theorem isLocallyConstantIn_smallEtaleTopology_iff
     (F : Sheaf (smallEtaleTopology S) A) (P : ObjectProperty A) :
     F.IsLocallyConstantIn (smallEtaleTopology S) P ↔
@@ -109,9 +118,10 @@ theorem isLocallyConstantIn_smallEtaleTopology_iff
   exact Set.mem_iUnion.mpr ⟨s, z, (congrArg (fun f : (V (idx s)).left ⟶ S ↦ f z)
     (hg (idx s)).symm).trans hz⟩
 
-/-- **Stability of locally constant étale sheaves under base change.** For a morphism of schemes
-`f : X ⟶ Y` such that `f_*` and `(pullback.fst v f)_*` (for étale `v : V ⟶ Y`) admit left adjoints,
-`f.smallEtalePullback A` preserves locally constant étale sheaves with values in `P`. -/
+/-- *Stability of locally constant étale sheaves under base change.* For a morphism of schemes
+$`f : X \longrightarrow Y` such that $`f_*` and $`(\operatorname{pullback.fst}(v, f))_*` (for étale
+$`v : V \longrightarrow Y`) admit left adjoints, {lean}`f.smallEtalePullback A` preserves locally
+constant étale sheaves with values in {lean}`P`. -/
 theorem IsLocallyConstantIn.smallEtalePullback {P : ObjectProperty A}
     {X Y : Scheme.{u}} {F : Sheaf (smallEtaleTopology Y) A}
     (hF : F.IsLocallyConstantIn (smallEtaleTopology Y) P) (f : X ⟶ Y)
@@ -136,9 +146,9 @@ section Descent
 
 variable (F : Sheaf (smallEtaleTopology S) A) (P : ObjectProperty A)
 
-/-- **Étale descent for locally constant sheaves.** An étale sheaf `F` on `S` is locally constant
-with values in `P` if and only if its inverse images along a jointly surjective family of étale
-morphisms `u : ∀ i, U i ⟶ S` are locally constant with values in `P`. -/
+/-- *Étale descent for locally constant sheaves.* An étale sheaf {lean}`F` on {lean}`S` is locally
+constant with values in {lean}`P` if and only if its inverse images along a jointly surjective
+family of étale morphisms {lean}`u : ∀ i, U i ⟶ S` are locally constant with values in {lean}`P`. -/
 theorem isLocallyConstantIn_smallEtaleTopology_iff_of_etaleCover {ι : Type*} {U : ι → Scheme.{u}}
     (u : ∀ i, U i ⟶ S) [∀ i, Etale (u i)] (hu : ⋃ i, Set.range (u i) = .univ) :
     F.IsLocallyConstantIn (smallEtaleTopology S) P ↔
@@ -155,8 +165,8 @@ theorem isLocallyConstantIn_smallEtaleTopology_iff_of_etaleCover {ι : Type*} {U
   · obtain ⟨M, hM, ⟨e⟩⟩ := htriv p.1 p.2
     exact ⟨M, hM, ⟨(Hom.smallEtalePullbackComp (w p.1 p.2) (u p.1) A).app F ≪≫ e⟩⟩
 
-/-- An étale sheaf `F` on `S` is locally constant with values in `P` if and only if its pullback
-along a surjective étale morphism `u : U ⟶ S` is locally constant. -/
+/-- An étale sheaf {lean}`F` on {lean}`S` is locally constant with values in {lean}`P` if and only
+if its pullback along a surjective étale morphism $`u : U \longrightarrow S` is locally constant. -/
 theorem isLocallyConstantIn_smallEtaleTopology_iff_of_etale_of_surjective
     {U : Scheme.{u}} (u : U ⟶ S) [Etale u] [Surjective u] :
     F.IsLocallyConstantIn (smallEtaleTopology S) P ↔
@@ -164,16 +174,17 @@ theorem isLocallyConstantIn_smallEtaleTopology_iff_of_etale_of_surjective
   (F.isLocallyConstantIn_smallEtaleTopology_iff_of_etaleCover P (fun _ : PUnit.{1} ↦ u)
     ((Set.iUnion_const _).trans u.surjective.range_eq)).trans ⟨fun h ↦ h ⟨⟩, fun h _ ↦ h⟩
 
-/-- An étale sheaf `F` on `S` is locally constant with values in `P` if and only if its
-restrictions to the pieces of an open cover `𝒰 : S.OpenCover` are locally constant. -/
+/-- An étale sheaf {lean}`F` on {lean}`S` is locally constant with values in {lean}`P` if and only
+if its restrictions to the pieces of an open cover {lean}`𝒰 : S.OpenCover` are locally constant. -/
 theorem isLocallyConstantIn_smallEtaleTopology_iff_of_openCover (𝒰 : S.OpenCover) :
     F.IsLocallyConstantIn (smallEtaleTopology S) P ↔
       ∀ i, (((𝒰.f i).smallEtalePullback A).obj F).IsLocallyConstantIn
         (smallEtaleTopology (𝒰.X i)) P :=
   F.isLocallyConstantIn_smallEtaleTopology_iff_of_etaleCover P 𝒰.f 𝒰.iUnion_range
 
-/-- An étale sheaf `F` on `S` is locally constant with values in `P` if and only if its pullbacks
-to the members `W ⟶ S` of a covering sieve of `S` are locally constant. -/
+/-- An étale sheaf {lean}`F` on {lean}`S` is locally constant with values in {lean}`P` if and only
+if its pullbacks to the members $`W \longrightarrow S` of a covering sieve of {lean}`S` are locally
+constant. -/
 theorem isLocallyConstantIn_smallEtaleTopology_iff_of_mem {R : Sieve (Etale.mk (𝟙 S))}
     (hR : R ∈ smallEtaleTopology S (Etale.mk (𝟙 S))) :
     F.IsLocallyConstantIn (smallEtaleTopology S) P ↔

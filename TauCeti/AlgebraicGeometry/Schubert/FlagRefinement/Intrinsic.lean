@@ -8,15 +8,19 @@ module
 public import TauCeti.AlgebraicGeometry.Schubert.FlagRefinement.Gap
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.BaseChange
 import TauCeti.Algebra.Algebra.Tower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Refinements of a flag in a module on an affine chart
 
-A flag `F` in an `A`-module `M` determines a section of its flag scheme via
-`F.baseChange A`. Suppose two kernels `U ≤ V` in `M` bound a gap in this section.
-`Gap.intrinsicEquiv` describes the refinements of `F` by flags in the quotient
-`V / U` formed inside `M`. The flag scheme of this quotient is the pullback of
-the forgetful morphism along the section (`Gap.intrinsicFamilyEquiv`).
+A flag $`F` in an $`A`-module $`M` determines a section of its flag scheme via the base change of
+$`F` along $`A`. Suppose two kernels $`U \le V` in $`M` bound a gap in this section.
+{forward (full := TauCeti.AlgebraicGeometry.FlagRefinement.Gap.intrinsicEquiv)}`Gap.intrinsicEquiv`
+describes the refinements of $`F` by flags in the quotient $`V / U` formed inside $`M`. The flag
+scheme of this quotient is the pullback of the forgetful morphism along the section
+({forward (full := TauCeti.AlgebraicGeometry.FlagRefinement.Gap.intrinsicFamilyEquiv)}`Gap.intrinsicFamilyEquiv`).
 
 For example, retaining a line and a hyperplane in rank five leaves a rank-three
 quotient. The two intermediate kernels of coranks three and two correspond to a
@@ -51,7 +55,7 @@ theorem intrinsic_le : U.toSubmodule ≤ V.toSubmodule := by
     (TensorProduct.lid A M) _ _).mpr g.le
   simpa only [grassmannianCongr_lid_baseChange] using h
 
-/-- Flags in the intrinsic quotient `V / U` classify refinements over every test algebra. -/
+/-- Flags in the intrinsic quotient $`V / U` classify refinements over every test algebra. -/
 def intrinsicEquiv :
     GrassmannianFlag B (B ⊗[A] flagIntervalModule U V g.intrinsic_le) r ≃
       Refinements (F.baseChange A) B := by
@@ -60,7 +64,7 @@ def intrinsicEquiv :
   intro W
   simp only [map_baseChange]
 
-/-- At a retained index the original quotient is extended directly to `B`. -/
+/-- At a retained index the original quotient is extended directly to {lean}`B`. -/
 @[simp]
 theorem intrinsicEquiv_apply_val_retained
     (S : GrassmannianFlag B (B ⊗[A] flagIntervalModule U V g.intrinsic_le) r) (j : Fin m) :
@@ -106,8 +110,8 @@ variable {A M : Type u} [CommRing A] [AddCommGroup M] [Module A M]
   {F : GrassmannianFlag A M (q ∘ e)} {U : G(a + d, M; A)} {V : G(d, M; A)}
   (g : Gap (F.baseChange A) t (U.baseChange A) (V.baseChange A) r)
 
-/-- The flag scheme of the intrinsic quotient represents refinements of the section
-classified by `F`. Its universal lift is Cartesian by `AffineLiftEquiv.isPullback_lift`. -/
+/-- The flag scheme of the intrinsic quotient represents refinements of the section classified by
+{lean}`F`. Its universal lift is Cartesian by {name}`AffineLiftEquiv.isPullback_lift`. -/
 def intrinsicFamilyEquiv :
     AffineLiftEquiv (flagScheme A (flagIntervalModule U V g.intrinsic_le) r)
       (flagSchemeForget A M q g.left_strictMono.monotone).left

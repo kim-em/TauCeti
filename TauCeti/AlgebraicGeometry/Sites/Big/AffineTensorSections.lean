@@ -7,22 +7,26 @@ module
 
 public import TauCeti.AlgebraicGeometry.Limits.Affine.SpecIndexedTensorProduct
 public import TauCeti.AlgebraicGeometry.Sites.Big.StructureSheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of the additive group on finite products of affine spectra
 
-Over an affine base `Spec R`, the product of the spectra of a finite family of `R`-algebras is the
-spectrum of their indexed tensor product (`AlgebraicGeometry.algSpecTensorIsoProduct`). Hence the
-sections of the big additive structure sheaf `𝔾_a` on that product are the additive group of the
-indexed tensor product. Under this identification, restriction along a map selecting product
-projections is the fibrewise multiplication `PiTensorProduct.fiberwiseMul` of tensor factors.
+Over an affine base $`\operatorname{Spec} R`, the product of the spectra of a finite family of
+$`R`-algebras is the spectrum of their indexed tensor product
+({name}`AlgebraicGeometry.algSpecTensorIsoProduct`). Hence the sections of the big additive
+structure sheaf $`\mathbb{G}_a` on that product are the additive group of the indexed tensor
+product. Under this identification, restriction along a map selecting product projections is the
+fibrewise multiplication {name}`PiTensorProduct.fiberwiseMul` of tensor factors.
 
 ## Main declarations
 
-* `AlgebraicGeometry.gaTensorSectionIso`: the sections of `𝔾_a` on a finite product of affine
-  spectra over `Spec R` are the indexed tensor product.
-* `AlgebraicGeometry.map_lift_op_comp_gaTensorSectionIso_hom`: restriction along a selection of
-  projections is fibrewise multiplication.
+* {forward}`AlgebraicGeometry.gaTensorSectionIso`: the sections of $`\mathbb{G}_a` on a finite
+  product of affine spectra over $`\operatorname{Spec} R` are the indexed tensor product.
+* {forward}`AlgebraicGeometry.map_lift_op_comp_gaTensorSectionIso_hom`: restriction along a
+  selection of projections is fibrewise multiplication.
 -/
 
 public noncomputable section
@@ -37,8 +41,8 @@ universe u v
 variable (R : CommRingCat.{max u v}) {ι : Type v} [Finite ι] [DecidableEq ι]
   (A : ι → CommAlgCat.{max u v} R)
 
-/-- Sections of `𝔾_a` on a finite product of affine spectra over `Spec R` are the additive group
-of the indexed tensor product of their algebras. -/
+/-- Sections of $`\mathbb{G}_a` on a finite product of affine spectra over {lean}`Spec R` are the
+additive group of the indexed tensor product of their algebras. -/
 def gaTensorSectionIso :
     (Scheme.Ga (Spec R)).obj.obj (op (∏ᶜ fun i ↦ (algSpec R).obj (op (A i)))) ≅
       AddCommGrpCat.of (⨂[R] i, A i) :=
@@ -59,8 +63,8 @@ theorem gaTensorSectionIso_hom_apply
   exact (ConcreteCategory.congr_hom (AddEquiv.toAddCommGrpIso_hom _) _).trans
     (AddCommGrpCat.ofHom_apply _ _)
 
-/-- Restricting along the map of products selecting the projections `f k` is fibrewise
-multiplication of tensor factors along `f`. -/
+/-- Restricting along the map of products selecting the projections $`f(k)` is fibrewise
+multiplication of tensor factors along {lean}`f`. -/
 @[reassoc]
 theorem map_lift_op_comp_gaTensorSectionIso_hom {κ : Type v} [Fintype κ] [DecidableEq κ]
     (f : κ → ι) :

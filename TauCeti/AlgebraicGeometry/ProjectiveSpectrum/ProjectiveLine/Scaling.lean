@@ -10,45 +10,67 @@ public import Mathlib.Algebra.Polynomial.Laurent
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Coordinate.Map
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.GlobalCoordinates
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scaling the native projective line
 
 Multiplying the first homogeneous coordinate by the Laurent parameter defines a family
-`[x₀ : x₁] ↦ [t x₀ : x₁]` on the native projective line `Proj (Sym R²)`.
-The family restricts to the identity at `t = 1`, fixes `[0 : 1]`, and carries `[1 : 1]`
-onto the schematically dense torus chart. These identities hold as scheme morphisms over
-an arbitrary commutative ring, including nonreduced rings.
+$`[x_0 : x_1] \mapsto [t x_0 : x_1]` on the native projective line
+$`\operatorname{Proj}(\operatorname{Sym} R^2)`. The family restricts to the identity at $`t = 1`,
+fixes $`[0 : 1]`, and carries $`[1 : 1]` onto the schematically dense torus chart. These identities
+hold as scheme morphisms over an arbitrary commutative ring, including nonreduced rings.
 
-The construction transports `Proj.symmetricAlgebraMapIso` through the existing
-`projectiveLine.isPullback_baseChangeProjection`. Polynomial chart points supply a common
-coordinate calculation for all three identities. The torus is geometrically integral
-because every field base change is a nonempty open subscheme of the corresponding
-projective line.
+The construction transports
+{name (full := AlgebraicGeometry.Proj.symmetricAlgebraMapIso)}`Proj.symmetricAlgebraMapIso` through
+the existing
+{name (full := TauCeti.AlgebraicGeometry.projectiveLine.isPullback_baseChangeProjection)}`projectiveLine.isPullback_baseChangeProjection`.
+Polynomial chart points supply a common coordinate calculation for all three identities. The torus
+is geometrically integral because every field base change is a nonempty open subscheme of the
+corresponding projective line.
 
 ## Main declarations
 
-* `projectiveLine.scaling`: the Laurent-parameter scaling family.
-* `projectiveLine.scaling_at_unit`, `scaling_fixes_infinity`, `scaling_at_one`: its three slices.
-* `projectiveLine.torusInclusion`: the schematically dense open torus chart.
-* `projectiveLine.scalingBy_one`, `projectiveLine.scalingBy_mul`: unit scalings form an action
-  of the units.
-* `projectiveLine.polynomialPoint_chartZero_comp_scalingBy`: a unit scaling
-  `[x₀ : x₁] ↦ [t x₀ : x₁]` divides the affine coordinate of the first chart by `t`; with
-  `projectiveLine.polynomialPoint_comp_scalingBy` it fixes `[1 : 0]` and `[0 : 1]`
-  (`projectiveLine.scalingBy_fixes_polynomialPoint_zero`).
-* `projectiveLine.qShift`, `qShift_one`, `qShift_symm`, `qShift_mul`, `qShift_hom_over`,
-  `polynomialPoint_chartZero_comp_qShift`, `polynomialPoint_chartOne_comp_qShift`: the
-  `q`-shift automorphism `z ↦ q z` realized as `scalingBy R q⁻¹`.
-* `projectiveLine.scalingBy_hom_injective`: distinct units give distinct scalings.
-* `projectiveLine.scalingBy_hom_ne_id`: a scaling by a unit other than `1` is not the identity.
-* `projectiveLine.comp_scalingBy_eq_self`: a scaling by a unit of an `R`-algebra `S` with residue
-  `1` under a retraction `S → R` fixes the special fibre `ℙ¹_R ⟶ ℙ¹_S`; for `S = R[ε]` and
-  `t = 1 + ε` this is a first-order automorphism of `ℙ¹_R` reducing to the identity.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scaling)}`projectiveLine.scaling`: the
+  Laurent-parameter scaling family.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scaling_at_unit)}`projectiveLine.scaling_at_unit`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scaling_fixes_infinity)}`scaling_fixes_infinity`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scaling_at_one)}`scaling_at_one`: its
+  three slices.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.torusInclusion)}`projectiveLine.torusInclusion`:
+  the schematically dense open torus chart.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scalingBy_one)}`projectiveLine.scalingBy_one`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scalingBy_mul)}`projectiveLine.scalingBy_mul`:
+  unit scalings form an action of the units.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.polynomialPoint_chartZero_comp_scalingBy)}`projectiveLine.polynomialPoint_chartZero_comp_scalingBy`:
+  a unit scaling $`[x_0 : x_1] \mapsto [t x_0 : x_1]` divides the affine coordinate of the first
+  chart by $`t`; with
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.polynomialPoint_comp_scalingBy)}`projectiveLine.polynomialPoint_comp_scalingBy`
+  it fixes $`[1 : 0]` and $`[0 : 1]`
+  ({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scalingBy_fixes_polynomialPoint_zero)}`projectiveLine.scalingBy_fixes_polynomialPoint_zero`).
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.qShift)}`projectiveLine.qShift`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.qShift_one)}`qShift_one`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.qShift_symm)}`qShift_symm`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.qShift_mul)}`qShift_mul`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.qShift_hom_over)}`qShift_hom_over`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.polynomialPoint_chartZero_comp_qShift)}`polynomialPoint_chartZero_comp_qShift`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.polynomialPoint_chartOne_comp_qShift)}`polynomialPoint_chartOne_comp_qShift`:
+  the $`q`-shift automorphism $`z \mapsto q z` realized as the scaling by $`q^{-1}` over $`R`.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scalingBy_hom_injective)}`projectiveLine.scalingBy_hom_injective`:
+  distinct units give distinct scalings.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.scalingBy_hom_ne_id)}`projectiveLine.scalingBy_hom_ne_id`:
+  a scaling by a unit other than $`1` is not the identity.
+* {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.comp_scalingBy_eq_self)}`projectiveLine.comp_scalingBy_eq_self`:
+  a scaling by a unit of an $`R`-algebra $`S` with residue $`1` under a retraction $`S \to R` fixes
+  the special fibre $`\mathbb{P}^1_R \longrightarrow \mathbb{P}^1_S`; for $`S = R[\varepsilon]` and
+  $`t = 1 + \varepsilon` this is a first-order automorphism of $`\mathbb{P}^1_R` reducing to the
+  identity.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Section II.2 (projective spectra and affine charts).
+* R. Hartshorne, _Algebraic Geometry_, Section II.2 (projective spectra and affine charts).
 * The Stacks Project, Section 27.8 (the projective spectrum of a graded ring).
 -/
 
@@ -98,7 +120,7 @@ lemma scalingBy_hom_over (a : Rˣ) :
   simpa only [scalingBy, SymmetricAlgebra.over_eq_projToSpec] using
     Proj.symmetricAlgebraMapIso_hom_projToSpec R (diagonal R a)
 
-/-- Scaling by `1` is the identity. -/
+/-- Scaling by $`1` is the identity. -/
 @[simp]
 lemma scalingBy_one : scalingBy R 1 = Iso.refl _ := by
   have : diagonal R 1 = LinearEquiv.refl R _ := by
@@ -148,8 +170,8 @@ lemma polynomialPoint_comp_scalingBy (f : R →+* A) (a : A) (t : Rˣ) :
   simp only [RingHom.comp_assoc, pointCoordinates_comp_diagonal]
   exact (polynomialPoint_eq_fromGlobalSections R _ 1 _).symm
 
-/-- On forms of degree `n`, scaling the first coordinate by `t` and evaluating at `[1 : a]` is
-`f tⁿ` times evaluation at `[1 : f t⁻¹ * a]`. -/
+/-- On forms of degree {lean}`n`, scaling the first coordinate by {lean}`t` and evaluating at
+$`[1 : a]` is $`f t^n` times evaluation at $`[1 : f(t^{-1}) \cdot a]`. -/
 lemma pointCoordinates_zero_gradedMap_diagonal (f : R →+* A) (a : A) (t : Rˣ) {n : ℕ}
     {x : _root_.SymmetricAlgebra R (Fin 2 → R)} (hx : x ∈ 𝒜 n) :
     pointCoordinates R f 0 a
@@ -174,7 +196,7 @@ lemma pointCoordinates_zero_gradedMap_diagonal (f : R →+* A) (a : A) (t : Rˣ)
     linear_combination (-f (y 1) * a * f ↑t ^ i * pointCoordinates R f 0 (f ↑t⁻¹ * a) x) * ht
 
 /-- A unit scaling divides the affine coordinate in the first polynomial chart by the unit:
-`[1 : a] ↦ [t : a] = [1 : t⁻¹ a]`. -/
+$`[1 : a] \mapsto [t : a] = [1 : t^{-1} a]`. -/
 lemma polynomialPoint_chartZero_comp_scalingBy (f : R →+* A) (a : A) (t : Rˣ) :
     polynomialPoint R f 0 a ≫ (scalingBy R t).hom =
       polynomialPoint R f 0 (f ↑t⁻¹ * a) := by
@@ -186,8 +208,8 @@ lemma polynomialPoint_chartZero_comp_scalingBy (f : R →+* A) (a : A) (t : Rˣ)
       rw [pointCoordinates_zero_gradedMap_diagonal R f a t hx, map_mul, map_pow,
         RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, RingHom.comp_apply]) _
 
-/-- A unit scaling fixes the point with coordinate zero in either chart: `[1 : 0]` and
-`[0 : 1]`. -/
+/-- A unit scaling fixes the point with coordinate zero in either chart: $`[1 : 0]` and
+$`[0 : 1]`. -/
 @[reassoc]
 lemma scalingBy_fixes_polynomialPoint_zero (f : R →+* A) (i : Fin 2) (t : Rˣ) :
     polynomialPoint R f i 0 ≫ (scalingBy R t).hom = polynomialPoint R f i 0 := by
@@ -195,14 +217,14 @@ lemma scalingBy_fixes_polynomialPoint_zero (f : R →+* A) (i : Fin 2) (t : Rˣ)
   · simpa using polynomialPoint_chartZero_comp_scalingBy R f 0 t
   · simpa using polynomialPoint_comp_scalingBy R f 0 t
 
-/-- A unit scaling fixes the infinity section `[0 : 1]`. -/
+/-- A unit scaling fixes the infinity section $`[0 : 1]`. -/
 @[reassoc (attr := simp)]
 lemma infinitySection_comp_scalingBy (t : Rˣ) :
     infinitySection R ≫ (scalingBy R t).hom = infinitySection R := by
   rw [← polynomialPoint_zero, polynomialPoint_comp_scalingBy, mul_zero]
 
-/-- Distinct units give distinct scalings: the scaling by `t` moves the point `[1 : 1]` to
-`[t : 1]`. -/
+/-- Distinct units give distinct scalings: the scaling by $`t` moves the point $`[1 : 1]` to
+$`[t : 1]`. -/
 lemma scalingBy_hom_injective : Function.Injective fun t : Rˣ ↦ (scalingBy R t).hom := by
   intro s t h
   have h' := polynomialPoint_comp_scalingBy R (RingHom.id R) 1 s
@@ -210,7 +232,7 @@ lemma scalingBy_hom_injective : Function.Injective fun t : Rˣ ↦ (scalingBy R 
   rw [h, polynomialPoint_comp_scalingBy] at h'
   exact Units.ext (by simpa using (polynomialPoint_injective R _ 1 h').symm)
 
-/-- Scaling by a unit other than `1` is not the identity: it moves the point `[1 : 1]`. -/
+/-- Scaling by a unit other than $`1` is not the identity: it moves the point $`[1 : 1]`. -/
 lemma scalingBy_hom_ne_id {t : Rˣ} (ht : (t : R) ≠ 1) : (scalingBy R t).hom ≠ 𝟙 _ := by
   rw [← Iso.refl_hom, ← scalingBy_one]
   exact fun h ↦ ht (Units.val_eq_one.2 (scalingBy_hom_injective R h))
@@ -222,7 +244,7 @@ noncomputable abbrev scalingBase := Spec (.of (LaurentPolynomial R))
 noncomputable abbrev scalingToBase : scalingBase R ⟶ Spec (.of R) :=
   Spec.map (CommRingCat.ofHom (algebraMap R (LaurentPolynomial R)))
 
-/-- The family `[x₀ : x₁] ↦ [t x₀ : x₁]` on the native projective line. -/
+/-- The family $`[x_0 : x_1] \mapsto [t x_0 : x_1]` on the native projective line. -/
 noncomputable def scaling :
     pullback (projectiveLine R ↘ Spec (.of R)) (scalingToBase R) ⟶ projectiveLine R :=
   (isPullback_baseChangeProjection R (LaurentPolynomial R)).isoPullback.inv ≫
@@ -266,7 +288,7 @@ lemma polynomialPoint_scaling (f : LaurentPolynomial R →+* A) (a : A) :
     polynomialPoint_comp_scalingBy, polynomialPoint_comp_baseChangeProjection,
     IsUnit.unit_spec]
 
-/-- The parameter section `t = 1`. -/
+/-- The parameter section $`t = 1`. -/
 noncomputable def scalingUnit : Spec (.of R) ⟶ scalingBase R :=
   Spec.map (CommRingCat.ofHom (LaurentPolynomial.eval₂ (RingHom.id R) 1))
 
@@ -280,7 +302,8 @@ lemma scalingUnit_over : scalingUnit R ≫ scalingToBase R = 𝟙 _ := by
     simp [LaurentPolynomial.eval₂_C]
   simpa only [scalingUnit, scalingToBase, Spec.map_comp, Spec.map_id] using congrArg Spec.map h
 
-/-- The open torus chart `Spec R[t,t⁻¹] ⟶ ℙ¹_R` in the second polynomial chart. -/
+/-- The open torus chart $`\operatorname{Spec} R[t,t^{-1}] \longrightarrow \mathbb{P}^1_R` in the
+second polynomial chart. -/
 noncomputable def torusInclusion : scalingBase R ⟶ projectiveLine R :=
   Spec.map (CommRingCat.ofHom Polynomial.toLaurent) ≫ polynomialChartι R 1
 
@@ -314,7 +337,7 @@ lemma torusInclusion_eq_polynomialPoint :
   congr 2
   ext <;> simp [← LaurentPolynomial.C_eq_algebraMap]
 
-/-- Scaling fixes the native infinity section `[0 : 1]`. -/
+/-- Scaling fixes the native infinity section $`[0 : 1]`. -/
 lemma scaling_fixes_infinity :
     pullback.lift (scalingToBase R ≫ infinitySection R) (𝟙 _)
         (by rw [Category.assoc, infinitySection_over, Category.comp_id, Category.id_comp]) ≫
@@ -328,7 +351,7 @@ lemma scaling_fixes_infinity :
     simp
   simpa only [hc, hp, map_zero, mul_zero, CommRingCat.ofHom_id, Spec.map_id] using h
 
-/-- The orbit of `[1 : 1]` is the torus inclusion. -/
+/-- The orbit of $`[1 : 1]` is the torus inclusion. -/
 lemma scaling_at_one :
     pullback.lift
         (scalingToBase R ≫ polynomialPoint R (RingHom.id R) 1 1) (𝟙 _)
@@ -401,10 +424,11 @@ lemma scaling_at_unit :
     rw [← Category.assoc, hlift, polynomialPoint_scaling, hf]
     simp [f, e, LaurentPolynomial.eval₂_T]
 
-/-- **Scaling by a unit with residue one is trivial on the special fibre.** Let `ρ : S → R` be a
-retraction of `R → S` and `t` a unit of `S` with `ρ t = 1`. A morphism `j : ℙ¹_R ⟶ ℙ¹_S` over
-`Spec ρ` that is a section of the projection `ℙ¹_S ⟶ ℙ¹_R`, the inclusion of the fibre over
-`Spec ρ`, is fixed by the scaling by `t`. -/
+/-- *Scaling by a unit with residue one is trivial on the special fibre.* Let $`\rho : S \to R` be a
+retraction of $`R \to S` and {lean}`t` a unit of {lean}`S` with {lean}`ρ t = 1`. A morphism
+$`j : \mathbb{P}^1_R \longrightarrow \mathbb{P}^1_S` over $`\operatorname{Spec} \rho` that is a
+section of the projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R`, the inclusion of the
+fibre over $`\operatorname{Spec} \rho`, is fixed by the scaling by {lean}`t`. -/
 lemma comp_scalingBy_eq_self {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     (ρ : S →+* R) (hρ : ρ.comp (algebraMap R S) = RingHom.id R)
     (t : Sˣ) (ht : ρ t = 1) (j : projectiveLine R ⟶ projectiveLine S)
@@ -417,25 +441,26 @@ lemma comp_scalingBy_eq_self {R S : Type u} [CommRing R] [CommRing S] [Algebra R
 
 section QShift
 
-/-- The `q`-shift automorphism `z ↦ q z` on `ℙ¹_R`, realized as `scalingBy R q⁻¹` so that the
-affine coordinate `X₁ / X₀` on the first polynomial chart is multiplied by `q`. -/
+/-- The {lean}`q`-shift automorphism $`z \mapsto q z` on $`\mathbb{P}^1_R`, realized as
+{lean}`scalingBy R q⁻¹` so that the affine coordinate $`X_1 / X_0` on the first polynomial chart is
+multiplied by {lean}`q`. -/
 noncomputable def qShift (q : Rˣ) : projectiveLine R ≅ projectiveLine R :=
   scalingBy R q⁻¹
 
-/-- By definition, `qShift R q` is `scalingBy R q⁻¹`. -/
+/-- By definition, {lean}`qShift R q` is {lean}`scalingBy R q⁻¹`. -/
 theorem qShift_def (q : Rˣ) : qShift R q = scalingBy R q⁻¹ := (rfl)
 
-/-- Shifting by `q = 1` is the identity automorphism. -/
+/-- Shifting by $`q = 1` is the identity automorphism. -/
 @[simp]
 theorem qShift_one : qShift R 1 = Iso.refl _ := by
   simp [qShift]
 
-/-- Composition of `q`-shifts multiplies the parameters. -/
+/-- Composition of $`q`-shifts multiplies the parameters. -/
 theorem qShift_mul (q₁ q₂ : Rˣ) :
     qShift R (q₁ * q₂) = qShift R q₂ ≪≫ qShift R q₁ := by
   simp [qShift, mul_inv_rev, scalingBy_mul]
 
-/-- The inverse of `qShift R q` is `qShift R q⁻¹`. -/
+/-- The inverse of {lean}`qShift R q` is {lean}`qShift R q⁻¹`. -/
 @[simp]
 theorem qShift_symm (q : Rˣ) : (qShift R q).symm = qShift R q⁻¹ := by
   apply Iso.ext
@@ -443,14 +468,15 @@ theorem qShift_symm (q : Rˣ) : (qShift R q).symm = qShift R q⁻¹ := by
   have h := congrArg Iso.hom (qShift_mul R q⁻¹ q)
   simpa using h
 
-/-- A `q`-shift is an automorphism over `Spec R`. -/
+/-- A {lean}`q`-shift is an automorphism over $`\operatorname{Spec} R`. -/
 @[reassoc, simp]
 theorem qShift_hom_over (q : Rˣ) :
     (qShift R q).hom ≫ (projectiveLine R ↘ Spec (.of R)) =
       (projectiveLine R ↘ Spec (.of R)) :=
   scalingBy_hom_over R q⁻¹
 
-/-- On the first polynomial chart, `qShift R q` multiplies the affine coordinate by `q`. -/
+/-- On the first polynomial chart, {lean}`qShift R q` multiplies the affine coordinate by {lean}`q`.
+-/
 @[reassoc (attr := simp)]
 theorem polynomialPoint_chartZero_comp_qShift
     (f : R →+* A) (a : A) (q : Rˣ) :
@@ -458,7 +484,8 @@ theorem polynomialPoint_chartZero_comp_qShift
       polynomialPoint R f 0 (f (q : R) * a) := by
   simpa [qShift] using polynomialPoint_chartZero_comp_scalingBy R f a q⁻¹
 
-/-- On the second polynomial chart, `qShift R q` multiplies the affine coordinate by `q⁻¹`. -/
+/-- On the second polynomial chart, {lean}`qShift R q` multiplies the affine coordinate by
+$`q^{-1}`. -/
 @[reassoc (attr := simp)]
 theorem polynomialPoint_chartOne_comp_qShift
     (f : R →+* A) (a : A) (q : Rˣ) :

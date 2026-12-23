@@ -9,23 +9,29 @@ public import TauCeti.AlgebraicGeometry.Schubert.FlagRefinement.Blocks
 public import TauCeti.AlgebraicGeometry.Schubert.FlagRefinement.Family
 public import TauCeti.Order.Shuffle
 import TauCeti.Logic.Equiv.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Filling a gap in an affine flag
 
-Let `F` be a family of flags over an `R`-algebra `A`. A `Gap` specifies which steps to
-retain and which to insert, and two kernels `U ≤ V` bounding the inserted steps over
-every test algebra. If `V` has corank `d`, a kernel of corank `r i` in `V / U` corresponds
-to an inserted kernel of corank `r i + d` in the ambient module.
+Let $`F` be a family of flags over an $`R`-algebra $`A`. A
+{forward (full := TauCeti.AlgebraicGeometry.FlagRefinement.Gap)}`Gap` specifies which steps to
+retain and which to insert, and two kernels $`U \le V` bounding the inserted steps over every test
+algebra. If $`V` has corank $`d`, a kernel of corank $`r(i)` in $`V / U` corresponds to an inserted
+kernel of corank $`r(i) + d` in the ambient module.
 
-`Gap.fillEquiv` interleaves these intermediate kernels with the retained steps.
-`Gap.equiv` thus classifies refinements by flags in the interval quotient, naturally
-in the test algebra. The resulting `Gap.familyEquiv` exhibits the flag scheme of
-the interval quotient as the pullback of the forgetful morphism along the point
-classifying `F`. These statements allow empty lists and repeated quotient ranks.
+{forward (full := TauCeti.AlgebraicGeometry.FlagRefinement.Gap.fillEquiv)}`Gap.fillEquiv`
+interleaves these intermediate kernels with the retained steps.
+{forward (full := TauCeti.AlgebraicGeometry.FlagRefinement.Gap.equiv)}`Gap.equiv` thus classifies
+refinements by flags in the interval quotient, naturally in the test algebra. The resulting
+{forward (full := TauCeti.AlgebraicGeometry.FlagRefinement.Gap.familyEquiv)}`Gap.familyEquiv`
+exhibits the flag scheme of the interval quotient as the pullback of the forgetful morphism along
+the point classifying $`F`. These statements allow empty lists and repeated quotient ranks.
 
 Compare Qingyuan Jiang,
-*Derived Grassmannians and derived Schur functors*, Corollary 4.34(3)
+_Derived Grassmannians and derived Schur functors_, Corollary 4.34(3)
 (arXiv:2212.10488v3), in the classical case. Our kernels grow along the list,
 reversing Jiang's order of quotient ranks.
 -/
@@ -48,25 +54,26 @@ section Points
 variable {R : Type v} {A : Type u} {M : Type w} [CommRing R] [CommRing A] [Algebra R A]
   [AddCommGroup M] [Module R M]
 
-/-- `Gap F t U V r` specifies how to refine the flag `F` by inserting steps between
-the nested kernels `U ≤ V`. The retained positions `e` and inserted positions `t`
-form a shuffle of `Fin n`. The quotient rank at `t i` is `r i + d`, where `d` is the corank of `V`.
+/-- {lean}`Gap F t U V r` specifies how to refine the flag {lean}`F` by inserting steps between the
+nested kernels $`U \le V`. The retained positions {lean}`e` and inserted positions {lean}`t` form a
+shuffle of {lean}`Fin n`. The quotient rank at $`t(i)` is $`r(i) + d`, where {lean}`d` is the corank
+of {lean}`V`.
 
 After every change of test algebra, the inequalities against the retained kernels are
-precisely the bounds `U ≤ W ≤ V` on each inserted kernel `W`. The zero and ambient
+precisely the bounds $`U \le W \le V` on each inserted kernel $`W`. The zero and ambient
 submodules may serve as bounds at the ends of a flag. -/
 structure Gap (F : GrassmannianFlag A (A ⊗[R] M) (q ∘ e)) (t : Fin k → Fin n)
     (U : G(a + d, A ⊗[R] M; A)) (V : G(d, A ⊗[R] M; A)) (r : Fin k → ℕ) : Prop
     extends IsShuffle e t where
-  /-- The ambient quotient ranks include the corank of `V`. -/
+  /-- The ambient quotient ranks include the corank of {lean}`V`. -/
   rank_eq : q ∘ t = fun i ↦ r i + d
   /-- The two bounding kernels are nested. -/
   le : U.toSubmodule ≤ V.toSubmodule
-  /-- Containing `U` is equivalent to containing every earlier retained kernel. -/
+  /-- Containing {lean}`U` is equivalent to containing every earlier retained kernel. -/
   lower : ∀ (B : Type u) [CommRing B] [Algebra R B] (f : A →ₐ[R] B)
     (i : Fin k) (W : Submodule B (B ⊗[R] M)),
     (map f U).toSubmodule ≤ W ↔ ∀ j, e j < t i → (map f (F.val j)).toSubmodule ≤ W
-  /-- Lying in `V` is equivalent to lying in every later retained kernel. -/
+  /-- Lying in {lean}`V` is equivalent to lying in every later retained kernel. -/
   upper : ∀ (B : Type u) [CommRing B] [Algebra R B] (f : A →ₐ[R] B)
     (i : Fin k) (W : Submodule B (B ⊗[R] M)),
     W ≤ (map f V).toSubmodule ↔ ∀ j, t i < e j → W ≤ (map f (F.val j)).toSubmodule
@@ -103,7 +110,7 @@ private theorem toSubmodule_fill (W : I B) (i : Fin k) :
     ((g.fill B W).val.val (t i)).toSubmodule = (W.val.val i).toSubmodule := by
   simp only [fill, Function.Bijective.sumElimCases_right, GrassmannianFlag.toSubmodule_eqRec]
 
-/-- Read the intermediate flag of a refinement, shifting the ranks back by `d`. -/
+/-- Read the intermediate flag of a refinement, shifting the ranks back by {lean}`d`. -/
 private def inserted (Z : Refinements F B) : I B := by
   refine ⟨g.rank_eq ▸ Z.val.restrict g.right_strictMono.monotone, ?_⟩
   intro i
@@ -129,7 +136,7 @@ def fillEquiv : (I B) ≃ Refinements F B where
     · rw [(g.fill B _).property, Z.property]
     · rw [toSubmodule_fill, toSubmodule_inserted]
 
-/-- Filling keeps each retained point after extension to `B`. -/
+/-- Filling keeps each retained point after extension to {lean}`B`. -/
 @[simp]
 theorem fillEquiv_apply_val_retained (W : I B) (j : Fin m) :
     (g.fillEquiv B W).val.val (e j) = map f (F.val j) :=
@@ -169,7 +176,7 @@ def equiv :
     GrassmannianFlag B (B ⊗[A] flagIntervalModule U V g.le) r ≃ Refinements F B :=
   (flagIntervalMapFlagEquiv B U V g.le r).trans (g.fillEquiv B)
 
-/-- The retained points of a refinement are the images of those of `F`. -/
+/-- The retained points of a refinement are the images of those of {lean}`F`. -/
 @[simp]
 theorem equiv_apply_val_retained (S : GrassmannianFlag B (B ⊗[A] flagIntervalModule U V g.le) r)
     (j : Fin m) : (g.equiv B S).val.val (e j) = map f (F.val j) :=
@@ -185,14 +192,14 @@ theorem toSubmodule_equiv_apply_val_inserted
   simp only [equiv, Equiv.trans_apply, toSubmodule_fillEquiv_apply_val_inserted,
     flagIntervalMapFlagEquiv_apply_val]
 
-/-- The inverse sends the extracted intermediate kernel to its quotient by `U`. -/
+/-- The inverse sends the extracted intermediate kernel to its quotient by {lean}`U`. -/
 @[simp]
 theorem equiv_symm_apply_val (Z : Refinements F B) (i : Fin k) :
     ((g.equiv B).symm Z).val i = (flagIntervalMapEquiv B U V g.le (r i)).symm
       ⟨((g.fillEquiv B).symm Z).val.val i, ((g.fillEquiv B).symm Z).property i⟩ := by
   rw [equiv, Equiv.symm_trans_apply, flagIntervalMapFlagEquiv_symm_apply_val]
 
-/-- Filling the gap commutes with every map of test algebras over `A`. -/
+/-- Filling the gap commutes with every map of test algebras over {lean}`A`. -/
 theorem equiv_apply_val_eq_map {C : Type u} [CommRing C] [Algebra A C] [Algebra R C]
     [IsScalarTower R A C] (φ : B →ₐ[A] C)
     (S : GrassmannianFlag B (B ⊗[A] flagIntervalModule U V g.le) r)
@@ -213,8 +220,8 @@ variable {R A M : Type u} [CommRing R] [CommRing A] [Algebra R A] [AddCommGroup 
   {U : G(a + d, A ⊗[R] M; A)} {V : G(d, A ⊗[R] M; A)} {r : Fin k → ℕ}
   (g : Gap F t U V r)
 
-/-- The flag scheme of the interval quotient classifies lifts through the forgetful
-morphism. Its universal lift gives the pullback square by `AffineLiftEquiv.isPullback_lift`. -/
+/-- The flag scheme of the interval quotient classifies lifts through the forgetful morphism. Its
+universal lift gives the pullback square by {name}`AffineLiftEquiv.isPullback_lift`. -/
 def familyEquiv : AffineLiftEquiv (flagScheme A (flagIntervalModule U V g.le) r)
     (flagSchemeForget R M q g.left_strictMono.monotone).left (flagSchemeHomEquiv.symm F).left :=
   flagFamilyEquiv g.left_strictMono.monotone F r g.equiv

@@ -11,39 +11,47 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.FiniteLisse.Products
 import TauCeti.CategoryTheory.ObjectProperty.Extensions
 import TauCeti.CategoryTheory.Sites.ConstantSheaf
 import TauCeti.CategoryTheory.Sites.Grothendieck
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extensions of finite lisse étale sheaves
 
-Over a Noetherian coefficient ring `Λ`, an extension of finite lisse étale sheaves of `Λ`-modules
-is finite lisse (`CategoryTheory.Sheaf.isClosedUnderExtensions_isFiniteLisse`), on every scheme
-and with no invertibility hypothesis. Unlike kernels and cokernels, an extension of constant
-sheaves need not be split, even locally: the constant sheaf `ℤ/ℓ²` is a non-split extension of
-`ℤ/ℓ` by `ℤ/ℓ`, via `0 → ℤ/ℓ → ℤ/ℓ² → ℤ/ℓ → 0` with first map multiplication by `ℓ`. The proof
-instead presents the middle term locally as a cokernel of finite lisse sheaves.
+Over a Noetherian coefficient ring $`\Lambda`, an extension of finite lisse étale sheaves of
+$`\Lambda`-modules is finite lisse
+({forward}`CategoryTheory.Sheaf.isClosedUnderExtensions_isFiniteLisse`), on every scheme and with no
+invertibility hypothesis. Unlike kernels and cokernels, an extension of constant sheaves need not be
+split, even locally: the constant sheaf $`\mathbb{Z}/\mathcal{l}^2` is a non-split extension of
+$`\mathbb{Z}/\mathcal{l}` by $`\mathbb{Z}/\mathcal{l}`, via
+$`0 \to \mathbb{Z}/\mathcal{l} \to \mathbb{Z}/\mathcal{l}^2 \to \mathbb{Z}/\mathcal{l} \to 0` with
+first map multiplication by $`\mathcal{l}`. The proof instead presents the middle term locally as a
+cokernel of finite lisse sheaves.
 
-Let `0 ⟶ X₁ ⟶ X₂ ⟶ X₃ ⟶ 0` be short exact, with `X₁` finite lisse and `X₃` the constant sheaf on
-a finitely generated module `M`, after passing to an étale cover. Choose a surjection
-`π : Λⁿ ⟶ M`. Morphisms out of constant sheaves on finite free modules lift étale locally along
-epimorphisms (`CategoryTheory.Sheaf.exists_mem_comp_smallEtalePullback_map_eq`): the images of
-the basis vectors are sections, which lift locally, and a constant sheaf on a free module on a
-site with a terminal object is free on its global sections. So, étale locally, the constant
-morphism `Λⁿ ⟶ M` lifts to some `a : Λⁿ ⟶ X₂`. Then `X₂` is the cokernel of a morphism from the
-kernel of `Λⁿ ⟶ X₃` to `Λⁿ ⊞ X₁`
-(`CategoryTheory.ObjectProperty.prop_X₂_of_shortExact_of_epi_comp`), so it is finite lisse by
-the closure of finite lisse sheaves under kernels (this uses that `Λ` is Noetherian), cokernels
-and finite products. Since being finite lisse is étale local, this proves the claim.
+Let $`0 \longrightarrow X_1 \longrightarrow X_2 \longrightarrow X_3 \longrightarrow 0` be short
+exact, with $`X_1` finite lisse and $`X_3` the constant sheaf on a finitely generated module $`M`,
+after passing to an étale cover. Choose a surjection $`\pi : \Lambda^n \longrightarrow M`. Morphisms
+out of constant sheaves on finite free modules lift étale locally along epimorphisms
+({forward}`CategoryTheory.Sheaf.exists_mem_comp_smallEtalePullback_map_eq`): the images of the basis
+vectors are sections, which lift locally, and a constant sheaf on a free module on a site with a
+terminal object is free on its global sections. So, étale locally, the constant morphism
+$`\Lambda^n \longrightarrow M` lifts to some $`a : \Lambda^n \longrightarrow X_2`. Then $`X_2` is
+the cokernel of a morphism from the kernel of $`\Lambda^n \longrightarrow X_3` to
+$`\Lambda^n \boxplus X_1` ({name}`CategoryTheory.ObjectProperty.prop_X₂_of_shortExact_of_epi_comp`),
+so it is finite lisse by the closure of finite lisse sheaves under kernels (this uses that
+$`\Lambda` is Noetherian), cokernels and finite products. Since being finite lisse is étale local,
+this proves the claim.
 
 ## Main declarations
 
-* `CategoryTheory.Sheaf.exists_mem_comp_smallEtalePullback_map_eq`: morphisms out of the
+* {forward}`CategoryTheory.Sheaf.exists_mem_comp_smallEtalePullback_map_eq`: morphisms out of the
   constant sheaf on a finite free module lift étale locally along epimorphisms.
-* `CategoryTheory.Sheaf.isClosedUnderExtensions_isFiniteLisse`: finite lisse sheaves are closed
-  under extensions.
+* {forward}`CategoryTheory.Sheaf.isClosedUnderExtensions_isFiniteLisse`: finite lisse sheaves are
+  closed under extensions.
 
 ## References
 
-* M. Artin, A. Grothendieck, J.-L. Verdier, *SGA 4*, Exposé IX, §2.
+* M. Artin, A. Grothendieck, J.-L. Verdier, _SGA 4_, Exposé IX, §2.
 * The Stacks Project, Section 59.64, Locally constant sheaves, and Lemma 59.71.6, Tag 03RZ.
 -/
 
@@ -57,8 +65,9 @@ namespace CategoryTheory.Sheaf
 
 variable {U : Scheme.{u}} {Λ : Type u} [Ring Λ]
 
-/-- Naturality of the unit of the inverse image along an étale `W ⟶ U`, evaluated on a section
-`t` over `W` of `F` whose image under `p` is the restriction of a section `s` of `G` over `U`. -/
+/-- Naturality of the unit of the inverse image along an étale $`W \longrightarrow U`, evaluated on
+a section {lean}`t` over {lean}`W` of {lean}`F` whose image under {lean}`p` is the restriction of a
+section {lean}`s` of {lean}`G` over {lean}`U`. -/
 private theorem smallEtalePullback_map_app_unit_map
     {F G : Sheaf (smallEtaleTopology U) (ModuleCat.{u} Λ)} (p : F ⟶ G) {W : U.Etale}
     (f : W ⟶ Etale.mk (𝟙 U)) {s : G.obj.obj (op (Etale.mk (𝟙 U)))} {t : F.obj.obj (op W)}
@@ -97,11 +106,12 @@ private theorem smallEtalePullback_map_app_unit_map
   -- goal does not typecheck (`Etale` is seen both as a predicate and as a `MorphismProperty`).
   exact (ConcreteCategory.comp_apply _ _ _).symm
 
-/-- **Morphisms out of constant sheaves on finite free modules lift étale locally.** Let
-`p : F ⟶ G` be an epimorphism of étale sheaves of `Λ`-modules on `U`, and `σ` a morphism to `G`
-from the constant sheaf on a finite free `Λ`-module `L`. Every étale `U`-scheme `W` in some
-covering sieve of `U` admits a lift of the inverse image of `σ` along `W ⟶ U` through the inverse
-image of `p`. -/
+/-- *Morphisms out of constant sheaves on finite free modules lift étale locally.* Let
+$`p : F \longrightarrow G` be an epimorphism of étale sheaves of {lean}`Λ`-modules on {lean}`U`, and
+{lean}`σ` a morphism to {lean}`G` from the constant sheaf on a finite free {lean}`Λ`-module
+{lean}`L`. Every étale {lean}`U`-scheme $`W` in some covering sieve of {lean}`U` admits a lift of
+the inverse image of {lean}`σ` along $`W \longrightarrow U` through the inverse image of {lean}`p`.
+-/
 theorem exists_mem_comp_smallEtalePullback_map_eq
     {F G : Sheaf (smallEtaleTopology U) (ModuleCat.{u} Λ)} (p : F ⟶ G) [Epi p]
     {L : ModuleCat.{u} Λ} [Module.Free Λ L] [Module.Finite Λ L]
@@ -184,8 +194,8 @@ private theorem isFiniteLisse_X₂_of_iso_constantSheaf [IsNoetherianRing Λ]
     (h₁.smallEtalePullback W.hom)
     (((isFiniteLisse_constantSheaf M).of_iso e.symm).smallEtalePullback W.hom)
 
-/-- **Extensions of finite lisse sheaves.** Over a Noetherian coefficient ring, finite lisse étale
-sheaves of `Λ`-modules are closed under extensions. -/
+/-- *Extensions of finite lisse sheaves.* Over a Noetherian coefficient ring, finite lisse étale
+sheaves of {lean}`Λ`-modules are closed under extensions. -/
 instance isClosedUnderExtensions_isFiniteLisse [IsNoetherianRing Λ] :
     ObjectProperty.IsClosedUnderExtensions
       (IsFiniteLisse : ObjectProperty (Sheaf (smallEtaleTopology U) (ModuleCat.{u} Λ))) where

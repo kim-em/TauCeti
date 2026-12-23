@@ -31,104 +31,127 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.Section
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SchemeTheoreticallyDominant
 import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
 import TauCeti.RingTheory.Spectrum.Prime.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective line over a commutative ring
 
-The projective line over a commutative ring `R` is `ℙ¹_R = Proj R[X₀, X₁]`, written here, following
-the convention of `TauCeti.SymmetricAlgebra.projToSpec`, as the projective spectrum of the
-symmetric algebra of `R²`, whose two standard basis vectors are the homogeneous coordinates `X₀` and
-`X₁`.
+The projective line over a commutative ring $`R` is
+$`\mathbb{P}^1_R = \operatorname{Proj} R[X_0, X_1]`, written here, following the convention of
+{name}`TauCeti.SymmetricAlgebra.projToSpec`, as the projective spectrum of the symmetric algebra of
+$`R^2`, whose two standard basis vectors are the homogeneous coordinates $`X_0` and $`X_1`.
 
-It is covered by the two standard affine charts `D₊(Xᵢ)`. The chart `D₊(Xᵢ)` is the spectrum of
-the degree-zero part `R[X₀, X₁]_(Xᵢ)` of the localization away from `Xᵢ`, and dehomogenization,
-setting `Xᵢ = 1` and the other coordinate to `X`, identifies it with the polynomial ring `R[X]`:
-the fraction `p / Xᵢⁿ` of a form `p` of degree `n` goes to `p` with `Xᵢ = 1`.
-Each chart `Spec R[X] ⟶ ℙ¹_R` is a schematically dense open immersion over any ring.
-The projective line `ℙ¹_R` is proper over `R`, as the Proj of the symmetric algebra of a finite
-module (`TauCeti.SymmetricAlgebra.instIsProperOver`), and smooth of relative dimension one over
-`R`, as the case `n = 1` of the smoothness of `ℙⁿ_R`
-(`TauCeti.SymmetricAlgebra.instSmoothOfRelativeDimensionOverFin`); it is integral when `R` is a
-domain, and its local rings are regular when `R` is a regular ring. Its formation commutes with
-every change of base ring `R → S`: `ℙ¹_S` is the fibre product `ℙ¹_R ×_{Spec R} Spec S`.
-Over a domain, its function field is the fraction field `R(X)` of the ring `R[X]` of functions on
-the chart `D₊(X₀)`, the function `X₁ / X₀` on that chart going to `X`.
+It is covered by the two standard affine charts $`D_+(X_i)`. The chart $`D_+(X_i)` is the spectrum
+of the degree-zero part $`R[X_0, X_1]_{X_i}` of the localization away from $`X_i`, and
+dehomogenization, setting $`X_i = 1` and the other coordinate to $`X`, identifies it with the
+polynomial ring $`R[X]`: the fraction $`p / X_i^n` of a form $`p` of degree $`n` goes to $`p` with
+$`X_i = 1`. Each chart $`\operatorname{Spec} R[X] \longrightarrow \mathbb{P}^1_R` is a schematically
+dense open immersion over any ring. The projective line $`\mathbb{P}^1_R` is proper over $`R`, as
+the Proj of the symmetric algebra of a finite module
+({name}`TauCeti.SymmetricAlgebra.instIsProperOver`), and smooth of relative dimension one over $`R`,
+as the case $`n = 1` of the smoothness of $`\mathbb{P}^n_R`
+({name}`TauCeti.SymmetricAlgebra.instSmoothOfRelativeDimensionOverFin`); it is integral when $`R` is
+a domain, and its local rings are regular when $`R` is a regular ring. Its formation commutes with
+every change of base ring $`R \to S`: $`\mathbb{P}^1_S` is the fibre product
+$`\mathbb{P}^1_R \times_{\operatorname{Spec} R} \operatorname{Spec} S`. Over a domain, its function
+field is the fraction field $`R(X)` of the ring $`R[X]` of functions on the chart $`D_+(X_0)`, the
+function $`X_1 / X_0` on that chart going to $`X`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicGeometry.projectiveLine R`: the projective line over `R`, a scheme over
-  `Spec R`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.coord R i`: the homogeneous coordinate `Xᵢ`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.dehomogenize R i`: setting `Xᵢ = 1` and the other
-  coordinate to `X`, an `R`-algebra map `R[X₀, X₁] → R[X]`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.awayEquivPolynomial R i`: the ring of the chart
-  `D₊(Xᵢ)` is `R[X]`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.awayι R i`: the open immersion of that chart.
-* `TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι R i`: that chart with source
-  literally `Spec R[X]`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.standardCover R`: the two standard opens as a cover.
-* `TauCeti.AlgebraicGeometry.projectiveLine.polynomialCover R`: the same cover with polynomial
-  chart sources.
-* `TauCeti.AlgebraicGeometry.projectiveLine.infinitySection R`: the section `[0 : 1]`; over a
-  field `K`, `TauCeti.AlgebraicGeometry.projectiveLine.infinity K` is its single image point.
-* `TauCeti.AlgebraicGeometry.projectiveLine.chartSectionsEquiv R i`: the functions on the chart
-  `D₊(Xᵢ)` are the polynomials `R[X]`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.baseChangeProjection R S`: for an `R`-algebra `S`, the
-  projection `ℙ¹_S ⟶ ℙ¹_R`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv R`: over a domain `R`, the function
-  field of `ℙ¹_R` is `R(X)`, as an `R`-algebra.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine` $`R`: the projective line over $`R`, a scheme
+  over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.coord` $`R` $`i`: the homogeneous coordinate
+  $`X_i`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.dehomogenize` $`R` $`i`: setting $`X_i = 1` and
+  the other coordinate to $`X`, an $`R`-algebra map $`R[X_0, X_1] \to R[X]`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.awayEquivPolynomial` $`R` $`i`: the ring of the
+  chart $`D_+(X_i)` is $`R[X]`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.awayι` $`R` $`i`: the open immersion of that
+  chart.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι` $`R` $`i`: that chart with
+  source literally $`\operatorname{Spec} R[X]`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.standardCover` $`R`: the two standard opens as
+  a cover.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.polynomialCover` $`R`: the same cover with
+  polynomial chart sources.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.infinitySection` $`R`: the section $`[0 : 1]`;
+  over a field $`K`, {forward}`TauCeti.AlgebraicGeometry.projectiveLine.infinity` $`K` is its single
+  image point.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.chartSectionsEquiv` $`R` $`i`: the functions on
+  the chart $`D_+(X_i)` are the polynomials $`R[X]`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.baseChangeProjection` $`R` $`S`: for an
+  $`R`-algebra $`S`, the projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv` $`R`: over a domain $`R`,
+  the function field of $`\mathbb{P}^1_R` is $`R(X)`, as an $`R`-algebra.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.projectiveLine.exists_eq_coord_pow_mul_add_coord_pow_mul`: a form
-  of degree `k + l` with `k ≤ l + 1` is `X₀ᵏ a + X₁ᵏ b` for forms `a` and `b` of degree `l`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.exists_eq_coord_pow_mul_add_coord_pow_mul_add`: for
-  `k = l + m + 2`, a form of degree `k + l` is `X₀ᵏ a + X₁ᵏ b + (X₀X₁)ˡ⁺¹ c` with `c` of degree `m`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.coord_mem_nonZeroDivisors`: homogeneous coordinates
-  are nonzerodivisors over any ring, so every `polynomialChartι` is schematically dense.
-* `TauCeti.AlgebraicGeometry.projectiveLine.opensRange_polynomialChartι` and
-  `TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι_preimage_basicOpen_rev`: the chart
-  ranges are the standard basic opens and their overlap is the locus where `X` is invertible.
-* `TauCeti.AlgebraicGeometry.projectiveLine.range_polynomialChartι_union_range_polynomialChartι`:
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.exists_eq_coord_pow_mul_add_coord_pow_mul`: a
+  form of degree $`k + l` with $`k \le l + 1` is $`X_0^k a + X_1^k b` for forms $`a` and $`b` of
+  degree $`l`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.exists_eq_coord_pow_mul_add_coord_pow_mul_add`:
+  for $`k = l + m + 2`, a form of degree $`k + l` is $`X_0^k a + X_1^k b + (X_0X_1)^{l+1} c` with
+  $`c` of degree $`m`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.coord_mem_nonZeroDivisors`: homogeneous
+  coordinates are nonzerodivisors over any ring, so every
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι)}`polynomialChartι` is
+  schematically dense.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.opensRange_polynomialChartι` and
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.polynomialChartι_preimage_basicOpen_rev`: the
+  chart ranges are the standard basic opens and their overlap is the locus where $`X` is invertible.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.range_polynomialChartι_union_range_polynomialChartι`:
   the two ranges cover.
-* `TauCeti.AlgebraicGeometry.projectiveLine.range_infinitySection`: the infinity section is the
-  complement of the zeroth chart over any ring; it is a closed immersion and misses that chart
-  by `TauCeti.AlgebraicGeometry.projectiveLine.infinitySection_notMem_range_polynomialChartι`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.compl_range_polynomialChartι`: over a field the
-  complement is the singleton `infinity`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.awayEquivPolynomial_mk`: the chart isomorphism
-  sends `p / Xᵢⁿ` to the dehomogenization of `p`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.iSup_basicOpen_coord_eq_top`,
-  `TauCeti.AlgebraicGeometry.projectiveLine.exists_eq_awayι` and
-  `TauCeti.AlgebraicGeometry.projectiveLine.basicOpen_coord_sup_eq_top`: the two charts cover
-  `ℙ¹_R`, and by `TauCeti.AlgebraicGeometry.projectiveLine.isAffineOpen_basicOpen_coord` each
-  chart is affine.
-* `TauCeti.AlgebraicGeometry.projectiveLine.chartSectionsEquiv_awayToSection`: on the chart
-  `D₊(Xᵢ)`, `chartSectionsEquiv` agrees with the chart isomorphism on the fractions
-  `Proj.awayToSection a`, and `TauCeti.AlgebraicGeometry.projectiveLine.awayToSection_algebraMap`:
-  the constants restrict to the fractions `c / 1`, and
-  `TauCeti.AlgebraicGeometry.projectiveLine.val_map_baseRingToGlobalSections`: on every open, the
-  constant global function `r` takes the value `r` in every localization.
-* `TauCeti.AlgebraicGeometry.projectiveLine.isIntegral`: `ℙ¹_R` is integral over a domain.
-* `TauCeti.AlgebraicGeometry.projectiveLine.isRegularLocalRing_stalk`: its local rings are
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.range_infinitySection`: the infinity section is
+  the complement of the zeroth chart over any ring; it is a closed immersion and misses that chart
+  by
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.infinitySection_notMem_range_polynomialChartι`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.compl_range_polynomialChartι`: over a field the
+  complement is the singleton
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.infinity)}`infinity`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.awayEquivPolynomial_mk`: the chart isomorphism
+  sends $`p / X_i^n` to the dehomogenization of $`p`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.iSup_basicOpen_coord_eq_top`,
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.exists_eq_awayι` and
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.basicOpen_coord_sup_eq_top`: the two charts
+  cover $`\mathbb{P}^1_R`, and by
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.isAffineOpen_basicOpen_coord` each chart is
+  affine.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.chartSectionsEquiv_awayToSection`: on the chart
+  $`D_+(X_i)`,
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.chartSectionsEquiv)}`chartSectionsEquiv`
+  agrees with the chart isomorphism on the fractions {name}`AlgebraicGeometry.Proj.awayToSection` of
+  $`a`, and {forward}`TauCeti.AlgebraicGeometry.projectiveLine.awayToSection_algebraMap`: the
+  constants restrict to the fractions $`c / 1`, and
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.val_map_baseRingToGlobalSections`: on every
+  open, the constant global function $`r` takes the value $`r` in every localization.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.isIntegral`: $`\mathbb{P}^1_R` is integral over
+  a domain.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.isRegularLocalRing_stalk`: its local rings are
   regular over a regular ring.
-* `TauCeti.AlgebraicGeometry.projectiveLine.isPullback_baseChangeProjection`: `ℙ¹_S` is the base
-  change of `ℙ¹_R` along `Spec S ⟶ Spec R`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.SpecMap_chartSectionsEquiv_fromSpec`: identifying
-  the functions on `D₊(Xᵢ)` with `R[X]`, the affine chart is the polynomial chart inclusion.
-* `TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv_germToFunctionField`: on the chart
-  `D₊(X₀)`, the identification of the function field with `R(X)` is `chartSectionsEquiv`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv_symm_X`: that identification sends
-  the function `X₁ / X₀` to `X`.
-* `TauCeti.AlgebraicGeometry.projectiveLine.natDegree_dehomogenize_le` and
-  `TauCeti.AlgebraicGeometry.projectiveLine.dehomogenize_eq_zero_iff`: dehomogenizing a form of
-  degree `j` gives a polynomial of degree at most `j`, and is injective on such forms.
-* `TauCeti.AlgebraicGeometry.projectiveLine.eq_zero_of_coord_pow_mul_eq`: a form `c` of degree
-  `m` with `X₀ᵏ X₁ᵏ' c = (X₀X₁)ᵐ⁺¹ (X₁ᵏ' a - X₀ᵏ b)`, for `b` of degree `k' - m - 2`, vanishes.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.isPullback_baseChangeProjection`:
+  $`\mathbb{P}^1_S` is the base change of $`\mathbb{P}^1_R` along
+  $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.SpecMap_chartSectionsEquiv_fromSpec`:
+  identifying the functions on $`D_+(X_i)` with $`R[X]`, the affine chart is the polynomial chart
+  inclusion.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv_germToFunctionField`: on the
+  chart $`D_+(X_0)`, the identification of the function field with $`R(X)` is
+  {forward (full := TauCeti.AlgebraicGeometry.projectiveLine.chartSectionsEquiv)}`chartSectionsEquiv`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.functionFieldEquiv_symm_X`: that identification
+  sends the function $`X_1 / X_0` to $`X`.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.natDegree_dehomogenize_le` and
+  {forward}`TauCeti.AlgebraicGeometry.projectiveLine.dehomogenize_eq_zero_iff`: dehomogenizing a
+  form of degree $`j` gives a polynomial of degree at most $`j`, and is injective on such forms.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.eq_zero_of_coord_pow_mul_eq`: a form $`c` of
+  degree $`m` with $`X_0^k X_1^{k'} c = (X_0X_1)^{m+1} (X_1^{k'} a - X_0^k b)`, for $`b` of degree
+  $`k' - m - 2`, vanishes.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Section II.2.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Section II.2.
 * The Stacks Project, Section 27.8 (the projective spectrum of a graded ring).
 -/
 
@@ -143,10 +166,11 @@ namespace TauCeti.AlgebraicGeometry
 
 variable (R : Type u) [CommRing R]
 
-/-- **The projective line** `ℙ¹_R = Proj R[X₀, X₁]` over a commutative ring `R`: the projective
-spectrum of the symmetric algebra of `R²`, whose standard basis vectors are the homogeneous
-coordinates. It is a scheme over `Spec R` through `TauCeti.SymmetricAlgebra.projToSpec`, proper
-by `TauCeti.SymmetricAlgebra.instIsProperOver`. -/
+/-- *The projective line* $`\mathbb{P}^1_R = \operatorname{Proj} R[X_0, X_1]` over a commutative
+ring {lean}`R`: the projective spectrum of the symmetric algebra of $`R^2`, whose standard basis
+vectors are the homogeneous coordinates. It is a scheme over $`\operatorname{Spec} R` through
+{name}`TauCeti.SymmetricAlgebra.projToSpec`, proper by
+{name}`TauCeti.SymmetricAlgebra.instIsProperOver`. -/
 noncomputable abbrev projectiveLine : Scheme.{u} :=
   Proj (SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R))
 
@@ -154,13 +178,13 @@ namespace projectiveLine
 
 local notation "𝒜" => SymmetricAlgebra.homogeneousSubmodule R (Fin 2 → R)
 
-/-- The homogeneous coordinate `Xᵢ` of the projective line: the `i`-th standard basis vector of
-`R²`, in degree one of the symmetric algebra. -/
+/-- The homogeneous coordinate $`X_i` of the projective line: the {lean}`i`-th standard basis vector
+of $`R^2`, in degree one of the symmetric algebra. -/
 noncomputable def coord (i : Fin 2) : _root_.SymmetricAlgebra R (Fin 2 → R) :=
   _root_.SymmetricAlgebra.ι R (Fin 2 → R) (Pi.single i 1)
 
-/-- The homogeneous coordinate `Xᵢ` is the symmetric algebra image of the `i`-th standard basis
-vector. -/
+/-- The homogeneous coordinate $`X_i` is the symmetric algebra image of the {lean}`i`-th standard
+basis vector. -/
 theorem coord_eq_ι_basisFun (i : Fin 2) :
     coord R i = _root_.SymmetricAlgebra.ι R (Fin 2 → R) (Pi.basisFun R (Fin 2) i) := by
   rw [Pi.basisFun_apply, coord]
@@ -169,13 +193,13 @@ theorem coord_eq_ι_basisFun (i : Fin 2) :
 theorem coord_mem (i : Fin 2) : coord R i ∈ 𝒜 1 :=
   SymmetricAlgebra.ι_mem_homogeneousSubmodule R _ _
 
-/-- The monomial `X₀ᵃ X₁ᵇ` is a form of degree `a + b`. -/
+/-- The monomial $`X_0^a X_1^b` is a form of degree $`a + b`. -/
 theorem coord_pow_mul_coord_pow_mem {a b d : ℕ} (h : a + b = d) :
     coord R 0 ^ a * coord R 1 ^ b ∈ 𝒜 d := by
   simpa [← h] using SetLike.mul_mem_graded (SetLike.pow_mem_graded a (coord_mem R 0))
     (SetLike.pow_mem_graded b (coord_mem R 1))
 
-/-- The power `(X₀X₁)ᵏ` is a form of degree `2k`. -/
+/-- The power $`(X_0X_1)^k` is a form of degree $`2k`. -/
 theorem coord_mul_coord_pow_mem (k : ℕ) : (coord R 0 * coord R 1) ^ k ∈ 𝒜 (k * 2) := by
   simpa [mul_comm] using SetLike.pow_mem_graded k
     (SetLike.mul_mem_graded (coord_mem R 0) (coord_mem R 1))
@@ -198,7 +222,7 @@ theorem ι_eq_smul_coord_add_smul_coord (i : Fin 2) (m : Fin 2 → R) :
   conv_lhs => rw [hm]
   simp [coord]
 
-/-- The linear forms are the `R`-combinations of the two homogeneous coordinates. -/
+/-- The linear forms are the {lean}`R`-combinations of the two homogeneous coordinates. -/
 theorem range_ι_eq_span_coord_sup_span_coord :
     LinearMap.range (_root_.SymmetricAlgebra.ι R (Fin 2 → R)) =
       Submodule.span R {coord R 0} ⊔ Submodule.span R {coord R 1} := by
@@ -211,9 +235,10 @@ theorem range_ι_eq_span_coord_sup_span_coord :
   all_goals exact Submodule.span_le.mpr (Set.singleton_subset_iff.mpr
     (LinearMap.mem_range_self _ _))
 
-/-- **Forms of degree at least `2k - 1` lie in the ideal `(X₀ᵏ, X₁ᵏ)`.** A form of degree `k + l`
-with `k ≤ l + 1` is `X₀ᵏ a + X₁ᵏ b` for forms `a` and `b` of degree `l`: each of its monomials
-`X₀ᵖ X₁^q`, with `p + q = k + l ≥ 2k - 1`, has `p ≥ k` or `q ≥ k`. -/
+/-- *Forms of degree at least $`2k - 1` lie in the ideal $`(X_0^k, X_1^k)`.* A form of degree
+$`k + l` with $`k \le l + 1` is $`X_0^k a + X_1^k b` for forms $`a` and $`b` of degree {lean}`l`:
+each of its monomials $`X_0^p X_1^q`, with $`p + q = k + l \ge 2k - 1`, has $`p \ge k` or
+$`q \ge k`. -/
 theorem exists_eq_coord_pow_mul_add_coord_pow_mul {k l : ℕ} (hkl : k ≤ l + 1)
     {r : _root_.SymmetricAlgebra R (Fin 2 → R)} (hr : r ∈ 𝒜 (k + l)) :
     ∃ a ∈ 𝒜 l, ∃ b ∈ 𝒜 l, r = coord R 0 ^ k * a + coord R 1 ^ k * b := by
@@ -240,9 +265,9 @@ theorem exists_eq_coord_pow_mul_add_coord_pow_mul {k l : ℕ} (hkl : k ≤ l + 1
   obtain ⟨b, hb, rfl⟩ := Submodule.mem_span_singleton_mul.mp hb'
   exact ⟨a, ha, b, hb, rfl⟩
 
-/-- For `k = l + m + 2`, a form of degree `k + l` is `X₀ᵏ a + X₁ᵏ b + (X₀X₁)ˡ⁺¹ c` with `a` and `b`
-of degree `l` and `c` of degree `m`: a monomial `X₀ᵅ X₁ᵝ` of degree `k + l` with `α, β < k` has
-`α, β ≥ l + 1`. -/
+/-- For $`k = l + m + 2`, a form of degree $`k + l` is $`X_0^k a + X_1^k b + (X_0X_1)^{l+1} c` with
+$`a` and $`b` of degree {lean}`l` and $`c` of degree {lean}`m`: a monomial $`X_0^\alpha X_1^\beta`
+of degree $`k + l` with $`\alpha, \beta < k` has $`\alpha, \beta \ge l + 1`. -/
 theorem exists_eq_coord_pow_mul_add_coord_pow_mul_add {m k l : ℕ} (hk : k = l + m + 2)
     {r : _root_.SymmetricAlgebra R (Fin 2 → R)} (hr : r ∈ 𝒜 (k + l)) :
     ∃ a ∈ 𝒜 l, ∃ b ∈ 𝒜 l, ∃ c ∈ 𝒜 m,
@@ -285,7 +310,8 @@ theorem exists_eq_coord_pow_mul_add_coord_pow_mul_add {m k l : ℕ} (hk : k = l 
     rw [LinearMap.mulLeft_apply, Nat.add_sub_cancel_left, Nat.add_sub_cancel_left]
     ring
 
-/-- The polynomial ring `R[Xⱼ : j ≠ i]` in the single variable `X_{i.rev}` is `R[X]`. -/
+/-- The polynomial ring $`R[X_j : j \ne i]` in the single variable $`X_{\operatorname{rev}(i)}` is
+$`R[X]`. -/
 private noncomputable def mvPolynomialEquiv (i : Fin 2) :
     MvPolynomial {j : Fin 2 // j ≠ i} R ≃ₐ[R] R[X] :=
   -- `i.rev` is the only element of `Fin 2` other than `i`
@@ -293,20 +319,20 @@ private noncomputable def mvPolynomialEquiv (i : Fin 2) :
     ⟨⟨⟨i.rev, by fin_cases i <;> decide⟩⟩, by revert i; decide⟩
   MvPolynomial.uniqueAlgEquiv R _
 
-/-- **Dehomogenization** at `Xᵢ`: the `R`-algebra map `R[X₀, X₁] → R[X]` setting `Xᵢ = 1` and the
-other homogeneous coordinate to `X`. It is the dehomogenization
-`Module.Basis.symmetricAlgebraDehomogenize` at the standard basis vector `eᵢ`, with its single
-variable `X_{i.rev}` renamed `X`. -/
+/-- *Dehomogenization* at $`X_i`: the {lean}`R`-algebra map $`R[X_0, X_1] \to R[X]` setting
+$`X_i = 1` and the other homogeneous coordinate to {name}`X`. It is the dehomogenization
+{name}`Module.Basis.symmetricAlgebraDehomogenize` at the standard basis vector $`e_i`, with its
+single variable $`X_{\operatorname{rev}(i)}` renamed {name}`X`. -/
 noncomputable def dehomogenize (i : Fin 2) : _root_.SymmetricAlgebra R (Fin 2 → R) →ₐ[R] R[X] :=
   (mvPolynomialEquiv R i).toAlgHom.comp ((Pi.basisFun R (Fin 2)).symmetricAlgebraDehomogenize i)
 
-/-- Dehomogenization at `Xᵢ` sends `Xᵢ` to `1`. -/
+/-- Dehomogenization at $`X_i` sends $`X_i` to $`1`. -/
 @[simp]
 theorem dehomogenize_coord_self (i : Fin 2) : dehomogenize R i (coord R i) = 1 := by
   rw [dehomogenize, AlgHom.comp_apply, coord_eq_ι_basisFun,
     Module.Basis.symmetricAlgebraDehomogenize_ι_self, map_one]
 
-/-- Dehomogenization at `Xᵢ` sends the other homogeneous coordinate to `X`. -/
+/-- Dehomogenization at $`X_i` sends the other homogeneous coordinate to {name}`X`. -/
 @[simp]
 theorem dehomogenize_coord_rev (i : Fin 2) : dehomogenize R i (coord R i.rev) = X := by
   have h := (Pi.basisFun R (Fin 2)).symmetricAlgebraDehomogenize_ι i
@@ -314,7 +340,7 @@ theorem dehomogenize_coord_rev (i : Fin 2) : dehomogenize R i (coord R i.rev) = 
   rw [dehomogenize, AlgHom.comp_apply, coord_eq_ι_basisFun, h]
   simp [mvPolynomialEquiv]
 
-/-- Dehomogenizing a form of degree `j` gives a polynomial of degree at most `j`. -/
+/-- Dehomogenizing a form of degree {lean}`j` gives a polynomial of degree at most {lean}`j`. -/
 theorem natDegree_dehomogenize_le (i : Fin 2) {j : ℕ} {p : _root_.SymmetricAlgebra R (Fin 2 → R)}
     (hp : p ∈ 𝒜 j) : (dehomogenize R i p).natDegree ≤ j := by
   induction hp using Submodule.pow_induction_on_left' with
@@ -333,23 +359,23 @@ theorem natDegree_dehomogenize_le (i : Fin 2) {j : ℕ} {p : _root_.SymmetricAlg
 
 /-! ### The standard affine charts -/
 
-/-- **The chart ring of `D₊(Xᵢ)` is a polynomial ring**: dehomogenization identifies the
-degree-zero part `R[X₀, X₁]_(Xᵢ)` of the localization away from `Xᵢ` with `R[X]`. This is the
-chart isomorphism `Module.Basis.symmetricAlgebraAwayEquiv` at the standard basis vector `eᵢ`, with
-its single variable renamed `X`. -/
+/-- *The chart ring of $`D_+(X_i)` is a polynomial ring*: dehomogenization identifies the
+degree-zero part $`R[X_0, X_1]_{X_i}` of the localization away from $`X_i` with $`R[X]`. This is the
+chart isomorphism {name}`Module.Basis.symmetricAlgebraAwayEquiv` at the standard basis vector
+$`e_i`, with its single variable renamed {name}`X`. -/
 noncomputable def awayEquivPolynomial (i : Fin 2) : Away 𝒜 (coord R i) ≃ₐ[R] R[X] :=
   ((Away.equivOfEq 𝒜 (coord_eq_ι_basisFun R i)).trans
     ((Pi.basisFun R (Fin 2)).symmetricAlgebraAwayEquiv i)).trans (mvPolynomialEquiv R i)
 
-/-- The chart isomorphism sends `p / Xᵢⁿ` to the dehomogenization of `p`. -/
+/-- The chart isomorphism sends $`p / X_i^n` to the dehomogenization of $`p`. -/
 @[simp]
 theorem awayEquivPolynomial_mk (i : Fin 2) {n : ℕ} {a : _root_.SymmetricAlgebra R (Fin 2 → R)}
     (ha : a ∈ 𝒜 (n • 1)) :
     awayEquivPolynomial R i (Away.mk 𝒜 (coord_mem R i) n a ha) = dehomogenize R i a := by
   simp [awayEquivPolynomial, dehomogenize]
 
-/-- **Dehomogenization is injective on forms of a fixed degree**: a form of degree `j` vanishes
-once it does after setting `Xᵢ = 1`. -/
+/-- *Dehomogenization is injective on forms of a fixed degree*: a form of degree {lean}`j` vanishes
+once it does after setting $`X_i = 1`. -/
 theorem dehomogenize_eq_zero_iff (i : Fin 2) {j : ℕ} {p : _root_.SymmetricAlgebra R (Fin 2 → R)}
     (hp : p ∈ 𝒜 j) : dehomogenize R i p = 0 ↔ p = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ map_zero _⟩
@@ -361,9 +387,9 @@ theorem dehomogenize_eq_zero_iff (i : Fin 2) {j : ℕ} {p : _root_.SymmetricAlge
   obtain ⟨⟨_, k, rfl⟩, hk⟩ := h'
   exact (pow_mem (coord_mem_nonZeroDivisors R i) k).2 p (by simpa [mul_comm] using hk)
 
-/-- If `X₀ᵏ X₁ᵏ' c = (X₀X₁)ᵐ⁺¹ (X₁ᵏ' a - X₀ᵏ b)` for a form `c` of degree `m` and a form `b` of
-degree `k' - m - 2`, then `c = 0`: after setting `X₀ = 1`, the coefficients of `X^{k' + i}`,
-`i ≤ m`, of the right-hand side vanish. -/
+/-- If $`X_0^k X_1^{k'} c = (X_0X_1)^{m+1} (X_1^{k'} a - X_0^k b)` for a form {lean}`c` of degree
+{lean}`m` and a form {lean}`b` of degree $`k' - m - 2`, then $`c = 0`: after setting $`X_0 = 1`, the
+coefficients of $`X^{k' + i}`, $`i \le m`, of the right-hand side vanish. -/
 theorem eq_zero_of_coord_pow_mul_eq {m k k' j' : ℕ} (hk' : j' + m + 2 = k')
     {a b c : _root_.SymmetricAlgebra R (Fin 2 → R)} (hb : b ∈ 𝒜 j') (hc : c ∈ 𝒜 m)
     (h : coord R 0 ^ k * coord R 1 ^ k' * c =
@@ -383,19 +409,19 @@ theorem eq_zero_of_coord_pow_mul_eq {m k k' j' : ℕ} (hk' : j' + m + 2 = k')
   · exact coeff_eq_zero_of_natDegree_lt ((natDegree_dehomogenize_le R 0 hb).trans_lt (by omega))
   · rfl
 
-/-- The inverse of the chart isomorphism sends `X` to the other coordinate over `Xᵢ`. -/
+/-- The inverse of the chart isomorphism sends {name}`X` to the other coordinate over $`X_i`. -/
 @[simp]
 theorem awayEquivPolynomial_symm_X (i : Fin 2) :
     (awayEquivPolynomial R i).symm X =
       Away.mk 𝒜 (coord_mem R i) 1 (coord R i.rev) (by simpa using coord_mem R i.rev) := by
   rw [AlgEquiv.symm_apply_eq, awayEquivPolynomial_mk, dehomogenize_coord_rev]
 
-/-- The open immersion of the standard affine chart `D₊(Xᵢ) = Spec R[X₀, X₁]_(Xᵢ)` into the
-projective line. -/
+/-- The open immersion of the standard affine chart
+$`D_+(X_i) = \operatorname{Spec} R[X_0, X_1]_{X_i}` into the projective line. -/
 noncomputable abbrev awayι (i : Fin 2) : Spec (.of (Away 𝒜 (coord R i))) ⟶ projectiveLine R :=
   Proj.awayι 𝒜 (coord R i) (coord_mem R i) one_pos
 
-/-- On the chart `D₊(Xᵢ)`, the structure morphism of the projective line is `Spec` of the
+/-- On the chart $`D_+(X_i)`, the structure morphism of the projective line is {name}`Spec` of the
 inclusion of the constants. -/
 @[reassoc (attr := simp)]
 theorem awayι_over (i : Fin 2) :
@@ -403,7 +429,8 @@ theorem awayι_over (i : Fin 2) :
       Spec.map (CommRingCat.ofHom (algebraMap R (Away 𝒜 (coord R i)))) := by
   rw [SymmetricAlgebra.over_eq_projToSpec, SymmetricAlgebra.awayι_projToSpec]
 
-/-- The standard affine chart of the projective line, with source literally `Spec R[X]`. -/
+/-- The standard affine chart of the projective line, with source literally
+$`\operatorname{Spec} R[X]`. -/
 noncomputable def polynomialChartι (i : Fin 2) : Spec (.of R[X]) ⟶ projectiveLine R :=
   Spec.map (awayEquivPolynomial R i).toRingEquiv.toCommRingCatIso.hom ≫ awayι R i
 
@@ -425,7 +452,7 @@ instance (i : Fin 2) : IsSchemeTheoreticallyDominant (polynomialChartι R i) := 
   rw [polynomialChartι_def]
   infer_instance
 
-/-- Each polynomial chart is a morphism over `Spec R`. -/
+/-- Each polynomial chart is a morphism over $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem polynomialChartι_over (i : Fin 2) :
     polynomialChartι R i ≫ (projectiveLine R ↘ Spec (.of R)) =
@@ -490,11 +517,11 @@ theorem irrelevant_le_span_coord :
   exact (SymmetricAlgebra.irrelevant_eq_span_ι (Pi.basisFun R (Fin 2))
     (Pi.basisFun R (Fin 2)).span_eq).le
 
-/-- **The standard charts `D₊(Xᵢ)` cover the projective line.** -/
+/-- *The standard charts $`D_+(X_i)` cover the projective line.* -/
 theorem iSup_basicOpen_coord_eq_top : ⨆ i, Proj.basicOpen 𝒜 (coord R i) = ⊤ :=
   Proj.iSup_basicOpen_eq_top 𝒜 (coord R) (irrelevant_le_span_coord R)
 
-/-- **The two standard charts cover the projective line.** -/
+/-- *The two standard charts cover the projective line.* -/
 theorem exists_eq_awayι (p : projectiveLine R) : ∃ i q, awayι R i q = p := by
   have hp : p ∈ (⊤ : (projectiveLine R).Opens) := trivial
   rw [← iSup_basicOpen_coord_eq_top R] at hp
@@ -549,14 +576,14 @@ theorem exists_eq_polynomialChartι (x : projectiveLine R) :
     ∃ (i : Fin 2) (q : Spec (.of R[X])), polynomialChartι R i q = x :=
   (polynomialCover R).exists_eq x
 
-/-- **The standard charts `D₊(X₀)` and `D₊(X₁)` cover the projective line.** -/
+/-- *The standard charts $`D_+(X_0)` and $`D_+(X_1)` cover the projective line.* -/
 theorem basicOpen_coord_sup_eq_top :
     Proj.basicOpen 𝒜 (coord R 0) ⊔ Proj.basicOpen 𝒜 (coord R 1) = ⊤ := by
   refine eq_top_iff.mpr fun p _ ↦ TopologicalSpace.Opens.mem_sup.mpr ?_
   have hp : p ∈ (⊤ : (projectiveLine R).Opens) := trivial
   rwa [← iSup_basicOpen_coord_eq_top R, TopologicalSpace.Opens.mem_iSup, Fin.exists_fin_two] at hp
 
-/-- The overlap `D₊(X₀) ⊓ D₊(X₁)` of the standard charts lies in `D₊((X₀X₁)ᵏ)`. -/
+/-- The overlap $`D_+(X_0) \sqcap D_+(X_1)` of the standard charts lies in $`D_+((X_0X_1)^k)`. -/
 theorem inf_le_basicOpen_coord_mul_coord_pow {k : ℕ} :
     Proj.basicOpen 𝒜 (coord R 0) ⊓ Proj.basicOpen 𝒜 (coord R 1) ≤
       Proj.basicOpen 𝒜 ((coord R 0 * coord R 1) ^ k) := by
@@ -573,7 +600,7 @@ theorem range_polynomialChartι_union_range_polynomialChartι :
   exact TopologicalSpace.Opens.coe_top
 
 /-- The infinity section of the projective line, given by the zero point of the chart
-`D₊(X₁)`, with homogeneous coordinates `[0 : 1]`. -/
+$`D_+(X_1)`, with homogeneous coordinates $`[0 : 1]`. -/
 noncomputable def infinitySection : Spec (.of R) ⟶ projectiveLine R :=
   Spec.map (CommRingCat.ofHom (evalRingHom (0 : R))) ≫ polynomialChartι R 1
 
@@ -628,7 +655,7 @@ theorem infinitySection_notMem_range_polynomialChartι (x : Spec (.of R)) :
     infinitySection R x ∉ Set.range (polynomialChartι R 0) := by
   exact (Set.ext_iff.mp (range_infinitySection R) _).mp ⟨x, rfl⟩
 
-/-- **The projective line over a nontrivial ring has two distinct points**: a point of the
+/-- *The projective line over a nontrivial ring has two distinct points*: a point of the
 infinity section lies outside the affine-line chart, which is itself nonempty. -/
 instance nontrivial [Nontrivial R] : Nontrivial (projectiveLine R) := by
   obtain ⟨x⟩ : Nonempty (Spec (.of R)) := inferInstanceAs (Nonempty (PrimeSpectrum R))
@@ -638,7 +665,7 @@ instance nontrivial [Nontrivial R] : Nontrivial (projectiveLine R) := by
 
 variable (K : Type u) [Field K]
 
-/-- The point `[0 : 1]` at infinity on the projective line over a field. -/
+/-- The point $`[0 : 1]` at infinity on the projective line over a field. -/
 noncomputable def infinity : projectiveLine K := infinitySection K default
 
 /-- Over a field the affine-line chart has exactly one boundary point. -/
@@ -658,18 +685,18 @@ theorem infinity_notMem_range_polynomialChartι :
     infinity K ∉ Set.range (polynomialChartι K 0) :=
   infinitySection_notMem_range_polynomialChartι K default
 
-/-- The standard chart `D₊(Xᵢ)` is an affine open of the projective line. -/
+/-- The standard chart $`D_+(X_i)` is an affine open of the projective line. -/
 theorem isAffineOpen_basicOpen_coord (i : Fin 2) :
     IsAffineOpen (Proj.basicOpen 𝒜 (coord R i)) :=
   Proj.isAffineOpen_basicOpen 𝒜 _ (coord_mem R i) one_pos
 
-/-- **The projective line over a domain is integral**: `R[X₀, X₁]` is a domain with a nonzero form
+/-- *The projective line over a domain is integral*: $`R[X_0, X_1]` is a domain with a nonzero form
 of positive degree. -/
 instance isIntegral [IsDomain R] : IsIntegral (projectiveLine R) :=
   SymmetricAlgebra.instIsIntegralProj R (Fin 2 → R)
 
-/-- **The local rings of the projective line over a regular ring are regular**: each is a local
-ring of a chart `Spec R[X]`, and `R[X]` is a regular ring. -/
+/-- *The local rings of the projective line over a regular ring are regular*: each is a local
+ring of a chart $`\operatorname{Spec} R[X]`, and $`R[X]` is a regular ring. -/
 instance isRegularLocalRing_stalk [IsRegularRing R] (p : projectiveLine R) :
     IsRegularLocalRing ((projectiveLine R).presheaf.stalk p) := by
   obtain ⟨i, q, rfl⟩ := exists_eq_awayι R p
@@ -687,34 +714,34 @@ instance [Nontrivial R] (i : Fin 2) : Nonempty (awayι R i ''ᵁ ⊤) := by
   obtain ⟨p⟩ : Nonempty (Spec (.of (Away 𝒜 (coord R i)))) := inferInstance
   exact ⟨⟨awayι R i p, p, trivial, rfl⟩⟩
 
-/-- The chart `D₊(Xᵢ)` is an affine open subscheme of the projective line. -/
+/-- The chart $`D_+(X_i)` is an affine open subscheme of the projective line. -/
 theorem isAffineOpen_image_awayι_top (i : Fin 2) : IsAffineOpen (awayι R i ''ᵁ ⊤) := by
   rw [Scheme.Hom.image_top_eq_opensRange]
   exact isAffineOpen_opensRange _
 
-/-- **The functions on the chart `D₊(Xᵢ)` are the polynomials in `X`**, the other coordinate over
-`Xᵢ`: restrict along the chart and dehomogenize. -/
+/-- *The functions on the chart $`D_+(X_i)` are the polynomials in {name}`X`*, the other coordinate
+over $`X_i`: restrict along the chart and dehomogenize. -/
 noncomputable def chartSectionsEquiv (i : Fin 2) : Γ(projectiveLine R, awayι R i ''ᵁ ⊤) ≃+* R[X] :=
   ((awayι R i).appIso ⊤ ≪≫ Scheme.ΓSpecIso _).commRingCatIsoToRingEquiv.trans
     (awayEquivPolynomial R i).toRingEquiv
 
-/-- `chartSectionsEquiv` restricts a function on the chart `D₊(Xᵢ)` along the chart and
+/-- {name}`chartSectionsEquiv` restricts a function on the chart $`D_+(X_i)` along the chart and
 dehomogenizes it. -/
 theorem chartSectionsEquiv_apply (i : Fin 2) (a : Γ(projectiveLine R, awayι R i ''ᵁ ⊤)) :
     chartSectionsEquiv R i a =
       awayEquivPolynomial R i ((Scheme.ΓSpecIso _).hom (((awayι R i).appIso ⊤).hom a)) :=
   (rfl)
 
-/-- The function `X` on the chart `D₊(Xᵢ)` restricts along the chart to the other coordinate over
-`Xᵢ`. -/
+/-- The function {name}`X` on the chart $`D_+(X_i)` restricts along the chart to the other
+coordinate over $`X_i`. -/
 theorem chartSectionsEquiv_symm_X (i : Fin 2) :
     (Scheme.ΓSpecIso _).hom (((awayι R i).appIso ⊤).hom ((chartSectionsEquiv R i).symm X)) =
       Away.mk 𝒜 (coord_mem R i) 1 (coord R i.rev) (by simpa using coord_mem R i.rev) := by
   rw [← awayEquivPolynomial_symm_X, AlgEquiv.eq_symm_apply, ← chartSectionsEquiv_apply,
     RingEquiv.apply_symm_apply]
 
-/-- On the chart `D₊(Xᵢ)`, the functions on `Spec R` pulled back along the structure morphism are
-the constant polynomials. -/
+/-- On the chart $`D_+(X_i)`, the functions on $`\operatorname{Spec} R` pulled back along the
+structure morphism are the constant polynomials. -/
 @[simp]
 theorem chartSectionsEquiv_appLE (i : Fin 2) (a : Γ(Spec (.of R), ⊤)) :
     chartSectionsEquiv R i ((projectiveLine R ↘ Spec (.of R)).appLE ⊤ _ le_top a) =
@@ -722,8 +749,9 @@ theorem chartSectionsEquiv_appLE (i : Fin 2) (a : Γ(Spec (.of R), ⊤)) :
   rw [chartSectionsEquiv_apply, Scheme.ΓSpecIso_appIso_hom_appLE _ _ _ (awayι_over R i)]
   simp
 
-/-- Identifying the functions on the chart `D₊(Xᵢ)` with `R[X]`, the canonical morphism from the
-spectrum of that affine chart is the polynomial chart inclusion `𝔸¹_R ⟶ ℙ¹_R`. -/
+/-- Identifying the functions on the chart $`D_+(X_i)` with $`R[X]`, the canonical morphism from the
+spectrum of that affine chart is the polynomial chart inclusion
+$`\mathbb{A}^1_R \longrightarrow \mathbb{P}^1_R`. -/
 theorem SpecMap_chartSectionsEquiv_fromSpec (i : Fin 2) :
     Spec.map (CommRingCat.ofHom (chartSectionsEquiv R i).toRingHom) ≫
         (isAffineOpen_image_awayι_top R i).fromSpec =
@@ -740,11 +768,12 @@ theorem SpecMap_chartSectionsEquiv_fromSpec (i : Fin 2) :
     Scheme.isoSpec_hom, Scheme.Hom.toSpecΓ_SpecMap_appLE_fromSpec]
   exact (polynomialChartι_def R i).symm
 
-/-- The chart `D₊(Xᵢ)`, as the image of `awayι`, is the basic open set of `Xᵢ`. -/
+/-- The chart $`D_+(X_i)`, as the image of {name}`awayι`, is the basic open set of $`X_i`. -/
 theorem image_awayι_top (i : Fin 2) : awayι R i ''ᵁ ⊤ = Proj.basicOpen 𝒜 (coord R i) := by
   rw [Scheme.Hom.image_top_eq_opensRange, Proj.opensRange_awayι]
 
-/-- The affine coordinate of the chart `D₊(Xᵢ)`: `X₁ / X₀` on `D₊(X₀)` and `X₀ / X₁` on `D₊(X₁)`. -/
+/-- The affine coordinate of the chart $`D_+(X_i)`: $`X_1 / X_0` on $`D_+(X_0)` and $`X_0 / X_1` on
+$`D_+(X_1)`. -/
 noncomputable def affineCoordinate (i : Fin 2) :
     Γ(projectiveLine R, Proj.basicOpen 𝒜 (coord R i)) :=
   Proj.awayToSection 𝒜 (coord R i) ((awayEquivPolynomial R i).symm X)
@@ -755,7 +784,7 @@ theorem affineCoordinate_def (i : Fin 2) : affineCoordinate R i =
     Proj.awayToSection 𝒜 (coord R i) ((awayEquivPolynomial R i).symm X) :=
   (rfl)
 
-/-- On any subopen of a standard chart, the affine coordinate has value `Xᵢʳᵉᵛ/Xᵢ`
+/-- On any subopen of a standard chart, the affine coordinate has value $`X_i^{rev}/X_i`
 in each homogeneous localization. -/
 theorem val_res_affineCoordinate (i : Fin 2) (V : (projectiveLine R).Opens)
     (hi : V ≤ Proj.basicOpen 𝒜 (coord R i)) (x : V) :
@@ -765,7 +794,7 @@ theorem val_res_affineCoordinate (i : Fin 2) (V : (projectiveLine R).Opens)
   erw [Proj.val_awayToSection_mk_apply]
   simp only [pow_one]
 
-/-- The affine coordinate of the chart `D₊(Xᵢ)` is invertible exactly on the overlap. -/
+/-- The affine coordinate of the chart $`D_+(X_i)` is invertible exactly on the overlap. -/
 theorem basicOpen_affineCoordinate (i : Fin 2) :
     (projectiveLine R).basicOpen (affineCoordinate R i) =
       Proj.basicOpen 𝒜 (coord R 0 * coord R 1) := by
@@ -802,8 +831,8 @@ theorem affineCoordinate_res_mul (V : (projectiveLine R).Opens)
   rw [map_mul, map_one, ← Functor.map_comp_apply, ← Functor.map_comp_apply] at h
   exact h
 
-/-- `chartSectionsEquiv` sends the function `Proj.awayToSection a` on `D₊(Xᵢ)` to the
-dehomogenization of the fraction `a`. -/
+/-- {name}`chartSectionsEquiv` sends the function {name}`AlgebraicGeometry.Proj.awayToSection` of
+$`a` on $`D_+(X_i)` to the dehomogenization of the fraction {lean}`a`. -/
 theorem chartSectionsEquiv_awayToSection (i : Fin 2) (a : Away 𝒜 (coord R i)) :
     chartSectionsEquiv R i ((projectiveLine R).presheaf.map (eqToHom (image_awayι_top R i)).op
       (Proj.awayToSection 𝒜 (coord R i) a)) = awayEquivPolynomial R i a := by
@@ -844,8 +873,8 @@ lemma polynomialChartι_appLE_affineCoordinate (i : Fin 2) :
         Iso.inv_hom_id_assoc]
       exact e.apply_symm_apply _
 
-/-- On the chart `D₊(Xᵢ)`, the functions on `Spec R` pulled back along the structure morphism are
-the fractions `c / 1` of the constants. -/
+/-- On the chart $`D_+(X_i)`, the functions on $`\operatorname{Spec} R` pulled back along the
+structure morphism are the fractions $`c / 1` of the constants. -/
 theorem awayToSection_algebraMap (i : Fin 2) (c : R) :
     Proj.awayToSection 𝒜 (coord R i) (algebraMap R _ c) =
       (projectiveLine R ↘ Spec (.of R)).appLE ⊤ _ le_top ((Scheme.ΓSpecIso (.of R)).inv c) := by
@@ -853,8 +882,8 @@ theorem awayToSection_algebraMap (i : Fin 2) (c : R) :
   simp only [Proj.over_eq_toSpecCoeff_homogeneousSubmodule]
   exact (Proj.toSpecCoeff_appLE_basicOpen 𝒜 (coord_mem R i) one_pos c).symm
 
-/-- On every open of the projective line, the restriction of the constant global function `r`
-takes the value `r` in every localization. -/
+/-- On every open of the projective line, the restriction of the constant global function {lean}`r`
+takes the value {lean}`r` in every localization. -/
 theorem val_map_baseRingToGlobalSections (r : R) (U : (projectiveLine R).Opens) (x : U) :
     ((((projectiveLine R).presheaf.map U.leTop.op
       (Scheme.Modules.baseRingToGlobalSections R (projectiveLine R) r)).val x).val) =
@@ -891,9 +920,10 @@ section BaseChange
 
 variable (S : Type u) [CommRing S] [Algebra R S]
 
-/-- The projection `ℙ¹_S ⟶ ℙ¹_R` for an `R`-algebra `S`: the coordinates `S²` of `ℙ¹_S` are
-identified with `S ⊗[R] R²`, and `Proj (Sym_S (S ⊗[R] R²))` maps to `Proj (Sym_R R²)` by extension
-of scalars. -/
+/-- The projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R` for an {lean}`R`-algebra
+{lean}`S`: the coordinates $`S^2` of $`\mathbb{P}^1_S` are identified with $`S \otimes_{R} R^2`, and
+$`\operatorname{Proj} (\operatorname{Sym}_S (S \otimes_{R} R^2))` maps to
+$`\operatorname{Proj}(\operatorname{Sym}_R R^2)` by extension of scalars. -/
 noncomputable def baseChangeProjection : projectiveLine S ⟶ projectiveLine R :=
   Proj.symmetricAlgebraPiBaseChangeMap R S (Fin 2) (Fin 2) (Equiv.refl _)
 
@@ -906,9 +936,10 @@ theorem baseChangeProjection_def :
           Proj.baseChangeProjection 𝒜 S :=
   Proj.symmetricAlgebraPiBaseChangeMap_refl R S (Fin 2)
 
-/-- **Base change of the projective line**: for an `R`-algebra `S`, the square formed by the
-projection `ℙ¹_S ⟶ ℙ¹_R`, the structure morphisms, and `Spec S ⟶ Spec R` is a pullback, that is,
-`ℙ¹_S = ℙ¹_R ×_{Spec R} Spec S`. -/
+/-- *Base change of the projective line*: for an {lean}`R`-algebra {lean}`S`, the square formed by
+the projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R`, the structure morphisms, and
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R` is a pullback, that is,
+$`\mathbb{P}^1_S = \mathbb{P}^1_R \times_{\operatorname{Spec} R} \operatorname{Spec} S`. -/
 theorem isPullback_baseChangeProjection :
     IsPullback (baseChangeProjection R S) (projectiveLine S ↘ Spec (.of S))
       (projectiveLine R ↘ Spec (.of R)) (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
@@ -935,9 +966,10 @@ theorem isPullback_baseChangeProjection_of_spec {S : Type u} [CommRing S]
 
 variable [IsDomain R]
 
-/-- **The function field of the projective line over a domain `R` is `R(X)`**, as an `R`-algebra:
-it is the fraction field of the ring `R[X]` of functions on the chart `D₊(X₀)`, the function
-`X₁ / X₀` on that chart going to `X` (`functionFieldEquiv_germToFunctionField`). -/
+/-- *The function field of the projective line over a domain {lean}`R` is $`R(X)`*, as an
+{lean}`R`-algebra: it is the fraction field of the ring $`R[X]` of functions on the chart
+$`D_+(X_0)`, the function $`X_1 / X_0` on that chart going to {name}`X`
+({forward}`functionFieldEquiv_germToFunctionField`). -/
 noncomputable def functionFieldEquiv : (projectiveLine R).functionField ≃ₐ[R] RatFunc R :=
   haveI := functionField_isFractionRing_of_isAffineOpen _ _ (isAffineOpen_image_awayι_top R 0)
   AlgEquiv.ofCommutes (e := IsFractionRing.ringEquivOfRingEquiv (chartSectionsEquiv R 0))
@@ -950,8 +982,8 @@ noncomputable def functionFieldEquiv : (projectiveLine R).functionField ≃ₐ[R
         ← Polynomial.algebraMap_eq]
       exact (IsScalarTower.algebraMap_apply R _ (RatFunc R) c).symm
 
-/-- On the chart `D₊(X₀)`, the identification of the function field of the projective line with
-`R(X)` is `chartSectionsEquiv`, that is, dehomogenization at `X₀`. -/
+/-- On the chart $`D_+(X_0)`, the identification of the function field of the projective line with
+$`R(X)` is {name}`chartSectionsEquiv`, that is, dehomogenization at $`X_0`. -/
 @[simp]
 theorem functionFieldEquiv_germToFunctionField (a : Γ(projectiveLine R, awayι R 0 ''ᵁ ⊤)) :
     functionFieldEquiv R ((projectiveLine R).germToFunctionField _ a) =
@@ -960,9 +992,9 @@ theorem functionFieldEquiv_germToFunctionField (a : Γ(projectiveLine R, awayι 
   -- `germToFunctionField` is by definition the algebra map of `Γ(X, U)` to `R(X)`.
   exact IsFractionRing.ringEquivOfRingEquiv_algebraMap _ a
 
-/-- The identification of the function field of the projective line with `R(X)` sends the
-function `X₁ / X₀`, the function on the chart `D₊(X₀)` restricting to `X₁ / X₀`
-(`chartSectionsEquiv_symm_X`), to `X`. -/
+/-- The identification of the function field of the projective line with $`R(X)` sends the
+function $`X_1 / X_0`, the function on the chart $`D_+(X_0)` restricting to $`X_1 / X_0`
+({name}`chartSectionsEquiv_symm_X`), to {name}`X`. -/
 theorem functionFieldEquiv_symm_X :
     (functionFieldEquiv R).symm RatFunc.X =
       (projectiveLine R).germToFunctionField _ ((chartSectionsEquiv R 0).symm X) := by
@@ -1119,7 +1151,8 @@ instance geometricallyIntegral :
     intro K _ _
     exact IsIntegral.of_isIso (isPullback_baseChangeProjection R K).isoPullback.hom
 
-/-- The native projective line, regarded as an object of the category over `Spec R`. -/
+/-- The native projective line, regarded as an object of the category over $`\operatorname{Spec} R`.
+-/
 noncomputable abbrev toOver : Over (Spec (.of R)) :=
   Over.mk (projectiveLine R ↘ Spec (.of R))
 
@@ -1135,14 +1168,16 @@ open TauCeti.AlgebraicGeometry (projectiveLine)
 
 variable {R : Type u} [CommRing R] {Y : Scheme.{u}} [Y.Over (Spec (.of R))]
 
-/-- A scheme isomorphic to the projective line over `R` is smooth of relative dimension one. -/
+/-- A scheme isomorphic to the projective line over {lean}`R` is smooth of relative dimension one.
+-/
 lemma smoothOfRelativeDimension_one_of_projectiveLine (e : Y ≅ projectiveLine R)
     [e.hom.IsOver (Spec (.of R))] : SmoothOfRelativeDimension 1 (Y ↘ Spec (.of R)) := by
   rw [← comp_over e.hom (Spec (.of R))]
   -- The isomorphism contributes relative dimension zero.
   exact inferInstanceAs (SmoothOfRelativeDimension (0 + 1) _)
 
-/-- A scheme isomorphic to the projective line over `R` is geometrically connected over `R`. -/
+/-- A scheme isomorphic to the projective line over {lean}`R` is geometrically connected over
+{lean}`R`. -/
 lemma geometricallyConnected_of_projectiveLine (e : Y ≅ projectiveLine R)
     [e.hom.IsOver (Spec (.of R))] : GeometricallyConnected (Y ↘ Spec (.of R)) := by
   have : GeometricallyIntegral (Y ↘ Spec (.of R)) := by

@@ -30,11 +30,13 @@ import Mathlib.AlgebraicGeometry.Cover.MorphismProperty
 import TauCeti.CategoryTheory.Sites.Sieves.Basic
 import TauCeti.CategoryTheory.Sites.LocallyBijective
 
+set_option doc.verso true
+
 /-!
 # The Artin–Schreier sequence
 
-In characteristic `p`, adjoining a root of `X^p - X - a` gives an étale cover on which
-`a` is the difference between a Frobenius power and its base. A Frobenius-fixed section
+In characteristic $`p`, adjoining a root of $`X^p - X - a` gives an étale cover on which
+$`a` is the difference between a Frobenius power and its base. A Frobenius-fixed section
 agrees with a prime-field element in the local ring at each point, hence also on an open
 neighbourhood. This identifies the kernel with the constant sheaf of prime-field elements.
 
@@ -42,7 +44,8 @@ neighbourhood. This identifies the kernel with the constant sheaf of prime-field
 
 * AlgebraicGeometry.Scheme.artinSchreierHom: Frobenius minus identity on the small étale site.
 * AlgebraicGeometry.Scheme.artinSchreierConstantIsoKernel: the kernel comparison with constants.
-* AlgebraicGeometry.Scheme.artinSchreier_sequence: short exactness on the small étale site.
+* {forward}`AlgebraicGeometry.Scheme.artinSchreier_sequence`: short exactness on the small étale
+  site.
 
 ## References
 
@@ -106,7 +109,7 @@ end CommRingCat
 
 namespace AlgebraicGeometry.Scheme
 
-/-- In characteristic `p`, any global section is `b ^ p - b` on an étale cover. -/
+/-- In characteristic {lean}`p`, any global section is $`b^p - b` on an étale cover. -/
 theorem exists_etale_cover_artinSchreier_root {X : Scheme.{u}} {p : ℕ}
     (hchar : (p : Γ(X, ⊤)) = 0) (a : Γ(X, ⊤)) :
     ∃ 𝒰 : Cover.{u} (precoverage @Etale) X,
@@ -145,7 +148,7 @@ noncomputable def artinSchreierHom (p : ℕ) [Fact p.Prime] (hchar : (p : Γ(S, 
     GaEtale S ⟶ GaEtale S :=
   (restrictSmallEtale S).map (gaFrobenius S hchar) - 𝟙 (GaEtale S)
 
-/-- On sections, the Artin–Schreier map is `b ↦ b ^ p - b`. -/
+/-- On sections, the Artin–Schreier map is $`b \mapsto b^p - b`. -/
 @[simp]
 lemma artinSchreierHom_app_apply (p : ℕ) [Fact p.Prime] (hchar : (p : Γ(S, ⊤)) = 0)
     (U : S.Etale) (b : Γ(U.left, ⊤)) :

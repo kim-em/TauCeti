@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Forget
 
+set_option doc.verso true
+
 /-!
 # Splitting an affine-base flag at one step
 
@@ -15,7 +17,7 @@ Grassmannian of their common step. A containment between steps on opposite sides
 of the cut follows by transitivity through that step. We check the pullback on
 arbitrary affine test schemes so the comparison also sees nilpotents.
 
-See M. Brion, *Lectures on the geometry of flag varieties*, §1.2.
+See M. Brion, _Lectures on the geometry of flag varieties_, §1.2.
 -/
 
 public section
@@ -80,7 +82,7 @@ private theorem exists_glue_flag
   · rw [hr, hr]
     exact fun hij ↦ hv ((Fin.natAdd_lt_natAdd_iff k).mp hij)
 
-/-- Cutting a list of quotient ranks after its first `k + 1` entries and retaining
+/-- Cutting a list of quotient ranks after its first $`k + 1` entries and retaining
 the last of these entries as the first of the remaining list gives a Cartesian square
 over the Grassmannian at the cut. Either list may have just one entry. -/
 theorem isPullback_flagSchemeForget_split :

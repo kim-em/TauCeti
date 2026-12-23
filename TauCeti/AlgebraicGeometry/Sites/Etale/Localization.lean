@@ -10,58 +10,77 @@ public import Mathlib.CategoryTheory.Sites.Equivalence
 public import Mathlib.CategoryTheory.Sites.LocalProperties
 import TauCeti.AlgebraicGeometry.Sites.Etale.Covering
 import TauCeti.AlgebraicGeometry.Sites.Etale.Over.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of the small étale site
 
-Let `S` be a scheme and `U` an object of its small étale site, that is, an étale morphism
-`U.left ⟶ S`. The localized site `Over U`, with the topology `(smallEtaleTopology S).over U`
-induced from `S`, is the small étale site of the scheme `U.left`
-(`AlgebraicGeometry.Scheme.Etale.overEquivalence`). An object `V ⟶ U` of `Over U` is a morphism
-between étale `S`-schemes, so the underlying morphism of schemes `V.left.left ⟶ U.left` is étale
-and is an object of `U.left.Etale`. Conversely, an étale `U.left`-scheme `W` is étale over `S`
-through the composite `W.left ⟶ U.left ⟶ S`. The equivalence identifies the two topologies, because
-on both sides a sieve covers exactly when the images of its members cover the underlying scheme
-(`AlgebraicGeometry.Scheme.mem_smallEtaleTopology_iff`,
-`AlgebraicGeometry.Scheme.mem_over_smallEtaleTopology_iff`). Hence sheaves on the two sites agree
-(`AlgebraicGeometry.Scheme.Etale.sheafEquivOver`).
+Let $`S` be a scheme and $`U` an object of its small étale site, that is, an étale morphism
+{forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left ⟶ S`. The localized site
+{forward_lean (ns := CategoryTheory)}`Over (U : AlgebraicGeometry.Scheme.Etale S)`, with the
+topology {forward_lean (ns := AlgebraicGeometry.Scheme.Etale)}`(smallEtaleTopology S).over U`
+induced from $`S`, is the small étale site of the scheme
+{forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left`
+({forward}`AlgebraicGeometry.Scheme.Etale.overEquivalence`). An object $`V \longrightarrow U` of
+{forward_lean (ns := CategoryTheory)}`Over (U : AlgebraicGeometry.Scheme.Etale S)` is a morphism
+between étale $`S`-schemes, so the underlying morphism of schemes
+{forward_lean (ns := CategoryTheory)}`(V : Over (U : AlgebraicGeometry.Scheme.Etale S)).left.left ⟶ U.left`
+is étale and is an object of
+{forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left.Etale`. Conversely, an étale
+{forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left`-scheme $`W` is étale over $`S`
+through the composite of
+{forward_lean (ns := AlgebraicGeometry)}`(W : Scheme.Etale (U : Scheme.Etale S).left).left ⟶ U.left`
+and {forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left ⟶ S`. The equivalence
+identifies the two topologies, because on both sides a sieve covers exactly when the images of its
+members cover the underlying scheme ({name}`AlgebraicGeometry.Scheme.mem_smallEtaleTopology_iff`,
+{forward}`AlgebraicGeometry.Scheme.mem_over_smallEtaleTopology_iff`). Hence sheaves on the two sites
+agree ({forward}`AlgebraicGeometry.Scheme.Etale.sheafEquivOver`).
 
-Composing with Mathlib's restriction `GrothendieckTopology.overPullback` of sheaves to a localized
-site gives the restriction of an étale sheaf on `S` to the small étale site of `U.left`
-(`AlgebraicGeometry.Scheme.Etale.sheafRestrict`), whose sections over an étale `U.left`-scheme `W`
-are the sections over `W`, regarded as an étale `S`-scheme. This is how étale-local statements
-about sheaves on `S`, such as local constancy or local isomorphy, are expressed on the small étale
-sites of the members of an étale covering. For instance, a morphism of étale sheaves on `S` is an
-isomorphism as soon as its restrictions to the members of an étale covering are isomorphisms
-(`AlgebraicGeometry.Scheme.Etale.isIso_iff_forall_isIso_sheafRestrict_map`). A family of étale
-`S`-schemes covers the terminal object of the small étale site exactly when the images of their
-structure morphisms cover `S` (`AlgebraicGeometry.Scheme.coversTop_smallEtaleTopology_iff`).
+Composing with Mathlib's restriction
+{name (full := CategoryTheory.GrothendieckTopology.overPullback)}`GrothendieckTopology.overPullback`
+of sheaves to a localized site gives the restriction of an étale sheaf on $`S` to the small étale
+site of {forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left`
+({forward}`AlgebraicGeometry.Scheme.Etale.sheafRestrict`), whose sections over an étale
+{forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left`-scheme $`W` are the sections
+over $`W`, regarded as an étale $`S`-scheme. This is how étale-local statements about sheaves on
+$`S`, such as local constancy or local isomorphy, are expressed on the small étale sites of the
+members of an étale covering. For instance, a morphism of étale sheaves on $`S` is an isomorphism as
+soon as its restrictions to the members of an étale covering are isomorphisms
+({forward}`AlgebraicGeometry.Scheme.Etale.isIso_iff_forall_isIso_sheafRestrict_map`). A family of
+étale $`S`-schemes covers the terminal object of the small étale site exactly when the images of
+their structure morphisms cover $`S`
+({forward}`AlgebraicGeometry.Scheme.coversTop_smallEtaleTopology_iff`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Etale.overEquivalence U : Over U ≌ U.left.Etale`: the localization of
-  the small étale site of `S` at `U` is the small étale site of `U.left`.
-* `AlgebraicGeometry.Scheme.Etale.sheafEquivOver U A`: the corresponding equivalence of categories
-  of sheaves with values in `A`.
-* `AlgebraicGeometry.Scheme.Etale.sheafRestrict U A`: restriction of étale sheaves on `S` to the
-  small étale site of `U.left`.
+* {forward_lean (ns := CategoryTheory)}`(AlgebraicGeometry.Scheme.Etale.overEquivalence U : Over U ≌ U.left.Etale)`:
+  the localization of the small étale site of $`S` at $`U` is the small étale site of
+  {forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left`.
+* {forward}`AlgebraicGeometry.Scheme.Etale.sheafEquivOver` applied to $`U` and $`A`: the
+  corresponding equivalence of categories of sheaves with values in $`A`.
+* {forward}`AlgebraicGeometry.Scheme.Etale.sheafRestrict` applied to $`U` and $`A`: restriction of
+  étale sheaves on $`S` to the small étale site of
+  {forward_lean (ns := AlgebraicGeometry)}`(U : Scheme.Etale S).left`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.coversTop_smallEtaleTopology_iff`: a family of étale `S`-schemes
-  covers the small étale site if and only if their images cover `S`.
-* `AlgebraicGeometry.Scheme.isSheafFor_mapPullbackAdj_counit_of_surjective`: étale sheaves
-  satisfy the sheaf condition for the counit of `Over.mapPullbackAdj` along a morphism
-  surjective on underlying schemes.
-* `AlgebraicGeometry.Scheme.Etale.isIso_iff_forall_isIso_sheafRestrict_map`: a morphism of étale
-  sheaves is an isomorphism if and only if its restrictions to the members of an étale covering
-  are isomorphisms.
+* {forward}`AlgebraicGeometry.Scheme.coversTop_smallEtaleTopology_iff`: a family of étale
+  $`S`-schemes covers the small étale site if and only if their images cover $`S`.
+* {forward}`AlgebraicGeometry.Scheme.isSheafFor_mapPullbackAdj_counit_of_surjective`: étale sheaves
+  satisfy the sheaf condition for the counit of
+  {name (full := CategoryTheory.MorphismProperty.Over.mapPullbackAdj)}`Over.mapPullbackAdj` along a
+  morphism surjective on underlying schemes.
+* {forward}`AlgebraicGeometry.Scheme.Etale.isIso_iff_forall_isIso_sheafRestrict_map`: a morphism of
+  étale sheaves is an isomorphism if and only if its restrictions to the members of an étale
+  covering are isomorphisms.
 
 ## References
 
-* The Stacks Project, Chapter *Sites and Sheaves*, Section *Localization*, for localized sites and
+* The Stacks Project, Chapter _Sites and Sheaves_, Section _Localization_, for localized sites and
   the restriction of sheaves to them.
-* The Stacks Project, Chapter *Étale Cohomology*, Section *The étale site*, for the small étale
+* The Stacks Project, Chapter _Étale Cohomology_, Section _The étale site_, for the small étale
   site of a scheme.
 -/
 
@@ -75,9 +94,9 @@ namespace AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}}
 
-/-- A sieve on an object `V` of the localization at `U` of the small étale site of `S` is a
-covering sieve if and only if every point of the underlying scheme `V.left.left` is the image of a
-point under one of the morphisms of the sieve. -/
+/-- A sieve on an object {lean}`V` of the localization at {lean}`U` of the small étale site of
+{lean}`S` is a covering sieve if and only if every point of the underlying scheme
+{lean}`V.left.left` is the image of a point under one of the morphisms of the sieve. -/
 theorem mem_over_smallEtaleTopology_iff {U : S.Etale} {V : Over U} (R : Sieve V) :
     R ∈ (smallEtaleTopology S).over U V ↔
       ∀ x : V.left.left,
@@ -92,7 +111,7 @@ theorem mem_over_smallEtaleTopology_iff {U : S.Etale} {V : Over U} (R : Sieve V)
     rw [Sieve.overEquiv_apply]
     exact Sieve.image_mem_functorPushforward _ _ hf
 
-/-- A surjective morphism in the small étale site of `S` generates a covering sieve. -/
+/-- A surjective morphism in the small étale site of {lean}`S` generates a covering sieve. -/
 theorem generate_singleton_mem_smallEtaleTopology_of_surjective {U V : S.Etale} (f : U ⟶ V)
     [Surjective f.left] :
     Sieve.generate (.singleton f) ∈ smallEtaleTopology S V := by
@@ -100,8 +119,8 @@ theorem generate_singleton_mem_smallEtaleTopology_of_surjective {U V : S.Etale} 
     Scheme.ofArrows_mem_smallEtaleTopology_iff]
   simp [Set.iUnion_const]
 
-/-- A morphism in `Over U` whose underlying morphism of schemes is surjective generates a covering
-sieve in the localized small étale topology `(smallEtaleTopology S).over U`. -/
+/-- A morphism in {lean}`Over U` whose underlying morphism of schemes is surjective generates a
+covering sieve in the localized small étale topology {lean}`(smallEtaleTopology S).over U`. -/
 theorem generate_singleton_mem_over_smallEtaleTopology_of_surjective {U : S.Etale} {A B : Over U}
     (g : A ⟶ B) [Surjective g.left.left] :
     Sieve.generate (.singleton g) ∈ (smallEtaleTopology S).over U B := by
@@ -110,8 +129,8 @@ theorem generate_singleton_mem_over_smallEtaleTopology_of_surjective {U : S.Etal
     Presieve.map_singleton]
   exact generate_singleton_mem_smallEtaleTopology_of_surjective g.left
 
-/-- An étale sheaf of sets on `S` satisfies the sheaf condition for any singleton family in
-`Over U` whose underlying morphism of schemes is surjective. -/
+/-- An étale sheaf of sets on {lean}`S` satisfies the sheaf condition for any singleton family in
+{lean}`Over U` whose underlying morphism of schemes is surjective. -/
 theorem isSheafFor_singleton_over_of_surjective (F : Sheaf (smallEtaleTopology S) (Type u))
     (U : S.Etale) {A B : Over U} (g : A ⟶ B) [Surjective g.left.left] :
     Presieve.IsSheafFor (F.over U).obj (.singleton g) := by
@@ -119,8 +138,9 @@ theorem isSheafFor_singleton_over_of_surjective (F : Sheaf (smallEtaleTopology S
   exact (isSheaf_iff_isSheaf_of_type _ _).mp (F.over U).property _
     (generate_singleton_mem_over_smallEtaleTopology_of_surjective g)
 
-/-- An étale sheaf of sets on `S` satisfies the sheaf condition for the counit of
-`Over.mapPullbackAdj g` whenever `g : U ⟶ V` in `S.Etale` is surjective on underlying schemes. -/
+/-- An étale sheaf of sets on {lean}`S` satisfies the sheaf condition for the counit of
+{lean}`Over.mapPullbackAdj g` whenever $`g : U \longrightarrow V` in {lean}`S.Etale` is surjective
+on underlying schemes. -/
 theorem isSheafFor_mapPullbackAdj_counit_of_surjective (F : Sheaf (smallEtaleTopology S) (Type u))
     {U V : S.Etale} (g : U ⟶ V) [Surjective g.left] (T : Over V) :
     Presieve.IsSheafFor (F.over V).obj (.singleton ((Over.mapPullbackAdj g).counit.app T)) := by
@@ -130,9 +150,9 @@ theorem isSheafFor_mapPullbackAdj_counit_of_surjective (F : Sheaf (smallEtaleTop
     hcounit ▸ Etale.surjective_pullback_fst T.hom g
   exact isSheafFor_singleton_over_of_surjective F V ((Over.mapPullbackAdj g).counit.app T)
 
-/-- A family of étale `S`-schemes covers the small étale site of `S`, in the sense that it
-generates a covering sieve of every object, if and only if every point of `S` lies in the image of
-one of them. -/
+/-- A family of étale {lean}`S`-schemes covers the small étale site of {lean}`S`, in the sense that
+it generates a covering sieve of every object, if and only if every point of {lean}`S` lies in the
+image of one of them. -/
 theorem coversTop_smallEtaleTopology_iff {ι : Type*} (U : ι → S.Etale) :
     (smallEtaleTopology S).CoversTop U ↔ ∀ s : S, ∃ i, ∃ u : (U i).left, (U i).hom u = s := by
   have hT : IsTerminal (Etale.mk (𝟙 S)) := Etale.mkIdTerminal S
@@ -148,8 +168,9 @@ theorem coversTop_smallEtaleTopology_iff {ι : Type*} (U : ι → S.Etale) :
 
 variable (U : S.Etale)
 
-/-- The functor from the localization at `U` of the small étale site of `S` to the small étale
-site of `U.left`, sending `V ⟶ U` to the underlying étale morphism of schemes. -/
+/-- The functor from the localization at {lean}`U` of the small étale site of {lean}`S` to the small
+étale site of {lean}`U.left`, sending $`V \longrightarrow U` to the underlying étale morphism of
+schemes. -/
 @[expose, simps obj]
 noncomputable def Etale.overForward : Over U ⥤ U.left.Etale where
   obj V := Etale.mk V.hom.left
@@ -164,8 +185,9 @@ theorem Etale.overForward_map_left {V W : Over U} (f : V ⟶ W) :
     ((Etale.overForward U).map f).left = f.left.left :=
   (rfl)
 
-/-- The functor from the small étale site of `U.left` to the localization at `U` of the small
-étale site of `S`, regarding an étale `U.left`-scheme as an étale `S`-scheme over `U`. -/
+/-- The functor from the small étale site of {lean}`U.left` to the localization at {lean}`U` of the
+small étale site of {lean}`S`, regarding an étale {lean}`U.left`-scheme as an étale {lean}`S`-scheme
+over {lean}`U`. -/
 @[expose, simps obj]
 noncomputable def Etale.overBackward : U.left.Etale ⥤ Over U where
   obj W := Over.mk (Y := Etale.mk (W.hom ≫ U.hom)) (MorphismProperty.Over.homMk W.hom)
@@ -188,8 +210,8 @@ theorem Etale.overBackward_map_left_left {V W : U.left.Etale} (f : V ⟶ W) :
     ((Etale.overBackward U).map f).left.left = f.left :=
   (rfl)
 
-/-- The localization at `U` of the small étale site of `S` is equivalent to the small étale site
-of `U.left`. -/
+/-- The localization at {lean}`U` of the small étale site of {lean}`S` is equivalent to the small
+étale site of {lean}`U.left`. -/
 @[expose]
 noncomputable def Etale.overEquivalence : Over U ≌ U.left.Etale where
   functor := Etale.overForward U
@@ -295,22 +317,22 @@ instance : (Etale.overBackward U).IsDenseSubsite (smallEtaleTopology U.left)
 
 variable (A : Type w) [Category.{v} A]
 
-/-- Sheaves on the localization at `U` of the small étale site of `S` are equivalent to sheaves on
-the small étale site of `U.left`. -/
+/-- Sheaves on the localization at {lean}`U` of the small étale site of {lean}`S` are equivalent to
+sheaves on the small étale site of {lean}`U.left`. -/
 @[expose, simps!]
 noncomputable def Etale.sheafEquivOver :
     Sheaf ((smallEtaleTopology S).over U) A ≌ Sheaf (smallEtaleTopology U.left) A :=
   (Etale.overEquivalence U).sheafCongr _ _ A
 
-/-- The restriction of étale sheaves on `S` to the small étale site of `U.left`, for an étale
-`S`-scheme `U`. -/
+/-- The restriction of étale sheaves on {lean}`S` to the small étale site of {lean}`U.left`, for an
+étale {lean}`S`-scheme {lean}`U`. -/
 @[expose]
 noncomputable def Etale.sheafRestrict :
     Sheaf (smallEtaleTopology S) A ⥤ Sheaf (smallEtaleTopology U.left) A :=
   (smallEtaleTopology S).overPullback A U ⋙ (Etale.sheafEquivOver U A).functor
 
-/-- The restriction of étale sheaves to the small étale site of `U.left` is restriction to the
-localized site at `U`, followed by the equivalence `Etale.sheafEquivOver`. -/
+/-- The restriction of étale sheaves to the small étale site of {lean}`U.left` is restriction to the
+localized site at {lean}`U`, followed by the equivalence {name}`Etale.sheafEquivOver`. -/
 theorem Etale.sheafRestrict_def :
     Etale.sheafRestrict U A =
       (smallEtaleTopology S).overPullback A U ⋙ (Etale.sheafEquivOver U A).functor :=
@@ -321,8 +343,8 @@ instance [((smallEtaleTopology S).overPullback A U).IsRightAdjoint] :
   inferInstanceAs
     ((smallEtaleTopology S).overPullback A U ⋙ (Etale.sheafEquivOver U A).functor).IsRightAdjoint
 
-/-- The sections of the restriction of `F` over an étale `U.left`-scheme `X` are the sections of
-`F` over `X`, regarded as an étale `S`-scheme. -/
+/-- The sections of the restriction of {lean}`F` over an étale {lean}`U.left`-scheme {lean}`X` are
+the sections of {lean}`F` over {lean}`X`, regarded as an étale {lean}`S`-scheme. -/
 @[simp]
 theorem Etale.sheafRestrict_obj_obj_obj (F : Sheaf (smallEtaleTopology S) A)
     (X : (U.left.Etale)ᵒᵖ) :
@@ -330,8 +352,9 @@ theorem Etale.sheafRestrict_obj_obj_obj (F : Sheaf (smallEtaleTopology S) A)
       F.obj.obj (op (Etale.mk (X.unop.hom ≫ U.hom))) :=
   (rfl)
 
-/-- The restriction maps of the restriction of `F` along a morphism `g` of étale `U.left`-schemes
-are the restriction maps of `F` along `g`, regarded as a morphism of étale `S`-schemes. -/
+/-- The restriction maps of the restriction of {lean}`F` along a morphism {lean}`g` of étale
+{lean}`U.left`-schemes are the restriction maps of {lean}`F` along {lean}`g`, regarded as a morphism
+of étale {lean}`S`-schemes. -/
 @[simp]
 theorem Etale.sheafRestrict_obj_obj_map (F : Sheaf (smallEtaleTopology S) A)
     {X Y : (U.left.Etale)ᵒᵖ} (g : X ⟶ Y) :
@@ -341,8 +364,9 @@ theorem Etale.sheafRestrict_obj_obj_map (F : Sheaf (smallEtaleTopology S) A)
         (MorphismProperty.Over.homMk g.unop.left (MorphismProperty.Over.w_assoc g.unop U.hom))) :=
   (rfl)
 
-/-- The restriction of a morphism of sheaves acts on sections over an étale `U.left`-scheme `X`
-as the original morphism on sections over `X`, regarded as an étale `S`-scheme. -/
+/-- The restriction of a morphism of sheaves acts on sections over an étale {lean}`U.left`-scheme
+{lean}`X` as the original morphism on sections over {lean}`X`, regarded as an étale
+{lean}`S`-scheme. -/
 @[simp]
 theorem Etale.sheafRestrict_map_hom_app {F G : Sheaf (smallEtaleTopology S) A} (f : F ⟶ G)
     (X : (U.left.Etale)ᵒᵖ) :
@@ -352,8 +376,8 @@ theorem Etale.sheafRestrict_map_hom_app {F G : Sheaf (smallEtaleTopology S) A} (
 
 variable {A} in
 /-- Being an isomorphism of étale sheaves is étale local: a morphism of sheaves on the small étale
-site of `S` is an isomorphism if and only if its restrictions to the small étale sites of the
-members of a family of étale `S`-schemes jointly covering `S` are isomorphisms. -/
+site of {lean}`S` is an isomorphism if and only if its restrictions to the small étale sites of the
+members of a family of étale {lean}`S`-schemes jointly covering {lean}`S` are isomorphisms. -/
 theorem Etale.isIso_iff_forall_isIso_sheafRestrict_map {ι : Type*} {U : ι → S.Etale}
     (hU : ∀ s : S, ∃ i, ∃ u : (U i).left, (U i).hom u = s)
     {F G : Sheaf (smallEtaleTopology S) A} (f : F ⟶ G) :

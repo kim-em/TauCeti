@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 public import Mathlib.CategoryTheory.Endomorphism
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 
+set_option doc.verso true
+
 /-!
 # Stalk maps at fixed points
 
@@ -28,7 +30,7 @@ universe u
 
 variable {X Y : Scheme.{u}}
 
-/-- An endomorphism fixing `x` induces an endomorphism of the local ring at `x`. -/
+/-- An endomorphism fixing {lean}`x` induces an endomorphism of the local ring at {lean}`x`. -/
 noncomputable def fixedStalkMap (t : X ⟶ X) (x : X) (ht : t x = x) :
     X.presheaf.stalk x ⟶ X.presheaf.stalk x :=
   X.presheaf.stalkSpecializes (specializes_of_eq ht) ≫ t.stalkMap x

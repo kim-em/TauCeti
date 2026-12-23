@@ -8,29 +8,33 @@ module
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Projective
 public import TauCeti.AlgebraicGeometry.Schubert.RelativeFlag.Basic
 import TauCeti.AlgebraicGeometry.Modules.FinitePresentation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity of the flag bundle over every affine open
 
-Let `E` be a quasi-coherent sheaf of finite type on a scheme `X`. For any list of quotient
-ranks the flag bundle of `E` is Zariski-locally projective over `X`. More precisely, for
-every affine open `U` of `X`, its pullback to `Spec Γ(X, U)` is projective over `Γ(X, U)`
-via the first projection
-(`AlgebraicGeometry.Scheme.Modules.isProjectiveOver_pullback_fromSpec_flagBundleToBase`).
+Let $`E` be a quasi-coherent sheaf of finite type on a scheme $`X`. For any list of quotient ranks
+the flag bundle of $`E` is Zariski-locally projective over $`X`. More precisely, for every affine
+open $`U` of $`X`, its pullback to $`\operatorname{Spec} \Gamma(X, U)` is projective over
+$`\Gamma(X, U)` via the first projection
+({forward}`AlgebraicGeometry.Scheme.Modules.isProjectiveOver_pullback_fromSpec_flagBundleToBase`).
 
 The local criterion
-`isProjectiveOver_pullback_fromSpec_flagBundleToBase_of_finite_exteriorPower` requires only
-that the exterior powers of the sections on `U` of the prescribed degrees be finite.
+{forward (full := AlgebraicGeometry.Scheme.Modules.isProjectiveOver_pullback_fromSpec_flagBundleToBase_of_finite_exteriorPower)}`isProjectiveOver_pullback_fromSpec_flagBundleToBase_of_finite_exteriorPower`
+requires only that the exterior powers of the sections on $`U` of the prescribed degrees be finite.
 The sheaf may have infinite rank elsewhere.
 
-For a vector bundle of rank `N`, take quotient ranks `N - a i` for an increasing list
-of subbundle ranks `a i ≤ N`. No trivialization over `U` is required.
+For a vector bundle of rank $`N`, take quotient ranks $`N - a i` for an increasing list
+of subbundle ranks $`a i \le N`. No trivialization over $`U` is required.
 
 ## Source
 
-Adapted from Richard Eager's `ArithmeticFlags.isProjectiveOver_flagBundle_affineOpen`
-in his unpublished Grassmannians project, `arithmetic/Projective.lean`, using the chart
-description in `AlgebraicGeometry.Scheme.Modules.isPullback_flagBundleι_fromSpec`.
+Adapted from Richard Eager's the source's lemma on projectivity of the flag bundle over an affine
+open in his unpublished Grassmannians project, the file on projectivity in its arithmetic directory,
+using the chart description in
+{name}`AlgebraicGeometry.Scheme.Modules.isPullback_flagBundleι_fromSpec`.
 -/
 
 public section

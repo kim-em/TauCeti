@@ -10,27 +10,29 @@ public import Mathlib.LinearAlgebra.TensorProduct.Prod
 import TauCeti.RingTheory.Affinoid.Subdomain.Flat
 import Mathlib.RingTheory.Flat.Equalizer
 
+set_option doc.verso true
+
 /-!
 # The Laurent sequence for arbitrary modules
 
-For an affinoid algebra `A`, an element `f : A`, and any algebraic `A`-module `M`,
+For an affinoid algebra $`A`, an element $`f : A`, and any algebraic $`A`-module $`M`,
 the augmented two-piece Laurent sequence
 
-`0 → M → (A⟨f⟩ ⊗[A] M) × (A⟨f⁻¹⟩ ⊗[A] M) → A⟨f,f⁻¹⟩ ⊗[A] M → 0`
+$`0 \to M \to (A\langle f\rangle \otimes_{A} M) \times (A\langle f^{-1}\rangle \otimes_{A} M) \to A\langle f,f^{-1}\rangle \otimes_{A} M \to 0`
 
 is exact. The differential is second restriction minus first restriction. These are
 algebraic tensors with the actual overlap algebra, not an identification of the overlap
 with an algebraic tensor product of the two pieces. No topology or finiteness assumption
-is imposed on `M`.
+is imposed on $`M`.
 
 Right exactness of tensor product gives middle exactness and surjectivity over any complete
 ultrametric normed ring. For affinoids, flatness of the overlap algebra also preserves
 injectivity of the augmentation. In particular gluing holds for infinitely generated and
-nonflat modules, including quotient modules `A ⧸ I`.
+nonflat modules, including quotient modules $`A / I`.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§8.2.1–8.2.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§8.2.1–8.2.2.
 -/
 
 public section
@@ -105,7 +107,7 @@ theorem moduleDiff_natural {N : Type*} [AddCommGroup N] [Module A N]
 variable [CompleteSpace A]
 
 /-- The kernel of the module Laurent differential is exactly the image of the module
-augmentation; `M` need not be flat or finite. -/
+augmentation; {lean}`M` need not be flat or finite. -/
 theorem exact_moduleAugmentation_moduleDiff (f : A) :
     Function.Exact (moduleAugmentation M f) (moduleDiff M f) := by
   apply Function.Exact.of_ladder_linearEquiv_of_exact

@@ -8,37 +8,42 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.BaseAlgebra
 import TauCeti.AlgebraicGeometry.Scheme.SectionsBaseChange
 import TauCeti.RingTheory.TensorProduct.FractionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The function field of a base change along a field extension
 
-Let `K'/K` be a field extension, `X` an integral scheme over `K`, and `X' = X ×_K Spec K'` its base
-change, given by a cartesian square (Mathlib's `CategoryTheory.IsPullback`) along
-`Spec K' ⟶ Spec K` with projection `π : X' ⟶ X`. Suppose that `X'` is integral, as it is when `X`
-is geometrically integral. Then `K(X')` is the fraction field of `K(X) ⊗[K] K'`, through the map
-`a ⊗ c ↦ π^* a · c`. This holds for every extension `K'/K`, algebraic or not, and needs no
-finiteness hypothesis on `X`.
+Let $`K'/K` be a field extension, $`X` an integral scheme over $`K`, and
+$`X' = X \times_K \operatorname{Spec} K'` its base change, given by a cartesian square (Mathlib's
+{name}`CategoryTheory.IsPullback`) along
+$`\operatorname{Spec} K' \longrightarrow \operatorname{Spec} K` with projection
+$`\pi : X' \longrightarrow X`. Suppose that $`X'` is integral, as it is when $`X` is geometrically
+integral. Then $`K(X')` is the fraction field of $`K(X) \otimes_{K} K'`, through the map
+$`a \otimes c \mapsto \pi^* a \cdot c`. This holds for every extension $`K'/K`, algebraic or not,
+and needs no finiteness hypothesis on $`X`.
 
-The proof works on a nonempty affine open `U` of `X`. Flat base change for sections
-(`TauCeti.AlgebraicGeometry.isPushout_baseRingToStructurePresheaf_app_of_flat`) identifies
-`Γ(X', π⁻¹ U)` with `Γ(X, U) ⊗[K] K'`. Since `π⁻¹ U` is a nonempty affine open of the integral
-scheme `X'`, the function field `K(X')` is the fraction field of `Γ(X, U) ⊗[K] K'`, and hence of its
-localization `K(X) ⊗[K] K'`
-(`TauCeti.isFractionRing_tensorProduct_of_isFractionRing_base_tensorProduct`).
+The proof works on a nonempty affine open $`U` of $`X`. Flat base change for sections
+({name}`TauCeti.AlgebraicGeometry.isPushout_baseRingToStructurePresheaf_app_of_flat`) identifies
+$`\Gamma(X', \pi^{-1} U)` with $`\Gamma(X, U) \otimes_{K} K'`. Since $`\pi^{-1} U` is a nonempty
+affine open of the integral scheme $`X'`, the function field $`K(X')` is the fraction field of
+$`\Gamma(X, U) \otimes_{K} K'`, and hence of its localization $`K(X) \otimes_{K} K'`
+({name}`TauCeti.isFractionRing_tensorProduct_of_isFractionRing_base_tensorProduct`).
 
 This describes the function field of the base change beyond algebraic extensions, where
-`TauCeti.AlgebraicGeometry.nonempty_functionField_algEquiv_of_isPullback` identifies it with a
-constant field extension. It is what compares the degree `[K(X) : K(Y)]` of a dominant rational
-map with the degree of its base change.
+{name (scope := "TauCeti.AlgebraicGeometry.Geometrically.FunctionField")}`TauCeti.AlgebraicGeometry.nonempty_functionField_algEquiv_of_isPullback`
+identifies it with a constant field extension. It is what compares the degree $`[K(X) : K(Y)]` of a
+dominant rational map with the degree of its base change.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.functionFieldMap_algebraMap_of_isPullback`: the pullback
-  `π^* : K(X) → K(X')` is compatible with `K → K'`.
-* `TauCeti.AlgebraicGeometry.functionFieldTensorProductMap`: the ring map
-  `K(X) ⊗[K] K' → K(X')`, `a ⊗ c ↦ π^* a · c`.
-* `TauCeti.AlgebraicGeometry.isFractionRing_functionField_tensorProduct_of_isPullback`: `K(X')` is
-  the fraction field of `K(X) ⊗[K] K'`.
+* {forward}`TauCeti.AlgebraicGeometry.functionFieldMap_algebraMap_of_isPullback`: the pullback
+  $`\pi^* : K(X) \to K(X')` is compatible with $`K \to K'`.
+* {forward}`TauCeti.AlgebraicGeometry.functionFieldTensorProductMap`: the ring map
+  $`K(X) \otimes_{K} K' \to K(X')`, $`a \otimes c \mapsto \pi^* a \cdot c`.
+* {forward}`TauCeti.AlgebraicGeometry.isFractionRing_functionField_tensorProduct_of_isPullback`:
+  $`K(X')` is the fraction field of $`K(X) \otimes_{K} K'`.
 
 ## References
 
@@ -61,8 +66,9 @@ variable {K K' : Type u} [Field K] [Field K'] [Algebra K K']
     (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
 
 include hX in
-/-- The pullback of rational functions `π^* : K(X) → K(X')` along the projection of a base change
-`X' = X ×_K Spec K'` sends a scalar `c ∈ K` to its image in `K'`. -/
+/-- The pullback of rational functions $`\pi^* : K(X) \to K(X')` along the projection of a base
+change $`X' = X \times_K \operatorname{Spec} K'` sends a scalar $`c \in K` to its image in
+{lean}`K'`. -/
 theorem functionFieldMap_algebraMap_of_isPullback [IsDominant π] (c : K) :
     π.functionFieldMap (algebraMap K X.functionField c) =
       algebraMap K' X'.functionField (algebraMap K K' c) := by
@@ -74,10 +80,10 @@ theorem functionFieldMap_algebraMap_of_isPullback [IsDominant π] (c : K) :
   rw [← Scheme.germToFunctionField_baseRingToStructurePresheaf_app ⊤, ← h', h,
     Scheme.germToFunctionField_baseRingToStructurePresheaf_app]
 
-/-- The ring map `K(X) ⊗[K] K' → K(X')`, `a ⊗ c ↦ π^* a · c`, for the projection
-`π : X' ⟶ X` of a base change `X' = X ×_K Spec K'`. It makes `K(X')` the fraction field of
-`K(X) ⊗[K] K'`
-(`TauCeti.AlgebraicGeometry.isFractionRing_functionField_tensorProduct_of_isPullback`). -/
+/-- The ring map $`K(X) \otimes_{K} K' \to K(X')`, $`a \otimes c \mapsto \pi^* a \cdot c`, for the
+projection $`\pi : X' \longrightarrow X` of a base change $`X' = X \times_K \operatorname{Spec} K'`.
+It makes $`K(X')` the fraction field of $`K(X) \otimes_{K} K'`
+({forward}`TauCeti.AlgebraicGeometry.isFractionRing_functionField_tensorProduct_of_isPullback`). -/
 noncomputable def functionFieldTensorProductMap [IsDominant π] :
     X.functionField ⊗[K] K' →+* X'.functionField :=
   letI : Algebra K X'.functionField := ((algebraMap K' _).comp (algebraMap K K')).toAlgebra
@@ -86,7 +92,8 @@ noncomputable def functionFieldTensorProductMap [IsDominant π] :
     { π.functionFieldMap.hom with commutes' := functionFieldMap_algebraMap_of_isPullback hX }
     (IsScalarTower.toAlgHom K K' X'.functionField) fun _ _ ↦ .all _ _).toRingHom
 
-/-- `TauCeti.AlgebraicGeometry.functionFieldTensorProductMap` sends `a ⊗ c` to `π^* a · c`. -/
+/-- {name}`TauCeti.AlgebraicGeometry.functionFieldTensorProductMap` sends $`a \otimes c` to
+$`\pi^* a \cdot c`. -/
 @[simp]
 theorem functionFieldTensorProductMap_tmul [IsDominant π] (a : X.functionField) (c : K') :
     functionFieldTensorProductMap hX (a ⊗ₜ c) =
@@ -94,11 +101,12 @@ theorem functionFieldTensorProductMap_tmul [IsDominant π] (a : X.functionField)
   simp [functionFieldTensorProductMap]
 
 include hX in
-/-- **The function field of a base change along a field extension.** Let `X' = X ×_K Spec K'`
-be the base change of an integral scheme `X` along a field extension `K'/K`, with `X'` integral.
-Then `K(X')` is the fraction field of `K(X) ⊗[K] K'`, for any algebra structure acting by
-`a ⊗ c ↦ π^* a · c` (such as `TauCeti.AlgebraicGeometry.functionFieldTensorProductMap`). The
-extension `K'/K` need not be algebraic. -/
+/-- *The function field of a base change along a field extension.* Let
+$`X' = X \times_K \operatorname{Spec} K'` be the base change of an integral scheme {lean}`X` along a
+field extension $`K'/K`, with {lean}`X'` integral. Then $`K(X')` is the fraction field of
+$`K(X) \otimes_{K} K'`, for any algebra structure acting by $`a \otimes c \mapsto \pi^* a \cdot c`
+(such as {name}`TauCeti.AlgebraicGeometry.functionFieldTensorProductMap`). The extension $`K'/K`
+need not be algebraic. -/
 theorem isFractionRing_functionField_tensorProduct_of_isPullback [IsDominant π]
     [Algebra (X.functionField ⊗[K] K') X'.functionField]
     (h : ∀ (a : X.functionField) (c : K'), algebraMap _ X'.functionField (a ⊗ₜ[K] c) =

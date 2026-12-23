@@ -9,19 +9,23 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Finite
 public import TauCeti.AlgebraicGeometry.RationalPoint.Affine
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the rational points of a finite scheme over a field
 
-Let `f : X ⟶ Spec K` be a finite morphism to the spectrum of a field. Then `X` is affine and its
-coordinate ring is a finite-dimensional `K`-algebra. The rational points of `X` are the characters
-of this algebra (`AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom`), and distinct characters are
-linearly independent, so there are finitely many of them.
+Let $`f : X \longrightarrow \operatorname{Spec} K` be a finite morphism to the spectrum of a field.
+Then $`X` is affine and its coordinate ring is a finite-dimensional $`K`-algebra. The rational
+points of $`X` are the characters of this algebra
+({name}`AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom`), and distinct characters are linearly
+independent, so there are finitely many of them.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.finite_points_of_isFinite`: a scheme finite over a field has
-  finitely many rational points.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finite_points_of_isFinite`: a scheme finite over a field
+  has finitely many rational points.
 -/
 
 public section
@@ -34,9 +38,9 @@ namespace AlgebraicGeometry
 
 variable {X : Scheme.{u}}
 
-/-- **A finite scheme over a field has finitely many rational points.** For a finite morphism
-`f : X ⟶ Spec K` to the spectrum of a field, there are finitely many `K`-points of `X` over
-`Spec K`. -/
+/-- *A finite scheme over a field has finitely many rational points.* For a finite morphism
+$`f : X \longrightarrow \operatorname{Spec} K` to the spectrum of a field, there are finitely many
+{lean}`K`-points of {lean}`X` over $`\operatorname{Spec} K`. -/
 theorem Scheme.Hom.finite_points_of_isFinite {K : Type u} [Field K] (f : X ⟶ Spec (.of K))
     [IsFinite f] : Finite (𝟙_ (Over (Spec (.of K))) ⟶ Over.mk f) := by
   have : IsAffine X := isAffine_of_isAffineHom f

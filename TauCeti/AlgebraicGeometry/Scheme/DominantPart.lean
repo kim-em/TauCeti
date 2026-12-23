@@ -8,13 +8,15 @@ module
 public import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 public import TauCeti.AlgebraicGeometry.Morphisms.NoetherianAlteration
 
+set_option doc.verso true
+
 /-!
 # The maximally dominating part of a scheme over a base
 
-For a morphism `f : X ⟶ S`, its maximally dominating part is the reduced closed subscheme
-on the closure of the inverse image of the component-generic points of `S`. If `X` is
-locally noetherian, its structure map is maximally dominating. Every map over `S` from a
-reduced maximally dominating scheme factors uniquely through this closed subscheme.
+For a morphism $`f : X \longrightarrow S`, its maximally dominating part is the reduced closed
+subscheme on the closure of the inverse image of the component-generic points of $`S`. If $`X` is
+locally noetherian, its structure map is maximally dominating. Every map over $`S` from a reduced
+maximally dominating scheme factors uniquely through this closed subscheme.
 
 This construction discards vertical components of ordinary fibre products, as needed for
 fibre products in the alteration category. It does not impose generic finiteness: for
@@ -22,8 +24,8 @@ example, the maximally dominating part of the affine line over a field is the wh
 
 ## References
 
-* F. Orgogozo, *Topologies adaptées à l'uniformisation locale*, Exposé II,
-  Proposition 1.2.5, in *Travaux de Gabber*, Astérisque **363–364** (2014).
+* F. Orgogozo, _Topologies adaptées à l'uniformisation locale_, Exposé II,
+  Proposition 1.2.5, in _Travaux de Gabber_, Astérisque *363–364* (2014).
 -/
 
 public section
@@ -36,7 +38,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {X Y Z S : Scheme.{u}}
 
-/-- The ideal of the reduced closure of the generic fibre of `f`. -/
+/-- The ideal of the reduced closure of the generic fibre of {lean}`f`. -/
 noncomputable def dominantPartIdeal (f : X ⟶ S) : X.IdealSheafData :=
   IdealSheafData.vanishingIdeal (.closure (f ⁻¹' genericPoints S))
 
@@ -109,7 +111,7 @@ lemma isMaximallyDominating_dominantPartHom (f : X ⟶ S) [IsLocallyNoetherian X
     isDominant_iff, DenseRange, range_pullback_fst_fromGenericPointScheme]
   exact f.dense_preimage_genericPoints_dominantPartHom
 
-/-- A map over `S` from a maximally dominating scheme has image in the closure of the generic
+/-- A map over {lean}`S` from a maximally dominating scheme has image in the closure of the generic
 fibre. This topological containment does not require the source to be reduced. -/
 lemma range_subset_closure_preimage_genericPoints (f : X ⟶ S) (g : Y ⟶ X)
     (hg : (g ≫ f).IsMaximallyDominating) :

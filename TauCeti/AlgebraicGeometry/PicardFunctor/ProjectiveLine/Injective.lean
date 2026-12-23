@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ProjectiveLine.Basic
 public import TauCeti.AlgebraicGeometry.PicardFunctor.SheafPoints
 
+set_option doc.verso true
+
 /-!
 # Distinguishing the twists on the projective line
 

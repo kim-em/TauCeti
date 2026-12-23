@@ -8,74 +8,90 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ComponentTorsor.Basic
 
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period and the index of a curve
 
-Let `f : X ⟶ S` be a smooth proper geometrically connected family of curves, for instance a
-smooth projective geometrically connected curve `X` over a field `k` with `S = Spec k`, possibly
-without a rational point. Two numerical invariants measure how far `X` is from having a rational
-point.
+Let $`f : X \longrightarrow S` be a smooth proper geometrically connected family of curves, for
+instance a smooth projective geometrically connected curve $`X` over a field $`k` with
+$`S = \operatorname{Spec} k`, possibly without a rational point. Two numerical invariants measure
+how far $`X` is from having a rational point.
 
-* The **period** of `X` (`curvePeriod f`) is the gcd of the degrees of the `S`-rational divisor
-  classes: the degrees `d` for which the degree-`d` component `Picᵈ_{X/S}` of the relative Picard
-  fppf sheaf has a section over `S`. These degrees form a subgroup of `ℤ` (`curvePeriodSubgroup f`)
-  since degrees add, and the period is its index.
-* The **index** of `X` (`curveIndex f`) is the gcd of the degrees of the `S`-rational divisors,
-  here the relative effective Cartier divisors on `X` over `S`. It is the index of the subgroup of
-  `ℤ` they generate (`curveIndexSubgroup f`). Over a field these are the effective Cartier
-  divisors on `X`, and every divisor is a difference of two of them, so this is the gcd of the
-  degrees of all rational divisors.
+* The *period* of $`X` ($`\operatorname{curvePeriod}(f)`) is the gcd of the degrees of the
+  $`S`-rational divisor classes: the degrees $`d` for which the degree-$`d` component
+  $`\operatorname{Pic}^d_{X/S}` of the relative Picard fppf sheaf has a section over $`S`. These
+  degrees form a subgroup of $`\mathbb{Z}` ($`\operatorname{curvePeriodSubgroup}(f)`) since degrees
+  add, and the period is its index.
+* The *index* of $`X` ($`\operatorname{curveIndex}(f)`) is the gcd of the degrees of the
+  $`S`-rational divisors, here the relative effective Cartier divisors on $`X` over $`S`. It is the
+  index of the subgroup of $`\mathbb{Z}` they generate
+  ({forward}`AlgebraicGeometry.curveIndexSubgroup` of $`f`). Over a field these are the effective
+  Cartier divisors on $`X`, and every divisor is a difference of two of them, so this is the gcd of
+  the degrees of all rational divisors.
 
-A divisor of degree `d` has a class of degree `d`, so **the period divides the index**
-(`curvePeriod_dvd_curveIndex`); both are `1` when `f` has a section. Over a field `k`, the
-class of a line bundle on `X` itself is a `k`-rational divisor class of the same degree, so the
-period also divides the degree of every line bundle on `X` (`curvePeriod_dvd_eulerDegree`). The
-period can be strictly smaller than the index, since a rational divisor class need not be the
+A divisor of degree $`d` has a class of degree $`d`, so *the period divides the index*
+({forward (full := TauCeti.AlgebraicGeometry.curvePeriod_dvd_curveIndex)}`curvePeriod_dvd_curveIndex`);
+both are $`1` when $`f` has a section. Over a field $`k`, the class of a line bundle on $`X` itself
+is a $`k`-rational divisor class of the same degree, so the period also divides the degree of every
+line bundle on $`X`
+({forward (full := TauCeti.AlgebraicGeometry.curvePeriod_dvd_eulerDegree)}`curvePeriod_dvd_eulerDegree`).
+The period can be strictly smaller than the index, since a rational divisor class need not be the
 class of a rational divisor (Poonen–Stoll, Section 8).
 
-The period governs the torsors `Picᵈ_{X/S}` under `Pic⁰_{X/S}` (`isTorsor_picardComponent`): when
-these components are representable, `picardComponent f d` has a section over `S` exactly when the
-period divides `d` (`exists_section_picardComponent_iff`), equivalently when its class in
-`Sheaf.NonabelianH1` is trivial (`mk_toTorsor_picardComponent_eq_one_iff`). When every component
-is representable, the class of `Picⁿ_{X/S}` is the `n`-th power of the class of `Pic¹_{X/S}`
-under the contracted product (`mk_toTorsor_picardComponent_one_pow`), so **the class of
-`Pic¹_{X/S}` has order the period** (`orderOf_mk_toTorsor_picardComponent_one`), which divides the
-index.
+The period governs the torsors $`\operatorname{Pic}^d_{X/S}` under $`\operatorname{Pic}^0_{X/S}`
+({name (full := TauCeti.AlgebraicGeometry.isTorsor_picardComponent)}`isTorsor_picardComponent`):
+when these components are representable, $`\operatorname{picardComponent}(f, d)` has a section over
+$`S` exactly when the period divides $`d`
+({forward (full := TauCeti.AlgebraicGeometry.exists_section_picardComponent_iff)}`exists_section_picardComponent_iff`),
+equivalently when its class in
+{name (full := CategoryTheory.Sheaf.NonabelianH1)}`Sheaf.NonabelianH1` is trivial
+({forward (full := TauCeti.AlgebraicGeometry.mk_toTorsor_picardComponent_eq_one_iff)}`mk_toTorsor_picardComponent_eq_one_iff`).
+When every component is representable, the class of $`\operatorname{Pic}^n_{X/S}` is the $`n`-th
+power of the class of $`\operatorname{Pic}^1_{X/S}` under the contracted product
+({forward (full := TauCeti.AlgebraicGeometry.mk_toTorsor_picardComponent_one_pow)}`mk_toTorsor_picardComponent_one_pow`),
+so *the class of $`\operatorname{Pic}^1_{X/S}` has order the period*
+({forward (full := TauCeti.AlgebraicGeometry.orderOf_mk_toTorsor_picardComponent_one)}`orderOf_mk_toTorsor_picardComponent_one`),
+which divides the index.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.curvePeriodSubgroup`, `TauCeti.AlgebraicGeometry.curvePeriod`: the
-  degrees of `S`-rational divisor classes, and their gcd;
-* `TauCeti.AlgebraicGeometry.curvePeriod_dvd_iff`: the period divides `d` exactly when
-  `Picᵈ_{X/S}` has a section over `S`;
-* `TauCeti.AlgebraicGeometry.curveIndexSubgroup`, `TauCeti.AlgebraicGeometry.curveIndex`: the
-  subgroup generated by the degrees of `S`-rational effective divisors, and their gcd;
-* `TauCeti.AlgebraicGeometry.curveIndex_dvd_iff`: the index divides `d` exactly when `d` lies in
-  the subgroup generated by these degrees;
-* `TauCeti.AlgebraicGeometry.curveIndex_dvd_finrank_of_isEffectiveCartier`,
-  `TauCeti.AlgebraicGeometry.dvd_curveIndex_iff_forall_isEffectiveCartier`: over a field, compute
-  the index using effective Cartier divisors on `X` itself;
-* `TauCeti.AlgebraicGeometry.curvePeriod_dvd_curveIndex`: the period divides the index;
-* `TauCeti.AlgebraicGeometry.curveIndex_eq_one_of_comp_eq_id`,
-  `TauCeti.AlgebraicGeometry.curvePeriod_eq_one_of_comp_eq_id`: both are `1` when `f` has a
-  section;
-* `TauCeti.AlgebraicGeometry.eulerDegree_mem_curvePeriodSubgroup`,
-  `TauCeti.AlgebraicGeometry.curvePeriod_dvd_eulerDegree`: over a field, the degree of a line
-  bundle on `X` is the degree of a rational divisor class, so the period divides it;
-* `TauCeti.AlgebraicGeometry.exists_section_picardComponent_iff`,
-  `TauCeti.AlgebraicGeometry.mk_toTorsor_picardComponent_eq_one_iff`: `Picᵈ_{X/S}` has a section,
-  equivalently is the trivial torsor, exactly when the period divides `d`;
-* `TauCeti.AlgebraicGeometry.mk_toTorsor_picardComponent_one_pow`: the class of `Picⁿ_{X/S}` is
-  the `n`-th power of the class of `Pic¹_{X/S}`;
-* `TauCeti.AlgebraicGeometry.orderOf_mk_toTorsor_picardComponent_one`: the class of `Pic¹_{X/S}`
-  has order the period.
+* {forward}`TauCeti.AlgebraicGeometry.curvePeriodSubgroup`,
+  {forward}`TauCeti.AlgebraicGeometry.curvePeriod`: the degrees of $`S`-rational divisor classes,
+  and their gcd;
+* {forward}`TauCeti.AlgebraicGeometry.curvePeriod_dvd_iff`: the period divides $`d` exactly when
+  $`\operatorname{Pic}^d_{X/S}` has a section over $`S`;
+* {forward}`TauCeti.AlgebraicGeometry.curveIndexSubgroup`,
+  {forward}`TauCeti.AlgebraicGeometry.curveIndex`: the subgroup generated by the degrees of
+  $`S`-rational effective divisors, and their gcd;
+* {forward}`TauCeti.AlgebraicGeometry.curveIndex_dvd_iff`: the index divides $`d` exactly when $`d`
+  lies in the subgroup generated by these degrees;
+* {forward}`TauCeti.AlgebraicGeometry.curveIndex_dvd_finrank_of_isEffectiveCartier`,
+  {forward}`TauCeti.AlgebraicGeometry.dvd_curveIndex_iff_forall_isEffectiveCartier`: over a field,
+  compute the index using effective Cartier divisors on $`X` itself;
+* {forward}`TauCeti.AlgebraicGeometry.curvePeriod_dvd_curveIndex`: the period divides the index;
+* {forward}`TauCeti.AlgebraicGeometry.curveIndex_eq_one_of_comp_eq_id`,
+  {forward}`TauCeti.AlgebraicGeometry.curvePeriod_eq_one_of_comp_eq_id`: both are $`1` when $`f` has
+  a section;
+* {forward}`TauCeti.AlgebraicGeometry.eulerDegree_mem_curvePeriodSubgroup`,
+  {forward}`TauCeti.AlgebraicGeometry.curvePeriod_dvd_eulerDegree`: over a field, the degree of a
+  line bundle on $`X` is the degree of a rational divisor class, so the period divides it;
+* {forward}`TauCeti.AlgebraicGeometry.exists_section_picardComponent_iff`,
+  {forward}`TauCeti.AlgebraicGeometry.mk_toTorsor_picardComponent_eq_one_iff`:
+  $`\operatorname{Pic}^d_{X/S}` has a section, equivalently is the trivial torsor, exactly when the
+  period divides $`d`;
+* {forward}`TauCeti.AlgebraicGeometry.mk_toTorsor_picardComponent_one_pow`: the class of
+  $`\operatorname{Pic}^n_{X/S}` is the $`n`-th power of the class of $`\operatorname{Pic}^1_{X/S}`;
+* {forward}`TauCeti.AlgebraicGeometry.orderOf_mk_toTorsor_picardComponent_one`: the class of
+  $`\operatorname{Pic}^1_{X/S}` has order the period.
 
 ## References
 
-* B. Poonen, M. Stoll, *The Cassels–Tate pairing on polarized abelian varieties*, Ann. of Math.
+* B. Poonen, M. Stoll, _The Cassels–Tate pairing on polarized abelian varieties_, Ann. of Math.
   150 (1999), Sections 2 and 8.
-* J. S. Milne, *Abelian varieties*, Part III, Remark 1.11.
+* J. S. Milne, _Abelian varieties_, Part III, Remark 1.11.
 -/
 
 public section
@@ -96,29 +112,29 @@ section Index
 
 variable [IsProper f] [RelativeDimensionLE 1 f]
 
-/-- The **subgroup generated by the degrees of the `S`-rational effective divisors** of a proper
-family of curves `f : X ⟶ S`: the subgroup of `ℤ` generated by the degrees `d` for which `X` has a
-relative effective Cartier divisor of degree `d` over `S`. -/
+/-- The *subgroup generated by the degrees of the {lean}`S`-rational effective divisors* of a proper
+family of curves $`f : X \longrightarrow S`: the subgroup of $`\mathbb{Z}` generated by the degrees
+$`d` for which {lean}`X` has a relative effective Cartier divisor of degree $`d` over {lean}`S`. -/
 def curveIndexSubgroup : AddSubgroup ℤ :=
   AddSubgroup.closure (Nat.cast ''
     {d : ℕ | ((relativeEffectiveCartierDegreeSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty})
 
-/-- The index subgroup is the subgroup of `ℤ` generated by the degrees of the relative effective
-Cartier divisors on `X` over `S`. -/
+/-- The index subgroup is the subgroup of $`\mathbb{Z}` generated by the degrees of the relative
+effective Cartier divisors on {lean}`X` over {lean}`S`. -/
 theorem curveIndexSubgroup_def :
     curveIndexSubgroup f = AddSubgroup.closure (Nat.cast '' {d : ℕ |
       ((relativeEffectiveCartierDegreeSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty}) :=
   (rfl)
 
-/-- The degree of a relative effective Cartier divisor on `X` over `S` lies in
-`curveIndexSubgroup f`. -/
+/-- The degree of a relative effective Cartier divisor on {lean}`X` over {lean}`S` lies in
+{lean}`curveIndexSubgroup f`. -/
 theorem natCast_mem_curveIndexSubgroup {d : ℕ}
     (h : ((relativeEffectiveCartierDegreeSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty) :
     (d : ℤ) ∈ curveIndexSubgroup f :=
   AddSubgroup.subset_closure ⟨d, h, rfl⟩
 
-/-- The index subgroup is contained in `H` exactly when `H` contains the degree of every
-relative effective Cartier divisor on `X` over `S`. -/
+/-- The index subgroup is contained in {lean}`H` exactly when {lean}`H` contains the degree of every
+relative effective Cartier divisor on {lean}`X` over {lean}`S`. -/
 theorem curveIndexSubgroup_le_iff {H : AddSubgroup ℤ} :
     curveIndexSubgroup f ≤ H ↔ ∀ d : ℕ,
       ((relativeEffectiveCartierDegreeSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty →
@@ -126,33 +142,35 @@ theorem curveIndexSubgroup_le_iff {H : AddSubgroup ℤ} :
   rw [curveIndexSubgroup, AddSubgroup.closure_le, Set.image_subset_iff]
   rfl
 
-/-- The **index** of a proper family of curves `f : X ⟶ S`: the gcd of the degrees of its
-`S`-rational effective divisors, the relative effective Cartier divisors on `X` over `S`, defined
-as the index of the subgroup `curveIndexSubgroup f` of `ℤ` they generate. It is `0` when `X` has
-no such divisor of positive degree. -/
+/-- The *index* of a proper family of curves $`f : X \longrightarrow S`: the gcd of the degrees of
+its {lean}`S`-rational effective divisors, the relative effective Cartier divisors on {lean}`X` over
+{lean}`S`, defined as the index of the subgroup {lean}`curveIndexSubgroup f` of $`\mathbb{Z}` they
+generate. It is $`0` when {lean}`X` has no such divisor of positive degree. -/
 def curveIndex : ℕ :=
   (curveIndexSubgroup f).index
 
-/-- The index is the index of `curveIndexSubgroup f` in `ℤ`. -/
+/-- The index is the index of {lean}`curveIndexSubgroup f` in $`\mathbb{Z}`. -/
 theorem curveIndex_def : curveIndex f = (curveIndexSubgroup f).index :=
   (rfl)
 
-/-- **The index divides exactly the elements of the index subgroup**: it divides `d` if and only
-if `d` lies in the subgroup generated by the degrees of the `S`-rational effective divisors. -/
+/-- *The index divides exactly the elements of the index subgroup*: it divides {lean}`d` if and only
+if {lean}`d` lies in the subgroup generated by the degrees of the {lean}`S`-rational effective
+divisors. -/
 theorem curveIndex_dvd_iff {d : ℤ} :
     (curveIndex f : ℤ) ∣ d ↔ d ∈ curveIndexSubgroup f := by
   rw [curveIndex]
   simpa only [smul_eq_mul, mul_one] using
     (AddSubgroup.zsmul_mem_iff_index_dvd _ Int.zmultiples_one d).symm
 
-/-- The index divides the degree of every relative effective Cartier divisor on `X` over `S`. -/
+/-- The index divides the degree of every relative effective Cartier divisor on {lean}`X` over
+{lean}`S`. -/
 theorem curveIndex_dvd {d : ℕ}
     (h : ((relativeEffectiveCartierDegreeSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty) :
     curveIndex f ∣ d :=
   Int.natCast_dvd_natCast.mp ((curveIndex_dvd_iff f).2 (natCast_mem_curveIndexSubgroup f h))
 
 /-- A natural number divides the index exactly when it divides the degree of every relative
-effective Cartier divisor on `X` over `S`. -/
+effective Cartier divisor on {lean}`X` over {lean}`S`. -/
 theorem dvd_curveIndex_iff {n : ℕ} :
     n ∣ curveIndex f ↔ ∀ d : ℕ,
       ((relativeEffectiveCartierDegreeSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty →
@@ -173,36 +191,37 @@ section Period
 
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
 
-/-- The **degrees of the `S`-rational divisor classes** of a smooth proper geometrically connected
-family of curves `f : X ⟶ S`: the integers `d` for which the degree-`d` component `Picᵈ_{X/S}` of
-the relative Picard fppf sheaf has a section over `S`. They form a subgroup of `ℤ`, since degrees
-add. -/
+/-- The *degrees of the {lean}`S`-rational divisor classes* of a smooth proper geometrically
+connected family of curves $`f : X \longrightarrow S`: the integers $`d` for which the degree-$`d`
+component $`\operatorname{Pic}^d_{X/S}` of the relative Picard fppf sheaf has a section over
+{lean}`S`. They form a subgroup of $`\mathbb{Z}`, since degrees add. -/
 def curvePeriodSubgroup : AddSubgroup ℤ where
   carrier := {d | ((relativePicardDegreeFppfSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty}
   zero_mem' := ⟨0, zero_mem_relativePicardDegreeFppfSubfunctor_obj f _⟩
   add_mem' := fun ⟨_, hσ⟩ ⟨_, hτ⟩ ↦ ⟨_, add_mem_relativePicardDegreeFppfSubfunctor_obj f hσ hτ⟩
   neg_mem' := fun ⟨_, hσ⟩ ↦ ⟨_, neg_mem_relativePicardDegreeFppfSubfunctor_obj f hσ⟩
 
-/-- An integer `d` is the degree of an `S`-rational divisor class exactly when `Picᵈ_{X/S}` has a
-section over `S`. -/
+/-- An integer {lean}`d` is the degree of an {lean}`S`-rational divisor class exactly when
+$`\operatorname{Pic}^d_{X/S}` has a section over {lean}`S`. -/
 @[simp]
 theorem mem_curvePeriodSubgroup_iff {d : ℤ} :
     d ∈ curvePeriodSubgroup f ↔
       ((relativePicardDegreeFppfSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty :=
   Iff.rfl
 
-/-- The **period** of a smooth proper geometrically connected family of curves `f : X ⟶ S`: the
-gcd of the degrees of its `S`-rational divisor classes, defined as the index of the subgroup
-`curvePeriodSubgroup f` of `ℤ` they form. It is `0` when the only such degree is `0`. -/
+/-- The *period* of a smooth proper geometrically connected family of curves
+$`f : X \longrightarrow S`: the gcd of the degrees of its {lean}`S`-rational divisor classes,
+defined as the index of the subgroup {lean}`curvePeriodSubgroup f` of $`\mathbb{Z}` they form. It is
+$`0` when the only such degree is $`0`. -/
 def curvePeriod : ℕ :=
   (curvePeriodSubgroup f).index
 
-/-- The period is the index of `curvePeriodSubgroup f` in `ℤ`. -/
+/-- The period is the index of {lean}`curvePeriodSubgroup f` in $`\mathbb{Z}`. -/
 theorem curvePeriod_def : curvePeriod f = (curvePeriodSubgroup f).index :=
   (rfl)
 
-/-- **The period divides exactly the degrees of the `S`-rational divisor classes**: it divides `d`
-if and only if `Picᵈ_{X/S}` has a section over `S`. -/
+/-- *The period divides exactly the degrees of the {lean}`S`-rational divisor classes*: it divides
+{lean}`d` if and only if $`\operatorname{Pic}^d_{X/S}` has a section over {lean}`S`. -/
 theorem curvePeriod_dvd_iff {d : ℤ} :
     (curvePeriod f : ℤ) ∣ d ↔
       ((relativePicardDegreeFppfSubfunctor f d).obj (op (Over.mk (𝟙 S)))).Nonempty := by
@@ -210,29 +229,30 @@ theorem curvePeriod_dvd_iff {d : ℤ} :
   simpa only [smul_eq_mul, mul_one] using
     (AddSubgroup.zsmul_mem_iff_index_dvd _ Int.zmultiples_one d).symm
 
-/-- **The class of a divisor has its degree**: the degrees of `S`-rational effective divisors are
-degrees of `S`-rational divisor classes. -/
+/-- *The class of a divisor has its degree*: the degrees of {lean}`S`-rational effective divisors
+are degrees of {lean}`S`-rational divisor classes. -/
 theorem curveIndexSubgroup_le_curvePeriodSubgroup :
     curveIndexSubgroup f ≤ curvePeriodSubgroup f := by
   rw [curveIndexSubgroup_le_iff]
   rintro d ⟨D, hD⟩
   exact ⟨_, relativePicardToFppfSheaf_app_mem_relativePicardDegreeFppfSubfunctor_of_mem f hD⟩
 
-/-- **The period divides the index** (Poonen–Stoll, Section 8): the gcd of the degrees of the
-`S`-rational divisor classes divides the gcd of the degrees of the `S`-rational divisors. -/
+/-- *The period divides the index* (Poonen–Stoll, Section 8): the gcd of the degrees of the
+{lean}`S`-rational divisor classes divides the gcd of the degrees of the {lean}`S`-rational
+divisors. -/
 theorem curvePeriod_dvd_curveIndex : curvePeriod f ∣ curveIndex f :=
   AddSubgroup.index_dvd_of_le (curveIndexSubgroup_le_curvePeriodSubgroup f)
 
 omit [GeometricallyConnected f] in
-/-- A family of curves with a section `x₀` has index `1`: the section is a relative effective
+/-- A family of curves with a section {lean}`x₀` has index $`1`: the section is a relative effective
 Cartier divisor of degree one. -/
 theorem curveIndex_eq_one_of_comp_eq_id (x₀ : S ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 S) :
     curveIndex f = 1 :=
   Nat.dvd_one.mp (curveIndex_dvd f ⟨_,
     (relativeEffectiveCartierDegreeOneSection f x₀ hx₀ (op (Over.mk (𝟙 S)))).property⟩)
 
-/-- A family of curves with a section has period `1`, so that every `Picᵈ_{X/S}` has a section
-over `S`. -/
+/-- A family of curves with a section has period $`1`, so that every $`\operatorname{Pic}^d_{X/S}`
+has a section over {lean}`S`. -/
 theorem curvePeriod_eq_one_of_comp_eq_id (x₀ : S ⟶ X) (hx₀ : x₀ ≫ f = 𝟙 S) :
     curvePeriod f = 1 :=
   Nat.dvd_one.mp (curveIndex_eq_one_of_comp_eq_id f x₀ hx₀ ▸ curvePeriod_dvd_curveIndex f)
@@ -247,14 +267,14 @@ section Index
 
 variable (f₀ : X ⟶ Spec (.of k)) [IsProper f₀] [RelativeDimensionLE 1 f₀]
 
-/-- Over a field, the index divides the degree of every effective Cartier divisor on `X`. -/
+/-- Over a field, the index divides the degree of every effective Cartier divisor on {lean}`X`. -/
 theorem curveIndex_dvd_finrank_of_isEffectiveCartier {I : X.IdealSheafData}
     (hI : I.IsEffectiveCartier) : curveIndex f₀ ∣ (I.subschemeι ≫ f₀).finrank default :=
   curveIndex_dvd f₀ ((nonempty_relativeEffectiveCartierDegreeSubfunctor_obj_id_iff f₀).2
     ⟨I, hI, rfl⟩)
 
 /-- Over a field, a natural number divides the index exactly when it divides the degree of
-every effective Cartier divisor on `X` itself. -/
+every effective Cartier divisor on {lean}`X` itself. -/
 theorem dvd_curveIndex_iff_forall_isEffectiveCartier {n : ℕ} :
     n ∣ curveIndex f₀ ↔ ∀ I : X.IdealSheafData, I.IsEffectiveCartier →
       n ∣ (I.subschemeι ≫ f₀).finrank default := by
@@ -267,16 +287,16 @@ end Index
 variable [X.Over (Spec (.of k))] [IsProper (X ↘ Spec (.of k))]
   [SmoothOfRelativeDimension 1 (X ↘ Spec (.of k))] [GeometricallyConnected (X ↘ Spec (.of k))]
 
-/-- **Line bundles give rational divisor classes of their degree**: for a smooth proper
-geometrically connected curve `X` over `k`, the degree of every line bundle on `X` is the degree
-of a `k`-rational divisor class, namely its class in `Pic_{X/k}(k)`. -/
+/-- *Line bundles give rational divisor classes of their degree*: for a smooth proper geometrically
+connected curve {lean}`X` over {lean}`k`, the degree of every line bundle on {lean}`X` is the degree
+of a {lean}`k`-rational divisor class, namely its class in $`\operatorname{Pic}_{X/k}(k)`. -/
 theorem eulerDegree_mem_curvePeriodSubgroup (a : LineBundleClass X) :
     a.eulerDegree k ∈ curvePeriodSubgroup (X ↘ Spec (.of k)) :=
   (mem_curvePeriodSubgroup_iff _).2
     ⟨_, (picardSheafPoints.ofLineBundleClass_mem_relativePicardDegreeFppfSubfunctor_iff a).2 rfl⟩
 
-/-- **The period divides the degree of every line bundle** on a smooth proper geometrically
-connected curve over `k`. -/
+/-- *The period divides the degree of every line bundle* on a smooth proper geometrically
+connected curve over {lean}`k`. -/
 theorem curvePeriod_dvd_eulerDegree (a : LineBundleClass X) :
     (curvePeriod (X ↘ Spec (.of k)) : ℤ) ∣ a.eulerDegree k :=
   (curvePeriod_dvd_iff _).2
@@ -289,8 +309,9 @@ section Torsor
 variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
   (d : ℤ) [HasPicardComponent f d]
 
-/-- **`Picᵈ_{X/S}` has a section exactly when the period divides `d`** (Poonen–Stoll, Section 2):
-the sections of `picardComponent f d` over `S` are the `S`-rational divisor classes of degree `d`.
+/-- *$`\operatorname{Pic}^d_{X/S}` has a section exactly when the period divides {lean}`d`*
+(Poonen–Stoll, Section 2): the sections of {lean}`picardComponent f d` over {lean}`S` are the
+{lean}`S`-rational divisor classes of degree {lean}`d`.
 -/
 theorem exists_section_picardComponent_iff :
     (∃ s : S ⟶ (picardComponent f d).left, s ≫ (picardComponent f d).hom = 𝟙 S) ↔
@@ -303,9 +324,9 @@ theorem exists_section_picardComponent_iff :
     exact ⟨((picardComponentRepresentableBy f d).homEquiv.symm ⟨σ, hσ⟩).left,
       Over.w ((picardComponentRepresentableBy f d).homEquiv.symm ⟨σ, hσ⟩)⟩
 
-/-- **`Picᵈ_{X/S}` is the trivial `Pic⁰_{X/S}`-torsor exactly when the period divides `d`**: the
-class of the torsor `picardComponent f d` in `Sheaf.NonabelianH1` is trivial if and only if the
-period of `f` divides `d`. -/
+/-- *$`\operatorname{Pic}^d_{X/S}` is the trivial $`\operatorname{Pic}^0_{X/S}`-torsor exactly when
+the period divides {lean}`d`*: the class of the torsor {lean}`picardComponent f d` in
+{name}`Sheaf.NonabelianH1` is trivial if and only if the period of {lean}`f` divides {lean}`d`. -/
 theorem mk_toTorsor_picardComponent_eq_one_iff [HasPicardComponent f 0] :
     Sheaf.NonabelianH1.mk
         (GrothendieckTopology.IsTorsor.toTorsor.{w} (isTorsor_picardComponent f d)) = 1 ↔
@@ -320,8 +341,9 @@ variable [IsProper f] [SmoothOfRelativeDimension 1 f] [GeometricallyConnected f]
   [∀ d, HasPicardComponent f d] [HasWeakSheafify (Scheme.fppfTopology.over S) (Type (max u w))]
   [(Scheme.fppfTopology.over S).WEqualsLocallyBijective (Type (max u w))]
 
-/-- **The class of `Picⁿ_{X/S}` is the `n`-th power of the class of `Pic¹_{X/S}`** in the
-commutative monoid of `Pic⁰_{X/S}`-torsor classes under the contracted product. -/
+/-- *The class of $`\operatorname{Pic}^n_{X/S}` is the {lean}`n`-th power of the class of
+$`\operatorname{Pic}^1_{X/S}`* in the commutative monoid of $`\operatorname{Pic}^0_{X/S}`-torsor
+classes under the contracted product. -/
 theorem mk_toTorsor_picardComponent_one_pow (n : ℕ) :
     Sheaf.NonabelianH1.mk (GrothendieckTopology.IsTorsor.toTorsor.{w}
         (isTorsor_picardComponent f 1)) ^ n =
@@ -334,10 +356,11 @@ theorem mk_toTorsor_picardComponent_one_pow (n : ℕ) :
   | succ n ih =>
     rw [pow_succ, ih, mk_toTorsor_picardComponent_mul_mk_toTorsor_picardComponent, Nat.cast_succ]
 
-/-- **The class of `Pic¹_{X/S}` has order the period** (Poonen–Stoll, Section 8; Milne, III,
-Remark 1.11): in the commutative monoid of `Pic⁰_{X/S}`-torsor classes under the contracted
-product, the order of the class of `Pic¹_{X/S}` is the period of `f`, the gcd of the degrees of the
-`S`-rational divisor classes. In particular it divides the index (`curvePeriod_dvd_curveIndex`). -/
+/-- *The class of $`\operatorname{Pic}^1_{X/S}` has order the period* (Poonen–Stoll, Section 8;
+Milne, III, Remark 1.11): in the commutative monoid of $`\operatorname{Pic}^0_{X/S}`-torsor classes
+under the contracted product, the order of the class of $`\operatorname{Pic}^1_{X/S}` is the period
+of {lean}`f`, the gcd of the degrees of the {lean}`S`-rational divisor classes. In particular it
+divides the index ({name}`curvePeriod_dvd_curveIndex`). -/
 theorem orderOf_mk_toTorsor_picardComponent_one :
     orderOf (Sheaf.NonabelianH1.mk (GrothendieckTopology.IsTorsor.toTorsor.{w}
       (isTorsor_picardComponent f 1))) = curvePeriod f := by

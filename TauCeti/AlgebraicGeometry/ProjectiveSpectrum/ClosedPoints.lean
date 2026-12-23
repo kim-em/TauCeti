@@ -8,31 +8,37 @@ module
 public import TauCeti.AlgebraicGeometry.AugmentationPoint.ClosedPoints
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.Basic
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.HomogeneousLocalization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed points of projective space
 
-Let `N` be a finite-dimensional vector space over an algebraically closed field `k`, the space
-of linear homogeneous coordinates of `Proj (Sym N)`. Every closed point of `Proj (Sym N)` is
-rational: in positive degrees, its homogeneous prime ideal consists of the polynomials that
-vanish at a nonzero functional `v : N →ₗ[k] k`. For `N = V∨` such a functional is evaluation at
-a nonzero vector of `V`, so the closed points of the projective space of lines in `V` are lines.
+Let $`N` be a finite-dimensional vector space over an algebraically closed field $`k`, the space of
+linear homogeneous coordinates of $`\operatorname{Proj}(\operatorname{Sym} N)`. Every closed point
+of $`\operatorname{Proj}(\operatorname{Sym} N)` is rational: in positive degrees, its homogeneous
+prime ideal consists of the polynomials that vanish at a nonzero functional $`v`, a $`k`-linear map
+from $`N` to $`k`. For $`N = V\lor` such a functional is evaluation at a nonzero vector of $`V`, so
+the closed points of the projective space of lines in $`V` are lines.
 
-The point is read on the standard chart `D₊(φ)` of a linear coordinate `φ` not vanishing at it.
-This chart is the spectrum of a finitely generated `k`-algebra, so by the Nullstellensatz the
-point is the kernel of a `k`-algebra homomorphism `ψ` on it
-(`PrimeSpectrum.exists_kernelPoint_eq_of_isClosed`); the functional is `c ↦ ψ (c / φ)`
-(`AlgHom.chartFunctional`), and `ψ` evaluates every homogeneous fraction `a / φⁿ` as `a` at this
-functional (`AlgHom.apply_awayMk_eq_lift_chartFunctional`).
+The point is read on the standard chart $`D_+(\varphi)` of a linear coordinate $`\varphi` not
+vanishing at it. This chart is the spectrum of a finitely generated $`k`-algebra, so by the
+Nullstellensatz the point is the kernel of a $`k`-algebra homomorphism $`\psi` on it
+({name}`PrimeSpectrum.exists_kernelPoint_eq_of_isClosed`); the functional is
+$`c \mapsto \psi (c / \varphi)` ({name}`AlgHom.chartFunctional`), and $`\psi` evaluates every
+homogeneous fraction $`a / \varphi^n` as $`a` at this functional
+({name}`AlgHom.apply_awayMk_eq_lift_chartFunctional`).
 
 ## Main declarations
 
-* `ProjectiveSpectrum.exists_ne_zero_forall_mem_symmetricAlgebra_iff_of_isClosed`: a closed
-  point of `Proj (Sym N)` is the vanishing locus of a nonzero functional on `N`.
+* {forward}`ProjectiveSpectrum.exists_ne_zero_forall_mem_symmetricAlgebra_iff_of_isClosed`: a closed
+  point of $`\operatorname{Proj}(\operatorname{Sym} N)` is the vanishing locus of a nonzero
+  functional on $`N`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition II.2.6: the closed
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition II.2.6: the closed
   points of the scheme of a variety over an algebraically closed field are its points.
 -/
 
@@ -48,9 +54,10 @@ universe u
 
 variable {k N : Type u} [Field k] [AddCommGroup N] [Module k N]
 
-/-- Over an algebraically closed field, a closed point of the projective spectrum of `Sym N`, for
-`N` finite-dimensional, is cut out by a nonzero functional `v` on `N`: a homogeneous polynomial
-of positive degree lies in its homogeneous prime ideal exactly when it vanishes at `v`. -/
+/-- Over an algebraically closed field, a closed point of the projective spectrum of {lean}`Sym N`,
+for {lean}`N` finite-dimensional, is cut out by a nonzero functional $`v` on {lean}`N`: a
+homogeneous polynomial of positive degree lies in its homogeneous prime ideal exactly when it
+vanishes at $`v`. -/
 theorem exists_ne_zero_forall_mem_symmetricAlgebra_iff_of_isClosed [IsAlgClosed k]
     [Module.Finite k N] (x : Proj (homogeneousSubmodule k N)) (hx : IsClosed {x}) :
     ∃ v : Module.Dual k N, v ≠ 0 ∧ ∀ n > 0, ∀ s ∈ homogeneousSubmodule k N n,

@@ -8,33 +8,38 @@ module
 public import TauCeti.AlgebraicGeometry.RelativeSpec.AffineFunctions
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Affine
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Spec recovers its algebra
 
-For a quasi-coherent commutative algebra `A` on a scheme `X`, with structure morphism
-`p : Spec_X A ⟶ X`, the algebra of regular functions `p_* 𝒪` of the relative spectrum is
-canonically isomorphic to `A`. Above an affine open `U` of `X`, the inverse image of `U` is the
-chart `Spec Γ(A.X, U)`, and the comparison is the usual identification of the global functions
-on this spectrum with `Γ(A.X, U)`. These comparisons are natural in `U`, so they extend uniquely
-from affine opens to an isomorphism of sheaves of rings; it respects the structure maps from
-`𝒪ₓ`, hence is an isomorphism of algebras. It is natural in `A`, which gives the algebra-side
-unit of the correspondence between quasi-coherent algebras and affine schemes over `X`.
+For a quasi-coherent commutative algebra $`A` on a scheme $`X`, with structure morphism
+$`p : \operatorname{Spec}_X A \longrightarrow X`, the algebra of regular functions
+$`p_* \mathcal{O}` of the relative spectrum is canonically isomorphic to $`A`. Above an affine open
+$`U` of $`X`, the inverse image of $`U` is the chart $`\operatorname{Spec} \Gamma(A, U)`, and the
+comparison is the usual identification of the global functions on this spectrum with
+$`\Gamma(A, U)`. These comparisons are natural in $`U`, so they extend uniquely from affine opens to
+an isomorphism of sheaves of rings; it respects the structure maps from $`\mathcal{O}_x`, hence is
+an isomorphism of algebras. It is natural in $`A`, which gives the algebra-side unit of the
+correspondence between quasi-coherent algebras and affine schemes over $`X`.
 
 ## Main declarations
 
-* `CategoryTheory.CommMon.relativeSpecCoverFunctionAlgebraSectionsRingEquiv`: over an affine
-  open, the sections of `p_* 𝒪` are the sections of `A`;
-* `CategoryTheory.CommMon.relativeSpecPushforwardIso`: the isomorphism of algebras
-  `p_* 𝒪 ≅ A`, and its naturality `relativeSpecPushforwardIso_hom_naturality`;
-* `TauCeti.AlgebraicGeometry.relativeSpecUnit`: the natural isomorphism
-  `𝟭 ≅ relativeSpec X ⋙ affineFunctions X`.
+* {forward}`CategoryTheory.CommMon.relativeSpecCoverFunctionAlgebraSectionsRingEquiv`: over an
+  affine open, the sections of $`p_* \mathcal{O}` are the sections of $`A`;
+* {forward}`CategoryTheory.CommMon.relativeSpecPushforwardIso`: the isomorphism of algebras
+  $`p_* \mathcal{O} \cong A`, and its naturality
+  {forward (full := CategoryTheory.CommMon.relativeSpecPushforwardIso_hom_naturality)}`relativeSpecPushforwardIso_hom_naturality`;
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecUnit`: the natural isomorphism
+  $`\mathbb{1} \cong \operatorname{affineFunctions}(X) \circ \operatorname{relativeSpec}(X)`.
 
 ## References
 
 * The Stacks Project, Tag 01LL (relative spectrum) and Tag 01LQ (relative spectrum as a
   functor).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.3.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.3.
 -/
 
 public section
@@ -56,13 +61,13 @@ private lemma relativeSpecToBase_preimage_eq_image_top (U : X.AffineZariskiSite)
     A.relativeSpecToBase ⁻¹ᵁ U.toOpens = A.relativeSpecCover.f U ''ᵁ ⊤ := by
   rw [A.relativeSpecToBase_preimage U, Scheme.Hom.image_top_eq_opensRange]
 
-/-- The chart of the relative spectrum over an affine open `U` lies over `U`. -/
+/-- The chart of the relative spectrum over an affine open {lean}`U` lies over {lean}`U`. -/
 lemma top_le_preimage_relativeSpecToBase (U : X.AffineZariskiSite) :
     ⊤ ≤ A.relativeSpecCover.f U ⁻¹ᵁ (A.relativeSpecToBase ⁻¹ᵁ U.toOpens) := by
   rw [relativeSpecToBase_preimage_eq_image_top A U, Scheme.Hom.preimage_image_eq]
 
-/-- Functions on the inverse image of an affine open `U`, pulled back along the chart
-`Spec Γ(A.X, U)` and read as elements of `Γ(A.X, U)`. -/
+/-- Functions on the inverse image of an affine open {lean}`U`, pulled back along the chart
+$`\operatorname{Spec} \Gamma(A, U)` and read as elements of $`\Gamma(A, U)`. -/
 private def chartSectionsHom (U : X.AffineZariskiSite) :
     Γ(A.relativeSpec, A.relativeSpecToBase ⁻¹ᵁ U.toOpens) ⟶
       A.sectionsPresheaf.obj (op U.toOpens) :=
@@ -84,7 +89,7 @@ private lemma isIso_chartSectionsHom (U : X.AffineZariskiSite) :
   exact IsIso.comp_isIso' this (Iso.isIso_hom _)
 
 /-- The chart comparisons are compatible with restriction between affine opens: the charts are
-glued along the spectra of the restriction maps of `A`. -/
+glued along the spectra of the restriction maps of {lean}`A`. -/
 private lemma chartSectionsHom_naturality {U U' : X.AffineZariskiSite} (i : U ⟶ U') :
     A.relativeSpec.presheaf.map
         (homOfLE (Scheme.Hom.preimage_mono _ ((toOpensFunctor X).map i).le)).op ≫
@@ -98,17 +103,19 @@ private lemma chartSectionsHom_naturality {U U' : X.AffineZariskiSite} (i : U �
   exact (Scheme.Hom.map_appLE_assoc _ _ _ _).trans
     (Scheme.Hom.appLE_ΓSpecIso_hom_naturality _ _ hι.symm _ _)
 
-/-- Sections of the function algebra of `Spec_X A` above an affine open are the sections of `A`.
+/-- Sections of the function algebra of $`\operatorname{Spec}_X A` above an affine open are the
+sections of {lean}`A`.
 
-The isomorphism identifies the inverse image of the affine open `U` with the chart
-`Spec Γ(A.X, U)`, then uses the ordinary identification of the global functions on a spectrum. -/
+The isomorphism identifies the inverse image of the affine open {lean}`U` with the chart
+$`\operatorname{Spec} \Gamma(A, U)`, then uses the ordinary identification of the global functions
+on a spectrum. -/
 def relativeSpecCoverFunctionAlgebraSectionsRingEquiv (U : X.AffineZariskiSite) :
     Γ(A.relativeSpecToBase.pushforwardStructureAlgebra.X, U.val) ≃+* Γ(A.X, U.val) :=
   (A.relativeSpecToBase.pushforwardStructureAlgebraSectionsRingEquiv U.val).trans
     (@asIso _ _ _ _ (chartSectionsHom A U) (isIso_chartSectionsHom A U)).commRingCatIsoToRingEquiv
 
-/-- Over an affine open `U`, the section comparison pulls a function back along the chart
-`Spec Γ(A.X, U)` and evaluates it through `Scheme.ΓSpecIso`. -/
+/-- Over an affine open {lean}`U`, the section comparison pulls a function back along the chart
+$`\operatorname{Spec} \Gamma(A, U)` and evaluates it through {name}`Scheme.ΓSpecIso`. -/
 lemma relativeSpecCoverFunctionAlgebraSectionsRingEquiv_apply (U : X.AffineZariskiSite)
     (x : Γ(A.relativeSpecToBase.pushforwardStructureAlgebra.X, U.val)) :
     A.relativeSpecCoverFunctionAlgebraSectionsRingEquiv U x =
@@ -143,8 +150,9 @@ private lemma pushforwardSectionsPresheafIso_hom_app (U : X.AffineZariskiSite) :
     (K := Opens.grothendieckTopology X) (ℱ' := ⟨_, isSheaf_sectionsPresheaf A⟩)
     (affineSectionsIso A).hom) (op U)
 
-/-- The section comparison respects the structure maps from `𝒪ₓ`: over an affine open `U`, the
-chart composed with the structure morphism is `Spec` of the structure map of `A`. -/
+/-- The section comparison respects the structure maps from $`\mathcal{O}_x`: over an affine open
+$`U`, the chart composed with the structure morphism is {name}`Spec` of the structure map of
+{lean}`A`. -/
 private lemma toSectionsPresheaf_comp_pushforwardSectionsPresheafIso_hom :
     A.relativeSpecToBase.pushforwardStructureAlgebra.toSectionsPresheaf ≫
       (pushforwardSectionsPresheafIso A).hom = A.toSectionsPresheaf := by
@@ -172,16 +180,17 @@ private lemma toSectionsPresheaf_comp_pushforwardSectionsPresheafIso_hom :
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ _) h1).trans
     (h2.trans ((congrArg (· ≫ _) h3).trans (Category.id_comp _))))
 
-/-- The algebra-side unit of relative Spec: the function algebra `p_* 𝒪` of the relative
-spectrum `p : Spec_X A ⟶ X` is isomorphic to `A`. Over each affine open `U`, it is the
-identification of the functions on the chart `Spec Γ(A.X, U)` with `Γ(A.X, U)`
-(`CategoryTheory.CommMon.sectionsAlgHom_relativeSpecPushforwardIso_hom_apply`). -/
+/-- The algebra-side unit of relative Spec: the function algebra $`p_* \mathcal{O}` of the relative
+spectrum $`p : \operatorname{Spec}_X A \longrightarrow X` is isomorphic to {lean}`A`. Over each
+affine open $`U`, it is the identification of the functions on the chart
+$`\operatorname{Spec} \Gamma(A, U)` with $`\Gamma(A, U)`
+({forward}`CategoryTheory.CommMon.sectionsAlgHom_relativeSpecPushforwardIso_hom_apply`). -/
 def relativeSpecPushforwardIso : A.relativeSpecToBase.pushforwardStructureAlgebra ≅ A :=
   CommMon.isoOfSectionsPresheaf (pushforwardSectionsPresheafIso A)
     (toSectionsPresheaf_comp_pushforwardSectionsPresheafIso_hom A)
 
-/-- Over an affine open, the isomorphism `p_* 𝒪 ≅ A` is the section comparison
-`relativeSpecCoverFunctionAlgebraSectionsRingEquiv`. -/
+/-- Over an affine open, the isomorphism $`p_* \mathcal{O} \cong A` is the section comparison
+{name}`relativeSpecCoverFunctionAlgebraSectionsRingEquiv`. -/
 -- Not a simp lemma: `CommMon.sectionsAlgHom_apply` already rewrites its left-hand side.
 lemma sectionsAlgHom_relativeSpecPushforwardIso_hom_apply (U : X.AffineZariskiSite)
     (x : Γ(A.relativeSpecToBase.pushforwardStructureAlgebra.X, U.val)) :
@@ -195,8 +204,9 @@ lemma sectionsAlgHom_relativeSpecPushforwardIso_hom_apply (U : X.AffineZariskiSi
 
 variable {A} {B : CommMon X.Modules} [B.X.IsQuasicoherent]
 
-/-- The isomorphism `p_* 𝒪 ≅ A` is natural in the algebra: pulling back functions along
-`Spec_X B ⟶ Spec_X A` corresponds to the algebra morphism `A ⟶ B`. -/
+/-- The isomorphism $`p_* \mathcal{O} \cong A` is natural in the algebra: pulling back functions
+along $`\operatorname{Spec}_X B \longrightarrow \operatorname{Spec}_X A` corresponds to the algebra
+morphism $`A \longrightarrow B`. -/
 @[reassoc]
 lemma relativeSpecPushforwardIso_hom_naturality (f : A ⟶ B) :
     Scheme.Hom.pushforwardStructureAlgebraMap (CommMon.relativeSpecMap f)
@@ -251,13 +261,14 @@ def relativeSpecUnit (X : Scheme.{u}) :
       apply ObjectProperty.hom_ext
       exact (CommMon.relativeSpecPushforwardIso_hom_naturality f.unop.hom).symm)
 
-/-- The unit on underlying algebras is the isomorphism `p_* 𝒪 ≅ A`. -/
+/-- The unit on underlying algebras is the isomorphism $`p_* \mathcal{O} \cong A`. -/
 @[simp]
 lemma relativeSpecUnit_hom_app_unop_hom {X : Scheme.{u}} (A : (QuasicoherentAlgebra X)ᵒᵖ) :
     ((relativeSpecUnit X).hom.app A).unop.hom = A.unop.obj.relativeSpecPushforwardIso.hom :=
   (rfl)
 
-/-- The inverse unit on underlying algebras is the inverse of the isomorphism `p_* 𝒪 ≅ A`. -/
+/-- The inverse unit on underlying algebras is the inverse of the isomorphism
+$`p_* \mathcal{O} \cong A`. -/
 @[simp]
 lemma relativeSpecUnit_inv_app_unop_hom {X : Scheme.{u}} (A : (QuasicoherentAlgebra X)ᵒᵖ) :
     ((relativeSpecUnit X).inv.app A).unop.hom = A.unop.obj.relativeSpecPushforwardIso.inv :=

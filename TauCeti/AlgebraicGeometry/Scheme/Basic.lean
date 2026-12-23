@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of sets under morphisms of schemes
@@ -15,8 +18,8 @@ morphisms of schemes.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.image_comp`: the image under a composite is the image of the
-  image.
+* {forward}`AlgebraicGeometry.Scheme.Hom.image_comp`: the image under a composite is the image of
+  the image.
 -/
 
 public section

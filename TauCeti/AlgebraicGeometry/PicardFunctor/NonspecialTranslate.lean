@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Curves.Nonspecial.Twist
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Relative
 
+set_option doc.verso true
+
 /-!
 # Ground-field translates of nonspecial field-valued Picard classes
 

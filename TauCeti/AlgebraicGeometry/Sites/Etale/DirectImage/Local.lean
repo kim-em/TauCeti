@@ -9,15 +9,18 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback
 import TauCeti.AlgebraicGeometry.Sites.Etale.DirectImage.BaseChange
 import TauCeti.AlgebraicGeometry.Sites.Etale.Localization
 import TauCeti.CategoryTheory.Sites.CoversTop
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Étale-local preservation of colimits by small étale direct image
 
-For an étale `j`, inverse image along `j` is restriction along postcomposition, so restricting a
-direct image along `j` gives the direct image along the base change of `f`
-(`smallEtalePushforwardCompPullbackIsoOfIsPullback`). Restriction along étale morphisms preserves
-colimits, and being a colimit cocone of sheaves is local
-(`CategoryTheory.GrothendieckTopology.CoversTop.isColimitOfOverPullback`). Thus the colimit
+For an étale $`j`, inverse image along $`j` is restriction along postcomposition, so restricting a
+direct image along $`j` gives the direct image along the base change of $`f`
+({forward_lean (ns := AlgebraicGeometry.Scheme.Hom)}`smallEtalePushforwardCompPullbackIsoOfIsPullback`).
+Restriction along étale morphisms preserves colimits, and being a colimit cocone of sheaves is local
+({name}`CategoryTheory.GrothendieckTopology.CoversTop.isColimitOfOverPullback`). Thus the colimit
 preservation of direct image can be verified after base change to an étale covering family, in
 particular to an open cover of the target. No direct-image adjoints and no colimits in the target
 sheaf category are assumed.

@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.Basic
 public import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
 public import TauCeti.AlgebraicGeometry.IdealSheaf.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Flat base change of scheme-theoretic images
 
@@ -101,11 +103,12 @@ namespace AlgebraicGeometry.Scheme.IdealSheafData
 
 universe u
 
-/-- **Schematic images of ideal sheaves commute with flat base change** when the restriction of
-`f` to the closed subscheme `I.subscheme` is quasi-compact. If `f' : U ⟶ V` is the base change of
-`f : X ⟶ Y` along a flat morphism `iV : V ⟶ Y` and `I.subschemeι ≫ f` is quasi-compact, then
-pulling the schematic image `I.map f` back along `iV` gives the schematic image along `f'` of the
-inverse image `I.comap iU`. -/
+/-- *Schematic images of ideal sheaves commute with flat base change* when the restriction of
+{lean}`f` to the closed subscheme {lean}`I.subscheme` is quasi-compact. If
+$`f' : U \longrightarrow V` is the base change of $`f : X \longrightarrow Y` along a flat morphism
+{lean}`iV : V ⟶ Y` and {lean}`I.subschemeι ≫ f` is quasi-compact, then pulling the schematic image
+{lean}`I.map f` back along {lean}`iV` gives the schematic image along {lean}`f'` of the inverse
+image {lean}`I.comap iU`. -/
 theorem comap_map_of_isPullback_of_flat {X U V Y : Scheme.{u}} (I : X.IdealSheafData)
     {f : X ⟶ Y} {f' : U ⟶ V} {iU : U ⟶ X} (iV : V ⟶ Y) [Flat iV]
     [QuasiCompact (I.subschemeι ≫ f)] (H : IsPullback f' iU iV f) :
@@ -113,9 +116,9 @@ theorem comap_map_of_isPullback_of_flat {X U V Y : Scheme.{u}} (I : X.IdealSheaf
   ((I.subschemeι ≫ f).ker_eq_comap_of_isPullback_of_flat
     (I.isPullback_subschemeMap_comap f H.flip)).symm
 
-/-- Along a flat monomorphism `f`, such as an open immersion or the inclusion of a generic fibre,
-the inverse image of the schematic image of `V(I)` is `I` again, with its full scheme structure,
-provided `V(I) ⟶ Y` is quasi-compact. -/
+/-- Along a flat monomorphism {lean}`f`, such as an open immersion or the inclusion of a generic
+fibre, the inverse image of the schematic image of $`V(I)` is {lean}`I` again, with its full scheme
+structure, provided $`V(I) \longrightarrow Y` is quasi-compact. -/
 @[simp]
 theorem comap_map_of_flat_of_mono {X Y : Scheme.{u}} (I : X.IdealSheafData) (f : X ⟶ Y)
     [Flat f] [Mono f] [QuasiCompact (I.subschemeι ≫ f)] : (I.map f).comap f = I := by

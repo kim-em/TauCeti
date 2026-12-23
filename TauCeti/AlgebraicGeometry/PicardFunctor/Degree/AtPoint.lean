@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.ResidueField
 import TauCeti.AlgebraicGeometry.Morphisms.QuasiSeparated
 import TauCeti.AlgebraicGeometry.Pullback.Over
 
+set_option doc.verso true
+
 /-!
 # Pointwise degree of relative Picard classes
 
@@ -186,7 +188,8 @@ theorem relativePicardFppfSheafDegree_baseChangeIso_hom_app {S' : Scheme.{u}} (g
   exact relativePicardFppfSheafFiberDegree_baseChangeIso_hom_app f g
     (T := T') (T'.unop.left.fromSpecAlgebraicClosure t) σ
 
-/-- Membership in the degree-`d` subfunctor means that the pointwise degree is constantly `d`. -/
+/-- Membership in the degree-{lean}`d` subfunctor means that the pointwise degree is constantly
+{lean}`d`. -/
 theorem mem_relativePicardDegreeFppfSubfunctor_obj_iff_degree_eq {d : ℤ}
     (σ : (relativePicardFppfSheaf f).obj.obj T) :
     σ ∈ (relativePicardDegreeFppfSubfunctor f d).obj T ↔

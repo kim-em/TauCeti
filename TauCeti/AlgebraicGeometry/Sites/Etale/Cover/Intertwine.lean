@@ -8,26 +8,32 @@ module
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Cover.Action
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Cover.Map
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Pullback.Assoc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of covers intertwine the actions on étale cohomology
 
-Let `h ≫ p = p' ≫ g` be a commutative square of schemes, with `p : Y ⟶ X` and `p' : Y' ⟶ X'`,
-and let `a : Y ⟶ Y` and `a' : Y' ⟶ Y'` be endomorphisms over `X` and over `X'` with
-`a' ≫ h = h ≫ a`, that is `h ∘ a' = a ∘ h`. Then the map of covers
-`h^♯ : Hⁿ(Y, p⁻¹ F) →+ Hⁿ(Y', p'⁻¹ g⁻¹ F)` intertwines the actions:
-`a'^♮ ∘ h^♯ = h^♯ ∘ a^♮` (`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverAction_smallEtaleCoverMap`).
+Let $`h \gg p = p' \gg g` be a commutative square of schemes, with $`p : Y \longrightarrow X` and
+$`p' : Y' \longrightarrow X'`, and let $`a : Y \longrightarrow Y` and $`a' : Y' \longrightarrow Y'`
+be endomorphisms over $`X` and over $`X'` with $`a' \gg h = h \gg a`, that is
+$`h \circ a' = a \circ h`. Then the map of covers $`h^\sharp`, an additive map from
+$`H^n(Y, p^{-1} F)` to $`H^n(Y', p'^{-1} g^{-1} F)`, intertwines the actions:
+$`a'^\natural \circ h^\sharp = h^\sharp \circ a^\natural`
+({forward}`AlgebraicGeometry.Scheme.Hom.smallEtaleCoverAction_smallEtaleCoverMap`).
 
-This is the general `CategoryTheory.Sheaf.H.coverAction_coverMap`, with the square comparison
-`φ : a⁻¹ ⋙ h⁻¹ ≅ h⁻¹ ⋙ a'⁻¹` of `a' ≫ h = h ≫ a`. Its compatibility with the coefficient
-isomorphisms of `a^♮`, `a'^♮` and `h^♯`
-(`AlgebraicGeometry.Scheme.Hom.map_smallEtalePullbackOverIso_comp_smallEtalePullbackSquareIso`)
-reduces, after writing every comparison through the diagonal `h ≫ p`, to three instances of the
-associativity of inverse image (`sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app`).
+This is the general {name}`CategoryTheory.Sheaf.H.coverAction_coverMap`, with the square comparison
+$`\varphi : a^{-1} \ggg h^{-1} \cong h^{-1} \ggg a'^{-1}` of $`a' \gg h = h \gg a`. Its
+compatibility with the coefficient isomorphisms of $`a^\natural`, $`a'^\natural` and $`h^\sharp`
+({forward}`AlgebraicGeometry.Scheme.Hom.map_smallEtalePullbackOverIso_comp_smallEtalePullbackSquareIso`)
+reduces, after writing every comparison through the diagonal $`h \gg p`, to three instances of the
+associativity of inverse image
+({name (full := AlgebraicGeometry.Scheme.Hom.sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app)}`sheafPullbackComp'_smallEtaleBaseChangeComp_assoc_app`).
 
 ## References
 
-* A. J. de Jong and M. van der Put, *Étale cohomology of rigid analytic spaces*, Documenta Math.
+* A. J. de Jong and M. van der Put, _Étale cohomology of rigid analytic spaces_, Documenta Math.
   1 (1996), §3.6.
 -/
 
@@ -43,9 +49,10 @@ variable {X Y X' Y' : Scheme.{u}} (p : Y ⟶ X) (p' : Y' ⟶ X') (g : X' ⟶ X) 
   (w : h ≫ p = p' ≫ g) (a : Y ⟶ Y) (ha : a ≫ p = p) (a' : Y' ⟶ Y') (ha' : a' ≫ p' = p')
   (hh : a' ≫ h = h ≫ a)
 
-/-- The coefficient isomorphisms of `a^♮`, `a'^♮` and `h^♯` are compatible with the square
-comparison `φ : a⁻¹ ⋙ h⁻¹ ≅ h⁻¹ ⋙ a'⁻¹` of `a' ≫ h = h ≫ a`: the two identifications
-`h⁻¹ a⁻¹ p⁻¹ F ≅ p'⁻¹ g⁻¹ F`, through `a⁻¹ p⁻¹ ≅ p⁻¹` and through `a'⁻¹ p'⁻¹ ≅ p'⁻¹`, agree. -/
+/-- The coefficient isomorphisms of $`a^\natural`, $`a'^\natural` and $`h^\sharp` are compatible
+with the square comparison $`\varphi : a^{-1} \ggg h^{-1} \cong h^{-1} \ggg a'^{-1}` of
+$`a' \gg h = h \gg a`: the two identifications $`h^{-1} a^{-1} p^{-1} F \cong p'^{-1} g^{-1} F`,
+through $`a^{-1} p^{-1} \cong p^{-1}` and through $`a'^{-1} p'^{-1} \cong p'^{-1}`, agree. -/
 @[reassoc]
 theorem map_smallEtalePullbackOverIso_comp_smallEtalePullbackSquareIso (A : Type*) [Category* A]
     [(p.smallEtalePushforward A).IsRightAdjoint] [(p'.smallEtalePushforward A).IsRightAdjoint]
@@ -90,9 +97,11 @@ theorem map_smallEtalePullbackOverIso_comp_smallEtalePullbackSquareIso (A : Type
 noncomputable section
 
 include hh in
-/-- **Morphisms of covers intertwine the actions**: for a square `h ≫ p = p' ≫ g` and
-endomorphisms `a` of `Y` over `X` and `a'` of `Y'` over `X'` with `h ∘ a' = a ∘ h`,
-`a'^♮ ∘ h^♯ = h^♯ ∘ a^♮` on `Hⁿ(Y, p⁻¹ F) →+ Hⁿ(Y', p'⁻¹ g⁻¹ F)` (de Jong–van der Put, §3.6). -/
+/-- *Morphisms of covers intertwine the actions*: for a square $`h \gg p = p' \gg g` and
+endomorphisms {lean}`a` of {lean}`Y` over {lean}`X` and {lean}`a'` of {lean}`Y'` over {lean}`X'`
+with $`h \circ a' = a \circ h`, $`a'^\natural \circ h^\sharp = h^\sharp \circ a^\natural` on
+additive maps from $`H^n(Y, p^{-1} F)` to $`H^n(Y', p'^{-1} g^{-1} F)` (de Jong–van der Put, §3.6).
+-/
 theorem smallEtaleCoverAction_smallEtaleCoverMap
     [HasExt.{w} (Sheaf (smallEtaleTopology Y) AddCommGrpCat.{u})]
     [HasExt.{w} (Sheaf (smallEtaleTopology Y') AddCommGrpCat.{u})]

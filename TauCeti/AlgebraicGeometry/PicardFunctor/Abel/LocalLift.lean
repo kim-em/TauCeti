@@ -9,18 +9,20 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.Section
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Basic
 import TauCeti.AlgebraicGeometry.Fibers.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Affine-local lifts under the Abel map
 
-A section nonzero on the residue fibre over a chosen point stays nonzero on all fibres over
-some affine neighborhood. Its zero scheme on that neighborhood is a relative effective Cartier
-divisor. If the line bundle has constant fibre degree `d`, this divisor gives a point of `Divᵈ`
-whose Abel class is the restriction of the original relative Picard class.
+A section nonzero on the residue fibre over a chosen point stays nonzero on all fibres over some
+affine neighborhood. Its zero scheme on that neighborhood is a relative effective Cartier divisor.
+If the line bundle has constant fibre degree $`d`, this divisor gives a point of
+$`\operatorname{Div}^d` whose Abel class is the restriction of the original relative Picard class.
 
 ## References
 
-* S. L. Kleiman, *The Picard scheme*, in *FGA Explained*, Theorem 4.8 and §9.3.
-* J. S. Milne, *Jacobian Varieties*, §§4–5.
+* S. L. Kleiman, _The Picard scheme_, in _FGA Explained_, Theorem 4.8 and §9.3.
+* J. S. Milne, _Jacobian Varieties_, §§4–5.
 -/
 
 public section
@@ -48,8 +50,8 @@ theorem abelMap_app_relativeEffectiveCartierDegreeOfSection (s : Γ(L.obj, ⊤))
   rw [abelMap_app_apply, mk_toInvertibleSheaf_relativeEffectiveCartierDegreeOfSection, inv_inv]
 
 /-- On a test family with integral fibres, a relative Picard class represented by a bundle of
-constant fibre degree `d` has a degree-`d` Abel lift near each point where a global section of the
-bundle is nonzero on the fibre. -/
+constant fibre degree {lean}`d` has a degree-{lean}`d` Abel lift near each point where a global
+section of the bundle is nonzero on the fibre. -/
 theorem exists_isAffineOpen_abelMap_app_eq_of_pullbackSections_fiberι_ne_zero
     [∀ t : T.left, IsIntegral ((pullback.fst T.hom f).fiber t)] (s : Γ(L.obj, ⊤)) (t : T.left)
     (hs : ((pullback.fst T.hom f).fiberι t).pullbackSections L.obj ⊤ s ≠ 0)

@@ -11,6 +11,9 @@ import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scheme-theoretic images
@@ -26,12 +29,12 @@ factorization is surjective on points.
 
 ## Main declarations
 
-* `TauCeti.specTargetImageIdeal_specMap`: the ideal defining the image of a spectrum map is the
-  kernel of the corresponding ring homomorphism.
-* `AlgebraicGeometry.Scheme.Hom.ker_imageι_comp`: following the inclusion of the scheme-theoretic
-  image of `f` by `g` has the same kernel as `f ≫ g`.
-* `AlgebraicGeometry.Scheme.Hom.isIntegral_of_isSchemeTheoreticallyDominant`: the target of a
-  scheme-theoretically dominant morphism from an integral scheme is integral.
+* {forward}`TauCeti.specTargetImageIdeal_specMap`: the ideal defining the image of a spectrum map is
+  the kernel of the corresponding ring homomorphism.
+* {forward}`AlgebraicGeometry.Scheme.Hom.ker_imageι_comp`: following the inclusion of the
+  scheme-theoretic image of $`f` by $`g` has the same kernel as $`f \gg g`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isIntegral_of_isSchemeTheoreticallyDominant`: the target of
+  a scheme-theoretically dominant morphism from an integral scheme is integral.
 
 ## References
 
@@ -83,8 +86,8 @@ universe u
 
 variable {X Y : Scheme.{u}} (f : X ⟶ Y)
 
-/-- Following the inclusion of the scheme-theoretic image of `f` by `g` has the same kernel as
-`f ≫ g`. -/
+/-- Following the inclusion of the scheme-theoretic image of {lean}`f` by {lean}`g` has the same
+kernel as $`f \gg g`. -/
 theorem ker_imageι_comp {Z : Scheme.{u}} (g : Y ⟶ Z) : (f.imageι ≫ g).ker = (f ≫ g).ker :=
   -- `f.ker.map g` is by definition the kernel of `f.ker.subschemeι ≫ g`, which is `f.imageι ≫ g`.
   Scheme.IdealSheafData.map_ker f g
@@ -128,9 +131,9 @@ theorem range_imageι_of_isReduced [IsReduced X] : Set.range f.imageι = closure
 /-- The factorization of a morphism from a reduced scheme through its scheme-theoretic image is
 dominant.
 
-The proof is adapted from Mathlib's instance that `f.toImage` is dominant for quasi-compact `f`,
-in `Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.lean`, with the support of the kernel replaced
-by `range_imageι_of_isReduced`. -/
+The proof is adapted from Mathlib's instance that {lean}`f.toImage` is dominant for quasi-compact
+{lean}`f`, in {module}`Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme`, with the support of the
+kernel replaced by {name}`range_imageι_of_isReduced`. -/
 instance isDominant_toImage_of_isReduced [IsReduced X] : IsDominant f.toImage where
   denseRange := by
     rw [denseRange_iff_closure_range, f.imageι.isEmbedding.closure_eq_preimage_closure_image,

@@ -16,26 +16,32 @@ import TauCeti.AlgebraicGeometry.LineBundle.Limit.Picard
 import TauCeti.AlgebraicGeometry.Morphisms.Affine.BaseChange
 import TauCeti.AlgebraicGeometry.Pullback.Over
 import TauCeti.CategoryTheory.Limits.Shapes.Equalizers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Picard sections over limits
 
-For a quasi-compact quasi-separated morphism of schemes, the relative Picard presheaf
-sends a cofiltered limit with affine transitions and a quasi-compact quasi-separated
-stage to a filtered colimit. The comparison uses the pointwise cokernel of the absolute
-Picard groups of the test schemes and their base changes. Absolute continuity is supplied
-by `IsLimit.isColimitLineBundleClassFunctor`, using
-`IsLimit.exists_lineBundleClass_pullback_eq` and
-`IsLimit.exists_lineBundleClass_pullback_eq_pullback_of_limit_eq`.
-The comparison for rigidified classes uses `rigidifiedPicardFunctorIso`.
+For a quasi-compact quasi-separated morphism of schemes, the relative Picard presheaf sends a
+cofiltered limit with affine transitions and a quasi-compact quasi-separated stage to a filtered
+colimit. The comparison uses the pointwise cokernel of the absolute Picard groups of the test
+schemes and their base changes. Absolute continuity is supplied by
+{name (full := CategoryTheory.Limits.IsLimit.isColimitLineBundleClassFunctor)}`IsLimit.isColimitLineBundleClassFunctor`,
+using
+{name (full := CategoryTheory.Limits.IsLimit.exists_lineBundleClass_pullback_eq)}`IsLimit.exists_lineBundleClass_pullback_eq`
+and
+{name (full := CategoryTheory.Limits.IsLimit.exists_lineBundleClass_pullback_eq_pullback_of_limit_eq)}`IsLimit.exists_lineBundleClass_pullback_eq_pullback_of_limit_eq`.
+The comparison for rigidified classes uses
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`rigidifiedPicardFunctorIso`.
 
 For a test scheme affine over a Noetherian base, the approximation supplied by
-`CategoryTheory.Over.exists_isLimit_noetherian_of_isAffineHom` gives Noetherian stages
-to which the relative comparison applies.
+{name (scope := "TauCeti.AlgebraicGeometry.Limits.Noetherian.Approximation")}`CategoryTheory.Over.exists_isLimit_noetherian_of_isAffineHom`
+gives Noetherian stages to which the relative comparison applies.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, p. 15 of the preprint, for reduction to Noetherian tests.
 -/
 

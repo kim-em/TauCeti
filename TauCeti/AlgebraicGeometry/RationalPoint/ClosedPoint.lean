@@ -11,27 +11,31 @@ public import TauCeti.AlgebraicGeometry.RationalPoint.Frobenius
 import TauCeti.AlgebraicGeometry.RationalPoint.ResidueField
 import TauCeti.AlgebraicGeometry.Scheme.ClosedPoint
 import TauCeti.FieldTheory.Finite.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting rational points by closed-point degree
 
-For a scheme of finite type over a finite field, each closed point of degree `m` contributes
-`m` points over the degree-`r` extension if `m ∣ r`, and contributes zero otherwise. The
+For a scheme of finite type over a finite field, each closed point of degree $`m` contributes
+$`m` points over the degree-$`r` extension if $`m \mid r`, and contributes zero otherwise. The
 points over it are indexed by embeddings of its residue field into the extension. Grouping by
 degree gives the divisor sum for the extension point count, with finitely many closed points
 of each degree. This sum relates point counts to the Euler factors indexed by closed points.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.closedPointsOfDegree`: the set of closed points of a given degree.
-* `AlgebraicGeometry.Scheme.Hom.finite_closedPointsOfDegree`: each degree has finitely many
+* {forward}`AlgebraicGeometry.Scheme.Hom.closedPointsOfDegree`: the set of closed points of a given
+  degree.
+* {forward}`AlgebraicGeometry.Scheme.Hom.finite_closedPointsOfDegree`: each degree has finitely many
   closed points.
-* `AlgebraicGeometry.Scheme.Hom.pointCount_eq_sum_closedPointDegrees`: the extension point
+* {forward}`AlgebraicGeometry.Scheme.Hom.pointCount_eq_sum_closedPointDegrees`: the extension point
   count is the divisor sum of the degree times the number of closed points of that degree.
 
 ## References
 
-* P. Deligne, *La conjecture de Weil. I*, §1.4(c)–(d).
+* P. Deligne, _La conjecture de Weil. I_, §1.4(c)–(d).
 -/
 
 public section
@@ -44,7 +48,7 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {k L : Type u} [Field k] [Field L] [Algebra k L] {X : Scheme.{u}}
 
-/-- The closed points of the scheme having residue degree `d` over the base field. -/
+/-- The closed points of the scheme having residue degree {lean}`d` over the base field. -/
 def closedPointsOfDegree (a : X ⟶ Spec (.of k)) (d : ℕ) : Set X :=
   {x | x ∈ closedPoints X ∧ a.residueDegree x = d}
 
@@ -54,8 +58,8 @@ theorem mem_closedPointsOfDegree_iff (a : X ⟶ Spec (.of k)) {d : ℕ} {x : X} 
     x ∈ a.closedPointsOfDegree d ↔ x ∈ closedPoints X ∧ a.residueDegree x = d :=
   (Iff.rfl)
 
-/-- The number of closed points of degree `d` over the base field. This uses the
-`Nat.card` convention of returning zero for an infinite type. -/
+/-- The number of closed points of degree {lean}`d` over the base field. This uses the
+{name}`Nat.card` convention of returning zero for an infinite type. -/
 noncomputable def closedPointCount (a : X ⟶ Spec (.of k)) (d : ℕ) : ℕ :=
   Nat.card (a.closedPointsOfDegree d)
 
@@ -65,8 +69,9 @@ theorem closedPointCount_def (a : X ⟶ Spec (.of k)) (d : ℕ) :
     a.closedPointCount d = Nat.card (a.closedPointsOfDegree d) :=
   (rfl)
 
-/-- The fibre of the image map from `L`-valued points over `Spec k` at a point `x` has
-`[κ(x) : k]` elements if the residue degree divides `[L : k]`, and zero otherwise. -/
+/-- The fibre of the image map from {lean}`L`-valued points over $`\operatorname{Spec} k` at a point
+{lean}`x` has $`[\kappa(x) : k]` elements if the residue degree divides $`[L : k]`, and zero
+otherwise. -/
 theorem natCard_subtype_apply_closedPoint [Finite L] (a : X ⟶ Spec (.of k)) (x : X) :
     Nat.card {p : {p : Spec (.of L) ⟶ X // p ≫ a = Spec.algebraMap k L} //
       p.val (IsLocalRing.closedPoint L) = x} =
@@ -96,8 +101,8 @@ theorem isClosed_singleton_apply_closedPoint [Module.Finite k L] (a : X ⟶ Spec
   have : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace a
   exact p.closedPoints_subset_preimage_closedPoints (IsLocalRing.isClosed_singleton_closedPoint L)
 
-/-- The images of the `L`-valued points over the base are exactly the closed points of
-degree dividing `[L : k]`. -/
+/-- The images of the {lean}`L`-valued points over the base are exactly the closed points of
+degree dividing $`[L : k]`. -/
 theorem range_apply_closedPoint [Finite L] (a : X ⟶ Spec (.of k)) [LocallyOfFiniteType a] :
     Set.range (fun p : {p : Spec (.of L) ⟶ X // p ≫ a = Spec.algebraMap k L} ↦
       p.val (IsLocalRing.closedPoint L)) =
@@ -183,9 +188,9 @@ theorem numberOfRationalPoints_eq_sum_closedPointDegrees [Finite L]
           Fintype.card_subtype]
       rw [Finset.sum_const_nat (fun _ _ ↦ rfl), hCount, Nat.mul_comm]
 
-/-- **Closed-point divisor sum.** For a positive degree `r`, the number of points over the
-degree-`r` extension of the base field is `∑_{d ∣ r} d a_d`, where `a_d` counts the closed
-points of degree `d`. -/
+/-- *Closed-point divisor sum.* For a positive degree {lean}`r`, the number of points over the
+degree-{lean}`r` extension of the base field is $`\sum_{d \mid r} d a_d`, where $`a_d` counts the
+closed points of degree $`d`. -/
 theorem pointCount_eq_sum_closedPointDegrees [Finite k] (a : X ⟶ Spec (.of k))
     [LocallyOfFiniteType a] [QuasiCompact a] {r : ℕ} (hr : r ≠ 0) :
     a.pointCount r = ∑ d ∈ r.divisors, d * a.closedPointCount d := by

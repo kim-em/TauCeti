@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.IdealSheaf.Over
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
 import TauCeti.AlgebraicGeometry.RationalPoint.Basic
 
+set_option doc.verso true
+
 /-!
 # Rational points of a fiber
 
@@ -47,8 +49,8 @@ theorem exists_section_of_fiber (hx : IsClosed ({x} : Set Y'))
     exact (Scheme.Hom.comp_apply s (I.subschemeι ≫ b) _).trans
       ((Scheme.Hom.comp_apply I.subschemeι b _).trans hz)
 
-/-- If the fiber over a closed point is isomorphic to `ℙ¹_k` over `k`, the point has a
-`k`-rational section. -/
+/-- If the fiber over a closed point is isomorphic to $`\mathbb{P}^1_k` over {lean}`k`, the point
+has a {lean}`k`-rational section. -/
 theorem exists_section_of_fiber_iso_projectiveLine (hx : IsClosed ({x} : Set Y'))
     (hfib : (Y'.fromSpecResidueField x).ker.comap b = I)
     (e : projectiveLine k ≅ I.subscheme) [e.hom.IsOver (Spec (.of k))] :
@@ -57,7 +59,7 @@ theorem exists_section_of_fiber_iso_projectiveLine (hx : IsClosed ({x} : Set Y')
   exists_section_of_fiber b hx hfib (projectiveLine.infinitySection k ≫ e.hom)
     (by rw [Category.assoc, HomIsOver.comp_over, projectiveLine.infinitySection_over])
 
-/-- The residue degree of a closed point whose fiber is `ℙ¹_k` over `k` is one. -/
+/-- The residue degree of a closed point whose fiber is $`\mathbb{P}^1_k` over {lean}`k` is one. -/
 theorem residueDegree_eq_one_of_fiber_iso_projectiveLine (hx : IsClosed ({x} : Set Y'))
     (hfib : (Y'.fromSpecResidueField x).ker.comap b = I)
     (e : projectiveLine k ≅ I.subscheme) [e.hom.IsOver (Spec (.of k))] :

@@ -9,19 +9,21 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.LocalLift
 public import TauCeti.AlgebraicGeometry.Curves.Cohomology.Disconnected.Basic
 import TauCeti.AlgebraicGeometry.Curves.Cohomology.HighDegree.Family
 
+set_option doc.verso true
+
 /-!
 # Affine-local Abel lifts for high-degree line bundles
 
-Let `X` be a smooth proper geometrically integral curve of genus `g` over a field. Over
-a Noetherian affine test scheme, every line bundle of constant fibre degree `d > 2g - 2`
-is the class of a relative effective Cartier divisor of degree `d` locally on the base.
+Let $`X` be a smooth proper geometrically integral curve of genus $`g` over a field. Over
+a Noetherian affine test scheme, every line bundle of constant fibre degree $`d > 2g - 2`
+is the class of a relative effective Cartier divisor of degree $`d` locally on the base.
 First choose a global section nonzero on the chosen fibre using zeroth cohomology base change,
 then restrict to an affine neighborhood on which its zero scheme is a relative divisor.
 
 ## References
 
-* S. L. Kleiman, *The Picard scheme*, in *FGA Explained*, Theorem 4.8 and §9.3.
-* J. S. Milne, *Jacobian Varieties*, §§4–5.
+* S. L. Kleiman, _The Picard scheme_, in _FGA Explained_, Theorem 4.8 and §9.3.
+* J. S. Milne, _Jacobian Varieties_, §§4–5.
 -/
 
 public section
@@ -43,9 +45,9 @@ variable {k R : Type u} [Field k] [CommRing R] [Algebra k R] [IsNoetherianRing R
 
 local notation "f" => (X ↘ Spec (CommRingCat.of k))
 
-/-- A line bundle of constant degree `d > 2g - 2` on a fixed smooth proper geometrically
+/-- A line bundle of constant degree $`d > 2g - 2` on a fixed smooth proper geometrically
 connected curve over a Noetherian affine test scheme has an Abel lift near every point of
-the test scheme. Here `g` is the genus of the curve over the ground field. -/
+the test scheme. Here $`g` is the genus of the curve over the ground field. -/
 theorem exists_isAffineOpen_abelMap_app_eq_of_two_mul_genus_sub_two_lt
     (L : InvertibleSheaf (pullback (Spec.algebraMap k R) f)) (d : ℕ)
     (hg : letI : FiniteDimensional k (Cohomology (InvertibleSheaf.trivial X).obj 1) :=

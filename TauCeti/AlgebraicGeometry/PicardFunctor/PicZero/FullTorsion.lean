@@ -14,50 +14,60 @@ import TauCeti.AlgebraicGeometry.Curves.SeparablePoint
 import TauCeti.AlgebraicGeometry.GroupScheme.Torsion.Splitting
 import TauCeti.AlgebraicGeometry.Morphisms.Smooth.GeometricallyIntegral
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Full `ℓ`-torsion of the Picard group after a finite separable extension
+# Full $`\mathcal{l}`-torsion of the Picard group after a finite separable extension
 
-Let `X` be a smooth proper geometrically connected curve over a field `K` whose degree-zero
-Picard component `Pic⁰_{X/K}` is represented by the commutative group scheme
-`picardComponent (X ↘ Spec K) 0`, and let `ℓ` be a prime such that the `ℓ`-torsion `Pic⁰_{X/K}[ℓ]`
-is finite étale of rank `ℓ ^ r` over `K`. Then there is a finite separable extension `L / K` such
-that `X_L` has an `L`-rational point and the `ℓ`-torsion of the Picard group of `X_L` is
-`(ℤ/ℓℤ) ^ r`. When `X` has genus `g ≥ 2`, the extension can be chosen of degree at most
-`(2g - 2) · (ℓ ^ r)!` over `K`.
+Let $`X` be a smooth proper geometrically connected curve over a field $`K` whose degree-zero Picard
+component $`\operatorname{Pic}^0_{X/K}` is represented by the commutative group scheme
+{name}`TauCeti.AlgebraicGeometry.picardComponent` of the structure morphism
+$`X \to \operatorname{Spec} K` in degree $`0`, and let $`\mathcal{l}` be a prime such that the
+$`\mathcal{l}`-torsion $`\operatorname{Pic}^0_{X/K}[\mathcal{l}]` is finite étale of rank
+$`\mathcal{l}^r` over $`K`. Then there is a finite separable extension $`L / K` such that $`X_L` has
+an $`L`-rational point and the $`\mathcal{l}`-torsion of the Picard group of $`X_L` is
+$`(\mathbb{Z}/\mathcal{l}\mathbb{Z})^r`. When $`X` has genus $`g \ge 2`, the extension can be chosen
+of degree at most $`(2g - 2) \cdot (\mathcal{l}^r)!` over $`K`.
 
-For the Jacobian of a curve of genus `g ≥ 2` and a prime `ℓ` different from the characteristic
-of `K`, the `ℓ`-torsion is finite étale of rank `ℓ ^ (2g)` (Mumford, *Abelian Varieties*, §4, and
-Milne, *Abelian Varieties*, Theorem 8.2), which gives `Pic(X_L)[ℓ] ≅ (ℤ/ℓℤ) ^ (2g)` over an
-extension of degree at most `(2g - 2) · (ℓ ^ (2g))!`: the extension and the bound of the proof of
-the semistable reduction theorem in the Stacks Project. This file takes the finiteness, the
-étaleness and the rank of `Pic⁰_{X/K}[ℓ]` as hypotheses on the representing group scheme.
+For the Jacobian of a curve of genus $`g \ge 2` and a prime $`\mathcal{l}` different from the
+characteristic of $`K`, the $`\mathcal{l}`-torsion is finite étale of rank $`\mathcal{l}^{2g}`
+(Mumford, _Abelian Varieties_, §4, and Milne, _Abelian Varieties_, Theorem 8.2), which gives
+$`\operatorname{Pic}(X_L)[\mathcal{l}] \cong (\mathbb{Z}/\mathcal{l}\mathbb{Z})^{2g}` over an
+extension of degree at most $`(2g - 2) \cdot (\mathcal{l}^{2g})!`: the extension and the bound of
+the proof of the semistable reduction theorem in the Stacks Project. This file takes the finiteness,
+the étaleness and the rank of $`\operatorname{Pic}^0_{X/K}[\mathcal{l}]` as hypotheses on the
+representing group scheme.
 
-The extension is built in two steps. First `X` acquires a rational point over a finite separable
-extension `K₁ / K`, of degree at most `2g - 2` when `g ≥ 2`
-(`AlgebraicGeometry.Scheme.exists_finrank_le_and_section_of_two_le_genus`). Then the finite étale
-group scheme `Pic⁰_{X/K}[ℓ]` splits over a finite Galois extension `L / K₁` of degree dividing
-`(ℓ ^ r)!` (`TauCeti.GroupScheme.exists_isScalarTower_and_nonempty_mulEquiv_ker_zpowGroupHom`),
-so that the `ℓ`-torsion of the group of `L`-points of `Pic⁰_{X/K}` is `(ℤ/ℓℤ) ^ r`. The rational
-point of `X_{K₁}` gives one of `X_L`, and with it the `ℓ`-torsion `L`-points of `Pic⁰_{X/K}` are the
-`ℓ`-torsion line bundles on `X_L`
-(`TauCeti.AlgebraicGeometry.picardComponentZeroTorsionMulEquivOfSection`). Without a rational
-point, an `L`-point of `Pic⁰_{X/K}` need not be the class of a line bundle on `X_L`, which is why
-the rational point is part of the construction.
+The extension is built in two steps. First $`X` acquires a rational point over a finite separable
+extension $`K_1 / K`, of degree at most $`2g - 2` when $`g \ge 2`
+({name}`AlgebraicGeometry.Scheme.exists_finrank_le_and_section_of_two_le_genus`). Then the finite
+étale group scheme $`\operatorname{Pic}^0_{X/K}[\mathcal{l}]` splits over a finite Galois extension
+$`L / K_1` of degree dividing $`(\mathcal{l}^r)!`
+({name}`TauCeti.GroupScheme.exists_isScalarTower_and_nonempty_mulEquiv_ker_zpowGroupHom`), so that
+the $`\mathcal{l}`-torsion of the group of $`L`-points of $`\operatorname{Pic}^0_{X/K}` is
+$`(\mathbb{Z}/\mathcal{l}\mathbb{Z})^r`. The rational point of $`X_{K_1}` gives one of $`X_L`, and
+with it the $`\mathcal{l}`-torsion $`L`-points of $`\operatorname{Pic}^0_{X/K}` are the
+$`\mathcal{l}`-torsion line bundles on $`X_L`
+({name}`TauCeti.AlgebraicGeometry.picardComponentZeroTorsionMulEquivOfSection`). Without a rational
+point, an $`L`-point of $`\operatorname{Pic}^0_{X/K}` need not be the class of a line bundle on
+$`X_L`, which is why the rational point is part of the construction.
 
 ## Main results
 
-In the namespace `AlgebraicGeometry.Scheme`:
+In the namespace {name}`AlgebraicGeometry.Scheme`:
 
-* `exists_isScalarTower_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom`:
-  if `X` has a rational point over an extension `K₁ / K`, then over a finite Galois extension
-  `L / K₁` of degree dividing `(ℓ ^ r)!` the curve `X_L` has a rational point and
-  `Pic(X_L)[ℓ] ≅ (ℤ/ℓℤ) ^ r`.
-* `exists_isSeparable_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom`:
-  there is a finite separable extension `L / K` such that `X_L` has a rational point and
-  `Pic(X_L)[ℓ] ≅ (ℤ/ℓℤ) ^ r`.
-* `exists_finrank_le_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom_of_two_le_genus`:
-  in genus `g ≥ 2`, such an extension exists of degree at most `(2g - 2) · (ℓ ^ r)!`.
+* {forward (full := AlgebraicGeometry.Scheme.exists_isScalarTower_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom)}`exists_isScalarTower_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom`:
+  if $`X` has a rational point over an extension $`K_1 / K`, then over a finite Galois extension
+  $`L / K_1` of degree dividing $`(\mathcal{l}^r)!` the curve $`X_L` has a rational point and
+  $`\operatorname{Pic}(X_L)[\mathcal{l}] \cong (\mathbb{Z}/\mathcal{l}\mathbb{Z})^r`.
+* {forward (full := AlgebraicGeometry.Scheme.exists_isSeparable_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom)}`exists_isSeparable_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom`:
+  there is a finite separable extension $`L / K` such that $`X_L` has a rational point and
+  $`\operatorname{Pic}(X_L)[\mathcal{l}] \cong (\mathbb{Z}/\mathcal{l}\mathbb{Z})^r`.
+* {forward (full := AlgebraicGeometry.Scheme.exists_finrank_le_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom_of_two_le_genus)}`exists_finrank_le_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom_of_two_le_genus`:
+  in genus $`g \ge 2`, such an extension exists of degree at most
+  $`(2g - 2) \cdot (\mathcal{l}^r)!`.
 
 ## References
 
@@ -65,8 +75,8 @@ In the namespace `AlgebraicGeometry.Scheme`:
   [Section 55.18](https://stacks.math.columbia.edu/tag/0CDL), Theorem
   [0CDM](https://stacks.math.columbia.edu/tag/0CDM), with the degree bound
   [55.18.0.1 (0CEJ)](https://stacks.math.columbia.edu/tag/0CEJ).
-* D. Mumford, *Abelian Varieties*, §4, Application 2.
-* J. S. Milne, *Abelian Varieties* (2022), §8, Theorem 8.2.
+* D. Mumford, _Abelian Varieties_, §4, Application 2.
+* J. S. Milne, _Abelian Varieties_ (2022), §8, Theorem 8.2.
 -/
 
 public section
@@ -89,12 +99,15 @@ variable {K : Type u} [Field K] (X : Scheme.{u}) [X.Over (Spec (.of K))]
     s = ℓ ^ r)
 include hℓ hr
 
-/-- **Full `ℓ`-torsion of the Picard group over a Galois extension of a given extension.** Let `X`
-be a smooth proper geometrically connected curve over `K` whose `Pic⁰_{X/K}` is represented by
-`picardComponent (X ↘ Spec K) 0`, with `ℓ`-torsion finite étale of rank `ℓ ^ r` for a prime `ℓ`,
-and let `K₁ / K` be an extension over which `X` has a rational point `σ₁`. Then there is a finite
-Galois extension `L / K₁` of degree dividing `(ℓ ^ r)!` such that `X_L` has an `L`-rational point
-and the `ℓ`-torsion of the Picard group of `X_L` is isomorphic to `(ℤ/ℓℤ) ^ r`. -/
+/-- *Full {lean}`ℓ`-torsion of the Picard group over a Galois extension of a given extension.* Let
+{lean}`X` be a smooth proper geometrically connected curve over {lean}`K` whose
+$`\operatorname{Pic}^0_{X/K}` is represented by {name}`TauCeti.AlgebraicGeometry.picardComponent` of
+the structure morphism $`X \to \operatorname{Spec} K` in degree $`0`, with {lean}`ℓ`-torsion finite
+étale of rank $`\mathcal{l}^r` for a prime {lean}`ℓ`, and let $`K_1 / K` be an extension over which
+{lean}`X` has a rational point {lean}`σ₁`. Then there is a finite Galois extension $`L / K_1` of
+degree dividing $`(\mathcal{l}^r)!` such that $`X_L` has an $`L`-rational point and the
+{lean}`ℓ`-torsion of the Picard group of $`X_L` is isomorphic to
+$`(\mathbb{Z}/\mathcal{l}\mathbb{Z})^r`. -/
 theorem exists_isScalarTower_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom
     (K₁ : Type u) [Field K₁] [Algebra K K₁]
     (σ₁ : Spec (.of K₁) ⟶ pullback (Spec.algebraMap K K₁) (X ↘ Spec (.of K)))
@@ -123,11 +136,13 @@ theorem exists_isScalarTower_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom
     ⟨(picardComponentZeroTorsionMulEquivOfSection _ _ σ hσ
       (Int.natCast_ne_zero.2 hℓ.ne_zero)).symm.trans e⟩⟩
 
-/-- **Full `ℓ`-torsion of the Picard group after a finite separable extension.** Let `X` be a
-smooth proper geometrically connected curve over `K` whose `Pic⁰_{X/K}` is represented by
-`picardComponent (X ↘ Spec K) 0`, with `ℓ`-torsion finite étale of rank `ℓ ^ r` for a prime `ℓ`.
-Then there is a finite separable extension `L / K` such that `X_L` has an `L`-rational point and
-the `ℓ`-torsion of the Picard group of `X_L` is isomorphic to `(ℤ/ℓℤ) ^ r`. -/
+/-- *Full {lean}`ℓ`-torsion of the Picard group after a finite separable extension.* Let {lean}`X`
+be a smooth proper geometrically connected curve over {lean}`K` whose $`\operatorname{Pic}^0_{X/K}`
+is represented by {name}`TauCeti.AlgebraicGeometry.picardComponent` of the structure morphism
+$`X \to \operatorname{Spec} K` in degree $`0`, with {lean}`ℓ`-torsion finite étale of rank
+$`\mathcal{l}^r` for a prime {lean}`ℓ`. Then there is a finite separable extension $`L / K` such
+that $`X_L` has an $`L`-rational point and the {lean}`ℓ`-torsion of the Picard group of $`X_L` is
+isomorphic to $`(\mathbb{Z}/\mathcal{l}\mathbb{Z})^r`. -/
 theorem exists_isSeparable_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L), Module.Finite K L ∧ Algebra.IsSeparable K L ∧
       (∃ σ : Spec (.of L) ⟶ pullback (Spec.algebraMap K L) (X ↘ Spec (.of K)),
@@ -143,12 +158,15 @@ theorem exists_isSeparable_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom :
       (σ₁ ≫ (pullbackSymmetry _ _).hom) (by rw [Category.assoc, pullbackSymmetry_hom_comp_fst, hσ₁])
   exact ⟨L, inferInstance, inferInstance, .trans K₁ L, .trans K K₁ L, hσ, he⟩
 
-/-- **Full `ℓ`-torsion of the Picard group over an extension of bounded degree.** Let `X` be a
-smooth proper geometrically connected curve over `K` of genus `g = dim_K H¹(X, 𝒪_X) ≥ 2` whose
-`Pic⁰_{X/K}` is represented by `picardComponent (X ↘ Spec K) 0`, with `ℓ`-torsion finite étale of
-rank `ℓ ^ r` for a prime `ℓ`. Then there is a finite separable extension `L / K` of degree at most
-`(2g - 2) · (ℓ ^ r)!` such that `X_L` has an `L`-rational point and the `ℓ`-torsion of the Picard
-group of `X_L` is isomorphic to `(ℤ/ℓℤ) ^ r`. -/
+/-- *Full {lean}`ℓ`-torsion of the Picard group over an extension of bounded degree.* Let {lean}`X`
+be a smooth proper geometrically connected curve over {lean}`K` of genus
+$`g = \dim_K H^1(X, \mathcal{O}_X) \ge 2` whose $`\operatorname{Pic}^0_{X/K}` is represented by
+{name}`TauCeti.AlgebraicGeometry.picardComponent` of the structure morphism
+$`X \to \operatorname{Spec} K` in degree $`0`, with {lean}`ℓ`-torsion finite étale of rank
+$`\mathcal{l}^r` for a prime {lean}`ℓ`. Then there is a finite separable extension $`L / K` of
+degree at most $`(2g - 2) \cdot (\mathcal{l}^r)!` such that $`X_L` has an $`L`-rational point and
+the {lean}`ℓ`-torsion of the Picard group of $`X_L` is isomorphic to
+$`(\mathbb{Z}/\mathcal{l}\mathbb{Z})^r`. -/
 theorem exists_finrank_le_and_section_and_nonempty_mulEquiv_ker_zpowGroupHom_of_two_le_genus
     (hg : 2 ≤ finrank K (Scheme.Modules.Cohomology (InvertibleSheaf.trivial X).obj 1)) :
     ∃ (L : Type u) (_ : Field L) (_ : Algebra K L), Module.Finite K L ∧

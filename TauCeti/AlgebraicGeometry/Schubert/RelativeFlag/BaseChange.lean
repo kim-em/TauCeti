@@ -9,37 +9,53 @@ public import TauCeti.AlgebraicGeometry.Modules.Pullback.BaseChange
 public import TauCeti.AlgebraicGeometry.Schubert.RelativeFlag.Forget
 
 import TauCeti.AlgebraicGeometry.Sites.SmallAffineZariski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arbitrary base change of flag bundles
 
-For a quasi-coherent sheaf `E` on a scheme `X` and a morphism `f : Y ⟶ X`, the flag bundle
-of `f^* E` with quotient ranks `q : Fin n → ℕ` is the fibre product of `E.flagBundle q` with
-`Y` over `X`. The same holds for the Grassmannian, using the one-step flag. Each projection
-to a Grassmannian and each forgetful map gives a cartesian square. The list may be empty
-or have repeated ranks.
+For a quasi-coherent sheaf $`E` on a scheme $`X` and a morphism $`f : Y \longrightarrow X`, the flag
+bundle of $`f^* E` with quotient ranks {forward_lean (ns := AlgebraicGeometry)}`(q : Fin n → ℕ)` is
+the fibre product of $`\operatorname{flagBundle}(E, q)` with $`Y` over $`X`. The same holds for the
+Grassmannian, using the one-step flag. Each projection to a Grassmannian and each forgetful map
+gives a cartesian square. The list may be empty or have repeated ranks.
 
-The inverse image of an affine open `U` need not be affine. Over any affine open
-`V ≤ f ⁻¹ᵁ U`, the comparison is induced by the base change `Γ(E, U) → Γ(f^* E, V)`.
-Shrinking either open preserves this comparison, so it glues along the cover by such pairs.
+The inverse image of an affine open $`U` need not be affine. Over any affine open
+$`V \le f^{-1}(U)`, the comparison is induced by the base change
+$`\Gamma(E, U) \to \Gamma(f^* E, V)`. Shrinking either open preserves this comparison, so it glues
+along the cover by such pairs.
 
 ## Main definitions and results
 
-The following comparison maps belong to `AlgebraicGeometry.Scheme.Hom`.
+The following comparison maps belong to {name}`AlgebraicGeometry.Scheme.Hom`.
 
-* `pullbackFlagBundleChartHom` compares the flag schemes of the modules of sections over
-  an affine pair. Its description by `IsBaseChange.flagSchemeHom` is
-  `pullbackFlagBundleChartHom_eq`. Its effects on the structure map, each projection and
-  forgetting steps are `pullbackFlagBundleChartHom_toSpec`,
-  `pullbackFlagBundleChartHom_flagSchemeπ` and `pullbackFlagBundleChartHom_flagSchemeForget`.
-* `pullbackFlagBundleHom` compares the flag bundles. It agrees with the chart comparison
-  by `flagBundleι_pullbackFlagBundleHom`, and `isPullback_pullbackFlagBundleHom` identifies
-  the flag bundle of the pullback with the fibre product.
-* `pullbackGrassmannianHom`, `grassmannianι_pullbackGrassmannianHom` and
-  `isPullback_pullbackGrassmannianHom` give the corresponding comparison for Grassmannians.
-* `isPullback_pullbackFlagBundleHom_flagBundleπ` and
-  `isPullback_pullbackFlagBundleHom_flagBundleForget` give the cartesian squares for
-  projection to any step and for restriction along any monotone map of indices.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.pullbackFlagBundleChartHom)}`pullbackFlagBundleChartHom`
+  compares the flag schemes of the modules of sections over an affine pair. Its description by
+  {name}`IsBaseChange.flagSchemeHom` is
+  {forward (full := AlgebraicGeometry.Scheme.Hom.pullbackFlagBundleChartHom_eq)}`pullbackFlagBundleChartHom_eq`.
+  Its effects on the structure map, each projection and forgetting steps are
+  {forward (full := AlgebraicGeometry.Scheme.Hom.pullbackFlagBundleChartHom_toSpec)}`pullbackFlagBundleChartHom_toSpec`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.pullbackFlagBundleChartHom_flagSchemeπ)}`pullbackFlagBundleChartHom_flagSchemeπ`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.pullbackFlagBundleChartHom_flagSchemeForget)}`pullbackFlagBundleChartHom_flagSchemeForget`.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.pullbackFlagBundleHom)}`pullbackFlagBundleHom`
+  compares the flag bundles. It agrees with the chart comparison by
+  {forward (full := AlgebraicGeometry.Scheme.Hom.flagBundleι_pullbackFlagBundleHom)}`flagBundleι_pullbackFlagBundleHom`,
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.isPullback_pullbackFlagBundleHom)}`isPullback_pullbackFlagBundleHom`
+  identifies the flag bundle of the pullback with the fibre product.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.pullbackGrassmannianHom)}`pullbackGrassmannianHom`,
+  {forward (full := AlgebraicGeometry.Scheme.Hom.grassmannianι_pullbackGrassmannianHom)}`grassmannianι_pullbackGrassmannianHom`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.isPullback_pullbackGrassmannianHom)}`isPullback_pullbackGrassmannianHom`
+  give the corresponding comparison for Grassmannians.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.isPullback_pullbackFlagBundleHom_flagBundleπ)}`isPullback_pullbackFlagBundleHom_flagBundleπ`
+  and
+  {forward (full := AlgebraicGeometry.Scheme.Hom.isPullback_pullbackFlagBundleHom_flagBundleForget)}`isPullback_pullbackFlagBundleHom_flagBundleForget`
+  give the cartesian squares for projection to any step and for restriction along any monotone map
+  of indices.
 
 ## Source
 
@@ -47,10 +63,11 @@ For arbitrary base change see A. Grothendieck and J. Dieudonné, *Éléments de 
 algébrique I* (Springer, 1971), (9.9.4.1), p. 398. For forgetting all but a subsequence see
 (9.9.8), p. 399. Here the index map may be any monotone map, so steps can also be repeated.
 
-Adapted from `Grassmannians.Refinement.GlobalPullback` in Richard Eager's unpublished Lean
-formalization of Grassmannians. The cover by affine pairs follows the comparison for
-relative Proj in `TauCeti.AlgebraicGeometry.RelativeProj.BaseChange.Basic`. The pullback argument
-over affine opens follows `AlgebraicGeometry.Scheme.Hom.isPullback_pullbackTildeGrassmannianHom`.
+Adapted from the source's global pullback refinement module in Richard Eager's unpublished Lean
+formalization of Grassmannians. The cover by affine pairs follows the comparison for relative Proj
+in {module -checked}`TauCeti.AlgebraicGeometry.RelativeProj.BaseChange.Basic`. The pullback argument
+over affine opens follows
+{name (scope := "TauCeti.AlgebraicGeometry.Grassmannian.Relative.BaseChange")}`AlgebraicGeometry.Scheme.Hom.isPullback_pullbackTildeGrassmannianHom`.
 -/
 
 public section
@@ -68,8 +85,8 @@ open Modules AffineZariskiSite
 variable {X Y : Scheme.{u}} (f : Y ⟶ X) (E : X.Modules) [E.IsQuasicoherent]
   {n : ℕ} (q : Fin n → ℕ) {U U' : X.affineOpens} {V V' : Y.affineOpens}
 
-/-- The comparison from the flag scheme over the affine open `V` of `Y` to the flag scheme
-over the affine open `U` of `X`. -/
+/-- The comparison from the flag scheme over the affine open {lean}`V` of {lean}`Y` to the flag
+scheme over the affine open {lean}`U` of {lean}`X`. -/
 def pullbackFlagBundleChartHom (h : V.val ≤ f ⁻¹ᵁ U.val) :
     flagBundleChart ((Modules.pullback f).obj E) q V ⟶ flagBundleChart E q U :=
   -- The named argument supplies all three scalar structures from the base-change witness.
@@ -77,14 +94,14 @@ def pullbackFlagBundleChartHom (h : V.val ≤ f ⁻¹ᵁ U.val) :
     (hf := f.isBaseChange_pullbackSectionsLE_appLE E U.property V.property h) (q := q)
 
 /-- The comparison over an affine pair is the flag scheme morphism induced by pullback of sections,
-with scalars acting via `f.appLE`. -/
+with scalars acting via {lean}`f.appLE`. -/
 theorem pullbackFlagBundleChartHom_eq (h : V.val ≤ f ⁻¹ᵁ U.val) :
     f.pullbackFlagBundleChartHom E q h =
       @IsBaseChange.flagSchemeHom
         (hf := f.isBaseChange_pullbackSectionsLE_appLE E U.property V.property h) (q := q) :=
   (rfl)
 
-/-- The flag scheme over `V` is the base change of the flag scheme over `U` along the
+/-- The flag scheme over {lean}`V` is the base change of the flag scheme over {lean}`U` along the
 morphism of spectra induced by pullback of regular functions. -/
 theorem isPullback_pullbackFlagBundleChartHom (h : V.val ≤ f ⁻¹ᵁ U.val) :
     IsPullback (f.pullbackFlagBundleChartHom E q h)
@@ -105,7 +122,7 @@ theorem pullbackFlagBundleChartHom_toSpec (h : V.val ≤ f ⁻¹ᵁ U.val) :
   (f.isPullback_pullbackFlagBundleChartHom E q h).w
 
 /-- On each step the comparison over an affine pair is the Grassmannian comparison induced
-by pulling back sections from `U` to `V`. -/
+by pulling back sections from {lean}`U` to {lean}`V`. -/
 @[reassoc (attr := simp)]
 theorem pullbackFlagBundleChartHom_flagSchemeπ (h : V.val ≤ f ⁻¹ᵁ U.val) (i : Fin n) :
     f.pullbackFlagBundleChartHom E q h ≫ flagSchemeπ Γ(X, U.val) Γ(E, U.val) q i =
@@ -116,8 +133,8 @@ theorem pullbackFlagBundleChartHom_flagSchemeπ (h : V.val ≤ f ⁻¹ᵁ U.val)
   exact @IsBaseChange.flagSchemeHom_π
     (hf := f.isBaseChange_pullbackSectionsLE_appLE E U.property V.property h) (q := q) (i := i)
 
-/-- Restricting the source chart to a smaller affine open `V'` of `Y` gives the comparison
-for `V'` and `U`. -/
+/-- Restricting the source chart to a smaller affine open {lean}`V'` of {lean}`Y` gives the
+comparison for {lean}`V'` and {lean}`U`. -/
 @[reassoc (attr := simp)]
 theorem flagBundleChartMap_pullbackFlagBundleChartHom (h : V.val ≤ f ⁻¹ᵁ U.val)
     (k : V'.val ≤ V.val) :
@@ -136,8 +153,8 @@ theorem flagBundleChartMap_pullbackFlagBundleChartHom (h : V.val ≤ f ⁻¹ᵁ 
     exact IsScalarTower.of_algebraMap_eq'
       (congrArg CommRingCat.Hom.hom (f.appLE_map h (homOfLE k).op).symm)
 
-/-- Composing with the inclusion of the chart over `U'` into the chart over `U` gives the
-comparison for `V` and the larger affine open `U` of `X`. -/
+/-- Composing with the inclusion of the chart over {lean}`U'` into the chart over {lean}`U` gives
+the comparison for {lean}`V` and the larger affine open {lean}`U` of {lean}`X`. -/
 @[reassoc (attr := simp)]
 theorem pullbackFlagBundleChartHom_flagBundleChartMap (h : V.val ≤ f ⁻¹ᵁ U'.val)
     (k : U'.val ≤ U.val) :
@@ -213,14 +230,14 @@ private lemma flagPair_compatible
     ← flagBundleChartMap_flagBundleι E q h.2,
     pullbackFlagBundleChartHom_flagBundleChartMap_assoc]
 
-/-- The flag bundle of the pullback maps to the flag bundle of the original sheaf over `f`. -/
+/-- The flag bundle of the pullback maps to the flag bundle of the original sheaf over {lean}`f`. -/
 def pullbackFlagBundleHom : ((Modules.pullback f).obj E).flagBundle q ⟶ E.flagBundle q :=
   (f.flagPairCover q ((Modules.pullback f).obj E)).glueMorphismsOfLocallyDirected
     (fun p ↦ f.pullbackFlagBundleChartHom E q p.property ≫ E.flagBundleι q p.val.2)
     fun h ↦ f.flagPair_compatible E q (leOfHom h)
 
-/-- On the chart over `V` the global comparison is the comparison of flag schemes followed
-by the inclusion of the chart over `U`. -/
+/-- On the chart over {lean}`V` the global comparison is the comparison of flag schemes followed
+by the inclusion of the chart over {lean}`U`. -/
 @[reassoc]
 theorem flagBundleι_pullbackFlagBundleHom (h : V.val ≤ f ⁻¹ᵁ U.val) :
     flagBundleι ((Modules.pullback f).obj E) q V ≫ f.pullbackFlagBundleHom E q =
@@ -230,8 +247,8 @@ theorem flagBundleι_pullbackFlagBundleHom (h : V.val ≤ f ⁻¹ᵁ U.val) :
   (f.flagPairCover q ((Modules.pullback f).obj E)).map_glueMorphismsOfLocallyDirected _
     (fun h ↦ f.flagPair_compatible E q (leOfHom h)) ⟨(V, U), h⟩
 
-/-- **Arbitrary base change for flag bundles.** The flag bundle of the pullback is the fibre
-product of the flag bundle of `E` with `Y` over `X`. -/
+/-- *Arbitrary base change for flag bundles.* The flag bundle of the pullback is the fibre
+product of the flag bundle of {lean}`E` with {lean}`Y` over {lean}`X`. -/
 theorem isPullback_pullbackFlagBundleHom :
     IsPullback (flagBundleToBase ((Modules.pullback f).obj E) q)
       (f.pullbackFlagBundleHom E q) f (flagBundleToBase E q) := by
@@ -302,7 +319,7 @@ def pullbackGrassmannianHom (d : ℕ) :
   inv (flagBundleπ ((Modules.pullback f).obj E) (fun _ : Fin 1 ↦ d) 0) ≫
     f.pullbackFlagBundleHom E (fun _ : Fin 1 ↦ d) ≫ E.flagBundleπ (fun _ : Fin 1 ↦ d) 0
 
-/-- Pullback followed by projection to the `i`th step equals projection followed by pullback
+/-- Pullback followed by projection to the {lean}`i`th step equals projection followed by pullback
 of the corresponding Grassmannian. -/
 @[reassoc (attr := simp)]
 theorem pullbackFlagBundleHom_flagBundleπ (i : Fin n) :
@@ -316,8 +333,8 @@ theorem pullbackFlagBundleHom_flagBundleπ (i : Fin n) :
   -- The singleton list `q ∘ e` is constant at `q i`.
   simp only [Function.comp_def, e, IsIso.hom_inv_id_assoc]
 
-/-- **Arbitrary base change for relative Grassmannians.** The relative Grassmannian of
-the pullback is the fibre product of the relative Grassmannian of `E` with `Y` over `X`. -/
+/-- *Arbitrary base change for relative Grassmannians.* The relative Grassmannian of the pullback is
+the fibre product of the relative Grassmannian of {lean}`E` with {lean}`Y` over {lean}`X`. -/
 theorem isPullback_pullbackGrassmannianHom (d : ℕ) :
     IsPullback (grassmannianToBase ((Modules.pullback f).obj E) d)
       (f.pullbackGrassmannianHom E d) f (grassmannianToBase E d) := by
@@ -337,7 +354,7 @@ theorem pullbackGrassmannianHom_toBase (d : ℕ) :
   (f.isPullback_pullbackGrassmannianHom E d).w.symm
 
 /-- The comparison of relative Grassmannians over affine opens is the comparison of the
-Grassmannians of the modules of sections induced by pullback from `U` to `V`. -/
+Grassmannians of the modules of sections induced by pullback from {lean}`U` to {lean}`V`. -/
 @[reassoc]
 theorem grassmannianι_pullbackGrassmannianHom (d : ℕ) (h : V.val ≤ f ⁻¹ᵁ U.val) :
     grassmannianι ((Modules.pullback f).obj E) d V ≫ f.pullbackGrassmannianHom E d =

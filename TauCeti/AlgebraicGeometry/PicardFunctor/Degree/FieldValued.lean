@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Degree.Component
 import TauCeti.AlgebraicGeometry.PicardFunctor.Fppf
 import TauCeti.AlgebraicGeometry.Sites.Fppf.Covering
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Degree of field-valued Picard sheaf sections
@@ -15,10 +18,12 @@ import TauCeti.AlgebraicGeometry.Sites.Fppf.Covering
 A field-valued section of the relative Picard fppf sheaf has a single degree,
 computed on a line-bundle representative over a finite extension.
 
-The ground-field degree `groundFieldFiberDegree` is the fibre degree at an
-algebraic closure. For quasi-compact quasi-separated maps,
-`groundFieldFiberDegree_eq_iff` characterizes membership in each degree component.
-For smooth proper geometrically connected curves, `groundFieldFiberDegreeHom`
+The ground-field degree
+{forward (full := TauCeti.AlgebraicGeometry.groundFieldFiberDegree)}`groundFieldFiberDegree` is the
+fibre degree at an algebraic closure. For quasi-compact quasi-separated maps,
+{forward (full := TauCeti.AlgebraicGeometry.groundFieldFiberDegree_eq_iff)}`groundFieldFiberDegree_eq_iff`
+characterizes membership in each degree component. For smooth proper geometrically connected curves,
+{forward (full := TauCeti.AlgebraicGeometry.groundFieldFiberDegreeHom)}`groundFieldFiberDegreeHom`
 packages this degree as an additive homomorphism.
 -/
 
@@ -92,8 +97,8 @@ theorem groundFieldFiberDegree_ofLineBundleClass [X.Over (Spec (.of k))]
       a.eulerDegree k :=
   relativePicardFppfSheafFiberDegree_ofLineBundleClass ξ₀ a
 
-/-- A ground-field Picard sheaf point has degree `d` exactly when it belongs to the
-degree-`d` component. -/
+/-- A ground-field Picard sheaf point has degree {lean}`d` exactly when it belongs to the
+degree-{lean}`d` component. -/
 theorem groundFieldFiberDegree_eq_iff [QuasiCompact g] [QuasiSeparated g]
     (a : picardSheafPoints g) (d : ℤ) :
     groundFieldFiberDegree g a = d ↔

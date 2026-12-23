@@ -12,34 +12,39 @@ public import TauCeti.CategoryTheory.Monoidal.CommMon
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 public import Mathlib.CategoryTheory.Limits.MorphismProperty
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative spectra of tensor products
 
-For quasi-coherent commutative algebras `A` and `B` on a scheme `X`, the tensor product
-`A ⊗ B` is again quasi-coherent, and it is the coproduct of `A` and `B` among quasi-coherent
-algebras. Since relative Spec is an anti-equivalence onto affine schemes over `X`, it turns
-this coproduct into a product of affine `X`-schemes, which is the fibre product over `X`:
+For quasi-coherent commutative algebras $`A` and $`B` on a scheme $`X`, the tensor product
+$`A \otimes B` is again quasi-coherent, and it is the coproduct of $`A` and $`B` among
+quasi-coherent algebras. Since relative Spec is an anti-equivalence onto affine schemes over $`X`,
+it turns this coproduct into a product of affine $`X`-schemes, which is the fibre product over $`X`:
 
-`Spec_X (A ⊗ B) ≅ Spec_X A ×_X Spec_X B`,
+$`\operatorname{Spec}_X(A \otimes B) \cong \operatorname{Spec}_X A \times_X \operatorname{Spec}_X B`,
 
-with projections the relative spectra of the inclusions `A ⟶ A ⊗ B ⟵ B`. This identification
-is how fibrewise operations on affine schemes over `X`, such as the addition map of a linear
-scheme `Spec_X A ×_X Spec_X A ⟶ Spec_X A`, are encoded by comultiplications `A ⟶ A ⊗ A`.
+with projections the relative spectra of the inclusions
+$`A \longrightarrow A \otimes B \longleftarrow B`. This identification is how fibrewise operations
+on affine schemes over $`X`, such as the addition map of a linear scheme
+$`\operatorname{Spec}_X A \times_X \operatorname{Spec}_X A \longrightarrow \operatorname{Spec}_X A`,
+are encoded by comultiplications $`A \longrightarrow A \otimes A`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.binaryCofanIsColimit`: the tensor product of
-  quasi-coherent algebras is their coproduct;
-* `TauCeti.AlgebraicGeometry.relativeSpecBinaryFanIsLimit`: the relative spectrum of a tensor
-  product is the product of the relative spectra in affine schemes over `X`;
-* `CategoryTheory.CommMon.isPullback_relativeSpecMap_inl_inr`: the relative spectrum of
-  `A ⊗ B` is the fibre product of the relative spectra of `A` and `B` over `X`.
+* {forward}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.binaryCofanIsColimit`: the tensor product
+  of quasi-coherent algebras is their coproduct;
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecBinaryFanIsLimit`: the relative spectrum of a
+  tensor product is the product of the relative spectra in affine schemes over $`X`;
+* {forward}`CategoryTheory.CommMon.isPullback_relativeSpecMap_inl_inr`: the relative spectrum of
+  $`A \otimes B` is the fibre product of the relative spectra of $`A` and $`B` over $`X`.
 
 ## References
 
 * The Stacks Project, Tag 01LQ (relative spectrum as a functor).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.5.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.5.
 -/
 
 public section
@@ -60,7 +65,8 @@ namespace QuasicoherentAlgebra
 abbrev tensorObj (A B : QuasicoherentAlgebra X) : QuasicoherentAlgebra X :=
   ⟨CommMon.tensorObj A.obj B.obj, inferInstanceAs ((A.obj.X ⊗ B.obj.X).IsQuasicoherent)⟩
 
-/-- The binary cofan `A ⟶ A ⊗ B ⟵ B` of quasi-coherent algebras. -/
+/-- The binary cofan $`A \longrightarrow A \otimes B \longleftarrow B` of quasi-coherent algebras.
+-/
 abbrev binaryCofan (A B : QuasicoherentAlgebra X) : BinaryCofan A B :=
   BinaryCofan.mk (P := tensorObj A B) (ObjectProperty.homMk (CommMon.inl A.obj B.obj))
     (ObjectProperty.homMk (CommMon.inr A.obj B.obj))
@@ -76,18 +82,18 @@ instance : HasBinaryCoproducts (QuasicoherentAlgebra X) :=
 
 end QuasicoherentAlgebra
 
-/-- The relative spectrum of a tensor product `A ⊗ B` of quasi-coherent algebras, with the
-relative spectra of the two inclusions, is the product of `Spec_X A` and `Spec_X B` in affine
-schemes over `X`. -/
+/-- The relative spectrum of a tensor product $`A \otimes B` of quasi-coherent algebras, with the
+relative spectra of the two inclusions, is the product of $`\operatorname{Spec}_X A` and
+$`\operatorname{Spec}_X B` in affine schemes over {lean}`X`. -/
 def relativeSpecBinaryFanIsLimit (A B : QuasicoherentAlgebra X) :
     IsLimit (BinaryFan.mk ((relativeSpec X).map (QuasicoherentAlgebra.binaryCofan A B).inl.op)
       ((relativeSpec X).map (QuasicoherentAlgebra.binaryCofan A B).inr.op)) :=
   mapIsLimitOfPreservesOfIsLimit (relativeSpec X) _ _
     (BinaryCofan.IsColimit.op (QuasicoherentAlgebra.binaryCofanIsColimit A B))
 
-/-- The relative spectrum of the tensor product `A ⊗ B` of quasi-coherent algebras is the
-fibre product `Spec_X A ×_X Spec_X B`, with projections the relative spectra of the
-inclusions `A ⟶ A ⊗ B ⟵ B`. -/
+/-- The relative spectrum of the tensor product $`A \otimes B` of quasi-coherent algebras is the
+fibre product $`\operatorname{Spec}_X A \times_X \operatorname{Spec}_X B`, with projections the
+relative spectra of the inclusions $`A \longrightarrow A \otimes B \longleftarrow B`. -/
 theorem _root_.CategoryTheory.CommMon.isPullback_relativeSpecMap_inl_inr
     (A B : CommMon X.Modules) [A.X.IsQuasicoherent] [B.X.IsQuasicoherent] :
     IsPullback (CommMon.relativeSpecMap (CommMon.inl A B))

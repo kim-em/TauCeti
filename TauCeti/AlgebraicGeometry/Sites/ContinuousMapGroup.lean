@@ -7,19 +7,23 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.ConstantSheaf
 public import Mathlib.CategoryTheory.Sites.Over
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sheaves of continuous maps to topological groups on schemes
 
-For a topological group `G`, `continuousMapPresheafGrp G` sends a scheme `T` to the
-group `C(T, G)`. This is the analogue for groups of Mathlib's
-`AlgebraicGeometry.continuousMapPresheafAb`, and its fpqc sheaf property
-`isSheaf_fpqcTopology_continuousMapPresheafGrp` is proved as in Mathlib's
-`AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheafAb`, from the fpqc sheaf theorem
-`AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheaf` for continuous maps.
-Its restriction `Scheme.continuousMapGroup S G` to the big fppf site of `S` is a sheaf.
-The construction is functorial in continuous homomorphisms of the target group.
-For discrete `G` this is the constant group sheaf.
+For a topological group $`G`, {forward}`AlgebraicGeometry.continuousMapPresheafGrp` applied to $`G`
+sends a scheme $`T` to the group $`C(T, G)`. This is the analogue for groups of Mathlib's
+{name}`AlgebraicGeometry.continuousMapPresheafAb`, and its fpqc sheaf property
+{forward (full := AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheafGrp)}`isSheaf_fpqcTopology_continuousMapPresheafGrp`
+is proved as in Mathlib's {name}`AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheafAb`,
+from the fpqc sheaf theorem {name}`AlgebraicGeometry.isSheaf_fpqcTopology_continuousMapPresheaf` for
+continuous maps. Its restriction
+{forward_lean (ns := AlgebraicGeometry)}`Scheme.continuousMapGroup S G` to the big fppf site of
+$`S` is a sheaf. The construction is functorial in continuous homomorphisms of the target group.
+For discrete $`G` this is the constant group sheaf.
 -/
 
 public noncomputable section
@@ -30,23 +34,25 @@ universe v u
 
 namespace AlgebraicGeometry
 
-/-- The presheaf of groups `T ↦ C(T, G)` on schemes, for a topological group `G`.
+/-- The presheaf of groups $`T \mapsto C(T, G)` on schemes, for a topological group {lean}`G`.
 
-The body is exposed because the sections over `T` are, by definition, the continuous maps
-`C(T, G)`. Use `continuousMapPresheafGrp_map_apply` rather than unfolding the restrictions. -/
+The body is exposed because the sections over $`T` are, by definition, the continuous maps
+$`C(T, G)`. Use {forward}`continuousMapPresheafGrp_map_apply` rather than unfolding the
+restrictions. -/
 @[expose] def continuousMapPresheafGrp (G : Type v) [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] : Scheme.{u}ᵒᵖ ⥤ GrpCat.{max v u} where
   obj T := .of C(T.unop, G)
   map f := GrpCat.ofHom (ContinuousMap.compMonoidHom' f.unop.base.hom)
 
-/-- Restriction along `f` in `continuousMapPresheafGrp G` is precomposition with `f`. -/
+/-- Restriction along {lean}`f` in {lean}`continuousMapPresheafGrp G` is precomposition with
+{lean}`f`. -/
 @[simp]
 lemma continuousMapPresheafGrp_map_apply {G : Type v} [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] {T T' : Scheme.{u}ᵒᵖ} (f : T ⟶ T') (a : C(T.unop, G)) (x : T'.unop) :
     DFunLike.coe (F := C(T'.unop, G)) ((continuousMapPresheafGrp G).map f a) x = a (f.unop x) :=
   (rfl)
 
-/-- The presheaf of groups `T ↦ C(T, G)` is a sheaf for the fpqc topology. -/
+/-- The presheaf of groups $`T \mapsto C(T, G)` is a sheaf for the fpqc topology. -/
 lemma isSheaf_fpqcTopology_continuousMapPresheafGrp (G : Type v) [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] :
     Presheaf.IsSheaf Scheme.fpqcTopology (continuousMapPresheafGrp.{v, u} G) :=
@@ -55,11 +61,12 @@ lemma isSheaf_fpqcTopology_continuousMapPresheafGrp (G : Type v) [TopologicalSpa
 
 namespace Scheme
 
-/-- The sheaf of groups `T ↦ C(T, G)` on the big fppf site of a scheme `S`, for a topological
-group `G`. If `G` is discrete, this is the constant group with value `G`.
+/-- The sheaf of groups $`T \mapsto C(T, G)` on the big fppf site of a scheme {lean}`S`, for a
+topological group {lean}`G`. If {lean}`G` is discrete, this is the constant group with value
+{lean}`G`.
 
-The body is exposed because the sections over `T` are, by definition, the continuous maps
-`C(T, G)`. Use `continuousMapGroup_map_apply` rather than unfolding the restrictions. -/
+The body is exposed because the sections over $`T` are, by definition, the continuous maps
+$`C(T, G)`. Use {forward}`continuousMapGroup_map_apply` rather than unfolding the restrictions. -/
 @[expose] def continuousMapGroup (S : Scheme.{u}) (G : Type u) [TopologicalSpace G] [Group G]
     [IsTopologicalGroup G] : Sheaf (Scheme.fppfTopology.over S) GrpCat.{u} :=
   Sheaf.over
@@ -69,7 +76,8 @@ The body is exposed because the sections over `T` are, by definition, the contin
 variable (S : Scheme.{u}) {H G : Type u} [TopologicalSpace H] [Group H] [IsTopologicalGroup H]
   [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
 
-/-- Restriction along `f` in `continuousMapGroup S G` is precomposition with `f`. -/
+/-- Restriction along {lean}`f` in {lean}`continuousMapGroup S G` is precomposition with {lean}`f`.
+-/
 @[simp]
 lemma continuousMapGroup_map_apply {T T' : (Over S)ᵒᵖ} (f : T ⟶ T') (a : C(T.unop.left, G))
     (x : T'.unop.left) :
@@ -77,14 +85,14 @@ lemma continuousMapGroup_map_apply {T T' : (Over S)ᵒᵖ} (f : T ⟶ T') (a : C
       a (f.unop.left x) :=
   (rfl)
 
-/-- The morphism of sheaves of groups `C(-, H) ⟶ C(-, G)` given by composition with a continuous
-homomorphism `φ : H →ₜ* G`. -/
+/-- The morphism of sheaves of groups $`C(-, H) \longrightarrow C(-, G)` given by composition with a
+continuous homomorphism {lean}`φ : H →ₜ* G`. -/
 def continuousMapGroupMap (φ : H →ₜ* G) :
     continuousMapGroup S H ⟶ continuousMapGroup S G :=
   ⟨{ app T := GrpCat.ofHom
       (MonoidHom.compLeftContinuous T.unop.left (φ : H →* G) φ.continuous_toFun) }⟩
 
-/-- The morphism `continuousMapGroupMap S φ` is postcomposition with `φ` on sections. -/
+/-- The morphism {lean}`continuousMapGroupMap S φ` is postcomposition with {lean}`φ` on sections. -/
 @[simp]
 lemma continuousMapGroupMap_hom_app_apply (φ : H →ₜ* G) (T : (Over S)ᵒᵖ) (a : C(T.unop.left, H))
     (x : T.unop.left) :

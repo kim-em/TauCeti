@@ -10,6 +10,8 @@ import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Equality
 import TauCeti.Topology.Sheaves.Presheaf
 
+set_option doc.verso true
+
 /-!
 # Homogeneous coordinate ratios on projective charts
 
@@ -29,7 +31,7 @@ universe u
 variable {A : Type u} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
     {𝒜 : ℕ → σ} [GradedRing 𝒜] {d : ℕ} {a b c : A}
 
-/-- The regular function given by the ratio `b/a` on the chart `D₊(a)`. -/
+/-- The regular function given by the ratio $`b/a` on the chart $`D_+(a)`. -/
 noncomputable def coordinateRatio (ha : a ∈ 𝒜 d) (hb : b ∈ 𝒜 d) :
     Γ(Proj 𝒜, basicOpen 𝒜 a) :=
   awayToSection 𝒜 a (Away.mk 𝒜 ha 1 b (by simpa using hb))
@@ -50,7 +52,7 @@ theorem basicOpen_coordinateRatio (ha : a ∈ 𝒜 d) (hb : b ∈ 𝒜 d) :
     (Proj 𝒜).basicOpen (coordinateRatio ha hb) = basicOpen 𝒜 a ⊓ basicOpen 𝒜 b := by
   rw [coordinateRatio_def, basicOpen_awayToSection_mk, basicOpen_mul]
 
-/-- Changing from the denominator `a` to the denominator `b` multiplies the two
+/-- Changing from the denominator {lean}`a` to the denominator {lean}`b` multiplies the two
 ratios on the intersection of their charts. -/
 theorem coordinateRatio_mul (ha : a ∈ 𝒜 d) (hb : b ∈ 𝒜 d) (hc : c ∈ 𝒜 d) :
     (Proj 𝒜).presheaf.map (homOfLE (inf_le_left :

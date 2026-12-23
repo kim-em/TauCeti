@@ -11,6 +11,8 @@ public import TauCeti.CategoryTheory.Sites.Descent.StageHom
 
 import TauCeti.AlgebraicGeometry.Limits.Finite.Presentation
 
+set_option doc.verso true
+
 /-!
 # Continuity of affine étale morphisms
 

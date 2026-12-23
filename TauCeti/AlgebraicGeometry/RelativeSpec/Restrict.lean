@@ -6,29 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.RelativeSpec.UniversalProperty
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative spectrum of functions on a scheme affine over an open
 
-Let `U` be an open subscheme of a scheme `X` and `r : T ⟶ U` an affine morphism, and write
-`q = r ≫ U.ι : T ⟶ X`. Suppose the function algebra `A = q_* 𝒪_T` is quasi-coherent, as it is
-when `q` is quasi-compact and quasi-separated. Then the relative spectrum `Spec_X A` restricts
-over `U` to `T`: the morphism `T ⟶ Spec_X A ×_X U` induced by the canonical morphism
-`T ⟶ Spec_X A` over `X` (the lift `CategoryTheory.CommMon.relativeSpecLift` of the identity of
-`A`) and by `r` is an isomorphism
-(`TauCeti.AlgebraicGeometry.isIso_pullbackLift_relativeSpecLift_id`).
+Let $`U` be an open subscheme of a scheme $`X` and $`r : T \longrightarrow U` an affine morphism,
+and write $`q = r \gg \iota_U : T \longrightarrow X`, where $`\iota_U` is
+{name}`AlgebraicGeometry.Scheme.Opens.ι` of $`U`. Suppose the function algebra
+$`A = q_* \mathcal{O}_T` is quasi-coherent, as it is when $`q` is quasi-compact and quasi-separated.
+Then the relative spectrum $`\operatorname{Spec}_X A` restricts over $`U` to $`T`: the morphism
+$`T \longrightarrow \operatorname{Spec}_X A \times_X U` induced by the canonical morphism
+$`T \longrightarrow \operatorname{Spec}_X A` over $`X` (the lift
+{name}`CategoryTheory.CommMon.relativeSpecLift` of the identity of $`A`) and by $`r` is an
+isomorphism ({forward}`TauCeti.AlgebraicGeometry.isIso_pullbackLift_relativeSpecLift_id`).
 
-Away from `U` the relative spectrum is in general not `T`; it is a scheme affine over `X`
-extending `T`. When `r` is affine over all of `X`, that is `U = X`, the relative spectrum is `T`
-itself (`AlgebraicGeometry.Scheme.Hom.isIso_relativeSpecFunctionsToScheme`). This is how a
-scheme affine over an open subscheme is extended to a scheme affine over `X`, for instance a
-finite étale cover of `U` to a finite étale cover of `X` once its function algebra is known to be
-finite étale over every affine open of `X`.
+Away from $`U` the relative spectrum is in general not $`T`; it is a scheme affine over $`X`
+extending $`T`. When $`r` is affine over all of $`X`, that is $`U = X`, the relative spectrum is
+$`T` itself ({name}`AlgebraicGeometry.Scheme.Hom.isIso_relativeSpecFunctionsToScheme`). This is how
+a scheme affine over an open subscheme is extended to a scheme affine over $`X`, for instance a
+finite étale cover of $`U` to a finite étale cover of $`X` once its function algebra is known to be
+finite étale over every affine open of $`X`.
 
-The proof checks the isomorphism over the affine opens `W ⊆ U` of `X`. There the inverse image
-`q⁻¹ W` is affine, and on it the morphism `T ⟶ Spec_X A` is the identification of `q⁻¹ W` with
-the spectrum of its ring of functions, followed by the chart of `Spec_X A` over `W`
-(`CategoryTheory.CommMon.ι_relativeSpecLift`).
+The proof checks the isomorphism over the affine opens $`W \subseteq U` of $`X`. There the inverse
+image $`q^{-1} W` is affine, and on it the morphism $`T \longrightarrow \operatorname{Spec}_X A` is
+the identification of $`q^{-1} W` with the spectrum of its ring of functions, followed by the chart
+of $`\operatorname{Spec}_X A` over $`W` ({name}`CategoryTheory.CommMon.ι_relativeSpecLift`).
 
 ## References
 
@@ -43,9 +48,10 @@ namespace TauCeti.AlgebraicGeometry
 
 universe u
 
-/-- Over an affine open `W ⊆ U`, the canonical morphism `T ⟶ Spec_X (q_* 𝒪_T)` is, on the affine
-open `q⁻¹ W` of `T`, an isomorphism onto the spectrum of the sections over `W` followed by the
-chart of the relative spectrum over `W`. -/
+/-- Over an affine open $`W \subseteq U`, the canonical morphism
+$`T \longrightarrow \operatorname{Spec}_X (q_* \mathcal{O}_T)` is, on the affine open $`q^{-1} W` of
+{lean}`T`, an isomorphism onto the spectrum of the sections over {lean}`W` followed by the chart of
+the relative spectrum over {lean}`W`. -/
 private lemma exists_isIso_ι_relativeSpecLift_id {X T : Scheme.{u}} (U : X.Opens)
     (r : T ⟶ U.toScheme) [IsAffineHom r]
     [(r ≫ U.ι).pushforwardStructureAlgebra.X.IsQuasicoherent] {W : X.Opens} (hW : IsAffineOpen W)
@@ -71,8 +77,9 @@ private lemma exists_isIso_ι_relativeSpecLift_id {X T : Scheme.{u}} (U : X.Open
     (CommMon.ι_relativeSpecLift (𝟙 A) (⟨W, hW⟩ : X.AffineZariskiSite)).trans
       (Category.assoc _ _ _).symm⟩
 
-/-- Over an affine open `W ⊆ U` of `X`, the base change of the morphism
-`T ⟶ Spec_X (q_* 𝒪_T) ×_X U` to the inverse image of `W` is an isomorphism. -/
+/-- Over an affine open $`W \subseteq U` of {lean}`X`, the base change of the morphism
+$`T \longrightarrow \operatorname{Spec}_X (q_* \mathcal{O}_T) \times_X U` to the inverse image of
+{lean}`W` is an isomorphism. -/
 private lemma isIso_pullbackSnd_lift_relativeSpecLift_id {X T : Scheme.{u}} (U : X.Opens)
     (r : T ⟶ U.toScheme) [IsAffineHom r]
     [(r ≫ U.ι).pushforwardStructureAlgebra.X.IsQuasicoherent] {W : X.Opens} (hW : IsAffineOpen W)
@@ -131,11 +138,12 @@ private lemma isIso_pullbackSnd_lift_relativeSpecLift_id {X T : Scheme.{u}} (U :
   rw [hsnd]
   infer_instance
 
-/-- Let `U` be an open subscheme of `X` and `r : T ⟶ U` an affine morphism whose composite
-`q : T ⟶ X` with the inclusion of `U` has a quasi-coherent function algebra `A = q_* 𝒪_T`. Then
-the relative spectrum `Spec_X A` restricts over `U` to `T`: the morphism from `T` to
-`Spec_X A ×_X U` given by the canonical morphism `T ⟶ Spec_X A` over `X` and by `r` is an
-isomorphism. -/
+/-- Let {lean}`U` be an open subscheme of {lean}`X` and $`r : T \longrightarrow U` an affine
+morphism whose composite $`q : T \longrightarrow X` with the inclusion of {lean}`U` has a
+quasi-coherent function algebra $`A = q_* \mathcal{O}_T`. Then the relative spectrum
+$`\operatorname{Spec}_X A` restricts over {lean}`U` to {lean}`T`: the morphism from {lean}`T` to
+$`\operatorname{Spec}_X A \times_X U` given by the canonical morphism
+$`T \longrightarrow \operatorname{Spec}_X A` over {lean}`X` and by {lean}`r` is an isomorphism. -/
 theorem isIso_pullbackLift_relativeSpecLift_id {X T : Scheme.{u}} (U : X.Opens)
     (r : T ⟶ U.toScheme) [IsAffineHom r]
     [(r ≫ U.ι).pushforwardStructureAlgebra.X.IsQuasicoherent] :

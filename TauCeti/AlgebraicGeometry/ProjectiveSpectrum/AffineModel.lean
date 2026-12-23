@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Compactification.ProjectiveClosure
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ClosedImmersion
 
+set_option doc.verso true
+
 /-!
 # Projective models of affine schemes of finite type
 
@@ -54,8 +56,8 @@ private theorem exists_projectiveClosureEmbedding {R : Type u} [CommRing R] {n :
       exact (Ideal.Quotient.mkₐ R I.toIdeal).commutes r)
   exact ⟨Over.homMk E hER, Proj.isClosedImmersion_map ψ hI hψ⟩
 
-/-- An affine scheme of finite type over `Spec R` is open in a closed subscheme of a finite
-polynomial projective spectrum over `Spec R`. -/
+/-- An affine scheme of finite type over $`\operatorname{Spec} R` is open in a closed subscheme of a
+finite polynomial projective spectrum over $`\operatorname{Spec} R`. -/
 theorem exists_projectiveClosedModel {R : Type u} [CommRing R] {X : Scheme.{u}}
     [IsAffine X] (f : X ⟶ Spec (.of R)) [LocallyOfFiniteType f] :
     ∃ (σ : Type u) (_ : Finite σ) (P : Over (Spec (.of R)))

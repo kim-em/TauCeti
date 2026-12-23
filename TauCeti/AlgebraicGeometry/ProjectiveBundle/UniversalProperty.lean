@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveBundle.QuotientOfMap.ClassifyingMap
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Ext
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Universal property of a projective bundle
@@ -16,9 +19,10 @@ A map into a projective bundle over a specified base morphism is determined by
 its pulled-back tautological quotient. The proof compares the degree-one sections
 on each chart of the relative projective spectrum over an affine open of the base.
 
-For a closed immersion `i : X ⟶ P(E)` over the base,
-`existsUnique_lift_classifyingMap_iff_ker_le` characterizes the invertible quotients
-that come from maps to `X` by vanishing of the defining ideal sheaf under the classifying map.
+For a closed immersion $`i : X \longrightarrow P(E)` over the base,
+{forward (full := TauCeti.AlgebraicGeometry.ProjectiveBundles.projectiveBundle.existsUnique_lift_classifyingMap_iff_ker_le)}`existsUnique_lift_classifyingMap_iff_ker_le`
+characterizes the invertible quotients that come from maps to $`X` by vanishing of the defining
+ideal sheaf under the classifying map.
 
 ## References
 
@@ -228,9 +232,10 @@ theorem existsUnique_classifyingMap (L : InvertibleSheaf T)
   intro a h
   exact Subtype.ext ((eq_classifyingMap_iff E a.property L q).mpr h)
 
-/-- For a closed immersion `i : X ⟶ P(E)` over `S`, an invertible quotient `q : f^* E ⟶ L`
-comes from a unique map to `X` over `f` if and only if its classifying map kills the defining
-ideal sheaf of `X`. The isomorphism of quotient lines must respect the quotient maps. -/
+/-- For a closed immersion $`i : X \longrightarrow P(E)` over {lean}`S`, an invertible quotient
+$`q : f^* E \longrightarrow L` comes from a unique map to {lean}`X` over {lean}`f` if and only if
+its classifying map kills the defining ideal sheaf of {lean}`X`. The isomorphism of quotient lines
+must respect the quotient maps. -/
 theorem existsUnique_lift_classifyingMap_iff_ker_le {X : Scheme.{u}} {p : X ⟶ S}
     (i : X ⟶ projectiveBundle S E.obj) [IsClosedImmersion i] (hi : i ≫ projection S E.obj = p)
     (L : InvertibleSheaf T) (q : ((QuasicoherentSheaf.pullback f).obj E).obj ⟶ L.obj) [Epi q] :

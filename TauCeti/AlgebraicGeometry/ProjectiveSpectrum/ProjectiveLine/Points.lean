@@ -11,18 +11,22 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Coordinate.Map
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ChartEquality
 import TauCeti.AlgebraicGeometry.Pullback.SpecMap
 import TauCeti.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial chart points of the projective line
 
-Evaluating one affine coordinate gives a point in a standard chart over any commutative ring.
-On the overlap, reciprocal coordinates give the same point. The evaluation maps are natural
-in the target ring and under extension of coefficients. The universal evaluations identify
-the base-change squares of the polynomial charts. The origins of the two charts give sections
-of the projective line and of its base changes. An endomorphism of `ℙ¹_S` over `Spec S` that
-fixes the universal point of the second chart of the special fibre fixes the special fibre.
-Over a domain `R`, identifying `k(ℙ¹_R)` with `R(X)` turns the generic point into the universal
-point `X` of the first chart (`SpecMap_functionFieldEquiv_fromSpecStalk`).
+Evaluating one affine coordinate gives a point in a standard chart over any commutative ring. On the
+overlap, reciprocal coordinates give the same point. The evaluation maps are natural in the target
+ring and under extension of coefficients. The universal evaluations identify the base-change squares
+of the polynomial charts. The origins of the two charts give sections of the projective line and of
+its base changes. An endomorphism of $`\mathbb{P}^1_S` over $`\operatorname{Spec} S` that fixes the
+universal point of the second chart of the special fibre fixes the special fibre. Over a domain
+$`R`, identifying $`k(\mathbb{P}^1_R)` with $`R(X)` turns the generic point into the universal point
+$`X` of the first chart
+({forward (full := TauCeti.AlgebraicGeometry.projectiveLine.SpecMap_functionFieldEquiv_fromSpecStalk)}`SpecMap_functionFieldEquiv_fromSpecStalk`).
 -/
 
 public section
@@ -68,8 +72,9 @@ lemma pointCoordinates_coord_rev (f : R →+* A) (i : Fin 2) (a : A) :
     pointCoordinates R f i a (coord R i.rev) = a := by
   simp [pointCoordinates]
 
-/-- In the chart `D₊(Xᵢ)`, the linear form `m` takes the value `mᵢ + m_{rev i} a` at the point
-whose `i`-th coordinate is `1` and other coordinate is `a`. -/
+/-- In the chart $`D_+(X_i)`, the linear form {lean}`m` takes the value
+$`m_i + m_{\operatorname{rev}(i)} a` at the point whose {lean}`i`-th coordinate is $`1` and other
+coordinate is {lean}`a`. -/
 @[simp]
 lemma pointCoordinates_ι (f : R →+* A) (i : Fin 2) (a : A) (m : Fin 2 → R) :
     pointCoordinates R f i a (_root_.SymmetricAlgebra.ι R (Fin 2 → R) m) =
@@ -102,7 +107,8 @@ end Coordinates
 
 variable {A : Type u} [CommRing A]
 
-/-- The point with normalized coordinate `a` in the chart `D₊(Xᵢ)`, over the coefficient map `f`. -/
+/-- The point with normalized coordinate {lean}`a` in the chart $`D_+(X_i)`, over the coefficient
+map {lean}`f`. -/
 noncomputable def polynomialPoint (f : R →+* A) (i : Fin 2) (a : A) :
     Spec (.of A) ⟶ projectiveLine R :=
   Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom f a)) ≫ polynomialChartι R i
@@ -112,7 +118,7 @@ lemma polynomialPoint_def (f : R →+* A) (i : Fin 2) (a : A) :
     polynomialPoint R f i a =
       Spec.map (CommRingCat.ofHom (Polynomial.eval₂RingHom f a)) ≫ polynomialChartι R i := (rfl)
 
-/-- The point with normalized coordinate `a` in a polynomial chart determines `a`. -/
+/-- The point with normalized coordinate $`a` in a polynomial chart determines $`a`. -/
 lemma polynomialPoint_injective (f : R →+* A) (i : Fin 2) :
     Function.Injective (polynomialPoint R f i) := fun a b h ↦ by
   rw [polynomialPoint_def, polynomialPoint_def, cancel_mono] at h
@@ -186,7 +192,7 @@ theorem polynomialPoint_rev_of_mul_eq_one (f : R →+* A) (i : Fin 2)
         ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp]
       exact congrArg (fun g ↦ Spec.map (CommRingCat.ofHom g) ≫ awayι R i.rev) hmap
 
-/-- The point with homogeneous coordinates `[1 : 1]` is independent of the chart. -/
+/-- The point with homogeneous coordinates $`[1 : 1]` is independent of the chart. -/
 theorem polynomialPoint_one_eq (f : R →+* A) (i j : Fin 2) :
     polynomialPoint R f i 1 = polynomialPoint R f j 1 := by
   have h : polynomialPoint R f 0 1 = polynomialPoint R f 1 1 := by
@@ -198,7 +204,7 @@ theorem polynomialPoint_one_eq (f : R →+* A) (i j : Fin 2) :
   · exact h.symm
   · rfl
 
-/-- The canonical chart for the point with homogeneous coordinates `[1 : 1]` is chart zero. -/
+/-- The canonical chart for the point with homogeneous coordinates $`[1 : 1]` is chart zero. -/
 @[simp]
 theorem polynomialPoint_one (f : R →+* A) (i : Fin 2) :
     polynomialPoint R f i 1 = polynomialPoint R f 0 1 :=
@@ -252,8 +258,9 @@ lemma polynomialPoint_X (i : Fin 2) :
       RingHom.id R[X] := by ext <;> simp
   simp [polynomialPoint, h]
 
-/-- The polynomial charts commute with base change: the chart `D₊(Xᵢ)` of `ℙ¹_S` lies over the
-chart `D₊(Xᵢ)` of `ℙ¹_R`, through extension of coefficients `R[X] → S[X]`. -/
+/-- The polynomial charts commute with base change: the chart $`D_+(X_i)` of $`\mathbb{P}^1_S` lies
+over the chart $`D_+(X_i)` of $`\mathbb{P}^1_R`, through extension of coefficients $`R[X] \to S[X]`.
+-/
 @[reassoc]
 lemma polynomialChartι_comp_baseChangeProjection (i : Fin 2) :
     polynomialChartι S i ≫ baseChangeProjection R S =
@@ -263,9 +270,10 @@ lemma polynomialChartι_comp_baseChangeProjection (i : Fin 2) :
       Polynomial.mapRingHom (algebraMap R S) := by ext <;> simp
   rw [← polynomialPoint_X, polynomialPoint_comp_baseChangeProjection, polynomialPoint_def, h]
 
-/-- **Base change of a polynomial chart**: for an `R`-algebra `S`, the chart `D₊(Xᵢ)` of `ℙ¹_S`
-is the preimage of the chart `D₊(Xᵢ)` of `ℙ¹_R` under the projection `ℙ¹_S ⟶ ℙ¹_R`, that is,
-`Spec S[X] = Spec R[X] ×_{ℙ¹_R} ℙ¹_S`. -/
+/-- *Base change of a polynomial chart*: for an {lean}`R`-algebra {lean}`S`, the chart $`D_+(X_i)`
+of $`\mathbb{P}^1_S` is the preimage of the chart $`D_+(X_i)` of $`\mathbb{P}^1_R` under the
+projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R`, that is,
+$`\operatorname{Spec} S[X] = \operatorname{Spec} R[X] \times_{\mathbb{P}^1_R} \mathbb{P}^1_S`. -/
 lemma isPullback_polynomialChartι_baseChangeProjection (i : Fin 2) :
     IsPullback (Spec.map (CommRingCat.ofHom (Polynomial.mapRingHom (algebraMap R S))))
       (polynomialChartι S i) (polynomialChartι R i) (baseChangeProjection R S) := by
@@ -290,8 +298,8 @@ lemma polynomialPoint_mem_range_polynomialChartι (f : R →+* A) (i : Fin 2) (a
   rw [polynomialPoint_def, Scheme.Hom.comp_apply]
   exact ⟨_, rfl⟩
 
-/-- The point with normalized coordinate `a` in the chart `D₊(Xᵢ)` lies, at `x`, in the other
-chart `D₊(Xⱼ)` exactly when `a` does not vanish at `x`. -/
+/-- The point with normalized coordinate {lean}`a` in the chart $`D_+(X_i)` lies, at {lean}`x`, in
+the other chart $`D_+(X_j)` exactly when {lean}`a` does not vanish at {lean}`x`. -/
 @[simp↓]
 lemma polynomialPoint_mem_range_polynomialChartι_iff_of_ne (f : R →+* A) {i j : Fin 2}
     (hij : i ≠ j) (a : A) (x : Spec (.of A)) :
@@ -304,11 +312,13 @@ lemma polynomialPoint_mem_range_polynomialChartι_iff_of_ne (f : R →+* A) {i j
     coe_eval₂RingHom, eval₂_X]
 
 
-/-- **An endomorphism fixing the universal point of the special fibre fixes the special fibre.**
-Let `ρ : S → R` be a retraction of `R → S` and `j : ℙ¹_R ⟶ ℙ¹_S` a morphism over `Spec ρ` that is a
-section of the projection `ℙ¹_S ⟶ ℙ¹_R`, the inclusion of the fibre over `Spec ρ`. An endomorphism
-`g` of `ℙ¹_S` over `Spec S` that fixes the point `t = X` of the second chart with coefficients
-`C ∘ ρ : S → R[X]` satisfies `j ≫ g = j`. -/
+/-- *An endomorphism fixing the universal point of the special fibre fixes the special fibre.* Let
+$`\rho : S \to R` be a retraction of $`R \to S` and
+$`j : \mathbb{P}^1_R \longrightarrow \mathbb{P}^1_S` a morphism over $`\operatorname{Spec} \rho`
+that is a section of the projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R`, the inclusion
+of the fibre over $`\operatorname{Spec} \rho`. An endomorphism {lean}`g` of $`\mathbb{P}^1_S` over
+$`\operatorname{Spec} S` that fixes the point $`t = X` of the second chart with coefficients
+$`C \circ \rho : S \to R[X]` satisfies $`j \gg g = j`. -/
 lemma comp_eq_self_of_polynomialPoint_comp_eq {R S : Type u} [CommRing R] [CommRing S]
     [Algebra R S] (ρ : S →+* R) (hρ : ρ.comp (algebraMap R S) = RingHom.id R)
     (j : projectiveLine R ⟶ projectiveLine S) (hj : j ≫ baseChangeProjection R S = 𝟙 _)
@@ -335,8 +345,9 @@ section FunctionField
 
 variable [IsDomain R]
 
-/-- Identifying `k(ℙ¹_R)` with `R(X)` identifies the generic-point morphism `Spec k(ℙ¹_R) ⟶ ℙ¹_R`
-with the universal affine point `X` on the first polynomial chart. -/
+/-- Identifying $`k(\mathbb{P}^1_R)` with $`R(X)` identifies the generic-point morphism
+$`\operatorname{Spec} k(\mathbb{P}^1_R) \longrightarrow \mathbb{P}^1_R` with the universal affine
+point {name}`X` on the first polynomial chart. -/
 theorem SpecMap_functionFieldEquiv_fromSpecStalk :
     Spec.map (CommRingCat.ofHom (functionFieldEquiv R).toRingHom) ≫
         (projectiveLine R).fromSpecStalk (genericPoint (projectiveLine R)) =
@@ -373,7 +384,7 @@ local notation "Y" => Limits.pullback p f
 local notation "p₁" => (pullback.fst p f)
 local notation "p₂" => (pullback.snd p f)
 
-/-- The section of the projective line at the origin of the `i`th chart. -/
+/-- The section of the projective line at the origin of the {lean}`i`th chart. -/
 noncomputable def chartOrigin (i : Fin 2) :
     𝟙_ (Over (Spec (.of R))) ⟶ projectiveLine.toOver R :=
   Over.homMk (projectiveLine.polynomialPoint R (RingHom.id R) i 0) (by
@@ -387,7 +398,7 @@ theorem chartOrigin_left (i : Fin 2) :
     (chartOrigin R i).left = projectiveLine.polynomialPoint R (RingHom.id R) i 0 :=
   (rfl)
 
-/-- The inclusion of the fibre over the origin of the `i`th projective-line chart. -/
+/-- The inclusion of the fibre over the origin of the {lean}`i`th projective-line chart. -/
 noncomputable def chartOriginBaseChangeSection (i : Fin 2) : X ⟶ Y :=
   pullback.lift (f ≫ projectiveLine.polynomialPoint R (RingHom.id R) i 0) (𝟙 X) (by
     rw [Category.assoc, projectiveLine.polynomialPoint_over]

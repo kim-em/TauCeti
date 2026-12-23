@@ -8,20 +8,23 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
 public import TauCeti.AlgebraicGeometry.Scheme.Opens
 
+set_option doc.verso true
+
 /-!
 # Unit rescaling of global projective coordinates
 
-Multiplying the degree-`n` homogeneous coordinates by the `n`th power of a global unit
-does not change the morphism to `Proj`. This is equality of scheme morphisms, including
-their structure-sheaf maps, not merely equality on field-valued points. It permits
-semi-invariant homogeneous coordinates to define invariant projective morphisms.
+Multiplying the degree-$`n` homogeneous coordinates by the $`n`th power of a global unit does not
+change the morphism to $`\operatorname{Proj}`. This is equality of scheme morphisms, including their
+structure-sheaf maps, not merely equality on field-valued points. It permits semi-invariant
+homogeneous coordinates to define invariant projective morphisms.
 
-For Mathlib's `Proj.fromOfGlobalSections`, the coordinates must send the irrelevant
-ideal to the unit ideal.
+For Mathlib's
+{name (full := AlgebraicGeometry.Proj.fromOfGlobalSections)}`Proj.fromOfGlobalSections`, the
+coordinates must send the irrelevant ideal to the unit ideal.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
 -/
 
 public section
@@ -122,8 +125,8 @@ theorem toBasicOpenOfGlobalSections_eq_of_unit_rescaling
     (hres he (X.toRingedSpace.isUnit_res_basicOpen (f t))
       (X.toRingedSpace.isUnit_res_basicOpen (g t)))
 
-/-- Multiplying the degree-`n` coordinates by the `n`th power of a global unit does not
-change the resulting morphism to `Proj`. -/
+/-- Multiplying the degree-$`n` coordinates by the $`n`th power of a global unit does not
+change the resulting morphism to {name}`Proj`. -/
 theorem fromOfGlobalSections_eq_of_unit_rescaling
     (f g : A →+* Γ(X, ⊤)) (c : Γ(X, ⊤)ˣ)
     (h : ∀ n, ∀ a ∈ 𝒜 n, g a = c ^ n * f a)

@@ -9,17 +9,18 @@ public import TauCeti.AlgebraicGeometry.RelativeProj.BaseChange.Basic
 public import TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Pullback
 
+set_option doc.verso true
+
 /-!
-# Twisting sheaves on the charts of a base-changed relative `Proj`
+# Twisting sheaves on the charts of a base-changed relative $`\operatorname{Proj}`
 
-If the degree-one standard opens cover a chart of a relative `Proj` over an affine open
-of the base, the pullback
-of a twist to a chart of its base change is the twist of the same degree there. The comparison
-uses the base change of the ordinary projective spectrum and the restriction isomorphisms
-for the source and target relative twisting sheaves.
+If the degree-one standard opens cover a chart of a relative $`\operatorname{Proj}` over an affine
+open of the base, the pullback of a twist to a chart of its base change is the twist of the same
+degree there. The comparison uses the base change of the ordinary projective spectrum and the
+restriction isomorphisms for the source and target relative twisting sheaves.
 
-Adapted from
-[QPainleve's relative twisting sheaf comparison (Apache-2.0)](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/RelativeProj/TwistingSheaf/BaseChange.lean).
+Adapted from [QPainleve's relative twisting sheaf comparison
+(Apache-2.0)](https://github.com/q-painleve-lean/QPainleve/blob/fbf24d0498f093cb364f38006b99a5182db89c71/QPainleve/AlgebraicGeometry/RelativeProj/TwistingSheaf/BaseChange.lean).
 -/
 
 public section
@@ -34,8 +35,8 @@ universe u
 
 variable {X Y : Scheme.{u}} (A : GradedQuasicoherentAlgebra Y) (g : X ⟶ Y)
 
-/-- The two modules in the base-change comparison for `𝒪(n)` become isomorphic on the chart
-over `V` when the degree-one standard opens cover the original chart over `U`. -/
+/-- The two modules in the base-change comparison for $`\mathcal{O}(n)` become isomorphic on the
+chart over {lean}`V` when the degree-one standard opens cover the original chart over {lean}`U`. -/
 noncomputable def relativeProjPullbackTwistingSheafChartIso
     {V : X.AffineZariskiSite} {U : Y.AffineZariskiSite} (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens)
     (hU : (⨆ b : A.obj.gradedSectionsGrading U.toOpens 1,
@@ -54,10 +55,10 @@ noncomputable def relativeProjPullbackTwistingSheafChartIso
       (fun b : A.obj.gradedSectionsGrading U.toOpens 1 ↦ b.val) Subtype.property hU n ≪≫
     (((pullback g).obj A).obj.pullbackRelativeProjTwistingSheafIso n V).symm
 
-/-- The chart isomorphism `relativeProjPullbackTwistingSheafChartIso` is the composite of the
-commutative-square comparison of pullbacks, the restriction isomorphism on the chart over `U`,
-the comparison `Proj.pullbackTwistingSheafMap` of ordinary twisting sheaves, and the inverse
-restriction isomorphism on the chart over `V`. -/
+/-- The chart isomorphism {name}`relativeProjPullbackTwistingSheafChartIso` is the composite of the
+commutative-square comparison of pullbacks, the restriction isomorphism on the chart over {lean}`U`,
+the comparison {name}`Proj.pullbackTwistingSheafMap` of ordinary twisting sheaves, and the inverse
+restriction isomorphism on the chart over {lean}`V`. -/
 @[simp]
 theorem relativeProjPullbackTwistingSheafChartIso_hom
     {V : X.AffineZariskiSite} {U : Y.AffineZariskiSite} (hV : V.toOpens ≤ g ⁻¹ᵁ U.toOpens)

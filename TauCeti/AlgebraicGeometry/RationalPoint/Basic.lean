@@ -8,60 +8,87 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.Proper
 public import TauCeti.AlgebraicGeometry.ResidueDegree
 import TauCeti.AlgebraicGeometry.ResidueField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points of a scheme over a base
 
-A `k`-rational point of a scheme `X` over a field `k` is a morphism `Spec k ⟶ X` over `Spec k`,
-that is, a *section* of the structure morphism `f : X ⟶ Spec k`. This file records what such a
+A $`k`-rational point of a scheme $`X` over a field $`k` is a morphism
+$`\operatorname{Spec} k \longrightarrow X` over $`\operatorname{Spec} k`, that is, a _section_ of
+the structure morphism $`f : X \longrightarrow \operatorname{Spec} k`. This file records what such a
 section gives at the level of points and residue fields. The residue-degree results hold for a
-section `s` of an arbitrary morphism of schemes `f : X ⟶ S`, with hypothesis `s ≫ f = 𝟙 S`.
-Stalk evaluation is surjective over any commutative local ring; the final results identify residue
-fields and global functions over a field.
+section $`s` of an arbitrary morphism of schemes $`f : X \longrightarrow S`, with hypothesis
+$`s \gg f = 𝟙 S`. Stalk evaluation is surjective over any commutative local ring; the final results
+identify residue fields and global functions over a field.
 
 ## Main results
 
-* `residueDegree_eq_one_of_section`: the residue degree of `f` at a point in the image of a
-  section is `1`. Over `S = Spec k` this is the statement `[κ(x₀) : k] = 1` at a `k`-rational
-  point `x₀`, and it is the reason a rational point is the right normalization datum.
-* `residueFieldIsoOfSection`: consequently the residue field of `X` at such a point *is* the
-  residue field of the base, `κ(y) ≅ κ(s y)`, with inverse the residue-field map of `s`.
-* `residueDegree_comp_of_section`: residue degrees over a further base are computed on the base,
-  `[κ(s y) : κ(g y)] = [κ(y) : κ(g y)]` for `g : S ⟶ Z`.
-* `residueFieldMap_bijective_of_section_comp`: a morphism `g : X ⟶ Y` over `S` induces a bijection
-  of residue fields at a point in the image of a section of the source; over `S = Spec k`, `g` maps
-  a `k`-rational point of `X` to one of `Y` with the same residue field `k`.
-* `residueFieldRingEquivOfSection`: over a base `Spec K` with `K` a field, the residue field at a
-  `K`-rational point *is* `K`, through the evaluation map that Mathlib attaches to any `K`-point,
-  `X.descResidueField (Scheme.stalkClosedPointTo s)`. The section hypothesis makes that map
-  bijective (`descResidueField_bijective_of_section`), which is what lets a `K`-rational point
-  transport `K`-structures to the fibre data at the point.
-* `comp_eq_comp_iff_of_section`: two sections agree at a point of the base with values in a
-  field exactly when they take the same value at its underlying point; the general statement is
-  `hom_ext_of_isIso_residueFieldMap`.
-* `eq_comp_comp_iff_of_section`: a field-valued point of `X` factors through a section exactly
-  when its underlying point lies on the section.
-* `isClosed_singleton_of_section`: over `Spec K`, the section gives a closed point of `X`.
-* `appTop_bijective_of_section`: if moreover `X` is integral and universally closed over `Spec K`,
-  a `K`-rational point forces the global functions of `X` to be the constants, that is,
-  `f.appTop : Γ(Spec K, ⊤) ⟶ Γ(X, ⊤)` is bijective. Mathlib's `isField_of_universallyClosed`
-  makes `Γ(X, ⊤)` a field, and evaluation at the point is a retraction of `f.appTop`.
-* `exists_section_of_residueDegree_eq_one`: conversely, over `Spec K`, any point of residue
-  degree one is the image of a `K`-rational section.
+* {forward (full := TauCeti.AlgebraicGeometry.residueDegree_eq_one_of_section)}`residueDegree_eq_one_of_section`:
+  the residue degree of $`f` at a point in the image of a section is $`1`. Over
+  $`S = \operatorname{Spec} k` this is the statement $`[\kappa(x_0) : k] = 1` at a $`k`-rational
+  point $`x_0`, and it is the reason a rational point is the right normalization datum.
+* {forward (full := TauCeti.AlgebraicGeometry.residueFieldIsoOfSection)}`residueFieldIsoOfSection`:
+  consequently the residue field of $`X` at such a point _is_ the residue field of the base,
+  $`\kappa(y) \cong \kappa(s y)`, with inverse the residue-field map of $`s`.
+* {forward (full := TauCeti.AlgebraicGeometry.residueDegree_comp_of_section)}`residueDegree_comp_of_section`:
+  residue degrees over a further base are computed on the base,
+  $`[\kappa(s y) : \kappa(g y)] = [\kappa(y) : \kappa(g y)]` for $`g : S \longrightarrow Z`.
+* {forward (full := TauCeti.AlgebraicGeometry.residueFieldMap_bijective_of_section_comp)}`residueFieldMap_bijective_of_section_comp`:
+  a morphism $`g : X \longrightarrow Y` over $`S` induces a bijection of residue fields at a point
+  in the image of a section of the source; over $`S = \operatorname{Spec} k`, $`g` maps a
+  $`k`-rational point of $`X` to one of $`Y` with the same residue field $`k`.
+* {forward (full := TauCeti.AlgebraicGeometry.residueFieldRingEquivOfSection)}`residueFieldRingEquivOfSection`:
+  over a base $`\operatorname{Spec} K` with $`K` a field, the residue field at a $`K`-rational point
+  _is_ $`K`, through the evaluation map that Mathlib attaches to any $`K`-point, $`X`'s
+  {name (full := AlgebraicGeometry.Scheme.descResidueField)}`descResidueField` applied to
+  {name (full := AlgebraicGeometry.Scheme.stalkClosedPointTo)}`Scheme.stalkClosedPointTo` $`s`. The
+  section hypothesis makes that map bijective
+  ({forward (full := TauCeti.AlgebraicGeometry.descResidueField_bijective_of_section)}`descResidueField_bijective_of_section`),
+  which is what lets a $`K`-rational point transport $`K`-structures to the fibre data at the point.
+* {forward (full := TauCeti.AlgebraicGeometry.comp_eq_comp_iff_of_section)}`comp_eq_comp_iff_of_section`:
+  two sections agree at a point of the base with values in a field exactly when they take the same
+  value at its underlying point; the general statement is
+  {forward (full := TauCeti.AlgebraicGeometry.hom_ext_of_isIso_residueFieldMap)}`hom_ext_of_isIso_residueFieldMap`.
+* {forward (full := TauCeti.AlgebraicGeometry.eq_comp_comp_iff_of_section)}`eq_comp_comp_iff_of_section`:
+  a field-valued point of $`X` factors through a section exactly when its underlying point lies on
+  the section.
+* {forward (full := TauCeti.AlgebraicGeometry.isClosed_singleton_of_section)}`isClosed_singleton_of_section`:
+  over $`\operatorname{Spec} K`, the section gives a closed point of $`X`.
+* {forward (full := TauCeti.AlgebraicGeometry.appTop_bijective_of_section)}`appTop_bijective_of_section`:
+  if moreover $`X` is integral and universally closed over $`\operatorname{Spec} K`, a $`K`-rational
+  point forces the global functions of $`X` to be the constants, that is, the map
+  {name (full := AlgebraicGeometry.Scheme.Hom.appTop)}`appTop` of $`f`,
+  $`\Gamma(\operatorname{Spec} K, \top) \longrightarrow \Gamma(X, \top)` is bijective. Mathlib's
+  {name (full := AlgebraicGeometry.isField_of_universallyClosed)}`isField_of_universallyClosed`
+  makes $`\Gamma(X, \top)` a field, and evaluation at the point is a retraction of the map induced
+  by $`f` on global sections.
+* {forward (full := TauCeti.AlgebraicGeometry.exists_section_of_residueDegree_eq_one)}`exists_section_of_residueDegree_eq_one`:
+  conversely, over $`\operatorname{Spec} K`, any point of residue degree one is the image of a
+  $`K`-rational section.
 
-The divisor-level consequences live in `TauCeti.AlgebraicGeometry.RationalPoint.Degree`, which
-keeps the results here independent of Weil divisor theory. They are the geometric source of the
-weight-one base point hypothesis in divisor degree theory: the weight of a point of a curve over
-`k` is its residue degree `[κ(x) : k]`, and both the class-group splitting
-`OrderSystem.classGroupAddEquivPicZeroProdInt` and the Abel-Jacobi class
-`OrderSystem.weightedAbelJacobiClass` require a base point of weight one.
+The divisor-level consequences live in
+{module -checked}`TauCeti.AlgebraicGeometry.RationalPoint.Degree`, which keeps the results here
+independent of Weil divisor theory. They are the geometric source of the weight-one base point
+hypothesis in divisor degree theory: the weight of a point of a curve over $`k` is its residue
+degree $`[\kappa(x) : k]`, and both the class-group splitting
+{name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.Degree.Splitting")}`TauCeti.AlgebraicGeometry.OrderSystem.classGroupAddEquivPicZeroProdInt`
+and the Abel-Jacobi class
+{name (scope := "TauCeti.AlgebraicGeometry.WeilDivisor.AbelJacobi.Basic")}`TauCeti.AlgebraicGeometry.OrderSystem.weightedAbelJacobiClass`
+require a base point of weight one.
 
-No external mathematics is vendored; the proofs reuse Mathlib's `Scheme.Hom.residueFieldMap`,
-`Scheme.residueFieldCongr` and `Scheme.Hom.residueDegree` API, `CategoryTheory.asIso` and
-`CategoryTheory.Iso.inv_ext` for the isomorphism, Mathlib's `Scheme.descResidueField`,
-`Scheme.stalkClosedPointTo` and `Scheme.residue_descResidueField` for the rational-point
-evaluation map, and Tau Ceti's `Scheme.Hom.residueDegree_comp` and
-`Scheme.Hom.residueDegree_eq_one_iff`.
+No external mathematics is vendored; the proofs reuse Mathlib's
+{name (full := AlgebraicGeometry.Scheme.Hom.residueFieldMap)}`Scheme.Hom.residueFieldMap`,
+{name (full := AlgebraicGeometry.Scheme.residueFieldCongr)}`Scheme.residueFieldCongr` and
+{name (full := AlgebraicGeometry.Scheme.Hom.residueDegree)}`Scheme.Hom.residueDegree` API,
+{name}`CategoryTheory.asIso` and {name}`CategoryTheory.Iso.inv_ext` for the isomorphism, Mathlib's
+{name (full := AlgebraicGeometry.Scheme.descResidueField)}`Scheme.descResidueField`,
+{name (full := AlgebraicGeometry.Scheme.stalkClosedPointTo)}`Scheme.stalkClosedPointTo` and
+{name (full := AlgebraicGeometry.Scheme.residue_descResidueField)}`Scheme.residue_descResidueField`
+for the rational-point evaluation map, and Tau Ceti's
+{name (full := AlgebraicGeometry.Scheme.Hom.residueDegree_comp)}`Scheme.Hom.residueDegree_comp` and
+{name (full := AlgebraicGeometry.Scheme.Hom.residueDegree_eq_one_iff)}`Scheme.Hom.residueDegree_eq_one_iff`.
 -/
 
 public section
@@ -78,12 +105,12 @@ variable {X S Z : Scheme.{u}} {f : X ⟶ S} {s : S ⟶ X}
 
 /-! ### Points in the image of a section -/
 
-/-- On underlying points, a section of `f` is a right inverse of `f`. -/
+/-- On underlying points, a section of {lean}`f` is a right inverse of {lean}`f`. -/
 lemma leftInverse_of_section (hs : s ≫ f = 𝟙 S) : Function.LeftInverse f s := fun y ↦ by
   have h : (s ≫ f).base y = (𝟙 S : S ⟶ S).base y := by rw [hs]
   simpa using h
 
-/-- A section of `f` is a one-sided inverse of `f` at every point of the base. -/
+/-- A section of {lean}`f` is a one-sided inverse of {lean}`f` at every point of the base. -/
 @[simp]
 lemma section_apply (hs : s ≫ f = 𝟙 S) (y : S) : f (s y) = y :=
   leftInverse_of_section hs y
@@ -91,15 +118,15 @@ lemma section_apply (hs : s ≫ f = 𝟙 S) (y : S) : f (s y) = y :=
 /-! ### Residue degrees at a section -/
 
 /-- The two residue degrees attached to a section multiply to one: the residue-field extensions
-`κ(y) → κ(s y) → κ(y)` compose to the identity of `κ(y)`. -/
+$`\kappa(y) \to \kappa(s y) \to \kappa(y)` compose to the identity of $`\kappa(y)`. -/
 private lemma residueDegree_mul_residueDegree_of_section (hs : s ≫ f = 𝟙 S) (y : S) :
     f.residueDegree (s y) * s.residueDegree y = 1 := by
   rw [← s.residueDegree_comp f y, hs, Scheme.Hom.residueDegree_id]
 
-/-- The residue degree of `f` at a point in the image of a section is one.
+/-- The residue degree of {lean}`f` at a point in the image of a section is one.
 
-For `S = Spec k` this says that a `k`-rational point `x₀` of `X` has residue field `κ(x₀)` of
-degree one over `k`. -/
+For $`S = \operatorname{Spec} k` this says that a $`k`-rational point $`x_0` of {lean}`X` has
+residue field $`\kappa(x_0)` of degree one over $`k`. -/
 @[simp]
 theorem residueDegree_eq_one_of_section (hs : s ≫ f = 𝟙 S) (y : S) :
     f.residueDegree (s y) = 1 :=
@@ -118,7 +145,8 @@ theorem residueDegree_section_eq_one (hs : s ≫ f = 𝟙 S) (y : S) :
   rwa [residueDegree_eq_one_of_section hs y, Nat.one_mul] at h
 
 /-- Residue degrees over a further base are computed on the base: at a point in the image of a
-section of `f : X ⟶ S`, the residue degree of `f ≫ g` agrees with that of `g : S ⟶ Z`. -/
+section of $`f : X \longrightarrow S`, the residue degree of $`f \gg g` agrees with that of
+$`g : S \longrightarrow Z`. -/
 theorem residueDegree_comp_of_section (hs : s ≫ f = 𝟙 S) (g : S ⟶ Z) (y : S) :
     (f ≫ g).residueDegree (s y) = g.residueDegree y := by
   rw [Scheme.Hom.residueDegree_comp, residueDegree_eq_one_of_section hs, Nat.mul_one,
@@ -126,7 +154,7 @@ theorem residueDegree_comp_of_section (hs : s ≫ f = 𝟙 S) (g : S ⟶ Z) (y :
 
 /-! ### Residue fields at a section -/
 
-/-- The residue-field map of `f` at a point in the image of a section is bijective. -/
+/-- The residue-field map of {lean}`f` at a point in the image of a section is bijective. -/
 theorem residueFieldMap_bijective_of_section (hs : s ≫ f = 𝟙 S) (y : S) :
     Function.Bijective (f.residueFieldMap (s y)) :=
   (f.residueDegree_eq_one_iff (s y)).mp (residueDegree_eq_one_of_section hs y)
@@ -136,7 +164,7 @@ theorem residueFieldMap_section_bijective (hs : s ≫ f = 𝟙 S) (y : S) :
     Function.Bijective (s.residueFieldMap y) :=
   (s.residueDegree_eq_one_iff y).mp (residueDegree_section_eq_one hs y)
 
-/-- The residue-field map of `f` at a point in the image of a section is an isomorphism. -/
+/-- The residue-field map of {lean}`f` at a point in the image of a section is an isomorphism. -/
 lemma isIso_residueFieldMap_of_section (hs : s ≫ f = 𝟙 S) (y : S) :
     IsIso (f.residueFieldMap (s y)) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr (residueFieldMap_bijective_of_section hs y)
@@ -146,8 +174,8 @@ lemma isIso_residueFieldMap_section (hs : s ≫ f = 𝟙 S) (y : S) :
     IsIso (s.residueFieldMap y) :=
   (ConcreteCategory.isIso_iff_bijective _).mpr (residueFieldMap_section_bijective hs y)
 
-/-- The residue-field map of `f` at a point in the image of a section, followed by the
-residue-field map of the section, is the identity of `κ(y)`. -/
+/-- The residue-field map of {lean}`f` at a point in the image of a section, followed by the
+residue-field map of the section, is the identity of $`\kappa(y)`. -/
 lemma residueFieldMap_comp_residueFieldMap_of_section (hs : s ≫ f = 𝟙 S) (y : S) :
     (S.residueFieldCongr (section_apply hs y).symm).hom ≫
         f.residueFieldMap (s y) ≫ s.residueFieldMap y = 𝟙 (S.residueField y) := by
@@ -155,7 +183,7 @@ lemma residueFieldMap_comp_residueFieldMap_of_section (hs : s ≫ f = 𝟙 S) (y
   simp only [Scheme.residueFieldMap_id]
   exact (S.residueFieldCongr (section_apply hs y)).inv_hom_id
 
-/-- The residue field of `X` at a point in the image of a section is the residue field of the
+/-- The residue field of {lean}`X` at a point in the image of a section is the residue field of the
 base at the corresponding point of the base. The inverse is the residue-field map of the
 section. -/
 noncomputable def residueFieldIsoOfSection (hs : s ≫ f = 𝟙 S) (y : S) :
@@ -167,15 +195,15 @@ noncomputable def residueFieldIsoOfSection (hs : s ≫ f = 𝟙 S) (y : S) :
 -- two lemmas below are its public characterization, which keeps consumers from having to rely on
 -- the definitional unfolding.
 
-/-- The forward map of `residueFieldIsoOfSection` is the residue-field map of `f`, transported
-along `f (s y) = y`. -/
+/-- The forward map of {name}`residueFieldIsoOfSection` is the residue-field map of {lean}`f`,
+transported along {lean}`f (s y) = y`. -/
 @[simp]
 lemma residueFieldIsoOfSection_hom (hs : s ≫ f = 𝟙 S) (y : S) :
     (residueFieldIsoOfSection hs y).hom =
       (S.residueFieldCongr (section_apply hs y).symm).hom ≫ f.residueFieldMap (s y) :=
   (rfl)
 
-/-- The inverse of `residueFieldIsoOfSection` is the residue-field map of the section. -/
+/-- The inverse of {name}`residueFieldIsoOfSection` is the residue-field map of the section. -/
 @[simp]
 lemma residueFieldIsoOfSection_inv (hs : s ≫ f = 𝟙 S) (y : S) :
     (residueFieldIsoOfSection hs y).inv = s.residueFieldMap y :=
@@ -185,22 +213,23 @@ lemma residueFieldIsoOfSection_inv (hs : s ≫ f = 𝟙 S) (y : S) :
 
 /-! ### Morphisms over the base at sections
 
-Let `g : X ⟶ Y` be a morphism over `S`, with structure morphism `h : Y ⟶ S`, and let `s` be a
-section of `g ≫ h`, so that `s ≫ g` is a section of `h`. Then `g` has residue degree one at the
-marked point `s y`, so its residue-field map `κ(g (s y)) ⟶ κ(s y)` is an isomorphism. It is
-compatible with the identifications of both residue fields with `κ(y)`: their inverses are the
-residue-field maps of `s` and `s ≫ g` (`residueFieldIsoOfSection_inv`), related by Mathlib's
-`Scheme.residueFieldMap_comp`. Over `S = Spec k`, at a `k`-rational point `c` of `X` and its image
-`c ≫ g`, the evaluation maps to `k` are related by Mathlib's
-`Scheme.descResidueField_stalkClosedPointTo_comp`, so `g` induces the identity of `k` on residue
-fields at the two marks. -/
+Let $`g : X \longrightarrow Y` be a morphism over $`S`, with structure morphism
+$`h : Y \longrightarrow S`, and let $`s` be a section of $`g \gg h`, so that $`s \gg g` is a section
+of $`h`. Then $`g` has residue degree one at the marked point $`s(y)`, so its residue-field map
+$`\kappa(g(s(y))) \longrightarrow \kappa(s(y))` is an isomorphism. It is compatible with the
+identifications of both residue fields with $`\kappa(y)`: their inverses are the residue-field maps
+of $`s` and $`s \gg g` ({forward}`residueFieldIsoOfSection_inv`), related by Mathlib's
+{name}`Scheme.residueFieldMap_comp`. Over $`S = \operatorname{Spec} k`, at a $`k`-rational point
+$`c` of $`X` and its image $`c \gg g`, the evaluation maps to $`k` are related by Mathlib's
+{name}`Scheme.descResidueField_stalkClosedPointTo_comp`, so $`g` induces the identity of $`k` on
+residue fields at the two marks. -/
 
 section CompSection
 
 variable {Y : Scheme.{u}} {g : X ⟶ Y} {h : Y ⟶ S}
 
 /-- A morphism over the base has residue degree one at a point in the image of a section of the
-source: if `s` is a section of `g ≫ h`, then `[κ(s y) : κ(g (s y))] = 1`. -/
+source: if {lean}`s` is a section of $`g \gg h`, then $`[\kappa(s(y)) : \kappa(g(s(y)))] = 1`. -/
 theorem residueDegree_eq_one_of_section_comp (hs : s ≫ g ≫ h = 𝟙 S) (y : S) :
     g.residueDegree (s y) = 1 := by
   have key := residueDegree_eq_one_of_section hs y
@@ -223,10 +252,11 @@ end CompSection
 
 /-! ### Field-valued points through a section -/
 
-/-- **Field-valued points are determined by their underlying point and their image in the base
-when the residue fields agree.** Let `a` and `b` be points of `X` with values in a field `K` with
-the same composite with `f : X ⟶ S` and the same underlying point `x`. If `f` induces an
-isomorphism of residue fields `κ(f x) ≅ κ(x)`, then `a = b`. -/
+/-- *Field-valued points are determined by their underlying point and their image in the base when
+the residue fields agree.* Let {lean}`a` and {lean}`b` be points of {lean}`X` with values in a field
+{lean}`K` with the same composite with $`f : X \longrightarrow S` and the same underlying point
+$`x`. If {lean}`f` induces an isomorphism of residue fields $`\kappa(f x) \cong \kappa(x)`, then
+$`a = b`. -/
 theorem hom_ext_of_isIso_residueFieldMap {K : Type u} [Field K] {a b : Spec (.of K) ⟶ X}
     (hab : a ≫ f = b ≫ f) (hpt : a (IsLocalRing.closedPoint K) = b (IsLocalRing.closedPoint K))
     [IsIso (f.residueFieldMap (a (IsLocalRing.closedPoint K)))] : a = b := by
@@ -246,10 +276,11 @@ theorem hom_ext_of_isIso_residueFieldMap {K : Type u} [Field K] {a b : Spec (.of
     ((key _ _ hab).trans ((Scheme.Hom.residueFieldMap_congr'_assoc hpt _).trans
       (congrArg (_ ≫ ·) (Scheme.descResidueField_stalkClosedPointTo_comp (f := f) b).symm)).symm)
 
-/-- **Two sections agree at a field-valued point of the base exactly when they agree at its
-underlying point.** For sections `s₁` and `s₂` of `f : X ⟶ S` and a point `t` of `S` with values
-in a field `K`, the points `t ≫ s₁` and `t ≫ s₂` of `X` agree if and only if `s₁` and `s₂` take
-the same value at the image under `t` of the point `p` of `Spec K`. -/
+/-- *Two sections agree at a field-valued point of the base exactly when they agree at its
+underlying point.* For sections {lean}`s₁` and {lean}`s₂` of $`f : X \longrightarrow S` and a point
+{lean}`t` of {lean}`S` with values in a field {lean}`K`, the points $`t \gg s_1` and $`t \gg s_2` of
+{lean}`X` agree if and only if {lean}`s₁` and {lean}`s₂` take the same value at the image under
+{lean}`t` of the point {lean}`p` of $`\operatorname{Spec} K`. -/
 theorem comp_eq_comp_iff_of_section {s₁ s₂ : S ⟶ X} (h₁ : s₁ ≫ f = 𝟙 S) (h₂ : s₂ ≫ f = 𝟙 S)
     {K : Type u} [Field K] (t : Spec (.of K) ⟶ S) (p : Spec (.of K)) :
     t ≫ s₁ = t ≫ s₂ ↔ s₁ (t p) = s₂ (t p) := by
@@ -260,10 +291,10 @@ theorem comp_eq_comp_iff_of_section {s₁ s₂ : S ⟶ X} (h₁ : s₁ ≫ f = �
     isIso_residueFieldMap_of_section h₁ _
   exact hom_ext_of_isIso_residueFieldMap (f := f) (by simp [h₁, h₂]) h
 
-/-- **Field-valued points on a section.** A point `a` of `X` with values in a field `K` factors
-through the section `s` of `f : X ⟶ S`, as `a = (a ≫ f) ≫ s`, if and only if its underlying point
-`a p` lies on `s`, that is, `a p = s (f (a p))`: the section induces an isomorphism of residue
-fields there. -/
+/-- *Field-valued points on a section.* A point {lean}`a` of {lean}`X` with values in a field
+{lean}`K` factors through the section {lean}`s` of $`f : X \longrightarrow S`, as
+$`a = (a \gg f) \gg s`, if and only if its underlying point {lean}`a p` lies on {lean}`s`, that is,
+{lean}`a p = s (f (a p))`: the section induces an isomorphism of residue fields there. -/
 theorem eq_comp_comp_iff_of_section (hs : s ≫ f = 𝟙 S) {K : Type u} [Field K]
     (a : Spec (.of K) ⟶ X) (p : Spec (.of K)) : a = (a ≫ f) ≫ s ↔ a p = s (f (a p)) := by
   obtain rfl : p = IsLocalRing.closedPoint K := Subsingleton.elim _ _
@@ -285,8 +316,8 @@ section OverLocalRing
 variable {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}}
   {f : X ⟶ Spec (.of R)} {s : Spec (.of R) ⟶ X}
 
-/-- A section over a commutative local ring `R` induces a surjection from the stalk at the
-image of the closed point of `Spec R` onto `R`. -/
+/-- A section over a commutative local ring {lean}`R` induces a surjection from the stalk at the
+image of the closed point of $`\operatorname{Spec} R` onto {lean}`R`. -/
 lemma stalkClosedPointTo_surjective_of_section (hs : s ≫ f = 𝟙 (Spec (.of R))) :
     Function.Surjective (Scheme.stalkClosedPointTo s) := by
   -- The hypothesis is used through a universally quantified morphism, since the *type* of
@@ -309,8 +340,10 @@ end OverLocalRing
 
 /-! ### The residue field at a rational point
 
-Over a field `K`, the residue field at a rational point is canonically isomorphic to `K`
-through the evaluation map `X.descResidueField (Scheme.stalkClosedPointTo s)`. -/
+Over a field $`K`, the residue field at a rational point is canonically isomorphic to $`K` through
+the evaluation map $`X`'s
+{name (full := AlgebraicGeometry.Scheme.descResidueField)}`descResidueField` applied to
+{name (full := AlgebraicGeometry.Scheme.stalkClosedPointTo)}`Scheme.stalkClosedPointTo` $`s`. -/
 
 section OverField
 
@@ -324,8 +357,9 @@ lemma isClosed_singleton_of_section
     (Subsingleton.elim y (IsLocalRing.closedPoint K))]
   exact s.isClosedEmbedding.isClosed_range
 
-/-- The canonical evaluation map `κ(s 0) ⟶ K` at a `K`-rational point is bijective: it is
-injective as a map of fields, and surjective because the stalk already surjects onto `K`. -/
+/-- The canonical evaluation map $`\kappa(s 0) \longrightarrow K` at a {lean}`K`-rational point is
+bijective: it is injective as a map of fields, and surjective because the stalk already surjects
+onto {lean}`K`. -/
 lemma descResidueField_bijective_of_section (hs : s ≫ f = 𝟙 (Spec (.of K))) :
     Function.Bijective (X.descResidueField (Scheme.stalkClosedPointTo s)) := by
   refine ⟨(X.descResidueField (Scheme.stalkClosedPointTo s)).hom.injective, fun k ↦ ?_⟩
@@ -333,14 +367,14 @@ lemma descResidueField_bijective_of_section (hs : s ≫ f = 𝟙 (Spec (.of K)))
   refine ⟨X.residue _ a, ?_⟩
   rw [← ha, ← ConcreteCategory.comp_apply, Scheme.residue_descResidueField]
 
-/-- The residue field of `X` at a `K`-rational point is canonically the ground field `K`, through
-the evaluation map of the point. -/
+/-- The residue field of {lean}`X` at a {lean}`K`-rational point is canonically the ground field
+{lean}`K`, through the evaluation map of the point. -/
 noncomputable def residueFieldRingEquivOfSection (hs : s ≫ f = 𝟙 (Spec (.of K))) :
     IsLocalRing.ResidueField (X.presheaf.stalk (s (IsLocalRing.closedPoint K))) ≃+* K :=
   RingEquiv.ofBijective (X.descResidueField (Scheme.stalkClosedPointTo s)).hom
     (descResidueField_bijective_of_section hs)
 
-/-- `residueFieldRingEquivOfSection` is the evaluation map of the rational point. -/
+/-- {name}`residueFieldRingEquivOfSection` is the evaluation map of the rational point. -/
 @[simp]
 lemma residueFieldRingEquivOfSection_apply (hs : s ≫ f = 𝟙 (Spec (.of K)))
     (z : IsLocalRing.ResidueField (X.presheaf.stalk (s (IsLocalRing.closedPoint K)))) :
@@ -348,9 +382,10 @@ lemma residueFieldRingEquivOfSection_apply (hs : s ≫ f = 𝟙 (Spec (.of K)))
       X.descResidueField (Scheme.stalkClosedPointTo s) z :=
   (rfl)
 
-/-- **Global functions on a proper integral scheme with a rational point are constant.** If `X`
-is integral and universally closed over `Spec K` and has a `K`-rational point, then pulling back
-along the structure morphism identifies the global functions on `Spec K` with those on `X`. -/
+/-- *Global functions on a proper integral scheme with a rational point are constant.* If {lean}`X`
+is integral and universally closed over $`\operatorname{Spec} K` and has a {lean}`K`-rational point,
+then pulling back along the structure morphism identifies the global functions on
+$`\operatorname{Spec} K` with those on {lean}`X`. -/
 theorem appTop_bijective_of_section [IsIntegral X] [UniversallyClosed f]
     (hs : s ≫ f = 𝟙 (Spec (.of K))) : Function.Bijective f.appTop := by
   -- Evaluation at the point is left inverse to `f.appTop`, and injective since `Γ(X, ⊤)` is a
@@ -364,8 +399,8 @@ theorem appTop_bijective_of_section [IsIntegral X] [UniversallyClosed f]
   have hinj : Function.Injective s.appTop := s.appTop.hom.injective
   exact ⟨Function.LeftInverse.injective hsf, fun a ↦ ⟨s.appTop a, hinj (hsf _)⟩⟩
 
-/-- A point of a scheme over a field `K` with residue degree one is the image of a `K`-rational
-section. -/
+/-- A point of a scheme over a field {lean}`K` with residue degree one is the image of a
+{lean}`K`-rational section. -/
 theorem exists_section_of_residueDegree_eq_one {x : X} (h : f.residueDegree x = 1) :
     ∃ σ : Spec (.of K) ⟶ X, σ ≫ f = 𝟙 (Spec (.of K)) ∧ σ (IsLocalRing.closedPoint K) = x := by
   have : IsIso (f.residueFieldMap x) :=

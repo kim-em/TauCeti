@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.Rigid.Affinoid.Presheaf
 public import TauCeti.RingTheory.Affinoid.Subdomain.Flat
 public import Mathlib.CategoryTheory.Sites.IsSheafFor
 
+set_option doc.verso true
+
 /-!
 # Unique gluing on finite affinoid covers
 
@@ -25,7 +27,7 @@ the coordinate algebra of each subdomain is itself affinoid.
 
 ## References
 
-* Bosch, Güntzer, Remmert, *Non-Archimedean Analysis*, §§7.2.2 and 8.2.
+* Bosch, Güntzer, Remmert, _Non-Archimedean Analysis_, §§7.2.2 and 8.2.
 -/
 
 public section
@@ -39,7 +41,7 @@ universe u
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] [CompleteSpace K]
   {A : Type u} [CommRing A] [Algebra K A]
 
-/-- **Finite affinoid covers are faithfully flat on sections.** The product of the restrictions
+/-- *Finite affinoid covers are faithfully flat on sections.* The product of the restrictions
 from a subdomain to a finite covering family is faithfully flat, including for the empty cover
 of the empty subdomain. -/
 theorem faithfullyFlat_pi_restrict {ι : Type*} [Finite ι] {V : AffinoidSubdomain K A}
@@ -59,7 +61,7 @@ theorem sections_ext_of_finite_cover {ι : Type*} [Finite ι] {V : AffinoidSubdo
     (hst : ∀ i, restrict (hUV i) s = restrict (hUV i) t) : s = t :=
   (faithfullyFlat_pi_restrict U hUV hcover).injective (funext hst)
 
-/-- **Unique gluing on finite affinoid covers.** The underlying type-valued coordinate presheaf
+/-- *Unique gluing on finite affinoid covers.* The underlying type-valued coordinate presheaf
 is separated for every presieve containing a finite affinoid covering family. In particular this
 applies to covering families with a finite subcover, without any sheaf or acyclicity assumption. -/
 theorem isSeparatedFor_of_finite_cover {ι : Type*} [Finite ι] {V : AffinoidSubdomain K A}

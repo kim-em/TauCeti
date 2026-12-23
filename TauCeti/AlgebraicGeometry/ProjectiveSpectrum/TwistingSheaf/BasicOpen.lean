@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sections of twisting sheaves over standard opens
 
-Let `f` be a homogeneous element of positive degree `d` of an `ℕ`-graded commutative ring `A`.
-This file computes the sections of the twisting sheaf `𝒪(n)` over the standard open `D₊(f)`:
-every section is a fraction `r / fᵏ` with `r` homogeneous of degree `k * d + n`
-(`AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen`), and two fractions agree on
-`D₊(f)` exactly when they agree in the localization `A_f`
-(`AlgebraicGeometry.Proj.twistingSheaf.const_eq_const_iff`). Together these identify
-`Γ(D₊(f), 𝒪(n))` with the degree-`n` part of the `ℤ`-graded ring `A_f`. As `D₊(f) ∩ D₊(g)` is the
-standard open `D₊(f g)`, they are the key input for describing the restriction maps between
-standard opens as localizations, and hence for proving that `𝒪(n)` is quasi-coherent.
+Let $`f` be a homogeneous element of positive degree $`d` of an $`\mathbb{N}`-graded commutative
+ring $`A`. This file computes the sections of the twisting sheaf $`\mathcal{O}(n)` over the standard
+open $`D_+(f)`: every section is a fraction $`r / f^k` with $`r` homogeneous of degree
+$`k \cdot d + n` ({forward}`AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen`), and
+two fractions agree on $`D_+(f)` exactly when they agree in the localization $`A_f`
+({forward}`AlgebraicGeometry.Proj.twistingSheaf.const_eq_const_iff`). Together these identify
+$`\Gamma(D_+(f), \mathcal{O}(n))` with the degree-$`n` part of the $`\mathbb{Z}`-graded ring $`A_f`.
+As $`D_+(f) \cap D_+(g)` is the standard open $`D_+(f g)`, they are the key input for describing the
+restriction maps between standard opens as localizations, and hence for proving that
+$`\mathcal{O}(n)` is quasi-coherent.
 
-For `n = 0`, Mathlib obtains `Γ(D₊(f), 𝒪) = A_{(f)}` from the isomorphism
-`D₊(f) ≅ Spec A_{(f)}` (`AlgebraicGeometry.Proj.basicOpenIsoSpec`). Here we argue directly with
-local fractions, which works for every twist `n`, including those not divisible by `d`. The
-proofs follow Mathlib's computation of the sections of the structure sheaf of `Spec` over basic
-opens (`AlgebraicGeometry.StructureSheaf.toBasicOpenₗ_injective`,
-`AlgebraicGeometry.StructureSheaf.exists_le_iSup_basicOpen_and_smul_eq_smul_and_eq_const` and
-`AlgebraicGeometry.StructureSheaf.toBasicOpenₗ_surjective` in
-`Mathlib/AlgebraicGeometry/StructureSheaf.lean`): the fractions describing a section near the
-points of the quasi-compact open `D₊(f)` are brought to a common form over a finite subcover, and
-are then glued by `ProjectiveSpectrum.exists_mul_eq_pow_mul`, which writes a power of `f` as a
-combination of their denominators through the homogeneous Nullstellensatz.
+For $`n = 0`, Mathlib obtains $`\Gamma(D_+(f), \mathcal{O}) = A_{(f)}` from the isomorphism
+$`D_+(f) \cong \operatorname{Spec} A_{(f)}` ({name}`AlgebraicGeometry.Proj.basicOpenIsoSpec`). Here
+we argue directly with local fractions, which works for every twist $`n`, including those not
+divisible by $`d`. The proofs follow Mathlib's computation of the sections of the structure sheaf of
+$`\operatorname{Spec}` over basic opens
+({name (scope := "Mathlib.AlgebraicGeometry.StructureSheaf")}`AlgebraicGeometry.StructureSheaf.toBasicOpenₗ_injective`,
+{name (scope := "Mathlib.AlgebraicGeometry.StructureSheaf")}`AlgebraicGeometry.StructureSheaf.exists_le_iSup_basicOpen_and_smul_eq_smul_and_eq_const`
+and
+{name (scope := "Mathlib.AlgebraicGeometry.StructureSheaf")}`AlgebraicGeometry.StructureSheaf.toBasicOpenₗ_surjective`
+in {module}`Mathlib.AlgebraicGeometry.StructureSheaf`): the fractions describing a section near the
+points of the quasi-compact open $`D_+(f)` are brought to a common form over a finite subcover, and
+are then glued by {name}`ProjectiveSpectrum.exists_mul_eq_pow_mul`, which writes a power of $`f` as
+a combination of their denominators through the homogeneous Nullstellensatz.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.twistingSheaf.const_eq_zero_iff`: a fraction `r / s` vanishes on a
-  standard open `D₊(g)` iff `r` is killed by a power of `g`.
-* `AlgebraicGeometry.Proj.twistingSheaf.const_eq_const_iff`: two fractions agree on `D₊(g)` iff
-  they agree in `A_g`.
-* `AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen`: every section of `𝒪(n)` over
-  `D₊(f)` is a fraction `r / fᵏ`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.const_eq_zero_iff`: a fraction $`r / s` vanishes on
+  a standard open $`D_+(g)` iff $`r` is killed by a power of $`g`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.const_eq_const_iff`: two fractions agree on
+  $`D_+(g)` iff they agree in $`A_g`.
+* {forward}`AlgebraicGeometry.Proj.twistingSheaf.exists_eq_const_basicOpen`: every section of
+  $`\mathcal{O}(n)` over $`D_+(f)` is a fraction $`r / f^k`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Proposition II.5.11.
+* R. Hartshorne, _Algebraic Geometry_, Proposition II.5.11.
 * [Stacks, Lemma 27.10.3 (01MM)](https://stacks.math.columbia.edu/tag/01MM)
 -/
 
@@ -62,9 +68,10 @@ variable {𝒜 : ℕ → σ} [GradedRing 𝒜] {n : ℤ} {U : (Proj 𝒜).Opens}
 
 variable {g : A}
 
-/-- **Fractions vanishing on a standard open.** For `g` in the irrelevant ideal, for instance
-homogeneous of positive degree, the section `r / s` of `𝒪(n)` vanishes on `D₊(g)` iff `r` is
-killed by a power of `g`, that is iff `r / s` vanishes in the localization `A_g`. -/
+/-- *Fractions vanishing on a standard open.* For {lean}`g` in the irrelevant ideal, for instance
+homogeneous of positive degree, the section $`r / s` of $`\mathcal{O}(n)` vanishes on $`D_+(g)` iff
+{lean}`r` is killed by a power of {lean}`g`, that is iff $`r / s` vanishes in the localization
+$`A_g`. -/
 theorem const_eq_zero_iff (hg : g ∈ HomogeneousIdeal.irrelevant 𝒜) {i j : ℕ}
     (h : (j : ℤ) = i + n) {r s : A} (hr : r ∈ 𝒜 j) (hs : s ∈ 𝒜 i)
     (hU : basicOpen 𝒜 g ≤ basicOpen 𝒜 s) :
@@ -79,10 +86,10 @@ theorem const_eq_zero_iff (hg : g ∈ HomogeneousIdeal.irrelevant 𝒜) {i j : �
     rw [Localization.mk_eq_mk'_apply, IsLocalization.mk'_eq_zero_iff]
     exact ⟨⟨g ^ N, fun hgN ↦ x.property (x.val.isPrime.mem_of_pow_mem N hgN)⟩, hN⟩
 
-/-- **Equality of fractions on a standard open.** For `g` in the irrelevant ideal, for instance
-homogeneous of positive degree, the sections `r / s` and `r' / s'` of `𝒪(n)` agree on `D₊(g)` iff
-`s' * r - s * r'` is killed by a power of `g`, that is iff `r / s = r' / s'` in the localization
-`A_g`. -/
+/-- *Equality of fractions on a standard open.* For {lean}`g` in the irrelevant ideal, for instance
+homogeneous of positive degree, the sections $`r / s` and $`r' / s'` of $`\mathcal{O}(n)` agree on
+$`D_+(g)` iff $`s' \cdot r - s \cdot r'` is killed by a power of {lean}`g`, that is iff
+$`r / s = r' / s'` in the localization $`A_g`. -/
 theorem const_eq_const_iff (hg : g ∈ HomogeneousIdeal.irrelevant 𝒜) {i j i' j' : ℕ}
     (h : (j : ℤ) = i + n) (h' : (j' : ℤ) = i' + n) {r s r' s' : A} (hr : r ∈ 𝒜 j)
     (hs : s ∈ 𝒜 i) (hr' : r' ∈ 𝒜 j') (hs' : s' ∈ 𝒜 i') (hU : basicOpen 𝒜 g ≤ basicOpen 𝒜 s)
@@ -90,9 +97,9 @@ theorem const_eq_const_iff (hg : g ∈ HomogeneousIdeal.irrelevant 𝒜) {i j i'
     const h r s hr hs _ hU = const h' r' s' hr' hs' _ hU' ↔ ∃ N, g ^ N * (s' * r - s * r') = 0 := by
   rw [← sub_eq_zero, const_sub_const, const_eq_zero_iff hg]
 
-/-- **Sections of `𝒪(n)` over a standard open.** For `f` homogeneous of positive degree `d`,
-every section of `𝒪(n)` over `D₊(f)` is a fraction `r / fᵏ` with `r` homogeneous of degree
-`k * d + n`. -/
+/-- *Sections of $`\mathcal{O}(n)` over a standard open.* For {lean}`f` homogeneous of positive
+degree {lean}`d`, every section of $`\mathcal{O}(n)` over $`D_+(f)` is a fraction $`r / f^k` with
+$`r` homogeneous of degree $`k \cdot d + n`. -/
 theorem exists_eq_const_basicOpen {f : A} {d : ℕ} (hf : f ∈ 𝒜 d) (hd : 0 < d)
     (s : Γ(twistingSheaf 𝒜 n, basicOpen 𝒜 f)) :
     ∃ (k j : ℕ) (h : (j : ℤ) = (k * d : ℕ) + n) (r : A) (hr : r ∈ 𝒜 j),

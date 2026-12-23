@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Basic
 public import TauCeti.AlgebraicGeometry.Limits.Coproduct.Basic
 public import TauCeti.CategoryTheory.Limits.Shapes.Products.OverClass
 
+set_option doc.verso true
+
 /-!
 # Finite coproducts of projective schemes
 
@@ -18,10 +20,11 @@ of the summands. Projection onto a coordinate block induces a closed immersion o
 spectrum; different blocks have disjoint images. The coproduct of these embeddings is a closed
 immersion, without any reducedness or flatness assumption on the coefficient ring.
 
-The structure morphism of the coproduct is the descent of the structure morphisms of its
-summands. In particular, the result concerns projectivity over the specified affine base.
-The coordinate maps use `SymmetricAlgebra.gradedMap`, the graded lift of the linear
-projections, together with `Proj.map` and `Proj.isClosedImmersion_map`.
+The structure morphism of the coproduct is the descent of the structure morphisms of its summands.
+In particular, the result concerns projectivity over the specified affine base. The coordinate maps
+use {name}`SymmetricAlgebra.gradedMap`, the graded lift of the linear projections, together with
+{name (full := AlgebraicGeometry.Proj.map)}`Proj.map` and
+{name (full := AlgebraicGeometry.Proj.isClosedImmersion_map)}`Proj.isClosedImmersion_map`.
 -/
 
 public section
@@ -36,8 +39,9 @@ namespace AlgebraicGeometry.Scheme
 variable (R : Type u) [CommRing R] {ι : Type v} [Finite ι]
   (X : ι → Scheme.{u}) [∀ i, (X i).Over (Spec (.of R))]
 
-/-- A finite coproduct of schemes projective over `Spec R` is projective over `Spec R`, with
-structure morphism the descent of the structure morphisms of its summands. -/
+/-- A finite coproduct of schemes projective over $`\operatorname{Spec} R` is projective over
+$`\operatorname{Spec} R`, with structure morphism the descent of the structure morphisms of its
+summands. -/
 instance IsProjectiveOver.sigma [∀ i, (X i).IsProjectiveOver R] :
     (∐ X).IsProjectiveOver R := by
   classical

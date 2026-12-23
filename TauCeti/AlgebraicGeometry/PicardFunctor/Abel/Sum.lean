@@ -6,6 +6,9 @@ Authors: Axel Delaval, Jie Xu, Shitan Xu
 module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Represented
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered Abel–Jacobi morphisms
@@ -13,18 +16,20 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Represented
 The represented ordered Abel–Jacobi morphism sums the coordinate classes in the degree-zero
 Picard fppf sheaf. It is invariant under permutations and recovers the original Abel–Jacobi
 morphism when all but one coordinate is the marked point. The class of an ordered tuple equals
-the value of the normalized degree-`n` Abel map on the sum of its graph divisors.
+the value of the normalized degree-$`n` Abel map on the sum of its graph divisors.
 
 ## Main declarations
 
-* `orderedAbelJacobi` constructs the represented morphism from the ordered product.
-* `homEquiv_lift_comp_orderedAbelJacobi` evaluates it as a sum of coordinate classes.
-* `homEquiv_lift_comp_orderedAbelJacobi_eq_app_prod_graphDivisor` identifies that sum with the
-  normalized Abel map of the sum of graph divisors.
+* {forward (full := TauCeti.AlgebraicGeometry.orderedAbelJacobi)}`orderedAbelJacobi` constructs the
+  represented morphism from the ordered product.
+* {forward (full := TauCeti.AlgebraicGeometry.homEquiv_lift_comp_orderedAbelJacobi)}`homEquiv_lift_comp_orderedAbelJacobi`
+  evaluates it as a sum of coordinate classes.
+* {forward (full := TauCeti.AlgebraicGeometry.homEquiv_lift_comp_orderedAbelJacobi_eq_app_prod_graphDivisor)}`homEquiv_lift_comp_orderedAbelJacobi_eq_app_prod_graphDivisor`
+  identifies that sum with the normalized Abel map of the sum of graph divisors.
 
 ## References
 
-* J. S. Milne, *Jacobian varieties*, in *Arithmetic Geometry*, Springer, 1986, Section 5.
+* J. S. Milne, _Jacobian varieties_, in _Arithmetic Geometry_, Springer, 1986, Section 5.
 -/
 
 public section
@@ -133,9 +138,10 @@ theorem lift_cases_id_basePoint_comp_orderedAbelJacobi (n : ℕ) :
   simp only [Fin.cases_zero, Fin.cases_succ, Category.id_comp,
     homEquiv_basePoint_comp_abelJacobi, Finset.sum_const_zero, add_zero]
 
-/-- On each test scheme, the ordered Abel–Jacobi map of an `n`-tuple classifies the degree-zero
-Picard fppf class of `𝒪((∑ i : Fin n, Γₓᵢ) - n • x₀_T)`, where `x₀_T` is the marked divisor
-on the test family. -/
+/-- On each test scheme, the ordered Abel–Jacobi map of an {lean}`n`-tuple classifies the
+degree-zero Picard fppf class of
+$`\mathcal{O}\left(\left(\sum_{i : \operatorname{Fin}(n)} \Gamma_{x_i}\right) - n \cdot {x_0}_T\right)`,
+where $`{x_0}_T` is the marked divisor on the test family. -/
 theorem homEquiv_lift_comp_orderedAbelJacobi_eq_app_prod_graphDivisor (n : ℕ) {T : Over S}
     (x : Fin n → (T ⟶ Over.mk f)) :
     hPic.homEquiv (Pi.lift x ≫ orderedAbelJacobi f hx₀ hPic n) =

@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Affine.HomLimit
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Affine.Limit
 
+set_option doc.verso true
+
 /-!
 # Common stage presentations of affine étale objects
 

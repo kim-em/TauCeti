@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Morphisms.OpenImmersion
 public import TauCeti.CategoryTheory.Sites.Over.Basic
 import Mathlib.CategoryTheory.Sites.SubcanonicalOver
 
+set_option doc.verso true
+
 /-!
 # Representability from open charts on affine tests
 

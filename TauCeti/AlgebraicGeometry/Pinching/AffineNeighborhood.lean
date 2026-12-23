@@ -7,30 +7,35 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 public import TauCeti.AlgebraicGeometry.AffineScheme.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compatible affine neighbourhoods of a pinching datum
 
-Let `i : Z ⟶ Y` be a closed immersion and `g : Z ⟶ Z'` a closed map of schemes, such as a finite
-morphism, and let `z'` be a point of `Z'` whose fibre `g⁻¹(z')` is finite. Suppose the finite set
-`i(g⁻¹(z'))` lies in an affine open `W` of `Y`. Then there are affine opens `U ⊆ Y` and
-`V ⊆ Z'` with `z' ∈ V` and `i⁻¹(U) = g⁻¹(V)`, that is `U ∩ Z = g⁻¹(V)`. In particular `U` contains
-`i(g⁻¹(z'))`. Moreover `U` and `V` can be chosen inside any prescribed open neighbourhoods of
-`i(g⁻¹(z'))` and `z'`, so such compatible pairs form a basis of neighbourhoods.
+Let $`i : Z \longrightarrow Y` be a closed immersion and $`g : Z \longrightarrow Z'` a closed map of
+schemes, such as a finite morphism, and let $`z'` be a point of $`Z'` whose fibre $`g^{-1}(z')` is
+finite. Suppose the finite set $`i(g^{-1}(z'))` lies in an affine open $`W` of $`Y`. Then there are
+affine opens $`U \subseteq Y` and $`V \subseteq Z'` with $`z' \in V` and $`i^{-1}(U) = g^{-1}(V)`,
+that is $`U \cap Z = g^{-1}(V)`. In particular $`U` contains $`i(g^{-1}(z'))`. Moreover $`U` and
+$`V` can be chosen inside any prescribed open neighbourhoods of $`i(g^{-1}(z'))` and $`z'`, so such
+compatible pairs form a basis of neighbourhoods.
 
-These are the charts on which Ferrand pinches `Y` along `g`: over a compatible pair the pinched
-scheme is the spectrum of the fibre product of rings `Γ(Y, U) ×_{Γ(Z, U ∩ Z)} Γ(Z', V)`, and the
-basis property lets the affine pinches over overlapping pairs be compared on smaller compatible
-pairs.
+These are the charts on which Ferrand pinches $`Y` along $`g`: over a compatible pair the pinched
+scheme is the spectrum of the fibre product of rings
+$`\Gamma(Y, U) \times_{\Gamma(Z, U \cap Z)} \Gamma(Z', V)`, and the basis property lets the affine
+pinches over overlapping pairs be compared on smaller compatible pairs.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_preimage_eq_preimage`: compatible affine
-  neighbourhoods `U` and `V` with `i⁻¹(U) = g⁻¹(V)`, inside prescribed neighbourhoods.
+* {forward}`AlgebraicGeometry.Scheme.Hom.exists_isAffineOpen_preimage_eq_preimage`: compatible
+  affine neighbourhoods $`U` and $`V` with $`i^{-1}(U) = g^{-1}(V)`, inside prescribed
+  neighbourhoods.
 
 ## References
 
-* D. Ferrand, *Conducteur, descente et pincement*, Bull. Soc. Math. France 131 (2003),
+* D. Ferrand, _Conducteur, descente et pincement_, Bull. Soc. Math. France 131 (2003),
   Théorème 7.1 B and its proof.
 * [Stacks Project, Lemma 37.14.2](https://stacks.math.columbia.edu/tag/0E25).
 -/
@@ -41,14 +46,17 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {Z Y Z' : Scheme}
 
-/-- **Compatible affine neighbourhoods** (Ferrand). Let `i : Z ⟶ Y` be a closed immersion and
-`g : Z ⟶ Z'` a closed map, and let `z' : Z'` have finite fibre `g⁻¹(z')` whose image under `i`
-lies in an affine open `W` of `Y`. Then for all open neighbourhoods `U₀` of `i(g⁻¹(z'))` and
-`V₀` of `z'` there are affine opens `U ≤ U₀` of `Y` and `V ≤ V₀` of `Z'` with `z' ∈ V` and
-`i⁻¹(U) = g⁻¹(V)`. Taking `U₀ = W` and `V₀ = ⊤` gives a single compatible pair.
+/-- *Compatible affine neighbourhoods* (Ferrand). Let $`i : Z \longrightarrow Y` be a closed
+immersion and $`g : Z \longrightarrow Z'` a closed map, and let $`z' : Z'` have finite fibre
+$`g^{-1}(z')` whose image under {lean}`i` lies in an affine open {lean}`W` of {lean}`Y`. Then for
+all open neighbourhoods {lean}`U₀` of $`i(g^{-1}(z'))` and {lean}`V₀` of {lean}`z'` there are affine
+opens $`U \le U_0` of {lean}`Y` and $`V \le V_0` of {lean}`Z'` with $`z' \in V` and
+$`i^{-1}(U) = g^{-1}(V)`. Taking $`U_0 = W` and $`V_0 = \top` gives a single compatible pair.
 
-A finite `g` is closed with finite fibres (`AlgebraicGeometry.Scheme.Hom.isClosedMap`,
-`AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton`). -/
+A finite {lean}`g` is closed with finite fibres
+({name (scope := "Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed")}`AlgebraicGeometry.Scheme.Hom.isClosedMap`,
+{name (scope := "Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite")}`AlgebraicGeometry.Scheme.Hom.finite_preimage_singleton`).
+-/
 theorem exists_isAffineOpen_preimage_eq_preimage (i : Z ⟶ Y) (g : Z ⟶ Z')
     [IsClosedImmersion i] (hg : IsClosedMap g) {z' : Z'} (hfin : (g ⁻¹' {z'}).Finite)
     {W : Y.Opens} (hW : IsAffineOpen W) (hgW : g ⁻¹' {z'} ⊆ i ⁻¹ᵁ W)

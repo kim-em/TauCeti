@@ -7,64 +7,85 @@ module
 
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.GradedAlgebra.SymmetricAlgebra.Pullback
 public import TauCeti.AlgebraicGeometry.RelativeSpec.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative spectrum of a symmetric algebra
 
-For a quasicoherent sheaf `F` on a scheme `X`, the relative spectrum `Spec_X (Sym F)` of its
-symmetric algebra is the scheme over `X` that represents `𝒪`-linear functionals on `F`
-(Stacks Project, Tag 01M1, and EGA II, §1.7). For a scheme `q : T ⟶ X`, morphisms
-`T ⟶ Spec_X (Sym F)` over `X` correspond to
+For a quasicoherent sheaf $`F` on a scheme $`X`, the relative spectrum
+$`\operatorname{Spec}_X(\operatorname{Sym} F)` of its symmetric algebra is the scheme over $`X` that
+represents $`\mathcal{O}`-linear functionals on $`F` (Stacks Project, Tag 01M1, and EGA II, §1.7).
+For a scheme $`q : T \longrightarrow X`, morphisms
+$`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over $`X` correspond to
 
-* morphisms of `𝒪_X`-modules `F ⟶ q_* 𝒪_T` (`relativeSpecSymmetricAlgebraHomEquiv`), naturally
-  in `F` and in `T` (`relativeSpecSymmetricAlgebraHomIso`); and
-* morphisms of `𝒪_T`-modules `q^* F ⟶ 𝒪_T` (`relativeSpecSymmetricAlgebraPullbackHomEquiv`),
-  naturally in `F`, and in `T` through pullback of linear functionals.
+* morphisms of $`\mathcal{O}_X`-modules $`F \longrightarrow q_* \mathcal{O}_T`
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv)}`relativeSpecSymmetricAlgebraHomEquiv`),
+  naturally in $`F` and in $`T`
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomIso)}`relativeSpecSymmetricAlgebraHomIso`);
+  and
+* morphisms of $`\mathcal{O}_T`-modules $`q^* F \longrightarrow \mathcal{O}_T`
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackHomEquiv)}`relativeSpecSymmetricAlgebraPullbackHomEquiv`),
+  naturally in $`F`, and in $`T` through pullback of linear functionals.
 
-The first is the universal property of relative Spec, `relativeSpecHomIso`, followed by the
-universal property of the symmetric algebra as the free commutative algebra,
-`symmetricAlgebraHomEquiv`; the second follows from the first by the adjunction between pullback
-and pushforward of modules. This is the contravariant linear scheme `𝕍(F)` of a quasicoherent
-sheaf; for a finite locally free `E`, the total space of the vector bundle `E` is the relative
-spectrum of the symmetric algebra of the dual of `E`.
+The first is the universal property of relative Spec,
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecHomIso`, followed by the universal
+property of the symmetric algebra as the free commutative algebra,
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`symmetricAlgebraHomEquiv`; the second follows from
+the first by the adjunction between pullback and pushforward of modules. This is the contravariant
+linear scheme $`\mathbb{V}(F)` of a quasicoherent sheaf; for a finite locally free $`E`, the total
+space of the vector bundle $`E` is the relative spectrum of the symmetric algebra of the dual of
+$`E`.
 
-The relative spectrum of a symmetric algebra commutes with base change: for `f : Y ⟶ X`,
-`Spec_Y (Sym (f^* F))` is the fibre product `Y ×_X Spec_X (Sym F)`, naturally in `F`
-(`relativeSpecSymmetricAlgebraBaseChangeIso`). This is base change of relative Spec,
-`relativeSpecBaseChangeIso`, applied to the identification `f^* (Sym F) ≅ Sym (f^* F)`
-(`pullbackSymmetricAlgebraIso`). On points, the projection
-`Spec_Y (Sym (f^* F)) ⟶ Spec_X (Sym F)` (`relativeSpecSymmetricAlgebraPullbackFst`) sends a point
-over `q : T ⟶ Y` with linear functional `q^* f^* F ⟶ 𝒪_T` to the point over `q ≫ f` with the same
-functional on `(q ≫ f)^* F ≅ q^* f^* F`
-(`relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst`).
+The relative spectrum of a symmetric algebra commutes with base change: for
+$`f : Y \longrightarrow X`, $`\operatorname{Spec}_Y(\operatorname{Sym}(f^* F))` is the fibre product
+$`Y \times_X \operatorname{Spec}_X(\operatorname{Sym} F)`, naturally in $`F`
+({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraBaseChangeIso)}`relativeSpecSymmetricAlgebraBaseChangeIso`).
+This is base change of relative Spec,
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativeSpecBaseChangeIso`, applied to the
+identification $`f^* (\operatorname{Sym} F) \cong \operatorname{Sym}(f^* F)`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`pullbackSymmetricAlgebraIso`). On points, the
+projection
+$`\operatorname{Spec}_Y(\operatorname{Sym}(f^* F)) \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)`
+({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackFst)}`relativeSpecSymmetricAlgebraPullbackFst`)
+sends a point over $`q : T \longrightarrow Y` with linear functional
+$`q^* f^* F \longrightarrow \mathcal{O}_T` to the point over $`q \gg f` with the same functional on
+$`(q \gg f)^* F \cong q^* f^* F`
+({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst)}`relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv`: morphisms
-  `T ⟶ Spec_X (Sym F)` over `X` are module maps `F ⟶ q_* 𝒪_T`, with naturality in the scheme
-  (`relativeSpecSymmetricAlgebraHomEquiv_comp`) and in the sheaf
-  (`relativeSpecSymmetricAlgebraHomEquiv_comp_relativeSpec_map`);
-* `TauCeti.AlgebraicGeometry.relativeSpecHomIso_hom_app_app_eq_symmetricAlgebraLift`: the
-  algebra map `Sym F ⟶ q_* 𝒪_T` pulling back regular functions along a point extends its module
-  map;
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomIso`: the same bijection as a natural
-  isomorphism of functors of points;
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackHomEquiv`: morphisms
-  `T ⟶ Spec_X (Sym F)` over `X` are linear functionals `q^* F ⟶ 𝒪_T`, with naturality in the
-  scheme (`relativeSpecSymmetricAlgebraPullbackHomEquiv_comp`) and in the sheaf
-  (`relativeSpecSymmetricAlgebraPullbackHomEquiv_comp_relativeSpec_map`);
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraBaseChangeIso`: base change of
-  `Spec_X (Sym F)`, naturally in `F`.
-* `TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackFst`: the projection
-  `Spec_Y (Sym (f^* F)) ⟶ Spec_X (Sym F)`, with its action on module maps
-  (`relativeSpecSymmetricAlgebraHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst`) and on
-  linear functionals
-  (`relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst`).
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv`: morphisms
+  $`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over $`X` are module maps
+  $`F \longrightarrow q_* \mathcal{O}_T`, with naturality in the scheme
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv_comp)}`relativeSpecSymmetricAlgebraHomEquiv_comp`)
+  and in the sheaf
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv_comp_relativeSpec_map)}`relativeSpecSymmetricAlgebraHomEquiv_comp_relativeSpec_map`);
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecHomIso_hom_app_app_eq_symmetricAlgebraLift`: the
+  algebra map $`\operatorname{Sym} F \longrightarrow q_* \mathcal{O}_T` pulling back regular
+  functions along a point extends its module map;
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomIso`: the same bijection as a
+  natural isomorphism of functors of points;
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackHomEquiv`: morphisms
+  $`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over $`X` are linear functionals
+  $`q^* F \longrightarrow \mathcal{O}_T`, with naturality in the scheme
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackHomEquiv_comp)}`relativeSpecSymmetricAlgebraPullbackHomEquiv_comp`)
+  and in the sheaf
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackHomEquiv_comp_relativeSpec_map)}`relativeSpecSymmetricAlgebraPullbackHomEquiv_comp_relativeSpec_map`);
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraBaseChangeIso`: base change of
+  $`\operatorname{Spec}_X(\operatorname{Sym} F)`, naturally in $`F`.
+* {forward}`TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackFst`: the projection
+  $`\operatorname{Spec}_Y(\operatorname{Sym}(f^* F)) \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)`,
+  with its action on module maps
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst)}`relativeSpecSymmetricAlgebraHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst`)
+  and on linear functionals
+  ({forward (full := TauCeti.AlgebraicGeometry.relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst)}`relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst`).
 
 ## References
 
 * The Stacks Project, [Tag 01M1](https://stacks.math.columbia.edu/tag/01M1).
-* A. Grothendieck, J. Dieudonné, *Éléments de géométrie algébrique II*, 1.7.
+* A. Grothendieck, J. Dieudonné, _Éléments de géométrie algébrique II_, 1.7.
 -/
 
 public section
@@ -81,9 +102,10 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- **The universal property of the relative spectrum of a symmetric algebra.** For a
-quasicoherent sheaf `F` on `X` and a scheme `q : T ⟶ X` over `X`, morphisms
-`T ⟶ Spec_X (Sym F)` over `X` correspond to morphisms of `𝒪_X`-modules `F ⟶ q_* 𝒪_T`. -/
+/-- *The universal property of the relative spectrum of a symmetric algebra.* For a quasicoherent
+sheaf {lean}`F` on {lean}`X` and a scheme $`q : T \longrightarrow X` over {lean}`X`, morphisms
+$`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over {lean}`X` correspond to
+morphisms of $`\mathcal{O}_X`-modules $`F \longrightarrow q_* \mathcal{O}_T`. -/
 def relativeSpecSymmetricAlgebraHomEquiv (F : QuasicoherentSheaf X) (T : Over X) :
     (T ⟶ (MorphismProperty.Over.forget _ _ X).obj
         ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F)))) ≃
@@ -91,8 +113,10 @@ def relativeSpecSymmetricAlgebraHomEquiv (F : QuasicoherentSheaf X) (T : Over X)
   (((relativeSpecHomIso X).app (op ((symmetricAlgebra X).obj F))).app (op T)).toEquiv.trans
     (symmetricAlgebraHomEquiv F _)
 
-/-- The module map `F ⟶ q_* 𝒪_T` of a morphism `t : T ⟶ Spec_X (Sym F)` over `X` is the
-restriction to `F` of its pullback of regular functions `Sym F ⟶ q_* 𝒪_T`. -/
+/-- The module map $`F \longrightarrow q_* \mathcal{O}_T` of a morphism
+$`t : T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over {lean}`X` is the
+restriction to {lean}`F` of its pullback of regular functions
+$`\operatorname{Sym} F \longrightarrow q_* \mathcal{O}_T`. -/
 lemma relativeSpecSymmetricAlgebraHomEquiv_apply (F : QuasicoherentSheaf X) (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F)))) :
@@ -102,9 +126,10 @@ lemma relativeSpecSymmetricAlgebraHomEquiv_apply (F : QuasicoherentSheaf X) (T :
   (symmetricAlgebraHomEquiv_apply _).trans
     (congrArg (fun f ↦ symmetricAlgebraι F ≫ f.hom.hom) (relativeSpecHomIso_hom_app_app _ _ t))
 
-/-- The algebra map `Sym F ⟶ q_* 𝒪_T` of a point `t : T ⟶ Spec_X (Sym F)` over `X`, by which
-regular functions are pulled back along `t`, is the algebra map extending the module map
-`F ⟶ q_* 𝒪_T` of `t`. -/
+/-- The algebra map $`\operatorname{Sym} F \longrightarrow q_* \mathcal{O}_T` of a point
+$`t : T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over {lean}`X`, by which
+regular functions are pulled back along {lean}`t`, is the algebra map extending the module map
+$`F \longrightarrow q_* \mathcal{O}_T` of {lean}`t`. -/
 lemma relativeSpecHomIso_hom_app_app_eq_symmetricAlgebraLift {F : QuasicoherentSheaf X}
     {T : Over X} (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F)))) :
@@ -116,8 +141,9 @@ lemma relativeSpecHomIso_hom_app_app_eq_symmetricAlgebraLift {F : QuasicoherentS
     (relativeSpecHomIso_hom_app_app _ _ t)).trans ((relativeSpecSymmetricAlgebraHomEquiv_apply F T
       t).symm.trans (symmetricAlgebraι_comp_lift (B := T.hom.pushforwardStructureAlgebra) _).symm))
 
-/-- The morphism over `X` of a module map `φ : F ⟶ q_* 𝒪_T` is the relative-spectrum lift of
-the algebra map `Sym F ⟶ q_* 𝒪_T` extending `φ`. -/
+/-- The morphism over {lean}`X` of a module map $`\varphi : F \longrightarrow q_* \mathcal{O}_T` is
+the relative-spectrum lift of the algebra map
+$`\operatorname{Sym} F \longrightarrow q_* \mathcal{O}_T` extending {lean}`φ`. -/
 lemma relativeSpecSymmetricAlgebraHomEquiv_symm_apply_left (F : QuasicoherentSheaf X)
     (T : Over X) (φ : F.obj ⟶ (Scheme.Modules.pushforward T.hom).obj (𝟙_ T.left.Modules)) :
     ((relativeSpecSymmetricAlgebraHomEquiv F T).symm φ).left =
@@ -125,9 +151,10 @@ lemma relativeSpecSymmetricAlgebraHomEquiv_symm_apply_left (F : QuasicoherentShe
   congrArg Over.Hom.left ((congrArg (((relativeSpecHomIso X).inv.app _).app _)
     (symmetricAlgebraHomEquiv_symm_apply φ)).trans (relativeSpecHomIso_inv_app_app _ _ _))
 
-/-- The bijection `relativeSpecSymmetricAlgebraHomEquiv` is natural in the scheme over `X`:
-composing with `g : T' ⟶ T` over `X` corresponds to composing the module map `F ⟶ q_* 𝒪_T` with
-pullback of regular functions along `g`. -/
+/-- The bijection {name}`relativeSpecSymmetricAlgebraHomEquiv` is natural in the scheme over
+{lean}`X`: composing with $`g : T' \longrightarrow T` over {lean}`X` corresponds to composing the
+module map $`F \longrightarrow q_* \mathcal{O}_T` with pullback of regular functions along
+{lean}`g`. -/
 lemma relativeSpecSymmetricAlgebraHomEquiv_comp (F : QuasicoherentSheaf X) {T' T : Over X}
     (g : T' ⟶ T) (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F)))) :
@@ -143,9 +170,9 @@ lemma relativeSpecSymmetricAlgebraHomEquiv_comp (F : QuasicoherentSheaf X) {T' T
   exact (congrArg (symmetricAlgebraι F ≫ ·) (Category.assoc _ _ _).symm).trans
     (Category.assoc _ _ _).symm
 
-/-- The bijection `relativeSpecSymmetricAlgebraHomEquiv` is natural in the quasicoherent sheaf:
-composing with the relative-spectrum map of `Sym a` for `a : F' ⟶ F` corresponds to
-precomposing the module map with `a`. -/
+/-- The bijection {name}`relativeSpecSymmetricAlgebraHomEquiv` is natural in the quasicoherent
+sheaf: composing with the relative-spectrum map of $`\operatorname{Sym} a` for
+$`a : F' \longrightarrow F` corresponds to precomposing the module map with {lean}`a`. -/
 lemma relativeSpecSymmetricAlgebraHomEquiv_comp_relativeSpec_map {F' F : QuasicoherentSheaf X}
     (a : F' ⟶ F) (T : Over X) (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F)))) :
@@ -167,10 +194,11 @@ lemma relativeSpecSymmetricAlgebraHomEquiv_comp_relativeSpec_map {F' F : Quasico
           (symmetricAlgebraι_naturality_assoc a _).symm)
 
 variable (X) in
-/-- **The functor-of-points universal property of `Spec_X (Sym F)`**, natural in the
-quasicoherent sheaf `F` and in the scheme `T` over `X`: morphisms `T ⟶ Spec_X (Sym F)` over `X`
-correspond to morphisms of `𝒪_X`-modules `F ⟶ q_* 𝒪_T`. Its components are
-`relativeSpecSymmetricAlgebraHomEquiv`. -/
+/-- *The functor-of-points universal property of $`\operatorname{Spec}_X(\operatorname{Sym} F)`*,
+natural in the quasicoherent sheaf $`F` and in the scheme $`T` over {lean}`X`: morphisms
+$`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over {lean}`X` correspond to
+morphisms of $`\mathcal{O}_X`-modules $`F \longrightarrow q_* \mathcal{O}_T`. Its components are
+{name}`relativeSpecSymmetricAlgebraHomEquiv`. -/
 def relativeSpecSymmetricAlgebraHomIso :
     (symmetricAlgebra X).op ⋙ relativeSpec X ⋙ MorphismProperty.Over.forget _ _ X ⋙ yoneda ≅
       (ObjectProperty.ι _ : QuasicoherentSheaf X ⥤ X.Modules).op ⋙ coyoneda ⋙
@@ -182,8 +210,8 @@ def relativeSpecSymmetricAlgebraHomIso :
       ext T t
       exact relativeSpecSymmetricAlgebraHomEquiv_comp_relativeSpec_map a.unop _ t)
 
-/-- The components of `relativeSpecSymmetricAlgebraHomIso` are
-`relativeSpecSymmetricAlgebraHomEquiv`. -/
+/-- The components of {name}`relativeSpecSymmetricAlgebraHomIso` are
+{name}`relativeSpecSymmetricAlgebraHomEquiv`. -/
 lemma relativeSpecSymmetricAlgebraHomIso_hom_app_app (F : (QuasicoherentSheaf X)ᵒᵖ)
     (T : (Over X)ᵒᵖ) (t : T.unop ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F.unop)))) :
@@ -191,8 +219,8 @@ lemma relativeSpecSymmetricAlgebraHomIso_hom_app_app (F : (QuasicoherentSheaf X)
       relativeSpecSymmetricAlgebraHomEquiv F.unop T.unop t :=
   (rfl)
 
-/-- The inverse components of `relativeSpecSymmetricAlgebraHomIso` are the inverse of
-`relativeSpecSymmetricAlgebraHomEquiv`. -/
+/-- The inverse components of {name}`relativeSpecSymmetricAlgebraHomIso` are the inverse of
+{name}`relativeSpecSymmetricAlgebraHomEquiv`. -/
 lemma relativeSpecSymmetricAlgebraHomIso_inv_app_app (F : (QuasicoherentSheaf X)ᵒᵖ)
     (T : (Over X)ᵒᵖ)
     (φ : F.unop.obj ⟶ (Scheme.Modules.pushforward T.unop.hom).obj (𝟙_ T.unop.left.Modules)) :
@@ -200,10 +228,12 @@ lemma relativeSpecSymmetricAlgebraHomIso_inv_app_app (F : (QuasicoherentSheaf X)
       (relativeSpecSymmetricAlgebraHomEquiv F.unop T.unop).symm φ :=
   (rfl)
 
-/-- **`Spec_X (Sym F)` represents linear functionals.** For a quasicoherent sheaf `F` on `X` and a
-scheme `q : T ⟶ X` over `X`, morphisms `T ⟶ Spec_X (Sym F)` over `X` correspond to morphisms of
-`𝒪_T`-modules `q^* F ⟶ 𝒪_T`. It is `relativeSpecSymmetricAlgebraHomEquiv` followed by the
-adjunction between pullback and pushforward of modules. -/
+/-- *$`\operatorname{Spec}_X(\operatorname{Sym} F)` represents linear functionals.* For a
+quasicoherent sheaf {lean}`F` on {lean}`X` and a scheme $`q : T \longrightarrow X` over {lean}`X`,
+morphisms $`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over {lean}`X` correspond
+to morphisms of $`\mathcal{O}_T`-modules $`q^* F \longrightarrow \mathcal{O}_T`. It is
+{name}`relativeSpecSymmetricAlgebraHomEquiv` followed by the adjunction between pullback and
+pushforward of modules. -/
 def relativeSpecSymmetricAlgebraPullbackHomEquiv (F : QuasicoherentSheaf X) (T : Over X) :
     (T ⟶ (MorphismProperty.Over.forget _ _ X).obj
         ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F)))) ≃
@@ -211,8 +241,9 @@ def relativeSpecSymmetricAlgebraPullbackHomEquiv (F : QuasicoherentSheaf X) (T :
   (relativeSpecSymmetricAlgebraHomEquiv F T).trans
     ((Scheme.Modules.pullbackPushforwardAdjunction T.hom).homEquiv _ _).symm
 
-/-- The linear functional `q^* F ⟶ 𝒪_T` of a morphism `T ⟶ Spec_X (Sym F)` over `X` is the
-transpose of its module map `F ⟶ q_* 𝒪_T`. -/
+/-- The linear functional $`q^* F \longrightarrow \mathcal{O}_T` of a morphism
+$`T \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)` over {lean}`X` is the transpose of
+its module map $`F \longrightarrow q_* \mathcal{O}_T`. -/
 lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_apply (F : QuasicoherentSheaf X) (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F)))) :
@@ -221,8 +252,8 @@ lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_apply (F : QuasicoherentSheaf
         (relativeSpecSymmetricAlgebraHomEquiv F T t) :=
   (rfl)
 
-/-- The morphism over `X` of a linear functional `q^* F ⟶ 𝒪_T` is the morphism of its transpose
-`F ⟶ q_* 𝒪_T`. -/
+/-- The morphism over {lean}`X` of a linear functional $`q^* F \longrightarrow \mathcal{O}_T` is the
+morphism of its transpose $`F \longrightarrow q_* \mathcal{O}_T`. -/
 lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_symm_apply (F : QuasicoherentSheaf X)
     (T : Over X) (φ : (Scheme.Modules.pullback T.hom).obj F.obj ⟶ 𝟙_ T.left.Modules) :
     (relativeSpecSymmetricAlgebraPullbackHomEquiv F T).symm φ =
@@ -231,8 +262,8 @@ lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_symm_apply (F : Quasicoherent
   (rfl)
 
 /-- The linear-functional form of the universal property is natural in the quasicoherent sheaf:
-composing with the relative-spectrum map of `Sym a` for `a : F' ⟶ F` corresponds to
-precomposing the linear functional with `q^* a`. -/
+composing with the relative-spectrum map of $`\operatorname{Sym} a` for $`a : F' \longrightarrow F`
+corresponds to precomposing the linear functional with $`q^* a`. -/
 lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_comp_relativeSpec_map
     {F' F : QuasicoherentSheaf X} (a : F' ⟶ F) (T : Over X)
     (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
@@ -247,10 +278,11 @@ lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_comp_relativeSpec_map
     relativeSpecSymmetricAlgebraHomEquiv_comp_relativeSpec_map]
   exact Adjunction.homEquiv_naturality_left_symm _ _ _
 
-/-- The linear-functional form of the universal property is natural in the scheme over `X`:
-composing with `g : T' ⟶ T` over `X` corresponds to pulling the linear functional
-`q^* F ⟶ 𝒪_T` back along `g`, through the identifications `q'^* F ≅ g^* q^* F` (the composition
-isomorphism of pullback, as `q' = g ≫ q`) and `g^* 𝒪_T ≅ 𝒪_{T'}`. -/
+/-- The linear-functional form of the universal property is natural in the scheme over {lean}`X`:
+composing with $`g : T' \longrightarrow T` over {lean}`X` corresponds to pulling the linear
+functional $`q^* F \longrightarrow \mathcal{O}_T` back along {lean}`g`, through the identifications
+$`q'^* F \cong g^* q^* F` (the composition isomorphism of pullback, as $`q' = g \gg q`) and
+$`g^* \mathcal{O}_T \cong \mathcal{O}_{T'}`. -/
 lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_comp (F : QuasicoherentSheaf X)
     {T' T : Over X} (g : T' ⟶ T) (t : T ⟶ (MorphismProperty.Over.forget _ _ X).obj
       ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F)))) :
@@ -282,29 +314,31 @@ section BaseChange
 
 variable {Y : Scheme.{u}} (f : Y ⟶ X)
 
-/-- **Base change of the relative spectrum of a symmetric algebra.** For a morphism of schemes
-`f : Y ⟶ X` and a quasicoherent sheaf `F` on `X`, the relative spectrum `Spec_Y (Sym (f^* F))`
-is the base change `Y ×_X Spec_X (Sym F)`, as affine schemes over `Y` and naturally in `F`. It is
-relative Spec of the identification `f^* (Sym F) ≅ Sym (f^* F)` (`pullbackSymmetricAlgebraIso`),
-followed by the base-change isomorphism `relativeSpecBaseChangeIso` of relative Spec. -/
+/-- *Base change of the relative spectrum of a symmetric algebra.* For a morphism of schemes
+$`f : Y \longrightarrow X` and a quasicoherent sheaf $`F` on {lean}`X`, the relative spectrum
+$`\operatorname{Spec}_Y(\operatorname{Sym}(f^* F))` is the base change
+$`Y \times_X \operatorname{Spec}_X(\operatorname{Sym} F)`, as affine schemes over {lean}`Y` and
+naturally in $`F`. It is relative Spec of the identification
+$`f^* (\operatorname{Sym} F) \cong \operatorname{Sym}(f^* F)` ({name}`pullbackSymmetricAlgebraIso`),
+followed by the base-change isomorphism {name}`relativeSpecBaseChangeIso` of relative Spec. -/
 def relativeSpecSymmetricAlgebraBaseChangeIso :
     (QuasicoherentSheaf.pullback f).op ⋙ (symmetricAlgebra Y).op ⋙ relativeSpec Y ≅
       (symmetricAlgebra X).op ⋙ relativeSpec X ⋙ baseChangeAffineSchemeOver f :=
   Functor.isoWhiskerRight (NatIso.op (pullbackSymmetricAlgebraNatIso f)) (relativeSpec Y) ≪≫
     Functor.isoWhiskerLeft (symmetricAlgebra X).op (relativeSpecBaseChangeIso f)
 
-/-- The component of `relativeSpecSymmetricAlgebraBaseChangeIso` at `F` is relative Spec of
-`pullbackSymmetricAlgebraIso`, followed by the component of `relativeSpecBaseChangeIso` at
-`Sym F`. -/
+/-- The component of {name}`relativeSpecSymmetricAlgebraBaseChangeIso` at {lean}`F` is relative Spec
+of {name}`pullbackSymmetricAlgebraIso`, followed by the component of
+{name}`relativeSpecBaseChangeIso` at $`\operatorname{Sym} F`. -/
 lemma relativeSpecSymmetricAlgebraBaseChangeIso_hom_app (F : (QuasicoherentSheaf X)ᵒᵖ) :
     (relativeSpecSymmetricAlgebraBaseChangeIso f).hom.app F =
       (relativeSpec Y).map (pullbackSymmetricAlgebraIso f F.unop).hom.op ≫
         (relativeSpecBaseChangeIso f).hom.app (op ((symmetricAlgebra X).obj F.unop)) := by
   simp [relativeSpecSymmetricAlgebraBaseChangeIso]
 
-/-- The inverse component of `relativeSpecSymmetricAlgebraBaseChangeIso` at `F` is the inverse
-component of `relativeSpecBaseChangeIso` at `Sym F`, followed by relative Spec of the inverse of
-`pullbackSymmetricAlgebraIso`. -/
+/-- The inverse component of {name}`relativeSpecSymmetricAlgebraBaseChangeIso` at {lean}`F` is the
+inverse component of {name}`relativeSpecBaseChangeIso` at $`\operatorname{Sym} F`, followed by
+relative Spec of the inverse of {name}`pullbackSymmetricAlgebraIso`. -/
 lemma relativeSpecSymmetricAlgebraBaseChangeIso_inv_app (F : (QuasicoherentSheaf X)ᵒᵖ) :
     (relativeSpecSymmetricAlgebraBaseChangeIso f).inv.app F =
       (relativeSpecBaseChangeIso f).inv.app (op ((symmetricAlgebra X).obj F.unop)) ≫
@@ -313,11 +347,13 @@ lemma relativeSpecSymmetricAlgebraBaseChangeIso_inv_app (F : (QuasicoherentSheaf
 
 variable (F : QuasicoherentSheaf X)
 
-/-- The projection `Spec_Y (Sym (f^* F)) ⟶ Spec_X (Sym F)` from the base change, as a morphism of
-schemes over `X`: relative Spec of `pullbackSymmetricAlgebraIso`, followed by the projection
-`relativeSpecPullbackFst` of base change of relative Spec. Under
-`relativeSpecSymmetricAlgebraBaseChangeIso` it is the first projection of the fibre product
-`Y ×_X Spec_X (Sym F)` (`relativeSpecSymmetricAlgebraBaseChangeIso_hom_app_left_fst`). -/
+/-- The projection
+$`\operatorname{Spec}_Y(\operatorname{Sym}(f^* F)) \longrightarrow \operatorname{Spec}_X(\operatorname{Sym} F)`
+from the base change, as a morphism of schemes over {lean}`X`: relative Spec of
+{name}`pullbackSymmetricAlgebraIso`, followed by the projection {name}`relativeSpecPullbackFst` of
+base change of relative Spec. Under {name}`relativeSpecSymmetricAlgebraBaseChangeIso` it is the
+first projection of the fibre product $`Y \times_X \operatorname{Spec}_X(\operatorname{Sym} F)`
+({forward}`relativeSpecSymmetricAlgebraBaseChangeIso_hom_app_left_fst`). -/
 def relativeSpecSymmetricAlgebraPullbackFst :
     (Over.map f).obj ((MorphismProperty.Over.forget _ _ Y).obj ((relativeSpec Y).obj
       (op ((symmetricAlgebra Y).obj ((QuasicoherentSheaf.pullback f).obj F))))) ⟶
@@ -328,17 +364,17 @@ def relativeSpecSymmetricAlgebraPullbackFst :
       (congrArg (_ ≫ ·) (relativeSpecPullbackFst_relativeSpecToBase _ f)).trans <|
         CommMon.relativeSpecMap_relativeSpecToBase_assoc _ f
 
-/-- The underlying morphism of `relativeSpecSymmetricAlgebraPullbackFst` is relative Spec of
-`pullbackSymmetricAlgebraIso` followed by `relativeSpecPullbackFst`. -/
+/-- The underlying morphism of {name}`relativeSpecSymmetricAlgebraPullbackFst` is relative Spec of
+{name}`pullbackSymmetricAlgebraIso` followed by {name}`relativeSpecPullbackFst`. -/
 lemma relativeSpecSymmetricAlgebraPullbackFst_left :
     (relativeSpecSymmetricAlgebraPullbackFst f F).left =
       CommMon.relativeSpecMap (pullbackSymmetricAlgebraIso f F).hom.hom ≫
         relativeSpecPullbackFst ((symmetricAlgebra X).obj F) f :=
   (rfl)
 
-/-- The isomorphism `relativeSpecSymmetricAlgebraBaseChangeIso` followed by the first projection of
-the fibre product `Y ×_X Spec_X (Sym F)` is the projection
-`relativeSpecSymmetricAlgebraPullbackFst`. -/
+/-- The isomorphism {name}`relativeSpecSymmetricAlgebraBaseChangeIso` followed by the first
+projection of the fibre product $`Y \times_X \operatorname{Spec}_X(\operatorname{Sym} F)` is the
+projection {name}`relativeSpecSymmetricAlgebraPullbackFst`. -/
 lemma relativeSpecSymmetricAlgebraBaseChangeIso_hom_app_left_fst :
     ((relativeSpecSymmetricAlgebraBaseChangeIso f).hom.app (op F)).left ≫
         Limits.pullback.fst ((relativeSpec X).obj (op ((symmetricAlgebra X).obj F))).hom f =
@@ -357,10 +393,13 @@ lemma relativeSpecSymmetricAlgebraBaseChangeIso_hom_app_left_fst :
   exact (Category.assoc _ _ _).trans
     (congrArg (_ ≫ ·) (relativeSpecPullbackIso_hom_left_fst ((symmetricAlgebra X).obj F) f))
 
-/-- **Base change of `Spec_X (Sym F)` on points, as module maps.** For a scheme `q : T ⟶ Y` over
-`Y` and a morphism `t : T ⟶ Spec_Y (Sym (f^* F))` over `Y`, the module map `F ⟶ (q ≫ f)_* 𝒪_T` of
-the composite of `t` with the projection to `Spec_X (Sym F)` is the transpose along `f` of the
-module map `f^* F ⟶ q_* 𝒪_T` of `t`, followed by the identification `f_* q_* ≅ (q ≫ f)_*`. -/
+/-- *Base change of $`\operatorname{Spec}_X(\operatorname{Sym} F)` on points, as module maps.* For a
+scheme $`q : T \longrightarrow Y` over {lean}`Y` and a morphism
+$`t : T \longrightarrow \operatorname{Spec}_Y(\operatorname{Sym}(f^* F))` over {lean}`Y`, the module
+map $`F \longrightarrow (q \gg f)_* \mathcal{O}_T` of the composite of {lean}`t` with the projection
+to $`\operatorname{Spec}_X(\operatorname{Sym} F)` is the transpose along {lean}`f` of the module map
+$`f^* F \longrightarrow q_* \mathcal{O}_T` of {lean}`t`, followed by the identification
+$`f_* q_* \cong (q \gg f)_*`. -/
 lemma relativeSpecSymmetricAlgebraHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst
     {T : Over Y}
     (t : T ⟶ (MorphismProperty.Over.forget _ _ Y).obj ((relativeSpec Y).obj
@@ -409,10 +448,14 @@ lemma relativeSpecSymmetricAlgebraHomEquiv_map_comp_relativeSpecSymmetricAlgebra
     ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ _) ((eqToHom_trans_assoc _ _ _).trans
       ((congrArg (· ≫ _) (eqToHom_refl _ _)).trans (Category.id_comp _))))).symm
 
-/-- **Base change of `Spec_X (Sym F)` on points, as linear functionals.** For a scheme
-`q : T ⟶ Y` over `Y` and a morphism `t : T ⟶ Spec_Y (Sym (f^* F))` over `Y`, the linear functional
-`(q ≫ f)^* F ⟶ 𝒪_T` of the composite of `t` with the projection to `Spec_X (Sym F)` is the linear
-functional `q^* f^* F ⟶ 𝒪_T` of `t`, through the composition isomorphism of pullback. -/
+/-- *Base change of $`\operatorname{Spec}_X(\operatorname{Sym} F)` on points, as linear
+functionals.* For a scheme $`q : T \longrightarrow Y` over {lean}`Y` and a morphism
+$`t : T \longrightarrow \operatorname{Spec}_Y(\operatorname{Sym}(f^* F))` over {lean}`Y`, the linear
+functional $`(q \gg f)^* F \longrightarrow \mathcal{O}_T` of the composite of {lean}`t` with the
+projection to $`\operatorname{Spec}_X(\operatorname{Sym} F)` is the linear functional
+$`q^* f^* F \longrightarrow \mathcal{O}_T` of {lean}`t`, through the composition isomorphism of
+pullback.
+-/
 lemma relativeSpecSymmetricAlgebraPullbackHomEquiv_map_comp_relativeSpecSymmetricAlgebraPullbackFst
     {T : Over Y}
     (t : T ⟶ (MorphismProperty.Over.forget _ _ Y).obj ((relativeSpec Y).obj

@@ -9,23 +9,29 @@ public import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 public import TauCeti.AlgebraicGeometry.Morphisms.Contraction.Basic
 import TauCeti.AlgebraicGeometry.AffineScheme.Factorization
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rigidity lemma over a field
 
-Let `X` be a proper scheme over a field `K`, let `X ×_K Y` be integral, and let `Z` be
-separated over `K`. If a morphism `f : X ×_K Y ⟶ Z` is constant on the fibre over a rational
-point of `Y`, then it factors through the second projection, given a rational point of `X`
-(`eq_snd_comp_lift_comp_of_isIntegral`).
+Let $`X` be a proper scheme over a field $`K`, let $`X \times_K Y` be integral, and let $`Z` be
+separated over $`K`. If a morphism $`f : X \times_K Y \longrightarrow Z` is constant on the fibre
+over a rational point of $`Y`, then it factors through the second projection, given a rational point
+of $`X`
+({forward (full := TauCeti.AlgebraicGeometry.eq_snd_comp_lift_comp_of_isIntegral)}`eq_snd_comp_lift_comp_of_isIntegral`).
 
-The projection is closed and a contraction (`isContraction_snd_left_of_isIntegral`), allowing local
-factorization into an affine open by `Scheme.Hom.comp_eq_comp_section_of_preimage_le`.
-`AlgebraicGeometry.ext_of_isDominant_of_isSeparated` extends the factorization globally.
+The projection is closed and a contraction
+({name (full := TauCeti.AlgebraicGeometry.isContraction_snd_left_of_isIntegral)}`isContraction_snd_left_of_isIntegral`),
+allowing local factorization into an affine open by
+{name (full := AlgebraicGeometry.Scheme.Hom.comp_eq_comp_section_of_preimage_le)}`Scheme.Hom.comp_eq_comp_section_of_preimage_le`.
+{name}`AlgebraicGeometry.ext_of_isDominant_of_isSeparated` extends the factorization globally.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, Section 4, the rigidity lemma.
-* J. S. Milne, *Abelian Varieties* (2022), Theorem 1.1.
+* D. Mumford, _Abelian Varieties_, Section 4, the rigidity lemma.
+* J. S. Milne, _Abelian Varieties_ (2022), Theorem 1.1.
 -/
 
 public section
@@ -42,8 +48,9 @@ universe u
 
 variable {K : Type u} [Field K]
 
-/-- The fibre of the second projection `X × Y ⟶ Y` over a `K`-rational point `y` of `Y` is the
-range of the map `X × Y ⟶ X × Y`, `(x, y') ↦ (x, y)`. -/
+/-- The fibre of the second projection $`X \times Y \longrightarrow Y` over a {lean}`K`-rational
+point {lean}`y` of {lean}`Y` is the range of the map $`X \times Y \longrightarrow X \times Y`,
+$`(x, y') \mapsto (x, y)`. -/
 lemma preimage_snd_left_eq_range_whiskerLeft_left (X Y : Over (Spec (.of K)))
     (y : 𝟙_ (Over (Spec (.of K))) ⟶ Y) :
     (snd X Y).left ⁻¹' {y.left (IsLocalRing.closedPoint K)} =
@@ -57,9 +64,10 @@ lemma preimage_snd_left_eq_range_whiskerLeft_left (X Y : Over (Spec (.of K)))
     Over.snd_left]
   exact ⟨fun h ↦ ⟨⟨_, rfl⟩, (snd X Y).left z, h.symm⟩, fun ⟨_, _, hb⟩ ↦ hb.symm⟩
 
-/-- Let `f : X ⟶ Y` and `g : Y ⟶ S` with `f ≫ g` proper and `g` separated and locally of finite
-type. If `f` has finite image on the fibre of `f ≫ g` over `s`, then the same holds over every
-point of a neighbourhood of `s`. This is a consequence of Zariski's main theorem. -/
+/-- Let $`f : X \longrightarrow Y` and $`g : Y \longrightarrow S` with $`f \gg g` proper and
+{lean}`g` separated and locally of finite type. If {lean}`f` has finite image on the fibre of
+$`f \gg g` over {lean}`s`, then the same holds over every point of a neighbourhood of {lean}`s`.
+This is a consequence of Zariski's main theorem. -/
 theorem exists_forall_finite_image_preimage_of_finite_image_preimage
     {X Y S : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ S) (s : S)
     (H : (f '' ((f ≫ g) ⁻¹' {s})).Finite)
@@ -98,10 +106,11 @@ lemma mapsTo_preimage_snd_left_of_comp_eq {X Y Z : Over (Spec (.of K))}
     Set.mem_singleton_iff]
   exact congrArg z₀.left (Subsingleton.elim (α := Spec (.of K)) _ _)
 
-/-- **The rigidity lemma** over a field `K`. Let `X` be proper over `K`, with `X × Y`
-integral and `Z` separated over `K`. If `f : X × Y ⟶ Z` sends the fibre
-`X × {y₀}` over a `K`-point `y₀` of `Y` to a `K`-point `z₀` of `Z`, then
-`f (x, y) = f (x₀, y)` for any `K`-point `x₀` of `X`. -/
+/-- *The rigidity lemma* over a field {lean}`K`. Let {lean}`X` be proper over {lean}`K`, with
+$`X \times Y` integral and {lean}`Z` separated over {lean}`K`. If
+$`f : X \times Y \longrightarrow Z` sends the fibre $`X \times \{y_0\}` over a {lean}`K`-point
+{lean}`y₀` of {lean}`Y` to a {lean}`K`-point {lean}`z₀` of {lean}`Z`, then $`f (x, y) = f (x_0, y)`
+for any {lean}`K`-point {lean}`x₀` of {lean}`X`. -/
 theorem eq_snd_comp_lift_comp_of_isIntegral {X Y Z : Over (Spec (.of K))}
     [IsProper X.hom] [IsIntegral (X ⊗ Y).left] [IsSeparated Z.hom]
     (f : X ⊗ Y ⟶ Z) (x₀ : 𝟙_ _ ⟶ X) (y₀ : 𝟙_ _ ⟶ Y) (z₀ : 𝟙_ _ ⟶ Z)

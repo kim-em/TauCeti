@@ -9,30 +9,38 @@ public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Basic
 public import TauCeti.AlgebraicGeometry.Grassmannian.BaseChange
 
 import TauCeti.AlgebraicGeometry.Scheme.SpecAlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of affine-base flag schemes
 
-Let `f : M →ₗ[R] N` exhibit `N` as the base change of `M` to an `R`-algebra `S`.
-The comparison `IsBaseChange.flagSchemeHom` identifies the flag scheme of `N` with the
-pullback of the flag scheme of `M` along `Spec S ⟶ Spec R`
-(`IsBaseChange.isPullback_flagSchemeHom`). On each projection it agrees with
-`IsBaseChange.grassmannianSchemeHom`.
+Let an $`R`-linear map $`f` from $`M` to $`N` exhibit $`N` as the base change of $`M` to an
+$`R`-algebra $`S`. The comparison {forward}`IsBaseChange.flagSchemeHom` identifies the flag scheme
+of $`N` with the pullback of the flag scheme of $`M` along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`
+({forward}`IsBaseChange.isPullback_flagSchemeHom`). On each projection it agrees with
+{name}`IsBaseChange.grassmannianSchemeHom`.
 
 For sections of a quasi-coherent sheaf on nested affine opens, restriction is such a
-map `f`. The comparison maps compose (`IsBaseChange.flagSchemeHom_comp`), so one can
+map $`f`. The comparison maps compose ({forward}`IsBaseChange.flagSchemeHom_comp`), so one can
 compare flags on overlaps without choosing coordinates on the modules of sections.
-The point equivalence `IsBaseChange.flagEquiv` commutes with restriction to a monotone
+The point equivalence {forward}`IsBaseChange.flagEquiv` commutes with restriction to a monotone
 list of steps in both directions.
 
-For extension of scalars along `R → S`, take `N = S ⊗[R] M` and `f m = 1 ⊗ₜ m`.
-The comparison is `(TensorProduct.isBaseChange R M S).flagSchemeHom q`.
-On flags of submodules, `GrassmannianFlag.baseChange` extends each kernel to `S` and
-commutes with restriction to any monotone list of indices. When `S = R` this gives an
-equivalence `GrassmannianFlag.baseChangeSelfEquiv`. Its inverse removes the tensor
-factor `R` in the affine point description of a section over `Spec R`.
+For extension of scalars along $`R \to S`, take $`N = S \otimes_{R} M` and $`f(m) = 1 \otimes m`.
+The comparison is {forward}`IsBaseChange.flagSchemeHom` of {name}`TensorProduct.isBaseChange` for
+$`R`, $`M`, $`S`, applied to $`q`. On flags of submodules,
+{forward (full := TauCeti.AlgebraicGeometry.GrassmannianFlag.baseChange)}`GrassmannianFlag.baseChange`
+extends each kernel to $`S` and commutes with restriction to any monotone list of indices. When
+$`S = R` this gives an equivalence
+{forward (full := TauCeti.AlgebraicGeometry.GrassmannianFlag.baseChangeSelfEquiv)}`GrassmannianFlag.baseChangeSelfEquiv`.
+Its inverse removes the tensor factor $`R` in the affine point description of a section over
+$`\operatorname{Spec} R`.
 
-These operations on flags are adapted from Richard Eager's `Grassmannians.Refinement.TensorSelf`.
+These operations on flags are adapted from Richard Eager's module
+Grassmannians.Refinement.TensorSelf.
 -/
 
 public section
@@ -49,7 +57,7 @@ namespace TauCeti.AlgebraicGeometry.GrassmannianFlag
 variable {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
   {n : ℕ} {q : Fin n → ℕ}
 
-/-- Extend each quotient of a flag to the coefficient algebra `S`. -/
+/-- Extend each quotient of a flag to the coefficient algebra {lean}`S`. -/
 def baseChange (S : Type*) [CommRing S] [Algebra R S] (F : GrassmannianFlag R M q) :
     GrassmannianFlag S (S ⊗[R] M) q :=
   ⟨fun i ↦ (F.val i).baseChange S, by
@@ -69,8 +77,8 @@ theorem restrict_baseChange (S : Type*) [CommRing S] [Algebra R S]
     (F.baseChange S).restrict he = (F.restrict he).baseChange S :=
   ext fun i ↦ by simp only [restrict_val, baseChange_val]
 
-/-- Extension from `R` to itself identifies flags in `M` with flags in `R ⊗[R] M`.
-The inverse transports every quotient along the tensor unit isomorphism. -/
+/-- Extension from {lean}`R` to itself identifies flags in {lean}`M` with flags in
+$`R \otimes_{R} M`. The inverse transports every quotient along the tensor unit isomorphism. -/
 def baseChangeSelfEquiv (q : Fin n → ℕ) :
     GrassmannianFlag R M q ≃ GrassmannianFlag R (R ⊗[R] M) q where
   toFun := baseChange R
@@ -107,7 +115,7 @@ theorem baseChange_baseChangeSelfEquiv_symm (W : GrassmannianFlag R (R ⊗[R] M)
     ((baseChangeSelfEquiv q).symm W).baseChange R = W := by
   rw [← baseChangeSelfEquiv_apply, Equiv.apply_symm_apply]
 
-/-- Identifying the kernels of a section in `M` commutes with retaining steps. -/
+/-- Identifying the kernels of a section in {lean}`M` commutes with retaining steps. -/
 @[simp]
 theorem restrict_baseChangeSelfEquiv_symm (W : GrassmannianFlag R (R ⊗[R] M) q)
     {m : ℕ} {e : Fin m → Fin n} (he : Monotone e) :
@@ -190,7 +198,7 @@ private theorem exists_flagPoint {A : CommRingCat.{u}} (a : Spec A ⟶ (flagSche
         Category.assoc]
       simp only [a', Over.homMk_left]
 
-/-- The affine points supplied by `exists_flagPoint` commute with precomposition. -/
+/-- The affine points supplied by {name}`exists_flagPoint` commute with precomposition. -/
 private theorem flagPoint_naturality {A B : CommRingCat.{u}}
     (g : Spec B ⟶ Spec A) (a : Spec A ⟶ (flagScheme S N q).left) :
     (hf.exists_flagPoint q (g ≫ a)).choose = g ≫ (hf.exists_flagPoint q a).choose := by
@@ -242,9 +250,10 @@ theorem flagSchemeHomEquiv_symm_comp_flagSchemeHom {A : Type u}
   · intro i
     simp
 
-/-- For a module base change along `R → S`, the flag scheme of `N` over `Spec S` is the
-pullback of the flag scheme of `M` along `Spec S ⟶ Spec R`, with projection
-`hf.flagSchemeHom q`. -/
+/-- For a module base change along $`R \to S`, the flag scheme of {lean}`N` over
+$`\operatorname{Spec} S` is the pullback of the flag scheme of {lean}`M` along
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, with projection
+{lean}`hf.flagSchemeHom q`. -/
 theorem isPullback_flagSchemeHom :
     IsPullback (hf.flagSchemeHom q) (flagScheme S N q).hom
       (flagScheme R M q).hom (Spec.algebraMap R S) := by

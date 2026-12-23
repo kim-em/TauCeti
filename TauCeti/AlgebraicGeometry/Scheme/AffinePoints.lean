@@ -6,49 +6,58 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Pullbacks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Morphisms of schemes from their affine points
 
-A scheme `X` is covered by affine schemes `Spec A`, so it is determined by its functor of affine
-points `A ↦ (Spec A ⟶ X)`, a Yoneda principle for the dense subcategory of affine schemes. This
-file records the forms of this principle used to construct and compare schemes defined by a
-universal property on affine schemes, such as the Grassmannian.
+A scheme $`X` is covered by affine schemes $`\operatorname{Spec} A`, so it is determined by its
+functor of affine points $`A \mapsto (\operatorname{Spec} A \longrightarrow X)`, a Yoneda principle
+for the dense subcategory of affine schemes. This file records the forms of this principle used to
+construct and compare schemes defined by a universal property on affine schemes, such as the
+Grassmannian.
 
-* Two morphisms `X ⟶ Y` agreeing on every affine point `Spec A ⟶ X` are equal
-  (`AlgebraicGeometry.Scheme.hom_ext_of_forall_spec`).
-* A family of maps `(Spec A ⟶ X) → (Spec A ⟶ Y)`, natural in `Spec A`, is composition with a
-  unique morphism `X ⟶ Y` (`AlgebraicGeometry.Scheme.homOfAffinePoints`), glued over the affine
-  cover of `X`.
-* For a scheme `X` over `Spec R`, a family of maps sending the morphisms `Spec A ⟶ X` over `Spec R`
-  to morphisms `Spec A ⟶ Y`, natural in the `R`-algebra `A`, is composition with a morphism
-  `X ⟶ Y` (`AlgebraicGeometry.Scheme.homOfAffinePointsOver`).
+* Two morphisms $`X \longrightarrow Y` agreeing on every affine point
+  $`\operatorname{Spec} A \longrightarrow X` are equal
+  ({forward}`AlgebraicGeometry.Scheme.hom_ext_of_forall_spec`).
+* A family of maps
+  $`(\operatorname{Spec} A \longrightarrow X) \to (\operatorname{Spec} A \longrightarrow Y)`,
+  natural in $`\operatorname{Spec} A`, is composition with a unique morphism $`X \longrightarrow Y`
+  ({forward}`AlgebraicGeometry.Scheme.homOfAffinePoints`), glued over the affine cover of $`X`.
+* For a scheme $`X` over $`\operatorname{Spec} R`, a family of maps sending the morphisms
+  $`\operatorname{Spec} A \longrightarrow X` over $`\operatorname{Spec} R` to morphisms
+  $`\operatorname{Spec} A \longrightarrow Y`, natural in the $`R`-algebra $`A`, is composition with
+  a morphism $`X \longrightarrow Y` ({forward}`AlgebraicGeometry.Scheme.homOfAffinePointsOver`).
 * A commutative square of schemes is a pullback square as soon as it is one on affine points
-  (`AlgebraicGeometry.Scheme.isPullback_of_forall_spec`).
+  ({forward}`AlgebraicGeometry.Scheme.isPullback_of_forall_spec`).
 * A fan of schemes over any base is a product if it is one on affine points over that base
-  (`CategoryTheory.Limits.Fan.isLimitOfAffinePoints`).
+  ({forward}`CategoryTheory.Limits.Fan.isLimitOfAffinePoints`).
 
 The file also gives ring coordinates for affine points whose image lies in an affine open
 immersion, and uniqueness of those coordinates for any monomorphic chart.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.homOfAffinePoints F hF`: the morphism `X ⟶ Y` inducing a natural map
-  `F` on affine points.
-* `AlgebraicGeometry.Scheme.homOfAffinePointsOver p F hF`: the same for a scheme over `Spec R`,
-  from a map `F` on its points over `R`-algebras.
+* {forward}`AlgebraicGeometry.Scheme.homOfAffinePoints` applied to $`F` and $`hF`: the morphism
+  $`X \longrightarrow Y` inducing a natural map $`F` on affine points.
+* {forward}`AlgebraicGeometry.Scheme.homOfAffinePointsOver` applied to $`p`, $`F` and $`hF`: the
+  same for a scheme over $`\operatorname{Spec} R`, from a map $`F` on its points over $`R`-algebras.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.comp_homOfAffinePoints`: composing an affine point with
-  `homOfAffinePoints F hF` applies `F`.
-* `AlgebraicGeometry.Scheme.comp_homOfAffinePointsOver`: the same for `homOfAffinePointsOver`.
-* `AlgebraicGeometry.Scheme.affinePointOver_induction`,
-  `AlgebraicGeometry.Scheme.hom_ext_of_forall_spec_over`: every affine point of a scheme over
-  `Spec R` lies over `Spec R` for some `R`-algebra structure, so morphisms out of it are
-  determined by its points over `R`-algebras.
-* `AlgebraicGeometry.Scheme.isPullback_of_forall_spec`: a square is a pullback square if every
-  compatible pair of affine points has a unique lift.
+* {forward}`AlgebraicGeometry.Scheme.comp_homOfAffinePoints`: composing an affine point with
+  {forward (full := AlgebraicGeometry.Scheme.homOfAffinePoints)}`homOfAffinePoints` applied to $`F`
+  and $`hF` applies $`F`.
+* {forward}`AlgebraicGeometry.Scheme.comp_homOfAffinePointsOver`: the same for
+  {forward (full := AlgebraicGeometry.Scheme.homOfAffinePointsOver)}`homOfAffinePointsOver`.
+* {forward}`AlgebraicGeometry.Scheme.affinePointOver_induction`,
+  {forward}`AlgebraicGeometry.Scheme.hom_ext_of_forall_spec_over`: every affine point of a scheme
+  over $`\operatorname{Spec} R` lies over $`\operatorname{Spec} R` for some $`R`-algebra structure,
+  so morphisms out of it are determined by its points over $`R`-algebras.
+* {forward}`AlgebraicGeometry.Scheme.isPullback_of_forall_spec`: a square is a pullback square if
+  every compatible pair of affine points has a unique lift.
 
 ## References
 
@@ -66,8 +75,8 @@ namespace AlgebraicGeometry.Scheme
 
 variable {X Y : Scheme.{u}}
 
-/-- A point `x : Spec B ⟶ X` whose image lies in the open immersion `inc : Spec R ⟶ X`
-is the spectrum of a ring map `R →+* B` followed by `inc`. -/
+/-- A point {lean}`x : Spec B ⟶ X` whose image lies in the open immersion {lean}`inc : Spec R ⟶ X`
+is the spectrum of a ring map {lean}`R →+* B` followed by {lean}`inc`. -/
 theorem Hom.exists_specMap_comp_eq_of_range_subset {B R : CommRingCat.{u}}
     (inc : Spec R ⟶ X) [IsOpenImmersion inc] (x : Spec B ⟶ X)
     (hx : Set.range x ⊆ Set.range inc) :
@@ -76,23 +85,24 @@ theorem Hom.exists_specMap_comp_eq_of_range_subset {B R : CommRingCat.{u}}
   exact ⟨f.hom, by simpa only [CommRingCat.ofHom_hom, hf] using
     IsOpenImmersion.lift_fac inc x hx⟩
 
-/-- Two ring maps `R →+* B` are equal if their spectrum maps agree
-after postcomposition with a monomorphism `inc : Spec R ⟶ X`. -/
+/-- Two ring maps {lean}`R →+* B` are equal if their spectrum maps agree
+after postcomposition with a monomorphism {lean}`inc : Spec R ⟶ X`. -/
 theorem Hom.eq_of_specMap_comp_eq {B R : CommRingCat.{u}}
     (inc : Spec R ⟶ X) [Mono inc] {f g : R →+* B}
     (h : Spec.map (CommRingCat.ofHom f) ≫ inc = Spec.map (CommRingCat.ofHom g) ≫ inc) : f = g :=
   congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono inc).mp h))
 
-/-- **Morphisms are determined by their affine points.** Two morphisms `X ⟶ Y` which agree after
-composition with every morphism `Spec A ⟶ X` are equal. -/
+/-- *Morphisms are determined by their affine points.* Two morphisms $`X \longrightarrow Y` which
+agree after composition with every morphism $`\operatorname{Spec} A \longrightarrow X` are equal. -/
 theorem hom_ext_of_forall_spec {f g : X ⟶ Y}
     (h : ∀ (A : CommRingCat.{u}) (a : Spec A ⟶ X), a ≫ f = a ≫ g) : f = g :=
   X.affineOpenCover.openCover.hom_ext _ _ fun _ ↦ h _ _
 
-/-- **The morphism inducing a natural map on affine points.** A map `F` sending each morphism
-`Spec A ⟶ X` to a morphism `Spec A ⟶ Y`, compatibly with precomposition by morphisms of affine
-schemes, is composition with this morphism `X ⟶ Y` (`comp_homOfAffinePoints`). It is glued from
-the images under `F` of the members of the affine cover of `X`. -/
+/-- *The morphism inducing a natural map on affine points.* A map {lean}`F` sending each morphism
+$`\operatorname{Spec} A \longrightarrow X` to a morphism $`\operatorname{Spec} A \longrightarrow Y`,
+compatibly with precomposition by morphisms of affine schemes, is composition with this morphism
+$`X \longrightarrow Y` ({forward}`comp_homOfAffinePoints`). It is glued from the images under
+{lean}`F` of the members of the affine cover of {lean}`X`. -/
 noncomputable def homOfAffinePoints
     (F : ∀ {A : CommRingCat.{u}}, (Spec A ⟶ X) → (Spec A ⟶ Y))
     (hF : ∀ {A B : CommRingCat.{u}} (φ : Spec B ⟶ Spec A) (a : Spec A ⟶ X),
@@ -105,7 +115,8 @@ noncomputable def homOfAffinePoints
       simp [pullback.condition]
   X.affineOpenCover.openCover.glueMorphisms (fun i ↦ F (X.affineOpenCover.f i)) h
 
-/-- Composing an affine point `a : Spec A ⟶ X` with `homOfAffinePoints F hF` gives `F a`. -/
+/-- Composing an affine point {lean}`a : Spec A ⟶ X` with {lean}`homOfAffinePoints F hF` gives
+{lean}`F a`. -/
 @[reassoc (attr := simp)]
 theorem comp_homOfAffinePoints
     (F : ∀ {A : CommRingCat.{u}}, (Spec A ⟶ X) → (Spec A ⟶ Y))
@@ -128,9 +139,10 @@ theorem comp_homOfAffinePoints
   exact Cover.hom_ext (X.affineOpenCover.openCover.pullback₁ a) _ _ fun i ↦
     hom_ext_of_forall_spec fun _ c ↦ key i c
 
-/-- **A pullback square on affine points is a pullback square.** A commutative square of schemes
-is a pullback square when every pair of affine points `Spec A ⟶ X`, `Spec A ⟶ Y` with the same
-image in `Z` lifts uniquely to `P`. -/
+/-- *A pullback square on affine points is a pullback square.* A commutative square of schemes is a
+pullback square when every pair of affine points $`\operatorname{Spec} A \longrightarrow X`,
+$`\operatorname{Spec} A \longrightarrow Y` with the same image in {lean}`Z` lifts uniquely to
+{lean}`P`. -/
 theorem isPullback_of_forall_spec {P Z : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y}
     {f : X ⟶ Z} {g : Y ⟶ Z} (w : fst ≫ f = snd ≫ g)
     (h : ∀ (A : CommRingCat.{u}) (a : Spec A ⟶ X) (b : Spec A ⟶ Y), a ≫ f = b ≫ g →
@@ -176,8 +188,8 @@ theorem isIso_of_forall_spec_bijective (f : X ⟶ Y)
     exact ⟨c, ⟨hc, hc⟩, fun d hd ↦ (h A).injective (hd.1.trans hc.symm)⟩
   exact hp.isIso_fst_of_isIso
 
-/-- A fan of schemes over `X` is a product if its projections give a bijection on
-points over every `Spec A ⟶ X`. No product is assumed to exist, even for a family
+/-- A fan of schemes over {lean}`X` is a product if its projections give a bijection on points over
+every $`\operatorname{Spec} A \longrightarrow X`. No product is assumed to exist, even for a family
 indexed in a larger universe. -/
 noncomputable def _root_.CategoryTheory.Limits.Fan.isLimitOfAffinePoints
     {ι : Type*} {D : ι → Over X} (c : Fan D)
@@ -223,10 +235,13 @@ section Over
 
 variable {R : Type u} [CommRing R] (p : X ⟶ Spec (.of R))
 
-/-- **Induction on affine points of a scheme over `Spec R`.** Every morphism `a : Spec B ⟶ X` lies
-over `Spec R` for the algebra structure of `B` over `R` read off from the composite
-`Spec B ⟶ X ⟶ Spec R`. So a property of such morphisms holds as soon as it holds for every
-morphism `Spec A ⟶ X` over `Spec R`, for every `R`-algebra `A`. -/
+/-- *Induction on affine points of a scheme over $`\operatorname{Spec} R`.* Every morphism
+{lean}`a : Spec B ⟶ X` lies over $`\operatorname{Spec} R` for the algebra structure of {lean}`B`
+over {lean}`R` read off from the composite
+$`\operatorname{Spec} B \longrightarrow X \longrightarrow \operatorname{Spec} R`. So a property of
+such morphisms holds as soon as it holds for every morphism
+$`\operatorname{Spec} A \longrightarrow X` over $`\operatorname{Spec} R`, for every
+{lean}`R`-algebra $`A`. -/
 @[elab_as_elim]
 theorem affinePointOver_induction {motive : ∀ {B : CommRingCat.{u}}, (Spec B ⟶ X) → Prop}
     (over : ∀ (A : Type u) [CommRing A] [Algebra R A] (a : Spec (.of A) ⟶ X),
@@ -236,9 +251,10 @@ theorem affinePointOver_induction {motive : ∀ {B : CommRingCat.{u}}, (Spec B �
   let _ : Algebra R B := φ.hom.toAlgebra
   exact over B a (hφ.symm.trans (by rw [RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom]))
 
-/-- **Morphisms are determined by their affine points over `Spec R`.** Two morphisms out of a
-scheme `X` over `Spec R` which agree after composition with every morphism `Spec A ⟶ X` over
-`Spec R`, for every `R`-algebra `A`, are equal. -/
+/-- *Morphisms are determined by their affine points over $`\operatorname{Spec} R`.* Two morphisms
+out of a scheme {lean}`X` over $`\operatorname{Spec} R` which agree after composition with every
+morphism $`\operatorname{Spec} A \longrightarrow X` over $`\operatorname{Spec} R`, for every
+{lean}`R`-algebra $`A`, are equal. -/
 theorem hom_ext_of_forall_spec_over {f g : X ⟶ Y}
     (h : ∀ (A : Type u) [CommRing A] [Algebra R A] (a : Spec (.of A) ⟶ X),
       a ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R A)) → a ≫ f = a ≫ g) : f = g :=
@@ -246,9 +262,10 @@ theorem hom_ext_of_forall_spec_over {f g : X ⟶ Y}
     induction a using affinePointOver_induction p with
     | over A a ha => exact h A a ha
 
-/-- The morphism `Spec A ⟶ Y` assigned by `F` to `a : Spec A ⟶ X` over `Spec R`. The algebra
-structure on `A` is an explicit argument, so that `homOfAffinePointsOverAux_congr` can compare
-different choices. -/
+/-- The morphism $`\operatorname{Spec} A \longrightarrow Y` assigned by {lean}`F` to
+$`a : \operatorname{Spec} A \longrightarrow X` over $`\operatorname{Spec} R`. The algebra structure
+on {lean}`A` is an explicit argument, so that
+{forward}`AlgebraicGeometry.Scheme.homOfAffinePointsOverAux_congr` can compare different choices. -/
 private noncomputable def homOfAffinePointsOverAux
     (F : ∀ (A : Type u) [CommRing A] [Algebra R A] (a : Spec (.of A) ⟶ X),
       a ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R A)) → (Spec (.of A) ⟶ Y))
@@ -266,8 +283,9 @@ private lemma homOfAffinePointsOverAux_congr
   subst h
   rfl
 
-/-- The map of affine points underlying `homOfAffinePointsOver`: the algebra structure of `A` over
-`R` is read off from the composite `Spec A ⟶ X ⟶ Spec R`. -/
+/-- The map of affine points underlying {forward}`homOfAffinePointsOver`: the algebra structure of
+{lean}`A` over {lean}`R` is read off from the composite
+$`\operatorname{Spec} A \longrightarrow X \longrightarrow \operatorname{Spec} R`. -/
 private noncomputable def homOfAffinePointsOverPoint
     (F : ∀ (A : Type u) [CommRing A] [Algebra R A] (a : Spec (.of A) ⟶ X),
       a ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R A)) → (Spec (.of A) ⟶ Y))
@@ -289,8 +307,8 @@ private lemma homOfAffinePointsOverPoint_eq
   unfold homOfAffinePointsOverPoint
   rw [homOfAffinePointsOverAux_congr p F A _ _ hi _ _ ha, homOfAffinePointsOverAux]
 
-/-- `homOfAffinePointsOverPoint` is natural in the affine scheme when `F` is natural in the
-algebra. -/
+/-- {name}`homOfAffinePointsOverPoint` is natural in the affine scheme when {lean}`F` is natural in
+the algebra. -/
 private lemma homOfAffinePointsOverPoint_comp
     (F : ∀ (A : Type u) [CommRing A] [Algebra R A] (a : Spec (.of A) ⟶ X),
       a ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R A)) → (Spec (.of A) ⟶ Y))
@@ -318,10 +336,12 @@ private lemma homOfAffinePointsOverPoint_comp
   rw [← hχ, homOfAffinePointsOverPoint_eq p F _ hb, homOfAffinePointsOverPoint_eq p F _ ha]
   exact hF B C χ' a ha hb
 
-/-- **A morphism out of a scheme over `Spec R` from its points over `R`-algebras.** A map `F`
-sending each morphism `a : Spec A ⟶ X` over `Spec R`, for an `R`-algebra `A`, to a morphism
-`Spec A ⟶ Y`, compatibly with base change along `R`-algebra maps, is composition with this
-morphism `X ⟶ Y` (`comp_homOfAffinePointsOver`). -/
+/-- *A morphism out of a scheme over $`\operatorname{Spec} R` from its points over
+{lean}`R`-algebras.* A map {lean}`F` sending each morphism
+$`a : \operatorname{Spec} A \longrightarrow X` over $`\operatorname{Spec} R`, for an
+{lean}`R`-algebra $`A`, to a morphism $`\operatorname{Spec} A \longrightarrow Y`, compatibly with
+base change along {lean}`R`-algebra maps, is composition with this morphism $`X \longrightarrow Y`
+({forward}`comp_homOfAffinePointsOver`). -/
 noncomputable def homOfAffinePointsOver
     (F : ∀ (A : Type u) [CommRing A] [Algebra R A] (a : Spec (.of A) ⟶ X),
       a ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R A)) → (Spec (.of A) ⟶ Y))
@@ -331,8 +351,8 @@ noncomputable def homOfAffinePointsOver
         Spec.map (CommRingCat.ofHom (f : A →+* B)) ≫ F A a ha) : X ⟶ Y :=
   homOfAffinePoints (homOfAffinePointsOverPoint p F) (homOfAffinePointsOverPoint_comp p F hF)
 
-/-- Composing a point `a : Spec A ⟶ X` over `Spec R` with `homOfAffinePointsOver p F hF` gives
-`F A a ha`. -/
+/-- Composing a point $`a : \operatorname{Spec} A \longrightarrow X` over $`\operatorname{Spec} R`
+with {lean}`homOfAffinePointsOver p F hF` gives {lean}`F A a ha`. -/
 @[reassoc]
 theorem comp_homOfAffinePointsOver
     (F : ∀ (A : Type u) [CommRing A] [Algebra R A] (a : Spec (.of A) ⟶ X),

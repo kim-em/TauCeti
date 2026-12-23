@@ -10,62 +10,76 @@ public import Mathlib.AlgebraicGeometry.Sites.Fpqc
 public import Mathlib.CategoryTheory.EquivalenceRelation
 public import TauCeti.CategoryTheory.Sites.KernelPair
 public import TauCeti.RingTheory.Invariant.EquivalenceRelation.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quotient of an affine scheme by a finite locally free equivalence relation
 
-Let `s = algebraMap A B` and `t : A →+* B` define an equivalence relation `Spec B ⇉ Spec A`
-(`RingHom.IsSpecEquivRel`) with `B` finite projective over `A` through `s`, and let
-`C = {a : s a = t a}` be its ring of invariants. Write `π : Spec A ⟶ Spec C` for the morphism
-induced by the inclusion `C → A`. This file states SGA 3, Exposé V, Théorème 4.1, in the affine
-case, in terms of schemes:
+Let $`s`, the map {name}`algebraMap` from $`A` to $`B`, and a ring homomorphism $`t` from $`A` to
+$`B` define an equivalence relation $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+({name}`RingHom.IsSpecEquivRel`) with $`B` finite projective over $`A` through $`s`, and let
+$`C = \{a : s(a) = t(a)\}` be its ring of invariants. Write
+$`\pi : \operatorname{Spec} A \longrightarrow \operatorname{Spec} C` for the morphism induced by the
+inclusion $`C \to A`. This file states SGA 3, Exposé V, Théorème 4.1, in the affine case, in terms
+of schemes:
 
-* `π` is finite, flat, surjective and locally of finite presentation, so it is finite locally free
-  and an fppf covering (`RingHom.IsSpecEquivRel.isFinite_SpecMap`,
-  `RingHom.IsSpecEquivRel.flat_SpecMap`, `RingHom.IsSpecEquivRel.surjective_SpecMap`,
-  `RingHom.IsSpecEquivRel.locallyOfFinitePresentation_SpecMap`);
-* the relation is the kernel pair of `π`: `Spec B ≅ Spec A ×_{Spec C} Spec A`, with the two
-  projections induced by `s` and `t` (`RingHom.IsSpecEquivRel.isPullback_SpecMap`);
-* `π` is the coequalizer of `Spec B ⇉ Spec A` in schemes
-  (`RingHom.IsSpecEquivRel.isColimitCofork`), and, under the Yoneda embedding, in fppf sheaves
-  (`RingHom.IsSpecEquivRel.isColimitFppfYonedaCofork`). Thus `Spec C` represents the fppf quotient
-  sheaf of `Spec A` by the relation.
+* $`\pi` is finite, flat, surjective and locally of finite presentation, so it is finite locally
+  free and an fppf covering ({forward}`RingHom.IsSpecEquivRel.isFinite_SpecMap`,
+  {forward}`RingHom.IsSpecEquivRel.flat_SpecMap`,
+  {forward}`RingHom.IsSpecEquivRel.surjective_SpecMap`,
+  {forward}`RingHom.IsSpecEquivRel.locallyOfFinitePresentation_SpecMap`);
+* the relation is the kernel pair of $`\pi`:
+  $`\operatorname{Spec} B \cong \operatorname{Spec} A \times_{\operatorname{Spec} C} \operatorname{Spec} A`,
+  with the two projections induced by $`s` and $`t`
+  ({forward}`RingHom.IsSpecEquivRel.isPullback_SpecMap`);
+* $`\pi` is the coequalizer of $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` in
+  schemes ({forward}`RingHom.IsSpecEquivRel.isColimitCofork`), and, under the Yoneda embedding, in
+  fppf sheaves ({forward}`RingHom.IsSpecEquivRel.isColimitFppfYonedaCofork`). Thus
+  $`\operatorname{Spec} C` represents the fppf quotient sheaf of $`\operatorname{Spec} A` by the
+  relation.
 
-The ring-theoretic input is `TauCeti.RingTheory.Invariant.EquivalenceRelation.Quotient`: `A` is a
-finite, finitely presented and faithfully flat `C`-module, and `A ⊗[C] A → B`,
-`x ⊗ y ↦ s x * t y`, is bijective. The latter says that the square formed by `C → A` twice, `s`
-and `t` is a pushout of commutative rings (`RingHom.IsSpecEquivRel.isPushout`, in that file),
-which `Spec` turns into a pullback. A flat surjective morphism locally of finite presentation is
-an effective epimorphism and generates an fppf covering sieve, so both coequalizer statements
-follow from the kernel pair.
+The ring-theoretic input is {module}`TauCeti.RingTheory.Invariant.EquivalenceRelation.Quotient`:
+$`A` is a finite, finitely presented and faithfully flat $`C`-module, and $`A \otimes_{C} A \to B`,
+$`x \otimes y \mapsto s(x) \cdot t(y)`, is bijective. The latter says that the square formed by
+$`C \to A` twice, $`s` and $`t` is a pushout of commutative rings
+({name}`RingHom.IsSpecEquivRel.isPushout`, in that file), which $`\operatorname{Spec}` turns into a
+pullback. A flat surjective morphism locally of finite presentation is an effective epimorphism and
+generates an fppf covering sieve, so both coequalizer statements follow from the kernel pair.
 
-The same theorem holds for an equivalence relation of schemes. Let `p₁ p₂ : R ⟶ X` be an
-equivalence relation in the category of schemes (`CategoryTheory.IsEquivalenceRelation`), with `X`
-affine and `p₁` finite locally free, that is, finite, flat and locally of finite presentation.
-Then `R` is affine, being finite over `X`, and `p₁` and `p₂` are induced by an affine equivalence
-relation on global sections (`AlgebraicGeometry.Scheme.Hom.isSpecEquivRel_appTop`). Its quotient
-is the spectrum `X/R` of the ring `{a ∈ Γ(X, ⊤) : p₁^* a = p₂^* a}` of functions on `X` whose two
-pullbacks to `R` agree (`AlgebraicGeometry.Scheme.Hom.affineCoequalizer`). The projection
-`X ⟶ X/R` is finite locally free and surjective, `R` is its kernel pair `X ×_{X/R} X`, and `X/R`
-is the coequalizer of `R ⇉ X` both in schemes and in fppf sheaves. This form applies to relations
-given by morphisms of affine schemes which are not presented as spectra of ring homomorphisms.
+The same theorem holds for an equivalence relation of schemes. Let $`p_1 p_2 : R \longrightarrow X`
+be an equivalence relation in the category of schemes
+({name}`CategoryTheory.IsEquivalenceRelation`), with $`X` affine and $`p_1` finite locally free,
+that is, finite, flat and locally of finite presentation. Then $`R` is affine, being finite over
+$`X`, and $`p_1` and $`p_2` are induced by an affine equivalence relation on global sections
+({forward}`AlgebraicGeometry.Scheme.Hom.isSpecEquivRel_appTop`). Its quotient is the spectrum $`X/R`
+of the ring $`\{a \in \Gamma(X, \top) : p_1^* a = p_2^* a\}` of functions on $`X` whose two
+pullbacks to $`R` agree ({forward}`AlgebraicGeometry.Scheme.Hom.affineCoequalizer`). The projection
+$`X \longrightarrow X/R` is finite locally free and surjective, $`R` is its kernel pair
+$`X \times_{X/R} X`, and $`X/R` is the coequalizer of $`R \rightrightarrows X` both in schemes and
+in fppf sheaves. This form applies to relations given by morphisms of affine schemes which are not
+presented as spectra of ring homomorphisms.
 
 ## Main results
 
-* `RingHom.IsSpecEquivRel.isPullback_SpecMap`: `Spec B ⇉ Spec A` is the kernel pair of `π`.
-* `RingHom.IsSpecEquivRel.isColimitCofork`: `π` is the coequalizer of `Spec B ⇉ Spec A`.
-* `RingHom.IsSpecEquivRel.isColimitFppfYonedaCofork`: `Spec C` represents the fppf quotient sheaf.
-* `AlgebraicGeometry.Scheme.Hom.isSpecEquivRel_appTop`: an equivalence relation of affine schemes
-  is an affine equivalence relation on global sections.
-* `AlgebraicGeometry.Scheme.Hom.isKernelPair_affineCoequalizerπ`,
-  `AlgebraicGeometry.Scheme.Hom.isColimitAffineCoequalizerCofork` and
-  `AlgebraicGeometry.Scheme.Hom.isColimitFppfYonedaAffineCoequalizerCofork`: the quotient of an
-  affine scheme by a finite locally free equivalence relation of schemes.
+* {forward}`RingHom.IsSpecEquivRel.isPullback_SpecMap`:
+  $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is the kernel pair of $`\pi`.
+* {forward}`RingHom.IsSpecEquivRel.isColimitCofork`: $`\pi` is the coequalizer of
+  $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`.
+* {forward}`RingHom.IsSpecEquivRel.isColimitFppfYonedaCofork`: $`\operatorname{Spec} C` represents
+  the fppf quotient sheaf.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isSpecEquivRel_appTop`: an equivalence relation of affine
+  schemes is an affine equivalence relation on global sections.
+* {forward}`AlgebraicGeometry.Scheme.Hom.isKernelPair_affineCoequalizerπ`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.isColimitAffineCoequalizerCofork` and
+  {forward}`AlgebraicGeometry.Scheme.Hom.isColimitFppfYonedaAffineCoequalizerCofork`: the quotient
+  of an affine scheme by a finite locally free equivalence relation of schemes.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, Théorème 4.1.
-* The Stacks Project, Chapter *Groupoid Schemes*, Section *Finite flat groupoids, affine case*.
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, Théorème 4.1.
+* The Stacks Project, Chapter _Groupoid Schemes_, Section _Finite flat groupoids, affine case_.
 -/
 
 public section
@@ -80,19 +94,22 @@ variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] {t : A →+* B}
   (h : (algebraMap A B).IsSpecEquivRel t) [Module.Finite A B] [Module.Projective A B]
 include h
 
-/-- **The relation is the kernel pair of the quotient map.** If `Spec B ⇉ Spec A` is an
-equivalence relation with `B` finite projective over `A` through `s`, and `C = {a : s a = t a}`
-is the ring of invariants, then `Spec B` is the fibre product `Spec A ×_{Spec C} Spec A`, with
-projections the morphisms induced by `s` and `t`. -/
+/-- *The relation is the kernel pair of the quotient map.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, and $`C = \{a : s(a) = t(a)\}` is the ring
+of invariants, then $`\operatorname{Spec} B` is the fibre product
+$`\operatorname{Spec} A \times_{\operatorname{Spec} C} \operatorname{Spec} A`, with projections the
+morphisms induced by $`s` and {lean}`t`. -/
 theorem isPullback_SpecMap :
     IsPullback (Spec.map (CommRingCat.ofHom (algebraMap A B))) (Spec.map (CommRingCat.ofHom t))
       (Spec.map (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A)))
       (Spec.map (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A))) :=
   isPullback_SpecMap_of_isPushout _ _ _ _ h.isPushout
 
-/-- **The quotient map is flat.** If `Spec B ⇉ Spec A` is an equivalence relation with `B` finite
-projective over `A` through `s`, then `Spec A ⟶ Spec C` is flat, where `C = {a : s a = t a}` is
-the ring of invariants. -/
+/-- *The quotient map is flat.* If $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+is an equivalence relation with {lean}`B` finite projective over {lean}`A` through $`s`, then
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is flat, where
+$`C = \{a : s(a) = t(a)\}` is the ring of invariants. -/
 theorem flat_SpecMap :
     AlgebraicGeometry.Flat
       (Spec.map (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A))) := by
@@ -100,18 +117,22 @@ theorem flat_SpecMap :
   rw [AlgebraicGeometry.Flat.SpecMap_iff]
   exact RingHom.flat_algebraMap_iff.mpr ‹_›
 
-/-- **The quotient map is surjective.** If `Spec B ⇉ Spec A` is an equivalence relation with `B`
-finite projective over `A` through `s`, then `Spec A ⟶ Spec C` is surjective, where
-`C = {a : s a = t a}` is the ring of invariants. -/
+/-- *The quotient map is surjective.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, then
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is surjective, where
+$`C = \{a : s(a) = t(a)\}` is the ring of invariants. -/
 theorem surjective_SpecMap :
     Surjective (Spec.map (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A))) := by
   have := h.faithfullyFlat
   exact ((flat_and_surjective_SpecMap_iff _).mpr
     (RingHom.faithfullyFlat_algebraMap_iff.mpr ‹_›)).2
 
-/-- **The quotient map is locally of finite presentation.** If `Spec B ⇉ Spec A` is an
-equivalence relation with `B` finite projective over `A` through `s`, then `Spec A ⟶ Spec C` is
-locally of finite presentation, where `C = {a : s a = t a}` is the ring of invariants. -/
+/-- *The quotient map is locally of finite presentation.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, then
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is locally of finite presentation,
+where $`C = \{a : s(a) = t(a)\}` is the ring of invariants. -/
 theorem locallyOfFinitePresentation_SpecMap :
     LocallyOfFinitePresentation
       (Spec.map (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A))) := by
@@ -119,19 +140,23 @@ theorem locallyOfFinitePresentation_SpecMap :
   rw [LocallyOfFinitePresentation.SpecMap_iff]
   exact RingHom.finitePresentation_algebraMap.mpr inferInstance
 
-/-- **The quotient map is finite.** If `Spec B ⇉ Spec A` is an equivalence relation with `B`
-finite projective over `A` through `s`, then `Spec A ⟶ Spec C` is finite, where
-`C = {a : s a = t a}` is the ring of invariants. -/
+/-- *The quotient map is finite.* If
+$`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` is an equivalence relation with
+{lean}`B` finite projective over {lean}`A` through $`s`, then
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is finite, where
+$`C = \{a : s(a) = t(a)\}` is the ring of invariants. -/
 theorem isFinite_SpecMap :
     IsFinite (Spec.map (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A))) := by
   have := h.finite
   rw [IsFinite.SpecMap_iff]
   exact RingHom.finite_algebraMap.mpr ‹_›
 
-/-- **The categorical quotient.** If `Spec B ⇉ Spec A` is an equivalence relation with `B` finite
-projective over `A` through `s`, and `C = {a : s a = t a}` is the ring of invariants, then
-`Spec A ⟶ Spec C` is the coequalizer in schemes of the two morphisms `Spec B ⇉ Spec A` induced by
-`s` and `t`. -/
+/-- *The categorical quotient.* If $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+is an equivalence relation with {lean}`B` finite projective over {lean}`A` through $`s`, and
+$`C = \{a : s(a) = t(a)\}` is the ring of invariants, then
+$`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is the coequalizer in schemes of the
+two morphisms $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` induced by $`s` and
+{lean}`t`. -/
 noncomputable def isColimitCofork :
     IsColimit (Cofork.ofπ _ h.isPullback_SpecMap.w :
       Cofork (Spec.map (CommRingCat.ofHom (algebraMap A B))) (Spec.map (CommRingCat.ofHom t))) :=
@@ -140,11 +165,13 @@ noncomputable def isColimitCofork :
   have := h.locallyOfFinitePresentation_SpecMap
   (EffectiveEpi.getStruct _).isColimitCoforkOfIsPullback h.isPullback_SpecMap
 
-/-- **The fppf quotient sheaf.** If `Spec B ⇉ Spec A` is an equivalence relation with `B` finite
-projective over `A` through `s`, and `C = {a : s a = t a}` is the ring of invariants, then under
-the Yoneda embedding into fppf sheaves, `Spec A ⟶ Spec C` is the coequalizer of the two morphisms
-`Spec B ⇉ Spec A` induced by `s` and `t`. Thus `Spec C` represents the fppf quotient sheaf of
-`Spec A` by the relation. -/
+/-- *The fppf quotient sheaf.* If $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A`
+is an equivalence relation with {lean}`B` finite projective over {lean}`A` through $`s`, and
+$`C = \{a : s(a) = t(a)\}` is the ring of invariants, then under the Yoneda embedding into fppf
+sheaves, $`\operatorname{Spec} A \longrightarrow \operatorname{Spec} C` is the coequalizer of the
+two morphisms $`\operatorname{Spec} B \rightrightarrows \operatorname{Spec} A` induced by $`s` and
+{lean}`t`. Thus $`\operatorname{Spec} C` represents the fppf quotient sheaf of
+$`\operatorname{Spec} A` by the relation. -/
 noncomputable def isColimitFppfYonedaCofork :
     IsColimit (Cofork.ofπ (Scheme.fppfTopology.yoneda.map
         (Spec.map (CommRingCat.ofHom (algebraMap ((algebraMap A B).eqLocus t) A))))
@@ -165,16 +192,19 @@ namespace AlgebraicGeometry.Scheme.Hom
 
 variable {R X : Scheme.{u}} (p₁ p₂ : R ⟶ X)
 
-/-- The **affine coequalizer** of two morphisms `p₁ p₂ : R ⟶ X`: the spectrum of the ring
-`{a ∈ Γ(X, ⊤) : p₁^* a = p₂^* a}` of functions on `X` whose pullbacks along `p₁` and `p₂` agree.
-When `X` is affine and `p₁ p₂` is an equivalence relation with `p₁` finite locally free, it is the
-quotient of `X` by the relation (`AlgebraicGeometry.Scheme.Hom.isKernelPair_affineCoequalizerπ`,
-`AlgebraicGeometry.Scheme.Hom.isColimitAffineCoequalizerCofork`). -/
+/-- The *affine coequalizer* of two morphisms $`p_1 p_2 : R \longrightarrow X`: the spectrum of the
+ring $`\{a \in \Gamma(X, \top) : p_1^* a = p_2^* a\}` of functions on {lean}`X` whose pullbacks
+along {lean}`p₁` and {lean}`p₂` agree. When {lean}`X` is affine and $`p_1 p_2` is an equivalence
+relation with {lean}`p₁` finite locally free, it is the quotient of {lean}`X` by the relation
+({forward}`AlgebraicGeometry.Scheme.Hom.isKernelPair_affineCoequalizerπ`,
+{forward}`AlgebraicGeometry.Scheme.Hom.isColimitAffineCoequalizerCofork`). -/
 noncomputable abbrev affineCoequalizer : Scheme.{u} :=
   Spec (.of (p₁.appTop.hom.eqLocus p₂.appTop.hom))
 
-/-- The projection `X ⟶ Spec {a ∈ Γ(X, ⊤) : p₁^* a = p₂^* a}` to the affine coequalizer of
-`p₁ p₂ : R ⟶ X`, induced by the inclusion of the ring of functions with equal pullbacks. -/
+/-- The projection
+$`X \longrightarrow \operatorname{Spec} \{a \in \Gamma(X, \top) : p_1^* a = p_2^* a\}` to the affine
+coequalizer of $`p_1 p_2 : R \longrightarrow X`, induced by the inclusion of the ring of functions
+with equal pullbacks. -/
 noncomputable def affineCoequalizerπ : X ⟶ p₁.affineCoequalizer p₂ :=
   X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (p₁.appTop.hom.eqLocus p₂.appTop.hom).subtype)
 
@@ -182,7 +212,7 @@ lemma affineCoequalizerπ_def : p₁.affineCoequalizerπ p₂ =
     X.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (p₁.appTop.hom.eqLocus p₂.appTop.hom).subtype) :=
   (rfl)
 
-/-- The projection to the affine coequalizer coequalizes `p₁` and `p₂`. -/
+/-- The projection to the affine coequalizer coequalizes {lean}`p₁` and {lean}`p₂`. -/
 @[reassoc]
 theorem affineCoequalizer_condition :
     p₁ ≫ p₁.affineCoequalizerπ p₂ = p₂ ≫ p₁.affineCoequalizerπ p₂ := by
@@ -213,10 +243,11 @@ private lemma pt_comp (f : Y ⟶ Z) (x : Γ(Y, ⊤) →+* T) :
 
 end Points
 
-/-- **Equivalence relations of affine schemes are affine equivalence relations.** If
-`p₁ p₂ : R ⟶ X` is an equivalence relation in the category of schemes with `R` and `X` affine, then
-the ring homomorphisms `Γ(X, ⊤) → Γ(R, ⊤)` induced by `p₁` and `p₂` form an affine equivalence
-relation (`RingHom.IsSpecEquivRel`). -/
+/-- *Equivalence relations of affine schemes are affine equivalence relations.* If
+$`p_1 p_2 : R \longrightarrow X` is an equivalence relation in the category of schemes with
+{lean}`R` and {lean}`X` affine, then the ring homomorphisms $`\Gamma(X, \top) \to \Gamma(R, \top)`
+induced by {lean}`p₁` and {lean}`p₂` form an affine equivalence relation
+({name}`RingHom.IsSpecEquivRel`). -/
 theorem isSpecEquivRel_appTop [IsAffine R] [IsAffine X] [IsEquivalenceRelation p₁ p₂] :
     p₁.appTop.hom.IsSpecEquivRel p₂.appTop.hom := by
   obtain ⟨e⟩ := IsEquivalenceRelation.nonempty_equivalenceRelation (p₁ := p₁) (p₂ := p₂)
@@ -273,9 +304,10 @@ private theorem isKernelPair_and :
     · simp [hπ]
   all_goals rw [hπ]; infer_instance
 
-/-- **The relation is the kernel pair of the quotient map.** If `p₁ p₂ : R ⟶ X` is an equivalence
-relation of schemes with `X` affine and `p₁` finite locally free, then `R` is the fibre product
-`X ×_{X/R} X` for the projection `X ⟶ X/R` to the affine coequalizer. -/
+/-- *The relation is the kernel pair of the quotient map.* If $`p_1 p_2 : R \longrightarrow X` is an
+equivalence relation of schemes with {lean}`X` affine and {lean}`p₁` finite locally free, then
+{lean}`R` is the fibre product $`X \times_{X/R} X` for the projection $`X \longrightarrow X/R` to
+the affine coequalizer. -/
 theorem isKernelPair_affineCoequalizerπ : IsKernelPair (p₁.affineCoequalizerπ p₂) p₁ p₂ :=
   (isKernelPair_and p₁ p₂).1
 
@@ -300,17 +332,19 @@ instance locallyOfFinitePresentation_affineCoequalizerπ :
     LocallyOfFinitePresentation (p₁.affineCoequalizerπ p₂) :=
   (isKernelPair_and p₁ p₂).2.2.2.2
 
-/-- **SGA 3, Exposé V, Théorème 4.1, affine case, for schemes.** If `p₁ p₂ : R ⟶ X` is an
-equivalence relation of schemes with `X` affine and `p₁` finite locally free, then the projection
-`X ⟶ X/R` to the affine coequalizer is the coequalizer of `p₁` and `p₂` in schemes. -/
+/-- *SGA 3, Exposé V, Théorème 4.1, affine case, for schemes.* If $`p_1 p_2 : R \longrightarrow X`
+is an equivalence relation of schemes with {lean}`X` affine and {lean}`p₁` finite locally free, then
+the projection $`X \longrightarrow X/R` to the affine coequalizer is the coequalizer of {lean}`p₁`
+and {lean}`p₂` in schemes. -/
 noncomputable def isColimitAffineCoequalizerCofork :
     IsColimit (Cofork.ofπ _ (p₁.affineCoequalizer_condition p₂)) :=
   (EffectiveEpi.getStruct _).isColimitCoforkOfIsPullback (p₁.isKernelPair_affineCoequalizerπ p₂)
 
-/-- **The fppf quotient sheaf.** If `p₁ p₂ : R ⟶ X` is an equivalence relation of schemes with `X`
-affine and `p₁` finite locally free, then under the Yoneda embedding into fppf sheaves, the
-projection `X ⟶ X/R` to the affine coequalizer is the coequalizer of `p₁` and `p₂`. Thus `X/R`
-represents the fppf quotient sheaf of `X` by `R`. -/
+/-- *The fppf quotient sheaf.* If $`p_1 p_2 : R \longrightarrow X` is an equivalence relation of
+schemes with {lean}`X` affine and {lean}`p₁` finite locally free, then under the Yoneda embedding
+into fppf sheaves, the projection $`X \longrightarrow X/R` to the affine coequalizer is the
+coequalizer of {lean}`p₁` and {lean}`p₂`. Thus $`X/R` represents the fppf quotient sheaf of
+{lean}`X` by {lean}`R`. -/
 noncomputable def isColimitFppfYonedaAffineCoequalizerCofork :
     IsColimit (Cofork.ofπ (Scheme.fppfTopology.yoneda.map (p₁.affineCoequalizerπ p₂))
         (by rw [← Functor.map_comp, affineCoequalizer_condition, Functor.map_comp]) :

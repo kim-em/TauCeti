@@ -11,21 +11,25 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 import TauCeti.AlgebraicGeometry.Descent.Contraction
 import TauCeti.AlgebraicGeometry.Morphisms.Flat.StructureSheaf
 
+set_option doc.verso true
+
 /-!
 # Rigidity under surjective base change
 
-Let `π : X ⟶ S` have a section `x₀` and satisfy `𝒪_S ≅ π_*𝒪_X`. Two morphisms from `X` to a
-group scheme over `S` that become equal after a surjective base change differ by left translation
-by a section of the target. Evaluate the pointwise quotient at `x₀` to recover that section.
-In particular, if the morphisms agree at `x₀`, they are equal over `S`.
+Let $`\pi : X \longrightarrow S` have a section $`x_0` and satisfy
+$`\mathcal{O}_S \cong \pi_*\mathcal{O}_X`. Two morphisms from $`X` to a group scheme over $`S` that
+become equal after a surjective base change differ by left translation by a section of the target.
+Evaluate the pointwise quotient at $`x_0` to recover that section. In particular, if the morphisms
+agree at $`x_0`, they are equal over $`S`.
 
-The quotient is constant on the fibres of `π` as a map of spaces, so it descends over the
-original base by `Scheme.Hom.existsUnique_comp_eq_of_isQuotientMap`.
+The quotient is constant on the fibres of $`\pi` as a map of spaces, so it descends over the
+original base by
+{name (full := AlgebraicGeometry.Scheme.Hom.existsUnique_comp_eq_of_isQuotientMap)}`Scheme.Hom.existsUnique_comp_eq_of_isQuotientMap`.
 
 ## References
 
-* J. S. Milne, *Abelian Varieties*, 2022 revision, Proposition 20.1 (relative rigidity).
-* N. M. Katz, *Serre–Tate local moduli*, Lemma 1.1.3 (infinitesimal rigidity).
+* J. S. Milne, _Abelian Varieties_, 2022 revision, Proposition 20.1 (relative rigidity).
+* N. M. Katz, _Serre–Tate local moduli_, Lemma 1.1.3 (infinitesimal rigidity).
 -/
 
 public section
@@ -86,7 +90,7 @@ theorem div_eq_toUnit_comp_of_pullback_map_eq (i : T ⟶ S) [Surjective i]
   simpa only [Over.comp_left, Over.toUnit_left, hk₀] using hk.symm
 
 /-- Two morphisms to a group scheme agree if they agree on a section and after surjective
-base change, provided the source has `𝒪_S ≅ π_*𝒪_X`. -/
+base change, provided the source has $`\mathcal{O}_S \cong \pi_*\mathcal{O}_X`. -/
 theorem eq_of_pullback_map_eq_of_isIso_app (i : T ⟶ S) [Surjective i]
     (hX : ∀ V : S.affineOpens, IsIso (X.hom.app V))
     (x₀ : 𝟙_ (Over S) ⟶ X) {f g : X ⟶ G} (h₀ : x₀ ≫ f = x₀ ≫ g)

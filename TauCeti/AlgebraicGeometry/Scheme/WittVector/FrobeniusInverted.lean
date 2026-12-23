@@ -10,78 +10,95 @@ public import TauCeti.AlgebraicGeometry.Scheme.IterateColimit
 public import TauCeti.AlgebraicGeometry.Scheme.WittVector.Basic
 public import TauCeti.RingTheory.WittVector.Defs
 public import TauCeti.RingTheory.WittVector.Frobenius.Inverted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The sheaf `W(𝒪_X)[1/F]` of Frobenius-inverted Witt vectors
+# The sheaf $`W(\mathcal{O}_X)[1/F]` of Frobenius-inverted Witt vectors
 
-For a scheme `X` and a prime `p`, the sheaf `W(𝒪_X)[1/F]` of *Frobenius-inverted Witt vectors* is
-the colimit `colim (WO_X →F WO_X →F ⋯)` of the sheaf `WO_X` of Witt vectors along its Witt vector
-Frobenius, in the category of sheaves of commutative rings on `X`
-(`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf`, the instance
-`TopCat.Sheaf.iterateColimit` of the general construction, whose colimit property is
-`TopCat.Sheaf.isColimitIterateColimitCocone`; `frobeniusInvertedWittVectorSheaf_eq` and
-`toFrobeniusInvertedWittVectorSheaf_eq` identify the sheaf and its map from `WO_X` with that
-construction). For quasi-compact quasi-separated `X`, its cohomology is expected to be the
-Frobenius-inverted Witt vector cohomology of Bhatt and Scholze (BS17, Proposition 11.41), through
-the comparison `RΓ(X, W(𝒪_X)[1/F]) ≅ colim RΓ(X, WO_X)`; that comparison is not formalized here.
+For a scheme $`X` and a prime $`p`, the sheaf $`W(\mathcal{O}_X)[1/F]` of _Frobenius-inverted Witt
+vectors_ is the colimit $`\operatorname{colim}(WO_X \xrightarrow{F} WO_X \xrightarrow{F} \cdots)` of
+the sheaf $`WO_X` of Witt vectors along its Witt vector Frobenius, in the category of sheaves of
+commutative rings on $`X` ({forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf`, the
+instance {name}`TopCat.Sheaf.iterateColimit` of the general construction, whose colimit property is
+{name}`TopCat.Sheaf.isColimitIterateColimitCocone`;
+{forward (full := AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf_eq)}`frobeniusInvertedWittVectorSheaf_eq`
+and
+{forward (full := AlgebraicGeometry.Scheme.toFrobeniusInvertedWittVectorSheaf_eq)}`toFrobeniusInvertedWittVectorSheaf_eq`
+identify the sheaf and its map from $`WO_X` with that construction). For quasi-compact
+quasi-separated $`X`, its cohomology is expected to be the Frobenius-inverted Witt vector cohomology
+of Bhatt and Scholze (BS17, Proposition 11.41), through the comparison
+$`R\Gamma(X, W(\mathcal{O}_X)[1/F]) \cong \operatorname{colim} R\Gamma(X, WO_X)`; that comparison is
+not formalized here.
 
-Over an affine open `U` its sections are the ring `W(Γ(X, U))[1/F]` of Frobenius-inverted Witt
-vectors (`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso`), and the map
-`WO_X ⟶ W(𝒪_X)[1/F]` is the canonical map `W(Γ(X, U)) → W(Γ(X, U))[1/F]`. Restriction from an
-affine open `U` to a basic open `D(g) ⊆ U` is the induced map `W(f)[1/F]` of Frobenius-inverted
-Witt vectors (`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso_hom_naturality`).
-When `p` vanishes on `X`, the nonzero rings of sections have characteristic `p`, and the ring-level
-results on `TauCeti.WittVector.FrobeniusInverted`, such as its insensitivity to nilpotents and to
-maps invertible up to a power of Frobenius, apply to them.
+Over an affine open $`U` its sections are the ring $`W(\Gamma(X, U))[1/F]` of Frobenius-inverted
+Witt vectors ({forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso`), and
+the map $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` is the canonical map
+$`W(\Gamma(X, U)) \to W(\Gamma(X, U))[1/F]`. Restriction from an affine open $`U` to a basic open
+$`D(g) \subseteq U` is the induced map $`W(f)[1/F]` of Frobenius-inverted Witt vectors
+({forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso_hom_naturality`). When
+$`p` vanishes on $`X`, the nonzero rings of sections have characteristic $`p`, and the ring-level
+results on {name}`TauCeti.WittVector.FrobeniusInverted`, such as its insensitivity to nilpotents and
+to maps invertible up to a power of Frobenius, apply to them.
 
-A morphism of schemes `f : X ⟶ Y` induces `W(𝒪_Y)[1/F] ⟶ f_* W(𝒪_X)[1/F]`
-(`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap`), the map of colimits induced by
-`W(f^♯) : WO_Y → f_* WO_X`. For `f` affine, over an affine open `U` of `Y` it is the map
-`W(f^♯)[1/F] : W(Γ(Y, U))[1/F] → W(Γ(X, f⁻¹ U))[1/F]`. For the closed subscheme of an ideal sheaf
-this is the restriction of Frobenius-inverted Witt vectors, which is studied in
-`TauCeti.AlgebraicGeometry.Scheme.WittVector.Ideal.FrobeniusInverted`.
+A morphism of schemes $`f : X \longrightarrow Y` induces
+$`W(\mathcal{O}_Y)[1/F] \longrightarrow f_* W(\mathcal{O}_X)[1/F]`
+({forward}`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap`), the map of colimits
+induced by $`W(f^\sharp) : WO_Y \to f_* WO_X`. For $`f` affine, over an affine open $`U` of $`Y` it
+is the map $`W(f^\sharp)[1/F] : W(\Gamma(Y, U))[1/F] \to W(\Gamma(X, f^{-1} U))[1/F]`. For the
+closed subscheme of an ideal sheaf this is the restriction of Frobenius-inverted Witt vectors, which
+is studied in
+{module -checked}`TauCeti.AlgebraicGeometry.Scheme.WittVector.Ideal.FrobeniusInverted`.
 
-On a perfect scheme the Witt vector Frobenius of `WO_X` is an automorphism
-(`AlgebraicGeometry.Scheme.isIso_wittVectorSheafFrobenius`), so inverting it changes nothing:
-`WO_X ⟶ W(𝒪_X)[1/F]` is an isomorphism
-(`AlgebraicGeometry.Scheme.isIso_toFrobeniusInvertedWittVectorSheaf`).
+On a perfect scheme the Witt vector Frobenius of $`WO_X` is an automorphism
+({forward}`AlgebraicGeometry.Scheme.isIso_wittVectorSheafFrobenius`), so inverting it changes
+nothing: $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` is an isomorphism
+({forward}`AlgebraicGeometry.Scheme.isIso_toFrobeniusInvertedWittVectorSheaf`).
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf`: the sheaf `W(𝒪_X)[1/F]`.
-* `AlgebraicGeometry.Scheme.toFrobeniusInvertedWittVectorSheaf`: the map `WO_X ⟶ W(𝒪_X)[1/F]`.
-* `AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafι`: the map `x ↦ F⁻ⁿ x` from the
-  `n`-th stage of `WO_X →F WO_X →F ⋯` to `W(𝒪_X)[1/F]`.
-* `AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap`: the map
-  `W(𝒪_Y)[1/F] ⟶ f_* W(𝒪_X)[1/F]` induced by `f : X ⟶ Y`.
-* `AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso`: over an affine open `U`,
-  the sections of `W(𝒪_X)[1/F]` are `W(Γ(X, U))[1/F]`.
+* {forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf`: the sheaf
+  $`W(\mathcal{O}_X)[1/F]`.
+* {forward}`AlgebraicGeometry.Scheme.toFrobeniusInvertedWittVectorSheaf`: the map
+  $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]`.
+* {forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafι`: the map
+  $`x \mapsto F^{-n} x` from the $`n`-th stage of
+  $`WO_X \xrightarrow{F} WO_X \xrightarrow{F} \cdots` to $`W(\mathcal{O}_X)[1/F]`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap`: the map
+  $`W(\mathcal{O}_Y)[1/F] \longrightarrow f_* W(\mathcal{O}_X)[1/F]` induced by
+  $`f : X \longrightarrow Y`.
+* {forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso`: over an affine open
+  $`U`, the sections of $`W(\mathcal{O}_X)[1/F]` are $`W(\Gamma(X, U))[1/F]`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf_eq` and
-  `AlgebraicGeometry.Scheme.toFrobeniusInvertedWittVectorSheaf_eq`: `W(𝒪_X)[1/F]` and
-  `WO_X ⟶ W(𝒪_X)[1/F]` are the iterate colimit of `WO_X` along `F` and its stage-`0` map.
-* `frobeniusInvertedWittVectorSheafAffineIso_hom_toFrobeniusInvertedWittVectorSheaf_app`: over an
-  affine open, `WO_X ⟶ W(𝒪_X)[1/F]` is the canonical map `W(A) → W(A)[1/F]`.
-* `AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso_hom_naturality`: from an
-  affine open `U` to a basic open `D(g) ⊆ U`, the restriction maps of `W(𝒪_X)[1/F]` are the maps
-  `W(f)[1/F]`.
-* `AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf_hom_ext`: maps out of `W(𝒪_X)[1/F]`
-  are determined by their composites with the stage maps.
-* `Hom.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorSheafMap` (in the
-  namespace `AlgebraicGeometry.Scheme`): the map induced by `f` sends `F⁻ⁿ x` to `F⁻ⁿ (W(f^♯) x)`.
-* `AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap_id`,
-  `AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap_comp`: the induced maps are
-  functorial.
-* `AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap_app_comp_affineIso_hom`: for
-  `f` affine, over an affine open `U` the map induced by `f` is `W(f^♯)[1/F]`.
-* `AlgebraicGeometry.Scheme.isIso_toFrobeniusInvertedWittVectorSheaf`: for a perfect scheme,
-  `WO_X ⟶ W(𝒪_X)[1/F]` is an isomorphism.
+* {forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf_eq` and
+  {forward}`AlgebraicGeometry.Scheme.toFrobeniusInvertedWittVectorSheaf_eq`:
+  $`W(\mathcal{O}_X)[1/F]` and $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` are the iterate colimit
+  of $`WO_X` along $`F` and its stage-$`0` map.
+* {forward (full := AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso_hom_toFrobeniusInvertedWittVectorSheaf_app)}`frobeniusInvertedWittVectorSheafAffineIso_hom_toFrobeniusInvertedWittVectorSheaf_app`:
+  over an affine open, $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` is the canonical map
+  $`W(A) \to W(A)[1/F]`.
+* {forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheafAffineIso_hom_naturality`: from
+  an affine open $`U` to a basic open $`D(g) \subseteq U`, the restriction maps of
+  $`W(\mathcal{O}_X)[1/F]` are the maps $`W(f)[1/F]`.
+* {forward}`AlgebraicGeometry.Scheme.frobeniusInvertedWittVectorSheaf_hom_ext`: maps out of
+  $`W(\mathcal{O}_X)[1/F]` are determined by their composites with the stage maps.
+* {forward (full := AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorSheafMap)}`Hom.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorSheafMap`
+  (in the namespace {name}`AlgebraicGeometry.Scheme`): the map induced by $`f` sends $`F^{-n} x` to
+  $`F^{-n}(W(f^\sharp)(x))`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap_id`,
+  {forward}`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap_comp`: the induced maps
+  are functorial.
+* {forward}`AlgebraicGeometry.Scheme.Hom.frobeniusInvertedWittVectorSheafMap_app_comp_affineIso_hom`:
+  for $`f` affine, over an affine open $`U` the map induced by $`f` is $`W(f^\sharp)[1/F]`.
+* {forward}`AlgebraicGeometry.Scheme.isIso_toFrobeniusInvertedWittVectorSheaf`: for a perfect
+  scheme, $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` is an isomorphism.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), §11.5, Proposition 11.41 and Notation 11.42.
 -/
 
@@ -95,35 +112,39 @@ namespace AlgebraicGeometry.Scheme
 
 variable (p : ℕ) [Fact p.Prime] (X : Scheme.{u})
 
-/-- The sheaf `W(𝒪_X)[1/F] = colim (WO_X →F WO_X →F ⋯)` of *Frobenius-inverted Witt vectors* on a
-scheme `X`: the colimit of the sheaf `WO_X` of Witt vectors along its Witt vector Frobenius, in the
-category of sheaves of commutative rings. -/
+/-- The sheaf
+$`W(\mathcal{O}_X)[1/F] = \operatorname{colim}(WO_X \xrightarrow{F} WO_X \xrightarrow{F} \cdots)` of
+_Frobenius-inverted Witt vectors_ on a scheme {lean}`X`: the colimit of the sheaf $`WO_X` of Witt
+vectors along its Witt vector Frobenius, in the category of sheaves of commutative rings. -/
 def frobeniusInvertedWittVectorSheaf : TopCat.Sheaf CommRingCat.{u} X :=
   (X.wittVectorSheaf p).iterateColimit (X.wittVectorSheafFrobenius p)
 
-/-- The map `WO_X ⟶ W(𝒪_X)[1/F]` from the Witt vectors to the Frobenius-inverted Witt vectors. -/
+/-- The map $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` from the Witt vectors to the
+Frobenius-inverted Witt vectors. -/
 def toFrobeniusInvertedWittVectorSheaf :
     X.wittVectorSheaf p ⟶ X.frobeniusInvertedWittVectorSheaf p :=
   (X.wittVectorSheaf p).toIterateColimit (X.wittVectorSheafFrobenius p) 0
 
-/-- `W(𝒪_X)[1/F]` is the iterate colimit of `WO_X` along its Witt vector Frobenius, so the general
-API applies to it; for instance `TopCat.Sheaf.isColimitIterateColimitCocone` gives its colimit
-property. -/
+/-- $`W(\mathcal{O}_X)[1/F]` is the iterate colimit of $`WO_X` along its Witt vector Frobenius, so
+the general API applies to it; for instance {name}`TopCat.Sheaf.isColimitIterateColimitCocone` gives
+its colimit property. -/
 theorem frobeniusInvertedWittVectorSheaf_eq :
     X.frobeniusInvertedWittVectorSheaf p =
       (X.wittVectorSheaf p).iterateColimit (X.wittVectorSheafFrobenius p) :=
   (rfl)
 
-/-- The map `WO_X ⟶ W(𝒪_X)[1/F]` is the stage-`0` map of the iterate colimit of `WO_X` along its
-Witt vector Frobenius, transported along `frobeniusInvertedWittVectorSheaf_eq`. -/
+/-- The map $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` is the stage-$`0` map of the iterate
+colimit of $`WO_X` along its Witt vector Frobenius, transported along
+{name}`frobeniusInvertedWittVectorSheaf_eq`. -/
 theorem toFrobeniusInvertedWittVectorSheaf_eq :
     X.toFrobeniusInvertedWittVectorSheaf p =
       (X.wittVectorSheaf p).toIterateColimit (X.wittVectorSheafFrobenius p) 0 ≫
         eqToHom (X.frobeniusInvertedWittVectorSheaf_eq p).symm :=
   (Category.comp_id _).symm
 
-/-- The map `WO_X ⟶ W(𝒪_X)[1/F]` from the `n`-th stage of `WO_X →F WO_X →F ⋯`, which sends a Witt
-vector `x` to `F⁻ⁿ x`. The stage `0` is `toFrobeniusInvertedWittVectorSheaf`. -/
+/-- The map $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` from the {lean}`n`-th stage of
+$`WO_X \xrightarrow{F} WO_X \xrightarrow{F} \cdots`, which sends a Witt vector $`x` to $`F^{-n} x`.
+The stage $`0` is {name}`toFrobeniusInvertedWittVectorSheaf`. -/
 def frobeniusInvertedWittVectorSheafι (n : ℕ) :
     X.wittVectorSheaf p ⟶ X.frobeniusInvertedWittVectorSheaf p :=
   (X.wittVectorSheaf p).toIterateColimit (X.wittVectorSheafFrobenius p) n
@@ -133,14 +154,14 @@ theorem frobeniusInvertedWittVectorSheafι_zero :
     X.frobeniusInvertedWittVectorSheafι p 0 = X.toFrobeniusInvertedWittVectorSheaf p :=
   (rfl)
 
-/-- The stage maps are compatible with the Witt vector Frobenius: `F⁻⁽ⁿ⁺¹⁾ (F x) = F⁻ⁿ x`. -/
+/-- The stage maps are compatible with the Witt vector Frobenius: $`F^{-(n+1)} (F x) = F^{-n} x`. -/
 @[reassoc (attr := simp)]
 theorem wittVectorSheafFrobenius_comp_frobeniusInvertedWittVectorSheafι_succ (n : ℕ) :
     X.wittVectorSheafFrobenius p ≫ X.frobeniusInvertedWittVectorSheafι p (n + 1) =
       X.frobeniusInvertedWittVectorSheafι p n :=
   (X.wittVectorSheaf p).comp_toIterateColimit_succ _ n
 
-/-- Maps out of `W(𝒪_X)[1/F]` agree once they agree after every stage map. -/
+/-- Maps out of $`W(\mathcal{O}_X)[1/F]` agree once they agree after every stage map. -/
 theorem frobeniusInvertedWittVectorSheaf_hom_ext {G : TopCat.Sheaf CommRingCat.{u} X}
     {a b : X.frobeniusInvertedWittVectorSheaf p ⟶ G}
     (h : ∀ n, X.frobeniusInvertedWittVectorSheafι p n ≫ a =
@@ -150,8 +171,8 @@ theorem frobeniusInvertedWittVectorSheaf_hom_ext {G : TopCat.Sheaf CommRingCat.{
 -- The `eqToIso` identifies the iterate colimit along `(wittVectorFrobenius p).app Γ(X, U)` with
 -- `FrobeniusInverted p Γ(X, U)`, the iterate colimit along `WittVector.frobenius`; the two
 -- endomorphisms agree by `CommRingCat.wittVectorFrobenius_app` and `CommRingCat.hom_ofHom`.
-/-- **Sections over affine opens.** Over an affine open `U`, the sections of `W(𝒪_X)[1/F]` are
-the Frobenius-inverted Witt vectors `W(Γ(X, U))[1/F]`. -/
+/-- *Sections over affine opens.* Over an affine open {lean}`U`, the sections of
+$`W(\mathcal{O}_X)[1/F]` are the Frobenius-inverted Witt vectors $`W(\Gamma(X, U))[1/F]`. -/
 def frobeniusInvertedWittVectorSheafAffineIso (U : X.AffineZariskiSite) :
     (X.frobeniusInvertedWittVectorSheaf p).obj.obj (op U.toOpens) ≅
       CommRingCat.of (TauCeti.WittVector.FrobeniusInverted p Γ(X, U.toOpens)) :=
@@ -159,9 +180,10 @@ def frobeniusInvertedWittVectorSheafAffineIso (U : X.AffineZariskiSite) :
     eqToIso (congrArg (fun f ↦ CommRingCat.of (CommRingCat.Hom.hom f).IterateColimit)
       (X.wittVectorSheafFrobenius_hom_app p U.toOpens))
 
-/-- Over an affine open `U`, the map from the `n`-th stage of `WO_X →F WO_X →F ⋯` to
-`W(𝒪_X)[1/F]` sends a Witt vector `x` to its class `mk n x` in `W(Γ(X, U))[1/F]`, which stands for
-`F⁻ⁿ x`. -/
+/-- Over an affine open {lean}`U`, the map from the {lean}`n`-th stage of
+$`WO_X \xrightarrow{F} WO_X \xrightarrow{F} \cdots` to $`W(\mathcal{O}_X)[1/F]` sends a Witt vector
+{lean}`x` to its class {forward_lean}`mk n x` in $`W(\Gamma(X, U))[1/F]`, which stands for
+$`F^{-n} x`. -/
 @[simp]
 theorem frobeniusInvertedWittVectorSheafAffineIso_hom_frobeniusInvertedWittVectorSheafι_app (n : ℕ)
     (U : X.AffineZariskiSite) (x : WittVector p Γ(X, U.toOpens)) :
@@ -193,8 +215,8 @@ theorem frobeniusInvertedWittVectorSheafAffineIso_hom_frobeniusInvertedWittVecto
   -- of `WO_X`, only definitionally `W(Γ(X, U))`, so the last step is `rfl`.
   exact (congrArg _ h1).trans (h2.trans rfl)
 
-/-- Over an affine open `U`, the map `WO_X ⟶ W(𝒪_X)[1/F]` is the canonical map
-`W(Γ(X, U)) → W(Γ(X, U))[1/F]`. -/
+/-- Over an affine open {lean}`U`, the map $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` is the
+canonical map $`W(\Gamma(X, U)) \to W(\Gamma(X, U))[1/F]`. -/
 @[simp]
 theorem frobeniusInvertedWittVectorSheafAffineIso_hom_toFrobeniusInvertedWittVectorSheaf_app
     (U : X.AffineZariskiSite) (x : WittVector p Γ(X, U.toOpens)) :
@@ -205,10 +227,11 @@ theorem frobeniusInvertedWittVectorSheafAffineIso_hom_toFrobeniusInvertedWittVec
   exact
     X.frobeniusInvertedWittVectorSheafAffineIso_hom_frobeniusInvertedWittVectorSheafι_app p 0 U x
 
-/-- **Restriction to basic opens.** For an affine open `V` that is a basic open `D(g)` of the
-affine open `U` (a morphism `V ⟶ U` of the small affine Zariski site), the restriction map of
-`W(𝒪_X)[1/F]` from `U` to `V` is the map `W(f)[1/F] : W(Γ(X, U))[1/F] → W(Γ(X, V))[1/F]` induced
-by the restriction map `f : Γ(X, U) → Γ(X, V)` of `𝒪_X`. -/
+/-- *Restriction to basic opens.* For an affine open {lean}`V` that is a basic open $`D(g)` of the
+affine open {lean}`U` (a morphism $`V \longrightarrow U` of the small affine Zariski site), the
+restriction map of $`W(\mathcal{O}_X)[1/F]` from {lean}`U` to {lean}`V` is the map
+$`W(f)[1/F] : W(\Gamma(X, U))[1/F] \to W(\Gamma(X, V))[1/F]` induced by the restriction map
+$`f : \Gamma(X, U) \to \Gamma(X, V)` of $`\mathcal{O}_X`. -/
 @[reassoc]
 theorem frobeniusInvertedWittVectorSheafAffineIso_hom_naturality {U V : X.AffineZariskiSite}
     (i : V ⟶ U) :
@@ -248,7 +271,7 @@ theorem frobeniusInvertedWittVectorSheafAffineIso_hom_naturality {U V : X.Affine
           (X.wittVectorSheafFrobenius_hom_app p U.toOpens) n x)).symm))
   exact (TauCeti.WittVector.FrobeniusInverted.map_mk _ n x).symm
 
-/-- On a perfect scheme, the Witt vector Frobenius `F : WO_X → WO_X` is an automorphism. -/
+/-- On a perfect scheme, the Witt vector Frobenius $`F : WO_X \to WO_X` is an automorphism. -/
 instance isIso_wittVectorSheafFrobenius [h : X.IsPerfect p] :
     IsIso (X.wittVectorSheafFrobenius p) := by
   have (U : (Opens X)ᵒᵖ) : IsIso ((X.wittVectorSheafFrobenius p).hom.app U) := by
@@ -263,8 +286,8 @@ instance isIso_wittVectorSheafFrobenius [h : X.IsPerfect p] :
     (NatIso.isIso_of_isIso_app (X.wittVectorSheafFrobenius p).hom :)
   exact isIso_of_reflects_iso _ (sheafToPresheaf _ _)
 
-/-- **Inverting Frobenius changes nothing on a perfect scheme**: for a perfect scheme `X`, the map
-`WO_X ⟶ W(𝒪_X)[1/F]` is an isomorphism. -/
+/-- *Inverting Frobenius changes nothing on a perfect scheme*: for a perfect scheme {lean}`X`, the
+map $`WO_X \longrightarrow W(\mathcal{O}_X)[1/F]` is an isomorphism. -/
 instance isIso_toFrobeniusInvertedWittVectorSheaf [X.IsPerfect p] :
     IsIso (X.toFrobeniusInvertedWittVectorSheaf p) :=
   TopCat.Sheaf.isIso_toIterateColimit_zero _ _
@@ -273,12 +296,13 @@ instance isIso_toFrobeniusInvertedWittVectorSheaf [X.IsPerfect p] :
 
 variable {X} {Y : Scheme.{u}}
 
-/-- A morphism of schemes `f : X ⟶ Y` induces the map of sheaves of rings
-`W(𝒪_Y)[1/F] → f_* W(𝒪_X)[1/F]`, the map of colimits induced by `W(f^♯) : WO_Y → f_* WO_X`, which
-commutes with the Witt vector Frobenius. It is characterized by its composites with the stage
-maps (`Hom.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorSheafMap`), and
-for `f` affine, over affine opens of `Y` it is `W(f^♯)[1/F]`
-(`Hom.frobeniusInvertedWittVectorSheafMap_app_comp_affineIso_hom`). -/
+/-- A morphism of schemes $`f : X \longrightarrow Y` induces the map of sheaves of rings
+$`W(\mathcal{O}_Y)[1/F] \to f_* W(\mathcal{O}_X)[1/F]`, the map of colimits induced by
+$`W(f^\sharp) : WO_Y \to f_* WO_X`, which commutes with the Witt vector Frobenius. It is
+characterized by its composites with the stage maps
+({forward}`Hom.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorSheafMap`), and for
+{lean}`f` affine, over affine opens of {lean}`Y` it is $`W(f^\sharp)[1/F]`
+({forward}`Hom.frobeniusInvertedWittVectorSheafMap_app_comp_affineIso_hom`). -/
 def Hom.frobeniusInvertedWittVectorSheafMap (f : X ⟶ Y) :
     Y.frobeniusInvertedWittVectorSheaf p ⟶
       (TopCat.Sheaf.pushforward _ f.base).obj (X.frobeniusInvertedWittVectorSheaf p) :=
@@ -289,8 +313,8 @@ def Hom.frobeniusInvertedWittVectorSheafMap (f : X ⟶ Y) :
         fun n ↦ by
           simp [Hom.wittVectorSheafFrobenius_comp_wittVectorSheafMap_assoc, ← Functor.map_comp] }
 
-/-- **The universal property.** The map `W(𝒪_Y)[1/F] → f_* W(𝒪_X)[1/F]` sends `F⁻ⁿ x` to
-`F⁻ⁿ (W(f^♯) x)`. -/
+/-- *The universal property.* The map $`W(\mathcal{O}_Y)[1/F] \to f_* W(\mathcal{O}_X)[1/F]` sends
+$`F^{-n} x` to $`F^{-n}(W(f^\sharp)(x))`. -/
 @[reassoc (attr := simp)]
 theorem Hom.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorSheafMap
     (f : X ⟶ Y) (n : ℕ) :
@@ -299,7 +323,8 @@ theorem Hom.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorS
         (TopCat.Sheaf.pushforward _ f.base).map (X.frobeniusInvertedWittVectorSheafι p n) :=
   ((Y.wittVectorSheaf p).isColimitIterateColimitCocone (Y.wittVectorSheafFrobenius p)).fac _ n
 
-/-- The map `W(𝒪_Y)[1/F] → f_* W(𝒪_X)[1/F]` extends `W(f^♯) : WO_Y → f_* WO_X`. -/
+/-- The map $`W(\mathcal{O}_Y)[1/F] \to f_* W(\mathcal{O}_X)[1/F]` extends
+$`W(f^\sharp) : WO_Y \to f_* WO_X`. -/
 @[reassoc (attr := simp)]
 theorem Hom.toFrobeniusInvertedWittVectorSheaf_comp_frobeniusInvertedWittVectorSheafMap
     (f : X ⟶ Y) :
@@ -308,8 +333,9 @@ theorem Hom.toFrobeniusInvertedWittVectorSheaf_comp_frobeniusInvertedWittVectorS
         (TopCat.Sheaf.pushforward _ f.base).map (X.toFrobeniusInvertedWittVectorSheaf p) :=
   f.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorSheafMap p 0
 
-/-- On sections over an open `U` of `Y`, the map `W(𝒪_Y)[1/F] → f_* W(𝒪_X)[1/F]` sends `F⁻ⁿ x`
-to `F⁻ⁿ (W(f^♯) x)`. -/
+/-- On sections over an open {lean}`U` of {lean}`Y`, the map
+$`W(\mathcal{O}_Y)[1/F] \to f_* W(\mathcal{O}_X)[1/F]` sends $`F^{-n} x` to
+$`F^{-n}(W(f^\sharp)(x))`. -/
 theorem Hom.frobeniusInvertedWittVectorSheafMap_app_frobeniusInvertedWittVectorSheafι_app
     (f : X ⟶ Y) (n : ℕ) (U : Y.Opens) (x : WittVector p Γ(Y, U)) :
     (f.frobeniusInvertedWittVectorSheafMap p).hom.app (op U)
@@ -326,7 +352,7 @@ theorem Hom.frobeniusInvertedWittVectorSheafMap_app_frobeniusInvertedWittVectorS
     TopCat.Presheaf.pushforward_map_app', Hom.wittVectorSheafMap_hom_app] at h
   exact h
 
-/-- The identity of `X` induces the identity of `W(𝒪_X)[1/F]`. -/
+/-- The identity of {lean}`X` induces the identity of $`W(\mathcal{O}_X)[1/F]`. -/
 @[simp]
 theorem Hom.frobeniusInvertedWittVectorSheafMap_id :
     Hom.frobeniusInvertedWittVectorSheafMap p (𝟙 X) = 𝟙 (X.frobeniusInvertedWittVectorSheaf p) :=
@@ -336,8 +362,9 @@ theorem Hom.frobeniusInvertedWittVectorSheafMap_id :
     -- The pushforward along the identity is the identity by definition.
     exact (Category.id_comp _).trans (Category.comp_id _).symm
 
-/-- The map `W(𝒪_Z)[1/F] → (f ≫ g)_* W(𝒪_X)[1/F]` induced by a composite `f ≫ g` is the map
-induced by `g` followed by the pushforward along `g` of the map induced by `f`. -/
+/-- The map $`W(\mathcal{O}_Z)[1/F] \to (f \gg g)_* W(\mathcal{O}_X)[1/F]` induced by a composite
+$`f \gg g` is the map induced by {lean}`g` followed by the pushforward along {lean}`g` of the map
+induced by {lean}`f`. -/
 theorem Hom.frobeniusInvertedWittVectorSheafMap_comp {Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) :
     (f ≫ g).frobeniusInvertedWittVectorSheafMap p =
       g.frobeniusInvertedWittVectorSheafMap p ≫
@@ -355,9 +382,10 @@ theorem Hom.frobeniusInvertedWittVectorSheafMap_comp {Z : Scheme.{u}} (f : X ⟶
         (g.frobeniusInvertedWittVectorSheafι_comp_frobeniusInvertedWittVectorSheafMap_assoc
           p n _).symm))
 
-/-- **Sections over affine opens.** For an affine morphism `f : X ⟶ Y` and an affine open `U` of
-`Y`, the map `W(𝒪_Y)[1/F] → f_* W(𝒪_X)[1/F]` on sections over `U` is the map
-`W(f^♯)[1/F] : W(Γ(Y, U))[1/F] → W(Γ(X, f⁻¹ U))[1/F]`. -/
+/-- *Sections over affine opens.* For an affine morphism $`f : X \longrightarrow Y` and an affine
+open {lean}`U` of {lean}`Y`, the map $`W(\mathcal{O}_Y)[1/F] \to f_* W(\mathcal{O}_X)[1/F]` on
+sections over {lean}`U` is the map
+$`W(f^\sharp)[1/F] : W(\Gamma(Y, U))[1/F] \to W(\Gamma(X, f^{-1} U))[1/F]`. -/
 @[reassoc]
 theorem Hom.frobeniusInvertedWittVectorSheafMap_app_comp_affineIso_hom (f : X ⟶ Y)
     [IsAffineHom f] (U : Y.AffineZariskiSite) :

@@ -9,14 +9,16 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.TwistingSheaf.Nonvani
 public import TauCeti.AlgebraicGeometry.LineBundle.Ample
 public import TauCeti.AlgebraicGeometry.LineBundle.GlobalGeneration.Basic
 
+set_option doc.verso true
+
 /-!
 # Positivity of twisting sheaves
 
-When degree-one standard opens cover `Proj A`, the nonvanishing locus of the section of
-`𝒪(n)` associated to a homogeneous element `r ∈ Aₙ` is exactly `D₊(r)`. Consequently all
-nonnegative twists are globally generated, and every positive twist is ample if `Proj A`
-is quasi-compact. In particular these conclusions apply to the projective spectrum of the
-symmetric algebra of a finite module, over any commutative ring.
+When degree-one standard opens cover $`\operatorname{Proj} A`, the nonvanishing locus of the section
+of $`\mathcal{O}(n)` associated to a homogeneous element $`r \in A_n` is exactly $`D_+(r)`.
+Consequently all nonnegative twists are globally generated, and every positive twist is ample if
+$`\operatorname{Proj} A` is quasi-compact. In particular these conclusions apply to the projective
+spectrum of the symmetric algebra of a finite module, over any commutative ring.
 
 This connects the local-fraction construction of twisting sheaves to positivity of line
 bundles. The standard affine opens are the affine nonvanishing loci needed for ampleness,
@@ -24,7 +26,7 @@ which underlies generation and vanishing after sufficiently positive twisting.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Sections 5 and 7.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Sections 5 and 7.
 * The Stacks Project, Tags 01MM and 01PS.
 -/
 
@@ -43,7 +45,7 @@ variable {A : Type u} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass
   {ι : Type u} (f : ι → A) (hf : ∀ i, f i ∈ 𝒜 1)
   (hcover : ⨆ i, basicOpen 𝒜 (f i) = ⊤)
 
-/-- If degree-one standard opens cover `Proj A`, every nonnegative twist is globally
+/-- If degree-one standard opens cover $`\operatorname{Proj} A`, every nonnegative twist is globally
 generated. No quasi-compactness or Noetherian hypothesis is needed. -/
 theorem isGloballyGenerated_twistingSheaf (n : ℕ) :
     TauCeti.AlgebraicGeometry.InvertibleSheaf.IsGloballyGenerated
@@ -58,7 +60,7 @@ theorem isGloballyGenerated_twistingSheaf (n : ℕ) :
   rw [twistingSheaf.nonvanishingLocus_toTwistingSheaf f hf hcover]
   exact fun h ↦ hi (x.isPrime.mem_of_pow_mem n h)
 
-/-- On a quasi-compact `Proj` covered by degree-one standard opens, every positive twist
+/-- On a quasi-compact {name}`Proj` covered by degree-one standard opens, every positive twist
 is ample. This applies without a Noetherian or domain hypothesis. -/
 theorem isAmple_twistingSheaf [CompactSpace (Proj 𝒜)] {n : ℕ} (hn : 0 < n) :
     (TauCeti.AlgebraicGeometry.LineBundleClass.mk

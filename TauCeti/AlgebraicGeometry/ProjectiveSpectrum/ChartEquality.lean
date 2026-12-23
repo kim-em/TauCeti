@@ -11,12 +11,14 @@ import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.DegreeOne
 import Mathlib.AlgebraicGeometry.Gluing
 
+set_option doc.verso true
+
 /-!
 # Equality of projective morphisms on a degree-one chart
 
 On a standard chart whose denominator has degree one, two systems of homogeneous
-coordinates define the same scheme morphism exactly when their degree-`n` coordinates
-are related by the `n`th power of one unit. This detects equality on nonreduced value
+coordinates define the same scheme morphism exactly when their degree-$`n` coordinates
+are related by the $`n`th power of one unit. This detects equality on nonreduced value
 rings as well as on fields, and supplies the chart criterion for fibers of projective
 orbit morphisms.
 
@@ -25,16 +27,17 @@ of the chart rings on a common cover by inverse images of standard charts. When 
 graded algebra is generated in degree one, the coordinate ratios generate each
 standard chart ring over the coefficients, so their pullbacks suffice.
 
-The chart morphisms use `HomogeneousLocalization.Away.lift` and `Proj.awayι`.
+The chart morphisms use {name}`HomogeneousLocalization.Away.lift` and
+{name (full := AlgebraicGeometry.Proj.awayι)}`Proj.awayι`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f.
-* [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0): the generalized
-  affine extensionality proof adapts the argument from
-  `QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/Basic.lean` and the chart
-  comparison `specMap_coordinateChart` from
-  `QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean`.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f.
+* [QPainleve](https://github.com/q-painleve-lean/QPainleve) (Apache-2.0): the generalized affine
+  extensionality proof adapts the argument from
+  [QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/Basic.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/Basic.lean)
+  and the chart comparison lemma (the source's lemma on the Spec map of a coordinate chart) from
+  [QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/AlgebraicGeometry/ProjectiveSpectrum/Sections/CoordinateChange.lean).
 -/
 
 public section

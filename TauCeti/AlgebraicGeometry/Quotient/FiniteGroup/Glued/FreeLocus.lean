@@ -9,62 +9,72 @@ public import TauCeti.AlgebraicGeometry.GroupAction.Inertia
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Fppf
 import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import TauCeti.RingTheory.Invariant.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The free locus of a finite group acting on a scheme
 
-Let a finite group `G` act on a scheme `X` by automorphisms, `σ : G →* Aut X`, such that the
-invariant affine opens of `X` cover it. The *free locus* of the action is the set of points of `X`
-with trivial inertia group (`TauCeti.SchemeInertia.inertia`), the points at which no `g ≠ 1` fixes
-a geometric point. This file shows that the free locus is an invariant open of `X`, and that the
-action is free on it in the scheme-theoretic sense of
-`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Fppf`: every point of the free locus lies in
-an invariant affine open `U` such that, for every `g ≠ 1`, the displacements `g • a - a` of
-sections `a` over `U` generate the unit ideal. In particular, if every point of `X` has trivial
-inertia, the quotient projection `X ⟶ X/G` is a finite étale `G`-torsor.
+Let a finite group $`G` act on a scheme $`X` by automorphisms, a monoid homomorphism $`\sigma` from
+$`G` to $`\operatorname{Aut}(X)`, such that the invariant affine opens of $`X` cover it. The _free
+locus_ of the action is the set of points of $`X` with trivial inertia group
+({name}`TauCeti.SchemeInertia.inertia`), the points at which no $`g \ne 1` fixes a geometric point.
+This file shows that the free locus is an invariant open of $`X`, and that the action is free on it
+in the scheme-theoretic sense of
+{module}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Glued.Fppf`: every point of the free locus
+lies in an invariant affine open $`U` such that, for every $`g \ne 1`, the displacements
+$`g \cdot a - a` of sections $`a` over $`U` generate the unit ideal. In particular, if every point
+of $`X` has trivial inertia, the quotient projection $`X \longrightarrow X/G` is a finite étale
+$`G`-torsor.
 
-The proof is affine. On an invariant affine open `V` with sections `A = Γ(X, V)`, the inertia
-group of the point given by a prime `𝔭` of `A` is `Ideal.inertia G 𝔭`. If it is trivial, prime
-avoidance and the norm give an invariant `r ∉ 𝔭` lying in every displacement ideal
-`(g • a - a)_a` with `g ≠ 1` (`Ideal.exists_mem_fixedPoints_notMem_forall_mem_span_smul_sub`),
-and the invariant basic open `X.basicOpen r ⊆ V` is the required neighbourhood: there `r` becomes
-a unit. This is the argument by which an invariant affine neighbourhood of a free orbit is
+The proof is affine. On an invariant affine open $`V` with sections $`A = \Gamma(X, V)`, the inertia
+group of the point given by a prime $`\mathfrak{p}` of $`A` is
+$`\operatorname{inertia}_G(\mathfrak{p})`. If it is trivial, prime avoidance and the norm give an
+invariant $`r \notin \mathfrak{p}` lying in every displacement ideal $`(g \cdot a - a)_a` with
+$`g \ne 1` ({name}`Ideal.exists_mem_fixedPoints_notMem_forall_mem_span_smul_sub`), and the invariant
+basic open $`\operatorname{basicOpen}_X(r) \subseteq V` is the required neighbourhood: there $`r`
+becomes a unit. This is the argument by which an invariant affine neighbourhood of a free orbit is
 shrunk to one avoiding the fixed points.
 
-For a group of prime order `p`, such as a cyclic group `C_p = ⟨σ⟩` acting on a scheme, every
-inertia group is trivial or everything, so the free locus is the complement of the
-scheme-theoretic fixed locus of any `g ≠ 1`, the equalizer of `σ g` and the identity
-(`TauCeti.InvariantQuotient.freeLocus_eq_compl_range_equalizer_ι`). When `X` is separated this
-fixed locus is a closed subscheme, by Mathlib's instance
-`AlgebraicGeometry.IsClosedImmersion (Limits.equalizer.ι f g)`.
+For a group of prime order $`p`, such as a cyclic group $`C_p = \langle\sigma\rangle` acting on a
+scheme, every inertia group is trivial or everything, so the free locus is the complement of the
+scheme-theoretic fixed locus of any $`g \ne 1`, the equalizer of $`\sigma g` and the identity
+({forward}`TauCeti.InvariantQuotient.freeLocus_eq_compl_range_equalizer_ι`). When $`X` is separated
+this fixed locus is a closed subscheme, by Mathlib's instance
+{forward_lean}`∀ {X Y : AlgebraicGeometry.Scheme} (f g : X ⟶ Y), AlgebraicGeometry.IsClosedImmersion (CategoryTheory.Limits.equalizer.ι f g)`.
 
 ## Main definitions
 
-* `TauCeti.InvariantQuotient.freeLocus σ`: the points of `X` with trivial inertia group.
-* `TauCeti.InvariantQuotient.freeLocusOpens σ hσ`: the free locus as an open of `X`, when the
-  invariant affine opens cover `X`.
+* {forward}`TauCeti.InvariantQuotient.freeLocus`: for an action $`\sigma`, the points of $`X` with
+  trivial inertia group.
+* {forward}`TauCeti.InvariantQuotient.freeLocusOpens`: the free locus as an open of $`X`, when the
+  invariant affine opens cover $`X`
+  ({name}`TauCeti.InvariantQuotient.HasInvariantAffineCover`).
 
 ## Main results
 
-* `TauCeti.InvariantQuotient.inertia_fromSpec`: on an invariant affine open, inertia groups of
-  points are the inertia groups `Ideal.inertia G 𝔭` of the corresponding primes of the sections.
-* `TauCeti.InvariantQuotient.exists_span_smul_sub_eq_top_of_mem_freeLocus`: every point of the
-  free locus lies in an invariant affine open on which the action is free.
-* `TauCeti.InvariantQuotient.isOpen_freeLocus`,
-  `TauCeti.InvariantQuotient.isInvariant_freeLocusOpens`: the free locus is an invariant open.
-* `TauCeti.InvariantQuotient.etale_projection_of_forall_inertia_eq_bot`,
-  `TauCeti.InvariantQuotient.isFinite_projection_of_forall_inertia_eq_bot`,
-  `TauCeti.InvariantQuotient.isPullback_projection_of_forall_inertia_eq_bot`: if every point has
-  trivial inertia, the quotient projection is a finite étale `G`-torsor.
-* `TauCeti.InvariantQuotient.freeLocus_eq_compl_range_equalizer_ι`: for `G` of prime order and
-  `g ≠ 1`, the free locus is the complement of the fixed locus of `g`.
+* {forward}`TauCeti.InvariantQuotient.inertia_fromSpec`: on an invariant affine open, inertia groups
+  of points are the inertia groups $`\operatorname{inertia}_G(\mathfrak{p})` of the corresponding
+  primes of the sections.
+* {forward}`TauCeti.InvariantQuotient.exists_span_smul_sub_eq_top_of_mem_freeLocus`: every point of
+  the free locus lies in an invariant affine open on which the action is free.
+* {forward}`TauCeti.InvariantQuotient.isOpen_freeLocus`,
+  {forward}`TauCeti.InvariantQuotient.isInvariant_freeLocusOpens`: the free locus is an invariant
+  open.
+* {forward}`TauCeti.InvariantQuotient.etale_projection_of_forall_inertia_eq_bot`,
+  {forward}`TauCeti.InvariantQuotient.isFinite_projection_of_forall_inertia_eq_bot`,
+  {forward}`TauCeti.InvariantQuotient.isPullback_projection_of_forall_inertia_eq_bot`: if every
+  point has trivial inertia, the quotient projection is a finite étale $`G`-torsor.
+* {forward}`TauCeti.InvariantQuotient.freeLocus_eq_compl_range_equalizer_ι`: for $`G` of prime order
+  and $`g \ne 1`, the free locus is the complement of the fixed locus of $`g`.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental (SGA 1)*, Exposé V, §2: the
+* A. Grothendieck, _Revêtements étales et groupe fondamental (SGA 1)_, Exposé V, §2: the
   quotient by a finite group is étale at the points with trivial inertia group.
-* T. Feng, *Smith theory and cyclic base change functoriality*, Forum Math. Pi **12** (2024),
-  e1, §3.2 and Lemma 3.6: the action of `C_p` on the complement of its fixed locus is free.
+* T. Feng, _Smith theory and cyclic base change functoriality_, Forum Math. Pi *12* (2024),
+  e1, §3.2 and Lemma 3.6: the action of $`C_p` on the complement of its fixed locus is free.
 -/
 
 public section
@@ -78,8 +88,8 @@ universe u v
 variable {X : Scheme.{u}} {G : Type v} [Group G] {σ : G →* Aut X}
 
 variable (σ) in
-/-- The **free locus** of an action of `G` on `X`: the points with trivial inertia group, at which
-no `g ≠ 1` fixes a geometric point. -/
+/-- The *free locus* of an action of {lean}`G` on {lean}`X`: the points with trivial inertia group,
+at which no $`g \ne 1` fixes a geometric point. -/
 def freeLocus : Set X :=
   {x | inertia σ x = ⊥}
 
@@ -88,15 +98,17 @@ def freeLocus : Set X :=
 theorem mem_freeLocus_iff {x : X} : x ∈ freeLocus σ ↔ inertia σ x = ⊥ :=
   Iff.rfl
 
-/-- The free locus is invariant: a point lies in it exactly when its image under `σ g` does. -/
+/-- The free locus is invariant: a point lies in it exactly when its image under {lean}`σ g` does.
+-/
 theorem apply_mem_freeLocus_iff (g : G) {x : X} :
     (σ g).asIso.hom x ∈ freeLocus σ ↔ x ∈ freeLocus σ := by
   rw [mem_freeLocus_iff, mem_freeLocus_iff, inertia_apply_eq_map_conj]
   exact Subgroup.map_eq_bot_iff_of_injective _ (MulAut.conj g).injective
 
-/-- On the chart `Spec Γ(X, U)` of an invariant affine open `U`, the inertia group of the point of
-`X` given by a prime `𝔭` of the sections is Mathlib's inertia group `Ideal.inertia G 𝔭`, of the
-elements acting trivially on `Γ(X, U) ⧸ 𝔭`. -/
+/-- On the chart {lean}`Spec Γ(X, U)` of an invariant affine open {lean}`U`, the inertia group of
+the point of {lean}`X` given by a prime $`\mathfrak{p}` of the sections is Mathlib's inertia group
+$`\operatorname{inertia}_G(\mathfrak{p})`, of the elements acting trivially on
+$`\Gamma(X, U) / \mathfrak{p}`. -/
 theorem inertia_fromSpec (U : InvariantAffineOpens σ) (P : Spec Γ(X, U.val)) :
     letI := Scheme.sectionsMulSemiringAction σ U.property.2
     inertia σ (U.property.1.fromSpec P) = P.asIdeal.inertia G := by
@@ -105,7 +117,7 @@ theorem inertia_fromSpec (U : InvariantAffineOpens σ) (P : Spec Γ(X, U.val)) :
     (specAction_fromSpec U.property.1 U.property.2), inertia_specAction]
 
 /-- Every point of an invariant affine open on which the action is free, in the sense that the
-displacements `g • a - a` of sections generate the unit ideal for every `g ≠ 1`, has trivial
+displacements $`g \cdot a - a` of sections generate the unit ideal for every $`g \ne 1`, has trivial
 inertia. -/
 theorem mem_freeLocus_of_span_smul_sub_eq_top (U : InvariantAffineOpens σ)
     (hU : letI := Scheme.sectionsMulSemiringAction σ U.property.2
@@ -120,9 +132,9 @@ theorem mem_freeLocus_of_span_smul_sub_eq_top (U : InvariantAffineOpens σ)
   rintro _ ⟨a, rfl⟩
   exact Ideal.mem_inertia.mp hg a
 
-/-- **The free locus of an action of prime order is the complement of the fixed locus.** If `G`
-has prime order and `g ≠ 1`, a point has trivial inertia exactly when it lies outside the
-scheme-theoretic fixed locus of `g`, the equalizer of `σ g` and the identity. -/
+/-- *The free locus of an action of prime order is the complement of the fixed locus.* If {lean}`G`
+has prime order and $`g \ne 1`, a point has trivial inertia exactly when it lies outside the
+scheme-theoretic fixed locus of {lean}`g`, the equalizer of {lean}`σ g` and the identity. -/
 theorem freeLocus_eq_compl_range_equalizer_ι [Fact (Nat.card G).Prime] {g : G} (hg : g ≠ 1) :
     freeLocus σ = (Set.range (equalizer.ι (σ g).asIso.hom (𝟙 X)))ᶜ := by
   rw [range_equalizer_ι]
@@ -133,10 +145,10 @@ theorem freeLocus_eq_compl_range_equalizer_ι [Fact (Nat.card G).Prime] {g : G} 
 
 variable [Finite G]
 
-/-- **Free invariant affine neighbourhoods of the free locus.** If the invariant affine opens cover
-`X`, every point with trivial inertia lies in an invariant affine open `U` on which the action is
-free: for every `g ≠ 1`, the displacements `g • a - a` of sections over `U` generate the unit
-ideal. -/
+/-- *Free invariant affine neighbourhoods of the free locus.* If the invariant affine opens cover
+{lean}`X`, every point with trivial inertia lies in an invariant affine open $`U` on which the
+action is free: for every $`g \ne 1`, the displacements $`g \cdot a - a` of sections over $`U`
+generate the unit ideal. -/
 theorem exists_span_smul_sub_eq_top_of_mem_freeLocus (hσ : HasInvariantAffineCover σ) {x : X}
     (hx : x ∈ freeLocus σ) :
     ∃ U : InvariantAffineOpens σ, x ∈ U.val ∧
@@ -159,24 +171,24 @@ theorem exists_span_smul_sub_eq_top_of_mem_freeLocus (hσ : HasInvariantAffineCo
       (Scheme.presheaf_map_smul V.property.2 hW _) (hrJ g hg)
       (X.toRingedSpace.isUnit_res_basicOpen _)
 
-/-- If the invariant affine opens cover `X`, the free locus is open. -/
+/-- If the invariant affine opens cover {lean}`X`, the free locus is open. -/
 theorem isOpen_freeLocus (hσ : HasInvariantAffineCover σ) : IsOpen (freeLocus σ) :=
   isOpen_iff_forall_mem_open.mpr fun _ hx ↦
     have ⟨U, hxU, hU⟩ := exists_span_smul_sub_eq_top_of_mem_freeLocus hσ hx
     ⟨U.val, fun _ hy ↦ mem_freeLocus_of_span_smul_sub_eq_top U hU hy, U.val.isOpen, hxU⟩
 
 variable (σ) in
-/-- The free locus as an open of `X`, when the invariant affine opens cover `X`. -/
+/-- The free locus as an open of {lean}`X`, when the invariant affine opens cover {lean}`X`. -/
 def freeLocusOpens (hσ : HasInvariantAffineCover σ) : X.Opens :=
   ⟨freeLocus σ, isOpen_freeLocus hσ⟩
 
-/-- The points of `freeLocusOpens σ hσ` are those of the free locus. -/
+/-- The points of {lean}`freeLocusOpens σ hσ` are those of the free locus. -/
 @[simp]
 theorem coe_freeLocusOpens (hσ : HasInvariantAffineCover σ) :
     (freeLocusOpens σ hσ : Set X) = freeLocus σ :=
   (rfl)
 
-/-- A point lies in `freeLocusOpens σ hσ` exactly when its inertia group is trivial. -/
+/-- A point lies in {lean}`freeLocusOpens σ hσ` exactly when its inertia group is trivial. -/
 @[simp]
 theorem mem_freeLocusOpens_iff (hσ : HasInvariantAffineCover σ) {x : X} :
     x ∈ freeLocusOpens σ hσ ↔ inertia σ x = ⊥ :=
@@ -195,17 +207,19 @@ section TrivialInertia
 variable (hσ : HasInvariantAffineCover σ) (h : ∀ x : X, inertia σ x = ⊥)
 include h
 
-/-- If every point has trivial inertia, the quotient projection `X ⟶ X/G` is étale. -/
+/-- If every point has trivial inertia, the quotient projection $`X \longrightarrow X/G` is étale.
+-/
 theorem etale_projection_of_forall_inertia_eq_bot : Etale (projection σ hσ) :=
   etale_projection_of_free hσ fun x ↦ exists_span_smul_sub_eq_top_of_mem_freeLocus hσ (h x)
 
-/-- If every point has trivial inertia, the quotient projection `X ⟶ X/G` is finite. -/
+/-- If every point has trivial inertia, the quotient projection $`X \longrightarrow X/G` is finite.
+-/
 theorem isFinite_projection_of_forall_inertia_eq_bot : IsFinite (projection σ hσ) :=
   isFinite_projection_of_free hσ fun x ↦ exists_span_smul_sub_eq_top_of_mem_freeLocus hσ (h x)
 
-/-- **Actions with trivial inertia are torsors.** If every point has trivial inertia, the identity
-and the automorphism `σ g` on the component of `g` exhibit `∐_g X` as the kernel pair
-`X ×_{X/G} X` of the quotient projection. -/
+/-- *Actions with trivial inertia are torsors.* If every point has trivial inertia, the identity and
+the automorphism $`\sigma g` on the component of $`g` exhibit $`\coprod_{g} X` as the kernel pair
+$`X \times_{X/G} X` of the quotient projection. -/
 theorem isPullback_projection_of_forall_inertia_eq_bot :
     IsPullback (Sigma.desc fun _ : G ↦ 𝟙 X) (Sigma.desc fun g : G ↦ (σ g).asIso.hom)
       (projection σ hσ) (projection σ hσ) :=

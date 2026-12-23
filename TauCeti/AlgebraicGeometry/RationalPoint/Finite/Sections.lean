@@ -12,6 +12,8 @@ import TauCeti.AlgebraicGeometry.Morphisms.Finite.Basic
 import TauCeti.Algebra.Algebra.Pi
 import Mathlib.AlgebraicGeometry.Limits
 
+set_option doc.verso true
+
 /-!
 # Sections of finite schemes over a field
 

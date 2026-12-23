@@ -12,6 +12,8 @@ import Mathlib.Algebra.DualNumber
 import TauCeti.Algebra.DualNumber.Basic
 import TauCeti.Algebra.DualNumber.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Sections on a trivial first-order thickening
 
@@ -22,9 +24,9 @@ from the original scheme, and the infinitesimal parameter pulls back from the ba
 Pullback along the zero section takes the constant coefficient. The section units split into
 units and additive sections of the original structure sheaf, naturally under restriction
 between quasi-compact quasi-separated opens. The scalar unit is the constant coefficient,
-which a zero section computes by pullback. For an invertible equation `t`, its deformation
-`t - ε u` factors as `t` times
-the principal unit `1 - ε (u / t)`.
+which a zero section computes by pullback. For an invertible equation $`t`, its deformation
+$`t - \varepsilon u` factors as $`t` times
+the principal unit $`1 - \varepsilon (u / t)`.
 -/
 
 public section
@@ -234,7 +236,7 @@ theorem coe_dualNumberSectionUnitsMulEquiv_symm_one_ofAdd (a : Γ(X, U)) :
   exact congrFun (RingEquiv.coe_coe_toMulEquiv_symm (dualNumberSectionsEquiv H hU hU')) _
 
 /-- When the scalar equation is invertible, changing it by an infinitesimal section
-changes its pullback by the principal unit with coefficient `-u/t`. -/
+changes its pullback by the principal unit with coefficient $`-u/t`. -/
 theorem dualNumberSectionsEquiv_symm_inl_sub_inr (t : (Γ(X, U))ˣ) (u : Γ(X, U)) :
     (dualNumberSectionsEquiv H hU hU').symm (inl (t : Γ(X, U)) - inr u) =
       g.appLE U (g ⁻¹ᵁ U) le_rfl (t : Γ(X, U)) *

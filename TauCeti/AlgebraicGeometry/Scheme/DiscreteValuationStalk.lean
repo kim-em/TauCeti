@@ -10,6 +10,8 @@ public import TauCeti.AlgebraicGeometry.Scheme.CodimensionOnePoint
 public import TauCeti.AlgebraicGeometry.Scheme.GenericPoint.Basic
 public import TauCeti.RingTheory.RegularLocalRing.Basic
 
+set_option doc.verso true
+
 /-!
 # Regularity and valuation rings at codimension-one points
 
@@ -22,8 +24,8 @@ the generic point, and a discrete valuation ring elsewhere. This is the hypothes
 morphisms from the generic point into proper schemes extend to the whole scheme.
 
 The first result combines
-`TauCeti.IsRegularLocalRing.isDiscreteValuationRing_iff_ringKrullDim_eq_one` with Mathlib's
-`ringKrullDim_stalk_eq_coheight`.
+{name}`TauCeti.IsRegularLocalRing.isDiscreteValuationRing_iff_ringKrullDim_eq_one` with Mathlib's
+{name (full := AlgebraicGeometry.ringKrullDim_stalk_eq_coheight)}`ringKrullDim_stalk_eq_coheight`.
 -/
 
 public section
@@ -51,7 +53,7 @@ end CodimensionOnePoint
 
 namespace Scheme
 
-/-- **The local rings of an integral scheme of dimension at most one are valuation rings** when
+/-- *The local rings of an integral scheme of dimension at most one are valuation rings* when
 its codimension-one local rings are discrete valuation rings (for instance when it is regular): at
 the generic point the local ring is the function field, and every other point has codimension
 one. -/

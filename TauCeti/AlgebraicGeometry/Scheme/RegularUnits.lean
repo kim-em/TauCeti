@@ -9,10 +9,12 @@ public import Mathlib.AlgebraicGeometry.Scheme
 public import Mathlib.AlgebraicGeometry.Modules.Sheaf
 public import TauCeti.CategoryTheory.Sites.Units
 
+set_option doc.verso true
+
 /-!
 # Regular units and the additive structure sheaf
 
-The sheaf of regular units `𝒪_X^×` applies the units functor to the structure sheaf.
+The sheaf of regular units $`\mathcal{O}_X^\times` applies the units functor to the structure sheaf.
 Its group operation is written additively for sheaf cohomology.
 The additive structure sheaf is the underlying additive sheaf of the unit module.
 -/
@@ -27,11 +29,12 @@ namespace AlgebraicGeometry.Scheme
 
 universe u
 
-/-- The sheaf `𝒪_X^×` of regular units, regarded as a sheaf of additive commutative groups. -/
+/-- The sheaf $`\mathcal{O}_X^\times` of regular units, regarded as a sheaf of additive commutative
+groups. -/
 noncomputable abbrev regularUnitSheaf (X : Scheme.{u}) : TopCat.Sheaf AddCommGrpCat.{u} X :=
   (CategoryTheory.Sheaf.additiveUnitsFunctor (Opens.grothendieckTopology X)).obj X.sheaf
 
-/-- The additive abelian sheaf underlying the structure sheaf `𝒪_X`. -/
+/-- The additive abelian sheaf underlying the structure sheaf $`\mathcal{O}_X`. -/
 noncomputable abbrev additiveStructureSheaf (X : Scheme.{u}) : TopCat.Sheaf AddCommGrpCat.{u} X :=
   (SheafOfModules.toSheaf X.ringCatSheaf).obj (SheafOfModules.unit X.ringCatSheaf)
 

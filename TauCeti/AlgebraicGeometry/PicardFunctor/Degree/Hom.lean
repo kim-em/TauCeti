@@ -12,6 +12,9 @@ public import TauCeti.CategoryTheory.Sites.ShortExact
 import Mathlib.CategoryTheory.Sites.Abelian
 import Mathlib.Topology.ContinuousMap.LocallyConstant
 import TauCeti.Topology.LocallyConstant.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree homomorphism of the relative Picard sheaf
@@ -22,18 +25,21 @@ local line-bundle representatives. This works on arbitrary test schemes. In part
 a disconnected test scheme can carry a section of several different fibre degrees.
 
 For geometrically connected fibres, degree gives a short exact sequence of fppf sheaves
-`0 → Pic⁰ → Pic → ℤ → 0`. Surjectivity is local on the test scheme. A degree-one class
-exists over the curve by the diagonal construction, even in the absence of a section
-over the base.
+$`0 \to \operatorname{Pic}^0 \to \operatorname{Pic} \to \mathbb{Z} \to 0`. Surjectivity is local on
+the test scheme. A degree-one class exists over the curve by the diagonal construction, even in the
+absence of a section over the base.
 
-* `relativePicardFppfSheafDegreeHom` is the homomorphism on sections.
-* `relativePicardFppfSheafDegree_shortExact` identifies its sheaf kernel and cokernel
-  using `range_relativePicardDegreeZeroFppfSheafι` and the classes over the curve from
-  `relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty`.
+* {forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafDegreeHom)}`relativePicardFppfSheafDegreeHom`
+  is the homomorphism on sections.
+* {forward (full := TauCeti.AlgebraicGeometry.relativePicardFppfSheafDegree_shortExact)}`relativePicardFppfSheafDegree_shortExact`
+  identifies its sheaf kernel and cokernel using
+  {name (full := TauCeti.AlgebraicGeometry.range_relativePicardDegreeZeroFppfSheafι)}`range_relativePicardDegreeZeroFppfSheafι`
+  and the classes over the curve from
+  {name (full := TauCeti.AlgebraicGeometry.relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty)}`relativePicardDegreeFppfSubfunctor_obj_op_mk_nonempty`.
 
 ## References
 
-* S. L. Kleiman, *The Picard scheme*, proof of Theorem 4.8 and Exercise 5.23.
+* S. L. Kleiman, _The Picard scheme_, proof of Theorem 4.8 and Exercise 5.23.
 -/
 
 public noncomputable section
@@ -72,7 +78,7 @@ theorem relativePicardFppfSheafDegreeHom_map {T U : Over S} (g : U ⟶ T)
   ext t
   simp
 
-/-- The fibre over the constant function with value `d` is the degree-`d` component. -/
+/-- The fibre over the constant function with value {lean}`d` is the degree-{lean}`d` component. -/
 theorem relativePicardFppfSheafDegreeHom_eq_const_iff {T : Over S}
     (σ : (relativePicardFppfSheaf f).obj.obj (op T)) (d : ℤ) :
     relativePicardFppfSheafDegreeHom f T σ = LocallyConstant.const _ d ↔
@@ -169,8 +175,9 @@ instance : Sheaf.IsLocallySurjective (relativePicardFppfSheafDegreeMap f) where
       (relativePicardFppfSheafDegreeHom_eq_const_iff f σ n).2 hσ]
     exact ULift.ext (LocallyConstant.mem_fiberClopens.mp x.property).symm
 
-/-- The degree sequence `0 → Pic⁰ → Pic → ℤ → 0` is short exact on the big fppf site.
-The last term consists of locally constant functions on each test scheme. -/
+/-- The degree sequence $`0 \to \operatorname{Pic}^0 \to \operatorname{Pic} \to \mathbb{Z} \to 0` is
+short exact on the big fppf site. The last term consists of locally constant functions on each test
+scheme. -/
 theorem relativePicardFppfSheafDegree_shortExact :
     ShortComplex.ShortExact
       (ShortComplex.mk (relativePicardDegreeZeroFppfSheafι f) (relativePicardFppfSheafDegreeMap f)

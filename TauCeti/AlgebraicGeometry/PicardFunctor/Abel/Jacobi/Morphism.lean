@@ -9,6 +9,8 @@ public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.BaseChange
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Represented
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Fppf.ComponentBaseChange
 
+set_option doc.verso true
+
 /-!
 # The normalized Abel–Jacobi morphism into the degree-zero Picard component
 
@@ -19,7 +21,7 @@ the identity and commutes with base change of the family and the section.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Exercise 6.21 and Section 9.3.
 -/
 

@@ -9,47 +9,53 @@ public import Mathlib.AlgebraicGeometry.AffineSpace
 public import TauCeti.AlgebraicGeometry.RationalPoint.Frobenius
 import Mathlib.Algebra.MvPolynomial.Funext
 import TauCeti.RingTheory.MvPolynomial.OrderAt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The points of affine space
 
-For a commutative ring `k` and a field `L` over `k`, the `L`-valued points of the affine space
-`𝔸(n; Spec k)` over `Spec k` are the `n`-tuples of elements of `L`
-(`AlgebraicGeometry.AffineSpace.homOverEquiv`). So for a finite index type `n` the affine
-`n`-space has `|L| ^ |n|` points with values in `L`
-(`AlgebraicGeometry.AffineSpace.numberOfRationalPoints_eq`), with the convention of `Nat.card`
-that an infinite field `L` gives `0` unless `n` is empty.
+For a commutative ring $`k` and a field $`L` over $`k`, the $`L`-valued points of the affine space
+{forward_lean (ns := AlgebraicGeometry.AffineSpace)}`𝔸(n; Spec k)` over $`\operatorname{Spec} k` are
+the $`n`-tuples of elements of $`L` ({name}`AlgebraicGeometry.AffineSpace.homOverEquiv`). So for a
+finite index type $`n` the affine $`n`-space has $`|L|^{|n|}` points with values in $`L`
+({forward}`AlgebraicGeometry.AffineSpace.numberOfRationalPoints_eq`), with the convention of
+{name}`Nat.card` that an infinite field $`L` gives $`0` unless $`n` is empty.
 
-Over a finite field `k` with `q` elements, let `L` be an algebraic closure of `k`, or more
-generally a separably closed algebraic extension. Points with values in the degree-`r` extension
-of `k` are the `L`-valued points fixed by the `r`-th power of the arithmetic Frobenius
-(`AlgEquiv.numberOfRationalPoints_fixedField_eq_natCard`), and that extension has `q ^ r`
-elements. Hence the `r`-th power of Frobenius has `(q ^ r) ^ |n|` fixed points on the
-`L`-valued points of affine `n`-space
-(`AlgebraicGeometry.AffineSpace.natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`). For the
-affine line this is the count `q ^ r`, the basic instance of counting points over finite fields
-by fixed points of Frobenius. In terms of the point count over the extension of degree `r`,
-affine `n`-space has `AlgebraicGeometry.Scheme.Hom.pointCount` equal to `(q ^ r) ^ |n|` for
-`r ≠ 0` (`AlgebraicGeometry.AffineSpace.pointCount_eq`).
+Over a finite field $`k` with $`q` elements, let $`L` be an algebraic closure of $`k`, or more
+generally a separably closed algebraic extension. Points with values in the degree-$`r` extension of
+$`k` are the $`L`-valued points fixed by the $`r`-th power of the arithmetic Frobenius
+({name}`AlgEquiv.numberOfRationalPoints_fixedField_eq_natCard`), and that extension has $`q^r`
+elements. Hence the $`r`-th power of Frobenius has $`(q^r)^{|n|}` fixed points on the $`L`-valued
+points of affine $`n`-space
+({forward}`AlgebraicGeometry.AffineSpace.natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`). For
+the affine line this is the count $`q^r`, the basic instance of counting points over finite fields
+by fixed points of Frobenius. In terms of the point count over the extension of degree $`r`, affine
+$`n`-space has {name}`AlgebraicGeometry.Scheme.Hom.pointCount` equal to $`(q^r)^{|n|}` for
+$`r \ne 0` ({forward}`AlgebraicGeometry.AffineSpace.pointCount_eq`).
 
-Over any commutative ring `R`, a translation of `Spec R[X_σ]` over `Spec R` moves a given
-`R`-point to the origin (`AlgebraicGeometry.exists_isIso_comp_eq_SpecMap_constantCoeff`). This
-centres étale coordinates at a rational point.
+Over any commutative ring $`R`, a translation of $`\operatorname{Spec} R[X_{\sigma}]` over
+$`\operatorname{Spec} R` moves a given $`R`-point to the origin
+({forward}`AlgebraicGeometry.exists_isIso_comp_eq_SpecMap_constantCoeff`). This centres étale
+coordinates at a rational point.
 
 ## Main results
 
-* `AlgebraicGeometry.AffineSpace.numberOfRationalPoints_eq`: for finite `n`, `𝔸(n; Spec k)` has
-  `|L| ^ |n|` points with values in a field `L` over `k`.
-* `AlgebraicGeometry.AffineSpace.natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`: the
-  `r`-th power of Frobenius has `(q ^ r) ^ |n|` fixed points on affine `n`-space.
-* `AlgebraicGeometry.AffineSpace.pointCount_eq`: affine `n`-space has `(q ^ r) ^ |n|` points over
-  the extension of degree `r ≠ 0` of a finite field with `q` elements.
-* `AlgebraicGeometry.exists_isIso_comp_eq_SpecMap_constantCoeff`: an automorphism of
-  `Spec R[X_σ]` over `Spec R` moves a given `R`-point to the origin.
+* {forward}`AlgebraicGeometry.AffineSpace.numberOfRationalPoints_eq`: for finite $`n`,
+  {forward_lean (ns := AlgebraicGeometry.AffineSpace)}`𝔸(n; Spec k)` has $`|L|^{|n|}` points with
+  values in a field $`L` over $`k`.
+* {forward}`AlgebraicGeometry.AffineSpace.natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow`: the
+  $`r`-th power of Frobenius has $`(q^r)^{|n|}` fixed points on affine $`n`-space.
+* {forward}`AlgebraicGeometry.AffineSpace.pointCount_eq`: affine $`n`-space has $`(q^r)^{|n|}`
+  points over the extension of degree $`r \ne 0` of a finite field with $`q` elements.
+* {forward}`AlgebraicGeometry.exists_isIso_comp_eq_SpecMap_constantCoeff`: an automorphism of
+  $`\operatorname{Spec} R[X_{\sigma}]` over $`\operatorname{Spec} R` moves a given $`R`-point to the
+  origin.
 
 ## References
 
-* P. Deligne, *Cohomologie étale (SGA 4½)*, Rapport, §1, for rational points over finite fields
+* P. Deligne, _Cohomologie étale (SGA 4½)_, Rapport, §1, for rational points over finite fields
   as fixed points of Frobenius.
 -/
 
@@ -94,9 +100,9 @@ theorem exists_rationalPoint_mem_open {k : Type u} [Field k] [Infinite k] (n : T
   · rw [Category.assoc, SpecIso_inv_over, ← Spec.map_comp, hC, Spec.map_id]
   · exact (Scheme.Hom.comp_apply s e.inv (IsLocalRing.closedPoint k)).symm ▸ hsV
 
-/-- **The points of affine space.** For a field `L` over a commutative ring `k` and a finite index
-type `n`, the affine space `𝔸(n; Spec k)` has `|L| ^ |n|` points with values in `L` over
-`Spec k`. -/
+/-- *The points of affine space.* For a field {lean}`L` over a commutative ring {lean}`k` and a
+finite index type {lean}`n`, the affine space {forward_lean}`𝔸(n; Spec k)` has $`|L|^{|n|}` points
+with values in {lean}`L` over $`\operatorname{Spec} k`. -/
 @[simp]
 theorem numberOfRationalPoints_eq {k : Type u} [CommRing k] (L : Type u) [Field L] [Algebra k L]
     (n : Type u) [Finite n] :
@@ -108,10 +114,11 @@ theorem numberOfRationalPoints_eq {k : Type u} [CommRing k] (L : Type u) [Field 
     (homOverEquiv (Spec (.of k))).trans <|
       Equiv.arrowCongr (.refl n) (Scheme.ΓSpecIso (.of L)).commRingCatIsoToRingEquiv.toEquiv
 
-/-- **Frobenius fixed points on affine space.** Let `k` be a finite field with `q` elements and
-`L` a separably closed algebraic extension of `k`, for instance an algebraic closure. For
-`r ≠ 0`, the `r`-th power of the arithmetic Frobenius `x ↦ x ^ q` of `L` fixes exactly
-`(q ^ r) ^ |n|` of the `L`-valued points of the affine space `𝔸(n; Spec k)`. -/
+/-- *Frobenius fixed points on affine space.* Let {lean}`k` be a finite field with $`q` elements and
+{lean}`L` a separably closed algebraic extension of {lean}`k`, for instance an algebraic closure.
+For $`r \ne 0`, the {lean}`r`-th power of the arithmetic Frobenius $`x \mapsto x^q` of {lean}`L`
+fixes exactly $`(q^r)^{|n|}` of the {lean}`L`-valued points of the affine space
+{forward_lean}`𝔸(n; Spec k)`. -/
 @[simp]
 theorem natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow (k L : Type u) [Field k] [Fintype k]
     [Field L] [Algebra k L] [Algebra.IsAlgebraic k L] [IsSepClosed L] (n : Type u) [Finite n]
@@ -125,10 +132,10 @@ theorem natCard_fixedPoints_frobeniusAlgEquivOfAlgebraic_pow (k L : Type u) [Fie
   rw [← AlgEquiv.numberOfRationalPoints_fixedField_eq_natCard, numberOfRationalPoints_eq,
     TauCeti.natCard_fixedField_zpowers_frobeniusAlgEquivOfAlgebraic_pow k L hr]
 
-/-- **The point counts of affine space.** Over a finite field `k` with `q` elements, the affine
-space `𝔸(n; Spec k)` has `(q ^ r) ^ |n|` points over the extension of degree `r ≠ 0` of `k`. At
-`r = 0` the count is that of `k`-valued points, `q ^ |n|`, which is not `(q ^ 0) ^ |n|` in
-general. -/
+/-- *The point counts of affine space.* Over a finite field {lean}`k` with $`q` elements, the affine
+space {forward_lean}`𝔸(n; Spec k)` has $`(q^r)^{|n|}` points over the extension of degree
+$`r \ne 0` of {lean}`k`. At $`r = 0` the count is that of {lean}`k`-valued points, $`q^{|n|}`, which
+is not $`(q^0)^{|n|}` in general. -/
 theorem pointCount_eq {k : Type u} [Field k] [Finite k] (n : Type u) [Finite n] {r : ℕ}
     (hr : r ≠ 0) :
     (𝔸(n; Spec (.of k)) ↘ Spec (.of k)).pointCount r = (Nat.card k ^ r) ^ Nat.card n := by
@@ -142,10 +149,12 @@ end AlgebraicGeometry.AffineSpace
 
 namespace AlgebraicGeometry
 
-/-- **Moving a point to the origin.** Every `R`-point `p` of `Spec R[X_σ]`, that is a section of
-the structure morphism `Spec R[X_σ] ⟶ Spec R`, is sent to the origin by an automorphism of
-`Spec R[X_σ]` over `Spec R`: the translation by `-a`, with comorphism `X_i ↦ X_i - a_i`, where
-`a_i` is the value of `X_i` at `p`. -/
+/-- *Moving a point to the origin.* Every {lean}`R`-point {lean}`p` of
+$`\operatorname{Spec} R[X_{\sigma}]`, that is a section of the structure morphism
+$`\operatorname{Spec} R[X_{\sigma}] \longrightarrow \operatorname{Spec} R`, is sent to the origin by
+an automorphism of $`\operatorname{Spec} R[X_{\sigma}]` over $`\operatorname{Spec} R`: the
+translation by $`-a`, with comorphism $`X_i \mapsto X_i - a_i`, where $`a_i` is the value of $`X_i`
+at {lean}`p`. -/
 theorem exists_isIso_comp_eq_SpecMap_constantCoeff {R : Type max u v} {σ : Type v} [CommRing R]
     (p : Spec (.of R) ⟶ Spec (.of (MvPolynomial σ R)))
     (hp : p ≫ Spec.map (CommRingCat.ofHom MvPolynomial.C) = 𝟙 _) :

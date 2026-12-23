@@ -11,17 +11,18 @@ import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.Basic
 import TauCeti.LinearAlgebra.SymmetricAlgebra.BasisComparison
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
 
+set_option doc.verso true
+
 /-!
 # The projective bundle of a line bundle
 
-The projection from the projective bundle of an invertible sheaf to its base is an isomorphism.
-Over a trivializing affine open the graded algebra of sections is a polynomial algebra with one
+The projection from the projective bundle of an invertible sheaf to its base is an isomorphism. Over
+a trivializing affine open the graded algebra of sections is a polynomial algebra with one
 degree-one variable. The coefficient projection is an isomorphism by
-`AlgebraicGeometry.Proj.isIso_toSpecCoeff_unique`, since the single standard affine chart covers
-the projective spectrum.
-The inverse of the projection gives a canonical section without choosing a trivialization.
-The tautological quotient identifies the pullback of the original line bundle with the twist
-`𝒪(1)` on its projective bundle.
+{name}`AlgebraicGeometry.Proj.isIso_toSpecCoeff_unique`, since the single standard affine chart
+covers the projective spectrum. The inverse of the projection gives a canonical section without
+choosing a trivialization. The tautological quotient identifies the pullback of the original line
+bundle with the twist $`\mathcal{O}(1)` on its projective bundle.
 
 ## References
 
@@ -40,8 +41,8 @@ attribute [local instance] MvPolynomial.gradedAlgebra
 
 variable {S : Scheme.{u}} {E : S.Modules}
 
-/-- If the sections of a quasi-coherent module `E` on an affine open `U` are free of rank one,
-the projection of its projective bundle restricted over `U` is an isomorphism. -/
+/-- If the sections of a quasi-coherent module {lean}`E` on an affine open {lean}`U` are free of
+rank one, the projection of its projective bundle restricted over {lean}`U` is an isomorphism. -/
 theorem isIso_projection_morphismRestrict_of_linearEquiv [E.IsQuasicoherent] {U : S.Opens}
     (hU : IsAffineOpen U) (e : Γ(E, U) ≃ₗ[Γ(S, U)] Γ(S, U)) : IsIso (projection S E ∣_ U) := by
   let F : QuasicoherentSheaf S := ⟨E, inferInstance⟩
@@ -74,7 +75,8 @@ theorem isIso_projection_morphismRestrict_of_linearEquiv [E.IsQuasicoherent] {U 
   rw [projection_def]
   exact (A.relativeProjToBase_morphismRestrict_iff (.isomorphisms _) hU).mpr hchart
 
-/-- The projection `P(L) ⟶ S` of the projective bundle of an invertible module is an isomorphism. -/
+/-- The projection $`P(L) \longrightarrow S` of the projective bundle of an invertible module is an
+isomorphism. -/
 instance isIso_projection_of_isInvertible [SheafOfModules.isInvertible S E] :
     IsIso (projection S E) := by
   apply IsZariskiLocalAtTarget.of_forall_exists_morphismRestrict (P := .isomorphisms _) fun x ↦ ?_
@@ -99,7 +101,7 @@ theorem rankOne_inv_projection (L : InvertibleSheaf S) :
   rw [← rankOne_hom, Iso.inv_hom_id]
 
 /-- On the projective bundle of a line bundle, the tautological quotient is the isomorphism
-from its pullback to `𝒪(1)`. -/
+from its pullback to $`\mathcal{O}(1)`. -/
 instance isIso_universalQuotient_of_isInvertible [SheafOfModules.isInvertible S E] :
     IsIso (universalQuotient S E) :=
   Scheme.Modules.Hom.isIso_of_epi_of_isInvertible _

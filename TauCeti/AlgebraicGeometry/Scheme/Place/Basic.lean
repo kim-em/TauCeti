@@ -12,14 +12,18 @@ import TauCeti.AlgebraicGeometry.RationalPoint.Basic
 import TauCeti.FieldTheory.FunctionField.Place.ConstantField
 
 import TauCeti.RingTheory.Valuation.Discrete.IsDiscreteValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Places attached to points with discrete valuation ring stalks
 
-Let `X` be an integral scheme over a field `k`. When the local ring at a point `x` is a discrete
-valuation ring, its normalized valuation on the function field of `X` is a place of
-`X.functionField / k`. This file constructs that place and identifies its valuation ring, residue
-field, and degree with the scheme-theoretic local ring, residue field, and residue degree at `x`.
+Let $`X` be an integral scheme over a field $`k`. When the local ring at a point $`x` is a discrete
+valuation ring, its normalized valuation on the function field of $`X` is a place of
+$`\operatorname{functionField}(X) / k`. This file constructs that place and identifies its
+valuation ring, residue field, and degree with the scheme-theoretic local ring, residue field, and
+residue degree at $`x`.
 
 This is the geometric half of the dictionary between the points of a curve and the places of its
 function field: it lets local data at a point of a scheme — integrality, residues, degrees — be
@@ -27,24 +31,27 @@ computed with the valuation-theoretic API for places, and conversely.
 
 ## Main definitions and results
 
-* `Scheme.toPlace`: the normalized place attached to a point with discrete valuation ring stalk.
-* `Scheme.stalkToPlaceIntegersAlgEquiv`: the stalk at `x` is the valuation ring of that place.
-* `Scheme.exists_stalkRingEquiv_of_toPlace_eq`: points with the same place have isomorphic stalks,
-  compatibly with the maps to the function field.
-* `Scheme.toPlaceResidueFieldAlgEquiv`: the residue field of the scheme point is the residue
-  field of its place.
-* `Scheme.toPlace_degree_eq_residueDegree`: the degree of the place is the scheme-theoretic
-  residue degree of `x`.
-* `Scheme.isIntegrallyClosedIn_functionField_of_residueDegree_eq_one`: a point of residue degree
-  one with discrete valuation ring stalk forces `k` to be integrally closed in `k(X)`.
-* `Scheme.isIntegrallyClosedIn_functionField_of_section`: in particular, so does a `k`-rational
-  point with discrete valuation ring stalk.
+* {forward (full := AlgebraicGeometry.Scheme.toPlace)}`Scheme.toPlace`: the normalized place
+  attached to a point with discrete valuation ring stalk.
+* {forward (full := AlgebraicGeometry.Scheme.stalkToPlaceIntegersAlgEquiv)}`Scheme.stalkToPlaceIntegersAlgEquiv`:
+  the stalk at $`x` is the valuation ring of that place.
+* {forward (full := AlgebraicGeometry.Scheme.exists_stalkRingEquiv_of_toPlace_eq)}`Scheme.exists_stalkRingEquiv_of_toPlace_eq`:
+  points with the same place have isomorphic stalks, compatibly with the maps to the function field.
+* {forward (full := AlgebraicGeometry.Scheme.toPlaceResidueFieldAlgEquiv)}`Scheme.toPlaceResidueFieldAlgEquiv`:
+  the residue field of the scheme point is the residue field of its place.
+* {forward (full := AlgebraicGeometry.Scheme.toPlace_degree_eq_residueDegree)}`Scheme.toPlace_degree_eq_residueDegree`:
+  the degree of the place is the scheme-theoretic residue degree of $`x`.
+* {forward (full := AlgebraicGeometry.Scheme.isIntegrallyClosedIn_functionField_of_residueDegree_eq_one)}`Scheme.isIntegrallyClosedIn_functionField_of_residueDegree_eq_one`:
+  a point of residue degree one with discrete valuation ring stalk forces $`k` to be integrally
+  closed in $`k(X)`.
+* {forward (full := AlgebraicGeometry.Scheme.isIntegrallyClosedIn_functionField_of_section)}`Scheme.isIntegrallyClosedIn_functionField_of_section`:
+  in particular, so does a $`k`-rational point with discrete valuation ring stalk.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter I, Section 6.
-* Q. Liu, *Algebraic Geometry and Arithmetic Curves*, Chapter 7.
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* R. Hartshorne, _Algebraic Geometry_, Chapter I, Section 6.
+* Q. Liu, _Algebraic Geometry and Arithmetic Curves_, Chapter 7.
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Appendix B.
 -/
 
@@ -70,8 +77,8 @@ def _root_.AlgebraicGeometry.Scheme.toPlace (X : Scheme.{u}) (x : X)
   Place.ofPrime k X.functionField
     (IsDiscreteValuationRing.maximalIdeal (X.presheaf.stalk x))
 
-/-- The valuation of the place attached to `x` is the normalized valuation of the maximal ideal
-of the discrete valuation ring `𝒪_{X,x}`. -/
+/-- The valuation of the place attached to {lean}`x` is the normalized valuation of the maximal
+ideal of the discrete valuation ring $`\mathcal{O}_{X,x}`. -/
 @[simp]
 lemma _root_.AlgebraicGeometry.Scheme.toPlace_valuation (X : Scheme.{u}) [IsIntegral X]
     [X.Over (Spec (.of k))] (x : X) [IsDiscreteValuationRing (X.presheaf.stalk x)] :
@@ -100,9 +107,9 @@ theorem _root_.AlgebraicGeometry.Scheme.toPlace_integers (X : Scheme.{u}) [IsInt
   ext f
   rw [Place.mem_integers_iff, Scheme.toPlace_valuation, Valuation.mem_valuationSubring_iff]
 
-/-- A rational function is integral at the place attached to `x` exactly when it comes from the
-stalk `𝒪_{X,x}`. Thus the valuation ring of `X.toPlace x` is the image of the local ring in the
-function field. -/
+/-- A rational function is integral at the place attached to {lean}`x` exactly when it comes from
+the stalk $`\mathcal{O}_{X,x}`. Thus the valuation ring of {lean}`X.toPlace (k := k) x` is the image
+of the local ring in the function field. -/
 theorem _root_.AlgebraicGeometry.Scheme.mem_toPlace_integers_iff_exists_stalk (X : Scheme.{u})
     [IsIntegral X] [X.Over (Spec (.of k))] (x : X)
     [IsDiscreteValuationRing (X.presheaf.stalk x)] (f : X.functionField) :
@@ -163,16 +170,16 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_stalkRingEquiv_of_toPlace_eq (X :
 
 /-- The residue field of a point with discrete valuation ring stalk is canonically the residue
 field of its place. Both are the stalk modulo its maximal ideal; the right-hand description is
-the general residue field computation for `Place.ofPrime`. -/
+the general residue field computation for {name}`Place.ofPrime`. -/
 def _root_.AlgebraicGeometry.Scheme.toPlaceResidueFieldAlgEquiv (X : Scheme.{u}) [IsIntegral X]
     [X.Over (Spec (.of k))] (x : X) [IsDiscreteValuationRing (X.presheaf.stalk x)] :
     X.residueField x ≃ₐ[k] (X.toPlace (k := k) x).ResidueField :=
   Place.quotientAlgEquivResidueFieldOfPrime k X.functionField
     (IsDiscreteValuationRing.maximalIdeal (X.presheaf.stalk x))
 
-/-- The residue-field equivalence sends the residue at `x` of a germ to its residue at the
-associated place. The scheme residue map `X.residue x` is by definition the quotient map by the
-maximal ideal of the stalk, which is the form the place-side computation is stated in. -/
+/-- The residue-field equivalence sends the residue at {lean}`x` of a germ to its residue at the
+associated place. The scheme residue map {lean}`X.residue x` is by definition the quotient map by
+the maximal ideal of the stalk, which is the form the place-side computation is stated in. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.Scheme.toPlaceResidueFieldAlgEquiv_residue (X : Scheme.{u})
     [IsIntegral X] [X.Over (Spec (.of k))] (x : X)
@@ -187,16 +194,16 @@ theorem _root_.AlgebraicGeometry.Scheme.toPlaceResidueFieldAlgEquiv_residue (X :
   apply Subtype.ext
   exact (Scheme.coe_stalkToPlaceIntegersAlgEquiv (k := k) X x a).symm
 
-/-- The degree of the place attached to `x` is the degree of the scheme-theoretic residue field
-`κ(x)` over the base field. -/
+/-- The degree of the place attached to {lean}`x` is the degree of the scheme-theoretic residue
+field $`\kappa(x)` over the base field. -/
 theorem _root_.AlgebraicGeometry.Scheme.toPlace_degree (X : Scheme.{u}) [IsIntegral X]
     [X.Over (Spec (.of k))] (x : X) [IsDiscreteValuationRing (X.presheaf.stalk x)] :
     (X.toPlace (k := k) x).degree = Module.finrank k (X.residueField x) :=
   Place.degree_ofPrime k X.functionField
     (IsDiscreteValuationRing.maximalIdeal (X.presheaf.stalk x))
 
-/-- The degree of the place attached to `x` is the scheme-theoretic residue degree of `x` over
-the base field. -/
+/-- The degree of the place attached to {lean}`x` is the scheme-theoretic residue degree of
+{lean}`x` over the base field. -/
 @[simp]
 theorem _root_.AlgebraicGeometry.Scheme.toPlace_degree_eq_residueDegree (X : Scheme.{u})
     [IsIntegral X] [X.Over (Spec (.of k))] (x : X)
@@ -204,10 +211,10 @@ theorem _root_.AlgebraicGeometry.Scheme.toPlace_degree_eq_residueDegree (X : Sch
     (X.toPlace (k := k) x).degree = (X ↘ Spec (.of k)).residueDegree x := by
   rw [Scheme.toPlace_degree, X.residueDegree_over_eq_finrank]
 
-/-- **A point of residue degree one forces exact constants.** If the stalk of `X` at `x` is a
-discrete valuation ring and `x` has residue degree one over `k`, then `k` is integrally closed in
-the function field `k(X)`. This is the scheme form of
-`TauCeti.Place.isIntegrallyClosedIn_of_degree_eq_one` for the place attached to `x`. -/
+/-- *A point of residue degree one forces exact constants.* If the stalk of {lean}`X` at {lean}`x`
+is a discrete valuation ring and {lean}`x` has residue degree one over {lean}`k`, then {lean}`k` is
+integrally closed in the function field $`k(X)`. This is the scheme form of
+{name}`TauCeti.Place.isIntegrallyClosedIn_of_degree_eq_one` for the place attached to {lean}`x`. -/
 theorem _root_.AlgebraicGeometry.Scheme.isIntegrallyClosedIn_functionField_of_residueDegree_eq_one
     (X : Scheme.{u}) [IsIntegral X] [X.Over (Spec (.of k))] {x : X}
     [IsDiscreteValuationRing (X.presheaf.stalk x)]
@@ -216,10 +223,11 @@ theorem _root_.AlgebraicGeometry.Scheme.isIntegrallyClosedIn_functionField_of_re
   (X.toPlace (k := k) x).isIntegrallyClosedIn_of_degree_eq_one
     (by rw [Scheme.toPlace_degree_eq_residueDegree, hx])
 
-/-- **A rational point forces exact constants.** If `s` is a `k`-rational point of `X` and the
-stalk of `X` at its image `x = s y` is a discrete valuation ring, then `k` is integrally closed in
-the function field `k(X)`. The image is passed as a point `x` with `x = s y` so that the stalk
-instance can come from a codimension-one point whose underlying point is `s y`. -/
+/-- *A rational point forces exact constants.* If {lean}`s` is a {lean}`k`-rational point of
+{lean}`X` and the stalk of {lean}`X` at its image {lean}`x = s y` is a discrete valuation ring, then
+{lean}`k` is integrally closed in the function field $`k(X)`. The image is passed as a point
+{lean}`x` with {lean}`x = s y` so that the stalk instance can come from a codimension-one point
+whose underlying point is {lean}`s y`. -/
 theorem _root_.AlgebraicGeometry.Scheme.isIntegrallyClosedIn_functionField_of_section
     (X : Scheme.{u}) [IsIntegral X] [X.Over (Spec (.of k))] {s : Spec (.of k) ⟶ X}
     (hs : s ≫ (X ↘ Spec (.of k)) = 𝟙 _) {y : Spec (.of k)} {x : X} (hx : x = s y)

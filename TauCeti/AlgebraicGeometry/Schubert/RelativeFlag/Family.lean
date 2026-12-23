@@ -6,29 +6,33 @@ Authors: The Tau Ceti contributors, Richard Eager
 module
 
 public import TauCeti.AlgebraicGeometry.Schubert.RelativeFlag.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling back a flag bundle to a family of flags
 
-Let `g : T ⟶ X` and let `F : T ⟶ E.flagBundle r` be a family over `g` for a quasi-coherent
-sheaf `E` on `X`. Then `F` gives a section `g.flagBundleSection F w` of the flag bundle of
-the pullback sheaf, where `w` witnesses that `F` lies over `g`. When `F` is a partial flag,
-refining the section gives the same scheme over `T` as refining the original family
-(`AlgebraicGeometry.Scheme.Hom.flagBundleSectionIso`). Its inverse takes a refinement on
+Let $`g : T \longrightarrow X` and let $`F : T \longrightarrow \operatorname{flagBundle}_r(E)` be a
+family over $`g` for a quasi-coherent sheaf $`E` on $`X`. Then $`F` gives a section
+$`\operatorname{flagBundleSection}(g, F, w)` of the flag bundle of the pullback sheaf, where $`w`
+witnesses that $`F` lies over $`g`. When $`F` is a partial flag, refining the section gives the same
+scheme over $`T` as refining the original family
+({forward}`AlgebraicGeometry.Scheme.Hom.flagBundleSectionIso`). Its inverse takes a refinement on
 the pullback to the corresponding refinement of the original family by the flag comparison
-(`AlgebraicGeometry.Scheme.Hom.flagBundleSectionIso_inv_left_fst`). Projecting the section
-and then comparing Grassmannians recovers each step of `F`, and forgetting steps before
-or after passing to the section gives the same family over `T`. In either direction of the
-isomorphism, the comparison also computes on every step and subflag of the refining flag.
+({forward}`AlgebraicGeometry.Scheme.Hom.flagBundleSectionIso_inv_left_fst`). Projecting the section
+and then comparing Grassmannians recovers each step of $`F`, and forgetting steps before or after
+passing to the section gives the same family over $`T`. In either direction of the isomorphism, the
+comparison also computes on every step and subflag of the refining flag.
 
 ## Source
 
-Adapted from `Grassmannians.Refinement.familySection` and
-`Grassmannians.Refinement.familySectionIso` in Richard Eager's unpublished Lean formalization
-of Grassmannians. For the role of families in describing a fibre of a forgetful morphism,
-compare Q. Jiang, *Derived Grassmannians and derived Schur functors*, arXiv:2212.10488v3,
-Lemma 4.33 and Corollaries 4.34–4.35. Here the schemes are ordinary and the comparison
-stops before identifying the fibre with a product of flag bundles.
+Adapted from the family section construction (Grassmannians.Refinement.familySection) and its
+comparison isomorphism (Grassmannians.Refinement.familySectionIso) in Richard Eager's unpublished
+Lean formalization of Grassmannians. For the role of families in describing a fibre of a forgetful
+morphism, compare Q. Jiang, _Derived Grassmannians and derived Schur functors_, arXiv:2212.10488v3,
+Lemma 4.33 and Corollaries 4.34–4.35. Here the schemes are ordinary and the comparison stops before
+identifying the fibre with a product of flag bundles.
 -/
 
 public section
@@ -47,7 +51,7 @@ variable {X T : Scheme.{u}} (g : T ⟶ X) {E : X.Modules} [E.IsQuasicoherent]
   {n m : ℕ} {e : Fin m → Fin n} {r : Fin m → ℕ}
   (F : T ⟶ E.flagBundle r) (w : F ≫ E.flagBundleToBase r = g)
 
-/-- The section of the flag bundle of the pullback sheaf associated to a family over `g`. -/
+/-- The section of the flag bundle of the pullback sheaf associated to a family over {lean}`g`. -/
 def flagBundleSection : T ⟶ ((Modules.pullback g).obj E).flagBundle r :=
   (g.isPullback_pullbackFlagBundleHom E r).lift (𝟙 _) F ((Category.id_comp g).trans w.symm)
 
@@ -97,8 +101,8 @@ private theorem isPullback_flagBundleSection :
       (g.isPullback_pullbackFlagBundleHom_flagBundleForget E q he)
   rwa [flagBundleSection_pullbackFlagBundleHom] at H
 
-/-- The scheme of refinements of a family over `T` is isomorphic over `T` to the scheme of
-refinements of its associated section. -/
+/-- The scheme of refinements of a family over {lean}`T` is isomorphic over {lean}`T` to the scheme
+of refinements of its associated section. -/
 def flagBundleSectionIso :
     (Over.pullback G).obj (Over.mk (E.flagBundleForget q he)) ≅
       (Over.pullback (g.flagBundleSection G hG)).obj

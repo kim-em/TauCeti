@@ -6,26 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveLine.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective line over a quotient ring
 
-For an `R`-algebra `S`, the projection `ℙ¹_S ⟶ ℙ¹_R` is, up to the coordinate identification
-`S² = S ⊗[R] R²`, the coefficient projection `Proj (S ⊗[R] Sym_R R²) ⟶ Proj (Sym_R R²)`
-(`TauCeti.AlgebraicGeometry.projectiveLine.baseChangeProjection_def`). That projection is the base
-change of `Spec S ⟶ Spec R`, so it is affine
-(`AlgebraicGeometry.Proj.isAffineHom_baseChangeProjection`), and when `R → S` is surjective, for
-instance for a quotient `S = R ⧸ I`, it is a closed immersion
-(`AlgebraicGeometry.Proj.isClosedImmersion_baseChangeProjection`): the projective line over
-`R ⧸ I` is the closed subscheme of `ℙ¹_R` cut out by `I`. In particular, for a ring `A` and an
-element `t`, the special fibre `ℙ¹_{A/(t)}` is a closed subscheme of `ℙ¹_A`.
+For an $`R`-algebra $`S`, the projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R` is, up to
+the coordinate identification $`S^2 = S \otimes_{R} R^2`, the coefficient projection
+$`\operatorname{Proj}(S \otimes_{R} \operatorname{Sym}_R R^2) \longrightarrow \operatorname{Proj}(\operatorname{Sym}_R R^2)`
+({name}`TauCeti.AlgebraicGeometry.projectiveLine.baseChangeProjection_def`). That projection is the
+base change of $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, so it is affine
+({name}`AlgebraicGeometry.Proj.isAffineHom_baseChangeProjection`), and when $`R \to S` is
+surjective, for instance for a quotient $`S = R / I`, it is a closed immersion
+({name}`AlgebraicGeometry.Proj.isClosedImmersion_baseChangeProjection`): the projective line over
+$`R / I` is the closed subscheme of $`\mathbb{P}^1_R` cut out by $`I`. In particular, for a ring
+$`A` and an element $`t`, the special fibre $`\mathbb{P}^1_{A/(t)}` is a closed subscheme of
+$`\mathbb{P}^1_A`.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.projectiveLine.isAffineHom_baseChangeProjection`: the projection
-  `ℙ¹_S ⟶ ℙ¹_R` is affine.
-* `TauCeti.AlgebraicGeometry.projectiveLine.isClosedImmersion_baseChangeProjection`: for a
-  surjective `R → S`, the projection `ℙ¹_S ⟶ ℙ¹_R` is a closed immersion.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.isAffineHom_baseChangeProjection`: the
+  projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R` is affine.
+* {forward}`TauCeti.AlgebraicGeometry.projectiveLine.isClosedImmersion_baseChangeProjection`: for a
+  surjective $`R \to S`, the projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R` is a closed
+  immersion.
 -/
 public section
 
@@ -37,14 +43,15 @@ namespace TauCeti.AlgebraicGeometry.projectiveLine
 
 variable (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
 
-/-- The projection `ℙ¹_S ⟶ ℙ¹_R` is affine, as the base change of `Spec S ⟶ Spec R`. -/
+/-- The projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R` is affine, as the base change of
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`. -/
 instance isAffineHom_baseChangeProjection : IsAffineHom (baseChangeProjection R S) := by
   rw [baseChangeProjection_def]
   infer_instance
 
-/-- **The projective line over a quotient is a closed subscheme.** If `R → S` is surjective, the
-projection `ℙ¹_S ⟶ ℙ¹_R`, the base change of the closed immersion `Spec S ⟶ Spec R`, is a closed
-immersion. -/
+/-- *The projective line over a quotient is a closed subscheme.* If $`R \to S` is surjective, the
+projection $`\mathbb{P}^1_S \longrightarrow \mathbb{P}^1_R`, the base change of the closed immersion
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`, is a closed immersion. -/
 theorem isClosedImmersion_baseChangeProjection (h : Function.Surjective (algebraMap R S)) :
     IsClosedImmersion (baseChangeProjection R S) := by
   have := Proj.isClosedImmersion_baseChangeProjection

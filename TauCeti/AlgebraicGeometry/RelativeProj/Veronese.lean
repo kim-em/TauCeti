@@ -8,21 +8,25 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.GradedAlgebra.Veronese
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Veronese
 public import TauCeti.AlgebraicGeometry.RelativeProj.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative Proj and Veronese subalgebras
 
-For a graded algebra `A` on a scheme `X` with quasi-coherent homogeneous pieces and `d ≠ 0`,
-the relative projective spectra of `A` and its Veronese subalgebra `A^{(d)}` are canonically
-isomorphic over `X`. No finite generation or identification of `A₀` with `𝒪_X` is required.
+For a graded algebra $`A` on a scheme $`X` with quasi-coherent homogeneous pieces and $`d \ne 0`,
+the relative projective spectra of $`A` and its Veronese subalgebra $`A^{(d)}` are canonically
+isomorphic over $`X`. No finite generation or identification of $`A_0` with $`\mathcal{O}_X` is
+required.
 
-On an affine open `U`, the graded sections of `A^{(d)}` identify with the Veronese subalgebra
-of the graded sections of `A` through `CategoryTheory.CommMon.veroneseSectionsEquiv`.
-Composing the induced isomorphism of projective spectra with
-`AlgebraicGeometry.Proj.veroneseIso` gives `relativeProjVeroneseChartIso`.
+On an affine open $`U`, the graded sections of $`A^{(d)}` identify with the Veronese subalgebra of
+the graded sections of $`A` through {name}`CategoryTheory.CommMon.veroneseSectionsEquiv`. Composing
+the induced isomorphism of projective spectra with {name}`AlgebraicGeometry.Proj.veroneseIso` gives
+{forward (full := CategoryTheory.CommMon.relativeProjVeroneseChartIso)}`relativeProjVeroneseChartIso`.
 These isomorphisms commute with restriction of sections, so glue to
-`CategoryTheory.CommMon.relativeProjVeroneseIso`. The chart formulas characterize the glued
-isomorphism and its inverse, and both commute with the structure morphisms to `X`.
+{forward}`CategoryTheory.CommMon.relativeProjVeroneseIso`. The chart formulas characterize the glued
+isomorphism and its inverse, and both commute with the structure morphisms to $`X`.
 
 ## References
 
@@ -42,8 +46,8 @@ noncomputable section
 
 variable {X : Scheme.{u}} (A : CommMon (GradedObject ℕ X.Modules)) (d : ℕ) [NeZero d]
 
-/-- The identification of the graded sections of `A^{(d)}` with the Veronese subalgebra of the
-graded sections of `A` is surjective, so it induces a morphism of projective spectra. -/
+/-- The identification of the graded sections of $`A^{(d)}` with the Veronese subalgebra of the
+graded sections of {lean}`A` is surjective, so it induces a morphism of projective spectra. -/
 theorem irrelevant_le_map_veroneseSectionsGradedHom (U : X.Opens) :
     HomogeneousIdeal.irrelevant (veroneseGrading (A.gradedSectionsGrading U) d) ≤
       (HomogeneousIdeal.irrelevant ((A.veronese d).gradedSectionsGrading U)).map
@@ -51,9 +55,9 @@ theorem irrelevant_le_map_veroneseSectionsGradedHom (U : X.Opens) :
   HomogeneousIdeal.irrelevant_le_map_of_surjective _
     (A.veroneseSectionsGradedHom_rightInverse d U).surjective
 
-/-- The projective spectrum of the graded sections of `A^{(d)}` over `U` identifies with that
-of `A`: first identify its graded sections with the Veronese subalgebra of the graded sections
-of `A`, then apply the Veronese isomorphism of projective spectra. -/
+/-- The projective spectrum of the graded sections of $`A^{(d)}` over {lean}`U` identifies with that
+of {lean}`A`: first identify its graded sections with the Veronese subalgebra of the graded sections
+of {lean}`A`, then apply the Veronese isomorphism of projective spectra. -/
 def relativeProjVeroneseChartIso (U : X.Opens) :
     Proj ((A.veronese d).gradedSectionsGrading U) ≅ Proj (A.gradedSectionsGrading U) :=
   (Proj.mapIso (A.veroneseSectionsGradedHom d U) (A.veroneseSectionsGradedInv d U)
@@ -82,8 +86,8 @@ theorem relativeProjVeroneseChartIso_inv (U : X.Opens) :
           (A.irrelevant_le_map_veroneseSectionsGradedHom d U) := by
   simp only [relativeProjVeroneseChartIso, Iso.trans_inv, Iso.symm_inv, Proj.mapIso_hom]
 
-/-- The inverse chart comparison sends a standard open of the graded sections of `A^{(d)}`
-to the standard open of the same section placed in the graded sections of `A`. -/
+/-- The inverse chart comparison sends a standard open of the graded sections of $`A^{(d)}`
+to the standard open of the same section placed in the graded sections of {lean}`A`. -/
 @[simp]
 theorem relativeProjVeroneseChartIso_inv_preimage_basicOpen (U : X.Opens)
     (f : ⨁ k, Γ((A.veronese d).X k, U)) :
@@ -104,7 +108,8 @@ theorem relativeProjVeroneseChartIso_hom_preimage_basicOpen (U : X.Opens)
   rw [← relativeProjVeroneseChartIso_inv_preimage_basicOpen,
     ← Scheme.Hom.comp_preimage, Iso.hom_inv_id, Scheme.Hom.id_preimage]
 
-/-- The inverse chart comparison commutes with the coefficient projection to `Spec Γ(X, U)`. -/
+/-- The inverse chart comparison commutes with the coefficient projection to {lean}`Spec Γ(X, U)`.
+-/
 @[reassoc (attr := simp)]
 theorem relativeProjVeroneseChartIso_inv_toSpecCoeff (U : X.Opens) :
     (A.relativeProjVeroneseChartIso d U).inv ≫
@@ -118,7 +123,7 @@ theorem relativeProjVeroneseChartIso_inv_toSpecCoeff (U : X.Opens) :
   apply Subtype.ext
   simp
 
-/-- The chart comparison commutes with the coefficient projection to `Spec Γ(X, U)`. -/
+/-- The chart comparison commutes with the coefficient projection to {lean}`Spec Γ(X, U)`. -/
 @[reassoc (attr := simp)]
 theorem relativeProjVeroneseChartIso_hom_toSpecCoeff (U : X.Opens) :
     (A.relativeProjVeroneseChartIso d U).hom ≫
@@ -153,7 +158,7 @@ theorem relativeProjVeroneseChartIso_inv_naturality
       ((Scheme.AffineZariskiSite.toOpensFunctor X).map i)).symm _ _).trans
         (Proj.map_comp _ _ _ _))
 
-/-- The affine diagrams defining relative Proj of `A^{(d)}` and `A` are naturally isomorphic
+/-- The affine diagrams defining relative Proj of $`A^{(d)}` and {lean}`A` are naturally isomorphic
 through the Veronese chart comparisons. -/
 def relativeProjVeroneseFunctorIso :
     (A.veronese d).relativeProjGluingData.functor ≅ A.relativeProjGluingData.functor :=
@@ -175,7 +180,7 @@ theorem relativeProjVeroneseFunctorIso_inv_app (U : X.AffineZariskiSite) :
   (rfl)
 
 /-- Relative Proj is unchanged by taking a nonzero Veronese subalgebra. On each affine open
-of the base this is `relativeProjVeroneseChartIso`. -/
+of the base this is {name}`relativeProjVeroneseChartIso`. -/
 def relativeProjVeroneseIso : (A.veronese d).relativeProj ≅ A.relativeProj :=
   HasColimit.isoOfNatIso (A.relativeProjVeroneseFunctorIso d)
 
@@ -193,8 +198,9 @@ theorem relativeProjCover_f_relativeProjVeroneseIso_hom (U : X.AffineZariskiSite
       (A.relativeProjVeroneseChartIso d U.toOpens).hom ≫ A.relativeProjCover.f U :=
   HasColimit.ι_isoOfNatIso_hom (A.relativeProjVeroneseFunctorIso d) U
 
-/-- The preimage of an open `W` of `Proj_X(A)` in the chart over `U` is its preimage along the
-inverse chart comparison followed by the chart of `Proj_X(A^{(d)})` and the Veronese isomorphism. -/
+/-- The preimage of an open {lean}`W` of $`\operatorname{Proj}_X(A)` in the chart over {lean}`U` is
+its preimage along the inverse chart comparison followed by the chart of
+$`\operatorname{Proj}_X(A^{(d)})` and the Veronese isomorphism. -/
 theorem colimit_ι_preimage_eq_veroneseIso_inv_preimage (U : X.AffineZariskiSite)
     (W : (colimit A.relativeProjGluingData.functor).Opens) :
     colimit.ι A.relativeProjGluingData.functor U ⁻¹ᵁ W =

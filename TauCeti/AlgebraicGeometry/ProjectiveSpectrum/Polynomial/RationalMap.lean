@@ -10,44 +10,52 @@ public import TauCeti.AlgebraicGeometry.LineBundle.ProjectiveMap.Basic
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Polynomial.CoordinateSection
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ChartEquality
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational maps of projective space given by forms
 
-Let `R` be a commutative ring and let `F = (F_i)_{i ∈ I}` be homogeneous polynomials of a common
-degree `a` in the variables `(x_j)_{j ∈ J}`. On the open complement `D₊(F) = ⋃ᵢ D₊(Fᵢ)` of their
-common zero locus, the sections `Fᵢ` of `𝒪(a)` generate, so they define a morphism
-`D₊(F) ⟶ ℙ^I_R` to polynomial projective space; on `D₊(Fᵢ)` it pulls the coordinate ratio
-`Xⱼ / Xᵢ` back to `Fⱼ / Fᵢ`. When `D₊(F)` is dense, for instance when `R` is a domain and some
-`Fᵢ` is nonzero, this morphism is a rational map `[F] : ℙ^J_R ⤏ ℙ^I_R` over `R`.
+Let $`R` be a commutative ring and let $`F = (F_i)_{i \in I}` be homogeneous polynomials of a common
+degree $`a` in the variables $`(x_j)_{j \in J}`. On the open complement
+$`D_+(F) = \bigcup_i D_+(F_i)` of their common zero locus, the sections $`F_i` of $`\mathcal{O}(a)`
+generate, so they define a morphism $`D_+(F) \longrightarrow \mathbb{P}^I_R` to polynomial
+projective space; on $`D_+(F_i)` it pulls the coordinate ratio $`X_j / X_i` back to $`F_j / F_i`.
+When $`D_+(F)` is dense, for instance when $`R` is a domain and some $`F_i` is nonzero, this
+morphism is a rational map $`[F] : \mathbb{P}^J_R \dashrightarrow \mathbb{P}^I_R` over $`R`.
 
-Two families `F` and `G` with `Fᵢ Gⱼ = Fⱼ Gᵢ` for all `i, j` define the same rational map. In
-particular a common factor can be cancelled, `[h F] = [F]`, and the coordinates define the
-identity, `[x_0 : ⋯ : x_d] = id`. These are the rational self-maps `[F_0 : ⋯ : F_d]` of `ℙ^d`
-whose degrees and dynamical degrees are computed from their forms.
+Two families $`F` and $`G` with $`F_i G_j = F_j G_i` for all $`i, j` define the same rational map.
+In particular a common factor can be cancelled, $`[h F] = [F]`, and the coordinates define the
+identity, $`[x_0 : \cdots : x_d] = id`. These are the rational self-maps $`[F_0 : \cdots : F_d]` of
+$`\mathbb{P}^d` whose degrees and dynamical degrees are computed from their forms.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Proj.formsDomain F`: the open `D₊(F) = ⋃ᵢ D₊(Fᵢ)`, the complement of the
-  common zero locus of the forms.
-* `AlgebraicGeometry.Proj.homOfForms F`: the morphism `D₊(F) ⟶ ℙ^I_R` given by the sections
-  `Fᵢ` of `𝒪(a)`.
-* `AlgebraicGeometry.Proj.rationalMapOfForms F`: the rational map `[F] : ℙ^J_R ⤏ ℙ^I_R`.
+* {forward}`AlgebraicGeometry.Proj.formsDomain` of $`F`: the open $`D_+(F) = \bigcup_i D_+(F_i)`,
+  the complement of the common zero locus of the forms.
+* {forward}`AlgebraicGeometry.Proj.homOfForms` of $`F`: the morphism
+  $`D_+(F) \longrightarrow \mathbb{P}^I_R` given by the sections $`F_i` of $`\mathcal{O}(a)`.
+* {forward}`AlgebraicGeometry.Proj.rationalMapOfForms` of $`F`: the rational map
+  $`[F] : \mathbb{P}^J_R \dashrightarrow \mathbb{P}^I_R`.
 
 ## Main results
 
-* `AlgebraicGeometry.Proj.homOfForms_appLE_awayXRatio`: `homOfForms F` pulls `Xⱼ / Xᵢ` back to
-  `Fⱼ / Fᵢ` on `D₊(Fᵢ)`.
-* `AlgebraicGeometry.Proj.rationalMapOfForms_toPartialMap_restrict_hom`: on a reduced `ℙ^J_R`,
-  `[F]` restricted to `D₊(F)` is `homOfForms F`.
-* `AlgebraicGeometry.Proj.rationalMapOfForms_eq_of_mul_eq_mul`: proportional families of forms
-  define the same rational map.
-* `AlgebraicGeometry.Proj.rationalMapOfForms_mul` and `AlgebraicGeometry.Proj.rationalMapOfForms_X`:
-  `[h F] = [F]` and `[x_0 : ⋯ : x_d] = id`.
+* {forward}`AlgebraicGeometry.Proj.homOfForms_appLE_awayXRatio`:
+  {forward}`AlgebraicGeometry.Proj.homOfForms` of $`F` pulls $`X_j / X_i` back to $`F_j / F_i` on
+  $`D_+(F_i)`.
+* {forward}`AlgebraicGeometry.Proj.rationalMapOfForms_toPartialMap_restrict_hom`: on a reduced
+  $`\mathbb{P}^J_R`, $`[F]` restricted to $`D_+(F)` is {forward}`AlgebraicGeometry.Proj.homOfForms`
+  of $`F`.
+* {forward}`AlgebraicGeometry.Proj.rationalMapOfForms_eq_of_mul_eq_mul`: proportional families of
+  forms define the same rational map.
+* {forward}`AlgebraicGeometry.Proj.rationalMapOfForms_mul` and
+  {forward}`AlgebraicGeometry.Proj.rationalMapOfForms_X`: $`[h F] = [F]` and
+  $`[x_0 : \cdots : x_d] = id`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, Chapter II, Theorem 7.1 and Example 7.1.1.
+* R. Hartshorne, _Algebraic Geometry_, Chapter II, Theorem 7.1 and Example 7.1.1.
 * [Stacks, Lemma 27.13.1](https://stacks.math.columbia.edu/tag/01NE).
 * J. H. Silverman, *Dynamical degree, arithmetic entropy, and canonical heights for dominant
   rational self-maps of projective space*, Ergodic Theory Dynam. Systems 34 (2014), §1, for
@@ -76,15 +84,15 @@ section Forms
 
 variable {a : ℕ} (F : I → MvPolynomial.homogeneousSubmodule J R a)
 
-/-- The open `D₊(F) = ⋃ᵢ D₊(Fᵢ)` of polynomial projective space on which a family of forms does
-not vanish simultaneously. -/
+/-- The open $`D_+(F) = \bigcup_i D_+(F_i)` of polynomial projective space on which a family of
+forms does not vanish simultaneously. -/
 def formsDomain (F : I → MvPolynomial.homogeneousSubmodule J R a) : (Proj 𝒜).Opens :=
   ⨆ i, basicOpen 𝒜 (F i : MvPolynomial J R)
 
 theorem formsDomain_def : formsDomain F = ⨆ i, basicOpen 𝒜 (F i : MvPolynomial J R) := (rfl)
 
-/-- `D₊(F)` is the complement of the common zero locus of the forms: a point lies in it exactly
-when some `Fᵢ` is not in its homogeneous prime. -/
+/-- $`D_+(F)` is the complement of the common zero locus of the forms: a point lies in it exactly
+when some $`F_i` is not in its homogeneous prime. -/
 @[simp]
 theorem mem_formsDomain_iff (x : Proj 𝒜) :
     x ∈ formsDomain F ↔ ∃ i, (F i : MvPolynomial J R) ∉ x.asHomogeneousIdeal := by
@@ -93,39 +101,42 @@ theorem mem_formsDomain_iff (x : Proj 𝒜) :
 theorem basicOpen_le_formsDomain (i : I) : basicOpen 𝒜 (F i : MvPolynomial J R) ≤ formsDomain F :=
   le_iSup (fun i ↦ basicOpen 𝒜 (F i : MvPolynomial J R)) i
 
-/-- If some form `Fᵢ` over a domain is nonzero, `D₊(F)` is dense. -/
+/-- If some form $`F_i` over a domain is nonzero, $`D_+(F)` is dense. -/
 theorem dense_formsDomain [IsDomain R] (hF : F ≠ 0) : Dense (formsDomain F : Set (Proj 𝒜)) := by
   obtain ⟨i, hi⟩ : ∃ i, F i ≠ 0 := Function.ne_iff.mp hF
   exact (dense_basicOpen_of_isDomain 𝒜 fun h ↦ hi (Subtype.ext h)).mono
     (basicOpen_le_formsDomain F i)
 
-/-- Multiplying the forms by a common form `h` cuts `D₊(F)` down to `D₊(h) ∩ D₊(F)`. -/
+/-- Multiplying the forms by a common form {lean}`h` cuts $`D_+(F)` down to $`D_+(h) \cap D_+(F)`.
+-/
 theorem formsDomain_mul {b : ℕ} (h : MvPolynomial.homogeneousSubmodule J R b) :
     formsDomain (fun i ↦ (⟨h * F i, SetLike.mul_mem_graded h.property (F i).property⟩ :
       MvPolynomial.homogeneousSubmodule J R (b + a))) =
       basicOpen 𝒜 (h : MvPolynomial J R) ⊓ formsDomain F := by
   simp only [formsDomain_def, basicOpen_mul, inf_iSup_eq]
 
-/-- The coordinates `Xᵢ` do not vanish simultaneously: their domain is all of `ℙ^I_R`. -/
+/-- The coordinates $`X_i` do not vanish simultaneously: their domain is all of $`\mathbb{P}^I_R`.
+-/
 @[simp]
 theorem formsDomain_X :
     formsDomain (fun i : I ↦ (⟨MvPolynomial.X i, MvPolynomial.X_mem_homogeneousSubmodule i⟩ :
       MvPolynomial.homogeneousSubmodule I R 1)) = ⊤ :=
   iSup_basicOpen_X_eq_top R I
 
-/-- The domain of the coordinates `Xᵢ` is dense. -/
+/-- The domain of the coordinates $`X_i` is dense. -/
 theorem dense_formsDomain_X :
     Dense (formsDomain (fun i : I ↦ (⟨MvPolynomial.X i,
       MvPolynomial.X_mem_homogeneousSubmodule i⟩ : MvPolynomial.homogeneousSubmodule I R 1)) :
         Set (Proj ℬ)) := by
   simp only [formsDomain_X, TopologicalSpace.Opens.coe_top, dense_univ]
 
-/-- The opens `D₊(Fᵢ)` cover `D₊(F)`. -/
+/-- The opens $`D_+(F_i)` cover $`D_+(F)`. -/
 theorem iSup_formsDomain_ι_preimage_basicOpen_eq_top :
     ⨆ i, (formsDomain F).ι ⁻¹ᵁ basicOpen 𝒜 (F i : MvPolynomial J R) = ⊤ := by
   rw [← Scheme.Hom.preimage_iSup, ← formsDomain_def, Scheme.Opens.ι_preimage_self]
 
-/-- The sections `Fᵢ` of `𝒪(a)` generate the pullback of `𝒪(a)` to `D₊(F)`. -/
+/-- The sections $`F_i` of $`\mathcal{O}(a)` generate the pullback of $`\mathcal{O}(a)` to
+$`D_+(F)`. -/
 theorem iSup_nonvanishingLocus_pullbackSectionsLE_toTwistingSheaf_eq_top :
     ⨆ i, ((Scheme.Modules.pullback (formsDomain F).ι).obj
         (twistingSheaf 𝒜 a)).nonvanishingLocus
@@ -136,8 +147,9 @@ theorem iSup_nonvanishingLocus_pullbackSectionsLE_toTwistingSheaf_eq_top :
       MvPolynomial.X_mem_homogeneousSubmodule (iSup_basicOpen_X_eq_top R J)]
   exact iSup_formsDomain_ι_preimage_basicOpen_eq_top F
 
-/-- The morphism `D₊(F) ⟶ ℙ^I_R` defined by forms `Fᵢ` of a common degree `a`: the projective
-map of the sections `Fᵢ` of `𝒪(a)`, which generate it on `D₊(F)`. -/
+/-- The morphism $`D_+(F) \longrightarrow \mathbb{P}^I_R` defined by forms $`F_i` of a common degree
+{lean}`a`: the projective map of the sections $`F_i` of $`\mathcal{O}(a)`, which generate it on
+$`D_+(F)`. -/
 def homOfForms (F : I → MvPolynomial.homogeneousSubmodule J R a) :
     (formsDomain F).toScheme ⟶ Proj ℬ :=
   InvertibleSheaf.projectiveMap
@@ -163,7 +175,7 @@ theorem homOfForms_toSpecCoeff :
     homOfForms F ≫ toSpecCoeff ℬ = (formsDomain F).ι ≫ toSpecCoeff 𝒜 :=
   InvertibleSheaf.projectiveMap_appTop_toSpecCoeff _ _ _ _
 
-/-- The morphism defined by forms pulls the coordinate open `D₊(Xⱼ)` back to `D₊(Fⱼ)`. -/
+/-- The morphism defined by forms pulls the coordinate open $`D_+(X_j)` back to $`D_+(F_j)`. -/
 @[simp]
 theorem homOfForms_preimage_basicOpen (j : I) :
     homOfForms F ⁻¹ᵁ basicOpen ℬ (MvPolynomial.X j) =
@@ -174,8 +186,8 @@ theorem homOfForms_preimage_basicOpen (j : I) :
     (congrArg _ (twistingSheaf.nonvanishingLocus_toTwistingSheaf MvPolynomial.X
       MvPolynomial.X_mem_homogeneousSubmodule (iSup_basicOpen_X_eq_top R J) a (F j)))
 
-/-- **The morphism defined by forms in a chart**: on (an open of) `D₊(Fᵢ)`, `homOfForms F` pulls
-the coordinate ratio `Xⱼ / Xᵢ` back to `Fⱼ / Fᵢ`. -/
+/-- *The morphism defined by forms in a chart*: on (an open of) $`D_+(F_i)`, {lean}`homOfForms F`
+pulls the coordinate ratio $`X_j / X_i` back to $`F_j / F_i`. -/
 theorem homOfForms_appLE_awayXRatio (i j : I) {V : (formsDomain F).toScheme.Opens}
     (hV : V ≤ (formsDomain F).ι ⁻¹ᵁ basicOpen 𝒜 (F i : MvPolynomial J R)) :
     (homOfForms F).appLE (basicOpen ℬ (MvPolynomial.X i)) V
@@ -211,7 +223,7 @@ theorem homOfForms_appLE_awayXRatio (i j : I) {V : (formsDomain F).toScheme.Open
   -- `map_smulₛₗ` writes the scalar with `CommRingCat.Hom.hom` rather than `ConcreteCategory.hom`.
   rfl
 
-/-- Two morphisms to `ℙ^I_R` agree if they agree over the coefficient ring and on every
+/-- Two morphisms to $`\mathbb{P}^I_R` agree if they agree over the coefficient ring and on every
 coordinate ratio on a cover by opens mapping into the corresponding standard charts. -/
 private theorem ext_of_appLE_awayXRatio {Z : Scheme.{u}} (f g : Z ⟶ Proj ℬ)
     (hbase : f ≫ toSpecCoeff ℬ = g ≫ toSpecCoeff ℬ)
@@ -229,7 +241,8 @@ private theorem ext_of_appLE_awayXRatio {Z : Scheme.{u}} (f g : Z ⟶ Proj ℬ)
     (fun i ↦ TauCeti.MvPolynomial.adjoin_range_awayXRatio i)
     (fun i ↦ Set.eqOn_range.mpr (funext (h i)))
 
-/-- The coordinates `Xᵢ` define the inclusion of `D₊(X) = ℙ^I_R` into `ℙ^I_R`. -/
+/-- The coordinates $`X_i` define the inclusion of $`D_+(X) = \mathbb{P}^I_R` into
+$`\mathbb{P}^I_R`. -/
 @[simp]
 theorem homOfForms_X :
     homOfForms (fun i : I ↦ (⟨MvPolynomial.X i, MvPolynomial.X_mem_homogeneousSubmodule i⟩ :
@@ -243,8 +256,8 @@ section Comparison
 
 variable {b : ℕ} (G : I → MvPolynomial.homogeneousSubmodule J R b)
 
-/-- If `Fᵢ Gⱼ = Fⱼ Gᵢ` for all `i, j`, every point of `D₊(F) ∩ D₊(G)` lies in some
-`D₊(Fₖ) ∩ D₊(Gₖ)`. -/
+/-- If $`F_i G_j = F_j G_i` for all $`i, j`, every point of $`D_+(F) \cap D_+(G)` lies in some
+$`D_+(F_k) \cap D_+(G_k)`. -/
 private theorem exists_mem_basicOpen_inf_basicOpen
     (hFG : ∀ i j, (F i : MvPolynomial J R) * G j = F j * G i) {x : Proj 𝒜}
     (hx : x ∈ formsDomain F ⊓ formsDomain G) :
@@ -256,8 +269,8 @@ private theorem exists_mem_basicOpen_inf_basicOpen
   rw [hFG] at hik
   exact ⟨k, fun h ↦ hik (Ideal.mul_mem_right _ _ h), hk⟩
 
-/-- On an open `W ⊆ D₊(F)`, the restriction of `homOfForms F` pulls `Xⱼ / Xᵢ` back to
-`Fⱼ / Fᵢ` on (an open of) `D₊(Fᵢ)`. -/
+/-- On an open $`W \subseteq D_+(F)`, the restriction of {lean}`homOfForms F` pulls $`X_j / X_i`
+back to $`F_j / F_i` on (an open of) $`D_+(F_i)`. -/
 private theorem homOfLE_homOfForms_appLE_awayXRatio {W : (Proj 𝒜).Opens}
     (hW : W ≤ formsDomain F) (i j : I) {V : W.toScheme.Opens}
     (hV : V ≤ W.ι ⁻¹ᵁ basicOpen 𝒜 (F i : MvPolynomial J R))
@@ -275,8 +288,8 @@ private theorem homOfLE_homOfForms_appLE_awayXRatio {W : (Proj 𝒜).Opens}
     Scheme.Hom.appLE_comp_appLE]
   simp only [Scheme.homOfLE_ι]
 
-/-- **Proportional forms define the same morphism**: if `Fᵢ Gⱼ = Fⱼ Gᵢ` for all `i, j`, the
-morphisms defined by `F` and by `G` agree on `D₊(F) ∩ D₊(G)`. -/
+/-- *Proportional forms define the same morphism*: if $`F_i G_j = F_j G_i` for all $`i, j`, the
+morphisms defined by {lean}`F` and by {lean}`G` agree on $`D_+(F) \cap D_+(G)`. -/
 theorem homOfLE_homOfForms_eq_homOfLE_homOfForms
     (hFG : ∀ i j, (F i : MvPolynomial J R) * G j = F j * G i) :
     (Proj 𝒜).homOfLE (inf_le_left : formsDomain F ⊓ formsDomain G ≤ _) ≫ homOfForms F =
@@ -313,8 +326,8 @@ section RationalMap
 
 variable {a : ℕ} (F : I → MvPolynomial.homogeneousSubmodule J R a)
 
-/-- If `D₊(F)` is dense, the morphism `D₊(F) ⟶ ℙ^I_R` defined by the forms `F` is the rational
-map `[F] : ℙ^J_R ⤏ ℙ^I_R`. -/
+/-- If $`D_+(F)` is dense, the morphism $`D_+(F) \longrightarrow \mathbb{P}^I_R` defined by the
+forms {lean}`F` is the rational map $`[F] : \mathbb{P}^J_R \dashrightarrow \mathbb{P}^I_R`. -/
 def rationalMapOfForms (F : I → MvPolynomial.homogeneousSubmodule J R a)
     (hF : Dense (formsDomain F : Set (Proj 𝒜))) : Proj 𝒜 ⤏ Proj ℬ :=
   Scheme.PartialMap.toRationalMap ⟨formsDomain F, hF, homOfForms F⟩
@@ -323,14 +336,15 @@ theorem rationalMapOfForms_def (hF : Dense (formsDomain F : Set (Proj 𝒜))) :
     rationalMapOfForms F hF =
       Scheme.PartialMap.toRationalMap ⟨formsDomain F, hF, homOfForms F⟩ := (rfl)
 
-/-- The rational map `[F]` is defined on `D₊(F)`. -/
+/-- The rational map $`[F]` is defined on $`D_+(F)`. -/
 theorem formsDomain_le_domain_rationalMapOfForms (hF : Dense (formsDomain F : Set (Proj 𝒜))) :
     formsDomain F ≤ (rationalMapOfForms F hF).domain :=
   Scheme.PartialMap.le_domain_toRationalMap
     (⟨formsDomain F, hF, homOfForms F⟩ : Scheme.PartialMap _ _)
 
-/-- **`[F]` is `homOfForms F` on `D₊(F)`**: when `ℙ^J_R` is reduced, the canonical
-representative of `[F]` on its domain of definition, restricted to `D₊(F)`, is `homOfForms F`. -/
+/-- *$`[F]` is {lean}`homOfForms F` on $`D_+(F)`*: when $`\mathbb{P}^J_R` is reduced, the canonical
+representative of $`[F]` on its domain of definition, restricted to $`D_+(F)`, is
+{lean}`homOfForms F`. -/
 theorem rationalMapOfForms_toPartialMap_restrict_hom [IsReduced (Proj 𝒜)]
     (hF : Dense (formsDomain F : Set (Proj 𝒜))) :
     ((rationalMapOfForms F hF).toPartialMap.restrict (formsDomain F) hF
@@ -338,7 +352,7 @@ theorem rationalMapOfForms_toPartialMap_restrict_hom [IsReduced (Proj 𝒜)]
   Scheme.PartialMap.toPartialMap_toRationalMap_restrict
     (⟨formsDomain F, hF, homOfForms F⟩ : Scheme.PartialMap _ _)
 
-/-- The rational map `[F]` lies over the coefficient ring. -/
+/-- The rational map $`[F]` lies over the coefficient ring. -/
 instance isOver_rationalMapOfForms (hF : Dense (formsDomain F : Set (Proj 𝒜))) :
     (rationalMapOfForms F hF).IsOver (Proj 𝒜 ↘ Spec (.of R)) (Proj ℬ ↘ Spec (.of R)) :=
   have : Scheme.PartialMap.IsOver ⟨formsDomain F, hF, homOfForms F⟩
@@ -350,8 +364,8 @@ section Comparison
 
 variable {b : ℕ} (G : I → MvPolynomial.homogeneousSubmodule J R b)
 
-/-- **Proportional forms define the same rational map**: if `Fᵢ Gⱼ = Fⱼ Gᵢ` for all `i, j`, then
-`[F] = [G]`. -/
+/-- *Proportional forms define the same rational map*: if $`F_i G_j = F_j G_i` for all $`i, j`, then
+$`[F] = [G]`. -/
 theorem rationalMapOfForms_eq_of_mul_eq_mul (hF : Dense (formsDomain F : Set (Proj 𝒜)))
     (hG : Dense (formsDomain G : Set (Proj 𝒜)))
     (hFG : ∀ i j, (F i : MvPolynomial J R) * G j = F j * G i) :
@@ -359,7 +373,7 @@ theorem rationalMapOfForms_eq_of_mul_eq_mul (hF : Dense (formsDomain F : Set (Pr
   Scheme.PartialMap.toRationalMap_eq_iff.mpr ⟨_, hF.inter_of_isOpen_left hG (formsDomain F).isOpen,
     inf_le_left, inf_le_right, homOfLE_homOfForms_eq_homOfLE_homOfForms F G hFG⟩
 
-/-- **A common factor cancels**: `[h F] = [F]` for a form `h`. -/
+/-- *A common factor cancels*: $`[h F] = [F]` for a form {lean}`h`. -/
 theorem rationalMapOfForms_mul (h : MvPolynomial.homogeneousSubmodule J R b)
     (hhF : Dense (formsDomain (fun i ↦
       (⟨h * F i, SetLike.mul_mem_graded h.property (F i).property⟩ :
@@ -370,7 +384,7 @@ theorem rationalMapOfForms_mul (h : MvPolynomial.homogeneousSubmodule J R b)
 
 end Comparison
 
-/-- **The coordinates define the identity**: `[x_0 : ⋯ : x_d] = id`. -/
+/-- *The coordinates define the identity*: $`[x_0 : \cdots : x_d] = id`. -/
 @[simp]
 theorem rationalMapOfForms_X
     (h : Dense (formsDomain (fun i : I ↦ (⟨MvPolynomial.X i,

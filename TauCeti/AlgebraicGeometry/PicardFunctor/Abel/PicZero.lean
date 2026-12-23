@@ -9,47 +9,60 @@ public import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Degree.EulerChar
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Abel.Degree
 public import TauCeti.AlgebraicGeometry.PicardFunctor.PicZero.Basic
 import TauCeti.AlgebraicGeometry.Pullback.FieldValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Abel–Jacobi maps land in `Pic⁰`
+# The Abel–Jacobi maps land in $`\operatorname{Pic}^0`
 
-Let `f : X ⟶ S` be a smooth proper morphism of relative dimension one with geometrically
-connected fibres. A relative effective Cartier divisor `D` on `X_T = T ×_S X` restricts, over a
-point `ξ : Spec Ω ⟶ T` with values in a field, to an effective Cartier divisor `D_ξ` on the fibre,
-which is a connected smooth proper curve over `Ω`; the line bundle `𝒪(D)` restricts to `𝒪(D_ξ)`,
-whose degree is the rank of `D_ξ` over `Ω`
-(`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_of_smooth`).
-Since the rank of `D` is preserved by base change, the fibre degree of the Abel map `D ↦ 𝒪(D)` at
-`ξ` is the rank of `D` at the image of `ξ` (`relativePicardFiberDegree_abelMap_app`), and it is `d`
-for a divisor in `Div^d_{X/S}`.
+Let $`f : X \longrightarrow S` be a smooth proper morphism of relative dimension one with
+geometrically connected fibres. A relative effective Cartier divisor $`D` on $`X_T = T \times_S X`
+restricts, over a point $`\xi : \operatorname{Spec} \Omega \longrightarrow T` with values in a
+field, to an effective Cartier divisor $`D_{\xi}` on the fibre, which is a connected smooth proper
+curve over $`\Omega`; the line bundle $`\mathcal{O}(D)` restricts to $`\mathcal{O}(D_{\xi})`, whose
+degree is the rank of $`D_{\xi}` over $`\Omega`
+({name (full := AlgebraicGeometry.Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_of_smooth)}`Scheme.IdealSheafData.IsEffectiveCartier.eulerDegree_inv_mk_toInvertibleSheaf_of_smooth`).
+Since the rank of $`D` is preserved by base change, the fibre degree of the Abel map
+$`D \mapsto \mathcal{O}(D)` at $`\xi` is the rank of $`D` at the image of $`\xi`
+({forward (full := TauCeti.AlgebraicGeometry.relativePicardFiberDegree_abelMap_app)}`relativePicardFiberDegree_abelMap_app`),
+and it is $`d` for a divisor in $`\operatorname{Div}^d_{X/S}`.
 
-Consequently, for a section `x₀`, the Abel–Jacobi map of degree `d`, `D ↦ 𝒪(D - d • x₀_T)`, takes
-values in the degree-zero Picard functor `Pic⁰_{X/S}`: both `D` and `d • x₀_T` have degree `d` on
-every fibre. This gives the normalized Abel maps `Div^d_{X/S} ⟶ Pic⁰_{X/S}`
-(`abelJacobiMapOfDegreeToPicZero`) and, in degree one, the Abel–Jacobi map `x ↦ 𝒪(Γₓ - x₀_T)`
-from the functor of points of `X` to `Pic⁰_{X/S}` (`abelJacobiMapToPicZero`), on functors of
-points. Representability of `Pic⁰_{X/S}` is not treated here.
+Consequently, for a section $`x_0`, the Abel–Jacobi map of degree $`d`,
+$`D \mapsto \mathcal{O}(D - d \cdot {x_0}_T)`, takes values in the degree-zero Picard functor
+$`\operatorname{Pic}^0_{X/S}`: both $`D` and $`d \cdot {x_0}_T` have degree $`d` on every fibre.
+This gives the normalized Abel maps
+$`\operatorname{Div}^d_{X/S} \longrightarrow \operatorname{Pic}^0_{X/S}`
+({forward (full := TauCeti.AlgebraicGeometry.abelJacobiMapOfDegreeToPicZero)}`abelJacobiMapOfDegreeToPicZero`)
+and, in degree one, the Abel–Jacobi map $`x \mapsto \mathcal{O}(\Gamma_x - {x_0}_T)` from the
+functor of points of $`X` to $`\operatorname{Pic}^0_{X/S}`
+({forward (full := TauCeti.AlgebraicGeometry.abelJacobiMapToPicZero)}`abelJacobiMapToPicZero`), on
+functors of points. Representability of $`\operatorname{Pic}^0_{X/S}` is not treated here.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.relativePicardFiberDegree_abelMap_app`: the fibre degree of `𝒪(D)` is
-  the rank of `D`;
-* `TauCeti.AlgebraicGeometry.abelJacobiMapOfDegree_app_mem_relativePicardDegreeZeroSubfunctor_obj`:
-  `𝒪(D - d • x₀_T)` has degree zero on every fibre;
-* `TauCeti.AlgebraicGeometry.abelJacobiMapOfDegreeToPicZero`: the Abel–Jacobi map of degree `d`
-  as a natural transformation `Div^d_{X/S} ⟶ Pic⁰_{X/S}` into the degree-zero subfunctor;
-* `TauCeti.AlgebraicGeometry.abelJacobiMapToPicZero`: the Abel–Jacobi map
-  `Hom_S(-, X) ⟶ Pic⁰_{X/S}`;
-* `TauCeti.AlgebraicGeometry.abelJacobiMapToDegreeZero`: the map into the degree-zero
-  relative Picard groups, with base-point law `abelJacobiMapToDegreeZero_app_basePoint`
-  and restriction law `map_abelJacobiMapToDegreeZero`.
+* {forward}`TauCeti.AlgebraicGeometry.relativePicardFiberDegree_abelMap_app`: the fibre degree of
+  $`\mathcal{O}(D)` is the rank of $`D`;
+* {forward}`TauCeti.AlgebraicGeometry.abelJacobiMapOfDegree_app_mem_relativePicardDegreeZeroSubfunctor_obj`:
+  $`\mathcal{O}(D - d \cdot {x_0}_T)` has degree zero on every fibre;
+* {forward}`TauCeti.AlgebraicGeometry.abelJacobiMapOfDegreeToPicZero`: the Abel–Jacobi map of degree
+  $`d` as a natural transformation
+  $`\operatorname{Div}^d_{X/S} \longrightarrow \operatorname{Pic}^0_{X/S}` into the degree-zero
+  subfunctor;
+* {forward}`TauCeti.AlgebraicGeometry.abelJacobiMapToPicZero`: the Abel–Jacobi map
+  $`\operatorname{Hom}_S(-, X) \longrightarrow \operatorname{Pic}^0_{X/S}`;
+* {forward}`TauCeti.AlgebraicGeometry.abelJacobiMapToDegreeZero`: the map into the degree-zero
+  relative Picard groups, with base-point law
+  {forward (full := TauCeti.AlgebraicGeometry.abelJacobiMapToDegreeZero_app_basePoint)}`abelJacobiMapToDegreeZero_app_basePoint`
+  and restriction law
+  {forward (full := TauCeti.AlgebraicGeometry.map_abelJacobiMapToDegreeZero)}`map_abelJacobiMapToDegreeZero`.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
-  Explained*, Section 9.3 (the Abel maps) and Section 9.5 (`Pic⁰`).
-* J. S. Milne, *Jacobian varieties*, in *Arithmetic Geometry* (G. Cornell, J. H. Silverman,
-  eds.), Springer, 1986, Sections 2 and 5 (the maps `D ↦ 𝒪(D - d P)` into the Jacobian).
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+  Explained*, Section 9.3 (the Abel maps) and Section 9.5 ($`\operatorname{Pic}^0`).
+* J. S. Milne, _Jacobian varieties_, in _Arithmetic Geometry_ (G. Cornell, J. H. Silverman, eds.),
+  Springer, 1986, Sections 2 and 5 (the maps $`D \mapsto \mathcal{O}(D - d P)` into the Jacobian).
 -/
 
 public section
@@ -68,9 +81,11 @@ variable {S X : Scheme.{u}} (f : X ⟶ S) [IsProper f] [SmoothOfRelativeDimensio
   [GeometricallyConnected f]
 
 open scoped FieldValuedPullback in
-/-- **The fibre degree of the Abel map is the degree of the divisor.** For a relative effective
-Cartier divisor `D` on `X_T` and a point `ξ : Spec Ω ⟶ T` with values in a field, the line bundle
-`𝒪(D)` has degree on the fibre over `ξ` equal to the rank of `D` over `T` at the image of `ξ`. -/
+/-- *The fibre degree of the Abel map is the degree of the divisor.* For a relative effective
+Cartier divisor {lean}`D` on $`X_T` and a point
+$`\xi : \operatorname{Spec} \Omega \longrightarrow T` with values in a field, the line bundle
+$`\mathcal{O}(D)` has degree on the fibre over {lean}`ξ` equal to the rank of {lean}`D` over
+{lean}`T` at the image of {lean}`ξ`. -/
 theorem relativePicardFiberDegree_abelMap_app {T : (Over S)ᵒᵖ} {Ω : Type u} [Field Ω]
     (ξ : Spec (.of Ω) ⟶ T.unop.left) (D : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T)
     (x : Spec (.of Ω)) :
@@ -101,8 +116,8 @@ theorem relativePicardFiberDegree_abelMap_app {T : (Over S)ᵒᵖ} {Ω : Type u}
     _ hD'.isEffectiveCartier x]
   exact congrArg _ (D.val.finrank_comap_of_isPullback _ g _ ξ hpb x)
 
-/-- A relative effective Cartier divisor of degree `d` has fibre degree `d` under the Abel map:
-`𝒪(D)` has degree `d` on every fibre. -/
+/-- A relative effective Cartier divisor of degree {lean}`d` has fibre degree {lean}`d` under the
+Abel map: $`\mathcal{O}(D)` has degree {lean}`d` on every fibre. -/
 theorem relativePicardFiberDegree_abelMap_app_of_mem {d : ℕ} {T : (Over S)ᵒᵖ} {Ω : Type u}
     [Field Ω] (ξ : Spec (.of Ω) ⟶ T.unop.left)
     {D : (relativeEffectiveCartierSubfunctor f).toFunctor.obj T}
@@ -115,8 +130,9 @@ theorem relativePicardFiberDegree_abelMap_app_of_mem {d : ℕ} {T : (Over S)ᵒ�
 
 variable {x₀ : S ⟶ X} (hx₀ : x₀ ≫ f = 𝟙 S)
 
-/-- **The Abel–Jacobi map of degree `d` takes values in `Pic⁰`**: for a divisor `D` of degree `d`,
-the class of `𝒪(D - d • x₀_T)` has degree zero on every geometric fibre. -/
+/-- *The Abel–Jacobi map of degree {lean}`d` takes values in $`\operatorname{Pic}^0`*: for a divisor
+{lean}`D` of degree {lean}`d`, the class of $`\mathcal{O}(D - d \cdot {x_0}_T)` has degree zero on
+every geometric fibre. -/
 theorem abelJacobiMapOfDegree_app_mem_relativePicardDegreeZeroSubfunctor_obj (d : ℕ)
     {T : (Over S)ᵒᵖ} (D : (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.obj T) :
     (abelJacobiMapOfDegree f hx₀ d).app T (ULift.up D) ∈
@@ -135,25 +151,27 @@ theorem abelJacobiMapOfDegree_app_mem_relativePicardDegreeZeroSubfunctor_obj (d 
     (graphDivisor_basePoint_pow_mem_relativeEffectiveCartierDegreeSubfunctor_obj f hx₀ d T)
   omega
 
-/-- The image of the Abel–Jacobi map of degree `d` lies in the degree-zero subfunctor
-`Pic⁰_{X/S}` of the relative Picard presheaf. -/
+/-- The image of the Abel–Jacobi map of degree {lean}`d` lies in the degree-zero subfunctor
+$`\operatorname{Pic}^0_{X/S}` of the relative Picard presheaf. -/
 theorem range_abelJacobiMapOfDegree_le (d : ℕ) :
     Subfunctor.range (abelJacobiMapOfDegree f hx₀ d) ≤ relativePicardDegreeZeroSubfunctor f := by
   rintro T _ ⟨⟨D⟩, rfl⟩
   exact abelJacobiMapOfDegree_app_mem_relativePicardDegreeZeroSubfunctor_obj f hx₀ d D
 
-/-- **The Abel–Jacobi map of degree `d` into `Pic⁰_{X/S}`**: the natural transformation from the
-functor `Div^d_{X/S}` of relative effective Cartier divisors of degree `d` to the subfunctor
-`Pic⁰_{X/S}` of classes of degree zero on every geometric fibre, sending `D` to the class of
-`𝒪(D - d • x₀_T)`. Followed by the inclusion of `Pic⁰_{X/S}` it is `abelJacobiMapOfDegree`
-(`abelJacobiMapOfDegreeToPicZero_ι`). -/
+/-- *The Abel–Jacobi map of degree {lean}`d` into $`\operatorname{Pic}^0_{X/S}`*: the natural
+transformation from the functor $`\operatorname{Div}^d_{X/S}` of relative effective Cartier divisors
+of degree {lean}`d` to the subfunctor $`\operatorname{Pic}^0_{X/S}` of classes of degree zero on
+every geometric fibre, sending $`D` to the class of $`\mathcal{O}(D - d \cdot {x_0}_T)`. Followed by
+the inclusion of $`\operatorname{Pic}^0_{X/S}` it is {name}`abelJacobiMapOfDegree`
+({forward}`abelJacobiMapOfDegreeToPicZero_ι`). -/
 def abelJacobiMapOfDegreeToPicZero (d : ℕ) :
     (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor ⋙ uliftFunctor.{u + 1} ⟶
       (relativePicardDegreeZeroSubfunctor f).toFunctor :=
   Subfunctor.lift _ (range_abelJacobiMapOfDegree_le f hx₀ d)
 
-/-- The Abel–Jacobi map of degree `d` into `Pic⁰_{X/S}`, followed by the inclusion of
-`Pic⁰_{X/S}` into the relative Picard presheaf, is the Abel–Jacobi map of degree `d`. -/
+/-- The Abel–Jacobi map of degree {lean}`d` into $`\operatorname{Pic}^0_{X/S}`, followed by the
+inclusion of $`\operatorname{Pic}^0_{X/S}` into the relative Picard presheaf, is the Abel–Jacobi map
+of degree {lean}`d`. -/
 @[reassoc (attr := simp)]
 theorem abelJacobiMapOfDegreeToPicZero_ι (d : ℕ) :
     abelJacobiMapOfDegreeToPicZero f hx₀ d ≫ (relativePicardDegreeZeroSubfunctor f).ι =
@@ -162,8 +180,8 @@ theorem abelJacobiMapOfDegreeToPicZero_ι (d : ℕ) :
 
 -- The source and target are spelled out in simp-normal form, as for
 -- `graphDivisorDegreeOne_app_apply_val`.
-/-- The class underlying the degree-`d` Abel–Jacobi map into `Pic⁰` is its value in the relative
-Picard presheaf. -/
+/-- The class underlying the degree-{lean}`d` Abel–Jacobi map into $`\operatorname{Pic}^0` is its
+value in the relative Picard presheaf. -/
 @[simp]
 lemma abelJacobiMapOfDegreeToPicZero_app_apply_val (d : ℕ) {T : (Over S)ᵒᵖ}
     (D : ((relativeEffectiveCartierDegreeSubfunctor f d).toFunctor ⋙
@@ -182,7 +200,7 @@ lemma abelJacobiMapOfDegreeToPicZero_app_apply_val (d : ℕ) {T : (Over S)ᵒᵖ
   exact h
 
 /-- The group-valued normalized class has the same underlying Picard class as the
-degree-`d` Abel–Jacobi map. -/
+degree-{lean}`d` Abel–Jacobi map. -/
 lemma relativePicardDegreeZeroFunctorι_app_abelJacobiMapOfDegreeToPicZero
     (d : ℕ) {T : (Over S)ᵒᵖ}
     (D : (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.obj T) :
@@ -194,26 +212,28 @@ lemma relativePicardDegreeZeroFunctorι_app_abelJacobiMapOfDegreeToPicZero
     relativePicardDegreeZeroFunctorι_app_mk]
   exact abelJacobiMapOfDegreeToPicZero_app_apply_val f hx₀ d (ULift.up D)
 
-/-- **The Abel–Jacobi map into `Pic⁰_{X/S}`**: the natural transformation from the functor of
-points `T ↦ Hom_S(T, X)` to the subfunctor `Pic⁰_{X/S}` of classes of degree zero on every
-geometric fibre, sending a `T`-point `x` to the class of `𝒪(Γₓ - x₀_T)`. Followed by the inclusion
-of `Pic⁰_{X/S}` it is `abelJacobiMap` (`abelJacobiMapToPicZero_ι`). -/
+/-- *The Abel–Jacobi map into $`\operatorname{Pic}^0_{X/S}`*: the natural transformation from the
+functor of points $`T \mapsto \operatorname{Hom}_S(T, X)` to the subfunctor
+$`\operatorname{Pic}^0_{X/S}` of classes of degree zero on every geometric fibre, sending a
+$`T`-point $`x` to the class of $`\mathcal{O}(\Gamma_x - {x_0}_T)`. Followed by the inclusion of
+$`\operatorname{Pic}^0_{X/S}` it is {name}`abelJacobiMap` ({forward}`abelJacobiMapToPicZero_ι`). -/
 def abelJacobiMapToPicZero :
     yoneda.obj (Over.mk f) ⋙ uliftFunctor.{u + 1} ⟶
       (relativePicardDegreeZeroSubfunctor f).toFunctor :=
   Functor.whiskerRight (graphDivisorDegreeOne f) uliftFunctor.{u + 1} ≫
     abelJacobiMapOfDegreeToPicZero f hx₀ 1
 
-/-- The Abel–Jacobi map into `Pic⁰` is the degree-one normalized Abel map applied to the graph
-divisor of a point. -/
+/-- The Abel–Jacobi map into $`\operatorname{Pic}^0` is the degree-one normalized Abel map applied
+to the graph divisor of a point. -/
 theorem abelJacobiMapToPicZero_eq :
     abelJacobiMapToPicZero f hx₀ =
       Functor.whiskerRight (graphDivisorDegreeOne f) uliftFunctor.{u + 1} ≫
         abelJacobiMapOfDegreeToPicZero f hx₀ 1 := by
   rw [abelJacobiMapToPicZero]
 
-/-- The Abel–Jacobi map into `Pic⁰_{X/S}`, followed by the inclusion of `Pic⁰_{X/S}` into the
-relative Picard presheaf, is the Abel–Jacobi map `x ↦ 𝒪(Γₓ - x₀_T)`. -/
+/-- The Abel–Jacobi map into $`\operatorname{Pic}^0_{X/S}`, followed by the inclusion of
+$`\operatorname{Pic}^0_{X/S}` into the relative Picard presheaf, is the Abel–Jacobi map
+$`x \mapsto \mathcal{O}(\Gamma_x - {x_0}_T)`. -/
 @[reassoc (attr := simp)]
 theorem abelJacobiMapToPicZero_ι :
     abelJacobiMapToPicZero f hx₀ ≫ (relativePicardDegreeZeroSubfunctor f).ι =
@@ -221,8 +241,8 @@ theorem abelJacobiMapToPicZero_ι :
   rw [abelJacobiMapToPicZero, Category.assoc, abelJacobiMapOfDegreeToPicZero_ι,
     whiskerRight_graphDivisorDegreeOne_comp_abelJacobiMapOfDegree_one]
 
-/-- The class underlying the Abel–Jacobi map into `Pic⁰` is its value in the relative Picard
-presheaf. -/
+/-- The class underlying the Abel–Jacobi map into $`\operatorname{Pic}^0` is its value in the
+relative Picard presheaf. -/
 @[simp]
 lemma abelJacobiMapToPicZero_app_apply_val {T : (Over S)ᵒᵖ}
     (x : (yoneda.obj (Over.mk f) ⋙ uliftFunctor.{u + 1}).obj T) :
@@ -239,8 +259,8 @@ lemma abelJacobiMapToPicZero_app_apply_val {T : (Over S)ᵒᵖ}
   -- definitionally the subtype projection `.1` of the claim.
   exact h
 
-/-- **The class underlying the Abel–Jacobi map into `Pic⁰_{X/S}` sends the base point to the
-identity.** -/
+/-- *The class underlying the Abel–Jacobi map into $`\operatorname{Pic}^0_{X/S}` sends the base
+point to the identity.* -/
 @[simp]
 theorem abelJacobiMapToPicZero_app_basePoint_val (T : (Over S)ᵒᵖ) :
     (ConcreteCategory.hom (C := Type (u + 1))
@@ -293,7 +313,7 @@ theorem abelJacobiMapToDegreeZero_app_basePoint (T : (Over S)ᵒᵖ) :
   rw [relativePicardDegreeZeroFunctorι_app_abelJacobiMapToDegreeZero,
     abelJacobiMap_app_basePoint, map_one]
 
-/-- The degree-zero Abel–Jacobi map at an ordinary test scheme sends its base point to `1`. -/
+/-- The degree-zero Abel–Jacobi map at an ordinary test scheme sends its base point to $`1`. -/
 @[simp]
 theorem abelJacobiMapToDegreeZero_app_op_basePoint (T : Over S) :
     ConcreteCategory.hom (C := Type (u + 1)) (X := ULift.{u + 1} (T ⟶ Over.mk f))

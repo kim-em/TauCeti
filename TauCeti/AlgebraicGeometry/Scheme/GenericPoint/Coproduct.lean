@@ -10,24 +10,28 @@ public import Mathlib.AlgebraicGeometry.ResidueField
 
 import Mathlib.AlgebraicGeometry.Properties
 import Mathlib.AlgebraicGeometry.PullbackCarrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scheme of generic points
 
-For an arbitrary scheme, its scheme of generic points is the disjoint union of the spectra of
-the residue fields at its component-generic points. Its structural morphism is a dominant
-monomorphism, and the pullback along a morphism has image the points mapping to component-generic
-points. This construction follows M. Temkin, *Tame distillation and desingularization by
-p-alterations* (2017), §4.1.1, using Mathlib's `genericPoints`, scheme coproducts, and canonical
-morphisms from spectra of residue fields.
+For an arbitrary scheme, its scheme of generic points is the disjoint union of the spectra of the
+residue fields at its component-generic points. Its structural morphism is a dominant monomorphism,
+and the pullback along a morphism has image the points mapping to component-generic points. This
+construction follows M. Temkin, *Tame distillation and desingularization by p-alterations* (2017),
+§4.1.1, using Mathlib's {name}`genericPoints`, scheme coproducts, and canonical morphisms from
+spectra of residue fields.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.genericPointScheme`: the disjoint union of the residue-field
+* {forward}`AlgebraicGeometry.Scheme.genericPointScheme`: the disjoint union of the residue-field
   spectra at the component-generic points of an arbitrary scheme.
-* `AlgebraicGeometry.Scheme.fromGenericPointScheme`: its dominant monomorphism to the scheme.
-* `AlgebraicGeometry.Scheme.Hom.range_pullback_fst_fromGenericPointScheme`: the first projection
-  from its pullback has image the points mapping to component-generic points.
+* {forward}`AlgebraicGeometry.Scheme.fromGenericPointScheme`: its dominant monomorphism to the
+  scheme.
+* {forward}`AlgebraicGeometry.Scheme.Hom.range_pullback_fst_fromGenericPointScheme`: the first
+  projection from its pullback has image the points mapping to component-generic points.
 -/
 
 public section

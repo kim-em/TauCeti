@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated
 import TauCeti.AlgebraicGeometry.Scheme.Opens
 import TauCeti.Order.SupClosed
 
+set_option doc.verso true
+
 /-!
 # Mayer–Vietoris induction on quasi-compact quasi-separated opens
 
@@ -24,7 +26,7 @@ quasi-compact subopens of a single affine open.
 
 * Stacks Project, [Section 30.4, tag 01XH](https://stacks.math.columbia.edu/tag/01XH).
   The two-stage induction is extracted from the cohomology localization proof in
-  `TauCeti.AlgebraicGeometry.Cohomology.Localization`.
+  {module -checked}`TauCeti.AlgebraicGeometry.Cohomology.Localization`.
 -/
 
 public section

@@ -14,46 +14,50 @@ public import TauCeti.AlgebraicGeometry.Sites.Etale.ModuleSheaf
 public import TauCeti.AlgebraicGeometry.Sites.Etale.Over.Sheafify
 public import TauCeti.CategoryTheory.Sites.LocallyConstant.Tensor
 public import TauCeti.CategoryTheory.Sites.Monoidal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tensor product of étale sheaves of modules and its stalks
 
-Let `S` be a scheme and `Λ` a commutative ring. The category of sheaves of `Λ`-modules on the
-small étale site of `S` is symmetric monoidal: the tensor product of two sheaves is the
-sheafification of their sectionwise tensor product, and the unit is the constant sheaf `Λ`.
-This is Mathlib's `CategoryTheory.Sheaf.monoidalCategory`, which applies because the small étale
-site has enough points, so that sheafification is compatible with tensor products
-(`CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.isMonoidal_W`).
+Let $`S` be a scheme and $`\Lambda` a commutative ring. The category of sheaves of
+$`\Lambda`-modules on the small étale site of $`S` is symmetric monoidal: the tensor product of two
+sheaves is the sheafification of their sectionwise tensor product, and the unit is the constant
+sheaf $`\Lambda`. This is Mathlib's {name}`CategoryTheory.Sheaf.monoidalCategory`, which applies
+because the small étale site has enough points, so that sheafification is compatible with tensor
+products ({name}`CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.isMonoidal_W`).
 
-The stalk `TauCeti.AlgebraicGeometry.Scheme.etaleStalk Λ s` at a geometric point `s` is a monoidal
-functor, because fibre functors of points commute with sheafification and with filtered colimits,
-which commute with tensor products of modules. In particular the stalk of `F ⊗ G` is the tensor
-product of the stalks (`CategoryTheory.Functor.Monoidal.μIso`), and the stalk of the unit is `Λ`
-(`CategoryTheory.Functor.Monoidal.εIso`).
+The stalk {name}`TauCeti.AlgebraicGeometry.Scheme.etaleStalk` at a geometric point $`s` is a
+monoidal functor, because fibre functors of points commute with sheafification and with filtered colimits,
+which commute with tensor products of modules. In particular the stalk of $`F \otimes G` is the
+tensor product of the stalks ({name}`CategoryTheory.Functor.Monoidal.μIso`), and the stalk of the
+unit is $`\Lambda` ({name}`CategoryTheory.Functor.Monoidal.εIso`).
 
 Change of coefficients also commutes with stalks: for restriction of scalars this is Mathlib's
-`CategoryTheory.GrothendieckTopology.Point.sheafFiberCompIso`, and for extension of scalars,
+{name}`CategoryTheory.GrothendieckTopology.Point.sheafFiberCompIso`, and for extension of scalars,
 the sheafification of the sectionwise extension of scalars, it is
-`CategoryTheory.GrothendieckTopology.Point.composeAndSheafifyCompSheafFiberIso`.
+{name (scope := "TauCeti.CategoryTheory.Sites.Point.ComposeAndSheafify")}`CategoryTheory.GrothendieckTopology.Point.composeAndSheafifyCompSheafFiberIso`.
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.Scheme.monoidalCategorySheafModuleCat`,
-  `TauCeti.AlgebraicGeometry.Scheme.symmetricCategorySheafModuleCat`: the symmetric monoidal
-  structure on `Sheaf (smallEtaleTopology S) (ModuleCat Λ)`.
-* `TauCeti.AlgebraicGeometry.Scheme.isMonoidal_W_smallEtaleTopology`: sheafification of
-  presheaves of `Λ`-modules on the small étale site is compatible with tensor products.
-* `TauCeti.AlgebraicGeometry.Scheme.monoidalEtaleStalk`: the stalk functor
-  `TauCeti.AlgebraicGeometry.Scheme.etaleStalk Λ s` is monoidal.
-* `CategoryTheory.Sheaf.IsFiniteLisse.tensor`: the tensor product of two finite lisse sheaves is
-  finite lisse.
-* `CategoryTheory.Sheaf.isFiniteLisse_tensorUnit`: the unit, the constant sheaf `Λ`
-  (`CategoryTheory.Sheaf.tensorUnitIsoConstantSheaf`), is finite lisse, so that finite lisse
-  sheaves form a monoidal subcategory (`CategoryTheory.Sheaf.isMonoidal_isFiniteLisse`).
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.monoidalCategorySheafModuleCat`,
+  {forward}`TauCeti.AlgebraicGeometry.Scheme.symmetricCategorySheafModuleCat`: the symmetric
+  monoidal structure on the category {name}`CategoryTheory.Sheaf` of sheaves of $`\Lambda`-modules
+  for {name}`AlgebraicGeometry.Scheme.smallEtaleTopology` on $`S`.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.isMonoidal_W_smallEtaleTopology`: sheafification of
+  presheaves of $`\Lambda`-modules on the small étale site is compatible with tensor products.
+* {forward}`TauCeti.AlgebraicGeometry.Scheme.monoidalEtaleStalk`: the stalk functor
+  {name}`TauCeti.AlgebraicGeometry.Scheme.etaleStalk` at a geometric point $`s` is monoidal.
+* {forward}`CategoryTheory.Sheaf.IsFiniteLisse.tensor`: the tensor product of two finite lisse
+  sheaves is finite lisse.
+* {forward}`CategoryTheory.Sheaf.isFiniteLisse_tensorUnit`: the unit, the constant sheaf $`\Lambda`
+  ({name}`CategoryTheory.Sheaf.tensorUnitIsoConstantSheaf`), is finite lisse, so that finite lisse
+  sheaves form a monoidal subcategory ({forward}`CategoryTheory.Sheaf.isMonoidal_isFiniteLisse`).
 
 ## References
 
-* A. Grothendieck, M. Artin, J.-L. Verdier, *SGA 4*, Exposé IV, §12, for the tensor product of
+* A. Grothendieck, M. Artin, J.-L. Verdier, _SGA 4_, Exposé IV, §12, for the tensor product of
   sheaves of modules, and Exposé VIII, §3, for stalks at geometric points.
 * The Stacks Project, Section 59.29, Stalks of étale sheaves.
 -/
@@ -68,8 +72,8 @@ namespace TauCeti.AlgebraicGeometry.Scheme
 
 variable {S : Scheme.{u}} (Λ : Type u) [CommRing Λ]
 
-/-- Sheafification of presheaves of `Λ`-modules on the small étale site is compatible with tensor
-products, because the small étale site has enough points. -/
+/-- Sheafification of presheaves of {lean}`Λ`-modules on the small étale site is compatible with
+tensor products, because the small étale site has enough points. -/
 instance isMonoidal_W_smallEtaleTopology :
     ((smallEtaleTopology S).W (A := ModuleCat.{u} Λ)).IsMonoidal :=
   have : PreservesLimitsOfSize.{u + 1, u + 1} (forget (ModuleCat.{u} Λ)) :=
@@ -79,7 +83,7 @@ instance isMonoidal_W_smallEtaleTopology :
   instIsMonoidalFunctorOppositeWOfHasSheafComposeForgetOfHasEnoughPoints.{u}
     (C := S.Etale) (J := smallEtaleTopology S) (ModuleCat.{u} Λ)
 
-/-- The monoidal structure on étale sheaves of `Λ`-modules: the tensor product is the
+/-- The monoidal structure on étale sheaves of {lean}`Λ`-modules: the tensor product is the
 sheafification of the sectionwise tensor product. -/
 noncomputable instance monoidalCategorySheafModuleCat :
     MonoidalCategory (Sheaf (smallEtaleTopology S) (ModuleCat.{u} Λ)) :=
@@ -103,8 +107,8 @@ open MonoidalCategory
 
 variable {S : Scheme.{u}} {Λ : Type u} [CommRing Λ]
 
-/-- **Tensor products of finite lisse sheaves.** The tensor product of two finite lisse étale
-sheaves of `Λ`-modules is finite lisse: étale locally it is the tensor product of two constant
+/-- *Tensor products of finite lisse sheaves.* The tensor product of two finite lisse étale
+sheaves of {lean}`Λ`-modules is finite lisse: étale locally it is the tensor product of two constant
 sheaves on finitely generated modules, which is the constant sheaf on their tensor product. -/
 theorem IsFiniteLisse.tensor {F G : Sheaf (smallEtaleTopology S) (ModuleCat.{u} Λ)}
     (hF : F.IsFiniteLisse) (hG : G.IsFiniteLisse) : (F ⊗ G).IsFiniteLisse :=
@@ -112,13 +116,13 @@ theorem IsFiniteLisse.tensor {F G : Sheaf (smallEtaleTopology S) (ModuleCat.{u} 
     (fun (M N : ModuleCat.{u} Λ) (_ : Module.Finite Λ M) (_ : Module.Finite Λ N) ↦
       inferInstanceAs (Module.Finite Λ (TensorProduct Λ M N))) hF hG
 
-/-- The unit of the tensor product of étale sheaves of `Λ`-modules is finite lisse. -/
+/-- The unit of the tensor product of étale sheaves of {lean}`Λ`-modules is finite lisse. -/
 theorem isFiniteLisse_tensorUnit :
     (𝟙_ (Sheaf (smallEtaleTopology S) (ModuleCat.{u} Λ))).IsFiniteLisse :=
   haveI : Module.Finite Λ (𝟙_ (ModuleCat.{u} Λ)) := inferInstanceAs (Module.Finite Λ Λ)
   (isFiniteLisse_constantSheaf _).of_iso (tensorUnitIsoConstantSheaf _ _).symm
 
-/-- Finite lisse étale sheaves of `Λ`-modules form a monoidal subcategory. -/
+/-- Finite lisse étale sheaves of {lean}`Λ`-modules form a monoidal subcategory. -/
 instance isMonoidal_isFiniteLisse :
     (ObjectProperty.IsMonoidal fun F : Sheaf (smallEtaleTopology S) (ModuleCat.{u} Λ) ↦
       F.IsFiniteLisse) where

@@ -7,46 +7,76 @@ module
 
 public import Mathlib.AlgebraicGeometry.Morphisms.Separated
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The relative spectrum of a presheaf of subalgebras of sections
 
-Let `A` be a commutative `𝒪ₓ`-algebra on a scheme `X`. A `CommMon.SubalgebraPresheaf A` is a
-family of `Γ(X, U)`-subalgebras `S.sections U` of the sections `Γ(A.X, U)`, stable under
-restriction. Such a family is a presheaf of rings `S.sectionsPresheaf` on `X`, under the structure
-presheaf and inside the sections of `A`. When it is coequifibered over the structure presheaf on
-the affine opens (`CommMon.SubalgebraPresheaf.IsCoequifibered`), that is, when its sections over a
-basic open of an affine open are localizations, the affine schemes `Spec (S.sections U)` glue, with
-Mathlib's relative gluing on the small affine Zariski site, to a scheme `S.relativeSpec` affine over
-`X`. For quasi-coherent `A`, the inclusions of the subalgebras glue to a morphism
-`S.relativeSpecπ : A.relativeSpec ⟶ S.relativeSpec` over `X`, which over every affine open of `X`
-is `Spec` of the inclusion.
-Likewise an inclusion `S ≤ T` gives a morphism `T.relativeSpec ⟶ S.relativeSpec` over `X`, so a
-monotone family of such presheaves gives a diagram of relative spectra.
+Let $`A` be a commutative $`\mathcal{O}_x`-algebra on a scheme $`X`. A
+{forward_lean (ns := CategoryTheory.CommMon.SubalgebraPresheaf.IsCoequifibered)}`CommMon.SubalgebraPresheaf A`
+is a family of $`\Gamma(X, U)`-subalgebras $`S(U)` of the sections $`\Gamma(A, U)`, stable under
+restriction. Such a family is a presheaf of rings
+{forward_lean (ns := CategoryTheory.CommMon.SubalgebraPresheaf)}`sectionsPresheaf S`
+on $`X`, under the structure presheaf and inside the sections of $`A`. When it is coequifibered over
+the structure presheaf on the affine opens
+({forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.IsCoequifibered)}`CommMon.SubalgebraPresheaf.IsCoequifibered`),
+that is, when its sections over a basic open of an affine open are localizations, the affine schemes
+$`\operatorname{Spec}(S(U))` glue, with Mathlib's relative gluing on the small affine Zariski site,
+to a scheme $`\operatorname{Spec}_X(S)`
+({forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpec)}`CommMon.SubalgebraPresheaf.relativeSpec`)
+affine over $`X`. For quasi-coherent $`A`, the inclusions of the subalgebras glue to a morphism
+{forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecπ)}`CommMon.SubalgebraPresheaf.relativeSpecπ`
+from $`\operatorname{Spec}_X(A)` to $`\operatorname{Spec}_X(S)` over $`X`, which over every affine
+open of $`X` is $`\operatorname{Spec}` of the inclusion. Likewise an inclusion $`S \le T` gives a
+morphism $`\operatorname{Spec}_X(T) \to \operatorname{Spec}_X(S)` over $`X`, so a monotone family
+of such presheaves gives a diagram of relative spectra.
 
 This is the common construction behind the relative spectrum of an equalizer of quasi-coherent
-algebras (`CommMon.equalizerSubalgebraPresheaf`) and the quotient of a scheme affine over `X` by a
-finite group (`CommMon.invariantSubalgebraPresheaf`).
+algebras
+({name (scope := "TauCeti.AlgebraicGeometry.RelativeSpec.Equalizer")}`CategoryTheory.CommMon.equalizerSubalgebraPresheaf`)
+and the quotient of a scheme affine over $`X` by a finite group
+({name (scope := "TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Basic")}`CategoryTheory.CommMon.invariantSubalgebraPresheaf`).
 
 ## Main declarations
 
-* `CommMon.SubalgebraPresheaf A`: families of subalgebras of the sections of `A` stable under
-  restriction, with the presheaf of rings `S.sectionsPresheaf`, its structure map
-  `S.toSectionsPresheaf` and its inclusion `S.sectionsPresheafι` into the sections of `A`;
-* `CommMon.SubalgebraPresheaf.IsCoequifibered`: the localization condition under which the spectra
-  glue, with the criterion `CommMon.SubalgebraPresheaf.IsCoequifibered.of_isLocalizationAway`;
-* `CommMon.SubalgebraPresheaf.relativeSpec`, with the affine structure morphism
-  `CommMon.SubalgebraPresheaf.relativeSpecToBase`, the chart description
-  `CommMon.SubalgebraPresheaf.isPullback_relativeSpecCover` and the chartwise criterion
-  `CommMon.SubalgebraPresheaf.relativeSpecToBase_iff` for its local properties;
-* `CommMon.SubalgebraPresheaf.relativeSpecπ`, with
-  `CommMon.SubalgebraPresheaf.isPullback_relativeSpecπ` and
-  `CommMon.SubalgebraPresheaf.relativeSpecMap_relativeSpecπ`;
-* the partial order on presheaves of subalgebras, and for `S ≤ T` the affine morphism
-  `CommMon.SubalgebraPresheaf.relativeSpecMapOfLE : T.relativeSpec ⟶ S.relativeSpec` over `X`,
-  which is `Spec` of the inclusion on affine charts, with its functoriality
-  (`relativeSpecMapOfLE_refl`, `relativeSpecMapOfLE_comp`) and its compatibility
-  `relativeSpecπ_relativeSpecMapOfLE` with the morphisms from `A.relativeSpec`.
+* {forward_lean (ns := CategoryTheory.CommMon.SubalgebraPresheaf.IsCoequifibered)}`CommMon.SubalgebraPresheaf A`:
+  families of subalgebras of the sections of $`A` stable under restriction, with the presheaf of
+  rings
+  {forward_lean (ns := CategoryTheory.CommMon.SubalgebraPresheaf)}`sectionsPresheaf S`,
+  its structure map
+  {forward_lean (ns := CategoryTheory.CommMon.SubalgebraPresheaf)}`toSectionsPresheaf S`
+  and its inclusion
+  {forward_lean (ns := CategoryTheory.CommMon.SubalgebraPresheaf)}`sectionsPresheafι S`
+  into the sections of $`A`;
+* {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.IsCoequifibered)}`CommMon.SubalgebraPresheaf.IsCoequifibered`:
+  the localization condition under which the spectra glue, with the criterion
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.IsCoequifibered.of_isLocalizationAway)}`CommMon.SubalgebraPresheaf.IsCoequifibered.of_isLocalizationAway`;
+* {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpec)}`CommMon.SubalgebraPresheaf.relativeSpec`,
+  with the affine structure morphism
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecToBase)}`CommMon.SubalgebraPresheaf.relativeSpecToBase`,
+  the chart description
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.isPullback_relativeSpecCover)}`CommMon.SubalgebraPresheaf.isPullback_relativeSpecCover`
+  and the chartwise criterion
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecToBase_iff)}`CommMon.SubalgebraPresheaf.relativeSpecToBase_iff`
+  for its local properties;
+* {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecπ)}`CommMon.SubalgebraPresheaf.relativeSpecπ`,
+  with
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.isPullback_relativeSpecπ)}`CommMon.SubalgebraPresheaf.isPullback_relativeSpecπ`
+  and
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecMap_relativeSpecπ)}`CommMon.SubalgebraPresheaf.relativeSpecMap_relativeSpecπ`;
+* the partial order on presheaves of subalgebras, and for $`S \le T` the affine morphism
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecMapOfLE)}`CommMon.SubalgebraPresheaf.relativeSpecMapOfLE`
+  from $`\operatorname{Spec}_X(T)` to $`\operatorname{Spec}_X(S)` over $`X`,
+  which is $`\operatorname{Spec}` of the inclusion on affine charts, with its functoriality
+  ({forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecMapOfLE_refl)}`relativeSpecMapOfLE_refl`,
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecMapOfLE_comp)}`relativeSpecMapOfLE_comp`)
+  and its compatibility
+  {forward (full := CategoryTheory.CommMon.SubalgebraPresheaf.relativeSpecπ_relativeSpecMapOfLE)}`relativeSpecπ_relativeSpecMapOfLE`
+  with the morphisms from
+  {name (scope := "TauCeti.AlgebraicGeometry.RelativeSpec.Basic")}`CategoryTheory.CommMon.relativeSpec`
+  of $`A`.
 
 ## References
 
@@ -67,11 +97,11 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-/-- A family of `Γ(X, U)`-subalgebras of the sections of a commutative `𝒪ₓ`-algebra `A` over the
-opens `U` of `X`, stable under restriction: a sub-presheaf of rings of the sections of `A` under
-the structure presheaf. -/
+/-- A family of $`\Gamma(X, U)`-subalgebras of the sections of a commutative
+$`\mathcal{O}_x`-algebra {lean}`A` over the opens $`U` of {name}`X`, stable under restriction: a
+sub-presheaf of rings of the sections of {lean}`A` under the structure presheaf. -/
 structure SubalgebraPresheaf (A : CommMon X.Modules) where
-  /-- The subalgebra of sections over `U`. -/
+  /-- The subalgebra of sections over {lean}`U`. -/
   sections (U : X.Opens) : Subalgebra Γ(X, U) Γ(A.X, U)
   /-- Restriction of sections preserves the subalgebras. -/
   restrictSections_mem {U V : X.Opens} (i : V ⟶ U) {x : Γ(A.X, U)} :
@@ -94,11 +124,11 @@ lemma ext {S T : A.SubalgebraPresheaf}
 instance : PartialOrder A.SubalgebraPresheaf :=
   PartialOrder.lift sections fun S T h ↦ ext fun U x ↦ by rw [h]
 
-/-- `S ≤ T` exactly when the sections of `S` over every open lie in those of `T`. -/
+/-- $`S \le T` exactly when the sections of {lean}`S` over every open lie in those of {lean}`T`. -/
 lemma le_def {S T : A.SubalgebraPresheaf} : S ≤ T ↔ ∀ U, S.sections U ≤ T.sections U :=
   Iff.rfl
 
-/-- The presheaf of rings `U ↦ S.sections U`. -/
+/-- The presheaf of rings {lean}`fun (U : X.Opens) ↦ S.sections U`. -/
 @[expose]
 def sectionsPresheaf : X.Opensᵒᵖ ⥤ CommRingCat.{u} where
   obj U := CommRingCat.of (S.sections U.unop)
@@ -123,8 +153,8 @@ lemma sectionsPresheaf_map {U V : X.Opensᵒᵖ} (i : U ⟶ V) :
         fun _ ↦ S.restrictSections_mem i.unop) :=
   (rfl)
 
-/-- The structure morphism from the structure presheaf of `X`: regular functions act on `A`
-through the algebra map, whose image lies in every subalgebra. -/
+/-- The structure morphism from the structure presheaf of {name}`X`: regular functions act on
+{lean}`A` through the algebra map, whose image lies in every subalgebra. -/
 def toSectionsPresheaf : X.presheaf ⟶ S.sectionsPresheaf where
   app U := CommRingCat.ofHom (algebraMap Γ(X, U.unop) (S.sections U.unop))
   naturality {U V} i := by
@@ -137,7 +167,7 @@ lemma toSectionsPresheaf_app (U : X.Opensᵒᵖ) :
       CommRingCat.ofHom (algebraMap Γ(X, U.unop) (S.sections U.unop)) :=
   (rfl)
 
-/-- The inclusion of the subalgebras into all sections of `A`. -/
+/-- The inclusion of the subalgebras into all sections of {lean}`A`. -/
 def sectionsPresheafι : S.sectionsPresheaf ⟶ A.sectionsPresheaf where
   app U := CommRingCat.ofHom (S.sections U.unop).val.toRingHom
   naturality _ _ _ := (rfl)
@@ -162,7 +192,7 @@ lemma toSectionsPresheaf_comp_sectionsPresheafι :
   rw [NatTrans.comp_app, CommMon.toSectionsPresheaf_app]
   rfl
 
-/-- If the algebra morphisms `f` and `g` agree on the subalgebras, the inclusion of the
+/-- If the algebra morphisms {lean}`f` and {lean}`g` agree on the subalgebras, the inclusion of the
 subalgebras equalizes the morphisms of section rings they induce. -/
 lemma sectionsPresheafι_comp_sectionsPresheafMap {B : CommMon X.Modules} {f g : A ⟶ B}
     (h : ∀ (U : X.Opens) (x : Γ(A.X, U)), x ∈ S.sections U →
@@ -172,18 +202,18 @@ lemma sectionsPresheafι_comp_sectionsPresheafMap {B : CommMon X.Modules} {f g :
   simp only [NatTrans.comp_app, sectionsPresheafMap_app, sectionsPresheafι_app]
   exact h _ _ x.property
 
-/-- On the affine opens of `X`, the presheaf of rings `S.sectionsPresheaf` is coequifibered over
-the structure presheaf: its sections over basic opens are localizations. This is the condition
-under which Mathlib glues the spectra of its sections
-(`AlgebraicGeometry.Scheme.AffineZariskiSite.relativeGluingData`). -/
+/-- On the affine opens of {name}`X`, the presheaf of rings {lean}`S.sectionsPresheaf` is
+coequifibered over the structure presheaf: its sections over basic opens are localizations. This is
+the condition under which Mathlib glues the spectra of its sections
+({name}`AlgebraicGeometry.Scheme.AffineZariskiSite.relativeGluingData`). -/
 class IsCoequifibered : Prop where
-  /-- The structure map of `S`, restricted to the affine opens, is coequifibered. -/
+  /-- The structure map of {lean}`S`, restricted to the affine opens, is coequifibered. -/
   coequifibered_toSectionsPresheaf :
     ((toOpensFunctor X).op.whiskerLeft S.toSectionsPresheaf).Coequifibered
 
 variable {S} in
-/-- `S` is coequifibered when, over the basic open `X.basicOpen r` of every affine open `U`, its
-subalgebra is the localization away from `r` of its subalgebra over `U`. -/
+/-- {lean}`S` is coequifibered when, over the basic open $`\operatorname{basicOpen}(X, r)` of every
+affine open $`U`, its subalgebra is the localization away from $`r` of its subalgebra over $`U`. -/
 lemma IsCoequifibered.of_isLocalizationAway
     (h : ∀ {U : X.Opens} (_ : IsAffineOpen U) (r : Γ(X, U)),
       letI := ((A.restrictSections (homOfLE (X.basicOpen_le r))).restrict (S.sections U)
@@ -194,30 +224,31 @@ lemma IsCoequifibered.of_isLocalizationAway
 
 variable [S.IsCoequifibered]
 
-/-- The relative gluing datum of `S`: the affine schemes `Spec (S.sections U)` over the affine
-opens `U` of `X`. -/
+/-- The relative gluing datum of {lean}`S`: the affine schemes $`\operatorname{Spec}(S(U))` over the
+affine opens $`U` of {name}`X`. -/
 @[expose]
 def relativeSpecGluingData : (directedCover X).RelativeGluingData :=
   relativeGluingData (IsCoequifibered.coequifibered_toSectionsPresheaf (S := S))
 
-/-- The gluing diagram of the relative spectrum of `S` is locally directed. -/
+/-- The gluing diagram of the relative spectrum of {lean}`S` is locally directed. -/
 instance isLocallyDirected_relativeSpecGluingData :
     (S.relativeSpecGluingData.functor ⋙ Scheme.forget).IsLocallyDirected :=
   isLocallyDirected_relativeGluingData _
 
-/-- The relative spectrum of a coequifibered presheaf of subalgebras of the sections of `A`, glued
-from the affine schemes `Spec (S.sections U)` over the affine opens `U` of `X`. -/
+/-- The relative spectrum of a coequifibered presheaf of subalgebras of the sections of {lean}`A`,
+glued from the affine schemes $`\operatorname{Spec}(S(U))` over the affine opens $`U` of {name}`X`.
+-/
 @[expose]
 def relativeSpec : Scheme.{u} :=
   S.relativeSpecGluingData.glued
 
-/-- The structure morphism of the relative spectrum of `S`. -/
+/-- The structure morphism of the relative spectrum of {lean}`S`. -/
 @[expose]
 def relativeSpecToBase : S.relativeSpec ⟶ X :=
   S.relativeSpecGluingData.toBase
 
-/-- The open cover of the relative spectrum of `S` by the spectra of its subalgebras over the
-affine opens of `X`. -/
+/-- The open cover of the relative spectrum of {lean}`S` by the spectra of its subalgebras over the
+affine opens of {name}`X`. -/
 @[expose]
 def relativeSpecCover : S.relativeSpec.OpenCover :=
   S.relativeSpecGluingData.cover
@@ -230,33 +261,34 @@ lemma relativeSpecCover_X (U : X.AffineZariskiSite) :
     S.relativeSpecCover.X U = Spec (CommRingCat.of (S.sections U.val)) :=
   relativeGluingData_cover_X _ U
 
-/-- Over an affine open `U`, the structure morphism of the relative spectrum of `S` is `Spec` of
-the structure map `Γ(X, U) ⟶ S.sections U`. -/
+/-- Over an affine open {lean}`U`, the structure morphism of the relative spectrum of {lean}`S` is
+{name}`Spec` of the structure map $`\Gamma(X, U) \to S(U)`. -/
 @[reassoc (attr := simp)]
 lemma relativeSpecCover_f_relativeSpecToBase (U : X.AffineZariskiSite) :
     S.relativeSpecCover.f U ≫ S.relativeSpecToBase =
       Spec.map (S.toSectionsPresheaf.app (op U.val)) ≫ U.property.fromSpec :=
   relativeGluingData_cover_f_toBase (IsCoequifibered.coequifibered_toSectionsPresheaf (S := S)) U
 
-/-- The preimage of an affine open `U` under the structure morphism of the relative spectrum of
-`S` is the image of its chart over `U`. -/
+/-- The preimage of an affine open {lean}`U` under the structure morphism of the relative spectrum
+of {lean}`S` is the image of its chart over {lean}`U`. -/
 lemma relativeSpecToBase_preimage (U : X.AffineZariskiSite) :
     S.relativeSpecToBase ⁻¹ᵁ U.val = (S.relativeSpecCover.f U).opensRange :=
   relativeGluingData_toBase_preimage (IsCoequifibered.coequifibered_toSectionsPresheaf (S := S)) U
 
-/-- Over an affine open `U` of `X`, the relative spectrum of `S` is `Spec (S.sections U)`. -/
+/-- Over an affine open {lean}`U` of {name}`X`, the relative spectrum of {lean}`S` is
+$`\operatorname{Spec}(S(U))`. -/
 lemma isPullback_relativeSpecCover (U : X.AffineZariskiSite) :
     IsPullback (Spec.map (S.toSectionsPresheaf.app (op U.val)) ≫ U.property.isoSpec.inv)
       (S.relativeSpecCover.f U) U.val.ι S.relativeSpecToBase :=
   isPullback_relativeGluingData_cover (IsCoequifibered.coequifibered_toSectionsPresheaf (S := S)) U
 
-/-- The structure morphism of the relative spectrum of `S` is affine. -/
+/-- The structure morphism of the relative spectrum of {lean}`S` is affine. -/
 instance isAffineHom_relativeSpecToBase : IsAffineHom S.relativeSpecToBase :=
   isAffineHom_relativeGluingData_toBase (IsCoequifibered.coequifibered_toSectionsPresheaf (S := S))
 
 /-- A morphism property which is local on the target holds for the structure morphism of the
-relative spectrum of `S` exactly when it holds for `Spec` of the structure maps
-`Γ(X, U) ⟶ S.sections U` over the affine opens `U` of `X`. -/
+relative spectrum of {lean}`S` exactly when it holds for {name}`Spec` of the structure maps
+$`\Gamma(X, U) \to S(U)` over the affine opens $`U` of {name}`X`. -/
 lemma relativeSpecToBase_iff (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P] :
     P S.relativeSpecToBase ↔ ∀ U : X.affineOpens,
       P (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) (S.sections U.val)))) := by
@@ -269,7 +301,7 @@ lemma relativeSpecToBase_iff (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAt
     h.isoIsPullback_hom_fst _ _ h', P.cancel_right_of_respectsIso, toSectionsPresheaf_app]
   rfl
 
-/-- Maps out of the relative spectrum of `S` are determined on its affine charts. -/
+/-- Maps out of the relative spectrum of {lean}`S` are determined on its affine charts. -/
 lemma relativeSpec_hom_ext {T : Scheme.{u}} {f g : S.relativeSpec ⟶ T}
     (h : ∀ U : X.AffineZariskiSite, S.relativeSpecCover.f U ≫ f = S.relativeSpecCover.f U ≫ g) :
     f = g :=
@@ -279,20 +311,21 @@ section Quasicoherent
 
 variable [A.X.IsQuasicoherent]
 
-/-- The morphism `Spec_X(A) ⟶ S.relativeSpec` over `X`, given on each affine chart by `Spec` of
-the inclusion `S.sections U ⟶ Γ(A.X, U)`. -/
+/-- The morphism {lean}`A.relativeSpec ⟶ S.relativeSpec` over {name}`X`, given on each affine chart
+by {name}`Spec` of the inclusion $`S(U) \to \Gamma(A, U)`. -/
 def relativeSpecπ : A.relativeSpec ⟶ S.relativeSpec :=
   colimMap (Functor.whiskerRight
     (((toOpensFunctor X).op.whiskerLeft S.sectionsPresheafι).rightOp) Scheme.Spec)
 
-/-- On an affine chart, `S.relativeSpecπ` is `Spec` of the inclusion of the subalgebra. -/
+/-- On an affine chart, {lean}`S.relativeSpecπ` is {name}`Spec` of the inclusion of the subalgebra.
+-/
 @[reassoc (attr := simp)]
 lemma relativeSpecCover_f_relativeSpecπ (U : X.AffineZariskiSite) :
     A.relativeSpecCover.f U ≫ S.relativeSpecπ =
       Spec.map (S.sectionsPresheafι.app (op U.val)) ≫ S.relativeSpecCover.f U :=
   ι_colimMap _ U
 
-/-- `S.relativeSpecπ` is a morphism over `X`. -/
+/-- {lean}`S.relativeSpecπ` is a morphism over {name}`X`. -/
 @[reassoc (attr := simp)]
 lemma relativeSpecπ_relativeSpecToBase :
     S.relativeSpecπ ≫ S.relativeSpecToBase = A.relativeSpecToBase := by
@@ -319,8 +352,8 @@ lemma relativeSpecπ_relativeSpecToBase :
   change ιA ≫ S.relativeSpecπ ≫ S.relativeSpecToBase = ιA ≫ A.relativeSpecToBase
   rw [reassoc_of% hπ, hS, ← Spec.map_comp_assoc, hcomp, hA]
 
-/-- If the algebra morphisms `f` and `g` agree on the subalgebras, then `S.relativeSpecπ`
-coequalizes the morphisms of relative spectra they induce. -/
+/-- If the algebra morphisms {lean}`f` and {lean}`g` agree on the subalgebras, then
+{lean}`S.relativeSpecπ` coequalizes the morphisms of relative spectra they induce. -/
 lemma relativeSpecMap_relativeSpecπ {B : CommMon X.Modules} [B.X.IsQuasicoherent] {f g : A ⟶ B}
     (h : ∀ (U : X.Opens) (x : Γ(A.X, U)), x ∈ S.sections U →
       sectionsAlgHom f U x = sectionsAlgHom g U x) :
@@ -350,9 +383,9 @@ lemma relativeSpecMap_relativeSpecπ {B : CommMon X.Modules} [B.X.IsQuasicoheren
   change ιB ≫ relativeSpecMap f ≫ S.relativeSpecπ = ιB ≫ relativeSpecMap g ≫ S.relativeSpecπ
   rw [key f, key g, hι]
 
-/-- Over an affine open `U` of `X`, `S.relativeSpecπ` is `Spec` of the inclusion
-`S.sections U ⟶ Γ(A.X, U)`: the square formed with the two charts over `U` is a pullback
-square. -/
+/-- Over an affine open {lean}`U` of {name}`X`, {lean}`S.relativeSpecπ` is {name}`Spec` of the
+inclusion $`S(U) \to \Gamma(A, U)`: the square formed with the two charts over {lean}`U` is a
+pullback square. -/
 lemma isPullback_relativeSpecπ (U : X.AffineZariskiSite) :
     IsPullback (Spec.map (S.sectionsPresheafι.app (op U.val))) (A.relativeSpecCover.f U)
       (S.relativeSpecCover.f U) S.relativeSpecπ := by
@@ -362,9 +395,9 @@ lemma isPullback_relativeSpecπ (U : X.AffineZariskiSite) :
     toSectionsPresheaf_comp_sectionsPresheafι]
   exact A.isPullback_relativeSpecCover U
 
-/-- A morphism property which is local on the target holds for `S.relativeSpecπ` exactly when it
-holds for `Spec` of the inclusions `S.sections U ⟶ Γ(A.X, U)` over the affine opens `U` of
-`X`. -/
+/-- A morphism property which is local on the target holds for {lean}`S.relativeSpecπ` exactly when
+it holds for {name}`Spec` of the inclusions $`S(U) \to \Gamma(A, U)` over the affine opens $`U` of
+{name}`X`. -/
 lemma relativeSpecπ_iff (P : MorphismProperty Scheme.{u}) [IsZariskiLocalAtTarget P] :
     P S.relativeSpecπ ↔ ∀ U : X.AffineZariskiSite,
       P (Spec.map (CommRingCat.ofHom (algebraMap (S.sections U.val) Γ(A.X, U.val)))) := by
@@ -381,27 +414,28 @@ end Quasicoherent
 
 /-! ### Inclusions of presheaves of subalgebras
 
-For `S ≤ T`, the inclusions `S.sections U ⟶ T.sections U` glue to a morphism of relative spectra
-`T.relativeSpec ⟶ S.relativeSpec` over `X`, functorially in the inclusion. -/
+For $`S \le T`, the inclusions $`S(U) \to T(U)` glue to a morphism of relative spectra
+$`\operatorname{Spec}_X(T) \to \operatorname{Spec}_X(S)` over {name}`X`, functorially in the
+inclusion. -/
 
 section OfLE
 
 variable {S T R : A.SubalgebraPresheaf}
 
-/-- For `S ≤ T`, the inclusion of the presheaves of rings `S.sectionsPresheaf` into
-`T.sectionsPresheaf`. -/
+/-- For $`S \le T`, the inclusion of the presheaves of rings {lean}`S.sectionsPresheaf` into
+{lean}`T.sectionsPresheaf`. -/
 def sectionsPresheafInclusion (h : S ≤ T) : S.sectionsPresheaf ⟶ T.sectionsPresheaf where
   app U := CommRingCat.ofHom (Subalgebra.inclusion (h U.unop)).toRingHom
   naturality _ _ _ := (rfl)
 
-/-- The components of `sectionsPresheafInclusion h` are the inclusions of the subalgebras. -/
+/-- The components of {lean}`sectionsPresheafInclusion h` are the inclusions of the subalgebras. -/
 @[simp]
 lemma sectionsPresheafInclusion_app (h : S ≤ T) (U : X.Opensᵒᵖ) :
     (sectionsPresheafInclusion h).app U =
       CommRingCat.ofHom (Subalgebra.inclusion (h U.unop)).toRingHom :=
   (rfl)
 
-/-- The inclusion of `S` into itself is the identity. -/
+/-- The inclusion of {lean}`S` into itself is the identity. -/
 @[simp]
 lemma sectionsPresheafInclusion_refl : sectionsPresheafInclusion (le_refl S) = 𝟙 _ := by
   ext U x
@@ -414,15 +448,16 @@ lemma sectionsPresheafInclusion_comp_sectionsPresheafInclusion (hST : S ≤ T) (
       sectionsPresheafInclusion (hST.trans hTR) :=
   (rfl)
 
-/-- The inclusion of `S` into `T` is compatible with the structure maps from the structure
-presheaf. -/
+/-- The inclusion of {lean}`S` into {lean}`T` is compatible with the structure maps from the
+structure presheaf. -/
 @[reassoc (attr := simp)]
 lemma toSectionsPresheaf_comp_sectionsPresheafInclusion (h : S ≤ T) :
     S.toSectionsPresheaf ≫ sectionsPresheafInclusion h = T.toSectionsPresheaf := by
   ext U r
   exact Subtype.ext (rfl)
 
-/-- The inclusion of `S` into `T` is compatible with the inclusions into the sections of `A`. -/
+/-- The inclusion of {lean}`S` into {lean}`T` is compatible with the inclusions into the sections of
+{lean}`A`. -/
 @[reassoc (attr := simp)]
 lemma sectionsPresheafInclusion_comp_sectionsPresheafι (h : S ≤ T) :
     sectionsPresheafInclusion h ≫ T.sectionsPresheafι = S.sectionsPresheafι :=
@@ -430,20 +465,21 @@ lemma sectionsPresheafInclusion_comp_sectionsPresheafι (h : S ≤ T) :
 
 variable [S.IsCoequifibered] [T.IsCoequifibered] [R.IsCoequifibered]
 
-/-- For `S ≤ T`, the morphism `T.relativeSpec ⟶ S.relativeSpec` over `X`, given on each affine
-chart by `Spec` of the inclusion `S.sections U ⟶ T.sections U`. -/
+/-- For $`S \le T`, the morphism {lean}`T.relativeSpec ⟶ S.relativeSpec` over {name}`X`, given on
+each affine chart by {name}`Spec` of the inclusion $`S(U) \to T(U)`. -/
 def relativeSpecMapOfLE (h : S ≤ T) : T.relativeSpec ⟶ S.relativeSpec :=
   colimMap (Functor.whiskerRight
     (((toOpensFunctor X).op.whiskerLeft (sectionsPresheafInclusion h)).rightOp) Scheme.Spec)
 
-/-- On an affine chart, `relativeSpecMapOfLE h` is `Spec` of the inclusion of the subalgebras. -/
+/-- On an affine chart, {lean}`relativeSpecMapOfLE h` is {name}`Spec` of the inclusion of the
+subalgebras. -/
 @[reassoc (attr := simp)]
 lemma relativeSpecCover_f_relativeSpecMapOfLE (h : S ≤ T) (U : X.AffineZariskiSite) :
     T.relativeSpecCover.f U ≫ relativeSpecMapOfLE h =
       Spec.map ((sectionsPresheafInclusion h).app (op U.val)) ≫ S.relativeSpecCover.f U :=
   ι_colimMap _ U
 
-/-- `relativeSpecMapOfLE h` is a morphism over `X`. -/
+/-- {lean}`relativeSpecMapOfLE h` is a morphism over {name}`X`. -/
 @[reassoc (attr := simp)]
 lemma relativeSpecMapOfLE_relativeSpecToBase (h : S ≤ T) :
     relativeSpecMapOfLE h ≫ S.relativeSpecToBase = T.relativeSpecToBase := by
@@ -473,7 +509,7 @@ lemma relativeSpecMapOfLE_relativeSpecToBase (h : S ≤ T) :
   change ιT ≫ relativeSpecMapOfLE h ≫ S.relativeSpecToBase = ιT ≫ T.relativeSpecToBase
   rw [reassoc_of% hm, hS, ← Spec.map_comp_assoc, hcomp, hT]
 
-/-- The morphism of relative spectra induced by `S ≤ S` is the identity. -/
+/-- The morphism of relative spectra induced by $`S \le S` is the identity. -/
 @[simp]
 lemma relativeSpecMapOfLE_refl : relativeSpecMapOfLE (le_refl S) = 𝟙 S.relativeSpec := by
   refine S.relativeSpec_hom_ext fun U ↦ ?_
@@ -517,13 +553,13 @@ lemma relativeSpecMapOfLE_comp (hST : S ≤ T) (hTR : T ≤ R) :
     ιR ≫ relativeSpecMapOfLE (hST.trans hTR)
   rw [reassoc_of% e₁, e₂, ← Spec.map_comp_assoc, e₄, e₃]
 
-/-- The morphism `relativeSpecMapOfLE h` is affine, as a morphism between schemes affine over
-`X`. -/
+/-- The morphism {lean}`relativeSpecMapOfLE h` is affine, as a morphism between schemes affine over
+{name}`X`. -/
 instance isAffineHom_relativeSpecMapOfLE (h : S ≤ T) : IsAffineHom (relativeSpecMapOfLE h) := by
   rw [← IsAffineHom.comp_iff (g := S.relativeSpecToBase), relativeSpecMapOfLE_relativeSpecToBase]
   infer_instance
 
-/-- The morphisms `A.relativeSpec ⟶ S.relativeSpec` are compatible with the inclusions of
+/-- The morphisms {lean}`A.relativeSpec ⟶ S.relativeSpec` are compatible with the inclusions of
 presheaves of subalgebras. -/
 @[reassoc (attr := simp)]
 lemma relativeSpecπ_relativeSpecMapOfLE [A.X.IsQuasicoherent] (h : S ≤ T) :

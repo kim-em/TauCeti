@@ -24,7 +24,9 @@ $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)` by the Abel map
 $`D \mapsto \mathcal{O}(D)`. Twisting by the $`d`-th power of the class of the base-changed section
 $`{x_0}_T` normalizes it to the *Abel–Jacobi map of degree $`d`*
 
-  `abelJacobiMapOfDegree f hx₀ d : Div^d_{X/S} ⟶ (T ↦ Pic(X_T) / Pic(T))`,
+  {forward (full := TauCeti.AlgebraicGeometry.abelJacobiMapOfDegree)}`abelJacobiMapOfDegree` applied
+  to f, hx₀ and d, a map
+  $`\operatorname{Div}^d_{X/S} \longrightarrow (T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T))`,
   $`D \mapsto \mathcal{O}(D - d \cdot {x_0}_T)`,
 
 which sends the divisor $`d \cdot {x_0}_T` to the identity. Once $`\operatorname{Div}^d_{X/S}` is
@@ -39,11 +41,13 @@ and $`d \cdot {x_0}_T` are $`D \cdot E` and $`{x_0}_T^d` in Lean.
 
 This file proves the compatibilities of these maps with the operations on divisors:
 
-* addition of divisors goes to the group law: `AJ_{d+e}(D + E) = AJ_d(D) · AJ_e(E)`
+* addition of divisors goes to the group law:
+  $`\operatorname{AJ}_{d+e}(D + E) = \operatorname{AJ}_d(D) \cdot \operatorname{AJ}_e(E)`
   ({forward (full := TauCeti.AlgebraicGeometry.abelJacobiMapOfDegree_app_mul)}`abelJacobiMapOfDegree_app_mul`);
 * a finite sum of divisors of varying degrees maps to the product of their normalized classes
   ({forward (full := TauCeti.AlgebraicGeometry.abelJacobiMapOfDegree_app_prod)}`abelJacobiMapOfDegree_app_prod`);
-* adding copies of $`{x_0}_T` does not change the class: `AJ_{d+e}(D + e • x₀_T) = AJ_d(D)`
+* adding copies of $`{x_0}_T` does not change the class:
+  $`\operatorname{AJ}_{d+e}(D + e \cdot {x_0}_T) = \operatorname{AJ}_d(D)`
   ({forward (full := TauCeti.AlgebraicGeometry.abelJacobiMapOfDegree_app_mul_pow_basePoint)}`abelJacobiMapOfDegree_app_mul_pow_basePoint`),
   so the maps are compatible with the stabilization maps
   $`\operatorname{Div}^d_{X/S} \longrightarrow \operatorname{Div}^{d+e}_{X/S}`;
@@ -122,7 +126,7 @@ private lemma relativePicardPresheaf_map_abelJacobiClassOfDegree (d : ℕ) {T T'
 /-- The *Abel–Jacobi map of degree {lean}`d`* of a smooth proper morphism $`f : X \longrightarrow S`
 of relative dimension one with a section {lean}`x₀`: the natural transformation from the functor
 $`\operatorname{Div}^d_{X/S}` of relative effective Cartier divisors of degree {lean}`d` on the base
-changes `X_T = T ×_S X` to the relative Picard presheaf
+changes $`X_T = T \times_S X` to the relative Picard presheaf
 $`T \mapsto \operatorname{Pic}(X_T) / \operatorname{Pic}(T)`, sending a divisor $`D` to the class of
 $`\mathcal{O}(D - d \cdot {x_0}_T) = \mathcal{O}(D) \otimes \mathcal{O}({x_0}_T)^{\otimes -d}`,
 where $`{x_0}_T` is the base change of {lean}`x₀` ({forward}`abelJacobiMapOfDegree_app_apply`). -/
@@ -152,7 +156,8 @@ lemma abelJacobiMapOfDegree_app_apply (d : ℕ) {T : (Over S)ᵒᵖ}
 
 /-- *The Abel–Jacobi maps are additive*: the sum of divisors {lean}`D` and {lean}`E` of degrees
 {lean}`d` and {lean}`e` goes to the product of their classes,
-`𝒪(D + E - (d + e) • x₀_T) = 𝒪(D - d • x₀_T) ⊗ 𝒪(E - e • x₀_T)`. -/
+$`\mathcal{O}(D + E - (d + e) \cdot {x_0}_T) = \mathcal{O}(D - d \cdot {x_0}_T) \otimes \mathcal{O}(E - e \cdot {x_0}_T)`.
+-/
 theorem abelJacobiMapOfDegree_app_mul {d e : ℕ} {T : (Over S)ᵒᵖ}
     (D : (relativeEffectiveCartierDegreeSubfunctor f d).toFunctor.obj T)
     (E : (relativeEffectiveCartierDegreeSubfunctor f e).toFunctor.obj T) :
@@ -238,9 +243,9 @@ lemma prod_graphDivisor_mem_relativeEffectiveCartierDegreeSubfunctor_obj {ι : T
   simpa using prod_mem_relativeEffectiveCartierDegreeSubfunctor_obj f s (d := fun _ ↦ 1)
     fun i _ ↦ (range_graphDivisor f).le T ⟨x i, rfl⟩
 
-/-- *The Abel–Jacobi map of a sum of points is the product of their Abel–Jacobi classes*: for
-a finite family of {lean}`T`-points $`x_i, i \in s`, the divisor `∑ i ∈ s, Γ_{x_i}` goes to
-`∏ i ∈ s, 𝒪(Γ_{x_i} - x₀_T)`. -/
+/-- *The Abel–Jacobi map of a sum of points is the product of their Abel–Jacobi classes*: for a
+finite family of {lean}`T`-points $`x_i, i \in s`, the divisor $`\sum_{i \in s} \Gamma_{x_i}` goes
+to $`\prod_{i \in s} \mathcal{O}(\Gamma_{x_i} - {x_0}_T)`. -/
 theorem abelJacobiMapOfDegree_app_prod_graphDivisor {ι : Type*} (s : Finset ι)
     {T : (Over S)ᵒᵖ} (x : ι → (T.unop ⟶ Over.mk f)) :
     (abelJacobiMapOfDegree f hx₀ s.card).app T

@@ -11,12 +11,14 @@ import TauCeti.CategoryTheory.Limits.Shapes.IsTerminal
 import TauCeti.CategoryTheory.Sites.Shrink
 import TauCeti.CategoryTheory.Yoneda
 
+set_option doc.verso true
+
 /-!
 # Representability by translates of an open chart
 
-A group-valued Zariski sheaf on schemes over `S` is representable when its underlying presheaf
+A group-valued Zariski sheaf on schemes over $`S` is representable when its underlying presheaf
 has values small in the scheme universe and translates of a representable open subfunctor by
-sections over `S` cover field-valued points. In the gluing argument, the residue field at each
+sections over $`S` cover field-valued points. In the gluing argument, the residue field at each
 point tests whether the translate covers that point.
 The same translates give an open immersion from the original chart through every point
 of any representing scheme.
@@ -77,11 +79,11 @@ private lemma exists_translate_at_residuePoint {A T : Over S} (ξ : G.obj (op A)
   rw [map_mul, Over.mkIdTerminal.map_op_map_from_op_apply G]
   exact hb
 
-/-- A Zariski sheaf of groups whose underlying presheaf has values small in the scheme universe
-is representable by translates of a single open chart when every field-valued section can be
-translated into the chart by a section over the base. Here `ξ` is the universal section on the
-chart `A`, and `hopen` says that the pullback of the chart by a section `x` over an affine test
-scheme is represented by an open of that scheme on affine tests. -/
+/-- A Zariski sheaf of groups whose underlying presheaf has values small in the scheme universe is
+representable by translates of a single open chart when every field-valued section can be translated
+into the chart by a section over the base. Here {lean}`ξ` is the universal section on the chart
+{lean}`A`, and {lean}`hopen` says that the pullback of the chart by a section $`x` over an affine
+test scheme is represented by an open of that scheme on affine tests. -/
 theorem isRepresentable_of_translates
     [FunctorToTypes.Small.{u} (G ⋙ CategoryTheory.forget GrpCat.{w})]
     (hG : Presheaf.IsSheaf (zariskiTopology.over S) (G ⋙ CategoryTheory.forget GrpCat.{w}))

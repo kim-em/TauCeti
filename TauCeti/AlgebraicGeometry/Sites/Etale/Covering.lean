@@ -7,22 +7,27 @@ module
 
 public import Mathlib.AlgebraicGeometry.Sites.Etale
 public import TauCeti.AlgebraicGeometry.Sites.Small
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering sieves of the étale sites
 
-The big étale precoverage `precoverage @Etale` of `Scheme.{u}` is `u`-small
-(`AlgebraicGeometry.Scheme.small_precoverage_etale`) and stable under base change
-(`AlgebraicGeometry.Scheme.isStableUnderBaseChange_precoverage_etale`), and contains the Zariski
-precoverage (`AlgebraicGeometry.Scheme.zariskiPrecoverage_le_etalePrecoverage`).
+The big étale precoverage {forward_lean (ns := AlgebraicGeometry.Scheme)}`precoverage @Etale` of
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`Scheme.{u}` is $`u`-small
+({forward}`AlgebraicGeometry.Scheme.small_precoverage_etale`) and stable under base change
+({forward}`AlgebraicGeometry.Scheme.isStableUnderBaseChange_precoverage_etale`), and contains the
+Zariski precoverage ({forward}`AlgebraicGeometry.Scheme.zariskiPrecoverage_le_etalePrecoverage`).
 
 On the small étale site of the empty scheme every sieve covers
-(`AlgebraicGeometry.Scheme.smallEtaleTopology_eq_top_of_isEmpty`).
+({forward}`AlgebraicGeometry.Scheme.smallEtaleTopology_eq_top_of_isEmpty`).
 
-A sieve on an object `X` of the small étale site covers if and only if every point of `X.left`
-lifts along one of its members (`AlgebraicGeometry.Scheme.mem_smallEtaleTopology_iff`), and the
-members can be taken with affine sources
-(`AlgebraicGeometry.Scheme.mem_smallEtaleTopology_iff_isAffine`).
+A sieve on an object $`X` of the small étale site covers if and only if every point of
+{forward_lean (ns := AlgebraicGeometry.Scheme)}`(X : Scheme.Etale S).left`
+lifts along one of its members ({forward}`AlgebraicGeometry.Scheme.mem_smallEtaleTopology_iff`), and
+the members can be taken with affine sources
+({forward}`AlgebraicGeometry.Scheme.mem_smallEtaleTopology_iff_isAffine`).
 -/
 
 public section
@@ -33,16 +38,17 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme
 
-/-- The étale precoverage of `Scheme.{u}` is `u`-small: its covering families can be indexed by the
-points of the target. Mathlib's instance for `precoverage P` is not found for `P = @Etale`
-directly, whose binders differ from those of `MorphismProperty`, so it is instantiated by hand. -/
+/-- The étale precoverage of {lean}`Scheme.{u}` is $`u`-small: its covering families can be indexed
+by the points of the target. Mathlib's instance for {forward_lean}`precoverage P` is not found for
+{forward_lean}`P = @Etale` directly, whose binders differ from those of {name}`MorphismProperty`, so
+it is instantiated by hand. -/
 instance small_precoverage_etale : Precoverage.Small.{u} (precoverage.{u} @Etale) :=
   (fun (P : MorphismProperty Scheme.{u}) ↦
     (inferInstance : Precoverage.Small.{u} (precoverage P))) @Etale
 
-/-- The étale precoverage is stable under base change. Mathlib's instance for `precoverage P` is
-not found for `P = @Etale` directly, whose binders differ from those of `MorphismProperty`, so it is
-instantiated by hand. -/
+/-- The étale precoverage is stable under base change. Mathlib's instance for
+{forward_lean}`precoverage P` is not found for {forward_lean}`P = @Etale` directly, whose binders
+differ from those of {name}`MorphismProperty`, so it is instantiated by hand. -/
 instance isStableUnderBaseChange_precoverage_etale :
     (precoverage.{u} @Etale).IsStableUnderBaseChange :=
   (fun (P : MorphismProperty Scheme.{u}) [P.IsStableUnderBaseChange] ↦
@@ -55,14 +61,15 @@ theorem zariskiPrecoverage_le_etalePrecoverage :
 
 variable (S : Scheme.{u})
 
-/-- On the small étale site of the empty scheme `S`, every sieve covers. -/
+/-- On the small étale site of the empty scheme {lean}`S`, every sieve covers. -/
 theorem smallEtaleTopology_eq_top_of_isEmpty [IsEmpty S] : smallEtaleTopology S = ⊤ :=
   smallGrothendieckTopology_eq_top_of_isEmpty S
 
 variable {S}
 
-/-- A sieve on an object `X` of the small étale site of `S` is a covering sieve if and only if
-every point of `X.left` is the image of a point under one of the morphisms of the sieve. -/
+/-- A sieve on an object {lean}`X` of the small étale site of {lean}`S` is a covering sieve if and
+only if every point of {lean}`X.left` is the image of a point under one of the morphisms of the
+sieve. -/
 theorem mem_smallEtaleTopology_iff {X : S.Etale} (R : Sieve X) :
     R ∈ smallEtaleTopology S X ↔
       ∀ x : X.left, ∃ (Y : S.Etale) (f : Y ⟶ X) (y : Y.left), R f ∧ f.left y = x := by
@@ -74,9 +81,9 @@ theorem mem_smallEtaleTopology_iff {X : S.Etale} (R : Sieve X) :
   -- Composition in `S.Etale` is composition of the underlying morphisms of schemes.
   exact ⟨i, a.left z, (Scheme.Hom.comp_apply a.left (f i).left z).symm⟩
 
-/-- A sieve on an object `X` of the small étale site of `S` is a covering sieve if and only if
-every point of `X.left` is the image of a point under a morphism of the sieve with affine
-source. -/
+/-- A sieve on an object {lean}`X` of the small étale site of {lean}`S` is a covering sieve if and
+only if every point of {lean}`X.left` is the image of a point under a morphism of the sieve with
+affine source. -/
 theorem mem_smallEtaleTopology_iff_isAffine {X : S.Etale} (R : Sieve X) :
     R ∈ smallEtaleTopology S X ↔
       ∀ x : X.left, ∃ (Y : S.Etale) (f : Y ⟶ X) (y : Y.left),

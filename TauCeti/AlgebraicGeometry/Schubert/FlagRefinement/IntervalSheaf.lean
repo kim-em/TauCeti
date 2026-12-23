@@ -10,29 +10,37 @@ public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.AffineSubmodule
 public import TauCeti.AlgebraicGeometry.VectorBundle.Stalk
 public import TauCeti.RingTheory.Grassmannian.Interval.BaseChange
 import TauCeti.AlgebraicGeometry.VectorBundle.Affine.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bundle between two flag steps
 
-Let `E` be a quasi-coherent sheaf of modules on a scheme `X`. Consider two families of
-Grassmannian kernels `U`, `V` in its sections over all affine opens, each compatible with
-restriction. Take the quotient of the sheaf of `V` by the inverse image of `U`
-(`flagIntervalSheaf`).
+Let $`E` be a quasi-coherent sheaf of modules on a scheme $`X`. Consider two families of
+Grassmannian kernels $`U`, $`V` in its sections over all affine opens, each compatible with
+restriction. Take the quotient of the sheaf of $`V` by the inverse image of $`U`
+({forward (full := AlgebraicGeometry.Scheme.Modules.flagIntervalSheaf)}`flagIntervalSheaf`).
 
-On any affine open `W` where the kernel of `U W` lies in that of `V W`, the affine sections
-are the corresponding interval module (`flagIntervalSectionsEquiv`). The inclusion persists on
-smaller affine opens (`IsCompatibleFlagStep.toSubmodule_le`), and restricting a section amounts
-to restricting its representative (`flagIntervalSectionsEquiv_map`). When the
-inclusion holds on every affine open and the ambient quotient ranks are `e + d` and `d`,
-this gives the vector bundle `flagIntervalBundle` of rank `e` in which to choose the
-intermediate steps of a refinement. The ambient sheaf need not be finite locally free.
+On any affine open $`W` where the kernel of $`U(W)` lies in that of $`V(W)`, the affine sections are
+the corresponding interval module
+({forward (full := AlgebraicGeometry.Scheme.Modules.flagIntervalSectionsEquiv)}`flagIntervalSectionsEquiv`).
+The inclusion persists on smaller affine opens
+({forward (full := AlgebraicGeometry.Scheme.Modules.IsCompatibleFlagStep.toSubmodule_le)}`IsCompatibleFlagStep.toSubmodule_le`),
+and restricting a section amounts to restricting its representative
+({forward (full := AlgebraicGeometry.Scheme.Modules.flagIntervalSectionsEquiv_map)}`flagIntervalSectionsEquiv_map`).
+When the inclusion holds on every affine open and the ambient quotient ranks are $`e + d` and $`d`,
+this gives the vector bundle
+{forward (full := AlgebraicGeometry.Scheme.Modules.flagIntervalBundle)}`flagIntervalBundle` of rank
+$`e` in which to choose the intermediate steps of a refinement. The ambient sheaf need not be finite
+locally free.
 
 The graded pieces used for the flag refinement product in SGA 5, Exposé VII, §5, (5.1)
 are examples of these bundles.
 
 ## Source
 
-Adapted from `Grassmannians.Refinement.IntervalSheaf` in Richard Eager's unpublished Lean
+Adapted from the module Grassmannians.Refinement.IntervalSheaf in Richard Eager's unpublished Lean
 formalization of Grassmannians.
 -/
 
@@ -67,7 +75,7 @@ theorem IsCompatibleFlagStep.toSubmodule_le
   exact Submodule.span_mono (Set.image_mono h)
 
 /-- The affine submodule data of a compatible step. This is an abbreviation so that the
-submodule on each affine open is the kernel used by `Module.Grassmannian.flagInterval`. -/
+submodule on each affine open is the kernel used by {name}`Module.Grassmannian.flagInterval`. -/
 abbrev flagStepData (U : ∀ W : X.affineOpens, G(d, Γ(E, W); Γ(X, W)))
     (hU : E.IsCompatibleFlagStep U) : E.AffineSubmoduleData where
   submodule W := (U W).toSubmodule
@@ -75,8 +83,8 @@ abbrev flagStepData (U : ∀ W : X.affineOpens, G(d, Γ(E, W); Γ(X, W)))
 
 variable [E.IsQuasicoherent]
 
-/-- For two compatible steps the interval sheaf has affine sections `V / (V ∩ U)`.
-In particular they are `V / U` wherever the kernels are nested. -/
+/-- For two compatible steps the interval sheaf has affine sections $`V / (V \cap U)`.
+In particular they are $`V / U` wherever the kernels are nested. -/
 abbrev flagIntervalSheaf (U : ∀ W : X.affineOpens, G(e, Γ(E, W); Γ(X, W)))
     (V : ∀ W : X.affineOpens, G(d, Γ(E, W); Γ(X, W)))
     (hU : E.IsCompatibleFlagStep U) (hV : E.IsCompatibleFlagStep V) : X.Modules :=
@@ -151,7 +159,8 @@ theorem flagIntervalSectionsEquiv_map (h : (U W).toSubmodule ≤ (V W).toSubmodu
 
 end Restriction
 
-/-- On any affine open where the steps are nested, the sections have rank `e` at every prime. -/
+/-- On any affine open where the steps are nested, the sections have rank {lean}`e` at every prime.
+-/
 theorem rankAtStalk_sections_flagIntervalSheaf (W : X.affineOpens)
     (h : (U W).toSubmodule ≤ (V W).toSubmodule) (p : PrimeSpectrum Γ(X, W)) :
     Module.rankAtStalk (R := Γ(X, W)) Γ(E.flagIntervalSheaf U V hU hV, W) p = e := by
@@ -179,7 +188,7 @@ theorem flagIntervalBundle_obj :
     (E.flagIntervalBundle U V hU hV h).obj = E.flagIntervalSheaf U V hU hV :=
   (rfl)
 
-/-- The interval bundle has constant rank `e` on the whole scheme. -/
+/-- The interval bundle has constant rank {lean}`e` on the whole scheme. -/
 @[simp]
 theorem rank_flagIntervalBundle (x : X) :
     (E.flagIntervalBundle U V hU hV h).rank x = e := by

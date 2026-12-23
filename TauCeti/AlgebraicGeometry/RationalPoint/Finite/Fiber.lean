@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Fibers.Finite
 public import TauCeti.AlgebraicGeometry.RationalPoint.Over
 
+set_option doc.verso true
+
 /-!
 # Finite fibres of rational points
 

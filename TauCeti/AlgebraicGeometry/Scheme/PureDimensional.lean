@@ -9,42 +9,48 @@ public import TauCeti.AlgebraicGeometry.Scheme.LocalDimension
 public import TauCeti.Topology.PureDimension
 import TauCeti.AlgebraicGeometry.Scheme.Stalk.Specializes
 import TauCeti.Topology.Sober
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points and local rings of pure-dimensional schemes over a field
 
-Let `X` be a scheme locally of finite type over a field `k` and pure of dimension `d`: every
-irreducible component of `X` has dimension `d`. Since the closure of a point `x` has dimension
-`trdeg_k κ(x)`, the transcendence degrees of the residue fields of `X` are at most `d`, and they
-reach `d` exactly at the generic points of the irreducible components. A point `η` with
-`trdeg_k κ(η) ≥ d` therefore has no proper generization.
+Let $`X` be a scheme locally of finite type over a field $`k` and pure of dimension $`d`: every
+irreducible component of $`X` has dimension $`d`. Since the closure of a point $`x` has dimension
+$`\operatorname{trdeg}_k \kappa(x)`, the transcendence degrees of the residue fields of $`X` are at
+most $`d`, and they reach $`d` exactly at the generic points of the irreducible components. A point
+$`\eta` with $`\operatorname{trdeg}_k \kappa(\eta) \ge d` therefore has no proper generization.
 
-Read in a local ring `𝒪_{X,x}`, whose primes are the generizations of `x`, this says that a prime
-`P` of `𝒪_{X,x}` whose residue field has transcendence degree at least `d` over `k` is a minimal
-prime. At a closed point `x`, whose closure is a point, `dim_x X = dim 𝒪_{X,x} + dim {x}⁻` gives
-`dim 𝒪_{X,x} = d`.
+Read in a local ring $`\mathcal{O}_{X,x}`, whose primes are the generizations of $`x`, this says
+that a prime $`P` of $`\mathcal{O}_{X,x}` whose residue field has transcendence degree at least $`d`
+over $`k` is a minimal prime. At a closed point $`x`, whose closure is a point,
+$`\dim_x X = \dim \mathcal{O}_{X,x} + \dim \overline{\{x\}}` gives $`\dim \mathcal{O}_{X,x} = d`.
 
-These are the two dimension inputs to the proof that a reduced scheme of pure dimension `d` over a
-field of characteristic zero whose differentials have a locally free quotient of rank `d` is
+These are the two dimension inputs to the proof that a reduced scheme of pure dimension $`d` over a
+field of characteristic zero whose differentials have a locally free quotient of rank $`d` is
 smooth: at a closed point, the local algebra argument shows the quotient is an isomorphism when
-every prime with residue field of transcendence degree at least `d` is minimal, and the local ring
-is then regular as soon as its dimension is at least `d`.
+every prime with residue field of transcendence degree at least $`d` is minimal, and the local ring
+is then regular as soon as its dimension is at least $`d`.
 
 ## Main results
 
-All in the namespace `TauCeti.AlgebraicGeometry`:
+All in the namespace TauCeti.AlgebraicGeometry:
 
-* `trdeg_residueField_le_of_isPureDimensional`: `trdeg_k κ(x) ≤ d` at every point.
-* `mem_genericPoints_iff_trdeg_residueField_eq`: the generic points of the irreducible components
-  are the points with `trdeg_k κ(x) = d`.
-* `mem_minimalPrimes_stalk_of_le_trdeg`: a prime of `𝒪_{X,x}` whose residue field has
-  transcendence degree at least `d` over `k` is a minimal prime.
-* `ringKrullDim_stalk_eq_of_isPureDimensional_of_isClosed`: at a closed point `x`,
-  `dim 𝒪_{X,x} = d`.
+* {forward (full := TauCeti.AlgebraicGeometry.trdeg_residueField_le_of_isPureDimensional)}`trdeg_residueField_le_of_isPureDimensional`:
+  $`\operatorname{trdeg}_k \kappa(x) \le d` at every point.
+* {forward (full := TauCeti.AlgebraicGeometry.mem_genericPoints_iff_trdeg_residueField_eq)}`mem_genericPoints_iff_trdeg_residueField_eq`:
+  the generic points of the irreducible components are the points with
+  $`\operatorname{trdeg}_k \kappa(x) = d`.
+* {forward (full := TauCeti.AlgebraicGeometry.mem_minimalPrimes_stalk_of_le_trdeg)}`mem_minimalPrimes_stalk_of_le_trdeg`:
+  a prime of $`\mathcal{O}_{X,x}` whose residue field has transcendence degree at least $`d` over
+  $`k` is a minimal prime.
+* {forward (full := TauCeti.AlgebraicGeometry.ringKrullDim_stalk_eq_of_isPureDimensional_of_isClosed)}`ringKrullDim_stalk_eq_of_isPureDimensional_of_isClosed`:
+  at a closed point $`x`, $`\dim \mathcal{O}_{X,x} = d`.
 
 ## References
 
-* A. Nobile, *Notes on Nash modification*, arXiv:2404.09102, Section 2, proof of Proposition 2.3
+* A. Nobile, _Notes on Nash modification_, arXiv:2404.09102, Section 2, proof of Proposition 2.3
   (the dimension count at a minimal prime over the annihilator of the differentials).
 * [Stacks Project, Tag 00P0](https://stacks.math.columbia.edu/tag/00P0) (dimension of finite type
   algebras over a field).
@@ -61,8 +67,9 @@ universe u
 variable (k : Type u) [Field k] {X : Scheme.{u}} [X.Over (Spec (.of k))]
   [LocallyOfFiniteType (X ↘ Spec (.of k))] {d : ℕ}
 
-/-- On a scheme locally of finite type over `k` and pure of dimension `d`, the residue field at the
-generic point of an irreducible component has transcendence degree `d` over `k`. -/
+/-- On a scheme locally of finite type over {lean}`k` and pure of dimension {lean}`d`, the residue
+field at the generic point of an irreducible component has transcendence degree {lean}`d` over
+{lean}`k`. -/
 private theorem trdeg_residueField_eq_of_mem_genericPoints (h : IsPureDimensional d X) {x : X}
     (hx : x ∈ genericPoints X) : Algebra.trdeg k (X.residueField x) = d := by
   have hdim := topologicalKrullDim_closure_singleton_eq_toNat_trdeg_residueField k x
@@ -71,8 +78,8 @@ private theorem trdeg_residueField_eq_of_mem_genericPoints (h : IsPureDimensiona
   rw [hd, Cardinal.cast_toNat_of_lt_aleph0 (trdeg_residueField_lt_aleph0 k x)]
 
 include k in
-/-- Every point `x` has a generization `ξ ⤳ x` that is the generic point of an irreducible
-component, and the closure of `ξ` has dimension `d`. -/
+/-- Every point {lean}`x` has a generization $`\xi \rightsquigarrow x` that is the generic point of
+an irreducible component, and the closure of $`\xi` has dimension {lean}`d`. -/
 private theorem exists_le_mem_genericPoints (h : IsPureDimensional d X) (x : X) :
     ∃ ξ ∈ genericPoints X, x ≤ ξ ∧ Order.height ξ = d := by
   obtain ⟨ξ, -, hξx, hmax⟩ := isClosed_univ.exists_maximal_specializes (Set.mem_univ x)
@@ -82,9 +89,9 @@ private theorem exists_le_mem_genericPoints (h : IsPureDimensional d X) (x : X) 
   rw [height_eq_toNat_trdeg_residueField k, trdeg_residueField_eq_of_mem_genericPoints k h hξ,
     Cardinal.toNat_natCast]
 
-/-- **Transcendence degrees of residue fields on a pure-dimensional scheme.** On a scheme locally
-of finite type over a field `k` and pure of dimension `d`, every residue field has transcendence
-degree at most `d` over `k`. -/
+/-- *Transcendence degrees of residue fields on a pure-dimensional scheme.* On a scheme locally of
+finite type over a field {lean}`k` and pure of dimension {lean}`d`, every residue field has
+transcendence degree at most {lean}`d` over {lean}`k`. -/
 theorem trdeg_residueField_le_of_isPureDimensional (h : IsPureDimensional d X) (x : X) :
     Algebra.trdeg k (X.residueField x) ≤ d := by
   obtain ⟨ξ, -, hxξ, hξ⟩ := exists_le_mem_genericPoints k h x
@@ -93,9 +100,9 @@ theorem trdeg_residueField_le_of_isPureDimensional (h : IsPureDimensional d X) (
   rw [← Cardinal.cast_toNat_of_lt_aleph0 (trdeg_residueField_lt_aleph0 k x)]
   exact_mod_cast hle
 
-/-- **Generic points of a pure-dimensional scheme.** On a scheme locally of finite type over a
-field `k` and pure of dimension `d`, a point is the generic point of an irreducible component if
-and only if its residue field has transcendence degree `d` over `k`. -/
+/-- *Generic points of a pure-dimensional scheme.* On a scheme locally of finite type over a field
+{lean}`k` and pure of dimension {lean}`d`, a point is the generic point of an irreducible component
+if and only if its residue field has transcendence degree {lean}`d` over {lean}`k`. -/
 theorem mem_genericPoints_iff_trdeg_residueField_eq (h : IsPureDimensional d X) (x : X) :
     x ∈ genericPoints X ↔ Algebra.trdeg k (X.residueField x) = d := by
   refine ⟨trdeg_residueField_eq_of_mem_genericPoints k h, fun hx ↦ ?_⟩
@@ -111,10 +118,10 @@ theorem mem_genericPoints_iff_trdeg_residueField_eq (h : IsPureDimensional d X) 
     exact lt_irrefl _ hlt
   rwa [(Specializes.antisymm hξx hxξ).eq]
 
-/-- **Minimal primes of a local ring of a pure-dimensional scheme.** Let `X` be a scheme locally of
-finite type over a field `k` and pure of dimension `d`, and let `x ∈ X`. A prime `P` of the local
-ring `𝒪_{X,x}` whose residue field has transcendence degree at least `d` over `k` is a minimal
-prime of `𝒪_{X,x}`. -/
+/-- *Minimal primes of a local ring of a pure-dimensional scheme.* Let {lean}`X` be a scheme locally
+of finite type over a field {lean}`k` and pure of dimension {lean}`d`, and let $`x \in X`. A prime
+{lean}`P` of the local ring $`\mathcal{O}_{X,x}` whose residue field has transcendence degree at
+least {lean}`d` over {lean}`k` is a minimal prime of $`\mathcal{O}_{X,x}`. -/
 theorem mem_minimalPrimes_stalk_of_le_trdeg (h : IsPureDimensional d X) (x : X)
     (P : Ideal (X.presheaf.stalk x)) [P.IsPrime]
     (hP : (d : Cardinal) ≤ Algebra.trdeg k P.ResidueField) :
@@ -130,8 +137,8 @@ theorem mem_minimalPrimes_stalk_of_le_trdeg (h : IsPureDimensional d X) (x : X)
   exact fun y hy ↦ (TauCeti.mem_genericPoints_iff.mp hη y hy).le
 
 include k in
-/-- On a scheme locally of finite type over a field and pure of dimension `d`, the codimension
-of any point plus the transcendence degree of its residue field equals `d`. -/
+/-- On a scheme locally of finite type over a field and pure of dimension {lean}`d`, the codimension
+of any point plus the transcendence degree of its residue field equals {lean}`d`. -/
 theorem coheight_add_trdeg_eq_of_isPureDimensional (h : IsPureDimensional d X) (x : X) :
     Order.coheight x + (Algebra.trdeg k (X.residueField x)).toNat = d := by
   have hdim := topologicalKrullDimAt_eq_ringKrullDim_stalk_add_toNat_trdeg_residueField k x
@@ -139,8 +146,9 @@ theorem coheight_add_trdeg_eq_of_isPureDimensional (h : IsPureDimensional d X) (
   exact_mod_cast hdim.symm
 
 include k in
-/-- **Local rings at closed points of a pure-dimensional scheme.** On a scheme locally of finite
-type over a field and pure of dimension `d`, the local ring at a closed point has dimension `d`. -/
+/-- *Local rings at closed points of a pure-dimensional scheme.* On a scheme locally of finite type
+over a field and pure of dimension {lean}`d`, the local ring at a closed point has dimension
+{lean}`d`. -/
 theorem ringKrullDim_stalk_eq_of_isPureDimensional_of_isClosed (h : IsPureDimensional d X)
     {x : X} (hx : IsClosed {x}) : ringKrullDim (X.presheaf.stalk x) = d := by
   -- A closed point has no proper specialization, so its closure has dimension zero.

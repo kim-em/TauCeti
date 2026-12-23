@@ -184,8 +184,10 @@ lemma abelJacobiMapOfDegreeToPicZeroFppf_one_app_graphDivisorDegreeOne
       (whiskerRight_graphDivisorDegreeOne_comp_abelJacobiMapOfDegreeToPicZeroFppf_one f hx₀) T)
     (ULift.up x : (yoneda.obj (Over.mk f) ⋙ uliftFunctor.{u + 1}).obj T)
 
-/-- The degree-zero Picard fppf class of `𝒪((∑ i ∈ s, Γₓᵢ) - s.card • x₀_T)` equals the sum of the
-Abel–Jacobi classes of the points. Here $`{x_0}_T` is the marked divisor on the test family. -/
+/-- The degree-zero Picard fppf class of
+$`\mathcal{O}\left(\left(\sum_{i \in s} \Gamma_{x_i}\right) - |s| \cdot {x_0}_T\right)` equals the
+sum of the Abel–Jacobi classes of the points. Here $`{x_0}_T` is the marked divisor on the test
+family. -/
 theorem abelJacobiMapOfDegreeToPicZeroFppf_app_prod_graphDivisor {ι : Type*} (s : Finset ι)
     {T : (Over S)ᵒᵖ} (x : ι → (T.unop ⟶ Over.mk f)) :
     (abelJacobiMapOfDegreeToPicZeroFppf f hx₀ s.card).app T

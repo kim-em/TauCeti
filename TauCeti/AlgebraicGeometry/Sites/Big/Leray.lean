@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.Sites.Big.Pushforward
 public import TauCeti.CategoryTheory.Sites.SheafCohomology.Leray.FiveTerm.Basic
 
+set_option doc.verso true
+
 /-!
 # Leray's exact sequence for big sites of schemes
 
@@ -49,7 +51,7 @@ theorem Hom.bigLerayEdge_eq (n : ℕ) :
 
 variable [EnoughInjectives (Sheaf (J.over Y) AddCommGrpCat.{v})]
 
-/-- The map from `H¹(Y, F)` to global sections of `R¹f_*F` on the big site of `X`. -/
+/-- The map from $`H^1(Y, F)` to global sections of $`R^1 f_* F` on the big site of {lean}`X`. -/
 def Hom.bigLerayFiveTermMap :
     Sheaf.H.{w} F 1 →+
       Sheaf.H.{w}
@@ -60,7 +62,7 @@ def Hom.bigLerayFiveTermMap :
     (TauCeti.cokernelSequence_shortExact (Injective.ι F))
 
 /-- The big-site five-term map uses the generic comparison for the injective presentation of
-`F`. -/
+{lean}`F`. -/
 theorem Hom.bigLerayFiveTermMap_eq :
     f.bigLerayFiveTermMap J F = Sheaf.H.lerayFiveTermMap (f.bigAdjunction J _)
       (f.bigPullbackConstantSheafIso J AddCommGrpCat.{v} (AddCommGrpCat.of (ULift ℤ))).hom
@@ -68,7 +70,8 @@ theorem Hom.bigLerayFiveTermMap_eq :
   unfold Hom.bigLerayFiveTermMap
   rfl
 
-/-- The transgression from global sections of `R¹f_*F` to `H²(X, f_*F)` on the big site of `X`. -/
+/-- The transgression from global sections of $`R^1 f_* F` to $`H^2(X, f_* F)` on the big site of
+{lean}`X`. -/
 def Hom.bigLerayTransgression :
     Sheaf.H.{w}
       (((Over.pullback f).sheafHigherDirectImage AddCommGrpCat.{v} (J.over X) (J.over Y) 1).obj F)
@@ -79,7 +82,7 @@ def Hom.bigLerayTransgression :
 
 omit [HasExt.{w} (Sheaf (J.over Y) AddCommGrpCat.{v})] in
 /-- The big-site transgression is the generic transgression for the big direct image and the
-injective presentation of `F`. -/
+injective presentation of {lean}`F`. -/
 theorem Hom.bigLerayTransgression_eq :
     f.bigLerayTransgression J F = Sheaf.H.lerayTransgression (pf := f.bigPushforward J _)
       (TauCeti.cokernelSequence_shortExact (Injective.ι F)) := by
@@ -91,21 +94,21 @@ theorem Hom.bigLerayEdge_one_injective : Function.Injective (f.bigLerayEdge J F 
   Sheaf.H.lerayEdge_one_injective (f.bigAdjunction J _)
     (f.bigPullbackConstantSheafIso J AddCommGrpCat.{v} (AddCommGrpCat.of (ULift ℤ))).hom F
 
-/-- Exactness of the big-site Leray sequence at `H¹(Y, F)`. -/
+/-- Exactness of the big-site Leray sequence at $`H^1(Y, F)`. -/
 theorem Hom.exact_bigLerayEdge_one_bigLerayFiveTermMap :
     Function.Exact (f.bigLerayEdge J F 1) (f.bigLerayFiveTermMap J F) :=
   Sheaf.H.exact_lerayEdge_one_lerayFiveTermMap (f.bigAdjunction J _)
     (f.bigPullbackConstantSheafIso J AddCommGrpCat.{v} (AddCommGrpCat.of (ULift ℤ))).hom
     (TauCeti.cokernelSequence_shortExact (Injective.ι F))
 
-/-- Exactness of the big-site Leray sequence at the global sections of `R¹f_*F`. -/
+/-- Exactness of the big-site Leray sequence at the global sections of $`R^1 f_* F`. -/
 theorem Hom.exact_bigLerayFiveTermMap_bigLerayTransgression :
     Function.Exact (f.bigLerayFiveTermMap J F) (f.bigLerayTransgression J F) :=
   Sheaf.H.exact_lerayFiveTermMap_lerayTransgression (f.bigAdjunction J _)
     (f.bigPullbackConstantSheafIso J AddCommGrpCat.{v} (AddCommGrpCat.of (ULift ℤ))).hom
     (TauCeti.cokernelSequence_shortExact (Injective.ι F))
 
-/-- Exactness of the big-site Leray sequence at `H²(X, f_*F)`. -/
+/-- Exactness of the big-site Leray sequence at $`H^2(X, f_* F)`. -/
 theorem Hom.exact_bigLerayTransgression_bigLerayEdge_two :
     Function.Exact (f.bigLerayTransgression J F) (f.bigLerayEdge J F 2) :=
   Sheaf.H.exact_lerayTransgression_lerayEdge_two (f.bigAdjunction J _)

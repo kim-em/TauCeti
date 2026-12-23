@@ -13,40 +13,50 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.HomogeneousLocalization
 import Mathlib.LinearAlgebra.Dimension.Free
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.Basic
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothness of projective space
 
-Let `M` be a free module with a finite basis `b : κ → M` over a commutative ring `R`. The
-projective spectrum `Proj (Sym M)` of its symmetric algebra is the projective space `ℙⁿ_R` with
-`n + 1 = #κ` when `κ` is nonempty, and is empty when `κ` is empty. It is covered by the standard
-charts `D₊(b k)`, and dehomogenization at `b k` identifies the ring of `D₊(b k)` with the
-polynomial ring `R[Xⱼ : j ≠ k]` (`Module.Basis.symmetricAlgebraAwayEquiv`), and the functions on
-`D₊(b k)` form this polynomial ring as an `R`-algebra, with `Xⱼ` the ratio `b j / b k`
-(`Module.Basis.mvPolynomialEquivBasicOpen`). Hence every chart is an affine space of relative
-dimension `n` over `Spec R`, and `Proj (Sym M)` is smooth of relative dimension `n` over `Spec R`.
+Let $`M` be a free module with a finite basis $`b : \kappa \to M` over a commutative ring $`R`. The
+projective spectrum $`\operatorname{Proj}(\operatorname{Sym} M)` of its symmetric algebra is the
+projective space $`\mathbb{P}^n_R` with $`n + 1 = \#\kappa` when $`\kappa` is nonempty, and is empty
+when $`\kappa` is empty. It is covered by the standard charts $`D_+(b k)`, and dehomogenization at
+$`b k` identifies the ring of $`D_+(b k)` with the polynomial ring $`R[X_j : j \ne k]`
+({name}`Module.Basis.symmetricAlgebraAwayEquiv`), and the functions on $`D_+(b k)` form this
+polynomial ring as an $`R`-algebra, with $`X_j` the ratio $`b j / b k`
+({forward}`Module.Basis.mvPolynomialEquivBasicOpen`). Hence every chart is an affine space of
+relative dimension $`n` over $`\operatorname{Spec} R`, and
+$`\operatorname{Proj}(\operatorname{Sym} M)` is smooth of relative dimension $`n` over
+$`\operatorname{Spec} R`.
 
-Together with properness (`TauCeti.SymmetricAlgebra.instIsProperProjToSpec`), this makes
-`ℙⁿ_R` a smooth proper scheme over `Spec R`; for instance `ℙⁿ_ℤ` is a smooth proper model over `ℤ`
-of `ℙⁿ_ℚ`.
+Together with properness ({name}`TauCeti.SymmetricAlgebra.instIsProperProjToSpec`), this makes
+$`\mathbb{P}^n_R` a smooth proper scheme over $`\operatorname{Spec} R`; for instance
+$`\mathbb{P}^n_{\mathbb{Z}}` is a smooth proper model over $`\mathbb{Z}` of
+$`\mathbb{P}^n_{\mathbb{Q}}`.
 
 ## Main results
 
-* `Module.Basis.mvPolynomialEquivBasicOpen`: the `R`-algebra of functions on the standard chart
-  `D₊(b k)` is `R[Xⱼ : j ≠ k]`, with `Xⱼ` the ratio `b j / b k`
-  (`Module.Basis.mvPolynomialEquivBasicOpen_X`).
-* `TauCeti.SymmetricAlgebra.smoothOfRelativeDimension_projToSpec`: for a finite basis indexed by
-  `κ`, `Proj (Sym M)` is smooth of relative dimension `#κ - 1` over `Spec R`.
-* `TauCeti.SymmetricAlgebra.instSmoothProjToSpec`, `TauCeti.SymmetricAlgebra.instSmoothOver`:
-  `Proj (Sym M)` is smooth over `Spec R` for every finite free module `M`.
-* `TauCeti.SymmetricAlgebra.instSmoothOfRelativeDimensionProjToSpecFin`,
-  `TauCeti.SymmetricAlgebra.instSmoothOfRelativeDimensionOverFin`: the projective space
-  `ℙⁿ_R = Proj (Sym (R^{n+1}))` is smooth of relative dimension `n` over `Spec R`.
+* {forward}`Module.Basis.mvPolynomialEquivBasicOpen`: the $`R`-algebra of functions on the standard
+  chart $`D_+(b k)` is $`R[X_j : j \ne k]`, with $`X_j` the ratio $`b j / b k`
+  ({forward}`Module.Basis.mvPolynomialEquivBasicOpen_X`).
+* {forward}`TauCeti.SymmetricAlgebra.smoothOfRelativeDimension_projToSpec`: for a finite basis
+  indexed by $`\kappa`, $`\operatorname{Proj}(\operatorname{Sym} M)` is smooth of relative dimension
+  $`\#\kappa - 1` over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.SymmetricAlgebra.instSmoothProjToSpec`,
+  {forward}`TauCeti.SymmetricAlgebra.instSmoothOver`: $`\operatorname{Proj}(\operatorname{Sym} M)`
+  is smooth over $`\operatorname{Spec} R` for every finite free module $`M`.
+* {forward}`TauCeti.SymmetricAlgebra.instSmoothOfRelativeDimensionProjToSpecFin`,
+  {forward}`TauCeti.SymmetricAlgebra.instSmoothOfRelativeDimensionOverFin`: the projective space
+  $`\mathbb{P}^n_R = \operatorname{Proj} (\operatorname{Sym} (R^{n+1}))` is smooth of relative
+  dimension $`n` over $`\operatorname{Spec} R`.
 
 ## References
 
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition II.2.5 (the standard
-  charts `D₊(f)` of `Proj`).
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition II.2.5 (the standard
+  charts $`D_+(f)` of $`\operatorname{Proj}`).
 * The Stacks Project, Section 27.8 (the projective spectrum of a graded ring).
 -/
 
@@ -60,9 +70,10 @@ namespace TauCeti.SymmetricAlgebra
 
 variable (R : Type u) {M : Type u} [CommRing R] [AddCommMonoid M] [Module R M]
 
-/-- The ring of the standard chart `D₊(b k)` of `Proj (Sym M)` at a vector of a finite basis `b`
-indexed by `κ` is standard smooth of relative dimension `#κ - 1` over `R`: it is a polynomial ring
-in `#κ - 1` variables (`Module.Basis.symmetricAlgebraAwayEquiv`). -/
+/-- The ring of the standard chart $`D_+(b k)` of $`\operatorname{Proj}(\operatorname{Sym} M)` at a
+vector of a finite basis {lean}`b` indexed by {lean}`κ` is standard smooth of relative dimension
+$`\#\kappa - 1` over {lean}`R`: it is a polynomial ring in $`\#\kappa - 1` variables
+({name}`Module.Basis.symmetricAlgebraAwayEquiv`). -/
 theorem isStandardSmoothOfRelativeDimension_away {κ : Type*} [Finite κ]
     (b : Module.Basis κ R M) (k : κ) :
     Algebra.IsStandardSmoothOfRelativeDimension (Nat.card κ - 1) R
@@ -76,9 +87,10 @@ theorem isStandardSmoothOfRelativeDimension_away {κ : Type*} [Finite κ]
   rw [hcard] at this
   exact .of_algEquiv _ (b.symmetricAlgebraAwayEquiv k).symm
 
-/-- **Projective space is smooth.** For a free module `M` with a finite basis indexed by `κ`, the
-projective spectrum `Proj (Sym M)` is smooth of relative dimension `#κ - 1` over `Spec R`: it is
-covered by the standard charts `D₊(b k)`, each an affine space of that dimension over `Spec R`. -/
+/-- *Projective space is smooth.* For a free module {lean}`M` with a finite basis indexed by
+{lean}`κ`, the projective spectrum $`\operatorname{Proj}(\operatorname{Sym} M)` is smooth of
+relative dimension $`\#\kappa - 1` over $`\operatorname{Spec} R`: it is covered by the standard
+charts $`D_+(b k)`, each an affine space of that dimension over $`\operatorname{Spec} R`. -/
 theorem smoothOfRelativeDimension_projToSpec {κ : Type*} [Finite κ] (b : Module.Basis κ R M) :
     SmoothOfRelativeDimension (Nat.card κ - 1) (projToSpec R M) := by
   -- on each standard chart `D₊(b k)` the structure morphism is that of an affine space
@@ -113,19 +125,20 @@ instance instSmoothOver [Module.Free R M] [Module.Finite R M] :
     Smooth (Proj (homogeneousSubmodule R M) ↘ Spec (.of R)) :=
   instSmoothProjToSpec R
 
-/-- **The projective space `ℙⁿ_R = Proj (Sym (R^{n+1}))` is smooth of relative dimension `n`**
-over `Spec R`. -/
+/-- *The projective space $`\mathbb{P}^n_R = \operatorname{Proj} (\operatorname{Sym} (R^{n+1}))` is
+smooth of relative dimension {lean}`n`* over $`\operatorname{Spec} R`. -/
 instance instSmoothOfRelativeDimensionProjToSpecFin (n : ℕ) :
     SmoothOfRelativeDimension n (projToSpec R (Fin (n + 1) → R)) := by
   simpa using smoothOfRelativeDimension_projToSpec R (Pi.basisFun R (Fin (n + 1)))
 
-/-- The projective space `ℙⁿ_R` is smooth of relative dimension `n` over `Spec R`, as a scheme over
-it. -/
+/-- The projective space $`\mathbb{P}^n_R` is smooth of relative dimension {lean}`n` over
+$`\operatorname{Spec} R`, as a scheme over it. -/
 instance instSmoothOfRelativeDimensionOverFin (n : ℕ) :
     SmoothOfRelativeDimension n (Proj (homogeneousSubmodule R (Fin (n + 1) → R)) ↘ Spec (.of R)) :=
   instSmoothOfRelativeDimensionProjToSpecFin R n
 
-/-- `Proj (Sym V)` with `dim V = d + 1` is smooth of relative dimension `d` over `Spec k`. -/
+/-- $`\operatorname{Proj}(\operatorname{Sym} V)` with $`\dim V = d + 1` is smooth of relative
+dimension {lean}`d` over $`\operatorname{Spec} k`. -/
 theorem smoothOfRelativeDimension_proj_of_finrank_eq_succ {k V : Type u} [Field k]
     [AddCommGroup V] [Module k V] {d : ℕ} (hV : Module.finrank k V = d + 1) :
     SmoothOfRelativeDimension d (Proj (homogeneousSubmodule k V) ↘ Spec (.of k)) := by
@@ -143,10 +156,11 @@ open Opposite TauCeti.SymmetricAlgebra
 variable {R : Type u} {M : Type u} [CommRing R] [AddCommMonoid M] [Module R M] {κ : Type*}
   (b : Module.Basis κ R M) (k : κ)
 
-/-- **The functions on a standard chart of projective space.** For a basis `b` of `M`, the functions
-on the standard chart `D₊(b k)` of `Proj (Sym M)` form the polynomial ring `R[Xⱼ : j ≠ k]` as an
-`R`-algebra, with `Xⱼ` the ratio `b j / b k` (`Module.Basis.mvPolynomialEquivBasicOpen_X`). Here `R`
-acts on the functions through the structure morphism to `Spec R`. -/
+/-- *The functions on a standard chart of projective space.* For a basis {lean}`b` of {lean}`M`, the
+functions on the standard chart $`D_+(b k)` of $`\operatorname{Proj}(\operatorname{Sym} M)` form the
+polynomial ring $`R[X_j : j \ne k]` as an {lean}`R`-algebra, with $`X_j` the ratio $`b j / b k`
+({forward}`Module.Basis.mvPolynomialEquivBasicOpen_X`). Here {lean}`R` acts on the functions through
+the structure morphism to $`\operatorname{Spec} R`. -/
 noncomputable def mvPolynomialEquivBasicOpen :
     letI : Algebra R Γ(Proj (homogeneousSubmodule R M),
         Proj.basicOpen _ (SymmetricAlgebra.ι R M (b k))) :=
@@ -170,8 +184,8 @@ noncomputable def mvPolynomialEquivBasicOpen :
         CommRingCat.comp_apply, Proj.over_eq_toSpecCoeff_homogeneousSubmodule,
         Proj.toSpecCoeff_appLE_basicOpen _ (ι_mem_homogeneousSubmodule R M (b k)) one_pos]
 
-/-- The chart isomorphism `Module.Basis.mvPolynomialEquivBasicOpen` sends `Xⱼ` to the ratio
-`b j / b k`. -/
+/-- The chart isomorphism {name}`Module.Basis.mvPolynomialEquivBasicOpen` sends $`X_j` to the ratio
+$`b j / b k`. -/
 @[simp]
 theorem mvPolynomialEquivBasicOpen_X (j : {j // j ≠ k}) :
     b.mvPolynomialEquivBasicOpen k (MvPolynomial.X j) =

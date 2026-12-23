@@ -7,20 +7,23 @@ module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Scheme
 public import TauCeti.AlgebraicGeometry.PicardFunctor.Rigidified.Sheaf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rigidified Poincaré line bundle
 
 Assume the relative Picard fppf sheaf is represented by a Picard scheme
-(`HasPicardScheme f`) and every base change has trivial rigidified automorphisms.
-The Picard scheme then represents rigidified line-bundle classes. Its identity
-morphism is the universal point and specifies a rigidified line bundle on the universal
-base change. Pullback along a morphism to the Picard scheme gives the class represented
-by that morphism.
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`HasPicardScheme f`) and every base change has
+trivial rigidified automorphisms. The Picard scheme then represents rigidified line-bundle classes.
+Its identity morphism is the universal point and specifies a rigidified line bundle on the universal
+base change. Pullback along a morphism to the Picard scheme gives the class represented by that
+morphism.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, Section 9.2.
+* S. Kleiman, _The Picard scheme_, Section 9.2.
 * The Stacks Project, Tag 0B9N.
 -/
 
@@ -81,14 +84,15 @@ theorem rigidifiedPicardSchemeIso_hom_app_mul {T : Over S} (φ ψ : T ⟶ picard
   exact map_add ((rigidifiedPicardFppfIso f x₀ hx₀ hRigid).inv.app (op T)).hom _ _
 
 /-- A representative of the universal rigidified line-bundle class on
-`picardScheme f ×_S X`. Its rigidification is along the base-changed section. -/
+$`\operatorname{picardScheme}(f) \times_S X`. Its rigidification is along the base-changed section.
+-/
 def poincareLineBundle :
     RigidifiedLineBundle (baseChangeSection f x₀ hx₀ (picardScheme f)) :=
   (RigidifiedLineBundleClass.mk_surjective
     ((rigidifiedPicardSchemeIso f x₀ hx₀ hRigid).hom.app (op (picardScheme f)) ⟨𝟙 _⟩)).choose
 
 /-- The class of the Poincaré bundle corresponds to the identity morphism of
-`picardScheme f`, the universal point. -/
+{lean}`picardScheme f`, the universal point. -/
 theorem mk_poincareLineBundle :
     RigidifiedLineBundleClass.mk (poincareLineBundle f x₀ hx₀ hRigid) =
       (rigidifiedPicardSchemeIso f x₀ hx₀ hRigid).hom.app (op (picardScheme f)) ⟨𝟙 _⟩ :=

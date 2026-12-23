@@ -8,30 +8,34 @@ module
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.LinearAction
 public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.SymmetricAlgebra.BaseChange
 public import TauCeti.LinearAlgebra.Dual.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective spaces of scalar-extended duals
 
-For a finite projective module `M` over `R` and an `R`-algebra `S`, the dual of `S ⊗[R] M` is
-canonically the scalar extension of the dual of `M`
-(`TauCeti.Module.Dual.baseChangeEvaluationEquiv`). Combining this with
-`Proj.symmetricAlgebraScalarTensorIso` and `Proj.baseChangeProjection` gives a projection
-from the projective space of the dual of `S ⊗[R] M` to that of the dual of `M`. The square it
-forms with the structure morphisms is cartesian: the projective space of lines of `S ⊗[R] M` is
-the base change of that of `M`.
+For a finite projective module $`M` over $`R` and an $`R`-algebra $`S`, the dual of
+$`S \otimes_{R} M` is canonically the scalar extension of the dual of $`M`
+({name}`TauCeti.Module.Dual.baseChangeEvaluationEquiv`). Combining this with
+{name (full := AlgebraicGeometry.Proj.symmetricAlgebraScalarTensorIso)}`Proj.symmetricAlgebraScalarTensorIso`
+and {name (full := AlgebraicGeometry.Proj.baseChangeProjection)}`Proj.baseChangeProjection` gives a
+projection from the projective space of the dual of $`S \otimes_{R} M` to that of the dual of $`M`.
+The square it forms with the structure morphisms is cartesian: the projective space of lines of
+$`S \otimes_{R} M` is the base change of that of $`M`.
 
 ## Main declarations
 
-* `AlgebraicGeometry.Proj.symmetricAlgebraDualBaseChangeProjection`: the projection of projective
-  spaces.
-* `AlgebraicGeometry.Proj.isPullback_symmetricAlgebraDualBaseChangeProjection`: the projective
-  space of the dual of `S ⊗[R] M` is the base change of that of the dual of `M`.
-* `AlgebraicGeometry.Proj.symmetricAlgebraDualBaseChangeProjection_projToSpec`: the projection
-  lies over `Spec S ⟶ Spec R`.
+* {forward}`AlgebraicGeometry.Proj.symmetricAlgebraDualBaseChangeProjection`: the projection of
+  projective spaces.
+* {forward}`AlgebraicGeometry.Proj.isPullback_symmetricAlgebraDualBaseChangeProjection`: the
+  projective space of the dual of $`S \otimes_{R} M` is the base change of that of the dual of $`M`.
+* {forward}`AlgebraicGeometry.Proj.symmetricAlgebraDualBaseChangeProjection_projToSpec`: the
+  projection lies over $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f, projective actions and homogeneous spaces.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f, projective actions and homogeneous spaces.
 -/
 
 public section
@@ -48,9 +52,9 @@ open TauCeti
 variable (R S M : Type u) [CommRing R] [CommRing S] [Algebra R S]
   [AddCommMonoid M] [Module R M] [Module.Finite R M] [Module.Projective R M]
 
-/-- The projection of the projective space of the dual of `S ⊗[R] M` to the projective space
-of the dual of `M`, through which projective constructions over `S ⊗[R] M` are compared with
-those over `M`. -/
+/-- The projection of the projective space of the dual of $`S \otimes_{R} M` to the projective space
+of the dual of {lean}`M`, through which projective constructions over $`S \otimes_{R} M` are
+compared with those over {lean}`M`. -/
 noncomputable def symmetricAlgebraDualBaseChangeProjection :
     Proj (SymmetricAlgebra.homogeneousSubmodule S (Module.Dual S (S ⊗[R] M))) ⟶
       Proj (SymmetricAlgebra.homogeneousSubmodule R (Module.Dual R M)) :=
@@ -59,7 +63,7 @@ noncomputable def symmetricAlgebraDualBaseChangeProjection :
     (symmetricAlgebraScalarTensorIso R S (Module.Dual R M)).hom ≫
     baseChangeProjection (SymmetricAlgebra.homogeneousSubmodule R (Module.Dual R M)) S
 
-/-- `symmetricAlgebraDualBaseChangeProjection` is the dual comparison, followed by the
+/-- {name}`symmetricAlgebraDualBaseChangeProjection` is the dual comparison, followed by the
 scalar-tensor comparison and the base-change projection of projective spaces. -/
 theorem symmetricAlgebraDualBaseChangeProjection_def :
     symmetricAlgebraDualBaseChangeProjection R S M =
@@ -69,8 +73,9 @@ theorem symmetricAlgebraDualBaseChangeProjection_def :
         baseChangeProjection (SymmetricAlgebra.homogeneousSubmodule R (Module.Dual R M)) S :=
   (rfl)
 
-/-- The projective space of the dual of `S ⊗[R] M` is the base change of the projective space of
-the dual of `M` along `Spec S ⟶ Spec R`. -/
+/-- The projective space of the dual of $`S \otimes_{R} M` is the base change of the projective
+space of the dual of {lean}`M` along $`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`.
+-/
 theorem isPullback_symmetricAlgebraDualBaseChangeProjection :
     IsPullback (SymmetricAlgebra.projToSpec S (Module.Dual S (S ⊗[R] M)))
       (symmetricAlgebraDualBaseChangeProjection R S M)
@@ -84,7 +89,8 @@ theorem isPullback_symmetricAlgebraDualBaseChangeProjection :
   simpa only [Category.id_comp, symmetricAlgebraDualBaseChangeProjection_def] using
     hiso.paste_vert (isPullback_symmetricAlgebra_baseChange R S _).flip
 
-/-- The projection `symmetricAlgebraDualBaseChangeProjection` lies over `Spec S ⟶ Spec R`. -/
+/-- The projection {name}`symmetricAlgebraDualBaseChangeProjection` lies over
+$`\operatorname{Spec} S \longrightarrow \operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem symmetricAlgebraDualBaseChangeProjection_projToSpec :
     symmetricAlgebraDualBaseChangeProjection R S M ≫

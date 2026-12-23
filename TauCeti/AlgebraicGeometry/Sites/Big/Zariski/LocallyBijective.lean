@@ -9,6 +9,8 @@ public import Mathlib.AlgebraicGeometry.Sites.BigZariski
 public import Mathlib.CategoryTheory.Sites.Over
 import TauCeti.CategoryTheory.Sites.Over.Basic
 
+set_option doc.verso true
+
 /-!
 # Isomorphisms of big Zariski sheaves on affine schemes
 

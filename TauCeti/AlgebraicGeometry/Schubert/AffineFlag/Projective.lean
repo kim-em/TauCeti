@@ -8,33 +8,36 @@ module
 public import TauCeti.AlgebraicGeometry.Schubert.AffineFlag.Basic
 public import TauCeti.AlgebraicGeometry.Grassmannian.Projective
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ProjectiveOver.Products
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projectivity of transition schemes and flags over an affine base
 
-For a module `M` over a commutative ring `R`, fix a list `q` of ranks of finite projective
-quotients. Suppose the exterior power of `M` of degree `q i` is finite for each `i`.
+For a module $`M` over a commutative ring $`R`, fix a list $`q` of ranks of finite projective
+quotients. Suppose the exterior power of $`M` of degree $`q(i)` is finite for each $`i`.
 The product of the corresponding Grassmannians and the closed subscheme cut out by any
-family of transitions are projective over `R`. Identity transitions from each earlier step
+family of transitions are projective over $`R`. Identity transitions from each earlier step
 to each later step give the flag scheme. The finiteness condition holds for every list when
-`M` is finite. The empty list is allowed.
+$`M` is finite. The empty list is allowed.
 
 ## Main results
 
-* `TauCeti.AlgebraicGeometry.isProjectiveOver_flagGrassmannianProduct` gives a projective
+* {forward}`TauCeti.AlgebraicGeometry.isProjectiveOver_flagGrassmannianProduct` gives a projective
   ambient scheme for incidence conditions on the quotients.
-* `TauCeti.AlgebraicGeometry.isProjectiveOver_transitionScheme` gives projectivity of the
+* {forward}`TauCeti.AlgebraicGeometry.isProjectiveOver_transitionScheme` gives projectivity of the
   locus where each transition maps its source kernel into its target kernel.
-* `TauCeti.AlgebraicGeometry.isProjectiveOver_flagScheme` gives projectivity of the locus
+* {forward}`TauCeti.AlgebraicGeometry.isProjectiveOver_flagScheme` gives projectivity of the locus
   of nested kernels, including over nonreduced bases.
 
 ## Sources
 
-* The incidence model of U. Görtz, *Algebraic Geometry 3*, §5.4, Proposition/Definition 5.16.
-* The flag case adapts Richard Eager's `ArithmeticFlags.isProjectiveOver_flagScheme`
+* The incidence model of U. Görtz, _Algebraic Geometry 3_, §5.4, Proposition/Definition 5.16.
+* The flag case adapts Richard Eager's flag-scheme projectivity theorem
   from his unpublished Grassmannians project.
-* The Plücker projectivity criterion `Module.Grassmannian.isProjectiveOver_scheme`
-  and the finite product theorem `AlgebraicGeometry.Scheme.IsProjectiveOver.product`.
+* The Plücker projectivity criterion {name}`Module.Grassmannian.isProjectiveOver_scheme`
+  and the finite product theorem {name}`AlgebraicGeometry.Scheme.IsProjectiveOver.product`.
 -/
 
 public section

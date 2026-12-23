@@ -9,39 +9,44 @@ public import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
 public import TauCeti.AlgebraicGeometry.PuncturedSpectrum
 public import TauCeti.RingTheory.Jacobson.Semilocal
 import Mathlib.RingTheory.Ideal.GoingUp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Punctured spectrum of a semilocal ring
 
 The open complement of the Jacobson zero locus consists of the nonmaximal primes when the ring
-is semilocal. It is the open $U_R$ used in semilocal purity and cohomology with supports.
+is semilocal. It is the open $`U_R` used in semilocal purity and cohomology with supports.
 For a local ring the Jacobson radical is the maximal ideal, whose zero locus is the singleton
-closed point, so this open is `TauCeti.IsLocalRing.puncturedSpectrum`.
+closed point, so this open is {name}`TauCeti.IsLocalRing.puncturedSpectrum`.
 
 ## Main definitions
 
-* `TauCeti.jacobsonOpen`: the complement of the Jacobson zero locus in the affine spectrum.
+* {forward}`TauCeti.jacobsonOpen`: the complement of the Jacobson zero locus in the affine spectrum.
 
 ## Main results
 
-* `PrimeSpectrum.mem_jacobsonOpen_iff`: the primes in the open do not contain the Jacobson radical.
-* `PrimeSpectrum.mem_jacobsonOpen_iff_not_isMaximal`: over a semilocal ring these are exactly
-  the nonmaximal primes, by `TauCeti.jacobson_le_iff_isMaximal_of_isPrime`.
-* `TauCeti.jacobsonOpen_eq_puncturedSpectrum`: for a local ring the open is the punctured spectrum.
-* `TauCeti.isRetrocompact_jacobsonOpen`, `TauCeti.isCompact_jacobsonOpen` and
-  `TauCeti.quasiCompact_jacobsonOpen_ι`: when the Jacobson radical is finitely generated, for
-  instance for a Noetherian ring, the open is quasi-compact and its inclusion into `Spec R` is a
-  quasi-compact open immersion.
-* `TauCeti.nonempty_jacobsonOpen_iff` and `TauCeti.jacobsonOpen_eq_bot_iff`: over a semilocal ring
-  the open is nonempty exactly in positive Krull dimension, and for a nonzero ring it is empty
-  exactly in Krull dimension zero.
-* `TauCeti.preimage_comap_jacobsonOpen` and `TauCeti.preimage_jacobsonOpen`: for an integral
-  algebra `S` over a semilocal ring `R`, for instance a finite one, the open of `S` is the preimage
-  of the open of `R`.
+* {forward}`PrimeSpectrum.mem_jacobsonOpen_iff`: the primes in the open do not contain the Jacobson
+  radical.
+* {forward}`PrimeSpectrum.mem_jacobsonOpen_iff_not_isMaximal`: over a semilocal ring these are
+  exactly the nonmaximal primes, by {name}`TauCeti.jacobson_le_iff_isMaximal_of_isPrime`.
+* {forward}`TauCeti.jacobsonOpen_eq_puncturedSpectrum`: for a local ring the open is the punctured
+  spectrum.
+* {forward}`TauCeti.isRetrocompact_jacobsonOpen`, {forward}`TauCeti.isCompact_jacobsonOpen` and
+  {forward}`TauCeti.quasiCompact_jacobsonOpen_ι`: when the Jacobson radical is finitely generated,
+  for instance for a Noetherian ring, the open is quasi-compact and its inclusion into
+  $`\operatorname{Spec} R` is a quasi-compact open immersion.
+* {forward}`TauCeti.nonempty_jacobsonOpen_iff` and {forward}`TauCeti.jacobsonOpen_eq_bot_iff`: over
+  a semilocal ring the open is nonempty exactly in positive Krull dimension, and for a nonzero ring
+  it is empty exactly in Krull dimension zero.
+* {forward}`TauCeti.preimage_comap_jacobsonOpen` and {forward}`TauCeti.preimage_jacobsonOpen`: for
+  an integral algebra $`S` over a semilocal ring $`R`, for instance a finite one, the open of $`S`
+  is the preimage of the open of $`R`.
 
 ## References
 
-* K. Česnavičius, *Purity for the Brauer group*, Duke Math. J. 168 (2019), §1.5.
+* K. Česnavičius, _Purity for the Brauer group_, Duke Math. J. 168 (2019), §1.5.
 -/
 
 public section
@@ -50,20 +55,21 @@ namespace TauCeti
 
 universe u v
 
-/-- The open complement of the vanishing locus of `Ring.jacobson R` in `Spec R`. -/
+/-- The open complement of the vanishing locus of {lean}`Ring.jacobson R` in
+$`\operatorname{Spec} R`. -/
 def jacobsonOpen (R : Type u) [CommRing R] : TopologicalSpace.Opens (PrimeSpectrum R) where
   carrier := (PrimeSpectrum.zeroLocus (Ring.jacobson R : Set R))ᶜ
   is_open' := (PrimeSpectrum.isClosed_zeroLocus _).isOpen_compl
 
-/-- The underlying set of `jacobsonOpen R` is the complement of the Jacobson zero locus. -/
+/-- The underlying set of {lean}`jacobsonOpen R` is the complement of the Jacobson zero locus. -/
 @[simp]
 theorem coe_jacobsonOpen (R : Type u) [CommRing R] :
     (SetLike.coe (jacobsonOpen R) : Set (PrimeSpectrum R)) =
       (PrimeSpectrum.zeroLocus (Ring.jacobson R : Set R))ᶜ := by
   rfl
 
-/-- A point belongs to `jacobsonOpen R` exactly when its prime does not contain
-`Ring.jacobson R`. -/
+/-- A point belongs to {lean}`jacobsonOpen R` exactly when its prime does not contain
+{lean}`Ring.jacobson R`. -/
 @[simp]
 theorem _root_.PrimeSpectrum.mem_jacobsonOpen_iff {R : Type u} [CommRing R] (x : PrimeSpectrum R) :
     x ∈ jacobsonOpen R ↔ ¬ Ring.jacobson R ≤ x.asIdeal := by
@@ -71,7 +77,7 @@ theorem _root_.PrimeSpectrum.mem_jacobsonOpen_iff {R : Type u} [CommRing R] (x :
   simp only [coe_jacobsonOpen, Set.mem_compl_iff, PrimeSpectrum.mem_zeroLocus,
     SetLike.coe_subset_coe]
 
-/-- For a semilocal ring, a point belongs to `jacobsonOpen R` exactly when its prime ideal
+/-- For a semilocal ring, a point belongs to {lean}`jacobsonOpen R` exactly when its prime ideal
 is not maximal. -/
 @[simp high]
 theorem _root_.PrimeSpectrum.mem_jacobsonOpen_iff_not_isMaximal {R : Type u} [CommRing R]
@@ -79,8 +85,8 @@ theorem _root_.PrimeSpectrum.mem_jacobsonOpen_iff_not_isMaximal {R : Type u} [Co
     x ∈ jacobsonOpen R ↔ ¬ x.asIdeal.IsMaximal :=
   x.mem_jacobsonOpen_iff.trans (not_congr (jacobson_le_iff_isMaximal_of_isPrime R x.asIdeal))
 
-/-- For a local ring, `jacobsonOpen R` is the punctured spectrum
-`TauCeti.IsLocalRing.puncturedSpectrum R`. -/
+/-- For a local ring, {lean}`jacobsonOpen R` is the punctured spectrum
+{lean}`TauCeti.IsLocalRing.puncturedSpectrum R`. -/
 theorem jacobsonOpen_eq_puncturedSpectrum (R : Type u) [CommRing R] [IsLocalRing R] :
     jacobsonOpen R = IsLocalRing.puncturedSpectrum R := by
   -- `Spec (.of R)` has `PrimeSpectrum R` as its underlying space by definition, so the two opens
@@ -95,20 +101,20 @@ section Compact
 
 variable {R : Type u} [CommRing R]
 
-/-- `jacobsonOpen R` is retrocompact when the Jacobson radical is finitely generated, for instance
-when `R` is Noetherian: it is then a finite union of basic opens. -/
+/-- {lean}`jacobsonOpen R` is retrocompact when the Jacobson radical is finitely generated, for
+instance when {lean}`R` is Noetherian: it is then a finite union of basic opens. -/
 theorem isRetrocompact_jacobsonOpen (h : (Ring.jacobson R).FG) :
     IsRetrocompact (SetLike.coe (jacobsonOpen R) : Set (PrimeSpectrum R)) :=
   PrimeSpectrum.isRetrocompact_zeroLocus_compl_of_fg h
 
-/-- `jacobsonOpen R` is quasi-compact when the Jacobson radical is finitely generated. -/
+/-- {lean}`jacobsonOpen R` is quasi-compact when the Jacobson radical is finitely generated. -/
 theorem isCompact_jacobsonOpen (h : (Ring.jacobson R).FG) :
     IsCompact (SetLike.coe (jacobsonOpen R) : Set (PrimeSpectrum R)) :=
   (isRetrocompact_jacobsonOpen h).isCompact
 
 open AlgebraicGeometry in
-/-- The inclusion of `jacobsonOpen R` into `Spec R` is a quasi-compact open immersion when the
-Jacobson radical is finitely generated. -/
+/-- The inclusion of {lean}`jacobsonOpen R` into $`\operatorname{Spec} R` is a quasi-compact open
+immersion when the Jacobson radical is finitely generated. -/
 theorem quasiCompact_jacobsonOpen_ι (h : (Ring.jacobson R).FG) :
     QuasiCompact (Scheme.Opens.ι (X := Spec (.of R)) (jacobsonOpen R)) := by
   rw [quasiCompact_iff_isSpectralMap]
@@ -120,8 +126,8 @@ section Dimension
 
 variable (R : Type u) [CommRing R] [IsSemilocalRing R]
 
-/-- For a semilocal ring, `jacobsonOpen R` is nonempty exactly when `R` has positive Krull
-dimension. -/
+/-- For a semilocal ring, {lean}`jacobsonOpen R` is nonempty exactly when {lean}`R` has positive
+Krull dimension. -/
 theorem nonempty_jacobsonOpen_iff : Nonempty (jacobsonOpen R) ↔ 0 < ringKrullDim R := by
   -- Krull dimension at most zero means that every prime is maximal.
   have hdim : ringKrullDim R ≤ 0 ↔ ∀ I : Ideal R, I.IsPrime → I.IsMaximal :=
@@ -131,8 +137,8 @@ theorem nonempty_jacobsonOpen_iff : Nonempty (jacobsonOpen R) ↔ 0 < ringKrullD
   exact ⟨fun ⟨x, hx⟩ ↦ ⟨x.asIdeal, x.isPrime, (x.mem_jacobsonOpen_iff_not_isMaximal).mp hx⟩,
     fun ⟨I, hI, hmax⟩ ↦ ⟨⟨⟨I, hI⟩, (PrimeSpectrum.mem_jacobsonOpen_iff_not_isMaximal _).mpr hmax⟩⟩⟩
 
-/-- For a nonzero semilocal ring, `jacobsonOpen R` is empty exactly when `R` has Krull dimension
-zero. -/
+/-- For a nonzero semilocal ring, {lean}`jacobsonOpen R` is empty exactly when {lean}`R` has Krull
+dimension zero. -/
 theorem jacobsonOpen_eq_bot_iff [Nontrivial R] : jacobsonOpen R = ⊥ ↔ ringKrullDim R = 0 := by
   rw [← not_iff_not, ← Ne, TopologicalSpace.Opens.ne_bot_iff_nonempty,
     ← TopologicalSpace.Opens.nonempty_coeSort, nonempty_jacobsonOpen_iff]
@@ -144,11 +150,12 @@ section Integral
 
 variable {R : Type u} [CommRing R] [IsSemilocalRing R]
 
-/-- For an integral algebra `S` over a semilocal ring `R`, the open `jacobsonOpen S` is the preimage
-of `jacobsonOpen R`: both consist of the nonmaximal primes. This applies to a finite algebra `S`,
-which is then itself semilocal (`TauCeti.finite_maximalSpectrum_of_isIntegral_of_quasiFinite`);
-`S` need not be semilocal here. See `TauCeti.preimage_jacobsonOpen` for the form along
-`Spec.map`. -/
+/-- For an integral algebra {lean}`S` over a semilocal ring {lean}`R`, the open
+{lean}`jacobsonOpen S` is the preimage of {lean}`jacobsonOpen R`: both consist of the nonmaximal
+primes. This applies to a finite algebra {lean}`S`, which is then itself semilocal
+({name (scope := "TauCeti.RingTheory.QuasiFinite.Basic")}`TauCeti.finite_maximalSpectrum_of_isIntegral_of_quasiFinite`);
+{lean}`S` need not be semilocal here. See {forward}`TauCeti.preimage_jacobsonOpen` for the form
+along {name}`AlgebraicGeometry.Spec.map`. -/
 theorem preimage_comap_jacobsonOpen {S : Type v} [CommRing S] [Algebra R S]
     [Algebra.IsIntegral R S] :
     PrimeSpectrum.comap (algebraMap R S) ⁻¹' jacobsonOpen R = jacobsonOpen S := by
@@ -160,9 +167,10 @@ theorem preimage_comap_jacobsonOpen {S : Type v} [CommRing S] [Algebra R S]
     fun h ↦ haveI := h; Ideal.IsMaximal.under R Q.asIdeal⟩
 
 open AlgebraicGeometry in
-/-- For an integral algebra `S` over a semilocal ring `R`, the open `jacobsonOpen S` is the preimage
-of `jacobsonOpen R` along `Spec S → Spec R`, in the form of
-`TauCeti.IsLocalRing.preimage_puncturedSpectrum`. -/
+/-- For an integral algebra {lean}`S` over a semilocal ring {lean}`R`, the open
+{lean}`jacobsonOpen S` is the preimage of {lean}`jacobsonOpen R` along
+$`\operatorname{Spec} S \to \operatorname{Spec} R`, in the form of
+{name}`TauCeti.IsLocalRing.preimage_puncturedSpectrum`. -/
 theorem preimage_jacobsonOpen {S : Type u} [CommRing S] [Algebra R S] [Algebra.IsIntegral R S] :
     Spec.map (CommRingCat.ofHom (algebraMap R S)) ⁻¹ᵁ jacobsonOpen R = jacobsonOpen S :=
   -- The base map of `Spec.map` is `PrimeSpectrum.comap`, by definition.

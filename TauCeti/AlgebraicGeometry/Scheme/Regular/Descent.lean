@@ -9,22 +9,24 @@ public import Mathlib.AlgebraicGeometry.Morphisms.Flat
 public import TauCeti.AlgebraicGeometry.Scheme.Regular.Scheme
 public import TauCeti.RingTheory.RegularLocalRing.Descent
 
+set_option doc.verso true
+
 /-!
 # Faithfully flat descent of regularity
 
-For a flat morphism `f : X ⟶ Y`, regularity of the local ring at `x` implies regularity of
-the local ring at `f x`. Consequently, if `Y` is locally Noetherian and `f` is surjective,
-regularity of `X` implies regularity of `Y`. This applies in particular to finite faithfully
-flat covers; it needs neither étaleness nor a hypothesis on the fibre dimensions.
+For a flat morphism $`f : X \longrightarrow Y`, regularity of the local ring at $`x` implies
+regularity of the local ring at $`f(x)`. Consequently, if $`Y` is locally Noetherian and $`f` is
+surjective, regularity of $`X` implies regularity of $`Y`. This applies in particular to finite
+faithfully flat covers; it needs neither étaleness nor a hypothesis on the fibre dimensions.
 
 The dimension condition is separate from regularity. For finite faithfully flat covers, the
-companion results in `TauCeti.AlgebraicGeometry.Morphisms.Flat.Dimension` descend the condition
-that every nonempty open has a prescribed dimension.
+companion results in {module -checked}`TauCeti.AlgebraicGeometry.Morphisms.Flat.Dimension` descend
+the condition that every nonempty open has a prescribed dimension.
 
 ## References
 
-* H. Matsumura, *Commutative Ring Theory*, Theorem 23.7 (i).
-* N. M. Katz and B. Mazur, *Arithmetic Moduli of Elliptic Curves*, Notes Added in Proof,
+* H. Matsumura, _Commutative Ring Theory_, Theorem 23.7 (i).
+* N. M. Katz and B. Mazur, _Arithmetic Moduli of Elliptic Curves_, Notes Added in Proof,
   pp. 505–510, for descent along finite flat surjections.
 -/
 

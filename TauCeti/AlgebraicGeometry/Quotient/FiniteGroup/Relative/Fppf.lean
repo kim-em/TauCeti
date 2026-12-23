@@ -8,43 +8,51 @@ module
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Fppf
 public import TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Basic
 import TauCeti.CategoryTheory.Extensive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free relative invariant quotients by finite groups are fppf quotients
 
-Let `A` be a quasi-coherent commutative `𝒪ₓ`-algebra on a scheme `X` and let a finite group `G`
-act on `Spec_X(A)` by automorphisms over `X`, through `ρ : G →* Aut A`. Write
-`Spec_X(A) ⟶ Spec_X(A)/G` for the relative invariant quotient projection of
-`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Basic`.
+Let $`A` be a quasi-coherent commutative $`\mathcal{O}_x`-algebra on a scheme $`X` and let a finite
+group $`G` act on $`\operatorname{Spec}_X(A)` by automorphisms over $`X`, through a group
+homomorphism $`\rho : G \to \operatorname{Aut}(A)`. Write
+$`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(A)/G` for the relative invariant
+quotient projection of {module}`TauCeti.AlgebraicGeometry.Quotient.FiniteGroup.Relative.Basic`.
 
-When the action is free, in the sense that over every affine open `U` of `X` and for every `g ≠ 1`
-the sections `g • a - a` with `a` in `Γ(A.X, U)` generate the unit ideal, the projection is a finite
-étale `G`-torsor and `Spec_X(A)/G` is the fppf quotient. Over each affine open `U` this is the
-affine statement (`TauCeti.AffineInvariantQuotient.etale_projection`,
-`TauCeti.AffineInvariantQuotient.isPullback_of_free`). Étaleness is local on the target. The torsor
-square, which identifies `∐_g Spec_X(A)` with `Spec_X(A) ×_{Spec_X(A)/G} Spec_X(A)`, is local on
-the source of the projection (`AlgebraicGeometry.Scheme.isPullback_of_openCover`): over the chart
-`Spec Γ(A.X, U)`, finite coproducts are stable under base change
-(`CategoryTheory.FinitaryPreExtensive.isPullback_sigmaMap_sigmaDesc_id`) and the chart of
-`Spec_X(A)/G` over `U` has preimage the chart of `Spec_X(A)`
-(`CategoryTheory.CommMon.isPullback_projection_relativeSpecπ`), so the square restricts to the
-affine torsor square. The étale surjective projection generates an fppf covering sieve, and the
-fppf quotient statement follows from the kernel pair by
-`CategoryTheory.IsKernelPair.isColimitYonedaCofork`.
+When the action is free, in the sense that over every affine open $`U` of $`X` and for every
+$`g \ne 1` the sections $`g \cdot a - a` with $`a` in $`\Gamma(A, U)` generate the unit ideal, the
+projection is a finite étale $`G`-torsor and $`\operatorname{Spec}_X(A)/G` is the fppf quotient.
+Over each affine open $`U` this is the affine statement
+({name}`TauCeti.AffineInvariantQuotient.etale_projection`,
+{name}`TauCeti.AffineInvariantQuotient.isPullback_of_free`). Étaleness is local on the target. The
+torsor square, which identifies $`\coprod_g \operatorname{Spec}_X(A)` with
+$`\operatorname{Spec}_X(A) \times_{\operatorname{Spec}_X(A)/G} \operatorname{Spec}_X(A)`, is local
+on the source of the projection ({name}`AlgebraicGeometry.Scheme.isPullback_of_openCover`): over the
+chart $`\operatorname{Spec} \Gamma(A, U)`, finite coproducts are stable under base change
+({name}`CategoryTheory.FinitaryPreExtensive.isPullback_sigmaMap_sigmaDesc_id`) and the chart of
+$`\operatorname{Spec}_X(A)/G` over $`U` has preimage the chart of $`\operatorname{Spec}_X(A)`
+({name}`CategoryTheory.CommMon.isPullback_projection_relativeSpecπ`), so the square restricts to the
+affine torsor square. The étale surjective projection generates an fppf covering sieve, and the fppf
+quotient statement follows from the kernel pair by
+{name}`CategoryTheory.IsKernelPair.isColimitYonedaCofork`.
 
 ## Main results
 
-* `CommMon.etale_invariantSubalgebraPresheaf_relativeSpecπ_of_free` and
-  `CommMon.isFinite_invariantSubalgebraPresheaf_relativeSpecπ_of_free`: for a free action, the
-  projection is finite étale.
-* `CommMon.isPullback_invariantSubalgebraPresheaf_relativeSpecπ_of_free`: for a free action,
-  `∐_g Spec_X(A)` is the kernel pair of the projection.
-* `CommMon.isColimitInvariantQuotientFppfYonedaCofork`: for a free action, `Spec_X(A)/G` represents
-  the fppf quotient sheaf of `Spec_X(A)` by `G`.
+* {forward (full := CategoryTheory.CommMon.etale_invariantSubalgebraPresheaf_relativeSpecπ_of_free)}`CommMon.etale_invariantSubalgebraPresheaf_relativeSpecπ_of_free`
+  and
+  {forward (full := CategoryTheory.CommMon.isFinite_invariantSubalgebraPresheaf_relativeSpecπ_of_free)}`CommMon.isFinite_invariantSubalgebraPresheaf_relativeSpecπ_of_free`:
+  for a free action, the projection is finite étale.
+* {forward (full := CategoryTheory.CommMon.isPullback_invariantSubalgebraPresheaf_relativeSpecπ_of_free)}`CommMon.isPullback_invariantSubalgebraPresheaf_relativeSpecπ_of_free`:
+  for a free action, $`\coprod_g \operatorname{Spec}_X(A)` is the kernel pair of the projection.
+* {forward (full := CategoryTheory.CommMon.isColimitInvariantQuotientFppfYonedaCofork)}`CommMon.isColimitInvariantQuotientFppfYonedaCofork`:
+  for a free action, $`\operatorname{Spec}_X(A)/G` represents the fppf quotient sheaf of
+  $`\operatorname{Spec}_X(A)` by $`G`.
 
 ## References
 
-* M. Demazure and A. Grothendieck, *Schémas en groupes (SGA 3)*, Exposé V, §4 (free actions and
+* M. Demazure and A. Grothendieck, _Schémas en groupes (SGA 3)_, Exposé V, §4 (free actions and
   fppf quotients).
 -/
 
@@ -64,8 +72,8 @@ variable {A : CommMon X.Modules} {G : Type v} [Group G] [Finite G] [A.X.IsQuasic
   {ρ : G →* Aut A}
 
 omit [Finite G] [A.X.IsQuasicoherent] in
-/-- Over an affine open `U` of `X`, freeness of the action on the sections over `U`, in the form
-used by the affine invariant quotient. -/
+/-- Over an affine open {lean}`U` of {name}`X`, freeness of the action on the sections over
+{lean}`U`, in the form used by the affine invariant quotient. -/
 private lemma free_sectionsMulSemiringAction
     (hG : ∀ (U : X.affineOpens) (g : G), g ≠ 1 →
       Ideal.span (Set.range fun x : Γ(A.X, U) ↦ sectionsAlgHom (ρ g).asIso.hom U x - x) = ⊤)
@@ -81,7 +89,8 @@ variable
       Ideal.span (Set.range fun x : Γ(A.X, U) ↦ sectionsAlgHom (ρ g).asIso.hom U x - x) = ⊤)
 include hG
 
-/-- For a free action, the quotient projection `Spec_X(A) ⟶ Spec_X(A)/G` is étale. -/
+/-- For a free action, the quotient projection
+$`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(A)/G` is étale. -/
 theorem etale_invariantSubalgebraPresheaf_relativeSpecπ_of_free :
     Etale (invariantSubalgebraPresheaf ρ).relativeSpecπ := by
   have := HasRingHomProperty.instIsZariskiLocalAtTarget @Etale.{u} (Q := RingHom.Etale)
@@ -91,17 +100,19 @@ theorem etale_invariantSubalgebraPresheaf_relativeSpecπ_of_free :
   rw [specMap_invariantSections]
   infer_instance
 
-/-- For a free action, the quotient projection `Spec_X(A) ⟶ Spec_X(A)/G` is finite, with no
-finiteness hypothesis on `Spec_X(A)` over `X`. -/
+/-- For a free action, the quotient projection
+$`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(A)/G` is finite, with no finiteness
+hypothesis on $`\operatorname{Spec}_X(A)` over {name}`X`. -/
 theorem isFinite_invariantSubalgebraPresheaf_relativeSpecπ_of_free :
     IsFinite (invariantSubalgebraPresheaf ρ).relativeSpecπ := by
   have := etale_invariantSubalgebraPresheaf_relativeSpecπ_of_free hG
   exact (IsFinite.iff_isIntegralHom_and_locallyOfFiniteType _).mpr ⟨inferInstance, inferInstance⟩
 
 open TauCeti.AffineInvariantQuotient in
-/-- **The torsor square of a free relative quotient.** For a free action, the identity and the
-action of `g` on the component of `g` exhibit `∐_g Spec_X(A)` as the kernel pair
-`Spec_X(A) ×_{Spec_X(A)/G} Spec_X(A)` of the quotient projection. -/
+/-- *The torsor square of a free relative quotient.* For a free action, the identity and the action
+of $`g` on the component of $`g` exhibit $`\coprod_g \operatorname{Spec}_X(A)` as the kernel pair
+$`\operatorname{Spec}_X(A) \times_{\operatorname{Spec}_X(A)/G} \operatorname{Spec}_X(A)` of the
+quotient projection. -/
 theorem isPullback_invariantSubalgebraPresheaf_relativeSpecπ_of_free :
     IsPullback (Sigma.desc fun _ : G ↦ 𝟙 A.relativeSpec)
       (Sigma.desc fun g : G ↦ relativeSpecMap (ρ g).asIso.hom)
@@ -149,10 +160,12 @@ theorem isPullback_invariantSubalgebraPresheaf_relativeSpecπ_of_free :
       (isPullback_projection_relativeSpecπ (ρ := ρ) U).w).trans (Category.id_comp _).symm)
   · simp
 
-/-- **The fppf quotient of a free relative action.** For a free action, under the Yoneda embedding
-into fppf sheaves, the quotient projection `Spec_X(A) ⟶ Spec_X(A)/G` is the coequalizer of the two
-maps `∐_g Spec_X(A) ⇉ Spec_X(A)` given by the identity and by the action of `g` on the component
-of `g`. Thus `Spec_X(A)/G` represents the fppf quotient sheaf of `Spec_X(A)` by `G`. -/
+/-- *The fppf quotient of a free relative action.* For a free action, under the Yoneda embedding
+into fppf sheaves, the quotient projection
+$`\operatorname{Spec}_X(A) \longrightarrow \operatorname{Spec}_X(A)/G` is the coequalizer of the two
+maps $`\coprod_g \operatorname{Spec}_X(A) \rightrightarrows \operatorname{Spec}_X(A)` given by the
+identity and by the action of $`g` on the component of $`g`. Thus $`\operatorname{Spec}_X(A)/G`
+represents the fppf quotient sheaf of $`\operatorname{Spec}_X(A)` by {lean}`G`. -/
 def isColimitInvariantQuotientFppfYonedaCofork :
     IsColimit (Cofork.ofπ
         (Scheme.fppfTopology.yoneda.map (invariantSubalgebraPresheaf ρ).relativeSpecπ)

@@ -11,6 +11,8 @@ public import TauCeti.LinearAlgebra.SymmetricAlgebra.GradedMap
 public import Mathlib.CategoryTheory.Endomorphism
 public import Mathlib.Topology.Algebra.ConstMulAction
 
+set_option doc.verso true
+
 /-!
 # Linear actions on the projective spectrum of a symmetric algebra
 
@@ -19,18 +21,19 @@ Applying this construction to inverse equivalences gives a homomorphism into sch
 automorphisms and hence, for any linear group action, an action by continuous translations.
 These are the translations used in studying projective orbits and homogeneous spaces.
 
-The convention here is `Proj(Sym M)`: `M` is the module of linear homogeneous coordinates.
-For the projective space of lines in a finite locally free module `V`, take `M = V∨`
-and the contragredient representation. No finite generation or freeness is needed here.
-The point action is selected explicitly, since a scheme can admit many linear actions.
-This file constructs individual scheme automorphisms; it does not construct a morphism
-from a product of schemes representing a family of translations.
+The convention here is $`\operatorname{Proj}(\operatorname{Sym} M)`: $`M` is the module of linear
+homogeneous coordinates. For the projective space of lines in a finite locally free module $`V`,
+take $`M = V\lor` and the contragredient representation. No finite generation or freeness is needed
+here. The point action is selected explicitly, since a scheme can admit many linear actions. This
+file constructs individual scheme automorphisms; it does not construct a morphism from a product of
+schemes representing a family of translations.
 
-The construction combines `SymmetricAlgebra.gradedMap` with `Proj.mapIso`.
+The construction combines {name}`SymmetricAlgebra.gradedMap` with
+{name (full := AlgebraicGeometry.Proj.mapIso)}`Proj.mapIso`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §§7.d–7.f, projective representations and orbits.
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.d–7.f, projective representations and orbits.
 -/
 
 public section
@@ -85,7 +88,7 @@ theorem symmetricAlgebraMapIso_hom_toSpecZero (e : M ≃ₗ[R] M) :
   simp
 
 /-- The projective isomorphism induced by a linear equivalence lies over the coefficient ring:
-it commutes with the structure morphisms `TauCeti.SymmetricAlgebra.projToSpec`. -/
+it commutes with the structure morphisms {name}`TauCeti.SymmetricAlgebra.projToSpec`. -/
 -- Preserve this square before simplifying the isomorphism to `Proj.map`.
 @[reassoc (attr := simp↓)]
 theorem symmetricAlgebraMapIso_hom_projToSpec (e : M ≃ₗ[R] N) :
@@ -128,13 +131,13 @@ noncomputable def symmetricAlgebraAut :
     -- reverses the order of `trans`; inverse pullback compensates for contravariance.
     exact Aut.ext (symmetricAlgebraMapIso_trans R e.symm d.symm)
 
-/-- The automorphism attached to `e` is projective pullback by `e⁻¹`. -/
+/-- The automorphism attached to {lean}`e` is projective pullback by $`e^{-1}`. -/
 @[simp]
 theorem symmetricAlgebraAut_apply (e : M ≃ₗ[R] M) :
     (symmetricAlgebraAut R e).asIso = symmetricAlgebraMapIso R e.symm := (rfl)
 
 /-- The automorphism attached to a linear automorphism lies over the coefficient ring: it commutes
-with the structure morphism `TauCeti.SymmetricAlgebra.projToSpec`. -/
+with the structure morphism {name}`TauCeti.SymmetricAlgebra.projToSpec`. -/
 -- Preserve this square before simplifying the automorphism to `Proj.map`.
 @[reassoc (attr := simp↓)]
 theorem symmetricAlgebraAut_hom_projToSpec (e : M ≃ₗ[R] M) :
@@ -143,8 +146,8 @@ theorem symmetricAlgebraAut_hom_projToSpec (e : M ≃ₗ[R] M) :
 
 variable {G : Type v} [Monoid G]
 
-/-- A linear group action gives an action on `Proj(Sym M)` by scheme automorphisms.
-Install this definition as a local instance to select the action. -/
+/-- A linear group action gives an action on $`\operatorname{Proj}(\operatorname{Sym} M)` by scheme
+automorphisms. Install this definition as a local instance to select the action. -/
 @[instance_reducible]
 noncomputable def symmetricAlgebraMulAction (ρ : G →* (M ≃ₗ[R] M)) :
     MulAction G (Proj (homogeneousSubmodule R M)) where

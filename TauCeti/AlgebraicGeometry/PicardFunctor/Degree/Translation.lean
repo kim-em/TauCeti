@@ -7,14 +7,16 @@ module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.ComponentTorsor.Basic
 
+set_option doc.verso true
+
 /-!
 # Translation of represented Picard degree components
 
-A global Picard section of degree `e` induces an isomorphism between the representatives of
-degree `d` and degree `d + e`. For the class of a line bundle, this is tensoring with its
+A global Picard section of degree $`e` induces an isomorphism between the representatives of
+degree $`d` and degree $`d + e`. For the class of a line bundle, this is tensoring with its
 pullback to each test family.
 
-See Kleiman, *The Picard scheme*, Sections 9.2 and 9.4.
+See Kleiman, _The Picard scheme_, Sections 9.2 and 9.4.
 -/
 
 public section
@@ -34,9 +36,9 @@ variable {S X : Scheme.{u}} (f : X ⟶ S)
   (d : ℤ) {e : ℤ} (d' : ℤ) (h : d + e = d')
   (c : (relativePicardDegreeFppfSubfunctor f e).toFunctor.obj (op (Over.mk (𝟙 S))))
 
-/-- The isomorphism of represented components induced by translation by a global degree-`e`
-Picard section `c`. When `c` is represented by a line bundle, translation tensors with its
-pullback to each test family. -/
+/-- The isomorphism of represented components induced by translation by a global degree-{lean}`e`
+Picard section {lean}`c`. When {lean}`c` is represented by a line bundle, translation tensors with
+its pullback to each test family. -/
 def picardComponentTranslateIso [HasPicardComponent f d] [HasPicardComponent f d'] :
     picardComponent f d ≅ picardComponent f d' := by
   let R := picardComponentRepresentableBy f d

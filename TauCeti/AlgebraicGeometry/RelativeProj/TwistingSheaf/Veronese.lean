@@ -13,55 +13,64 @@ public import TauCeti.AlgebraicGeometry.RelativeProj.Veronese
 -- isomorphism and the glued module, including in the types of the comparison isomorphisms.
 import all TauCeti.AlgebraicGeometry.RelativeProj.Veronese
 import all TauCeti.AlgebraicGeometry.Modules.Gluing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisting sheaves of the relative `Proj` of a Veronese subalgebra
+# The twisting sheaves of the relative $`\operatorname{Proj}` of a Veronese subalgebra
 
-Let `A` be a graded algebra on a scheme `X` with quasi-coherent homogeneous components, `d ≠ 0`,
-and `A^{(d)}` its Veronese subalgebra, with `A^{(d)}ₖ = A_{d k}`. The relative `Proj` of
-`A^{(d)}` is isomorphic to that of `A` over `X` (`CategoryTheory.CommMon.relativeProjVeroneseIso`).
-This file shows that under this isomorphism the twisting sheaf `𝒪(n)` of `Proj_X(A^{(d)})`
-corresponds to the twisting sheaf `𝒪(d n)` of `Proj_X(A)` (Stacks, Lemma 27.11.8 (0B5J), on affine
-charts), for every `n ∈ ℤ`, with no finite generation or generation in degree one.
+Let $`A` be a graded algebra on a scheme $`X` with quasi-coherent homogeneous components,
+$`d \ne 0`, and $`A^{(d)}` its Veronese subalgebra, with $`A^{(d)}_k = A_{d k}`. The relative
+$`\operatorname{Proj}` of $`A^{(d)}` is isomorphic to that of $`A` over $`X`
+({name}`CategoryTheory.CommMon.relativeProjVeroneseIso`). This file shows that under this
+isomorphism the twisting sheaf $`\mathcal{O}(n)` of $`\operatorname{Proj}_X(A^{(d)})` corresponds to
+the twisting sheaf $`\mathcal{O}(d n)` of $`\operatorname{Proj}_X(A)` (Stacks, Lemma 27.11.8 (0B5J),
+on affine charts), for every $`n \in \mathbb{Z}`, with no finite generation or generation in degree
+one.
 
-Over an affine open `U` of `X`, the chart isomorphism
-`c : Proj (⨁ k, Γ(A_{d k}, U)) ≅ Proj (⨁ n, Γ(Aₙ, U))` is the identification of the graded sections
-of `A^{(d)}` with the Veronese subalgebra of the graded sections of `A`, followed by the Veronese
-isomorphism of projective spectra. The corresponding isomorphisms of twisting sheaves,
-`AlgebraicGeometry.Proj.twistingSheafMap` (an isomorphism for a bijective graded homomorphism,
-`AlgebraicGeometry.Proj.isIso_twistingSheafMap_of_bijective`) and
-`AlgebraicGeometry.Proj.veroneseTwistingSheafMap`, give
-`c_* 𝒪(n) ≅ 𝒪(d n)` (`CategoryTheory.CommMon.relativeProjVeroneseChartTwistingSheafIso`). On
-sections it pulls a local fraction back along the maps of localizations
-(`CategoryTheory.CommMon.relativeProjVeroneseChartTwistingSheafIso_hom_app`), so these chart
-isomorphisms are compatible with the transition maps of the twisting sheaves of the charts
-(`AlgebraicGeometry.Proj.twistingSheaf.comap_comapVeronese_comap_eq`). They therefore glue to a
-morphism into the glued twisting sheaf `𝒪(d n)`
-(`CategoryTheory.CommMon.relativeProjVeroneseTwistingSheafHom`), which is an isomorphism because
-it is bijective on sections over every open contained in a chart.
+Over an affine open $`U` of $`X`, the chart isomorphism
+$`c : \operatorname{Proj} (\bigoplus k, \Gamma(A_{d k}, U)) \cong \operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`
+is the identification of the graded sections of $`A^{(d)}` with the Veronese subalgebra of the
+graded sections of $`A`, followed by the Veronese isomorphism of projective spectra. The
+corresponding isomorphisms of twisting sheaves, {name}`AlgebraicGeometry.Proj.twistingSheafMap` (an
+isomorphism for a bijective graded homomorphism,
+{name}`AlgebraicGeometry.Proj.isIso_twistingSheafMap_of_bijective`) and
+{name}`AlgebraicGeometry.Proj.veroneseTwistingSheafMap`, give
+$`c_* \mathcal{O}(n) \cong \mathcal{O}(d n)`
+({forward}`CategoryTheory.CommMon.relativeProjVeroneseChartTwistingSheafIso`). On sections it pulls
+a local fraction back along the maps of localizations
+({forward}`CategoryTheory.CommMon.relativeProjVeroneseChartTwistingSheafIso_hom_app`), so these
+chart isomorphisms are compatible with the transition maps of the twisting sheaves of the charts
+({name}`AlgebraicGeometry.Proj.twistingSheaf.comap_comapVeronese_comap_eq`). They therefore glue to
+a morphism into the glued twisting sheaf $`\mathcal{O}(d n)`
+({forward}`CategoryTheory.CommMon.relativeProjVeroneseTwistingSheafHom`), which is an isomorphism
+because it is bijective on sections over every open contained in a chart.
 
 ## Main definitions
 
-* `CategoryTheory.CommMon.relativeProjVeroneseChartTwistingSheafIso A d U n`: over an open `U` of
-  `X`, the isomorphism `c_* 𝒪(n) ≅ 𝒪(d n)` of twisting sheaves of the charts.
-* `CategoryTheory.CommMon.relativeProjVeroneseTwistingSheafIso A d n`: the isomorphism
-  `v_* 𝒪(n) ≅ 𝒪(d n)` for `v : Proj_X(A^{(d)}) ≅ Proj_X(A)` the Veronese isomorphism.
-* `CategoryTheory.CommMon.pullbackRelativeProjVeroneseTwistingSheafIso A d n`: its form
-  `(v⁻¹)^* 𝒪(n) ≅ 𝒪(d n)` as a pullback.
+* {forward}`CategoryTheory.CommMon.relativeProjVeroneseChartTwistingSheafIso` applied to $`A`, $`d`,
+  $`U`, $`n`: over an open $`U` of $`X`, the isomorphism
+  $`c_* \mathcal{O}(n) \cong \mathcal{O}(d n)` of twisting sheaves of the charts.
+* {forward}`CategoryTheory.CommMon.relativeProjVeroneseTwistingSheafIso` applied to $`A`, $`d`,
+  $`n`: the isomorphism $`v_* \mathcal{O}(n) \cong \mathcal{O}(d n)` for
+  $`v : \operatorname{Proj}_X(A^{(d)}) \cong \operatorname{Proj}_X(A)` the Veronese isomorphism.
+* {forward}`CategoryTheory.CommMon.pullbackRelativeProjVeroneseTwistingSheafIso` applied to $`A`,
+  $`d`, $`n`: its form $`(v^{-1})^* \mathcal{O}(n) \cong \mathcal{O}(d n)` as a pullback.
 
 ## Main results
 
-* `CategoryTheory.CommMon.relativeProjVeroneseTwistingSheafHom_comp_π`: over the chart of an affine
-  open `U`, the comparison is the chart isomorphism of twisting sheaves.
-* `CategoryTheory.CommMon.isIso_relativeProjVeroneseTwistingSheafHom`: the glued comparison is an
-  isomorphism.
+* {forward}`CategoryTheory.CommMon.relativeProjVeroneseTwistingSheafHom_comp_π`: over the chart of
+  an affine open $`U`, the comparison is the chart isomorphism of twisting sheaves.
+* {forward}`CategoryTheory.CommMon.isIso_relativeProjVeroneseTwistingSheafHom`: the glued comparison
+  is an isomorphism.
 
 ## Implementation notes
 
-As in `TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Map`, the glued twisting sheaves live
-on `colimit _`, so the gluing is carried out along the colimit isomorphism underlying
-`CategoryTheory.CommMon.relativeProjVeroneseIso`, and the section computations use the pointwise
-pullback formulas.
+As in {module -checked}`TauCeti.AlgebraicGeometry.RelativeProj.TwistingSheaf.Map`, the glued
+twisting sheaves live on the colimit of the gluing diagram, so the gluing is carried out along the
+colimit isomorphism underlying {name}`CategoryTheory.CommMon.relativeProjVeroneseIso`, and the
+section computations use the pointwise pullback formulas.
 
 ## References
 
@@ -81,11 +90,12 @@ noncomputable section
 
 variable {X : Scheme.{u}} (A : CommMon (GradedObject ℕ X.Modules)) (d : ℕ) [NeZero d]
 
-/-- **The twisting sheaves of the Veronese chart comparison**: for the isomorphism
-`c : Proj (⨁ k, Γ(A_{d k}, U)) ≅ Proj (⨁ n, Γ(Aₙ, U))` of the charts over `U`
-(`CategoryTheory.CommMon.relativeProjVeroneseChartIso`), the isomorphism `c_* 𝒪(n) ≅ 𝒪(d n)`. It is
-the morphism of twisting sheaves along the identification of the graded sections of `A^{(d)}` with
-the Veronese subalgebra, followed by `AlgebraicGeometry.Proj.veroneseTwistingSheafMap`. -/
+/-- *The twisting sheaves of the Veronese chart comparison*: for the isomorphism
+$`c : \operatorname{Proj} (\bigoplus k, \Gamma(A_{d k}, U)) \cong \operatorname{Proj} (\bigoplus n, \Gamma(A_n, U))`
+of the charts over {lean}`U` ({name}`CategoryTheory.CommMon.relativeProjVeroneseChartIso`), the
+isomorphism $`c_* \mathcal{O}(n) \cong \mathcal{O}(d n)`. It is the morphism of twisting sheaves
+along the identification of the graded sections of $`A^{(d)}` with the Veronese subalgebra, followed
+by {name}`AlgebraicGeometry.Proj.veroneseTwistingSheafMap`. -/
 def relativeProjVeroneseChartTwistingSheafIso (U : X.Opens) (n : ℤ) :
     (Scheme.Modules.pushforward (A.relativeProjVeroneseChartIso d U).hom).obj
         (Proj.twistingSheaf ((A.veronese d).gradedSectionsGrading U) n) ≅
@@ -111,8 +121,9 @@ def relativeProjVeroneseChartTwistingSheafIso (U : X.Opens) (n : ℤ) :
   (Scheme.Modules.pushforwardCongr (A.relativeProjVeroneseChartIso d U).inv_hom_id).app _ ≪≫
   (Scheme.Modules.pushforwardId _).app _
 
-/-- On sections over `W`, the chart comparison of twisting sheaves pulls a section of `𝒪(n)` back
-along the identification of graded sections, then along the Veronese contraction. -/
+/-- On sections over {lean}`W`, the chart comparison of twisting sheaves pulls a section of
+$`\mathcal{O}(n)` back along the identification of graded sections, then along the Veronese
+contraction. -/
 theorem relativeProjVeroneseChartTwistingSheafIso_hom_app (U : X.Opens) (n : ℤ)
     (W : (Proj (A.gradedSectionsGrading U)).Opens)
     (hW : W ≤ (Proj.veroneseIso (A.gradedSectionsGrading U) d).inv ⁻¹ᵁ
@@ -148,10 +159,11 @@ theorem relativeProjVeroneseChartTwistingSheafIso_hom_app (U : X.Opens) (n : ℤ
 
 variable [∀ n, (A.X n).IsQuasicoherent]
 
-/-- Over the chart of an affine open `U`, the isomorphism
-`v_* (ι'_U)_* 𝒪(n) ≅ (ι_U)_* 𝒪(d n)` given by the chart comparison of twisting sheaves, where `ι'_U`
-and `ι_U` are the charts of `Proj_X(A^{(d)})` and `Proj_X(A)` over `U` and `v` is the Veronese
-isomorphism, written as the isomorphism of colimits of the gluing diagrams. -/
+/-- Over the chart of an affine open {lean}`U`, the isomorphism
+$`v_* (\iota'_U)_* \mathcal{O}(n) \cong (\iota_U)_* \mathcal{O}(d n)` given by the chart comparison
+of twisting sheaves, where $`\iota'_U` and $`\iota_U` are the charts of
+$`\operatorname{Proj}_X(A^{(d)})` and $`\operatorname{Proj}_X(A)` over {lean}`U` and $`v` is the
+Veronese isomorphism, written as the isomorphism of colimits of the gluing diagrams. -/
 def relativeProjVeroneseTwistingSheafChartIso (n : ℤ) (U : X.AffineZariskiSite) :
     (Scheme.Modules.pushforward
         (HasColimit.isoOfNatIso (A.relativeProjVeroneseFunctorIso d)).hom).obj
@@ -169,8 +181,9 @@ def relativeProjVeroneseTwistingSheafChartIso (n : ℤ) (U : X.AffineZariskiSite
     (Scheme.Modules.pushforward (colimit.ι A.relativeProjGluingData.functor U)).mapIso
       (A.relativeProjVeroneseChartTwistingSheafIso d U.toOpens n)
 
-/-- On sections over `W`, the chart component pulls a section of `𝒪(n)` on the chart of
-`Proj_X(A^{(d)})` back to `𝒪(d n)` on the chart of `Proj_X(A)`. -/
+/-- On sections over {lean}`W`, the chart component pulls a section of $`\mathcal{O}(n)` on the
+chart of $`\operatorname{Proj}_X(A^{(d)})` back to $`\mathcal{O}(d n)` on the chart of
+$`\operatorname{Proj}_X(A)`. -/
 theorem relativeProjVeroneseTwistingSheafChartIso_hom_app (n : ℤ) (U : X.AffineZariskiSite)
     (W : (colimit A.relativeProjGluingData.functor).Opens)
     (t : Γ(Proj.twistingSheaf ((A.veronese d).gradedSectionsGrading U.toOpens) n,
@@ -214,7 +227,7 @@ theorem relativeProjVeroneseTwistingSheafChartIso_hom_app (n : ℤ) (U : X.Affin
   rfl
 
 /-- The chart components are compatible with the transition maps of the twisting sheaves of the
-charts of `Proj_X(A^{(d)})` and of `Proj_X(A)`. -/
+charts of $`\operatorname{Proj}_X(A^{(d)})` and of $`\operatorname{Proj}_X(A)`. -/
 theorem relativeProjVeroneseTwistingSheafChartIso_hom_transition (n : ℤ)
     {U V : X.AffineZariskiSite} (i : U ⟶ V) :
     (A.relativeProjVeroneseTwistingSheafChartIso d n V).hom ≫
@@ -252,8 +265,9 @@ theorem relativeProjVeroneseTwistingSheafChartIso_hom_transition (n : ℤ)
     ((A.veronese d).relativeProjTwistingSheafGlueData_transition_app i _ n t)).trans ?_
   exact A.relativeProjVeroneseTwistingSheafChartIso_hom_app d n U W _
 
-/-- The projections of `𝒪(n)` on `Proj_X(A^{(d)})` followed by the chart components are compatible
-with the transition maps of the charts of `Proj_X(A)`, so that they glue. -/
+/-- The projections of $`\mathcal{O}(n)` on $`\operatorname{Proj}_X(A^{(d)})` followed by the chart
+components are compatible with the transition maps of the charts of $`\operatorname{Proj}_X(A)`, so
+that they glue. -/
 theorem π_relativeProjVeroneseTwistingSheafChartIso_transition (n : ℤ)
     {U V : X.AffineZariskiSite} (i : U ⟶ V) :
     ((Scheme.Modules.pushforward
@@ -268,9 +282,10 @@ theorem π_relativeProjVeroneseTwistingSheafChartIso_transition (n : ℤ)
   rw [Category.assoc, relativeProjVeroneseTwistingSheafChartIso_hom_transition, ← Category.assoc,
     ← Functor.map_comp, ModulesGlueData.π_transition]
 
-/-- **The Veronese comparison of twisting sheaves of relative `Proj`**: the morphism
-`v_* 𝒪(n) ⟶ 𝒪(d n)` on `Proj_X(A)`, for `v` the isomorphism of the colimits of the gluing diagrams
-underlying `CategoryTheory.CommMon.relativeProjVeroneseIso`, glued from the chart comparisons. -/
+/-- *The Veronese comparison of twisting sheaves of relative {name}`Proj`*: the morphism
+$`v_* \mathcal{O}(n) \longrightarrow \mathcal{O}(d n)` on $`\operatorname{Proj}_X(A)`, for $`v` the
+isomorphism of the colimits of the gluing diagrams underlying
+{name}`CategoryTheory.CommMon.relativeProjVeroneseIso`, glued from the chart comparisons. -/
 def relativeProjVeroneseTwistingSheafHom (n : ℤ) :
     (Scheme.Modules.pushforward
         (HasColimit.isoOfNatIso (A.relativeProjVeroneseFunctorIso d)).hom).obj
@@ -283,8 +298,9 @@ def relativeProjVeroneseTwistingSheafHom (n : ℤ) :
       (A.relativeProjVeroneseTwistingSheafChartIso d n U).hom)
     (A.π_relativeProjVeroneseTwistingSheafChartIso_transition d n)
 
-/-- The Veronese comparison of twisting sheaves, followed by the projection of `𝒪(d n)` to the chart
-over `U`, is the projection of `𝒪(n)` followed by the chart comparison. -/
+/-- The Veronese comparison of twisting sheaves, followed by the projection of $`\mathcal{O}(d n)`
+to the chart over {lean}`U`, is the projection of $`\mathcal{O}(n)` followed by the chart
+comparison. -/
 @[simp]
 theorem relativeProjVeroneseTwistingSheafHom_comp_π (n : ℤ) (U : X.AffineZariskiSite) :
     A.relativeProjVeroneseTwistingSheafHom d n ≫ (A.relativeProjTwistingSheafGlueData (d * n)).π U =
@@ -294,9 +310,9 @@ theorem relativeProjVeroneseTwistingSheafHom_comp_π (n : ℤ) (U : X.AffineZari
         (A.relativeProjVeroneseTwistingSheafChartIso d n U).hom :=
   ModulesGlueData.lift_π _ _ _ U
 
-/-- The Veronese comparison of twisting sheaves is an isomorphism: over an open `W` contained in the
-chart of an affine open `U`, the projections of both twisting sheaves to the charts are bijective
-on sections, and the chart comparison is an isomorphism. -/
+/-- The Veronese comparison of twisting sheaves is an isomorphism: over an open $`W` contained in
+the chart of an affine open $`U`, the projections of both twisting sheaves to the charts are
+bijective on sections, and the chart comparison is an isomorphism. -/
 instance isIso_relativeProjVeroneseTwistingSheafHom (n : ℤ) :
     IsIso (A.relativeProjVeroneseTwistingSheafHom d n) := by
   -- the preimage of an open inside the chart over `U` lies in the chart of `Proj_X(A^{(d)})`
@@ -333,10 +349,12 @@ instance isIso_relativeProjVeroneseTwistingSheafHom (n : ℤ) :
       ((A.veronese d).bijective_relativeProjTwistingSheafGlueData_map_app n)
         (hpre U hW)))
 
-/-- **Relative `Proj` of a Veronese subalgebra and twisting sheaves** (Stacks, Lemma 27.11.8):
-under the isomorphism `v : Proj_X(A^{(d)}) ≅ Proj_X(A)` over `X`, the twisting sheaf `𝒪(n)` of
-`Proj_X(A^{(d)})` corresponds to the twisting sheaf `𝒪(d n)` of `Proj_X(A)`, that is,
-`v_* 𝒪(n) ≅ 𝒪(d n)`. -/
+/-- *Relative {name}`Proj` of a Veronese subalgebra and twisting sheaves* (Stacks, Lemma 27.11.8):
+under the isomorphism $`v : \operatorname{Proj}_X(A^{(d)}) \cong \operatorname{Proj}_X(A)` over
+{name}`X`, the twisting sheaf $`\mathcal{O}(n)` of $`\operatorname{Proj}_X(A^{(d)})` corresponds to
+the twisting sheaf $`\mathcal{O}(d n)` of $`\operatorname{Proj}_X(A)`, that is,
+$`v_* \mathcal{O}(n) \cong \mathcal{O}(d n)`.
+-/
 @[stacks 0B5J "relative form, twisting sheaves"]
 def relativeProjVeroneseTwistingSheafIso (n : ℤ) :
     (Scheme.Modules.pushforward (A.relativeProjVeroneseIso d).hom).obj
@@ -367,9 +385,10 @@ theorem relativeProjVeroneseTwistingSheafIso_hom (n : ℤ) :
   simp only [asIso_hom]
   exact (Category.id_comp _).symm.trans (congrArg (· ≫ _) hcongr.symm)
 
-/-- The pullback of the twisting sheaf `𝒪(n)` of `Proj_X(A^{(d)})` along the inverse of the
-Veronese isomorphism `Proj_X(A^{(d)}) ≅ Proj_X(A)` is the twisting sheaf `𝒪(d n)` of
-`Proj_X(A)`. -/
+/-- The pullback of the twisting sheaf $`\mathcal{O}(n)` of $`\operatorname{Proj}_X(A^{(d)})` along
+the inverse of the Veronese isomorphism
+$`\operatorname{Proj}_X(A^{(d)}) \cong \operatorname{Proj}_X(A)` is the twisting sheaf
+$`\mathcal{O}(d n)` of $`\operatorname{Proj}_X(A)`. -/
 def pullbackRelativeProjVeroneseTwistingSheafIso (n : ℤ) :
     (Scheme.Modules.pullback (A.relativeProjVeroneseIso d).inv).obj
         ((A.veronese d).relativeProjTwistingSheaf n) ≅ A.relativeProjTwistingSheaf (d * n) :=

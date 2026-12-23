@@ -7,36 +7,40 @@ module
 
 public import TauCeti.AlgebraicGeometry.Sites.Alteration.Coreflection
 public import Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products in the category of alterations
 
-Over a locally noetherian base `S`, the category alt/S has fibre products. For morphisms
-`f : X ⟶ Z` and `g : Y ⟶ Z` of alt/S, the ordinary fibre product `X ×_Z Y` is of finite type
-and has finite generic fibres over `S`, but it may have vertical components and nilpotents.
-Its maximally dominating part `(X ×_Z Y)^md`, the reduced closure of its generic fibre, is the
-fibre product in alt/S; its projections are those of `X ×_Z Y` restricted to the closed
-subscheme.
+Over a locally noetherian base $`S`, the category alt/S has fibre products. For morphisms
+$`f : X \longrightarrow Z` and $`g : Y \longrightarrow Z` of alt/S, the ordinary fibre product
+$`X \times_Z Y` is of finite type and has finite generic fibres over $`S`, but it may have vertical
+components and nilpotents. Its maximally dominating part $`(X \times_Z Y)^{\mathrm{md}}`, the
+reduced closure of its generic fibre, is the fibre product in alt/S; its projections are those of
+$`X \times_Z Y` restricted to the closed subscheme.
 
-Together with the terminal object `S_red`, this gives all finite limits in alt/S. Fibre products
-are what pull covering families back in the alteration topologies on alt/S.
+Together with the terminal object $`S_{\mathrm{red}}`, this gives all finite limits in alt/S. Fibre
+products are what pull covering families back in the alteration topologies on alt/S.
 
-For example, over `S = 𝔸²_k` the ordinary square `X ×_S X` of the blow-up `X` of the origin
-contains the vertical component `E ×_k E` over the exceptional divisor `E`, and the fibre
-product in alt/S keeps only the closure of the diagonal generic part.
+For example, over $`S = \mathbb{A}^2_k` the ordinary square $`X \times_S X` of the blow-up $`X` of
+the origin contains the vertical component $`E \times_k E` over the exceptional divisor $`E`, and
+the fibre product in alt/S keeps only the closure of the diagonal generic part.
 
 ## Main definitions and results
 
-* `AlgebraicGeometry.Scheme.Alt.pullbackObj f g`: the object `(X ×_Z Y)^md` of alt/S, with
-  projections `AlgebraicGeometry.Scheme.Alt.pullbackFst` and
-  `AlgebraicGeometry.Scheme.Alt.pullbackSnd`.
-* `AlgebraicGeometry.Scheme.Alt.isPullback`: these projections form a fibre product square.
-* `AlgebraicGeometry.Scheme.Alt.hasFiniteLimits`: alt/S has finite limits.
+* {forward}`AlgebraicGeometry.Scheme.Alt.pullbackObj` applied to $`f` and $`g`: the object
+  $`(X \times_Z Y)^{\mathrm{md}}` of alt/S, with projections
+  {forward}`AlgebraicGeometry.Scheme.Alt.pullbackFst` and
+  {forward}`AlgebraicGeometry.Scheme.Alt.pullbackSnd`.
+* {forward}`AlgebraicGeometry.Scheme.Alt.isPullback`: these projections form a fibre product square.
+* {forward}`AlgebraicGeometry.Scheme.Alt.hasFiniteLimits`: alt/S has finite limits.
 
 ## References
 
-* F. Orgogozo, *Topologies adaptées à l'uniformisation locale*, Exposé II,
-  Propositions 1.2.5 and 1.2.6, in *Travaux de Gabber*, Astérisque **363–364** (2014).
+* F. Orgogozo, _Topologies adaptées à l'uniformisation locale_, Exposé II,
+  Propositions 1.2.5 and 1.2.6, in _Travaux de Gabber_, Astérisque *363–364* (2014).
 -/
 
 public section
@@ -61,8 +65,9 @@ lemma isFiniteOverGenericPoints_pullback_fst_comp :
 
 variable [IsLocallyNoetherian S]
 
-/-- The maximally dominating part `(X ×_Z Y)^md` of the ordinary fibre product, as an object of
-alt/S. It is the fibre product in alt/S (`AlgebraicGeometry.Scheme.Alt.isPullback`). -/
+/-- The maximally dominating part $`(X \times_Z Y)^{\mathrm{md}}` of the ordinary fibre product, as
+an object of alt/S. It is the fibre product in alt/S
+({forward}`AlgebraicGeometry.Scheme.Alt.isPullback`). -/
 -- Built with `Alt.mk` rather than `FiniteType.dominantPartAlt`, so that its scheme and maps are
 -- stated for `pullback.fst _ _ ≫ X.hom` itself rather than through a `FiniteType.mk` wrapper,
 -- which simp cannot remove from the dependent type of the maximally dominating part.
@@ -99,7 +104,7 @@ lemma pullbackSnd_hom_left :
       (pullback.fst f.hom.left g.hom.left ≫ X.hom).dominantPartι ≫ pullback.snd _ _ :=
   (rfl)
 
-/-- **Fibre products in alt/S.** The maximally dominating part of the ordinary fibre product,
+/-- *Fibre products in alt/S.* The maximally dominating part of the ordinary fibre product,
 with the restricted projections, is a fibre product in alt/S. -/
 theorem isPullback : IsPullback (pullbackFst f g) (pullbackSnd f g) f g :=
   -- A compatible pair factors through the ordinary fibre product, then uniquely through its
@@ -128,7 +133,7 @@ instance : HasPullbacks S.Alt :=
   @hasPullbacks_of_hasLimit_cospan _ _ fun {_ _ _ f g} ↦ (isPullback f g).hasPullback
 
 /-- Over a locally noetherian base, alt/S has finite limits: it has fibre products and the
-terminal object `S_red`. -/
+terminal object $`S_{\mathrm{red}}`. -/
 instance hasFiniteLimits : HasFiniteLimits S.Alt :=
   hasFiniteLimits_of_hasTerminal_and_pullbacks
 

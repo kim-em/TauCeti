@@ -8,6 +8,9 @@ module
 public import TauCeti.AlgebraicGeometry.Modules.Quasicoherent.Basic
 public import TauCeti.AlgebraicGeometry.RelativeSpec.Basic
 public import Mathlib.CategoryTheory.MorphismProperty.Comma
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of relative Spec
@@ -17,26 +20,27 @@ relative spectra in the opposite direction. On each affine open, this is the spe
 of the induced algebra homomorphism on sections. These chart maps determine the global
 morphism uniquely and commute with the structure morphisms to the base.
 
-We package this construction as `TauCeti.AlgebraicGeometry.relativeSpec`, from the
+We package this construction as {forward}`TauCeti.AlgebraicGeometry.relativeSpec`, from the
 opposite category of quasi-coherent algebras to affine schemes over the base. The
 functor provides the geometric side of the correspondence between quasi-coherent
 commutative algebras and affine schemes over the base, and is an input to the natural
 universal property of relative Spec.
 
-Isomorphisms of affine schemes over the base have isomorphisms of schemes as underlying
-morphisms (`TauCeti.AlgebraicGeometry.AffineSchemeOver.isIso_left`,
-`TauCeti.AlgebraicGeometry.AffineSchemeOver.inv_left_hom_left`). These are stated for
-`AffineSchemeOver` itself because instance search does not find the comma-category forms for
-morphisms of `AffineSchemeOver X`.
+Isomorphisms of affine schemes over the base have isomorphisms of schemes as underlying morphisms
+({forward}`TauCeti.AlgebraicGeometry.AffineSchemeOver.isIso_left`,
+{forward}`TauCeti.AlgebraicGeometry.AffineSchemeOver.inv_left_hom_left`). These are stated for
+{forward (full := TauCeti.AlgebraicGeometry.AffineSchemeOver)}`AffineSchemeOver` itself because
+instance search does not find the comma-category forms for morphisms of
+{forward_lean (ns := TauCeti.AlgebraicGeometry.AffineSchemeOver)}`AffineSchemeOver X`.
 
 The file also defines the forgetful functor
-`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.forget` from quasi-coherent algebras to
+{forward}`TauCeti.AlgebraicGeometry.QuasicoherentAlgebra.forget` from quasi-coherent algebras to
 quasicoherent sheaves.
 
 ## References
 
 * The Stacks Project, Tag 01LL (relative spectrum).
-* A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique II*, §1.3.
+* A. Grothendieck and J. Dieudonné, _Éléments de géométrie algébrique II_, §1.3.
 -/
 
 public section
@@ -180,19 +184,19 @@ abbrev QuasicoherentAlgebra (X : Scheme.{u}) :=
 instance (A : QuasicoherentAlgebra X) : A.obj.X.IsQuasicoherent := A.property
 
 variable (X) in
-/-- The forgetful functor from quasicoherent commutative `𝒪_X`-algebras to quasicoherent
+/-- The forgetful functor from quasicoherent commutative $`\mathcal{O}_X`-algebras to quasicoherent
 sheaves, sending an algebra to its underlying module. -/
 def QuasicoherentAlgebra.forget : QuasicoherentAlgebra X ⥤ QuasicoherentSheaf X :=
   ObjectProperty.lift _ (ObjectProperty.ι _ ⋙ CommMon.forget X.Modules) fun A ↦ A.property
 
-/-- The underlying module of `(QuasicoherentAlgebra.forget X).obj A` is that of `A`. -/
+/-- The underlying module of {lean}`(QuasicoherentAlgebra.forget X).obj A` is that of {lean}`A`. -/
 @[simp]
 theorem QuasicoherentAlgebra.forget_obj_obj (A : QuasicoherentAlgebra X) :
     ((QuasicoherentAlgebra.forget X).obj A).obj = A.obj.X :=
   (rfl)
 
-/-- The underlying module of `(QuasicoherentAlgebra.forget X).obj A` is that of `A`, as an
-isomorphism. -/
+/-- The underlying module of {lean}`(QuasicoherentAlgebra.forget X).obj A` is that of {lean}`A`, as
+an isomorphism. -/
 def QuasicoherentAlgebra.forgetObjIso (A : QuasicoherentAlgebra X) :
     ((QuasicoherentAlgebra.forget X).obj A).obj ≅ A.obj.X :=
   eqToIso (forget_obj_obj A)
@@ -207,8 +211,8 @@ theorem QuasicoherentAlgebra.forgetObjIso_inv (A : QuasicoherentAlgebra X) :
     (forgetObjIso A).inv = eqToHom (forget_obj_obj A).symm :=
   (rfl)
 
-/-- Under the identifications `QuasicoherentAlgebra.forgetObjIso`, the forgetful functor sends an
-algebra morphism to its underlying module morphism. -/
+/-- Under the identifications {name}`QuasicoherentAlgebra.forgetObjIso`, the forgetful functor sends
+an algebra morphism to its underlying module morphism. -/
 @[simp]
 theorem QuasicoherentAlgebra.forget_map_hom {A A' : QuasicoherentAlgebra X} (f : A ⟶ A') :
     ((QuasicoherentAlgebra.forget X).map f).hom =
@@ -221,8 +225,8 @@ theorem QuasicoherentAlgebra.epi_hom_hom_hom_of_isIso {A A' : QuasicoherentAlgeb
     (f : A ⟶ A') [IsIso f] : Epi f.hom.hom.hom :=
   SplitEpi.epi ⟨(inv f).hom.hom.hom, congrArg (fun φ ↦ φ.hom.hom.hom) (IsIso.inv_hom_id f)⟩
 
-/-- Affine schemes over `X`: the structure morphism, not necessarily the scheme, is affine.
-Morphisms are arbitrary scheme morphisms over `X`. -/
+/-- Affine schemes over {lean}`X`: the structure morphism, not necessarily the scheme, is affine.
+Morphisms are arbitrary scheme morphisms over {lean}`X`. -/
 abbrev AffineSchemeOver (X : Scheme.{u}) :=
   MorphismProperty.Over (@IsAffineHom : MorphismProperty Scheme.{u})
     (⊤ : MorphismProperty Scheme.{u}) X
@@ -232,21 +236,21 @@ instance : Category (AffineSchemeOver X) :=
 
 instance (V : AffineSchemeOver X) : IsAffineHom V.hom := V.prop
 
-/-- The underlying morphism of schemes of an isomorphism of affine schemes over `X` is an
+/-- The underlying morphism of schemes of an isomorphism of affine schemes over {lean}`X` is an
 isomorphism. -/
 instance AffineSchemeOver.isIso_left {V W : AffineSchemeOver X} (φ : V ⟶ W) [IsIso φ] :
     IsIso φ.left :=
   (MorphismProperty.Comma.forget _ _ _ _ _ ⋙ Comma.fst _ _).map_isIso φ
 
-/-- The underlying morphisms of an isomorphism of affine schemes over `X` and of its inverse
+/-- The underlying morphisms of an isomorphism of affine schemes over {lean}`X` and of its inverse
 compose to the identity of the source. -/
 @[reassoc (attr := simp)]
 lemma AffineSchemeOver.hom_left_inv_left {V W : AffineSchemeOver X} (e : V ≅ W) :
     e.hom.left ≫ e.inv.left = 𝟙 V.left :=
   ((MorphismProperty.Comma.forget _ _ _ _ _ ⋙ Comma.fst _ _).mapIso e).hom_inv_id
 
-/-- The underlying morphisms of the inverse of an isomorphism of affine schemes over `X` and of
-the isomorphism compose to the identity of the target. -/
+/-- The underlying morphisms of the inverse of an isomorphism of affine schemes over {lean}`X` and
+of the isomorphism compose to the identity of the target. -/
 @[reassoc (attr := simp)]
 lemma AffineSchemeOver.inv_left_hom_left {V W : AffineSchemeOver X} (e : V ≅ W) :
     e.inv.left ≫ e.hom.left = 𝟙 W.left :=

@@ -10,30 +10,37 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import Mathlib.CategoryTheory.Monoidal.Cartesian.Over
 import TauCeti.AlgebraicGeometry.AffineScheme.Basic
 import TauCeti.AlgebraicGeometry.Scheme.SpecOver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Points of an affine scheme over an affine base
 
-Let `f : X ⟶ Spec R` be a morphism from an affine scheme to the spectrum of a commutative ring.
-Its points with values in `Spec R`, that is the sections of `f`, are the characters
-`Γ(X, ⊤) →ₐ[R] R` of its coordinate ring. This is
-`TauCeti.AlgebraicGeometry.specOverHomEquivAlgHom` (the `OverClass` form of Mathlib's
-`AlgebraicGeometry.Spec.homEquivAlgHom`), read through `X ≅ Spec Γ(X, ⊤)`.
+Let $`f : X \longrightarrow \operatorname{Spec} R` be a morphism from an affine scheme to the
+spectrum of a commutative ring. Its points with values in $`\operatorname{Spec} R`, that is the
+sections of $`f`, are the characters $`R`-algebra homomorphisms from $`\Gamma(X, \top)` to $`R` of
+its coordinate ring. This is {name}`TauCeti.AlgebraicGeometry.specOverHomEquivAlgHom` (the
+{name (full := CategoryTheory.OverClass)}`OverClass` form of Mathlib's
+{name}`AlgebraicGeometry.Spec.homEquivAlgHom`), read through
+$`X \cong \operatorname{Spec} \Gamma(X, \top)`.
 
-Points over `Spec R` are written as morphisms `𝟙_ (Over (Spec R)) ⟶ Over.mk f` of the cartesian
-monoidal category `Over (Spec R)`, as for the points of group schemes over `Spec R`.
+Points over $`\operatorname{Spec} R` are written as morphisms
+$`\mathbb{1}_{\operatorname{Over}(\operatorname{Spec} R)} \longrightarrow \operatorname{Over.mk}(f)`
+of the cartesian monoidal category {name (full := CategoryTheory.Over)}`Over`
+$`(\operatorname{Spec} R)`, as for the points of group schemes over $`\operatorname{Spec} R`.
 
 ## Main definitions
 
-* `AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom`: for affine `X`, the points of `X` over
-  `Spec R` are the characters of `Γ(X, ⊤)`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom`: for affine $`X`, the points of $`X`
+  over $`\operatorname{Spec} R` are the characters of $`\Gamma(X, \top)`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom_apply`: the character attached to a point pulls
-  back functions along it.
-* `AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom_symm_apply_left`: the point attached to a
-  character `φ` is `Spec φ`.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom_apply`: the character attached to a point
+  pulls back functions along it.
+* {forward}`AlgebraicGeometry.Scheme.Hom.pointsEquivAlgHom_symm_apply_left`: the point attached to a
+  character $`\varphi` is $`\operatorname{Spec} \varphi`.
 -/
 
 public section
@@ -46,12 +53,13 @@ namespace AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}}
 
-/-- **The points of an affine scheme over `Spec R` are the characters of its coordinate ring.**
-Let `f : X ⟶ Spec R` be a morphism from an affine scheme, and give `Γ(X, ⊤)` the `R`-algebra
-structure of the map of global sections of `f` (the hypothesis `hf`). A point `x` of `X` over
-`Spec R`, that is a section of `f`, corresponds to the character of `Γ(X, ⊤)` given by pulling back
-functions along `x`. This is `TauCeti.AlgebraicGeometry.specOverHomEquivAlgHom`, read through
-`X ≅ Spec Γ(X, ⊤)`. -/
+/-- *The points of an affine scheme over $`\operatorname{Spec} R` are the characters of its
+coordinate ring.* Let $`f : X \longrightarrow \operatorname{Spec} R` be a morphism from an affine
+scheme, and give $`\Gamma(X, \top)` the {lean}`R`-algebra structure of the map of global sections of
+{lean}`f` (the hypothesis {lean}`hf`). A point $`x` of {lean}`X` over $`\operatorname{Spec} R`, that
+is a section of {lean}`f`, corresponds to the character of $`\Gamma(X, \top)` given by pulling back
+functions along $`x`. This is {name}`TauCeti.AlgebraicGeometry.specOverHomEquivAlgHom`, read through
+{lean}`X ≅ Spec Γ(X, ⊤)`. -/
 noncomputable def Scheme.Hom.pointsEquivAlgHom (f : X ⟶ Spec (.of R)) [IsAffine X]
     [Algebra R Γ(X, ⊤)]
     (hf : algebraMap R Γ(X, ⊤) = ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom) :
@@ -76,7 +84,8 @@ noncomputable def Scheme.Hom.pointsEquivAlgHom (f : X ⟶ Spec (.of R)) [IsAffin
     (𝟙_ (Over (Spec (.of R))) ⟶ Over.mk f) ≃ {g : Spec (.of R) ⟶ Spec Γ(X, ⊤) //
       g.IsOver (Spec (.of R))}).trans TauCeti.AlgebraicGeometry.specOverHomEquivAlgHom
 
-/-- The character attached to a point `x` of `X` over `Spec R` pulls back functions along `x`. -/
+/-- The character attached to a point {lean}`x` of {lean}`X` over $`\operatorname{Spec} R` pulls
+back functions along {lean}`x`. -/
 @[simp]
 theorem Scheme.Hom.pointsEquivAlgHom_apply (f : X ⟶ Spec (.of R)) [IsAffine X] [Algebra R Γ(X, ⊤)]
     (hf : algebraMap R Γ(X, ⊤) = ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop).hom)
@@ -98,8 +107,8 @@ theorem Scheme.Hom.pointsEquivAlgHom_apply (f : X ⟶ Spec (.of R)) [IsAffine X]
   rw [← h2] at h3
   exact congr(CommRingCat.Hom.hom $h3 c)
 
-/-- The point attached to a character `φ` of `Γ(X, ⊤)` is `Spec φ`, read through
-`X ≅ Spec Γ(X, ⊤)`. -/
+/-- The point attached to a character {lean}`φ` of $`\Gamma(X, \top)` is
+$`\operatorname{Spec} \varphi`, read through {lean}`X ≅ Spec Γ(X, ⊤)`. -/
 @[simp]
 theorem Scheme.Hom.pointsEquivAlgHom_symm_apply_left (f : X ⟶ Spec (.of R)) [IsAffine X]
     [Algebra R Γ(X, ⊤)]

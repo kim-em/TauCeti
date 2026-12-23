@@ -10,12 +10,15 @@ import Mathlib.AlgebraicGeometry.PullbackCarrier
 public import TauCeti.AlgebraicGeometry.Fibers.SubsetOpen
 public import TauCeti.AlgebraicGeometry.RationalPoint.Over
 public import TauCeti.Topology.Constructible.Jacobson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational points in images of scheme morphisms
 
-Over an algebraically closed field `k`, a `k`-point of an arbitrary scheme lies in the topological
-image of a morphism locally of finite type exactly when it lifts to a `k`-point of the source.
+Over an algebraically closed field $`k`, a $`k`-point of an arbitrary scheme lies in the topological
+image of a morphism locally of finite type exactly when it lifts to a $`k`-point of the source.
 This compares the full scheme image, which can contain nonclosed points, with the image on
 rational points. No reducedness, smoothness or separability hypothesis is needed.
 
@@ -28,20 +31,22 @@ quasi-compact morphism from a locally finite-type scheme.
 These comparisons allow rational orbit calculations to control the full constructible image of an
 algebraic orbit morphism.
 
-Over an algebraically closed field, a rational point in the image of a locally closed subset
-lifts into that subset when the rational fibre is locally of finite type. This is
-`exists_comp_eq_and_mem_of_mem_image` for schemes and `exists_point_comp_eq_of_mem_image` in
-the slice over the field. For a universally closed morphism,
-`mem_fiberSubsetOpen_iff_forall_rationalPoint` tests membership in the fibre-containment open
-by checking all rational lifts of the point.
+Over an algebraically closed field, a rational point in the image of a locally closed subset lifts
+into that subset when the rational fibre is locally of finite type. This is
+{forward (full := AlgebraicGeometry.Scheme.Hom.exists_comp_eq_and_mem_of_mem_image)}`exists_comp_eq_and_mem_of_mem_image`
+for schemes and
+{forward (full := CategoryTheory.Over.Hom.exists_point_comp_eq_of_mem_image)}`exists_point_comp_eq_of_mem_image`
+in the slice over the field. For a universally closed morphism,
+{forward (full := CategoryTheory.Over.Hom.mem_fiberSubsetOpen_iff_forall_rationalPoint)}`mem_fiberSubsetOpen_iff_forall_rationalPoint`
+tests membership in the fibre-containment open by checking all rational lifts of the point.
 
-The proofs use Mathlib's `pointOfClosedPoint` and Chevalley theorem. Lifting a rational point
-along a morphism locally of finite type rests on the fact that a nonempty fibre locally of finite
-type over an algebraically closed field has a rational point.
+The proofs use Mathlib's {name}`AlgebraicGeometry.pointOfClosedPoint` and Chevalley theorem. Lifting
+a rational point along a morphism locally of finite type rests on the fact that a nonempty fibre
+locally of finite type over an algebraically closed field has a rational point.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §7.c, the comparison of geometric orbits with
+* J. S. Milne, _Algebraic Groups_ (2017), §7.c, the comparison of geometric orbits with
   rational-point orbits.
 -/
 
@@ -84,9 +89,10 @@ theorem exists_comp_eq_and_mem_of_mem_image (f : X ⟶ Y) {s : Set X} (hs : IsLo
   · let t : Spec (.of k) := IsLocalRing.closedPoint k
     exact (q.comp_apply a t).symm ▸ Set.mem_preimage.mp hqs
 
-/-- For an algebraically closed field `k` and a morphism `f : X ⟶ Y` locally of finite type between
-arbitrary schemes, a `k`-point `p : Spec k ⟶ Y` lifts along `f` to a `k`-point of `X` if and only
-if its image point lies in the image of `f`. -/
+/-- For an algebraically closed field {lean}`k` and a morphism $`f : X \longrightarrow Y` locally of
+finite type between arbitrary schemes, a {lean}`k`-point
+$`p : \operatorname{Spec} k \longrightarrow Y` lifts along {lean}`f` to a {lean}`k`-point of
+{lean}`X` if and only if its image point lies in the image of {lean}`f`. -/
 theorem exists_comp_eq_iff_mem_range (f : X ⟶ Y) [LocallyOfFiniteType f]
     (p : Spec (.of k) ⟶ Y) :
     (∃ q : Spec (.of k) ⟶ X, q ≫ f = p) ↔ p (IsLocalRing.closedPoint k) ∈ Set.range f := by
@@ -131,10 +137,10 @@ section FiniteType
 variable (f : X ⟶ Y) (π : Y ⟶ Spec (.of k))
   [LocallyOfFiniteType π] [LocallyOfFiniteType (f ≫ π)]
 
-/-- Over an algebraically closed field `k`, the image of a morphism `f` from a locally finite-type
-scheme is contained in the image of a quasi-compact morphism `g` from a locally finite-type scheme,
-both into a locally finite-type scheme, exactly when every rational point that lifts along `f`
-lifts along `g`. -/
+/-- Over an algebraically closed field {lean}`k`, the image of a morphism {lean}`f` from a locally
+finite-type scheme is contained in the image of a quasi-compact morphism {lean}`g` from a locally
+finite-type scheme, both into a locally finite-type scheme, exactly when every rational point that
+lifts along {lean}`f` lifts along {lean}`g`. -/
 theorem range_subset_range_iff_forall_rationalPoint (g : Z ⟶ Y)
     [LocallyOfFiniteType (g ≫ π)] [QuasiCompact g] :
     Set.range f ⊆ Set.range g ↔

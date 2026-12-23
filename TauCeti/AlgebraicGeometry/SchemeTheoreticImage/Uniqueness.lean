@@ -8,6 +8,8 @@ module
 public import TauCeti.AlgebraicGeometry.SchemeTheoreticImage.LocallyClosed
 public import TauCeti.AlgebraicGeometry.Morphisms.Immersion
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of locally closed scheme images
 
@@ -24,7 +26,7 @@ scheme structures.
 ## References
 
 * The Stacks Project, Tag 01R5 (scheme-theoretic images and flat base change).
-* J. S. Milne, *Algebraic Groups* (2017), §§7.c–7.f (orbit schemes).
+* J. S. Milne, _Algebraic Groups_ (2017), §§7.c–7.f (orbit schemes).
 -/
 
 public noncomputable section

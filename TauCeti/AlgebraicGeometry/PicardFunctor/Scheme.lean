@@ -11,49 +11,71 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_
 public import TauCeti.CategoryTheory.Monoidal.Cartesian.Grp.RepresentableBy
 import TauCeti.CategoryTheory.Monoidal.Cartesian.Mon
 import TauCeti.CategoryTheory.Yoneda
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Picard scheme
 
-For a morphism of schemes `f : X ⟶ S`, the relative Picard functor is the fppf sheaf
-`relativePicardFppfSheaf f` of abelian groups on schemes over `S`. Its representability is a
-property with a canonical representing object: `HasPicardScheme f` says that the underlying
-presheaf of sets is representable (Mathlib's `Functor.IsRepresentable`), and the **Picard scheme**
-`picardScheme f : Over S` is the representing object chosen by Mathlib's `Functor.reprX`, with
-the representing isomorphism `picardSchemeIso f` of functors of points.
+For a morphism of schemes $`f : X \longrightarrow S`, the relative Picard functor is the fppf sheaf
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativePicardFppfSheaf f` of abelian groups on
+schemes over $`S`. Its representability is a property with a canonical representing object:
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`HasPicardScheme f` says that the underlying
+presheaf of sets is representable (Mathlib's
+{name (full := CategoryTheory.Functor.IsRepresentable)}`Functor.IsRepresentable`), and the *Picard
+scheme* {forward (full := TauCeti.AlgebraicGeometry.picardScheme)}`picardScheme` of $`f`, an object
+of {name (full := CategoryTheory.Over)}`Over` $`S` is the representing object chosen by Mathlib's
+{name (full := CategoryTheory.Functor.reprX)}`Functor.reprX`, with the representing isomorphism
+{forward (full := TauCeti.AlgebraicGeometry.picardSchemeIso)}`picardSchemeIso` $`f` of functors of
+points.
 
-Any other representing object is canonically isomorphic to `picardScheme f`, compatibly with the
-representations (`picardSchemeIsoOfRepresentableBy`), so a construction of a representing scheme
-proves `HasPicardScheme f` and is transported along that isomorphism.
+Any other representing object is canonically isomorphic to
+{forward (full := TauCeti.AlgebraicGeometry.picardScheme)}`picardScheme` $`f`, compatibly with the
+representations
+({forward (full := TauCeti.AlgebraicGeometry.picardSchemeIsoOfRepresentableBy)}`picardSchemeIsoOfRepresentableBy`),
+so a construction of a representing scheme proves
+{forward_lean (ns := TauCeti.AlgebraicGeometry)}`HasPicardScheme f` and is transported along that
+isomorphism.
 
-The group law of `picardScheme f` is the tensor product of line-bundle classes, transported by
-Yoneda: the sheaf written multiplicatively makes `picardScheme f` a commutative group object
-in `Over S` (Mathlib's `GrpObj.ofRepresentableBy` and `IsCommMonObj.ofRepresentableBy`). The
-representing isomorphism sends the unit section to the trivial class and the product of two
-sections to the sum of their classes (`picardSchemeIso_hom_app_one`,
-`picardSchemeIso_hom_app_mul`).
+The group law of {forward (full := TauCeti.AlgebraicGeometry.picardScheme)}`picardScheme` $`f` is
+the tensor product of line-bundle classes, transported by Yoneda: the sheaf written multiplicatively
+makes {forward (full := TauCeti.AlgebraicGeometry.picardScheme)}`picardScheme` $`f` a commutative
+group object in {name (full := CategoryTheory.Over)}`Over` $`S` (Mathlib's
+{name (full := CategoryTheory.GrpObj.ofRepresentableBy)}`GrpObj.ofRepresentableBy` and
+{name (full := CategoryTheory.IsCommMonObj.ofRepresentableBy)}`IsCommMonObj.ofRepresentableBy`). The
+representing isomorphism sends the unit section to the trivial class and the product of two sections
+to the sum of their classes
+({forward (full := TauCeti.AlgebraicGeometry.picardSchemeIso_hom_app_one)}`picardSchemeIso_hom_app_one`,
+{forward (full := TauCeti.AlgebraicGeometry.picardSchemeIso_hom_app_mul)}`picardSchemeIso_hom_app_mul`).
 
-For a morphism of bases `g : S' ⟶ S`, the relative Picard fppf sheaf of the base change
-`S' ×_S X ⟶ S'` is the relative Picard fppf sheaf of `f` restricted along `Over.map g`
-(`relativePicardFppfSheafBaseChangeIso`, in `PicardFunctor/BaseChange.lean`). As `Over.map g` is
-left adjoint to `Over.pullback g`, the base change of a Picard scheme is the Picard scheme of the
-base change (`picardSchemeBaseChangeIso`).
+For a morphism of bases $`g : S' \longrightarrow S`, the relative Picard fppf sheaf of the base
+change $`S' \times_S X \longrightarrow S'` is the relative Picard fppf sheaf of $`f` restricted
+along {name (full := CategoryTheory.Over.map)}`Over.map` $`g`
+({forward_lean (ns := TauCeti.AlgebraicGeometry)}`relativePicardFppfSheafBaseChangeIso`, in
+{module}`TauCeti.AlgebraicGeometry.PicardFunctor.BaseChange`). As
+{name (full := CategoryTheory.Over.map)}`Over.map` $`g` is left adjoint to
+{name (full := CategoryTheory.Over.pullback)}`Over.pullback` $`g`, the base change of a Picard
+scheme is the Picard scheme of the base change
+({forward (full := TauCeti.AlgebraicGeometry.picardSchemeBaseChangeIso)}`picardSchemeBaseChangeIso`).
 
 ## Main declarations
 
-* `TauCeti.AlgebraicGeometry.HasPicardScheme`: the relative Picard fppf sheaf of `f` is
+* {forward}`TauCeti.AlgebraicGeometry.HasPicardScheme`: the relative Picard fppf sheaf of $`f` is
   representable;
-* `TauCeti.AlgebraicGeometry.picardScheme`: its representing object;
-* `TauCeti.AlgebraicGeometry.picardSchemeIso`: the representing isomorphism of functors of points;
-* `TauCeti.AlgebraicGeometry.picardSchemeIsoOfRepresentableBy`: uniqueness of the Picard scheme;
-* `TauCeti.AlgebraicGeometry.instGrpObjPicardScheme`,
-  `TauCeti.AlgebraicGeometry.instIsCommMonObjPicardScheme`: the commutative group law;
-* `TauCeti.AlgebraicGeometry.instHasPicardSchemeFstPullback`,
-  `TauCeti.AlgebraicGeometry.picardSchemeBaseChangeIso`: base change of the Picard scheme.
+* {forward}`TauCeti.AlgebraicGeometry.picardScheme`: its representing object;
+* {forward}`TauCeti.AlgebraicGeometry.picardSchemeIso`: the representing isomorphism of functors of
+  points;
+* {forward}`TauCeti.AlgebraicGeometry.picardSchemeIsoOfRepresentableBy`: uniqueness of the Picard
+  scheme;
+* {forward}`TauCeti.AlgebraicGeometry.instGrpObjPicardScheme`,
+  {forward}`TauCeti.AlgebraicGeometry.instIsCommMonObjPicardScheme`: the commutative group law;
+* {forward}`TauCeti.AlgebraicGeometry.instHasPicardSchemeFstPullback`,
+  {forward}`TauCeti.AlgebraicGeometry.picardSchemeBaseChangeIso`: base change of the Picard scheme.
 
 ## References
 
-* S. Kleiman, *The Picard scheme*, in *Fundamental Algebraic Geometry: Grothendieck's FGA
+* S. Kleiman, _The Picard scheme_, in *Fundamental Algebraic Geometry: Grothendieck's FGA
   Explained*, Sections 9.2 and 9.4; base change is Exercise 4.4 and its answer in the arXiv
   version, arXiv:math/0504020, p. 27 and pp. 65–66.
 -/
@@ -72,21 +94,22 @@ noncomputable section
 
 variable {S X : Scheme.{u}} (f : X ⟶ S)
 
-/-- A morphism `f : X ⟶ S` **has a Picard scheme** when the presheaf of sets underlying the
-relative Picard fppf sheaf `relativePicardFppfSheaf f` is representable on schemes over `S`.
-The sheaf takes values in `Type (u + 1)` while morphisms of `Over S` lie in `Type u`;
-`Functor.RepresentableBy` allows this, so no universe is shrunk. -/
+/-- A morphism $`f : X \longrightarrow S` *has a Picard scheme* when the presheaf of sets underlying
+the relative Picard fppf sheaf {lean}`relativePicardFppfSheaf f` is representable on schemes over
+{lean}`S`. The sheaf takes values in {lean}`Type (u + 1)` while morphisms of {lean}`Over S` lie in
+{lean}`Type u`; {name}`Functor.RepresentableBy` allows this, so no universe is shrunk. -/
 abbrev HasPicardScheme : Prop :=
   ((relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat).IsRepresentable
 
-/-- The **Picard scheme** of `f : X ⟶ S`: the representing object of the relative Picard fppf
-sheaf, as a scheme over `S`. Its group law is tensor product of line-bundle classes, transported
-by Yoneda (`instGrpObjPicardScheme`). -/
+/-- The *Picard scheme* of $`f : X \longrightarrow S`: the representing object of the relative
+Picard fppf sheaf, as a scheme over {lean}`S`. Its group law is tensor product of line-bundle
+classes, transported by Yoneda ({forward}`instGrpObjPicardScheme`). -/
 def picardScheme [HasPicardScheme f] : Over S :=
   ((relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat).reprX
 
 /-- The representation of the relative Picard fppf sheaf by the Picard scheme: morphisms
-`T ⟶ picardScheme f` of schemes over `S` are the sections of the sheaf over `T`. -/
+$`T \longrightarrow \operatorname{picardScheme}(f)` of schemes over {lean}`S` are the sections of
+the sheaf over $`T`. -/
 -- The lemmas below about `(picardSchemeRepresentableBy f).homEquiv` are not `@[simp]`: `simp`
 -- rewrites the codomain `(_ ⋙ forget AddCommGrpCat).obj (op T)` inside the type of the coercion
 -- by `Functor.comp_obj`, after which their left-hand sides no longer match.
@@ -94,15 +117,16 @@ def picardSchemeRepresentableBy [HasPicardScheme f] :
     ((relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat).RepresentableBy (picardScheme f) :=
   Functor.representableBy _
 
-/-- The **representing isomorphism** between the lifted functor of points of `picardScheme f`
+/-- The *representing isomorphism* between the lifted functor of points of {lean}`picardScheme f`
 and the relative Picard fppf sheaf. -/
 def picardSchemeIso [HasPicardScheme f] :
     uliftYoneda.{u + 1}.obj (picardScheme f) ≅
       (relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat :=
   Functor.uliftYonedaReprXIso _
 
-/-- The representing isomorphism sends a morphism `φ : T ⟶ picardScheme f` to the section it
-corresponds to under `picardSchemeRepresentableBy f`. -/
+/-- The representing isomorphism sends a morphism
+$`\varphi : T \longrightarrow \operatorname{picardScheme}(f)` to the section it corresponds to under
+{lean}`picardSchemeRepresentableBy f`. -/
 theorem picardSchemeIso_hom_app [HasPicardScheme f] (T : (Over S)ᵒᵖ)
     (φ : ULift.{u + 1} (T.unop ⟶ picardScheme f)) :
     (picardSchemeIso f).hom.app T φ = (picardSchemeRepresentableBy f).homEquiv φ.down :=
@@ -111,16 +135,16 @@ theorem picardSchemeIso_hom_app [HasPicardScheme f] (T : (Over S)ᵒᵖ)
 
 /-! ### Uniqueness -/
 
-/-- **Uniqueness of the Picard scheme.** Any scheme `P` over `S` representing the relative
-Picard fppf sheaf is canonically isomorphic to `picardScheme f`. -/
+/-- *Uniqueness of the Picard scheme.* Any scheme {lean}`P` over {lean}`S` representing the relative
+Picard fppf sheaf is canonically isomorphic to {lean}`picardScheme f`. -/
 def picardSchemeIsoOfRepresentableBy [HasPicardScheme f] {P : Over S}
     (e : ((relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat).RepresentableBy P) :
     P ≅ picardScheme f :=
   e.isoReprX
 
-/-- The isomorphism `picardSchemeIsoOfRepresentableBy f e` is compatible with the
-representations: composing with it turns the representation `e` into
-`picardSchemeRepresentableBy f`. -/
+/-- The isomorphism {lean}`picardSchemeIsoOfRepresentableBy f e` is compatible with the
+representations: composing with it turns the representation {lean}`e` into
+{lean}`picardSchemeRepresentableBy f`. -/
 theorem picardSchemeRepresentableBy_homEquiv_comp_isoOfRepresentableBy_hom [HasPicardScheme f]
     {P : Over S} (e : ((relativePicardFppfSheaf f).obj ⋙ forget AddCommGrpCat).RepresentableBy P)
     {T : Over S} (φ : T ⟶ P) :
@@ -133,19 +157,19 @@ theorem picardSchemeRepresentableBy_homEquiv_comp_isoOfRepresentableBy_hom [HasP
 
 /-! ### The group law -/
 
-/-- The representation of the relative Picard fppf sheaf by `picardScheme f`, for the sheaf
+/-- The representation of the relative Picard fppf sheaf by {lean}`picardScheme f`, for the sheaf
 written multiplicatively. -/
 def picardSchemeMulRepresentableBy [HasPicardScheme f] :
     (((relativePicardFppfSheaf f).obj ⋙ AddCommGrpCat.toCommGrp) ⋙
       forget CommGrpCat).RepresentableBy (picardScheme f) :=
   (picardSchemeRepresentableBy f).toMultiplicative
 
-/-- The commutative group object structure on `picardScheme f` transported from the relative
+/-- The commutative group object structure on {lean}`picardScheme f` transported from the relative
 Picard fppf sheaf written multiplicatively. -/
 abbrev picardSchemeCommGrpObj [HasPicardScheme f] : CommGrpObj (picardScheme f) :=
   CommGrpObj.ofRepresentableBy (picardScheme f) _ (picardSchemeMulRepresentableBy f)
 
-/-- The **group law of the Picard scheme**: tensor product of line-bundle classes, transported
+/-- The *group law of the Picard scheme*: tensor product of line-bundle classes, transported
 by Yoneda from the relative Picard fppf sheaf written multiplicatively. -/
 instance instGrpObjPicardScheme [HasPicardScheme f] : GrpObj (picardScheme f) :=
   (picardSchemeCommGrpObj f).toGrpObj
@@ -154,8 +178,8 @@ instance instGrpObjPicardScheme [HasPicardScheme f] : GrpObj (picardScheme f) :=
 instance instIsCommMonObjPicardScheme [HasPicardScheme f] : IsCommMonObj (picardScheme f) :=
   (picardSchemeCommGrpObj f).toIsCommMonObj
 
-/-- The representation `picardSchemeMulRepresentableBy f` is `picardSchemeRepresentableBy f`
-followed by `Multiplicative.ofAdd`. -/
+/-- The representation {lean}`picardSchemeMulRepresentableBy f` is
+{lean}`picardSchemeRepresentableBy f` followed by {name}`Multiplicative.ofAdd`. -/
 theorem picardSchemeMulRepresentableBy_homEquiv' [HasPicardScheme f] {T : Over S}
     (φ : T ⟶ picardScheme f) :
     (picardSchemeMulRepresentableBy f).homEquiv' φ =
@@ -163,14 +187,14 @@ theorem picardSchemeMulRepresentableBy_homEquiv' [HasPicardScheme f] {T : Over S
   (picardSchemeRepresentableBy f).toMultiplicative_homEquiv' φ
 
 /-- The unit section of the Picard scheme is the morphism representing the unit of the sheaf,
-as defined by Mathlib's `MonObj.ofRepresentableBy`. -/
+as defined by Mathlib's {name}`MonObj.ofRepresentableBy`. -/
 theorem picardScheme_one_eq [HasPicardScheme f] (T : Over S) :
     (1 : T ⟶ picardScheme f) = toUnit T ≫ (picardSchemeMulRepresentableBy f).homEquiv'.symm 1 :=
   (rfl)
 
 /-- The product of two sections of the Picard scheme is their pairing composed with the morphism
 representing the product of the two projections, as defined by Mathlib's
-`MonObj.ofRepresentableBy`. -/
+{name}`MonObj.ofRepresentableBy`. -/
 theorem picardScheme_mul_eq [HasPicardScheme f] {T : Over S} (φ ψ : T ⟶ picardScheme f) :
     φ * ψ = lift φ ψ ≫ (picardSchemeMulRepresentableBy f).homEquiv'.symm
       ((picardSchemeMulRepresentableBy f).homEquiv' (fst (picardScheme f) (picardScheme f)) *
@@ -256,9 +280,11 @@ theorem picardSchemeIso_hom_app_mul [HasPicardScheme f] {T : Over S}
 
 variable {S' : Scheme.{u}} (g : S' ⟶ S)
 
-/-- If `f` has a Picard scheme `P`, its base change `P ×_S S'` along `g : S' ⟶ S` represents the
-relative Picard fppf sheaf of the base change `S' ×_S X ⟶ S'`: a morphism `T ⟶ P ×_S S'` over
-`S'` is a morphism `T ⟶ P` over `S`, by the adjunction `Over.map g ⊣ Over.pullback g`. -/
+/-- If {lean}`f` has a Picard scheme $`P`, its base change $`P \times_S S'` along
+$`g : S' \longrightarrow S` represents the relative Picard fppf sheaf of the base change
+$`S' \times_S X \longrightarrow S'`: a morphism $`T \longrightarrow P \times_S S'` over {lean}`S'`
+is a morphism $`T \longrightarrow P` over {lean}`S`, by the adjunction
+{lean}`Over.map g ⊣ Over.pullback g`. -/
 def picardSchemeBaseChangeRepresentableBy [HasPicardScheme f] :
     ((relativePicardFppfSheaf (pullback.fst g f)).obj ⋙ forget AddCommGrpCat).RepresentableBy
       ((Over.pullback g).obj (picardScheme f)) :=
@@ -282,19 +308,20 @@ theorem picardSchemeBaseChangeRepresentableBy_homEquiv_apply [HasPicardScheme f]
   -- inverse comparison at `T` then leaves its presheaf component through the forgetful functor.
   rfl
 
-/-- **Base change of the Picard scheme.** If `f` has a Picard scheme, so does its base change
-`S' ×_S X ⟶ S'` along any `g : S' ⟶ S`. -/
+/-- *Base change of the Picard scheme.* If {lean}`f` has a Picard scheme, so does its base change
+$`S' \times_S X \longrightarrow S'` along any $`g : S' \longrightarrow S`. -/
 instance instHasPicardSchemeFstPullback [HasPicardScheme f] :
     HasPicardScheme (pullback.fst g f) :=
   (picardSchemeBaseChangeRepresentableBy f g).isRepresentable
 
-/-- **The Picard scheme of a base change is the base change of the Picard scheme.** For
-`g : S' ⟶ S`, the Picard scheme of `S' ×_S X ⟶ S'` is `picardScheme f ×_S S'`. -/
+/-- *The Picard scheme of a base change is the base change of the Picard scheme.* For
+$`g : S' \longrightarrow S`, the Picard scheme of $`S' \times_S X \longrightarrow S'` is
+$`\operatorname{picardScheme}(f) \times_S S'`. -/
 def picardSchemeBaseChangeIso [HasPicardScheme f] :
     picardScheme (pullback.fst g f) ≅ (Over.pullback g).obj (picardScheme f) :=
   (picardSchemeIsoOfRepresentableBy _ (picardSchemeBaseChangeRepresentableBy f g)).symm
 
-/-- The isomorphism `picardSchemeBaseChangeIso f g` is compatible with the representations of
+/-- The isomorphism {lean}`picardSchemeBaseChangeIso f g` is compatible with the representations of
 the relative Picard fppf sheaf of the base change. -/
 theorem picardSchemeRepresentableBy_homEquiv_comp_baseChangeIso_inv [HasPicardScheme f]
     {T : Over S'} (ψ : T ⟶ (Over.pullback g).obj (picardScheme f)) :

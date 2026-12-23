@@ -7,6 +7,8 @@ module
 
 public import TauCeti.AlgebraicGeometry.PicardFunctor.GenusZero
 
+set_option doc.verso true
+
 
 /-!
 # The degree-zero Picard sheaf in genus zero

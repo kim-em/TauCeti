@@ -6,22 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.AlgebraicGeometry.Sites.BigZariski
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine hypercovers in the big Zariski site
 
-This file complements `Mathlib.AlgebraicGeometry.Sites.BigZariski` by providing spectrum
-witnesses for the components of `AlgebraicGeometry.Scheme.affineCover` and
-`AlgebraicGeometry.Scheme.affineOneHypercover`.
+This file complements {module}`Mathlib.AlgebraicGeometry.Sites.BigZariski` by providing spectrum
+witnesses for the components of {name}`AlgebraicGeometry.Scheme.affineCover` and
+{name}`AlgebraicGeometry.Scheme.affineOneHypercover`.
 
 ## Main results
 
-* `AlgebraicGeometry.Scheme.exists_spec_affineCover_X`: every component `X.affineCover.X i` is
-  `Spec R` for some commutative ring `R`.
-* `AlgebraicGeometry.Scheme.exists_spec_affineOneHypercover_X`: every base component
-  `X.affineOneHypercover.X i` is `Spec R` for some commutative ring `R`.
-* `AlgebraicGeometry.Scheme.exists_spec_affineOneHypercover_Y`: every overlap component
-  `X.affineOneHypercover.Y k` is `Spec R` for some commutative ring `R`.
+* {forward}`AlgebraicGeometry.Scheme.exists_spec_affineCover_X`: every component
+  {lean}`fun (X : AlgebraicGeometry.Scheme) i => X.affineCover.X i` is $`\operatorname{Spec} R` for
+  some commutative ring $`R`.
+* {forward}`AlgebraicGeometry.Scheme.exists_spec_affineOneHypercover_X`: every base component
+  {lean}`fun (X : AlgebraicGeometry.Scheme) i => X.affineOneHypercover.X i` is
+  $`\operatorname{Spec} R` for some commutative ring $`R`.
+* {forward}`AlgebraicGeometry.Scheme.exists_spec_affineOneHypercover_Y`: every overlap component
+  {lean}`fun (X : AlgebraicGeometry.Scheme) k => X.affineOneHypercover.Y k` is
+  $`\operatorname{Spec} R` for some commutative ring $`R`.
 -/
 
 public section
@@ -32,8 +38,8 @@ open CategoryTheory
 
 namespace AlgebraicGeometry.Scheme
 
-/-- Every component `X.affineCover.X i` of the canonical affine open cover of a scheme `X` is
-`Spec R` for some commutative ring `R`. -/
+/-- Every component {lean}`X.affineCover.X i` of the canonical affine open cover of a scheme
+{lean}`X` is $`\operatorname{Spec} R` for some commutative ring $`R`. -/
 lemma exists_spec_affineCover_X (X : Scheme.{u}) (i : X.affineCover.I₀) :
     ∃ R : CommRingCat.{u}, X.affineCover.X i = Spec R := by
   revert i
@@ -41,16 +47,16 @@ lemma exists_spec_affineCover_X (X : Scheme.{u}) (i : X.affineCover.I₀) :
   intro i
   exact ⟨_, AffineOpenCover.openCover_X X.affineOpenCover i⟩
 
-/-- Every base component `X.affineOneHypercover.X i` of the canonical affine `1`-hypercover of a
-scheme `X` is `Spec R` for some commutative ring `R`. -/
+/-- Every base component {lean}`X.affineOneHypercover.X i` of the canonical affine $`1`-hypercover
+of a scheme {lean}`X` is $`\operatorname{Spec} R` for some commutative ring $`R`. -/
 lemma exists_spec_affineOneHypercover_X (X : Scheme.{u}) (i : X.affineOneHypercover.I₀) :
     ∃ R : CommRingCat.{u}, X.affineOneHypercover.X i = Spec R := by
   revert i
   rw [Scheme.affineOneHypercover_toPreOneHypercover_toPreZeroHypercover]
   exact exists_spec_affineCover_X X
 
-/-- Every overlap component `X.affineOneHypercover.Y k` of the canonical affine `1`-hypercover of
-a scheme `X` is `Spec R` for some commutative ring `R`. -/
+/-- Every overlap component {lean}`X.affineOneHypercover.Y k` of the canonical affine
+$`1`-hypercover of a scheme {lean}`X` is $`\operatorname{Spec} R` for some commutative ring $`R`. -/
 lemma exists_spec_affineOneHypercover_Y (X : Scheme.{u}) {i j : X.affineOneHypercover.I₀}
     (k : X.affineOneHypercover.I₁ i j) :
     ∃ R : CommRingCat.{u}, X.affineOneHypercover.Y k = Spec R := by

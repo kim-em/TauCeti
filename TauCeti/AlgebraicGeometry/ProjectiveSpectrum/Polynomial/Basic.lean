@@ -12,12 +12,15 @@ public import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.BaseChange
 import TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ChartEquality
 import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
+set_option doc.verso true
+
 /-!
 # Polynomial projective spectra
 
-The projective spectrum of a polynomial ring with finitely many degree-one variables is
-projective over its coefficient ring. Its graded symmetric-algebra presentation gives the
-closed immersion into the ambient scheme used by `Scheme.IsProjectiveOver`.
+The projective spectrum of a polynomial ring with finitely many degree-one variables is projective
+over its coefficient ring. Its graded symmetric-algebra presentation gives the closed immersion into
+the ambient scheme used by
+{name (full := AlgebraicGeometry.Scheme.IsProjectiveOver)}`Scheme.IsProjectiveOver`.
 
 For a singleton variable type the unique standard chart is the whole scheme, and its
 coefficient morphism is an isomorphism. This supplies the empty finite product of projective
@@ -26,7 +29,8 @@ schemes over an affine base.
 A graded substitution of polynomial rings induces a map of projective spectra lying over the
 coefficient homomorphism given by its degree-zero part.
 
-The general chart extensionality argument is in `ProjectiveSpectrum.ChartEquality`.
+The general chart extensionality argument is in
+{module}`TauCeti.AlgebraicGeometry.ProjectiveSpectrum.ChartEquality`.
 -/
 
 public section
@@ -98,7 +102,8 @@ noncomputable def polynomialProjectiveEmbedding :
     (HomogeneousIdeal.irrelevant_le_map_of_surjective _
       (MvPolynomial.symmetricPresentation_surjective R σ))
 
-/-- The polynomial projective embedding is the map on `Proj` induced by the graded presentation. -/
+/-- The polynomial projective embedding is the map on {name}`Proj` induced by the graded
+presentation. -/
 theorem polynomialProjectiveEmbedding_def :
     polynomialProjectiveEmbedding R σ =
       map (MvPolynomial.symmetricPresentation R σ)

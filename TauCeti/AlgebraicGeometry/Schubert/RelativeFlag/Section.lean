@@ -6,20 +6,23 @@ Authors: The Tau Ceti contributors, Richard Eager
 module
 
 public import TauCeti.AlgebraicGeometry.Schubert.RelativeFlag.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine kernels of a section of the flag bundle
 
-Let `F` be a section of the flag bundle of a quasi-coherent sheaf `E` over a scheme `X`.
-On an affine open `U`, `AlgebraicGeometry.Scheme.Hom.sectionsFlag` gives the unique flag in
-`Γ(E, U)` whose classifying map followed by the chart inclusion is the restriction of `F`
-(`AlgebraicGeometry.Scheme.Hom.eq_sectionsFlag_iff`). For affine opens `V ≤ U` each kernel
-over `V` is the span of the restrictions of the corresponding kernel over `U`. Thus consecutive
-kernels give compatible affine data for the successive quotients of the flag.
+Let $`F` be a section of the flag bundle of a quasi-coherent sheaf $`E` over a scheme $`X`. On an
+affine open $`U`, {forward}`AlgebraicGeometry.Scheme.Hom.sectionsFlag` gives the unique flag in
+$`\Gamma(E, U)` whose classifying map followed by the chart inclusion is the restriction of $`F`
+({forward}`AlgebraicGeometry.Scheme.Hom.eq_sectionsFlag_iff`). For affine opens $`V \le U` each
+kernel over $`V` is the span of the restrictions of the corresponding kernel over $`U`. Thus
+consecutive kernels give compatible affine data for the successive quotients of the flag.
 
 ## Source
 
-Adapted from `Grassmannians.Refinement.Section` in Richard Eager's unpublished Lean
+Adapted from the module Grassmannians.Refinement.Section in Richard Eager's unpublished Lean
 formalization of Grassmannians.
 -/
 
@@ -36,8 +39,8 @@ open Modules
 variable {X : Scheme.{u}} {E : X.Modules} [E.IsQuasicoherent] {n : ℕ} {q : Fin n → ℕ}
   (F : X ⟶ E.flagBundle q) (hF : F ≫ E.flagBundleToBase q = 𝟙 X)
 
-/-- The flag in the module of sections over an affine open `U` induced by a section `F`.
-The kernels are weakly increasing, and the quotient at `i` has rank `q i`. -/
+/-- The flag in the module of sections over an affine open {lean}`U` induced by a section {lean}`F`.
+The kernels are weakly increasing, and the quotient at $`i` has rank $`q(i)`. -/
 noncomputable def sectionsFlag (U : X.affineOpens) :
     GrassmannianFlag Γ(X, U.val) Γ(E, U.val) q :=
   let x : Over.mk (Spec.map (CommRingCat.ofHom (algebraMap Γ(X, U.val) Γ(X, U.val)))) ⟶
@@ -49,7 +52,7 @@ noncomputable def sectionsFlag (U : X.affineOpens) :
 -- Simplify the composite before simplification of the identity algebra map changes the
 -- source of the affine point in the over category. The same applies to the chart comparison.
 /-- Including the classifying map of the affine flag in the flag bundle recovers the
-restriction of the section to `U`. -/
+restriction of the section to {lean}`U`. -/
 @[reassoc (attr := simp↓)]
 theorem flagSchemeHomEquiv_symm_baseChange_sectionsFlag_flagBundleι (U : X.affineOpens) :
     (flagSchemeHomEquiv.symm ((F.sectionsFlag hF U).baseChange Γ(X, U.val))).left ≫
@@ -57,8 +60,8 @@ theorem flagSchemeHomEquiv_symm_baseChange_sectionsFlag_flagBundleι (U : X.affi
   simp only [sectionsFlag, GrassmannianFlag.baseChange_baseChangeSelfEquiv_symm,
     Equiv.symm_apply_apply, Over.homMk_left, IsPullback.lift_snd]
 
-/-- A flag `G` on `U` is the one induced by `F` exactly when its classifying map
-followed by the chart inclusion agrees with `F` over `U`. -/
+/-- A flag {lean}`G` on {lean}`U` is the one induced by {lean}`F` exactly when its classifying map
+followed by the chart inclusion agrees with {lean}`F` over {lean}`U`. -/
 theorem eq_sectionsFlag_iff (U : X.affineOpens) (G : GrassmannianFlag Γ(X, U.val) Γ(E, U.val) q) :
     G = F.sectionsFlag hF U ↔
       (flagSchemeHomEquiv.symm (G.baseChange Γ(X, U.val))).left ≫ E.flagBundleι q U =
@@ -74,7 +77,7 @@ theorem eq_sectionsFlag_iff (U : X.affineOpens) (G : GrassmannianFlag Γ(X, U.va
   simpa only [GrassmannianFlag.baseChangeSelfEquiv_apply,
     flagSchemeHomEquiv_symm_baseChange_sectionsFlag_flagBundleι] using h
 
-/-- The `i`th quotient of the affine flag classifies the restriction of the `i`th
+/-- The {lean}`i`th quotient of the affine flag classifies the restriction of the {lean}`i`th
 Grassmannian projection of the section. -/
 @[reassoc (attr := simp)]
 theorem toSchemeHom_baseChange_sectionsFlag_grassmannianι (U : X.affineOpens) (i : Fin n) :
@@ -88,8 +91,8 @@ theorem toSchemeHom_baseChange_sectionsFlag_grassmannianι (U : X.affineOpens) (
 
 variable {U V : X.affineOpens} (h : V.val ≤ U.val)
 
-/-- Changing flag charts from `V` to `U` gives the classifying map over `U` precomposed
-with the map on spectra induced by restriction of functions. -/
+/-- Changing flag charts from {lean}`V` to {lean}`U` gives the classifying map over {lean}`U`
+precomposed with the map on spectra induced by restriction of functions. -/
 @[reassoc (attr := simp↓)]
 theorem flagSchemeHomEquiv_symm_baseChange_sectionsFlag_flagBundleChartMap :
     (flagSchemeHomEquiv.symm ((F.sectionsFlag hF V).baseChange Γ(X, V.val))).left ≫
@@ -99,8 +102,8 @@ theorem flagSchemeHomEquiv_symm_baseChange_sectionsFlag_flagBundleChartMap :
     Category.assoc]
   simp [U.property.map_fromSpec_assoc V.property]
 
-/-- For affine opens `V ≤ U`, the kernel over `V` is generated over `Γ(X, V)` by the
-restrictions of sections of the kernel over `U`. -/
+/-- For affine opens $`V \le U`, the kernel over {lean}`V` is generated over $`\Gamma(X, V)` by the
+restrictions of sections of the kernel over {lean}`U`. -/
 theorem toSubmodule_sectionsFlag_eq_span (i : Fin n) :
     ((F.sectionsFlag hF V).val i).toSubmodule = Submodule.span Γ(X, V.val)
       (E.presheaf.map (homOfLE h).op '' ((F.sectionsFlag hF U).val i).toSubmodule) := by
