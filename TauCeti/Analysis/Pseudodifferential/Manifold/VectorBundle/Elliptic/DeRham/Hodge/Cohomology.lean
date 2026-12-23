@@ -11,30 +11,36 @@ import TauCeti.Geometry.Manifold.DifferentialOperator.Codifferential.FormalAdjoi
 import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Complexification
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cohomology of the complexified de Rham complex and harmonic sections
 
-Let `M` be a compact oriented Riemannian manifold without boundary, modelled on `ℝⁿ`, with a
-smooth metric, of dimension `m`. In every degree `k + 1` with `0 < k + 1 < m`, the cohomology
-`ker d_ℂ ⧸ range d_ℂ` at `ℂ ⊗ Λᵏ⁺¹ T*M` of the complexified de Rham complex of smooth sections
-(`TauCeti.complexifiedDeRhamCohomologySucc`) is isomorphic to the space of harmonic sections, killed
-by `d*_ℂ` and `d_ℂ` (`TauCeti.complexifiedDeRhamCohomologySuccEquivHarmonic`, an instance of
-`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv`), which sends a class to a harmonic
-representative (`TauCeti.sub_complexifiedDeRhamCohomologySuccEquivHarmonic_mk_mem_range`). So it is
-finite-dimensional (`TauCeti.finiteDimensional_complexifiedDeRhamCohomologySucc`), of the dimension
-of the harmonic sections (`TauCeti.finrank_complexifiedDeRhamCohomologySucc`).
+Let $`M` be a compact oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`,
+with a smooth metric, of dimension $`m`. In every degree $`k + 1` with $`0 < k + 1 < m`, the
+cohomology $`\ker d_{\mathbb{C}} / \operatorname{range} d_{\mathbb{C}}` at
+$`\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M` of the complexified de Rham complex of smooth sections
+({name}`TauCeti.complexifiedDeRhamCohomologySucc`) is isomorphic to the space of harmonic sections,
+killed by $`d^*_{\mathbb{C}}` and $`d_{\mathbb{C}}`
+({forward}`TauCeti.complexifiedDeRhamCohomologySuccEquivHarmonic`, an instance of
+{name}`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv`), which sends a class to a harmonic
+representative ({forward}`TauCeti.sub_complexifiedDeRhamCohomologySuccEquivHarmonic_mk_mem_range`).
+So it is finite-dimensional ({forward}`TauCeti.finiteDimensional_complexifiedDeRhamCohomologySucc`),
+of the dimension of the harmonic sections
+({forward}`TauCeti.finrank_complexifiedDeRhamCohomologySucc`).
 
 The setting is in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Defs`, and the
-Hodge decomposition in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Basic`.
+{module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Defs`, and
+the Hodge decomposition in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Basic`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes, the de Rham complex and its cohomology).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §5 (Hodge theory of elliptic complexes).
 -/
 
@@ -89,13 +95,15 @@ local macro "complexified_gram_metrics " n:term:max M:term:max : tactic => `(tac
         𝓘(ℝ, CoordinateSpace $n) := hCM j
   have _ (j : ℕ) := (gramMetric (n := $n) $M j).continuousFiberNorm_complexification))
 
-/-- **The cohomology of the complexified de Rham complex is represented by harmonic sections.** On a
-compact oriented Riemannian manifold of dimension `m`, in a degree `k + 1` with `0 < k + 1 < m`,
-the cohomology `ker d_ℂ ⧸ range d_ℂ` at `ℂ ⊗ Λᵏ⁺¹ T*M` of the complex of smooth sections is
-isomorphic to the space of harmonic sections, killed by `d*_ℂ` and `d_ℂ`. The inverse sends a
+/-- *The cohomology of the complexified de Rham complex is represented by harmonic sections.* On a
+compact oriented Riemannian manifold of dimension {lean}`m`, in a degree $`k + 1` with
+$`0 < k + 1 < m`, the cohomology $`\ker d_{\mathbb{C}} / \operatorname{range} d_{\mathbb{C}}` at
+$`\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M` of the complex of smooth sections is isomorphic to the
+space of harmonic sections, killed by $`d^*_{\mathbb{C}}` and $`d_{\mathbb{C}}`. The inverse sends a
 harmonic section to its class
-(`TauCeti.complexifiedDeRhamCohomologySuccEquivHarmonic_symm_apply`). This is
-`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv` for the complexified de Rham complex. -/
+({forward}`TauCeti.complexifiedDeRhamCohomologySuccEquivHarmonic_symm_apply`). This is
+{name}`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv` for the complexified de Rham
+complex. -/
 noncomputable def complexifiedDeRhamCohomologySuccEquivHarmonic (hkl : k + 1 + (l + 1) = m) :
     complexifiedDeRhamCohomologySucc n M k ≃ₗ[ℂ]
       ↥(LinearMap.ker (complexifyLinearMap (codifferentialSection o hkl)) ⊓
@@ -117,8 +125,8 @@ noncomputable def complexifiedDeRhamCohomologySuccEquivHarmonic (hkl : k + 1 + (
     (integral_inner_complexifyLinearMap_mextDerivSection o hkl')
     (complexifyLinearMap_mextDerivSection_comp_complexifyLinearMap_mextDerivSection M k) one_pos
 
-/-- The isomorphism `TauCeti.complexifiedDeRhamCohomologySuccEquivHarmonic` sends the class of a
-harmonic section to itself. -/
+/-- The isomorphism {name}`TauCeti.complexifiedDeRhamCohomologySuccEquivHarmonic` sends the class of
+a harmonic section to itself. -/
 @[simp]
 theorem complexifiedDeRhamCohomologySuccEquivHarmonic_symm_apply (hkl : k + 1 + (l + 1) = m)
     (h : ↥(LinearMap.ker (complexifyLinearMap (codifferentialSection o hkl)) ⊓
@@ -143,10 +151,10 @@ theorem complexifiedDeRhamCohomologySuccEquivHarmonic_symm_apply (hkl : k + 1 + 
     (integral_inner_complexifyLinearMap_mextDerivSection o hkl')
     (complexifyLinearMap_mextDerivSection_comp_complexifyLinearMap_mextDerivSection M k) one_pos h
 
-/-- **The harmonic representative of a complex de Rham class.** The isomorphism
-`TauCeti.complexifiedDeRhamCohomologySuccEquivHarmonic` sends the class of a smooth section `f` of
-`ℂ ⊗ Λᵏ⁺¹ T*M` with `d_ℂ f = 0` to a harmonic section differing from `f` by an element of the range
-of `d_ℂ`. -/
+/-- *The harmonic representative of a complex de Rham class.* The isomorphism
+{name}`TauCeti.complexifiedDeRhamCohomologySuccEquivHarmonic` sends the class of a smooth section
+{lean}`f` of $`\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M` with $`d_{\mathbb{C}} f = 0` to a
+harmonic section differing from {lean}`f` by an element of the range of $`d_{\mathbb{C}}`. -/
 theorem sub_complexifiedDeRhamCohomologySuccEquivHarmonic_mk_mem_range (hkl : k + 1 + (l + 1) = m)
     (f : LinearMap.ker (complexifyLinearMap (mextDerivSection I₀ M (k + 1)))) :
     (f : Cₛ^∞⟮I₀; Complexification (CoordinateSpace n [⋀^Fin (k + 1)]→L[ℝ] ℝ),
@@ -173,8 +181,8 @@ theorem sub_complexifiedDeRhamCohomologySuccEquivHarmonic_mk_mem_range (hkl : k 
     (complexifyLinearMap_mextDerivSection_comp_complexifyLinearMap_mextDerivSection M k) one_pos f
 
 include o in
-/-- **The cohomology of the complexified de Rham complex is finite-dimensional** in every degree
-`k + 1` with `0 < k + 1 < m`. -/
+/-- *The cohomology of the complexified de Rham complex is finite-dimensional* in every degree
+$`k + 1` with $`0 < k + 1 < m`. -/
 theorem finiteDimensional_complexifiedDeRhamCohomologySucc (hkl : k + 1 + (l + 1) = m) :
     FiniteDimensional ℂ (complexifiedDeRhamCohomologySucc n M k) := by
   have hkl' : k + 1 + 1 + l = m := by omega
@@ -194,11 +202,11 @@ theorem finiteDimensional_complexifiedDeRhamCohomologySucc (hkl : k + 1 + (l + 1
     (integral_inner_complexifyLinearMap_mextDerivSection o hkl')
     (complexifyLinearMap_mextDerivSection_comp_complexifyLinearMap_mextDerivSection M k) one_pos
 
-/-- **The cohomology of the complexified de Rham complex has the dimension of the harmonic
-sections.** On a compact oriented Riemannian manifold of dimension `m`, in a degree `k + 1` with
-`0 < k + 1 < m`, the cohomology `ker d_ℂ ⧸ range d_ℂ` at `ℂ ⊗ Λᵏ⁺¹ T*M` of the complex of smooth
-sections has the complex dimension of the space of harmonic sections, killed by `d*_ℂ` and
-`d_ℂ`. -/
+/-- *The cohomology of the complexified de Rham complex has the dimension of the harmonic sections.*
+On a compact oriented Riemannian manifold of dimension {lean}`m`, in a degree $`k + 1` with
+$`0 < k + 1 < m`, the cohomology $`\ker d_{\mathbb{C}} / \operatorname{range} d_{\mathbb{C}}` at
+$`\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M` of the complex of smooth sections has the complex
+dimension of the space of harmonic sections, killed by $`d^*_{\mathbb{C}}` and $`d_{\mathbb{C}}`. -/
 theorem finrank_complexifiedDeRhamCohomologySucc (hkl : k + 1 + (l + 1) = m) :
     finrank ℂ (complexifiedDeRhamCohomologySucc n M k) =
       finrank ℂ ↥(LinearMap.ker (complexifyLinearMap (codifferentialSection o hkl)) ⊓

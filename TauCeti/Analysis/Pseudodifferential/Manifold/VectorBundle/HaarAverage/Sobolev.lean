@@ -8,44 +8,48 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev.Diffeomorph
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.HaarAverage
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.IsometricAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar averages of operators between bundles on the Sobolev scale
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, and `E` and `F` smooth complex vector bundles of
-finite rank over `M`, with the Sobolev spaces `H^s(M; E)` and `H^s(M; F)` of chart and frame data
-(`TauCeti.sectionChartSobolevSpace`). Let a group `G` act on `M`, and on `E` and `F` by linear
-isometries `Φ h y : E_{h⁻¹ y} → E_y` and `Ψ h y : F_{h⁻¹ y} → F_y` of the fibres
-(`TauCeti.IsometricBundleAction`). When `y ↦ h⁻¹ • y` is a diffeomorphism of `M`, the linear
-equivalences `A` and `B` moving smooth sections by `h`, `A u y = Φ h y (u (h⁻¹ • y))`, are
-semilinear over the composition with it
-(`TauCeti.IsometricBundleAction.map_smul_eq_compRightComplexAlgEquiv_smul`), so they act on the
-Sobolev spaces by the isomorphisms `H^s(M; E) ≃L H^s(M; E)` extending them
-(`LinearEquiv.sectionChartSobolevEquiv`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, and $`E` and $`F` smooth complex vector
+bundles of finite rank over $`M`, with the Sobolev spaces $`H^s(M; E)` and $`H^s(M; F)` of chart and
+frame data ({name}`TauCeti.sectionChartSobolevSpace`). Let a group $`G` act on $`M`, and on $`E` and
+$`F` by linear isometries $`\Phi h y : E_{h^{-1} y} \to E_y` and $`\Psi h y : F_{h^{-1} y} \to F_y`
+of the fibres ({name}`TauCeti.IsometricBundleAction`). When $`y \mapsto h^{-1} \cdot y` is a
+diffeomorphism of $`M`, the linear equivalences $`A` and $`B` moving smooth sections by $`h`,
+$`A u y = \Phi h y (u (h^{-1} \cdot y))`, are semilinear over the composition with it
+({name}`TauCeti.IsometricBundleAction.map_smul_eq_compRightComplexAlgEquiv_smul`), so they act on
+the Sobolev spaces by the isomorphisms $`H^s(M; E) \simeq_L H^s(M; E)` extending them
+({name}`LinearEquiv.sectionChartSobolevEquiv`).
 
-This file shows that the extensions `H^s(M; E) → H^q(M; F)`, `q ≤ s - m`, of operators that
+This file shows that the extensions $`H^s(M; E) \to H^q(M; F)`, $`q \le s - m`, of operators that
 commute with the actions also commute with these isomorphisms, and that this holds for Haar
 averages:
 
-* `TauCeti.IsometricBundleAction.sectionChartSobolevExtension_comp_sectionChartSobolevEquiv`:
-  **the extension of an equivariant classical operator is equivariant.** If a classical
-  pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` commutes with the moves by `h`, then
-  `P ∘ A = B ∘ P` on `H^s(M; E)`.
-* `sectionChartSobolevExtension_comp_sectionChartSobolevEquiv_of_forall_apply_eq_integral` in the
-  namespace `TauCeti.IsometricBundleAction`: **the extension of a Haar average is equivariant.**
-  For a left-invariant measure `ν` on `G`, such as a Haar measure, a classical operator `Q` which is
-  the average `∫ g ∘ P ∘ g⁻¹ dν(g)` of an operator `P` satisfies `Q ∘ A = B ∘ Q` on `H^s(M; E)`.
+* {forward}`TauCeti.IsometricBundleAction.sectionChartSobolevExtension_comp_sectionChartSobolevEquiv`:
+  *the extension of an equivariant classical operator is equivariant.* If a classical
+  pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m` commutes with the moves
+  by $`h`, then $`P \circ A = B \circ P` on $`H^s(M; E)`.
+* {forward (full := TauCeti.IsometricBundleAction.sectionChartSobolevExtension_comp_sectionChartSobolevEquiv_of_forall_apply_eq_integral)}`sectionChartSobolevExtension_comp_sectionChartSobolevEquiv_of_forall_apply_eq_integral`
+  in the namespace {name}`TauCeti.IsometricBundleAction`: *the extension of a Haar average is
+  equivariant.* For a left-invariant measure $`\nu` on $`G`, such as a Haar measure, a classical
+  operator $`Q` which is the average $`\int g \circ P \circ g^{-1} \, d\nu(g)` of an operator $`P`
+  satisfies $`Q \circ A = B \circ Q` on $`H^s(M; E)`.
 
-The Haar average of a classical operator of order `m` is such an operator `Q`, for the smooth
+The Haar average of a classical operator of order $`m` is such an operator $`Q`, for the smooth
 action of a compact Lie group
-(`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
-in `TauCeti`). This is the bundle form of
-`TauCeti.chartSobolevExtension_comp_chartSobolevCompEquiv_of_forall_apply_eq_integral` for
-operators on functions.
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Equivariant")}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
+in TauCeti). This is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Sobolev.HaarAverage")}`TauCeti.chartSobolevExtension_comp_chartSobolevCompEquiv_of_forall_apply_eq_integral`
+for operators on functions.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §5, (5.5)–(5.6), pp. 516–517: averaging pseudodifferential operators over a compact
   group.
 -/
@@ -93,13 +97,14 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {B : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ ≃ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
   (hB : ∀ u y, B u y = Ψ h y (u (h⁻¹ • y))) {m : ℝ}
 
-/-- **The extension of an equivariant operator to the Sobolev scale is equivariant.** Let `A` and
-`B` move the smooth sections of `E` and `F` by `h`, through isometric actions `Φ` and `Ψ`, where
-`y ↦ h⁻¹ • y` is the diffeomorphism `θ` of `M`. If a classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` commutes with these moves, that is `P v y = Ψ h y (P u (h⁻¹ • y))`
-whenever `v y = Φ h y (u (h⁻¹ • y))`, then for `q ≤ s - m` its extension
-`H^s(M; E) → H^q(M; F)` commutes with the actions of `A` on `H^s(M; E)` and of `B` on
-`H^q(M; F)`. -/
+/-- *The extension of an equivariant operator to the Sobolev scale is equivariant.* Let {lean}`A`
+and {lean}`B` move the smooth sections of {lean}`E` and {lean}`F` by {lean}`h`, through isometric
+actions {lean}`Φ` and {lean}`Ψ`, where $`y \mapsto h^{-1} \cdot y` is the diffeomorphism {lean}`θ`
+of {lean}`M`. If a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order
+{lean}`m` commutes with these moves, that is $`P v y = \Psi h y (P u (h^{-1} \cdot y))` whenever
+$`v y = \Phi h y (u (h^{-1} \cdot y))`, then for $`q \le s - m` its extension
+$`H^s(M; E) \to H^q(M; F)` commutes with the actions of {lean}`A` on $`H^s(M; E)` and of {lean}`B`
+on $`H^q(M; F)`. -/
 theorem sectionChartSobolevExtension_comp_sectionChartSobolevEquiv
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -117,14 +122,15 @@ theorem sectionChartSobolevExtension_comp_sectionChartSobolevEquiv
       simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hB]
       exact hPh u (A u) (hA u) y) hq
 
-/-- **The extension of a Haar average to the Sobolev scale is equivariant.** Let `ν` be a
-left-invariant measure on `G`, such as a Haar measure, and let `Q` be a classical
-pseudodifferential operator of order `m` which is the Haar average of an operator `P`:
-`ℓ (Q s x) = ∫ ℓ (Ψ g x (P (σ g s) (g⁻¹ • x))) dν(g)` for every continuous linear functional `ℓ` on
-`F_x`, where `σ g` moves sections of `E` by `g⁻¹`. Let `A` and `B` move the smooth sections of `E`
-and `F` by `h`, where `y ↦ h⁻¹ • y` is the diffeomorphism `θ` of `M`. Then for `q ≤ s - m` the
-extension `H^s(M; E) → H^q(M; F)` of `Q` commutes with the actions of `A` on `H^s(M; E)` and of
-`B` on `H^q(M; F)`. -/
+/-- *The extension of a Haar average to the Sobolev scale is equivariant.* Let {lean}`ν` be a
+left-invariant measure on {lean}`G`, such as a Haar measure, and let {lean}`Q` be a classical
+pseudodifferential operator of order {lean}`m` which is the Haar average of an operator {lean}`P`:
+$`\ell(Q(s)(x)) = \int \ell(\Psi(g, x)(P(\sigma(g, s))(g^{-1} \cdot x))) \, d\nu(g)` for every
+continuous linear functional $`\mathcal{l}` on $`F_x`, where $`\sigma g` moves sections of {lean}`E`
+by $`g^{-1}`. Let {lean}`A` and {lean}`B` move the smooth sections of {lean}`E` and {lean}`F` by
+{lean}`h`, where $`y \mapsto h^{-1} \cdot y` is the diffeomorphism {lean}`θ` of {lean}`M`. Then for
+$`q \le s - m` the extension $`H^s(M; E) \to H^q(M; F)` of {lean}`Q` commutes with the actions of
+{lean}`A` on $`H^s(M; E)` and of {lean}`B` on $`H^q(M; F)`. -/
 theorem sectionChartSobolevExtension_comp_sectionChartSobolevEquiv_of_forall_apply_eq_integral
     [MeasurableSpace G] [MeasurableMul G] {ν : Measure G} [ν.IsMulLeftInvariant]
     {σ : G → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}

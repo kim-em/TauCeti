@@ -8,68 +8,77 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Solvability
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Rellich
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Pairing.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of an elliptic operator between bundles as the kernel of its formal adjoint
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume, and `E`, `F` smooth
-complex vector bundles with finite-dimensional model fibres and smooth Hermitian metrics. Let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`
-(`TauCeti.IsSectionClassicalElliptic`) and `Q : Γ(F) → Γ(E)` a formal adjoint of `P` for `μ` and
-these metrics. The equation `P u = f` is solvable in smooth sections exactly when `f` is
-`L²`-orthogonal to the finite-dimensional space `ker Q`
-(`TauCeti.IsSectionClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero`). This file
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume, and
+$`E`, $`F` smooth complex vector bundles with finite-dimensional model fibres and smooth Hermitian
+metrics. Let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of
+order $`m` ({name}`TauCeti.IsSectionClassicalElliptic`) and $`Q : \Gamma(F) \to \Gamma(E)` a formal
+adjoint of $`P` for $`\mu` and these metrics. The equation $`P u = f` is solvable in smooth sections
+exactly when $`f` is $`L^2`-orthogonal to the finite-dimensional space $`\ker Q`
+({name}`TauCeti.IsSectionClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero`). This file
 turns that criterion into a decomposition.
 
-On smooth sections, `Γ(F) = P Γ(E) ⊕ ker Q`
-(`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`): every smooth section `f` of `F` is
-`P u + v` with `Q v = 0`, where `v` is unique, the `L²`-orthogonal projection of `f` onto `ker Q`.
-So the quotient map restricted to `ker Q` is an isomorphism onto the cokernel `Γ(F) ⧸ P Γ(E)` of
-`P` acting on smooth sections, the inverse of `Submodule.quotientEquivOfIsCompl`. This cokernel
-involves neither the density, nor the fibre metrics, nor a Sobolev order, nor chart and frame
-data. In particular the kernel of every formal adjoint of `P`, for any smooth positive density
-and smooth Hermitian metrics, has the dimension of `Γ(F) ⧸ P Γ(E)`
-(`TauCeti.IsSectionClassicalElliptic.finrank_ker_eq_finrank_quotient_range`).
+On smooth sections, $`\Gamma(F) = P \Gamma(E) \oplus \ker Q`
+({forward}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`): every smooth section $`f` of $`F`
+is $`P u + v` with $`Q v = 0`, where $`v` is unique, the $`L^2`-orthogonal projection of $`f` onto
+$`\ker Q`. So the quotient map restricted to $`\ker Q` is an isomorphism onto the cokernel
+$`\Gamma(F) / P \Gamma(E)` of $`P` acting on smooth sections, the inverse of
+{name}`Submodule.quotientEquivOfIsCompl`. This cokernel involves neither the density, nor the fibre
+metrics, nor a Sobolev order, nor chart and frame data. In particular the kernel of every formal
+adjoint of $`P`, for any smooth positive density and smooth Hermitian metrics, has the dimension of
+$`\Gamma(F) / P \Gamma(E)`
+({forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_eq_finrank_quotient_range`).
 
-The same holds for bundles whose fibres carry real inner products forming smooth Riemannian
-metrics, preserved by multiplication by `i`, with `Q` a formal adjoint in the sense of
-`LinearMap.IsFormalAdjoint` (`isCompl_range_ker_of_isFormalAdjoint` and
-`finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`). For these the decomposition also holds on the Sobolev
-scale. Let `P_s : H^s(M; E) → H^{s - m}(M; F)` be the extension of `P` to the Sobolev spaces of
-chart and frame data (`TauCeti.sectionChartSobolevExtension`). Its range consists of the `f` with
-`⟨v, f⟩ = 0` for every smooth solution `v` of `Q v = 0`
-(`mem_range_sectionChartSobolevExtension_iff_of_isFormalAdjoint`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`), so the range of `P_s` and the image of `ker Q` are
-**topological complements** in `H^{s - m}(M; F)`, for every real `s`
-(`isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`), as are any finite-dimensional space of smooth sections and
-the elements orthogonal to it (`TauCeti.isTopCompl_map_toSectionChartSobolevSpace`). This is the
-cokernel counterpart of the complement of the kernel of `P_s`
-(`TauCeti.IsSectionClassicalElliptic.isTopCompl_ker_sectionChartSobolevExtension`): the cokernel of
-`P_s` is represented by `ker Q` itself, and there is a continuous projection of `H^{s - m}(M; F)`
-onto `ker Q` along the range of `P_s` (`Submodule.projectionL`).
+The same holds for bundles whose fibres carry real inner products forming smooth Riemannian metrics,
+preserved by multiplication by $`i`, with $`Q` a formal adjoint in the sense of
+{name}`LinearMap.IsFormalAdjoint`
+({forward (full := TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint)}`isCompl_range_ker_of_isFormalAdjoint`
+and
+{forward (full := TauCeti.IsSectionClassicalElliptic.finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint)}`finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). For these the decomposition also holds
+on the Sobolev scale. Let $`P_s : H^s(M; E) \to H^{s - m}(M; F)` be the extension of $`P` to the
+Sobolev spaces of chart and frame data ({name}`TauCeti.sectionChartSobolevExtension`). Its range
+consists of the $`f` with $`\langle v, f\rangle = 0` for every smooth solution $`v` of $`Q v = 0`
+({name (full := TauCeti.IsSectionClassicalElliptic.mem_range_sectionChartSobolevExtension_iff_of_isFormalAdjoint)}`mem_range_sectionChartSobolevExtension_iff_of_isFormalAdjoint`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), so the range of $`P_s` and the image
+of $`\ker Q` are *topological complements* in $`H^{s - m}(M; F)`, for every real $`s`
+({forward (full := TauCeti.IsSectionClassicalElliptic.isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint)}`isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), as are any finite-dimensional space of
+smooth sections and the elements orthogonal to it
+({name}`TauCeti.isTopCompl_map_toSectionChartSobolevSpace`). This is the cokernel counterpart of the
+complement of the kernel of $`P_s`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.KernelProjection")}`TauCeti.IsSectionClassicalElliptic.isTopCompl_ker_sectionChartSobolevExtension`):
+the cokernel of $`P_s` is represented by $`\ker Q` itself, and there is a continuous projection of
+$`H^{s - m}(M; F)` onto $`\ker Q` along the range of $`P_s` ({name}`Submodule.projectionL`).
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`: `Γ(F) = P Γ(E) ⊕ ker Q` on smooth
-  sections.
-* `TauCeti.IsSectionClassicalElliptic.finrank_ker_eq_finrank_quotient_range`: the dimension of the
-  kernel of the formal adjoint is that of the cokernel of `P` on smooth sections, independent of
-  the density and the metrics.
-* `isCompl_range_ker_of_isFormalAdjoint` and
-  `finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: the same for fibre inner products invariant under `i`.
-* `isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: the range of `P_s` and the smooth kernel of the formal
-  adjoint are topological complements in `H^{s - m}(M; F)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`:
+  $`\Gamma(F) = P \Gamma(E) \oplus \ker Q` on smooth sections.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_eq_finrank_quotient_range`: the dimension
+  of the kernel of the formal adjoint is that of the cokernel of $`P` on smooth sections,
+  independent of the density and the metrics.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint)}`isCompl_range_ker_of_isFormalAdjoint`
+  and
+  {forward (full := TauCeti.IsSectionClassicalElliptic.finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint)}`finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: the same for fibre inner products
+  invariant under $`i`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint)}`isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: the range of $`P_s` and the smooth
+  kernel of the formal adjoint are topological complements in $`H^{s - m}(M; F)`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, pp. 517–519 (the cokernel of an elliptic operator as the kernel of its adjoint).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§9 and 11
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§9 and 11
   (the range of an elliptic operator on a compact manifold and its orthogonal complement).
 -/
 
@@ -111,14 +120,16 @@ include hμ hE hF
 
 namespace IsSectionClassicalElliptic
 
-/-- **The smooth sections are the range of an elliptic operator plus the kernel of its formal
-adjoint.** On a compact manifold with a finite measure `μ` having a smooth positive density, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m` between bundles
-with smooth Hermitian metrics, and `Q` a formal adjoint of `P` for `μ` and these metrics,
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`. Then `Γ(F) = P Γ(E) ⊕ ker Q`: the range of `P` and the smooth
-solutions of `Q v = 0` are complementary subspaces of the smooth sections of `F`. In particular the
-restriction of the quotient map to `ker Q` is an isomorphism onto the cokernel `Γ(F) ⧸ P Γ(E)`,
-whose inverse is `Submodule.quotientEquivOfIsCompl`. -/
+/-- *The smooth sections are the range of an elliptic operator plus the kernel of its formal
+adjoint.* On a compact manifold with a finite measure {lean}`μ` having a smooth positive density,
+let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` between bundles with smooth Hermitian metrics, and {lean}`Q` a formal adjoint of {lean}`P`
+for {lean}`μ` and these metrics,
+$`\int \langle P u, v\rangle \, d\mu = \int \langle u, Q v\rangle \, d\mu`. Then
+$`\Gamma(F) = P \Gamma(E) \oplus \ker Q`: the range of {lean}`P` and the smooth solutions of
+$`Q v = 0` are complementary subspaces of the smooth sections of {lean}`F`. In particular the
+restriction of the quotient map to $`\ker Q` is an isomorphism onto the cokernel
+$`\Gamma(F) / P \Gamma(E)`, whose inverse is {name}`Submodule.quotientEquivOfIsCompl`. -/
 theorem isCompl_range_ker (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
     (hPQ : ∀ u v, ∫ x, ⟪P u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, Q v x⟫_ℂ ∂μ) :
@@ -139,11 +150,12 @@ theorem isCompl_range_ker (hP : P ∈ sectionClassicalPseudodifferentialOperator
   rw [← sub_add_cancel f v, ← hu]
   exact Submodule.add_mem_sup ⟨u, rfl⟩ hv
 
-/-- **The kernel of the formal adjoint has the dimension of the cokernel.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`, the space of smooth solutions of `Q v = 0`
-has the dimension of the cokernel `Γ(F) ⧸ P Γ(E)` of `P` acting on smooth sections. The cokernel
-involves neither `μ` nor the metrics, so the kernels of the formal adjoints of `P` for any two
-choices of smooth positive density and smooth Hermitian metrics have the same dimension. -/
+/-- *The kernel of the formal adjoint has the dimension of the cokernel.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`, the space of smooth solutions of
+$`Q v = 0` has the dimension of the cokernel $`\Gamma(F) / P \Gamma(E)` of {lean}`P` acting on
+smooth sections. The cokernel involves neither {lean}`μ` nor the metrics, so the kernels of the
+formal adjoints of {lean}`P` for any two choices of smooth positive density and smooth Hermitian
+metrics have the same dimension. -/
 theorem finrank_ker_eq_finrank_quotient_range
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hPQ : ∀ u v, ∫ x, ⟪P u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, Q v x⟫_ℂ ∂μ) :
@@ -155,7 +167,7 @@ end IsSectionClassicalElliptic
 
 end Hermitian
 
-/-! ### Fibres with real inner products invariant under `i` -/
+/-! ### Fibres with real inner products invariant under $`i` -/
 
 section IsFormalAdjoint
 
@@ -203,7 +215,7 @@ variable {ι κ ι' κ' : Type*} [Fintype ι] [Fintype κ] [Fintype ι'] [Fintyp
 
 include hμ hE hF hψ hρψ hφ hχφ
 
-/-- The range of `P_s` is cut out by the pairings with the smooth solutions of `Q v = 0`. -/
+/-- The range of $`P_s` is cut out by the pairings with the smooth solutions of $`Q v = 0`. -/
 private theorem range_sectionChartSobolevExtension_eq_iInf_ker
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hPQ : (P.restrictScalars ℝ).IsFormalAdjoint (Q.restrictScalars ℝ) μ) (s : ℝ) :
@@ -215,15 +227,15 @@ private theorem range_sectionChartSobolevExtension_eq_iInf_ker
     hχφ s f]
   simp [Submodule.mem_iInf]
 
-/-- **The range of an elliptic operator between bundles and the kernel of its formal adjoint.** On
-a compact manifold with a finite measure `μ` having a smooth positive density, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m` between bundles
-with Hermitian metrics whose real parts are smooth, `Q` a formal adjoint of `P` for `μ` and these
-metrics, and `P_s : H^s(M; E) → H^{s - m}(M; F)` the extension of `P`. For every real `s`, the
-range of `P_s` and the image of the space of smooth solutions of `Q v = 0` are topological
-complements in `H^{s - m}(M; F)`. So the cokernel of `P_s` is represented by `ker Q`, and there is
-a continuous projection of `H^{s - m}(M; F)` onto `ker Q` along the range of `P_s`
-(`Submodule.projectionL`). -/
+/-- *The range of an elliptic operator between bundles and the kernel of its formal adjoint.* On a
+compact manifold with a finite measure {lean}`μ` having a smooth positive density, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` between bundles with Hermitian metrics whose real parts are smooth, {lean}`Q` a formal
+adjoint of {lean}`P` for {lean}`μ` and these metrics, and $`P_s : H^s(M; E) \to H^{s - m}(M; F)` the
+extension of {lean}`P`. For every real {lean}`s`, the range of $`P_s` and the image of the space of
+smooth solutions of $`Q v = 0` are topological complements in $`H^{s - m}(M; F)`. So the cokernel of
+$`P_s` is represented by $`\ker Q`, and there is a continuous projection of $`H^{s - m}(M; F)` onto
+$`\ker Q` along the range of $`P_s` ({name}`Submodule.projectionL`). -/
 theorem isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hPQ : (P.restrictScalars ℝ).IsFormalAdjoint (Q.restrictScalars ℝ) μ) (s : ℝ) :
@@ -241,14 +253,15 @@ end Sobolev
 
 include hμ hE hF
 
-/-- **The smooth sections are the range of an elliptic operator plus the kernel of its formal
-adjoint.** On a compact manifold with a finite measure `μ` having a smooth positive density, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m` between bundles
-with Hermitian metrics whose real parts are smooth, and `Q` a formal adjoint of `P` for `μ` and
-these metrics. Then `Γ(F) = P Γ(E) ⊕ ker Q`: the range of `P` and the smooth solutions of
-`Q v = 0` are complementary subspaces of the smooth sections of `F`. In particular the restriction
-of the quotient map to `ker Q` is an isomorphism onto the cokernel `Γ(F) ⧸ P Γ(E)`, whose inverse
-is `Submodule.quotientEquivOfIsCompl`. -/
+/-- *The smooth sections are the range of an elliptic operator plus the kernel of its formal
+adjoint.* On a compact manifold with a finite measure {lean}`μ` having a smooth positive density,
+let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` between bundles with Hermitian metrics whose real parts are smooth, and {lean}`Q` a formal
+adjoint of {lean}`P` for {lean}`μ` and these metrics. Then $`\Gamma(F) = P \Gamma(E) \oplus \ker Q`:
+the range of {lean}`P` and the smooth solutions of $`Q v = 0` are complementary subspaces of the
+smooth sections of {lean}`F`. In particular the restriction of the quotient map to $`\ker Q` is an
+isomorphism onto the cokernel $`\Gamma(F) / P \Gamma(E)`, whose inverse is
+{name}`Submodule.quotientEquivOfIsCompl`. -/
 theorem isCompl_range_ker_of_isFormalAdjoint
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hPQ : (P.restrictScalars ℝ).IsFormalAdjoint (Q.restrictScalars ℝ) μ) :
@@ -276,12 +289,12 @@ theorem isCompl_range_ker_of_isFormalAdjoint
   rw [← sub_add_cancel f v, ← hu]
   exact Submodule.add_mem_sup ⟨u, rfl⟩ hv
 
-/-- **The kernel of the formal adjoint has the dimension of the cokernel.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`, the space of smooth
-solutions of `Q v = 0` has the dimension of the cokernel `Γ(F) ⧸ P Γ(E)` of `P` acting on smooth
-sections. The cokernel involves neither `μ` nor the metrics, so the kernels of the formal adjoints
-of `P` for any two choices of smooth positive density and Hermitian metrics have the same
-dimension. -/
+/-- *The kernel of the formal adjoint has the dimension of the cokernel.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`, the space of smooth
+solutions of $`Q v = 0` has the dimension of the cokernel $`\Gamma(F) / P \Gamma(E)` of {lean}`P`
+acting on smooth sections. The cokernel involves neither {lean}`μ` nor the metrics, so the kernels
+of the formal adjoints of {lean}`P` for any two choices of smooth positive density and Hermitian
+metrics have the same dimension. -/
 theorem finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hPQ : (P.restrictScalars ℝ).IsFormalAdjoint (Q.restrictScalars ℝ) μ) :

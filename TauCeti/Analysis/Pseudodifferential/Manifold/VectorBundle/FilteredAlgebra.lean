@@ -9,45 +9,50 @@ public import Mathlib.RingTheory.Congruence.Basic
 public import Mathlib.RingTheory.FilteredAlgebra.Basic
 public import Mathlib.RingTheory.TwoSidedIdeal.Basic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Parametrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The filtered algebra of classical pseudodifferential operators on a vector bundle
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E` a smooth complex vector bundle over `M` with
-finite-dimensional fibres. Write `Ψ^m(E)` for the classical pseudodifferential operators of
-order `m` from the smooth sections of `E` to themselves
-(`TauCeti.sectionClassicalPseudodifferentialOperators`). Between different bundles, composition
-`Ψ^m'(F, G) ∘ Ψ^m(E, F) ⊆ Ψ^(m' + m)(E, G)` and the inclusions `Ψ^(m - 1)(E, F) ⊆ Ψ^m(E, F)`
-make the classical operators a filtered category
-(`TauCeti.comp_mem_sectionClassicalPseudodifferentialOperators`,
-`TauCeti.sectionClassicalPseudodifferentialOperators_le`). This file packages the endomorphisms
-of one bundle as a filtered algebra, as
-`TauCeti.instIsRingFiltrationClassicalPseudodifferentialOperators` does for the complex-valued
-functions (Melrose, *Introduction to Microlocal Analysis*, §5.3).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E` a smooth complex vector bundle over $`M`
+with finite-dimensional fibres. Write $`\Psi^m(E)` for the classical pseudodifferential operators of
+order $`m` from the smooth sections of $`E` to themselves
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). Between different bundles,
+composition $`\Psi^{m'}(F, G) \circ \Psi^m(E, F) \subseteq \Psi^{m' + m}(E, G)` and the inclusions
+$`\Psi^{m - 1}(E, F) \subseteq \Psi^m(E, F)` make the classical operators a filtered category
+({name}`TauCeti.comp_mem_sectionClassicalPseudodifferentialOperators`,
+{name}`TauCeti.sectionClassicalPseudodifferentialOperators_le`). This file packages the
+endomorphisms of one bundle as a filtered algebra, as
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FilteredAlgebra")}`TauCeti.instIsRingFiltrationClassicalPseudodifferentialOperators`
+does for the complex-valued functions (Melrose, _Introduction to Microlocal Analysis_, §5.3).
 
-* **Grading and filtration.** The family `m ↦ Ψ^m(E)` is a graded monoid indexed by `ℝ`
-  (`TauCeti.instGradedMonoidSectionClassicalPseudodifferentialOperators`), and `k ↦ Ψ^k(E)`
-  over `k ∈ ℤ` is a ring filtration of the endomorphisms of the smooth sections of `E`
-  (`TauCeti.instIsRingFiltrationSectionClassicalPseudodifferentialOperators`). Its union is the
-  subalgebra `Ψ^ℤ(E)` of the operators of integer order
-  (`TauCeti.sectionClassicalPseudodifferentialAlgebra`).
-* **The full symbol quotient.** The operators of order `-∞`
-  (`TauCeti.sectionSmoothingPseudodifferentialOperators`) form a two-sided ideal of `Ψ^ℤ(E)`
-  (`TauCeti.sectionSmoothingPseudodifferentialTwoSidedIdeal`), with quotient the full symbol
-  algebra `Ψ^ℤ(E) / Ψ^{-∞}(E)` (`TauCeti.SectionClassicalFullSymbolAlgebra`). Two operators have
-  the same class (`TauCeti.sectionClassicalFullSymbol`) exactly when they differ by an operator
-  of order `-∞` (`TauCeti.sectionClassicalFullSymbol_eq_sectionClassicalFullSymbol_iff`), and
+* *Grading and filtration.* The family $`m \mapsto \Psi^m(E)` is a graded monoid indexed by
+  $`\mathbb{R}` ({forward}`TauCeti.instGradedMonoidSectionClassicalPseudodifferentialOperators`),
+  and $`k \mapsto \Psi^k(E)` over $`k \in \mathbb{Z}` is a ring filtration of the endomorphisms of
+  the smooth sections of $`E`
+  ({forward}`TauCeti.instIsRingFiltrationSectionClassicalPseudodifferentialOperators`). Its union is
+  the subalgebra $`\Psi^{\mathbb{Z}}(E)` of the operators of integer order
+  ({forward}`TauCeti.sectionClassicalPseudodifferentialAlgebra`).
+* *The full symbol quotient.* The operators of order $`-\infty`
+  ({name}`TauCeti.sectionSmoothingPseudodifferentialOperators`) form a two-sided ideal of
+  $`\Psi^{\mathbb{Z}}(E)` ({forward}`TauCeti.sectionSmoothingPseudodifferentialTwoSidedIdeal`), with
+  quotient the full symbol algebra $`\Psi^{\mathbb{Z}}(E) / \Psi^{-\infty}(E)`
+  ({forward}`TauCeti.SectionClassicalFullSymbolAlgebra`). Two operators have the same class
+  ({forward}`TauCeti.sectionClassicalFullSymbol`) exactly when they differ by an operator of order
+  $`-\infty` ({forward}`TauCeti.sectionClassicalFullSymbol_eq_sectionClassicalFullSymbol_iff`), and
   then they have the same principal symbol
-  (`TauCeti.sectionClassicalPrincipalSymbol_eq_of_sectionClassicalFullSymbol_eq`). On a
-  σ-compact manifold every elliptic operator of integer order is a unit of the full symbol
-  algebra (`TauCeti.IsSectionClassicalElliptic.isUnit_sectionClassicalFullSymbol`).
+  ({forward}`TauCeti.sectionClassicalPrincipalSymbol_eq_of_sectionClassicalFullSymbol_eq`). On a
+  σ-compact manifold every elliptic operator of integer order is a unit of the full symbol algebra
+  ({forward}`TauCeti.IsSectionClassicalElliptic.isUnit_sectionClassicalFullSymbol`).
 
 ## References
 
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Propositions 5.1 and 5.2 (the
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Propositions 5.1 and 5.2 (the
   filtered algebra of pseudodifferential operators on a manifold and its principal symbol
   sequence).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators between sections of vector bundles and their parametrices).
 -/
 
@@ -69,9 +74,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### The grading by real orders and the filtration by integer orders -/
 
-/-- **The classical pseudodifferential operators on a bundle are graded by their real orders**:
-the identity has order `0` and the composition of operators of orders `m` and `m'` has order
-`m + m'`. -/
+/-- *The classical pseudodifferential operators on a bundle are graded by their real orders*:
+the identity has order $`0` and the composition of operators of orders $`m` and $`m'` has order
+$`m + m'`. -/
 instance instGradedMonoidSectionClassicalPseudodifferentialOperators :
     SetLike.GradedMonoid (sectionClassicalPseudodifferentialOperators (n := n) (M := M)
       (V := V) (E := E) (W := V) (F := E)) where
@@ -83,7 +88,7 @@ instance instGradedMonoidSectionClassicalPseudodifferentialOperators :
     exact comp_mem_sectionClassicalPseudodifferentialOperators hP hQ
 
 /-- The classical pseudodifferential operators of integer orders on a bundle form a graded monoid
-indexed by `ℤ`. -/
+indexed by $`\mathbb{Z}`. -/
 instance instGradedMonoidSectionClassicalPseudodifferentialOperatorsInt :
     SetLike.GradedMonoid fun k : ℤ ↦ sectionClassicalPseudodifferentialOperators (n := n)
       (M := M) (V := V) (E := E) (W := V) (F := E) k where
@@ -103,9 +108,10 @@ theorem monotone_sectionClassicalPseudodifferentialOperators_int :
   monotone_int_of_le_succ fun k ↦
     sectionClassicalPseudodifferentialOperators_le 1 (by push_cast; ring)
 
-/-- **The filtered algebra of classical pseudodifferential operators on a bundle.** The classical
-pseudodifferential operators `Ψ^k(E)` of integer order `k` form a ring filtration of the
-endomorphisms of the smooth sections of `E`, the part below `Ψ^k(E)` being `Ψ^(k - 1)(E)`. -/
+/-- *The filtered algebra of classical pseudodifferential operators on a bundle.* The classical
+pseudodifferential operators $`\Psi^k(E)` of integer order $`k` form a ring filtration of the
+endomorphisms of the smooth sections of {lean}`E`, the part below $`\Psi^k(E)` being
+$`\Psi^{k - 1}(E)`. -/
 instance instIsRingFiltrationSectionClassicalPseudodifferentialOperators :
     IsRingFiltration (fun k : ℤ ↦ sectionClassicalPseudodifferentialOperators (n := n) (M := M)
         (V := V) (E := E) (W := V) (F := E) k)
@@ -115,10 +121,10 @@ instance instIsRingFiltrationSectionClassicalPseudodifferentialOperators :
 /-! ### The algebra of operators of integer order -/
 
 variable (n M V E) in
-/-- The **algebra `Ψ^ℤ(E)` of classical pseudodifferential operators of integer order** on the
-smooth sections of a bundle `E`: the operators which are classical pseudodifferential operators
-of some integer order. It is the union of the ring filtration
-`TauCeti.instIsRingFiltrationSectionClassicalPseudodifferentialOperators`. -/
+/-- The *algebra $`\Psi^{\mathbb{Z}}(E)` of classical pseudodifferential operators of integer order*
+on the smooth sections of a bundle {lean}`E`: the operators which are classical pseudodifferential
+operators of some integer order. It is the union of the ring filtration
+{name}`TauCeti.instIsRingFiltrationSectionClassicalPseudodifferentialOperators`. -/
 def sectionClassicalPseudodifferentialAlgebra :
     Subalgebra ℂ (Module.End ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) where
   carrier := {P | ∃ k : ℤ, P ∈ sectionClassicalPseudodifferentialOperators (k : ℝ)}
@@ -141,14 +147,16 @@ theorem mem_sectionClassicalPseudodifferentialAlgebra_iff
       ∃ k : ℤ, P ∈ sectionClassicalPseudodifferentialOperators (k : ℝ) :=
   Iff.rfl
 
-/-- A classical pseudodifferential operator of integer order on a bundle lies in `Ψ^ℤ(E)`. -/
+/-- A classical pseudodifferential operator of integer order on a bundle lies in
+$`\Psi^{\mathbb{Z}}(E)`. -/
 theorem mem_sectionClassicalPseudodifferentialAlgebra_of_mem {k : ℤ}
     {P : Module.End ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators (k : ℝ)) :
     P ∈ sectionClassicalPseudodifferentialAlgebra n M V E :=
   ⟨k, hP⟩
 
-/-- The underlying submodule of `Ψ^ℤ(E)` is the union `⨆ k : ℤ, Ψ^k(E)` of the filtration. -/
+/-- The underlying submodule of $`\Psi^{\mathbb{Z}}(E)` is the union
+$`\bigcup_{k \in \mathbb{Z}} \Psi^k(E)` of the filtration. -/
 theorem toSubmodule_sectionClassicalPseudodifferentialAlgebra :
     Subalgebra.toSubmodule (sectionClassicalPseudodifferentialAlgebra n M V E) =
       ⨆ k : ℤ, sectionClassicalPseudodifferentialOperators (n := n) (M := M) (V := V) (E := E)
@@ -158,8 +166,8 @@ theorem toSubmodule_sectionClassicalPseudodifferentialAlgebra :
     Submodule.mem_iSup_of_directed _
       monotone_sectionClassicalPseudodifferentialOperators_int.directed_le]
 
-/-- The operators of order `-∞` on a bundle have every integer order, so they lie in
-`Ψ^ℤ(E)`. -/
+/-- The operators of order $`-\infty` on a bundle have every integer order, so they lie in
+$`\Psi^{\mathbb{Z}}(E)`. -/
 theorem
     mem_sectionClassicalPseudodifferentialAlgebra_of_mem_sectionSmoothingPseudodifferentialOperators
     {P : Module.End ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
@@ -171,10 +179,11 @@ theorem
 /-! ### The full symbol algebra -/
 
 variable (n M V E) in
-/-- The **operators of order `-∞` on a bundle form a two-sided ideal** of the algebra `Ψ^ℤ(E)`
-of classical pseudodifferential operators of integer order: they absorb composition on either
-side (`TauCeti.comp_mem_sectionSmoothingPseudodifferentialOperators_of_left`,
-`TauCeti.comp_mem_sectionSmoothingPseudodifferentialOperators_of_right`). -/
+/-- The *operators of order $`-\infty` on a bundle form a two-sided ideal* of the algebra
+$`\Psi^{\mathbb{Z}}(E)` of classical pseudodifferential operators of integer order: they absorb
+composition on either side
+({name}`TauCeti.comp_mem_sectionSmoothingPseudodifferentialOperators_of_left`,
+{name}`TauCeti.comp_mem_sectionSmoothingPseudodifferentialOperators_of_right`). -/
 def sectionSmoothingPseudodifferentialTwoSidedIdeal :
     TwoSidedIdeal (sectionClassicalPseudodifferentialAlgebra n M V E) :=
   TwoSidedIdeal.mk'
@@ -197,16 +206,16 @@ theorem mem_sectionSmoothingPseudodifferentialTwoSidedIdeal_iff
   TwoSidedIdeal.mem_mk' ..
 
 variable (n M V E) in
-/-- The **full symbol algebra** `Ψ^ℤ(E) / Ψ^{-∞}(E)` of a bundle `E`: the classical
-pseudodifferential operators of integer order on the smooth sections of `E` modulo the operators
-of order `-∞`. -/
+/-- The *full symbol algebra* $`\Psi^{\mathbb{Z}}(E) / \Psi^{-\infty}(E)` of a bundle {lean}`E`: the
+classical pseudodifferential operators of integer order on the smooth sections of {lean}`E` modulo
+the operators of order $`-\infty`. -/
 abbrev SectionClassicalFullSymbolAlgebra : Type _ :=
   (sectionSmoothingPseudodifferentialTwoSidedIdeal n M V E).ringCon.Quotient
 
 variable (n M V E) in
-/-- The **full symbol** of a classical pseudodifferential operator of integer order on a bundle:
-its class modulo the operators of order `-∞`, as an algebra map from `Ψ^ℤ(E)` onto
-`TauCeti.SectionClassicalFullSymbolAlgebra`. -/
+/-- The *full symbol* of a classical pseudodifferential operator of integer order on a bundle: its
+class modulo the operators of order $`-\infty`, as an algebra map from $`\Psi^{\mathbb{Z}}(E)` onto
+{name}`TauCeti.SectionClassicalFullSymbolAlgebra`. -/
 def sectionClassicalFullSymbol :
     sectionClassicalPseudodifferentialAlgebra n M V E →ₐ[ℂ]
       SectionClassicalFullSymbolAlgebra n M V E :=
@@ -216,8 +225,8 @@ theorem sectionClassicalFullSymbol_surjective :
     Function.Surjective (sectionClassicalFullSymbol n M V E) :=
   RingCon.mkₐ_surjective _
 
-/-- **Two operators on a bundle have the same full symbol exactly when they differ by an operator
-of order `-∞`.** -/
+/-- *Two operators on a bundle have the same full symbol exactly when they differ by an operator
+of order $`-\infty`.* -/
 theorem sectionClassicalFullSymbol_eq_sectionClassicalFullSymbol_iff
     {P Q : sectionClassicalPseudodifferentialAlgebra n M V E} :
     sectionClassicalFullSymbol n M V E P = sectionClassicalFullSymbol n M V E Q ↔
@@ -227,7 +236,7 @@ theorem sectionClassicalFullSymbol_eq_sectionClassicalFullSymbol_iff
     TwoSidedIdeal.rel_iff, mem_sectionSmoothingPseudodifferentialTwoSidedIdeal_iff,
     Subalgebra.coe_sub]
 
-/-- **The full symbol of an operator on a bundle vanishes exactly when it has order `-∞`.** -/
+/-- *The full symbol of an operator on a bundle vanishes exactly when it has order $`-\infty`.* -/
 theorem sectionClassicalFullSymbol_eq_zero_iff
     {P : sectionClassicalPseudodifferentialAlgebra n M V E} :
     sectionClassicalFullSymbol n M V E P = 0 ↔
@@ -237,8 +246,8 @@ theorem sectionClassicalFullSymbol_eq_zero_iff
     sectionClassicalFullSymbol_eq_sectionClassicalFullSymbol_iff, ZeroMemClass.coe_zero,
     sub_zero]
 
-/-- **The full symbol of an operator on a bundle is `1` exactly when the operator differs from the
-identity by an operator of order `-∞`.** -/
+/-- *The full symbol of an operator on a bundle is $`1` exactly when the operator differs from the
+identity by an operator of order $`-\infty`.* -/
 @[simp]
 theorem sectionClassicalFullSymbol_eq_one_iff
     {P : sectionClassicalPseudodifferentialAlgebra n M V E} :
@@ -249,9 +258,9 @@ theorem sectionClassicalFullSymbol_eq_one_iff
     sectionClassicalFullSymbol_eq_sectionClassicalFullSymbol_iff, Subalgebra.coe_one,
     Module.End.one_eq_id]
 
-/-- **The principal symbol only depends on the full symbol.** If two classical pseudodifferential
-operators of order `m` on a bundle have the same full symbol, they have the same principal symbol
-of order `m`. -/
+/-- *The principal symbol only depends on the full symbol.* If two classical pseudodifferential
+operators of order {lean}`m` on a bundle have the same full symbol, they have the same principal
+symbol of order {lean}`m`. -/
 theorem sectionClassicalPrincipalSymbol_eq_of_sectionClassicalFullSymbol_eq {m : ℝ}
     {P Q : sectionClassicalPseudodifferentialAlgebra n M V E}
     (hP : (P : Module.End ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) ∈
@@ -267,11 +276,12 @@ theorem sectionClassicalPrincipalSymbol_eq_of_sectionClassicalFullSymbol_eq {m :
   rw [← sub_eq_zero, ← sectionClassicalPrincipalSymbol_sub hP hQ,
     sectionClassicalPrincipalSymbol_eq_zero_of_mem_sub_one hR]
 
-/-- **Elliptic operators on a bundle are units of the full symbol algebra.** On a σ-compact
-manifold, an elliptic classical pseudodifferential operator `P` of integer order `k` on the smooth
-sections of `E` has a parametrix `Q` of order `-k`, inverting `P` modulo operators of order `-∞`
-(`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators`),
-so the full symbol of `P` is invertible, with inverse the full symbol of `Q`. -/
+/-- *Elliptic operators on a bundle are units of the full symbol algebra.* On a σ-compact manifold,
+an elliptic classical pseudodifferential operator {lean}`P` of integer order {lean}`k` on the smooth
+sections of {lean}`E` has a parametrix $`Q` of order $`-k`, inverting {lean}`P` modulo operators of
+order $`-\infty`
+({name}`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators`),
+so the full symbol of {lean}`P` is invertible, with inverse the full symbol of $`Q`. -/
 theorem IsSectionClassicalElliptic.isUnit_sectionClassicalFullSymbol [SigmaCompactSpace M]
     {k : ℤ} {P : sectionClassicalPseudodifferentialAlgebra n M V E}
     (hP : (P : Module.End ℂ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) ∈

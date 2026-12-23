@@ -8,37 +8,42 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.ChartQuantization
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Reading
 import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation of continuous families by principal symbols
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres. Let `G` be a family of linear maps `G(x, ξ) : E_x → F_x` indexed by
-covectors `ξ ∈ T*ₓM`, positively homogeneous of degree `m`, and fix charts `cᵢ` with cutoffs `θᵢ`
-whose pullbacks add up to `1`, each over the base sets of trivializations of `E` and `F`. If the
-readings of `G` in these charts and frames (`Bundle.Trivialization.chartFrameReading`) are
-continuous at unit frequencies over the supports of the `θᵢ`, then `G` is approximated in all these
-readings by the principal symbol of a classical pseudodifferential operator of order `m`
-(`TauCeti.exists_mem_forall_dist_chartFrameReading_lt`). The family `G` itself need not be smooth.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres. Let $`G` be a family of linear maps
+$`G(x, \xi) : E_x \to F_x` indexed by covectors $`\xi \in T^*_x M`, positively homogeneous of degree
+$`m`, and fix charts $`c_i` with cutoffs $`\theta_i` whose pullbacks add up to $`1`, each over the
+base sets of trivializations of $`E` and $`F`. If the readings of $`G` in these charts and frames
+({name}`Bundle.Trivialization.chartFrameReading`) are continuous at unit frequencies over the
+supports of the $`\theta_i`, then $`G` is approximated in all these readings by the principal symbol
+of a classical pseudodifferential operator of order $`m`
+({forward}`TauCeti.exists_mem_forall_dist_chartFrameReading_lt`). The family $`G` itself need not be
+smooth.
 
 ## The argument
 
-In each chart, the readings of `G` at unit frequencies are approximated by homogeneous symbols
-(`TauCeti.HomogeneousSymbol.exists_forall_dist_coefficient_lt`), and the sum of their chart
+In each chart, the readings of $`G` at unit frequencies are approximated by homogeneous symbols
+({name}`TauCeti.HomogeneousSymbol.exists_forall_dist_coefficient_lt`), and the sum of their chart
 quantizations is a classical operator. Read in one chart, its principal symbol is the sum over all
 charts of the approximating symbols, transported by the changes of frames and of frequencies between
-the charts and cut off by the `θᵢ`. These changes are bounded on the compact overlaps, so small
-errors in every chart give small errors in every reading.
+the charts and cut off by the $`\theta_i`. These changes are bounded on the compact overlaps, so
+small errors in every chart give small errors in every reading.
 
 ## Main results
 
-* `TauCeti.exists_mem_forall_dist_chartFrameReading_lt`: a positively homogeneous family whose
-  readings at unit frequencies are continuous is approximated, in every chart of a partition of
-  unity, by the principal symbol of a classical pseudodifferential operator.
+* {forward}`TauCeti.exists_mem_forall_dist_chartFrameReading_lt`: a positively homogeneous family
+  whose readings at unit frequencies are continuous is approximated, in every chart of a partition
+  of unity, by the principal symbol of a classical pseudodifferential operator.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (principal symbols of operators on manifolds).
 -/
 
@@ -68,8 +73,8 @@ open Bundle.Trivialization (frameReading frameReading_apply frameReading_apply_e
 section Bounds
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **Changes of frames on a compact set.** On a compact set in the base sets, a continuous
-function times the norms of the coordinate changes between two trivializations of `E` and of `F`
+/-- *Changes of frames on a compact set.* On a compact set in the base sets, a continuous function
+times the norms of the coordinate changes between two trivializations of {lean}`E` and of {lean}`F`
 is bounded. -/
 private theorem exists_forall_abs_mul_norm_coordChangeL_le {K : Set M} (hK : IsCompact K)
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
@@ -87,9 +92,9 @@ private theorem exists_forall_abs_mul_norm_coordChangeL_le {K : Set M} (hK : IsC
   exact ⟨C, fun x hx ↦ (Real.le_norm_self _).trans (hC x hx)⟩
 
 omit [FiniteDimensional ℂ W] in
-/-- At a unit frequency within `ε` of the reading of a positively homogeneous family `G`, a
-homogeneous symbol `h` of the same degree is within `‖η‖ ^ m ε` of that reading at the frequency
-`η ≠ 0`. -/
+/-- At a unit frequency within {lean}`ε` of the reading of a positively homogeneous family
+{lean}`G`, a homogeneous symbol {lean}`h` of the same degree is within $`\|\eta\|^m \varepsilon` of
+that reading at the frequency $`\eta \ne 0`. -/
 private theorem norm_coefficient_sub_chartFrameReading_le
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -117,9 +122,11 @@ private theorem norm_coefficient_sub_chartFrameReading_le
       exact (hhG u hu).le
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- Bounds over the compact overlaps `cᵢ₀⁻¹(supp θᵢ₀) ∩ cᵢ⁻¹(supp θᵢ)` for the cutoff `θᵢ ∘ cᵢ`
-times the norms of the changes of frames from `i₀` to `i`, and for the `m`-th power of the
-frequency in `cᵢ` of the covectors with unit frequency in `cᵢ₀`. -/
+/-- Bounds over the compact overlaps
+$`c_{i0}^{-1}(\operatorname{supp}(\theta_{i0})) \cap c_i^{-1}(\operatorname{supp}(\theta_i))` for
+the cutoff $`\theta_i \circ c_i` times the norms of the changes of frames from $`i_0` to $`i`, and
+for the {lean}`m`-th power of the frequency in $`c_i` of the covectors with unit frequency in
+$`c_{i0}`. -/
 private theorem exists_overlap_bounds [T2Space M] {N : ℕ}
     {c : Fin N → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -166,8 +173,9 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
   {θ ψ : 𝓓(⟨c.target, c.open_target⟩, ℝ)} (hθ : c.symm '' tsupport θ ⊆ t'.baseSet)
   (hψ : c.symm '' tsupport ψ ⊆ t.baseSet)
 
-/-- The principal symbol of the chart quantization of a homogeneous symbol `h`, localized by `θ` on
-the left and by `ψ = 1` on the support of `θ` on the right, is `θ(c x) t'⁻¹ₓ ∘ h(c x, η) ∘ tₓ`. -/
+/-- The principal symbol of the chart quantization of a homogeneous symbol {lean}`h`, localized by
+{lean}`θ` on the left and by $`\psi = 1` on the support of {lean}`θ` on the right, is
+$`\theta(c x) t'^{-1}_x \circ h(c x, \eta) \circ t_x`. -/
 private theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_ofHomogeneous
     (hψθ : ∀ y ∈ tsupport θ, ψ y = 1)
     (h : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) {x : M}
@@ -185,8 +193,8 @@ private theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_ofHomog
   · rw [hψθ _ (subset_tsupport _ h0), mul_one]
 
 include hc in
-/-- Where the cutoff `θ ∘ c` vanishes, so does the principal symbol of the chart quantization of a
-homogeneous symbol localized by `θ` on the left. -/
+/-- Where the cutoff $`\theta \circ c` vanishes, so does the principal symbol of the chart
+quantization of a homogeneous symbol localized by {lean}`θ` on the left. -/
 private theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_ofHomogeneous_of_eq_zero
     (hψθ : ∀ y ∈ tsupport θ, ψ y = 1)
     (h : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m) {x : M}
@@ -202,11 +210,12 @@ private theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_ofHomog
       hxs ξ
 
 include hc in
-/-- **The error of one chart term.** Let `Q` be the chart quantization of a homogeneous symbol `h`
-within `ε` of the reading of a positively homogeneous family `G` at unit frequencies over the
-support of `θ`. Read in other frames `t₀`, `t₀'` at `x`, the principal symbol of `Q` differs from
-`θ(c x) G` by at most `θ(c x)` times the norms of the changes of frames and `‖η‖ ^ m ε`, for the
-frequency `η` of `ξ` in the chart. -/
+/-- *The error of one chart term.* Let $`Q` be the chart quantization of a homogeneous symbol
+{lean}`h` within {lean}`ε` of the reading of a positively homogeneous family {lean}`G` at unit
+frequencies over the support of {lean}`θ`. Read in other frames {lean}`t₀`, {lean}`t₀'` at
+{lean}`x`, the principal symbol of $`Q` differs from $`\theta(c x) G` by at most $`\theta(c x)`
+times the norms of the changes of frames and $`\|\eta\|^m \varepsilon`, for the frequency $`\eta` of
+{lean}`ξ` in the chart. -/
 private theorem norm_frameReading_sectionClassicalPrincipalSymbol_sub_smul_le
     (hψθ : ∀ y ∈ tsupport θ, ψ y = 1) (hθT : c.symm '' tsupport θ ⊆ t.baseSet ∩ t'.baseSet)
     (h : HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m)
@@ -292,11 +301,12 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
 
 
 include hc in
-/-- The estimate behind `exists_mem_forall_dist_chartFrameReading_lt`: read in the chart `c i₀` and
-its frames at a unit frequency over the support of `θ i₀`, the principal symbol of the sum of the
-chart quantizations of the homogeneous symbols `h i` differs from `G` by at most
-`∑ᵢ |C₁ i| |C₂ i| ε`, where `ε` bounds the errors of the `h i` at unit frequencies and `C₁ i`,
-`C₂ i` bound the cutoffs and changes of frames and the changes of frequencies over the overlaps. -/
+/-- The estimate behind {forward}`exists_mem_forall_dist_chartFrameReading_lt`: read in the chart
+{lean}`c i₀` and its frames at a unit frequency over the support of {lean}`θ i₀`, the principal
+symbol of the sum of the chart quantizations of the homogeneous symbols $`h_i` differs from
+{lean}`G` by at most $`\sum_i |C_1 i| |C_2 i| \varepsilon`, where {lean}`ε` bounds the errors of the
+$`h_i` at unit frequencies and $`C_1 i`, $`C_2 i` bound the cutoffs and changes of frames and the
+changes of frequencies over the overlaps. -/
 private theorem dist_chartFrameReading_sum_le
     (hθ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (θ i) 1 x = 1)
     (hθT : ∀ i, (c i).symm '' tsupport (θ i) ⊆ (T i).baseSet ∩ (T' i).baseSet)
@@ -368,12 +378,12 @@ private theorem dist_chartFrameReading_sum_le
     _ = |C₁ i| * |C₂ i| * ε * ‖v‖ := by ring
 
 include hc in
-/-- **Approximation by principal symbols.** Let `G` be a positively homogeneous family of degree `m`
-of linear maps `E_x → F_x` whose readings at unit frequencies over the supports of the chart
-cutoffs `θᵢ` of a partition of unity are continuous. Then for all `δᵢ > 0` there is a classical
-pseudodifferential operator of order `m` whose principal symbol has these readings within `δᵢ` of
-those of `G`. It is a sum of chart quantizations of homogeneous symbols approximating the readings
-of `G`. -/
+/-- *Approximation by principal symbols.* Let {lean}`G` be a positively homogeneous family of degree
+{lean}`m` of linear maps $`E_x \to F_x` whose readings at unit frequencies over the supports of the
+chart cutoffs $`\theta_i` of a partition of unity are continuous. Then for all $`\delta_i > 0` there
+is a classical pseudodifferential operator of order {lean}`m` whose principal symbol has these
+readings within $`\delta_i` of those of {lean}`G`. It is a sum of chart quantizations of homogeneous
+symbols approximating the readings of {lean}`G`. -/
 theorem exists_mem_forall_dist_chartFrameReading_lt
     (hθ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (θ i) 1 x = 1)
     (hθT : ∀ i, (c i).symm '' tsupport (θ i) ⊆ (T i).baseSet ∩ (T' i).baseSet)

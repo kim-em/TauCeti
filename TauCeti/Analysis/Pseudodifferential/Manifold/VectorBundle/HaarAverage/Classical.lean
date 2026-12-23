@@ -9,67 +9,75 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.HaarAverage
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame.Action
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging classical pseudodifferential operators between bundles over a compact group
 
-Let `M` be a compact manifold of positive dimension modelled on `ℝⁿ`, `E` and `F` smooth complex
-vector bundles of finite rank over `M`, and let a compact boundaryless manifold `G` with a group
-structure, for instance a compact Lie group, act on `M` by diffeomorphisms `ρ g`, with
-`(g, x) ↦ (ρ g)⁻¹ x` smooth on `G × M`. Let `Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x` and
-`Ψ_g(y) : E_y → E_{(ρ g)⁻¹ y}` be continuous linear fibre maps which, read in trivializations, are
-smooth jointly in `g` and the base point. They move an operator `P : Γ(E) → Γ(F)` to
+Let $`M` be a compact manifold of positive dimension modelled on $`\mathbb{R}^n`, $`E` and $`F`
+smooth complex vector bundles of finite rank over $`M`, and let a compact boundaryless manifold $`G`
+with a group structure, for instance a compact Lie group, act on $`M` by diffeomorphisms $`\rho g`,
+with $`(g, x) \mapsto (\rho g)^{-1} x` smooth on $`G \times M`. Let
+$`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x` and $`\Psi_g(y) : E_y \to E_{(\rho g)^{-1} y}` be
+continuous linear fibre maps which, read in trivializations, are smooth jointly in $`g` and the base
+point. They move an operator $`P : \Gamma(E) \to \Gamma(F)` to
 
-`(g • P) s (x) = Φ_g(x) (P (σ_g s) ((ρ g)⁻¹ x))`,
+$`(g \cdot P) s (x) = \Phi_g(x) (P (\sigma_g s) ((\rho g)^{-1} x))`,
 
-where `σ_g s` is the section with `(σ_g s) ((ρ g)⁻¹ y) = Ψ_g(y) (s y)`. For a smooth action of `G`
-on `E` and `F` by linear maps of the fibres covering `ρ`, `Φ_g` is the action of `g` on `F` and
-`Ψ_g` that of `g⁻¹` on `E`, so that `g • P = g ∘ P ∘ g⁻¹`, and for the normalized Haar measure `ν`
-the average `∫ g • P dν(g)` is the Haar average of `P`.
+where $`\sigma_g s` is the section with $`(\sigma_g s) ((\rho g)^{-1} y) = \Psi_g(y) (s y)`. For a
+smooth action of $`G` on $`E` and $`F` by linear maps of the fibres covering $`\rho`, $`\Phi_g` is
+the action of $`g` on $`F` and $`\Psi_g` that of $`g^{-1}` on $`E`, so that
+$`g \cdot P = g \circ P \circ g^{-1}`, and for the normalized Haar measure $`\nu` the average
+$`\int g \cdot P \, d\nu(g)` is the Haar average of $`P`.
 
-* `TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral`:
-  **the average of a classical pseudodifferential operator of order `m` between bundles is a
-  classical pseudodifferential operator of order `m`**: there is such an operator `Q` with
-  `φ (Q s x) = ∫ φ ((g • P) s x) dν(g)` for every smooth section `s` and every continuous linear
-  functional `φ` on `F_x`, the integrand being integrable. The fibres of `F` carry no norm, so the
-  average is read weakly; it determines `Q`, since such functionals separate the points of a fibre.
+* {forward}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral`:
+  *the average of a classical pseudodifferential operator of order $`m` between bundles is a
+  classical pseudodifferential operator of order $`m`*: there is such an operator $`Q` with
+  $`\varphi(Q(s)(x)) = \int \varphi((g \cdot P)(s)(x)) \, d\nu(g)` for every smooth section $`s` and
+  every continuous linear functional $`\varphi` on $`F_x`, the integrand being integrable. The
+  fibres of $`F` carry no norm, so the average is read weakly; it determines $`Q`, since such
+  functionals separate the points of a fibre.
 
 This is the bundle form of
-`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`
+{name}`TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`
 for operators on functions, and the classical counterpart of
-`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral` for
-operators of order `-∞`. It is the statement about orders behind making an operator between
-bundles equivariant by averaging it over a compact group; the principal symbol of the average is
-not computed here.
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage")}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral`
+for operators of order $`-\infty`. It is the statement about orders behind making an operator
+between bundles equivariant by averaging it over a compact group; the principal symbol of the
+average is not computed here.
 
 ## The argument
 
-Choose finitely many trivializations `tₖ` of `F`, smooth functions `gₖ` supported in their base
-sets with `∑ₖ gₖ² = 1` (`IsCompact.exists_sum_sq_eq_one_trivializationAt`), and a basis `(bⱼ)`
-of the model fibre; likewise for `E`. Every section `h` of `F` is `∑ₖⱼ gₖ bⱼ*(tₖ h) · gₖ tₖ⁻¹ bⱼ`
-(`ContMDiffSection.eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`), and every vector of a fibre
-has the same expansion
-(`Bundle.Trivialization.eq_sum_sum_smul_coord_smul_cutoffFrameSection_apply`).
-Expand the output of `g • P` in the frames of `F` at `x`, its input `σ_g s` in the frames of `E`,
-and `P` applied to a frame section of `E` in the frames of `F` at `(ρ g)⁻¹ x`. Then every frame
-coefficient of `(g • P) s` at `x` is a finite sum of terms
+Choose finitely many trivializations $`t_k` of $`F`, smooth functions $`g_k` supported in their base
+sets with $`\sum_k g_k^2 = 1` ({name}`IsCompact.exists_sum_sq_eq_one_trivializationAt`), and a basis
+$`(b_j)` of the model fibre; likewise for $`E`. Every section $`h` of $`F` is
+$`\sum_{k,j} g_k b_j^*(t_k h) \cdot g_k t_k^{-1} b_j`
+({name}`ContMDiffSection.eq_sum_cutoffFrameCoeff_smul_cutoffFrameSection`), and every vector of a
+fibre has the same expansion
+({name}`Bundle.Trivialization.eq_sum_sum_smul_coord_smul_cutoffFrameSection_apply`). Expand the
+output of $`g \cdot P` in the frames of $`F` at $`x`, its input $`\sigma_g s` in the frames of $`E`,
+and $`P` applied to a frame section of $`E` in the frames of $`F` at $`(\rho g)^{-1} x`. Then every
+frame coefficient of $`(g \cdot P) s` at $`x` is a finite sum of terms
 
-`c(g, x) ((ρ g)_* A) (D(g, ·) u) (x)`,
+$`c(g, x) \, ((\rho g)_* A) (D(g, \cdot) u) (x)`,
 
-where `A` is a matrix entry of `P` (`TauCeti.sectionEntry`), a classical scalar operator of order
-`m`, `u` is a frame coefficient of `s`, and the weights `c` and `D` are frame coefficients of
-`Φ_g` and `Ψ_g` multiplied by cutoffs (`TauCeti.movedCutoffFrameCoeff` and
-`TauCeti.movedCutoffFrameCoord`), smooth jointly in `g` and the base point. In the namespace
-`TauCeti`, the weighted Haar average of each such term is a classical scalar operator of order `m`
-(`exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator`),
-and the operator `s ↦ A' (u) · gₖ tₖ⁻¹ bⱼ` built from a scalar classical operator `A'` is a
-classical operator between the bundles
-(`toSpanSingleton_comp_comp_cutoffFrameCoeff_mem_sectionClassicalPseudodifferentialOperators`).
-Their sum is `Q`.
+where $`A` is a matrix entry of $`P` ({name}`TauCeti.sectionEntry`), a classical scalar operator of
+order $`m`, $`u` is a frame coefficient of $`s`, and the weights $`c` and $`D` are frame
+coefficients of $`\Phi_g` and $`\Psi_g` multiplied by cutoffs ({name}`TauCeti.movedCutoffFrameCoeff`
+and {name}`TauCeti.movedCutoffFrameCoord`), smooth jointly in $`g` and the base point. In the
+namespace TauCeti, the weighted Haar average of each such term is a classical scalar operator of
+order $`m`
+({name (full := TauCeti.exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator)}`exists_mem_classicalPseudodifferentialOperators_apply_eq_integral_mul_pushforwardOperator`),
+and the operator $`s \mapsto A' (u) \cdot g_k t_k^{-1} b_j` built from a scalar classical operator
+$`A'` is a classical operator between the bundles
+({name (full := TauCeti.toSpanSingleton_comp_comp_cutoffFrameCoeff_mem_sectionClassicalPseudodifferentialOperators)}`toSpanSingleton_comp_comp_cutoffFrameCoeff_mem_sectionClassicalPseudodifferentialOperators`).
+Their sum is $`Q`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging pseudodifferential operators over a compact group).
 -/
 
@@ -111,10 +119,11 @@ variable [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [∀ k, MemTrivializationAtlas (tF k)] {χF : ιF → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
   {hχF : ∀ k, tsupport (χF k) ⊆ (tF k).baseSet} {bF : Module.Basis κF ℂ W}
 
-/-- At `x`, a functional `φ` of the moved value `Φ_g(x) (h ((ρ g)⁻¹ x))` of a section `h` of `F` is
-the combination of the frame coefficients of `h` at `(ρ g)⁻¹ x` with the output weights and the
-values of `φ` on the cut-off frame vectors at `x`, the output weights being the cut-off frame
-coefficients of the moved cut-off frame sections (`TauCeti.movedCutoffFrameCoeff`). -/
+/-- At {lean}`x`, a functional {lean}`φ` of the moved value $`\Phi_g(x) (h ((\rho g)^{-1} x))` of a
+section {lean}`h` of {lean}`F` is the combination of the frame coefficients of {lean}`h` at
+{lean}`(ρ g)⁻¹ x` with the output weights and the values of {lean}`φ` on the cut-off frame vectors
+at {lean}`x`, the output weights being the cut-off frame coefficients of the moved cut-off frame
+sections ({name}`TauCeti.movedCutoffFrameCoeff`). -/
 private theorem apply_apply_eq_sum_movedCutoffFrameCoeff (hχF1 : ∀ x, ∑ k, χF k x ^ 2 = 1)
     (g : G) (x : M) (h : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯) (φ : F x →L[ℂ] ℂ) :
     φ (Φ g x (h ((ρ g).symm x))) = ∑ q₂, ∑ qo, cutoffFrameCoord tF hχF bF q₂ h ((ρ g).symm x) *
@@ -129,8 +138,8 @@ private theorem apply_apply_eq_sum_movedCutoffFrameCoeff (hχF1 : ∀ x, ∑ k, 
     cutoffFrame_apply, Fintype.sum_prod_type, mul_assoc]
 
 omit [Fintype ιF] [Fintype κF] in
-/-- The frame coefficients of `P h` are the sums of the matrix entries of `P` applied to the frame
-coefficients of `h`. -/
+/-- The frame coefficients of {lean}`P h` are the sums of the matrix entries of {lean}`P` applied to
+the frame coefficients of {lean}`h`. -/
 private theorem frameCoeff_apply_eq_sum_sectionEntry (hχE1 : ∀ x, ∑ a, χE a x ^ 2 = 1)
     (P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯)
     (q₂ : ιF × κF) (h : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -151,11 +160,13 @@ variable [TopologicalSpace G] [ChartedSpace HG G]
           (Ψ p.1 p.2 (t.symmL ℂ p.2 v)))
         {p | p.2 ∈ t.baseSet ∧ (ρ p.1).symm p.2 ∈ t'.baseSet})
 
-/-- **The moved operator in cut-off frames.** At `x`, a functional `φ` of the moved value
-`Φ_g(x) (P (σ_g s) ((ρ g)⁻¹ x))` is a finite sum of the terms
-`c(g, x) ((ρ g)_* A) (D(g) u) (x) φ(e(x))`, where `A` is a matrix entry of `P`, `u` a frame
-coefficient of `s`, `e` a cut-off frame section of `F`, and `c` and `D` the output and input
-weights (`TauCeti.movedCutoffFrameCoeff` and `TauCeti.movedCutoffFrameCoord`). -/
+/-- *The moved operator in cut-off frames.* At {lean}`x`, a functional {lean}`φ` of the moved value
+$`\Phi_g(x) (P (\sigma_g s) ((\rho g)^{-1} x))` is a finite sum of the terms
+$`c(g, x) \, ((\rho g)_* A) (D(g) u) (x) \, \varphi(e(x))`, where $`A` is a matrix entry of
+{lean}`P`, $`u` a frame coefficient of {lean}`s`, $`e` a cut-off frame section of {lean}`F`, and
+$`c` and $`D` the output and input weights ({name}`TauCeti.movedCutoffFrameCoeff` and
+{name}`TauCeti.movedCutoffFrameCoord`).
+-/
 private theorem apply_apply_eq_sum (hχE1 : ∀ x, ∑ a, χE a x ^ 2 = 1)
     (hχF1 : ∀ x, ∑ k, χF k x ^ 2 = 1) (hσ : ∀ g s y, σ g s ((ρ g).symm y) = Ψ g y (s y))
     (P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯)
@@ -177,10 +188,11 @@ private theorem apply_apply_eq_sum (hχE1 : ∀ x, ∑ a, χE a x ^ 2 = 1)
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun q₃ _ ↦ Finset.sum_congr rfl fun qo _ ↦ by ring
 
-/-- **Integrating the moved operator term by term.** If the scalar operators `A` are the weighted
-Haar averages of the terms of the expansion of the moved operators in cut-off frames
-(`apply_apply_eq_sum`), then the moved values `φ ((g • P) s x)` are integrable in `g`, with
-integral `φ (Q s x)` for the operator `Q` assembled from the `A` and the cut-off frames. -/
+/-- *Integrating the moved operator term by term.* If the scalar operators {lean}`A` are the
+weighted Haar averages of the terms of the expansion of the moved operators in cut-off frames
+({name}`apply_apply_eq_sum`), then the moved values $`\varphi ((g \cdot P) s x)` are integrable in
+$`g`, with integral $`\varphi(Q(s)(x))` for the operator $`Q` assembled from the {lean}`A` and the
+cut-off frames. -/
 private theorem integrable_and_apply_eq_integral [MeasurableSpace G] (ν : Measure G)
     (hχE1 : ∀ x, ∑ a, χE a x ^ 2 = 1) (hχF1 : ∀ x, ∑ k, χF k x ^ 2 = 1)
     (hσ : ∀ g s y, σ g s ((ρ g).symm y) = Ψ g y (s y))
@@ -231,18 +243,21 @@ section Average
 
 variable [TopologicalSpace G] [ChartedSpace HG G]
 
-/-- **The average of a classical pseudodifferential operator between bundles over a compact group
-is classical.** Let `M` be a compact manifold of positive dimension, `E` and `F` smooth complex
-vector bundles of finite rank over `M`, and let a compact boundaryless manifold `G` with a group
-structure act on `M` by diffeomorphisms `ρ g`, with `(g, x) ↦ (ρ g)⁻¹ x` smooth. Let
-`Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x` and `Ψ_g(y) : E_y → E_{(ρ g)⁻¹ y}` be fibre maps that are smooth in
-trivializations jointly in `g` and the base point, and let `σ_g` move sections of `E` by
-`(σ_g s) ((ρ g)⁻¹ y) = Ψ_g(y) (s y)`. For every finite measure `ν` on `G` and every classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`, the average
-`s ↦ (x ↦ ∫ Φ_g(x) (P (σ_g s) ((ρ g)⁻¹ x)) dν(g))`, read through every continuous linear
-functional `φ` on `F_x` and with integrable integrand, is a classical pseudodifferential operator
-of order `m`. For a smooth linear action of a compact Lie group on the bundles and its Haar
-measure, this is the Haar average `∫ g ∘ P ∘ g⁻¹ dν(g)`. -/
+/-- *The average of a classical pseudodifferential operator between bundles over a compact group is
+classical.* Let {lean}`M` be a compact manifold of positive dimension, {lean}`E` and {lean}`F`
+smooth complex vector bundles of finite rank over {lean}`M`, and let a compact boundaryless manifold
+{lean}`G` with a group structure act on {lean}`M` by diffeomorphisms $`\rho g`, with
+$`(g, x) \mapsto (\rho g)^{-1} x` smooth. Let $`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x` and
+$`\Psi_g(y) : E_y \to E_{(\rho g)^{-1} y}` be fibre maps that are smooth in trivializations jointly
+in $`g` and the base point, and let $`\sigma_g` move sections of {lean}`E` by
+$`(\sigma_g s) ((\rho g)^{-1} y) = \Psi_g(y) (s y)`. For every finite measure {lean}`ν` on {lean}`G`
+and every classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`,
+the average
+$`s \mapsto \left(x \mapsto \int \Phi_g(x) (P (\sigma_g s) ((\rho g)^{-1} x)) \, d\nu(g)\right)`,
+read through every continuous linear functional $`\varphi` on $`F_x` and with integrable integrand,
+is a classical pseudodifferential operator of order {lean}`m`. For a smooth linear action of a
+compact Lie group on the bundles and its Haar measure, this is the Haar average
+$`\int g \circ P \circ g^{-1} \, d\nu(g)`. -/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] [CompactSpace M] [NeZero n]
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]

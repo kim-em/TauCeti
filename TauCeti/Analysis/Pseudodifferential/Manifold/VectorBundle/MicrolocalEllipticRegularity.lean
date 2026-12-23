@@ -13,120 +13,133 @@ import TauCeti.Analysis.Pseudodifferential.ProperSupport.Adjoint
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Microlocal elliptic regularity and elliptic test operators between bundles
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles
-over `M` with finite-dimensional model fibres, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`).
-Its transpose `T ↦ T ∘ P` (`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) acts on the real
-functionals on the bundle tests of `F`, for instance on distributional sections of a bundle, and
-does not enlarge wave front sets
-(`TauCeti.BundleTest.waveFrontSet_sectionPseudodifferentialDualCLM_subset`). This file proves the
-converse inclusion off the characteristic set (Hörmander III, §18.1):
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex
+vector bundles over $`M` with finite-dimensional model fibres, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). Its transpose $`T \mapsto T \circ P`
+({name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`) acts on the real functionals on the
+bundle tests of $`F`, for instance on distributional sections of a bundle, and does not enlarge wave
+front sets ({name}`TauCeti.BundleTest.waveFrontSet_sectionPseudodifferentialDualCLM_subset`). This
+file proves the converse inclusion off the characteristic set (Hörmander III, §18.1):
 
-* `TauCeti.BundleTest.IsMicrolocallySmoothAt.of_sectionPseudodifferentialDualCLM_of_notMem`: if
-  `T ∘ P` is microlocally smooth at a nonzero covector `ξ` and neither `ξ` nor `-ξ` lies in the
-  characteristic set `Char(P)` (`TauCeti.sectionClassicalCharacteristicSet`), then `T` is
-  microlocally smooth at `ξ`;
-* `TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_sectionPseudodifferentialDualCLM_union`:
-  `WF(T) ⊆ WF(T ∘ P) ∪ Char(P) ∪ -Char(P)`.
+* {forward}`TauCeti.BundleTest.IsMicrolocallySmoothAt.of_sectionPseudodifferentialDualCLM_of_notMem`:
+  if $`T \circ P` is microlocally smooth at a nonzero covector $`\xi` and neither $`\xi` nor $`-\xi`
+  lies in the characteristic set $`\operatorname{Char}(P)`
+  ({name}`TauCeti.sectionClassicalCharacteristicSet`), then $`T` is microlocally smooth at $`\xi`;
+* {forward}`TauCeti.BundleTest.waveFrontSet_subset_waveFrontSet_sectionPseudodifferentialDualCLM_union`:
+  $`\operatorname{WF}(T) \subseteq \operatorname{WF}(T \circ P) \cup \operatorname{Char}(P) \cup -\operatorname{Char}(P)`.
 
-The same holds on the Sobolev scale, where the transpose loses at most `m` orders of microlocal
-regularity (`TauCeti.BundleTest.IsMicrolocallySobolevAt.sectionPseudodifferentialDualCLM`) and off
-the characteristic set gains them back:
+The same holds on the Sobolev scale, where the transpose loses at most $`m` orders of microlocal
+regularity ({name}`TauCeti.BundleTest.IsMicrolocallySobolevAt.sectionPseudodifferentialDualCLM`) and
+off the characteristic set gains them back:
 
-* `TauCeti.BundleTest.IsMicrolocallySobolevAt.of_sectionPseudodifferentialDualCLM_of_notMem`: if
-  `T ∘ P` is microlocally `H^s` at a nonzero covector `ξ` and neither `ξ` nor `-ξ` lies in
-  `Char(P)`, then `T` is microlocally `H^{s + m}` at `ξ`;
-* `sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sectionPseudodifferentialDualCLM_union`, in the
-  namespace `TauCeti.BundleTest`: `WF_{s + m}(T) ⊆ WF_s(T ∘ P) ∪ Char(P) ∪ -Char(P)`, for every
-  real `s`.
+* {forward}`TauCeti.BundleTest.IsMicrolocallySobolevAt.of_sectionPseudodifferentialDualCLM_of_notMem`:
+  if $`T \circ P` is microlocally $`H^s` at a nonzero covector $`\xi` and neither $`\xi` nor $`-\xi`
+  lies in $`\operatorname{Char}(P)`, then $`T` is microlocally $`H^{s + m}` at $`\xi`;
+* {forward (full := TauCeti.BundleTest.sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sectionPseudodifferentialDualCLM_union)}`sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sectionPseudodifferentialDualCLM_union`,
+  in the namespace {name}`TauCeti.BundleTest`:
+  $`\operatorname{WF}_{s + m}(T) \subseteq \operatorname{WF}_s(T \circ P) \cup \operatorname{Char}(P) \cup -\operatorname{Char}(P)`,
+  for every real $`s`.
 
-No a priori regularity of `T` is assumed in either form.
+No a priori regularity of $`T` is assumed in either form.
 
-Conversely, **elliptic test operators detect the regular covectors** of `T`. If a covector `ξ` at
-`x` lies outside `WF(T)`, some classical pseudodifferential operator `Q : Γ(F) → Γ(F)` of
-order `0`, characteristic neither at `ξ` nor at `-ξ`, makes `T ∘ Q` smooth
-(`TauCeti.BundleTest.exists_sectionPseudodifferentialDualCLM_of_notMem_waveFrontSet`).
-With microlocal elliptic regularity this identifies the Fourier-decay definition of the wave front
-set with the definition by elliptic test operators
-(`TauCeti.BundleTest.notMem_waveFrontSet_iff_exists_sectionPseudodifferentialDualCLM`): `ξ ∉ WF(T)`
-exactly when such a `Q` exists.
+Conversely, *elliptic test operators detect the regular covectors* of $`T`. If a covector $`\xi` at
+$`x` lies outside $`\operatorname{WF}(T)`, some classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(F)` of order $`0`, characteristic neither at $`\xi` nor at $`-\xi`, makes
+$`T \circ Q` smooth
+({forward}`TauCeti.BundleTest.exists_sectionPseudodifferentialDualCLM_of_notMem_waveFrontSet`). With
+microlocal elliptic regularity this identifies the Fourier-decay definition of the wave front set
+with the definition by elliptic test operators
+({forward}`TauCeti.BundleTest.notMem_waveFrontSet_iff_exists_sectionPseudodifferentialDualCLM`):
+$`\xi \notin \operatorname{WF}(T)` exactly when such a $`Q` exists.
 
-The same holds for the `H^s` wave front set, with test operators of any real order `m`: if `ξ` lies
-outside `WF_s(T)`, some classical pseudodifferential operator `Q : Γ(F) → Γ(F)` of order `m`,
-characteristic neither at `ξ` nor at `-ξ`, makes `T ∘ Q` microlocally `H^{s - m}` at every covector
-(`TauCeti.BundleTest.exists_sectionPseudodifferentialDualCLM_of_notMem_sobolevWaveFrontSet`), and
-with microlocal Sobolev elliptic regularity `ξ ∉ WF_s(T)` exactly when such a `Q` exists
-(`TauCeti.BundleTest.notMem_sobolevWaveFrontSet_iff_exists_sectionPseudodifferentialDualCLM`). For
-`m = s` this is the classical description of `WF_s(T)` by operators of order `s` mapping `T` to a
-functional that is microlocally `L²` everywhere.
+The same holds for the $`H^s` wave front set, with test operators of any real order $`m`: if $`\xi`
+lies outside $`\operatorname{WF}_s(T)`, some classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(F)` of order $`m`, characteristic neither at $`\xi` nor at $`-\xi`, makes
+$`T \circ Q` microlocally $`H^{s - m}` at every covector
+({forward}`TauCeti.BundleTest.exists_sectionPseudodifferentialDualCLM_of_notMem_sobolevWaveFrontSet`),
+and with microlocal Sobolev elliptic regularity $`\xi \notin \operatorname{WF}_s(T)` exactly when
+such a $`Q` exists
+({forward}`TauCeti.BundleTest.notMem_sobolevWaveFrontSet_iff_exists_sectionPseudodifferentialDualCLM`).
+For $`m = s` this is the classical description of $`\operatorname{WF}_s(T)` by operators of order
+$`s` mapping $`T` to a functional that is microlocally $`L^2` everywhere.
 
-The reflected characteristic set cannot be omitted. `T` is a real functional on complex sections,
-so its wave front set is symmetric (`TauCeti.BundleTest.mk_neg_mem_waveFrontSet_iff`), while the
-characteristic set of a pseudodifferential operator need not be. On the trivial line bundle over
-the circle, the projection `P` onto the nonnegative Fourier modes is characteristic exactly at the
-negative covectors. For a distribution `u` all of whose Fourier modes are positive, such as
-`∑_{k > 0} e^{ikθ}`, the real functional `T s = Re ∫ u s` satisfies `T ∘ P = 0`, while `T` is
-singular at the positive covectors over `θ = 0`, which are not characteristic. For differential
-operators the principal symbol at `-ξ` is `(-1)ᵐ` times that at `ξ`, and the two characteristic
-sets agree.
+The reflected characteristic set cannot be omitted. $`T` is a real functional on complex sections,
+so its wave front set is symmetric ({name}`TauCeti.BundleTest.mk_neg_mem_waveFrontSet_iff`), while
+the characteristic set of a pseudodifferential operator need not be. On the trivial line bundle over
+the circle, the projection $`P` onto the nonnegative Fourier modes is characteristic exactly at the
+negative covectors. For a distribution $`u` all of whose Fourier modes are positive, such as
+$`\sum_{k > 0} e^{ik\theta}`, the real functional $`T(s) = \operatorname{Re} \int u s` satisfies
+$`T \circ P = 0`, while $`T` is singular at the positive covectors over $`\theta = 0`, which are not
+characteristic. For differential operators the principal symbol at $`-\xi` is $`(-1)^m` times that
+at $`\xi`, and the two characteristic sets agree.
 
 ## The argument
 
-Fix a chart `c` at `x` over which both bundles are trivial, by frames `tE` and `tF`. A cutoff
-`ρ` equal to `1` near `x` and compactly supported in the chart source splits
-`T = ρ T + (1 - ρ) T`. The second term vanishes near `x`, so by the microlocality of the transpose
-its image under `P` is microlocally smooth at `ξ`; hence we may replace `T` by `ρ T`. Then `T` only
-sees the chart, and `T ∘ P` is read through a single matrix-valued chart symbol `a` of `P`
-(`TauCeti.exists_quantizeSchwartzValue_eq_apply_chartCutoffSection`), whose kernel is supported
-near the diagonal
-(`TauCeti.exists_hasNearDiagonalKernel_of_quantizeSchwartzValue_eq_apply_chartCutoffSection`).
+Fix a chart $`c` at $`x` over which both bundles are trivial, by frames $`tE` and $`tF`. A cutoff
+$`\rho` equal to $`1` near $`x` and compactly supported in the chart source splits
+$`T = \rho T + (1 - \rho) T`. The second term vanishes near $`x`, so by the microlocality of the
+transpose its image under $`P` is microlocally smooth at $`\xi`; hence we may replace $`T` by
+$`\rho T`. Then $`T` only sees the chart, and $`T \circ P` is read through a single matrix-valued
+chart symbol $`a` of $`P`
+({name}`TauCeti.exists_quantizeSchwartzValue_eq_apply_chartCutoffSection`), whose kernel is
+supported near the diagonal
+({name}`TauCeti.exists_hasNearDiagonalKernel_of_quantizeSchwartzValue_eq_apply_chartCutoffSection`).
 
-After identifying the model fibres with Euclidean spaces, the chart components of `T` are the real
-parts `Re ⟪w, U⟫` of the components of one vector-valued distribution `U` on `ℝⁿ`, the real Riesz
-representative (`InnerProductSpace.reRiesz`) of the local representative of `T`. Pairing `U`
-with `Op(a) (φ v)` gives the component of `T ∘ P` along `v`, so near the point the real parts of
-the components of `Op(a*) U`, for the adjoint symbol `a*` (`TauCeti.Symbol.properAdjoint`), are
-the chart components of `T ∘ P`. Microlocal elliptic regularity of systems for real parts,
-`TauCeti.Symbol.isMicrolocallySmoothAt_re_inner_of_quantizeDistribution`, then applies, since the
-characteristic set of `a*` is that of `a`, which is the characteristic set of `P` read in the chart
-(`TauCeti.mk_mem_sectionClassicalCharacteristicSet_iff_mem_characteristicSet`). The Sobolev
-statements run the same chart argument with its Sobolev form,
-`TauCeti.Symbol.isMicrolocallySobolevAt_re_inner_of_quantizeDistribution`; there the transpose of
-`(1 - ρ) T` is microlocally `H^s` at `ξ` because `(1 - ρ) T` is microlocally `H^{s + m}` there.
+After identifying the model fibres with Euclidean spaces, the chart components of $`T` are the real
+parts $`\operatorname{Re} \langle w, U \rangle` of the components of one vector-valued distribution
+$`U` on $`\mathbb{R}^n`, the real Riesz representative ({name}`InnerProductSpace.reRiesz`) of the
+local representative of $`T`. Pairing $`U` with $`\operatorname{Op}(a) (\varphi v)` gives the
+component of $`T \circ P` along $`v`, so near the point the real parts of the components of
+$`\operatorname{Op}(a^*) U`, for the adjoint symbol $`a^*` ({name}`TauCeti.Symbol.properAdjoint`),
+are the chart components of $`T \circ P`. Microlocal elliptic regularity of systems for real parts,
+{name}`TauCeti.Symbol.isMicrolocallySmoothAt_re_inner_of_quantizeDistribution`, then applies, since
+the characteristic set of $`a^*` is that of $`a`, which is the characteristic set of $`P` read in
+the chart ({name}`TauCeti.mk_mem_sectionClassicalCharacteristicSet_iff_mem_characteristicSet`). The
+Sobolev statements run the same chart argument with its Sobolev form,
+{name}`TauCeti.Symbol.isMicrolocallySobolevAt_re_inner_of_quantizeDistribution`; there the transpose
+of $`(1 - \rho) T` is microlocally $`H^s` at $`\xi` because $`(1 - \rho) T` is microlocally
+$`H^{s + m}` there.
 
-The test operator of a regular covector `ξ` is built in the same chart. As `T` is real, it is
-smooth at `-ξ` too, so `U` is smooth over a neighbourhood of `c x` and an open cone containing the
-readings `±η₀` of `±ξ`. A properly supported Euclidean test symbol `cE` of order `0`, the identity
-at `(c x, ±η₀)` and living in that region, has `WF(Op(cE) S)` inside it for every `S`
-(`TauCeti.Symbol.exists_principal_eq_id_and_vectorWaveFrontSet_quantizeDistribution_subset`).
-`Q` is the chart quantization of its adjoint symbol `cE*`, localized by cutoffs `φ₁` and `ψ₁`
-equal to `1` near `c x`. Near `c x` its chart symbol is `cE*`, so `Q` is characteristic at neither
-`±ξ`; and the adjoint of its chart symbol quantizes `U` to `ψ₁ Op(cE) (φ₁ U)`, whose singularities
-lie in that region among those of `U`, so it is smooth. Hence the chart components of `T ∘ Q` are
-smooth over the support of `ψ₁`, outside which `T ∘ Q` vanishes. For the `H^s` wave front set the
-argument is the same, since `Op(cE)` does not enlarge `H^s` wave front sets either; the chart
+The test operator of a regular covector $`\xi` is built in the same chart. As $`T` is real, it is
+smooth at $`-\xi` too, so $`U` is smooth over a neighbourhood of $`c(x)` and an open cone containing
+the readings $`\pm\eta_0` of $`\pm\xi`. A properly supported Euclidean test symbol $`cE` of order
+$`0`, the identity at $`(c x, \pm\eta_0)` and living in that region, has
+$`\operatorname{WF}(\operatorname{Op}(cE) S)` inside it for every $`S`
+({name}`TauCeti.Symbol.exists_principal_eq_id_and_vectorWaveFrontSet_quantizeDistribution_subset`).
+$`Q` is the chart quantization of its adjoint symbol $`cE^*`, localized by cutoffs $`\varphi_1` and
+$`\psi_1` equal to $`1` near $`c(x)`. Near $`c(x)` its chart symbol is $`cE^*`, so $`Q` is
+characteristic at neither $`\pm\xi`; and the adjoint of its chart symbol quantizes $`U` to
+$`\psi_1 \operatorname{Op}(cE) (\varphi_1 U)`, whose singularities lie in that region among those of
+$`U`, so it is smooth. Hence the chart components of $`T \circ Q` are smooth over the support of
+$`\psi_1`, outside which $`T \circ Q` vanishes. For the $`H^s` wave front set the argument is the
+same, since $`\operatorname{Op}(cE)` does not enlarge $`H^s` wave front sets either; the chart
 reading is shared through an invariant notion of microlocal regularity
-(`Distribution.IsInvariantMicrolocalRegularity`). A test operator `Q₀` of order `0` gives one of
-order `m`, `Q₀ ∘ Λ` for an elliptic `Λ : Γ(F) → Γ(F)` of order `m`
-(`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isSectionClassicalElliptic`):
-`Λ` keeps the characteristic set of `Q₀`, and its transpose costs at most `m` orders of
+({name}`Distribution.IsInvariantMicrolocalRegularity`). A test operator $`Q_0` of order $`0` gives
+one of order $`m`, $`Q_0 \circ \Lambda` for an elliptic $`\Lambda : \Gamma(F) \to \Gamma(F)` of
+order $`m`
+({name}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isSectionClassicalElliptic`):
+$`\Lambda` keeps the characteristic set of $`Q_0`, and its transpose costs at most $`m` orders of
 microlocal regularity.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985, §18.1
   (pseudodifferential operators between sections of vector bundles, their characteristic sets,
   and microlocal elliptic regularity).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §7
-  (`WF(u) ⊆ WF(Pu) ∪ Char(P)`, and Proposition 7.3 and Corollary 7.4: the wave front set by elliptic
-  test operators).
-* L. Hörmander, *Lectures on Nonlinear Hyperbolic Differential Equations*, Springer, 1997,
-  §11.1 (the `H^s` wave front set, and its definition by operators of order `s` mapping into
-  `L²_loc`).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §7
+  ($`\operatorname{WF}(u) \subseteq \operatorname{WF}(Pu) \cup \operatorname{Char}(P)`, and
+  Proposition 7.3 and Corollary 7.4: the wave front set by elliptic test operators).
+* L. Hörmander, _Lectures on Nonlinear Hyperbolic Differential Equations_, Springer, 1997,
+  §11.1 (the $`H^s` wave front set, and its definition by operators of order $`s` mapping into
+  $`L^2_{\mathrm{loc}}`).
 -/
 
 public section
@@ -161,12 +174,13 @@ open Bundle.Trivialization
 /-! ### Reading the transpose in one chart -/
 
 omit [∀ x, Module ℂ (F x)] [∀ x, IsScalarTower ℝ ℂ (F x)] [VectorBundle ℂ W F] in
-/-- **A functional as a vector-valued distribution in a chart.** Let `c` be a chart over which `F`
-is trivialized by `tF`, `θ` a cutoff supported in the chart target, and `e : W ≃L[ℂ] W'` an
-isomorphism onto a complex inner product space. Some `W'`-valued distribution `U` on `ℝⁿ` has as
-the real parts `Re ⟪w, U⟫` of its components the components of `T` along `e⁻¹ w`, cut off by `θ`
-and extended by zero, and its pairing with a `W'`-valued test function `g` has real part `T` of the
-extension of `θ (e⁻¹ ∘ g)` through the chart and the frame. -/
+/-- *A functional as a vector-valued distribution in a chart.* Let {lean}`c` be a chart over which
+{lean}`F` is trivialized by {lean}`tF`, {lean}`θ` a cutoff supported in the chart target, and
+{lean}`e : W ≃L[ℂ] W'` an isomorphism onto a complex inner product space. Some {lean}`W'`-valued
+distribution $`U` on $`\mathbb{R}^n` has as the real parts $`\operatorname{Re} \langle w, U \rangle`
+of its components the components of {lean}`T` along $`e^{-1} w`, cut off by {lean}`θ` and extended
+by zero, and its pairing with a {lean}`W'`-valued test function $`g` has real part {lean}`T` of the
+extension of $`\theta (e^{-1} \circ g)` through the chart and the frame. -/
 private theorem exists_re_inner_eq_and_re_innerPairing_eq {W' : Type*} [NormedAddCommGroup W']
     [InnerProductSpace ℂ W'] [CompleteSpace W'] [FiniteDimensional ℂ W'] (e : W ≃L[ℂ] W')
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -203,8 +217,8 @@ private theorem exists_re_inner_eq_and_re_innerPairing_eq {W' : Type*} [NormedAd
     simp [mul_smul]
 
 omit [∀ x, Module ℂ (F x)] [∀ x, IsScalarTower ℝ ℂ (F x)] [VectorBundle ℂ W F] in
-/-- Over the chart target, the component of `ρ T` cut off by a function `θ` equal to `1` on the
-image of the support of `ρ` is the component of `ρ T` itself. -/
+/-- Over the chart target, the component of $`\rho T` cut off by a function {lean}`θ` equal to $`1`
+on the image of the support of {lean}`ρ` is the component of $`\rho T` itself. -/
 private theorem restrictCLM_cutoffCLM_chartComponent_smulLeftDualCLM
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ContMDiffOn 𝓘(ℝ, CoordinateSpace n) 𝓘(ℝ, CoordinateSpace n) ∞ c c.source)
@@ -222,12 +236,13 @@ private theorem restrictCLM_cutoffCLM_chartComponent_smulLeftDualCLM
     tF.smulLeftCLM_chartTestCLM_congr c hc hcF ρ fun p hp ↦ ?_]
   simp [TestFunction.cutoffCLM_apply, hθ1 p (subset_tsupport _ hp)]
 
-/-- **The transpose of `ρ T` on a chart test.** Let `a` be the chart symbol of `P` with output
-cutoff `Θ` and input cutoff `χ`, in a chart `c` over which `E` and `F` are trivialized by `tE` and
-`tF`, with `Θ` equal to `1` over the support of `ρ`. On the extension of `φ v`, for `χ = 1` on the
-support of `φ`, the transpose of `ρ T` is `ρ T` applied to the extension of `Θ` times a test
-function `g` equal to `Op(a) u`, for a Schwartz function `u` agreeing with `φ v` on the chart
-target. -/
+/-- *The transpose of $`\rho T` on a chart test.* Let {lean}`a` be the chart symbol of {lean}`P`
+with output cutoff {lean}`Θ` and input cutoff {lean}`χ`, in a chart {lean}`c` over which {lean}`E`
+and {lean}`F` are trivialized by {lean}`tE` and {lean}`tF`, with {lean}`Θ` equal to $`1` over the
+support of {lean}`ρ`. On the extension of $`\varphi v`, for $`\chi = 1` on the support of {lean}`φ`,
+the transpose of $`\rho T` is $`\rho T` applied to the extension of {lean}`Θ` times a test function
+{lean}`g` equal to $`\operatorname{Op}(a) u`, for a Schwartz function {lean}`u` agreeing with
+$`\varphi v` on the chart target. -/
 private theorem sectionPseudodifferentialDualCLM_smulLeftDualCLM_chartTestCLM [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -281,12 +296,13 @@ variable {c : OpenPartialHomeomorph M (CoordinateSpace n)}
   [FiniteDimensional ℂ W'] {eV : V ≃L[ℂ] V'} {eW : W ≃L[ℂ] W'}
   {Φ : (V →L[ℂ] W) →L[ℝ] (V' →L[ℂ] W')}
 
-/-- **The transpose in a chart through the adjoint chart symbol.** Let `a` be the chart symbol of
-`P` with output cutoff `Θ` and input cutoff `χ`, `a'` its image under fixed isomorphisms `eV`, `eW`
-of the model fibres with complex inner product spaces, `b` the adjoint symbol of `a'`, and `U` a
-vector-valued distribution whose pairings have real parts given by `ρ T` on the extensions of
-`Θ (eW⁻¹ ∘ g)`. Over an open set `B` on which `χ = 1`, the real part of the component of `Op(b) U`
-along `v` is the component of the transpose of `ρ T` along `eV⁻¹ v`. -/
+/-- *The transpose in a chart through the adjoint chart symbol.* Let {lean}`a` be the chart symbol
+of {lean}`P` with output cutoff {lean}`Θ` and input cutoff {lean}`χ`, $`a'` its image under fixed
+isomorphisms {lean}`eV`, {lean}`eW` of the model fibres with complex inner product spaces, $`b` the
+adjoint symbol of $`a'`, and {lean}`U` a vector-valued distribution whose pairings have real parts
+given by $`\rho T` on the extensions of $`\Theta (eW^{-1} \circ g)`. Over an open set {lean}`B` on
+which $`\chi = 1`, the real part of the component of $`\operatorname{Op}(b) U` along {lean}`v` is
+the component of the transpose of $`\rho T` along $`eV^{-1} v`. -/
 private theorem restrictCLM_re_inner_quantizeDistribution_eq [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hcF : c.source ⊆ tF.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
@@ -337,11 +353,11 @@ private theorem restrictCLM_re_inner_quantizeDistribution_eq [SigmaCompactSpace 
 
 omit [∀ x, IsScalarTower ℝ ℂ (E x)] [∀ x, IsScalarTower ℝ ℂ (F x)] [FiniteDimensional ℂ V']
   [FiniteDimensional ℂ W'] in
-/-- **The characteristic set of the adjoint chart symbol.** In the setting of
-`restrictCLM_re_inner_quantizeDistribution_eq`, at a point `x` of the chart source where `Θ χ`
-does not vanish, a covector `ξ` at `x` which is not characteristic for `P` gives a point
-`(c x, η)`, for `ξ` read in the chart as `η`, which is not characteristic for the adjoint symbol
-`b` of `a'`. -/
+/-- *The characteristic set of the adjoint chart symbol.* In the setting of
+{name}`restrictCLM_re_inner_quantizeDistribution_eq`, at a point {lean}`x` of the chart source where
+$`\Theta \chi` does not vanish, a covector {lean}`ξ` at {lean}`x` which is not characteristic for
+{lean}`P` gives a point $`(c x, \eta)`, for {lean}`ξ` read in the chart as $`\eta`, which is not
+characteristic for the adjoint symbol $`b` of $`a'`. -/
 private theorem notMem_characteristicSet_properAdjoint_map
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hcF : c.source ⊆ tF.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
@@ -373,18 +389,20 @@ private theorem notMem_characteristicSet_properAdjoint_map
 
 end ChartSymbol
 
-/-- **The transpose of `ρ T` in a chart, read through the adjoint chart symbol.** Let `c` be a
-chart at `x` over which `E` and `F` are trivial, `ρ` a smooth function with compact support in the
-chart source not vanishing at `x`, and `ξ` a covector at `x` such that neither `ξ` nor `-ξ` is
-characteristic for `P`, read in the chart as `η`. After identifying the model fibres with Euclidean
-spaces `V'` and `W'`, there are a `W'`-valued distribution `U` on `ℝⁿ`, a symbol `b` with values in
-`W' →L[ℂ] V'` whose quantization has kernel supported near the diagonal, and an open neighbourhood
-`B` of `c x` in the chart target such that:
+/-- *The transpose of $`\rho T` in a chart, read through the adjoint chart symbol.* Let {lean}`c` be
+a chart at {lean}`x` over which {lean}`E` and {lean}`F` are trivial, {lean}`ρ` a smooth function
+with compact support in the chart source not vanishing at {lean}`x`, and {lean}`ξ` a covector at
+{lean}`x` such that neither {lean}`ξ` nor $`-\xi` is characteristic for {lean}`P`, read in the chart
+as $`\eta`. After identifying the model fibres with Euclidean spaces $`V'` and $`W'`, there are a
+$`W'`-valued distribution $`U` on $`\mathbb{R}^n`, a symbol $`b` with values in continuous
+$`\mathbb{C}`-linear maps from $`W'` to $`V'` whose quantization has kernel supported near the
+diagonal, and an open neighbourhood $`B` of {lean}`c x` in the chart target such that:
 
-* neither `(c x, η)` nor `(c x, -η)` is a characteristic point of `b`;
-* over `B`, the real part of every component of `Op(b) U` is a chart component of the transpose of
-  `ρ T`;
-* over the chart target, every chart component of `ρ T` is the real part of a component of `U`. -/
+* neither $`(c x, \eta)` nor $`(c x, -\eta)` is a characteristic point of $`b`;
+* over $`B`, the real part of every component of $`\operatorname{Op}(b) U` is a chart component of
+  the transpose of $`\rho T`;
+* over the chart target, every chart component of $`\rho T` is the real part of a component of $`U`.
+-/
 private theorem exists_chartComponent_eq_re_inner [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -457,10 +475,11 @@ private theorem exists_chartComponent_eq_re_inner [SigmaCompactSpace M]
   rw [hU, eW.symm_apply_apply, restrictCLM_cutoffCLM_chartComponent_smulLeftDualCLM hcd hcF
     Θ.contDiff hΘs hΘ1]
 
-/-- **Microlocal elliptic regularity in a chart.** Let `c` be a chart at `x` over which `E` and
-`F` are trivial, and `ρ` a smooth function with compact support in the chart source not vanishing
-at `x`. If the transpose of `ρ T` is microlocally smooth at a nonzero covector `ξ` at `x`, and
-neither `ξ` nor `-ξ` is characteristic for `P`, then `ρ T` is microlocally smooth at `ξ`. -/
+/-- *Microlocal elliptic regularity in a chart.* Let {lean}`c` be a chart at {lean}`x` over which
+{lean}`E` and {lean}`F` are trivial, and {lean}`ρ` a smooth function with compact support in the
+chart source not vanishing at {lean}`x`. If the transpose of $`\rho T` is microlocally smooth at a
+nonzero covector {lean}`ξ` at {lean}`x`, and neither {lean}`ξ` nor $`-\xi` is characteristic for
+{lean}`P`, then $`\rho T` is microlocally smooth at {lean}`ξ`. -/
 private theorem isMicrolocallySmoothAt_smulLeftDualCLM_of_sectionPseudodifferentialDualCLM
     [SigmaCompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -494,11 +513,11 @@ private theorem isMicrolocallySmoothAt_smulLeftDualCLM_of_sectionPseudodifferent
   rw [← hw', Distribution.isMicrolocallySmoothAt_restrictCLM_iff le_top (c.map_source hxc)]
   exact hreg w'
 
-/-- **Microlocal Sobolev elliptic regularity in a chart.** Let `c` be a chart at `x` over which
-`E` and `F` are trivial, and `ρ` a smooth function with compact support in the chart source not
-vanishing at `x`. If the transpose of `ρ T` is microlocally `H^s` at a nonzero covector `ξ` at
-`x`, and neither `ξ` nor `-ξ` is characteristic for `P`, then `ρ T` is microlocally `H^{s + m}` at
-`ξ`. -/
+/-- *Microlocal Sobolev elliptic regularity in a chart.* Let {lean}`c` be a chart at {lean}`x` over
+which {lean}`E` and {lean}`F` are trivial, and {lean}`ρ` a smooth function with compact support in
+the chart source not vanishing at {lean}`x`. If the transpose of $`\rho T` is microlocally $`H^s` at
+a nonzero covector {lean}`ξ` at {lean}`x`, and neither {lean}`ξ` nor $`-\xi` is characteristic for
+{lean}`P`, then $`\rho T` is microlocally $`H^{s + m}` at {lean}`ξ`. -/
 private theorem isMicrolocallySobolevAt_smulLeftDualCLM_of_sectionPseudodifferentialDualCLM
     [SigmaCompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -535,8 +554,9 @@ private theorem isMicrolocallySobolevAt_smulLeftDualCLM_of_sectionPseudodifferen
 
 omit [FiniteDimensional ℂ W] [∀ x, Module ℂ (F x)] [∀ x, IsScalarTower ℝ ℂ (F x)]
   [VectorBundle ℂ W F] in
-/-- A smooth function `ρ` with compact support in an open set `O ∋ x`, equal to `1` near `x`: then
-`ρ T` and `T` differ by `(1 - ρ) T`, and `x` lies outside the support of `1 - ρ`. -/
+/-- A smooth function $`\rho` with compact support in an open set $`O \ni x`, equal to $`1` near
+{lean}`x`: then $`\rho T` and {lean}`T` differ by $`(1 - \rho) T`, and {lean}`x` lies outside the
+support of $`1 - \rho`. -/
 private theorem exists_smulLeftDualCLM_eq_sub {O : Set M} (hO : IsOpen O) {x : M} (hx : x ∈ O)
     (T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ) :
     ∃ ρ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯, IsCompact (tsupport ρ) ∧ tsupport ρ ⊆ O ∧
@@ -553,11 +573,11 @@ private theorem exists_smulLeftDualCLM_eq_sub {O : Set M} (hO : IsOpen O) {x : M
   · rw [eq_sub_iff_add_eq, ← _root_.add_apply, ← smulLeftDualCLM_add, add_sub_cancel,
       smulLeftDualCLM_one]
 
-/-- **Microlocal elliptic regularity for pseudodifferential operators between bundles**
-(Hörmander III, §18.1). Let `P : Γ(E) → Γ(F)` be a classical pseudodifferential operator and `ξ` a
-nonzero covector at `x` such that neither `ξ` nor `-ξ` is characteristic for `P`. If the transpose
-`T ∘ P` of a functional `T` on the bundle tests of `F` is microlocally smooth at `ξ`, then so is
-`T`. -/
+/-- *Microlocal elliptic regularity for pseudodifferential operators between bundles* (Hörmander
+III, §18.1). Let $`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator and
+{lean}`ξ` a nonzero covector at {lean}`x` such that neither {lean}`ξ` nor $`-\xi` is characteristic
+for {lean}`P`. If the transpose $`T \circ P` of a functional {lean}`T` on the bundle tests of
+{lean}`F` is microlocally smooth at {lean}`ξ`, then so is {lean}`T`. -/
 theorem IsMicrolocallySmoothAt.of_sectionPseudodifferentialDualCLM_of_notMem
     [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -584,10 +604,12 @@ theorem IsMicrolocallySmoothAt.of_sectionPseudodifferentialDualCLM_of_notMem
   exact isMicrolocallySmoothAt_smulLeftDualCLM_of_sectionPseudodifferentialDualCLM hP hc hcE hcF
     hρc hρs hρx hξ hPξ hPξ' h'
 
-/-- **Microlocal elliptic regularity for pseudodifferential operators between bundles**
-(Hörmander III, §18.1). For a classical pseudodifferential operator `P : Γ(E) → Γ(F)` and a real
-functional `T` on the bundle tests of `F`, `WF(T) ⊆ WF(T ∘ P) ∪ Char(P) ∪ -Char(P)`, where
-`-Char(P)` consists of the covectors `ξ` with `-ξ ∈ Char(P)`. -/
+/-- *Microlocal elliptic regularity for pseudodifferential operators between bundles* (Hörmander
+III, §18.1). For a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` and a real
+functional {lean}`T` on the bundle tests of {lean}`F`,
+$`\operatorname{WF}(T) \subseteq \operatorname{WF}(T \circ P) \cup \operatorname{Char}(P) \cup -\operatorname{Char}(P)`,
+where $`-\operatorname{Char}(P)` consists of the covectors $`\xi` with
+$`-\xi \in \operatorname{Char}(P)`. -/
 theorem waveFrontSet_subset_waveFrontSet_sectionPseudodifferentialDualCLM_union
     [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -604,11 +626,12 @@ theorem waveFrontSet_subset_waveFrontSet_sectionPseudodifferentialDualCLM_union
   exact hpT (IsMicrolocallySmoothAt.of_sectionPseudodifferentialDualCLM_of_notMem hP hp0 hc
     hc' (not_not.1 fun h ↦ hWF (mem_waveFrontSet_iff.2 ⟨hp0, h⟩)))
 
-/-- **Microlocal Sobolev elliptic regularity for pseudodifferential operators between bundles**
-(Hörmander III, §18.1). Let `P : Γ(E) → Γ(F)` be a classical pseudodifferential operator of order
-`m` and `ξ` a nonzero covector at `x` such that neither `ξ` nor `-ξ` is characteristic for `P`. If
-the transpose `T ∘ P` of a functional `T` on the bundle tests of `F` is microlocally `H^s` at `ξ`,
-then `T` is microlocally `H^{s + m}` at `ξ`. No a priori regularity of `T` is assumed. -/
+/-- *Microlocal Sobolev elliptic regularity for pseudodifferential operators between bundles*
+(Hörmander III, §18.1). Let $`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential
+operator of order {lean}`m` and {lean}`ξ` a nonzero covector at {lean}`x` such that neither
+{lean}`ξ` nor $`-\xi` is characteristic for {lean}`P`. If the transpose $`T \circ P` of a functional
+{lean}`T` on the bundle tests of {lean}`F` is microlocally $`H^s` at {lean}`ξ`, then {lean}`T` is
+microlocally $`H^{s + m}` at {lean}`ξ`. No a priori regularity of {lean}`T` is assumed. -/
 theorem IsMicrolocallySobolevAt.of_sectionPseudodifferentialDualCLM_of_notMem
     [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -637,11 +660,13 @@ theorem IsMicrolocallySobolevAt.of_sectionPseudodifferentialDualCLM_of_notMem
   exact isMicrolocallySobolevAt_smulLeftDualCLM_of_sectionPseudodifferentialDualCLM hP hc hcE hcF
     hρc hρs hρx hξ hPξ hPξ' h'
 
-/-- **Microlocal Sobolev elliptic regularity for pseudodifferential operators between bundles**
-(Hörmander III, §18.1). For a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m`,
-a real functional `T` on the bundle tests of `F` and every real `s`,
-`WF_{s + m}(T) ⊆ WF_s(T ∘ P) ∪ Char(P) ∪ -Char(P)`, where `-Char(P)` consists of the covectors
-`ξ` with `-ξ ∈ Char(P)`. -/
+/-- *Microlocal Sobolev elliptic regularity for pseudodifferential operators between bundles*
+(Hörmander III, §18.1). For a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`
+of order {lean}`m`, a real functional {lean}`T` on the bundle tests of {lean}`F` and every real
+{lean}`s`,
+$`\operatorname{WF}_{s + m}(T) \subseteq \operatorname{WF}_s(T \circ P) \cup \operatorname{Char}(P) \cup -\operatorname{Char}(P)`,
+where $`-\operatorname{Char}(P)` consists of the covectors $`\xi` with
+$`-\xi \in \operatorname{Char}(P)`. -/
 theorem sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sectionPseudodifferentialDualCLM_union
     [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (s : ℝ)
@@ -660,24 +685,27 @@ theorem sobolevWaveFrontSet_subset_sobolevWaveFrontSet_sectionPseudodifferential
 
 /-! ### Elliptic test operators
 
-Read `T` in a chart `c` and frame as the `W'`-valued distribution `U`. If `T` is smooth (or
-microlocally `H^s`) at `±ξ`, then so is `U` on a region `U₀ × Γ` around the readings `±η₀` of `±ξ`.
-A Euclidean test symbol `cE` of order `0`, the identity at `(c x, ±η₀)`, has
-`WF(Op(cE) S) ⊆ U₀ × Γ` for every `S`
-(`TauCeti.Symbol.exists_principal_eq_id_and_vectorWaveFrontSet_quantizeDistribution_subset`).
-The test operator `Q` is the chart quantization of the adjoint symbol `cE*`, localized by cutoffs
-`φ₁` and `ψ₁`. Its transpose acts on `T` in the chart through `Op(b)`, for the adjoint `b` of its
-chart symbol, and `Op(b) U = ψ₁ Op(cE) (φ₁ U)`, whose (`H^s`) singularities would lie in `U₀ × Γ`
-among those of `U`: so it is smooth (or `H^s`). The construction is shared by the two cases,
-through an invariant notion of microlocal regularity
-(`Distribution.IsInvariantMicrolocalRegularity`) read in the chart. -/
+Read $`T` in a chart $`c` and frame as the $`W'`-valued distribution $`U`. If $`T` is smooth (or
+microlocally $`H^s`) at $`\pm\xi`, then so is $`U` on a region $`U_0 \times \Gamma` around the
+readings $`\pm\eta_0` of $`\pm\xi`. A Euclidean test symbol $`cE` of order $`0`, the identity at
+$`(c x, \pm\eta_0)`, has $`\operatorname{WF}(\operatorname{Op}(cE) S) \subseteq U_0 \times \Gamma`
+for every $`S`
+({name}`TauCeti.Symbol.exists_principal_eq_id_and_vectorWaveFrontSet_quantizeDistribution_subset`).
+The test operator $`Q` is the chart quantization of the adjoint symbol $`cE^*`, localized by cutoffs
+$`\varphi_1` and $`\psi_1`. Its transpose acts on $`T` in the chart through $`\operatorname{Op}(b)`,
+for the adjoint $`b` of its chart symbol, and
+$`\operatorname{Op}(b) U = \psi_1 \operatorname{Op}(cE) (\varphi_1 U)`, whose ($`H^s`) singularities
+would lie in $`U_0 \times \Gamma` among those of $`U`: so it is smooth (or $`H^s`). The construction
+is shared by the two cases, through an invariant notion of microlocal regularity
+({name}`Distribution.IsInvariantMicrolocalRegularity`) read in the chart. -/
 
 section TestOperator
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [∀ x, IsScalarTower ℝ ℂ (F x)] in
-/-- **The chart symbol of a chart quantization.** Let `a` be the chart symbol, for an output cutoff
-`Θ` and an input cutoff `χ`, of the chart quantization of `a₀` localized by `φ₁` and `ψ₁`. If
-`Θ = 1` on the support of `φ₁` and `χ = 1` on that of `ψ₁`, then `Op(a) u = φ₁ Op(a₀) (ψ₁ u)`. -/
+/-- *The chart symbol of a chart quantization.* Let {lean}`a` be the chart symbol, for an output
+cutoff {lean}`Θ` and an input cutoff {lean}`χ`, of the chart quantization of {lean}`a₀` localized by
+{lean}`φ₁` and {lean}`ψ₁`. If $`\Theta = 1` on the support of {lean}`φ₁` and $`\chi = 1` on that of
+{lean}`ψ₁`, then $`\operatorname{Op}(a) u = \varphi_1 \operatorname{Op}(a_0) (\psi_1 u)`. -/
 private theorem quantizeSchwartzValue_eq_smul_of_sectionChartQuantization
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -717,11 +745,12 @@ private theorem quantizeSchwartzValue_eq_smul_of_sectionChartQuantization
     simp [hΘy, hφy]
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [∀ x, IsScalarTower ℝ ℂ (F x)] in
-/-- **The conjugate chart symbol quantizes the localized symbol.** Let `Q` be the chart
-quantization, localized by `φ₁` and `ψ₁`, of the conjugate `Ψ c` of a symbol `c` on `W'` by an
-equivalence `eW : W ≃ W'`, and let `a` be its chart symbol for cutoffs `Θ` and `χ` equal to `1` on
-the supports of `φ₁` and `ψ₁`. Then the conjugate `Φ a` of `a` back to `W'` acts on test functions
-by `Op(Φ a) g = φ₁ Op(c) (ψ₁ g)`. -/
+/-- *The conjugate chart symbol quantizes the localized symbol.* Let $`Q` be the chart quantization,
+localized by {lean}`φ₁` and {lean}`ψ₁`, of the conjugate $`\Psi c` of a symbol {lean}`c` on
+{lean}`W'` by an equivalence {lean}`eW : W ≃ W'`, and let {lean}`a` be its chart symbol for cutoffs
+{lean}`Θ` and {lean}`χ` equal to $`1` on the supports of {lean}`φ₁` and {lean}`ψ₁`. Then the
+conjugate $`\Phi a` of {lean}`a` back to {lean}`W'` acts on test functions by
+$`\operatorname{Op}(\Phi a) g = \varphi_1 \operatorname{Op}(c) (\psi_1 g)`. -/
 private theorem quantizeTestFunctionCLM_map_eq_smulLeftCLM {W' : Type*} [NormedAddCommGroup W']
     [InnerProductSpace ℂ W'] [CompleteSpace W'] (eW : W ≃L[ℂ] W')
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -761,9 +790,10 @@ private theorem quantizeTestFunctionCLM_map_eq_smulLeftCLM {W' : Type*} [NormedA
   refine SchwartzMap.ext fun z ↦ ?_
   simp
 
-/-- **The transpose of a chart quantization only sees `T` over its output.** If `ρ = 1` on the
-image `c⁻¹(supp φ₁)` of the output cutoff, then `T ∘ Q = (ρ T) ∘ Q` for the chart quantization `Q`
-of `a₀` localized by `φ₁` and `ψ₁`. -/
+/-- *The transpose of a chart quantization only sees {lean}`T` over its output.* If $`\rho = 1` on
+the image $`c^{-1}(\operatorname{supp}(\varphi_1))` of the output cutoff, then
+$`T \circ Q = (\rho T) \circ Q` for the chart quantization $`Q` of {lean}`a₀` localized by
+{lean}`φ₁` and {lean}`ψ₁`. -/
 private theorem sectionPseudodifferentialDualCLM_sectionChartQuantization_smulLeftDualCLM
     [SigmaCompactSpace M] {c : OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -789,8 +819,9 @@ private theorem sectionPseudodifferentialDualCLM_sectionChartQuantization_smulLe
       (OpenPartialHomeomorph.tsupport_sectionChartQuantization_subset _ _ _ _ _ _ _ _ _ h),
       smul_zero]
 
-/-- **The transpose of a chart quantization lives over its input.** The transpose `T ∘ Q` of the
-chart quantization `Q` of `a₀` localized by `φ₁` and `ψ₁` vanishes off `c⁻¹(supp ψ₁)`. -/
+/-- *The transpose of a chart quantization lives over its input.* The transpose $`T \circ Q` of the
+chart quantization $`Q` of {lean}`a₀` localized by {lean}`φ₁` and {lean}`ψ₁` vanishes off
+$`c^{-1}(\operatorname{supp}(\psi_1))`. -/
 private theorem notMem_dsupport_sectionPseudodifferentialDualCLM_sectionChartQuantization
     [SigmaCompactSpace M] {c : OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -820,12 +851,14 @@ private theorem notMem_dsupport_sectionPseudodifferentialDualCLM_sectionChartQua
   rw [sectionPseudodifferentialDualCLM_apply, hQs, map_zero]
 
 omit [∀ x, IsScalarTower ℝ ℂ (F x)] in
-/-- **The test operator is not characteristic where `a₀` is elliptic.** Let `a` be the chart
-symbol, for cutoffs `Θ` and `χ` equal to `1` on the supports of `φ₁` and `ψ₁`, of the chart
-quantization `Q` of `a₀` localized by `φ₁` and `ψ₁`, where `φ₁ = 1` within distance `r` of `c x`,
-`ψ₁ = 1` within distance `2 r`, and `Op(a₀)` has kernel supported within distance `r` of the
-diagonal. Then near `c x` the symbol `a` is `a₀`, so a covector at `x` reading in the chart as `η`
-is not characteristic for `Q` when the principal symbol of `a₀` is invertible at `(c x, η)`. -/
+/-- *The test operator is not characteristic where {lean}`a₀` is elliptic.* Let {lean}`a` be the
+chart symbol, for cutoffs {lean}`Θ` and {lean}`χ` equal to $`1` on the supports of {lean}`φ₁` and
+{lean}`ψ₁`, of the chart quantization $`Q` of {lean}`a₀` localized by {lean}`φ₁` and {lean}`ψ₁`,
+where $`\varphi_1 = 1` within distance {lean}`r` of {lean}`c x`, $`\psi_1 = 1` within distance
+{lean}`2 * r`, and $`\operatorname{Op}(a_0)` has kernel supported within distance {lean}`r` of the
+diagonal. Then near {lean}`c x` the symbol {lean}`a` is {lean}`a₀`, so a covector at {lean}`x`
+reading in the chart as {lean}`η` is not characteristic for $`Q` when the principal symbol of
+{lean}`a₀` is invertible at {lean}`(c x, η)`. -/
 private theorem mk_notMem_sectionClassicalCharacteristicSet_sectionChartQuantization
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : c ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -869,13 +902,14 @@ private theorem mk_notMem_sectionClassicalCharacteristicSet_sectionChartQuantiza
     not_and, not_not]
   exact hη
 
-/-- **The transpose of the test operator in the chart.** Let `a` be the chart symbol of the chart
-quantization `Q` for an output cutoff `Θ`, equal to `1` over the support of `ρ`, and an input
-cutoff `χ`, equal to `1` on an open set `B` containing the support of `ψ₁`, let `b` be the adjoint
-of `a` read in `W'`, and `U` the reading of `ρ T` in the chart. Let `P` be an invariant notion of
-microlocal regularity. If the real parts of the components of `Op(b) U` satisfy `P` at every
-nonzero covector, then the transpose `(ρ T) ∘ Q` satisfies `P` at every nonzero covector over
-`c⁻¹(supp ψ₁)`. -/
+/-- *The transpose of the test operator in the chart.* Let {lean}`a` be the chart symbol of the
+chart quantization $`Q` for an output cutoff {lean}`Θ`, equal to $`1` over the support of {lean}`ρ`,
+and an input cutoff {lean}`χ`, equal to $`1` on an open set {lean}`B` containing the support of
+{lean}`ψ₁`, let $`b` be the adjoint of {lean}`a` read in {lean}`W'`, and {lean}`U` the reading of
+$`\rho T` in the chart. Let {lean}`P` be an invariant notion of microlocal regularity. If the real
+parts of the components of $`\operatorname{Op}(b) U` satisfy {lean}`P` at every nonzero covector,
+then the transpose $`(\rho T) \circ Q` satisfies {lean}`P` at every nonzero covector over
+$`c^{-1}(\operatorname{supp}(\psi_1))`. -/
 private theorem isMicrolocallyAt_sectionPseudodifferentialDualCLM_sectionChartQuantization
     [SigmaCompactSpace M] {W' : Type*} [NormedAddCommGroup W'] [InnerProductSpace ℂ W']
     [CompleteSpace W'] [FiniteDimensional ℂ W'] (eW : W ≃L[ℂ] W')
@@ -926,18 +960,22 @@ private theorem isMicrolocallyAt_sectionPseudodifferentialDualCLM_sectionChartQu
       (eW v₀), hP.restrictCLM_iff le_top (hψB hz)]
   exact hS _ _ _ hζ'
 
-/-- **The test operator of a covector.** Let `T` be a real functional on the bundle tests of `F`
-and `ξ` a nonzero covector at `x`. After identifying the model fibre of `F` with a Euclidean space
-`W'`, a `W'`-valued distribution `U` on `ℝⁿ` reads `T` near `x` in a chart, which reads `x` as `y₀`
-and `±ξ` as `±η₀`: whenever `T` satisfies an invariant notion of microlocal regularity `P` at `ξ`
-(respectively `-ξ`), the real parts of the components of `U` satisfy `P` at `(y₀, η₀)`
-(respectively `(y₀, -η₀)`).
+/-- *The test operator of a covector.* Let {lean}`T` be a real functional on the bundle tests of
+{lean}`F` and {lean}`ξ` a nonzero covector at {lean}`x`. After identifying the model fibre of
+{lean}`F` with a Euclidean space $`W'`, a $`W'`-valued distribution $`U` on $`\mathbb{R}^n` reads
+{lean}`T` near {lean}`x` in a chart, which reads {lean}`x` as $`y_0` and $`\pm\xi` as $`\pm\eta_0`:
+whenever {lean}`T` satisfies an invariant notion of microlocal regularity $`P` at {lean}`ξ`
+(respectively $`-\xi`), the real parts of the components of $`U` satisfy $`P` at $`(y_0, \eta_0)`
+(respectively $`(y_0, -\eta_0)`).
 
-For every open neighbourhood `U₀` of `y₀` and every open cone `Γ` containing the nonzero multiples
-of `η₀`, there are a classical pseudodifferential operator `Q : Γ(F) → Γ(F)` of order `0`,
-characteristic neither at `ξ` nor at `-ξ`, and a `W'`-valued distribution `S` with
-`WF(S) ⊆ (U₀ × Γ) ∩ WF(U)` and `WF_s(S) ⊆ WF_s(U)` for every `s`, which reads `T ∘ Q`: whenever the
-real parts of the components of `S` satisfy `P` at every nonzero covector, so does `T ∘ Q`. -/
+For every open neighbourhood $`U_0` of $`y_0` and every open cone $`\Gamma` containing the nonzero
+multiples of $`\eta_0`, there are a classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(F)` of order $`0`, characteristic neither at {lean}`ξ` nor at $`-\xi`,
+and a $`W'`-valued distribution $`S` with
+$`\operatorname{WF}(S) \subseteq (U_0 \times \Gamma) \cap \operatorname{WF}(U)` and
+$`\operatorname{WF}_s(S) \subseteq \operatorname{WF}_s(U)` for every $`s`, which reads $`T \circ Q`:
+whenever the real parts of the components of $`S` satisfy $`P` at every nonzero covector, so does
+$`T \circ Q`. -/
 private theorem exists_testOperator [SigmaCompactSpace M]
     (T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ) {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
@@ -1136,12 +1174,12 @@ private theorem exists_testOperator [SigmaCompactSpace M]
 
 end TestOperator
 
-/-- **Elliptic test operators detect regular covectors of functionals on bundle tests.** Let `T` be
-a real functional on the bundle tests of `F`, for instance a distributional section of a bundle,
-and `ξ` a covector at `x` outside the wave front set of `T`. Some classical pseudodifferential
-operator `Q : Γ(F) → Γ(F)` of order `0`, characteristic neither at `ξ` nor at `-ξ`, makes the
-transpose `T ∘ Q` smooth. The covector `ξ` may be zero, as zero covectors are never
-characteristic. -/
+/-- *Elliptic test operators detect regular covectors of functionals on bundle tests.* Let {lean}`T`
+be a real functional on the bundle tests of {lean}`F`, for instance a distributional section of a
+bundle, and {lean}`ξ` a covector at {lean}`x` outside the wave front set of {lean}`T`. Some
+classical pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(F)` of order $`0`, characteristic
+neither at {lean}`ξ` nor at $`-\xi`, makes the transpose $`T \circ Q` smooth. The covector {lean}`ξ`
+may be zero, as zero covectors are never characteristic. -/
 theorem exists_sectionPseudodifferentialDualCLM_of_notMem_waveFrontSet
     [SigmaCompactSpace M] {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ}
@@ -1184,11 +1222,12 @@ theorem exists_sectionPseudodifferentialDualCLM_of_notMem_waveFrontSet
   exact Distribution.isMicrolocallySmoothAt_re_inner_of_notMem_vectorWaveFrontSet trivial hη
     (hS ▸ notMem_empty _) (hS ▸ notMem_empty _) v
 
-/-- **The wave front set of a functional on bundle tests by elliptic test operators.** A covector
-`ξ` at `x` lies outside the wave front set of a real functional `T` on the bundle tests of
-`F` exactly when some classical pseudodifferential operator `Q : Γ(F) → Γ(F)` of order `0`,
-characteristic neither at `ξ` nor at `-ξ`, makes the transpose `T ∘ Q` smooth. This identifies the
-Fourier-decay definition of the wave front set with the definition by elliptic test operators. -/
+/-- *The wave front set of a functional on bundle tests by elliptic test operators.* A covector
+{lean}`ξ` at {lean}`x` lies outside the wave front set of a real functional {lean}`T` on the bundle
+tests of {lean}`F` exactly when some classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(F)` of order $`0`, characteristic neither at {lean}`ξ` nor at $`-\xi`,
+makes the transpose $`T \circ Q` smooth. This identifies the Fourier-decay definition of the wave
+front set with the definition by elliptic test operators. -/
 theorem notMem_waveFrontSet_iff_exists_sectionPseudodifferentialDualCLM [SigmaCompactSpace M]
     {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} :
@@ -1207,7 +1246,7 @@ theorem notMem_waveFrontSet_iff_exists_sectionPseudodifferentialDualCLM [SigmaCo
   rw [hWF] at hmem
   exact hmem
 
-/-- The test operator of order `0` of an `H^s` regular covector, from which those of every order
+/-- The test operator of order $`0` of an $`H^s` regular covector, from which those of every order
 are obtained by composing with an elliptic operator. -/
 private theorem exists_sectionPseudodifferentialDualCLM_zero_of_notMem_sobolevWaveFrontSet
     [SigmaCompactSpace M] {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ} {x : M}
@@ -1254,12 +1293,13 @@ private theorem exists_sectionPseudodifferentialDualCLM_zero_of_notMem_sobolevWa
   exact Distribution.isMicrolocallySobolevAt_re_inner_of_notMem_vectorSobolevWaveFrontSet trivial
     hη (hS ▸ notMem_empty _) (hS ▸ notMem_empty _) v
 
-/-- **Elliptic test operators of order `m` detect `H^s` regular covectors of functionals on bundle
-tests.** Let `T` be a real functional on the bundle tests of `F`, for instance a distributional
-section of a bundle, and `ξ` a covector at `x` outside the `H^s` wave front set of `T`. For every
-real `m`, some classical pseudodifferential operator `Q : Γ(F) → Γ(F)` of order `m`, characteristic
-neither at `ξ` nor at `-ξ`, makes the transpose `T ∘ Q` microlocally `H^{s - m}` at every covector.
-The covector `ξ` may be zero, as zero covectors are never characteristic. -/
+/-- *Elliptic test operators of order {lean}`m` detect $`H^s` regular covectors of functionals on
+bundle tests.* Let {lean}`T` be a real functional on the bundle tests of {lean}`F`, for instance a
+distributional section of a bundle, and {lean}`ξ` a covector at {lean}`x` outside the $`H^s` wave
+front set of {lean}`T`. For every real {lean}`m`, some classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(F)` of order {lean}`m`, characteristic neither at {lean}`ξ` nor at
+$`-\xi`, makes the transpose $`T \circ Q` microlocally $`H^{s - m}` at every covector. The covector
+{lean}`ξ` may be zero, as zero covectors are never characteristic. -/
 theorem exists_sectionPseudodifferentialDualCLM_of_notMem_sobolevWaveFrontSet
     [SigmaCompactSpace M] {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} {s : ℝ}
@@ -1292,13 +1332,14 @@ theorem exists_sectionPseudodifferentialDualCLM_of_notMem_sobolevWaveFrontSet
     exact subset_empty_iff.1
       (hWF ▸ sobolevWaveFrontSet_sectionPseudodifferentialDualCLM_subset hΛ s _)
 
-/-- **The `H^s` wave front set of a functional on bundle tests by elliptic test operators.** For
-every real `m`, a covector `ξ` at `x` lies outside the `H^s` wave front set of a real functional `T`
-on the bundle tests of `F` exactly when some classical pseudodifferential operator
-`Q : Γ(F) → Γ(F)` of order `m`, characteristic neither at `ξ` nor at `-ξ`, makes the transpose
-`T ∘ Q` microlocally `H^{s - m}` at every covector. This identifies the Fourier-decay definition of
-the `H^s` wave front set with the definition by elliptic test operators of any fixed order; for
-`m = s` the transpose `T ∘ Q` is microlocally `L²` at every covector. -/
+/-- *The $`H^s` wave front set of a functional on bundle tests by elliptic test operators.* For
+every real {lean}`m`, a covector {lean}`ξ` at {lean}`x` lies outside the $`H^s` wave front set of a
+real functional {lean}`T` on the bundle tests of {lean}`F` exactly when some classical
+pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(F)` of order {lean}`m`, characteristic
+neither at {lean}`ξ` nor at $`-\xi`, makes the transpose $`T \circ Q` microlocally $`H^{s - m}` at
+every covector. This identifies the Fourier-decay definition of the $`H^s` wave front set with the
+definition by elliptic test operators of any fixed order; for $`m = s` the transpose $`T \circ Q` is
+microlocally $`L^2` at every covector. -/
 theorem notMem_sobolevWaveFrontSet_iff_exists_sectionPseudodifferentialDualCLM
     [SigmaCompactSpace M] {T : BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] ℝ} {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} {s : ℝ} (m : ℝ) :

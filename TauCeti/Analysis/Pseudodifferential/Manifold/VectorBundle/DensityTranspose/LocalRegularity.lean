@@ -23,7 +23,7 @@ transpose, $`u \mapsto u \circ P^t` ({name}`ContinuousLinearMap.extendBundleDist
 extending its action on smooth sections
 ({name}`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`).
 
-This file reduces every invariant notion of local regularity of `P u`
+This file reduces every invariant notion of local regularity of $`P u`
 ({name}`Distribution.IsInvariantLocalRegularity`, read on bundles through
 {name}`TauCeti.BundleTest.IsLocallyAt`), such as being $`H^{s,p}` or $`B^s_{p,q}` near a point, to
 the same notion for a transpose $`T \mapsto T \circ Q`
@@ -32,8 +32,8 @@ operator $`Q : \Gamma(F) \to \Gamma(E)` of the same order, elliptic when $`P` is
 functional on the tests of $`E` with the regularity of $`u`
 ({forward}`TauCeti.BundleTest.exists_isLocallyAt_extendBundleDistributionCLM_iff`). Mapping and
 elliptic regularity theorems for the transpose action, such as
-`TauCeti.BundleTest.IsLocallyMemSobolevAt.sectionPseudodifferentialDualCLM`, thereby transfer to the
-action on distributional sections
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Microlocality")}`TauCeti.BundleTest.IsLocallyMemSobolevAt.sectionPseudodifferentialDualCLM`,
+thereby transfer to the action on distributional sections
 ({forward}`TauCeti.BundleTest.IsLocallyAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM`
 and {forward}`TauCeti.IsSectionClassicalElliptic.isLocallyAt_of_extendBundleDistributionCLM`).
 
@@ -80,13 +80,13 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
 
-/-- *Local regularity of `P u` through a transpose.* For a classical pseudodifferential operator
+/-- *Local regularity of $`P u` through a transpose.* For a classical pseudodifferential operator
 $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` there are a classical pseudodifferential operator
 $`Q : \Gamma(F) \to \Gamma(E)` of order {lean}`m`, elliptic when {lean}`P` is, and a continuous
 linear map $`e` from the distributional sections of {lean}`E` to the functionals on the tests of
-{lean}`E` such that, for every invariant notion of local regularity $`R` and every point $`x`, `e u`
-satisfies $`R` near $`x` exactly when $`u` does, and `P u` satisfies $`R` near $`x` exactly when the
-transpose $`e u \circ Q` does.
+{lean}`E` such that, for every invariant notion of local regularity $`R` and every point $`x`,
+$`e u` satisfies $`R` near $`x` exactly when $`u` does, and $`P u` satisfies $`R` near $`x` exactly
+when the transpose $`e u \circ Q` does.
 
 Mapping and regularity theorems for the transpose action
 {name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM` therefore hold for the action of
@@ -119,7 +119,7 @@ theorem exists_isLocallyAt_extendBundleDistributionCLM_iff
 invariant notions of local regularity such that, near {lean}`x`, the transpose
 $`T \mapsto T \circ Q` by every classical pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(E)`
 of order {lean}`m` sends {lean}`R` to {lean}`R'`. If a distributional section {lean}`u` of {lean}`E`
-satisfies {lean}`R` near {lean}`x`, then `P u` satisfies {lean}`R'` near {lean}`x`. -/
+satisfies {lean}`R` near {lean}`x`, then $`P u` satisfies {lean}`R'` near {lean}`x`. -/
 theorem IsLocallyAt.extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {R R' : (Ω : TopologicalSpace.Opens (CoordinateSpace n)) → 𝓓'(Ω, ℂ) → CoordinateSpace n → Prop}
@@ -159,7 +159,7 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
 and let {lean}`R` and {lean}`R'` be invariant notions of local regularity such that, near {lean}`x`,
 a functional $`T` satisfies {lean}`R` whenever its transpose $`T \circ Q` by an elliptic classical
 pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(E)` of order {lean}`m` satisfies {lean}`R'`.
-If `P u` satisfies {lean}`R'` near {lean}`x` for a distributional section {lean}`u` of {lean}`E`,
+If $`P u` satisfies {lean}`R'` near {lean}`x` for a distributional section {lean}`u` of {lean}`E`,
 then {lean}`u` satisfies {lean}`R` near {lean}`x`. -/
 theorem isLocallyAt_of_extendBundleDistributionCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)

@@ -16,119 +16,130 @@ import TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.GraphSpa
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Solvability
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The product `D_P ⊗ 1 + Γ ⊗ D_Q` of two elliptic operators
+# The product $`D_P \otimes 1 + \Gamma \otimes D_Q` of two elliptic operators
 
-Let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m > 0`
-between Hermitian bundles over a compact manifold `M`, with an elliptic formal adjoint `P'`, and
-`Q : Γ(E₂) → Γ(F₂)` one of order `m₂ > 0` over a compact manifold `N`, with an elliptic formal
-adjoint `Q'`. Their Hermitian dilations
+Let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+$`m > 0` between Hermitian bundles over a compact manifold $`M`, with an elliptic formal adjoint
+$`P'`, and $`Q : \Gamma(E_2) \to \Gamma(F_2)` one of order $`m_2 > 0` over a compact manifold $`N`,
+with an elliptic formal adjoint $`Q'`. Their Hermitian dilations
 
-`D_P = [[0, P'], [P, 0]]` on `L²(E) ⊕ L²(F)`, `D_Q = [[0, Q'], [Q, 0]]` on `L²(E₂) ⊕ L²(F₂)`
+$`D_P = [[0, P'], [P, 0]]` on $`L^2(E) \oplus L^2(F)`, $`D_Q = [[0, Q'], [Q, 0]]` on
+$`L^2(E_2) \oplus L^2(F_2)`
 
-(`LinearPMap.hermitianDilation` of the realizations `TauCeti.sectionChartSobolevRealization`) are
-self-adjoint with compact resolvent, so they have Hilbert bases of eigenvectors with real
-eigenvalues. Atiyah and Singer combine them, with the grading `Γ = 1 ⊕ -1` of `L²(E) ⊕ L²(F)`,
-into the self-adjoint operator
+({name}`LinearPMap.hermitianDilation` of the realizations
+{name}`TauCeti.sectionChartSobolevRealization`) are self-adjoint with compact resolvent, so they
+have Hilbert bases of eigenvectors with real eigenvalues. Atiyah and Singer combine them, with the
+grading $`\Gamma = 1 \oplus -1` of $`L^2(E) \oplus L^2(F)`, into the self-adjoint operator
 
-`D = D_P ⊗ 1 + Γ ⊗ D_Q`
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q`
 
-on the completed Hilbert tensor product `(L²(E) ⊕ L²(F)) ⊗̂ (L²(E₂) ⊕ L²(F₂))`
-(`HilbertBasis.gradedTensorSum`), whose square is `D_P² ⊗ 1 + 1 ⊗ D_Q²`
-(`HilbertBasis.gradedTensorSum_apply_gradedTensorSum`). It is built from the eigenbases, and does
-not depend on them (`HilbertBasis.gradedTensorSum_eq_gradedTensorSum`). This file identifies it
-with the operator of `P` and `Q` on smooth sections.
+on the completed Hilbert tensor product
+$`(L^2(E) \oplus L^2(F)) \widehat{\otimes} (L^2(E_2) \oplus L^2(F_2))`
+({name}`HilbertBasis.gradedTensorSum`), whose square is $`D_P^2 \otimes 1 + 1 \otimes D_Q^2`
+({name}`HilbertBasis.gradedTensorSum_apply_gradedTensorSum`). It is built from the eigenbases, and
+does not depend on them ({name}`HilbertBasis.gradedTensorSum_eq_gradedTensorSum`). This file
+identifies it with the operator of $`P` and $`Q` on smooth sections.
 
-* **Action on smooth sections.** For smooth sections `u₀` of `E`, `u₁` of `F`, `v₀` of `E₂` and
-  `v₁` of `F₂`, `D` sends `(u₀, u₁) ⊗ (v₀, v₁)` to
-  `(P' u₁, P u₀) ⊗ (v₀, v₁) + (u₀, -u₁) ⊗ (Q' v₁, Q v₀)`
-  (`TauCeti.coe_tmul_toLp_mem_graph_gradedTensorSum`).
-* **Smooth sections are a core.** `D` is the closure of its restriction to the finite sums of these
+* *Action on smooth sections.* For smooth sections $`u_0` of $`E`, $`u_1` of $`F`, $`v_0` of $`E_2`
+  and $`v_1` of $`F_2`, $`D` sends $`(u_0, u_1) \otimes (v_0, v_1)` to
+  $`(P' u_1, P u_0) \otimes (v_0, v_1) + (u_0, -u_1) \otimes (Q' v_1, Q v_0)`
+  ({forward}`TauCeti.coe_tmul_toLp_mem_graph_gradedTensorSum`).
+* *Smooth sections are a core.* $`D` is the closure of its restriction to the finite sums of these
   pure tensors of smooth sections
-  (`TauCeti.IsSectionClassicalElliptic.hasCore_gradedTensorSum_hermitianDilation`), since pairs of
-  smooth sections are cores of `D_P` and `D_Q`
-  (`TauCeti.IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization`).
-* **Compact resolvent.** `D` has compact resolvent
-  (`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_gradedTensorSum_hermitianDilation`).
-* **The graph domain.** The domain of `D` is the intersection of
-  `(H^m(M; E) ⊕ H^m(M; F)) ⊗̂ (L²(E₂) ⊕ L²(F₂))` and
-  `(L²(E) ⊕ L²(F)) ⊗̂ (H^{m₂}(N; E₂) ⊕ H^{m₂}(N; F₂))` inside the completed tensor product of the
-  `L²` spaces
-  (`TauCeti.IsSectionClassicalElliptic.mem_domain_gradedTensorSum_hermitianDilation_iff`).
-  Indeed the domain of `D` is the intersection of `G_P ⊗̂ (L²(E₂) ⊕ L²(F₂))` and
-  `(L²(E) ⊕ L²(F)) ⊗̂ G_Q` for the graph spaces `G_P` and `G_Q` of `D_P` and `D_Q`
-  (`HilbertBasis.mem_gradedTensorSum_domain_iff_mem_range_and_mem_range`), and these graph spaces
-  are isomorphic to the Sobolev spaces, compatibly with the inclusions in `L²`
-  (`exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization` in the
-  namespace `TauCeti.IsSectionClassicalElliptic`).
-  The graph norm of `D` is computed in the partial graph spaces by
-  `HilbertBasis.norm_sq_add_norm_sq_eq_two_mul_norm_sq_add_norm_gradedTensorSum_apply_sq`. For
-  operators of order `1` this intersection is expected to be the Sobolev space `H¹` of the
-  product, but its comparison with `H¹` on `M × N` is not made here.
-* **The product formula.** The kernel of `D` is finite-dimensional and invariant under the total
-  grading `Γ ⊗ Γ₂`, and its graded dimension is the product of the indices of `P` and `Q`:
+  ({forward}`TauCeti.IsSectionClassicalElliptic.hasCore_gradedTensorSum_hermitianDilation`), since
+  pairs of smooth sections are cores of $`D_P` and $`D_Q`
+  ({name}`TauCeti.IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization`).
+* *Compact resolvent.* $`D` has compact resolvent
+  ({forward}`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_gradedTensorSum_hermitianDilation`).
+* *The graph domain.* The domain of $`D` is the intersection of
+  $`(H^m(M; E) \oplus H^m(M; F)) \widehat{\otimes} (L^2(E_2) \oplus L^2(F_2))` and
+  $`(L^2(E) \oplus L^2(F)) \widehat{\otimes} (H^{m_2}(N; E_2) \oplus H^{m_2}(N; F_2))` inside the
+  completed tensor product of the $`L^2` spaces
+  ({forward}`TauCeti.IsSectionClassicalElliptic.mem_domain_gradedTensorSum_hermitianDilation_iff`).
+  Indeed the domain of $`D` is the intersection of
+  $`G_P \widehat{\otimes} (L^2(E_2) \oplus L^2(F_2))` and
+  $`(L^2(E) \oplus L^2(F)) \widehat{\otimes} G_Q` for the graph spaces $`G_P` and $`G_Q` of $`D_P`
+  and $`D_Q` ({name}`HilbertBasis.mem_gradedTensorSum_domain_iff_mem_range_and_mem_range`), and
+  these graph spaces are isomorphic to the Sobolev spaces, compatibly with the inclusions in $`L^2`
+  ({name (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization)}`exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). The graph norm of $`D` is computed
+  in the partial graph spaces by
+  {name}`HilbertBasis.norm_sq_add_norm_sq_eq_two_mul_norm_sq_add_norm_gradedTensorSum_apply_sq`. For
+  operators of order $`1` this intersection is expected to be the Sobolev space $`H^1` of the
+  product, but its comparison with $`H^1` on $`M \times N` is not made here.
+* *The product formula.* The kernel of $`D` is finite-dimensional and invariant under the total
+  grading $`\Gamma \otimes \Gamma_2`, and its graded dimension is the product of the indices of $`P`
+  and $`Q`:
 
-  `dim (ker D)₊ - dim (ker D)₋ = ind P · ind Q`
+  $`\dim (\ker D)_+ - \dim (\ker D)_- = \operatorname{ind} P \cdot \operatorname{ind} Q`
 
-  for the extensions `P : H^s(M; E) → H^{s - m}(M; F)` and `Q : H^{s₂}(N; E₂) → H^{s₂ - m₂}(N; F₂)`,
-  for all real `s` and `s₂`
-  (`TauCeti.IsSectionClassicalElliptic.finrank_ker_gradedTensorSum_inf_eigenspace_sub`). This is the
-  product formula of Atiyah and Singer, §9, for the kernel of `D`, whose even and odd parts are the
-  kernels of the even-to-odd block of `D` and of its adjoint.
-* **The even-to-odd block.** `D` is odd for `Γ ⊗ Γ₂`, so it restricts to the even-to-odd block
-  `D⁺ : dom D ∩ (L²(E ⊕ F) ⊗̂ L²(E₂ ⊕ F₂))₊ → (L²(E ⊕ F) ⊗̂ L²(E₂ ⊕ F₂))₋`, with the graph norm of
-  `D` on its source (`LinearPMap.evenToOddPart`). Since `D` is self-adjoint with compact resolvent,
-  `D⁺` is a Fredholm operator
-  (`TauCeti.IsSectionClassicalElliptic.isFredholm_evenToOddPart_gradedTensorSum_hermitianDilation`)
-  whose kernel and cokernel are the even and odd parts of `ker D`, so that
+  for the extensions $`P : H^s(M; E) \to H^{s - m}(M; F)` and
+  $`Q : H^{s_2}(N; E_2) \to H^{s_2 - m_2}(N; F_2)`, for all real $`s` and $`s_2`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_gradedTensorSum_inf_eigenspace_sub`).
+  This is the product formula of Atiyah and Singer, §9, for the kernel of $`D`, whose even and odd
+  parts are the kernels of the even-to-odd block of $`D` and of its adjoint.
+* *The even-to-odd block.* $`D` is odd for $`\Gamma \otimes \Gamma_2`, so it restricts to the
+  even-to-odd block
+  $`D^+ : \operatorname{dom} D \cap (L^2(E \oplus F) \widehat{\otimes} L^2(E_2 \oplus F_2))_+ \to (L^2(E \oplus F) \widehat{\otimes} L^2(E_2 \oplus F_2))_-`,
+  with the graph norm of $`D` on its source ({name}`LinearPMap.evenToOddPart`). Since $`D` is
+  self-adjoint with compact resolvent, $`D^+` is a Fredholm operator
+  ({forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_evenToOddPart_gradedTensorSum_hermitianDilation`)
+  whose kernel and cokernel are the even and odd parts of $`\ker D`, so that
 
-  `index D⁺ = ind P · ind Q`
+  $`\operatorname{index}(D^+) = \operatorname{ind}(P) \cdot \operatorname{ind}(Q)`
 
-  (`TauCeti.IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitianDilation`).
+  ({forward}`TauCeti.IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitianDilation`).
 
-* **On the sections of the external tensor products.** The Hilbert tensor product of the two
-  direct sums splits into the four completed tensor products of the summands, each of which
-  `TauCeti.LpSection.completedTensorProdEquiv` identifies with the `L²` sections of an external
-  tensor product `E ⊠ E₂`, `F ⊠ F₂`, `F ⊠ E₂` or `E ⊠ F₂` over `M × N`. Read there, the even-to-odd
-  block of `D` is an operator
-  `K : L²(E ⊠ E₂) ⊕ L²(F ⊠ F₂) → L²(F ⊠ E₂) ⊕ L²(E ⊠ F₂)`
-  (`HilbertBasis.lpSectionExternalProductBlock`) which sends `(u₀ ⊠ v₀, u₁ ⊠ v₁)`, for smooth
-  sections, to `(P u₀ ⊠ v₀ - u₁ ⊠ Q' v₁, u₀ ⊠ Q v₀ + P' u₁ ⊠ v₁)`
-  (`TauCeti.prodTmul_toLp_mem_graph_lpSectionExternalProductBlock`), and
+* *On the sections of the external tensor products.* The Hilbert tensor product of the two direct
+  sums splits into the four completed tensor products of the summands, each of which
+  {name}`TauCeti.LpSection.completedTensorProdEquiv` identifies with the $`L^2` sections of an
+  external tensor product $`E \boxtimes E_2`, $`F \boxtimes F_2`, $`F \boxtimes E_2` or
+  $`E \boxtimes F_2` over $`M \times N`. Read there, the even-to-odd block of $`D` is an operator
+  $`K : L^2(E \boxtimes E_2) \oplus L^2(F \boxtimes F_2) \to L^2(F \boxtimes E_2) \oplus L^2(E \boxtimes F_2)`
+  ({name}`HilbertBasis.lpSectionExternalProductBlock`) which sends
+  $`(u_0 \boxtimes v_0, u_1 \boxtimes v_1)`, for smooth sections, to
+  $`(P u_0 \boxtimes v_0 - u_1 \boxtimes Q' v_1, u_0 \boxtimes Q v_0 + P' u_1 \boxtimes v_1)`
+  ({forward}`TauCeti.prodTmul_toLp_mem_graph_lpSectionExternalProductBlock`), and
 
-  `dim ker K - dim ker K† = ind P · ind Q`
+  $`\dim \ker K - \dim \ker K^\dagger = \operatorname{ind} P \cdot \operatorname{ind} Q`
 
-  (`TauCeti.IsSectionClassicalElliptic.finrank_ker_lpSectionExternalProductBlock_sub`).
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_lpSectionExternalProductBlock_sub`).
 
 ## Main results
 
-* `TauCeti.coe_tmul_toLp_mem_graph_gradedTensorSum`: `D` on pure tensors of smooth sections.
-* `TauCeti.IsSectionClassicalElliptic.hasCore_gradedTensorSum_hermitianDilation`: pure tensors of
-  smooth sections span a core of `D`.
-* `TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_gradedTensorSum_hermitianDilation`: `D`
-  has compact resolvent.
-* `TauCeti.IsSectionClassicalElliptic.mem_domain_gradedTensorSum_hermitianDilation_iff`: the
-  domain of `D` is the intersection of the two amplified Sobolev spaces.
-* `TauCeti.IsSectionClassicalElliptic.finrank_ker_gradedTensorSum_inf_eigenspace_sub`: the graded
-  dimension of `ker D` is `ind P · ind Q`.
-* `TauCeti.IsSectionClassicalElliptic.isFredholm_graphSnd_gradedTensorSum_hermitianDilation`: `D`
-  is Fredholm on its graph space.
-* `TauCeti.IsSectionClassicalElliptic.isFredholm_evenToOddPart_gradedTensorSum_hermitianDilation`:
-  the even-to-odd block `D⁺` of `D` is Fredholm.
-* `TauCeti.IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitianDilation`: its
-  index is `ind P · ind Q`.
-* `TauCeti.prodTmul_toLp_mem_graph_lpSectionExternalProductBlock`: the even-to-odd block on the
-  `L²` sections of the external tensor products, on pointwise tensors of smooth sections.
-* `TauCeti.IsSectionClassicalElliptic.finrank_ker_lpSectionExternalProductBlock_sub`: its kernel
-  and the kernel of its adjoint differ in dimension by `ind P · ind Q`.
+* {forward}`TauCeti.coe_tmul_toLp_mem_graph_gradedTensorSum`: $`D` on pure tensors of smooth
+  sections.
+* {forward}`TauCeti.IsSectionClassicalElliptic.hasCore_gradedTensorSum_hermitianDilation`: pure
+  tensors of smooth sections span a core of $`D`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_gradedTensorSum_hermitianDilation`:
+  $`D` has compact resolvent.
+* {forward}`TauCeti.IsSectionClassicalElliptic.mem_domain_gradedTensorSum_hermitianDilation_iff`:
+  the domain of $`D` is the intersection of the two amplified Sobolev spaces.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_gradedTensorSum_inf_eigenspace_sub`: the
+  graded dimension of $`\ker D` is $`\operatorname{ind}(P) \cdot \operatorname{ind}(Q)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_graphSnd_gradedTensorSum_hermitianDilation`:
+  $`D` is Fredholm on its graph space.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_evenToOddPart_gradedTensorSum_hermitianDilation`:
+  the even-to-odd block $`D^+` of $`D` is Fredholm.
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitianDilation`:
+  its index is $`\operatorname{ind}(P) \cdot \operatorname{ind}(Q)`.
+* {forward}`TauCeti.prodTmul_toLp_mem_graph_lpSectionExternalProductBlock`: the even-to-odd block on
+  the $`L^2` sections of the external tensor products, on pointwise tensors of smooth sections.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_lpSectionExternalProductBlock_sub`: its
+  kernel and the kernel of its adjoint differ in dimension by
+  $`\operatorname{ind}(P) \cdot \operatorname{ind}(Q)`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  §9, pp. 526–530 (the product `D_P ⊗ 1 + Γ ⊗ D_Q` of two elliptic operators and the
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530 (the product $`D_P \otimes 1 + \Gamma \otimes D_Q` of two elliptic operators and the
   multiplicativity of the index).
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, Academic
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, Academic
   Press, 1980, §VIII.10 (tensor products of unbounded operators).
 -/
 
@@ -226,12 +237,14 @@ variable {ιv ιw : Type*}
 
 include hv hw
 
-/-- **`D_P ⊗ 1 + Γ ⊗ D_Q` on smooth sections.** Let `P'` and `Q'` be classical formal adjoints of
-the classical pseudodifferential operators `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)`, of the same
-orders. For smooth sections `u₀` of `E`, `u₁` of `F`, `v₀` of `E₂` and `v₁` of `F₂`, the graded
-tensor sum `D = D_P ⊗ 1 + Γ ⊗ D_Q` of the Hermitian dilations of their realizations sends
-`(u₀, u₁) ⊗ (v₀, v₁)` to `(P' u₁, P u₀) ⊗ (v₀, v₁) + (u₀, -u₁) ⊗ (Q' v₁, Q v₀)`, for any
-eigenbases of `D_P` and `D_Q`. -/
+/-- *$`D_P \otimes 1 + \Gamma \otimes D_Q` on smooth sections.* Let {lean}`P'` and {lean}`Q'` be
+classical formal adjoints of the classical pseudodifferential operators
+$`P : \Gamma(E) \to \Gamma(F)` and $`Q : \Gamma(E_2) \to \Gamma(F_2)`, of the same orders. For
+smooth sections {lean}`u₀` of {lean}`E`, {lean}`u₁` of {lean}`F`, {lean}`v₀` of {lean}`E₂` and
+{lean}`v₁` of {lean}`F₂`, the graded tensor sum $`D = D_P \otimes 1 + \Gamma \otimes D_Q` of the
+Hermitian dilations of their realizations sends $`(u_0, u_1) \otimes (v_0, v_1)` to
+$`(P' u_1, P u_0) \otimes (v_0, v_1) + (u_0, -u_1) \otimes (Q' v_1, Q v_0)`, for any eigenbases of
+$`D_P` and $`D_Q`. -/
 theorem coe_tmul_toLp_mem_graph_gradedTensorSum
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -287,10 +300,12 @@ theorem coe_tmul_toLp_mem_graph_gradedTensorSum
   simpa only [ContinuousLinearMap.withLpProdMap_apply, ContinuousLinearMap.id_apply,
     neg_apply, WithLp.toLp_fst, WithLp.toLp_snd] using h
 
-/-- **Compact resolvent of `D_P ⊗ 1 + Γ ⊗ D_Q`.** Let `E` and `E₂` carry smooth Hermitian metrics,
-and let `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)` be elliptic classical pseudodifferential operators
-of positive orders with elliptic classical formal adjoints `P'` and `Q'`. The graded tensor sum
-`D = D_P ⊗ 1 + Γ ⊗ D_Q` of the Hermitian dilations of their realizations has compact resolvent. -/
+/-- *Compact resolvent of $`D_P \otimes 1 + \Gamma \otimes D_Q`.* Let {lean}`E` and {lean}`E₂` carry
+smooth Hermitian metrics, and let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators of positive
+orders with elliptic classical formal adjoints {lean}`P'` and {lean}`Q'`. The graded tensor sum
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q` of the Hermitian dilations of their realizations has
+compact resolvent. -/
 theorem IsSectionClassicalElliptic.hasCompactResolvent_gradedTensorSum_hermitianDilation
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -322,12 +337,13 @@ theorem IsSectionClassicalElliptic.hasCompactResolvent_gradedTensorSum_hermitian
   · exact hT ▸ hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization hν he₂ ψ₂ t₂ ρ₂
       hρ₂ b₂ hψ₂ hρψ₂ he₂' φ₂ t₂' χ₂ hχ₂ b₂' hφ₂ hχφ₂ hE₂ hQ hQe hQ' hQ'e hQQ' hm₂₀
 
-/-- **Smooth sections are a core of `D_P ⊗ 1 + Γ ⊗ D_Q`.** Let `E` and `E₂` carry smooth Hermitian
-metrics, and let `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)` be elliptic classical
-pseudodifferential operators with elliptic classical formal adjoints `P'` and `Q'`. The graded
-tensor sum `D = D_P ⊗ 1 + Γ ⊗ D_Q` of the Hermitian dilations of their realizations is the closure
-of its restriction to the span of the pure tensors `(u₀, u₁) ⊗ (v₀, v₁)` of pairs of classes of
-smooth sections. -/
+/-- *Smooth sections are a core of $`D_P \otimes 1 + \Gamma \otimes D_Q`.* Let {lean}`E` and
+{lean}`E₂` carry smooth Hermitian metrics, and let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators with elliptic
+classical formal adjoints {lean}`P'` and {lean}`Q'`. The graded tensor sum
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q` of the Hermitian dilations of their realizations is the
+closure of its restriction to the span of the pure tensors $`(u_0, u_1) \otimes (v_0, v_1)` of pairs
+of classes of smooth sections. -/
 theorem IsSectionClassicalElliptic.hasCore_gradedTensorSum_hermitianDilation
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -372,14 +388,17 @@ theorem IsSectionClassicalElliptic.hasCore_gradedTensorSum_hermitianDilation
     (hQe.hasCore_hermitianDilation_sectionChartSobolevRealization hν he₂ ψ₂ t₂ ρ₂ hρ₂ b₂ hψ₂ hρψ₂
       he₂' φ₂ t₂' χ₂ hχ₂ b₂' hφ₂ hχφ₂ hm₂ hE₂ hQ hQ' hQ'e hQQ')
 
-/-- **The graph domain of `D_P ⊗ 1 + Γ ⊗ D_Q`.** Let `E` and `E₂` carry smooth Hermitian metrics,
-and let `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)` be elliptic classical pseudodifferential operators
-of orders `m` and `m₂` with elliptic classical formal adjoints `P'` and `Q'`. A vector `u` of
-`(L²(E) ⊕ L²(F)) ⊗̂ (L²(E₂) ⊕ L²(F₂))` lies in the domain of the graded tensor sum
-`D = D_P ⊗ 1 + Γ ⊗ D_Q` of the Hermitian dilations of their realizations if and only if it lies both
-in `(H^m(M; E) ⊕ H^m(M; F)) ⊗̂ (L²(E₂) ⊕ L²(F₂))` and in
-`(L²(E) ⊕ L²(F)) ⊗̂ (H^{m₂}(N; E₂) ⊕ H^{m₂}(N; F₂))`, embedded by the amplifications of the
-inclusions of the Sobolev spaces in `L²`. This holds for every operator `Γ`. -/
+/-- *The graph domain of $`D_P \otimes 1 + \Gamma \otimes D_Q`.* Let {lean}`E` and {lean}`E₂` carry
+smooth Hermitian metrics, and let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators of orders
+{lean}`m` and {lean}`m₂` with elliptic classical formal adjoints {lean}`P'` and {lean}`Q'`. A vector
+{lean}`u` of $`(L^2(E) \oplus L^2(F)) \widehat{\otimes} (L^2(E_2) \oplus L^2(F_2))` lies in the
+domain of the graded tensor sum $`D = D_P \otimes 1 + \Gamma \otimes D_Q` of the Hermitian dilations
+of their realizations if and only if it lies both in
+$`(H^m(M; E) \oplus H^m(M; F)) \widehat{\otimes} (L^2(E_2) \oplus L^2(F_2))` and in
+$`(L^2(E) \oplus L^2(F)) \widehat{\otimes} (H^{m_2}(N; E_2) \oplus H^{m_2}(N; F_2))`, embedded by
+the amplifications of the inclusions of the Sobolev spaces in $`L^2`. This holds for every operator
+{lean}`Γ`. -/
 theorem IsSectionClassicalElliptic.mem_domain_gradedTensorSum_hermitianDilation_iff
     (Γ : WithLp 2 (LpSection ℂ V E 2 μ × LpSection ℂ W F 2 μ) →L[ℂ]
       WithLp 2 (LpSection ℂ V E 2 μ × LpSection ℂ W F 2 μ))
@@ -429,15 +448,18 @@ theorem IsSectionClassicalElliptic.mem_domain_gradedTensorSum_hermitianDilation_
       (sectionChartSobolevSpace he₂ ψ₂ t₂ ρ₂ hρ₂ b₂ m₂ ×
         sectionChartSobolevSpace he₂' φ₂ t₂' χ₂ hχ₂ b₂' m₂)) _ _ T]
 
-/-- **The product formula for `D_P ⊗ 1 + Γ ⊗ D_Q`.** Let `E`, `F`, `E₂` and `F₂` carry smooth
-Hermitian metrics, and let `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)` be elliptic classical
-pseudodifferential operators of positive orders `m` and `m₂` with elliptic classical formal
-adjoints `P'` and `Q'`. The kernel of the graded tensor sum `D = D_P ⊗ 1 + Γ ⊗ D_Q` of the Hermitian
-dilations of their realizations has graded dimension `ind P · ind Q`: for all real `s` and `s₂`,
+/-- *The product formula for $`D_P \otimes 1 + \Gamma \otimes D_Q`.* Let {lean}`E`, {lean}`F`,
+{lean}`E₂` and {lean}`F₂` carry smooth Hermitian metrics, and let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators of positive
+orders {lean}`m` and {lean}`m₂` with elliptic classical formal adjoints {lean}`P'` and {lean}`Q'`.
+The kernel of the graded tensor sum $`D = D_P \otimes 1 + \Gamma \otimes D_Q` of the Hermitian
+dilations of their realizations has graded dimension
+$`\operatorname{ind}(P) \cdot \operatorname{ind}(Q)`: for all real {lean}`s` and {lean}`s₂`,
 
-`dim (ker D)₊ - dim (ker D)₋ = ind (P : H^s → H^{s - m}) · ind (Q : H^{s₂} → H^{s₂ - m₂})`,
+$`\dim (\ker D)_+ - \dim (\ker D)_- = \operatorname{ind} (P : H^s \to H^{s - m}) \cdot \operatorname{ind} (Q : H^{s_2} \to H^{s_2 - m_2})`,
 
-for the `±1`-eigenspaces of the total grading `Γ ⊗ Γ₂`, `Γ = 1 ⊕ -1` and `Γ₂ = 1 ⊕ -1`. -/
+for the $`\pm1`-eigenspaces of the total grading $`\Gamma \otimes \Gamma_2`, $`\Gamma = 1 \oplus -1`
+and $`\Gamma_2 = 1 \oplus -1`. -/
 theorem IsSectionClassicalElliptic.finrank_ker_gradedTensorSum_inf_eigenspace_sub
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -510,12 +532,13 @@ theorem IsSectionClassicalElliptic.finrank_ker_gradedTensorSum_inf_eigenspace_su
     hQe.index_sectionChartSobolevExtension_eq_finrank_sub_finrank hν hE₂ hF₂ hQ hQQ' hψ₂ hρψ₂ hφ₂
       hχφ₂ s₂]
 
-/-- **`D_P ⊗ 1 + Γ ⊗ D_Q` is Fredholm on its graph space.** Let `E` and `E₂` carry smooth Hermitian
-metrics, and let `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)` be elliptic classical
-pseudodifferential operators of positive orders with elliptic classical formal adjoints `P'` and
-`Q'`. The graded tensor sum `D = D_P ⊗ 1 + Γ ⊗ D_Q` of the Hermitian dilations of their
-realizations, as a bounded operator from its graph space to the Hilbert tensor product, is
-Fredholm, since `D` is self-adjoint with compact resolvent. -/
+/-- *$`D_P \otimes 1 + \Gamma \otimes D_Q` is Fredholm on its graph space.* Let {lean}`E` and
+{lean}`E₂` carry smooth Hermitian metrics, and let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators of positive
+orders with elliptic classical formal adjoints {lean}`P'` and {lean}`Q'`. The graded tensor sum
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q` of the Hermitian dilations of their realizations, as a
+bounded operator from its graph space to the Hilbert tensor product, is Fredholm, since $`D` is
+self-adjoint with compact resolvent. -/
 theorem IsSectionClassicalElliptic.isFredholm_graphSnd_gradedTensorSum_hermitianDilation
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -540,13 +563,15 @@ theorem IsSectionClassicalElliptic.isFredholm_graphSnd_gradedTensorSum_hermitian
     (hPe.hasCompactResolvent_gradedTensorSum_hermitianDilation hv hw hE hP hP' hP'e hPP' hm₀ hE₂
       hQ hQe hQ' hQ'e hQQ' hm₂₀)
 
-/-- **The even-to-odd block of `D_P ⊗ 1 + Γ ⊗ D_Q` is Fredholm.** Let `E` and `E₂` carry smooth
-Hermitian metrics, and let `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)` be elliptic classical
-pseudodifferential operators of positive orders with elliptic classical formal adjoints `P'` and
-`Q'`. The graded tensor sum `D = D_P ⊗ 1 + Γ ⊗ D_Q` of the Hermitian dilations of their
-realizations is odd for the total grading `Γ ⊗ Γ₂`, `Γ = 1 ⊕ -1` and `Γ₂ = 1 ⊕ -1`, and its
-even-to-odd block `D⁺ : dom D ∩ (L²(E ⊕ F) ⊗̂ L²(E₂ ⊕ F₂))₊ → (L²(E ⊕ F) ⊗̂ L²(E₂ ⊕ F₂))₋`, with
-the graph norm on its source, is a Fredholm operator. -/
+/-- *The even-to-odd block of $`D_P \otimes 1 + \Gamma \otimes D_Q` is Fredholm.* Let {lean}`E` and
+{lean}`E₂` carry smooth Hermitian metrics, and let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators of positive
+orders with elliptic classical formal adjoints {lean}`P'` and {lean}`Q'`. The graded tensor sum
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q` of the Hermitian dilations of their realizations is odd
+for the total grading $`\Gamma \otimes \Gamma_2`, $`\Gamma = 1 \oplus -1` and
+$`\Gamma_2 = 1 \oplus -1`, and its even-to-odd block
+$`D^+ : \operatorname{dom} D \cap (L^2(E \oplus F) \widehat{\otimes} L^2(E_2 \oplus F_2))_+ \to (L^2(E \oplus F) \widehat{\otimes} L^2(E_2 \oplus F_2))_-`,
+with the graph norm on its source, is a Fredholm operator. -/
 theorem IsSectionClassicalElliptic.isFredholm_evenToOddPart_gradedTensorSum_hermitianDilation
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -575,18 +600,21 @@ theorem IsSectionClassicalElliptic.isFredholm_evenToOddPart_gradedTensorSum_herm
     (hPe.isFredholm_graphSnd_gradedTensorSum_hermitianDilation hv hw hE hP hP' hP'e hPP' hm₀ hE₂ hQ
       hQe hQ' hQ'e hQQ' hm₂₀)
 
-/-- **The index of the even-to-odd block of `D_P ⊗ 1 + Γ ⊗ D_Q` is `ind P · ind Q`.** Let `E`,
-`F`, `E₂` and `F₂` carry smooth Hermitian metrics, and let `P : Γ(E) → Γ(F)` and
-`Q : Γ(E₂) → Γ(F₂)` be elliptic classical pseudodifferential operators of positive orders `m` and
-`m₂` with elliptic classical formal adjoints `P'` and `Q'`. The even-to-odd block `D⁺` of the
-graded tensor sum `D = D_P ⊗ 1 + Γ ⊗ D_Q` of the Hermitian dilations of their realizations, for
-the total grading `Γ ⊗ Γ₂`, `Γ = 1 ⊕ -1` and `Γ₂ = 1 ⊕ -1`, has index, for all real `s` and `s₂`,
+/-- *The index of the even-to-odd block of $`D_P \otimes 1 + \Gamma \otimes D_Q` is
+$`\operatorname{ind}(P) \cdot \operatorname{ind}(Q)`.* Let {lean}`E`, {lean}`F`, {lean}`E₂` and
+{lean}`F₂` carry smooth Hermitian metrics, and let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators of positive
+orders {lean}`m` and {lean}`m₂` with elliptic classical formal adjoints {lean}`P'` and {lean}`Q'`.
+The even-to-odd block $`D^+` of the graded tensor sum $`D = D_P \otimes 1 + \Gamma \otimes D_Q` of
+the Hermitian dilations of their realizations, for the total grading $`\Gamma \otimes \Gamma_2`,
+$`\Gamma = 1 \oplus -1` and $`\Gamma_2 = 1 \oplus -1`, has index, for all real {lean}`s` and
+{lean}`s₂`,
 
-`index D⁺ = ind (P : H^s → H^{s - m}) · ind (Q : H^{s₂} → H^{s₂ - m₂})`.
+$`\operatorname{index}(D^+) = \operatorname{ind}(P : H^s \to H^{s - m}) \cdot \operatorname{ind}(Q : H^{s_2} \to H^{s_2 - m_2})`.
 
-This is the multiplicativity of the index of Atiyah and Singer, §9, for the Fredholm operator `D⁺`
-(`TauCeti.IsSectionClassicalElliptic.isFredholm_evenToOddPart_gradedTensorSum_hermitianDilation`)
-on the graph space of `D`. -/
+This is the multiplicativity of the index of Atiyah and Singer, §9, for the Fredholm operator $`D^+`
+({name}`TauCeti.IsSectionClassicalElliptic.isFredholm_evenToOddPart_gradedTensorSum_hermitianDilation`)
+on the graph space of $`D`. -/
 theorem IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitianDilation
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -638,14 +666,18 @@ theorem IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitian
   exact hPe.finrank_ker_gradedTensorSum_inf_eigenspace_sub hv hw hE hF hP hP' hP'e hPP' hm₀ hE₂
     hF₂ hQ hQe hQ' hQ'e hQQ' hm₂₀ s s₂
 
-/-- **The external product block on smooth sections.** Let `P'` and `Q'` be classical formal
-adjoints of the classical pseudodifferential operators `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)`, of
-the same orders. For smooth sections `u₀` of `E`, `u₁` of `F`, `v₀` of `E₂` and `v₁` of `F₂`, the
-even-to-odd block `K : L²(E ⊠ E₂) ⊕ L²(F ⊠ F₂) → L²(F ⊠ E₂) ⊕ L²(E ⊠ F₂)` of
-`D = D_P ⊗ 1 + Γ ⊗ D_Q`, read on the `L²` sections of the external tensor products over `M × N`,
-sends the pair of pointwise tensors `(u₀ ⊠ v₀, u₁ ⊠ v₁)` to
-`(P u₀ ⊠ v₀ - u₁ ⊠ Q' v₁, u₀ ⊠ Q v₀ + P' u₁ ⊠ v₁)`, for any eigenbases of `D_P` and `D_Q`: it is the
-Atiyah–Singer block `[[P ⊗ 1, -(1 ⊗ Q')], [1 ⊗ Q, P' ⊗ 1]]`. -/
+/-- *The external product block on smooth sections.* Let {lean}`P'` and {lean}`Q'` be classical
+formal adjoints of the classical pseudodifferential operators $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)`, of the same orders. For smooth sections {lean}`u₀` of {lean}`E`,
+{lean}`u₁` of {lean}`F`, {lean}`v₀` of {lean}`E₂` and {lean}`v₁` of {lean}`F₂`, the even-to-odd
+block
+$`K : L^2(E \boxtimes E_2) \oplus L^2(F \boxtimes F_2) \to L^2(F \boxtimes E_2) \oplus L^2(E \boxtimes F_2)`
+of $`D = D_P \otimes 1 + \Gamma \otimes D_Q`, read on the $`L^2` sections of the external tensor
+products over $`M \times N`, sends the pair of pointwise tensors
+$`(u_0 \boxtimes v_0, u_1 \boxtimes v_1)` to
+$`(P u_0 \boxtimes v_0 - u_1 \boxtimes Q' v_1, u_0 \boxtimes Q v_0 + P' u_1 \boxtimes v_1)`, for any
+eigenbases of $`D_P` and $`D_Q`: it is the Atiyah–Singer block
+$`[[P \otimes 1, -(1 \otimes Q')], [1 \otimes Q, P' \otimes 1]]`. -/
 theorem prodTmul_toLp_mem_graph_lpSectionExternalProductBlock
     [∀ x, FiniteDimensional ℂ (E x)] [∀ x, FiniteDimensional ℂ (F x)]
     [∀ y, FiniteDimensional ℂ (E₂ y)] [∀ y, FiniteDimensional ℂ (F₂ y)]
@@ -699,17 +731,20 @@ theorem prodTmul_toLp_mem_graph_lpSectionExternalProductBlock
     sectionChartSobolevRealization_toLp hν he₂ ψ₂ t₂ ρ₂ hρ₂ b₂ hψ₂ hρψ₂ he₂' φ₂ t₂' χ₂ hχ₂ b₂'
       hφ₂ hχφ₂ Q hm₂ hQ v₀, ← hx', ← hy'] at h
 
-/-- **The index of the external product block on `L²` sections is `ind P · ind Q`.** Let `E`, `F`,
-`E₂` and `F₂` carry smooth Hermitian metrics, and let `P : Γ(E) → Γ(F)` and `Q : Γ(E₂) → Γ(F₂)` be
-elliptic classical pseudodifferential operators of positive orders `m` and `m₂` with elliptic
-classical formal adjoints `P'` and `Q'`. The even-to-odd block
-`K : L²(E ⊠ E₂) ⊕ L²(F ⊠ F₂) → L²(F ⊠ E₂) ⊕ L²(E ⊠ F₂)` of `D = D_P ⊗ 1 + Γ ⊗ D_Q`, read on the `L²`
-sections of the external tensor products over `M × N`, satisfies, for all real `s` and `s₂`,
+/-- *The index of the external product block on $`L^2` sections is
+$`\operatorname{ind}(P) \cdot \operatorname{ind}(Q)`.* Let {lean}`E`, {lean}`F`, {lean}`E₂` and
+{lean}`F₂` carry smooth Hermitian metrics, and let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators of positive
+orders {lean}`m` and {lean}`m₂` with elliptic classical formal adjoints {lean}`P'` and {lean}`Q'`.
+The even-to-odd block
+$`K : L^2(E \boxtimes E_2) \oplus L^2(F \boxtimes F_2) \to L^2(F \boxtimes E_2) \oplus L^2(E \boxtimes F_2)`
+of $`D = D_P \otimes 1 + \Gamma \otimes D_Q`, read on the $`L^2` sections of the external tensor
+products over $`M \times N`, satisfies, for all real {lean}`s` and {lean}`s₂`,
 
-`dim ker K - dim ker K† = ind (P : H^s → H^{s - m}) · ind (Q : H^{s₂} → H^{s₂ - m₂})`.
+$`\dim \ker K - \dim \ker K^\dagger = \operatorname{ind} (P : H^s \to H^{s - m}) \cdot \operatorname{ind} (Q : H^{s_2} \to H^{s_2 - m_2})`.
 
-This is the multiplicativity of the index of Atiyah and Singer, §9, for the external product of `P`
-and `Q` acting on the sections of the external tensor products. -/
+This is the multiplicativity of the index of Atiyah and Singer, §9, for the external product of
+{lean}`P` and {lean}`Q` acting on the sections of the external tensor products. -/
 theorem IsSectionClassicalElliptic.finrank_ker_lpSectionExternalProductBlock_sub
     [∀ x, FiniteDimensional ℂ (E x)] [∀ x, FiniteDimensional ℂ (F x)]
     [∀ y, FiniteDimensional ℂ (E₂ y)] [∀ y, FiniteDimensional ℂ (F₂ y)]

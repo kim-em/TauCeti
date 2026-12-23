@@ -8,53 +8,61 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.Sobolev.DifferentialOperator
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.NegativePower
 import TauCeti.Analysis.Pseudodifferential.Composition.Division
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# From the negative power `A^{-σ}` to `A^{-(σ + 1)}` on a vector bundle
+# From the negative power $`A^{-\sigma}` to $`A^{-(\sigma + 1)}` on a vector bundle
 
-Let `V` be a real vector bundle over a compact manifold `M` modelled on `ℝⁿ`, with a smooth
-Riemannian metric `g`, and let `P : Γ(V) → Γ(V)` be a real differential operator of order at most
-`2`, such as an operator of Laplace type `1 + ∇*∇`, acting on the sections of the complexification
-`ℂ ⊗ V` by complexification. Give the fibres of `ℂ ⊗ V` the Hermitian metric of the
-complexification of `g`, let `μ` be a finite measure on `M` with a smooth positive density, and let
-`A` be the realization of `P` in `L²(ℂ ⊗ V, μ)` with domain `H²(M; ℂ ⊗ V)`
-(`TauCeti.sectionChartSobolevRealization`), self-adjoint, strictly positive and with compact
-resolvent. Balakrishnan's formula describes the negative powers `A^{-σ}` for `0 < σ < 1` as chart
-quantizations of Seeley's symbols, modulo operators gaining any number of orders (in the namespace
-`TauCeti`, `exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`).
-This file passes from `A^{-σ}` to `A^{-(σ + 1)} = A^{-1} A^{-σ}` without a new contour integral: it
-is the bundle form of
-`TauCeti.exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub`.
+Let $`V` be a real vector bundle over a compact manifold $`M` modelled on $`\mathbb{R}^n`, with a
+smooth Riemannian metric $`g`, and let $`P : \Gamma(V) \to \Gamma(V)` be a real differential
+operator of order at most $`2`, such as an operator of Laplace type $`1 + \nabla\cdot\nabla`, acting
+on the sections of the complexification $`\mathbb{C} \otimes V` by complexification. Give the fibres
+of $`\mathbb{C} \otimes V` the Hermitian metric of the complexification of $`g`, let $`\mu` be a
+finite measure on $`M` with a smooth positive density, and let $`A` be the realization of $`P` in
+$`L^2(\mathbb{C} \otimes V, \mu)` with domain $`H^2(M; \mathbb{C} \otimes V)`
+({name}`TauCeti.sectionChartSobolevRealization`), self-adjoint, strictly positive and with compact
+resolvent. Balakrishnan's formula describes the negative powers $`A^{-\sigma}` for $`0 < \sigma < 1`
+as chart quantizations of Seeley's symbols, modulo operators gaining any number of orders (in the
+namespace TauCeti,
+{name (full := TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub)}`exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`).
+This file passes from $`A^{-\sigma}` to $`A^{-(\sigma + 1)} = A^{-1} A^{-\sigma}` without a new
+contour integral: it is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.HigherNegativePower")}`TauCeti.exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub`.
 
-**The step.** This needs only that `P` is elliptic of order `2`. Suppose that
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S` for classical matrix symbols `cᵢ` of order `a ≤ 0` vanishing at the
-positions outside closed sets `Kᵢ`, with `S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)` for every `s`. Let
-`p'ᵢ` be the symbols of `P` in the charts near the supports of cutoffs `ψᵢ` with `ψᵢ = 1` on `Kᵢ`,
-with elliptic principal symbols. In each chart, dividing `cᵢ` by `p'ᵢ`
-(`TauCeti.ClassicalSymbol.exists_coefficient_ofDifferentialSymbol_sharp_eq_add`) gives classical
-symbols `c'ᵢ` of order `a - 2`, vanishing outside the support of `ψᵢ`, with principal symbol
-`σ(p'ᵢ)⁻¹ σ(cᵢ)`, such that `p'ᵢ # c'ᵢ = cᵢ + dᵢ` with `dᵢ` of any order. Since
-`P ∘ ∑ᵢ θᵢ Op(c'ᵢ) φᵢ = ∑ᵢ θᵢ Op(p'ᵢ # c'ᵢ) φᵢ`
-(`TauCeti.sectionChartSobolevExtension_comp_sectionChartSobolevQuantization`), the operator
-`T = ∑ᵢ θᵢ Op(c'ᵢ) φᵢ` satisfies `A T = A^{-σ} + R` with `R` mapping `L²(ℂ ⊗ V, μ)` into every
-`H^{2 s}(M; ℂ ⊗ V)`. Applying the Green operator `A^{-1}`, which gains two orders
-(in the namespace `TauCeti.IsSectionClassicalElliptic`,
-`exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow`), gives
-`A^{-(σ + 1)} = T - A^{-1} R`, again of the same form (in the namespace `TauCeti`,
-`exists_negPow_add_one_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`).
+*The step.* This needs only that $`P` is elliptic of order $`2`. Suppose that
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S` for classical matrix symbols
+$`c_i` of order $`a \le 0` vanishing at the positions outside closed sets $`K_i`, with
+$`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)` for every $`s`. Let
+$`p'_i` be the symbols of $`P` in the charts near the supports of cutoffs $`\psi_i` with
+$`\psi_i = 1` on $`K_i`, with elliptic principal symbols. In each chart, dividing $`c_i` by $`p'_i`
+({name}`TauCeti.ClassicalSymbol.exists_coefficient_ofDifferentialSymbol_sharp_eq_add`) gives
+classical symbols $`c'_i` of order $`a - 2`, vanishing outside the support of $`\psi_i`, with
+principal symbol $`\sigma(p'_i)^{-1} \sigma(c_i)`, such that $`p'_i \# c'_i = c_i + d_i` with $`d_i`
+of any order. Since
+$`P \circ \sum_i \theta_i \operatorname{Op}(c'_i) \varphi_i = \sum_i \theta_i \operatorname{Op}(p'_i \# c'_i) \varphi_i`
+({name}`TauCeti.sectionChartSobolevExtension_comp_sectionChartSobolevQuantization`), the operator
+$`T = \sum_i \theta_i \operatorname{Op}(c'_i) \varphi_i` satisfies $`A T = A^{-\sigma} + R` with
+$`R` mapping $`L^2(\mathbb{C} \otimes V, \mu)` into every $`H^{2 s}(M; \mathbb{C} \otimes V)`.
+Applying the Green operator $`A^{-1}`, which gains two orders (in the namespace
+{name}`TauCeti.IsSectionClassicalElliptic`,
+{name (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow)}`exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow`),
+gives $`A^{-(\sigma + 1)} = T - A^{-1} R`, again of the same form (in the namespace TauCeti,
+{forward (full := TauCeti.exists_negPow_add_one_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub)}`exists_negPow_add_one_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`).
 
 ## Main results
 
-* In the namespace `TauCeti`,
-  `exists_negPow_add_one_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`: if
-  `A^{-σ}` is a chart quantization of classical matrix symbols modulo operators gaining every order,
-  so is `A^{-(σ + 1)}`, with the principal symbols divided by those of `P`.
+* In the namespace TauCeti,
+  {forward (full := TauCeti.exists_negPow_add_one_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub)}`exists_negPow_add_one_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`:
+  if $`A^{-\sigma}` is a chart quantization of classical matrix symbols modulo operators gaining
+  every order, so is $`A^{-(\sigma + 1)}`, with the principal symbols divided by those of $`P`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers and their symbols).
 -/
 
@@ -101,7 +109,7 @@ variable {κ γ : Type*} [Fintype κ] [Fintype γ]
   {v' : ∀ i α, Fin (k' i α) → CoordinateSpace n}
   {b' : γ → κ' → CoordinateSpace n → (ι → ℂ) →L[ℂ] (ι → ℂ)}
 
-/-! ### From `A^{-σ}` to `A^{-(σ + 1)}` on a Hermitian bundle -/
+/-! ### From $`A^{-\sigma}` to $`A^{-(\sigma + 1)}` on a Hermitian bundle -/
 
 section Abstract
 
@@ -125,14 +133,16 @@ variable [CompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [Borel
 local notation "𝒜₁" => sectionChartSobolevRealization hμ he₁ φ₁ t₁ ρ₁ hρ₁ b₁ hφ₁ hρ₁φ₁ he₁ φ₁ t₁
   ρ₁ hρ₁ b₁ hφ₁ hρ₁φ₁ Q (zero_le_two : (0 : ℝ) ≤ 2)
 
-/-- **From `A^{-σ}` to `A^{-(σ + 1)}`, for operators on the Sobolev scale.** Let `Q : Γ(E) → Γ(E)`
-be an elliptic classical pseudodifferential operator of order `2` whose realization `A` in
-`L²(E, μ)`, with domain `H²(M; E)`, is self-adjoint, strictly positive and has compact resolvent.
-Let `a ≤ 0` and `s ≥ 0`. Suppose that `A^{-σ} = T - S` on `L²(E, μ) = H⁰(M; E)`, for operators
-`T : H⁰(M; E) → H^{-a}(M; E)` and `S : L²(E, μ) → H^{2 s}(M; E)`, and that
-`T' : H⁰(M; E) → H^{2 - a}(M; E)` satisfies `Q T' = T + D` for an operator
-`D : H⁰(M; E) → H^{2 s - a}(M; E)`. Then `A^{-(σ + 1)} = T' - S'` for an operator
-`S' : L²(E, μ) → H^{2 s}(M; E)`: apply `A^{-1}`, which gains two orders, to `A T' = A^{-σ} + S + D`.
+/-- *From $`A^{-\sigma}` to $`A^{-(\sigma + 1)}`, for operators on the Sobolev scale.* Let
+$`Q : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order $`2`
+whose realization $`A` in $`L^2(E, \mu)`, with domain $`H^2(M; E)`, is self-adjoint, strictly
+positive and has compact resolvent. Let $`a \le 0` and $`s \ge 0`. Suppose that
+$`A^{-\sigma} = T - S` on $`L^2(E, \mu) = H^0(M; E)`, for operators
+$`T : H^0(M; E) \to H^{-a}(M; E)` and $`S : L^2(E, \mu) \to H^{2 s}(M; E)`, and that
+$`T' : H^0(M; E) \to H^{2 - a}(M; E)` satisfies $`Q T' = T + D` for an operator
+$`D : H^0(M; E) \to H^{2 s - a}(M; E)`. Then $`A^{-(\sigma + 1)} = T' - S'` for an operator
+$`S' : L^2(E, \mu) \to H^{2 s}(M; E)`: apply $`A^{-1}`, which gains two orders, to
+$`A T' = A^{-\sigma} + S + D`.
 -/
 private theorem exists_negPow_add_one_eq_sub_of_sectionChartSobolevExtension_comp_eq_add
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators 2) (hQe : IsSectionClassicalElliptic 2 Q)
@@ -261,30 +271,36 @@ local notation "𝒬[" c ", " hc ", " ha "]" => sectionChartSobolevToLpSection �
     (Module.Basis.complexification b) hμ hφ₀ hρ₀φ₀) :
       LpSection ℂ (Complexification F) (fun x ↦ ℂ ⊗[ℝ] V x) 2 μ →L[ℂ] _)
 
-/-- **From `A^{-σ}` to `A^{-(σ + 1)}` on a vector bundle.** Let `P` be a real differential operator
-of order at most `2` on the sections of `V` whose complexification is elliptic of order `2`
-(Laplace type is not needed here). Read the Sobolev spaces `H^r(M; ℂ ⊗ V)` through chart and frame
-data whose cutoffs add up to `1`, with the complexified basis `b_ℂ`, and let the realization `A` of
-the complexification of `P` in `L²(ℂ ⊗ V, μ)`, for the Hermitian metric of the complexification of
-`g`, be self-adjoint, strictly positive and with compact resolvent. Let `eᵢ` be charts over whose
-sources `V` has frames `tᵢ`, `φᵢ`, `ψᵢ`, `θᵢ` cutoffs with `θᵢ = 1` on the support of `ψᵢ`, `ρᵢ`
-supported in the base set of `tᵢ` and equal to `1` on `eᵢ⁻¹(supp θᵢ)` and `eᵢ⁻¹(supp φᵢ)`, and
-`p'ᵢ` classical symbols of differential operators of order at most `2` on `ℝⁿ` with values in the
-matrices on `ℂ^ι`, with elliptic principal symbols, equal near the supports of the `ψᵢ` to the
-symbols of `P` read in the charts and the frames along `b`. Suppose that
+/-- *From $`A^{-\sigma}` to $`A^{-(\sigma + 1)}` on a vector bundle.* Let {lean}`P` be a real
+differential operator of order at most $`2` on the sections of {lean}`V` whose complexification is
+elliptic of order $`2` (Laplace type is not needed here). Read the Sobolev spaces
+$`H^r(M; \mathbb{C} \otimes V)` through chart and frame data whose cutoffs add up to $`1`, with the
+complexified basis $`b_{\mathbb{C}}`, and let the realization $`A` of the complexification of
+{lean}`P` in $`L^2(\mathbb{C} \otimes V, \mu)`, for the Hermitian metric of the complexification of
+{lean}`g`, be self-adjoint, strictly positive and with compact resolvent. Let $`e_i` be charts over
+whose sources {lean}`V` has frames $`t_i`, $`\varphi_i`, $`\psi_i`, $`\theta_i` cutoffs with
+$`\theta_i = 1` on the support of $`\psi_i`, $`\rho_i` supported in the base set of $`t_i` and equal
+to $`1` on $`e_i^{-1}(\operatorname{supp}(\theta_i))` and
+$`e_i^{-1}(\operatorname{supp}(\varphi_i))`, and $`p'_i` classical symbols of differential operators
+of order at most $`2` on $`\mathbb{R}^n` with values in the matrices on $`\mathbb{C}^{\iota}`, with
+elliptic principal symbols, equal near the supports of the $`\psi_i` to the symbols of {lean}`P`
+read in the charts and the frames along {lean}`b`. Suppose that
 
-`A^{-σ} = ∑ᵢ θᵢ Op(cᵢ) φᵢ - S`
+$`A^{-\sigma} = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i - S`
 
-for classical matrix symbols `cᵢ` of order `a ≤ 0` vanishing at the positions outside closed sets
-`Kᵢ` on which `ψᵢ = 1`, with an operator `S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)` for each `s ≥ 0`,
-the matrices acting on the model fibre through the coordinates along `b_ℂ`. Then there are classical
-matrix symbols `c'ᵢ` of order `a - 2`, vanishing outside the supports of the `ψᵢ`, with principal
-symbols `σ(p'ᵢ)⁻¹ ∘ σ(cᵢ)`, such that for each `s ≥ 0`
+for classical matrix symbols $`c_i` of order $`a \le 0` vanishing at the positions outside closed
+sets $`K_i` on which $`\psi_i = 1`, with an operator
+$`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)` for each $`s \ge 0`, the
+matrices acting on the model fibre through the coordinates along $`b_{\mathbb{C}}`. Then there are
+classical matrix symbols $`c'_i` of order $`a - 2`, vanishing outside the supports of the $`\psi_i`,
+with principal symbols $`\sigma(p'_i)^{-1} \circ \sigma(c_i)`, such that for each $`s \ge 0`
 
-`A^{-(σ + 1)} = ∑ᵢ θᵢ Op(c'ᵢ) φᵢ - S'`
+$`A^{-(\sigma + 1)} = \sum_i \theta_i \operatorname{Op}(c'_i) \varphi_i - S'`
 
-with an operator `S' : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)`. This is the bundle form of
-`TauCeti.exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub`. -/
+with an operator $`S' : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)`. This
+is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.HigherNegativePower")}`TauCeti.exists_negPow_add_one_chartSobolevRealization_eq_chartSobolevQuantization_sub`.
+-/
 theorem exists_negPow_add_one_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub
     (hPe : IsSectionClassicalElliptic 2 (ContMDiffSection.complexifyLinearMap P.val))
     (hθψ : ∀ i, ∀ x ∈ tsupport (ψ i), θ i x = 1)

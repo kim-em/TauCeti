@@ -12,142 +12,156 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.DirectSu
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Fredholm
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Rellich
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of an elliptic operator between vector bundles
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over
-`M` with finite-dimensional model fibres, and read the Sobolev spaces `H^s(M; E)` and `H^s(M; F)`
-through chart and frame data whose chart cutoffs add up to `1` (`TauCeti.sectionChartSobolevSpace`).
-An elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` extends to a
-Fredholm operator `P_s : H^s(M; E) → H^{s - m}(M; F)`
-(`TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension`), so it has an
-integer index `dim ker P_s - dim coker P_s` (`ContinuousLinearMap.index`), which does not depend on
-`s` (`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq`). This file proves
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector
+bundles over $`M` with finite-dimensional model fibres, and read the Sobolev spaces $`H^s(M; E)` and
+$`H^s(M; F)` through chart and frame data whose chart cutoffs add up to $`1`
+({name}`TauCeti.sectionChartSobolevSpace`). An elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m` extends to a Fredholm operator
+$`P_s : H^s(M; E) \to H^{s - m}(M; F)`
+({name}`TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension`), so it has an
+integer index $`\dim \ker P_s - \dim \operatorname{coker} P_s` ({name}`ContinuousLinearMap.index`),
+which does not depend on $`s`
+({name}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq`). This file proves
 the elementary rules for this index of Atiyah and Singer, §6, for operators between bundles. They
-are the bundle forms of the rules in `TauCeti.Analysis.Pseudodifferential.Manifold.Index`.
+are the bundle forms of the rules in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Index`.
 
-* **The index ignores lower order terms.** Adding an operator `R : Γ(E) → Γ(F)` of any order
-  `m' < m` keeps `P + R` Fredholm with the same index
-  (`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_of_mem`): the
-  extension of `R` to `H^s(M; E) → H^{s - m}(M; F)` gains `m - m' > 0` orders, so it is compact by
-  Rellich's theorem (`TauCeti.isCompactOperator_sectionChartSobolevExtension_of_mem`), and compact
-  perturbations keep the index (`ContinuousLinearMap.index_add_of_isCompactOperator`). In
-  particular the index depends only on the principal symbol `σ_m(P)(x, ξ) : E_x → F_x`
-  (`index_sectionChartSobolevExtension_eq_of_sectionClassicalPrincipalSymbol_eq` in
-  `TauCeti.IsSectionClassicalElliptic`). On smooth sections, where the index involves no chart and
-  frame data, `P + R` and `P` have the same index for `R` of order `m - 1`
-  (`TauCeti.IsSectionClassicalElliptic.index_add_of_mem_sub_one`).
-* **The index is additive under composition.** For elliptic `P : Γ(E) → Γ(F)` of order `m` and
-  `S : Γ(F) → Γ(G)` of order `m'`, the extension of `S ∘ P` is the composition of those of `S` and
-  `P` (`TauCeti.sectionChartSobolevExtension_comp_of_mem`), so its index is the sum of their
-  indices (`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp`).
-  Composing with an operator whose extension is bijective keeps the index
-  (`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_bijective`).
-* **Operators with a positive scalar principal symbol have index zero.** If the principal symbol
-  of `Λ : Γ(E) → Γ(E)` is `a(x, ξ) • 1` for a scalar function `a` with values in the slit plane
-  `ℂ \ (-∞, 0]` at nonzero covectors, for instance a positive one, the index of `Λ` is `0`
-  (`index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id`).
-  The square root of `a`, taken in the slit plane, times the identity, is a smooth homogeneous
-  symbol (`TauCeti.smul_id_mem_sectionHomogeneousCotangentSymbols`) and so the principal symbol of
-  an operator `R` of order `m / 2` of the same kind. Then `R ∘ R` and `Λ` have the same principal
-  symbol, so the index of `Λ` is twice that of `R`; repeating, it is divisible by every power of
-  `2`, hence `0`.
-* **Changing the order keeps the index** (Atiyah and Singer, (6.3)). Composing an elliptic `P` on
-  the right with such an operator `Λ` keeps the index
-  (`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_eq_smul_id`).
+* *The index ignores lower order terms.* Adding an operator $`R : \Gamma(E) \to \Gamma(F)` of any
+  order $`m' < m` keeps $`P + R` Fredholm with the same index
+  ({forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_of_mem`): the
+  extension of $`R` to $`H^s(M; E) \to H^{s - m}(M; F)` gains $`m - m' > 0` orders, so it is compact
+  by Rellich's theorem ({name}`TauCeti.isCompactOperator_sectionChartSobolevExtension_of_mem`), and
+  compact perturbations keep the index ({name}`ContinuousLinearMap.index_add_of_isCompactOperator`).
+  In particular the index depends only on the principal symbol $`\sigma_m(P)(x, \xi) : E_x \to F_x`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_of_sectionClassicalPrincipalSymbol_eq)}`index_sectionChartSobolevExtension_eq_of_sectionClassicalPrincipalSymbol_eq`
+  in {name}`TauCeti.IsSectionClassicalElliptic`). On smooth sections, where the index involves no
+  chart and frame data, $`P + R` and $`P` have the same index for $`R` of order $`m - 1`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.index_add_of_mem_sub_one`).
+* *The index is additive under composition.* For elliptic $`P : \Gamma(E) \to \Gamma(F)` of order
+  $`m` and $`S : \Gamma(F) \to \Gamma(G)` of order $`m'`, the extension of $`S \circ P` is the
+  composition of those of $`S` and $`P` ({name}`TauCeti.sectionChartSobolevExtension_comp_of_mem`),
+  so its index is the sum of their indices
+  ({forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp`). Composing
+  with an operator whose extension is bijective keeps the index
+  ({forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_bijective`).
+* *Operators with a positive scalar principal symbol have index zero.* If the principal symbol of
+  $`\Lambda : \Gamma(E) \to \Gamma(E)` is $`a(x, \xi) \cdot 1` for a scalar function $`a` with
+  values in the slit plane $`\mathbb{C} \setminus (-\infty, 0]` at nonzero covectors, for instance a
+  positive one, the index of $`\Lambda` is $`0`
+  ({forward (full := TauCeti.index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id)}`index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id`).
+  The square root of $`a`, taken in the slit plane, times the identity, is a smooth homogeneous
+  symbol ({name}`TauCeti.smul_id_mem_sectionHomogeneousCotangentSymbols`) and so the principal
+  symbol of an operator $`R` of order $`m / 2` of the same kind. Then $`R \circ R` and $`\Lambda`
+  have the same principal symbol, so the index of $`\Lambda` is twice that of $`R`; repeating, it is
+  divisible by every power of $`2`, hence $`0`.
+* *Changing the order keeps the index* (Atiyah and Singer, (6.3)). Composing an elliptic $`P` on the
+  right with such an operator $`\Lambda` keeps the index
+  ({forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_eq_smul_id`).
   On a compact manifold there are such operators of every real order, so every elliptic operator
-  between `E` and `F` has the index of an elliptic operator between `E` and `F` of any prescribed
-  order (`TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_eq`).
-* **A parametrix has the opposite index.** If `Q : Γ(F) → Γ(E)` of order `-m` inverts `P` on both
-  sides modulo operators of negative order, then both composites of the extensions are compact
-  perturbations of the identity, and `index Q = -index P`
-  (`TauCeti.index_sectionChartSobolevExtension_eq_neg_of_comp_sub_id_mem_of_neg`).
-* **The index is locally constant in elliptic families.** Along a family `x ↦ ∑ₖ fₖ(x) Aₖ` of
-  elliptic operators `Γ(E) → Γ(F)` of order `m` with continuous coefficients `fₖ`, the extensions
-  depend continuously on `x` in operator norm, so the index is locally constant
-  (`TauCeti.isLocallyConstant_index_sectionChartSobolevExtension_sum_smul`). In particular two
-  operators whose principal symbols are joined by the straight-line homotopy
-  `(1 - τ) σ_m(P) + τ σ_m(R)` of symbols bijective off the zero section have the same index
-  (`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`), which is (6.2) of Atiyah and Singer
-  for straight-line homotopies.
-* **The index is invariant under homotopies of elliptic symbols.** Let `y ↦ a_y` be a family of
-  smooth positively homogeneous `Hom(E, F)`-valued symbols of degree `m`, bijective at every
-  nonzero covector, whose readings in all trivializations and charts depend continuously on `y`
-  as homogeneous symbols. For any operators `P_y : Γ(E) → Γ(F)` of order `m` with principal
-  symbols `a_y`, the index of `P_y` is a locally constant function of `y`
-  (`isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq` in
-  `TauCeti`); no continuity of `y ↦ P_y` is assumed. Indeed the continuous linear quantization `Q`
-  of principal symbols between bundles
-  (`TauCeti.exists_linearMap_sectionClassicalPrincipalSymbol_eq_and_continuous`) gives a family
-  `Q(a_y)` with the same principal symbols, hence the same indices, and with extensions continuous
-  in `y` in operator norm. So two operators whose principal symbols are joined by such a family
-  over a preconnected space, for instance over `[0, 1]`, have the same index
-  (`TauCeti.index_sectionChartSobolevExtension_eq_of_homotopy`), which is (6.2) of Atiyah and
-  Singer. A family whose readings are jointly smooth in the parameter, the position and the
+  between $`E` and $`F` has the index of an elliptic operator between $`E` and $`F` of any
+  prescribed order
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_eq`).
+* *A parametrix has the opposite index.* If $`Q : \Gamma(F) \to \Gamma(E)` of order $`-m` inverts
+  $`P` on both sides modulo operators of negative order, then both composites of the extensions are
+  compact perturbations of the identity, and $`\operatorname{index}(Q) = -\operatorname{index}(P)`
+  ({forward}`TauCeti.index_sectionChartSobolevExtension_eq_neg_of_comp_sub_id_mem_of_neg`).
+* *The index is locally constant in elliptic families.* Along a family
+  $`x \mapsto \sum_k f_k(x) A_k` of elliptic operators $`\Gamma(E) \to \Gamma(F)` of order $`m` with
+  continuous coefficients $`f_k`, the extensions depend continuously on $`x` in operator norm, so
+  the index is locally constant
+  ({forward}`TauCeti.isLocallyConstant_index_sectionChartSobolevExtension_sum_smul`). In particular
+  two operators whose principal symbols are joined by the straight-line homotopy
+  $`(1 - \tau) \sigma_m(P) + \tau \sigma_m(R)` of symbols bijective off the zero section have the
+  same index ({forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`), which is (6.2)
+  of Atiyah and Singer for straight-line homotopies.
+* *The index is invariant under homotopies of elliptic symbols.* Let $`y \mapsto a_y` be a family of
+  smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbols of degree $`m`, bijective
+  at every nonzero covector, whose readings in all trivializations and charts depend continuously on
+  $`y` as homogeneous symbols. For any operators $`P_y : \Gamma(E) \to \Gamma(F)` of order $`m` with
+  principal symbols $`a_y`, the index of $`P_y` is a locally constant function of $`y`
+  ({forward (full := TauCeti.isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq)}`isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq`
+  in the namespace TauCeti); no continuity of $`y \mapsto P_y` is assumed. Indeed the continuous
+  linear quantization $`Q` of principal symbols between bundles
+  ({name}`TauCeti.exists_linearMap_sectionClassicalPrincipalSymbol_eq_and_continuous`) gives a
+  family $`Q(a_y)` with the same principal symbols, hence the same indices, and with extensions
+  continuous in $`y` in operator norm. So two operators whose principal symbols are joined by such a
+  family over a preconnected space, for instance over $`[0, 1]`, have the same index
+  ({forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_homotopy`), which is (6.2) of Atiyah
+  and Singer. A family whose readings are jointly smooth in the parameter, the position and the
   nonzero frequency is such a family
-  (`Bundle.Trivialization.continuous_chartHomogeneousSymbol_of_contDiffOn`),
-  so the index is invariant along jointly smooth homotopies of elliptic symbols
-  (`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`).
-* **The index is additive under direct sums.** The index of an elliptic operator is its index
-  `dim ker P - dim (Γ(F) ⧸ P Γ(E))` on smooth sections
-  (`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index`), and on smooth
-  sections the direct sum `[[P, 0], [0, P₂]] : Γ(E ×ᵇ E₂) → Γ(F ×ᵇ F₂)` of elliptic operators of
-  the same order is the product map `P × P₂`
-  (`ContMDiffSection.blockLinearMap_zero₁₂_zero₂₁_eq_prodMap`), whose kernel and cokernel are the
-  products of those of `P` and `P₂` (`ContMDiffSection.index_blockLinearMap_zero₁₂_zero₂₁`). So the
-  index of the direct sum is the sum of the indices
-  (`index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁` in
-  `TauCeti.IsSectionClassicalElliptic`), for any chart and frame data of the six bundles. Adding a
-  summand `P₂` that is bijective on smooth sections keeps the index
-  (`index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁_of_bijective` in
-  `TauCeti.IsSectionClassicalElliptic`).
+  ({name}`Bundle.Trivialization.continuous_chartHomogeneousSymbol_of_contDiffOn`), so the index is
+  invariant along jointly smooth homotopies of elliptic symbols
+  ({forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`).
+* *The index is additive under direct sums.* The index of an elliptic operator is its index
+  $`\dim \ker P - \dim (\Gamma(F) / P \Gamma(E))` on smooth sections
+  ({name}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index`), and on
+  smooth sections the direct sum
+  $`\begin{pmatrix} P & 0 \\ 0 & P_2 \end{pmatrix} : \Gamma(E \times^{b} E_2) \to \Gamma(F \times^{b} F_2)`
+  of elliptic operators of the same order is the product map $`P \times P_2`
+  ({name}`ContMDiffSection.blockLinearMap_zero₁₂_zero₂₁_eq_prodMap`), whose kernel and cokernel are
+  the products of those of $`P` and $`P_2`
+  ({name}`ContMDiffSection.index_blockLinearMap_zero₁₂_zero₂₁`). So the index of the direct sum is
+  the sum of the indices
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁)}`index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁`
+  in {name}`TauCeti.IsSectionClassicalElliptic`), for any chart and frame data of the six bundles.
+  Adding a summand $`P_2` that is bijective on smooth sections keeps the index
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁_of_bijective)}`index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁_of_bijective`
+  in {name}`TauCeti.IsSectionClassicalElliptic`).
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension_add_of_mem`,
-  `TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_of_mem`:
+* {forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension_add_of_mem`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_of_mem`:
   perturbations of lower order keep the Fredholm property and the index.
-* `TauCeti.IsSectionClassicalElliptic.index_add_of_mem_sub_one`: on smooth sections, perturbations
-  of order one lower keep the index.
-* `index_sectionChartSobolevExtension_eq_of_sectionClassicalPrincipalSymbol_eq` in
-  `TauCeti.IsSectionClassicalElliptic`: elliptic operators with the same principal symbol have the
-  same index.
-* `TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp`: the index of a
-  composition is the sum of the indices.
-* `TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_bijective`:
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_add_of_mem_sub_one`: on smooth sections,
+  perturbations of order one lower keep the index.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_of_sectionClassicalPrincipalSymbol_eq)}`index_sectionChartSobolevExtension_eq_of_sectionClassicalPrincipalSymbol_eq`
+  in {name}`TauCeti.IsSectionClassicalElliptic`: elliptic operators with the same principal symbol
+  have the same index.
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp`: the index
+  of a composition is the sum of the indices.
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_bijective`:
   composing with an operator with bijective extension keeps the index.
-* `index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id`:
+* {forward (full := TauCeti.index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id)}`index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id`:
   an operator whose principal symbol is a scalar in the slit plane times the identity has index
-  `0`.
-* `TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_eq_smul_id`:
+  $`0`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_eq_smul_id`:
   composing with such an operator keeps the index.
-* `TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_eq`: the index of
-  an elliptic operator is the index of an elliptic operator of any prescribed real order.
-* `TauCeti.index_sectionChartSobolevExtension_eq_neg_of_comp_sub_id_mem_of_neg`: a two-sided
-  parametrix has the opposite index.
-* `TauCeti.isLocallyConstant_index_sectionChartSobolevExtension_sum_smul`,
-  `TauCeti.index_sectionChartSobolevExtension_eq_of_segment`: the index is locally constant along
-  continuous finite-dimensional families of elliptic operators, in particular along a
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_eq`: the
+  index of an elliptic operator is the index of an elliptic operator of any prescribed real order.
+* {forward}`TauCeti.index_sectionChartSobolevExtension_eq_neg_of_comp_sub_id_mem_of_neg`: a
+  two-sided parametrix has the opposite index.
+* {forward}`TauCeti.isLocallyConstant_index_sectionChartSobolevExtension_sum_smul`,
+  {forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`: the index is locally constant
+  along continuous finite-dimensional families of elliptic operators, in particular along a
   straight-line homotopy of elliptic principal symbols.
-* `isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq` in
-  `TauCeti`, `TauCeti.index_sectionChartSobolevExtension_eq_of_homotopy`: the index is locally
+* {forward (full := TauCeti.isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq)}`isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq`
+  in the TauCeti namespace,
+  {forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_homotopy`: the index is locally
   constant along continuous families of elliptic principal symbols, so it is invariant under their
   homotopies.
-* `TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`: the index is invariant
-  under jointly smooth homotopies of elliptic principal symbols.
-* `index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁` in
-  `TauCeti.IsSectionClassicalElliptic`: the index of a direct sum is the sum of the indices.
-* `index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁_of_bijective` in
-  `TauCeti.IsSectionClassicalElliptic`: stabilization by an operator bijective on smooth sections
-  keeps the index.
+* {forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`: the index is
+  invariant under jointly smooth homotopies of elliptic principal symbols.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁)}`index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁`
+  in {name}`TauCeti.IsSectionClassicalElliptic`: the index of a direct sum is the sum of the
+  indices.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁_of_bijective)}`index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁_of_bijective`
+  in {name}`TauCeti.IsSectionClassicalElliptic`: stabilization by an operator bijective on smooth
+  sections keeps the index.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, pp. 517–519 (the index depends only on the symbol, (6.2) its homotopy invariance,
   and (6.3) its invariance under change of order).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §19.2.
 -/
 
@@ -198,10 +212,10 @@ variable (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
 
 include hP hPe hR hm hψ hρψ hφ hχφ
 
-/-- **Perturbations of lower order keep the Fredholm property.** On a compact manifold, if
-`P : Γ(E) → Γ(F)` is an elliptic classical pseudodifferential operator of order `m` and
-`R : Γ(E) → Γ(F)` a classical pseudodifferential operator of order `m' < m`, then `P + R` extends
-to a Fredholm operator `H^s(M; E) → H^{s - m}(M; F)`. -/
+/-- *Perturbations of lower order keep the Fredholm property.* On a compact manifold, if
+$`P : \Gamma(E) \to \Gamma(F)` is an elliptic classical pseudodifferential operator of order
+{lean}`m` and $`R : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order
+$`m' < m`, then $`P + R` extends to a Fredholm operator $`H^s(M; E) \to H^{s - m}(M; F)`. -/
 theorem IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension_add_of_mem :
     (sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' (P + R) s
       (s - m)).IsFredholm := by
@@ -209,10 +223,11 @@ theorem IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension_add_o
   exact (hPe.isFredholm_sectionChartSobolevExtension hP hψ hρψ hφ hχφ s).add_of_isCompactOperator
     (isCompactOperator_sectionChartSobolevExtension_of_mem hR hψ hρψ (by linarith))
 
-/-- **Perturbations of lower order keep the index.** On a compact manifold, if `P : Γ(E) → Γ(F)` is
-an elliptic classical pseudodifferential operator of order `m` and `R : Γ(E) → Γ(F)` a classical
-pseudodifferential operator of order `m' < m`, then the extensions of `P + R` and of `P` to
-`H^s(M; E) → H^{s - m}(M; F)` have the same index. -/
+/-- *Perturbations of lower order keep the index.* On a compact manifold, if
+$`P : \Gamma(E) \to \Gamma(F)` is an elliptic classical pseudodifferential operator of order
+{lean}`m` and $`R : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order
+$`m' < m`, then the extensions of $`P + R` and of {lean}`P` to $`H^s(M; E) \to H^{s - m}(M; F)` have
+the same index. -/
 theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_of_mem :
     (sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' (P + R) s (s - m)).index =
       (sectionChartSobolevExtension he ψ t ρ hρ b he' φ t' χ hχ b' P s (s - m)).index := by
@@ -223,10 +238,11 @@ theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_of_mem
 
 end Perturbation
 
-/-- **On smooth sections, perturbations of order one lower keep the index.** On a compact manifold,
-if `P : Γ(E) → Γ(F)` is an elliptic classical pseudodifferential operator of order `m` and
-`R : Γ(E) → Γ(F)` a classical pseudodifferential operator of order `m - 1`, then `P + R` and `P`
-have the same index `dim ker - dim (Γ(F) ⧸ range)` on smooth sections. -/
+/-- *On smooth sections, perturbations of order one lower keep the index.* On a compact manifold, if
+$`P : \Gamma(E) \to \Gamma(F)` is an elliptic classical pseudodifferential operator of order
+{lean}`m` and $`R : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order
+$`m - 1`, then $`P + R` and {lean}`P` have the same index
+$`\dim \ker - \dim (\Gamma(F) / \operatorname{range})` on smooth sections. -/
 theorem IsSectionClassicalElliptic.index_add_of_mem_sub_one
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hR : R ∈ sectionClassicalPseudodifferentialOperators (m - 1)) :
@@ -251,11 +267,11 @@ theorem IsSectionClassicalElliptic.index_add_of_mem_sub_one
 
 namespace IsSectionClassicalElliptic
 
-/-- **The index depends only on the principal symbol.** On a compact manifold, if
-`P : Γ(E) → Γ(F)` is an elliptic classical pseudodifferential operator of order `m` and
-`R : Γ(E) → Γ(F)` a classical pseudodifferential operator of order `m` with the same principal
-symbol, then the extensions of `R` and `P` to `H^s(M; E) → H^{s - m}(M; F)` have the same index:
-`R - P` has order `m - 1`. -/
+/-- *The index depends only on the principal symbol.* On a compact manifold, if
+$`P : \Gamma(E) \to \Gamma(F)` is an elliptic classical pseudodifferential operator of order
+{lean}`m` and $`R : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order
+{lean}`m` with the same principal symbol, then the extensions of {lean}`R` and {lean}`P` to
+$`H^s(M; E) \to H^{s - m}(M; F)` have the same index: $`R - P` has order $`m - 1`. -/
 theorem index_sectionChartSobolevExtension_eq_of_sectionClassicalPrincipalSymbol_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hR : R ∈ sectionClassicalPseudodifferentialOperators m)
@@ -289,11 +305,12 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℂ X] [FiniteDimension
   {hσ : ∀ l, tsupport (σ l) ⊆ (t'' l).baseSet} {b'' : Module.Basis μ'' ℂ X}
   {S : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); X, G⟯}
 
-/-- **The index is additive under composition.** On a compact manifold, let `P : Γ(E) → Γ(F)` and
-`S : Γ(F) → Γ(G)` be elliptic classical pseudodifferential operators of orders `m` and `m'`. The
-extension of `S ∘ P` to `H^s(M; E) → H^{s - m - m'}(M; G)` has index the sum of the indices of the
-extensions of `S` to `H^{s - m}(M; F) → H^{s - m - m'}(M; G)` and of `P` to
-`H^s(M; E) → H^{s - m}(M; F)`. -/
+/-- *The index is additive under composition.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` and $`S : \Gamma(F) \to \Gamma(G)` be elliptic classical
+pseudodifferential operators of orders {lean}`m` and {lean}`m'`. The extension of $`S \circ P` to
+$`H^s(M; E) \to H^{s - m - m'}(M; G)` has index the sum of the indices of the extensions of
+{lean}`S` to $`H^{s - m}(M; F) \to H^{s - m - m'}(M; G)` and of {lean}`P` to
+$`H^s(M; E) \to H^{s - m}(M; F)`. -/
 theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp
     (hS : S ∈ sectionClassicalPseudodifferentialOperators m')
     (hSe : IsSectionClassicalElliptic m' S)
@@ -316,12 +333,12 @@ theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp
     (hSe.isFredholm_sectionChartSobolevExtension hS hφ hχφ hϑ hσϑ (s - m))
     (hPe.isFredholm_sectionChartSobolevExtension hP hψ hρψ hφ hχφ s)
 
-/-- **Composing with an invertible operator keeps the index.** On a compact manifold, let
-`S : Γ(F) → Γ(G)` be an elliptic classical pseudodifferential operator of order `m'` and
-`P : Γ(E) → Γ(F)` a classical pseudodifferential operator of order `m` whose extension to
-`H^s(M; E) → H^{s - m}(M; F)` is bijective. Then the extension of `S ∘ P` to
-`H^s(M; E) → H^{s - m - m'}(M; G)` has the same index as that of `S` to
-`H^{s - m}(M; F) → H^{s - m - m'}(M; G)`. -/
+/-- *Composing with an invertible operator keeps the index.* On a compact manifold, let
+$`S : \Gamma(F) \to \Gamma(G)` be an elliptic classical pseudodifferential operator of order
+{lean}`m'` and $`P : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order
+{lean}`m` whose extension to $`H^s(M; E) \to H^{s - m}(M; F)` is bijective. Then the extension of
+$`S \circ P` to $`H^s(M; E) \to H^{s - m - m'}(M; G)` has the same index as that of {lean}`S` to
+$`H^{s - m}(M; F) \to H^{s - m - m'}(M; G)`. -/
 theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_bijective
     (hS : S ∈ sectionClassicalPseudodifferentialOperators m')
     (hSe : IsSectionClassicalElliptic m' S)
@@ -350,10 +367,11 @@ end Composition
 /-! ### Parametrices -/
 
 omit [CompactSpace M] in
-/-- **A two-sided parametrix has the opposite index.** Let `P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)`
-be classical pseudodifferential operators of orders `m` and `-m` such that `Q ∘ P - 1` and
-`P ∘ Q - 1` have negative order `r`. Then the extension of `Q` to `H^{s - m}(M; F) → H^s(M; E)`
-has the opposite index of the extension of `P` to `H^s(M; E) → H^{s - m}(M; F)`. -/
+/-- *A two-sided parametrix has the opposite index.* Let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(F) \to \Gamma(E)` be classical pseudodifferential operators of orders {lean}`m` and
+$`-m` such that $`Q \circ P - 1` and $`P \circ Q - 1` have negative order {lean}`r`. Then the
+extension of {lean}`Q` to $`H^{s - m}(M; F) \to H^s(M; E)` has the opposite index of the extension
+of {lean}`P` to $`H^s(M; E) \to H^{s - m}(M; F)`. -/
 theorem index_sectionChartSobolevExtension_eq_neg_of_comp_sub_id_mem_of_neg {r : ℝ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators (-m))
@@ -373,11 +391,11 @@ theorem index_sectionChartSobolevExtension_eq_neg_of_comp_sub_id_mem_of_neg {r :
 
 /-! ### Families of elliptic operators -/
 
-/-- **The index is locally constant in elliptic families.** On a compact manifold, let
-`A₁, …, A_N : Γ(E) → Γ(F)` be classical pseudodifferential operators of order `m` and
-`f₁, …, f_N` continuous complex functions on a topological space `Y` such that `∑ₖ fₖ(y) Aₖ` is
-elliptic for every `y`. Then the index of the extension of `∑ₖ fₖ(y) Aₖ` to
-`H^s(M; E) → H^{s - m}(M; F)` is a locally constant function of `y`. -/
+/-- *The index is locally constant in elliptic families.* On a compact manifold, let
+$`A_1, \ldots, A_N : \Gamma(E) \to \Gamma(F)` be classical pseudodifferential operators of order
+{lean}`m` and $`f_1, \ldots, f_N` continuous complex functions on a topological space {lean}`Y` such
+that $`\sum_k f_k(y) A_k` is elliptic for every $`y`. Then the index of the extension of
+$`\sum_k f_k(y) A_k` to $`H^s(M; E) \to H^{s - m}(M; F)` is a locally constant function of $`y`. -/
 theorem isLocallyConstant_index_sectionChartSobolevExtension_sum_smul {Y N : Type*}
     [TopologicalSpace Y] [Fintype N]
     {A : N → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
@@ -395,11 +413,12 @@ theorem isLocallyConstant_index_sectionChartSobolevExtension_sum_smul {Y N : Typ
       (hAe y).isFredholm_sectionChartSobolevExtension
         (Submodule.sum_mem _ fun k _ ↦ Submodule.smul_mem _ _ (hA k)) hψ hρψ hφ hχφ s
 
-/-- **Homotopy invariance of the index along a segment.** On a compact manifold, let
-`P, R : Γ(E) → Γ(F)` be classical pseudodifferential operators of order `m` whose principal symbols
-are joined by a straight-line homotopy of elliptic symbols: `(1 - τ) σ_m(P)(x, ξ) + τ σ_m(R)(x, ξ)`
-is bijective for every `τ ∈ [0, 1]` and every nonzero covector `ξ`. Then the extensions of `P` and
-`R` to `H^s(M; E) → H^{s - m}(M; F)` have the same index. -/
+/-- *Homotopy invariance of the index along a segment.* On a compact manifold, let
+$`P, R : \Gamma(E) \to \Gamma(F)` be classical pseudodifferential operators of order {lean}`m` whose
+principal symbols are joined by a straight-line homotopy of elliptic symbols:
+$`(1 - \tau) \sigma_m(P)(x, \xi) + \tau \sigma_m(R)(x, \xi)` is bijective for every
+$`\tau \in [0, 1]` and every nonzero covector $`\xi`. Then the extensions of {lean}`P` and {lean}`R`
+to $`H^s(M; E) \to H^{s - m}(M; F)` have the same index. -/
 theorem index_sectionChartSobolevExtension_eq_of_segment
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hR : R ∈ sectionClassicalPseudodifferentialOperators m)
@@ -438,12 +457,13 @@ section ScalarSymbol
 variable {a : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
   {Λ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
 
-/-- The index of the extension `H^s(M; E) → H^{s - m}(M; E)` of an operator `Λ : Γ(E) → Γ(E)` of
-order `m` whose principal symbol is `a(x, ξ) • 1`, for a smooth homogeneous function `a` with values
-in the slit plane at nonzero covectors, is divisible by every power of `2`. The square root of `a`,
-taken in the slit plane, times the identity, is the principal symbol of an operator `R` of order
-`m / 2` of the same kind. Then `R ∘ R` has the principal symbol of `Λ`, so the index of `Λ` is
-twice that of `R`. -/
+/-- The index of the extension $`H^s(M; E) \to H^{s - m}(M; E)` of an operator
+$`\Lambda : \Gamma(E) \to \Gamma(E)` of order {lean}`m` whose principal symbol is
+$`a(x, \xi) \cdot 1`, for a smooth homogeneous function {lean}`a` with values in the slit plane at
+nonzero covectors, is divisible by every power of $`2`. The square root of {lean}`a`, taken in the
+slit plane, times the identity, is the principal symbol of an operator $`R` of order $`m / 2` of the
+same kind. Then $`R \circ R` has the principal symbol of {lean}`Λ`, so the index of {lean}`Λ` is
+twice that of $`R`. -/
 private theorem two_pow_dvd_index_sectionChartSobolevExtension_of_eq_smul_id
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
     (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1) (k : ℕ)
@@ -497,14 +517,15 @@ private theorem two_pow_dvd_index_sectionChartSobolevExtension_of_eq_smul_id
       hRRσ hψ hρψ hψ hρψ s, hcomp, ← two_mul, pow_succ']
     exact mul_dvd_mul_left 2 (ih hR ha' hslit' hRσ')
 
-/-- **Operators with a scalar principal symbol in the slit plane have index zero.** On a compact
-manifold, let `Λ : Γ(E) → Γ(E)` be a classical pseudodifferential operator of order `m` whose
-principal symbol is `σ_m(Λ)(x, ξ) = a(x, ξ) • 1`, for a smooth positively homogeneous function `a`
-of degree `m` on the cotangent bundle with values in the slit plane `ℂ \ (-∞, 0]` at nonzero
-covectors, for instance a real positive one. Then `Λ` is elliptic
-(`TauCeti.isSectionClassicalElliptic_of_sectionClassicalPrincipalSymbol_eq_smul_id`), and its
-extension `H^s(M; E) → H^{s - m}(M; E)` has index `0`, for every real `s` and any two choices of
-chart and frame data for `E`. -/
+/-- *Operators with a scalar principal symbol in the slit plane have index zero.* On a compact
+manifold, let $`\Lambda : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of
+order {lean}`m` whose principal symbol is $`\sigma_m(\Lambda)(x, \xi) = a(x, \xi) \cdot 1`, for a
+smooth positively homogeneous function {lean}`a` of degree {lean}`m` on the cotangent bundle with
+values in the slit plane $`\mathbb{C} \setminus (-\infty, 0]` at nonzero covectors, for instance a
+real positive one. Then {lean}`Λ` is elliptic
+({name}`TauCeti.isSectionClassicalElliptic_of_sectionClassicalPrincipalSymbol_eq_smul_id`), and its
+extension $`H^s(M; E) \to H^{s - m}(M; E)` has index $`0`, for every real {lean}`s` and any two
+choices of chart and frame data for {lean}`E`. -/
 theorem index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id
     {ν₂ μ₂ : Type*} [Fintype ν₂] [Fintype μ₂]
     {e₂ : ν₂ → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -531,13 +552,14 @@ theorem index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalS
     (two_pow_dvd_index_sectionChartSobolevExtension_of_eq_smul_id hψ hρψ i.natAbs hΛ ha hslit hΛσ s)
     (by simpa [Int.natAbs_pow] using Nat.lt_two_pow_self)
 
-/-- **Changing the order keeps the index.** On a compact manifold, let `P : Γ(E) → Γ(F)` be an
-elliptic classical pseudodifferential operator of order `m` and `Λ : Γ(E) → Γ(E)` a classical
-pseudodifferential operator of order `m'` whose principal symbol is `a(x, ξ) • 1` for a smooth
-positively homogeneous function `a` of degree `m'` with values in the slit plane at nonzero
-covectors. Then the extension of `P ∘ Λ` to `H^s(M; E) → H^{s - m' - m}(M; F)` has the same index
-as that of `P` to `H^{s - m'}(M; E) → H^{s - m' - m}(M; F)`, since the extension of `Λ` has index
-`0`. -/
+/-- *Changing the order keeps the index.* On a compact manifold, let $`P : \Gamma(E) \to \Gamma(F)`
+be an elliptic classical pseudodifferential operator of order {lean}`m` and
+$`\Lambda : \Gamma(E) \to \Gamma(E)` a classical pseudodifferential operator of order {lean}`m'`
+whose principal symbol is $`a(x, \xi) \cdot 1` for a smooth positively homogeneous function
+{lean}`a` of degree {lean}`m'` with values in the slit plane at nonzero covectors. Then the
+extension of $`P \circ \Lambda` to $`H^s(M; E) \to H^{s - m' - m}(M; F)` has the same index as that
+of {lean}`P` to $`H^{s - m'}(M; E) \to H^{s - m' - m}(M; F)`, since the extension of {lean}`Λ` has
+index $`0`. -/
 theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_eq_smul_id
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hΛ : Λ ∈ sectionClassicalPseudodifferentialOperators m')
@@ -558,13 +580,13 @@ theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_of_eq
     index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id hΛ ha
       hslit hΛσ hψ hρψ hψ hρψ s, add_zero]
 
-/-- **Every order carries the same indices** (Atiyah and Singer, (6.3)). On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`. For every real
-`k` there is an elliptic classical pseudodifferential operator `P' : Γ(E) → Γ(F)` of order `k`
-whose extensions `H^u(M; E) → H^{u - k}(M; F)` have the index of the extensions
-`H^s(M; E) → H^{s - m}(M; F)` of `P`, for all real `s` and `u`. One can take `P' = P ∘ Λ` for an
-operator `Λ : Γ(E) → Γ(E)` of order `k - m` whose principal symbol is a positive function times the
-identity. -/
+/-- *Every order carries the same indices* (Atiyah and Singer, (6.3)). On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. For every real {lean}`k` there is an elliptic classical pseudodifferential operator
+$`P' : \Gamma(E) \to \Gamma(F)` of order {lean}`k` whose extensions $`H^u(M; E) \to H^{u - k}(M; F)`
+have the index of the extensions $`H^s(M; E) \to H^{s - m}(M; F)` of {lean}`P`, for all real $`s`
+and $`u`. One can take $`P' = P \circ \Lambda` for an operator $`\Lambda : \Gamma(E) \to \Gamma(E)`
+of order $`k - m` whose principal symbol is a positive function times the identity. -/
 theorem IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -614,14 +636,16 @@ section Homotopy
 variable {X : Type*} [TopologicalSpace X] {a : X → sectionHomogeneousCotangentSymbols n V E W F m}
 
 omit [CompactSpace M] in
-/-- **The index is locally constant along continuous families of elliptic symbols.** On a compact
-manifold, let `y ↦ a y` be a family of smooth positively homogeneous `Hom(E, F)`-valued symbols of
-degree `m` on the cotangent bundle, bijective at every nonzero covector, whose readings
-`χ(x) ψ(x) ℓ(t'ₓ (a_y(x, ξ) (t⁻¹ₓ v)))` in all trivializations, read in every chart of the maximal
-atlas and localized by every cutoff, depend continuously on `y` as homogeneous symbols. If the
-`P y : Γ(E) → Γ(F)` are classical pseudodifferential operators of order `m` with principal symbols
-`a y`, then the index of the extension of `P y` to `H^s(M; E) → H^{s - m}(M; F)` is a locally
-constant function of `y`. No continuity of `y ↦ P y` is assumed. -/
+/-- *The index is locally constant along continuous families of elliptic symbols.* On a compact
+manifold, let $`y \mapsto a y` be a family of smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbols of degree {lean}`m` on the cotangent bundle, bijective at
+every nonzero covector, whose readings
+$`\chi(x) \psi(x) \mathcal{l}(t'_x (a_y(x, \xi) (t^{-1}_x v)))` in all trivializations, read in
+every chart of the maximal atlas and localized by every cutoff, depend continuously on $`y` as
+homogeneous symbols. If the $`P y : \Gamma(E) \to \Gamma(F)` are classical pseudodifferential
+operators of order {lean}`m` with principal symbols $`a(y)`, then the index of the extension of
+$`P(y)` to $`H^s(M; E) \to H^{s - m}(M; F)` is a locally constant function of $`y`. No continuity of
+$`y \mapsto P y` is assumed. -/
 theorem isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq
     (ha : ∀ (t₀ : Trivialization V (π V E)) [MemTrivializationAtlas t₀]
       (ψ₀ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hψ₀ : tsupport ψ₀ ⊆ t₀.baseSet) (v : V)
@@ -664,13 +688,14 @@ theorem isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassical
     (hQe y).isFredholm_sectionChartSobolevExtension (hQ _) hψ hρψ hφ hχφ s
 
 omit [CompactSpace M] in
-/-- **Homotopy invariance of the index** (Atiyah–Singer, (6.2)). On a compact manifold, let
-`y ↦ a y` be a family over a preconnected space, for instance the unit interval, of smooth
-positively homogeneous `Hom(E, F)`-valued symbols of degree `m` on the cotangent bundle, bijective
-at every nonzero covector, whose readings in all trivializations, read in every chart of the
-maximal atlas and localized by every cutoff, depend continuously on `y` as homogeneous symbols. If
-classical pseudodifferential operators `P, R : Γ(E) → Γ(F)` of order `m` have principal symbols
-`a y₀` and `a y₁`, then their extensions to `H^s(M; E) → H^{s - m}(M; F)` have the same index. -/
+/-- *Homotopy invariance of the index* (Atiyah–Singer, (6.2)). On a compact manifold, let
+$`y \mapsto a y` be a family over a preconnected space, for instance the unit interval, of smooth
+positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbols of degree {lean}`m` on the
+cotangent bundle, bijective at every nonzero covector, whose readings in all trivializations, read
+in every chart of the maximal atlas and localized by every cutoff, depend continuously on $`y` as
+homogeneous symbols. If classical pseudodifferential operators $`P, R : \Gamma(E) \to \Gamma(F)` of
+order {lean}`m` have principal symbols {lean}`a y₀` and {lean}`a y₁`, then their extensions to
+$`H^s(M; E) \to H^{s - m}(M; F)` have the same index. -/
 theorem index_sectionChartSobolevExtension_eq_of_homotopy [PreconnectedSpace X]
     (ha : ∀ (t₀ : Trivialization V (π V E)) [MemTrivializationAtlas t₀]
       (ψ₀ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hψ₀ : tsupport ψ₀ ⊆ t₀.baseSet) (v : V)
@@ -709,15 +734,16 @@ theorem index_sectionChartSobolevExtension_eq_of_homotopy [PreconnectedSpace X]
     (hA y₁) hR (fun x ξ ↦ by rw [hAa, hRa]) hψ hρψ hφ hχφ s).symm
 
 omit [CompactSpace M] in
-/-- **Homotopy invariance of the index along jointly smooth families of symbols.** On a compact
-manifold, let `p ↦ c p` be a family of smooth positively homogeneous `Hom(E, F)`-valued symbols of
-degree `m` on the cotangent bundle, indexed by a real normed space, whose readings
-`χ(x) ψ(x) ℓ(t'ₓ (c_p(x, ξ) (t⁻¹ₓ v)))` in all trivializations, read in every chart `e₀` of the
-maximal atlas, are jointly smooth in the parameter `p`, the position and the nonzero frequency.
-If the `c p` are bijective at every nonzero covector for `p` in a preconnected set `S`, for instance
-a segment, and classical pseudodifferential operators `P, R : Γ(E) → Γ(F)` of order `m` have
-principal symbols `c p₀` and `c p₁` for `p₀, p₁ ∈ S`, then their extensions to
-`H^s(M; E) → H^{s - m}(M; F)` have the same index. -/
+/-- *Homotopy invariance of the index along jointly smooth families of symbols.* On a compact
+manifold, let $`p \mapsto c p` be a family of smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbols of degree {lean}`m` on the cotangent bundle, indexed by a
+real normed space, whose readings $`\chi(x) \psi(x) \mathcal{l}(t'_x (c_p(x, \xi) (t^{-1}_x v)))` in
+all trivializations, read in every chart $`e_0` of the maximal atlas, are jointly smooth in the
+parameter $`p`, the position and the nonzero frequency. If the $`c(p)` are bijective at every
+nonzero covector for $`p` in a preconnected set {lean}`S`, for instance a segment, and classical
+pseudodifferential operators $`P, R : \Gamma(E) \to \Gamma(F)` of order {lean}`m` have principal
+symbols {lean}`c p₀` and {lean}`c p₁` for $`p_0, p_1 \in S`, then their extensions to
+$`H^s(M; E) \to H^{s - m}(M; F)` have the same index. -/
 theorem index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy {Y : Type*}
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {c : Y → sectionHomogeneousCotangentSymbols n V E W F m}
@@ -799,12 +825,14 @@ variable {V₂ : Type*} [NormedAddCommGroup V₂] [NormedSpace ℂ V₂] [Finite
 
 namespace IsSectionClassicalElliptic
 
-/-- **The index is additive under direct sums.** On a compact manifold, let `P : Γ(E) → Γ(F)` and
-`P₂ : Γ(E₂) → Γ(F₂)` be elliptic classical pseudodifferential operators of order `m`. The extension
-of their direct sum `[[P, 0], [0, P₂]] : Γ(E ×ᵇ E₂) → Γ(F ×ᵇ F₂)` to
-`H^s(M; E ×ᵇ E₂) → H^{s - m}(M; F ×ᵇ F₂)` has index the sum of the indices of the extensions of
-`P` to `H^{s₁}(M; E) → H^{s₁ - m}(M; F)` and of `P₂` to `H^{s₂}(M; E₂) → H^{s₂ - m}(M; F₂)`, for
-all real `s`, `s₁`, `s₂` and all chart and frame data of the six bundles. -/
+/-- *The index is additive under direct sums.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` and $`P_2 : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical
+pseudodifferential operators of order {lean}`m`. The extension of their direct sum
+$`\begin{pmatrix} P & 0 \\ 0 & P_2 \end{pmatrix} : \Gamma(E \times^{b} E_2) \to \Gamma(F \times^{b} F_2)`
+to $`H^s(M; E \times^{b} E_2) \to H^{s - m}(M; F \times^{b} F_2)` has index the sum of the indices
+of the extensions of {lean}`P` to $`H^{s_1}(M; E) \to H^{s_1 - m}(M; F)` and of {lean}`P₂` to
+$`H^{s_2}(M; E_2) \to H^{s_2 - m}(M; F_2)`, for all real {lean}`s`, {lean}`s₁`, {lean}`s₂` and all
+chart and frame data of the six bundles. -/
 theorem index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hP₂ : P₂ ∈ sectionClassicalPseudodifferentialOperators m)
@@ -839,11 +867,12 @@ theorem index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁
     hP₂e.index_sectionChartSobolevExtension_eq_index hP₂ hψ₂ hρψ₂ hφ₂ hχφ₂ s₂,
     ContMDiffSection.index_blockLinearMap_zero₁₂_zero₂₁]
 
-/-- **Stabilization keeps the index.** On a compact manifold, let `P : Γ(E) → Γ(F)` and
-`P₂ : Γ(E₂) → Γ(F₂)` be elliptic classical pseudodifferential operators of order `m`, with `P₂`
-bijective on smooth sections. The extension of the direct sum
-`[[P, 0], [0, P₂]] : Γ(E ×ᵇ E₂) → Γ(F ×ᵇ F₂)` to `H^s(M; E ×ᵇ E₂) → H^{s - m}(M; F ×ᵇ F₂)` has the
-index of the extension of `P` to `H^{s₁}(M; E) → H^{s₁ - m}(M; F)`, for all real `s` and `s₁`. -/
+/-- *Stabilization keeps the index.* On a compact manifold, let $`P : \Gamma(E) \to \Gamma(F)` and
+$`P_2 : \Gamma(E_2) \to \Gamma(F_2)` be elliptic classical pseudodifferential operators of order
+{lean}`m`, with {lean}`P₂` bijective on smooth sections. The extension of the direct sum
+$`\begin{pmatrix} P & 0 \\ 0 & P_2 \end{pmatrix} : \Gamma(E \times^{b} E_2) \to \Gamma(F \times^{b} F_2)`
+to $`H^s(M; E \times^{b} E_2) \to H^{s - m}(M; F \times^{b} F_2)` has the index of the extension of
+{lean}`P` to $`H^{s_1}(M; E) \to H^{s_1 - m}(M; F)`, for all real {lean}`s` and {lean}`s₁`. -/
 theorem index_sectionChartSobolevExtension_blockLinearMap_zero₁₂_zero₂₁_of_bijective
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hP₂ : P₂ ∈ sectionClassicalPseudodifferentialOperators m)

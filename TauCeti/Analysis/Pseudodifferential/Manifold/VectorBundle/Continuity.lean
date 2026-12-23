@@ -28,14 +28,15 @@ through these identifications
 ({name}`TauCeti.BundleTest.sectionPseudodifferentialCLM_ofCompactSpace`).
 
 Continuity of a linear map between the Fréchet spaces of smooth sections is the statement that each
-$`C^k` seminorm of `P u` is bounded by a multiple of some $`C^l` seminorm of $`u`: $`P` loses at
+$`C^k` seminorm of $`P(u)` is bounded by a multiple of some $`C^l` seminorm of $`u`: $`P` loses at
 most finitely many derivatives. The sharper Hölder estimates, with the loss given by the order of
-$`P`, are `TauCeti.exists_norm_holderSection_ofContMDiffSection_apply_le`.
+$`P`, are
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Holder")}`TauCeti.exists_norm_holderSection_ofContMDiffSection_apply_le`.
 
 Composing with the joint continuity of evaluation
-({name}`ContMDiffSection.continuous_totalSpace_eval`), $`P` maps families of smooth sections `u y`,
-jointly smooth in a parameter $`y` of a manifold and the point, to families `P (u y)` that are
-jointly continuous in $`y` and the point
+({name}`ContMDiffSection.continuous_totalSpace_eval`), $`P` maps families of smooth sections
+$`u(y)`, jointly smooth in a parameter $`y` of a manifold and the point, to families $`P(u(y))` that
+are jointly continuous in $`y` and the point
 ({forward}`TauCeti.continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators`):
 a jointly smooth family is continuous for the $`C^{\infty}` topology
 ({name}`ContMDiffSection.continuous_frameTopology_of_contMDiff`). For instance $`y` can be an
@@ -100,10 +101,10 @@ theorem continuous_of_mem_sectionClassicalPseudodifferentialOperators
   exact ContMDiffSection.ext fun x ↦ by simp
 
 /-- *Pseudodifferential operators map smooth families to continuous families.* On a compact
-manifold, let $`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator and `u y` a
-family of smooth sections of {lean}`E`, indexed by a smooth manifold {lean}`Y`, such that
-$`(y, x) \mapsto u y x` is smooth as a map into the total space. Then `(y, x) ↦ P (u y) x` is
-continuous as a map into the total space of {lean}`F`. -/
+manifold, let $`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator and $`u(y)`
+a family of smooth sections of {lean}`E`, indexed by a smooth manifold {lean}`Y`, such that
+$`(y, x) \mapsto u y x` is smooth as a map into the total space. Then $`(y, x) \mapsto P(u(y))(x)`
+is continuous as a map into the total space of {lean}`F`. -/
 theorem continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {EY HY : Type*} [NormedAddCommGroup EY] [NormedSpace ℝ EY] [TopologicalSpace HY]

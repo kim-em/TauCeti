@@ -8,73 +8,81 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Family
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Approximation
 import TauCeti.Analysis.SpecialFunctions.SmoothSegmentPath
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jointly smooth homotopies of elliptic symbols on bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres. Consider a homotopy `p ↦ H p`, `p ∈ [0, 1]`, of families of
-linear maps `H p (x, ξ) : E_x → F_x` indexed by covectors `ξ ∈ T*ₓM`, positively homogeneous of
-degree `m` and bijective at nonzero covectors, whose readings in trivializations and charts depend
-continuously on the parameter, the position and the nonzero frequency. The intermediate `H p` need
-not be smooth at all. Straight lines through symbols that are only continuous, such as the external
-product of two symbols, which is not smooth along the zero sections of its factors, are homotopies
-of this kind.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres. Consider a homotopy $`p \mapsto H p`, $`p \in [0, 1]`, of
+families of linear maps $`H p (x, \xi) : E_x \to F_x` indexed by covectors $`\xi \in T^*_x M`,
+positively homogeneous of degree $`m` and bijective at nonzero covectors, whose readings in
+trivializations and charts depend continuously on the parameter, the position and the nonzero
+frequency. The intermediate $`H p` need not be smooth at all. Straight lines through symbols that
+are only continuous, such as the external product of two symbols, which is not smooth along the zero
+sections of its factors, are homotopies of this kind.
 
-This file shows that when the ends `H 0` and `H 1` are smooth homogeneous symbols `s₀` and `s₁`
-(`TauCeti.sectionHomogeneousCotangentSymbols`), they are also joined by a **jointly smooth**
-homotopy of elliptic symbols
-(`TauCeti.exists_contDiffOn_homotopy_of_continuous_homotopy`): a family `p ↦ a p` of smooth
-homogeneous symbols, equal to `s₀` for `p ≤ 0` and to `s₁` for `1 ≤ p` and bijective at nonzero
-covectors, whose readings are smooth in the parameter, the position and the nonzero frequency
-together. In charts `cᵢ` with cutoffs `θᵢ` whose pullbacks add up to `1`, each over the base sets of
-trivializations of `E` and `F`, its readings at unit frequencies over the supports of the `θᵢ` stay
-within any prescribed `εᵢ > 0` of those of `H p` for `p ∈ [0, 1]`. In particular `p ↦ a p` is
-continuous in every seminorm of homogeneous symbols
-(`Bundle.Trivialization.continuous_chartHomogeneousSymbol_of_contDiffOn`). This is the bundle
-counterpart of `TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy` on `ℝⁿ`. Jointly
-smooth homotopies are what the homotopy invariance theorems for the index and the equivariant
-index take (`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`,
-`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_contDiffOn_homotopy`); in the equivariant case
-every intermediate symbol must be the principal symbol of an equivariant operator, so it must be
-smooth.
+This file shows that when the ends $`H 0` and $`H 1` are smooth homogeneous symbols $`s_0` and
+$`s_1` ({name}`TauCeti.sectionHomogeneousCotangentSymbols`), they are also joined by a *jointly
+smooth* homotopy of elliptic symbols
+({forward}`TauCeti.exists_contDiffOn_homotopy_of_continuous_homotopy`): a family $`p \mapsto a p` of
+smooth homogeneous symbols, equal to $`s_0` for $`p \le 0` and to $`s_1` for $`1 \le p` and
+bijective at nonzero covectors, whose readings are smooth in the parameter, the position and the
+nonzero frequency together. In charts $`c_i` with cutoffs $`\theta_i` whose pullbacks add up to
+$`1`, each over the base sets of trivializations of $`E` and $`F`, its readings at unit frequencies
+over the supports of the $`\theta_i` stay within any prescribed $`\varepsilon_i > 0` of those of
+$`H p` for $`p \in [0, 1]`. In particular $`p \mapsto a p` is continuous in every seminorm of
+homogeneous symbols
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ContinuousQuantization")}`Bundle.Trivialization.continuous_chartHomogeneousSymbol_of_contDiffOn`).
+This is the bundle counterpart of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Homotopy.Basic")}`TauCeti.HomogeneousSymbol.exists_contDiffOn_isElliptic_homotopy`
+on $`\mathbb{R}^n`. Jointly smooth homotopies are what the homotopy invariance theorems for the
+index and the equivariant index take
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index")}`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.EquivariantIndex")}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_contDiffOn_homotopy`);
+in the equivariant case every intermediate symbol must be the principal symbol of an equivariant
+operator, so it must be smooth.
 
 ## The argument
 
-Read in the charts `cᵢ` and the frames, `H p` is a continuous matrix-valued function of the
-parameter, the position and the frequency. By compactness of the parameters `p ∈ [0, 1]`, the
-positions in the support of `θᵢ` and the unit frequencies, there is a margin `δᵢ > 0` such that
-every matrix within `δᵢ` of a reading of some `H p` there is invertible. Put `εᵢ' = min δᵢ εᵢ`,
-and take a step `1 / (L + 1)` over which the readings move by less than `εᵢ' / 2`.
+Read in the charts $`c_i` and the frames, $`H p` is a continuous matrix-valued function of the
+parameter, the position and the frequency. By compactness of the parameters $`p \in [0, 1]`, the
+positions in the support of $`\theta_i` and the unit frequencies, there is a margin $`\delta_i > 0`
+such that every matrix within $`\delta_i` of a reading of some $`H p` there is invertible. Put
+$`\varepsilon_i' = \min \delta_i \varepsilon_i`, and take a step $`1 / (L + 1)` over which the
+readings move by less than $`\varepsilon_i' / 2`.
 
-At each node `qₖ = k / (L + 1)` with `0 < k ≤ L`, the readings of `H qₖ` at unit frequencies are
-approximated within `εᵢ' / 2` by those of the principal symbol `aₖ` of a classical operator
-(`TauCeti.exists_mem_forall_dist_chartFrameReading_lt`); put `a₀ = s₀` and `a_{L+1} = s₁`.
-Consecutive symbols `aₖ` and `aₖ₊₁` then have readings within `εᵢ'` of those of `H p` for every
-`p ∈ [qₖ, qₖ₊₁]`, so the straight line between them is elliptic
-(`TauCeti.bijective_smul_add_smul_of_dist_lt`) and stays within `εᵢ` of `H p`. With the smooth
-transition `λ` from `0` on `(-∞, 0]` to `1` on `[1, ∞)` (`Real.smoothTransition`),
+At each node $`q_k = k / (L + 1)` with $`0 < k \le L`, the readings of $`H q_k` at unit frequencies
+are approximated within $`\varepsilon_i' / 2` by those of the principal symbol $`a_k` of a classical
+operator ({name}`TauCeti.exists_mem_forall_dist_chartFrameReading_lt`); put $`a_0 = s_0` and
+$`a_{L+1} = s_1`. Consecutive symbols $`a_k` and $`a_{k+1}` then have readings within
+$`\varepsilon_i'` of those of $`H p` for every $`p \in [q_k, q_{k+1}]`, so the straight line between
+them is elliptic ({name}`TauCeti.bijective_smul_add_smul_of_dist_lt`) and stays within
+$`\varepsilon_i` of $`H p`. With the smooth transition $`\lambda` from $`0` on $`(-\infty, 0]` to
+$`1` on $`[1, \infty)` ({name}`Real.smoothTransition`),
 
-`a p = a₀ + ∑_{k ≤ L} λ((L + 1) p - k) (aₖ₊₁ - aₖ)`
+$`a p = a_0 + \sum_{k \le L} \lambda((L + 1) p - k) (a_{k+1} - a_k)`
 
-runs along these straight lines, from `aₖ` at `qₖ` to `aₖ₊₁` at `qₖ₊₁`, and is `a₀` for `p ≤ 0`
-and `a_{L+1}` for `1 ≤ p` (`TauCeti.add_sum_smoothTransition_smul_sub_of_mem_Icc`). As a finite
-combination of fixed smooth symbols with coefficients smooth in `p`, it has jointly smooth
-readings.
+runs along these straight lines, from $`a_k` at $`q_k` to $`a_{k+1}` at $`q_{k+1}`, and is $`a_0`
+for $`p \le 0` and $`a_{L+1}` for $`1 \le p`
+({name}`TauCeti.add_sum_smoothTransition_smul_sub_of_mem_Icc`). As a finite combination of fixed
+smooth symbols with coefficients smooth in $`p`, it has jointly smooth readings.
 
 ## Main results
 
-* `TauCeti.exists_contDiffOn_homotopy_of_continuous_homotopy`: smooth ends of a continuous
+* {forward}`TauCeti.exists_contDiffOn_homotopy_of_continuous_homotopy`: smooth ends of a continuous
   homotopy of elliptic symbols are joined by a jointly smooth homotopy of elliptic symbols, as
   close to the continuous one as required.
 
-The readings in charts and frames are `Bundle.Trivialization.chartFrameReading`.
+The readings in charts and frames are {name}`Bundle.Trivialization.chartFrameReading`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, (6.2) (homotopy invariance of the index in the symbol).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §19.2.
 -/
 
@@ -111,10 +119,10 @@ variable [T2Space M] {c : OpenPartialHomeomorph M (CoordinateSpace n)}
 variable {θ : 𝓓(⟨c.target, c.open_target⟩, ℝ)}
 
 include hc in
-/-- **Continuity of the readings of a family.** If the scalar readings of a family `H p` of linear
-maps `E_x → F_x`, cut off in the frames, depend continuously on the parameter, the position and the
-nonzero frequency in every chart, then so do its matrix readings over the support of a cutoff `θ`
-in a chart `c` whose image lies in the base sets of the frames. -/
+/-- *Continuity of the readings of a family.* If the scalar readings of a family $`H p` of linear
+maps $`E_x \to F_x`, cut off in the frames, depend continuously on the parameter, the position and
+the nonzero frequency in every chart, then so do its matrix readings over the support of a cutoff
+{lean}`θ` in a chart {lean}`c` whose image lies in the base sets of the frames. -/
 theorem continuousOn_chartFrameReading
     (hθT : c.symm '' tsupport θ ⊆ t.baseSet ∩ t'.baseSet)
     {H : ℝ → (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
@@ -156,10 +164,10 @@ theorem continuousOn_chartFrameReading
 
 omit [T2Space M] in
 include hc in
-/-- **A uniform margin of invertibility.** If the readings of a family `H p` of linear maps are
-continuous, and `H p` is bijective at every nonzero covector for `p ∈ [0, 1]`, then every map
-within some fixed distance `δ > 0` of a reading at a unit frequency over the support of `θ` is
-invertible. -/
+/-- *A uniform margin of invertibility.* If the readings of a family $`H p` of linear maps are
+continuous, and $`H p` is bijective at every nonzero covector for $`p \in [0, 1]`, then every map
+within some fixed distance $`\delta > 0` of a reading at a unit frequency over the support of
+{lean}`θ` is invertible. -/
 private theorem exists_forall_dist_chartFrameReading_lt_isInvertible
     (hθT : c.symm '' tsupport θ ⊆ t.baseSet ∩ t'.baseSet)
     {H : ℝ → (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
@@ -190,9 +198,9 @@ private theorem exists_forall_dist_chartFrameReading_lt_isInvertible
   exact ⟨_, ⟨(p, y, u), ⟨hp, hy, by simpa using hu⟩, rfl⟩, hB⟩
 
 omit [FiniteDimensional ℂ W] [T2Space M] in
-/-- **Uniform continuity in the parameter.** If the readings of a family `H p` are continuous, then
-for every `ε > 0` parameters closer than some `δ > 0` give readings within `ε` of each other at
-every unit frequency over the support of `θ`. -/
+/-- *Uniform continuity in the parameter.* If the readings of a family $`H p` are continuous, then
+for every $`\varepsilon > 0` parameters closer than some $`\delta > 0` give readings within
+{lean}`ε` of each other at every unit frequency over the support of {lean}`θ`. -/
 theorem exists_forall_dist_chartFrameReading_lt
     {H : ℝ → (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (hHc : ContinuousOn (fun q : ℝ × CoordinateSpace n × CoordinateSpace n ↦
@@ -223,10 +231,10 @@ omit [NormedSpace ℂ V] [VectorBundle ℂ V E] [FiniteDimensional ℂ V] [Finit
   [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [∀ x, Module ℝ (F x)]
   [VectorBundle ℝ W F] [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **Smooth combinations of symbols.** For smooth homogeneous symbols `a` and `sᵢ` and smooth real
-functions `wᵢ`, the readings of `p ↦ a + ∑ᵢ wᵢ(p) sᵢ` in all trivializations, read in every chart
-of the maximal atlas, are jointly smooth in the parameter, the position and the nonzero
-frequency. -/
+/-- *Smooth combinations of symbols.* For smooth homogeneous symbols {lean}`a` and $`s_i` and smooth
+real functions $`w_i`, the readings of $`p \mapsto a + \sum_i w_i(p) s_i` in all trivializations,
+read in every chart of the maximal atlas, are jointly smooth in the parameter, the position and the
+nonzero frequency. -/
 private theorem contDiffOn_chartCotangentSymbol_add_sum_smul {ι : Type*} (I : Finset ι)
     (a : sectionHomogeneousCotangentSymbols n V E W F m)
     (s : ι → sectionHomogeneousCotangentSymbols n V E W F m) {w : ι → ℝ → ℝ}
@@ -261,13 +269,14 @@ private theorem contDiffOn_chartCotangentSymbol_add_sum_smul {ι : Type*} (I : F
   exact congrArg _ (Finset.sum_congr rfl fun i _ ↦ by ring)
 
 
-/-- **Approximation of a continuous homotopy at evenly spaced parameters.** Over charts `cᵢ` with
-cutoffs `θᵢ` whose pullbacks add up to `1`, each over the base sets of trivializations of `E` and
-`F`, let `H` be a homotopy of homogeneous families with continuous readings whose ends agree with
-smooth homogeneous symbols `s₀` and `s₁` at nonzero covectors. For every `L` and all `εᵢ > 0` there
-are smooth homogeneous symbols `a 0 = s₀, a 1, …, a (L + 1) = s₁` whose readings at unit
-frequencies over the supports of the `θᵢ` are within `εᵢ` of those of `H (k / (L + 1))`. The
-intermediate `a k` are principal symbols. -/
+/-- *Approximation of a continuous homotopy at evenly spaced parameters.* Over charts $`c_i` with
+cutoffs $`\theta_i` whose pullbacks add up to $`1`, each over the base sets of trivializations of
+{lean}`E` and {lean}`F`, let {lean}`H` be a homotopy of homogeneous families with continuous
+readings whose ends agree with smooth homogeneous symbols {lean}`s₀` and {lean}`s₁` at nonzero
+covectors. For every {lean}`L` and all $`\varepsilon_i > 0` there are smooth homogeneous symbols
+$`a 0 = s_0, a 1, \ldots, a (L + 1) = s_1` whose readings at unit frequencies over the supports of
+the $`\theta_i` are within $`\varepsilon_i` of those of $`H(k / (L + 1))`. The intermediate $`a k`
+are principal symbols. -/
 private theorem exists_forall_dist_chartFrameReading_lt_nodes {N : ℕ}
     {c : Fin N → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -318,14 +327,15 @@ private theorem exists_forall_dist_chartFrameReading_lt_nodes {N : ℕ}
     min_eq_left ((div_le_one (by positivity)).2 (by exact_mod_cast hk))
   simpa [hk₀, hkL, hqk] using hBH k i y hy u hu
 
-/-- **Elliptic segments through approximations of a continuous homotopy.** Over charts `cᵢ` with
-cutoffs `θᵢ` whose pullbacks add up to `1`, each over the base sets of trivializations of `E` and
-`F`, let `H` be a homotopy of elliptic families with continuous readings whose ends agree with
-smooth homogeneous symbols `s₀` and `s₁` at nonzero covectors. For all `εᵢ > 0` there are smooth
-homogeneous symbols `a 0 = s₀, a 1, …, a (L + 1) = s₁` such that the straight line between any two
-consecutive ones is bijective at every nonzero covector. Moreover the readings of `a j` and
-`a (j + 1)` at unit frequencies over the supports of the `θᵢ` are within `εᵢ` of those of `H p`
-whenever `(L + 1) p ∈ [j, j + 1]`. -/
+/-- *Elliptic segments through approximations of a continuous homotopy.* Over charts $`c_i` with
+cutoffs $`\theta_i` whose pullbacks add up to $`1`, each over the base sets of trivializations of
+{lean}`E` and {lean}`F`, let {lean}`H` be a homotopy of elliptic families with continuous readings
+whose ends agree with smooth homogeneous symbols {lean}`s₀` and {lean}`s₁` at nonzero covectors. For
+all $`\varepsilon_i > 0` there are smooth homogeneous symbols
+$`a 0 = s_0, a 1, \ldots, a (L + 1) = s_1` such that the straight line between any two consecutive
+ones is bijective at every nonzero covector. Moreover the readings of $`a j` and $`a(j + 1)` at unit
+frequencies over the supports of the $`\theta_i` are within $`\varepsilon_i` of those of $`H p`
+whenever $`(L + 1) p \in [j, j + 1]`. -/
 private theorem exists_bijective_smul_add_smul_chain {N : ℕ}
     {c : Fin N → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -405,13 +415,14 @@ omit [NormedSpace ℂ V] [VectorBundle ℂ V E] [FiniteDimensional ℂ V] [Finit
   [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [∀ x, Module ℝ (F x)]
   [VectorBundle ℝ W F] [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **Smooth interpolation along a chain of elliptic segments.** Let `a 0, …, a (L + 1)` be smooth
-homogeneous symbols such that the straight line between any two consecutive ones is bijective at
-every nonzero covector. With the smooth transition `λ` from `0` on `(-∞, 0]` to `1` on `[1, ∞)`,
-the family `p ↦ a 0 + ∑_{i ≤ L} λ((L + 1) p - i) (a (i + 1) - a i)` runs along these straight
-lines: for `p ∈ [0, 1]` it is a point `(1 - τ) a j + τ a (j + 1)` of the line with
-`(L + 1) p ∈ [j, j + 1]`. It joins `a 0` to `a (L + 1)`, its readings are jointly smooth, and it is
-bijective at nonzero covectors. -/
+/-- *Smooth interpolation along a chain of elliptic segments.* Let $`a 0, \ldots, a (L + 1)` be
+smooth homogeneous symbols such that the straight line between any two consecutive ones is bijective
+at every nonzero covector. With the smooth transition $`\lambda` from $`0` on $`(-\infty, 0]` to
+$`1` on $`[1, \infty)`, the family
+$`p \mapsto a 0 + \sum_{i \le L} \lambda((L + 1) p - i) (a (i + 1) - a i)` runs along these straight
+lines: for $`p \in [0, 1]` it is a point $`(1 - \tau) a j + \tau a (j + 1)` of the line with
+$`(L + 1) p \in [j, j + 1]`. It joins {lean}`a 0` to {lean}`a (L + 1)`, its readings are jointly
+smooth, and it is bijective at nonzero covectors. -/
 private theorem exists_contDiffOn_homotopy_of_bijective_smul_add_smul {L : ℕ}
     (a : ℕ → sectionHomogeneousCotangentSymbols n V E W F m)
     (ha : ∀ j ≤ L, ∀ τ ∈ Icc (0 : ℝ) 1, ∀ x ξ, ξ ≠ 0 →
@@ -469,20 +480,22 @@ private theorem exists_contDiffOn_homotopy_of_bijective_smul_add_smul {L : ℕ}
   simpa only [hbp, Submodule.coe_add, Submodule.coe_smul, Pi.add_apply, Pi.smul_apply] using
     ha j hj τ hτ x ξ hξ
 
-/-- **Jointly smooth homotopies from continuous ones.** Let `p ↦ H p`, `p ∈ [0, 1]`, be a family of
-linear maps `H p (x, ξ) : E_x → F_x` indexed by covectors, positively homogeneous of degree `m` and
-bijective at every nonzero covector, whose readings `χ(x) ψ(x) ℓ(t'ₓ (H p (x, ξ) (t⁻¹ₓ v)))` in all
-trivializations, read in every chart of the maximal atlas, depend continuously on the parameter,
-the position and the nonzero frequency. Let `s₀` and `s₁` be smooth positively homogeneous
-`Hom(E, F)`-valued symbols of degree `m` agreeing with `H 0` and `H 1` at nonzero covectors. Fix
-charts `cᵢ` with cutoffs `θᵢ` whose pullbacks add up to `1`, each over the base sets of
-trivializations `Tᵢ` of `E` and `T'ᵢ` of `F` (on a compact manifold they exist by
-`IsCompact.exists_sum_cutoffPullback_eq_one_of_mem_nhds`), and precisions `εᵢ > 0`. Then there is a
-family `p ↦ a p` of smooth positively homogeneous symbols of degree `m`, indexed by all real `p`,
-equal to `s₀` for `p ≤ 0` and to `s₁` for `1 ≤ p`, bijective at every nonzero covector, whose
-readings are jointly smooth in the parameter, the position and the nonzero frequency. For
-`p ∈ [0, 1]` its readings in `cᵢ`, `Tᵢ`, `T'ᵢ` at unit frequencies over the support of `θᵢ` are
-within `εᵢ` of those of `H p`. -/
+/-- *Jointly smooth homotopies from continuous ones.* Let $`p \mapsto H p`, $`p \in [0, 1]`, be a
+family of linear maps $`H p (x, \xi) : E_x \to F_x` indexed by covectors, positively homogeneous of
+degree {lean}`m` and bijective at every nonzero covector, whose readings
+$`\chi(x) \psi(x) \mathcal{l}(t'_x (H p (x, \xi) (t^{-1}_x v)))` in all trivializations, read in
+every chart of the maximal atlas, depend continuously on the parameter, the position and the nonzero
+frequency. Let {lean}`s₀` and {lean}`s₁` be smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbols of degree {lean}`m` agreeing with {lean}`H 0` and
+{lean}`H 1` at nonzero covectors. Fix charts $`c_i` with cutoffs $`\theta_i` whose pullbacks add up
+to $`1`, each over the base sets of trivializations $`T_i` of {lean}`E` and $`T'_i` of {lean}`F` (on
+a compact manifold they exist by {name}`IsCompact.exists_sum_cutoffPullback_eq_one_of_mem_nhds`),
+and precisions $`\varepsilon_i > 0`. Then there is a family $`p \mapsto a p` of smooth positively
+homogeneous symbols of degree {lean}`m`, indexed by all real $`p`, equal to {lean}`s₀` for
+$`p \le 0` and to {lean}`s₁` for $`1 \le p`, bijective at every nonzero covector, whose readings are
+jointly smooth in the parameter, the position and the nonzero frequency. For $`p \in [0, 1]` its
+readings in $`c_i`, $`T_i`, $`T'_i` at unit frequencies over the support of $`\theta_i` are within
+$`\varepsilon_i` of those of $`H p`. -/
 theorem exists_contDiffOn_homotopy_of_continuous_homotopy {N : ℕ}
     {c : Fin N → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)

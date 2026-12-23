@@ -8,60 +8,68 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.EquivariantIndex
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.GradedTensorSum
 public import TauCeti.RepresentationTheory.Continuous.EquivariantIndex.GradedTensorSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The equivariant index of `D_P ⊗ 1 + Γ ⊗ D_Q` for two equivariant elliptic operators
+# The equivariant index of $`D_P \otimes 1 + \Gamma \otimes D_Q` for two equivariant elliptic
+operators
 
-Let a group `G` act on a compact manifold `M`, preserving a measure `μ` with a smooth positive
-density, and on Hermitian bundles `E` and `F` over `M` by fibrewise linear isometries, with
-strongly continuous representations on `L²(E, μ)` and `L²(F, μ)`. Let `P : Γ(E) → Γ(F)` be a
-`G`-equivariant elliptic classical pseudodifferential operator of order `m > 0` with an elliptic
-classical formal adjoint `P'`, and let `H`, `N`, `ν`, `E₂`, `F₂` and `Q : Γ(E₂) → Γ(F₂)` of order
-`m₂ > 0`, with formal adjoint `Q'`, be data of the same kind. The equivariant indices
-`ind_G P = [ker P] - [coker P]` and `ind_H Q` are virtual representations of `G` and `H`
-(`TauCeti.sectionChartSobolevEquivariantIndex`).
+Let a group $`G` act on a compact manifold $`M`, preserving a measure $`\mu` with a smooth positive
+density, and on Hermitian bundles $`E` and $`F` over $`M` by fibrewise linear isometries, with
+strongly continuous representations on $`L^2(E, \mu)` and $`L^2(F, \mu)`. Let
+$`P : \Gamma(E) \to \Gamma(F)` be a $`G`-equivariant elliptic classical pseudodifferential operator
+of order $`m > 0` with an elliptic classical formal adjoint $`P'`, and let $`H`, $`N`, $`\nu`,
+$`E_2`, $`F_2` and $`Q : \Gamma(E_2) \to \Gamma(F_2)` of order $`m_2 > 0`, with formal adjoint
+$`Q'`, be data of the same kind. The equivariant indices
+$`\operatorname{ind}_G(P) = [\ker P] - [\operatorname{coker} P]` and $`\operatorname{ind}_H(Q)` are
+virtual representations of $`G` and $`H` ({name}`TauCeti.sectionChartSobolevEquivariantIndex`).
 
-The Hermitian dilations `D_P = [[0, P'], [P, 0]]` and `D_Q = [[0, Q'], [Q, 0]]` of the `L²`
-realizations of `P` and `Q`, graded by `Γ = 1 ⊕ -1`, combine into the self-adjoint operator
+The Hermitian dilations $`D_P = [[0, P'], [P, 0]]` and $`D_Q = [[0, Q'], [Q, 0]]` of the $`L^2`
+realizations of $`P` and $`Q`, graded by $`\Gamma = 1 \oplus -1`, combine into the self-adjoint
+operator
 
-`D = D_P ⊗ 1 + Γ ⊗ D_Q`
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q`
 
-on `(L²(E) ⊕ L²(F)) ⊗̂ (L²(E₂) ⊕ L²(F₂))` (`HilbertBasis.gradedTensorSum`), whose even-to-odd block
-`D⁺` for the total grading `Γ ⊗ Γ` has index `ind P · ind Q`
-(`TauCeti.IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitianDilation`). This
-file refines that product formula to the representation ring of `G × H`, acting on the tensor
-product by the external tensor product of the `L²` representations. The operator `D` is Fredholm
-on its graph space
-(`TauCeti.IsSectionClassicalElliptic.isFredholm_graphSnd_gradedTensorSum_hermitianDilation`), so
-`D⁺` is a Fredholm intertwining map, and its equivariant index
-(`LinearPMap.evenToOddEquivariantIndex`) is
+on $`(L^2(E) \oplus L^2(F)) \mathbin{\hat{\otimes}} (L^2(E_2) \oplus L^2(F_2))`
+({name}`HilbertBasis.gradedTensorSum`), whose even-to-odd block $`D^+` for the total grading
+$`\Gamma \otimes \Gamma` has index $`\operatorname{ind}(P) \cdot \operatorname{ind}(Q)`
+({name}`TauCeti.IsSectionClassicalElliptic.index_evenToOddPart_gradedTensorSum_hermitianDilation`).
+This file refines that product formula to the representation ring of $`G \times H`, acting on the
+tensor product by the external tensor product of the $`L^2` representations. The operator $`D` is
+Fredholm on its graph space
+({name}`TauCeti.IsSectionClassicalElliptic.isFredholm_graphSnd_gradedTensorSum_hermitianDilation`),
+so $`D^+` is a Fredholm intertwining map, and its equivariant index
+({name}`LinearPMap.evenToOddEquivariantIndex`) is
 
-`ind_{G × H} D⁺ = ind_G P ⊠ ind_H Q`
+$`\operatorname{ind}_{G \times H}(D^+) = \operatorname{ind}_G(P) \boxtimes \operatorname{ind}_H(Q)`
 
-(`TauCeti.IsSectionClassicalElliptic.evenToOddEquivariantIndex_gradedTensorSum_hermitianDilation`).
+({forward}`TauCeti.IsSectionClassicalElliptic.evenToOddEquivariantIndex_gradedTensorSum_hermitianDilation`).
 This is the multiplicativity of the equivariant index of Atiyah and Singer, §9, for the unbounded
 product of two equivariant elliptic operators. It is the abstract formula
-`HilbertBasis.equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation`
-applied to the realizations of `P` and `Q`, which are closed, densely defined, equivariant
-(`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`) and Fredholm
-on their graph spaces. Their Hermitian dilations have compact resolvent, so finite-dimensional
-kernels, and `D` has compact resolvent, so closed range. The equivariant index of the realization
-of `P` on its graph space is `ind_G P` (`TauCeti.sectionChartSobolevEquivariantIndex_def`).
+{name}`HilbertBasis.equivariantIndex_evenToOddIntertwiningMap_gradedTensorSum_of_hermitianDilation`
+applied to the realizations of $`P` and $`Q`, which are closed, densely defined, equivariant
+({name}`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`) and
+Fredholm on their graph spaces. Their Hermitian dilations have compact resolvent, so
+finite-dimensional kernels, and $`D` has compact resolvent, so closed range. The equivariant index
+of the realization of $`P` on its graph space is $`\operatorname{ind}_G(P)`
+({name}`TauCeti.sectionChartSobolevEquivariantIndex_def`).
 
 The bounded counterpart, for the external product block of the order-zero normalizations
-`P (1 + P' P)^{-1/2}` and `Q (1 + Q' Q)^{-1/2}`, is
-`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_lpSectionExternalProductBlock_eq`.
+$`P (1 + P' P)^{-1/2}` and $`Q (1 + Q' Q)^{-1/2}`, is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.ExternalProduct")}`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_lpSectionExternalProductBlock_eq`.
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.evenToOddEquivariantIndex_gradedTensorSum_hermitianDilation`:
-  `ind_{G × H} D⁺ = ind_G P ⊠ ind_H Q`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.evenToOddEquivariantIndex_gradedTensorSum_hermitianDilation`:
+  $`\operatorname{ind}_{G \times H}(D^+) = \operatorname{ind}_G(P) \boxtimes \operatorname{ind}_H(Q)`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9 (the product `D_P ⊗ 1 + Γ ⊗ D_Q` of a `G`-equivariant and an `H`-equivariant elliptic
-  operator and the multiplicativity of its index in `R(G × H)`).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9 (the product $`D_P \otimes 1 + \Gamma \otimes D_Q` of a $`G`-equivariant and an
+  $`H`-equivariant elliptic operator and the multiplicativity of its index in $`R(G \times H)`).
 -/
 
 public section
@@ -171,19 +179,21 @@ variable {G H : Type*} [Group G] [MulAction G M] [TopologicalSpace G] [Group H] 
 
 include hcE hcF hcE₂ hcF₂
 
-/-- **The equivariant index of `D_P ⊗ 1 + Γ ⊗ D_Q` is multiplicative.** Let `E` and `E₂` carry
-smooth Hermitian metrics. Let `P : Γ(E) → Γ(F)` be a `G`-equivariant elliptic classical
-pseudodifferential operator of order `m > 0` with an elliptic classical formal adjoint `P'`, and
-`Q : Γ(E₂) → Γ(F₂)` an `H`-equivariant one of order `m₂ > 0` with an elliptic classical formal
-adjoint `Q'`, for actions by fibrewise isometries preserving the measures, with strongly
-continuous representations on the `L²` sections. The graded tensor sum `D = D_P ⊗ 1 + Γ ⊗ D_Q` of
-the Hermitian dilations of their realizations commutes with the external tensor product of these
-representations, and the even-to-odd block `D⁺` of `D` for the total grading `Γ ⊗ Γ₂` has
-equivariant index (`LinearPMap.evenToOddEquivariantIndex`)
+/-- *The equivariant index of $`D_P \otimes 1 + \Gamma \otimes D_Q` is multiplicative.* Let
+{lean}`E` and {lean}`E₂` carry smooth Hermitian metrics. Let $`P : \Gamma(E) \to \Gamma(F)` be a
+{lean}`G`-equivariant elliptic classical pseudodifferential operator of order $`m > 0` with an
+elliptic classical formal adjoint {lean}`P'`, and $`Q : \Gamma(E_2) \to \Gamma(F_2)` an
+{lean}`H`-equivariant one of order $`m_2 > 0` with an elliptic classical formal adjoint {lean}`Q'`,
+for actions by fibrewise isometries preserving the measures, with strongly continuous
+representations on the $`L^2` sections. The graded tensor sum
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q` of the Hermitian dilations of their realizations commutes
+with the external tensor product of these representations, and the even-to-odd block $`D^+` of $`D`
+for the total grading $`\Gamma \otimes \Gamma_2` has equivariant index
+({name}`LinearPMap.evenToOddEquivariantIndex`)
 
-`ind_{G × H} D⁺ = ind_G P ⊠ ind_H Q`
+$`\operatorname{ind}_{G \times H}(D^+) = \operatorname{ind}_G(P) \boxtimes \operatorname{ind}_H(Q)`
 
-in the representation ring of `G × H`. -/
+in the representation ring of $`G \times H`. -/
 theorem IsSectionClassicalElliptic.evenToOddEquivariantIndex_gradedTensorSum_hermitianDilation
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)

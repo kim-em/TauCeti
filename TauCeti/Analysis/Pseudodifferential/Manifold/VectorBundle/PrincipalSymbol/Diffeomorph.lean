@@ -12,73 +12,85 @@ import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Semilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of an operator between bundles under diffeomorphisms
 
-Let `Φ : M → N` be a diffeomorphism of manifolds modelled on `ℝⁿ`, let `E`, `F` be smooth
-complex vector bundles of finite rank over `M` and `E'`, `F'` smooth complex vector bundles over
-`N`. A smooth bundle map `F → F'` covering `Φ`, with fibre maps `β_x : F_x → F'_{Φ x}`, acts on
-sections by `B h (Φ x) = β_x (h x)`, and a smooth bundle map `E' → E` covering `Φ⁻¹`, with fibre
-maps `α_x : E'_{Φ x} → E_x`, acts by `A s x = α_x (s (Φ x))`. If `P : Γ(E) → Γ(F)` is a classical
-pseudodifferential operator of order `m`, so is `B ∘ P ∘ A`
-(`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul`). This file
-proves the **transformation law** of its principal symbol: for every covector `ξ ∈ T*_{Φ x} N`,
+Let $`\Phi : M \to N` be a diffeomorphism of manifolds modelled on $`\mathbb{R}^n`, let $`E`, $`F`
+be smooth complex vector bundles of finite rank over $`M` and $`E'`, $`F'` smooth complex vector
+bundles over $`N`. A smooth bundle map $`F \to F'` covering $`\Phi`, with fibre maps
+$`\beta_x : F_x \to F'_{\Phi x}`, acts on sections by $`B(h)(\Phi x) = \beta_x(h(x))`, and a smooth
+bundle map $`E' \to E` covering $`\Phi^{-1}`, with fibre maps $`\alpha_x : E'_{\Phi x} \to E_x`,
+acts by $`A(s)(x) = \alpha_x(s(\Phi x))`. If $`P : \Gamma(E) \to \Gamma(F)` is a classical
+pseudodifferential operator of order $`m`, so is $`B \circ P \circ A`
+({name}`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul`). This file
+proves the *transformation law* of its principal symbol: for every covector
+$`\xi \in T^*_{\Phi x} N`,
 
-`σ_m(B ∘ P ∘ A)(Φ x, ξ) = β_x ∘ σ_m(P)(x, ξ ∘ dΦ_x) ∘ α_x`
+$`\sigma_m(B \circ P \circ A)(\Phi x, \xi) = \beta_x \circ \sigma_m(P)(x, \xi \circ d\Phi_x) \circ \alpha_x`
 
-(`TauCeti.sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq`). So the principal symbol is
-carried along `Φ` by the cotangent map in the covector and by the fibre maps in the bundles. This
-is the bundle form of the scalar law `TauCeti.classicalPrincipalSymbol_pushforwardOperator`, and
-for `Φ` the identity it is the frame-change law for operators of order `0` on either side.
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq`). So the principal symbol
+is carried along $`\Phi` by the cotangent map in the covector and by the fibre maps in the bundles.
+This is the bundle form of the scalar law
+{name}`TauCeti.classicalPrincipalSymbol_pushforwardOperator`, and for $`\Phi` the identity it is the
+frame-change law for operators of order $`0` on either side.
 
-The same argument gives the law for operators intertwined by bundle maps covering `Φ` in the same
-direction. If `P' : Γ(E') → Γ(F')` is classical of order `m` and `P' ∘ A = B ∘ P` for the action
-`A s (Φ x) = α_x (s x)` of a bundle map `E → E'` with fibre maps `α_x : E_x → E'_{Φ x}`, then
+The same argument gives the law for operators intertwined by bundle maps covering $`\Phi` in the
+same direction. If $`P' : \Gamma(E') \to \Gamma(F')` is classical of order $`m` and
+$`P' \circ A = B \circ P` for the action $`A(s)(\Phi x) = \alpha_x(s(x))` of a bundle map
+$`E \to E'` with fibre maps $`\alpha_x : E_x \to E'_{\Phi x}`, then
 
-`σ_m(P')(Φ x, ξ) ∘ α_x = β_x ∘ σ_m(P)(x, ξ ∘ dΦ_x)`
+$`\sigma_m(P')(\Phi x, \xi) \circ \alpha_x = \beta_x \circ \sigma_m(P)(x, \xi \circ d\Phi_x)`
 
-(`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`). For `M = N`, `P' = P`
-and a group acting on `M` and on the bundles, this says that an equivariant operator has an
-equivariant principal symbol. When the fibre maps at `x` are bijective, both laws transport
-ellipticity at `x` to ellipticity at `Φ x` and back
-(`TauCeti.isSectionClassicalEllipticAt_comp_comp_iff`,
-`TauCeti.isSectionClassicalEllipticAt_iff_of_intertwining`).
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`). For $`M = N`,
+$`P' = P` and a group acting on $`M` and on the bundles, this says that an equivariant operator has
+an equivariant principal symbol. When the fibre maps at $`x` are bijective, both laws transport
+ellipticity at $`x` to ellipticity at $`\Phi x` and back
+({forward}`TauCeti.isSectionClassicalEllipticAt_comp_comp_iff`,
+{forward}`TauCeti.isSectionClassicalEllipticAt_iff_of_intertwining`).
 
 ## The argument
 
-Fix a covector `ξ` at `Φ x` and a functional `ℓ` on `F'_{Φ x}`. Read the output of an operator on
-`N` through a field of functionals `φ_z = ρ(z) ℓ (t'_{Φ x})⁻¹ t'_z` on the fibres of `F'`, for the
-preferred trivialization `t'` of `F'` at `Φ x` and a compactly supported cutoff `ρ` equal to `1`
-at `Φ x`, so that `φ_{Φ x} = ℓ`. For sections `s` of `E` and `s'` of `E'` such that `P'` read
-along `s'` is `B ∘ P` read along `s` and pulled back by `Φ`, that is
-`P' (f s') = B (P ((f ∘ Φ) s))`, the scalar operator `f ↦ φ (P' (f s'))` on `N` is the
-pushforward along `Φ` of the scalar operator `g ↦ φ' (P (g s))` on `M`, for the field
-`φ'_y = φ_{Φ y} ∘ β_y` on the fibres of `F`. The principal symbols of both are read off from
-those of `P'` and `P` (`TauCeti.classicalPrincipalSymbol_comp_comp_toSpanSingleton_of_apply_eq`),
-and the scalar law for the pushforward relates them, so
-`ℓ (σ_m(P')(Φ x, ξ) (s' (Φ x))) = ℓ (β_x (σ_m(P)(x, ξ ∘ dΦ_x) (s x)))`. Every fibre vector is
-the value of a smooth section (`ContMDiffSection.exists_apply_eq_isCompact_tsupport_subset`):
-for `B ∘ P ∘ A` take `s = A s'`, and for intertwined operators `s' = A s`.
+Fix a covector $`\xi` at $`\Phi x` and a functional $`\mathcal{l}` on $`F'_{\Phi x}`. Read the
+output of an operator on $`N` through a field of functionals
+$`\varphi_z = \rho(z)\, \ell\, (t'_{\Phi x})^{-1}\, t'_z` on the fibres of $`F'`, for the preferred
+trivialization $`t'` of $`F'` at $`\Phi x` and a compactly supported cutoff $`\rho` equal to $`1` at
+$`\Phi x`, so that $`\varphi_{\Phi x} = \mathcal{l}`. For sections $`s` of $`E` and $`s'` of $`E'`
+such that $`P'` read along $`s'` is $`B \circ P` read along $`s` and pulled back by $`\Phi`, that is
+$`P'(f s') = B(P((f \circ \Phi) s))`, the scalar operator $`f \mapsto \varphi(P'(f s'))` on $`N` is
+the pushforward along $`\Phi` of the scalar operator $`g \mapsto \varphi'(P(g s))` on $`M`, for the
+field $`\varphi'_y = \varphi_{\Phi y} \circ \beta_y` on the fibres of $`F`. The principal symbols of
+both are read off from those of $`P'` and $`P`
+({name}`TauCeti.classicalPrincipalSymbol_comp_comp_toSpanSingleton_of_apply_eq`), and the scalar law
+for the pushforward relates them, so
+$`\ell(\sigma_m(P')(\Phi x, \xi)(s'(\Phi x))) = \ell(\beta_x(\sigma_m(P)(x, \xi \circ d\Phi_x)(s(x))))`.
+Every fibre vector is the value of a smooth section
+({name}`ContMDiffSection.exists_apply_eq_isCompact_tsupport_subset`): for $`B \circ P \circ A` take
+$`s = A(s')`, and for intertwined operators $`s' = A(s)`.
 
 ## Main results
 
-* `TauCeti.sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq`: the principal symbol of
-  `B ∘ P ∘ A`.
-* `TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`: the principal symbols
-  of operators intertwined by bundle maps covering `Φ`.
-* `TauCeti.isSectionClassicalEllipticAt_comp_comp_iff`,
-  `TauCeti.isSectionClassicalElliptic_comp_comp_iff`: for bijective fibre maps, `B ∘ P ∘ A` is
-  elliptic at `Φ x` (everywhere) exactly when `P` is elliptic at `x` (everywhere).
-* `TauCeti.isSectionClassicalEllipticAt_iff_of_intertwining`,
-  `TauCeti.isSectionClassicalElliptic_iff_of_intertwining`: the same for intertwined operators.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq`: the principal symbol of
+  $`B \circ P \circ A`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`: the principal
+  symbols of operators intertwined by bundle maps covering $`\Phi`.
+* {forward}`TauCeti.isSectionClassicalEllipticAt_comp_comp_iff`,
+  {forward}`TauCeti.isSectionClassicalElliptic_comp_comp_iff`: for bijective fibre maps,
+  $`B \circ P \circ A` is elliptic at $`\Phi x` (everywhere) exactly when $`P` is elliptic at $`x`
+  (everywhere).
+* {forward}`TauCeti.isSectionClassicalEllipticAt_iff_of_intertwining`,
+  {forward}`TauCeti.isSectionClassicalElliptic_iff_of_intertwining`: the same for intertwined
+  operators.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 and the discussion after Definition 18.1.20 (the principal symbol of an operator
   between sections of vector bundles is invariantly defined on the cotangent bundle).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8,
   (8.1)–(8.3) (the principal symbol under changes of coordinates).
 -/
 
@@ -118,8 +130,9 @@ variable {n : ℕ} {M N : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateS
   {B : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯}
   {β : ∀ x, F x →ₗ[ℂ] F' (Φ x)}
 
-/-- The principal symbol of `P'` at `Φ x`, applied to `s' (Φ x)`, when `P'` read along the section
-`s'` of `E'` is `B ∘ P` read along the section `s` of `E` and pulled back by `Φ`. -/
+/-- The principal symbol of {lean}`P'` at {lean}`Φ x`, applied to {lean}`s' (Φ x)`, when {lean}`P'`
+read along the section {lean}`s'` of {lean}`E'` is $`B \circ P` read along the section {lean}`s` of
+{lean}`E` and pulled back by {lean}`Φ`. -/
 private theorem sectionClassicalPrincipalSymbol_apply_eq_of_smul_eq
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -175,14 +188,17 @@ private theorem sectionClassicalPrincipalSymbol_apply_eq_of_smul_eq
   rw [heq, classicalPrincipalSymbol_pushforwardOperator, h₂, hφx] at h₁
   exact h₁.symm.trans (by simp [φ', hφx])
 
-/-- **The principal symbol under diffeomorphisms and bundle maps.** Let `Φ : M → N` be a
-diffeomorphism, `A` a map from the sections of `E'` over `N` to those of `E` over `M` acting
-through fibre maps `α_x : E'_{Φ x} → E_x` by `A s x = α_x (s (Φ x))`, and `B` a map from the
-sections of `F` over `M` to those of `F'` over `N` acting through fibre maps
-`β_x : F_x → F'_{Φ x}` by `B h (Φ x) = β_x (h x)`; for instance the actions on sections of smooth
-bundle maps `E' → E` and `F → F'` covering `Φ⁻¹` and `Φ`. If `P : Γ(E) → Γ(F)` is a classical
-pseudodifferential operator of order `m`, then for every covector `ξ ∈ T*_{Φ x} N`
-`σ_m(B ∘ P ∘ A)(Φ x, ξ) = β_x ∘ σ_m(P)(x, ξ ∘ dΦ_x) ∘ α_x`. -/
+/-- *The principal symbol under diffeomorphisms and bundle maps.* Let $`\Phi : M \to N` be a
+diffeomorphism, {lean}`A` a map from the sections of {lean}`E'` over {lean}`N` to those of {lean}`E`
+over {lean}`M` acting through fibre maps $`\alpha_x : E'_{\Phi x} \to E_x` by
+$`A(s)(x) = \alpha_x(s(\Phi x))`, and {lean}`B` a map from the sections of {lean}`F` over {lean}`M`
+to those of {lean}`F'` over {lean}`N` acting through fibre maps $`\beta_x : F_x \to F'_{\Phi x}` by
+$`B(h)(\Phi x) = \beta_x(h(x))`; for instance the actions on sections of smooth bundle maps
+$`E' \to E` and $`F \to F'` covering $`\Phi^{-1}` and {lean}`Φ`. If $`P : \Gamma(E) \to \Gamma(F)`
+is a classical pseudodifferential operator of order {lean}`m`, then for every covector
+$`\xi \in T^*_{\Phi x} N`
+$`\sigma_m(B \circ P \circ A)(\Phi x, \xi) = \beta_x \circ \sigma_m(P)(x, \xi \circ d\Phi_x) \circ \alpha_x`.
+-/
 theorem sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {A : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
@@ -203,14 +219,18 @@ theorem sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq
   rw [hs', hα, hs'] at h
   simpa using h
 
-/-- **The principal symbols of intertwined operators.** Let `Φ : M → N` be a diffeomorphism, `A`
-a map from the sections of `E` over `M` to those of `E'` over `N` acting through fibre maps
-`α_x : E_x → E'_{Φ x}` by `A s (Φ x) = α_x (s x)`, and `B` a map from the sections of `F` to those
-of `F'` acting through fibre maps `β_x : F_x → F'_{Φ x}` by `B h (Φ x) = β_x (h x)`. If
-`P : Γ(E) → Γ(F)` and `P' : Γ(E') → Γ(F')` are classical pseudodifferential operators of order
-`m` with `P' ∘ A = B ∘ P`, then for every covector `ξ ∈ T*_{Φ x} N`
-`σ_m(P')(Φ x, ξ) ∘ α_x = β_x ∘ σ_m(P)(x, ξ ∘ dΦ_x)`. For `M = N`, `P' = P` and the actions of a
-group on `M` and on the bundles, an equivariant operator has an equivariant principal symbol. -/
+/-- *The principal symbols of intertwined operators.* Let $`\Phi : M \to N` be a diffeomorphism,
+{lean}`A` a map from the sections of {lean}`E` over {lean}`M` to those of {lean}`E'` over {lean}`N`
+acting through fibre maps $`\alpha_x : E_x \to E'_{\Phi x}` by $`A(s)(\Phi x) = \alpha_x(s(x))`, and
+{lean}`B` a map from the sections of {lean}`F` to those of {lean}`F'` acting through fibre maps
+$`\beta_x : F_x \to F'_{\Phi x}` by $`B(h)(\Phi x) = \beta_x(h(x))`. If
+$`P : \Gamma(E) \to \Gamma(F)` and $`P' : \Gamma(E') \to \Gamma(F')` are classical
+pseudodifferential operators of order {lean}`m` with $`P' \circ A = B \circ P`, then for every
+covector $`\xi \in T^*_{\Phi x} N`
+$`\sigma_m(P')(\Phi x, \xi) \circ \alpha_x = \beta_x \circ \sigma_m(P)(x, \xi \circ d\Phi_x)`. For
+$`M = N`, $`P' = P` and the actions of a group on {lean}`M` and on the bundles, an equivariant
+operator has an equivariant principal symbol.
+-/
 theorem sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -236,9 +256,10 @@ theorem sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining
   rw [hα, hs] at h
   simpa using h
 
-/-- Ellipticity of `P'` at `Φ x` and of `P` at `x` agree when the principal symbol of `P'` at each
-covector `ξ` at `Φ x` is bijective exactly when that of `P` at `ξ ∘ dΦ_x` is: the cotangent map
-`ξ ↦ ξ ∘ dΦ_x` of a diffeomorphism is a bijection of the nonzero covectors. -/
+/-- Ellipticity of {lean}`P'` at {lean}`Φ x` and of {lean}`P` at {lean}`x` agree when the principal
+symbol of {lean}`P'` at each covector $`\xi` at {lean}`Φ x` is bijective exactly when that of
+{lean}`P` at $`\xi \circ d\Phi_x` is: the cotangent map $`\xi \mapsto \xi \circ d\Phi_x` of a
+diffeomorphism is a bijection of the nonzero covectors. -/
 private theorem isSectionClassicalEllipticAt_iff_of_forall_bijective_iff
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯}
     {x : M}
@@ -251,10 +272,10 @@ private theorem isSectionClassicalEllipticAt_iff_of_forall_bijective_iff
     (Φ.comp_mfderiv_bijective (by simp) x).surjective.forall]
   exact forall_congr' fun ξ ↦ by rw [Ne, Ne, Φ.comp_mfderiv_eq_zero_iff (by simp) x, h]
 
-/-- **Ellipticity under diffeomorphisms and bundle maps.** In the setting of
-`TauCeti.sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq`, if the fibre maps `α_x` and
-`β_x` at `x` are bijective, then `B ∘ P ∘ A` is elliptic at `Φ x` exactly when `P` is elliptic at
-`x`. -/
+/-- *Ellipticity under diffeomorphisms and bundle maps.* In the setting of
+{name}`TauCeti.sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq`, if the fibre maps $`\alpha_x`
+and $`\beta_x` at {lean}`x` are bijective, then $`B \circ P \circ A` is elliptic at {lean}`Φ x`
+exactly when {lean}`P` is elliptic at {lean}`x`. -/
 theorem isSectionClassicalEllipticAt_comp_comp_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {A : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
@@ -266,9 +287,10 @@ theorem isSectionClassicalEllipticAt_comp_comp_iff
   rw [sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq Φ hP hα hβ, LinearMap.coe_comp,
     LinearMap.coe_comp, Function.Bijective.of_comp_iff' hβx, Function.Bijective.of_comp_iff _ hαx]
 
-/-- **Ellipticity under diffeomorphisms and bundle isomorphisms.** In the setting of
-`TauCeti.sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq`, if all fibre maps `α_x` and
-`β_x` are bijective, then `B ∘ P ∘ A` is elliptic exactly when `P` is elliptic. -/
+/-- *Ellipticity under diffeomorphisms and bundle isomorphisms.* In the setting of
+{name}`TauCeti.sectionClassicalPrincipalSymbol_comp_comp_of_apply_eq`, if all fibre maps $`\alpha_x`
+and $`\beta_x` are bijective, then $`B \circ P \circ A` is elliptic exactly when {lean}`P` is
+elliptic. -/
 theorem isSectionClassicalElliptic_comp_comp_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {A : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
@@ -280,10 +302,10 @@ theorem isSectionClassicalElliptic_comp_comp_iff
   exact Φ.surjective.forall.trans <| forall_congr' fun x ↦
     isSectionClassicalEllipticAt_comp_comp_iff Φ hP hα hβ (hαx x) (hβx x)
 
-/-- **Ellipticity of intertwined operators.** In the setting of
-`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`, if the fibre maps `α_x`
-and `β_x` at `x` are bijective, then `P'` is elliptic at `Φ x` exactly when `P` is elliptic at
-`x`. -/
+/-- *Ellipticity of intertwined operators.* In the setting of
+{name}`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`, if the fibre maps
+$`\alpha_x` and $`\beta_x` at {lean}`x` are bijective, then {lean}`P'` is elliptic at {lean}`Φ x`
+exactly when {lean}`P` is elliptic at {lean}`x`. -/
 theorem isSectionClassicalEllipticAt_iff_of_intertwining
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -300,9 +322,10 @@ theorem isSectionClassicalEllipticAt_iff_of_intertwining
   rw [LinearMap.coe_comp, LinearMap.coe_comp] at h
   rw [← Function.Bijective.of_comp_iff _ hαx, h, Function.Bijective.of_comp_iff' hβx]
 
-/-- **Ellipticity of operators intertwined by bundle isomorphisms.** In the setting of
-`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`, if all fibre maps `α_x`
-and `β_x` are bijective, then `P'` is elliptic exactly when `P` is elliptic. -/
+/-- *Ellipticity of operators intertwined by bundle isomorphisms.* In the setting of
+{name}`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_comp_of_intertwining`, if all fibre maps
+$`\alpha_x` and $`\beta_x` are bijective, then {lean}`P'` is elliptic exactly when {lean}`P` is
+elliptic. -/
 theorem isSectionClassicalElliptic_iff_of_intertwining
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)

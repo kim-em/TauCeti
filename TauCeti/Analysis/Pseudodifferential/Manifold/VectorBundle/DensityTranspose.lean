@@ -17,115 +17,127 @@ import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Existence
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Hermitian
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density transposes of pseudodifferential operators between bundles
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, `n ≠ 0`, let `E` and `F` be smooth complex vector
-bundles of finite rank over `M`, and let `P : Γ(E) → Γ(F)` be a classical pseudodifferential
-operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`). It acts on the
-bundle tests (`TauCeti.BundleTest.sectionPseudodifferentialCLM`). The distributional sections of
-`E` (`TauCeti.BundleDistribution`) are the functionals on the tests of the dual-density bundle
-`Hom(E, |Λ|)`, where `|Λ|` is the density line of `M`, and `P` acts on them through its **density
-transpose** `Pᵗ : Γ_c(Hom(F, |Λ|)) → Γ_c(Hom(E, |Λ|))`, the continuous linear map with
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, let $`E` and $`F` be
+smooth complex vector bundles of finite rank over $`M`, and let $`P : \Gamma(E) \to \Gamma(F)` be a
+classical pseudodifferential operator of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). It acts on the bundle tests
+({name}`TauCeti.BundleTest.sectionPseudodifferentialCLM`). The distributional sections of $`E`
+({name}`TauCeti.BundleDistribution`) are the functionals on the tests of the dual-density bundle
+$`\operatorname{Hom}(E, |\Lambda|)`, where $`|\Lambda|` is the density line of $`M`, and $`P` acts
+on them through its *density transpose*
+$`P^t : \Gamma_c(\operatorname{Hom}(F, |\Lambda|)) \to \Gamma_c(\operatorname{Hom}(E, |\Lambda|))`,
+the continuous linear map with
 
-`∫ (Pᵗ φ) (u) = ∫ φ (P u)`
+$`\int P^t(\varphi)(u) = \int \varphi(P(u))`
 
-for every dual-density test `φ` of `F` (`ContinuousLinearMap.IsDensityTranspose`). The integrals are
-integrals of densities, with no choice of measure or metric.
+for every dual-density test $`\varphi` of $`F` ({name}`ContinuousLinearMap.IsDensityTranspose`). The
+integrals are integrals of densities, with no choice of measure or metric.
 
-This file proves that `P` has a density transpose
-(`TauCeti.BundleTest.isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM`), with the
-identity for bundle tests `u`
-(`TauCeti.BundleTest.integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply`), which
-characterizes `Pᵗ` (`TauCeti.BundleTest.eq_densityTranspose_sectionPseudodifferentialCLM_iff`), and
-that the identity holds for every smooth section `u` of `E`, compactly supported or not
-(`TauCeti.BundleTest.integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply_section`).
-So the
-action `T ↦ T ∘ Pᵗ` of `P` on distributional sections
-(`ContinuousLinearMap.extendBundleDistributionCLM`) extends `P` from smooth sections
-(`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`), and it
-is compatible with composition
-(`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp`) and with
-differences of operators of any orders
-(`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_sub`). The Schwartz
-kernel of `Pᵗ` is the Schwartz kernel of `P` with its two variables swapped
-(`TauCeti.BundleTest.sectionSchwartzKernel_densityTranspose_sectionPseudodifferentialCLM`).
+This file proves that $`P` has a density transpose
+({forward}`TauCeti.BundleTest.isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM`),
+with the identity for bundle tests $`u`
+({forward}`TauCeti.BundleTest.integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply`),
+which characterizes $`P^t`
+({forward}`TauCeti.BundleTest.eq_densityTranspose_sectionPseudodifferentialCLM_iff`), and that the
+identity holds for every smooth section $`u` of $`E`, compactly supported or not
+({forward}`TauCeti.BundleTest.integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply_section`).
+So the action $`T \mapsto T \circ P^t` of $`P` on distributional sections
+({name}`ContinuousLinearMap.extendBundleDistributionCLM`) extends $`P` from smooth sections
+({forward}`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection`),
+and it is compatible with composition
+({forward}`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp`) and
+with differences of operators of any orders
+({forward}`TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_sub`). The
+Schwartz kernel of $`P^t` is the Schwartz kernel of $`P` with its two variables swapped
+({forward}`TauCeti.BundleTest.sectionSchwartzKernel_densityTranspose_sectionPseudodifferentialCLM`).
 
-**Proper support.** Since `P` is properly supported
-(`TauCeti.BundleTest.exists_isCompact_forall_tsupport_sectionPseudodifferentialCLM_subset`,
-`TauCeti.BundleTest.exists_isCompact_forall_sectionPseudodifferentialCLM_apply_eq_zero`), so is
-`Pᵗ`, because density transposition exchanges the two halves of proper support
-(`ContinuousLinearMap.IsDensityTranspose.forall_exists_tsupport_subset_iff`,
-`ContinuousLinearMap.IsDensityTranspose.forall_exists_apply_eq_zero_iff`). Thus `Pᵗ` sends the
-dual-density tests supported in a compact set into a fixed compact set
-(`exists_isCompact_forall_tsupport_densityTranspose_sectionPseudodifferentialCLM_subset`),
+*Proper support.* Since $`P` is properly supported
+({name}`TauCeti.BundleTest.exists_isCompact_forall_tsupport_sectionPseudodifferentialCLM_subset`,
+{name}`TauCeti.BundleTest.exists_isCompact_forall_sectionPseudodifferentialCLM_apply_eq_zero`), so
+is $`P^t`, because density transposition exchanges the two halves of proper support
+({name}`ContinuousLinearMap.IsDensityTranspose.forall_exists_tsupport_subset_iff`,
+{name}`ContinuousLinearMap.IsDensityTranspose.forall_exists_apply_eq_zero_iff`). Thus $`P^t` sends
+the dual-density tests supported in a compact set into a fixed compact set
+({forward (full := TauCeti.BundleTest.exists_isCompact_forall_tsupport_densityTranspose_sectionPseudodifferentialCLM_subset)}`exists_isCompact_forall_tsupport_densityTranspose_sectionPseudodifferentialCLM_subset`),
 and its values on a compact set only depend on the test near a fixed compact set
-(`exists_isCompact_forall_densityTranspose_sectionPseudodifferentialCLM_apply_eq_zero`).
-Consequently the action of `P` on distributional sections sends those of compact support to
+({forward (full := TauCeti.BundleTest.exists_isCompact_forall_densityTranspose_sectionPseudodifferentialCLM_apply_eq_zero)}`exists_isCompact_forall_densityTranspose_sectionPseudodifferentialCLM_apply_eq_zero`).
+Consequently the action of $`P` on distributional sections sends those of compact support to
 distributional sections of compact support
-(`TauCeti.BundleTest.isCompact_dsupport_extendBundleDistributionCLM_sectionPseudodifferentialCLM`).
+({forward}`TauCeti.BundleTest.isCompact_dsupport_extendBundleDistributionCLM_sectionPseudodifferentialCLM`).
 
-**Transposes for pairings.** The transposes of `P` defined by a measure and fibre pairings, in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Transpose`, are read off the density
-transpose. Let `βE` pair `E` with a bundle `E'` and `β` pair `F` with `F'`, complex-bilinearly and
-smoothly on smooth sections, and let `μ` be the measure of a smooth density `ρ`: `∫ f dμ` is the
-integral of the density `f ρ`, as for the Riemannian volume and density
-(`TauCeti.integral_riemannianVolume_eq_integralDensity_riemannianDensitySection`). A test `v` of
-`F'` gives the dual-density test `w ↦ Re β(w, v) ρ` of `F`
-(`TauCeti.BundleTest.pairingDensityCLM` of `TauCeti.rePairingCLM β`), and likewise for `E'` and
-`E`. A classical pseudodifferential operator `Q : Γ(F') → Γ(E')` is a transpose of `P`,
-`∫ β (P u) v dμ = ∫ βE u (Q v) dμ` for compactly supported `u` and `v`, exactly when `Pᵗ` is `Q`
-read through these maps
-(`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_comp_pairingDensityCLM_eq_iff`).
-The real parts of the two integrals are the two pairings of dual-density tests with tests, and
-the imaginary parts are the real parts for `i v`. Consequently the action of `P` on distributional
-sections, with distributional sections of `E` read as functionals on the tests of `E'`, is
-`T ↦ T ∘ Q`
-(`BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_apply_pairingDensityCLM`).
+*Transposes for pairings.* The transposes of $`P` defined by a measure and fibre pairings, in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Transpose`, are read off
+the density transpose. Let $`\beta_E` pair $`E` with a bundle $`E'` and $`\beta` pair $`F` with
+$`F'`, complex-bilinearly and smoothly on smooth sections, and let $`\mu` be the measure of a smooth
+density $`\rho`: $`\int f \, d\mu` is the integral of the density $`f \rho`, as for the Riemannian
+volume and density
+({name}`TauCeti.integral_riemannianVolume_eq_integralDensity_riemannianDensitySection`). A test $`v`
+of $`F'` gives the dual-density test $`w \mapsto \operatorname{Re} \beta(w, v) \rho` of $`F`
+({name}`TauCeti.BundleTest.pairingDensityCLM` of {name}`TauCeti.rePairingCLM` applied to β), and
+likewise for $`E'` and $`E`. A classical pseudodifferential operator
+$`Q : \Gamma(F') \to \Gamma(E')` is a transpose of $`P`,
+$`\int \beta(P(u), v) \, d\mu = \int \beta_E(u, Q(v)) \, d\mu` for compactly supported $`u` and
+$`v`, exactly when $`P^t` is $`Q` read through these maps
+({forward}`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_comp_pairingDensityCLM_eq_iff`).
+The real parts of the two integrals are the two pairings of dual-density tests with tests, and the
+imaginary parts are the real parts for $`i v`. Consequently the action of $`P` on distributional
+sections, with distributional sections of $`E` read as functionals on the tests of $`E'`, is
+$`T \mapsto T \circ Q`
+({forward (full := TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_apply_pairingDensityCLM)}`BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_apply_pairingDensityCLM`).
 
 ## The construction
 
-Choose smooth fibre metrics on `E` and `F` invariant under multiplication by `i`, the real parts of
-Hermitian metrics (`TauCeti.exists_contMDiffRiemannianMetric_inner_smul_I`), and a smooth
-Riemannian metric on `M` (`TauCeti.of_forall_riemannianBundle`), with Riemannian density `ρ` and
-volume `dV`. These choices enter only the construction, not the statements. The fibre isomorphism
-`v ↦ ⟪v, ·⟫ ρ` of `E` onto `Hom(E, |Λ|)` (`TauCeti.dualDensityEquiv`) identifies the tests of `E`
-with its dual-density tests (`TauCeti.BundleTest.dualDensityCLE`). Let `Q : Γ(F) → Γ(E)` be the
-formal adjoint of `P` for the fibre inner products and `dV`, a classical pseudodifferential
-operator of order `m`
-(`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`). Writing a
-dual-density test of `F` as `φ = ⟪w, ·⟫ ρ` with `w` a test of `F`,
+Choose smooth fibre metrics on $`E` and $`F` invariant under multiplication by $`i`, the real parts
+of Hermitian metrics ({name}`TauCeti.exists_contMDiffRiemannianMetric_inner_smul_I`), and a smooth
+Riemannian metric on $`M` ({name}`TauCeti.of_forall_riemannianBundle`), with Riemannian density
+$`\rho` and volume $`dV`. These choices enter only the construction, not the statements. The fibre
+isomorphism $`v \mapsto \langle v, \cdot \rangle \rho` of $`E` onto
+$`\operatorname{Hom}(E, |\Lambda|)` ({name}`TauCeti.dualDensityEquiv`) identifies the tests of $`E`
+with its dual-density tests ({name}`TauCeti.BundleTest.dualDensityCLE`). Let
+$`Q : \Gamma(F) \to \Gamma(E)` be the formal adjoint of $`P` for the fibre inner products and $`dV`,
+a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`). Writing a
+dual-density test of $`F` as $`\varphi = \langle w, \cdot \rangle \rho` with $`w` a test of $`F`,
 
-`∫ φ (P u) = ∫ ⟪w, P u⟫ dV = ∫ ⟪Q w, u⟫ dV = ∫ (⟪Q w, ·⟫ ρ) (u)`,
+$`\int \varphi(P(u)) = \int \langle w, P(u) \rangle \, dV = \int \langle Q(w), u \rangle \, dV = \int (\langle Q(w), \cdot \rangle \rho)(u)`,
 
-since integrating against `dV` is integrating the density `ρ`
-(`TauCeti.integral_riemannianVolume_eq_integralDensity`). So `φ ↦ ⟪Q w, ·⟫ ρ` is a density
-transpose of `P`; it is the only one (`ContinuousLinearMap.IsDensityTranspose.unique`), so it is
-the density transpose of `P` for every such choice of metrics and formal adjoint
-(`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`).
+since integrating against $`dV` is integrating the density $`\rho`
+({name}`TauCeti.integral_riemannianVolume_eq_integralDensity`). So
+$`\varphi \mapsto \langle Q(w), \cdot \rangle \rho` is a density transpose of $`P`; it is the only
+one ({name}`ContinuousLinearMap.IsDensityTranspose.unique`), so it is the density transpose of $`P`
+for every such choice of metrics and formal adjoint
+({forward}`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`).
 
-Consequently `P` acts on a distributional section `u` of `E` as the transpose by `Q` of `u` read
-through `v ↦ ⟪v, ·⟫ ρ`, read back as a distributional section of `F`
-(`BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`)
+Consequently $`P` acts on a distributional section $`u` of $`E` as the transpose by $`Q` of $`u`
+read through $`v \mapsto \langle v, \cdot \rangle \rho`, read back as a distributional section of
+$`F`
+({forward (full := TauCeti.BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint)}`BundleTest.extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`)
 and, forgetting the choices, the action on distributional sections is the transpose by a classical
-pseudodifferential operator of order `m`, whose principal symbol is bijective exactly where that of
-`P` is, read through smooth isomorphisms of `E` and `F` with their dual-density bundles
-(`TauCeti.BundleTest.exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`). This
-transfers regularity statements about transposes `T ↦ T ∘ Q` to the action on distributional
-sections. Conversely, once the metrics are fixed, every transpose by a classical
-pseudodifferential operator `Q : Γ(F) → Γ(E)`, read through the same isomorphisms, is the action of
-a classical pseudodifferential operator `P : Γ(E) → Γ(F)` of the same order, the formal adjoint of
-`Q` (`exists_forall_exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq` in
-`TauCeti.BundleTest`). This transfers constructions of transposes, such as test operators, to the
-action.
+pseudodifferential operator of order $`m`, whose principal symbol is bijective exactly where that of
+$`P` is, read through smooth isomorphisms of $`E` and $`F` with their dual-density bundles
+({forward}`TauCeti.BundleTest.exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`).
+This transfers regularity statements about transposes $`T \mapsto T \circ Q` to the action on
+distributional sections. Conversely, once the metrics are fixed, every transpose by a classical
+pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(E)`, read through the same isomorphisms, is
+the action of a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of the same
+order, the formal adjoint of $`Q`
+({forward (full := TauCeti.BundleTest.exists_forall_exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq)}`exists_forall_exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`
+in {name}`TauCeti.BundleTest`). This transfers constructions of transposes, such as test operators,
+to the action.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §5.2 (the kernel of the transpose) and §6.3 (distributional sections of vector
   bundles, and the transpose of an operator acting on them).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985, §18.1
   (pseudodifferential operators between sections of vector bundles, their adjoints, their action
   on distributional sections, and properly supported operators).
 -/
@@ -174,11 +186,13 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace
 
 variable [MeasurableSpace M] [BorelSpace M]
 
-/-- **A density transpose from a formal adjoint.** Let `gE` and `gF` be smooth fibre metrics given
-by the fibre inner products. If `Q : Γ(F) → Γ(E)` is a classical pseudodifferential operator and a
-formal adjoint of `P` for the fibre inner products and the Riemannian volume, then
-`φ ↦ ⟪Q w, ·⟫ ρ`, for `φ = ⟪w, ·⟫ ρ`, satisfies `∫ φ (P u) = ∫ (⟪Q w, ·⟫ ρ) (u)` for every smooth
-section `u` of `E`. -/
+/-- *A density transpose from a formal adjoint.* Let {lean}`gE` and {lean}`gF` be smooth fibre
+metrics given by the fibre inner products. If $`Q : \Gamma(F) \to \Gamma(E)` is a classical
+pseudodifferential operator and a formal adjoint of {lean}`P` for the fibre inner products and the
+Riemannian volume, then $`\varphi \mapsto \langle Q(w), \cdot \rangle \rho`, for
+$`\varphi = \langle w, \cdot \rangle \rho`, satisfies
+$`\int \varphi(P(u)) = \int (\langle Q(w), \cdot \rangle \rho)(u)` for every smooth section
+{lean}`u` of {lean}`E`. -/
 private theorem integralDensity_apply_eq_of_isFormalAdjoint
     (gE : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ V E)
     (gF : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ W F)
@@ -218,12 +232,14 @@ private theorem integralDensity_apply_eq_of_isFormalAdjoint
         integral_congr_ae (.of_forall fun x ↦ by dsimp only; rw [hq, real_inner_comm])
     _ = _ := (integralDensity_dualDensityCLE_riemannianDensitySection gE hgE q u).symm
 
-/-- **The density transpose through a formal adjoint.** Let `gE` and `gF` be smooth fibre metrics
-given by the fibre inner products, with Riemannian density `ρ`. If `Q : Γ(F) → Γ(E)` is a
-classical pseudodifferential operator and a formal adjoint of `P` for the fibre inner products and
-the Riemannian volume, then the density transpose of `P` sends `⟪w, ·⟫ ρ` to `⟪Q w, ·⟫ ρ`: it is
-`Q` read through the identifications `v ↦ ⟪v, ·⟫ ρ` of the tests of `E` and `F` with their
-dual-density tests (`TauCeti.BundleTest.dualDensityCLE`). -/
+/-- *The density transpose through a formal adjoint.* Let {lean}`gE` and {lean}`gF` be smooth fibre
+metrics given by the fibre inner products, with Riemannian density $`\rho`. If
+$`Q : \Gamma(F) \to \Gamma(E)` is a classical pseudodifferential operator and a formal adjoint of
+{lean}`P` for the fibre inner products and the Riemannian volume, then the density transpose of
+{lean}`P` sends $`\langle w, \cdot \rangle \rho` to $`\langle Q(w), \cdot \rangle \rho`: it is
+{lean}`Q` read through the identifications $`v \mapsto \langle v, \cdot \rangle \rho` of the tests
+of {lean}`E` and {lean}`F` with their dual-density tests
+({name}`TauCeti.BundleTest.dualDensityCLE`). -/
 theorem densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint
     (gE : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ V E)
     (gF : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ W F)
@@ -245,11 +261,11 @@ theorem densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint
         (integralDensity_apply_eq_of_isFormalAdjoint gE gF hgE hgF hQ hPQ φ
           ((ofCompactlySupported _ V E).symm t).val).symm
 
-/-- **The action on distributional sections through a formal adjoint.** Under the hypotheses of
-`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`, `P` acts
-on a distributional section `u` of `E` as follows: read `u` as the functional `t ↦ u (⟪t, ·⟫ ρ)` on
-the tests of `E`, transpose it by the formal adjoint `Q`, and read the result back as a
-distributional section of `F`. -/
+/-- *The action on distributional sections through a formal adjoint.* Under the hypotheses of
+{name}`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`,
+{lean}`P` acts on a distributional section {lean}`u` of {lean}`E` as follows: read {lean}`u` as the
+functional $`t \mapsto u(\langle t, \cdot \rangle \rho)` on the tests of {lean}`E`, transpose it by
+the formal adjoint {lean}`Q`, and read the result back as a distributional section of {lean}`F`. -/
 theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint
     (gE : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ V E)
     (gF : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ W F)
@@ -293,10 +309,11 @@ end Riemannian
 
 /-! ### Existence of density transposes, for bundles with fibre metrics -/
 
-/-- For bundles whose fibre inner products are invariant under `i`, every classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` has a density transpose
-`B : Γ_c(Hom(F, |Λ|)) → Γ_c(Hom(E, |Λ|))`, with `∫ φ (P u) = ∫ (B φ) (u)` for every dual-density
-test `φ` of `F` and every smooth section `u` of `E`. -/
+/-- For bundles whose fibre inner products are invariant under $`i`, every classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` has a density transpose
+$`B : \Gamma_c(\operatorname{Hom}(F, |\Lambda|)) \to \Gamma_c(\operatorname{Hom}(E, |\Lambda|))`,
+with $`\int \varphi(P(u)) = \int B(\varphi)(u)` for every dual-density test $`\varphi` of {lean}`F`
+and every smooth section $`u` of {lean}`E`. -/
 private theorem exists_forall_integralDensity_apply_eq_of_inner [NeZero n]
     (gE : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ V E)
     (gF : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ W F)
@@ -340,11 +357,13 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M] [ChartedSpace (Co
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
 
-/-- **Density transposes of pseudodifferential operators between bundles.** On a σ-compact
-manifold of positive dimension, every classical pseudodifferential operator `P : Γ(E) → Γ(F)` has
-a density transpose `B : Γ_c(Hom(F, |Λ|)) → Γ_c(Hom(E, |Λ|))`, with `∫ φ (P u) = ∫ (B φ) (u)` for
-every dual-density test `φ` of `F` and every smooth section `u` of `E`, compactly supported or not.
-The proof installs smooth fibre metrics invariant under `i`. -/
+/-- *Density transposes of pseudodifferential operators between bundles.* On a σ-compact manifold of
+positive dimension, every classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` has a
+density transpose
+$`B : \Gamma_c(\operatorname{Hom}(F, |\Lambda|)) \to \Gamma_c(\operatorname{Hom}(E, |\Lambda|))`,
+with $`\int \varphi(P(u)) = \int B(\varphi)(u)` for every dual-density test $`\varphi` of {lean}`F`
+and every smooth section $`u` of {lean}`E`, compactly supported or not. The proof installs smooth
+fibre metrics invariant under $`i`. -/
 private theorem exists_isDensityTranspose_forall_integralDensity_apply_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     ∃ B : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M W F →L[ℝ]
@@ -376,11 +395,11 @@ private theorem exists_isDensityTranspose_forall_integralDensity_apply_eq
   simpa only [sectionPseudodifferentialCLM_apply] using
     (hB φ ((ofCompactlySupported _ V E).symm u).val).symm
 
-/-- **Pseudodifferential operators between bundles have density transposes.** On a σ-compact
-manifold of positive dimension, the action on bundle tests of a classical pseudodifferential
-operator `P : Γ(E) → Γ(F)` has a density transpose: `∫ (Pᵗ φ) (u) = ∫ φ (P u)` for every
-dual-density test `φ` of `F` and test `u` of `E`, for `Pᵗ` its density transpose
-`ContinuousLinearMap.densityTranspose`. -/
+/-- *Pseudodifferential operators between bundles have density transposes.* On a σ-compact manifold
+of positive dimension, the action on bundle tests of a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` has a density transpose: $`\int P^t(\varphi)(u) = \int \varphi(P(u))`
+for every dual-density test {lean}`φ` of {lean}`F` and test $`u` of {lean}`E`, for $`P^t` its
+density transpose {name}`ContinuousLinearMap.densityTranspose`. -/
 theorem isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     (sectionPseudodifferentialCLM P hP).IsDensityTranspose
@@ -388,9 +407,9 @@ theorem isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM
   obtain ⟨_, hPB, -⟩ := exists_isDensityTranspose_forall_integralDensity_apply_eq hP
   exact hPB.isDensityTranspose_densityTranspose
 
-/-- **The defining identity of the density transpose**: `P` has a density transpose `Pᵗ`, with
-`∫ (Pᵗ φ)(t) = ∫ φ (P t)` for every dual-density test `φ` of `F` and every bundle test `t` of
-`E`. -/
+/-- *The defining identity of the density transpose*: {lean}`P` has a density transpose $`P^t`, with
+$`\int P^t(\varphi)(t) = \int \varphi(P(t))` for every dual-density test {lean}`φ` of {lean}`F` and
+every bundle test {lean}`t` of {lean}`E`. -/
 @[simp]
 theorem integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -401,10 +420,10 @@ theorem integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply
   ContinuousLinearMap.isDensityTranspose_iff.1
     (isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM hP) φ t
 
-/-- **The density transpose is characterized by its defining identity**: a continuous linear map
-`B` between the dual-density tests is the density transpose of `P` exactly when
-`∫ (B φ)(t) = ∫ φ (P t)` for every dual-density test `φ` of `F` and every bundle test `t` of
-`E`. -/
+/-- *The density transpose is characterized by its defining identity*: a continuous linear map
+{lean}`B` between the dual-density tests is the density transpose of {lean}`P` exactly when
+$`\int B(\varphi)(t) = \int \varphi(P(t))` for every dual-density test $`\varphi` of {lean}`F` and
+every bundle test $`t` of {lean}`E`. -/
 theorem eq_densityTranspose_sectionPseudodifferentialCLM_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {B : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M W F →L[ℝ]
@@ -416,10 +435,12 @@ theorem eq_densityTranspose_sectionPseudodifferentialCLM_iff
     (isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM hP).densityTranspose_eq_iff
     ContinuousLinearMap.isDensityTranspose_iff
 
-/-- **The density transpose identity on all smooth sections.** On a σ-compact manifold of positive
-dimension, the density transpose `Pᵗ` of a classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` satisfies `∫ (Pᵗ φ) (u) = ∫ φ (P u)` for every dual-density test `φ` of `F` and
-every smooth section `u` of `E`, compactly supported or not. -/
+/-- *The density transpose identity on all smooth sections.* On a σ-compact manifold of positive
+dimension, the density transpose $`P^t` of a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` satisfies $`\int P^t(\varphi)(u) = \int \varphi(P(u))` for every
+dual-density test {lean}`φ` of {lean}`F` and every smooth section {lean}`u` of {lean}`E`, compactly
+supported or not.
+-/
 theorem integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply_section
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (φ : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M W F) (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -429,11 +450,12 @@ theorem integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply_sect
   rw [hPB.densityTranspose_eq]
   exact (hB φ u).symm
 
-/-- **Pseudodifferential operators act on distributional sections.** On a σ-compact manifold of
-positive dimension, the action `T ↦ T ∘ Pᵗ` of a classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` on distributional sections
-(`ContinuousLinearMap.extendBundleDistributionCLM`) extends `P`: it sends the distributional
-section of a smooth section `u` of `E`, compactly supported or not, to that of `P u`. -/
+/-- *Pseudodifferential operators act on distributional sections.* On a σ-compact manifold of
+positive dimension, the action $`T \mapsto T \circ P^t` of a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` on distributional sections
+({name}`ContinuousLinearMap.extendBundleDistributionCLM`) extends {lean}`P`: it sends the
+distributional section of a smooth section {lean}`u` of {lean}`E`, compactly supported or not, to
+that of {lean}`P u`. -/
 theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
@@ -445,8 +467,9 @@ theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_ofSection
     ((P u).contMDiff.continuous.locallyIntegrableSection _)
     (integralDensity_densityTranspose_sectionPseudodifferentialCLM_apply_section hP · u)
 
-/-- **The action on distributional sections of a composite** of classical pseudodifferential
-operators `P : Γ(E) → Γ(F)` and `R : Γ(F) → Γ(G)` is the composite of their actions. -/
+/-- *The action on distributional sections of a composite* of classical pseudodifferential operators
+$`P : \Gamma(E) \to \Gamma(F)` and $`R : \Gamma(F) \to \Gamma(G)` is the composite of their actions.
+-/
 theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp
     {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U] [FiniteDimensional ℂ U]
     {G : M → Type*} [TopologicalSpace (TotalSpace U G)] [∀ x, AddCommGroup (G x)]
@@ -467,8 +490,8 @@ theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp
     ⟨_, isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM hR⟩
     ⟨_, isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM hP⟩
 
-/-- **The action on distributional sections of a difference** of classical pseudodifferential
-operators `P, P' : Γ(E) → Γ(F)`, of any orders, is the difference of their actions. -/
+/-- *The action on distributional sections of a difference* of classical pseudodifferential
+operators $`P, P' : \Gamma(E) \to \Gamma(F)`, of any orders, is the difference of their actions. -/
 theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_sub {m' m'' : ℝ}
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -482,9 +505,9 @@ theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_sub {m' m'' : �
     ⟨_, isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM hP⟩
     ⟨_, isDensityTranspose_densityTranspose_sectionPseudodifferentialCLM hP'⟩
 
-/-- **The parametrix identity on distributional sections.** For classical pseudodifferential
-operators `P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)`, the actions on a distributional section `u` of
-`E` satisfy `Q (P u) - u = (Q ∘ P - 1) u`. -/
+/-- *The parametrix identity on distributional sections.* For classical pseudodifferential operators
+$`P : \Gamma(E) \to \Gamma(F)` and $`Q : \Gamma(F) \to \Gamma(E)`, the actions on a distributional
+section {lean}`u` of {lean}`E` satisfy $`Q(P(u)) - u = (Q \circ P - 1)(u)`. -/
 theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp_sub {m' r : ℝ}
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -500,13 +523,13 @@ theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp_sub {m' r 
     extendBundleDistributionCLM_sectionPseudodifferentialCLM_comp hQ hP]
   simp
 
-/-- **The kernel of the density transpose is the transposed kernel.** On a σ-compact manifold of
-positive dimension, the Schwartz kernel of the density transpose `Pᵗ` of a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)`, read through evaluation
-`E ≅ Hom(Hom(E, |Λ|), |Λ|)` on the first factor
-(`TauCeti.BundleTest.doubleDualExternalTensorEquiv`), is the Schwartz kernel of `P`
-(`TauCeti.BundleTest.sectionPseudodifferentialKernel`) with its two variables swapped
-(`TauCeti.BundleTest.transposeKernel`). -/
+/-- *The kernel of the density transpose is the transposed kernel.* On a σ-compact manifold of
+positive dimension, the Schwartz kernel of the density transpose $`P^t` of a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`, read through evaluation
+$`E \cong \operatorname{Hom}(\operatorname{Hom}(E, |\Lambda|), |\Lambda|)` on the first factor
+({name}`TauCeti.BundleTest.doubleDualExternalTensorEquiv`), is the Schwartz kernel of {lean}`P`
+({name}`TauCeti.BundleTest.sectionPseudodifferentialKernel`) with its two variables swapped
+({name}`TauCeti.BundleTest.transposeKernel`). -/
 theorem sectionSchwartzKernel_densityTranspose_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (Φ) :
     (sectionPseudodifferentialCLM P hP).densityTranspose.sectionSchwartzKernel Φ =
@@ -519,11 +542,11 @@ theorem sectionSchwartzKernel_densityTranspose_sectionPseudodifferentialCLM
 
 /-! ### Proper support of the density transpose -/
 
-/-- **The density transpose of a pseudodifferential operator has compactly supported outputs.** On
-a σ-compact manifold of positive dimension, let `Pᵗ` be the density transpose of a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)`. For every compact `K ⊆ M` there is a compact
-`K' ⊆ M` containing the supports of the `Pᵗ φ` for all dual-density tests `φ` of `F` supported in
-`K`. -/
+/-- *The density transpose of a pseudodifferential operator has compactly supported outputs.* On a
+σ-compact manifold of positive dimension, let $`P^t` be the density transpose of a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`. For every compact $`K \subseteq M` there
+is a compact $`K' \subseteq M` containing the supports of the $`P^t \varphi` for all dual-density
+tests $`\varphi` of {lean}`F` supported in {lean}`K`. -/
 theorem exists_isCompact_forall_tsupport_densityTranspose_sectionPseudodifferentialCLM_subset
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {K : Set M} (hK : IsCompact K) :
     ∃ K' : Set M, IsCompact K' ∧ ∀ φ : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M W F,
@@ -534,11 +557,11 @@ theorem exists_isCompact_forall_tsupport_densityTranspose_sectionPseudodifferent
       fun _ ↦ exists_isCompact_forall_sectionPseudodifferentialCLM_apply_eq_zero hP) K hK
 
 open Filter Topology in
-/-- **The density transpose of a pseudodifferential operator has finite propagation.** On a
-σ-compact manifold of positive dimension, let `Pᵗ` be the density transpose of a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)`. For every compact `L ⊆ M` there is a compact
-`L' ⊆ M` such that `Pᵗ φ` vanishes on `L` whenever the dual-density test `φ` of `F` vanishes near
-`L'`. -/
+/-- *The density transpose of a pseudodifferential operator has finite propagation.* On a σ-compact
+manifold of positive dimension, let $`P^t` be the density transpose of a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`. For every compact $`L \subseteq M` there
+is a compact $`L' \subseteq M` such that $`P^t \varphi` vanishes on {lean}`L` whenever the
+dual-density test $`\varphi` of {lean}`F` vanishes near $`L'`. -/
 theorem exists_isCompact_forall_densityTranspose_sectionPseudodifferentialCLM_apply_eq_zero
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {L : Set M} (hL : IsCompact L) :
     ∃ L' : Set M, IsCompact L' ∧ ∀ φ : DualDensityTest 𝓘(ℝ, CoordinateSpace n) M W F,
@@ -548,11 +571,11 @@ theorem exists_isCompact_forall_densityTranspose_sectionPseudodifferentialCLM_ap
     |>.forall_exists_apply_eq_zero_iff.2
       fun _ ↦ exists_isCompact_forall_tsupport_sectionPseudodifferentialCLM_subset hP) L hL
 
-/-- **Pseudodifferential operators preserve compactly supported distributional sections.** On a
-σ-compact manifold of positive dimension, the action `T ↦ T ∘ Pᵗ` of a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` on distributional sections
-(`ContinuousLinearMap.extendBundleDistributionCLM`) sends a distributional section of `E` of
-compact support to a distributional section of `F` of compact support. -/
+/-- *Pseudodifferential operators preserve compactly supported distributional sections.* On a
+σ-compact manifold of positive dimension, the action $`T \mapsto T \circ P^t` of a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` on distributional sections
+({name}`ContinuousLinearMap.extendBundleDistributionCLM`) sends a distributional section of
+{lean}`E` of compact support to a distributional section of {lean}`F` of compact support. -/
 theorem isCompact_dsupport_extendBundleDistributionCLM_sectionPseudodifferentialCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {T : BundleDistribution 𝓘(ℝ, CoordinateSpace n) M V E} (hT : IsCompact (dsupport T)) :
@@ -562,9 +585,10 @@ theorem isCompact_dsupport_extendBundleDistributionCLM_sectionPseudodifferential
     hT
 
 /-- The fibre metrics, Riemannian density and dual-density isomorphisms behind both
-`exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq` and its converse, chosen
-once: for these `ϕ` and `ψ`, the formal adjoint of every `P : Γ(E) → Γ(F)` and of every
-`Q : Γ(F) → Γ(E)` relates the action on distributional sections to the transpose. -/
+{forward}`exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq` and its converse,
+chosen once: for these $`\phi` and $`\psi`, the formal adjoint of every
+$`P : \Gamma(E) \to \Gamma(F)` and of every $`Q : \Gamma(F) \to \Gamma(E)` relates the action on
+distributional sections to the transpose. -/
 private theorem exists_forall_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq :
     ∃ (ϕ : ∀ x, E x ≃L[ℝ] (E x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x))
       (hϕ : ContMDiff (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, V))
@@ -637,19 +661,21 @@ private theorem exists_forall_extendBundleDistributionCLM_sectionPseudodifferent
       extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint gE gF
         (fun _ _ _ ↦ rfl) (fun _ _ _ ↦ rfl) hP hQ hQP.symm⟩
 
-/-- **The action on distributional sections is a transpose read through bundle isomorphisms.** On a
-σ-compact manifold of positive dimension, let `P : Γ(E) → Γ(F)` be a classical pseudodifferential
-operator of order `m`. There are a classical pseudodifferential operator `Q : Γ(F) → Γ(E)` of order
-`m`, whose principal symbol is bijective exactly where that of `P` is, and smooth isomorphisms `ϕ`
-and `ψ` of `E` and `F` with their dual-density bundles, such that `P` acts on a distributional
-section `u` of `E` as follows: read `u` through `ϕ` as the functional `t ↦ u (ϕ t)` on the tests of
-`E`, transpose it by `Q`, and read the result back through `ψ⁻¹` as a distributional section of
-`F`. Here `Q` is the formal adjoint of `P` and `ϕ`, `ψ` are `v ↦ ⟪v, ·⟫ ρ`, for chosen fibre metrics
-and Riemannian density `ρ`
-(`extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`).
-Smooth bundle isomorphisms preserve the invariant notions of regularity of functionals on bundle
-tests (`TauCeti.BundleTest.isMicrolocallyAt_localOperatorDualCLM_mapLinearMap_iff`), so this
-transfers regularity statements about transposes to the action on distributional sections. -/
+/-- *The action on distributional sections is a transpose read through bundle isomorphisms.* On a
+σ-compact manifold of positive dimension, let $`P : \Gamma(E) \to \Gamma(F)` be a classical
+pseudodifferential operator of order {lean}`m`. There are a classical pseudodifferential operator
+$`Q : \Gamma(F) \to \Gamma(E)` of order {lean}`m`, whose principal symbol is bijective exactly where
+that of {lean}`P` is, and smooth isomorphisms $`\phi` and $`\psi` of {lean}`E` and {lean}`F` with
+their dual-density bundles, such that {lean}`P` acts on a distributional section $`u` of {lean}`E`
+as follows: read $`u` through $`\phi` as the functional $`t \mapsto u(\phi(t))` on the tests of
+{lean}`E`, transpose it by $`Q`, and read the result back through $`\psi^{-1}` as a distributional
+section of {lean}`F`. Here $`Q` is the formal adjoint of {lean}`P` and $`\phi`, $`\psi` are
+$`v \mapsto \langle v, \cdot \rangle \rho`, for chosen fibre metrics and Riemannian density $`\rho`
+({name}`extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq_of_isFormalAdjoint`). Smooth
+bundle isomorphisms preserve the invariant notions of regularity of functionals on bundle tests
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.Section.WaveFrontSet.BundleMap")}`TauCeti.BundleTest.isMicrolocallyAt_localOperatorDualCLM_mapLinearMap_iff`),
+so this transfers regularity statements about transposes to the action on distributional sections.
+-/
 theorem exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     ∃ Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
@@ -681,17 +707,18 @@ theorem exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq
   obtain ⟨Q, hQ, hσ, hPu⟩ := h.1 P hP
   exact ⟨Q, hQ, fun x ξ ↦ (hσ x ξ).symm, ϕ, hϕ, ψ, hψ, hPu⟩
 
-/-- **Every transpose read through fixed bundle isomorphisms is an action on distributional
-sections.** On a σ-compact manifold of positive dimension there are smooth isomorphisms `ϕ` and `ψ`
-of `E` and `F` with their dual-density bundles with the following property. For every classical
-pseudodifferential operator `Q : Γ(F) → Γ(E)` of order `m` there is a classical pseudodifferential
-operator `P : Γ(E) → Γ(F)` of order `m`, whose principal symbol is bijective exactly where that of
-`Q` is, acting on each distributional section `u` of `E` as follows: read `u` through `ϕ` as the
-functional `t ↦ u (ϕ t)` on the tests of `E`, transpose it by `Q`, and read the result back through
-`ψ⁻¹`. This is the converse of
-`TauCeti.BundleTest.exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`, with `ϕ`
-and `ψ` chosen before `Q`: they are `v ↦ ⟪v, ·⟫ ρ` for chosen fibre metrics and Riemannian
-density `ρ`, and `P` is the formal adjoint of `Q`. -/
+/-- *Every transpose read through fixed bundle isomorphisms is an action on distributional
+sections.* On a σ-compact manifold of positive dimension there are smooth isomorphisms $`\phi` and
+$`\psi` of {lean}`E` and {lean}`F` with their dual-density bundles with the following property. For
+every classical pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(E)` of order {lean}`m` there
+is a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`, whose
+principal symbol is bijective exactly where that of $`Q` is, acting on each distributional section
+$`u` of {lean}`E` as follows: read $`u` through $`\phi` as the functional $`t \mapsto u(\phi(t))` on
+the tests of {lean}`E`, transpose it by $`Q`, and read the result back through $`\psi^{-1}`. This is
+the converse of
+{name}`TauCeti.BundleTest.exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq`, with
+$`\phi` and $`\psi` chosen before $`Q`: they are $`v \mapsto \langle v, \cdot \rangle \rho` for
+chosen fibre metrics and Riemannian density $`\rho`, and $`P` is the formal adjoint of $`Q`. -/
 theorem exists_forall_exists_extendBundleDistributionCLM_sectionPseudodifferentialCLM_eq :
     ∃ (ϕ : ∀ x, E x ≃L[ℝ] (E x →L[ℝ] DensityBundle 𝓘(ℝ, CoordinateSpace n) M x))
       (hϕ : ContMDiff (𝓘(ℝ, CoordinateSpace n).prod 𝓘(ℝ, V))
@@ -756,9 +783,9 @@ variable {V' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V'] [FiniteDimens
 
 omit [VectorBundle ℂ W' F'] in
 include hβ hμ in
-/-- Through the pairing `β` of `F` with `F'` and the density `ρ` of `μ`, the density transpose of
-`P` pairs the dual-density test of a test `v` of `F'` with a test `u` of `E` to the real part of
-`∫ β(P u, v) dμ`. -/
+/-- Through the pairing {lean}`β` of {lean}`F` with {lean}`F'` and the density {lean}`ρ` of
+{lean}`μ`, the density transpose of {lean}`P` pairs the dual-density test of a test {lean}`v` of
+{lean}`F'` with a test {lean}`u` of {lean}`E` to the real part of $`\int \beta(P(u), v) \, d\mu`. -/
 private theorem integralDensity_densityTranspose_pairingDensityCLM_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (v : BundleTest 𝓘(ℝ, CoordinateSpace n) W' F') (u : BundleTest 𝓘(ℝ, CoordinateSpace n) V E) :
@@ -773,8 +800,9 @@ private theorem integralDensity_densityTranspose_pairingDensityCLM_apply
 omit [NeZero n] [VectorBundle ℂ V E] [∀ x, IsTopologicalAddGroup (F' x)]
   [∀ x, ContinuousSMul ℝ (F' x)] in
 include hβE hμ in
-/-- Through the pairing `βE` of `E` with `E'` and the density `ρ` of `μ`, the dual-density test of
-`Q v` pairs with a test `u` of `E` to the real part of `∫ βE(u, Q v) dμ`. -/
+/-- Through the pairing {lean}`βE` of {lean}`E` with {lean}`E'` and the density {lean}`ρ` of
+{lean}`μ`, the dual-density test of $`Q(v)` pairs with a test {lean}`u` of {lean}`E` to the real
+part of $`\int \beta_E(u, Q(v)) \, d\mu`. -/
 private theorem integralDensity_pairingDensityCLM_sectionPseudodifferentialCLM_apply
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m')
     (v : BundleTest 𝓘(ℝ, CoordinateSpace n) W' F') (u : BundleTest 𝓘(ℝ, CoordinateSpace n) V E) :
@@ -787,19 +815,20 @@ private theorem integralDensity_pairingDensityCLM_sectionPseudodifferentialCLM_a
   simp_rw [sectionPseudodifferentialCLM_apply]
 
 include hβ hβE hμ in
-/-- **Pairing transposes through the density transpose.** Let `βE` pair `E` with `E'` and `β` pair
-`F` with `F'`, complex-bilinearly and smoothly on smooth sections, and let `μ` be the measure of a
-density `ρ`, finite on compact sets. Read a test `v` of `F'` as the dual-density test
-`w ↦ Re β(w, v) ρ` of `F`, and a test of `E'` likewise as a dual-density test of `E`
-(`TauCeti.BundleTest.pairingDensityCLM` of `TauCeti.rePairingCLM`). Then a classical
-pseudodifferential operator `Q : Γ(F') → Γ(E')` is a transpose of `P : Γ(E) → Γ(F)` for these
-pairings and `μ`,
+/-- *Pairing transposes through the density transpose.* Let {lean}`βE` pair {lean}`E` with
+{lean}`E'` and {lean}`β` pair {lean}`F` with {lean}`F'`, complex-bilinearly and smoothly on smooth
+sections, and let {lean}`μ` be the measure of a density {lean}`ρ`, finite on compact sets. Read a
+test $`v` of {lean}`F'` as the dual-density test $`w \mapsto \operatorname{Re} \beta(w, v) \rho` of
+{lean}`F`, and a test of {lean}`E'` likewise as a dual-density test of {lean}`E`
+({name}`TauCeti.BundleTest.pairingDensityCLM` of {name}`TauCeti.rePairingCLM`). Then a classical
+pseudodifferential operator $`Q : \Gamma(F') \to \Gamma(E')` is a transpose of
+$`P : \Gamma(E) \to \Gamma(F)` for these pairings and {lean}`μ`,
 
-`∫ β (P u) v dμ = ∫ βE u (Q v) dμ`
+$`\int \beta(P(u), v) \, d\mu = \int \beta_E(u, Q(v)) \, d\mu`
 
-for all compactly supported smooth sections `u` of `E` and `v` of `F'`, exactly when the density
-transpose `Pᵗ` of `P` is `Q` read through these identifications. So the measure-free density
-transpose determines the transposes for every pairing and every density. -/
+for all compactly supported smooth sections $`u` of {lean}`E` and $`v` of {lean}`F'`, exactly when
+the density transpose $`P^t` of {lean}`P` is {lean}`Q` read through these identifications. So the
+measure-free density transpose determines the transposes for every pairing and every density. -/
 theorem densityTranspose_sectionPseudodifferentialCLM_comp_pairingDensityCLM_eq_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m') :
@@ -850,13 +879,14 @@ theorem densityTranspose_sectionPseudodifferentialCLM_comp_pairingDensityCLM_eq_
       (ContMDiffSection.mem_compactlySupported.1 ((ofCompactlySupported _ W' F').symm v).property)]
 
 include hβ hβE hμ in
-/-- **The action on distributional sections through a pairing.** Under the hypotheses of
-`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_comp_pairingDensityCLM_eq_iff`,
-let `Q` be a transpose of `P`. Then the action of `P` on a distributional section `T` of `E`
-(`ContinuousLinearMap.extendBundleDistributionCLM`), tested against the dual-density test of a test
-`v` of `F'`, is `T` tested against the dual-density test of `Q v`: reading distributional sections
-of `E` as functionals on the tests of `E'` through `βE` and `ρ`, the action of `P` is the transpose
-action `T ↦ T ∘ Q` of `TauCeti.BundleTest.sectionPseudodifferentialDualCLM`. -/
+/-- *The action on distributional sections through a pairing.* Under the hypotheses of
+{name}`TauCeti.BundleTest.densityTranspose_sectionPseudodifferentialCLM_comp_pairingDensityCLM_eq_iff`,
+let {lean}`Q` be a transpose of {lean}`P`. Then the action of {lean}`P` on a distributional section
+{lean}`T` of {lean}`E` ({name}`ContinuousLinearMap.extendBundleDistributionCLM`), tested against the
+dual-density test of a test {lean}`v` of {lean}`F'`, is {lean}`T` tested against the dual-density
+test of $`Q(v)`: reading distributional sections of {lean}`E` as functionals on the tests of
+{lean}`E'` through {lean}`βE` and {lean}`ρ`, the action of {lean}`P` is the transpose action
+$`T \mapsto T \circ Q` of {name}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`. -/
 theorem extendBundleDistributionCLM_sectionPseudodifferentialCLM_apply_pairingDensityCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m')

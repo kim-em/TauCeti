@@ -7,49 +7,54 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.EquivariantIndex
 public import TauCeti.RepresentationTheory.Continuous.FunctionalCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral powers of an invariant elliptic operator on a vector bundle
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E` a smooth complex vector bundle over `M` with Hermitian fibres. Let a group `G` act
-on `M`, preserving `μ`, and on `E` by fibrewise linear isometries `Φ` covering this action
-(`TauCeti.IsometricBundleAction`), so that `G` acts on `L²(E, μ)` by the unitary representation
-`Φ.lpSectionRepresentation`. Let `P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential
-operator of order `m ≥ 0` commuting with the action, and `A` its realization in `L²(E, μ)` with
-domain `H^m(M; E)` (`TauCeti.sectionChartSobolevRealization`), which then commutes with the
-representation
-(`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E` a smooth complex vector bundle over $`M` with Hermitian fibres.
+Let a group $`G` act on $`M`, preserving $`\mu`, and on $`E` by fibrewise linear isometries $`\Phi`
+covering this action ({name}`TauCeti.IsometricBundleAction`), so that $`G` acts on $`L^2(E, \mu)` by
+the unitary representation
+{name (full := TauCeti.IsometricBundleAction.lpSectionRepresentation)}`lpSectionRepresentation` of
+$`\Phi`. Let $`P : \Gamma(E) \to \Gamma(E)` be an elliptic
+classical pseudodifferential operator of order $`m \ge 0` commuting with the action, and
+$`A` its realization in $`L^2(E, \mu)` with domain $`H^m(M; E)`
+({name}`TauCeti.sectionChartSobolevRealization`), which then commutes with the representation
+({name}`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`).
 
-When `A` is self-adjoint, its spectral projections commute with the representation, so its
-spectral subspaces are invariant
-(`TauCeti.IsSectionClassicalElliptic.commute_spectralPVM_proj_sectionChartSobolevRealization`).
-When `A` moreover has compact resolvent, as for `1 + ∇*∇` with a
-`G`-invariant metric connection `∇`, its spectral powers are invariant: every negative power
-`A^{-s}` commutes with the representation
-(`TauCeti.IsSectionClassicalElliptic.commute_negPow_sectionChartSobolevRealization`), and the
-action preserves the domain of every positive power `A^s` and commutes with `A^s` there
-(`TauCeti.IsSectionClassicalElliptic.isEquivariant_posPow_sectionChartSobolevRealization`).
+When $`A` is self-adjoint, its spectral projections commute with the representation, so its spectral
+subspaces are invariant
+({forward}`TauCeti.IsSectionClassicalElliptic.commute_spectralPVM_proj_sectionChartSobolevRealization`).
+When $`A` moreover has compact resolvent, as for $`1 + \nabla\cdot\nabla` with a $`G`-invariant
+metric connection $`\nabla`, its spectral powers are invariant: every negative power $`A^{-s}`
+commutes with the representation
+({forward}`TauCeti.IsSectionClassicalElliptic.commute_negPow_sectionChartSobolevRealization`), and
+the action preserves the domain of every positive power $`A^s` and commutes with $`A^s` there
+({forward}`TauCeti.IsSectionClassicalElliptic.isEquivariant_posPow_sectionChartSobolevRealization`).
 In the strictly positive case these powers change the order of an equivariant elliptic operator
-while preserving equivariance. In general the negative powers are powers of the Green operator,
-zero outside the nonnegative cone. Their graph inverses act as zero on the range whenever the
+while preserving equivariance. In general the negative powers are powers of the Green operator, zero
+outside the nonnegative cone. Their graph inverses act as zero on the range whenever the
 corresponding Green power is noninjective.
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.commute_spectralPVM_proj_sectionChartSobolevRealization`:
+* {forward}`TauCeti.IsSectionClassicalElliptic.commute_spectralPVM_proj_sectionChartSobolevRealization`:
   the spectral projections of an invariant self-adjoint elliptic operator commute with the
   representation.
-* `TauCeti.IsSectionClassicalElliptic.commute_negPow_sectionChartSobolevRealization`: for compact
-  resolvent, its negative powers commute with the representation.
-* `TauCeti.IsSectionClassicalElliptic.isEquivariant_posPow_sectionChartSobolevRealization`: for
-  compact resolvent, its positive powers are equivariant.
+* {forward}`TauCeti.IsSectionClassicalElliptic.commute_negPow_sectionChartSobolevRealization`: for
+  compact resolvent, its negative powers commute with the representation.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isEquivariant_posPow_sectionChartSobolevRealization`:
+  for compact resolvent, its positive powers are equivariant.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §6 (`G`-invariant elliptic operators).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §6 ($`G`-invariant elliptic operators).
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §10 (powers of an elliptic operator).
 -/
 
@@ -89,12 +94,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
     (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm))
 include hP hPe hΦ hPG
 
-/-- **The spectral projections of an invariant elliptic operator are invariant.** Let a group `G`
-act on a compact manifold, preserving `μ`, and on a Hermitian bundle `E` by fibrewise linear
-isometries `Φ`, mapping smooth sections to smooth sections. If an elliptic classical
-pseudodifferential operator `P : Γ(E) → Γ(E)` of order `m ≥ 0` commutes with the action and its
-realization `A` in `L²(E, μ)` is self-adjoint, then every spectral projection of `A` commutes
-with the representation of `G` on `L²(E, μ)`. -/
+/-- *The spectral projections of an invariant elliptic operator are invariant.* Let a group
+{lean}`G` act on a compact manifold, preserving {lean}`μ`, and on a Hermitian bundle {lean}`E` by
+fibrewise linear isometries {lean}`Φ`, mapping smooth sections to smooth sections. If an elliptic
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(E)` of order $`m \ge 0` commutes
+with the action and its realization $`A` in $`L^2(E, \mu)` is self-adjoint, then every spectral
+projection of $`A` commutes with the representation of {lean}`G` on $`L^2(E, \mu)`. -/
 theorem IsSectionClassicalElliptic.commute_spectralPVM_proj_sectionChartSobolevRealization
     (B : Set ℝ) (hB : MeasurableSet B) (g : G) :
     Commute ((sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -105,12 +110,12 @@ theorem IsSectionClassicalElliptic.commute_spectralPVM_proj_sectionChartSobolevR
 variable (h : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
   hm).HasCompactResolvent)
 
-/-- **The negative powers of an invariant elliptic operator are invariant.** Let a group `G` act
-on a compact manifold, preserving `μ`, and on a Hermitian bundle `E` by fibrewise linear isometries
-`Φ`, mapping smooth sections to smooth sections. If an elliptic classical pseudodifferential
-operator `P : Γ(E) → Γ(E)` of order `m ≥ 0` commutes with the action and its realization `A` in
-`L²(E, μ)` is self-adjoint with compact resolvent, then every negative power
-`A^{-s}` commutes with the representation of `G` on `L²(E, μ)`. -/
+/-- *The negative powers of an invariant elliptic operator are invariant.* Let a group {lean}`G` act
+on a compact manifold, preserving {lean}`μ`, and on a Hermitian bundle {lean}`E` by fibrewise linear
+isometries {lean}`Φ`, mapping smooth sections to smooth sections. If an elliptic classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(E)` of order $`m \ge 0` commutes with the
+action and its realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent, then every
+negative power $`A^{-s}` commutes with the representation of {lean}`G` on $`L^2(E, \mu)`. -/
 theorem IsSectionClassicalElliptic.commute_negPow_sectionChartSobolevRealization
     (s : ℝ≥0) (g : G) :
     Commute ((sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -118,13 +123,13 @@ theorem IsSectionClassicalElliptic.commute_negPow_sectionChartSobolevRealization
   (hPe.isEquivariant_sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ
     hm Φ Φ hμG hP hΦ hPG).commute_negPow s g
 
-/-- **The positive powers of an invariant elliptic operator are invariant.** Let a group `G` act
-on a compact manifold, preserving `μ`, and on a Hermitian bundle `E` by fibrewise linear isometries
-`Φ`, mapping smooth sections to smooth sections. If an elliptic classical pseudodifferential
-operator `P : Γ(E) → Γ(E)` of order `m ≥ 0` commutes with the action and its realization `A` in
-`L²(E, μ)` is self-adjoint with compact resolvent, then the
-representation of `G` on `L²(E, μ)` preserves the domain of every positive power `A^s` and
-commutes with `A^s` there. -/
+/-- *The positive powers of an invariant elliptic operator are invariant.* Let a group {lean}`G` act
+on a compact manifold, preserving {lean}`μ`, and on a Hermitian bundle {lean}`E` by fibrewise linear
+isometries {lean}`Φ`, mapping smooth sections to smooth sections. If an elliptic classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(E)` of order $`m \ge 0` commutes with the
+action and its realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent, then the
+representation of {lean}`G` on $`L^2(E, \mu)` preserves the domain of every positive power $`A^s`
+and commutes with $`A^s` there. -/
 theorem IsSectionClassicalElliptic.isEquivariant_posPow_sectionChartSobolevRealization
     (s : ℝ≥0) :
     ((sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P

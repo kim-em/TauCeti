@@ -8,70 +8,81 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.IdAddComp
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.Equivariant
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the order of an equivariant elliptic operator keeps its equivariant index
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E`, `F` smooth complex vector bundles with Hermitian fibres. Let a topological group
-`G` act on `M`, preserving `μ`, and on `E` and `F` by fibrewise linear isometries, with strongly
-continuous representations on `L²(E, μ)` and `L²(F, μ)`. Let `P : Γ(E) → Γ(F)` be an equivariant
-elliptic classical pseudodifferential operator of order `m ≥ 0`, with equivariant index
-`ind_G P = [ker P] - [coker P]` (`TauCeti.sectionChartSobolevEquivariantIndex`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E`, $`F` smooth complex vector bundles with Hermitian fibres. Let a
+topological group $`G` act on $`M`, preserving $`\mu`, and on $`E` and $`F` by fibrewise linear
+isometries, with strongly continuous representations on $`L^2(E, \mu)` and $`L^2(F, \mu)`. Let
+$`P : \Gamma(E) \to \Gamma(F)` be an equivariant elliptic classical pseudodifferential operator of
+order $`m \ge 0`, with equivariant index
+$`\operatorname{ind}_G P = [\ker P] - [\operatorname{coker} P]`
+({name}`TauCeti.sectionChartSobolevEquivariantIndex`).
 
-Let `Q : Γ(E) → Γ(E)` be an equivariant elliptic operator of order `d ≥ 0` whose realization `A`
-in `L²(E, μ)` is self-adjoint, strictly positive and has compact resolvent, such as `1 + ∇*∇` for a
-`G`-invariant metric connection `∇`. Its powers are equivariant, and the domain of `A^τ` is the
-Sobolev space `H^{τ d}(M; E)`, which therefore carries the representation of `G` on the graph space
-of `A^τ`. For `σ, τ ≥ 0` with `(σ + τ) d = m`, the composite `P A^{-σ}` is a bounded operator
-`H^{τ d}(M; E) → L²(F, μ)` commuting with the actions. This file shows that it is Fredholm with
-the equivariant index of `P`, and has the range of `P`
-(`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_graphFst_eq`):
-the right factor `A^{-σ}` is an equivalence of representations from the graph space of `A^τ` onto
-that of the realization of `P`, so it identifies the kernels and the cokernels equivariantly. The
-case `τ = 0` is the bounded operator `P A^{-m/d}` on `L²(E, μ)`
-(`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_eq`).
+Let $`Q : \Gamma(E) \to \Gamma(E)` be an equivariant elliptic operator of order $`d \ge 0` whose
+realization $`A` in $`L^2(E, \mu)` is self-adjoint, strictly positive and has compact resolvent,
+such as $`1 + \nabla\cdot\nabla` for a $`G`-invariant metric connection $`\nabla`. Its powers are
+equivariant, and the domain of $`A^{\tau}` is the Sobolev space $`H^{\tau d}(M; E)`, which therefore
+carries the representation of $`G` on the graph space of $`A^{\tau}`. For $`\sigma, \tau \ge 0` with
+$`(\sigma + \tau) d = m`, the composite $`P A^{-\sigma}` is a bounded operator
+$`H^{\tau d}(M; E) \to L^2(F, \mu)` commuting with the actions. This file shows that it is Fredholm
+with the equivariant index of $`P`, and has the range of $`P`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_graphFst_eq`): the
+right factor $`A^{-\sigma}` is an equivalence of representations from the graph space of $`A^{\tau}`
+onto that of the realization of $`P`, so it identifies the kernels and the cokernels equivariantly.
+The case $`\tau = 0` is the bounded operator $`P A^{-m/d}` on $`L^2(E, \mu)`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_eq`).
 
-For `d = 2`, the order-one normalization of `P`, of order `m ≥ 1`, is the case `τ = 1/2`,
-`σ = (m - 1)/2`: the operator `P A^{-(m-1)/2} : H¹(M; E) → L²(F, μ)` has the equivariant index of
-`P`. For a formal adjoint `P'` of `P`, which is equivariant
-(`TauCeti.IsometricBundleAction.formalAdjoint_apply_eq`), the case `Q = 1 + P' P`, `d = 2 m`,
-`σ = 1/2`, `τ = 0` is the normalization `P (1 + P' P)^{-1/2}`, a bounded operator
-`L²(E, μ) → L²(F, μ)` with the equivariant index of `P`
-(`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_eq`).
+For $`d = 2`, the order-one normalization of $`P`, of order $`m \ge 1`, is the case $`\tau = 1/2`,
+$`\sigma = (m - 1)/2`: the operator $`P A^{-(m-1)/2} : H^1(M; E) \to L^2(F, \mu)` has the
+equivariant index of $`P`. For a formal adjoint $`P'` of $`P`, which is equivariant
+({name}`TauCeti.IsometricBundleAction.formalAdjoint_apply_eq`), the case $`Q = 1 + P' P`,
+$`d = 2 m`, $`\sigma = 1/2`, $`\tau = 0` is the normalization $`P (1 + P' P)^{-1/2}`, a bounded
+operator $`L^2(E, \mu) \to L^2(F, \mu)` with the equivariant index of $`P`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_eq`).
 
-The second normalization composes `P (1 + P' P)^{-1/2}` further on the right with the positive
-power `A^τ` of an operator `Q` as in the second paragraph, typically `L^{1/2}` for `L = 1 + ∇*∇`.
-Since `A^τ` is an equivalence of representations from its graph space onto `L²(E, μ)`, the bounded
-operator `P (1 + P' P)^{-1/2} A^τ : H^{τ d}(M; E) → L²(F, μ)` again has the range and the
-equivariant index of `P`
-(`exists_equivariantIndex_comp_negPow_id_add_comp_comp_posPow_eq` in the namespace
-`TauCeti.IsSectionClassicalElliptic`).
+The second normalization composes $`P (1 + P' P)^{-1/2}` further on the right with the positive
+power $`A^{\tau}` of an operator $`Q` as in the second paragraph, typically $`L^{1/2}` for
+$`L = 1 + \nabla\cdot\nabla`. Since $`A^{\tau}` is an equivalence of representations from its graph
+space onto $`L^2(E, \mu)`, the bounded operator
+$`P (1 + P' P)^{-1/2} A^{\tau} : H^{\tau d}(M; E) \to L^2(F, \mu)` again has the range and the
+equivariant index of $`P`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_comp_posPow_eq)}`exists_equivariantIndex_comp_negPow_id_add_comp_comp_posPow_eq`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
 These are the equivariant forms of the index statements of
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.Index`. They do not show that the
-composites are classical pseudodifferential operators.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.Index`. They do
+not show that the composites are classical pseudodifferential operators.
 
 ## Main results
 
-In the namespace `TauCeti.IsSectionClassicalElliptic`:
+In the namespace {name}`TauCeti.IsSectionClassicalElliptic`:
 
-* `range_and_equivariantIndex_comp_equiv_eq`: composing an intertwining map with the range and the
-  equivariant index of `P` with an equivalence of representations keeps both.
-* `exists_equivariantIndex_comp_negPow_eq`: for `σ d = m`, the bounded operator `P A^{-σ}` on
-  `L²(E, μ)` is Fredholm with the range and the equivariant index of `P`.
-* `exists_equivariantIndex_comp_negPow_graphFst_eq`: for `(σ + τ) d = m`, the bounded operator
-  `P A^{-σ} : H^{τ d}(M; E) → L²(F, μ)` is Fredholm with the range and the equivariant index of
-  `P`.
-* `exists_equivariantIndex_comp_negPow_id_add_comp_eq`: the bounded operator `P (1 + P' P)^{-1/2}`
-  on `L²(E, μ)` is Fredholm with the range and the equivariant index of `P`.
-* `exists_equivariantIndex_comp_negPow_id_add_comp_comp_posPow_eq`: the bounded operator
-  `P (1 + P' P)^{-1/2} A^τ : H^{τ d}(M; E) → L²(F, μ)` is Fredholm with the range and the
-  equivariant index of `P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.range_and_equivariantIndex_comp_equiv_eq)}`range_and_equivariantIndex_comp_equiv_eq`:
+  composing an intertwining map with the range and the equivariant index of $`P` with an equivalence
+  of representations keeps both.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_eq)}`exists_equivariantIndex_comp_negPow_eq`:
+  for $`\sigma d = m`, the bounded operator $`P A^{-\sigma}` on $`L^2(E, \mu)` is Fredholm with the
+  range and the equivariant index of $`P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_graphFst_eq)}`exists_equivariantIndex_comp_negPow_graphFst_eq`:
+  for $`(\sigma + \tau) d = m`, the bounded operator
+  $`P A^{-\sigma} : H^{\tau d}(M; E) \to L^2(F, \mu)` is Fredholm with the range and the equivariant
+  index of $`P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_eq)}`exists_equivariantIndex_comp_negPow_id_add_comp_eq`:
+  the bounded operator $`P (1 + P' P)^{-1/2}` on $`L^2(E, \mu)` is Fredholm with the range and the
+  equivariant index of $`P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_comp_posPow_eq)}`exists_equivariantIndex_comp_negPow_id_add_comp_comp_posPow_eq`:
+  the bounded operator $`P (1 + P' P)^{-1/2} A^{\tau} : H^{\tau d}(M; E) \to L^2(F, \mu)` is
+  Fredholm with the range and the equivariant index of $`P`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6 (the equivariant index and its invariance under change of order) and §9 (the
   normalization of the factors of an external product).
 -/
@@ -127,12 +138,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Composition with an equivalence of representations -/
 
-/-- **Composing with an equivalence keeps the range and the equivariant index.** Let
-`P : Γ(E) → Γ(F)` be an equivariant elliptic classical pseudodifferential operator of order
-`m ≥ 0` on a compact manifold, and `T : L²(E, μ) → L²(F, μ)` an intertwining map with the range of
-`P` that is Fredholm with the equivariant index of `P`. For every equivalence `e` from a strongly
-continuous representation onto `L²(E, μ)`, the composite `T e` again has the range of `P` and is
-Fredholm with the equivariant index of `P`. -/
+/-- *Composing with an equivalence keeps the range and the equivariant index.* Let
+$`P : \Gamma(E) \to \Gamma(F)` be an equivariant elliptic classical pseudodifferential operator of
+order $`m \ge 0` on a compact manifold, and $`T : L^2(E, \mu) \to L^2(F, \mu)` an intertwining map
+with the range of {lean}`P` that is Fredholm with the equivariant index of {lean}`P`. For every
+equivalence {lean}`e` from a strongly continuous representation onto $`L^2(E, \mu)`, the composite
+$`T e` again has the range of {lean}`P` and is Fredholm with the equivariant index of {lean}`P`. -/
 theorem IsSectionClassicalElliptic.range_and_equivariantIndex_comp_equiv_eq {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℂ X] {η : ContRepresentation ℂ G X}
     (hη : ∀ v, Continuous fun g ↦ η g v) (e : η.Equiv (Φ.lpSectionRepresentation hμG 2))
@@ -176,13 +187,14 @@ variable {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^
 
 include hP hPe hΦ hPG hQ hQe hQG hpos hker
 
-/-- **Lowering the order by an invariant power keeps the equivariant index.** On a compact
-manifold, let `P : Γ(E) → Γ(F)` be an equivariant elliptic classical pseudodifferential operator of
-order `m ≥ 0`, and `Q : Γ(E) → Γ(E)` an equivariant elliptic operator of order `d ≥ 0` whose
-realization `A` in `L²(E, μ)` is self-adjoint, strictly positive and has compact resolvent. For
-`σ ≥ 0` with `σ d = m`, the bounded operator `T = P A^{-σ}` on `L²(E, μ)`, which sends `f` to
-the realization of `P` at `A^{-σ} f ∈ H^m(M; E)`, commutes with the actions, has the range of `P`,
-and is Fredholm with the equivariant index of `P`. -/
+/-- *Lowering the order by an invariant power keeps the equivariant index.* On a compact manifold,
+let $`P : \Gamma(E) \to \Gamma(F)` be an equivariant elliptic classical pseudodifferential operator
+of order $`m \ge 0`, and $`Q : \Gamma(E) \to \Gamma(E)` an equivariant elliptic operator of order
+$`d \ge 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint, strictly positive and has
+compact resolvent. For $`\sigma \ge 0` with $`\sigma d = m`, the bounded operator
+$`T = P A^{-\sigma}` on $`L^2(E, \mu)`, which sends $`f` to the realization of {lean}`P` at
+$`A^{-\sigma} f \in H^m(M; E)`, commutes with the actions, has the range of {lean}`P`, and is
+Fredholm with the equivariant index of {lean}`P`. -/
 theorem IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_eq
     {σ : ℝ≥0} (hσ : σ * d = m) :
     ∃ T : Φ.lpSectionRepresentation hμG 2 →ⁱL Ψ.lpSectionRepresentation hμG 2,
@@ -229,14 +241,15 @@ theorem IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_eq
       (sectionChartSobolevEquivariantIndex_def hμ he ψ t ρ hρ b hψ hρψ he' φ t' χ hχ b' hφ hχφ hm Φ
         Ψ hμG hP hPe hΦ hPG hcE hcF hR hF).symm
 
-/-- **Changing the order by invariant powers keeps the equivariant index.** On a compact
-manifold, let `P : Γ(E) → Γ(F)` be an equivariant elliptic classical pseudodifferential operator of
-order `m ≥ 0`, and `Q : Γ(E) → Γ(E)` an equivariant elliptic operator of order `d ≥ 0` whose
-realization `A` in `L²(E, μ)` is self-adjoint, strictly positive and has compact resolvent. For
-`σ, τ ≥ 0` with `(σ + τ) d = m`, the bounded operator `T = P A^{-σ}` from the graph space of `A^τ`,
-the Sobolev space `H^{τ d}(M; E)` with its representation, to `L²(F, μ)`, which sends `(u, A^τ u)`
-to the realization of `P` at `A^{-σ} u ∈ H^m(M; E)`, commutes with the actions, has the range of
-`P`, and is Fredholm with the equivariant index of `P`. -/
+/-- *Changing the order by invariant powers keeps the equivariant index.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an equivariant elliptic classical pseudodifferential operator of
+order $`m \ge 0`, and $`Q : \Gamma(E) \to \Gamma(E)` an equivariant elliptic operator of order
+$`d \ge 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint, strictly positive and has
+compact resolvent. For $`\sigma, \tau \ge 0` with $`(\sigma + \tau) d = m`, the bounded operator
+$`T = P A^{-\sigma}` from the graph space of $`A^{\tau}`, the Sobolev space $`H^{\tau d}(M; E)` with
+its representation, to $`L^2(F, \mu)`, which sends $`(u, A^{\tau} u)` to the realization of
+{lean}`P` at $`A^{-\sigma} u \in H^m(M; E)`, commutes with the actions, has the range of {lean}`P`,
+and is Fredholm with the equivariant index of {lean}`P`. -/
 theorem IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_graphFst_eq
     {σ τ : ℝ≥0} (hστ : (σ + τ : ℝ≥0) * d = m) :
     ∃ T : ((sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ Q
@@ -280,7 +293,7 @@ theorem IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_graphFst_
 
 end Power
 
-/-! ### The normalization `P (1 + P' P)^{-1/2}` -/
+/-! ### The normalization $`P (1 + P' P)^{-1/2}` -/
 
 section OneAddComp
 
@@ -288,14 +301,15 @@ variable {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ
 
 include hP hPe hΦ hPG
 
-/-- **The normalization `P (1 + P' P)^{-1/2}` keeps the equivariant index.** On a compact
-manifold, let `E`, `F` be bundles with smooth Hermitian metrics, `P : Γ(E) → Γ(F)` an equivariant
-elliptic classical pseudodifferential operator of order `m ≥ 0` with `2 m` a positive natural
-number, and `P' : Γ(F) → Γ(E)` a formal adjoint of `P`; it is equivariant as well
-(`TauCeti.IsometricBundleAction.formalAdjoint_apply_eq`). Let `A` be the realization of
-`1 + P' P` in `L²(E, μ)`. The bounded operator `T = P A^{-1/2}` on `L²(E, μ)`, which sends `f` to
-the realization of `P` at `A^{-1/2} f ∈ H^m(M; E)`, commutes with the actions, has the range of
-`P`, and is Fredholm with the equivariant index of `P`. -/
+/-- *The normalization $`P (1 + P' P)^{-1/2}` keeps the equivariant index.* On a compact manifold,
+let {lean}`E`, {lean}`F` be bundles with smooth Hermitian metrics, $`P : \Gamma(E) \to \Gamma(F)` an
+equivariant elliptic classical pseudodifferential operator of order $`m \ge 0` with $`2 m` a
+positive natural number, and $`P' : \Gamma(F) \to \Gamma(E)` a formal adjoint of {lean}`P`; it is
+equivariant as well ({name}`TauCeti.IsometricBundleAction.formalAdjoint_apply_eq`). Let $`A` be the
+realization of $`1 + P' P` in $`L^2(E, \mu)`. The bounded operator $`T = P A^{-1/2}` on
+$`L^2(E, \mu)`, which sends $`f` to the realization of {lean}`P` at $`A^{-1/2} f \in H^m(M; E)`,
+commutes with the actions, has the range of {lean}`P`, and is Fredholm with the equivariant index of
+{lean}`P`. -/
 theorem IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_eq
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -345,7 +359,7 @@ theorem IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_co
 
 end OneAddComp
 
-/-! ### The second normalization `P (1 + P' P)^{-1/2} A^τ` -/
+/-! ### The second normalization $`P (1 + P' P)^{-1/2} A^{\tau}` -/
 
 section SecondNormalization
 
@@ -368,18 +382,20 @@ variable {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ
 
 include hP hPe hΦ hPG hQ hQe hQG hpos hker
 
-/-- **The second normalization `P (1 + P' P)^{-1/2} A^τ` keeps the equivariant index.** On a
-compact manifold, let `E`, `F` be bundles with smooth Hermitian metrics, `P : Γ(E) → Γ(F)` an
-equivariant elliptic classical pseudodifferential operator of order `m ≥ 0` with `2 m` a positive
-natural number, and `P' : Γ(F) → Γ(E)` a formal adjoint of `P`. Let `Q : Γ(E) → Γ(E)` be an
-equivariant elliptic operator of order `d ≥ 0` whose realization `A` in `L²(E, μ)` is self-adjoint,
-strictly positive and has compact resolvent, such as `1 + ∇*∇` for a `G`-invariant metric
-connection `∇`. For real `τ ≥ 0`, the bounded operator `T = P (1 + P' P)^{-1/2} A^τ` from the graph
-space of `A^τ`, the Sobolev space `H^{τ d}(M; E)` with its representation, to `L²(F, μ)`, which
-sends `(u, A^τ u)` to the realization of `P` at `(1 + P' P)^{-1/2} A^τ u ∈ H^m(M; E)`, commutes
-with the actions, has the range of `P`, and is Fredholm with the equivariant index of `P`. For
-`Q = 1 + ∇*∇` and `τ = 1/2` this is the normalization `P (1 + P' P)^{-1/2} L^{1/2}`, from
-`H¹(M; E)` to `L²(F, μ)`. -/
+/-- *The second normalization $`P (1 + P' P)^{-1/2} A^{\tau}` keeps the equivariant index.* On a
+compact manifold, let {lean}`E`, {lean}`F` be bundles with smooth Hermitian metrics,
+$`P : \Gamma(E) \to \Gamma(F)` an equivariant elliptic classical pseudodifferential operator of
+order $`m \ge 0` with $`2 m` a positive natural number, and $`P' : \Gamma(F) \to \Gamma(E)` a formal
+adjoint of {lean}`P`. Let $`Q : \Gamma(E) \to \Gamma(E)` be an equivariant elliptic operator of
+order $`d \ge 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint, strictly positive and has
+compact resolvent, such as $`1 + \nabla\cdot\nabla` for a {lean}`G`-invariant metric connection
+$`\nabla`. For real $`\tau \ge 0`, the bounded operator $`T = P (1 + P' P)^{-1/2} A^{\tau}` from the
+graph space of $`A^{\tau}`, the Sobolev space $`H^{\tau d}(M; E)` with its representation, to
+$`L^2(F, \mu)`, which sends $`(u, A^{\tau} u)` to the realization of {lean}`P` at
+$`(1 + P' P)^{-1/2} A^{\tau} u \in H^m(M; E)`, commutes with the actions, has the range of
+{lean}`P`, and is Fredholm with the equivariant index of {lean}`P`. For $`Q = 1 + \nabla\cdot\nabla`
+and $`\tau = 1/2` this is the normalization $`P (1 + P' P)^{-1/2} L^{1/2}`, from $`H^1(M; E)` to
+$`L^2(F, \mu)`. -/
 theorem IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_comp_posPow_eq
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)

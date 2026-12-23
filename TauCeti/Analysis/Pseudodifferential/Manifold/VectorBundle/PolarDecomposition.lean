@@ -19,84 +19,93 @@ import TauCeti.Geometry.Manifold.BumpFunction
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Gram
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polar decomposition of a symbol between Hermitian bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres, whose fibres carry Hermitian inner products depending smoothly on
-the base point. A smooth positively homogeneous `Hom(E, F)`-valued symbol `s` of degree `m` on the
-cotangent bundle (`TauCeti.sectionHomogeneousCotangentSymbols`), such as the principal symbol of an
-elliptic classical pseudodifferential operator `Γ(E) → Γ(F)`, assigns a linear map
-`s(x, ξ) : E_x → F_x` to every covector `ξ ∈ T*ₓM`. At a covector where `s(x, ξ)` is injective it
-has the polar decomposition `s(x, ξ) = U(x, ξ) |s(x, ξ)|` into an isometry `U(x, ξ)` and the
-strictly positive modulus `|s(x, ξ)| = (s(x, ξ)† s(x, ξ)) ^ (1/2)`, where `†` is the adjoint for the
-Hermitian structures of the fibres. The **polar factor** `U = s (s† s) ^ (-1/2)`
-(`TauCeti.sectionSymbolPolarFactor`) is again a smooth positively homogeneous symbol, of degree
-`0` (`TauCeti.sectionSymbolPolarFactor_mem_sectionHomogeneousCotangentSymbols`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres, whose fibres carry Hermitian inner products depending
+smoothly on the base point. A smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued
+symbol $`s` of degree $`m` on the cotangent bundle
+({name}`TauCeti.sectionHomogeneousCotangentSymbols`), such as the principal symbol of an elliptic
+classical pseudodifferential operator $`\Gamma(E) \to \Gamma(F)`, assigns a linear map
+$`s(x, \xi) : E_x \to F_x` to every covector $`\xi \in T^*_x M`. At a covector where $`s(x, \xi)` is
+injective it has the polar decomposition $`s(x, \xi) = U(x, \xi) |s(x, \xi)|` into an isometry
+$`U(x, \xi)` and the strictly positive modulus $`|s(x, \xi)| = (s(x, \xi)^\dagger s(x, \xi))^{1/2}`,
+where $`\dagger` is the adjoint for the Hermitian structures of the fibres. The *polar factor*
+$`U = s (s^\dagger s)^{-1/2}` ({forward}`TauCeti.sectionSymbolPolarFactor`) is again a smooth
+positively homogeneous symbol, of degree $`0`
+({forward}`TauCeti.sectionSymbolPolarFactor_mem_sectionHomogeneousCotangentSymbols`).
 
-Multiplying the polar factor by a positive scalar symbol `w` of degree `m`, for instance the
-`m`-th power `|ξ| ^ m` of the length of covectors for a Riemannian metric, normalizes `s` without
-leaving its class: `n = w U` is a smooth homogeneous symbol of degree `m` with
+Multiplying the polar factor by a positive scalar symbol $`w` of degree $`m`, for instance the
+$`m`-th power $`|\xi|^m` of the length of covectors for a Riemannian metric, normalizes $`s` without
+leaving its class: $`n = w U` is a smooth homogeneous symbol of degree $`m` with
 
-`n† n = |w| ^ 2` and `n n† = |w| ^ 2`
+$`n^\dagger n = |w|^2` and $`n n^\dagger = |w|^2`
 
-at nonzero covectors where `s` is bijective
-(`TauCeti.adjoint_smul_sectionSymbolPolarFactor_comp_smul_sectionSymbolPolarFactor`,
-`TauCeti.smul_sectionSymbolPolarFactor_comp_adjoint_smul_sectionSymbolPolarFactor`), and the
-straight line from `s` to `n` consists of bijective symbols, since
-`(1 - τ) s + τ w U = U ((1 - τ) |s| + τ w)` with `U` unitary and the second factor strictly
-positive (`TauCeti.bijective_smul_add_smul_smul_sectionSymbolPolarFactor`). For `m = 1` and
-`w = |ξ|` these are the normalizations `σ† σ = σ σ† = |ξ| ^ 2` of the two principal symbols
-entering the external product of elliptic symbols. On a compact manifold the straight line is an
-elliptic homotopy, so an elliptic operator has the index of an operator whose principal symbol is
-its normalization
-(`TauCeti.IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq`).
-This is the bundle counterpart of `TauCeti.HomogeneousSymbol.normalize`.
+at nonzero covectors where $`s` is bijective
+({forward}`TauCeti.adjoint_smul_sectionSymbolPolarFactor_comp_smul_sectionSymbolPolarFactor`,
+{forward}`TauCeti.smul_sectionSymbolPolarFactor_comp_adjoint_smul_sectionSymbolPolarFactor`), and
+the straight line from $`s` to $`n` consists of bijective symbols, since
+$`(1 - \tau) s + \tau w U = U ((1 - \tau) |s| + \tau w)` with $`U` unitary and the second factor
+strictly positive ({forward}`TauCeti.bijective_smul_add_smul_smul_sectionSymbolPolarFactor`). For
+$`m = 1` and $`w = |\xi|` these are the normalizations
+$`\sigma^\dagger \sigma = \sigma \sigma^\dagger = |\xi|^2` of the two principal symbols entering the
+external product of elliptic symbols. On a compact manifold the straight line is an elliptic
+homotopy, so an elliptic operator has the index of an operator whose principal symbol is its
+normalization
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq`).
+This is the bundle counterpart of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.PolarDecomposition")}`TauCeti.HomogeneousSymbol.normalize`.
 
-Smoothness is the substance. The readings of `s` in frames of `E` and `F` are not those of an
-operator between Hilbert spaces unless the frames are orthonormal, so the polar factor of the
-matrix of `s` is not the matrix of the polar factor of `s`. Near a point read `s` in frames
-`T : E_x ≃ ℂʳ` and `T' : F_x ≃ ℂʳ'` coming from local trivializations. With the Gram operators
-`G = (T⁻¹)† T⁻¹` and `G' = (T'⁻¹)† T'⁻¹`, which depend smoothly on `x` since the metrics do
-(`Bundle.Trivialization.exists_contMDiffOn_gram`),
+Smoothness is the substance. The readings of $`s` in frames of $`E` and $`F` are not those of an
+operator between Hilbert spaces unless the frames are orthonormal, so the polar factor of the matrix
+of $`s` is not the matrix of the polar factor of $`s`. Near a point read $`s` in frames
+$`T : E_x \simeq \mathbb{C}^r` and $`T' : F_x \simeq \mathbb{C}^{r'}` coming from local
+trivializations. With the Gram operators $`G = (T^{-1})^\dagger T^{-1}` and
+$`G' = (T'^{-1})^\dagger T'^{-1}`, which depend smoothly on $`x` since the metrics do
+({name}`Bundle.Trivialization.exists_contMDiffOn_gram`),
 
-`T' U T⁻¹ = G' ^ (-1/2) U(G' ^ (1/2) (T' s T⁻¹) G ^ (-1/2)) G ^ (1/2)`
+$`T' U T^{-1} = G'^{-1/2} U(G'^{1/2} (T' s T^{-1}) G^{-1/2}) G^{1/2}`
 
-(`ContinuousLinearEquiv.comp_polarFactor_comp_symm`): the operator inside is `s` read in the
-orthonormal frames `G ^ (1/2) T` and `G' ^ (1/2) T'`. The polar factor is smooth on the injective
-operators (`ContinuousLinearMap.contDiffOn_polarFactor`) and every other factor depends smoothly
-on `(x, ξ)`, so the matrix of `U` is smooth, and `U` is a smooth symbol
-(`TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffOn_frameMatrix`).
+({name}`ContinuousLinearEquiv.comp_polarFactor_comp_symm`): the operator inside is $`s` read in the
+orthonormal frames $`G^{1/2} T` and $`G'^{1/2} T'`. The polar factor is smooth on the injective
+operators ({name}`ContinuousLinearMap.contDiffOn_polarFactor`) and every other factor depends
+smoothly on $`(x, \xi)`, so the matrix of $`U` is smooth, and $`U` is a smooth symbol
+({name}`TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffOn_frameMatrix`).
 
 ## Main definitions
 
-* `TauCeti.sectionSymbolPolarFactor V W s`: the fibrewise polar factor of `s(x, ξ)` at nonzero
-  covectors, and `0` at the zero covector.
+* {forward}`TauCeti.sectionSymbolPolarFactor` applied to $`V`, $`W` and $`s`: the fibrewise polar
+  factor of $`s(x, \xi)` at nonzero covectors, and $`0` at the zero covector.
 
 ## Main results
 
-* `TauCeti.sectionSymbolPolarFactor_comp_operatorAbs`: the polar decomposition `s = U |s|`.
-* `TauCeti.adjoint_sectionSymbolPolarFactor_comp_sectionSymbolPolarFactor`,
-  `TauCeti.sectionSymbolPolarFactor_comp_adjoint_sectionSymbolPolarFactor`: `U† U = 1` where `s`
-  is injective and `U U† = 1` where `s` is surjective.
-* `TauCeti.sectionSymbolPolarFactor_mem_sectionHomogeneousCotangentSymbols`: the polar factor of a
-  smooth homogeneous symbol that is injective at nonzero covectors is a smooth homogeneous symbol of
-  degree `0`.
-* `TauCeti.adjoint_smul_sectionSymbolPolarFactor_comp_smul_sectionSymbolPolarFactor`,
-  `TauCeti.smul_sectionSymbolPolarFactor_comp_adjoint_smul_sectionSymbolPolarFactor`: the
-  normalization `n = w U` satisfies `n† n = n n† = |w| ^ 2`.
-* `TauCeti.bijective_smul_add_smul_smul_sectionSymbolPolarFactor`: the straight line from a
+* {forward}`TauCeti.sectionSymbolPolarFactor_comp_operatorAbs`: the polar decomposition
+  $`s = U |s|`.
+* {forward}`TauCeti.adjoint_sectionSymbolPolarFactor_comp_sectionSymbolPolarFactor`,
+  {forward}`TauCeti.sectionSymbolPolarFactor_comp_adjoint_sectionSymbolPolarFactor`:
+  $`U^\dagger U = 1` where $`s` is injective and $`U U^\dagger = 1` where $`s` is surjective.
+* {forward}`TauCeti.sectionSymbolPolarFactor_mem_sectionHomogeneousCotangentSymbols`: the polar
+  factor of a smooth homogeneous symbol that is injective at nonzero covectors is a smooth
+  homogeneous symbol of degree $`0`.
+* {forward}`TauCeti.adjoint_smul_sectionSymbolPolarFactor_comp_smul_sectionSymbolPolarFactor`,
+  {forward}`TauCeti.smul_sectionSymbolPolarFactor_comp_adjoint_smul_sectionSymbolPolarFactor`: the
+  normalization $`n = w U` satisfies $`n^\dagger n = n n^\dagger = |w|^2`.
+* {forward}`TauCeti.bijective_smul_add_smul_smul_sectionSymbolPolarFactor`: the straight line from a
   bijective symbol to its normalization by a positive weight consists of bijective symbols.
-* `TauCeti.IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq`:
-  on a compact manifold, an elliptic operator `P` has the index of an operator whose principal
-  symbol is the normalization `w U` of that of `P`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq`:
+  on a compact manifold, an elliptic operator $`P` has the index of an operator whose principal
+  symbol is the normalization $`w U` of that of $`P`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §9.
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   ed., Academic Press (1980), Theorem VI.10.
 -/
 
@@ -121,11 +130,12 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 /-! ### The fibrewise polar factor -/
 
 variable (V W s) in
-/-- The **polar factor of a `Hom(E, F)`-valued symbol** `s`: at a nonzero covector `ξ ∈ T*ₓM`, the
-polar factor `U` of the linear map `s(x, ξ) : E_x → F_x` between the finite-dimensional Hilbert
-spaces `E_x` and `F_x`, the partial isometry with `s(x, ξ) = U |s(x, ξ)|` that vanishes on the
-kernel of `s(x, ξ)` (`LinearMap.polarFactor`), and `0` at the zero covector, the value of every
-homogeneous symbol there. Where `s(x, ξ)` is injective, `U = s(x, ξ) |s(x, ξ)|⁻¹`. -/
+/-- The *polar factor of a $`\operatorname{Hom}(E, F)`-valued symbol* {lean}`s`: at a nonzero
+covector $`\xi \in T^*_x M`, the polar factor $`U` of the linear map $`s(x, \xi) : E_x \to F_x`
+between the finite-dimensional Hilbert spaces $`E_x` and $`F_x`, the partial isometry with
+$`s(x, \xi) = U |s(x, \xi)|` that vanishes on the kernel of $`s(x, \xi)`
+({name}`LinearMap.polarFactor`), and $`0` at the zero covector, the value of every homogeneous
+symbol there. Where $`s(x, \xi)` is injective, $`U = s(x, \xi) |s(x, \xi)|^{-1}`. -/
 def sectionSymbolPolarFactor (x : M) (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     E x →ₗ[ℂ] F x :=
   haveI := VectorBundle.finiteDimensional ℂ V E x
@@ -139,7 +149,7 @@ theorem sectionSymbolPolarFactor_zero_covector (x : M) :
     sectionSymbolPolarFactor V W s x 0 = 0 := by
   simp [sectionSymbolPolarFactor]
 
-/-- At a nonzero covector, the polar factor is that of the linear map `s(x, ξ)` between the
+/-- At a nonzero covector, the polar factor is that of the linear map $`s(x, \xi)` between the
 fibres. -/
 theorem sectionSymbolPolarFactor_of_ne_zero {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
@@ -148,8 +158,8 @@ theorem sectionSymbolPolarFactor_of_ne_zero {x : M}
   simp [sectionSymbolPolarFactor, hξ]
 
 /-- At a nonzero covector, the polar factor as a continuous linear map is the polar factor of the
-bounded operator `s(x, ξ)`: both are the factor of `s(x, ξ)` through its modulus
-(`LinearMap.toContinuousLinearMap_operatorAbs_eq_modulus`). -/
+bounded operator $`s(x, \xi)`: both are the factor of $`s(x, \xi)` through its modulus
+({name}`LinearMap.toContinuousLinearMap_operatorAbs_eq_modulus`). -/
 private theorem toContinuousLinearMap_sectionSymbolPolarFactor {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
     [FiniteDimensional ℂ (E x)] [FiniteDimensional ℂ (F x)] :
@@ -159,15 +169,15 @@ private theorem toContinuousLinearMap_sectionSymbolPolarFactor {x : M}
     LinearMap.toContinuousLinearMap_operatorAbs_eq_modulus,
     ContinuousLinearMap.polarFactor_eq_factorThru]
 
-/-- **Polar decomposition of a symbol.** At a nonzero covector, `s(x, ξ) = U(x, ξ) |s(x, ξ)|`,
-where `|s(x, ξ)| = (s(x, ξ)† s(x, ξ)) ^ (1/2)` is the modulus. -/
+/-- *Polar decomposition of a symbol.* At a nonzero covector, $`s(x, \xi) = U(x, \xi) |s(x, \xi)|`,
+where $`|s(x, \xi)| = (s(x, \xi)^\dagger s(x, \xi))^{1/2}` is the modulus. -/
 theorem sectionSymbolPolarFactor_comp_operatorAbs {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
     [FiniteDimensional ℂ (E x)] [FiniteDimensional ℂ (F x)] :
     sectionSymbolPolarFactor V W s x ξ ∘ₗ (s x ξ).operatorAbs = s x ξ := by
   simp [sectionSymbolPolarFactor_of_ne_zero hξ]
 
-/-- Where `s(x, ξ)` is injective, the polar factor is an isometry: `U† U = 1`. -/
+/-- Where $`s(x, \xi)` is injective, the polar factor is an isometry: $`U^\dagger U = 1`. -/
 theorem adjoint_sectionSymbolPolarFactor_comp_sectionSymbolPolarFactor {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
     [FiniteDimensional ℂ (E x)] [FiniteDimensional ℂ (F x)]
@@ -181,7 +191,7 @@ theorem adjoint_sectionSymbolPolarFactor_comp_sectionSymbolPolarFactor {x : M}
   ext v
   simp
 
-/-- Where `s(x, ξ)` is surjective, the polar factor is a coisometry: `U U† = 1`. -/
+/-- Where $`s(x, \xi)` is surjective, the polar factor is a coisometry: $`U U^\dagger = 1`. -/
 theorem sectionSymbolPolarFactor_comp_adjoint_sectionSymbolPolarFactor {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
     [FiniteDimensional ℂ (E x)] [FiniteDimensional ℂ (F x)]
@@ -195,9 +205,9 @@ theorem sectionSymbolPolarFactor_comp_adjoint_sectionSymbolPolarFactor {x : M}
   ext v
   simp
 
-/-- **Homogeneity of the polar factor.** The polar factor of a smooth homogeneous symbol `s`
-satisfies `U(x, c ξ) = U(x, ξ)` for every `c > 0`, since `s(x, c ξ) = c ^ m s(x, ξ)` and positive
-multiples of an operator have the same polar factor. -/
+/-- *Homogeneity of the polar factor.* The polar factor of a smooth homogeneous symbol {lean}`s`
+satisfies $`U(x, c \xi) = U(x, \xi)` for every $`c > 0`, since $`s(x, c \xi) = c^m s(x, \xi)` and
+positive multiples of an operator have the same polar factor. -/
 theorem sectionSymbolPolarFactor_smul_covector [T2Space M]
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m) (x : M)
@@ -224,14 +234,15 @@ omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [T2Space M]
   [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [VectorBundle ℝ V E]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [VectorBundle ℝ W F]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **The polar factor in a pair of frames at a point.** At a point `x` of the base sets of
-trivializations `t` of `E` and `t'` of `F`, let `L`, `L'` identify the model fibres with `ℂʳ` and
-`ℂʳ'`, let `K`, `K'` be operators whose matrix entries are the inner products of the frame vectors
-`tₓ⁻¹ (L⁻¹ a)` and `t'ₓ⁻¹ (L'⁻¹ a)`, and let `A` be the matrix of a linear map `a : E_x → F_x` in
-these trivializations. Then `K` and `K'` are strictly positive (the Gram operators of the frames),
-`H = K' ^ (1/2) (L' A L⁻¹) K ^ (-1/2)` is injective when `a` is (it is `a` read in orthonormal
-frames), and the polar factor of `a` has the matrix `L'⁻¹ K' ^ (-1/2) U(H) K ^ (1/2) L`
-(`ContinuousLinearEquiv.comp_polarFactor_comp_symm`). -/
+/-- *The polar factor in a pair of frames at a point.* At a point {lean}`x` of the base sets of
+trivializations {lean}`t` of {lean}`E` and {lean}`t'` of {lean}`F`, let {lean}`L`, {lean}`L'`
+identify the model fibres with $`\mathbb{C}^r` and $`\mathbb{C}^{r'}`, let {lean}`K`, {lean}`K'` be
+operators whose matrix entries are the inner products of the frame vectors $`t_x^{-1}(L^{-1}(a))`
+and $`t'^{-1}_x(L'^{-1}(a))`, and let {lean}`A` be the matrix of a linear map $`a : E_x \to F_x` in
+these trivializations. Then {lean}`K` and {lean}`K'` are strictly positive (the Gram operators of
+the frames), $`H = K'^{1/2} (L' A L^{-1}) K^{-1/2}` is injective when {lean}`a` is (it is {lean}`a`
+read in orthonormal frames), and the polar factor of {lean}`a` has the matrix
+$`L'^{-1} K'^{-1/2} U(H) K^{1/2} L` ({name}`ContinuousLinearEquiv.comp_polarFactor_comp_symm`). -/
 private theorem frameMatrix_polarFactor {t : Trivialization V (π V E)} [MemTrivializationAtlas t]
     {t' : Trivialization W (π W F)} [MemTrivializationAtlas t'] {x : M} (hx : x ∈ t.baseSet)
     (hx' : x ∈ t'.baseSet) {r r' : ℕ} (L : V ≃L[ℂ] EuclideanSpace ℂ (Fin r))
@@ -273,13 +284,14 @@ private theorem frameMatrix_polarFactor {t : Trivialization V (π V E)} [MemTriv
     simp [ContinuousLinearEquiv.arrowCongr_apply, T, T',
       Trivialization.coe_linearMapAt_of_mem t' hx']
 
-/-- **The matrix of the polar factor near a point.** Let `s` be a smooth homogeneous symbol that
-is injective at nonzero covectors. Near every point `x₀` and in every chart `e` of the maximal
-atlas, the polar factor of `s` has a smooth matrix in the preferred trivializations of `E` and `F`
-at `x₀`. It is `L'⁻¹ G' ^ (-1/2) U(G' ^ (1/2) B G ^ (-1/2)) G ^ (1/2) L` for the matrix `B` of `s`
-read through identifications `L`, `L'` of the model fibres with `ℂʳ` and `ℂʳ'`, and the Gram
-operators `G`, `G'` of the frames (`frameMatrix_polarFactor`), all smooth
-(`ContinuousLinearMap.contDiffOn_rpow_comp_polarFactor_comp_rpow`). -/
+/-- *The matrix of the polar factor near a point.* Let {lean}`s` be a smooth homogeneous symbol that
+is injective at nonzero covectors. Near every point {lean}`x₀` and in every chart {lean}`e` of the
+maximal atlas, the polar factor of {lean}`s` has a smooth matrix in the preferred trivializations of
+{lean}`E` and {lean}`F` at {lean}`x₀`. It is $`L'^{-1} G'^{-1/2} U(G'^{1/2} B G^{-1/2}) G^{1/2} L`
+for the matrix $`B` of {lean}`s` read through identifications $`L`, $`L'` of the model fibres with
+$`\mathbb{C}^r` and $`\mathbb{C}^{r'}`, and the Gram operators $`G`, $`G'` of the frames
+({name}`frameMatrix_polarFactor`), all smooth
+({name}`ContinuousLinearMap.contDiffOn_rpow_comp_polarFactor_comp_rpow`). -/
 private theorem exists_contDiffOn_polarFactor_frameMatrix
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hinj : ∀ x ξ, ξ ≠ 0 → Function.Injective (s x ξ))
@@ -341,12 +353,14 @@ private theorem exists_contDiffOn_polarFactor_frameMatrix
     ← toContinuousLinearMap_sectionSymbolPolarFactor (V := V) (W := W) (hξ q hq),
     LinearMap.coe_toContinuousLinearMap']
 
-/-- **The polar factor of a symbol is a smooth homogeneous symbol.** Let `E` and `F` be smooth
-complex vector bundles whose fibres carry Hermitian inner products depending smoothly on the base
-point. If a smooth positively homogeneous `Hom(E, F)`-valued symbol `s` of degree `m` is injective
-at every nonzero covector, for instance the principal symbol of an elliptic operator, then its
-fibrewise polar factor is a smooth positively homogeneous `Hom(E, F)`-valued symbol of degree `0`.
-This is the bundle counterpart of `TauCeti.HomogeneousSymbol.polarFactor`. -/
+/-- *The polar factor of a symbol is a smooth homogeneous symbol.* Let {lean}`E` and {lean}`F` be
+smooth complex vector bundles whose fibres carry Hermitian inner products depending smoothly on the
+base point. If a smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbol {lean}`s`
+of degree {lean}`m` is injective at every nonzero covector, for instance the principal symbol of an
+elliptic operator, then its fibrewise polar factor is a smooth positively homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree $`0`. This is the bundle counterpart of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.PolarDecomposition")}`TauCeti.HomogeneousSymbol.polarFactor`.
+-/
 theorem sectionSymbolPolarFactor_mem_sectionHomogeneousCotangentSymbols
     (hs : s ∈ sectionHomogeneousCotangentSymbols n V E W F m)
     (hinj : ∀ x ξ, ξ ≠ 0 → Function.Injective (s x ξ))
@@ -363,9 +377,10 @@ end Smooth
 
 /-! ### Normalization by a positive weight -/
 
-/-- **The normalized symbol is an isometry up to scale.** Where `s(x, ξ)` is injective, the
-multiple `n = a U` of the polar factor by a scalar `a` satisfies `n† n = |a| ^ 2`. For a weight
-`a = w(x, ξ)` of degree `m`, `n` is the normalization of `s` with `n† n = |w| ^ 2`. -/
+/-- *The normalized symbol is an isometry up to scale.* Where $`s(x, \xi)` is injective, the
+multiple $`n = a U` of the polar factor by a scalar {lean}`a` satisfies $`n^\dagger n = |a|^2`. For
+a weight $`a = w(x, \xi)` of degree $`m`, {lean}`n` is the normalization of {lean}`s` with
+$`n^\dagger n = |w|^2`. -/
 theorem adjoint_smul_sectionSymbolPolarFactor_comp_smul_sectionSymbolPolarFactor {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
     [FiniteDimensional ℂ (E x)] [FiniteDimensional ℂ (F x)]
@@ -376,8 +391,8 @@ theorem adjoint_smul_sectionSymbolPolarFactor_comp_smul_sectionSymbolPolarFactor
     adjoint_sectionSymbolPolarFactor_comp_sectionSymbolPolarFactor hξ hs, smul_smul,
     Complex.conj_mul', Complex.ofReal_pow]
 
-/-- **The normalized symbol is a coisometry up to scale.** Where `s(x, ξ)` is surjective, the
-multiple `n = a U` of the polar factor by a scalar `a` satisfies `n n† = |a| ^ 2`. -/
+/-- *The normalized symbol is a coisometry up to scale.* Where $`s(x, \xi)` is surjective, the
+multiple $`n = a U` of the polar factor by a scalar {lean}`a` satisfies $`n n^\dagger = |a|^2`. -/
 theorem smul_sectionSymbolPolarFactor_comp_adjoint_smul_sectionSymbolPolarFactor {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
     [FiniteDimensional ℂ (E x)] [FiniteDimensional ℂ (F x)]
@@ -389,11 +404,11 @@ theorem smul_sectionSymbolPolarFactor_comp_adjoint_smul_sectionSymbolPolarFactor
     sectionSymbolPolarFactor_comp_adjoint_sectionSymbolPolarFactor hξ hs, smul_smul,
     Complex.mul_conj', Complex.ofReal_pow]
 
-/-- **The straight line to the normalization is elliptic.** Where `s(x, ξ)` is bijective, for every
-`c > 0` and `0 ≤ τ ≤ 1` the linear map `(1 - τ) s(x, ξ) + τ c U(x, ξ)` is bijective: it is
-`U ((1 - τ) |s| + τ c)`, with `U` unitary and the second factor strictly positive. For a positive
-weight `c = w(x, ξ)` this is the straight-line homotopy of elliptic symbols from `s` to its
-normalization `w U`. -/
+/-- *The straight line to the normalization is elliptic.* Where $`s(x, \xi)` is bijective, for every
+$`c > 0` and $`0 \le \tau \le 1` the linear map $`(1 - \tau) s(x, \xi) + \tau c U(x, \xi)` is
+bijective: it is $`U ((1 - \tau) |s| + \tau c)`, with $`U` unitary and the second factor strictly
+positive. For a positive weight $`c = w(x, \xi)` this is the straight-line homotopy of elliptic
+symbols from {lean}`s` to its normalization $`w U`. -/
 theorem bijective_smul_add_smul_smul_sectionSymbolPolarFactor {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
     (hs : Function.Bijective (s x ξ)) {c : ℝ} (hc : 0 < c) {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) :
@@ -430,14 +445,15 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpa
   [∀ j, MemTrivializationAtlas (t' j)] {χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
   {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis μ ℂ W}
 
-/-- **Normalizing an elliptic operator keeps its index.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m` between
-Hermitian bundles with smooth metrics, and `w` a smooth positively homogeneous function of degree
-`m` on the cotangent bundle that is positive at nonzero covectors, such as `|ξ| ^ m` for a
-Riemannian metric. There is a classical pseudodifferential operator `R : Γ(E) → Γ(F)` of order `m`
-whose principal symbol is the normalization `w U` of the principal symbol `σ_m(P) = U |σ_m(P)|`,
-and whose extensions `H^s(M; E) → H^{s - m}(M; F)` have the index of those of `P`: the straight
-line from `σ_m(P)` to `w U` consists of elliptic symbols. -/
+/-- *Normalizing an elliptic operator keeps its index.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` between Hermitian bundles with smooth metrics, and {lean}`w` a smooth positively
+homogeneous function of degree {lean}`m` on the cotangent bundle that is positive at nonzero
+covectors, such as $`|\xi|^m` for a Riemannian metric. There is a classical pseudodifferential
+operator $`R : \Gamma(E) \to \Gamma(F)` of order {lean}`m` whose principal symbol is the
+normalization $`w U` of the principal symbol $`\sigma_m(P) = U |\sigma_m(P)|`, and whose extensions
+$`H^s(M; E) \to H^{s - m}(M; F)` have the index of those of {lean}`P`: the straight line from
+$`\sigma_m(P)` to $`w U` consists of elliptic symbols. -/
 theorem IsSectionClassicalElliptic.exists_principalSymbol_eq_smul_polarFactor_and_index_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)

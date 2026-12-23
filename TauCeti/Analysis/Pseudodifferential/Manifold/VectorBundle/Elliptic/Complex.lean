@@ -13,86 +13,99 @@ import TauCeti.Geometry.Manifold.Measure.PositiveDensity
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.MeasureTheory.Function.LpSection.Dense
 import TauCeti.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplacians of elliptic complexes of pseudodifferential operators between bundles
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E`, `F`, `G` be smooth complex vector bundles of
-finite rank over `M` whose fibres carry smooth real inner products invariant under multiplication
-by `i`, the real parts of Hermitian metrics, and let `μ` be a measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`). Consider two classical pseudodifferential operators
-of a common order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`)
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F`, $`G` be smooth complex vector
+bundles of finite rank over $`M` whose fibres carry smooth real inner products invariant under
+multiplication by $`i`, the real parts of Hermitian metrics, and let $`\mu` be a measure on $`M`
+with a smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`). Consider two classical
+pseudodifferential operators of a common order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`)
 
-`Γ(E) --P--> Γ(F) --Q--> Γ(G)`
+$`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(G)`
 
-and properly supported formal adjoints `P' : Γ(F) → Γ(E)` and `Q' : Γ(G) → Γ(F)` of `P` and `Q`
-for `μ` and the fibre inner products (`LinearMap.IsFormalAdjoint`). The **Laplacian** of this
-piece of a complex at `F` is
+and properly supported formal adjoints $`P' : \Gamma(F) \to \Gamma(E)` and
+$`Q' : \Gamma(G) \to \Gamma(F)` of $`P` and $`Q` for $`\mu` and the fibre inner products
+({name}`LinearMap.IsFormalAdjoint`). The *Laplacian* of this piece of a complex at $`F` is
 
-`Δ = P P' + Q' Q : Γ(F) → Γ(F)`,
+$`\Delta = P P' + Q' Q : \Gamma(F) \to \Gamma(F)`,
 
-the operator `d d* + d* d` of the Hodge theory of elliptic complexes (Atiyah–Singer I, §7). This
+the operator $`d d^* + d^* d` of the Hodge theory of elliptic complexes (Atiyah–Singer I, §7). This
 file relates its ellipticity to the exactness of the symbol sequence.
 
-**Order and principal symbol.** `Δ` is a classical pseudodifferential operator of order `2m`
-(`TauCeti.comp_add_comp_mem_sectionClassicalPseudodifferentialOperators`), with principal symbol
-`σ(P) σ(P') + σ(Q') σ(Q)` (`TauCeti.sectionClassicalPrincipalSymbol_comp_add_comp`). Since the
-principal symbol of a formal adjoint is the adjoint of the principal symbol
-(`TauCeti.restrictScalars_sectionClassicalPrincipalSymbol_eq_adjoint_of_isFormalAdjoint`), at every
-covector `ξ ∈ T*ₓM` the principal symbol of `Δ` is the Laplacian `a a† + b† b` of the real-linear
-maps `a = σ_m(P)(x, ξ) : E_x → F_x` and `b = σ_m(Q)(x, ξ) : F_x → G_x` between the fibres.
+*Order and principal symbol.* $`\Delta` is a classical pseudodifferential operator of order $`2m`
+({name}`TauCeti.comp_add_comp_mem_sectionClassicalPseudodifferentialOperators`), with principal
+symbol $`\sigma(P) \sigma(P') + \sigma(Q') \sigma(Q)`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_add_comp`). Since the principal symbol of a
+formal adjoint is the adjoint of the principal symbol
+({name}`TauCeti.restrictScalars_sectionClassicalPrincipalSymbol_eq_adjoint_of_isFormalAdjoint`), at
+every covector $`\xi \in T^*_x M` the principal symbol of $`\Delta` is the Laplacian
+$`a a^\dagger + b^\dagger b` of the real-linear maps $`a = \sigma_m(P)(x, \xi) : E_x \to F_x` and
+$`b = \sigma_m(Q)(x, \xi) : F_x \to G_x` between the fibres.
 
-**Ellipticity.** The fibrewise linear algebra of `TauCeti.Analysis.InnerProductSpace.HodgeLaplacian`
-then gives:
+*Ellipticity.* The fibrewise linear algebra of
+{module}`TauCeti.Analysis.InnerProductSpace.HodgeLaplacian` then gives:
 
-* if the symbol sequence `E_x → F_x → G_x` is exact at every nonzero covector `ξ ∈ T*ₓM`, then
-  `Δ` is elliptic at `x` (`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`, and
-  `TauCeti.isSectionClassicalElliptic_comp_add_comp_of_exact` over all of `M`), for any `Q ∘ P`;
-* if `Q ∘ P` has order `2m - 1`, for instance if `Q ∘ P = 0`, so that the principal symbols form a
-  complex, then `Δ` is elliptic at `x` exactly when the symbol sequence is exact at every nonzero
-  covector at `x` (`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_iff`), and `Δ` is
-  elliptic exactly when the complex is elliptic
-  (`TauCeti.isSectionClassicalElliptic_comp_add_comp_iff`).
+* if the symbol sequence $`E_x \to F_x \to G_x` is exact at every nonzero covector
+  $`\xi \in T^*_x M`, then $`\Delta` is elliptic at $`x`
+  ({forward}`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`, and
+  {forward}`TauCeti.isSectionClassicalElliptic_comp_add_comp_of_exact` over all of $`M`), for any
+  $`Q \circ P`;
+* if $`Q \circ P` has order $`2m - 1`, for instance if $`Q \circ P = 0`, so that the principal
+  symbols form a complex, then $`\Delta` is elliptic at $`x` exactly when the symbol sequence is
+  exact at every nonzero covector at $`x`
+  ({forward}`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_iff`), and $`\Delta` is elliptic
+  exactly when the complex is elliptic
+  ({forward}`TauCeti.isSectionClassicalElliptic_comp_add_comp_iff`).
 
-**Harmonic sections.** On a compact manifold the smooth sections killed by `Δ` are those killed by
-`P'` and by `Q` (`LinearMap.IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker`), since
-`∫ ⟪Δ u, u⟫ dμ = ∫ ‖P' u‖² dμ + ∫ ‖Q u‖² dμ`. For an elliptic complex these **harmonic sections**
-form a finite-dimensional space (`TauCeti.finiteDimensional_ker_inf_ker_of_exact`), as the
-kernel of the elliptic operator `Δ` on a compact manifold
-(`TauCeti.finiteDimensional_ker_comp_add_comp`). Identifying them with the cohomology
-`ker Q / range P` needs in addition the Hodge decomposition, from a Green operator of `Δ` on the
-orthogonal complement of its kernel.
+*Harmonic sections.* On a compact manifold the smooth sections killed by $`\Delta` are those killed
+by $`P'` and by $`Q` ({name}`LinearMap.IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker`), since
+$`\int \langle \Delta u, u \rangle \, d\mu = \int \|P' u\|^2 \, d\mu + \int \|Q u\|^2 \, d\mu`. For
+an elliptic complex these *harmonic sections* form a finite-dimensional space
+({forward}`TauCeti.finiteDimensional_ker_inf_ker_of_exact`), as the kernel of the elliptic operator
+$`\Delta` on a compact manifold ({forward}`TauCeti.finiteDimensional_ker_comp_add_comp`).
+Identifying them with the cohomology $`\ker Q / \operatorname{range} P` needs in addition the Hodge
+decomposition, from a Green operator of $`\Delta` on the orthogonal complement of its kernel.
 
-**Hermitian fibres.** When the fibres carry Hermitian inner products and `P'`, `Q'` are formal
-adjoints of `P`, `Q` for them, `∫ ⟪P u, v⟫_ℂ dμ = ∫ ⟪u, P' v⟫_ℂ dμ`, the Laplacian is formally
-self-adjoint on a compact manifold (`TauCeti.forall_integral_inner_comp_add_comp_eq`).
+*Hermitian fibres.* When the fibres carry Hermitian inner products and $`P'`, $`Q'` are formal
+adjoints of $`P`, $`Q` for them,
+$`\int \langle P u, v \rangle_{\mathbb{C}} \, d\mu = \int \langle u, P' v \rangle_{\mathbb{C}} \, d\mu`,
+the Laplacian is formally self-adjoint on a compact manifold
+({forward}`TauCeti.forall_integral_inner_comp_add_comp_eq`).
 
-On a compact manifold of positive dimension the formal adjoints `P'` and `Q'` exist, and are
-classical pseudodifferential operators of order `m`
-(`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`). The symbol-level
-statement, for homogeneous symbols, is `TauCeti.HomogeneousSymbol.isElliptic_hodgeLaplacian_iff`.
+On a compact manifold of positive dimension the formal adjoints $`P'` and $`Q'` exist, and are
+classical pseudodifferential operators of order $`m`
+({name}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_isFormalAdjoint`). The
+symbol-level statement, for homogeneous symbols, is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.HodgeLaplacian")}`TauCeti.HomogeneousSymbol.isElliptic_hodgeLaplacian_iff`.
 
 ## Main results
 
-* `TauCeti.sectionClassicalPrincipalSymbol_comp_add_comp`: the principal symbol of `P P' + Q' Q`.
-* `TauCeti.sectionClassicalPrincipalSymbol_comp_eq_zero_of_mem`: if `Q ∘ P` has order
-  `m' + m - 1`, the principal symbols form a complex.
-* `TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`,
-  `TauCeti.isSectionClassicalElliptic_comp_add_comp_of_exact`: an exact symbol sequence gives an
-  elliptic Laplacian.
-* `TauCeti.exact_of_isSectionClassicalEllipticAt_comp_add_comp`,
-  `TauCeti.isSectionClassicalEllipticAt_comp_add_comp_iff`,
-  `TauCeti.isSectionClassicalElliptic_comp_add_comp_iff`: for a complex, the Laplacian is elliptic
-  exactly when the symbol sequence is exact at every nonzero covector.
-* `TauCeti.finiteDimensional_ker_comp_add_comp`, `TauCeti.finiteDimensional_ker_inf_ker_of_exact`:
-  the harmonic sections of an elliptic complex on a compact manifold form a finite-dimensional
-  space.
-* `TauCeti.forall_integral_inner_comp_add_comp_eq`: for Hermitian fibres, the Laplacian is formally
-  self-adjoint.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_add_comp`: the principal symbol of
+  $`P P' + Q' Q`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_comp_eq_zero_of_mem`: if $`Q \circ P` has order
+  $`m' + m - 1`, the principal symbols form a complex.
+* {forward}`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`,
+  {forward}`TauCeti.isSectionClassicalElliptic_comp_add_comp_of_exact`: an exact symbol sequence
+  gives an elliptic Laplacian.
+* {forward}`TauCeti.exact_of_isSectionClassicalEllipticAt_comp_add_comp`,
+  {forward}`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_iff`,
+  {forward}`TauCeti.isSectionClassicalElliptic_comp_add_comp_iff`: for a complex, the Laplacian is
+  elliptic exactly when the symbol sequence is exact at every nonzero covector.
+* {forward}`TauCeti.finiteDimensional_ker_comp_add_comp`,
+  {forward}`TauCeti.finiteDimensional_ker_inf_ker_of_exact`: the harmonic sections of an elliptic
+  complex on a compact manifold form a finite-dimensional space.
+* {forward}`TauCeti.forall_integral_inner_comp_add_comp_eq`: for Hermitian fibres, the Laplacian is
+  formally self-adjoint.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes, their Laplacians and harmonic sections).
 -/
 
@@ -140,10 +153,10 @@ omit [∀ x, IsScalarTower ℝ ℂ (E x)] [∀ x, IsScalarTower ℝ ℂ (F x)] [
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ W F]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ U G]
 
-/-- **The principal symbol of the Laplacian.** Under the hypotheses of
-`TauCeti.comp_add_comp_mem_sectionClassicalPseudodifferentialOperators`, at every covector
-`ξ ∈ T*ₓM` the principal symbol of order `2m` of `P P' + Q' Q` is
-`σ_m(P)(x, ξ) σ_m(P')(x, ξ) + σ_m(Q')(x, ξ) σ_m(Q)(x, ξ)`. -/
+/-- *The principal symbol of the Laplacian.* Under the hypotheses of
+{name}`TauCeti.comp_add_comp_mem_sectionClassicalPseudodifferentialOperators`, at every covector
+$`\xi \in T^*_x M` the principal symbol of order $`2m` of $`P P' + Q' Q` is
+$`\sigma_m(P)(x, \xi) \sigma_m(P')(x, \xi) + \sigma_m(Q')(x, \xi) \sigma_m(Q)(x, \xi)`. -/
 theorem sectionClassicalPrincipalSymbol_comp_add_comp
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -158,9 +171,10 @@ theorem sectionClassicalPrincipalSymbol_comp_add_comp
       (comp_mem_sectionClassicalPseudodifferentialOperators hQ' hQ),
     sectionClassicalPrincipalSymbol_comp hP hP', sectionClassicalPrincipalSymbol_comp hQ' hQ]
 
-/-- **Complexes have complexes of principal symbols.** If `P : Γ(E) → Γ(F)` has order `m`,
-`Q : Γ(F) → Γ(G)` has order `m'` and `Q ∘ P` has order `m' + m - 1`, for instance if `Q ∘ P = 0`,
-then `σ_{m'}(Q)(x, ξ) ∘ σ_m(P)(x, ξ) = 0` at every covector. -/
+/-- *Complexes have complexes of principal symbols.* If $`P : \Gamma(E) \to \Gamma(F)` has order
+{lean}`m`, $`Q : \Gamma(F) \to \Gamma(G)` has order {lean}`m'` and $`Q \circ P` has order
+$`m' + m - 1`, for instance if $`Q \circ P = 0`, then
+$`\sigma_{m'}(Q)(x, \xi) \circ \sigma_m(P)(x, \xi) = 0` at every covector. -/
 theorem sectionClassicalPrincipalSymbol_comp_eq_zero_of_mem {m' : ℝ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m')
@@ -178,9 +192,10 @@ section Elliptic
 
 variable [MeasurableSpace M] [OpensMeasurableSpace M] {μ : Measure M} [IsFiniteMeasureOnCompacts μ]
 
-/-- At a covector `ξ ∈ T*ₓM`, the principal symbol of `P P' + Q' Q` is the Laplacian `a a† + b† b`
-of the real-linear maps `a = σ_m(P)(x, ξ)` and `b = σ_m(Q)(x, ξ)` for the fibre inner products,
-since the principal symbols of the formal adjoints are the adjoints. -/
+/-- At a covector $`\xi \in T^*_x M`, the principal symbol of $`P P' + Q' Q` is the Laplacian
+$`a a^\dagger + b^\dagger b` of the real-linear maps $`a = \sigma_m(P)(x, \xi)` and
+$`b = \sigma_m(Q)(x, \xi)` for the fibre inner products, since the principal symbols of the formal
+adjoints are the adjoints. -/
 private theorem coe_sectionClassicalPrincipalSymbol_comp_add_comp
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -210,12 +225,13 @@ private theorem coe_sectionClassicalPrincipalSymbol_comp_add_comp
   ext v
   simp
 
-/-- **Exact symbol sequences give elliptic Laplacians.** Let `P : Γ(E) → Γ(F)` and
-`Q : Γ(F) → Γ(G)` be classical pseudodifferential operators of order `m` with properly supported
-formal adjoints `P'` and `Q'`, for fibre inner products invariant under multiplication by `i` and
-a measure `μ` with a smooth positive density. If the symbol sequence
-`σ_m(P)(x, ξ) : E_x → F_x`, `σ_m(Q)(x, ξ) : F_x → G_x` is exact at every nonzero covector
-`ξ ∈ T*ₓM`, then the Laplacian `P P' + Q' Q` is elliptic of order `2m` at `x`. -/
+/-- *Exact symbol sequences give elliptic Laplacians.* Let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(F) \to \Gamma(G)` be classical pseudodifferential operators of order {lean}`m` with
+properly supported formal adjoints {lean}`P'` and {lean}`Q'`, for fibre inner products invariant
+under multiplication by $`i` and a measure {lean}`μ` with a smooth positive density. If the symbol
+sequence $`\sigma_m(P)(x, \xi) : E_x \to F_x`, $`\sigma_m(Q)(x, \xi) : F_x \to G_x` is exact at
+every nonzero covector $`\xi \in T^*_x M`, then the Laplacian $`P P' + Q' Q` is elliptic of order
+$`2m` at {lean}`x`. -/
 theorem isSectionClassicalEllipticAt_comp_add_comp_of_exact
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -237,10 +253,11 @@ theorem isSectionClassicalEllipticAt_comp_add_comp_of_exact
   rw [coe_sectionClassicalPrincipalSymbol_comp_add_comp hμ hE hF hG hP hQ hP's hQ's hPP' hQQ' ξ]
   exact LinearMap.bijective_comp_adjoint_add_adjoint_comp_of_exact (hexact ξ hξ)
 
-/-- **Exact symbol sequences give elliptic Laplacians.** Under the hypotheses of
-`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`, if the symbol sequence
-`σ_m(P)(x, ξ)`, `σ_m(Q)(x, ξ)` is exact at every nonzero covector `ξ ∈ T*ₓM` of every point `x`,
-then the Laplacian `P P' + Q' Q` is elliptic of order `2m`. No hypothesis on `Q ∘ P` is needed. -/
+/-- *Exact symbol sequences give elliptic Laplacians.* Under the hypotheses of
+{name}`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`, if the symbol sequence
+$`\sigma_m(P)(x, \xi)`, $`\sigma_m(Q)(x, \xi)` is exact at every nonzero covector $`\xi \in T^*_x M`
+of every point {lean}`x`, then the Laplacian $`P P' + Q' Q` is elliptic of order $`2m`. No
+hypothesis on $`Q \circ P` is needed. -/
 theorem isSectionClassicalElliptic_comp_add_comp_of_exact
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -258,11 +275,12 @@ theorem isSectionClassicalElliptic_comp_add_comp_of_exact
   isSectionClassicalElliptic_iff.2 fun x ↦ isSectionClassicalEllipticAt_comp_add_comp_of_exact hμ
     hE hF hG hP hQ hP's hQ's hPP' hQQ' (hexact x)
 
-/-- **Elliptic Laplacians of complexes give exact symbol sequences.** Under the hypotheses of
-`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`, suppose moreover that `Q ∘ P` has
-order `2m - 1`, for instance that `Q ∘ P = 0`. If the Laplacian `P P' + Q' Q` is elliptic of order
-`2m` at `x`, then the symbol sequence `σ_m(P)(x, ξ)`, `σ_m(Q)(x, ξ)` is exact at every nonzero
-covector `ξ ∈ T*ₓM`. -/
+/-- *Elliptic Laplacians of complexes give exact symbol sequences.* Under the hypotheses of
+{name}`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`, suppose moreover that
+$`Q \circ P` has order $`2m - 1`, for instance that $`Q \circ P = 0`. If the Laplacian
+$`P P' + Q' Q` is elliptic of order $`2m` at {lean}`x`, then the symbol sequence
+$`\sigma_m(P)(x, \xi)`, $`\sigma_m(Q)(x, \xi)` is exact at every nonzero covector
+$`\xi \in T^*_x M`. -/
 theorem exact_of_isSectionClassicalEllipticAt_comp_add_comp
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -291,11 +309,12 @@ theorem exact_of_isSectionClassicalEllipticAt_comp_add_comp
     ξ] at h
   exact (LinearMap.exact_iff_bijective_comp_adjoint_add_adjoint_comp hba).2 h
 
-/-- **Laplacians of complexes are elliptic exactly when the symbol sequence is exact.** Under the
-hypotheses of `TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`, suppose moreover that
-`Q ∘ P` has order `2m - 1`, for instance that `Q ∘ P = 0`. Then the Laplacian `P P' + Q' Q` is
-elliptic of order `2m` at `x` exactly when the symbol sequence `σ_m(P)(x, ξ)`, `σ_m(Q)(x, ξ)` is
-exact at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *Laplacians of complexes are elliptic exactly when the symbol sequence is exact.* Under the
+hypotheses of {name}`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_of_exact`, suppose moreover
+that $`Q \circ P` has order $`2m - 1`, for instance that $`Q \circ P = 0`. Then the Laplacian
+$`P P' + Q' Q` is elliptic of order $`2m` at {lean}`x` exactly when the symbol sequence
+$`\sigma_m(P)(x, \xi)`, $`\sigma_m(Q)(x, \xi)` is exact at every nonzero covector
+$`\xi \in T^*_x M`. -/
 theorem isSectionClassicalEllipticAt_comp_add_comp_iff
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -315,10 +334,10 @@ theorem isSectionClassicalEllipticAt_comp_add_comp_iff
       hPP' hQQ' hQP hΔ hξ,
     isSectionClassicalEllipticAt_comp_add_comp_of_exact hμ hE hF hG hP hQ hP's hQ's hPP' hQQ'⟩
 
-/-- **The Laplacian of a complex is elliptic exactly when the complex is.** Under the hypotheses
-of `TauCeti.isSectionClassicalEllipticAt_comp_add_comp_iff`, the Laplacian `P P' + Q' Q` is
-elliptic of order `2m` exactly when the symbol sequence `σ_m(P)(x, ξ)`, `σ_m(Q)(x, ξ)` is exact at
-every nonzero covector `ξ ∈ T*ₓM` of every point `x`. -/
+/-- *The Laplacian of a complex is elliptic exactly when the complex is.* Under the hypotheses of
+{name}`TauCeti.isSectionClassicalEllipticAt_comp_add_comp_iff`, the Laplacian $`P P' + Q' Q` is
+elliptic of order $`2m` exactly when the symbol sequence $`\sigma_m(P)(x, \xi)`,
+$`\sigma_m(Q)(x, \xi)` is exact at every nonzero covector $`\xi \in T^*_x M` of every point $`x`. -/
 theorem isSectionClassicalElliptic_comp_add_comp_iff
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -345,14 +364,15 @@ section Harmonic
 
 variable [CompactSpace M] [MeasurableSpace M] {μ : Measure M}
 
-/-- **The harmonic sections of an elliptic complex are finite-dimensional.** Let `M` be a compact
-manifold, `μ` a measure on `M` with a smooth positive density, and `P : Γ(E) → Γ(F)`,
-`Q : Γ(F) → Γ(G)` classical pseudodifferential operators of order `m` with formal adjoints `P'`
-and `Q'`, for fibre inner products invariant under multiplication by `i`. If the symbol sequence
-`σ_m(P)(x, ξ)`, `σ_m(Q)(x, ξ)` is exact at every nonzero covector, then the smooth solutions of
-`(P P' + Q' Q) u = 0` form a finite-dimensional complex vector space, since the Laplacian is
-elliptic (`TauCeti.isSectionClassicalElliptic_comp_add_comp_of_exact`) and so has a parametrix.
-No hypothesis on `Q ∘ P` is needed. -/
+/-- *The harmonic sections of an elliptic complex are finite-dimensional.* Let {lean}`M` be a
+compact manifold, {lean}`μ` a measure on {lean}`M` with a smooth positive density, and
+$`P : \Gamma(E) \to \Gamma(F)`, $`Q : \Gamma(F) \to \Gamma(G)` classical pseudodifferential
+operators of order {lean}`m` with formal adjoints {lean}`P'` and {lean}`Q'`, for fibre inner
+products invariant under multiplication by $`i`. If the symbol sequence $`\sigma_m(P)(x, \xi)`,
+$`\sigma_m(Q)(x, \xi)` is exact at every nonzero covector, then the smooth solutions of
+$`(P P' + Q' Q) u = 0` form a finite-dimensional complex vector space, since the Laplacian is
+elliptic ({name}`TauCeti.isSectionClassicalElliptic_comp_add_comp_of_exact`) and so has a
+parametrix. No hypothesis on $`Q \circ P` is needed. -/
 theorem finiteDimensional_ker_comp_add_comp [OpensMeasurableSpace M] [IsFiniteMeasure μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -376,15 +396,16 @@ theorem finiteDimensional_ker_comp_add_comp [OpensMeasurableSpace M] [IsFiniteMe
   exact hΔe.finiteDimensional_ker
     (comp_add_comp_mem_sectionClassicalPseudodifferentialOperators hP hP' hQ hQ')
 
-/-- **The harmonic sections of an elliptic complex are finite-dimensional.** Let `M` be a compact
-manifold, `μ` a finite measure on `M` with a smooth positive density, and
-`P : Γ(E) → Γ(F)`, `Q : Γ(F) → Γ(G)` classical pseudodifferential operators of order `m` with formal
-adjoints `P'` and `Q'`, for fibre inner products invariant under multiplication by `i`. If the
-symbol sequence `σ_m(P)(x, ξ)`, `σ_m(Q)(x, ξ)` is exact at every nonzero covector, then the
-smooth sections `u` with `P' u = 0` and `Q u = 0` form a finite-dimensional complex vector space:
-they are the kernel of the elliptic Laplacian `P P' + Q' Q`
-(`LinearMap.IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker`,
-`TauCeti.finiteDimensional_ker_comp_add_comp`). -/
+/-- *The harmonic sections of an elliptic complex are finite-dimensional.* Let {lean}`M` be a
+compact manifold, {lean}`μ` a finite measure on {lean}`M` with a smooth positive density, and
+$`P : \Gamma(E) \to \Gamma(F)`, $`Q : \Gamma(F) \to \Gamma(G)` classical pseudodifferential
+operators of order {lean}`m` with formal adjoints {lean}`P'` and {lean}`Q'`, for fibre inner
+products invariant under multiplication by $`i`. If the symbol sequence $`\sigma_m(P)(x, \xi)`,
+$`\sigma_m(Q)(x, \xi)` is exact at every nonzero covector, then the smooth sections $`u` with
+$`P' u = 0` and $`Q u = 0` form a finite-dimensional complex vector space: they are the kernel of
+the elliptic Laplacian $`P P' + Q' Q`
+({name}`LinearMap.IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker`,
+{name}`TauCeti.finiteDimensional_ker_comp_add_comp`). -/
 theorem finiteDimensional_ker_inf_ker_of_exact [BorelSpace M] [IsFiniteMeasure μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -438,8 +459,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {Q' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); U, G⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
 
 open scoped InnerProductSpace in
-/-- **The Laplacian is formally self-adjoint.** If `P'` and `Q'` are formal adjoints of `P` and `Q`
-for `μ` and Hermitian fibre metrics, then the Laplacian `P P' + Q' Q` is its own formal adjoint. -/
+/-- *The Laplacian is formally self-adjoint.* If {lean}`P'` and {lean}`Q'` are formal adjoints of
+{lean}`P` and {lean}`Q` for {lean}`μ` and Hermitian fibre metrics, then the Laplacian $`P P' + Q' Q`
+is its own formal adjoint. -/
 theorem forall_integral_inner_comp_add_comp_eq
     (hPP' : ∀ u v, ∫ x, ⟪P u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, P' v x⟫_ℂ ∂μ)
     (hQQ' : ∀ u v, ∫ x, ⟪Q u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, Q' v x⟫_ℂ ∂μ) :

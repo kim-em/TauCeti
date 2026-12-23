@@ -10,54 +10,60 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power
 public import TauCeti.MeasureTheory.Function.LpSection.WithDensity
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Conj
 public import TauCeti.Topology.Algebra.Module.LinearPMap.Resolvent.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the density of the realization of an operator on a vector bundle
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `E` a smooth complex vector bundle over `M` with
-Hermitian fibres, and `μ` a finite measure on `M` with a smooth positive density. Read the Sobolev
-spaces `H^s(M; E)` through chart and frame data whose chart cutoffs add up to `1`. An operator
-`P : Γ(E) → Γ(E)` of order `m ≥ 0` has a realization in `L²(E, μ)` with domain `H^m(M; E)`
-(`TauCeti.sectionChartSobolevRealization`), and when it is self-adjoint with
-compact resolvent, spectral powers `A^{-s}` (`LinearPMap.negPow`). These depend on the density:
-an operator that is formally self-adjoint for one density is in general not formally self-adjoint
-for another, so in general the same operator `P` does not have self-adjoint realizations for both.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`E` a smooth complex vector bundle over
+$`M` with Hermitian fibres, and $`\mu` a finite measure on $`M` with a smooth positive density. Read
+the Sobolev spaces $`H^s(M; E)` through chart and frame data whose chart cutoffs add up to $`1`. An
+operator $`P : \Gamma(E) \to \Gamma(E)` of order $`m \ge 0` has a realization in $`L^2(E, \mu)` with
+domain $`H^m(M; E)` ({name}`TauCeti.sectionChartSobolevRealization`), and when it is self-adjoint
+with compact resolvent, spectral powers $`A^{-s}` ({name}`LinearPMap.negPow`). These depend on the
+density: an operator that is formally self-adjoint for one density is in general not formally
+self-adjoint for another, so in general the same operator $`P` does not have self-adjoint
+realizations for both.
 
-This file compares the realizations for two densities `ν = |g|² μ` related by a nowhere vanishing
-complex smooth function `g`, that is a unit of the ring of complex smooth functions. Any two smooth
-positive densities are so related, with `g = √w` for the smooth positive ratio `w = ν / μ`
-(`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`). Multiplication by `g` is a unitary
-`U : L²(E, ν) ≃ L²(E, μ)` (`TauCeti.LpSection.smulWithDensityEquiv`). If `Q` is the conjugate
-operator `g P g⁻¹`, characterized by `Q (g u) = g (P u)` on smooth sections, then:
+This file compares the realizations for two densities $`\nu = |g|^2 \mu` related by a nowhere
+vanishing complex smooth function $`g`, that is a unit of the ring of complex smooth functions. Any
+two smooth positive densities are so related, with $`g = \sqrt{w}` for the smooth positive ratio
+$`w = \nu / \mu` ({name}`TauCeti.HasSmoothPositiveDensity.exists_eq_withDensity`). Multiplication by
+$`g` is a unitary $`U : L^2(E, \nu) \simeq L^2(E, \mu)`
+({name}`TauCeti.LpSection.smulWithDensityEquiv`). If $`Q` is the conjugate operator $`g P g^{-1}`,
+characterized by $`Q(g u) = g(P(u))` on smooth sections, then:
 
-* `U` conjugates the realization `A` of `P` in `L²(E, ν)` to the realization `B` of `Q` in
-  `L²(E, μ)`, `U A U⁻¹ = B`, both with domain `H^m(M; E)`
-  (`TauCeti.sectionChartSobolevRealization_conj_smulWithDensityEquiv`). It follows from a general
-  intertwining statement for bounded maps acting on smooth sections as multiplication by a smooth
-  function (`TauCeti.intertwines_sectionChartSobolevRealization_of_apply_toLp_eq_smul`).
-* So `B` is self-adjoint, has compact resolvent, is nonnegative and injective when `A` is
-  (`TauCeti.isSelfAdjoint_sectionChartSobolevRealization_of_eq_withDensity` and the following
-  lemmas). For self-adjoint realizations with compact resolvent, `U` carries the Green powers
-  of `A` to those of `B`, even with nontrivial kernel, giving `U A^{-s} = B^{-s} U`
-  (`TauCeti.smulWithDensityEquiv_comp_negPow_sectionChartSobolevRealization`). On smooth sections,
-  `A^{-s} u = v` gives `B^{-s} (g u) = g v`
-  (`TauCeti.toLp_smul_eq_negPow_sectionChartSobolevRealization_of_toLp_eq_negPow`).
-* On the Sobolev scale, the extension of `A^{-s}` to `H^r(M; E) → H^{r + s m}(M; E)` is the
-  extension of `B^{-s}` conjugated by the multiplications by `g` and `g⁻¹`
-  (`comp_comp_sectionChartSobolevExtension_smul_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
-  in `TauCeti`).
+* $`U` conjugates the realization $`A` of $`P` in $`L^2(E, \nu)` to the realization $`B` of $`Q` in
+  $`L^2(E, \mu)`, $`U A U^{-1} = B`, both with domain $`H^m(M; E)`
+  ({forward}`TauCeti.sectionChartSobolevRealization_conj_smulWithDensityEquiv`). It follows from a
+  general intertwining statement for bounded maps acting on smooth sections as multiplication by a
+  smooth function
+  ({forward}`TauCeti.intertwines_sectionChartSobolevRealization_of_apply_toLp_eq_smul`).
+* So $`B` is self-adjoint, has compact resolvent, is nonnegative and injective when $`A` is
+  ({forward}`TauCeti.isSelfAdjoint_sectionChartSobolevRealization_of_eq_withDensity` and the
+  following lemmas). For self-adjoint realizations with compact resolvent, $`U` carries the Green
+  powers of $`A` to those of $`B`, even with nontrivial kernel, giving $`U A^{-s} = B^{-s} U`
+  ({forward}`TauCeti.smulWithDensityEquiv_comp_negPow_sectionChartSobolevRealization`). On smooth
+  sections, $`A^{-s} u = v` gives $`B^{-s} (g u) = g v`
+  ({forward}`TauCeti.toLp_smul_eq_negPow_sectionChartSobolevRealization_of_toLp_eq_negPow`).
+* On the Sobolev scale, the extension of $`A^{-s}` to $`H^r(M; E) \to H^{r + s m}(M; E)` is the
+  extension of $`B^{-s}` conjugated by the multiplications by $`g` and $`g^{-1}`
+  ({forward (full := TauCeti.comp_comp_sectionChartSobolevExtension_smul_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`comp_comp_sectionChartSobolevExtension_smul_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+  in the namespace TauCeti).
 
-The last point reduces the spectral powers for a density `ν` to those of a conjugate operator for
-a fixed reference density `μ`. Along a family of densities `ν_y = |g_y|² μ`, it reduces the
-dependence of the powers on the density to the dependence of the operators `g_y P_y g_y⁻¹` on
-`y`, for which the reference density stays fixed.
+The last point reduces the spectral powers for a density $`\nu` to those of a conjugate operator for
+a fixed reference density $`\mu`. Along a family of densities $`\nu_y = |g_y|^2 \mu`, it reduces the
+dependence of the powers on the density to the dependence of the operators $`g_y P_y g_y^{-1}` on
+$`y`, for which the reference density stays fixed.
 
-The measure `ν` enters through its smooth positive density, which `|g|² μ` has whenever `μ` has
-(`TauCeti.HasSmoothPositiveDensity.withDensity`).
+The measure $`\nu` enters through its smooth positive density, which $`|g|^2 \mu` has whenever
+$`\mu` has ({name}`TauCeti.HasSmoothPositiveDensity.withDensity`).
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §10 (powers of an elliptic operator).
 -/
 
@@ -99,9 +105,9 @@ variable {μ₁ μ₂ : Measure M} [IsFiniteMeasure μ₁] [IsFiniteMeasure μ�
   {Y : LpSection ℂ V E 2 μ₁ →L[ℂ] LpSection ℂ V E 2 μ₂}
 
 include hψ hρψ in
-/-- A bounded map `Y : L²(E, μ₁) → L²(E, μ₂)` acting on smooth sections as multiplication by a
-smooth function `f` acts on the image of `H^s(M; E)`, `s ≥ 0`, as the extension of the
-multiplication by `f`. -/
+/-- A bounded map $`Y : L^2(E, \mu_1) \to L^2(E, \mu_2)` acting on smooth sections as multiplication
+by a smooth function {lean}`f` acts on the image of $`H^s(M; E)`, $`s \ge 0`, as the extension of
+the multiplication by {lean}`f`. -/
 private theorem comp_sectionChartSobolevToLpSection_eq
     (hY : ∀ u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
       Y (ContMDiffSection.toLp 2 μ₁ u) = ContMDiffSection.toLp 2 μ₂ (f • u))
@@ -118,13 +124,13 @@ private theorem comp_sectionChartSobolevToLpSection_eq
     sectionChartSobolevToLpSection_toSectionChartSobolevSpace, LinearMap.smul_apply,
     LinearMap.id_apply]
 
-/-- **Multiplication operators intertwine realizations.** Let `Y : L²(E, μ₁) → L²(E, μ₂)` be a
-bounded map, between the `L²` spaces of two measures with smooth positive densities, acting on
-smooth sections as multiplication by a complex smooth function `f`. Let `P` and `Q` be classical
-pseudodifferential operators of order `m ≥ 0` on the smooth sections of `E` with
-`Q (f u) = f (P u)`. Then `Y` intertwines the realizations of `P` in `L²(E, μ₁)` and of `Q` in
-`L²(E, μ₂)`, both with domain `H^m(M; E)`: it maps the domain of the first into that of the
-second, and `Y (A x) = B (Y x)` there. -/
+/-- *Multiplication operators intertwine realizations.* Let $`Y : L^2(E, \mu_1) \to L^2(E, \mu_2)`
+be a bounded map, between the $`L^2` spaces of two measures with smooth positive densities, acting
+on smooth sections as multiplication by a complex smooth function {lean}`f`. Let {lean}`P` and
+{lean}`Q` be classical pseudodifferential operators of order $`m \ge 0` on the smooth sections of
+{lean}`E` with $`Q(f u) = f(P(u))`. Then {lean}`Y` intertwines the realizations of {lean}`P` in
+$`L^2(E, \mu_1)` and of {lean}`Q` in $`L^2(E, \mu_2)`, both with domain $`H^m(M; E)`: it maps the
+domain of the first into that of the second, and $`Y(A(x)) = B(Y(x))` there. -/
 theorem intertwines_sectionChartSobolevRealization_of_apply_toLp_eq_smul
     (hY : ∀ u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
       Y (ContMDiffSection.toLp 2 μ₁ u) = ContMDiffSection.toLp 2 μ₂ (f • u))
@@ -186,8 +192,8 @@ variable {μ ν : Measure M} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) • P u)
 include hgν hP hQ hPQ
 
-/-- The inverse unitary intertwines the realization of `Q` in `L²(E, μ)` with that of `P` in
-`L²(E, ν)`. -/
+/-- The inverse unitary intertwines the realization of {lean}`Q` in $`L^2(E, \mu)` with that of
+{lean}`P` in $`L^2(E, \nu)`. -/
 private theorem intertwines_sectionChartSobolevRealization_smulWithDensityEquiv_symm :
     (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ Q
       hm).Intertwines
@@ -204,11 +210,12 @@ private theorem intertwines_sectionChartSobolevRealization_smulWithDensityEquiv_
     simp only [g', smul_smul, Units.inv_mul, Units.mul_inv, one_smul] at h
     exact h.symm
 
-/-- **Change of density.** For a unit `g` of the ring of complex smooth functions and the density
-`ν = |g|² μ`, let `P` and `Q` be classical pseudodifferential operators of order `m ≥ 0` on the
-smooth sections of `E` with `Q (g u) = g (P u)`, that is `Q = g P g⁻¹`. Then multiplication by `g`,
-the unitary `U : L²(E, ν) ≃ L²(E, μ)`, conjugates the realization `A` of `P` in `L²(E, ν)` to the
-realization `B` of `Q` in `L²(E, μ)`: `U A U⁻¹ = B`. -/
+/-- *Change of density.* For a unit {lean}`g` of the ring of complex smooth functions and the
+density $`\nu = |g|^2 \mu`, let {lean}`P` and {lean}`Q` be classical pseudodifferential operators of
+order $`m \ge 0` on the smooth sections of {lean}`E` with $`Q(g u) = g(P(u))`, that is
+$`Q = g P g^{-1}`. Then multiplication by {lean}`g`, the unitary
+$`U : L^2(E, \nu) \simeq L^2(E, \mu)`, conjugates the realization $`A` of {lean}`P` in
+$`L^2(E, \nu)` to the realization $`B` of {lean}`Q` in $`L^2(E, \mu)`: $`U A U^{-1} = B`. -/
 theorem sectionChartSobolevRealization_conj_smulWithDensityEquiv :
     (sectionChartSobolevRealization hν he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm).conj
         ((LpSection.smulWithDensityEquiv (F := V) (E := E) g hgν :
@@ -222,8 +229,8 @@ theorem sectionChartSobolevRealization_conj_smulWithDensityEquiv :
 
 /-! ### Transport of self-adjointness, positivity and the spectral powers -/
 
-/-- Under a change of density, the realization of `Q = g P g⁻¹` in `L²(E, μ)` is self-adjoint when
-the realization of `P` in `L²(E, |g|² μ)` is. -/
+/-- Under a change of density, the realization of $`Q = g P g^{-1}` in $`L^2(E, \mu)` is
+self-adjoint when the realization of {lean}`P` in $`L^2(E, |g|^2 \mu)` is. -/
 theorem isSelfAdjoint_sectionChartSobolevRealization_of_eq_withDensity
     (hA : IsSelfAdjoint
       (sectionChartSobolevRealization hν he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm)) :
@@ -232,8 +239,8 @@ theorem isSelfAdjoint_sectionChartSobolevRealization_of_eq_withDensity
   rw [← sectionChartSobolevRealization_conj_smulWithDensityEquiv g hgν hP hQ hPQ (hν := hν)]
   exact hA.conj _
 
-/-- Under a change of density, the realization of `Q = g P g⁻¹` in `L²(E, μ)` has compact resolvent
-when the realization of `P` in `L²(E, |g|² μ)` has. -/
+/-- Under a change of density, the realization of $`Q = g P g^{-1}` in $`L^2(E, \mu)` has compact
+resolvent when the realization of {lean}`P` in $`L^2(E, |g|^2 \mu)` has. -/
 theorem hasCompactResolvent_sectionChartSobolevRealization_of_eq_withDensity
     (h : (sectionChartSobolevRealization hν he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
       hm).HasCompactResolvent) :
@@ -242,8 +249,8 @@ theorem hasCompactResolvent_sectionChartSobolevRealization_of_eq_withDensity
   rw [← sectionChartSobolevRealization_conj_smulWithDensityEquiv g hgν hP hQ hPQ (hν := hν)]
   exact (LinearPMap.hasCompactResolvent_conj_iff _).2 h
 
-/-- Under a change of density, the realization of `Q = g P g⁻¹` in `L²(E, μ)` is injective when
-the realization of `P` in `L²(E, |g|² μ)` is. -/
+/-- Under a change of density, the realization of $`Q = g P g^{-1}` in $`L^2(E, \mu)` is injective
+when the realization of {lean}`P` in $`L^2(E, |g|^2 \mu)` is. -/
 theorem ker_sectionChartSobolevRealization_eq_bot_of_eq_withDensity
     (hker : (sectionChartSobolevRealization hν he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
       hm).ker = ⊥) :
@@ -251,8 +258,9 @@ theorem ker_sectionChartSobolevRealization_eq_bot_of_eq_withDensity
   rw [← sectionChartSobolevRealization_conj_smulWithDensityEquiv g hgν hP hQ hPQ (hν := hν)]
   exact LinearPMap.ker_conj_eq_bot_iff.2 hker
 
-/-- Under a change of density, the realization of `Q = g P g⁻¹` in `L²(E, μ)` has nonnegative
-quadratic form when the realization of `P` in `L²(E, |g|² μ)` has, since `U` is unitary. -/
+/-- Under a change of density, the realization of $`Q = g P g^{-1}` in $`L^2(E, \mu)` has
+nonnegative quadratic form when the realization of {lean}`P` in $`L^2(E, |g|^2 \mu)` has, since $`U`
+is unitary. -/
 theorem re_inner_sectionChartSobolevRealization_nonneg_of_eq_withDensity
     (hpos : ∀ u : (sectionChartSobolevRealization hν he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
       hm).domain, 0 ≤ RCLike.re ⟪(sectionChartSobolevRealization hν he ψ t ρ hρ b hψ hρψ he ψ t ρ
@@ -274,16 +282,16 @@ variable {hA : IsSelfAdjoint
   {h' : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ Q
     hm).HasCompactResolvent}
 
-/-- **The spectral powers under a change of density.** For a unit `g` of the ring of complex
-smooth functions and the density `ν = |g|² μ`, let `P` and `Q = g P g⁻¹` be classical
-pseudodifferential operators of order `m ≥ 0`. Suppose their realizations `A` in `L²(E, ν)` and
-`B` in `L²(E, μ)` are self-adjoint with compact resolvent. The hypotheses on `B` follow from
-those on `A` by
-`TauCeti.isSelfAdjoint_sectionChartSobolevRealization_of_eq_withDensity` and
-`TauCeti.hasCompactResolvent_sectionChartSobolevRealization_of_eq_withDensity`; they are
-arguments of the statement because `B^{-s}` depends on them. Then multiplication by `g`, the
-unitary `U : L²(E, ν) ≃ L²(E, μ)`, carries the spectral powers of `A` to those of `B`:
-`U A^{-s} = B^{-s} U` for every real `s ≥ 0`. Unitary conjugation preserves nonnegativity, so
+/-- *The spectral powers under a change of density.* For a unit {lean}`g` of the ring of complex
+smooth functions and the density $`\nu = |g|^2 \mu`, let {lean}`P` and $`Q = g P g^{-1}` be
+classical pseudodifferential operators of order $`m \ge 0`. Suppose their realizations $`A` in
+$`L^2(E, \nu)` and $`B` in $`L^2(E, \mu)` are self-adjoint with compact resolvent. The hypotheses on
+$`B` follow from those on $`A` by
+{name}`TauCeti.isSelfAdjoint_sectionChartSobolevRealization_of_eq_withDensity` and
+{name}`TauCeti.hasCompactResolvent_sectionChartSobolevRealization_of_eq_withDensity`; they are
+arguments of the statement because $`B^{-s}` depends on them. Then multiplication by {lean}`g`, the
+unitary $`U : L^2(E, \nu) \simeq L^2(E, \mu)`, carries the spectral powers of $`A` to those of $`B`:
+$`U A^{-s} = B^{-s} U` for every real $`s \ge 0`. Unitary conjugation preserves nonnegativity, so
 either both Green operators are nonnegative or both Green powers vanish by convention. -/
 theorem smulWithDensityEquiv_comp_negPow_sectionChartSobolevRealization (s : ℝ≥0) :
     ((LpSection.smulWithDensityEquiv (F := V) (E := E) g hgν).toContinuousLinearEquiv :
@@ -305,9 +313,10 @@ theorem smulWithDensityEquiv_comp_negPow_sectionChartSobolevRealization (s : ℝ
   exact LinearPMap.re_inner_conj_nonneg
     (LpSection.smulWithDensityEquiv (F := V) (E := E) g hgν).symm hpos
 
-/-- **The spectral powers under a change of density, on smooth sections.** In the setting of
-`TauCeti.smulWithDensityEquiv_comp_negPow_sectionChartSobolevRealization`, if smooth sections `u`
-and `v` satisfy `A^{-s} u = v` in `L²(E, ν)`, then `B^{-s} (g u) = g v` in `L²(E, μ)`. -/
+/-- *The spectral powers under a change of density, on smooth sections.* In the setting of
+{name}`TauCeti.smulWithDensityEquiv_comp_negPow_sectionChartSobolevRealization`, if smooth sections
+{lean}`u` and {lean}`v` satisfy $`A^{-s} u = v` in $`L^2(E, \nu)`, then $`B^{-s} (g u) = g v` in
+$`L^2(E, \mu)`. -/
 theorem toLp_smul_eq_negPow_sectionChartSobolevRealization_of_toLp_eq_negPow (s : ℝ≥0)
     {u v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (huv : ContMDiffSection.toLp 2 ν v =
@@ -321,15 +330,17 @@ theorem toLp_smul_eq_negPow_sectionChartSobolevRealization_of_toLp_eq_negPow (s 
     (hA := hA) (h := h) (hB := hB) (h' := h') s) (ContMDiffSection.toLp 2 ν u))
   simpa [← huv] using this
 
-/-- **The powers on the Sobolev scale under a change of density.** In the setting of
-`TauCeti.smulWithDensityEquiv_comp_negPow_sectionChartSobolevRealization`, let
-`L : H^r(M; E) → H^{r + s m}(M; E)` extend the power `B^{-s}` of the realization of `Q = g P g⁻¹` in
-`L²(E, μ)` from smooth sections. Then the conjugate of `L` by the extensions of the multiplications
-by `g` and `g⁻¹` extends the power `A^{-s}` of the realization of `P` in `L²(E, |g|² μ)`: if smooth
-sections `u` and `v` satisfy `A^{-s} u = v`, then `g⁻¹ L (g u) = v`. Such extensions `L` exist and
-are unique when `Q` is moreover elliptic, `m > 0`, and `B` is nonnegative and injective
-(`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in the
-namespace `TauCeti.IsSectionClassicalElliptic`, applied to `Q` and the density `μ`). -/
+/-- *The powers on the Sobolev scale under a change of density.* In the setting of
+{name}`TauCeti.smulWithDensityEquiv_comp_negPow_sectionChartSobolevRealization`, let
+$`L : H^r(M; E) \to H^{r + s m}(M; E)` extend the power $`B^{-s}` of the realization of
+$`Q = g P g^{-1}` in $`L^2(E, \mu)` from smooth sections. Then the conjugate of {lean}`L` by the
+extensions of the multiplications by {lean}`g` and $`g^{-1}` extends the power $`A^{-s}` of the
+realization of {lean}`P` in $`L^2(E, |g|^2 \mu)`: if smooth sections {lean}`u` and {lean}`v` satisfy
+$`A^{-s} u = v`, then $`g^{-1} L(g u) = v`. Such extensions {lean}`L` exist and are unique when
+{lean}`Q` is moreover elliptic, $`m > 0`, and $`B` is nonnegative and injective
+({name (full := TauCeti.IsSectionClassicalElliptic.existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`, applied to {lean}`Q` and the density
+{lean}`μ`). -/
 theorem comp_comp_sectionChartSobolevExtension_smul_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow
     (s : ℝ≥0) (r : ℝ)
     (L : sectionChartSobolevSpace he ψ t ρ hρ b r →L[ℂ]

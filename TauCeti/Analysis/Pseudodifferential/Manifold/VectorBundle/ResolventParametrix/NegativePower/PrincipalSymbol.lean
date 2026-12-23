@@ -8,71 +8,79 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.NegativePower
 public import TauCeti.Geometry.Manifold.DifferentialOperator.LaplaceType.Section
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.PrincipalSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of the fractional negative powers of an operator of Laplace type on a bundle
 
-Let `V` be a real vector bundle over a compact manifold `M` modelled on `ℝⁿ`, with a smooth
-Riemannian metric `g`, and let `P : Γ(V) → Γ(V)` be a real differential operator of order at most
-`2` whose geometric principal symbol is a negative scalar at every nonzero covector,
-`σ(P)(ξ) = r(x, ξ) • id` with `r < 0`, such as an operator of Laplace type `1 + ∇*∇`, where
-`r = -‖ξ‖²`. Give the fibres of `ℂ ⊗ V` the Hermitian metric of the complexification of `g`, let
-`μ` be a finite measure on `M` with a smooth positive density, and let `A` be the realization of
-the complexification of `P` in `L²(ℂ ⊗ V, μ)` with domain `H²(M; ℂ ⊗ V)`
-(`TauCeti.sectionChartSobolevRealization`), assumed self-adjoint, strictly positive and with compact
-resolvent. Its principal symbol in the angular-frequency convention is `-r(x, ξ) • id`, a positive
-scalar (`TauCeti.sectionClassicalPrincipalSymbol_complexifyLinearMap`).
+Let $`V` be a real vector bundle over a compact manifold $`M` modelled on $`\mathbb{R}^n`, with a
+smooth Riemannian metric $`g`, and let $`P : \Gamma(V) \to \Gamma(V)` be a real differential
+operator of order at most $`2` whose geometric principal symbol is a negative scalar at every
+nonzero covector, $`\sigma(P)(\xi) = r(x, \xi) \cdot id` with $`r < 0`, such as an operator of
+Laplace type $`1 + \nabla\cdot\nabla`, where $`r = -\|\xi\|^2`. Give the fibres of
+$`\mathbb{C} \otimes V` the Hermitian metric of the complexification of $`g`, let $`\mu` be a finite
+measure on $`M` with a smooth positive density, and let $`A` be the realization of the
+complexification of $`P` in $`L^2(\mathbb{C} \otimes V, \mu)` with domain
+$`H^2(M; \mathbb{C} \otimes V)` ({name}`TauCeti.sectionChartSobolevRealization`), assumed
+self-adjoint, strictly positive and with compact resolvent. Its principal symbol in the
+angular-frequency convention is $`-r(x, \xi) \cdot id`, a positive scalar
+({name}`TauCeti.sectionClassicalPrincipalSymbol_complexifyLinearMap`).
 
-This file shows that for `0 < σ < 1` the negative power `A^{-σ}` is, on smooth sections, a
-classical pseudodifferential operator `Q` of order `-2 σ` whose principal symbol is the `(-σ)`-th
-power of that of `A`,
+This file shows that for $`0 < \sigma < 1` the negative power $`A^{-\sigma}` is, on smooth sections,
+a classical pseudodifferential operator $`Q` of order $`-2 \sigma` whose principal symbol is the
+$`(-\sigma)`-th power of that of $`A`,
 
-`σ_{-2σ}(Q)(x, ξ) = (-r(x, ξ)) ^ (-σ) • id`,
+$`\sigma_{-2\sigma}(Q)(x, \xi) = (-r(x, \xi))^{-\sigma} \cdot id`,
 
-modulo remainders `S` that map `L²(ℂ ⊗ V, μ)` into every Sobolev space `H^s(M; ℂ ⊗ V)`:
-`A^{-σ} u = Q u - S u` for every smooth section `u`
-(`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_rpow_neg_and_negPow_eq_sub`). For an operator
-of Laplace type with constant `c`, `σ(P)(ξ) = -c ‖ξ‖² • id`, the principal symbol of `Q` is
-`c ^ (-σ) ‖ξ‖ ^ (-2 σ) • id` (in the namespace `TauCeti`,
-`IsSectionLaplaceType.exists_sectionClassicalPrincipalSymbol_eq_and_negPow_eq_sub`); for
-`L = 1 + ∇*∇` and `-2 < s < 0`, the power `L^{s/2}` is thus `‖ξ‖ ^ s • id` at the level of
-principal symbols. A remainder of this kind is the difference between two classical operators of
-order `-2 σ` only when it has order `-∞` (in the namespace `TauCeti`,
-`mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le`),
-so every classical operator which is `A^{-σ}` on smooth sections has the principal symbol of `Q`.
-This is the counterpart for negative powers of
-`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_rpow_and_posPow_eq_sub`, and the bundle form of
-the description of the scalar powers behind
-`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_chartSobolevRealization`.
+modulo remainders $`S` that map $`L^2(\mathbb{C} \otimes V, \mu)` into every Sobolev space
+$`H^s(M; \mathbb{C} \otimes V)`: $`A^{-\sigma} u = Q u - S u` for every smooth section $`u`
+({forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_rpow_neg_and_negPow_eq_sub`). For an
+operator of Laplace type with constant $`c`, $`\sigma(P)(\xi) = -c \|\xi\|^2 \cdot id`, the
+principal symbol of $`Q` is $`c^{-\sigma} \|\xi\|^{-2 \sigma} \cdot id` (in the namespace TauCeti,
+{forward (full := TauCeti.IsSectionLaplaceType.exists_sectionClassicalPrincipalSymbol_eq_and_negPow_eq_sub)}`IsSectionLaplaceType.exists_sectionClassicalPrincipalSymbol_eq_and_negPow_eq_sub`);
+for $`L = 1 + \nabla\cdot\nabla` and $`-2 < s < 0`, the power $`L^{s/2}` is thus
+$`\|\xi\|^s \cdot id` at the level of principal symbols. A remainder of this kind is the difference
+between two classical operators of order $`-2 \sigma` only when it has order $`-\infty` (in the
+namespace TauCeti,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev.Remainder")}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_mem_of_forall_norm_sectionChartReading_le`),
+so every classical operator which is $`A^{-\sigma}` on smooth sections has the principal symbol of
+$`Q`. This is the counterpart for negative powers of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.PositivePower.PrincipalSymbol")}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_rpow_and_posPow_eq_sub`,
+and the bundle form of the description of the scalar powers behind
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalOperator")}`TauCeti.classicalPrincipalSymbol_eq_rpow_neg_of_negPow_chartSobolevRealization`.
 
 ## The argument
 
-Seeley's construction describes `A^{-σ}` on `L²(ℂ ⊗ V, μ)` as `Op_χ(c) - S`, where
-`Op_χ(c) = ∑ᵢ θᵢ Op(cᵢ) φᵢ` is the chart quantization of classical matrix symbols `cᵢ` of order
-`-2 σ` with principal symbols `ψᵢ(x) qᵢ(x, ξ) ^ (-σ) • id`, `qᵢ` being the principal symbol of the
-complexification of `P` read in the chart `eᵢ`, and `S` maps `L²(ℂ ⊗ V, μ)` into every
-`H^{2 s}(M; ℂ ⊗ V)` (in the namespace `TauCeti`,
-`exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`). On smooth
-sections `Op_χ(c)` is the sum `Q` of the chart quantizations
-(`OpenPartialHomeomorph.sectionChartQuantization`) of the `cᵢ`
-(`TauCeti.sectionChartSobolevToLpSection_sectionChartSobolevQuantization_smooth`), a classical
-operator of order `-2 σ`, and its principal symbol is `(-r(x, ξ)) ^ (-σ) • id`
-(`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul`).
+Seeley's construction describes $`A^{-\sigma}` on $`L^2(\mathbb{C} \otimes V, \mu)` as
+$`\operatorname{Op}_{\chi}(c) - S`, where
+$`\operatorname{Op}_{\chi}(c) = \sum_i \theta_i \operatorname{Op}(c_i) \varphi_i` is the chart
+quantization of classical matrix symbols $`c_i` of order $`-2 \sigma` with principal symbols
+$`\psi_i(x) q_i(x, \xi)^{-\sigma} \cdot id`, $`q_i` being the principal symbol of the
+complexification of $`P` read in the chart $`e_i`, and $`S` maps $`L^2(\mathbb{C} \otimes V, \mu)`
+into every $`H^{2 s}(M; \mathbb{C} \otimes V)` (in the namespace TauCeti,
+{name (full := TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub)}`exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`).
+On smooth sections $`\operatorname{Op}_{\chi}(c)` is the sum $`Q` of the chart quantizations
+({name}`OpenPartialHomeomorph.sectionChartQuantization`) of the $`c_i`
+({name}`TauCeti.sectionChartSobolevToLpSection_sectionChartSobolevQuantization_smooth`), a classical
+operator of order $`-2 \sigma`, and its principal symbol is $`(-r(x, \xi))^{-\sigma} \cdot id`
+({name}`TauCeti.sectionClassicalPrincipalSymbol_sum_sectionChartQuantization_eq_neg_rpow_smul`).
 
 ## Main results
 
-* `TauCeti.exists_sectionClassicalPrincipalSymbol_eq_rpow_neg_and_negPow_eq_sub`: for `0 < σ < 1`,
-  `A^{-σ}` is a classical operator of order `-2 σ` with principal symbol `(-r) ^ (-σ) • id`,
-  modulo remainders mapping `L²` into every Sobolev space.
-* `IsSectionLaplaceType.exists_sectionClassicalPrincipalSymbol_eq_and_negPow_eq_sub` in the
-  namespace `TauCeti`: for an operator of Laplace type with constant `c`, the principal symbol is
-  `c ^ (-σ) ‖ξ‖ ^ (-2 σ) • id`.
+* {forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_rpow_neg_and_negPow_eq_sub`: for
+  $`0 < \sigma < 1`, $`A^{-\sigma}` is a classical operator of order $`-2 \sigma` with principal
+  symbol $`(-r)^{-\sigma} \cdot id`, modulo remainders mapping $`L^2` into every Sobolev space.
+* {forward (full := TauCeti.IsSectionLaplaceType.exists_sectionClassicalPrincipalSymbol_eq_and_negPow_eq_sub)}`IsSectionLaplaceType.exists_sectionClassicalPrincipalSymbol_eq_and_negPow_eq_sub`
+  in the namespace TauCeti: for an operator of Laplace type with constant $`c`, the principal symbol
+  is $`c^{-\sigma} \|\xi\|^{-2 \sigma} \cdot id`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§10–11 (the complex powers of an elliptic operator and their principal symbols).
 -/
 
@@ -150,23 +158,27 @@ local notation "𝒜" => sectionChartSobolevRealization hμ he₀ φ₀ t₀ ρ�
   (zero_le_two : (0 : ℝ) ≤ 2)
 
 include ht hρ in
-/-- **The fractional negative powers of an operator of Laplace type on a bundle and their
-principal symbol.** Let `P` be a real differential operator of order at most `2` on the sections
-of `V` whose geometric principal symbol is a negative scalar at every nonzero covector, and let
+/-- *The fractional negative powers of an operator of Laplace type on a bundle and their principal
+symbol.* Let {lean}`P` be a real differential operator of order at most $`2` on the sections of
+{lean}`V` whose geometric principal symbol is a negative scalar at every nonzero covector, and let
 the charts, frames and cutoffs be as in Seeley's description of the powers (in the namespace
-`TauCeti`, `exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`).
-Give the fibres of `ℂ ⊗ V` the Hermitian metric of the complexification of a smooth Riemannian
-metric `g` on `V`, let `μ` be a finite measure with a smooth positive density, and suppose that the
-realization `A` of the complexification of `P` in `L²(ℂ ⊗ V, μ)` with domain `H²(M; ℂ ⊗ V)` is
-self-adjoint, strictly positive and has compact resolvent. Let `0 < σ < 1`. Then there is a
-classical pseudodifferential operator `Q` of order `-2 σ` on the sections of `ℂ ⊗ V` such that
+TauCeti, {name}`exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`).
+Give the fibres of $`\mathbb{C} \otimes V` the Hermitian metric of the complexification of a smooth
+Riemannian metric {lean}`g` on {lean}`V`, let {lean}`μ` be a finite measure with a smooth positive
+density, and suppose that the realization $`A` of the complexification of {lean}`P` in
+$`L^2(\mathbb{C} \otimes V, \mu)` with domain $`H^2(M; \mathbb{C} \otimes V)` is self-adjoint,
+strictly positive and has compact resolvent. Let $`0 < \sigma < 1`. Then there is a classical
+pseudodifferential operator $`Q` of order $`-2 \sigma` on the sections of $`\mathbb{C} \otimes V`
+such that
 
-* at every nonzero covector `ξ ∈ T*ₓM` at which the geometric principal symbol of `P` is `r • id`,
-  the principal symbol of order `-2 σ` of `Q` is `(-r) ^ (-σ) • id`, the `(-σ)`-th power of the
-  principal symbol `-r • id` of the complexification of `P`;
-* `A^{-σ}` is `Q` on smooth sections modulo remainders gaining every order from `L²`: for every
-  `s ≥ 0` there is a bounded operator `S : L²(ℂ ⊗ V, μ) → H^s(M; ℂ ⊗ V)` with
-  `A^{-σ} u = Q u - S u` for every smooth section `u`. -/
+* at every nonzero covector $`\xi \in T^*_x M` at which the geometric principal symbol of {lean}`P`
+  is $`r \cdot id`, the principal symbol of order $`-2 \sigma` of $`Q` is
+  $`(-r)^{-\sigma} \cdot id`, the $`(-\sigma)`-th power of the principal symbol $`-r \cdot id` of
+  the complexification of {lean}`P`;
+* $`A^{-\sigma}` is $`Q` on smooth sections modulo remainders gaining every order from $`L^2`: for
+  every $`s \ge 0` there is a bounded operator
+  $`S : L^2(\mathbb{C} \otimes V, \mu) \to H^s(M; \mathbb{C} \otimes V)` with
+  $`A^{-\sigma} u = Q u - S u` for every smooth section $`u`. -/
 theorem exists_sectionClassicalPrincipalSymbol_eq_rpow_neg_and_negPow_eq_sub
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
       ∃ q : ℝ, q < 0 ∧ sectionPrincipalSymbol 𝓘(ℝ, CoordinateSpace n)
@@ -237,14 +249,15 @@ theorem exists_sectionClassicalPrincipalSymbol_eq_rpow_neg_and_negPow_eq_sub
       sectionChartSobolevToLpSection_sectionChartSobolevInclusion]
 
 include ht hρ in
-/-- **The fractional negative powers of an operator of Laplace type on a bundle and their
-principal symbol**, in terms of the metric. If `P` is of Laplace type with constant `c`,
-`σ(P)(ξ) = -c ‖ξ‖² • id` (`TauCeti.IsSectionLaplaceType`), and `0 < σ < 1`, then `A^{-σ}` is, on
-smooth sections and modulo remainders mapping `L²(ℂ ⊗ V, μ)` into every `H^s(M; ℂ ⊗ V)`, a
-classical pseudodifferential operator `Q` of order `-2 σ` with principal symbol
-`c ^ (-σ) ‖ξ‖ ^ (-2 σ) • id` at every nonzero covector `ξ ∈ T*ₓM`. For instance, if `A` is the
-realization of `L = 1 + ∇*∇` for a metric connection, then `L^{-σ}` has principal symbol
-`‖ξ‖ ^ (-2 σ) • id` in this sense. -/
+/-- *The fractional negative powers of an operator of Laplace type on a bundle and their principal
+symbol*, in terms of the metric. If {lean}`P` is of Laplace type with constant {lean}`c`,
+$`\sigma(P)(\xi) = -c \|\xi\|^2 \cdot id` ({name}`TauCeti.IsSectionLaplaceType`), and
+$`0 < \sigma < 1`, then $`A^{-\sigma}` is, on smooth sections and modulo remainders mapping
+$`L^2(\mathbb{C} \otimes V, \mu)` into every $`H^s(M; \mathbb{C} \otimes V)`, a classical
+pseudodifferential operator $`Q` of order $`-2 \sigma` with principal symbol
+$`c^{-\sigma} \|\xi\|^{-2 \sigma} \cdot id` at every nonzero covector $`\xi \in T^*_x M`. For
+instance, if $`A` is the realization of $`L = 1 + \nabla\cdot\nabla` for a metric connection, then
+$`L^{-\sigma}` has principal symbol $`\|\xi\|^{-2 \sigma} \cdot id` in this sense. -/
 theorem IsSectionLaplaceType.exists_sectionClassicalPrincipalSymbol_eq_and_negPow_eq_sub
     [RiemannianBundle (fun x : M ↦ TangentSpace 𝓘(ℝ, CoordinateSpace n) x)] {c : ℝ}
     (hL : IsSectionLaplaceType P c) {φ ψ θ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)}

@@ -11,123 +11,133 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.L2
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjointMaximal
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Complex
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` Hilbert complex of an elliptic complex on a compact manifold
+# The $`L^2` Hilbert complex of an elliptic complex on a compact manifold
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E`, `F`, `G` smooth complex vector bundles over `M` with Hermitian fibres. Consider
-classical pseudodifferential operators of a common order `m > 0`
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E`, $`F`, $`G` smooth complex vector bundles over $`M` with Hermitian
+fibres. Consider classical pseudodifferential operators of a common order $`m > 0`
 
-`Γ(E) --P--> Γ(F) --Q--> Γ(G)`, `Q ∘ P = 0`,
+$`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(G)`, $`Q \circ P = 0`,
 
-with formal adjoints `P' : Γ(F) → Γ(E)` and `Q' : Γ(G) → Γ(F)` for `μ` and the Hermitian metrics,
-`∫ ⟪P u, v⟫ dμ = ∫ ⟪u, P' v⟫ dμ` and `∫ ⟪Q u, v⟫ dμ = ∫ ⟪u, Q' v⟫ dμ`. The piece of complex is
-**elliptic** at `F` when its Laplacian `Δ = P P' + Q' Q` is an elliptic operator of order `2m`; by
-`TauCeti.isSectionClassicalElliptic_comp_add_comp_iff`, this is the exactness of the principal
-symbol sequence `E_x → F_x → G_x` at every nonzero covector.
+with formal adjoints $`P' : \Gamma(F) \to \Gamma(E)` and $`Q' : \Gamma(G) \to \Gamma(F)` for $`\mu`
+and the Hermitian metrics,
+$`\int \langle P u, v \rangle \, d\mu = \int \langle u, P' v \rangle \, d\mu` and
+$`\int \langle Q u, v \rangle \, d\mu = \int \langle u, Q' v \rangle \, d\mu`. The piece of complex
+is *elliptic* at $`F` when its Laplacian $`\Delta = P P' + Q' Q` is an elliptic operator of order
+$`2m`; by {name}`TauCeti.isSectionClassicalElliptic_comp_add_comp_iff`, this is the exactness of the
+principal symbol sequence $`E_x \to F_x \to G_x` at every nonzero covector.
 
-This file realizes such a complex in `L²` as a Hilbert complex, in the sense of Brüning and Lesch,
+This file realizes such a complex in $`L^2` as a Hilbert complex, in the sense of Brüning and Lesch,
 and applies the abstract Hodge theory of Hilbert complexes
-(`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic`) to it. The operators are the
-**weak (maximal) realizations**
+({module}`TauCeti.Analysis.InnerProductSpace.LinearPMap.HilbertComplex.Basic`) to it. The operators
+are the *weak (maximal) realizations*
 
-`d₀ = (P')† : L²(E, μ) → L²(F, μ)`, `d₁ = (Q')† : L²(F, μ) → L²(G, μ)`,
+$`d_0 = (P')^\dagger : L^2(E, \mu) \to L^2(F, \mu)`,
+$`d_1 = (Q')^\dagger : L^2(F, \mu) \to L^2(G, \mu)`,
 
-the adjoints of the realizations of the formal adjoints with domains `H^m`
-(`TauCeti.sectionChartSobolevRealization`): `u` lies in the domain of `d₀`, with `d₀ u = f`, when
-`⟪f, v⟫ = ⟪u, P' v⟫` for every `v ∈ H^m(M; F)`, that is when `P u = f` weakly. They are closed and
-densely defined (`TauCeti.dense_adjoint_domain_sectionChartSobolevRealization`), and they form a
-complex (`TauCeti.range_adjoint_sectionChartSobolevRealization_le_ker`).
+the adjoints of the realizations of the formal adjoints with domains $`H^m`
+({name}`TauCeti.sectionChartSobolevRealization`): $`u` lies in the domain of $`d_0`, with
+$`d_0 u = f`, when $`\langle f, v \rangle = \langle u, P' v \rangle` for every $`v \in H^m(M; F)`,
+that is when $`P u = f` weakly. They are closed and densely defined
+({forward}`TauCeti.dense_adjoint_domain_sectionChartSobolevRealization`), and they form a complex
+({forward}`TauCeti.range_adjoint_sectionChartSobolevRealization_le_ker`).
 
-**The domain of the complex is `H^m`.** The analytic input is a Gaffney-type estimate. For
-`x ∈ H^m(M; F)`,
+*The domain of the complex is $`H^m`.* The analytic input is a Gaffney-type estimate. For
+$`x \in H^m(M; F)`,
 
-`‖x‖_{H^m} ≤ C (‖P' x‖_{H⁰} + ‖Q x‖_{H⁰} + ‖x‖_{H⁰})`
+$`\|x\|_{H^m} \le C (\|P' x\|_{H^0} + \|Q x\|_{H^0} + \|x\|_{H^0})`
 
-(`IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add_add`),
-since `Δ x = P (P' x) + Q' (Q x)` and `Δ` satisfies the elliptic estimate. In the same way,
-elliptic regularity for `Δ` shows that a section `u ∈ L²(F, μ)` with `P' u ∈ L²` and `Q u ∈ L²`
-weakly lies in `H^m(M; F)`
-(`IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain`):
-read in the Sobolev scale, `Δ u = P (P' u) + Q' (Q u)` lies in `H^{-m}(M; F)`. So the domain
-`dom d₁ ∩ dom d₀†` of the complex is exactly `H^m(M; F)`
-(`TauCeti.IsSectionClassicalElliptic.adjoint_domain_inf_adjoint_adjoint_domain_eq_range`).
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add_add)}`IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add_add`),
+since $`\Delta x = P(P' x) + Q'(Q x)` and $`\Delta` satisfies the elliptic estimate. In the same
+way, elliptic regularity for $`\Delta` shows that a section $`u \in L^2(F, \mu)` with
+$`P' u \in L^2` and $`Q u \in L^2` weakly lies in $`H^m(M; F)`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain)}`IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain`):
+read in the Sobolev scale, $`\Delta u = P(P' u) + Q'(Q u)` lies in $`H^{-m}(M; F)`. So the domain
+$`\operatorname{dom} d_1 \cap \operatorname{dom} d_0^\dagger` of the complex is exactly $`H^m(M; F)`
+({forward}`TauCeti.IsSectionClassicalElliptic.adjoint_domain_inf_adjoint_adjoint_domain_eq_range`).
 
-**Hodge theory.** By Rellich's theorem the inclusion `H^m(M; F) ⊆ L²(F, μ)` is compact, so the
-complex has the compactness property `LinearPMap.CompactProperty`
-(`TauCeti.IsSectionClassicalElliptic.compactProperty_adjoint_sectionChartSobolevRealization`).
+*Hodge theory.* By Rellich's theorem the inclusion $`H^m(M; F) \subseteq L^2(F, \mu)` is compact, so
+the complex has the compactness property {name}`LinearPMap.CompactProperty`
+({forward}`TauCeti.IsSectionClassicalElliptic.compactProperty_adjoint_sectionChartSobolevRealization`).
 Consequently:
 
-* the cohomology `ker d₁ ⧸ range d₀` is finite dimensional
-  (`TauCeti.IsSectionClassicalElliptic.finiteDimensional_cohomology`),
-  and represented by the harmonic sections `ker d₁ ∩ ker d₀†`
-  (`LinearPMap.harmonicSpaceEquivCohomology`);
-* the ranges of `d₀` and `d₁` are closed (`LinearPMap.CompactProperty.isClosed_range_left` and
-  `LinearPMap.CompactProperty.isClosed_range_right` applied to the compactness property), so
-  `L²(F, μ)` is the orthogonal sum of the range of `d₀`, the harmonic sections and the range of
-  `d₁†`, the **Hodge decomposition**
-  (`TauCeti.IsSectionClassicalElliptic.range_sup_harmonicSpace_sup_range_adjoint`);
-* the Laplacian `d₀ d₀† + d₁† d₁` of the complex is self-adjoint with compact resolvent
-  (`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_hodgeLaplacian`),
-  so its Green operator inverts it on the orthogonal complement of the harmonic sections.
+* the cohomology $`\ker d_1 / \operatorname{range} d_0` is finite dimensional
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_cohomology`),
+  and represented by the harmonic sections $`\ker d_1 \cap \ker d_0^\dagger`
+  ({name}`LinearPMap.harmonicSpaceEquivCohomology`);
+* the ranges of $`d_0` and $`d_1` are closed ({name}`LinearPMap.CompactProperty.isClosed_range_left`
+  and {name}`LinearPMap.CompactProperty.isClosed_range_right` applied to the compactness property),
+  so $`L^2(F, \mu)` is the orthogonal sum of the range of $`d_0`, the harmonic sections and the
+  range of $`d_1^\dagger`, the *Hodge decomposition*
+  ({forward}`TauCeti.IsSectionClassicalElliptic.range_sup_harmonicSpace_sup_range_adjoint`);
+* the Laplacian $`d_0 d_0^\dagger + d_1^\dagger d_1` of the complex is self-adjoint with compact
+  resolvent ({forward}`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_hodgeLaplacian`), so
+  its Green operator inverts it on the orthogonal complement of the harmonic sections.
 
-The smooth Hodge theory of the complex, for a smooth Hermitian metric on `F`, is in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic`.
+The smooth Hodge theory of the complex, for a smooth Hermitian metric on $`F`, is in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic`.
 
-**Weak solutions and other closed extensions.** The same analysis applies to sections that solve
-the equations only against smooth sections, and needs a smooth fibre metric on `F` alone. A section
-`f ∈ L²(F, μ)` with `P' f = g ∈ L²(E, μ)` and `Q f = h ∈ L²(G, μ)` weakly, that is with
-`⟪f, P u⟫ = ⟪g, u⟫` and `⟪f, Q' w⟫ = ⟪h, w⟫` for all smooth sections `u` of `E` and `w` of `G`,
-lies in `H^m(M; F)`, with the **Gaffney estimate**
+*Weak solutions and other closed extensions.* The same analysis applies to sections that solve the
+equations only against smooth sections, and needs a smooth fibre metric on $`F` alone. A section
+$`f \in L^2(F, \mu)` with $`P' f = g \in L^2(E, \mu)` and $`Q f = h \in L^2(G, \mu)` weakly, that is
+with $`\langle f, P u \rangle = \langle g, u \rangle` and
+$`\langle f, Q' w \rangle = \langle h, w \rangle` for all smooth sections $`u` of $`E` and $`w` of
+$`G`, lies in $`H^m(M; F)`, with the *Gaffney estimate*
 
-`‖f‖_{H^m} ≤ C (‖f‖ + ‖g‖ + ‖h‖)`
+$`\|f\|_{H^m} \le C (\|f\| + \|g\| + \|h\|)`
 
-(`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_and_norm_le`).
-Pairing with a smooth section `v` of `F`, the extension of the formally self-adjoint `Δ`
-(`TauCeti.forall_integral_inner_comp_add_comp_eq`) maps `f` to the element with pairings
-`⟪Δ v, f⟫ = ⟪P' v, g⟫ + ⟪Q v, h⟫`
-(`TauCeti.sectionChartSobolevPairing_comp_sectionChartSobolevExtension`), those of
-`P g + Q' h ∈ H^{-m}(M; F)`; the pairings determine it
-(`TauCeti.eq_of_forall_sectionChartSobolevPairing_eq`), and elliptic regularity and the elliptic
-estimate for `Δ` conclude. Consequently, for `m > 0`, any `d₀ : L²(E, μ) → L²(F, μ)` extending `P`
-on smooth sections and any `d₁ : L²(F, μ) → L²(G, μ)` contained in the weak realization of `Q`, such
-as the closures of `P` and `Q` on smooth sections, have the compactness property
-(`TauCeti.IsSectionClassicalElliptic.compactProperty`): `d₀†` is contained in the weak realization
-of `P'`, so the bounded vectors of `dom d₁ ∩ dom d₀†` are bounded in `H^m(M; F)`. For a Hilbert
-complex, this makes the harmonic space and the cohomology finite dimensional
-(`LinearPMap.CompactProperty.finiteDimensional_harmonicSpace`,
-`LinearPMap.CompactProperty.finiteDimensional_cohomology`).
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_and_norm_le`).
+Pairing with a smooth section $`v` of $`F`, the extension of the formally self-adjoint $`\Delta`
+({name}`TauCeti.forall_integral_inner_comp_add_comp_eq`) maps $`f` to the element with pairings
+$`\langle \Delta v, f \rangle = \langle P' v, g \rangle + \langle Q v, h \rangle`
+({name}`TauCeti.sectionChartSobolevPairing_comp_sectionChartSobolevExtension`), those of
+$`P g + Q' h \in H^{-m}(M; F)`; the pairings determine it
+({name}`TauCeti.eq_of_forall_sectionChartSobolevPairing_eq`), and elliptic regularity and the
+elliptic estimate for $`\Delta` conclude. Consequently, for $`m > 0`, any
+$`d_0 : L^2(E, \mu) \to L^2(F, \mu)` extending $`P` on smooth sections and any
+$`d_1 : L^2(F, \mu) \to L^2(G, \mu)` contained in the weak realization of $`Q`, such as the closures
+of $`P` and $`Q` on smooth sections, have the compactness property
+({forward}`TauCeti.IsSectionClassicalElliptic.compactProperty`): $`d_0^\dagger` is contained in the
+weak realization of $`P'`, so the bounded vectors of
+$`\operatorname{dom} d_1 \cap \operatorname{dom} d_0^\dagger` are bounded in $`H^m(M; F)`. For a
+Hilbert complex, this makes the harmonic space and the cohomology finite dimensional
+({name}`LinearPMap.CompactProperty.finiteDimensional_harmonicSpace`,
+{name}`LinearPMap.CompactProperty.finiteDimensional_cohomology`).
 
 ## Main results
 
-* `IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add_add`: the
-  estimate `‖x‖_{H^m} ≤ C (‖P' x‖_{H⁰} + ‖Q x‖_{H⁰} + ‖x‖_{H⁰})`.
-* `TauCeti.range_adjoint_sectionChartSobolevRealization_le_ker`: the weak realizations form a
-  complex.
-* `IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain`,
-  `IsSectionClassicalElliptic.adjoint_domain_inf_adjoint_adjoint_domain_eq_range`: the domain of
-  the complex is `H^m(M; F)`.
-* `TauCeti.IsSectionClassicalElliptic.compactProperty_adjoint_sectionChartSobolevRealization`: the
-  compactness property.
-* `TauCeti.IsSectionClassicalElliptic.finiteDimensional_cohomology`,
-  `TauCeti.IsSectionClassicalElliptic.range_sup_harmonicSpace_sup_range_adjoint`,
-  `TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_hodgeLaplacian`: finite cohomology, the
-  Hodge decomposition and the compact resolvent of the Laplacian.
-* `TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_and_norm_le`: the
-  Gaffney estimate for weak solutions.
-* `TauCeti.IsSectionClassicalElliptic.compactProperty`: the compactness property of any `d₀`
-  extending `P` on smooth sections and `d₁` inside the weak realization of `Q`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add_add)}`IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add_add`:
+  the estimate $`\|x\|_{H^m} \le C (\|P' x\|_{H^0} + \|Q x\|_{H^0} + \|x\|_{H^0})`.
+* {forward}`TauCeti.range_adjoint_sectionChartSobolevRealization_le_ker`: the weak realizations form
+  a complex.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain)}`IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain`,
+  {forward (full := TauCeti.IsSectionClassicalElliptic.adjoint_domain_inf_adjoint_adjoint_domain_eq_range)}`IsSectionClassicalElliptic.adjoint_domain_inf_adjoint_adjoint_domain_eq_range`:
+  the domain of the complex is $`H^m(M; F)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.compactProperty_adjoint_sectionChartSobolevRealization`:
+  the compactness property.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_cohomology`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.range_sup_harmonicSpace_sup_range_adjoint`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_hodgeLaplacian`: finite
+  cohomology, the Hodge decomposition and the compact resolvent of the Laplacian.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_and_norm_le`:
+  the Gaffney estimate for weak solutions.
+* {forward}`TauCeti.IsSectionClassicalElliptic.compactProperty`: the compactness property of any
+  $`d_0` extending $`P` on smooth sections and $`d_1` inside the weak realization of $`Q`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes, their Laplacians and finite cohomology).
-* J. Brüning, M. Lesch, *Hilbert complexes*, J. Funct. Anal. 108 (1992), §§2–3 (Hilbert complexes,
+* J. Brüning, M. Lesch, _Hilbert complexes_, J. Funct. Anal. 108 (1992), §§2–3 (Hilbert complexes,
   the compactness property, and elliptic complexes on closed manifolds).
 * D. N. Arnold, R. S. Falk, R. Winther, *Finite element exterior calculus: from Hodge theory to
   numerical stability*, Bull. Amer. Math. Soc. 47 (2010), §3.1.3 (the compactness property).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §5 (Hodge theory of elliptic complexes).
 -/
 
@@ -180,9 +190,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {hσ : ∀ l, tsupport (σ l) ⊆ (t'' l).baseSet} {b'' : Module.Basis κ'' ℂ X}
 
 omit [CompactSpace M] in
-/-- **The Laplacian splits on the Sobolev scale.** For `s ∈ ℝ`, the extension of
-`P P' + Q' Q` to `H^s(M; F) → H^{s - 2m}(M; F)` is the sum of the extensions of `P'` and `Q` to
-`H^s → H^{s - m}` followed by those of `P` and `Q'` to `H^{s - m} → H^{s - 2m}`. -/
+/-- *The Laplacian splits on the Sobolev scale.* For $`s \in \mathbb{R}`, the extension of
+$`P P' + Q' Q` to $`H^s(M; F) \to H^{s - 2m}(M; F)` is the sum of the extensions of {lean}`P'` and
+{lean}`Q` to $`H^s \to H^{s - m}` followed by those of {lean}`P` and {lean}`Q'` to
+$`H^{s - m} \to H^{s - 2m}`. -/
 private theorem sectionChartSobolevExtension_comp_add_comp
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -212,15 +223,16 @@ private theorem sectionChartSobolevExtension_comp_add_comp
       (by linarith)]
   simp only [add_apply, ContinuousLinearMap.comp_apply]
 
-/-- **The estimate of an elliptic complex.** On a compact manifold, let
-`Γ(E) --P--> Γ(F) --Q--> Γ(G)` be classical pseudodifferential operators of order `m ≥ 0`, and
-`P' : Γ(F) → Γ(E)`, `Q' : Γ(G) → Γ(F)` classical pseudodifferential operators of order `m` such
-that the Laplacian `P P' + Q' Q` is elliptic of order `2m`. Then there is `C` with
+/-- *The estimate of an elliptic complex.* On a compact manifold, let
+$`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(G)` be classical pseudodifferential operators of order
+$`m \ge 0`, and $`P' : \Gamma(F) \to \Gamma(E)`, $`Q' : \Gamma(G) \to \Gamma(F)` classical
+pseudodifferential operators of order {lean}`m` such that the Laplacian $`P P' + Q' Q` is elliptic
+of order $`2m`. Then there is $`C` with
 
-`‖x‖_{H^m} ≤ C (‖P' x‖_{H⁰} + ‖Q x‖_{H⁰} + ‖x‖_{H⁰})`
+$`\|x\|_{H^m} \le C (\|P' x\|_{H^0} + \|Q x\|_{H^0} + \|x\|_{H^0})`
 
-for every `x ∈ H^m(M; F)`. Neither `Q ∘ P = 0` nor the formal adjointness of `P'` and `Q'` is
-needed. -/
+for every $`x \in H^m(M; F)`. Neither $`Q \circ P = 0` nor the formal adjointness of {lean}`P'` and
+{lean}`Q'` is needed. -/
 theorem IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add_add
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -273,7 +285,7 @@ theorem IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevEx
 
 end Estimate
 
-/-! ### The `L²` Hilbert complex -/
+/-! ### The $`L^2` Hilbert complex -/
 
 section HilbertComplex
 
@@ -320,8 +332,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (hϑ : ∀ x, ∑ l, (e'' l).cutoffPullback (he'' l) (ϑ l) 1 x = 1)
   (hσϑ : ∀ l, ∀ y ∈ tsupport (ϑ l), σ l ((e'' l).symm y) = 1)
 
-/-- If `P'` is a formal adjoint of `P`, the realization of `P` with domain `H^m(M; E)` lies in the
-adjoint of the realization of `P'`, the weak realization of `P`. -/
+/-- If {lean}`P'` is a formal adjoint of {lean}`P`, the realization of {lean}`P` with domain
+$`H^m(M; E)` lies in the adjoint of the realization of {lean}`P'`, the weak realization of
+{lean}`P`.
+-/
 theorem sectionChartSobolevRealization_le_adjoint_of_integral_inner_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -331,10 +345,11 @@ theorem sectionChartSobolevRealization_le_adjoint_of_integral_inner_eq
   sectionChartSobolevRealization_le_adjoint hμ he' φ t' χ hχ b' hφ hχφ he ψ t ρ hρ b hψ hρψ hm hP'
     hP (ContMDiffSection.integral_inner_symm_of_forall_integral_inner_eq hPP')
 
-/-- **The weak realization is densely defined.** If `P : Γ(E) → Γ(F)` and `P' : Γ(F) → Γ(E)` are
-classical pseudodifferential operators of order `m ≥ 0` and `P'` is a formal adjoint of `P`, the
-adjoint of the realization of `P'`, the weak realization of `P`, is densely defined: it extends the
-realization of `P`, with domain `H^m(M; E)`. -/
+/-- *The weak realization is densely defined.* If $`P : \Gamma(E) \to \Gamma(F)` and
+$`P' : \Gamma(F) \to \Gamma(E)` are classical pseudodifferential operators of order $`m \ge 0` and
+{lean}`P'` is a formal adjoint of {lean}`P`, the adjoint of the realization of {lean}`P'`, the weak
+realization of {lean}`P`, is densely defined: it extends the realization of {lean}`P`, with domain
+$`H^m(M; E)`. -/
 theorem dense_adjoint_domain_sectionChartSobolevRealization
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -345,8 +360,9 @@ theorem dense_adjoint_domain_sectionChartSobolevRealization
     hm).mono (sectionChartSobolevRealization_le_adjoint_of_integral_inner_eq hμ hψ hρψ hφ hχφ hP hP'
       hPP' hm).1
 
-/-- If `P'` is a formal adjoint of `P`, the realization of `P'` lies in its double adjoint, the
-adjoint of the weak realization of `P`: both it and its adjoint are densely defined. -/
+/-- If {lean}`P'` is a formal adjoint of {lean}`P`, the realization of {lean}`P'` lies in its double
+adjoint, the adjoint of the weak realization of {lean}`P`: both it and its adjoint are densely
+defined. -/
 theorem sectionChartSobolevRealization_le_adjoint_adjoint
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -358,10 +374,11 @@ theorem sectionChartSobolevRealization_le_adjoint_adjoint
       hm)
     (dense_adjoint_domain_sectionChartSobolevRealization hμ hψ hρψ hφ hχφ hP hP' hPP' hm)
 
-/-- **The weak realizations form a complex.** Let `P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(G)` be
-classical pseudodifferential operators of order `m ≥ 0` with `Q ∘ P = 0`, and with formal adjoints
-`P'` and `Q'` of order `m`. Then the range of the weak realization `(P')†` of `P` lies in the
-kernel of the weak realization `(Q')†` of `Q`: if `P u = f` weakly, then `Q f = 0` weakly. -/
+/-- *The weak realizations form a complex.* Let $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(F) \to \Gamma(G)` be classical pseudodifferential operators of order $`m \ge 0` with
+$`Q \circ P = 0`, and with formal adjoints {lean}`P'` and {lean}`Q'` of order {lean}`m`. Then the
+range of the weak realization $`(P')^\dagger` of {lean}`P` lies in the kernel of the weak
+realization $`(Q')^\dagger` of {lean}`Q`: if $`P u = f` weakly, then $`Q f = 0` weakly. -/
 theorem range_adjoint_sectionChartSobolevRealization_le_ker
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ' : Q' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -410,13 +427,15 @@ theorem range_adjoint_sectionChartSobolevRealization_le_ker
   exact LinearPMap.mem_ker_iff.2 ⟨⟨_, hmem⟩, rfl,
     LinearPMap.adjoint_apply_eq hdB _ fun z ↦ by rw [inner_zero_left, horth]⟩
 
-/-- **Weak solutions of an elliptic complex lie in `H^m`.** On a compact manifold modelled on
-`ℝⁿ`, with a finite measure `μ` that has a smooth positive density, let `E`, `F`, `G` be bundles
-with Hermitian fibres, those of `E` and `G` smooth. Let `P : Γ(E) → Γ(F)`, `Q : Γ(F) → Γ(G)` be
-classical pseudodifferential operators of order `m ≥ 0` with formal adjoints `P'` and `Q'` of order
-`m`, such that the Laplacian `P P' + Q' Q` is elliptic of order `2m`. If `u ∈ L²(F, μ)` lies in the
-domain of the adjoint of the realization of `P` and in that of the adjoint of the realization of
-`Q'`, that is `P' u ∈ L²` and `Q u ∈ L²` weakly, then `u` lies in `H^m(M; F)`. -/
+/-- *Weak solutions of an elliptic complex lie in $`H^m`.* On a compact manifold modelled on
+$`\mathbb{R}^n`, with a finite measure {lean}`μ` that has a smooth positive density, let {lean}`E`,
+{lean}`F`, {lean}`G` be bundles with Hermitian fibres, those of {lean}`E` and {lean}`G` smooth. Let
+$`P : \Gamma(E) \to \Gamma(F)`, $`Q : \Gamma(F) \to \Gamma(G)` be classical pseudodifferential
+operators of order $`m \ge 0` with formal adjoints {lean}`P'` and {lean}`Q'` of order {lean}`m`,
+such that the Laplacian $`P P' + Q' Q` is elliptic of order $`2m`. If $`u \in L^2(F, \mu)` lies in
+the domain of the adjoint of the realization of {lean}`P` and in that of the adjoint of the
+realization of {lean}`Q'`, that is $`P' u \in L^2` and $`Q u \in L^2` weakly, then {lean}`u` lies in
+$`H^m(M; F)`. -/
 theorem IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -473,11 +492,12 @@ theorem IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_m
   exact ⟨x, by
     rw [sectionChartSobolevToLpSection_apply, hx, ContinuousLinearEquiv.apply_symm_apply]⟩
 
-/-- **The domain of an elliptic complex is `H^m`.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain`,
-let `d₀ = (P')†` and `d₁ = (Q')†` be the weak realizations of `P` and `Q`. The domain
-`dom d₁ ∩ dom d₀†` of the Hilbert complex they form, on which its Laplacian is defined, is the
-Sobolev space `H^m(M; F)`, read in `L²(F, μ)`. -/
+/-- *The domain of an elliptic complex is $`H^m`.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain`,
+let $`d_0 = (P')^\dagger` and $`d_1 = (Q')^\dagger` be the weak realizations of {lean}`P` and
+{lean}`Q`. The domain $`\operatorname{dom} d_1 \cap \operatorname{dom} d_0^\dagger` of the Hilbert
+complex they form, on which its Laplacian is defined, is the Sobolev space $`H^m(M; F)`, read in
+$`L^2(F, \mu)`. -/
 theorem IsSectionClassicalElliptic.adjoint_domain_inf_adjoint_adjoint_domain_eq_range
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -516,12 +536,14 @@ theorem IsSectionClassicalElliptic.adjoint_domain_inf_adjoint_adjoint_domain_eq_
       (sectionChartSobolevToLpSection_mem_domain_sectionChartSobolevRealization hμ he' φ t' χ hχ b'
         hφ hχφ he ψ t ρ hρ b hψ hρψ P' hm x)
 
-/-- **The compactness property of an elliptic complex.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain`
-with `m > 0`, the weak realizations `d₀ = (P')†` of `P` and `d₁ = (Q')†` of `Q` have the
-compactness property at the identity: the sections `u` of `dom d₁ ∩ dom d₀†` with `‖u‖ ≤ 1`,
-`‖d₁ u‖ ≤ 1` and `‖d₀† u‖ ≤ 1` form a relatively compact subset of `L²(F, μ)`. They are bounded in
-`H^m(M; F)` by the estimate of the complex, and `H^m(M; F)` embeds compactly in `L²(F, μ)`. -/
+/-- *The compactness property of an elliptic complex.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_of_mem_adjoint_domain`
+with $`m > 0`, the weak realizations $`d_0 = (P')^\dagger` of {lean}`P` and $`d_1 = (Q')^\dagger` of
+{lean}`Q` have the compactness property at the identity: the sections $`u` of
+$`\operatorname{dom} d_1 \cap \operatorname{dom} d_0^\dagger` with $`\|u\| \le 1`,
+$`\|d_1 u\| \le 1` and $`\|d_0^\dagger u\| \le 1` form a relatively compact subset of
+$`L^2(F, \mu)`. They are bounded in $`H^m(M; F)` by the estimate of the complex, and $`H^m(M; F)`
+embeds compactly in $`L^2(F, \mu)`. -/
 theorem IsSectionClassicalElliptic.compactProperty_adjoint_sectionChartSobolevRealization
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -582,8 +604,9 @@ theorem IsSectionClassicalElliptic.compactProperty_adjoint_sectionChartSobolevRe
 
 /-! ### Hodge theory of an elliptic complex -/
 
-/-- The data of the Hilbert complex `d₀ = (P')†`, `d₁ = (Q')†` used by its Hodge theory: `d₀` and
-`d₁` are closed and densely defined, and `range d₀ ≤ ker d₁`. -/
+/-- The data of the Hilbert complex $`d_0 = (P')^\dagger`, $`d_1 = (Q')^\dagger` used by its Hodge
+theory: $`d_0` and $`d_1` are closed and densely defined, and
+$`\operatorname{range} d_0 \le \ker d_1`. -/
 private theorem hilbertComplex_data
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -614,14 +637,15 @@ private theorem hilbertComplex_data
     range_adjoint_sectionChartSobolevRealization_le_ker hμ hψ hρψ hφ hχφ hϑ hσϑ hP' hQ' hPP' hQQ'
       hQP hm⟩
 
-/-- **The cohomology of an elliptic complex is finite dimensional.** On a compact manifold modelled
-on `ℝⁿ`, with a finite measure `μ` that has a smooth positive density, let `E`, `F`, `G` be
-bundles with Hermitian fibres, those of `E` and `G` smooth, and
-`Γ(E) --P--> Γ(F) --Q--> Γ(G)` classical pseudodifferential operators of order `m > 0` with
-`Q ∘ P = 0`, with formal adjoints `P'` and `Q'` of order `m`, such that the Laplacian
-`P P' + Q' Q` is elliptic of order `2m`. Then the `L²` cohomology `ker d₁ ⧸ range d₀` of the weak
-realizations `d₀ = (P')†` of `P` and `d₁ = (Q')†` of `Q` is finite dimensional. It is represented
-by the harmonic sections (`LinearPMap.harmonicSpaceEquivCohomology`). -/
+/-- *The cohomology of an elliptic complex is finite dimensional.* On a compact manifold modelled on
+$`\mathbb{R}^n`, with a finite measure {lean}`μ` that has a smooth positive density, let {lean}`E`,
+{lean}`F`, {lean}`G` be bundles with Hermitian fibres, those of {lean}`E` and {lean}`G` smooth, and
+$`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(G)` classical pseudodifferential operators of order
+$`m > 0` with $`Q \circ P = 0`, with formal adjoints {lean}`P'` and {lean}`Q'` of order {lean}`m`,
+such that the Laplacian $`P P' + Q' Q` is elliptic of order $`2m`. Then the $`L^2` cohomology
+$`\ker d_1 / \operatorname{range} d_0` of the weak realizations $`d_0 = (P')^\dagger` of {lean}`P`
+and $`d_1 = (Q')^\dagger` of {lean}`Q` is finite dimensional. It is represented by the harmonic
+sections ({name}`LinearPMap.harmonicSpaceEquivCohomology`). -/
 theorem IsSectionClassicalElliptic.finiteDimensional_cohomology
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -648,16 +672,18 @@ theorem IsSectionClassicalElliptic.finiteDimensional_cohomology
   exact (hΔ.compactProperty_adjoint_sectionChartSobolevRealization hμ hψ hρψ hφ hχφ hϑ hσϑ hE hG hP
     hP' hQ hQ' hPP' hQQ' hm).finiteDimensional_cohomology hc₀ hd₀ hc₁ hcomplex
 
-/-- **The Hodge decomposition of an elliptic complex.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.finiteDimensional_cohomology`, `L²(F, μ)` is the sum of the
-range of the weak realization `d₀ = (P')†` of `P`, the harmonic sections `ker d₁ ∩ ker d₀†` and the
-range of `d₁†`, where `d₁ = (Q')†` is the weak realization of `Q`. The proof uses that the ranges of
-`d₀` and `d₁` are closed, which `LinearPMap.CompactProperty.isClosed_range_left` and
-`LinearPMap.CompactProperty.isClosed_range_right` derive from the compactness property
-`TauCeti.IsSectionClassicalElliptic.compactProperty_adjoint_sectionChartSobolevRealization`. The
-three summands are pairwise orthogonal (`LinearPMap.isOrtho_topologicalClosure_range_harmonicSpace`,
-`LinearPMap.isOrtho_harmonicSpace_topologicalClosure_range_adjoint`,
-`LinearPMap.isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint`). -/
+/-- *The Hodge decomposition of an elliptic complex.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_cohomology`, $`L^2(F, \mu)` is the sum
+of the range of the weak realization $`d_0 = (P')^\dagger` of {lean}`P`, the harmonic sections
+$`\ker d_1 \cap \ker d_0^\dagger` and the range of $`d_1^\dagger`, where $`d_1 = (Q')^\dagger` is
+the weak realization of {lean}`Q`. The proof uses that the ranges of $`d_0` and $`d_1` are closed,
+which {name}`LinearPMap.CompactProperty.isClosed_range_left` and
+{name}`LinearPMap.CompactProperty.isClosed_range_right` derive from the compactness property
+{name}`TauCeti.IsSectionClassicalElliptic.compactProperty_adjoint_sectionChartSobolevRealization`.
+The three summands are pairwise orthogonal
+({name}`LinearPMap.isOrtho_topologicalClosure_range_harmonicSpace`,
+{name}`LinearPMap.isOrtho_harmonicSpace_topologicalClosure_range_adjoint`,
+{name}`LinearPMap.isOrtho_topologicalClosure_range_topologicalClosure_range_adjoint`). -/
 theorem IsSectionClassicalElliptic.range_sup_harmonicSpace_sup_range_adjoint
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -688,12 +714,13 @@ theorem IsSectionClassicalElliptic.range_sup_harmonicSpace_sup_range_adjoint
   exact LinearPMap.range_sup_harmonicSpace_sup_range_adjoint_of_isClosed hd₀ hc₁ hd₁ hcomplex
     (h.isClosed_range_left hc₀ hd₀ hc₁ hcomplex) (h.isClosed_range_right hd₀ hc₁ hcomplex)
 
-/-- **The Laplacian of an elliptic complex has compact resolvent.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.finiteDimensional_cohomology`, the Laplacian
-`d₀ d₀† + d₁† d₁` of the weak realizations `d₀ = (P')†` of `P` and `d₁ = (Q')†` of `Q`, a
-self-adjoint operator on `L²(F, μ)` (`LinearPMap.isSelfAdjoint_hodgeLaplacian`), has compact
-resolvent. So its Green operator `LinearPMap.greenOperator` inverts it on the orthogonal complement
-of the harmonic sections. -/
+/-- *The Laplacian of an elliptic complex has compact resolvent.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_cohomology`, the Laplacian
+$`d_0 d_0^\dagger + d_1^\dagger d_1` of the weak realizations $`d_0 = (P')^\dagger` of {lean}`P` and
+$`d_1 = (Q')^\dagger` of {lean}`Q`, a self-adjoint operator on $`L^2(F, \mu)`
+({name}`LinearPMap.isSelfAdjoint_hodgeLaplacian`), has compact resolvent. So its Green operator
+{name}`LinearPMap.greenOperator` inverts it on the orthogonal complement of the harmonic sections.
+-/
 theorem IsSectionClassicalElliptic.hasCompactResolvent_hodgeLaplacian
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -778,10 +805,10 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
   (hρψ₂ : ∀ i, ∀ y ∈ tsupport (ψ₂ i), ρ₂ i ((e₂ i).symm y) = 1)
 
 include hμ hψ hρψ hψ₁ hρψ₁ hψ₂ hρψ₂ in
-/-- **The Laplacian of a weak solution.** If `f ∈ L²(F, μ)` satisfies `P' f = g` and `Q f = h`
-weakly, for `g ∈ L²(E, μ)` and `h ∈ L²(G, μ)`, then the extension
-`H⁰(M; F) → H^{-2m}(M; F)` of the Laplacian `P P' + Q' Q` maps `f` to `P g + Q' h ∈ H^{-m}(M; F)`,
-read through `H⁰ = L²`. -/
+/-- *The Laplacian of a weak solution.* If $`f \in L^2(F, \mu)` satisfies $`P' f = g` and $`Q f = h`
+weakly, for $`g \in L^2(E, \mu)` and $`h \in L^2(G, \mu)`, then the extension
+$`H^0(M; F) \to H^{-2m}(M; F)` of the Laplacian $`P P' + Q' Q` maps {lean}`f` to
+$`P g + Q' h \in H^{-m}(M; F)`, read through $`H^0 = L^2`. -/
 private theorem sectionChartSobolevExtension_comp_add_comp_eq
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ W F)
@@ -830,10 +857,10 @@ private theorem sectionChartSobolevExtension_comp_add_comp_eq
     ← inner_conj_symm _ f, hg, inner_conj_symm, ← inner_conj_symm _ f, hh, inner_conj_symm]
 
 include hμ hψ hρψ hψ₁ hρψ₁ hψ₂ hρψ₂ in
-/-- **Regularity of a weak solution.** In the setting of
-`TauCeti.sectionChartSobolevExtension_comp_add_comp_eq`, if the Laplacian `P P' + Q' Q` is elliptic
-of order `2m`, then `f` lies in `H^m(M; F)`, and the extension `H^m(M; F) → H^{-m}(M; F)` of the
-Laplacian maps it to `P g + Q' h`. -/
+/-- *Regularity of a weak solution.* In the setting of
+{name}`TauCeti.sectionChartSobolevExtension_comp_add_comp_eq`, if the Laplacian $`P P' + Q' Q` is
+elliptic of order $`2m`, then {lean}`f` lies in $`H^m(M; F)`, and the extension
+$`H^m(M; F) \to H^{-m}(M; F)` of the Laplacian maps it to $`P g + Q' h`. -/
 private theorem exists_sectionChartSobolevInclusion_eq_and_sectionChartSobolevExtension_eq
     (hΔe : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -891,10 +918,10 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
 include hμ hψ hρψ in
-/-- **The Laplacian of a weak solution.** There is `D ≥ 0` such that, if `f ∈ L²(F, μ)` satisfies
-`P' f = g` and `Q f = h` weakly, then `f` lies in `H^m(M; F)` and the extension
-`H^m(M; F) → H^{-m}(M; F)` of the elliptic Laplacian maps it to an element of norm at most
-`D (‖g‖ + ‖h‖)`. -/
+/-- *The Laplacian of a weak solution.* There is $`D \ge 0` such that, if $`f \in L^2(F, \mu)`
+satisfies $`P' f = g` and $`Q f = h` weakly, then $`f` lies in $`H^m(M; F)` and the extension
+$`H^m(M; F) \to H^{-m}(M; F)` of the elliptic Laplacian maps it to an element of norm at most
+$`D (\|g\| + \|h\|)`. -/
 private theorem exists_norm_sectionChartSobolevExtension_comp_add_comp_le
     (hΔe : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -954,14 +981,17 @@ private theorem exists_norm_sectionChartSobolevExtension_comp_add_comp_le
         exacts [le_max_left _ _, le_max_right _ _]
 
 include hμ hψ hρψ in
-/-- **The Gaffney estimate for elliptic complexes.** On a compact manifold modelled on `ℝⁿ`, with a
-finite measure `μ` that has a smooth positive density, let `E`, `F`, `G` be bundles with Hermitian
-fibres, that of `F` smooth, and `P : Γ(E) → Γ(F)`, `Q : Γ(F) → Γ(G)` classical pseudodifferential
-operators of order `m ≥ 0` with formal adjoints `P'` and `Q'` of order `m`, such that the
-Laplacian `P P' + Q' Q` is elliptic of order `2m`. There is a constant `C` such that every
-`f ∈ L²(F, μ)` with `P' f = g ∈ L²(E, μ)` and `Q f = h ∈ L²(G, μ)` weakly, that is with
-`⟪f, P u⟫ = ⟪g, u⟫` and `⟪f, Q' w⟫ = ⟪h, w⟫` for all smooth sections `u` of `E` and `w` of `G`,
-lies in the Sobolev space `H^m(M; F)`, with `‖f‖_{H^m} ≤ C (‖f‖ + ‖g‖ + ‖h‖)`. -/
+/-- *The Gaffney estimate for elliptic complexes.* On a compact manifold modelled on
+$`\mathbb{R}^n`, with a finite measure {lean}`μ` that has a smooth positive density, let {lean}`E`,
+{lean}`F`, {lean}`G` be bundles with Hermitian fibres, that of {lean}`F` smooth, and
+$`P : \Gamma(E) \to \Gamma(F)`, $`Q : \Gamma(F) \to \Gamma(G)` classical pseudodifferential
+operators of order $`m \ge 0` with formal adjoints {lean}`P'` and {lean}`Q'` of order {lean}`m`,
+such that the Laplacian $`P P' + Q' Q` is elliptic of order $`2m`. There is a constant $`C` such
+that every $`f \in L^2(F, \mu)` with $`P' f = g \in L^2(E, \mu)` and $`Q f = h \in L^2(G, \mu)`
+weakly, that is with $`\langle f, P u \rangle = \langle g, u \rangle` and
+$`\langle f, Q' w \rangle = \langle h, w \rangle` for all smooth sections $`u` of {lean}`E` and $`w`
+of {lean}`G`, lies in the Sobolev space $`H^m(M; F)`, with
+$`\|f\|_{H^m} \le C (\|f\| + \|g\| + \|h\|)`. -/
 theorem IsSectionClassicalElliptic.exists_sectionChartSobolevToLpSection_eq_and_norm_le
     (hΔe : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -1011,16 +1041,19 @@ end Gaffney
 /-! ### The compactness property -/
 
 include hμ in
-/-- **The compactness property of an elliptic complex.** On a compact manifold modelled on `ℝⁿ`,
-with a finite measure `μ` that has a smooth positive density, let `E`, `F`, `G` be bundles with
-Hermitian fibres, that of `F` smooth, and `P : Γ(E) → Γ(F)`, `Q : Γ(F) → Γ(G)` classical
-pseudodifferential operators of order `m > 0` with formal adjoints `P'` and `Q'` of order `m`, such
-that the Laplacian `P P' + Q' Q` is elliptic of order `2m`. Let `d₀ : L²(E, μ) → L²(F, μ)` extend
-`P` on smooth sections, and let `d₁ : L²(F, μ) → L²(G, μ)` be contained in the weak realization of
-`Q`: `⟪f, Q' w⟫ = ⟪d₁ f, w⟫` for `f` in its domain and every smooth section `w` of `G`. The
-closures of `P` and `Q` on smooth sections are such operators. Then the pair `d₀`, `d₁` has the
-compactness property: the vectors `f ∈ dom d₁ ∩ dom d₀†` with `‖f‖`, `‖d₁ f‖` and `‖d₀† f‖` at most
-`1` form a relatively compact subset of `L²(F, μ)`. -/
+/-- *The compactness property of an elliptic complex.* On a compact manifold modelled on
+$`\mathbb{R}^n`, with a finite measure {lean}`μ` that has a smooth positive density, let {lean}`E`,
+{lean}`F`, {lean}`G` be bundles with Hermitian fibres, that of {lean}`F` smooth, and
+$`P : \Gamma(E) \to \Gamma(F)`, $`Q : \Gamma(F) \to \Gamma(G)` classical pseudodifferential
+operators of order $`m > 0` with formal adjoints {lean}`P'` and {lean}`Q'` of order {lean}`m`, such
+that the Laplacian $`P P' + Q' Q` is elliptic of order $`2m`. Let
+$`d_0 : L^2(E, \mu) \to L^2(F, \mu)` extend {lean}`P` on smooth sections, and let
+$`d_1 : L^2(F, \mu) \to L^2(G, \mu)` be contained in the weak realization of {lean}`Q`:
+$`\langle f, Q' w \rangle = \langle d_1 f, w \rangle` for {lean}`f` in its domain and every smooth
+section $`w` of {lean}`G`. The closures of {lean}`P` and {lean}`Q` on smooth sections are such
+operators. Then the pair {lean}`d₀`, {lean}`d₁` has the compactness property: the vectors
+$`f \in \operatorname{dom} d_1 \cap \operatorname{dom} d_0^\dagger` with $`\|f\|`, $`\|d_1 f\|` and
+$`\|d_0^\dagger f\|` at most $`1` form a relatively compact subset of $`L^2(F, \mu)`. -/
 theorem IsSectionClassicalElliptic.compactProperty
     (hΔe : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)

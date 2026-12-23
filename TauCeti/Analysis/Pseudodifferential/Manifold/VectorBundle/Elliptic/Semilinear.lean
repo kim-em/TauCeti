@@ -12,77 +12,88 @@ import TauCeti.Geometry.Manifold.VectorBundle.ContinuousMultilinearMap
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Equiv
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Atlas.Transfer
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ContMDiffSection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of Sobolev solutions of semilinear elliptic equations between bundles
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `E`, `F` smooth complex vector bundles over `M`
-with finite bundle atlases `A` and `B`, and `P : Γ(E) → Γ(F)` an elliptic classical
-pseudodifferential operator of natural order `k`. This file studies Sobolev solutions
-`f ∈ W^{k,q}(E)` of the semilinear equation
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`E`, $`F` smooth complex vector bundles
+over $`M` with finite bundle atlases $`A` and $`B`, and $`P : \Gamma(E) \to \Gamma(F)` an elliptic
+classical pseudodifferential operator of natural order $`k`. This file studies Sobolev solutions
+$`f \in W^{k,q}(E)` of the semilinear equation
 
-`P f = φ(f, …, f)`,
+$`P f = \varphi(f, \ldots, f)`,
 
-where `φ` is a fibrewise multilinear map `E_x × ⋯ × E_x → F_x` with `|ι|` arguments and
-coefficients in `L^{p₀}`, for instance a continuous fibrewise bilinear map. The equation is read
-through the extension `P_k : W^{k,q}(E) → W^{0,q}(F) = L^q(F)` of `P`
-(`TauCeti.sectionWkpExtension`): the image of `f` is represented by the section
-`x ↦ φ x (f x, …, f x)`.
+where $`\varphi` is a fibrewise multilinear map $`E_x \times \cdots \times E_x \to F_x` with
+$`|\iota|` arguments and coefficients in $`L^{p_0}`, for instance a continuous fibrewise bilinear
+map. The equation is read through the extension $`P_k : W^{k,q}(E) \to W^{0,q}(F) = L^q(F)` of $`P`
+({name}`TauCeti.sectionWkpExtension`): the image of $`f` is represented by the section
+$`x \mapsto \varphi(x)(f(x), \ldots, f(x))`.
 
 Solutions are more integrable than assumed, as long as the nonlinearity is not too strong. By the
-Sobolev embedding `W^{k,q}(E) ⊆ L^{q⋆}(E)`, `1/q⋆ = 1/q - k/n`, and Hölder's inequality
-(`TauCeti.SobolevSection.exists_represents_multilinear_apply_const_of_inv_add_card_mul_inv_eq_inv`),
-the right-hand side lies in `Lʳ(F)` for `1/r = 1/p₀ + |ι|/q⋆`. When `q ≤ r < ∞`, elliptic regularity
-in the integrability exponent
-(`exists_ofExponentLEL_eq_of_sectionWkpExtension_eq_ofExponentLEL`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`) places `f` in `W^{k,r}(E)`
-(`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`). The right-hand side, built in the charts of `A`, is read
-in the charts of `B` by the transfer of Sobolev sections between atlases
-(`TauCeti.SobolevSection.transfersTo_of_contMDiffVectorBundle`). For a continuous coefficient `φ`,
-which is an `L^∞` section, no condition relates the charts of `A` to the trivializations of `F`
-(`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_contMDiffSection_apply`, in the
-namespace `TauCeti.IsSectionClassicalElliptic`).
+Sobolev embedding $`W^{k,q}(E) \subseteq L^{q^\star}(E)`, $`1/q^\star = 1/q - k/n`, and Hölder's
+inequality
+({name}`TauCeti.SobolevSection.exists_represents_multilinear_apply_const_of_inv_add_card_mul_inv_eq_inv`),
+the right-hand side lies in $`L^r(F)` for $`1/r = 1/p_0 + |\iota|/q^\star`. When
+$`q \le r < \infty`, elliptic regularity in the integrability exponent
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_ofExponentLEL_eq_of_sectionWkpExtension_eq_ofExponentLEL)}`exists_ofExponentLEL_eq_of_sectionWkpExtension_eq_ofExponentLEL`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`) places $`f` in $`W^{k,r}(E)`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply)}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). The right-hand side, built in the
+charts of $`A`, is read in the charts of $`B` by the transfer of Sobolev sections between atlases
+({name}`TauCeti.SobolevSection.transfersTo_of_contMDiffVectorBundle`). For a continuous coefficient
+$`\varphi`, which is an $`L^{\infty}` section, no condition relates the charts of $`A` to the
+trivializations of $`F`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_contMDiffSection_apply)}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_contMDiffSection_apply`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
-When `φ` is smooth, `k > 0` and `r > n`, the solution is then smooth: in `W^{k,r}(E)` it lies
-above the critical order, where the bootstrap of
-`TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Bootstrap.lean` gains one
-derivative at a time. So a solution below the critical order, `k q ≤ n`, is smooth as soon as one
-gain of integrability carries it past the dimension.
+When $`\varphi` is smooth, $`k > 0` and $`r > n`, the solution is then smooth: in $`W^{k,r}(E)` it
+lies above the critical order, where the bootstrap of
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Bootstrap`
+gains one derivative at a time. So a solution below the critical order, $`k q \le n`, is smooth as
+soon as one gain of integrability carries it past the dimension.
 
-The model case is a first-order elliptic `D` and a quadratic nonlinearity on a four-manifold:
-`D f = Q(f, f)` with `Q` a continuous fibrewise bilinear map and `f ∈ W^{1,3}(E)`. The exponents
-are `1/12 = 1/3 - 1/4` and `1/6 = 1/12 + 1/12`, so `Q(f, f) ∈ L⁶(F)` and `f ∈ W^{1,6}(E)`
-(`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`). Since `6 > 4`, Morrey's embedding
-(`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt`) then makes `f` continuous
-(`exists_continuous_represents_of_sectionWkpExtension_represents_bilinear`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`). For a smooth `Q`, the bootstrap of Taylor's Lecture II,
-(5.1)–(5.8), continues by gaining one derivative at a time on the `W^{k,6}` scale, and `f` is
-smooth (in `Elliptic/Bootstrap.lean`). Its Euclidean, interior counterpart, for an operator
-`Op(c)` on `ℝ⁴` elliptic on an open set, is
-`TauCeti.Symbol.IsEllipticAbove.exists_contDiff_ae_eq_smul_of_eq_bilin`.
+The model case is a first-order elliptic $`D` and a quadratic nonlinearity on a four-manifold:
+$`D f = Q(f, f)` with $`Q` a continuous fibrewise bilinear map and $`f \in W^{1,3}(E)`. The
+exponents are $`1/12 = 1/3 - 1/4` and $`1/6 = 1/12 + 1/12`, so $`Q(f, f) \in L^6(F)` and
+$`f \in W^{1,6}(E)`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear)}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). Since $`6 > 4`, Morrey's embedding
+({name}`TauCeti.SobolevSection.HasContinuousRepresentatives.of_finrank_lt`) then makes $`f`
+continuous
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuous_represents_of_sectionWkpExtension_represents_bilinear)}`exists_continuous_represents_of_sectionWkpExtension_represents_bilinear`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). For a smooth $`Q`, the bootstrap of
+Taylor's Lecture II, (5.1)–(5.8), continues by gaining one derivative at a time on the $`W^{k,6}`
+scale, and $`f` is smooth (in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Bootstrap`).
+Its Euclidean, interior counterpart, for an operator $`\operatorname{Op}(c)` on $`\mathbb{R}^4`
+elliptic on an open set, is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.NonlinearRegularity")}`TauCeti.Symbol.IsEllipticAbove.exists_contDiff_ae_eq_smul_of_eq_bilin`.
 
 ## Main results
 
-* `exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: a `W^{k,q}` solution of `P f = φ(f, …, f)` with
-  `1/r = 1/p₀ + |ι| (1/q - k/n)` and `q ≤ r < ∞` lies in `W^{k,r}`.
-* `exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_contMDiffSection_apply`, in the
-  namespace `TauCeti.IsSectionClassicalElliptic`: the same for a continuous `φ`, `p₀ = ∞`, in any
-  atlases.
-* `exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: on a four-manifold, a `W^{1,3}` solution of
-  `D f = Q(f, f)` for a first-order elliptic `D` and a continuous fibrewise bilinear `Q` lies in
-  `W^{1,6}`.
-* `exists_continuous_represents_of_sectionWkpExtension_represents_bilinear`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: such a solution has a continuous representative.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply)}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: a $`W^{k,q}` solution of
+  $`P f = \varphi(f, \ldots, f)` with $`1/r = 1/p_0 + |\iota| (1/q - k/n)` and $`q \le r < \infty`
+  lies in $`W^{k,r}`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_contMDiffSection_apply)}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_contMDiffSection_apply`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: the same for a continuous $`\varphi`,
+  $`p_0 = \infty`, in any atlases.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear)}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: on a four-manifold, a $`W^{1,3}`
+  solution of $`D f = Q(f, f)` for a first-order elliptic $`D` and a continuous fibrewise bilinear
+  $`Q` lies in $`W^{1,6}`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuous_represents_of_sectionWkpExtension_represents_bilinear)}`exists_continuous_represents_of_sectionWkpExtension_represents_bilinear`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: such a solution has a continuous
+  representative.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II,
   (5.1)–(5.8) (the parametrix bootstrap of regularity for nonlinear elliptic equations).
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003),
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003),
   Theorem 4.12 (the Sobolev embedding).
 -/
 
@@ -116,10 +127,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   (h : ∀ i, closure (A.dom i) ⊆ (trivializationAt W F (A.center i)).baseSet)
 
 omit [∀ x, IsTopologicalAddGroup (F x)] [∀ x, ContinuousSMul ℝ (F x)] in
-/-- If the right-hand side `t` of the equation `P_k f = t`, for `f ∈ W^{k,q}(E)`, represents an
-`Lʳ` section of `F` with `q ≤ r < ∞`, then `f ∈ W^{k,r}(E)`. This is elliptic regularity in the
-integrability exponent
-(`exists_ofExponentLEL_eq_of_sectionWkpExtension_eq_ofExponentLEL`), read through
+/-- If the right-hand side {lean}`t` of the equation $`P_k f = t`, for $`f \in W^{k,q}(E)`,
+represents an $`L^r` section of {lean}`F` with $`q \le r < \infty`, then $`f \in W^{k,r}(E)`. This
+is elliptic regularity in the integrability exponent
+({name}`exists_ofExponentLEL_eq_of_sectionWkpExtension_eq_ofExponentLEL`), read through
 representatives. -/
 private theorem exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_of_represents
     {k : ℕ} (hP : P ∈ sectionClassicalPseudodifferentialOperators k)
@@ -138,15 +149,16 @@ private theorem exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_of_rep
     hPe hq hqr hr_top (by simp) hfg
   exact ⟨f', hf', hPf' ▸ hg⟩
 
-/-- **Integrability of Sobolev solutions of semilinear elliptic equations.** On a compact manifold
-of dimension `n`, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-natural order `k`, and let `φ` represent an `L^{p₀}` section of the bundle of fibrewise
-multilinear maps `x ↦ ContinuousMultilinearMap ℝ (fun _ : ι ↦ E x) (F x)`. Let
-`1/q⋆ + k/n = 1/q` with `1 < q` and `q⋆ < ∞`, and `1/p₀ + |ι|/q⋆ = 1/r` with `q ≤ r < ∞`. If
-`f ∈ W^{k,q}(E)`, represented by a section `s`, solves `P f = φ(f, …, f)`, that is, the extension
-`P_k f ∈ L^q(F)` of `P` (`TauCeti.sectionWkpExtension`) is represented by
-`x ↦ φ x (s x, …, s x)`, then `f` lies in `W^{k,r}(E)`: it is some `f' ∈ W^{k,r}(E)` read in
-`W^{k,q}(E)`, and `P_k f'` is represented by the same section. -/
+/-- *Integrability of Sobolev solutions of semilinear elliptic equations.* On a compact manifold of
+dimension {lean}`n`, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential
+operator of natural order {lean}`k`, and let {lean}`φ` represent an $`L^{p_0}` section of the bundle
+of fibrewise multilinear maps {lean}`fun x ↦ ContinuousMultilinearMap ℝ (fun _ : ι ↦ E x) (F x)`.
+Let $`1/q^\star + k/n = 1/q` with $`1 < q` and $`q^\star < \infty`, and
+$`1/p_0 + |\iota|/q^\star = 1/r` with $`q \le r < \infty`. If $`f \in W^{k,q}(E)`, represented by a
+section {lean}`s`, solves $`P f = \varphi(f, \ldots, f)`, that is, the extension $`P_k f \in L^q(F)`
+of {lean}`P` ({name}`TauCeti.sectionWkpExtension`) is represented by
+$`x \mapsto \varphi(x)(s(x), \ldots, s(x))`, then {lean}`f` lies in $`W^{k,r}(E)`: it is some
+$`f' \in W^{k,r}(E)` read in $`W^{k,q}(E)`, and $`P_k f'` is represented by the same section. -/
 theorem exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply
     {k : ℕ} (hP : P ∈ sectionClassicalPseudodifferentialOperators k)
     (hPe : IsSectionClassicalElliptic k P) {ι : Type*} [Fintype ι] {q qstar p₀ r : ℝ≥0∞}
@@ -169,17 +181,18 @@ theorem exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_ap
   exact exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_of_represents A B hP hPe hq hqr
     hr_top hg hf
 
-/-- **Integrability of Sobolev solutions of semilinear elliptic equations, continuous
-coefficients.** On a compact manifold of dimension `n`, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of natural order `k`, and let `Q` be a continuous fibrewise
-multilinear map `E_x × ⋯ × E_x → F_x` with `|ι|` arguments. Let `1/q⋆ + k/n = 1/q` with `1 < q`
-and `q⋆ < ∞`, and `|ι|/q⋆ = 1/r` with `q ≤ r < ∞`. If `f ∈ W^{k,q}(E)`, represented by a section
-`s`, solves `P f = Q(f, …, f)`, that is, the extension `P_k f ∈ L^q(F)` of `P`
-(`TauCeti.sectionWkpExtension`) is represented by `x ↦ Q x (s x, …, s x)`, then `f` lies in
-`W^{k,r}(E)`: it is some `f' ∈ W^{k,r}(E)` read in `W^{k,q}(E)`, and `P_k f'` is represented by
-the same section. Unlike
-`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply`, no condition relates
-the charts of `A` to the trivializations of `F`. -/
+/-- *Integrability of Sobolev solutions of semilinear elliptic equations, continuous coefficients.*
+On a compact manifold of dimension {lean}`n`, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic
+classical pseudodifferential operator of natural order {lean}`k`, and let {lean}`Q` be a continuous
+fibrewise multilinear map $`E_x \times \cdots \times E_x \to F_x` with $`|\iota|` arguments. Let
+$`1/q^\star + k/n = 1/q` with $`1 < q` and $`q^\star < \infty`, and $`|\iota|/q^\star = 1/r` with
+$`q \le r < \infty`. If $`f \in W^{k,q}(E)`, represented by a section {lean}`s`, solves
+$`P f = Q(f, \ldots, f)`, that is, the extension $`P_k f \in L^q(F)` of {lean}`P`
+({name}`TauCeti.sectionWkpExtension`) is represented by $`x \mapsto Q(x)(s(x), \ldots, s(x))`, then
+{lean}`f` lies in $`W^{k,r}(E)`: it is some $`f' \in W^{k,r}(E)` read in $`W^{k,q}(E)`, and
+$`P_k f'` is represented by the same section. Unlike
+{name}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply`, no condition
+relates the charts of {lean}`A` to the trivializations of {lean}`F`. -/
 theorem exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_contMDiffSection_apply
     {k : ℕ} (hP : P ∈ sectionClassicalPseudodifferentialOperators k)
     (hPe : IsSectionClassicalElliptic k P) {ι : Type*} [Fintype ι] {q qstar r : ℝ≥0∞}
@@ -224,14 +237,14 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpace 4) M]
   (B : FiniteBundleAtlas (CoordinateSpace 4) M W F)
   {D : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace 4); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace 4); W, F⟯}
 
-/-- The Sobolev exponent of `W^{1,3}` in dimension four: `1/12 + 1/4 = 1/3`. -/
+/-- The Sobolev exponent of $`W^{1,3}` in dimension four: $`1/12 + 1/4 = 1/3`. -/
 private theorem inv_twelve_add_one_mul_inv_four :
     (12 : ℝ≥0∞)⁻¹ + ((1 : ℕ) : ℝ≥0∞) * ((4 : ℕ) : ℝ≥0∞)⁻¹ = 3⁻¹ := by
   rw [← ENNReal.toReal_eq_toReal_iff' (by simp) (by simp), ENNReal.toReal_add (by simp) (by simp)]
   simp [ENNReal.toReal_inv]
   norm_num
 
-/-- The Hölder exponent of a product of two `L^{12}` factors: `2/12 = 1/6`. -/
+/-- The Hölder exponent of a product of two $`L^{12}` factors: $`2/12 = 1/6`. -/
 private theorem card_fin_two_mul_inv_twelve :
     (Fintype.card (Fin 2) : ℝ≥0∞) * (12 : ℝ≥0∞)⁻¹ = 6⁻¹ := by
   rw [Fintype.card_fin,
@@ -239,15 +252,15 @@ private theorem card_fin_two_mul_inv_twelve :
   simp [ENNReal.toReal_inv]
   norm_num
 
-/-- **The first round of the bootstrap for a quadratic elliptic equation in dimension four.** On a
-compact four-manifold, let `D : Γ(E) → Γ(F)` be a first-order elliptic classical
-pseudodifferential operator, such as an elliptic first-order differential operator, and `Q` a
-continuous fibrewise bilinear map `E_x × E_x → F_x`. If `f ∈ W^{1,3}(E)`, represented by a
-section `s`, solves `D f = Q(f, f)`, that is, the extension `D_1 f ∈ L³(F)` of `D` is represented
-by `x ↦ Q x (s x, s x)`, then `f` lies in `W^{1,6}(E)`: it is some `f' ∈ W^{1,6}(E)` read in
-`W^{1,3}(E)`, and `D_1 f'` is represented by the same section. The exponents are `f ∈ L^{12}(E)`
-by the Sobolev embedding (`1/12 = 1/3 - 1/4`) and `Q(f, f) ∈ L⁶(F)` by Hölder's inequality
-(`1/6 = 1/12 + 1/12`). -/
+/-- *The first round of the bootstrap for a quadratic elliptic equation in dimension four.* On a
+compact four-manifold, let $`D : \Gamma(E) \to \Gamma(F)` be a first-order elliptic classical
+pseudodifferential operator, such as an elliptic first-order differential operator, and {lean}`Q` a
+continuous fibrewise bilinear map $`E_x \times E_x \to F_x`. If $`f \in W^{1,3}(E)`, represented by
+a section {lean}`s`, solves $`D f = Q(f, f)`, that is, the extension $`D_1 f \in L^3(F)` of
+{lean}`D` is represented by $`x \mapsto Q(x)(s(x), s(x))`, then {lean}`f` lies in $`W^{1,6}(E)`: it
+is some $`f' \in W^{1,6}(E)` read in $`W^{1,3}(E)`, and $`D_1 f'` is represented by the same
+section. The exponents are $`f \in L^{12}(E)` by the Sobolev embedding ($`1/12 = 1/3 - 1/4`) and
+$`Q(f, f) \in L^6(F)` by Hölder's inequality ($`1/6 = 1/12 + 1/12`). -/
 theorem exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear
     (hD : D ∈ sectionClassicalPseudodifferentialOperators 1)
     (hDe : IsSectionClassicalElliptic 1 D)
@@ -263,14 +276,15 @@ theorem exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear
     (hq := by norm_num) (hqstar := by simp) inv_twelve_add_one_mul_inv_four
     card_fin_two_mul_inv_twelve (hqr := by norm_num) (hr_top := by simp) Q hs hf
 
-/-- **Continuity of `W^{1,3}` solutions of a quadratic elliptic equation in dimension four.** On a
-compact four-manifold, let `D : Γ(E) → Γ(F)` be a first-order elliptic classical
-pseudodifferential operator and `Q` a continuous fibrewise bilinear map `E_x × E_x → F_x`. If
-`f ∈ W^{1,3}(E)`, represented by a section `s`, solves `D f = Q(f, f)`, then `f` has a continuous
-representative: a continuous section `t` of `E` whose readings in the charts agree almost
-everywhere with the chart data of `f`. Indeed `f ∈ W^{1,6}(E)`
-(`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear`), and `W^{1,6}` sections
-are continuous by Morrey's embedding, since `6` exceeds the dimension. -/
+/-- *Continuity of $`W^{1,3}` solutions of a quadratic elliptic equation in dimension four.* On a
+compact four-manifold, let $`D : \Gamma(E) \to \Gamma(F)` be a first-order elliptic classical
+pseudodifferential operator and {lean}`Q` a continuous fibrewise bilinear map
+$`E_x \times E_x \to F_x`. If $`f \in W^{1,3}(E)`, represented by a section {lean}`s`, solves
+$`D f = Q(f, f)`, then {lean}`f` has a continuous representative: a continuous section $`t` of
+{lean}`E` whose readings in the charts agree almost everywhere with the chart data of {lean}`f`.
+Indeed $`f \in W^{1,6}(E)`
+({name}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_bilinear`), and $`W^{1,6}`
+sections are continuous by Morrey's embedding, since $`6` exceeds the dimension. -/
 theorem exists_continuous_represents_of_sectionWkpExtension_represents_bilinear
     (hD : D ∈ sectionClassicalPseudodifferentialOperators 1)
     (hDe : IsSectionClassicalElliptic 1 D)

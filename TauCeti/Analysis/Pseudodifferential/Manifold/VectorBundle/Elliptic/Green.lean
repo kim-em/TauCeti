@@ -11,99 +11,111 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power
 public import TauCeti.LinearAlgebra.End.GroupInverse
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Rellich
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Spectrum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Green operator of a self-adjoint elliptic operator is pseudodifferential
 
-Let `M` be a compact manifold of positive dimension modelled on `ℝⁿ`, `μ` a finite measure on `M`
-with a smooth positive density, `E` a smooth complex vector bundle over `M` with
-finite-dimensional model fibre and a smooth Hermitian metric, and `P : Γ(E) → Γ(E)` an elliptic
-classical pseudodifferential operator of order `m ≥ 0` whose realization `A` in `L²(E, μ)`, with
-domain `H^m(M; E)` (`TauCeti.sectionChartSobolevRealization`), is self-adjoint with compact
-resolvent. This holds when `P` is formally self-adjoint and `m > 0`
-(`TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization`,
-`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization`); the
-Laplacian `Δ = d* d` on functions and the Hodge Laplacians of elliptic complexes are examples. The
-kernel of `A` may be nonzero.
+Let $`M` be a compact manifold of positive dimension modelled on $`\mathbb{R}^n`, $`\mu` a finite
+measure on $`M` with a smooth positive density, $`E` a smooth complex vector bundle over $`M` with
+finite-dimensional model fibre and a smooth Hermitian metric, and $`P : \Gamma(E) \to \Gamma(E)` an
+elliptic classical pseudodifferential operator of order $`m \ge 0` whose realization $`A` in
+$`L^2(E, \mu)`, with domain $`H^m(M; E)` ({name}`TauCeti.sectionChartSobolevRealization`), is
+self-adjoint with compact resolvent. This holds when $`P` is formally self-adjoint and $`m > 0`
+({name}`TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization`,
+{name}`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization`); the
+Laplacian $`\Delta = d^* d` on functions and the Hodge Laplacians of elliptic complexes are
+examples. The kernel of $`A` may be nonzero.
 
-The **Green operator** `G = A.greenOperator hA h` (`LinearPMap.greenOperator`) vanishes on
-`ker A` and inverts `A` on its orthogonal complement, so that `A G = G A = 1 - Π` with `Π` the
-orthogonal projection onto `ker A`. This file shows that `G` is a classical pseudodifferential
-operator of order `-m` whose principal symbol is the inverse of that of `P`:
+The *Green operator* $`G = \operatorname{greenOperator}(A, hA, h)`
+({name}`LinearPMap.greenOperator`) vanishes on $`\ker A` and inverts $`A` on its orthogonal
+complement, so that $`A G = G A = 1 - \Pi` with $`\Pi` the orthogonal projection onto $`\ker A`.
+This file shows that $`G` is a classical pseudodifferential operator of order $`-m` whose principal
+symbol is the inverse of that of $`P`:
 
-* `G` maps smooth sections to smooth sections, so it is given on them by a linear map
-  `Q : Γ(E) → Γ(E)` with `[Q u] = G [u]`
-  (`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_greenOperator`);
-* any such `Q` is a classical pseudodifferential operator of order `-m`
-  (`mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`);
-* its principal symbol `σ_{-m}(Q)(x, ξ)` is the inverse of `σ_m(P)(x, ξ)` at every nonzero covector
-  (`sectionClassicalPrincipalSymbol_comp_eq_id_and_comp_eq_id_of_toLp_eq_greenOperator`, in the
-  same namespace).
+* $`G` maps smooth sections to smooth sections, so it is given on them by a linear map
+  $`Q : \Gamma(E) \to \Gamma(E)` with $`[Q u] = G [u]`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_greenOperator`);
+* any such $`Q` is a classical pseudodifferential operator of order $`-m`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator)}`mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`);
+* its principal symbol $`\sigma_{-m}(Q)(x, \xi)` is the inverse of $`\sigma_m(P)(x, \xi)` at every
+  nonzero covector
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.sectionClassicalPrincipalSymbol_comp_eq_id_and_comp_eq_id_of_toLp_eq_greenOperator)}`sectionClassicalPrincipalSymbol_comp_eq_id_and_comp_eq_id_of_toLp_eq_greenOperator`,
+  in the same namespace).
 
-For instance, on the circle the Green operator of `-∂²` multiplies the mode `e^{ikx}` by `1 / k²`
-for `k ≠ 0` and kills the constants; it is a classical operator of order `-2` with principal symbol
-`1 / ξ²`.
+For instance, on the circle the Green operator of $`-\partial^2` multiplies the mode $`e^{ikx}` by
+$`1 / k^2` for $`k \ne 0` and kills the constants; it is a classical operator of order $`-2` with
+principal symbol $`1 / \xi^2`.
 
-The same holds on smooth sections alone, with no `L²` realization and no sign condition on `m`.
-If `P` is formally self-adjoint for `μ` and the metric, then `Γ(E) = P Γ(E) ⊕ ker P`
-(`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`), and the **group inverse** `P^#`
-(`LinearMap.groupInverse`) vanishes on `ker P` and satisfies `P P^# = P^# P = 1 - Π`, where `Π`
-is the projection onto `ker P` along `P Γ(E)`. Then:
+The same holds on smooth sections alone, with no $`L^2` realization and no sign condition on $`m`.
+If $`P` is formally self-adjoint for $`\mu` and the metric, then
+$`\Gamma(E) = P \Gamma(E) \oplus \ker P`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Cokernel")}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`),
+and the *group inverse* $`P^\#` ({name}`LinearMap.groupInverse`) vanishes on $`\ker P` and satisfies
+$`P P^\# = P^\# P = 1 - \Pi`, where $`\Pi` is the projection onto $`\ker P` along $`P \Gamma(E)`.
+Then:
 
-* `Π` is the `L²`-orthogonal projection onto the finite-dimensional space `ker P` of smooth
-  sections, so it has a smooth kernel and order `-∞`
-  (`TauCeti.IsSectionClassicalElliptic.projection_mem_sectionSmoothingPseudodifferentialOperators`);
-* `P^# + Π` is a left inverse of the elliptic operator `P + Π`
-  (`LinearMap.groupInverse_add_projection_comp_add_projection`), so `P^#` is a classical
-  pseudodifferential operator of order `-m`
-  (`groupInverse_mem_sectionClassicalPseudodifferentialOperators`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`) with principal symbol `σ_m(P)⁻¹`
-  (`sectionClassicalPrincipalSymbol_groupInverse_comp_eq_id_and_comp_eq_id`, in the same
-  namespace).
+* $`\Pi` is the $`L^2`-orthogonal projection onto the finite-dimensional space $`\ker P` of smooth
+  sections, so it has a smooth kernel and order $`-\infty`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.projection_mem_sectionSmoothingPseudodifferentialOperators`);
+* $`P^\# + \Pi` is a left inverse of the elliptic operator $`P + \Pi`
+  ({name}`LinearMap.groupInverse_add_projection_comp_add_projection`), so $`P^\#` is a classical
+  pseudodifferential operator of order $`-m`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.groupInverse_mem_sectionClassicalPseudodifferentialOperators)}`groupInverse_mem_sectionClassicalPseudodifferentialOperators`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`) with principal symbol
+  $`\sigma_m(P)^{-1}`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.sectionClassicalPrincipalSymbol_groupInverse_comp_eq_id_and_comp_eq_id)}`sectionClassicalPrincipalSymbol_groupInverse_comp_eq_id_and_comp_eq_id`,
+  in the same namespace).
 
-For the Laplacian of an elliptic complex, `P^#` is the Green operator of the complex on smooth
-sections and `Π` the harmonic projection.
+For the Laplacian of an elliptic complex, $`P^\#` is the Green operator of the complex on smooth
+sections and $`\Pi` the harmonic projection.
 
 ## The argument
 
-The kernel of `A` is a finite-dimensional space of smooth sections
-(`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_eq_map`), so `Π` is given
-on smooth sections by the operator `Π' s = ∑ₖ ⟪uₖ, s⟫ uₖ` for an orthonormal basis `uₖ` of the
-kernel, which has a smooth kernel and so order `-∞`
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_starProjection`). From
-`G A = 1 - Π`, `G Π = 0`, `Π A = 0` and `Π² = Π`,
+The kernel of $`A` is a finite-dimensional space of smooth sections
+({name}`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_eq_map`), so $`\Pi` is
+given on smooth sections by the operator $`\Pi' s = \sum_k \langle u_k, s \rangle u_k` for an
+orthonormal basis $`u_k` of the kernel, which has a smooth kernel and so order $`-\infty`
+({name}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_starProjection`).
+From $`G A = 1 - \Pi`, $`G \Pi = 0`, $`\Pi A = 0` and $`\Pi^2 = \Pi`,
 
-`(Q + Π') (P + Π') = (1 - Π') + 0 + 0 + Π' = 1`
+$`(Q + \Pi') (P + \Pi') = (1 - \Pi') + 0 + 0 + \Pi' = 1`
 
-on smooth sections. Since `Π'` has order `-∞`, `P + Π'` is again elliptic of order `m`, so its left
-inverse `Q + Π'` is classical of order `-m` with the inverse principal symbol
-(`mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id` in the namespace
-`TauCeti.IsSectionClassicalElliptic`), and so is `Q = (Q + Π') - Π'`. That `G` gains `m` orders
-(`TauCeti.IsSectionClassicalElliptic.greenOperator_sectionChartSobolevRealization_mem_range_iff`)
-shows that `G [u]` lies in every Sobolev space, hence is smooth, for smooth `u`.
+on smooth sections. Since $`\Pi'` has order $`-\infty`, $`P + \Pi'` is again elliptic of order $`m`,
+so its left inverse $`Q + \Pi'` is classical of order $`-m` with the inverse principal symbol
+({name (full := TauCeti.IsSectionClassicalElliptic.mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id)}`mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), and so is $`Q = (Q + \Pi') - \Pi'`.
+That $`G` gains $`m` orders
+({name}`TauCeti.IsSectionClassicalElliptic.greenOperator_sectionChartSobolevRealization_mem_range_iff`)
+shows that $`G [u]` lies in every Sobolev space, hence is smooth, for smooth $`u`.
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_greenOperator`: the Green operator preserves
-  smooth sections.
-* `mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator` and
-  `sectionClassicalPrincipalSymbol_comp_eq_id_and_comp_eq_id_of_toLp_eq_greenOperator`, in the
-  namespace `TauCeti.IsSectionClassicalElliptic`: on smooth sections, the Green operator is a
-  classical pseudodifferential operator of order `-m` with principal symbol `σ_m(P)⁻¹`.
-* `TauCeti.IsSectionClassicalElliptic.projection_mem_sectionSmoothingPseudodifferentialOperators`:
-  the projection onto the kernel of a formally self-adjoint elliptic operator has order `-∞`.
-* `TauCeti.IsSectionClassicalElliptic.groupInverse_mem_sectionClassicalPseudodifferentialOperators`
-  and `sectionClassicalPrincipalSymbol_groupInverse_comp_eq_id_and_comp_eq_id`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: its group inverse is classical of order `-m` with
-  principal symbol `σ_m(P)⁻¹`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_greenOperator`: the Green operator
+  preserves smooth sections.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator)}`mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator`
+  and
+  {forward (full := TauCeti.IsSectionClassicalElliptic.sectionClassicalPrincipalSymbol_comp_eq_id_and_comp_eq_id_of_toLp_eq_greenOperator)}`sectionClassicalPrincipalSymbol_comp_eq_id_and_comp_eq_id_of_toLp_eq_greenOperator`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: on smooth sections, the Green
+  operator is a classical pseudodifferential operator of order $`-m` with principal symbol
+  $`\sigma_m(P)^{-1}`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.projection_mem_sectionSmoothingPseudodifferentialOperators`:
+  the projection onto the kernel of a formally self-adjoint elliptic operator has order $`-\infty`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.groupInverse_mem_sectionClassicalPseudodifferentialOperators`
+  and
+  {forward (full := TauCeti.IsSectionClassicalElliptic.sectionClassicalPrincipalSymbol_groupInverse_comp_eq_id_and_comp_eq_id)}`sectionClassicalPrincipalSymbol_groupInverse_comp_eq_id_and_comp_eq_id`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: its group inverse is classical of
+  order $`-m` with principal symbol $`\sigma_m(P)^{-1}`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter I, §8 (the inverse of an elliptic operator on a compact manifold, modulo its kernel, is
   pseudodifferential).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §7
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §7
   (the Green operator of the Laplacian of an elliptic complex).
 -/
 
@@ -141,13 +153,15 @@ include hμ hE hP hPe hPP
 
 namespace IsSectionClassicalElliptic
 
-/-- **The harmonic projection has order `-∞`.** On a compact manifold with a finite measure `μ`
-having a smooth positive density, let `P : Γ(E) → Γ(E)` be an elliptic classical
-pseudodifferential operator of order `m`, formally self-adjoint for `μ` and a smooth Hermitian
-metric, so that `Γ(E) = P Γ(E) ⊕ ker P` (`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`).
-The projection `Π` onto `ker P` along `P Γ(E)` is an operator of order `-∞`: it is the
-`L²`-orthogonal projection onto the finite-dimensional space `ker P` of smooth sections, given by
-`Π s = ∑ₖ ⟪uₖ, s⟫ uₖ` for an orthonormal basis `uₖ` of `ker P`. -/
+/-- *The harmonic projection has order $`-\infty`.* On a compact manifold with a finite measure
+{lean}`μ` having a smooth positive density, let $`P : \Gamma(E) \to \Gamma(E)` be an elliptic
+classical pseudodifferential operator of order {lean}`m`, formally self-adjoint for {lean}`μ` and a
+smooth Hermitian metric, so that $`\Gamma(E) = P \Gamma(E) \oplus \ker P`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Cokernel")}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`).
+The projection $`\Pi` onto $`\ker P` along $`P \Gamma(E)` is an operator of order $`-\infty`: it is
+the $`L^2`-orthogonal projection onto the finite-dimensional space $`\ker P` of smooth sections,
+given by $`\Pi s = \sum_k \langle u_k, s \rangle u_k` for an orthonormal basis $`u_k` of $`\ker P`.
+-/
 theorem projection_mem_sectionSmoothingPseudodifferentialOperators :
     (LinearMap.ker P).projection (LinearMap.range P) h.symm ∈
       sectionSmoothingPseudodifferentialOperators := by
@@ -173,14 +187,15 @@ theorem projection_mem_sectionSmoothingPseudodifferentialOperators :
 
 variable [NeZero n]
 
-/-- **The group inverse of a self-adjoint elliptic operator is pseudodifferential.** On a compact
-manifold of positive dimension with a finite measure `μ` having a smooth positive density, let
-`P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m`, formally
-self-adjoint for `μ` and a smooth Hermitian metric, so that `Γ(E) = P Γ(E) ⊕ ker P`
-(`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`). Its group inverse `G = P^#`
-(`LinearMap.groupInverse`), which vanishes on `ker P` and satisfies `P G = G P = 1 - Π`, is a
-classical pseudodifferential operator of order `-m`. No condition on the sign of `m` and no
-`L²` realization of `P` is needed. -/
+/-- *The group inverse of a self-adjoint elliptic operator is pseudodifferential.* On a compact
+manifold of positive dimension with a finite measure {lean}`μ` having a smooth positive density, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, formally self-adjoint for {lean}`μ` and a smooth Hermitian metric, so that
+$`\Gamma(E) = P \Gamma(E) \oplus \ker P`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Cokernel")}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker`).
+Its group inverse $`G = P^\#` ({name}`LinearMap.groupInverse`), which vanishes on $`\ker P` and
+satisfies $`P G = G P = 1 - \Pi`, is a classical pseudodifferential operator of order $`-m`. No
+condition on the sign of {lean}`m` and no $`L^2` realization of {lean}`P` is needed. -/
 theorem groupInverse_mem_sectionClassicalPseudodifferentialOperators :
     P.groupInverse h ∈ sectionClassicalPseudodifferentialOperators (-m) := by
   have hp (r : ℝ) :=
@@ -191,10 +206,11 @@ theorem groupInverse_mem_sectionClassicalPseudodifferentialOperators :
     ).mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id (add_mem hP (hp m))
       (LinearMap.groupInverse_add_projection_comp_add_projection h)) (hp (-m))
 
-/-- **The principal symbol of the group inverse.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.groupInverse_mem_sectionClassicalPseudodifferentialOperators`,
-the principal symbol `σ_{-m}(G)(x, ξ) : E_x → E_x` of the group inverse `G = P^#` is the inverse of
-`σ_m(P)(x, ξ)` at every nonzero covector `ξ`: their composites in both orders are the identity. -/
+/-- *The principal symbol of the group inverse.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.groupInverse_mem_sectionClassicalPseudodifferentialOperators`,
+the principal symbol $`\sigma_{-m}(G)(x, \xi) : E_x \to E_x` of the group inverse $`G = P^\#` is the
+inverse of $`\sigma_m(P)(x, \xi)` at every nonzero covector {lean}`ξ`: their composites in both
+orders are the identity. -/
 theorem sectionClassicalPrincipalSymbol_groupInverse_comp_eq_id_and_comp_eq_id (x : M)
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
     sectionClassicalPrincipalSymbol (-m) (P.groupInverse h) x ξ ∘ₗ
@@ -235,11 +251,12 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
 
 namespace IsSectionClassicalElliptic
 
-/-- **The Green operator preserves smooth sections.** On a compact manifold, let
-`P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m ≥ 0` whose
-realization `A` in `L²(E, μ)` is self-adjoint with compact resolvent, and let `G` be its Green
-operator. There is a linear map `Q : Γ(E) → Γ(E)` with `[Q u] = G [u]` for every smooth
-section `u`; that is, `G` maps the class of a smooth section to the class of a smooth section. -/
+/-- *The Green operator preserves smooth sections.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent, and let
+$`G` be its Green operator. There is a linear map $`Q : \Gamma(E) \to \Gamma(E)` with
+$`[Q u] = G [u]` for every smooth section $`u`; that is, $`G` maps the class of a smooth section to
+the class of a smooth section. -/
 theorem exists_toLp_eq_greenOperator (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
     ∃ Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
@@ -264,9 +281,9 @@ theorem exists_toLp_eq_greenOperator (hP : P ∈ sectionClassicalPseudodifferent
   · exact ContMDiffSection.toLp_injective 2 μ (by simp [hQ])
   · exact ContMDiffSection.toLp_injective 2 μ (by simp [hQ])
 
-/-- If `Q` agrees with the Green operator on smooth sections, there is an operator `R` of order
-`-∞`, the projection onto the kernel, such that `P + R` is an elliptic classical operator of order
-`m` with left inverse `Q + R`. -/
+/-- If {lean}`Q` agrees with the Green operator on smooth sections, there is an operator $`R` of
+order $`-\infty`, the projection onto the kernel, such that $`P + R` is an elliptic classical
+operator of order {lean}`m` with left inverse $`Q + R`. -/
 private theorem exists_mem_sectionSmoothingPseudodifferentialOperators_add_comp_add_eq_id
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -310,13 +327,14 @@ private theorem exists_mem_sectionSmoothingPseudodifferentialOperators_add_comp_
 
 variable [NeZero n]
 
-/-- **The Green operator is pseudodifferential.** On a compact manifold of positive dimension, let
-`P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m ≥ 0` on a bundle
-with a smooth Hermitian metric, whose realization `A` in `L²(E, μ)` is self-adjoint with compact
-resolvent, and let `G` be its Green operator, which inverts `A` on the orthogonal complement of its
-kernel and vanishes on the kernel. If `Q : Γ(E) → Γ(E)` agrees with `G` on smooth sections,
-`[Q u] = G [u]`, then `Q` is a classical pseudodifferential operator of order `-m`. Such a `Q`
-exists by `TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_greenOperator`. -/
+/-- *The Green operator is pseudodifferential.* On a compact manifold of positive dimension, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0` on a bundle with a smooth Hermitian metric, whose realization $`A` in $`L^2(E, \mu)` is
+self-adjoint with compact resolvent, and let $`G` be its Green operator, which inverts $`A` on the
+orthogonal complement of its kernel and vanishes on the kernel. If $`Q : \Gamma(E) \to \Gamma(E)`
+agrees with $`G` on smooth sections, $`[Q u] = G [u]`, then {lean}`Q` is a classical
+pseudodifferential operator of order $`-m`. Such a {lean}`Q` exists by
+{name}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_greenOperator`. -/
 theorem mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -332,11 +350,11 @@ theorem mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator
   simpa using sub_mem (hPRe.mem_sectionClassicalPseudodifferentialOperators_of_comp_eq_id hPR hQR)
     (hR _)
 
-/-- **The principal symbol of the Green operator.** Under the hypotheses of
-`mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator`, in the same namespace,
-the principal symbol `σ_{-m}(Q)(x, ξ) : E_x → E_x` of the Green operator `Q` on smooth sections is
-the inverse of `σ_m(P)(x, ξ)` at every nonzero covector `ξ`: their composites in both orders are the
-identity. -/
+/-- *The principal symbol of the Green operator.* Under the hypotheses of
+{name}`mem_sectionClassicalPseudodifferentialOperators_of_toLp_eq_greenOperator`, in the same
+namespace, the principal symbol $`\sigma_{-m}(Q)(x, \xi) : E_x \to E_x` of the Green operator
+{lean}`Q` on smooth sections is the inverse of $`\sigma_m(P)(x, \xi)` at every nonzero covector
+{lean}`ξ`: their composites in both orders are the identity. -/
 theorem sectionClassicalPrincipalSymbol_comp_eq_id_and_comp_eq_id_of_toLp_eq_greenOperator
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)

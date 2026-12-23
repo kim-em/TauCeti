@@ -7,53 +7,60 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic
 public import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth Hodge theory of a complexified real elliptic complex
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `V₀`, `V₁`, `V₂` smooth real vector bundles of finite rank over `M` with smooth
-Riemannian metrics `g₀`, `g₁`, `g₂`. Consider real operators on smooth sections
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`V_0`, $`V_1`, $`V_2` smooth real vector bundles of finite rank over
+$`M` with smooth Riemannian metrics $`g_0`, $`g_1`, $`g_2`. Consider real operators on smooth
+sections
 
-`Γ(V₀) --P--> Γ(V₁) --Q--> Γ(V₂)`
+$`\Gamma(V_0) --P-\to \Gamma(V_1) --Q-\to \Gamma(V_2)`
 
-with formal adjoints `P'` and `Q'` for `μ` and these metrics, in the sense of
-`LinearMap.IsFormalAdjoint` for the copies `TauCeti.WithFiberMetric` of the bundles carrying the
-metrics. The de Rham complex with the exterior derivative and the codifferential of a Riemannian
-metric is the model example.
+with formal adjoints $`P'` and $`Q'` for $`\mu` and these metrics, in the sense of
+{name}`LinearMap.IsFormalAdjoint` for the copies {name}`TauCeti.WithFiberMetric` of the bundles
+carrying the metrics. The de Rham complex with the exterior derivative and the codifferential of a
+Riemannian metric is the model example.
 
 The analytic Hodge theory of elliptic complexes
-(`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic`) is stated
-for operators between complex bundles with Hermitian metrics. This file applies it to the
-complexifications `P_ℂ`, `P'_ℂ`, `Q_ℂ`, `Q'_ℂ` (`ContMDiffSection.complexifyLinearMap`) acting
-on the sections of the complexified bundles `ℂ ⊗ Vᵢ`, with the Hermitian metrics of the
-complexifications of the `gᵢ`
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`). For these, formal
+({module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic`) is
+stated for operators between complex bundles with Hermitian metrics. This file applies it to the
+complexifications $`P_{\mathbb{C}}`, $`P'_{\mathbb{C}}`, $`Q_{\mathbb{C}}`, $`Q'_{\mathbb{C}}`
+({name}`ContMDiffSection.complexifyLinearMap`) acting on the sections of the complexified bundles
+$`\mathbb{C} \otimes V_i`, with the Hermitian metrics of the complexifications of the $`g_i`
+({name}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`). For these, formal
 adjunction of the real operators is the Hermitian adjoint identity of their complexifications
-(`LinearMap.isFormalAdjoint_iff_forall_integral_inner_complexifyLinearMap_eq`), and the real parts
-of the Hermitian metrics form smooth Riemannian metrics. So if the complexified operators are
-classical pseudodifferential operators of a common order `m > 0` and the Laplacian
-`P_ℂ P'_ℂ + Q'_ℂ Q_ℂ` is elliptic of order `2 m`, then:
+({name}`LinearMap.isFormalAdjoint_iff_forall_integral_inner_complexifyLinearMap_eq`), and the real
+parts of the Hermitian metrics form smooth Riemannian metrics. So if the complexified operators are
+classical pseudodifferential operators of a common order $`m > 0` and the Laplacian
+$`P_{\mathbb{C}} P'_{\mathbb{C}} + Q'_{\mathbb{C}} Q_{\mathbb{C}}` is elliptic of order $`2 m`,
+then:
 
-* every smooth section `f` of `ℂ ⊗ V₁` is `(P_ℂ P'_ℂ + Q'_ℂ Q_ℂ) w + h` for smooth sections `w` and
-  `h` with `P'_ℂ h = 0` and `Q_ℂ h = 0`
-  (`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker_of_isFormalAdjoint`);
-* the smooth harmonic sections, killed by `P'_ℂ` and `Q_ℂ`, form a finite-dimensional space
-  (`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker_of_isFormalAdjoint`);
-* if `Q ∘ P = 0`, every smooth section killed by `Q_ℂ` is the sum of an element of the range of
-  `P_ℂ` and a smooth harmonic section
-  (`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker_of_isFormalAdjoint`), and the
-  cohomology `ker Q_ℂ ⧸ range P_ℂ` of the complexified complex of smooth sections is finite
-  dimensional
-  (`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range_of_isFormalAdjoint`),
+* every smooth section $`f` of $`\mathbb{C} \otimes V_1` is
+  $`(P_{\mathbb{C}} P'_{\mathbb{C}} + Q'_{\mathbb{C}} Q_{\mathbb{C}}) w + h` for smooth sections
+  $`w` and $`h` with $`P'_{\mathbb{C}} h = 0` and $`Q_{\mathbb{C}} h = 0`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker_of_isFormalAdjoint`);
+* the smooth harmonic sections, killed by $`P'_{\mathbb{C}}` and $`Q_{\mathbb{C}}`, form a
+  finite-dimensional space
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker_of_isFormalAdjoint`);
+* if $`Q \circ P = 0`, every smooth section killed by $`Q_{\mathbb{C}}` is the sum of an element of
+  the range of $`P_{\mathbb{C}}` and a smooth harmonic section
+  ({forward}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker_of_isFormalAdjoint`),
+  and the cohomology $`\ker Q_{\mathbb{C}} / \operatorname{range} P_{\mathbb{C}}` of the
+  complexified complex of smooth sections is finite dimensional
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range_of_isFormalAdjoint`),
   of the dimension of the space of smooth harmonic sections
-  (`TauCeti.IsSectionClassicalElliptic.finrank_ker_quotient_range_of_isFormalAdjoint`).
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_quotient_range_of_isFormalAdjoint`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes, their Laplacians and finite cohomology).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §5 (Hodge theory of elliptic complexes).
 -/
 
@@ -99,10 +106,10 @@ local notation "I₀" => 𝓘(ℝ, CoordinateSpace n)
 
 include hμ in
 /-- All conclusions of the smooth Hodge theory
-(`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic`) for the
-complexified operators, with the Hermitian metrics of the complexified bundles. The work is to
-install these metrics on the fibres `ℂ ⊗ Vᵢ` with the real structure that the smooth Hodge theory
-reads off them, by restricting the complex scalars. -/
+({module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic`) for
+the complexified operators, with the Hermitian metrics of the complexified bundles. The work is to
+install these metrics on the fibres $`\mathbb{C} \otimes V_i` with the real structure that the
+smooth Hodge theory reads off them, by restricting the complex scalars. -/
 private theorem IsSectionClassicalElliptic.hodge_of_isFormalAdjoint
     (hΔ : IsSectionClassicalElliptic (2 * m)
       (complexifyLinearMap P ∘ₗ complexifyLinearMap P' +
@@ -196,13 +203,15 @@ private theorem IsSectionClassicalElliptic.hodge_of_isFormalAdjoint
     hΔ.finrank_ker_quotient_range hμ hF hP hP' hQ hQ' hPP'ℂ hQQ'ℂ hQPℂ hm⟩
 
 include hμ in
-/-- **The smooth Hodge decomposition of a complexified elliptic complex.** Let `P' : Γ(V₁) → Γ(V₀)`
-and `Q' : Γ(V₂) → Γ(V₁)` be formal adjoints of the real operators `P : Γ(V₀) → Γ(V₁)` and
-`Q : Γ(V₁) → Γ(V₂)` for `μ` and smooth Riemannian metrics `g₀`, `g₁`, `g₂`. If their
-complexifications are classical pseudodifferential operators of order `m > 0` and the Laplacian
-`P_ℂ P'_ℂ + Q'_ℂ Q_ℂ` is elliptic of order `2 m`, then every smooth section `f` of `ℂ ⊗ V₁` is
-`(P_ℂ P'_ℂ + Q'_ℂ Q_ℂ) w + h` for smooth sections `w` and `h` of `ℂ ⊗ V₁` with `P'_ℂ h = 0` and
-`Q_ℂ h = 0`. -/
+/-- *The smooth Hodge decomposition of a complexified elliptic complex.* Let
+$`P' : \Gamma(V_1) \to \Gamma(V_0)` and $`Q' : \Gamma(V_2) \to \Gamma(V_1)` be formal adjoints of
+the real operators $`P : \Gamma(V_0) \to \Gamma(V_1)` and $`Q : \Gamma(V_1) \to \Gamma(V_2)` for
+{lean}`μ` and smooth Riemannian metrics {lean}`g₀`, {lean}`g₁`, {lean}`g₂`. If their
+complexifications are classical pseudodifferential operators of order $`m > 0` and the Laplacian
+$`P_{\mathbb{C}} P'_{\mathbb{C}} + Q'_{\mathbb{C}} Q_{\mathbb{C}}` is elliptic of order $`2 m`, then
+every smooth section {lean}`f` of $`\mathbb{C} \otimes V_1` is
+$`(P_{\mathbb{C}} P'_{\mathbb{C}} + Q'_{\mathbb{C}} Q_{\mathbb{C}}) w + h` for smooth sections $`w`
+and $`h` of $`\mathbb{C} \otimes V_1` with $`P'_{\mathbb{C}} h = 0` and $`Q_{\mathbb{C}} h = 0`. -/
 theorem IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker_of_isFormalAdjoint
     (hΔ : IsSectionClassicalElliptic (2 * m)
       (complexifyLinearMap P ∘ₗ complexifyLinearMap P' +
@@ -234,11 +243,11 @@ theorem IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker_of_isFormalAdjoint
   (hΔ.hodge_of_isFormalAdjoint hμ hP hP' hQ hQ' hPP' hQQ' hm).1 f
 
 include hμ in
-/-- **The smooth harmonic sections of a complexified elliptic complex form a finite-dimensional
-space.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker_of_isFormalAdjoint`, the smooth
-sections `h` of `ℂ ⊗ V₁` with `P'_ℂ h = 0` and `Q_ℂ h = 0` form a finite-dimensional complex
-vector space. -/
+/-- *The smooth harmonic sections of a complexified elliptic complex form a finite-dimensional
+space.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker_of_isFormalAdjoint`, the smooth
+sections $`h` of $`\mathbb{C} \otimes V_1` with $`P'_{\mathbb{C}} h = 0` and $`Q_{\mathbb{C}} h = 0`
+form a finite-dimensional complex vector space. -/
 theorem IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker_of_isFormalAdjoint
     (hΔ : IsSectionClassicalElliptic (2 * m)
       (complexifyLinearMap P ∘ₗ complexifyLinearMap P' +
@@ -269,11 +278,12 @@ theorem IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker_of_isFormalAdjo
   (hΔ.hodge_of_isFormalAdjoint hμ hP hP' hQ hQ' hPP' hQQ' hm).2.1
 
 include hμ in
-/-- **Closed sections of a complexified elliptic complex are exact up to harmonic sections.**
-Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker_of_isFormalAdjoint`, if moreover
-`Q ∘ P = 0`, every smooth section of `ℂ ⊗ V₁` killed by `Q_ℂ` is the sum of an element
-of the range of `P_ℂ` and a smooth harmonic section, killed by `P'_ℂ` and `Q_ℂ`. -/
+/-- *Closed sections of a complexified elliptic complex are exact up to harmonic sections.* Under
+the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker_of_isFormalAdjoint`, if
+moreover $`Q \circ P = 0`, every smooth section of $`\mathbb{C} \otimes V_1` killed by
+$`Q_{\mathbb{C}}` is the sum of an element of the range of $`P_{\mathbb{C}}` and a smooth harmonic
+section, killed by $`P'_{\mathbb{C}}` and $`Q_{\mathbb{C}}`. -/
 theorem IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker_of_isFormalAdjoint
     (hΔ : IsSectionClassicalElliptic (2 * m)
       (complexifyLinearMap P ∘ₗ complexifyLinearMap P' +
@@ -304,10 +314,10 @@ theorem IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker_of_isFormalAdjoi
   ((hΔ.hodge_of_isFormalAdjoint hμ hP hP' hQ hQ' hPP' hQQ' hm).2.2 hQP).1
 
 include hμ in
-/-- **The cohomology of a complexified elliptic complex is finite dimensional.** Under the
-hypotheses of `TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker_of_isFormalAdjoint`,
-the cohomology `ker Q_ℂ ⧸ range P_ℂ` of the complexified complex of smooth sections at `ℂ ⊗ V₁` is
-finite dimensional. -/
+/-- *The cohomology of a complexified elliptic complex is finite dimensional.* Under the hypotheses
+of {name}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker_of_isFormalAdjoint`, the
+cohomology $`\ker Q_{\mathbb{C}} / \operatorname{range} P_{\mathbb{C}}` of the complexified complex
+of smooth sections at $`\mathbb{C} \otimes V_1` is finite dimensional. -/
 theorem IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range_of_isFormalAdjoint
     (hΔ : IsSectionClassicalElliptic (2 * m)
       (complexifyLinearMap P ∘ₗ complexifyLinearMap P' +
@@ -340,13 +350,13 @@ theorem IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range_of_isFor
 
 
 include hμ in
-/-- **The cohomology of a complexified elliptic complex has the dimension of the harmonic
-sections.**
+/-- *The cohomology of a complexified elliptic complex has the dimension of the harmonic sections.*
 Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker_of_isFormalAdjoint`, the
-cohomology `ker Q_ℂ ⧸ range P_ℂ` of the complexified complex of smooth sections at `ℂ ⊗ V₁` has the
-dimension of the space of smooth harmonic sections, killed by `P'_ℂ` and `Q_ℂ`, which is finite
-(`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker_of_isFormalAdjoint`). -/
+{name}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker_of_isFormalAdjoint`, the
+cohomology $`\ker Q_{\mathbb{C}} / \operatorname{range} P_{\mathbb{C}}` of the complexified complex
+of smooth sections at $`\mathbb{C} \otimes V_1` has the dimension of the space of smooth harmonic
+sections, killed by $`P'_{\mathbb{C}}` and $`Q_{\mathbb{C}}`, which is finite
+({name}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker_of_isFormalAdjoint`). -/
 theorem IsSectionClassicalElliptic.finrank_ker_quotient_range_of_isFormalAdjoint
     (hΔ : IsSectionClassicalElliptic (2 * m)
       (complexifyLinearMap P ∘ₗ complexifyLinearMap P' +

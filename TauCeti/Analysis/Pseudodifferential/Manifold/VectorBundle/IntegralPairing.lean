@@ -9,32 +9,36 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.LocallyF
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral pairings with properly supported operators between bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` with a measure `μ`, and let `E`, `F`, `E'` and `F'` be
-smooth complex vector bundles over `M`, with fibrewise biadditive pairings `βE x : E x × E' x → G`
-and `β x : F x × F' x → G` into a real normed space `G`. Transposes (complex-bilinear pairings) and
-formal adjoints (real inner products) of operators `P : Γ(E) → Γ(F)` are operators
-`Q : Γ(F') → Γ(E')` with
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` with a measure $`\mu`, and let $`E`, $`F`, $`E'`
+and $`F'` be smooth complex vector bundles over $`M`, with fibrewise biadditive pairings
+$`\beta_E x : E x \times E' x \to G` and $`\beta x : F x \times F' x \to G` into a real normed space
+$`G`. Transposes (complex-bilinear pairings) and formal adjoints (real inner products) of operators
+$`P : \Gamma(E) \to \Gamma(F)` are operators $`Q : \Gamma(F') \to \Gamma(E')` with
 
-`∫ β (P u) v dμ = ∫ βE u (Q v) dμ`
+$`\int \beta(P(u), v)\, d\mu = \int \beta_E(u, Q(v))\, d\mu`
 
-for compactly supported sections `u` and `v`. This file collects the parts of their theory that
+for compactly supported sections $`u` and $`v`. This file collects the parts of their theory that
 only use the additivity of the pairings, so that both are built from the same lemmas. A bilinear
-pairing `β x` enters them as the biadditive map
-`LinearMap.toAddMonoidHom'.comp (β x).toAddMonoidHom`, which applies as `β x` by definition, so
-facts stated with `β x` are passed to them as they are.
+pairing $`\beta x` enters them as the biadditive map obtained by composing
+{name}`LinearMap.toAddMonoidHom'` with the {name}`LinearMap.toAddMonoidHom` of $`\beta x`, which
+applies as $`\beta x` by definition, so facts stated with $`\beta x` are passed to them as they are.
 
 ## Main results
 
-* `TauCeti.integral_eq_of_forall_isCompact_integral_eq`: for properly supported `P` and `Q`, the
-  identity on compactly supported `u` and `v` already gives it for all `u`.
-* `TauCeti.exists_isSectionProperlySupported_forall_isCompact_integral_eq_of_partition`: given a
-  locally finite partition of unity `gᵢ` with compact supports, if every nonzero piece
-  `u ↦ gᵢ P (gⱼ u)` of a properly supported `P` has such a `Q` with outputs in `supp gⱼ`, only
-  depending on `gᵢ v`, then their locally finite sum is a properly supported `Q` for `P`.
+* {forward}`TauCeti.integral_eq_of_forall_isCompact_integral_eq`: for properly supported $`P` and
+  $`Q`, the identity on compactly supported $`u` and $`v` already gives it for all $`u`.
+* {forward}`TauCeti.exists_isSectionProperlySupported_forall_isCompact_integral_eq_of_partition`:
+  given a locally finite partition of unity $`g_i` with compact supports, if every nonzero piece
+  $`u \mapsto g_i P(g_j u)` of a properly supported $`P` has such a $`Q` with outputs in
+  $`\operatorname{supp}(g_j)`, only depending on $`g_i v`, then their locally finite sum is a
+  properly supported $`Q` for $`P`.
 -/
 
 public section
@@ -67,10 +71,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {β : ∀ x, F x →+ F' x →+ G} {βE : ∀ x, E x →+ E' x →+ G} [MeasurableSpace M] {μ : Measure M}
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
 
-/-- **Pairings with properly supported operators.** If `P : Γ(E) → Γ(F)` and `Q : Γ(F') → Γ(E')`
-are properly supported and `∫ β (P u) v dμ = ∫ βE u (Q v) dμ` for all compactly supported smooth
-sections `u` and `v`, then the identity holds for every smooth section `u` and every compactly
-supported `v`. -/
+/-- *Pairings with properly supported operators.* If $`P : \Gamma(E) \to \Gamma(F)` and
+$`Q : \Gamma(F') \to \Gamma(E')` are properly supported and
+$`\int \beta(P(u), v)\, d\mu = \int \beta_E(u, Q(v))\, d\mu` for all compactly supported smooth
+sections {lean}`u` and {lean}`v`, then the identity holds for every smooth section {lean}`u` and
+every compactly supported {lean}`v`. -/
 theorem integral_eq_of_forall_isCompact_integral_eq [T2Space M]
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯}
@@ -109,9 +114,11 @@ theorem integral_eq_of_forall_isCompact_integral_eq [T2Space M]
     hv
 
 omit [∀ x, Module ℝ (F' x)] [∀ x, Module ℂ (F' x)] [VectorBundle ℝ W' F'] [VectorBundle ℂ W' F'] in
-/-- **Splitting a pairing along a partition of unity.** If the functions `gᵢ` add up to `1` and the
-compactly supported sections `u`, `v` are met only by the supports of the `gⱼ` with `j ∈ Fᵤ` and of
-the `gᵢ` with `i ∈ Fᵥ`, then `∫ β (P u) v dμ = ∑_{i ∈ Fᵥ} ∑_{j ∈ Fᵤ} ∫ β (gᵢ P (gⱼ u)) v dμ`. -/
+/-- *Splitting a pairing along a partition of unity.* If the functions $`g_i` add up to $`1` and the
+compactly supported sections {lean}`u`, {lean}`v` are met only by the supports of the $`g_j` with
+$`j \in F_u` and of the $`g_i` with $`i \in F_v`, then
+$`\int \beta(P(u), v)\, d\mu = \sum_{i \in F_v} \sum_{j \in F_u} \int \beta(g_i P(g_j u), v)\, d\mu`.
+-/
 private theorem integral_eq_sum_sum_smul_comp_comp_smul
     (hβμ : ∀ (w : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯)
       (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯), IsCompact v.tsupport →
@@ -148,10 +155,11 @@ private theorem integral_eq_sum_sum_smul_comp_comp_smul
   simp only [ContMDiffSection.coe_sum, Finset.sum_apply, map_sum, AddMonoidHom.finsetSum_apply]
   rw [integral_finsetSum _ fun j _ ↦ hβμ _ v hv]
 
-/-- **Assembling from pieces.** Let `gᵢ` add up to `1`, with supports in sets `Bᵢ` forming a
-locally finite family, and let `Q'ᵢⱼ` satisfy `∫ β (gᵢ P (gⱼ u)) v dμ = ∫ βE u (Q'ᵢⱼ v) dμ` on
-compactly supported sections, with outputs in `Bⱼ` and only seeing their inputs on `Bᵢ`. Then the
-locally finite sum of the `Q'ᵢⱼ` satisfies the identity for `P` on compactly supported sections. -/
+/-- *Assembling from pieces.* Let $`g_i` add up to $`1`, with supports in sets $`B_i` forming a
+locally finite family, and let $`Q'_{ij}` satisfy
+$`\int \beta(g_i P(g_j u), v)\, d\mu = \int \beta_E(u, Q'_{ij}(v))\, d\mu` on compactly supported
+sections, with outputs in $`B_j` and only seeing their inputs on $`B_i`. Then the locally finite sum
+of the $`Q'_{ij}` satisfies the identity for {lean}`P` on compactly supported sections. -/
 private theorem integral_eq_integral_locallyFiniteSum
     (hβμ : ∀ (w : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯)
       (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯), IsCompact v.tsupport →
@@ -197,14 +205,15 @@ private theorem integral_eq_integral_locallyFiniteSum
     (fun i x hx hgx ↦ hmem hv (hgB i (subset_tsupport _ hgx)) hx)]
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ hadj i j u v hu hv
 
-/-- **Assembling from a partition of unity.** Let `gᵢ` add up to `1`, with supports in compact sets
-`Bᵢ` forming a locally finite family. If every nonzero piece `u ↦ gᵢ P (gⱼ u)` of a properly
-supported operator `P` has an operator `Q'ᵢⱼ` with `∫ β (gᵢ P (gⱼ u)) v dμ = ∫ βE u (Q'ᵢⱼ v) dμ` on
-compactly supported sections, with outputs in `supp gⱼ` and only depending on `gᵢ v`, then `P` has
-a properly supported `Q` with `∫ β (P u) v dμ = ∫ βE u (Q v) dμ` on compactly supported sections:
-the locally finite sum of the `Q'ᵢⱼ`, taking `Q'ᵢⱼ = 0` for the zero pieces. For complex-bilinear
-pairings this assembles transposes, and for real inner products formal adjoints, from those of the
-pieces. -/
+/-- *Assembling from a partition of unity.* Let $`g_i` add up to $`1`, with supports in compact sets
+$`B_i` forming a locally finite family. If every nonzero piece $`u \mapsto g_i P(g_j u)` of a
+properly supported operator {lean}`P` has an operator $`Q'_{ij}` with
+$`\int \beta(g_i P(g_j u), v)\, d\mu = \int \beta_E(u, Q'_{ij}(v))\, d\mu` on compactly supported
+sections, with outputs in $`\operatorname{supp}(g_j)` and only depending on $`g_i v`, then {lean}`P`
+has a properly supported $`Q` with $`\int \beta(P(u), v)\, d\mu = \int \beta_E(u, Q(v))\, d\mu` on
+compactly supported sections: the locally finite sum of the $`Q'_{ij}`, taking $`Q'_{ij} = 0` for
+the zero pieces. For complex-bilinear pairings this assembles transposes, and for real inner
+products formal adjoints, from those of the pieces. -/
 theorem exists_isSectionProperlySupported_forall_isCompact_integral_eq_of_partition [T2Space M]
     (hβμ : ∀ (w : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯)
       (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W', F'⟯), IsCompact v.tsupport →

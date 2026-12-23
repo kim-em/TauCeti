@@ -9,63 +9,69 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.Lp
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Basic
 public import TauCeti.MeasureTheory.Function.LpSection.Dense
 import Mathlib.Analysis.Normed.Operator.Extend
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `Lᵖ` boundedness of pseudodifferential operators of order at most `0` between vector bundles
+# $`L^p` boundedness of pseudodifferential operators of order at most $`0` between vector bundles
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a measure on `M`, finite on compact sets, with a
-smooth positive density (`TauCeti.HasSmoothPositiveDensity`), and `E`, `F` smooth complex vector
-bundles of finite rank over `M` whose fibres carry norms varying continuously
-(`TauCeti.ContinuousFiberNorm`). This file shows that every classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m ≤ 0` (`TauCeti.sectionClassicalPseudodifferentialOperators`) is
-bounded for the `Lᵖ` norms of sections, `‖u‖_{Lᵖ(E, μ)} = ‖x ↦ ‖u x‖‖_{Lᵖ(μ)}`, for every
-`1 < p < ∞`: there is a constant `C` with
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a measure on $`M`, finite on
+compact sets, with a smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), and $`E`,
+$`F` smooth complex vector bundles of finite rank over $`M` whose fibres carry norms varying
+continuously ({name}`TauCeti.ContinuousFiberNorm`). This file shows that every classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m \le 0`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) is bounded for the $`L^p` norms of
+sections, $`\|u\|_{L^p(E, \mu)} = \|x \mapsto \|u x\|\|_{L^p(\mu)}`, for every $`1 < p < \infty`:
+there is a constant $`C` with
 
-`‖P u‖_{Lᵖ(F, μ)} ≤ C ‖u‖_{Lᵖ(E, μ)}`
+$`\|P u\|_{L^p(F, \mu)} \le C \|u\|_{L^p(E, \mu)}`
 
-for every smooth section `u` of `E`
-(`TauCeti.exists_eLpNorm_le_of_mem_sectionClassicalPseudodifferentialOperators`). This is the bundle
-form of `TauCeti.exists_eLpNorm_le_of_mem_classicalPseudodifferentialOperators`, for operators on
-functions.
+for every smooth section $`u` of $`E`
+({forward}`TauCeti.exists_eLpNorm_le_of_mem_sectionClassicalPseudodifferentialOperators`). This is
+the bundle form of {name}`TauCeti.exists_eLpNorm_le_of_mem_classicalPseudodifferentialOperators`,
+for operators on functions.
 
-Since the smooth sections are dense in `Lᵖ(E, μ)` for `p < ∞`
-(`ContMDiffSection.denseRange_toLp`), `P` then extends by continuity to a bounded operator
-`Lᵖ(E, μ) → Lᵖ(F, μ)` (`TauCeti.sectionLpExtension`) when the fibres of `F` carry Hermitian inner
-products, which make `Lᵖ(F, μ)` complete. It agrees with `P` on smooth sections
-(`TauCeti.sectionLpExtension_toLp`), and it is the only continuous linear map doing so
-(`TauCeti.eq_sectionLpExtension`).
+Since the smooth sections are dense in $`L^p(E, \mu)` for $`p < \infty`
+({name}`ContMDiffSection.denseRange_toLp`), $`P` then extends by continuity to a bounded operator
+$`L^p(E, \mu) \to L^p(F, \mu)` ({forward}`TauCeti.sectionLpExtension`) when the fibres of $`F` carry
+Hermitian inner products, which make $`L^p(F, \mu)` complete. It agrees with $`P` on smooth sections
+({forward}`TauCeti.sectionLpExtension_toLp`), and it is the only continuous linear map doing so
+({forward}`TauCeti.eq_sectionLpExtension`).
 
 ## The argument
 
-The estimate reduces to the scalar one through the matrix entries of `P`
-(`TauCeti.sectionEntry`), which are classical pseudodifferential operators of order `m` on the
-complex-valued functions. Over the compact manifold, finitely many cut-off frames expand every
-smooth section of `E` and of `F`
-(`IsCompact.exists_sum_sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply`): with trivializations
-`tᵢ`, functions `ρᵢ`, `ψᵢ` supported in their base sets and a basis `(b_k)` of the model fibre,
-`u = ∑ᵢ ∑ₖ fᵢₖ · ψᵢ tᵢ⁻¹ b_k` for the cut-off frame coefficients `fᵢₖ = ρᵢ b_k*(tᵢ u)`, and likewise
-`P u = ∑ⱼ ∑ₗ ρ'ⱼ c_l*(t'ⱼ (P u)) · ψ'ⱼ t'ⱼ⁻¹ c_l` for `F`. By linearity, the coefficient
-`ρ'ⱼ c_l*(t'ⱼ (P u))` is the sum over `i` and `k` of the entries of `P` applied to the `fᵢₖ`. The
-frame sections `ψ'ⱼ t'ⱼ⁻¹ c_l` have bounded fibre norm on the compact manifold, so pointwise
-`‖P u x‖` is at most a constant times the sum of the moduli of these entries at `x`. Each entry is
-bounded on `Lᵖ(μ)`, and the `Lᵖ(μ)` norm of the coefficient `fᵢₖ` is bounded by a constant times
-that of `x ↦ ‖u x‖`, since over the compact support of `ρᵢ`, inside the base set of `tᵢ`, the fibre
-norms and the norm of the model fibre are uniformly comparable
-(`Bundle.Trivialization.exists_eLpNorm_cutoffFrameCoeff_le`).
+The estimate reduces to the scalar one through the matrix entries of $`P`
+({name}`TauCeti.sectionEntry`), which are classical pseudodifferential operators of order $`m` on
+the complex-valued functions. Over the compact manifold, finitely many cut-off frames expand every
+smooth section of $`E` and of $`F`
+({name}`IsCompact.exists_sum_sum_cutoffFrameCoeff_smul_cutoffFrameSection_apply`): with
+trivializations $`t_i`, functions $`\rho_i`, $`\psi_i` supported in their base sets and a basis
+$`(b_k)` of the model fibre, $`u = \sum_i \sum_k f_{ik} \cdot \psi_i\, t_i^{-1}(b_k)` for the
+cut-off frame coefficients $`f_{ik} = \rho_i(b_k)\cdot(t_i(u))`, and likewise
+$`P(u) = \sum_j \sum_l \rho'_j\, c_l^*(t'_j(P(u))) \cdot \psi'_j\, {t'_j}^{-1}(c_l)` for $`F`. By
+linearity, the coefficient $`\rho'_j(c_l)\cdot(t'_j(P(u)))` is the sum over $`i` and $`k` of the
+entries of $`P` applied to the $`f_{ik}`. The frame sections $`\psi'_j\, {t'_j}^{-1}(c_l)` have
+bounded fibre norm on the compact manifold, so pointwise $`\|P u x\|` is at most a constant times
+the sum of the moduli of these entries at $`x`. Each entry is bounded on $`L^p(\mu)`, and the
+$`L^p(\mu)` norm of the coefficient $`f_{ik}` is bounded by a constant times that of
+$`x \mapsto \|u x\|`, since over the compact support of $`\rho_i`, inside the base set of $`t_i`,
+the fibre norms and the norm of the model fibre are uniformly comparable
+({name}`Bundle.Trivialization.exists_eLpNorm_cutoffFrameCoeff_le`).
 
 ## Main results
 
-* `TauCeti.exists_eLpNorm_le_of_mem_sectionClassicalPseudodifferentialOperators`: on a compact
-  manifold, a classical pseudodifferential operator of order at most `0` between bundles is bounded
-  on `Lᵖ`, `1 < p < ∞`, on smooth sections.
-* `TauCeti.sectionLpExtension`: the extension of an operator between the smooth sections to
-  `Lᵖ(E, μ) → Lᵖ(F, μ)` by continuity, with `TauCeti.sectionLpExtension_toLp` and the uniqueness
-  `TauCeti.eq_sectionLpExtension` for operators of order at most `0`.
+* {forward}`TauCeti.exists_eLpNorm_le_of_mem_sectionClassicalPseudodifferentialOperators`: on a
+  compact manifold, a classical pseudodifferential operator of order at most $`0` between bundles is
+  bounded on $`L^p`, $`1 < p < \infty`, on smooth sections.
+* {forward}`TauCeti.sectionLpExtension`: the extension of an operator between the smooth sections to
+  $`L^p(E, \mu) \to L^p(F, \mu)` by continuity, with {forward}`TauCeti.sectionLpExtension_toLp` and
+  the uniqueness {forward}`TauCeti.eq_sectionLpExtension` for operators of order at most $`0`.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §3 and §8.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §3 and §8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1.
 -/
 
 public section
@@ -95,12 +101,13 @@ variable {F : M → Type*} [TopologicalSpace (TotalSpace W F)] [∀ x, NormedAdd
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] [ContinuousFiberNorm W F]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
 
-/-- **Pseudodifferential operators of order at most `0` between bundles are bounded on `Lᵖ`.** Let
-`M` be a compact manifold modelled on `ℝⁿ`, `μ` a measure on `M`, finite on compact sets, with a
-smooth positive density, and `E`, `F` smooth complex vector bundles of finite rank with continuous
-fibre norms. For every classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≤ 0` and
-every `1 < p < ∞` there is a constant `C` with `‖P u‖_{Lᵖ(F, μ)} ≤ C ‖u‖_{Lᵖ(E, μ)}` for every
-smooth section `u` of `E`, the `Lᵖ` norms being those of the fibre norms. -/
+/-- *Pseudodifferential operators of order at most $`0` between bundles are bounded on $`L^p`.* Let
+{lean}`M` be a compact manifold modelled on $`\mathbb{R}^n`, {lean}`μ` a measure on {lean}`M`,
+finite on compact sets, with a smooth positive density, and {lean}`E`, {lean}`F` smooth complex
+vector bundles of finite rank with continuous fibre norms. For every classical pseudodifferential
+operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m \le 0` and every $`1 < p < \infty` there is a
+constant $`C` with $`\|P u\|_{L^p(F, \mu)} \le C \|u\|_{L^p(E, \mu)}` for every smooth section $`u`
+of {lean}`E`, the $`L^p` norms being those of the fibre norms. -/
 theorem exists_eLpNorm_le_of_mem_sectionClassicalPseudodifferentialOperators
     [IsFiniteMeasureOnCompacts μ] (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hm : m ≤ 0) (hp : 1 < p)
@@ -156,7 +163,7 @@ theorem exists_eLpNorm_le_of_mem_sectionClassicalPseudodifferentialOperators
 
 end Estimate
 
-/-! ### The extension to `Lᵖ` sections -/
+/-! ### The extension to $`L^p` sections -/
 
 section Extension
 
@@ -167,21 +174,22 @@ variable [SecondCountableTopology M] [Fact (1 ≤ p)]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
 
 variable (p μ) in
-/-- The **extension of an operator** `P` from the smooth sections of `E` to those of `F` to a
-continuous linear map `Lᵖ(E, μ) → Lᵖ(F, μ)`, by continuity from the classes of smooth sections
-(`ContMDiffSection.toLp`), which are dense for `p < ∞`. The fibres of `F` carry Hermitian inner
-products, which make `Lᵖ(F, μ)` complete. For a classical pseudodifferential operator of order at
-most `0` and `1 < p < ∞` it agrees with `P` on smooth sections
-(`TauCeti.sectionLpExtension_toLp`); for an operator without such an `Lᵖ` estimate it is a junk
-value. -/
+/-- The *extension of an operator* {lean}`P` from the smooth sections of {lean}`E` to those of
+{lean}`F` to a continuous linear map $`L^p(E, \mu) \to L^p(F, \mu)`, by continuity from the classes
+of smooth sections ({name}`ContMDiffSection.toLp`), which are dense for $`p < \infty`. The fibres of
+{lean}`F` carry Hermitian inner products, which make $`L^p(F, \mu)` complete. For a classical
+pseudodifferential operator of order at most $`0` and $`1 < p < \infty` it agrees with {lean}`P` on
+smooth sections ({forward}`TauCeti.sectionLpExtension_toLp`); for an operator without such an $`L^p`
+estimate it is a junk value. -/
 def sectionLpExtension [IsFiniteMeasure μ]
     (P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯) :
     LpSection ℂ V E p μ →L[ℂ] LpSection ℂ W F p μ :=
   (ContMDiffSection.toLp p μ ∘ₗ P).extendOfNorm (ContMDiffSection.toLp p μ)
 
 omit [Fact (1 ≤ p)] in
-/-- The estimate of `TauCeti.exists_eLpNorm_le_of_mem_sectionClassicalPseudodifferentialOperators`
-for the norms of `Lᵖ(E, μ)` and `Lᵖ(F, μ)`. -/
+/-- The estimate of
+{name}`TauCeti.exists_eLpNorm_le_of_mem_sectionClassicalPseudodifferentialOperators` for the norms
+of $`L^p(E, \mu)` and $`L^p(F, \mu)`. -/
 private theorem exists_norm_toLp_le [IsFiniteMeasure μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hm : m ≤ 0) (hp : 1 < p)
@@ -197,9 +205,10 @@ private theorem exists_norm_toLp_le [IsFiniteMeasure μ]
     ← ENNReal.coe_toReal, ← ENNReal.toReal_mul]
   exact ENNReal.toReal_mono (by finiteness) (hC u)
 
-/-- **`Lᵖ` extensions of pseudodifferential operators of order at most `0`.** On a compact
-manifold, the extension `Lᵖ(E, μ) → Lᵖ(F, μ)` of a classical pseudodifferential operator `P` of
-order `m ≤ 0`, for `1 < p < ∞`, agrees with `P` on the classes of smooth sections. -/
+/-- *$`L^p` extensions of pseudodifferential operators of order at most $`0`.* On a compact
+manifold, the extension $`L^p(E, \mu) \to L^p(F, \mu)` of a classical pseudodifferential operator
+{lean}`P` of order $`m \le 0`, for $`1 < p < \infty`, agrees with {lean}`P` on the classes of smooth
+sections. -/
 theorem sectionLpExtension_toLp [IsFiniteMeasure μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hm : m ≤ 0) (hp : 1 < p)
@@ -208,9 +217,10 @@ theorem sectionLpExtension_toLp [IsFiniteMeasure μ]
   LinearMap.extendOfNorm_eq (ContMDiffSection.denseRange_toLp p μ hp_top)
     (exists_norm_toLp_le hμ hP hm hp hp_top) u
 
-/-- **Uniqueness of the `Lᵖ` extension.** On a compact manifold, a continuous linear map
-`Lᵖ(E, μ) → Lᵖ(F, μ)` which agrees with a classical pseudodifferential operator `P` of order
-`m ≤ 0` on the classes of smooth sections, for `1 < p < ∞`, is the extension of `P`. -/
+/-- *Uniqueness of the $`L^p` extension.* On a compact manifold, a continuous linear map
+$`L^p(E, \mu) \to L^p(F, \mu)` which agrees with a classical pseudodifferential operator {lean}`P`
+of order $`m \le 0` on the classes of smooth sections, for $`1 < p < \infty`, is the extension of
+{lean}`P`. -/
 theorem eq_sectionLpExtension [IsFiniteMeasure μ]
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hm : m ≤ 0) (hp : 1 < p)

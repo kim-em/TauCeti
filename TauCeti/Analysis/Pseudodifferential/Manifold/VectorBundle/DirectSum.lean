@@ -8,88 +8,96 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Adjoint
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Composition
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudodifferential operators between direct sums of vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E₁`, `E₂`, `F₁`, `F₂` smooth complex vector bundles
-over `M` with finite-dimensional model fibres. An operator `P : Γ(E₁ ⊕ E₂) → Γ(F₁ ⊕ F₂)` between
-the sections of the direct sums `E₁ ×ᵇ E₂` and `F₁ ×ᵇ F₂` is a `2 × 2` matrix of operators
-`Pᵢⱼ : Γ(Eⱼ) → Γ(Fᵢ)` (`ContMDiffSection.blockLinearMap`,
-`ContMDiffSection.blockLinearMap_entries`).
-This file proves that `P` is a classical pseudodifferential operator of order `m`
-(`TauCeti.sectionClassicalPseudodifferentialOperators`) exactly when its four entries are
-(`TauCeti.blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff`,
-`TauCeti.mem_sectionClassicalPseudodifferentialOperators_prod_iff`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E_1`, $`E_2`, $`F_1`, $`F_2` smooth complex
+vector bundles over $`M` with finite-dimensional model fibres. An operator
+$`P : \Gamma(E_1 \oplus E_2) \to \Gamma(F_1 \oplus F_2)` between the sections of the direct sums
+$`E_1 \times^b E_2` and $`F_1 \times^b F_2` is a $`2 \times 2` matrix of operators
+$`P_{ij} : \Gamma(E_j) \to \Gamma(F_i)` ({name}`ContMDiffSection.blockLinearMap`,
+{name}`ContMDiffSection.blockLinearMap_entries`). This file proves that $`P` is a classical
+pseudodifferential operator of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) exactly when its four entries are
+({forward}`TauCeti.blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff`,
+{forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_prod_iff`).
 
-The projections `Γ(E₁ ×ᵇ E₂) → Γ(Eⱼ)` and the inclusions `Γ(Eⱼ) → Γ(E₁ ×ᵇ E₂)` are linear over the
-smooth functions, so they are pseudodifferential operators of order `0`
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_zero_of_map_smul`). The entries of `P`
-are the compositions of `P` with them, and `P` is the sum of the compositions `inᵢ ∘ Pᵢⱼ ∘ prⱼ`.
-Both directions are therefore instances of the composition theorem for operators between bundles
-(`TauCeti.comp_mem_sectionClassicalPseudodifferentialOperators`), whose middle bundles here are
-the summands and the direct sums, all with finite-dimensional fibres.
+The projections $`\Gamma(E_1 \times^b E_2) \to \Gamma(E_j)` and the inclusions
+$`\Gamma(E_j) \to \Gamma(E_1 \times^b E_2)` are linear over the smooth functions, so they are
+pseudodifferential operators of order $`0`
+({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_zero_of_map_smul`). The entries of
+$`P` are the compositions of $`P` with them, and $`P` is the sum of the compositions
+$`in_i \circ P_{ij} \circ pr_j`. Both directions are therefore instances of the composition theorem
+for operators between bundles
+({name}`TauCeti.comp_mem_sectionClassicalPseudodifferentialOperators`), whose middle bundles here
+are the summands and the direct sums, all with finite-dimensional fibres.
 
 Operators between direct sums occur as the folded operators of index theory. For
-`P : Γ(E₀) → Γ(E₁)` with formal adjoint `P* : Γ(E₁) → Γ(E₀)`, the formally self-adjoint operator
-`D_P = [[0, P*], [P, 0]]` on `Γ(E₀ ⊕ E₁)` has order `m` exactly when `P` and `P*` do
-(`TauCeti.blockLinearMap_zero₁₁_zero₂₂_mem_sectionClassicalPseudodifferentialOperators_iff`). The
-direct sum `P₁ ⊕ P₂` of two operators has order `m` exactly when `P₁` and `P₂` do
-(`TauCeti.blockLinearMap_zero₁₂_zero₂₁_mem_sectionClassicalPseudodifferentialOperators_iff`). For a
-complex of operators of order `m` with two even and two odd terms, the operator `d + d*` from the
-even to the odd terms is a block operator whose entries are differentials, formal adjoints of
-differentials and zeros; longer complexes need iterated block decompositions.
+$`P : \Gamma(E_0) \to \Gamma(E_1)` with formal adjoint $`P^* : \Gamma(E_1) \to \Gamma(E_0)`, the
+formally self-adjoint operator $`D_P = [[0, P^*], [P, 0]]` on $`\Gamma(E_0 \oplus E_1)` has order
+$`m` exactly when $`P` and $`P^*` do
+({forward}`TauCeti.blockLinearMap_zero₁₁_zero₂₂_mem_sectionClassicalPseudodifferentialOperators_iff`).
+The direct sum $`P_1 \oplus P_2` of two operators has order $`m` exactly when $`P_1` and $`P_2` do
+({forward}`TauCeti.blockLinearMap_zero₁₂_zero₂₁_mem_sectionClassicalPseudodifferentialOperators_iff`).
+For a complex of operators of order $`m` with two even and two odd terms, the operator $`d + d^*`
+from the even to the odd terms is a block operator whose entries are differentials, formal adjoints
+of differentials and zeros; longer complexes need iterated block decompositions.
 
-**Principal symbols.** The fibre of `E₁ ×ᵇ E₂` at `x` is `E₁ₓ × E₂ₓ`. The projections and
-inclusions of sections have as principal symbols of order `0` the projections and inclusions of
-the fibres, at every nonzero covector (`TauCeti.sectionClassicalPrincipalSymbol_fstLinearMap` and
-its analogues): they are bundle maps, whose principal symbols are their fibre maps
-(`TauCeti.sectionClassicalPrincipalSymbol_eq_of_map_smul`). Since the principal symbol of a
-composition is the composition of the principal symbols, the principal symbol of the block
-operator `[[P₁₁, P₁₂], [P₂₁, P₂₂]]` is the block matrix
+*Principal symbols.* The fibre of $`E_1 \times^b E_2` at $`x` is $`E_{1x} \times E_{2x}`. The
+projections and inclusions of sections have as principal symbols of order $`0` the projections and
+inclusions of the fibres, at every nonzero covector
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_fstLinearMap` and its analogues): they are bundle
+maps, whose principal symbols are their fibre maps
+({name}`TauCeti.sectionClassicalPrincipalSymbol_eq_of_map_smul`). Since the principal symbol of a
+composition is the composition of the principal symbols, the principal symbol of the block operator
+$`[[P_{11}, P_{12}], [P_{21}, P_{22}]]` is the block matrix
 
-`σ_m(P)(x, ξ) (v₁, v₂) = (σ_m(P₁₁)(x, ξ) v₁ + σ_m(P₁₂)(x, ξ) v₂,
-  σ_m(P₂₁)(x, ξ) v₁ + σ_m(P₂₂)(x, ξ) v₂)`
+$`\sigma_m(P)(x, \xi)(v_1, v_2) = (\sigma_m(P_{11})(x, \xi)(v_1) + \sigma_m(P_{12})(x, \xi)(v_2), \sigma_m(P_{21})(x, \xi)(v_1) + \sigma_m(P_{22})(x, \xi)(v_2))`
 
-(`TauCeti.sectionClassicalPrincipalSymbol_blockLinearMap`). Hence the direct sum `P₁ ⊕ P₂` is
-elliptic exactly when `P₁` and `P₂` are, and so is `[[0, Q], [P, 0]]` exactly when `P` and `Q`
-are. In particular the folded operator `D_P = [[0, P*], [P, 0]]` of an operator `P` and a formal
-adjoint `P*` is elliptic exactly when `P` is
-(`TauCeti.isSectionClassicalElliptic_blockLinearMap_zero₁₁_zero₂₂_iff_of_isFormalAdjoint`): the
-formal adjoint of an elliptic operator is elliptic.
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_blockLinearMap`). Hence the direct sum
+$`P_1 \oplus P_2` is elliptic exactly when $`P_1` and $`P_2` are, and so is $`[[0, Q], [P, 0]]`
+exactly when $`P` and $`Q` are. In particular the folded operator $`D_P = [[0, P^*], [P, 0]]` of an
+operator $`P` and a formal adjoint $`P^*` is elliptic exactly when $`P` is
+({forward}`TauCeti.isSectionClassicalElliptic_blockLinearMap_zero₁₁_zero₂₂_iff_of_isFormalAdjoint`):
+the formal adjoint of an elliptic operator is elliptic.
 
 ## Main results
 
-* `TauCeti.fstLinearMap_mem_sectionClassicalPseudodifferentialOperators`,
-  `TauCeti.sndLinearMap_mem_sectionClassicalPseudodifferentialOperators`,
-  `TauCeti.inlLinearMap_mem_sectionClassicalPseudodifferentialOperators`,
-  `TauCeti.inrLinearMap_mem_sectionClassicalPseudodifferentialOperators`: the projections and
-  inclusions of sections of a direct sum have order `0`.
-* `TauCeti.blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff`: the block operator
-  with entries `Pᵢⱼ` has order `m` exactly when every `Pᵢⱼ` does.
-* `TauCeti.mem_sectionClassicalPseudodifferentialOperators_prod_iff`: an operator between direct
-  sums has order `m` exactly when its four entries do.
-* `TauCeti.blockLinearMap_zero₁₁_zero₂₂_mem_sectionClassicalPseudodifferentialOperators_iff` and
-  `TauCeti.blockLinearMap_zero₁₂_zero₂₁_mem_sectionClassicalPseudodifferentialOperators_iff`: the
-  antidiagonal operator `[[0, Q], [P, 0]]` and the diagonal operator `[[P₁, 0], [0, P₂]]`.
-* `TauCeti.sectionClassicalPrincipalSymbol_blockLinearMap`,
-  `TauCeti.sectionClassicalPrincipalSymbol_eq_prod_coprod`: the principal symbol of an operator
-  between direct sums is the block matrix of the principal symbols of its entries.
-* `TauCeti.isSectionClassicalElliptic_blockLinearMap_zero₁₂_zero₂₁_iff` and
-  `TauCeti.isSectionClassicalElliptic_blockLinearMap_zero₁₁_zero₂₂_iff`: the diagonal and
+* {forward}`TauCeti.fstLinearMap_mem_sectionClassicalPseudodifferentialOperators`,
+  {forward}`TauCeti.sndLinearMap_mem_sectionClassicalPseudodifferentialOperators`,
+  {forward}`TauCeti.inlLinearMap_mem_sectionClassicalPseudodifferentialOperators`,
+  {forward}`TauCeti.inrLinearMap_mem_sectionClassicalPseudodifferentialOperators`: the projections
+  and inclusions of sections of a direct sum have order $`0`.
+* {forward}`TauCeti.blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff`: the block
+  operator with entries $`P_{ij}` has order $`m` exactly when every $`P_{ij}` does.
+* {forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_prod_iff`: an operator between
+  direct sums has order $`m` exactly when its four entries do.
+* {forward}`TauCeti.blockLinearMap_zero₁₁_zero₂₂_mem_sectionClassicalPseudodifferentialOperators_iff`
+  and
+  {forward}`TauCeti.blockLinearMap_zero₁₂_zero₂₁_mem_sectionClassicalPseudodifferentialOperators_iff`:
+  the antidiagonal operator $`[[0, Q], [P, 0]]` and the diagonal operator $`[[P_1, 0], [0, P_2]]`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_blockLinearMap`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_eq_prod_coprod`: the principal symbol of an
+  operator between direct sums is the block matrix of the principal symbols of its entries.
+* {forward}`TauCeti.isSectionClassicalElliptic_blockLinearMap_zero₁₂_zero₂₁_iff` and
+  {forward}`TauCeti.isSectionClassicalElliptic_blockLinearMap_zero₁₁_zero₂₂_iff`: the diagonal and
   antidiagonal operators are elliptic exactly when their two nonzero entries are, also pointwise
-  (`TauCeti.isSectionClassicalEllipticAt_blockLinearMap_zero₁₂_zero₂₁_iff`,
-  `TauCeti.isSectionClassicalEllipticAt_blockLinearMap_zero₁₁_zero₂₂_iff`).
-* `TauCeti.isSectionClassicalElliptic_blockLinearMap_zero₁₁_zero₂₂_iff_of_isFormalAdjoint`: the
-  folded operator `[[0, P*], [P, 0]]` is elliptic exactly when `P` is.
+  ({forward}`TauCeti.isSectionClassicalEllipticAt_blockLinearMap_zero₁₂_zero₂₁_iff`,
+  {forward}`TauCeti.isSectionClassicalEllipticAt_blockLinearMap_zero₁₁_zero₂₂_iff`).
+* {forward}`TauCeti.isSectionClassicalElliptic_blockLinearMap_zero₁₁_zero₂₂_iff_of_isFormalAdjoint`:
+  the folded operator $`[[0, P^*], [P, 0]]` is elliptic exactly when $`P` is.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators between sections of vector bundles, defined through their matrix
   entries in local frames).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §7
-  (the operator `d + d*` of an elliptic complex) and §9 (the operator `[[0, P*], [P, 0]]` in the
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §7
+  (the operator $`d + d^*` of an elliptic complex) and §9 (the operator $`[[0, P^*], [P, 0]]` in the
   product of two elliptic operators).
 -/
 
@@ -128,7 +136,9 @@ namespace TauCeti
 /-! ### Projections and inclusions -/
 
 omit [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ V₂] in
-/-- The projection `Γ(E₁ ×ᵇ E₂) → Γ(E₁)` is a classical pseudodifferential operator of order `0`. -/
+/-- The projection $`\Gamma(E_1 \times^b E_2) \to \Gamma(E_1)` is a classical pseudodifferential
+operator of order $`0`.
+-/
 theorem fstLinearMap_mem_sectionClassicalPseudodifferentialOperators :
     fstLinearMap ℂ 𝓘(ℝ, CoordinateSpace n) V₁ V₂ ∞ E₁ E₂ ∈
       sectionClassicalPseudodifferentialOperators 0 :=
@@ -136,7 +146,9 @@ theorem fstLinearMap_mem_sectionClassicalPseudodifferentialOperators :
     (fstLinearMap_smul_function · ·)
 
 omit [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ V₂] in
-/-- The projection `Γ(E₁ ×ᵇ E₂) → Γ(E₂)` is a classical pseudodifferential operator of order `0`. -/
+/-- The projection $`\Gamma(E_1 \times^b E_2) \to \Gamma(E_2)` is a classical pseudodifferential
+operator of order $`0`.
+-/
 theorem sndLinearMap_mem_sectionClassicalPseudodifferentialOperators :
     sndLinearMap ℂ 𝓘(ℝ, CoordinateSpace n) V₁ V₂ ∞ E₁ E₂ ∈
       sectionClassicalPseudodifferentialOperators 0 :=
@@ -144,7 +156,8 @@ theorem sndLinearMap_mem_sectionClassicalPseudodifferentialOperators :
     (sndLinearMap_smul_function · ·)
 
 omit [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ V₂] in
-/-- The inclusion `Γ(E₁) → Γ(E₁ ×ᵇ E₂)` is a classical pseudodifferential operator of order `0`. -/
+/-- The inclusion $`\Gamma(E_1) \to \Gamma(E_1 \times^b E_2)` is a classical pseudodifferential
+operator of order $`0`. -/
 theorem inlLinearMap_mem_sectionClassicalPseudodifferentialOperators :
     inlLinearMap ℂ 𝓘(ℝ, CoordinateSpace n) V₁ V₂ ∞ E₁ E₂ ∈
       sectionClassicalPseudodifferentialOperators 0 :=
@@ -152,7 +165,8 @@ theorem inlLinearMap_mem_sectionClassicalPseudodifferentialOperators :
     (inlLinearMap_smul_function · ·)
 
 omit [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ V₂] in
-/-- The inclusion `Γ(E₂) → Γ(E₁ ×ᵇ E₂)` is a classical pseudodifferential operator of order `0`. -/
+/-- The inclusion $`\Gamma(E_2) \to \Gamma(E_1 \times^b E_2)` is a classical pseudodifferential
+operator of order $`0`. -/
 theorem inrLinearMap_mem_sectionClassicalPseudodifferentialOperators :
     inrLinearMap ℂ 𝓘(ℝ, CoordinateSpace n) V₁ V₂ ∞ E₁ E₂ ∈
       sectionClassicalPseudodifferentialOperators 0 :=
@@ -163,9 +177,9 @@ theorem inrLinearMap_mem_sectionClassicalPseudodifferentialOperators :
 
 variable {m : ℝ}
 
-/-- **Block operators.** The operator `Γ(E₁ ×ᵇ E₂) → Γ(F₁ ×ᵇ F₂)` with matrix
-`[[P₁₁, P₁₂], [P₂₁, P₂₂]]` is a classical pseudodifferential operator of order `m` exactly when its
-four entries `Pᵢⱼ : Γ(Eⱼ) → Γ(Fᵢ)` are. -/
+/-- *Block operators.* The operator $`\Gamma(E_1 \times^b E_2) \to \Gamma(F_1 \times^b F_2)` with
+matrix $`[[P_{11}, P_{12}], [P_{21}, P_{22}]]` is a classical pseudodifferential operator of order
+{lean}`m` exactly when its four entries $`P_{ij} : \Gamma(E_j) \to \Gamma(F_i)` are. -/
 theorem blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff
     {P₁₁ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁, E₁⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₁, F₁⟯}
     {P₁₂ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₂, E₂⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₁, F₁⟯}
@@ -208,8 +222,9 @@ theorem blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff
         inrLinearMap_mem_sectionClassicalPseudodifferentialOperators h₂₂
         sndLinearMap_mem_sectionClassicalPseudodifferentialOperators))
 
-/-- **Operators between direct sums.** An operator `P : Γ(E₁ ×ᵇ E₂) → Γ(F₁ ×ᵇ F₂)` is a classical
-pseudodifferential operator of order `m` exactly when its four entries `prᵢ ∘ P ∘ inⱼ` are. -/
+/-- *Operators between direct sums.* An operator
+$`P : \Gamma(E_1 \times^b E_2) \to \Gamma(F_1 \times^b F_2)` is a classical pseudodifferential
+operator of order {lean}`m` exactly when its four entries $`pr_i \circ P \circ in_j` are. -/
 theorem mem_sectionClassicalPseudodifferentialOperators_prod_iff
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁ × V₂, E₁ ×ᵇ E₂⟯ →ₗ[ℂ]
       Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₁ × W₂, F₁ ×ᵇ F₂⟯} :
@@ -229,10 +244,12 @@ theorem mem_sectionClassicalPseudodifferentialOperators_prod_iff
   conv_lhs => rw [← blockLinearMap_entries P]
   exact blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff
 
-/-- **Antidiagonal operators.** For `P : Γ(E₁) → Γ(F₂)` and `Q : Γ(E₂) → Γ(F₁)`, the operator
-`[[0, Q], [P, 0]] : Γ(E₁ ×ᵇ E₂) → Γ(F₁ ×ᵇ F₂)` is a classical pseudodifferential operator of
-order `m` exactly when `P` and `Q` are. With `F₁ = E₁`, `F₂ = E₂` and `Q` a formal adjoint of `P`,
-this is the formally self-adjoint operator `[[0, P*], [P, 0]]` on `Γ(E₁ ⊕ E₂)`. -/
+/-- *Antidiagonal operators.* For $`P : \Gamma(E_1) \to \Gamma(F_2)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_1)`, the operator
+$`[[0, Q], [P, 0]] : \Gamma(E_1 \times^b E_2) \to \Gamma(F_1 \times^b F_2)` is a classical
+pseudodifferential operator of order {lean}`m` exactly when {lean}`P` and {lean}`Q` are. With
+$`F_1 = E_1`, $`F_2 = E_2` and {lean}`Q` a formal adjoint of {lean}`P`, this is the formally
+self-adjoint operator $`[[0, P^*], [P, 0]]` on $`\Gamma(E_1 \oplus E_2)`. -/
 theorem blockLinearMap_zero₁₁_zero₂₂_mem_sectionClassicalPseudodifferentialOperators_iff
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁, E₁⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₂, F₂⟯}
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₂, E₂⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₁, F₁⟯} :
@@ -241,9 +258,10 @@ theorem blockLinearMap_zero₁₁_zero₂₂_mem_sectionClassicalPseudodifferent
         Q ∈ sectionClassicalPseudodifferentialOperators m := by
   simp [blockLinearMap_mem_sectionClassicalPseudodifferentialOperators_iff, zero_mem, and_comm]
 
-/-- **Diagonal operators.** For `P₁ : Γ(E₁) → Γ(F₁)` and `P₂ : Γ(E₂) → Γ(F₂)`, the direct sum
-`[[P₁, 0], [0, P₂]] : Γ(E₁ ×ᵇ E₂) → Γ(F₁ ×ᵇ F₂)` is a classical pseudodifferential operator of
-order `m` exactly when `P₁` and `P₂` are. -/
+/-- *Diagonal operators.* For $`P_1 : \Gamma(E_1) \to \Gamma(F_1)` and
+$`P_2 : \Gamma(E_2) \to \Gamma(F_2)`, the direct sum
+$`[[P_1, 0], [0, P_2]] : \Gamma(E_1 \times^b E_2) \to \Gamma(F_1 \times^b F_2)` is a classical
+pseudodifferential operator of order {lean}`m` exactly when {lean}`P₁` and {lean}`P₂` are. -/
 theorem blockLinearMap_zero₁₂_zero₂₁_mem_sectionClassicalPseudodifferentialOperators_iff
     {P₁ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁, E₁⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₁, F₁⟯}
     {P₂ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₂, E₂⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₂, F₂⟯} :
@@ -258,8 +276,8 @@ section PrincipalSymbol
 
 variable {x : M} {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ}
 
-/-- The projection `Γ(E₁ ×ᵇ E₂) → Γ(E₁)` has principal symbol of order `0` the projection
-`E₁ₓ × E₂ₓ → E₁ₓ` at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- The projection $`\Gamma(E_1 \times^b E_2) \to \Gamma(E_1)` has principal symbol of order $`0`
+the projection $`E_{1x} \times E_{2x} \to E_{1x}` at every nonzero covector $`\xi \in T^*_x M`. -/
 @[simp]
 theorem sectionClassicalPrincipalSymbol_fstLinearMap (hξ : ξ ≠ 0) :
     sectionClassicalPrincipalSymbol 0 (fstLinearMap ℂ 𝓘(ℝ, CoordinateSpace n) V₁ V₂ ∞ E₁ E₂) x ξ =
@@ -267,8 +285,8 @@ theorem sectionClassicalPrincipalSymbol_fstLinearMap (hξ : ξ ≠ 0) :
   sectionClassicalPrincipalSymbol_eq_of_map_smul (fstLinearMap_smul_function · ·) hξ
     fun _ ↦ by simp
 
-/-- The projection `Γ(E₁ ×ᵇ E₂) → Γ(E₂)` has principal symbol of order `0` the projection
-`E₁ₓ × E₂ₓ → E₂ₓ` at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- The projection $`\Gamma(E_1 \times^b E_2) \to \Gamma(E_2)` has principal symbol of order $`0`
+the projection $`E_{1x} \times E_{2x} \to E_{2x}` at every nonzero covector $`\xi \in T^*_x M`. -/
 @[simp]
 theorem sectionClassicalPrincipalSymbol_sndLinearMap (hξ : ξ ≠ 0) :
     sectionClassicalPrincipalSymbol 0 (sndLinearMap ℂ 𝓘(ℝ, CoordinateSpace n) V₁ V₂ ∞ E₁ E₂) x ξ =
@@ -276,8 +294,8 @@ theorem sectionClassicalPrincipalSymbol_sndLinearMap (hξ : ξ ≠ 0) :
   sectionClassicalPrincipalSymbol_eq_of_map_smul (sndLinearMap_smul_function · ·) hξ
     fun _ ↦ by simp
 
-/-- The inclusion `Γ(E₁) → Γ(E₁ ×ᵇ E₂)` has principal symbol of order `0` the inclusion
-`E₁ₓ → E₁ₓ × E₂ₓ` at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- The inclusion $`\Gamma(E_1) \to \Gamma(E_1 \times^b E_2)` has principal symbol of order $`0` the
+inclusion $`E_{1x} \to E_{1x} \times E_{2x}` at every nonzero covector $`\xi \in T^*_x M`. -/
 @[simp]
 theorem sectionClassicalPrincipalSymbol_inlLinearMap (hξ : ξ ≠ 0) :
     sectionClassicalPrincipalSymbol 0 (inlLinearMap ℂ 𝓘(ℝ, CoordinateSpace n) V₁ V₂ ∞ E₁ E₂) x ξ =
@@ -285,8 +303,8 @@ theorem sectionClassicalPrincipalSymbol_inlLinearMap (hξ : ξ ≠ 0) :
   sectionClassicalPrincipalSymbol_eq_of_map_smul (inlLinearMap_smul_function · ·) hξ
     fun _ ↦ by simp
 
-/-- The inclusion `Γ(E₂) → Γ(E₁ ×ᵇ E₂)` has principal symbol of order `0` the inclusion
-`E₂ₓ → E₁ₓ × E₂ₓ` at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- The inclusion $`\Gamma(E_2) \to \Gamma(E_1 \times^b E_2)` has principal symbol of order $`0` the
+inclusion $`E_{2x} \to E_{1x} \times E_{2x}` at every nonzero covector $`\xi \in T^*_x M`. -/
 @[simp]
 theorem sectionClassicalPrincipalSymbol_inrLinearMap (hξ : ξ ≠ 0) :
     sectionClassicalPrincipalSymbol 0 (inrLinearMap ℂ 𝓘(ℝ, CoordinateSpace n) V₁ V₂ ∞ E₁ E₂) x ξ =
@@ -300,12 +318,13 @@ variable {m : ℝ}
   {P₂₁ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁, E₁⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₂, F₂⟯}
   {P₂₂ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₂, E₂⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₂, F₂⟯}
 
-/-- **The principal symbol of a block operator** is the block matrix of the principal symbols of
-its entries: for `Pᵢⱼ : Γ(Eⱼ) → Γ(Fᵢ)` of order `m`, the operator
-`[[P₁₁, P₁₂], [P₂₁, P₂₂]] : Γ(E₁ ×ᵇ E₂) → Γ(F₁ ×ᵇ F₂)` has principal symbol
+/-- *The principal symbol of a block operator* is the block matrix of the principal symbols of its
+entries: for $`P_{ij} : \Gamma(E_j) \to \Gamma(F_i)` of order {lean}`m`, the operator
+$`[[P_{11}, P_{12}], [P_{21}, P_{22}]] : \Gamma(E_1 \times^b E_2) \to \Gamma(F_1 \times^b F_2)` has
+principal symbol
 
-`σ_m(P)(x, ξ) (v₁, v₂) = (σ_m(P₁₁)(x, ξ) v₁ + σ_m(P₁₂)(x, ξ) v₂,
-  σ_m(P₂₁)(x, ξ) v₁ + σ_m(P₂₂)(x, ξ) v₂)`. -/
+$`\sigma_m(P)(x, \xi)(v_1, v_2) = (\sigma_m(P_{11})(x, \xi)(v_1) + \sigma_m(P_{12})(x, \xi)(v_2), \sigma_m(P_{21})(x, \xi)(v_1) + \sigma_m(P_{22})(x, \xi)(v_2))`.
+-/
 theorem sectionClassicalPrincipalSymbol_blockLinearMap
     (h₁₁ : P₁₁ ∈ sectionClassicalPseudodifferentialOperators m)
     (h₁₂ : P₁₂ ∈ sectionClassicalPseudodifferentialOperators m)
@@ -342,8 +361,8 @@ theorem sectionClassicalPrincipalSymbol_blockLinearMap
   -- The projections and inclusions contribute their fibre maps.
   ext <;> simp [hξ]
 
-/-- **The principal symbol of an operator between direct sums** is the block matrix of the
-principal symbols of its entries `prᵢ ∘ P ∘ inⱼ`. -/
+/-- *The principal symbol of an operator between direct sums* is the block matrix of the
+principal symbols of its entries $`pr_i \circ P \circ in_j`. -/
 theorem sectionClassicalPrincipalSymbol_eq_prod_coprod
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁ × V₂, E₁ ×ᵇ E₂⟯ →ₗ[ℂ]
       Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₁ × W₂, F₁ ×ᵇ F₂⟯}
@@ -375,9 +394,10 @@ variable {P₁ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁, E₁⟯ →ₗ[�
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁, E₁⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₂, F₂⟯}
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₂, E₂⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W₁, F₁⟯}
 
-/-- **Diagonal operators.** For `P₁ : Γ(E₁) → Γ(F₁)` and `P₂ : Γ(E₂) → Γ(F₂)` of order `m`, the
-direct sum `[[P₁, 0], [0, P₂]]` is elliptic at `x` exactly when `P₁` and `P₂` are: its principal
-symbol is `σ_m(P₁)(x, ξ) × σ_m(P₂)(x, ξ)`. -/
+/-- *Diagonal operators.* For $`P_1 : \Gamma(E_1) \to \Gamma(F_1)` and
+$`P_2 : \Gamma(E_2) \to \Gamma(F_2)` of order {lean}`m`, the direct sum $`[[P_1, 0], [0, P_2]]` is
+elliptic at {lean}`x` exactly when {lean}`P₁` and {lean}`P₂` are: its principal symbol is
+$`\sigma_m(P_1)(x, \xi) \times \sigma_m(P_2)(x, \xi)`. -/
 theorem isSectionClassicalEllipticAt_blockLinearMap_zero₁₂_zero₂₁_iff
     (h₁ : P₁ ∈ sectionClassicalPseudodifferentialOperators m)
     (h₂ : P₂ ∈ sectionClassicalPseudodifferentialOperators m) {x : M} :
@@ -391,10 +411,12 @@ theorem isSectionClassicalEllipticAt_blockLinearMap_zero₁₂_zero₂₁_iff
       sectionClassicalPrincipalSymbol_zero]
   simp only [isSectionClassicalEllipticAt_iff, hσ, Prod.map_bijective, ← forall_and]
 
-/-- **Antidiagonal operators.** For `P : Γ(E₁) → Γ(F₂)` and `Q : Γ(E₂) → Γ(F₁)` of order `m`, the
-operator `[[0, Q], [P, 0]]` is elliptic at `x` exactly when `P` and `Q` are: its principal symbol
-sends `(v₁, v₂)` to `(σ_m(Q)(x, ξ) v₂, σ_m(P)(x, ξ) v₁)`. With `F₁ = E₁`, `F₂ = E₂` and `Q` a formal
-adjoint of `P`, this is the operator `[[0, P*], [P, 0]]`, elliptic exactly when `P` and `P*` are. -/
+/-- *Antidiagonal operators.* For $`P : \Gamma(E_1) \to \Gamma(F_2)` and
+$`Q : \Gamma(E_2) \to \Gamma(F_1)` of order {lean}`m`, the operator $`[[0, Q], [P, 0]]` is elliptic
+at {lean}`x` exactly when {lean}`P` and {lean}`Q` are: its principal symbol sends $`(v_1, v_2)` to
+$`(\sigma_m(Q)(x, \xi) v_2, \sigma_m(P)(x, \xi) v_1)`. With $`F_1 = E_1`, $`F_2 = E_2` and {lean}`Q`
+a formal adjoint of {lean}`P`, this is the operator $`[[0, P^*], [P, 0]]`, elliptic exactly when
+{lean}`P` and $`P^*` are. -/
 theorem isSectionClassicalEllipticAt_blockLinearMap_zero₁₁_zero₂₂_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) {x : M} :
@@ -410,8 +432,8 @@ theorem isSectionClassicalEllipticAt_blockLinearMap_zero₁₁_zero₂₂_iff
     Function.Bijective.of_comp_iff _ Prod.swap_bijective, Prod.map_bijective, ← forall_and]
   exact forall₂_congr fun _ _ ↦ and_comm
 
-/-- **Diagonal operators.** The direct sum `[[P₁, 0], [0, P₂]]` of operators of order `m` is
-elliptic exactly when `P₁` and `P₂` are. -/
+/-- *Diagonal operators.* The direct sum $`[[P_1, 0], [0, P_2]]` of operators of order {lean}`m` is
+elliptic exactly when {lean}`P₁` and {lean}`P₂` are. -/
 theorem isSectionClassicalElliptic_blockLinearMap_zero₁₂_zero₂₁_iff
     (h₁ : P₁ ∈ sectionClassicalPseudodifferentialOperators m)
     (h₂ : P₂ ∈ sectionClassicalPseudodifferentialOperators m) :
@@ -420,8 +442,8 @@ theorem isSectionClassicalElliptic_blockLinearMap_zero₁₂_zero₂₁_iff
   simp only [isSectionClassicalElliptic_iff,
     isSectionClassicalEllipticAt_blockLinearMap_zero₁₂_zero₂₁_iff h₁ h₂, forall_and]
 
-/-- **Antidiagonal operators.** The operator `[[0, Q], [P, 0]]`, for `P` and `Q` of order `m`, is
-elliptic exactly when `P` and `Q` are. -/
+/-- *Antidiagonal operators.* The operator $`[[0, Q], [P, 0]]`, for {lean}`P` and {lean}`Q` of order
+{lean}`m`, is elliptic exactly when {lean}`P` and {lean}`Q` are. -/
 theorem isSectionClassicalElliptic_blockLinearMap_zero₁₁_zero₂₂_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) :
@@ -457,12 +479,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimension
   {m : ℝ} {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
 
-/-- **The folded operator `[[0, P*], [P, 0]]` is elliptic exactly when `P` is.** Let `E` and `F`
-carry smooth real inner products invariant under multiplication by `i`, and let `μ` have a smooth
-positive density. If `P : Γ(E) → Γ(F)` has order `m` and `Q : Γ(F) → Γ(E)` is a properly supported
-formal adjoint of `P` for `μ`, then `Q` has order `m`
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`), so the operator
-`[[0, Q], [P, 0]]` on `Γ(E ×ᵇ F)` has order `m`, and it is elliptic exactly when `P` is. -/
+/-- *The folded operator $`[[0, P^*], [P, 0]]` is elliptic exactly when {lean}`P` is.* Let {lean}`E`
+and {lean}`F` carry smooth real inner products invariant under multiplication by $`i`, and let
+{lean}`μ` have a smooth positive density. If $`P : \Gamma(E) \to \Gamma(F)` has order {lean}`m` and
+$`Q : \Gamma(F) \to \Gamma(E)` is a properly supported formal adjoint of {lean}`P` for {lean}`μ`,
+then {lean}`Q` has order {lean}`m`
+({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`), so the
+operator $`[[0, Q], [P, 0]]` on $`\Gamma(E \times^b F)` has order {lean}`m`, and it is elliptic
+exactly when {lean}`P` is. -/
 theorem isSectionClassicalElliptic_blockLinearMap_zero₁₁_zero₂₂_iff_of_isFormalAdjoint
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)

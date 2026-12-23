@@ -11,62 +11,68 @@ public import TauCeti.RepresentationTheory.Compact.Intertwiner.Basic
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Continuity
 import TauCeti.MeasureTheory.Function.LpSection.Integral
 import TauCeti.Topology.VectorBundle.IsometricAction.Continuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Haar averages of operators between bundles in `L²`
+# Haar averages of operators between bundles in $`L^2`
 
-Let `M` be a compact manifold modelled on `ℝⁿ` with a finite measure `μ`, `E` and `F` smooth
-complex vector bundles of finite rank over `M`, `F` with Hermitian fibres, and let a compact group
-`G`, which is a manifold, act on `M` preserving `μ` and on `F` by fibrewise linear isometries
-`Ψ g y` (`TauCeti.IsometricBundleAction`), with its unitary representation on `L²(F, μ)`
-(`TauCeti.IsometricBundleAction.lpSectionRepresentation`). The Haar average of a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` over `G` is a classical operator `Q` of the same order
-(`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
-in `TauCeti`), known only pointwise and weakly:
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` with a finite measure $`\mu`, $`E` and
+$`F` smooth complex vector bundles of finite rank over $`M`, $`F` with Hermitian fibres, and let a
+compact group $`G`, which is a manifold, act on $`M` preserving $`\mu` and on $`F` by fibrewise
+linear isometries $`\Psi g y` ({name}`TauCeti.IsometricBundleAction`), with its unitary
+representation on $`L^2(F, \mu)` ({name}`TauCeti.IsometricBundleAction.lpSectionRepresentation`).
+The Haar average of a classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` over $`G`
+is a classical operator $`Q` of the same order
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Equivariant")}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
+in the namespace TauCeti), known only pointwise and weakly:
 
-`φ (Q s x) = ∫ φ (Ψ g x (P (σ g s) (g⁻¹ • x))) dν(g)`
+$`\varphi(Q(s)(x)) = \int \varphi(\Psi(g, x)(P(\sigma(g, s))(g^{-1} \cdot x)))\, d\nu(g)`
 
-for every continuous linear functional `φ` on the fibre `F x`, where `σ g` moves smooth sections of
-`E` by `g⁻¹`. This file shows that on the vectors representing smooth sections, `Q` agrees with the
-Haar average of a bounded realization of `P` between spaces of sections. Averaging over a compact
-group with unitary representations does not move an operator further from an intertwiner
-(`ContRepresentation.norm_averageOperator_sub_le_of_isUnitary`).
+for every continuous linear functional $`\varphi` on the fibre $`F(x)`, where $`\sigma g` moves
+smooth sections of $`E` by $`g^{-1}`. This file shows that on the vectors representing smooth
+sections, $`Q` agrees with the Haar average of a bounded realization of $`P` between spaces of
+sections. Averaging over a compact group with unitary representations does not move an operator
+further from an intertwiner ({name}`ContRepresentation.norm_averageOperator_sub_le_of_isUnitary`).
 
-* `toLp_eq_integral_lpSectionRepresentation_of_forall_apply_eq_integral` in the namespace
-  `TauCeti.IsometricBundleAction`: **the class of the Haar average is the average of the
-  classes.** If `(g, x) ↦ u g x` is a jointly smooth family of sections of `E` and `q` is the weak
-  pointwise average of the moved sections `y ↦ Ψ g y (P (u g) (g⁻¹ • y))`, then the class of `q`
-  in `L²(F, μ)` is the Bochner integral of the classes `π g (P (u g))`, for the representation `π`
-  of `G` on `L²(F, μ)`.
-* `TauCeti.IsometricBundleAction.averageOperator_apply_eq_toLp_of_forall_apply_eq_integral`:
-  **the realization of the Haar average is the average of the realization.** Let
-  `T : H → L²(F, μ)` be a bounded operator on a normed space `H` carrying a strongly continuous
-  representation of `G`, which acts as `P` on a family `ι s` of vectors indexed by the smooth
-  sections, `T (ι s) = [P s]`, compatibly with the moves of sections. Then the Haar average of `T`
-  (`ContRepresentation.averageOperator`) acts as `Q` on these vectors.
+* {forward (full := TauCeti.IsometricBundleAction.toLp_eq_integral_lpSectionRepresentation_of_forall_apply_eq_integral)}`toLp_eq_integral_lpSectionRepresentation_of_forall_apply_eq_integral`
+  in the namespace {name}`TauCeti.IsometricBundleAction`: *the class of the Haar average is the
+  average of the classes.* If $`(g, x) \mapsto u g x` is a jointly smooth family of sections of $`E`
+  and $`q` is the weak pointwise average of the moved sections
+  $`y \mapsto \Psi(g, y)(P(u(g))(g^{-1} \cdot y))`, then the class of $`q` in $`L^2(F, \mu)` is the
+  Bochner integral of the classes $`\pi(g)(P(u(g)))`, for the representation $`\pi` of $`G` on
+  $`L^2(F, \mu)`.
+* {forward}`TauCeti.IsometricBundleAction.averageOperator_apply_eq_toLp_of_forall_apply_eq_integral`:
+  *the realization of the Haar average is the average of the realization.* Let
+  $`T : H \to L^2(F, \mu)` be a bounded operator on a normed space $`H` carrying a strongly
+  continuous representation of $`G`, which acts as $`P` on a family $`\iota s` of vectors indexed by
+  the smooth sections, $`T(\iota(s)) = [P(s)]`, compatibly with the moves of sections. Then the Haar
+  average of $`T` ({name}`ContRepresentation.averageOperator`) acts as $`Q` on these vectors.
 
-For instance `H` can be the graph space of the realization in `L²` of an equivariant elliptic
-operator `D` of order `m`, which is the Sobolev space `H^m(M; E)` with an invariant Hilbert norm,
-and `T` the realization of an approximation `P` of `D`. The Haar average `Q` of `P` is a classical
-equivariant operator, and its action on the vectors `ι s` is that of `averageOperator T`. If
-moreover the representations on `H` and on `L²(F, μ)` are unitary, the realization of `D` is an
-intertwiner, and the vectors `ι s` are dense in `H`, then `averageOperator T` is the bounded
-extension of the action of `Q`, and the contraction lemma above shows that it is at least as close
-to the realization of `D` in operator norm as `T`. This is how classical approximations of an
-equivariant operator are made equivariant without losing their approximation property, as in the
-comparison of the product of two equivariant elliptic operators with classical operators on the
-product.
+For instance $`H` can be the graph space of the realization in $`L^2` of an equivariant elliptic
+operator $`D` of order $`m`, which is the Sobolev space $`H^m(M; E)` with an invariant Hilbert norm,
+and $`T` the realization of an approximation $`P` of $`D`. The Haar average $`Q` of $`P` is a
+classical equivariant operator, and its action on the vectors $`\iota s` is that of
+$`\operatorname{averageOperator}(T)`. If moreover the representations on $`H` and on $`L^2(F, \mu)`
+are unitary, the realization of $`D` is an intertwiner, and the vectors $`\iota s` are dense in
+$`H`, then $`\operatorname{averageOperator}(T)` is the bounded extension of the action of $`Q`, and
+the contraction lemma above shows that it is at least as close to the realization of $`D` in
+operator norm as $`T`. This is how classical approximations of an equivariant operator are made
+equivariant without losing their approximation property, as in the comparison of the product of two
+equivariant elliptic operators with classical operators on the product.
 
-The identification goes through the pointwise theory of averages of continuous families of
-sections (`TauCeti.LpSection.eq_integral_of_forall_apply_eq_integral`). The family
-`(g, x) ↦ P (u g) x` is jointly continuous, since `P` is continuous for the `C^∞` topology
-(`TauCeti.continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators`), and
-so is the moved family `(g, y) ↦ Ψ g y (P (u g) (g⁻¹ • y))` for a continuous action
-(`TauCeti.IsometricBundleAction.continuous_totalSpaceMk_apply_apply`).
+The identification goes through the pointwise theory of averages of continuous families of sections
+({name}`TauCeti.LpSection.eq_integral_of_forall_apply_eq_integral`). The family
+$`(g, x) \mapsto P(u(g))(x)` is jointly continuous, since $`P` is continuous for the $`C^{\infty}`
+topology
+({name}`TauCeti.continuous_totalSpaceMk_apply_of_mem_sectionClassicalPseudodifferentialOperators`),
+and so is the moved family $`(g, y) \mapsto \Psi(g, y)(P(u(g))(g^{-1} \cdot y))` for a continuous
+action ({name}`TauCeti.IsometricBundleAction.continuous_totalSpaceMk_apply_apply`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging pseudodifferential operators over a compact group).
 -/
 
@@ -100,15 +106,18 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 namespace IsometricBundleAction
 
-/-- **The class of a Haar average is the average of the classes.** Let a compact group `G`, which is
-a manifold, act on a compact manifold preserving the finite measure `μ`, and on a Hermitian bundle
-`F` by fibrewise linear isometries `Ψ g y`, continuously: moving a continuous section `s` gives a
-jointly continuous family `(g, y) ↦ Ψ g y (s (g⁻¹ • y))`. Let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator and `(g, x) ↦ u g x` a jointly smooth family of sections of `E`. If `q`
-is the weak pointwise average of the moved sections `y ↦ Ψ g y (P (u g) (g⁻¹ • y))` for a finite
-measure `ν` on `G`, `φ (q x) = ∫ φ (Ψ g x (P (u g) (g⁻¹ • x))) dν(g)` for every continuous linear
-functional `φ` on `F x`, then the class of `q` in `L²(F, μ)` is the Bochner integral
-`∫ π g [P (u g)] dν(g)` for the representation `π` of `G` on `L²(F, μ)`. -/
+/-- *The class of a Haar average is the average of the classes.* Let a compact group {lean}`G`,
+which is a manifold, act on a compact manifold preserving the finite measure {lean}`μ`, and on a
+Hermitian bundle {lean}`F` by fibrewise linear isometries $`\Psi g y`, continuously: moving a
+continuous section $`s` gives a jointly continuous family
+$`(g, y) \mapsto \Psi g y (s (g^{-1} \cdot y))`. Let $`P : \Gamma(E) \to \Gamma(F)` be a classical
+pseudodifferential operator and $`(g, x) \mapsto u g x` a jointly smooth family of sections of
+{lean}`E`. If {lean}`q` is the weak pointwise average of the moved sections
+$`y \mapsto \Psi(g, y)(P(u(g))(g^{-1} \cdot y))` for a finite measure {lean}`ν` on {lean}`G`,
+$`\varphi(q(x)) = \int \varphi(\Psi(g, x)(P(u(g))(g^{-1} \cdot x)))\, d\nu(g)` for every continuous
+linear functional $`\varphi` on $`F(x)`, then the class of {lean}`q` in $`L^2(F, \mu)` is the
+Bochner integral $`\int \pi(g)[P(u(g))]\, d\nu(g)` for the representation $`\pi` of {lean}`G` on
+$`L^2(F, \mu)`. -/
 theorem toLp_eq_integral_lpSectionRepresentation_of_forall_apply_eq_integral
     [OpensMeasurableSpace G] (ν : Measure G) [IsFiniteMeasure ν]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -130,15 +139,17 @@ theorem toLp_eq_integral_lpSectionRepresentation_of_forall_apply_eq_integral
     (hμG g⁻¹).quasiMeasurePreserving.ae (ContMDiffSection.coeFn_toLp 2 μ (P (u g)))] with y h₁ h₂
   rw [h₁, h₂]
 
-/-- **The realization of a Haar average is the average of the realization.** In the setting of
-`toLp_eq_integral_lpSectionRepresentation_of_forall_apply_eq_integral`, let `G` be a topological
-group and `σ g` move the smooth sections of `E`, jointly smoothly in `g` and the point.
-Let `H` be a normed space with a strongly continuous representation `κ` of `G`, `ι s ∈ H` vectors
-indexed by the smooth sections of `E` with `κ g⁻¹ (ι s) = ι (σ g s)`, and `T : H → L²(F, μ)` a
-bounded operator acting as `P` on them, `T (ι s) = [P s]`. If `Q` is the Haar average of `P`,
-`φ (Q s x) = ∫ φ (Ψ g x (P (σ g s) (g⁻¹ • x))) dν(g)` for the normalized Haar measure `ν` and every
-continuous linear functional `φ` on `F x`, then the Haar average of `T`
-(`ContRepresentation.averageOperator`) acts as `Q`: it sends `ι s` to `[Q s]`. -/
+/-- *The realization of a Haar average is the average of the realization.* In the setting of
+{name}`toLp_eq_integral_lpSectionRepresentation_of_forall_apply_eq_integral`, let {lean}`G` be a
+topological group and $`\sigma g` move the smooth sections of {lean}`E`, jointly smoothly in $`g`
+and the point. Let {lean}`H` be a normed space with a strongly continuous representation {lean}`κ`
+of {lean}`G`, $`\iota s \in H` vectors indexed by the smooth sections of {lean}`E` with
+$`\kappa(g^{-1})(\iota(s)) = \iota(\sigma(g, s))`, and $`T : H \to L^2(F, \mu)` a bounded operator
+acting as {lean}`P` on them, $`T(\iota(s)) = [P(s)]`. If {lean}`Q` is the Haar average of {lean}`P`,
+$`\varphi(Q(s)(x)) = \int \varphi(\Psi(g, x)(P(\sigma(g, s))(g^{-1} \cdot x)))\, d\nu(g)` for the
+normalized Haar measure $`\nu` and every continuous linear functional $`\varphi` on $`F(x)`, then
+the Haar average of {lean}`T` ({name}`ContRepresentation.averageOperator`) acts as {lean}`Q`: it
+sends {lean}`ι s` to {lean}`[Q s]`. -/
 theorem averageOperator_apply_eq_toLp_of_forall_apply_eq_integral [IsTopologicalGroup G]
     [BorelSpace G] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hcont : ∀ s : ∀ x, F x, Continuous (fun x ↦ TotalSpace.mk' W x (s x)) →

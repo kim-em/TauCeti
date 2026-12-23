@@ -8,65 +8,72 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Adjoint
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index
 import TauCeti.Topology.VectorBundle.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the formal adjoint of an elliptic operator between bundles
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles of
-finite rank over `M` whose fibres carry smooth real inner products invariant under multiplication
-by `i`, the real parts of Hermitian metrics, and let `μ` be a measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`). Let `P : Γ(E) → Γ(F)` be an elliptic classical
-pseudodifferential operator of order `m` and `P' : Γ(F) → Γ(E)` a formal adjoint of `P` for `μ`
-and the fibre inner products (`LinearMap.IsFormalAdjoint`). This file proves the index formula of
-Atiyah and Singer, §6, for the formal adjoint:
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector
+bundles of finite rank over $`M` whose fibres carry smooth real inner products invariant under
+multiplication by $`i`, the real parts of Hermitian metrics, and let $`\mu` be a measure on $`M`
+with a smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`). Let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order $`m`
+and $`P' : \Gamma(F) \to \Gamma(E)` a formal adjoint of $`P` for $`\mu` and the fibre inner products
+({name}`LinearMap.IsFormalAdjoint`). This file proves the index formula of Atiyah and Singer, §6,
+for the formal adjoint:
 
-`index P' = -index P`
+$`\operatorname{index}(P') = -\operatorname{index}(P)`
 
-(`IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_neg_of_isFormalAdjoint`, in the
-namespace `TauCeti`),
-for the extensions `P : H^s(M; E) → H^{s - m}(M; F)` and `P' : H^u(M; F) → H^{u - m}(M; E)` and
-all real `s`, `u`. In particular a formally self-adjoint elliptic operator has index `0`
-(`IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_zero_of_isFormalAdjoint`, in the
-namespace `TauCeti`).
+({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_neg_of_isFormalAdjoint)}`IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_neg_of_isFormalAdjoint`,
+in the namespace TauCeti), for the extensions $`P : H^s(M; E) \to H^{s - m}(M; F)` and
+$`P' : H^u(M; F) \to H^{u - m}(M; E)` and all real $`s`, $`u`. In particular a formally self-adjoint
+elliptic operator has index $`0`
+({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_zero_of_isFormalAdjoint)}`IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_zero_of_isFormalAdjoint`,
+in the namespace TauCeti).
 
 ## The argument
 
-The formal adjoint `P'` is a classical pseudodifferential operator of order `m`
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`), elliptic since `P`
-is (`TauCeti.isSectionClassicalElliptic_iff_of_isFormalAdjoint`), and the index is additive under
-composition (`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp`). So it
-suffices that `P' ∘ P` has index `0`
-(`TauCeti.index_sectionChartSobolevExtension_comp_eq_zero_of_isFormalAdjoint`).
+The formal adjoint $`P'` is a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_isFormalAdjoint`), elliptic since
+$`P` is ({name}`TauCeti.isSectionClassicalElliptic_iff_of_isFormalAdjoint`), and the index is
+additive under composition
+({name}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp`). So it suffices
+that $`P' \circ P` has index $`0`
+({forward}`TauCeti.index_sectionChartSobolevExtension_comp_eq_zero_of_isFormalAdjoint`).
 
-Its principal symbol is `σ(P')(x, ξ) ∘ σ(P)(x, ξ)`, and `σ(P')` is the adjoint of `σ(P)` for the
-fibre inner products (`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). Let
-`a` be a smooth positive function on the nonzero covectors, homogeneous of degree `2m`, and `Λ` an
-operator of order `2m` with principal symbol `a • 1`. For `τ ∈ [0, 1]`, the map
-`L = (1 - τ) σ(P')(x, ξ) σ(P)(x, ξ) + τ a(x, ξ) • 1` satisfies
+Its principal symbol is $`\sigma(P')(x, \xi) \circ \sigma(P)(x, \xi)`, and $`\sigma(P')` is the
+adjoint of $`\sigma(P)` for the fibre inner products
+({name}`TauCeti.inner_sectionClassicalPrincipalSymbol_eq_of_isFormalAdjoint`). Let $`a` be a smooth
+positive function on the nonzero covectors, homogeneous of degree $`2m`, and $`\Lambda` an operator
+of order $`2m` with principal symbol $`a \cdot 1`. For $`\tau \in [0, 1]`, the map
+$`L = (1 - \tau) \sigma(P')(x, \xi) \sigma(P)(x, \xi) + \tau a(x, \xi) \cdot 1` satisfies
 
-`⟪L v, v⟫ = (1 - τ) ‖σ(P)(x, ξ) v‖² + τ a(x, ξ) ‖v‖²`,
+$`\langle L v, v \rangle = (1 - \tau) \|\sigma(P)(x, \xi) v\|^2 + \tau a(x, \xi) \|v\|^2`,
 
-which is positive for `v ≠ 0` and `ξ ≠ 0`, since `σ(P)(x, ξ)` is injective. So the straight line
-from the principal symbol of `P' ∘ P` to that of `Λ` consists of elliptic symbols, and `P' ∘ P` has
-the index of `Λ` (`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`), which is `0`
-(`index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id`, in the
-namespace `TauCeti`).
+which is positive for $`v \ne 0` and $`\xi \ne 0`, since $`\sigma(P)(x, \xi)` is injective. So the
+straight line from the principal symbol of $`P' \circ P` to that of $`\Lambda` consists of elliptic
+symbols, and $`P' \circ P` has the index of $`\Lambda`
+({name}`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`), which is $`0`
+({name (full := TauCeti.index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id)}`index_sectionChartSobolevExtension_eq_zero_of_sectionClassicalPrincipalSymbol_eq_smul_id`,
+in the namespace TauCeti).
 
 ## Main results
 
-* `TauCeti.index_sectionChartSobolevExtension_comp_eq_zero_of_isFormalAdjoint`:
-  `P' ∘ P` has index `0`.
-* `IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_neg_of_isFormalAdjoint`, in the
-  namespace `TauCeti`: the index of the formal adjoint is minus the index of `P`.
-* `IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_zero_of_isFormalAdjoint`, in the
-  namespace `TauCeti`: formally self-adjoint elliptic operators have index `0`.
+* {forward}`TauCeti.index_sectionChartSobolevExtension_comp_eq_zero_of_isFormalAdjoint`:
+  $`P' \circ P` has index $`0`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_neg_of_isFormalAdjoint)}`IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_neg_of_isFormalAdjoint`,
+  in the namespace TauCeti: the index of the formal adjoint is minus the index of $`P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_zero_of_isFormalAdjoint)}`IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_zero_of_isFormalAdjoint`,
+  in the namespace TauCeti: formally self-adjoint elliptic operators have index $`0`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, pp. 517–519 (the index of the adjoint, and the invariance of the index under
   homotopies of the symbol).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §19.2.
 -/
 
@@ -109,9 +116,11 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [∀ j, MemTrivializationAtlas (t' j)] {χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
   {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis ϖ ℂ W}
 
-/-- At a nonzero covector `ξ`, every point `(1 - τ) σ(P')(x, ξ) σ(P)(x, ξ) + τ c • 1`, `τ ∈ [0, 1]`,
-of the segment from the principal symbol of `P' ∘ P` to a positive multiple `c` of the identity is
-bijective: `⟪L v, v⟫ = (1 - τ) ‖σ(P)(x, ξ) v‖² + τ c ‖v‖²` vanishes only at `v = 0`. -/
+/-- At a nonzero covector {lean}`ξ`, every point
+$`(1 - \tau) \sigma(P')(x, \xi) \sigma(P)(x, \xi) + \tau c \cdot 1`, $`\tau \in [0, 1]`, of the
+segment from the principal symbol of $`P' \circ P` to a positive multiple {lean}`c` of the identity
+is bijective: $`\langle L v, v \rangle = (1 - \tau) \|\sigma(P)(x, \xi) v\|^2 + \tau c \|v\|^2`
+vanishes only at $`v = 0`. -/
 private theorem bijective_segment_sectionClassicalPrincipalSymbol_comp
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -156,11 +165,13 @@ private theorem bijective_segment_sectionClassicalPrincipalSymbol_comp
       simpa using this
   exact ⟨hinj, LinearMap.injective_iff_surjective.1 hinj⟩
 
-/-- **`P' ∘ P` has index zero.** On a compact manifold, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of order `m` with a formal adjoint `P'` for a measure `μ` with
-a smooth positive density and fibre inner products invariant under multiplication by `i`. Then the
-extension of `P' ∘ P` to `H^s(M; E) → H^{s - (m + m)}(M; E)` has index `0`, for every real `s` and
-any two choices of chart and frame data for `E`. -/
+/-- *$`P' \circ P` has index zero.* On a compact manifold, let $`P : \Gamma(E) \to \Gamma(F)` be an
+elliptic classical pseudodifferential operator of order {lean}`m` with a formal adjoint {lean}`P'`
+for a measure {lean}`μ` with a smooth positive density and fibre inner products invariant under
+multiplication by $`i`. Then the extension of $`P' \circ P` to
+$`H^s(M; E) \to H^{s - (m + m)}(M; E)` has index $`0`, for every real {lean}`s` and any two choices
+of chart and frame data for {lean}`E`.
+-/
 theorem index_sectionChartSobolevExtension_comp_eq_zero_of_isFormalAdjoint
     {ν₂ ϖ₂ : Type*} [Fintype ν₂] [Fintype ϖ₂]
     {e₂ : ν₂ → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -207,12 +218,13 @@ theorem index_sectionChartSobolevExtension_comp_eq_zero_of_isFormalAdjoint
   exact bijective_segment_sectionClassicalPrincipalSymbol_comp hμ hE hF hP hPe hPP' hξ
     (hA x ξ hξ) hτ
 
-/-- **The index of the formal adjoint** (Atiyah and Singer, §6). On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m` with a formal
-adjoint `P'` for a measure `μ` with a smooth positive density and fibre inner products invariant
-under multiplication by `i`. Then the extension `H^u(M; F) → H^{u - m}(M; E)` of `P'` has minus the
-index of the extension `H^s(M; E) → H^{s - m}(M; F)` of `P`, for all real `s` and `u` and any
-choices of chart and frame data for the two extensions. -/
+/-- *The index of the formal adjoint* (Atiyah and Singer, §6). On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` with a formal adjoint {lean}`P'` for a measure {lean}`μ` with a smooth positive density
+and fibre inner products invariant under multiplication by $`i`. Then the extension
+$`H^u(M; F) \to H^{u - m}(M; E)` of {lean}`P'` has minus the index of the extension
+$`H^s(M; E) \to H^{s - m}(M; F)` of {lean}`P`, for all real {lean}`s` and {lean}`u` and any choices
+of chart and frame data for the two extensions. -/
 theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_neg_of_isFormalAdjoint
     {κ₂ ι₂ ν₂ ϖ₂ : Type*} [Fintype κ₂] [Fintype ι₂] [Fintype ν₂] [Fintype ϖ₂]
     {e₂ : κ₂ → OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -256,11 +268,12 @@ theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_neg_of_
   rw [hP'e.index_sectionChartSobolevExtension_eq hP' hφ hχφ hψ hρψ (s - m) u]
   omega
 
-/-- **Formally self-adjoint elliptic operators have index zero.** On a compact manifold, let
-`A : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m` which is its own
-formal adjoint for a measure `μ` with a smooth positive density and fibre inner products invariant
-under multiplication by `i`. Then its extension `H^s(M; E) → H^{s - m}(M; E)` has index `0`, for
-every real `s` and any two choices of chart and frame data for `E`. -/
+/-- *Formally self-adjoint elliptic operators have index zero.* On a compact manifold, let
+$`A : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` which is its own formal adjoint for a measure {lean}`μ` with a smooth positive density and
+fibre inner products invariant under multiplication by $`i`. Then its extension
+$`H^s(M; E) \to H^{s - m}(M; E)` has index $`0`, for every real {lean}`s` and any two choices of
+chart and frame data for {lean}`E`. -/
 theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_zero_of_isFormalAdjoint
     {ν₂ ϖ₂ : Type*} [Fintype ν₂] [Fintype ϖ₂]
     {e₂ : ν₂ → OpenPartialHomeomorph M (CoordinateSpace n)}

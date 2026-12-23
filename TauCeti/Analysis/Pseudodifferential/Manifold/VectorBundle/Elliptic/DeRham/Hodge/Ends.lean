@@ -12,50 +12,57 @@ import TauCeti.Geometry.Manifold.DifferentialOperator.ExteriorDerivative.Complex
 import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Complexification
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hodge theory of the complexified de Rham complex in degree `0` and in the top degree
+# The Hodge theory of the complexified de Rham complex in degree $`0` and in the top degree
 
-Let `M` be a compact oriented Riemannian manifold without boundary, modelled on `ℝⁿ`, with a
-smooth metric, of dimension `m`. At the two ends of the complexified de Rham complex only one of
-`d_ℂ` and `d*_ℂ` acts nontrivially: the Hodge Laplacian is `Δ_ℂ = d*_ℂ d_ℂ` on functions and
-`Δ_ℂ = d_ℂ d*_ℂ` on `m`-forms, and the smooth Hodge theory of elliptic complexes applies with the
-zero operator in place of the missing neighbour. In positive dimension, the harmonic functions are
-those with `d_ℂ h = 0`, which also make up the de Rham cohomology in degree `0`:
+Let $`M` be a compact oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`,
+with a smooth metric, of dimension $`m`. At the two ends of the complexified de Rham complex only
+one of $`d_{\mathbb{C}}` and $`d^*_{\mathbb{C}}` acts nontrivially: the Hodge Laplacian is
+$`\Delta_{\mathbb{C}} = d^*_{\mathbb{C}} d_{\mathbb{C}}` on functions and
+$`\Delta_{\mathbb{C}} = d_{\mathbb{C}} d^*_{\mathbb{C}}` on $`m`-forms, and the smooth Hodge theory
+of elliptic complexes applies with the zero operator in place of the missing neighbour. In positive
+dimension, the harmonic functions are those with $`d_{\mathbb{C}} h = 0`, which also make up the de
+Rham cohomology in degree $`0`:
 
-* every complex function `f` is `Δ_ℂ w + h` with `d_ℂ h = 0`
-  (`TauCeti.exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_mextDerivSection`);
-* the complex functions with `d_ℂ h = 0` form a finite-dimensional space
-  (`TauCeti.finiteDimensional_ker_complexifyLinearMap_mextDerivSection_zero`).
+* every complex function $`f` is $`\Delta_{\mathbb{C}} w + h` with $`d_{\mathbb{C}} h = 0`
+  ({forward}`TauCeti.exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_mextDerivSection`);
+* the complex functions with $`d_{\mathbb{C}} h = 0` form a finite-dimensional space
+  ({forward}`TauCeti.finiteDimensional_ker_complexifyLinearMap_mextDerivSection_zero`).
 
-In every dimension, a complex function has `d_ℂ h = 0` exactly when its real and imaginary parts are
-harmonic functions (`TauCeti.mem_ker_complexifyLinearMap_mextDerivSection_zero_iff`), so these
-functions have complex dimension the real dimension of the harmonic functions
-(`TauCeti.finrank_ker_complexifyLinearMap_mextDerivSection_zero_eq_finrank_harmonicForms`).
+In every dimension, a complex function has $`d_{\mathbb{C}} h = 0` exactly when its real and
+imaginary parts are harmonic functions
+({forward}`TauCeti.mem_ker_complexifyLinearMap_mextDerivSection_zero_iff`), so these functions have
+complex dimension the real dimension of the harmonic functions
+({forward}`TauCeti.finrank_ker_complexifyLinearMap_mextDerivSection_zero_eq_finrank_harmonicForms`).
 
-Every `m`-form is closed, the harmonic `m`-forms are those with `d*_ℂ h = 0`, and the de Rham
-cohomology in degree `m` is the quotient `Γ(ℂ ⊗ Λᵐ T*M) ⧸ range d_ℂ`:
+Every $`m`-form is closed, the harmonic $`m`-forms are those with $`d^*_{\mathbb{C}} h = 0`, and the
+de Rham cohomology in degree $`m` is the quotient
+$`\Gamma(\mathbb{C} \otimes \Lambda^m T^*M) / \operatorname{range} d_{\mathbb{C}}`:
 
-* every complex `m`-form `f` is `Δ_ℂ w + h` with `d*_ℂ h = 0`
-  (`TauCeti.exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_codifferentialSection`);
-* the harmonic `m`-forms form a finite-dimensional space
-  (`TauCeti.finiteDimensional_ker_complexifyLinearMap_codifferentialSection`);
-* every complex `m`-form is the sum of an exact form and a harmonic form
-  (`TauCeti.range_complexifyLinearMap_mextDerivSection_sup_ker_codifferentialSection_eq_top`);
-* the de Rham cohomology in degree `m` is finite dimensional
-  (`TauCeti.finiteDimensional_quotient_range_complexifyLinearMap_mextDerivSection`), of the
-  dimension of the space of harmonic `m`-forms
-  (`TauCeti.finrank_quotient_range_complexifyLinearMap_mextDerivSection`);
-* a complex `m`-form has `d*_ℂ h = 0` exactly when its real and imaginary parts are harmonic
-  `m`-forms (`TauCeti.mem_ker_complexifyLinearMap_codifferentialSection_iff`), so these forms have
-  complex dimension the real dimension of the harmonic `m`-forms
-  (`TauCeti.finrank_ker_complexifyLinearMap_codifferentialSection_eq_finrank_harmonicForms`).
+* every complex $`m`-form $`f` is $`\Delta_{\mathbb{C}} w + h` with $`d^*_{\mathbb{C}} h = 0`
+  ({forward}`TauCeti.exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_codifferentialSection`);
+* the harmonic $`m`-forms form a finite-dimensional space
+  ({forward}`TauCeti.finiteDimensional_ker_complexifyLinearMap_codifferentialSection`);
+* every complex $`m`-form is the sum of an exact form and a harmonic form
+  ({forward}`TauCeti.range_complexifyLinearMap_mextDerivSection_sup_ker_codifferentialSection_eq_top`);
+* the de Rham cohomology in degree $`m` is finite dimensional
+  ({forward}`TauCeti.finiteDimensional_quotient_range_complexifyLinearMap_mextDerivSection`), of the
+  dimension of the space of harmonic $`m`-forms
+  ({forward}`TauCeti.finrank_quotient_range_complexifyLinearMap_mextDerivSection`);
+* a complex $`m`-form has $`d^*_{\mathbb{C}} h = 0` exactly when its real and imaginary parts are
+  harmonic $`m`-forms ({forward}`TauCeti.mem_ker_complexifyLinearMap_codifferentialSection_iff`), so
+  these forms have complex dimension the real dimension of the harmonic $`m`-forms
+  ({forward}`TauCeti.finrank_ker_complexifyLinearMap_codifferentialSection_eq_finrank_harmonicForms`).
 
 ## References
 
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §5 (Hodge theory of elliptic complexes).
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Springer GTM 94,
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Springer GTM 94,
   Chapter 6 (the Hodge theorem).
 -/
 
@@ -113,8 +120,8 @@ local macro "complexified_gram_metrics " n:term:max M:term:max : tactic => `(tac
 section Ends
 
 omit [T2Space M] [CompactSpace M] in
-/-- The zero operator on the smooth sections of `ℂ ⊗ Λʲ T*M`, read with the complexified Gram
-metric, is formally self-adjoint for every measure. -/
+/-- The zero operator on the smooth sections of $`\mathbb{C} \otimes \Lambda^j(T)\cdot M`, read with
+the complexified Gram metric, is formally self-adjoint for every measure. -/
 private theorem integral_inner_zero_complexifiedGramMetric {_ : MeasurableSpace M} (μ : Measure M)
     (j : ℕ) :
     letI := (gramMetric (n := n) M j).complexificationNormedAddCommGroup
@@ -134,7 +141,7 @@ private theorem integral_inner_zero_complexifiedGramMetric {_ : MeasurableSpace 
   exact integral_congr_ae (.of_forall fun x ↦ (inner_zero_left _).trans (inner_zero_right _).symm)
 
 /-- The elliptic-complex form of
-`TauCeti.exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_mextDerivSection`. -/
+{forward}`TauCeti.exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_mextDerivSection`. -/
 private theorem exists_sub_zero_comp_add_comp_mem_ker_inf_ker
     (hkl : 0 + (l + 1) = m) (hkl' : 0 + 1 + l = m)
     (f : Cₛ^∞⟮I₀; Complexification (CoordinateSpace n [⋀^Fin 0]→L[ℝ] ℝ),
@@ -166,10 +173,10 @@ private theorem exists_sub_zero_comp_add_comp_mem_ker_inf_ker
       hkl') (integral_inner_zero_complexifiedGramMetric _ 0)
     (integral_inner_complexifyLinearMap_mextDerivSection o hkl') one_pos f
 
-/-- **The Hodge decomposition of complex-valued functions.** On a compact oriented Riemannian
-manifold of positive dimension `m`, every smooth complex-valued function, read as a complex
-`0`-form `f`, is `Δ_ℂ w + h` for a smooth complex `0`-form `w` and a `0`-form `h` with
-`d_ℂ h = 0`. -/
+/-- *The Hodge decomposition of complex-valued functions.* On a compact oriented Riemannian manifold
+of positive dimension {lean}`m`, every smooth complex-valued function, read as a complex $`0`-form
+{lean}`f`, is $`\Delta_{\mathbb{C}} w + h` for a smooth complex $`0`-form $`w` and a $`0`-form $`h`
+with $`d_{\mathbb{C}} h = 0`. -/
 theorem exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_mextDerivSection
     (hkl : 0 + (l + 1) = m)
     (f : Cₛ^∞⟮I₀; Complexification (CoordinateSpace n [⋀^Fin 0]→L[ℝ] ℝ),
@@ -185,10 +192,10 @@ theorem exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_mextDerivSe
   exact (Submodule.mem_inf.1 hw).2
 
 include o in
-/-- **Complex-valued functions with vanishing differential form a finite-dimensional space.** On
-a compact oriented Riemannian manifold of positive dimension `m`, the smooth complex `0`-forms `h`
-with `d_ℂ h = 0`, which are the harmonic `0`-forms and the de Rham cohomology of the complex forms
-in degree `0`, form a finite-dimensional complex vector space. -/
+/-- *Complex-valued functions with vanishing differential form a finite-dimensional space.* On a
+compact oriented Riemannian manifold of positive dimension {lean}`m`, the smooth complex $`0`-forms
+$`h` with $`d_{\mathbb{C}} h = 0`, which are the harmonic $`0`-forms and the de Rham cohomology of
+the complex forms in degree $`0`, form a finite-dimensional complex vector space. -/
 theorem finiteDimensional_ker_complexifyLinearMap_mextDerivSection_zero (hkl : 0 + (l + 1) = m) :
     FiniteDimensional ℂ ↥(LinearMap.ker (complexifyLinearMap (mextDerivSection I₀ M 0))) := by
   have hkl' : 0 + 1 + l = m := by omega
@@ -213,7 +220,8 @@ theorem finiteDimensional_ker_complexifyLinearMap_mextDerivSection_zero (hkl : 0
     (integral_inner_complexifyLinearMap_mextDerivSection o hkl') one_pos
 
 /-- The elliptic-complex form of
-`TauCeti.exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_codifferentialSection`. -/
+{forward}`TauCeti.exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_codifferentialSection`.
+-/
 private theorem exists_sub_comp_add_zero_comp_mem_ker_inf_ker
     (hkl : k + 1 + 0 = m)
     (f : Cₛ^∞⟮I₀; Complexification (CoordinateSpace n [⋀^Fin (k + 1)]→L[ℝ] ℝ),
@@ -246,9 +254,10 @@ private theorem exists_sub_comp_add_zero_comp_mem_ker_inf_ker
       hkl) h0 h0 (integral_inner_complexifyLinearMap_mextDerivSection o hkl)
     (integral_inner_zero_complexifiedGramMetric _ (k + 1)) one_pos f
 
-/-- **The Hodge decomposition of complex-valued top forms.** On a compact oriented Riemannian
-manifold of dimension `m = k + 1`, every smooth complex `m`-form `f` is `Δ_ℂ w + h` for a smooth
-complex `m`-form `w` and an `m`-form `h` with `d*_ℂ h = 0`. -/
+/-- *The Hodge decomposition of complex-valued top forms.* On a compact oriented Riemannian manifold
+of dimension $`m = k + 1`, every smooth complex {lean}`m`-form {lean}`f` is
+$`\Delta_{\mathbb{C}} w + h` for a smooth complex {lean}`m`-form $`w` and an {lean}`m`-form $`h`
+with $`d^*_{\mathbb{C}} h = 0`. -/
 theorem exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_codifferentialSection
     (hkl : k + 1 + 0 = m)
     (f : Cₛ^∞⟮I₀; Complexification (CoordinateSpace n [⋀^Fin (k + 1)]→L[ℝ] ℝ),
@@ -262,9 +271,9 @@ theorem exists_sub_complexifyLinearMap_hodgeLaplacianSection_mem_ker_codifferent
   rw [complexifyLinearMap_hodgeLaplacianSection_add_one_zero_eq_comp o hkl]
   exact (Submodule.mem_inf.1 hw).1
 
-/-- **Harmonic complex-valued top forms form a finite-dimensional space.** On a compact oriented
-Riemannian manifold of dimension `m = k + 1`, the smooth complex `m`-forms `h` with `d*_ℂ h = 0`
-form a finite-dimensional complex vector space. -/
+/-- *Harmonic complex-valued top forms form a finite-dimensional space.* On a compact oriented
+Riemannian manifold of dimension $`m = k + 1`, the smooth complex {lean}`m`-forms $`h` with
+$`d^*_{\mathbb{C}} h = 0` form a finite-dimensional complex vector space. -/
 theorem finiteDimensional_ker_complexifyLinearMap_codifferentialSection (hkl : k + 1 + 0 = m) :
     FiniteDimensional ℂ ↥(LinearMap.ker (complexifyLinearMap (codifferentialSection o hkl))) := by
   have hΔ := isSectionClassicalElliptic_comp_add_zero o hkl
@@ -287,9 +296,10 @@ theorem finiteDimensional_ker_complexifyLinearMap_codifferentialSection (hkl : k
       hkl) h0 h0 (integral_inner_complexifyLinearMap_mextDerivSection o hkl)
     (integral_inner_zero_complexifiedGramMetric _ (k + 1)) one_pos
 
-/-- **Complex-valued top forms are exact up to harmonic forms.** On a compact oriented Riemannian
-manifold of dimension `m = k + 1`, every smooth complex `m`-form is `d_ℂ u + h` for a smooth
-complex `k`-form `u` and an `m`-form `h` with `d*_ℂ h = 0`. -/
+/-- *Complex-valued top forms are exact up to harmonic forms.* On a compact oriented Riemannian
+manifold of dimension $`m = k + 1`, every smooth complex {lean}`m`-form is $`d_{\mathbb{C}} u + h`
+for a smooth complex {lean}`k`-form $`u` and an {lean}`m`-form $`h` with $`d^*_{\mathbb{C}} h = 0`.
+-/
 theorem range_complexifyLinearMap_mextDerivSection_sup_ker_codifferentialSection_eq_top
     (hkl : k + 1 + 0 = m) :
     LinearMap.range (complexifyLinearMap (mextDerivSection I₀ M k)) ⊔
@@ -315,8 +325,8 @@ theorem range_complexifyLinearMap_mextDerivSection_sup_ker_codifferentialSection
       hkl) h0 h0 (integral_inner_complexifyLinearMap_mextDerivSection o hkl)
     (integral_inner_zero_complexifiedGramMetric _ (k + 1)) (LinearMap.zero_comp _) one_pos
 
-/-- In the top degree, the exact complex `m`-forms and the harmonic ones, killed by `d*_ℂ`, are
-complementary subspaces of the smooth complex `m`-forms. -/
+/-- In the top degree, the exact complex {lean}`m`-forms and the harmonic ones, killed by
+$`d^*_{\mathbb{C}}`, are complementary subspaces of the smooth complex {lean}`m`-forms. -/
 private theorem isCompl_range_complexifyLinearMap_mextDerivSection_ker_codifferentialSection
     (hkl : k + 1 + 0 = m) :
     IsCompl (LinearMap.range (complexifyLinearMap (mextDerivSection I₀ M k)))
@@ -327,10 +337,10 @@ private theorem isCompl_range_complexifyLinearMap_mextDerivSection_ker_codiffere
       (range_complexifyLinearMap_mextDerivSection_sup_ker_codifferentialSection_eq_top o hkl)⟩
 
 include o in
-/-- **The top-degree de Rham cohomology of complex-valued forms is finite dimensional.** On a
-compact oriented Riemannian manifold of dimension `m = k + 1`, the de Rham cohomology
-`Γ(ℂ ⊗ Λᵐ T*M) ⧸ range d_ℂ` of the smooth complex forms in the top degree, where every form is
-closed, is finite dimensional. -/
+/-- *The top-degree de Rham cohomology of complex-valued forms is finite dimensional.* On a compact
+oriented Riemannian manifold of dimension $`m = k + 1`, the de Rham cohomology
+$`\Gamma(\mathbb{C} \otimes \Lambda^m T^*M) / \operatorname{range} d_{\mathbb{C}}` of the smooth
+complex forms in the top degree, where every form is closed, is finite dimensional. -/
 theorem finiteDimensional_quotient_range_complexifyLinearMap_mextDerivSection
     (hkl : k + 1 + 0 = m) :
     FiniteDimensional ℂ
@@ -342,10 +352,11 @@ theorem finiteDimensional_quotient_range_complexifyLinearMap_mextDerivSection
     (isCompl_range_complexifyLinearMap_mextDerivSection_ker_codifferentialSection o hkl)
     ).symm.finiteDimensional
 
-/-- **The top-degree de Rham cohomology of complex-valued forms has the dimension of the harmonic
-forms.** On a compact oriented Riemannian manifold of dimension `m = k + 1`, the de Rham
-cohomology `Γ(ℂ ⊗ Λᵐ T*M) ⧸ range d_ℂ` of the smooth complex forms in the top degree has the
-dimension of the space of harmonic `m`-forms `h`, with `d*_ℂ h = 0`. -/
+/-- *The top-degree de Rham cohomology of complex-valued forms has the dimension of the harmonic
+forms.* On a compact oriented Riemannian manifold of dimension $`m = k + 1`, the de Rham cohomology
+$`\Gamma(\mathbb{C} \otimes \Lambda^m T^*M) / \operatorname{range} d_{\mathbb{C}}` of the smooth
+complex forms in the top degree has the dimension of the space of harmonic {lean}`m`-forms $`h`,
+with $`d^*_{\mathbb{C}} h = 0`. -/
 theorem finrank_quotient_range_complexifyLinearMap_mextDerivSection (hkl : k + 1 + 0 = m) :
     Module.finrank ℂ
       (Cₛ^∞⟮I₀; Complexification (CoordinateSpace n [⋀^Fin (k + 1)]→L[ℝ] ℝ),
@@ -356,11 +367,12 @@ theorem finrank_quotient_range_complexifyLinearMap_mextDerivSection (hkl : k + 1
     (isCompl_range_complexifyLinearMap_mextDerivSection_ker_codifferentialSection o hkl)
     ).finrank_eq
 
-/-! #### Comparison with the harmonic forms at the ends -/
+/-! ### Comparison with the harmonic forms at the ends -/
 
-/-- **Complex functions with vanishing differential are complexified harmonic functions.** On a
-compact oriented Riemannian manifold of dimension `m`, a smooth complex `0`-form `u` satisfies
-`d_ℂ u = 0` exactly when its real and imaginary parts, read as smooth functions, are harmonic. -/
+/-- *Complex functions with vanishing differential are complexified harmonic functions.* On a
+compact oriented Riemannian manifold of dimension {lean}`m`, a smooth complex $`0`-form {lean}`u`
+satisfies $`d_{\mathbb{C}} u = 0` exactly when its real and imaginary parts, read as smooth
+functions, are harmonic. -/
 theorem mem_ker_complexifyLinearMap_mextDerivSection_zero_iff (hl : 0 + l = m)
     (u : Cₛ^∞⟮I₀; Complexification (CoordinateSpace n [⋀^Fin 0]→L[ℝ] ℝ),
       fun x : M ↦ ℂ ⊗[ℝ] (TangentSpace I₀ x [⋀^Fin 0]→L[ℝ] Trivial M ℝ x)⟯) :
@@ -370,9 +382,9 @@ theorem mem_ker_complexifyLinearMap_mextDerivSection_zero_iff (hl : 0 + l = m)
           harmonicForms o hl := by
   simp only [ofContMDiffSection_mem_harmonicForms_zero_iff, mem_ker_complexifyLinearMap_iff]
 
-/-- **Complex functions with vanishing differential have the dimension of the harmonic
-functions.** On a compact oriented Riemannian manifold of dimension `m`, the complex dimension of
-the space of smooth complex `0`-forms `u` with `d_ℂ u = 0` is the real dimension of the space of
+/-- *Complex functions with vanishing differential have the dimension of the harmonic functions.* On
+a compact oriented Riemannian manifold of dimension {lean}`m`, the complex dimension of the space of
+smooth complex $`0`-forms $`u` with $`d_{\mathbb{C}} u = 0` is the real dimension of the space of
 harmonic functions. -/
 theorem finrank_ker_complexifyLinearMap_mextDerivSection_zero_eq_finrank_harmonicForms
     (hl : 0 + l = m) :
@@ -381,10 +393,10 @@ theorem finrank_ker_complexifyLinearMap_mextDerivSection_zero_eq_finrank_harmoni
   finrank_eq_finrank_of_forall_mem_iff_ofContMDiffSection
     (mem_ker_complexifyLinearMap_mextDerivSection_zero_iff o hl)
 
-/-- **Coclosed complex top forms are complexified harmonic top forms.** On a compact oriented
-Riemannian manifold of dimension `m = k + 1`, a smooth complex `m`-form `u` satisfies
-`d*_ℂ u = 0` exactly when its real and imaginary parts, read as smooth `m`-forms, are harmonic
-forms. -/
+/-- *Coclosed complex top forms are complexified harmonic top forms.* On a compact oriented
+Riemannian manifold of dimension $`m = k + 1`, a smooth complex {lean}`m`-form {lean}`u` satisfies
+$`d^*_{\mathbb{C}} u = 0` exactly when its real and imaginary parts, read as smooth {lean}`m`-forms,
+are harmonic forms. -/
 theorem mem_ker_complexifyLinearMap_codifferentialSection_iff (hkl : k + 1 + 0 = m)
     (u : Cₛ^∞⟮I₀; Complexification (CoordinateSpace n [⋀^Fin (k + 1)]→L[ℝ] ℝ),
       fun x : M ↦ ℂ ⊗[ℝ] (TangentSpace I₀ x [⋀^Fin (k + 1)]→L[ℝ] Trivial M ℝ x)⟯) :
@@ -394,10 +406,10 @@ theorem mem_ker_complexifyLinearMap_codifferentialSection_iff (hkl : k + 1 + 0 =
           harmonicForms o hkl := by
   simp only [ofContMDiffSection_mem_harmonicForms_top_iff, mem_ker_complexifyLinearMap_iff]
 
-/-- **Coclosed complex top forms have the dimension of the harmonic top forms.** On a compact
-oriented Riemannian manifold of dimension `m = k + 1`, the complex dimension of the space of
-smooth complex `m`-forms `u` with `d*_ℂ u = 0` is the real dimension of the space of harmonic
-`m`-forms. -/
+/-- *Coclosed complex top forms have the dimension of the harmonic top forms.* On a compact oriented
+Riemannian manifold of dimension $`m = k + 1`, the complex dimension of the space of smooth complex
+{lean}`m`-forms $`u` with $`d^*_{\mathbb{C}} u = 0` is the real dimension of the space of harmonic
+{lean}`m`-forms. -/
 theorem finrank_ker_complexifyLinearMap_codifferentialSection_eq_finrank_harmonicForms
     (hkl : k + 1 + 0 = m) :
     finrank ℂ ↥(LinearMap.ker (complexifyLinearMap (codifferentialSection o hkl))) =

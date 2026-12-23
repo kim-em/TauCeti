@@ -11,57 +11,64 @@ public import TauCeti.Geometry.Manifold.Measure.SmoothDensity
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.Inner
 public import TauCeti.MeasureTheory.Function.LpSection.Dense
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-rank operators between vector bundles have smooth kernels
 
-Let `M` be a manifold modelled on `ℝⁿ` with a measure `μ` having a smooth density in every chart,
-`E` a smooth complex vector bundle over `M` whose fibres carry a smooth Hermitian metric, and `F`
-a smooth complex vector bundle with normed fibres. Finitely many compactly supported smooth
-sections `uₖ` of `E` and `wₖ` of `F` define the finite-rank operator
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` with a measure $`\mu` having a smooth density in
+every chart, $`E` a smooth complex vector bundle over $`M` whose fibres carry a smooth Hermitian
+metric, and $`F` a smooth complex vector bundle with normed fibres. Finitely many compactly
+supported smooth sections $`u_k` of $`E` and $`w_k` of $`F` define the finite-rank operator
 
-`P s = ∑ₖ (∫ ⟪uₖ(y), s(y)⟫ dμ(y)) • wₖ`
+$`P(s) = \sum_k \left(\int \langle u_k(y), s(y)\rangle \, d\mu(y)\right) \cdot w_k`
 
-from the smooth sections of `E` to those of `F`. It is the integral operator of the kernel
+from the smooth sections of $`E` to those of $`F`. It is the integral operator of the kernel
 
-`K(x, y) = ∑ₖ wₖ(x) ⟪uₖ(y), ·⟫ : E_y → F_x`,
+$`K(x, y) = \sum_k w_k(x) \langle u_k(y), \cdot\rangle : E_y \to F_x`,
 
-which is smooth in trivializations and vanishes off the compact set `⋃ₖ supp wₖ × ⋃ₖ supp uₖ`.
-Hence `P` is an operator of order `-∞`
-(`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_sum_integral_smul`),
+which is smooth in trivializations and vanishes off the compact set
+$`\bigcup_k \operatorname{supp} w_k \times \bigcup_k \operatorname{supp} u_k`. Hence $`P` is an
+operator of order $`-\infty`
+({forward}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_sum_integral_smul`),
 by the criterion for operators with smooth compactly supported kernels
-(`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_integral`). For
+({name}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_integral`). For
 rank-one operators on functions this is
-`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral_smul`.
+{name}`TauCeti.mem_smoothingPseudodifferentialOperators_of_forall_apply_eq_integral_smul`.
 
-The `L²` inner product `∫ ⟪uₖ, s⟫ dμ` is the one of the Hermitian metric, so these are the
-operators `f ↦ ∑ₖ ⟪uₖ, f⟫_{L²} wₖ` of elliptic theory, restricted to smooth sections. They include
-the orthogonal projections onto spans of finitely many orthonormal smooth sections, such as the
-spectral truncations of an elliptic operator, and their compositions with operators mapping those
-sections to smooth sections. The metric is assumed smooth so that `y ↦ ⟪uₖ(y), t_y⁻¹ v⟫` is
-smooth for every trivialization `t` of `E`, which makes the kernel smooth in `y`.
+The $`L^2` inner product $`\int \langle u_k, s\rangle \, d\mu` is the one of the Hermitian metric,
+so these are the operators $`f \mapsto \sum_k \langle u_k, f\rangle_{L^2} w_k` of elliptic theory,
+restricted to smooth sections. They include the orthogonal projections onto spans of finitely many
+orthonormal smooth sections, such as the spectral truncations of an elliptic operator, and their
+compositions with operators mapping those sections to smooth sections. The metric is assumed smooth
+so that $`y \mapsto \langle u_k(y), t_y^{-1} v\rangle` is smooth for every trivialization $`t` of
+$`E`, which makes the kernel smooth in $`y`.
 
 ## Main results
 
-* `TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_sum_integral_smul`:
-  the operator `s ↦ ∑ₖ (∫ ⟪uₖ, s⟫ dμ) • wₖ` has order `-∞`.
-* `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_sum_inner_smul`: on a
-  compact manifold, the operator `f ↦ ∑ₖ ⟪uₖ, f⟫_{L²} wₖ` is given on smooth sections by an
-  operator of order `-∞`.
-* `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_starProjection`: the
-  orthogonal projection onto a finite-dimensional space of classes of smooth sections is given on
-  smooth sections by an operator of order `-∞`.
-* `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_finset`:
-  for a Hilbert basis `B` of a Hilbert space `H`, a bounded operator `A : L²(E, μ) → H` and a finite
-  set `s` of indices such that the `A† (B i)` and the images `T (B i)` under a linear map `T` are
-  classes of smooth sections, `T ∘ B.projection s ∘ A` is given on smooth sections by an operator of
-  order `-∞`.
+* {forward}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_sum_integral_smul`:
+  the operator $`s \mapsto \sum_k \left(\int \langle u_k, s\rangle \, d\mu\right) \cdot w_k` has
+  order $`-\infty`.
+* {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_sum_inner_smul`:
+  on a compact manifold, the operator $`f \mapsto \sum_k \langle u_k, f\rangle_{L^2} w_k` is given
+  on smooth sections by an operator of order $`-\infty`.
+* {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_starProjection`:
+  the orthogonal projection onto a finite-dimensional space of classes of smooth sections is given
+  on smooth sections by an operator of order $`-\infty`.
+* {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_finset`:
+  for a Hilbert basis $`B` of a Hilbert space $`H`, a bounded operator $`A : L^2(E, \mu) \to H` and
+  a finite set $`s` of indices such that the $`A^\dagger(B(i))` and the images $`T(B(i))` under a
+  linear map $`T` are classes of smooth sections, $`T \circ \Pi_s \circ A`, with $`\Pi_s` the
+  projection {name}`HilbertBasis.projection` of $`B` onto $`s` is given on smooth sections by an
+  operator of order $`-\infty`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (operators of
-  order `-∞` and their smooth kernels).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (operators of
+  order $`-\infty` and their smooth kernels).
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
   (approximation of operators by finite-rank operators built from eigensections).
 -/
 
@@ -87,9 +94,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {w : ι → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
 
 omit [T2Space M] in
-/-- For a smooth Hermitian metric on `E`, the kernel `K(x, y) = ∑ₖ wₖ(x) ⟪uₖ(y), ·⟫` of a
-finite-rank operator, read in trivializations `t` of `E` and `t'` of `F`, is smooth on the product
-of their base sets. -/
+/-- For a smooth Hermitian metric on {lean}`E`, the kernel
+$`K(x, y) = \sum_k w_k(x) \langle u_k(y), \cdot\rangle` of a finite-rank operator, read in
+trivializations {lean}`t` of {lean}`E` and {lean}`t'` of {lean}`F`, is smooth on the product of
+their base sets. -/
 private theorem contMDiffOn_sum_smulRight_innerSL
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -133,15 +141,17 @@ section Criterion
 
 variable [OpensMeasurableSpace M] [IsFiniteMeasureOnCompacts μ]
 
-/-- **Finite-rank operators between bundles have order `-∞`.** Let `μ` be a measure on `M`, finite
-on compact sets, with a smooth density `ρ` in every chart `e` of the maximal atlas, and let the
-Hermitian metric of `E` be smooth: its real part `Re ⟪·, ·⟫_ℂ` is a smooth Riemannian metric. For
-finitely many compactly supported smooth sections `uₖ` of `E` and `wₖ` of `F`, an operator `P` with
+/-- *Finite-rank operators between bundles have order $`-\infty`.* Let {lean}`μ` be a measure on
+{lean}`M`, finite on compact sets, with a smooth density $`\rho` in every chart $`e` of the maximal
+atlas, and let the Hermitian metric of {lean}`E` be smooth: its real part
+$`\operatorname{Re} \langle \cdot, \cdot\rangle_{\mathbb{C}}` is a smooth Riemannian metric. For
+finitely many compactly supported smooth sections $`u_k` of {lean}`E` and $`w_k` of {lean}`F`, an
+operator {lean}`P` with
 
-`P s = ∑ₖ (∫ ⟪uₖ(y), s(y)⟫ dμ(y)) • wₖ`
+$`P(s) = \sum_k \left(\int \langle u_k(y), s(y)\rangle \, d\mu(y)\right) \cdot w_k`
 
-for every smooth section `s` of `E` is an operator of order `-∞`. Its kernel is
-`K(x, y) = ∑ₖ wₖ(x) ⟪uₖ(y), ·⟫`, which is smooth and compactly supported. -/
+for every smooth section $`s` of {lean}`E` is an operator of order $`-\infty`. Its kernel is
+$`K(x, y) = \sum_k w_k(x) \langle u_k(y), \cdot\rangle`, which is smooth and compactly supported. -/
 theorem mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_sum_integral_smul
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
       e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M →
@@ -185,7 +195,7 @@ theorem mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_sum_i
 
 end Criterion
 
-/-! ### Finite-rank operators on `L²` -/
+/-! ### Finite-rank operators on $`L^2` -/
 
 section L2
 
@@ -193,11 +203,12 @@ variable [CompactSpace M] [SecondCountableTopology M] [BorelSpace M] [IsFiniteMe
   [ContinuousFiberNorm V E] [ContinuousFiberNorm W F]
 
 variable (S u w) in
-/-- **Finite-rank operators on `L²` have smooth kernels.** On a compact manifold, let `μ` be a
-finite measure with a smooth density `ρ` in every chart `e` of the maximal atlas, and let the
-Hermitian metric of `E` be smooth. For finitely many smooth sections `uₖ` of `E` and `wₖ` of `F`,
-the operator `f ↦ ∑ₖ ⟪uₖ, f⟫_{L²} wₖ` is given on smooth sections by an operator `Q` of order `-∞`:
-`[Q s] = ∑ₖ ⟪[uₖ], [s]⟫ [wₖ]`. -/
+/-- *Finite-rank operators on $`L^2` have smooth kernels.* On a compact manifold, let {lean}`μ` be a
+finite measure with a smooth density $`\rho` in every chart $`e` of the maximal atlas, and let the
+Hermitian metric of {lean}`E` be smooth. For finitely many smooth sections $`u_k` of {lean}`E` and
+$`w_k` of {lean}`F`, the operator $`f \mapsto \sum_k \langle u_k, f\rangle_{L^2} w_k` is given on
+smooth sections by an operator $`Q` of order $`-\infty`:
+$`[Q(s)] = \sum_k \langle [u_k], [s]\rangle [w_k]`. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_sum_inner_smul
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
       e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M →
@@ -223,11 +234,11 @@ theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_sum_inner
     (fun k _ ↦ (w k).isClosed_tsupport.isCompact) hQ, fun s ↦ ?_⟩
   simp [Q]
 
-/-- **Projections onto smooth sections have smooth kernels.** On a compact manifold, let `μ` be a
-finite measure with a smooth positive density and let the Hermitian metric of `E` be smooth. If a
-finite-dimensional subspace `K` of `L²(E, μ)` consists of classes of smooth sections, the
-orthogonal projection onto `K` is given on smooth sections by an operator `Q` of order `-∞`:
-`[Q s] = Π_K [s]`. -/
+/-- *Projections onto smooth sections have smooth kernels.* On a compact manifold, let {lean}`μ` be
+a finite measure with a smooth positive density and let the Hermitian metric of {lean}`E` be smooth.
+If a finite-dimensional subspace {lean}`K` of $`L^2(E, \mu)` consists of classes of smooth sections,
+the orthogonal projection onto {lean}`K` is given on smooth sections by an operator $`Q` of order
+$`-\infty`: $`[Q s] = \Pi_K [s]`. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_starProjection
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -245,15 +256,16 @@ theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_starProje
       (fun _ he ↦ hμ.exists_contDiffOn_integral_eq he) hE
   exact ⟨Q, hQ, fun s ↦ by simp [hQs, B.starProjection_eq_sum_rankOne, hu]⟩
 
-/-- **Finite-rank truncations by smooth sections have order `-∞`.** On a compact manifold, let `μ`
-be a finite measure with a smooth density `ρ` in every chart `e` of the maximal atlas, let the
-Hermitian metric of `E` be smooth, let `B` be a Hilbert basis of a Hilbert space `H`, and let
-`A : L²(E, μ) → H` be a bounded operator. For a finite set `s` of indices such that every
-`A† (B i)`, `i ∈ s`, is the class of a smooth section `uᵢ`, and a linear map `T : H → L²(F, μ)`
-sending every such `B i` to the class of a smooth section `wᵢ`, the operator `T ∘ Π_s ∘ A`, where
-`Π_s = B.projection s`, is given on smooth sections by an operator `Q` of order `-∞`:
-`[Q σ] = T (Π_s (A [σ]))`. For `H = L²(E, μ)` and `A = 1` this is the truncation `T ∘ Π_s` by a
-Hilbert basis of `L²(E, μ)` itself. -/
+/-- *Finite-rank truncations by smooth sections have order $`-\infty`.* On a compact manifold, let
+{lean}`μ` be a finite measure with a smooth density $`\rho` in every chart $`e` of the maximal
+atlas, let the Hermitian metric of {lean}`E` be smooth, let {lean}`B` be a Hilbert basis of a
+Hilbert space {lean}`H`, and let $`A : L^2(E, \mu) \to H` be a bounded operator. For a finite set
+{lean}`s` of indices such that every $`A^\dagger(B(i))`, $`i \in s`, is the class of a smooth
+section $`u_i`, and a linear map $`T : H \to L^2(F, \mu)` sending every such $`B(i)` to the class of
+a smooth section $`w_i`, the operator $`T \circ \Pi_s \circ A`, where
+$`\Pi_s = \operatorname{projection}_B(s)`, is given on smooth sections by an operator $`Q` of order
+$`-\infty`: $`[Q \sigma] = T (\Pi_s (A [\sigma]))`. For $`H = L^2(E, \mu)` and $`A = 1` this is the
+truncation $`T \circ \Pi_s` by a Hilbert basis of $`L^2(E, \mu)` itself. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_finset
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
       e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M →

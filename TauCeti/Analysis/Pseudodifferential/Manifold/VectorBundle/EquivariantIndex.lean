@@ -14,108 +14,113 @@ public import TauCeti.RepresentationTheory.Continuous.EquivariantIndex.GraphSpac
 public import TauCeti.RepresentationTheory.Continuous.GraphSpace
 import TauCeti.Analysis.Fredholm.Basic
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ContinuousQuantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant index of an equivariant elliptic operator between bundles
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E`, `F` smooth complex vector bundles with Hermitian fibres. Let a group `G` act on
-`M`, preserving `μ`, and on `E` and `F` by fibrewise linear isometries covering this action
-(`TauCeti.IsometricBundleAction`), so that `G` acts on `L²(E, μ)` and `L²(F, μ)` by unitary
-representations (`TauCeti.IsometricBundleAction.lpSectionRepresentation`). Let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m ≥ 0` which
-commutes with the actions: the action of `G` maps smooth sections of `E` to smooth sections, and
-`P (g • u) = g • P u`.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E`, $`F` smooth complex vector bundles with Hermitian fibres. Let a
+group $`G` act on $`M`, preserving $`\mu`, and on $`E` and $`F` by fibrewise linear isometries
+covering this action ({name}`TauCeti.IsometricBundleAction`), so that $`G` acts on $`L^2(E, \mu)`
+and $`L^2(F, \mu)` by unitary representations
+({name}`TauCeti.IsometricBundleAction.lpSectionRepresentation`). Let $`P : \Gamma(E) \to \Gamma(F)`
+be an elliptic classical pseudodifferential operator of order $`m \ge 0` which commutes with the
+actions: the action of $`G` maps smooth sections of $`E` to smooth sections, and
+$`P (g \cdot u) = g \cdot P u`.
 
-* **Smooth sections are a core.** The realization of `P` in `L²`, with domain the Sobolev space
-  `H^m(M; E)` (`TauCeti.sectionChartSobolevRealization`), is the closure of its restriction to
-  smooth sections
-  (`TauCeti.IsSectionClassicalElliptic.hasCore_range_toLp_sectionChartSobolevRealization`):
-  smooth sections are dense in `H^m(M; E)`, and the realization is closed by the elliptic
-  estimate.
-* **Equivariance.** Hence the realization commutes with the actions of `G` on `L²(E, μ)` and
-  `L²(F, μ)`
-  (`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`): its
+* *Smooth sections are a core.* The realization of $`P` in $`L^2`, with domain the Sobolev space
+  $`H^m(M; E)` ({name}`TauCeti.sectionChartSobolevRealization`), is the closure of its restriction
+  to smooth sections
+  ({forward}`TauCeti.IsSectionClassicalElliptic.hasCore_range_toLp_sectionChartSobolevRealization`):
+  smooth sections are dense in $`H^m(M; E)`, and the realization is closed by the elliptic estimate.
+* *Equivariance.* Hence the realization commutes with the actions of $`G` on $`L^2(E, \mu)` and
+  $`L^2(F, \mu)`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`): its
   restriction to smooth sections does, and so does the closure of an equivariant operator
-  (`LinearPMap.IsEquivariant.of_hasCore`). In particular `H^m(M; E)` is invariant.
-* **Fredholm property.** The graph norm of the realization is equivalent to the norm of
-  `H^m(M; E)`, so the realization, as a bounded operator on its graph space, is Fredholm
-  (`TauCeti.IsSectionClassicalElliptic.isFredholm_graphSnd_sectionChartSobolevRealization`),
-  with the index of the extension `H^m(M; E) → H⁰(M; F)` of `P`
-  (`TauCeti.IsSectionClassicalElliptic.index_graphSnd_sectionChartSobolevRealization`).
-* **The equivariant index.** For a topological group `G` whose actions on `L²(E, μ)` and
-  `L²(F, μ)` are strongly continuous (as they are for continuous actions on smooth bundles,
-  `TauCeti.IsometricBundleAction.continuous_lpSectionRepresentation_apply`), the kernel and
-  cokernel of `P` are finite-dimensional continuous representations of `G`, and the
-  **equivariant index** of `P` is the virtual representation
-  `ind_G P = [ker P] - [coker P]` in the representation ring of `G`
-  (`TauCeti.sectionChartSobolevEquivariantIndex`). It refines the index of `P`: its character at
-  the identity is the index of the extension `H^m(M; E) → H⁰(M; F)`
-  (`TauCeti.repRingCharacter_sectionChartSobolevEquivariantIndex_one`).
+  ({name}`LinearPMap.IsEquivariant.of_hasCore`). In particular $`H^m(M; E)` is invariant.
+* *Fredholm property.* The graph norm of the realization is equivalent to the norm of $`H^m(M; E)`,
+  so the realization, as a bounded operator on its graph space, is Fredholm
+  ({forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_graphSnd_sectionChartSobolevRealization`),
+  with the index of the extension $`H^m(M; E) \to H^0(M; F)` of $`P`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.index_graphSnd_sectionChartSobolevRealization`).
+* *The equivariant index.* For a topological group $`G` whose actions on $`L^2(E, \mu)` and
+  $`L^2(F, \mu)` are strongly continuous (as they are for continuous actions on smooth bundles,
+  {name}`TauCeti.IsometricBundleAction.continuous_lpSectionRepresentation_apply`), the kernel and
+  cokernel of $`P` are finite-dimensional continuous representations of $`G`, and the *equivariant
+  index* of $`P` is the virtual representation
+  $`\operatorname{ind}_G P = [\ker P] - [\operatorname{coker} P]` in the representation ring of $`G`
+  ({forward}`TauCeti.sectionChartSobolevEquivariantIndex`). It refines the index of $`P`: its
+  character at the identity is the index of the extension $`H^m(M; E) \to H^0(M; F)`
+  ({forward}`TauCeti.repRingCharacter_sectionChartSobolevEquivariantIndex_one`).
 
-* **Invariance.** For a compact group `G`, the representations on `L²(E, μ)` and `L²(F, μ)` are
-  unitary, and all the realizations have the same domain `H^m(M; E)`, with graph spaces
+* *Invariance.* For a compact group $`G`, the representations on $`L^2(E, \mu)` and $`L^2(F, \mu)`
+  are unitary, and all the realizations have the same domain $`H^m(M; E)`, with graph spaces
   equivalent as representations
-  (`ContinuousLinearMap.domainOperatorGraphSpaceRepresentationEquiv`). So the homotopy invariance
-  of the equivariant index on fixed Hilbert spaces applies. Operators of lower order do not change
-  the equivariant index (`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`): their
-  extensions `H^m(M; E) → H⁰(M; F)` are compact. Hence the equivariant index only depends on the
-  principal symbol
-  (`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sectionClassicalPrincipalSymbol_eq`). It is
-  locally constant along families of equivariant elliptic operators whose extensions
-  `H^m(M; E) → H⁰(M; F)` are continuous in operator norm
-  (`TauCeti.isLocallyConstant_sectionChartSobolevEquivariantIndex`), and two operators whose
-  principal symbols are joined by a straight-line homotopy of elliptic symbols have the same
-  equivariant index (`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_segment`), which is the
-  equivariant form of (6.2) of Atiyah and Singer for straight-line homotopies.
-* **Homotopy invariance.** More generally the equivariant index is locally constant along every
-  family of equivariant elliptic operators whose principal symbols depend continuously on the
-  parameter, with no continuity of the operators themselves assumed
-  (`isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq`
-  in `TauCeti`): near each parameter the straight-line homotopy between the principal symbols stays
-  elliptic (`TauCeti.eventually_forall_bijective_smul_add_smul_of_isCompact`), so the segment case
-  applies. Unlike the case without group action
-  (`isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq` in
-  `TauCeti`), the operators cannot be replaced by a continuous quantization of their symbols, which
-  need not be equivariant; the segment argument only compares the given equivariant operators.
+  ({name}`ContinuousLinearMap.domainOperatorGraphSpaceRepresentationEquiv`). So the homotopy
+  invariance of the equivariant index on fixed Hilbert spaces applies. Operators of lower order do
+  not change the equivariant index
+  ({forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`): their extensions
+  $`H^m(M; E) \to H^0(M; F)` are compact. Hence the equivariant index only depends on the principal
+  symbol
+  ({forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sectionClassicalPrincipalSymbol_eq`).
+  It is locally constant along families of equivariant elliptic operators whose extensions
+  $`H^m(M; E) \to H^0(M; F)` are continuous in operator norm
+  ({forward}`TauCeti.isLocallyConstant_sectionChartSobolevEquivariantIndex`), and two operators
+  whose principal symbols are joined by a straight-line homotopy of elliptic symbols have the same
+  equivariant index ({forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_segment`), which is
+  the equivariant form of (6.2) of Atiyah and Singer for straight-line homotopies.
+* *Homotopy invariance.* More generally the equivariant index is locally constant along every family
+  of equivariant elliptic operators whose principal symbols depend continuously on the parameter,
+  with no continuity of the operators themselves assumed
+  ({forward (full := TauCeti.isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq)}`isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq`
+  in the namespace TauCeti): near each parameter the straight-line homotopy between the principal
+  symbols stays elliptic ({name}`TauCeti.eventually_forall_bijective_smul_add_smul_of_isCompact`),
+  so the segment case applies. Unlike the case without group action
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index")}`TauCeti.isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq`
+  in the namespace TauCeti), the operators cannot be replaced by a continuous quantization of their
+  symbols, which need not be equivariant; the segment argument only compares the given equivariant
+  operators.
 
 ## Main definitions
 
-* `TauCeti.sectionChartSobolevEquivariantIndex`: the equivariant index `[ker P] - [coker P]` of an
-  equivariant elliptic operator between bundles.
+* {forward}`TauCeti.sectionChartSobolevEquivariantIndex`: the equivariant index
+  $`[\ker P] - [\operatorname{coker}(P)]` of an equivariant elliptic operator between bundles.
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.hasCore_range_toLp_sectionChartSobolevRealization`: smooth
-  sections are a core of the realization of an elliptic operator.
-* `TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`: the
+* {forward}`TauCeti.IsSectionClassicalElliptic.hasCore_range_toLp_sectionChartSobolevRealization`:
+  smooth sections are a core of the realization of an elliptic operator.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`: the
   realization of an equivariant elliptic operator is equivariant.
-* `TauCeti.IsSectionClassicalElliptic.isFredholm_graphSnd_sectionChartSobolevRealization`,
-  `TauCeti.IsSectionClassicalElliptic.index_graphSnd_sectionChartSobolevRealization`: the
+* {forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_graphSnd_sectionChartSobolevRealization`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.index_graphSnd_sectionChartSobolevRealization`: the
   realization is Fredholm on its graph space, with the index of the Sobolev extension.
-* `TauCeti.repRingCharacter_sectionChartSobolevEquivariantIndex_one`: the character of the
+* {forward}`TauCeti.repRingCharacter_sectionChartSobolevEquivariantIndex_one`: the character of the
   equivariant index at the identity is the index.
-* `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`,
-  `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sectionClassicalPrincipalSymbol_eq`:
+* {forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`,
+  {forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sectionClassicalPrincipalSymbol_eq`:
   perturbations of lower order keep the equivariant index, which therefore only depends on the
   principal symbol.
-* `TauCeti.isLocallyConstant_sectionChartSobolevEquivariantIndex`,
-  `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_segment`: the equivariant index is locally
-  constant along continuous families, in particular along straight-line homotopies of elliptic
-  principal symbols.
-* `isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq` in
-  `TauCeti`: the equivariant index is locally constant along families of equivariant elliptic
-  operators with continuously varying principal symbols.
-* `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_contDiffOn_homotopy`: in particular it is
-  invariant along families of equivariant elliptic operators whose principal symbols form a jointly
-  smooth homotopy.
+* {forward}`TauCeti.isLocallyConstant_sectionChartSobolevEquivariantIndex`,
+  {forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_segment`: the equivariant index is
+  locally constant along continuous families, in particular along straight-line homotopies of
+  elliptic principal symbols.
+* {forward (full := TauCeti.isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq)}`isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq`
+  in the namespace TauCeti: the equivariant index is locally constant along families of
+  equivariant elliptic operators with continuously varying principal symbols.
+* {forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_contDiffOn_homotopy`: in particular it
+  is invariant along families of equivariant elliptic operators whose principal symbols form a
+  jointly smooth homotopy.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §6 (the index of a `G`-invariant elliptic operator with values in `R(G)`).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
-  Chapter I, §8 (elliptic operators on a compact manifold as closed operators in `L²`).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §6 (the index of a $`G`-invariant elliptic operator with values in $`R(G)`).
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
+  Chapter I, §8 (elliptic operators on a compact manifold as closed operators in $`L^2`).
 -/
 
 public section
@@ -160,10 +165,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Smooth sections are a core -/
 
-/-- **Smooth sections are a core of the realization of an elliptic operator.** For an elliptic
-classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≥ 0` on a compact manifold,
-the realization of `P` in `L²` with domain `H^m(M; E)` is the closure of its restriction to the
-classes of smooth sections. -/
+/-- *Smooth sections are a core of the realization of an elliptic operator.* For an elliptic
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` on a
+compact manifold, the realization of {lean}`P` in $`L^2` with domain $`H^m(M; E)` is the closure of
+its restriction to the classes of smooth sections. -/
 theorem IsSectionClassicalElliptic.hasCore_range_toLp_sectionChartSobolevRealization
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -193,13 +198,15 @@ theorem IsSectionClassicalElliptic.hasCore_range_toLp_sectionChartSobolevRealiza
 variable {G : Type*} [Group G] [MulAction G M] (Φ : IsometricBundleAction ℂ V E G)
   (Ψ : IsometricBundleAction ℂ W F G) (hμG : ∀ g : G, MeasurePreserving (g • ·) μ μ)
 
-/-- **The realization of an equivariant elliptic operator is equivariant.** Let a group `G` act on
-a compact manifold, preserving the measure `μ`, and on the bundles `E` and `F` by fibrewise linear
-isometries `Φ` and `Ψ`. Suppose that the action maps smooth sections of `E` to smooth sections, and
-that the elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≥ 0`
-commutes with it: if `v y = Φ g y (u (g⁻¹ • y))` for smooth sections `u` and `v` of `E`, then
-`P v y = Ψ g y (P u (g⁻¹ • y))`. Then the realization of `P` in `L²`, with domain `H^m(M; E)`,
-commutes with the representations of `G` on `L²(E, μ)` and `L²(F, μ)`. -/
+/-- *The realization of an equivariant elliptic operator is equivariant.* Let a group {lean}`G` act
+on a compact manifold, preserving the measure {lean}`μ`, and on the bundles {lean}`E` and {lean}`F`
+by fibrewise linear isometries {lean}`Φ` and {lean}`Ψ`. Suppose that the action maps smooth sections
+of {lean}`E` to smooth sections, and that the elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` commutes with it: if
+$`v y = \Phi g y (u (g^{-1} \cdot y))` for smooth sections $`u` and $`v` of {lean}`E`, then
+$`P v y = \Psi g y (P u (g^{-1} \cdot y))`. Then the realization of {lean}`P` in $`L^2`, with domain
+$`H^m(M; E)`, commutes with the representations of {lean}`G` on $`L^2(E, \mu)` and $`L^2(F, \mu)`.
+-/
 theorem IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -237,11 +244,11 @@ theorem IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization
 
 /-! ### The Fredholm property on the graph space -/
 
-/-- **The realization of an elliptic operator is Fredholm on its graph space.** For an elliptic
-classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≥ 0` on a compact manifold,
-the realization of `P` in `L²` with domain `H^m(M; E)`, as a bounded operator from its graph space
-to `L²(F, μ)`, is Fredholm: its graph space is isomorphic to `H^m(M; E)`, through which it is the
-extension `H^m(M; E) → H⁰(M; F)` of `P`. -/
+/-- *The realization of an elliptic operator is Fredholm on its graph space.* For an elliptic
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` on a
+compact manifold, the realization of {lean}`P` in $`L^2` with domain $`H^m(M; E)`, as a bounded
+operator from its graph space to $`L^2(F, \mu)`, is Fredholm: its graph space is isomorphic to
+$`H^m(M; E)`, through which it is the extension $`H^m(M; E) \to H^0(M; F)` of {lean}`P`. -/
 theorem IsSectionClassicalElliptic.isFredholm_graphSnd_sectionChartSobolevRealization
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -255,10 +262,10 @@ theorem IsSectionClassicalElliptic.isFredholm_graphSnd_sectionChartSobolevRealiz
   rw [sectionChartSobolevRealization_def] at hcl ⊢
   exact (ContinuousLinearMap.isFredholm_graphSnd_domainOperator_iff hcl).2 (hext.equiv_comp _)
 
-/-- **The index of the realization.** For an elliptic classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m ≥ 0` on a compact manifold, the index of the realization of `P`,
-as a bounded operator from its graph space to `L²(F, μ)`, is the index of the extension
-`H^m(M; E) → H⁰(M; F)` of `P`. -/
+/-- *The index of the realization.* For an elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` on a compact manifold, the index of the
+realization of {lean}`P`, as a bounded operator from its graph space to $`L^2(F, \mu)`, is the index
+of the extension $`H^m(M; E) \to H^0(M; F)` of {lean}`P`. -/
 theorem IsSectionClassicalElliptic.index_graphSnd_sectionChartSobolevRealization
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -275,16 +282,16 @@ theorem IsSectionClassicalElliptic.index_graphSnd_sectionChartSobolevRealization
 
 variable [TopologicalSpace G]
 
-/-- **The equivariant index of an equivariant elliptic operator between bundles.** Let a
-topological group `G` act on a compact manifold, preserving `μ`, and on the bundles `E` and `F` by
-fibrewise linear isometries, with strongly continuous representations on `L²(E, μ)` and
-`L²(F, μ)`. For an elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order
-`m ≥ 0` commuting with the actions, as in
-`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`, its kernel and
-cokernel are finite-dimensional continuous representations of `G`, and its equivariant index is
-the virtual representation `[ker P] - [coker P]` in the representation ring of `G`
-(`ContIntertwiningMap.equivariantIndex`), for the realization of `P` as an intertwining map from
-its graph space to `L²(F, μ)`. -/
+/-- *The equivariant index of an equivariant elliptic operator between bundles.* Let a topological
+group {lean}`G` act on a compact manifold, preserving {lean}`μ`, and on the bundles {lean}`E` and
+{lean}`F` by fibrewise linear isometries, with strongly continuous representations on $`L^2(E, \mu)`
+and $`L^2(F, \mu)`. For an elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` commuting with the actions, as in
+{name}`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`, its kernel
+and cokernel are finite-dimensional continuous representations of {lean}`G`, and its equivariant
+index is the virtual representation $`[\ker P] - [\operatorname{coker}(P)]` in the representation
+ring of {lean}`G` ({name}`ContIntertwiningMap.equivariantIndex`), for the realization of {lean}`P`
+as an intertwining map from its graph space to $`L^2(F, \mu)`. -/
 def sectionChartSobolevEquivariantIndex (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
     (hΦ : ∀ (g : G) (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯),
@@ -301,8 +308,8 @@ def sectionChartSobolevEquivariantIndex (hP : P ∈ sectionClassicalPseudodiffer
         χ hχ b' hφ hχφ hm hP)
     (LinearPMap.continuous_graphSpaceRepresentation_apply _ hcE hcF) hcF
 
-/-- The equivariant index of `P` is the equivariant index of its realization, as an intertwining
-map from its graph space to `L²(F, μ)`. -/
+/-- The equivariant index of {lean}`P` is the equivariant index of its realization, as an
+intertwining map from its graph space to $`L^2(F, \mu)`. -/
 theorem sectionChartSobolevEquivariantIndex_def
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -321,10 +328,10 @@ theorem sectionChartSobolevEquivariantIndex_def
         (LinearPMap.continuous_graphSpaceRepresentation_apply hR hcE hcF) hcF :=
   (rfl)
 
-/-- **The equivariant index refines the index.** The character of the equivariant index of an
-equivariant elliptic operator `P : Γ(E) → Γ(F)` of order `m ≥ 0` at the identity is the index of
-the extension `H^m(M; E) → H⁰(M; F)` of `P`: the dimension of the kernel of `P` minus that of its
-cokernel. -/
+/-- *The equivariant index refines the index.* The character of the equivariant index of an
+equivariant elliptic operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` at the identity is
+the index of the extension $`H^m(M; E) \to H^0(M; F)` of {lean}`P`: the dimension of the kernel of
+{lean}`P` minus that of its cokernel. -/
 theorem repRingCharacter_sectionChartSobolevEquivariantIndex_one
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -348,10 +355,10 @@ theorem repRingCharacter_sectionChartSobolevEquivariantIndex_one
 
 section Invariance
 
-/-- The equivariant index of `P` is that of the operator `ι x ↦ A x` with domain the image `ι` of
-`H^m(M; E)` in `L²(E, μ)`, for `A` the extension `H^m(M; E) → H⁰(M; F) = L²(F, μ)` of `P`: the
-form in which the results of `TauCeti.RepresentationTheory.Continuous.EquivariantIndex.GraphSpace`
-apply. -/
+/-- The equivariant index of {lean}`P` is that of the operator $`\iota x \mapsto A x` with domain
+the image {lean}`ι` of $`H^m(M; E)` in $`L^2(E, \mu)`, for $`A` the extension
+$`H^m(M; E) \to H^0(M; F) = L^2(F, \mu)` of {lean}`P`: the form in which the results of
+{module}`TauCeti.RepresentationTheory.Continuous.EquivariantIndex.GraphSpace` apply. -/
 private theorem sectionChartSobolevEquivariantIndex_eq_domainOperator
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -395,13 +402,14 @@ private theorem sectionChartSobolevEquivariantIndex_eq_domainOperator
 
 variable [IsTopologicalGroup G] [CompactSpace G]
 
-/-- **Perturbations of lower order keep the equivariant index.** Let a compact group `G` act on a
-compact manifold, preserving `μ`, and on the bundles `E` and `F` by fibrewise linear isometries,
-with strongly continuous representations on `L²(E, μ)` and `L²(F, μ)`. If `P, P' : Γ(E) → Γ(F)` are
-equivariant elliptic classical pseudodifferential operators of order `m ≥ 0` whose difference
-`P' - P` has order `m' < m`, then `P` and `P'` have the same equivariant index: the extension of
-`P' - P` to `H^m(M; E) → H⁰(M; F)` gains `m - m' > 0` orders, so it is compact by Rellich's
-theorem, and compact equivariant perturbations keep the equivariant index. -/
+/-- *Perturbations of lower order keep the equivariant index.* Let a compact group {lean}`G` act on
+a compact manifold, preserving {lean}`μ`, and on the bundles {lean}`E` and {lean}`F` by fibrewise
+linear isometries, with strongly continuous representations on $`L^2(E, \mu)` and $`L^2(F, \mu)`. If
+$`P, P' : \Gamma(E) \to \Gamma(F)` are equivariant elliptic classical pseudodifferential operators
+of order $`m \ge 0` whose difference $`P' - P` has order $`m' < m`, then {lean}`P` and {lean}`P'`
+have the same equivariant index: the extension of $`P' - P` to $`H^m(M; E) \to H^0(M; F)` gains
+$`m - m' > 0` orders, so it is compact by Rellich's theorem, and compact equivariant perturbations
+keep the equivariant index. -/
 theorem sectionChartSobolevEquivariantIndex_eq_of_sub_mem
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m' : ℝ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -435,10 +443,10 @@ theorem sectionChartSobolevEquivariantIndex_eq_of_sub_mem
   exact (isCompactOperator_sectionChartSobolevExtension_of_mem (s := m) (q := 0) hPP' hψ hρψ
     (by linarith)).clm_comp _
 
-/-- **The equivariant index depends only on the principal symbol.** Let a compact group act as in
-`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`. Equivariant elliptic classical
-pseudodifferential operators `P, P' : Γ(E) → Γ(F)` of order `m ≥ 0` with the same principal symbol
-have the same equivariant index: `P' - P` has order `m - 1`. -/
+/-- *The equivariant index depends only on the principal symbol.* Let a compact group act as in
+{name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`. Equivariant elliptic classical
+pseudodifferential operators $`P, P' : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` with the same
+principal symbol have the same equivariant index: $`P' - P` has order $`m - 1`. -/
 theorem sectionChartSobolevEquivariantIndex_eq_of_sectionClassicalPrincipalSymbol_eq
     {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -464,11 +472,11 @@ theorem sectionChartSobolevEquivariantIndex_eq_of_sectionClassicalPrincipalSymbo
     (sub_mem_sectionClassicalPseudodifferentialOperators_of_sectionClassicalPrincipalSymbol_eq hP'
       hP h) (sub_one_lt m)
 
-/-- **The equivariant index is locally constant in continuous families.** Let a compact group act as
-in `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`, and let `x ↦ A x` be a family of
-equivariant elliptic classical pseudodifferential operators `Γ(E) → Γ(F)` of order `m ≥ 0` whose
-extensions `H^m(M; E) → H⁰(M; F)` depend continuously on `x` in operator norm. Then the
-equivariant index of `A x` is a locally constant function of `x`. -/
+/-- *The equivariant index is locally constant in continuous families.* Let a compact group act as
+in {name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`, and let $`x \mapsto A x` be a
+family of equivariant elliptic classical pseudodifferential operators $`\Gamma(E) \to \Gamma(F)` of
+order $`m \ge 0` whose extensions $`H^m(M; E) \to H^0(M; F)` depend continuously on $`x` in operator
+norm. Then the equivariant index of $`A(x)` is a locally constant function of $`x`. -/
 theorem isLocallyConstant_sectionChartSobolevEquivariantIndex {X : Type*} [TopologicalSpace X]
     {A : X → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hA : ∀ x, A x ∈ sectionClassicalPseudodifferentialOperators m)
@@ -491,14 +499,14 @@ theorem isLocallyConstant_sectionChartSobolevEquivariantIndex {X : Type*} [Topol
     hcE hcF (Φ.isUnitary_lpSectionRepresentation hμG) (Ψ.isUnitary_lpSectionRepresentation hμG)
     (continuous_const.clm_comp hcont) hcl hf hF
 
-/-- **Homotopy invariance of the equivariant index along a segment.** Let a compact group act as in
-`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`, and let `P, R : Γ(E) → Γ(F)` be
-equivariant elliptic classical pseudodifferential operators of order `m ≥ 0` whose principal
-symbols are joined by a straight-line homotopy of elliptic symbols:
-`(1 - τ) σ_m(P)(x, ξ) + τ σ_m(R)(x, ξ)` is bijective for every `τ ∈ [0, 1]` and every nonzero
-covector `ξ`. Then `P` and `R` have the same equivariant index. (The ellipticity of `P` and `R`
-is the case `τ = 0, 1` of this hypothesis; it is assumed separately because their equivariant
-indices take it as an argument.) -/
+/-- *Homotopy invariance of the equivariant index along a segment.* Let a compact group act as in
+{name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`, and let
+$`P, R : \Gamma(E) \to \Gamma(F)` be equivariant elliptic classical pseudodifferential operators of
+order $`m \ge 0` whose principal symbols are joined by a straight-line homotopy of elliptic symbols:
+$`(1 - \tau) \sigma_m(P)(x, \xi) + \tau \sigma_m(R)(x, \xi)` is bijective for every
+$`\tau \in [0, 1]` and every nonzero covector $`\xi`. Then {lean}`P` and {lean}`R` have the same
+equivariant index. (The ellipticity of {lean}`P` and {lean}`R` is the case $`\tau = 0, 1` of this
+hypothesis; it is assumed separately because their equivariant indices take it as an argument.) -/
 theorem sectionChartSobolevEquivariantIndex_eq_of_segment
     {R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -546,16 +554,16 @@ theorem sectionChartSobolevEquivariantIndex_eq_of_segment
     (by simp_rw [hext]; fun_prop)).apply_eq_of_preconnectedSpace 0 1
   convert hconst using 2 <;> simp [A]
 
-/-- **The equivariant index is locally constant along continuous families of elliptic symbols.**
-Let a compact group act as in `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`, and let
-`y ↦ A y` be a family of equivariant elliptic classical pseudodifferential operators
-`Γ(E) → Γ(F)` of order `m ≥ 0` whose principal symbols `a y` depend continuously on `y`: their
-readings in all trivializations, read in every chart of the maximal atlas and localized by every
-cutoff, are continuous in `y` as homogeneous symbols. Then the equivariant index of `A y` is a
-locally constant function of `y`; in particular it is constant along such a family over a
-preconnected space, for instance a homotopy of elliptic principal symbols over `[0, 1]`
-(`IsLocallyConstant.apply_eq_of_preconnectedSpace`). No continuity of `y ↦ A y` is assumed. This is
-the equivariant form of (6.2) of Atiyah and Singer. -/
+/-- *The equivariant index is locally constant along continuous families of elliptic symbols.* Let a
+compact group act as in {name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`, and let
+$`y \mapsto A y` be a family of equivariant elliptic classical pseudodifferential operators
+$`\Gamma(E) \to \Gamma(F)` of order $`m \ge 0` whose principal symbols $`a(y)` depend continuously
+on $`y`: their readings in all trivializations, read in every chart of the maximal atlas and
+localized by every cutoff, are continuous in $`y` as homogeneous symbols. Then the equivariant index
+of $`A(y)` is a locally constant function of $`y`; in particular it is constant along such a family
+over a preconnected space, for instance a homotopy of elliptic principal symbols over $`[0, 1]`
+({name}`IsLocallyConstant.apply_eq_of_preconnectedSpace`). No continuity of $`y \mapsto A y` is
+assumed. This is the equivariant form of (6.2) of Atiyah and Singer. -/
 theorem isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq
     {X : Type*} [TopologicalSpace X] {a : X → sectionHomogeneousCotangentSymbols n V E W F m}
     (ha : ∀ (t₀ : Trivialization V (π V E)) [MemTrivializationAtlas t₀]
@@ -597,15 +605,16 @@ theorem isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassica
   rw [hAa, hAa]
   exact hy τ hτ x (Set.mem_univ x) ξ hξ
 
-/-- **Homotopy invariance of the equivariant index along jointly smooth families of symbols.** Let
-a compact group act as in `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`, and let
-`p ↦ c p` be a family of smooth positively homogeneous `Hom(E, F)`-valued symbols of degree `m`,
-indexed by a real normed space, whose readings `χ(x) ψ(x) ℓ(t'ₓ (c_p(x, ξ) (t⁻¹ₓ v)))` in all
-trivializations, read in every chart `e₀` of the maximal atlas, are jointly smooth in the parameter
-`p`, the position and the nonzero frequency. If `A p : Γ(E) → Γ(F)`, for `p` in a preconnected set
-`S`, for instance a segment, are equivariant elliptic classical pseudodifferential operators of
-order `m ≥ 0` with principal symbols `c p`, then `A p₀` and `A p₁` have the same equivariant index
-for all `p₀, p₁ ∈ S`. No continuity of `p ↦ A p` is assumed. -/
+/-- *Homotopy invariance of the equivariant index along jointly smooth families of symbols.* Let a
+compact group act as in {name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_sub_mem`, and let
+$`p \mapsto c p` be a family of smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued
+symbols of degree {lean}`m`, indexed by a real normed space, whose readings
+$`\chi(x) \psi(x) \mathcal{l}(t'_x (c_p(x, \xi) (t^{-1}_x v)))` in all trivializations, read in
+every chart $`e_0` of the maximal atlas, are jointly smooth in the parameter $`p`, the position and
+the nonzero frequency. If $`A p : \Gamma(E) \to \Gamma(F)`, for $`p` in a preconnected set
+{lean}`S`, for instance a segment, are equivariant elliptic classical pseudodifferential operators
+of order $`m \ge 0` with principal symbols $`c(p)`, then {lean}`A p₀` and {lean}`A p₁` have the same
+equivariant index for all $`p_0, p_1 \in S`. No continuity of $`p \mapsto A p` is assumed. -/
 theorem sectionChartSobolevEquivariantIndex_eq_of_contDiffOn_homotopy {Y : Type*}
     [NormedAddCommGroup Y] [NormedSpace ℝ Y]
     {c : Y → sectionHomogeneousCotangentSymbols n V E W F m}

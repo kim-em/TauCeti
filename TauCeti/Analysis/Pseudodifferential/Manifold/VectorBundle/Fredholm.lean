@@ -11,110 +11,119 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Parametr
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev
 import TauCeti.Analysis.Fredholm.OrthogonalSplitting
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Smooth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic operators between vector bundles on a compact manifold are Fredholm
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over
-`M` with finite-dimensional model fibres `V` and `W`, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`)
-that is elliptic (`TauCeti.IsSectionClassicalElliptic`): its principal symbol
-`σ_m(P)(x, ξ) : E_x → F_x` is bijective at every nonzero covector. Read the Sobolev spaces
-`H^s(M; E)` and `H^s(M; F)` through chart and frame data whose chart cutoffs add up to `1`
-(`TauCeti.sectionChartSobolevSpace`). This file proves that for every real `s` the extension of `P`
-to a bounded operator `H^s(M; E) → H^{s - m}(M; F)` (`TauCeti.sectionChartSobolevExtension`) is a
-**Fredholm operator**
-(`TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension`): its kernel is
-finite-dimensional, its range is closed and of finite codimension. This is the bundle form of
-`TauCeti.IsClassicalElliptic.isFredholm_chartSobolevExtension`; the integer index of `P` it
-defines does not depend on `s` nor on the chart and frame data.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector
+bundles over $`M` with finite-dimensional model fibres $`V` and $`W`, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) that is elliptic
+({name}`TauCeti.IsSectionClassicalElliptic`): its principal symbol
+$`\sigma_m(P)(x, \xi) : E_x \to F_x` is bijective at every nonzero covector. Read the Sobolev spaces
+$`H^s(M; E)` and $`H^s(M; F)` through chart and frame data whose chart cutoffs add up to $`1`
+({name}`TauCeti.sectionChartSobolevSpace`). This file proves that for every real $`s` the extension
+of $`P` to a bounded operator $`H^s(M; E) \to H^{s - m}(M; F)`
+({name}`TauCeti.sectionChartSobolevExtension`) is a *Fredholm operator*
+({forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension`): its kernel
+is finite-dimensional, its range is closed and of finite codimension. This is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Fredholm")}`TauCeti.IsClassicalElliptic.isFredholm_chartSobolevExtension`;
+the integer index of $`P` it defines does not depend on $`s` nor on the chart and frame data.
 
-**Fredholm property.** By Atkinson's criterion
-(`ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one`) it suffices to invert the
-extension of `P` up to compact operators on both sides. An elliptic `P` has a parametrix: an
-operator `Q : Γ(F) → Γ(E)` of order `-m` with `P ∘ Q - 1` and `Q ∘ P - 1` of every negative order
-(`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`).
-The extension of `Q` to `H^{s - m}(M; F) → H^s(M; E)` inverts that of `P` up to the extensions of
-these remainders, which gain orders and are therefore compact by Rellich's theorem
-(`TauCeti.isCompactOperator_sectionChartSobolevExtension_comp_sub_one_of_mem`).
+*Fredholm property.* By Atkinson's criterion
+({name}`ContinuousLinearMap.IsFredholm.of_isCompactOperator_comp_sub_one`) it suffices to invert the
+extension of $`P` up to compact operators on both sides. An elliptic $`P` has a parametrix: an
+operator $`Q : \Gamma(F) \to \Gamma(E)` of order $`-m` with $`P \circ Q - 1` and $`Q \circ P - 1` of
+every negative order
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators)}`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`).
+The extension of $`Q` to $`H^{s - m}(M; F) \to H^s(M; E)` inverts that of $`P` up to the extensions
+of these remainders, which gain orders and are therefore compact by Rellich's theorem
+({forward}`TauCeti.isCompactOperator_sectionChartSobolevExtension_comp_sub_one_of_mem`).
 
-**The estimate on the kernel-orthogonal complement.** For any injective continuous linear map `ι`
-from `H^s(M; E)` into a Hilbert space, such as the identity, there is `C > 0` with
-`‖u‖_{H^s} ≤ C ‖P u‖_{H^{s - m}}` for every `u` such that `ι u` is orthogonal to the image under `ι`
-of the kernel
-(`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension`).
+*The estimate on the kernel-orthogonal complement.* For any injective continuous linear map $`\iota`
+from $`H^s(M; E)` into a Hilbert space, such as the identity, there is $`C > 0` with
+$`\|u\|_{H^s} \le C \|P u\|_{H^{s - m}}` for every $`u` such that $`\iota u` is orthogonal to the
+image under $`\iota` of the kernel
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension`).
 This holds for every operator with closed range and finite-dimensional kernel
-(`ContinuousLinearMap.exists_norm_le_mul_norm_of_forall_inner_eq_zero`).
+({name}`ContinuousLinearMap.exists_norm_le_mul_norm_of_forall_inner_eq_zero`).
 
-**Independence of the Sobolev order.** Let `s ≤ u`. The same parametrix, now inverting `P` modulo
-an operator `R = Q ∘ P - 1` of order `-N` with `u ≤ s + N`, gives elliptic regularity on the
-Sobolev scale: if `x ∈ H^s(M; E)` and `P x ∈ H^{u - m}(M; F)`, then `x = Q (P x) - R x` lies in
-`H^u(M; E)` (`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq`). The
-inclusions `H^u ⊆ H^s` are injective with dense range and intertwine the two extensions of `P`, so
-the abstract comparison `ContinuousLinearMap.IsFredholm.index_eq_of_regularity` applies: the
-inclusion identifies the kernels, the ranges correspond, and the index does not depend on `s`. A
-solution `x ∈ H^s(M; E)` of `P x = f` for a smooth section `f` lies in every `H^u(M; E)`, so it is
-a smooth section (`TauCeti.mem_range_toSectionChartSobolevSpace_iff`,
-`TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq`).
+*Independence of the Sobolev order.* Let $`s \le u`. The same parametrix, now inverting $`P` modulo
+an operator $`R = Q \circ P - 1` of order $`-N` with $`u \le s + N`, gives elliptic regularity on
+the Sobolev scale: if $`x \in H^s(M; E)` and $`P x \in H^{u - m}(M; F)`, then $`x = Q(P x) - R x`
+lies in $`H^u(M; E)`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq`). The
+inclusions $`H^u \subseteq H^s` are injective with dense range and intertwine the two extensions of
+$`P`, so the abstract comparison {name}`ContinuousLinearMap.IsFredholm.index_eq_of_regularity`
+applies: the inclusion identifies the kernels, the ranges correspond, and the index does not depend
+on $`s`. A solution $`x \in H^s(M; E)` of $`P x = f` for a smooth section $`f` lies in every
+$`H^u(M; E)`, so it is a smooth section ({name}`TauCeti.mem_range_toSectionChartSobolevSpace_iff`,
+{forward}`TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq`).
 
-**Independence of the chart and frame data.** The Sobolev spaces of two families of data are
-isomorphic through `TauCeti.sectionChartSobolevSpaceCongr`, which transports one extension of `P`
-to the other, so the index does not depend on the data either.
+*Independence of the chart and frame data.* The Sobolev spaces of two families of data are
+isomorphic through {name}`TauCeti.sectionChartSobolevSpaceCongr`, which transports one extension of
+$`P` to the other, so the index does not depend on the data either.
 
-**The index on smooth sections.** The same comparison applies to `P` acting on the smooth sections
-themselves, included in `H^s(M; E)` and `H^{s - m}(M; F)` with dense range: the inclusion of the
-smooth sections of `F` identifies the cokernel `Γ(F) ⧸ P Γ(E)` of `P` on smooth sections with the
-cokernel of its extension
-(`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv`), which is therefore
-finite-dimensional (`TauCeti.IsSectionClassicalElliptic.finiteDimensional_coker`), and the index
-of the extension is the index `dim ker P - dim (Γ(F) ⧸ P Γ(E))` of `P` on smooth sections
-(`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index`), which involves
-neither `s` nor the chart and frame data. In particular the extension is bijective exactly when
-`P` is bijective on smooth sections
-(`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_iff`).
+*The index on smooth sections.* The same comparison applies to $`P` acting on the smooth sections
+themselves, included in $`H^s(M; E)` and $`H^{s - m}(M; F)` with dense range: the inclusion of the
+smooth sections of $`F` identifies the cokernel $`\Gamma(F) / P \Gamma(E)` of $`P` on smooth
+sections with the cokernel of its extension
+({forward}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv`), which is therefore
+finite-dimensional ({forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_coker`), and the
+index of the extension is the index $`\dim \ker P - \dim (\Gamma(F) / P \Gamma(E))` of $`P` on
+smooth sections
+({forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index`), which
+involves neither $`s` nor the chart and frame data. In particular the extension is bijective exactly
+when $`P` is bijective on smooth sections
+({forward}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_iff`).
 
 ## Main results
 
-* `TauCeti.isCompactOperator_sectionChartSobolevExtension_comp_sub_one_of_mem`: a parametrix
-  inverts the extension of an operator up to a compact operator.
-* `TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension`: an elliptic
-  classical pseudodifferential operator of order `m` between bundles on a compact manifold is
-  Fredholm from `H^s(M; E)` to `H^{s - m}(M; F)`, for every real `s`.
-* `TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension`: the
-  elliptic estimate without lower-order term on the complement of the kernel.
-* `TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add`:
-  the elliptic estimate `‖x‖_{H^s} ≤ C (‖P x‖_{H^{s - m}} + ‖x‖_{H^r})` for `r ≤ s`.
-* `TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq`: elliptic regularity,
-  if `x ∈ H^s(M; E)` and `P x ∈ H^{u - m}(M; F)` for `s ≤ u`, then `x ∈ H^u(M; E)`.
-* `TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq`: if `x ∈ H^s(M; E)`
-  and `P x` is a smooth section `f`, then `x` is a smooth solution of `P u = f`.
-* `TauCeti.IsSectionClassicalElliptic.map_ker_sectionChartSobolevExtension`,
-  `TauCeti.IsSectionClassicalElliptic.comap_range_sectionChartSobolevExtension`: the kernel and the
-  range of `P` do not depend on the Sobolev order.
-* `TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq`: the index of
-  `P : H^s(M; E) → H^{s - m}(M; F)` does not depend on `s`.
-* `TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_of_bijective`: if
-  `P : H^s(M; E) → H^{s - m}(M; F)` is bijective for one `s`, it is bijective for every `s`, and
-  then so is every power of an operator `Γ(E) → Γ(E)`
-  (`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective_of_bijective`).
-* `TauCeti.index_sectionChartSobolevExtension_congr_eq_of_mem`: the index of the extension of a
-  classical pseudodifferential operator does not depend on the chart and frame data.
-* `TauCeti.IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv`: the cokernel of `P` on smooth
-  sections is the cokernel of its extension.
-* `TauCeti.IsSectionClassicalElliptic.finiteDimensional_coker`: the cokernel of `P` on smooth
-  sections is finite-dimensional.
-* `TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index`: the index of
-  the extension of `P` is the index of `P` on smooth sections.
-* `TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_iff`: the extension of
-  `P` is bijective exactly when `P` is bijective on smooth sections.
+* {forward}`TauCeti.isCompactOperator_sectionChartSobolevExtension_comp_sub_one_of_mem`: a
+  parametrix inverts the extension of an operator up to a compact operator.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension`: an elliptic
+  classical pseudodifferential operator of order $`m` between bundles on a compact manifold is
+  Fredholm from $`H^s(M; E)` to $`H^{s - m}(M; F)`, for every real $`s`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension`:
+  the elliptic estimate without lower-order term on the complement of the kernel.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add`:
+  the elliptic estimate $`\|x\|_{H^s} \le C (\|P x\|_{H^{s - m}} + \|x\|_{H^r})` for $`r \le s`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq`: elliptic
+  regularity, if $`x \in H^s(M; E)` and $`P x \in H^{u - m}(M; F)` for $`s \le u`, then
+  $`x \in H^u(M; E)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq`: if
+  $`x \in H^s(M; E)` and $`P x` is a smooth section $`f`, then $`x` is a smooth solution of
+  $`P u = f`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.map_ker_sectionChartSobolevExtension`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.comap_range_sectionChartSobolevExtension`: the kernel
+  and the range of $`P` do not depend on the Sobolev order.
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq`: the index of
+  $`P : H^s(M; E) \to H^{s - m}(M; F)` does not depend on $`s`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_of_bijective`:
+  if $`P : H^s(M; E) \to H^{s - m}(M; F)` is bijective for one $`s`, it is bijective for every $`s`,
+  and then so is every power of an operator $`\Gamma(E) \to \Gamma(E)`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective_of_bijective`).
+* {forward}`TauCeti.index_sectionChartSobolevExtension_congr_eq_of_mem`: the index of the extension
+  of a classical pseudodifferential operator does not depend on the chart and frame data.
+* {forward}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv`: the cokernel of $`P`
+  on smooth sections is the cokernel of its extension.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_coker`: the cokernel of $`P` on
+  smooth sections is finite-dimensional.
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index`: the
+  index of the extension of $`P` is the index of $`P` on smooth sections.
+* {forward}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_iff`: the
+  extension of $`P` is bijective exactly when $`P` is bijective on smooth sections.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, pp. 517–519 (the Fredholm property from a two-sided parametrix, and the
   independence of the index from the Sobolev order).
-* M. E. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §§4 and 8.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* M. E. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §§4 and 8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   Theorem 19.2.1.
 -/
 
@@ -151,12 +160,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [∀ j, MemTrivializationAtlas (t' j)] {χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
   {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis μ ℂ W}
 
-/-- **A parametrix inverts the extension up to a compact operator.** Let `P : Γ(E) → Γ(F)` and
-`Q : Γ(F) → Γ(E)` be classical pseudodifferential operators of orders `m` and `m'` with `Q ∘ P - 1`
-of negative order `r`. If `P` extends to `H^s(M; E) → H^q(M; F)` and `Q` to
-`H^q(M; F) → H^s(M; E)`, that is `q ≤ s - m` and `s ≤ q - m'`, then the composite of the extensions
-differs from the identity of `H^s(M; E)` by a compact operator: it is the extension of
-`Q ∘ P - 1`, which gains `-r > 0` orders. -/
+/-- *A parametrix inverts the extension up to a compact operator.* Let
+$`P : \Gamma(E) \to \Gamma(F)` and $`Q : \Gamma(F) \to \Gamma(E)` be classical pseudodifferential
+operators of orders {lean}`m` and {lean}`m'` with $`Q \circ P - 1` of negative order {lean}`r`. If
+{lean}`P` extends to $`H^s(M; E) \to H^q(M; F)` and {lean}`Q` to $`H^q(M; F) \to H^s(M; E)`, that is
+$`q \le s - m` and $`s \le q - m'`, then the composite of the extensions differs from the identity
+of $`H^s(M; E)` by a compact operator: it is the extension of $`Q \circ P - 1`, which gains
+$`-r > 0` orders. -/
 theorem isCompactOperator_sectionChartSobolevExtension_comp_sub_one_of_mem {m' r : ℝ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m')
@@ -173,10 +183,10 @@ theorem isCompactOperator_sectionChartSobolevExtension_comp_sub_one_of_mem {m' r
   rw [← sectionChartSobolevExtension_comp_sub_id_of_mem hP hQ hψ hρψ hφ hχφ hq hs]
   exact isCompactOperator_sectionChartSobolevExtension_of_mem hQP hψ hρψ (by linarith)
 
-/-- **Elliptic operators between bundles are Fredholm.** On a compact manifold, an elliptic
-classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` extends, for every real `s`,
-to a Fredholm operator `H^s(M; E) → H^{s - m}(M; F)` between the Sobolev spaces of any chart and
-frame data for `E` and `F` whose chart cutoffs add up to `1`. -/
+/-- *Elliptic operators between bundles are Fredholm.* On a compact manifold, an elliptic classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` extends, for every
+real {lean}`s`, to a Fredholm operator $`H^s(M; E) \to H^{s - m}(M; F)` between the Sobolev spaces
+of any chart and frame data for {lean}`E` and {lean}`F` whose chart cutoffs add up to $`1`. -/
 theorem IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -193,12 +203,12 @@ theorem IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension [Comp
     (isCompactOperator_sectionChartSobolevExtension_comp_sub_one_of_mem hQ hP (hN 1).1 h1 hφ hχφ
       hψ hρψ (by linarith) le_rfl)
 
-/-- **The elliptic estimate on the kernel-orthogonal complement.** Let `P : Γ(E) → Γ(F)` be an
-elliptic classical pseudodifferential operator of order `m` on a compact manifold,
-`L : H^s(M; E) → H^{s - m}(M; F)` its extension, and `ι` an injective continuous linear map from
-`H^s(M; E)` into a Hilbert space, such as the identity. There is `C > 0` with
-`‖u‖_{H^s} ≤ C ‖L u‖_{H^{s - m}}` for every `u ∈ H^s(M; E)` such that `ι u` is orthogonal to `ι k`
-for every `k` in the kernel of `L`. -/
+/-- *The elliptic estimate on the kernel-orthogonal complement.* Let $`P : \Gamma(E) \to \Gamma(F)`
+be an elliptic classical pseudodifferential operator of order {lean}`m` on a compact manifold,
+$`L : H^s(M; E) \to H^{s - m}(M; F)` its extension, and {lean}`ι` an injective continuous linear map
+from $`H^s(M; E)` into a Hilbert space, such as the identity. There is $`C > 0` with
+$`\|u\|_{H^s} \le C \|L u\|_{H^{s - m}}` for every $`u \in H^s(M; E)` such that $`\iota u` is
+orthogonal to $`\iota k` for every $`k` in the kernel of $`L`. -/
 theorem IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension
     [CompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -215,9 +225,10 @@ theorem IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevEx
   have := hL.finite_ker
   ContinuousLinearMap.exists_norm_le_mul_norm_of_forall_inner_eq_zero hι hL.isClosed_range
 
-/-- **The elliptic estimate.** On a compact manifold, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of order `m` and `r ≤ s`. There is a constant `C` with
-`‖x‖_{H^s} ≤ C (‖P x‖_{H^{s - m}} + ‖x‖_{H^r})` for every `x ∈ H^s(M; E)`. -/
+/-- *The elliptic estimate.* On a compact manifold, let $`P : \Gamma(E) \to \Gamma(F)` be an
+elliptic classical pseudodifferential operator of order {lean}`m` and $`r \le s`. There is a
+constant $`C` with $`\|x\|_{H^s} \le C (\|P x\|_{H^{s - m}} + \|x\|_{H^r})` for every
+$`x \in H^s(M; E)`. -/
 theorem IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevExtension_add
     [CompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -257,10 +268,11 @@ theorem IsSectionClassicalElliptic.exists_norm_le_mul_norm_sectionChartSobolevEx
 
 /-! ### Independence of the Sobolev order and of the chart and frame data -/
 
-/-- **Elliptic regularity on the Sobolev scale.** On a compact manifold, let `P : Γ(E) → Γ(F)` be
-an elliptic classical pseudodifferential operator of order `m`, and let `s ≤ u`. If
-`x ∈ H^s(M; E)` and the extension of `P` maps `x` into `H^{u - m}(M; F) ⊆ H^{s - m}(M; F)`, then
-`x` lies in `H^u(M; E) ⊆ H^s(M; E)`. -/
+/-- *Elliptic regularity on the Sobolev scale.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, and let $`s \le u`. If $`x \in H^s(M; E)` and the extension of {lean}`P` maps {lean}`x`
+into $`H^{u - m}(M; F) \subseteq H^{s - m}(M; F)`, then {lean}`x` lies in
+$`H^u(M; E) \subseteq H^s(M; E)`. -/
 theorem IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -298,12 +310,13 @@ theorem IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq [Compa
     (b := b) (t' := t') (hχ := hχ) (b' := b') hP hQ hψ hρψ hφ hχφ le_rfl (by linarith)]
   simp
 
-/-- **Elliptic regularity on the Sobolev scale, with the orders given by equations.** On a compact
-manifold, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`.
-If the extension of `P` maps `x ∈ H^s(M; E)` into `H^q(M; F) ⊆ H^r(M; F)`, where `r + m = s` and
-`q + m = u`, then `x` lies in `H^u(M; E)`. This is
-`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq` for orders `r` and `q`
-that are equal to `s - m` and `u - m` but not definitionally so. -/
+/-- *Elliptic regularity on the Sobolev scale, with the orders given by equations.* On a compact
+manifold, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of
+order {lean}`m`. If the extension of {lean}`P` maps $`x \in H^s(M; E)` into
+$`H^q(M; F) \subseteq H^r(M; F)`, where $`r + m = s` and $`q + m = u`, then {lean}`x` lies in
+$`H^u(M; E)`. This is
+{name}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq` for orders
+{lean}`r` and {lean}`q` that are equal to $`s - m` and $`u - m` but not definitionally so. -/
 theorem IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq_of_add_eq
     [CompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -321,11 +334,11 @@ theorem IsSectionClassicalElliptic.exists_sectionChartSobolevInclusion_eq_of_add
   obtain rfl : q = u - m := by linarith
   exact hPe.exists_sectionChartSobolevInclusion_eq hP hψ hρψ hφ hχφ _ hxz
 
-/-- **The kernel of an elliptic operator does not depend on the Sobolev order.** On a compact
-manifold, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`,
-and let `s ≤ u`. The inclusion `H^u(M; E) ⊆ H^s(M; E)` maps the kernel of the extension
-`H^u(M; E) → H^{u - m}(M; F)` of `P` onto the kernel of its extension
-`H^s(M; E) → H^{s - m}(M; F)`. -/
+/-- *The kernel of an elliptic operator does not depend on the Sobolev order.* On a compact
+manifold, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of
+order {lean}`m`, and let $`s \le u`. The inclusion $`H^u(M; E) \subseteq H^s(M; E)` maps the kernel
+of the extension $`H^u(M; E) \to H^{u - m}(M; F)` of {lean}`P` onto the kernel of its extension
+$`H^s(M; E) \to H^{s - m}(M; F)`. -/
 theorem IsSectionClassicalElliptic.map_ker_sectionChartSobolevExtension [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -342,10 +355,10 @@ theorem IsSectionClassicalElliptic.map_ker_sectionChartSobolevExtension [Compact
     (sectionChartSobolevInclusion_injective he' φ t' χ hχ b' _)
     fun _ _ h ↦ hPe.exists_sectionChartSobolevInclusion_eq hP hψ hρψ hφ hχφ hsu h
 
-/-- **Sobolev solutions of `P u = f` are smooth for smooth `f`.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`. If
-`x ∈ H^s(M; E)` and `P x` is a smooth section `f` of `F`, then `x` is a smooth section `u` of `E`
-with `P u = f`. -/
+/-- *Sobolev solutions of $`P u = f` are smooth for smooth {lean}`f`.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. If $`x \in H^s(M; E)` and $`P x` is a smooth section {lean}`f` of {lean}`F`, then
+{lean}`x` is a smooth section $`u` of {lean}`E` with $`P u = f`. -/
 theorem IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -366,10 +379,10 @@ theorem IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq [Compact
   exact ⟨u, rfl, toSectionChartSobolevSpace_injective he' φ t' χ hχ b' hφ hχφ (s - m)
     ((hT u).symm.trans hx)⟩
 
-/-- **Solvability does not depend on the Sobolev order.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`, and let
-`s ≤ u`. An element `y` of `H^{u - m}(M; F)` is `P x` for some `x ∈ H^u(M; E)` exactly when it is
-`P x` for some `x ∈ H^s(M; E)`. -/
+/-- *Solvability does not depend on the Sobolev order.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, and let $`s \le u`. An element $`y` of $`H^{u - m}(M; F)` is $`P x` for some
+$`x \in H^u(M; E)` exactly when it is $`P x` for some $`x \in H^s(M; E)`. -/
 theorem IsSectionClassicalElliptic.comap_range_sectionChartSobolevExtension [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -387,10 +400,11 @@ theorem IsSectionClassicalElliptic.comap_range_sectionChartSobolevExtension [Com
     (sectionChartSobolevInclusion_injective he' φ t' χ hχ b' _)
     fun _ _ h ↦ hPe.exists_sectionChartSobolevInclusion_eq hP hψ hρψ hφ hχφ hsu h
 
-/-- **The index of an elliptic operator between bundles does not depend on the Sobolev order.** On
-a compact manifold, the extensions `H^s(M; E) → H^{s - m}(M; F)` and `H^u(M; E) → H^{u - m}(M; F)`
-of an elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` have the same
-index, for all real `s` and `u`. -/
+/-- *The index of an elliptic operator between bundles does not depend on the Sobolev order.* On a
+compact manifold, the extensions $`H^s(M; E) \to H^{s - m}(M; F)` and
+$`H^u(M; E) \to H^{u - m}(M; F)` of an elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` have the same index, for all real {lean}`s` and
+{lean}`u`. -/
 theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -409,11 +423,11 @@ theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq [Compac
     (LinearMap.denseRange_rangeClosureMap (piMap_inclusion_sectionChartReading he' φ t' χ hχ b' _))
     fun _ _ h ↦ hPe.exists_sectionChartSobolevInclusion_eq hP hψ hρψ hφ hχφ hsu h
 
-/-- **Invertibility does not depend on the Sobolev order.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`. If its
-extension `H^s(M; E) → H^{s - m}(M; F)` is bijective for one real `s`, then so is its extension
-`H^u(M; E) → H^{u - m}(M; F)` for every real `u`: the kernels at the two orders correspond through
-an inclusion, and the two extensions have the same index. -/
+/-- *Invertibility does not depend on the Sobolev order.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. If its extension $`H^s(M; E) \to H^{s - m}(M; F)` is bijective for one real {lean}`s`,
+then so is its extension $`H^u(M; E) \to H^{u - m}(M; F)` for every real {lean}`u`: the kernels at
+the two orders correspond through an inclusion, and the two extensions have the same index. -/
 theorem IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_of_bijective
     [CompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -442,13 +456,13 @@ theorem IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_of_bij
   · rw [hPe.index_sectionChartSobolevExtension_eq hP hψ hρψ hφ hχφ s u]
     exact ContinuousLinearMap.index_eq_zero_of_bijective _ hb
 
-/-- **Powers of an invertible elliptic operator are invertible on the Sobolev scale.** On a compact
-manifold, let `T : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m`
-whose extension `H^s(M; E) → H^{s - m}(M; E)` is bijective for one real `s`. Then for every
-`k : ℕ` and every real `u` the extension of `T^k` to `H^u(M; E) → H^{u - k m}(M; E)` is
-bijective: it is the composite of the extensions of `T` to
-`H^{u - j m}(M; E) → H^{u - (j + 1) m}(M; E)` for `j < k`, each bijective
-(`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_of_bijective`). -/
+/-- *Powers of an invertible elliptic operator are invertible on the Sobolev scale.* On a compact
+manifold, let $`T : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of
+order {lean}`m` whose extension $`H^s(M; E) \to H^{s - m}(M; E)` is bijective for one real
+{lean}`s`. Then for every $`k : \mathbb{N}` and every real {lean}`u` the extension of $`T^k` to
+$`H^u(M; E) \to H^{u - k m}(M; E)` is bijective: it is the composite of the extensions of {lean}`T`
+to $`H^{u - j m}(M; E) \to H^{u - (j + 1) m}(M; E)` for $`j < k`, each bijective
+({name}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_of_bijective`). -/
 theorem IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective_of_bijective
     [CompactSpace M]
     {T : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
@@ -486,11 +500,13 @@ theorem IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective_of
 
 /-! ### The cokernel and the index on smooth sections -/
 
-/-- **The cokernel of an elliptic operator on smooth sections.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`. The inclusion
-of the smooth sections of `F` into `H^{s - m}(M; F)` induces a linear equivalence from the cokernel
-`Γ(F) ⧸ P Γ(E)` of `P` acting on smooth sections onto the cokernel of the extension
-`H^s(M; E) → H^{s - m}(M; F)` of `P`, for every real `s`. -/
+/-- *The cokernel of an elliptic operator on smooth sections.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. The inclusion of the smooth sections of {lean}`F` into $`H^{s - m}(M; F)` induces a
+linear equivalence from the cokernel $`\Gamma(F) / P \Gamma(E)` of {lean}`P` acting on smooth
+sections onto the cokernel of the extension $`H^s(M; E) \to H^{s - m}(M; F)` of {lean}`P`, for every
+real {lean}`s`.
+-/
 noncomputable def IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -507,8 +523,10 @@ noncomputable def IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv [Comp
     ((hPe.isFredholm_sectionChartSobolevExtension hP hψ hρψ hφ hχφ s).range_sup_range_eq_top
       (LinearMap.denseRange_toRangeClosure _))
 
-/-- The equivalence `TauCeti.IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv` sends the
-class of a smooth section `f` of `F` to the class of `f` in `H^{s - m}(M; F)`. -/
+/-- The equivalence {name}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv` sends
+the class of a smooth section {lean}`f` of {lean}`F` to the class of {lean}`f` in
+$`H^{s - m}(M; F)`.
+-/
 @[simp]
 theorem IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv_mk [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
@@ -522,10 +540,11 @@ theorem IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv_mk [CompactSpac
       Submodule.Quotient.mk (toSectionChartSobolevSpace he' φ t' χ hχ b' (s - m) f) := by
   simp only [sectionChartSobolevCokerEquiv, LinearMap.cokerEquivOfRegularity_mk]
 
-/-- **The cokernel of an elliptic operator is finite-dimensional.** On a compact manifold, the
-cokernel `Γ(F) ⧸ P Γ(E)` of an elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)`
-acting on smooth sections is finite-dimensional: it is the cokernel of a Fredholm extension of `P`
-for chart and frame data that exist on every compact manifold. -/
+/-- *The cokernel of an elliptic operator is finite-dimensional.* On a compact manifold, the
+cokernel $`\Gamma(F) / P \Gamma(E)` of an elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` acting on smooth sections is finite-dimensional: it is the cokernel
+of a Fredholm extension of {lean}`P` for chart and frame data that exist on every compact manifold.
+-/
 theorem IsSectionClassicalElliptic.finiteDimensional_coker [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -545,11 +564,11 @@ theorem IsSectionClassicalElliptic.finiteDimensional_coker [CompactSpace M]
     (b := Module.finBasis ℂ V) (t' := fun j ↦ trivializationAt W F (c' j)) (hχ := hχ)
     (b' := Module.finBasis ℂ W) hP hψ hρψ hφ hχφ 0).symm.finiteDimensional
 
-/-- **The index of an elliptic operator is its index on smooth sections.** On a compact manifold,
-the index of the extension `H^s(M; E) → H^{s - m}(M; F)` of an elliptic classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is the index
-`dim ker P - dim (Γ(F) ⧸ P Γ(E))` of `P` acting on smooth sections, for every real `s` and all
-chart and frame data. -/
+/-- *The index of an elliptic operator is its index on smooth sections.* On a compact manifold, the
+index of the extension $`H^s(M; E) \to H^{s - m}(M; F)` of an elliptic classical pseudodifferential
+operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is the index
+$`\dim \ker P - \dim (\Gamma(F) / P \Gamma(E))` of {lean}`P` acting on smooth sections, for every
+real {lean}`s` and all chart and frame data. -/
 theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -566,10 +585,10 @@ theorem IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index [
     ((hPe.isFredholm_sectionChartSobolevExtension hP hψ hρψ hφ hχφ s).range_sup_range_eq_top
       (LinearMap.denseRange_toRangeClosure _))).symm
 
-/-- **Invertibility on smooth sections.** On a compact manifold, the extension
-`H^s(M; E) → H^{s - m}(M; F)` of an elliptic classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` is bijective exactly when `P` is bijective on smooth sections, for
-every real `s`. -/
+/-- *Invertibility on smooth sections.* On a compact manifold, the extension
+$`H^s(M; E) \to H^{s - m}(M; F)` of an elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is bijective exactly when {lean}`P` is bijective
+on smooth sections, for every real {lean}`s`. -/
 theorem IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_iff [CompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -598,10 +617,10 @@ theorem IsSectionClassicalElliptic.sectionChartSobolevExtension_bijective_iff [C
   · rw [hPe.index_sectionChartSobolevExtension_eq_index hP hψ hρψ hφ hχφ s,
       LinearMap.index_of_bijective hb]
 
-/-- **The index does not depend on the chart and frame data.** Let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` and `q ≤ s - m`. The extensions `H^s(M; E) → H^q(M; F)`
-of `P` between the Sobolev spaces of two choices of chart and frame data for `E` and `F` have the
-same index. -/
+/-- *The index does not depend on the chart and frame data.* Let $`P : \Gamma(E) \to \Gamma(F)` be a
+classical pseudodifferential operator of order {lean}`m` and $`q \le s - m`. The extensions
+$`H^s(M; E) \to H^q(M; F)` of {lean}`P` between the Sobolev spaces of two choices of chart and frame
+data for {lean}`E` and {lean}`F` have the same index. -/
 theorem index_sectionChartSobolevExtension_congr_eq_of_mem {κ₂ ι₂ ν₂ μ₂ : Type*} [Fintype κ₂]
     [Fintype ι₂] [Fintype ν₂] [Fintype μ₂]
     {e₂ : κ₂ → OpenPartialHomeomorph M (CoordinateSpace n)}

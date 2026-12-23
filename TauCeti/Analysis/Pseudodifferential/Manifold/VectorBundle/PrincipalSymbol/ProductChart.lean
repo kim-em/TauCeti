@@ -9,73 +9,90 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQua
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Prod
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.ChartQuantization
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Principal symbols of the product-chart approximations of `P ⊗ 1` and `1 ⊗ Q`
+# Principal symbols of the product-chart approximations of $`P \otimes 1` and $`1 \otimes Q`
 
-Let `M` and `N` be manifolds modelled on `ℝⁿ` and `ℝⁿ'`, charted together on `ℝⁿ⁺ⁿ'` by the
-product charts `c = e.prodEuclidean e'` (`TauCeti.prodEuclideanChartedSpace`). A chart term
-`Op_e(a)` of an operator `P : Γ(E₀) → Γ(E₁)` on `M`, localized on `N` by a cutoff `θ` in a chart
-`e'`, acts on sections of the external tensor products `E₀ ⊠ F → E₁ ⊠ F` over `M × N`. Its
-classical approximation `Q_ε` is the chart quantization in `c`, in the frames `t₀ ⊠ τ`, `t₁ ⊠ τ`
-and with the product cutoffs `φ ⊠ θ`, `ψ ⊠ θ'`, of the lift of `a ⊗ 1` along the first coordinate
-`P₁` of `ℝⁿ⁺ⁿ'`, cut off near the axis `P₁ ζ = 0` (`TauCeti.ClassicalSymbol.conicLift`). By
-`TauCeti.exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_rTensor_le`, `Q_ε`
-is `O(ε ^ m)` close to the chart term on pure tensors.
+Let $`M` and $`N` be manifolds modelled on $`\mathbb{R}^n` and $`\mathbb{R}^{n'}`, charted together
+on $`\mathbb{R}^{n+n'}` by the product charts $`c` given by
+{name}`OpenPartialHomeomorph.prodEuclidean` of $`e` and $`e'`
+({name}`TauCeti.prodEuclideanChartedSpace`). A chart term $`\operatorname{Op}_e(a)` of an operator
+$`P : \Gamma(E_0) \to \Gamma(E_1)` on $`M`, localized on $`N` by a cutoff $`\theta` in a chart
+$`e'`, acts on sections of the external tensor products $`E_0 \boxtimes F \to E_1 \boxtimes F` over
+$`M \times N`. Its classical approximation $`Q_{\varepsilon}` is the chart quantization in $`c`, in
+the frames $`t_0 \boxtimes \tau`, $`t_1 \boxtimes \tau` and with the product cutoffs
+$`\varphi \boxtimes \theta`, $`\psi \boxtimes \theta'`, of the lift of $`a \otimes 1` along the
+first coordinate $`P_1` of $`\mathbb{R}^{n+n'}`, cut off near the axis $`P_1 \zeta = 0`
+({name}`TauCeti.ClassicalSymbol.conicLift`). By
+{name}`TauCeti.exists_eLpNorm_fourier_sectionCutoffPushforwardSchwartz_sub_conicLift_rTensor_le`,
+$`Q_{\varepsilon}` is $`O(\varepsilon^m)` close to the chart term on pure tensors.
 
-This file computes the principal symbol of `Q_ε`. At a covector `ζ` of `M × N` at `p = (x, y)`,
-with components `ξ` on `M` and `η` on `N` (`TauCeti.prodCotangentFst`,
-`TauCeti.prodCotangentSnd`) and frequencies `ξₑ` and `ηₑ'` in the charts `e` and `e'`,
+This file computes the principal symbol of $`Q_{\varepsilon}`. At a covector $`\zeta` of
+$`M \times N` at $`p = (x, y)`, with components $`\xi` on $`M` and $`\eta` on $`N`
+({name}`TauCeti.prodCotangentFst`, {name}`TauCeti.prodCotangentSnd`) and frequencies $`\xi_e` and
+$`\eta_e'` in the charts $`e` and $`e'`,
 
-`σ_m(Q_ε)(p, ζ) = θ(y) θ'(y) χ(‖ξₑ‖² / (ε² (‖ξₑ‖² + ‖ηₑ'‖²))) · σ_m(Op_e(a))(x, ξ) ⊗ 1`
+$`\sigma_m(Q_{\varepsilon})(p, \zeta) = \theta(y) \theta'(y) \chi\left(\|\xi_e\|^2 / (\varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2))\right) \cdot \sigma_m(\operatorname{Op}_e(a))(x, \xi) \otimes 1`
 
-(`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor`), where
-`θ` and `θ'` are read on `N` and vanish off the chart source of `e'`. So the principal symbol of
-the approximation is the principal symbol of the chart term lifted to `M × N`
-(`TauCeti.sectionLiftFstCotangentSymbol`), times a real scalar: the conic cutoff in the chart
-frequencies, which vanishes where `‖ξₑ‖² ≤ ε² (‖ξₑ‖² + ‖ηₑ'‖²) / 4`, near the covectors with
-`ξ = 0`
-(`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor_eq_zero`);
-the principal symbol is the uncut lift `θ(y) θ'(y) · σ_m(Op_e(a))(x, ξ) ⊗ 1` on the cone
-`ε² (‖ξₑ‖² + ‖ηₑ'‖²) ≤ 2 ‖ξₑ‖²` with `ξ ≠ 0`
-(`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor_of_le`). The
-same holds for the chart terms of `1 ⊗ Q`, with the lift from the second factor and
-the cutoff in `‖ηₑ'‖² / (ε² (‖ξₑ‖² + ‖ηₑ'‖²))`
-(`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor`).
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor`),
+where $`\theta` and $`\theta'` are read on $`N` and vanish off the chart source of $`e'`. So the
+principal symbol of the approximation is the principal symbol of the chart term lifted to
+$`M \times N` ({name}`TauCeti.sectionLiftFstCotangentSymbol`), times a real scalar: the conic cutoff
+in the chart frequencies, which vanishes where
+$`\|\xi_e\|^2 \le \varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2) / 4`, near the covectors with
+$`\xi = 0`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor_eq_zero`);
+the principal symbol is the uncut lift
+$`\theta(y) \theta'(y) \cdot \sigma_m(\operatorname{Op}_e(a))(x, \xi) \otimes 1` on the cone
+$`\varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2) \le 2 \|\xi_e\|^2` with $`\xi \ne 0`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor_of_le`).
+The same holds for the chart terms of $`1 \otimes Q`, with the lift from the second factor and the
+cutoff in $`\|\eta_{e'}\|^2 / (\varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2))`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor`).
 
-Summing over the charts `eᵢ` of `P` and cutoffs `θⱼ` in charts of `N`: if the principal symbol of
-each chart term is a real multiple `ρᵢ(x) s(x, ξ)` of one function `s`, then the sum of the
-approximations has principal symbol `c(p, ζ) · s(x, ξ) ⊗ 1` with the real scalar
-`c = ∑ᵢ ∑ⱼ ρᵢ θⱼ θ'ⱼ χ(…)`
-(`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_rTensor`, and
-`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_lTensor` for
-`1 ⊗ Q`). For nonnegative `ρᵢ` and `θⱼ θ'ⱼ` the scalar is nonnegative, since `χ ≥ 0`. Blocks of
-`c₁ σ_P` and `c₂ σ_Q` with nonnegative scalars are the form to which the positivity of rescaled
-external product blocks relative to the uncut block applies
-(`ContinuousLinearMap.re_inner_externalProductBlock_ofReal_smul_apply_pos_of_left`).
+Summing over the charts $`e_i` of $`P` and cutoffs $`\theta_j` in charts of $`N`: if the principal
+symbol of each chart term is a real multiple $`\rho_i(x) s(x, \xi)` of one function $`s`, then the
+sum of the approximations has principal symbol $`c(p, \zeta) \cdot s(x, \xi) \otimes 1` with the
+real scalar $`c = \sum_i \sum_j \rho_i \theta_j \theta'_j \chi(\ldots)`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_rTensor`,
+and
+{forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_lTensor`
+for $`1 \otimes Q`). For nonnegative $`\rho_i` and $`\theta_j \theta'_j` the scalar is nonnegative,
+since $`\chi \ge 0`. Blocks of $`c_1 \sigma_P` and $`c_2 \sigma_Q` with nonnegative scalars are the
+form to which the positivity of rescaled external product blocks relative to the uncut block applies
+({name}`ContinuousLinearMap.re_inner_externalProductBlock_ofReal_smul_apply_pos_of_left`).
 
-The frequencies of a covector in a product chart are the blocks of its frequency in `c`
-(`TauCeti.finAddEquivProd_toDual_symm_comp_inverse_mvfderiv_prodEuclidean`), so the conic cutoff
-of `TauCeti.HomogeneousSymbol.conicLift` reads `χ(‖ξₑ‖² / (ε² (‖ξₑ‖² + ‖ηₑ'‖²)))`, and the frames
-`t₀ ⊠ τ`, `t₁ ⊠ τ` read `σ(a) ⊗ 1` between pure tensors as `t₁⁻¹ σ(a) t₀ ⊗ τ⁻¹ τ`.
+The frequencies of a covector in a product chart are the blocks of its frequency in $`c`
+({name}`TauCeti.finAddEquivProd_toDual_symm_comp_inverse_mvfderiv_prodEuclidean`), so the conic
+cutoff of {name}`TauCeti.HomogeneousSymbol.conicLift` reads
+$`\chi\left(\|\xi_e\|^2 / (\varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2))\right)`, and the frames
+$`t_0 \boxtimes \tau`, $`t_1 \boxtimes \tau` read $`\sigma(a) \otimes 1` between pure tensors as
+$`t_1^{-1} \sigma(a) t_0 \otimes \tau^{-1} \tau`.
 
 ## Main results
 
-* `TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor`,
-  `TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor`: the
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor`: the
   principal symbol of one product-chart approximation.
-* `..._rTensor_of_le`, `..._lTensor_of_le`: on the cone where the conic cutoff is `1`, they are
-  the uncut lifts of the principal symbols of the chart terms.
-* `..._rTensor_eq_zero`, `..._lTensor_eq_zero`: they vanish on the cone around the axis.
-* `TauCeti.sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_rTensor`,
-  `TauCeti.sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_lTensor`:
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor_of_le`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor_of_le`:
+  on the cone where the conic cutoff is $`1`, they are the uncut lifts of the principal symbols of
+  the chart terms.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor_eq_zero`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor_eq_zero`:
+  they vanish on the cone around the axis.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_rTensor`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_lTensor`:
   the principal symbol of a sum of them, a real multiple of a lifted symbol.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9,
-  pp. 526–530 (the operators `P ⊗ 1` and `1 ⊗ Q` on a product).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (principal
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9,
+  pp. 526–530 (the operators $`P \otimes 1` and $`1 \otimes Q` on a product).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (principal
   symbols of operators between bundles as functions on the cotangent bundle).
 -/
 
@@ -114,8 +131,8 @@ variable {n n' : ℕ} {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
 
 omit [T2Space M] [T2Space N] [∀ x, Module ℝ (E₀ x)] [VectorBundle ℝ V₀ E₀] [∀ x, Module ℝ (E₁ x)]
   [VectorBundle ℝ V₁ E₁] in
-/-- Over the base sets, the frames `t₀ ⊠ τ` and `t₁ ⊠ τ` read the operator `r (A ⊗ 1)` of the
-model fibres as `r t₁⁻¹ A t₀ ⊗ 1` on pure tensors. -/
+/-- Over the base sets, the frames $`t_0 \boxtimes \tau` and $`t_1 \boxtimes \tau` read the operator
+$`r (A \otimes 1)` of the model fibres as $`r t_1^{-1} A t_0 \otimes 1` on pure tensors. -/
 private theorem externalTensor_symm_smul_mapL_id_continuousLinearMapAt_tmul
     (t₀ : Trivialization V₀ (π V₀ E₀)) [MemTrivializationAtlas t₀]
     (t₁ : Trivialization V₁ (π V₁ E₁)) [MemTrivializationAtlas t₁]
@@ -144,17 +161,19 @@ variable [VectorBundle ℝ (ProjectiveTensor ℂ V₀ G) (ExternalTensor ℂ E�
   [ContMDiffVectorBundle ∞ (ProjectiveTensor ℂ V₁ G) (ExternalTensor ℂ E₁ F)
     𝓘(ℝ, CoordinateSpace (n + n'))]
 
-/-- **The principal symbol of the product-chart approximation of a chart term of `P ⊗ 1`.** Let
-`Q_ε` be the chart quantization in the product chart `e.prodEuclidean e'` and the frames
-`t₀ ⊠ τ`, `t₁ ⊠ τ`, with cutoffs `φ ⊠ θ` and `ψ ⊠ θ'`, of the lift of `a ⊗ 1` along the first
-coordinate, cut off near the axis (`TauCeti.ClassicalSymbol.conicLift`). At a covector `ζ` of
-`M × N` at `p`, with components `ξ` and `η` and frequencies `ξₑ` and `ηₑ'` in the charts `e`
-and `e'`,
+/-- *The principal symbol of the product-chart approximation of a chart term of $`P \otimes 1`.* Let
+$`Q_{\varepsilon}` be the chart quantization in the product chart {lean}`e.prodEuclidean e'` and the
+frames $`t_0 \boxtimes \tau`, $`t_1 \boxtimes \tau`, with cutoffs $`\varphi \boxtimes \theta` and
+$`\psi \boxtimes \theta'`, of the lift of $`a \otimes 1` along the first coordinate, cut off near
+the axis ({name}`TauCeti.ClassicalSymbol.conicLift`). At a covector {lean}`ζ` of $`M \times N` at
+{lean}`p`, with components $`\xi` and $`\eta` and frequencies $`\xi_e` and $`\eta_e'` in the charts
+{lean}`e` and {lean}`e'`,
 
-`σ_m(Q_ε)(p, ζ) = θ(p.2) θ'(p.2) χ(‖ξₑ‖² / (ε² (‖ξₑ‖² + ‖ηₑ'‖²))) · σ_m(Op_e(a))(p.1, ξ) ⊗ 1`,
+$`\sigma_m(Q_{\varepsilon})(p, \zeta) = \theta(p_2) \theta'(p_2) \chi\left(\|\xi_e\|^2 / (\varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2))\right) \cdot \sigma_m(\operatorname{Op}_e(a))(p_1, \xi) \otimes 1`,
 
-where `θ`, `θ'` are read on `N` (`OpenPartialHomeomorph.cutoffPullback`) and `Op_e(a)` is the chart
-quantization of `a` on `M` with cutoffs `φ`, `ψ`. -/
+where {lean}`θ`, {lean}`θ'` are read on {lean}`N` ({name}`OpenPartialHomeomorph.cutoffPullback`) and
+$`\operatorname{Op}_e(a)` is the chart quantization of {lean}`a` on {lean}`M` with cutoffs
+{lean}`φ`, {lean}`ψ`. -/
 theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace n')}
@@ -244,11 +263,12 @@ theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTens
   push_cast
   ring
 
-/-- **Away from the axis, the approximation of a chart term of `P ⊗ 1` has the uncut principal
-symbol.** At a point `p = (x, y)` of the source of the product chart, on the cone
-`ε² (‖ξₑ‖² + ‖ηₑ'‖²) ≤ 2 ‖ξₑ‖²` of covectors `ζ` whose component `ξ` on `M` is nonzero, the
-principal symbol of `Q_ε` is `θ(e' y) θ'(e' y) σ_m(Op_e(a))(x, ξ) ⊗ 1`. For `ε ^ 2 ≤ 1` this cone
-contains the covectors with `‖ηₑ'‖ ≤ ‖ξₑ‖`. -/
+/-- *Away from the axis, the approximation of a chart term of $`P \otimes 1` has the uncut principal
+symbol.* At a point $`p = (x, y)` of the source of the product chart, on the cone
+$`\varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2) \le 2 \|\xi_e\|^2` of covectors {lean}`ζ` whose
+component $`\xi` on {lean}`M` is nonzero, the principal symbol of $`Q_{\varepsilon}` is
+$`\theta(e' y) \theta'(e' y) \sigma_m(\operatorname{Op}_e(a))(x, \xi) \otimes 1`. For
+$`\varepsilon^2 \le 1` this cone contains the covectors with $`\|\eta_e'\| \le \|\xi_e\|`. -/
 theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor_of_le
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace n')}
@@ -295,9 +315,9 @@ theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTens
   rw [le_div_iff₀ (by positivity)]
   linarith
 
-/-- **Near the axis, the approximation of a chart term of `P ⊗ 1` has principal symbol `0`.** On
-the cone `4 ‖ξₑ‖² ≤ ε² (‖ξₑ‖² + ‖ηₑ'‖²)` around the covectors with `ξ = 0`, the principal symbol
-of `Q_ε` vanishes. -/
+/-- *Near the axis, the approximation of a chart term of $`P \otimes 1` has principal symbol $`0`.*
+On the cone $`4 \|\xi_e\|^2 \le \varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2)` around the covectors
+with $`\xi = 0`, the principal symbol of $`Q_{\varepsilon}` vanishes. -/
 theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTensor_eq_zero
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace n')}
@@ -335,17 +355,18 @@ theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_rTens
       (div_le_of_le_mul₀ (by positivity) (by norm_num) (by linarith)), mul_zero,
     Complex.ofReal_zero, zero_smul]
 
-/-- **The principal symbol of the sum of the product-chart approximations of `P ⊗ 1`.** Let
-`∑ᵢ Op_{eᵢ}(aᵢ)` be a finite sum of chart quantizations on `M` whose principal symbols are real
-multiples `ρᵢ(x) s(x, ξ)` of one function `s` on the cotangent bundle of `M`, and let `θⱼ`, `θ'ⱼ`
-be cutoffs in charts `e'ⱼ` of `N`. Then the sum over `i` and `j` of the product-chart
-approximations `Q_{ε,ij}` of the chart terms `Op_{eᵢ}(aᵢ) ⊗ θⱼ` has principal symbol
+/-- *The principal symbol of the sum of the product-chart approximations of $`P \otimes 1`.* Let
+$`\sum_i \operatorname{Op}_{e_i}(a_i)` be a finite sum of chart quantizations on {lean}`M` whose
+principal symbols are real multiples $`\rho_i(x) s(x, \xi)` of one function {lean}`s` on the
+cotangent bundle of {lean}`M`, and let $`\theta_j`, $`\theta'_j` be cutoffs in charts $`e'_j` of
+{lean}`N`. Then the sum over $`i` and $`j` of the product-chart approximations $`Q_{\varepsilon,ij}`
+of the chart terms $`\operatorname{Op}_{e_i}(a_i) \otimes \theta_j` has principal symbol
 
-`σ_m(∑ᵢ ∑ⱼ Q_{ε,ij})(p, ζ) = c(p, ζ) · s(p.1, ξ) ⊗ 1`,
-`c = ∑ᵢ ∑ⱼ ρᵢ(p.1) θⱼ(p.2) θ'ⱼ(p.2) χ(‖ξₑᵢ‖² / (ε² (‖ξₑᵢ‖² + ‖ηₑ'ⱼ‖²)))`,
+$`\sigma_m\left(\sum_i \sum_j Q_{\varepsilon,ij}\right)(p, \zeta) = c(p, \zeta) \cdot s(p_1, \xi) \otimes 1`,
+$`c = \sum_i \sum_j \rho_i(p_1) \theta_j(p_2) \theta'_j(p_2) \chi\left(\|\xi_{e_i}\|^2 / (\varepsilon^2 (\|\xi_{e_i}\|^2 + \|\eta_{e'_j}\|^2))\right)`,
 
-a real multiple of the lift of `s` (`TauCeti.sectionLiftFstCotangentSymbol`). For `ρᵢ ≥ 0` and
-`θⱼ θ'ⱼ ≥ 0` the scalar `c` is nonnegative. -/
+a real multiple of the lift of {lean}`s` ({name}`TauCeti.sectionLiftFstCotangentSymbol`). For
+$`\rho_i \ge 0` and $`\theta_j \theta'_j \ge 0` the scalar $`c` is nonnegative. -/
 theorem sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_rTensor
     {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : κ → OpenPartialHomeomorph N (CoordinateSpace n')}
@@ -440,8 +461,8 @@ variable {n n' : ℕ} {M N : Type*} [TopologicalSpace M] [TopologicalSpace N]
 
 omit [T2Space M] [T2Space N] [∀ y, Module ℝ (F₀ y)] [VectorBundle ℝ G₀ F₀] [∀ y, Module ℝ (F₁ y)]
   [VectorBundle ℝ G₁ F₁] in
-/-- Over the base sets, the frames `t ⊠ τ₀` and `t ⊠ τ₁` read the operator `r (1 ⊗ B)` of the
-model fibres as `1 ⊗ r τ₁⁻¹ B τ₀` on pure tensors. -/
+/-- Over the base sets, the frames $`t \boxtimes \tau_0` and $`t \boxtimes \tau_1` read the operator
+$`r (1 \otimes B)` of the model fibres as $`1 \otimes r \tau_1^{-1} B \tau_0` on pure tensors. -/
 private theorem externalTensor_symm_smul_mapL_id_left_continuousLinearMapAt_tmul
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
     (τ₀ : Trivialization G₀ (π G₀ F₀)) [MemTrivializationAtlas τ₀]
@@ -470,17 +491,19 @@ variable [VectorBundle ℝ (ProjectiveTensor ℂ V G₀) (ExternalTensor ℂ E F
   [ContMDiffVectorBundle ∞ (ProjectiveTensor ℂ V G₁) (ExternalTensor ℂ E F₁)
     𝓘(ℝ, CoordinateSpace (n + n'))]
 
-/-- **The principal symbol of the product-chart approximation of a chart term of `1 ⊗ Q`.** Let
-`Q_ε` be the chart quantization in the product chart `e.prodEuclidean e'` and the frames
-`t ⊠ τ₀`, `t ⊠ τ₁`, with cutoffs `θ ⊠ φ` and `θ' ⊠ ψ`, of the lift of `1 ⊗ b` along the second
-coordinate, cut off near the axis (`TauCeti.ClassicalSymbol.conicLift`). At a covector `ζ` of
-`M × N` at `p`, with components `ξ` and `η` and frequencies `ξₑ` and `ηₑ'` in the charts `e`
-and `e'`,
+/-- *The principal symbol of the product-chart approximation of a chart term of $`1 \otimes Q`.* Let
+$`Q_{\varepsilon}` be the chart quantization in the product chart {lean}`e.prodEuclidean e'` and the
+frames $`t \boxtimes \tau_0`, $`t \boxtimes \tau_1`, with cutoffs $`\theta \boxtimes \varphi` and
+$`\theta' \boxtimes \psi`, of the lift of $`1 \otimes b` along the second coordinate, cut off near
+the axis ({name}`TauCeti.ClassicalSymbol.conicLift`). At a covector {lean}`ζ` of $`M \times N` at
+{lean}`p`, with components $`\xi` and $`\eta` and frequencies $`\xi_e` and $`\eta_e'` in the charts
+{lean}`e` and {lean}`e'`,
 
-`σ_m(Q_ε)(p, ζ) = θ(p.1) θ'(p.1) χ(‖ηₑ'‖² / (ε² (‖ξₑ‖² + ‖ηₑ'‖²))) · 1 ⊗ σ_m(Op_e'(b))(p.2, η)`,
+$`\sigma_m(Q_{\varepsilon})(p, \zeta) = \theta(p_1) \theta'(p_1) \chi\left(\|\eta_{e'}\|^2 / (\varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2))\right) \cdot 1 \otimes \sigma_m(\operatorname{Op}_{e'}(b))(p_2, \eta)`,
 
-where `θ`, `θ'` are read on `M` (`OpenPartialHomeomorph.cutoffPullback`) and `Op_e'(b)` is the
-chart quantization of `b` on `N` with cutoffs `φ`, `ψ`. -/
+where {lean}`θ`, {lean}`θ'` are read on {lean}`M` ({name}`OpenPartialHomeomorph.cutoffPullback`) and
+$`\operatorname{Op}_e'(b)` is the chart quantization of {lean}`b` on {lean}`N` with cutoffs
+{lean}`φ`, {lean}`ψ`. -/
 theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace n')}
@@ -572,11 +595,12 @@ theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTens
   push_cast
   ring
 
-/-- **Away from the axis, the approximation of a chart term of `1 ⊗ Q` has the uncut principal
-symbol.** At a point `p = (x, y)` of the source of the product chart, on the cone
-`ε² (‖ξₑ‖² + ‖ηₑ'‖²) ≤ 2 ‖ηₑ'‖²` of covectors `ζ` whose component `η` on `N` is nonzero, the
-principal symbol of `Q_ε` is `θ(e x) θ'(e x) 1 ⊗ σ_m(Op_e'(b))(y, η)`. For `ε ^ 2 ≤ 1` this cone
-contains the covectors with `‖ξₑ‖ ≤ ‖ηₑ'‖`. -/
+/-- *Away from the axis, the approximation of a chart term of $`1 \otimes Q` has the uncut principal
+symbol.* At a point $`p = (x, y)` of the source of the product chart, on the cone
+$`\varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2) \le 2 \|\eta_{e'}\|^2` of covectors {lean}`ζ` whose
+component $`\eta` on {lean}`N` is nonzero, the principal symbol of $`Q_{\varepsilon}` is
+$`\theta(e x) \theta'(e x) 1 \otimes \sigma_m(\operatorname{Op}_e'(b))(y, \eta)`. For
+$`\varepsilon^2 \le 1` this cone contains the covectors with $`\|\xi_e\| \le \|\eta_e'\|`. -/
 theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor_of_le
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace n')}
@@ -623,9 +647,9 @@ theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTens
   rw [le_div_iff₀ (by positivity)]
   linarith
 
-/-- **Near the axis, the approximation of a chart term of `1 ⊗ Q` has principal symbol `0`.** On
-the cone `4 ‖ηₑ'‖² ≤ ε² (‖ξₑ‖² + ‖ηₑ'‖²)` around the covectors with `η = 0`, the principal symbol
-of `Q_ε` vanishes. -/
+/-- *Near the axis, the approximation of a chart term of $`1 \otimes Q` has principal symbol $`0`.*
+On the cone $`4 \|\eta_{e'}\|^2 \le \varepsilon^2 (\|\xi_e\|^2 + \|\eta_{e'}\|^2)` around the
+covectors with $`\eta = 0`, the principal symbol of $`Q_{\varepsilon}` vanishes. -/
 theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTensor_eq_zero
     {e : OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : OpenPartialHomeomorph N (CoordinateSpace n')}
@@ -663,17 +687,18 @@ theorem sectionClassicalPrincipalSymbol_sectionChartQuantization_conicLift_lTens
       (div_le_of_le_mul₀ (by positivity) (by norm_num) (by linarith)), mul_zero,
     Complex.ofReal_zero, zero_smul]
 
-/-- **The principal symbol of the sum of the product-chart approximations of `1 ⊗ Q`.** Let
-`∑ⱼ Op_{e'ⱼ}(bⱼ)` be a finite sum of chart quantizations on `N` whose principal symbols are real
-multiples `ρⱼ(y) s(y, η)` of one function `s` on the cotangent bundle of `N`, and let `θᵢ`, `θ'ᵢ`
-be cutoffs in charts `eᵢ` of `M`. Then the sum over `i` and `j` of the product-chart
-approximations `Q_{ε,ij}` of the chart terms `θᵢ ⊗ Op_{e'ⱼ}(bⱼ)` has principal symbol
+/-- *The principal symbol of the sum of the product-chart approximations of $`1 \otimes Q`.* Let
+$`\sum_j \operatorname{Op}_{e'_j}(b_j)` be a finite sum of chart quantizations on {lean}`N` whose
+principal symbols are real multiples $`\rho_j(y) s(y, \eta)` of one function {lean}`s` on the
+cotangent bundle of {lean}`N`, and let $`\theta_i`, $`\theta'_i` be cutoffs in charts $`e_i` of
+{lean}`M`. Then the sum over $`i` and $`j` of the product-chart approximations $`Q_{\varepsilon,ij}`
+of the chart terms $`\theta_i \otimes \operatorname{Op}_{e'_j}(b_j)` has principal symbol
 
-`σ_m(∑ᵢ ∑ⱼ Q_{ε,ij})(p, ζ) = c(p, ζ) · 1 ⊗ s(p.2, η)`,
-`c = ∑ᵢ ∑ⱼ θᵢ(p.1) θ'ᵢ(p.1) ρⱼ(p.2) χ(‖ηₑ'ⱼ‖² / (ε² (‖ξₑᵢ‖² + ‖ηₑ'ⱼ‖²)))`,
+$`\sigma_m\left(\sum_i \sum_j Q_{\varepsilon,ij}\right)(p, \zeta) = c(p, \zeta) \cdot 1 \otimes s(p_2, \eta)`,
+$`c = \sum_i \sum_j \theta_i(p_1) \theta'_i(p_1) \rho_j(p_2) \chi\left(\|\eta_{e'_j}\|^2 / (\varepsilon^2 (\|\xi_{e_i}\|^2 + \|\eta_{e'_j}\|^2))\right)`,
 
-a real multiple of the lift of `s` (`TauCeti.sectionLiftSndCotangentSymbol`). For `ρⱼ ≥ 0` and
-`θᵢ θ'ᵢ ≥ 0` the scalar `c` is nonnegative. -/
+a real multiple of the lift of {lean}`s` ({name}`TauCeti.sectionLiftSndCotangentSymbol`). For
+$`\rho_j \ge 0` and $`\theta_i \theta'_i \ge 0` the scalar $`c` is nonnegative. -/
 theorem sectionClassicalPrincipalSymbol_sum_sum_sectionChartQuantization_conicLift_lTensor
     {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
     {e' : κ → OpenPartialHomeomorph N (CoordinateSpace n')}

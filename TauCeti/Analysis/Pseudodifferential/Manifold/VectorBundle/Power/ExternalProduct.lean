@@ -7,47 +7,51 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.EquivariantIndex
 public import TauCeti.MeasureTheory.Function.LpSection.Action.ExternalTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant index of the external product of two elliptic operators
 
-Let `P : Γ(E) → Γ(F)` be a `G`-equivariant elliptic classical pseudodifferential operator of order
-`m` between Hermitian bundles over a compact manifold `M`, and `Q : Γ(E₂) → Γ(F₂)` an
-`H`-equivariant one of order `m₂` over a compact manifold `N`, each with a formal adjoint `P'`,
-`Q'` (equivariant as well, by `TauCeti.IsometricBundleAction.formalAdjoint_apply_eq`). Their
-order-zero normalizations
+Let $`P : \Gamma(E) \to \Gamma(F)` be a $`G`-equivariant elliptic classical pseudodifferential
+operator of order $`m` between Hermitian bundles over a compact manifold $`M`, and
+$`Q : \Gamma(E_2) \to \Gamma(F_2)` an $`H`-equivariant one of order $`m_2` over a compact manifold
+$`N`, each with a formal adjoint $`P'`, $`Q'` (equivariant as well, by
+{name}`TauCeti.IsometricBundleAction.formalAdjoint_apply_eq`). Their order-zero normalizations
 
-`T₁ = P (1 + P' P)^(-1/2) : L²(E) → L²(F)`, `T₂ = Q (1 + Q' Q)^(-1/2) : L²(E₂) → L²(F₂)`
+$`T_1 = P (1 + P' P)^{-1/2} : L^2(E) \to L^2(F)`,
+$`T_2 = Q (1 + Q' Q)^{-1/2} : L^2(E_2) \to L^2(F_2)`
 
-are bounded equivariant Fredholm operators with the equivariant indices of `P` and `Q`
-(`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_eq`). This
-file shows that their external product block
+are bounded equivariant Fredholm operators with the equivariant indices of $`P` and $`Q`
+({name}`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_comp_negPow_id_add_comp_eq`).
+This file shows that their external product block
 
-`D = [[T₁ ⊗ 1, -(1 ⊗ T₂†)], [1 ⊗ T₂, T₁† ⊗ 1]] :`
-`L²(E ⊠ E₂) ⊕ L²(F ⊠ F₂) → L²(F ⊠ E₂) ⊕ L²(E ⊠ F₂)`
+$`D = \begin{pmatrix} T_1 \otimes 1 & -(1 \otimes T_2^\dagger) \\ 1 \otimes T_2 & T_1^\dagger \otimes 1 \end{pmatrix} :`
+$`L^2(E \boxtimes E_2) \oplus L^2(F \boxtimes F_2) \to L^2(F \boxtimes E_2) \oplus L^2(E \boxtimes F_2)`
 
-on the `L²` sections of external tensor products over `M × N`
-(`ContIntertwiningMap.lpSectionExternalProductBlock`) is Fredholm, with equivariant index for
-`G × H` the external product of the equivariant indices of `P` and `Q`
-(`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_lpSectionExternalProductBlock_eq`):
+on the $`L^2` sections of external tensor products over $`M \times N`
+({name}`ContIntertwiningMap.lpSectionExternalProductBlock`) is Fredholm, with equivariant index for
+$`G \times H` the external product of the equivariant indices of $`P` and $`Q`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_lpSectionExternalProductBlock_eq`):
 
-`ind_{G × H} D = ind_G P ⊠ ind_H Q`.
+$`\operatorname{ind}_{G \times H} D = \operatorname{ind}_G P \boxtimes \operatorname{ind}_H Q`.
 
 This is the product formula of Atiyah and Singer for the bounded realization of the product of two
-equivariant elliptic operators. It does not show that `D` is the realization of a classical
-pseudodifferential operator on `M × N`.
+equivariant elliptic operators. It does not show that $`D` is the realization of a classical
+pseudodifferential operator on $`M \times N`.
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_lpSectionExternalProductBlock_eq`:
-  the external product block of the normalizations of `P` and `Q` is Fredholm with equivariant
-  index `ind_G P ⊠ ind_H Q`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_equivariantIndex_lpSectionExternalProductBlock_eq`:
+  the external product block of the normalizations of $`P` and $`Q` is Fredholm with equivariant
+  index $`\operatorname{ind}_G P \boxtimes \operatorname{ind}_H Q`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9 (the external product of a `G`-equivariant and an `H`-equivariant elliptic operator
-  and the multiplicativity of its index in `R(G × H)`).
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9 (the external product of a $`G`-equivariant and an $`H`-equivariant elliptic operator
+  and the multiplicativity of its index in $`R(G \times H)`).
 -/
 
 public section
@@ -148,14 +152,16 @@ variable {n₂ : ℕ} {N : Type*} [TopologicalSpace N] [ChartedSpace (Coordinate
 
 include hP hPe hΦ hPG hQ hQe hΦ₂ hQH
 
-/-- **The equivariant index of the external product of two elliptic operators.** On compact
-manifolds `M` and `N`, let `P : Γ(E) → Γ(F)` be a `G`-equivariant elliptic classical
-pseudodifferential operator of order `m ≥ 0` with `2 m` a positive natural number, and
-`Q : Γ(E₂) → Γ(F₂)` an `H`-equivariant one of order `m₂`, with formal adjoints `P'` and `Q'`.
-The bounded normalizations `T₁ = P (1 + P' P)^(-1/2)` on `L²(E, μ)` and
-`T₂ = Q (1 + Q' Q)^(-1/2)` on `L²(E₂, ν)` have an external product block
-`D : L²(E ⊠ E₂) ⊕ L²(F ⊠ F₂) → L²(F ⊠ E₂) ⊕ L²(E ⊠ F₂)` for `μ ⊗ ν` which is Fredholm, with
-equivariant index `ind_{G × H} D = ind_G P ⊠ ind_H Q`. -/
+/-- *The equivariant index of the external product of two elliptic operators.* On compact manifolds
+{lean}`M` and {lean}`N`, let $`P : \Gamma(E) \to \Gamma(F)` be a {lean}`G`-equivariant elliptic
+classical pseudodifferential operator of order $`m \ge 0` with {lean}`2 * m` a positive natural
+number, and $`Q : \Gamma(E_2) \to \Gamma(F_2)` an {lean}`H`-equivariant one of order {lean}`m₂`,
+with formal adjoints {lean}`P'` and {lean}`Q'`. The bounded normalizations
+$`T_1 = P (1 + P' P)^{-1/2}` on $`L^2(E, \mu)` and $`T_2 = Q (1 + Q' Q)^{-1/2}` on $`L^2(E_2, \nu)`
+have an external product block
+$`D : L^2(E \boxtimes E_2) \oplus L^2(F \boxtimes F_2) \to L^2(F \boxtimes E_2) \oplus L^2(E \boxtimes F_2)`
+for $`\mu \otimes \nu` which is Fredholm, with equivariant index
+$`\operatorname{ind}_{G \times H} D = \operatorname{ind}_G P \boxtimes \operatorname{ind}_H Q`. -/
 theorem IsSectionClassicalElliptic.exists_equivariantIndex_lpSectionExternalProductBlock_eq
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)

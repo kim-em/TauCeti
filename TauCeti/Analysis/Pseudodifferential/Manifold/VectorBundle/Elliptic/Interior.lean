@@ -9,67 +9,74 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Parametrix
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.LocalizedChangeOfVariables
 import TauCeti.Analysis.Sobolev.BesselPotential.LocalizedChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior elliptic estimates between vector bundles
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, which need not be compact, let `E`, `F` be
-smooth complex vector bundles over `M` with finite-dimensional model fibres `V` and `W`, and let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`
-(`TauCeti.IsSectionClassicalElliptic`). A smooth section `u` of `E` is read in a chart `e` through
-a cutoff `φ`, a trivialization `t'` of `E` with a cutoff `χ` supported in its base set, and a
-functional `ℓ` on `V`, as the Schwartz function `φ · (χ ℓ(t' u) ∘ e⁻¹)` on `ℝⁿ`
-(`Bundle.Trivialization.cutoffFrameCoeff`). This file proves the **interior elliptic estimate**:
-there is a compact set `K ⊆ M`, depending only on `P`, `e` and `φ`, such that for finitely many
-cutoffs `ψᵢ` in charts `e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1` on `K`, with
-trivializations `tᵢ` of `F` and a basis `(c_k)` of `W`, and a second such family `ψ'ᵢ`, `e''ᵢ`,
-`t''ᵢ` for `E`, with a basis `(b_k)` of `V`, for all real `s` and `r` and `1 < p < ∞` there is a
-constant `C` with
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, which need not be compact, let $`E`,
+$`F` be smooth complex vector bundles over $`M` with finite-dimensional model fibres $`V` and $`W`,
+and let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+$`m` ({name}`TauCeti.IsSectionClassicalElliptic`). A smooth section $`u` of $`E` is read in a chart
+$`e` through a cutoff $`\varphi`, a trivialization $`t'` of $`E` with a cutoff $`\chi` supported in
+its base set, and a functional $`\mathcal{l}` on $`V`, as the Schwartz function
+$`\varphi \cdot (\chi \mathcal{l}(t' u) \circ e^{-1})` on $`\mathbb{R}^n`
+({name}`Bundle.Trivialization.cutoffFrameCoeff`). This file proves the *interior elliptic estimate*:
+there is a compact set $`K \subseteq M`, depending only on $`P`, $`e` and $`\varphi`, such that for
+finitely many cutoffs $`\psi_i` in charts $`e'_i` whose readings $`\psi_i \circ e'_i` on $`M` add up
+to $`1` on $`K`, with trivializations $`t_i` of $`F` and a basis $`(c_k)` of $`W`, and a second such
+family $`\psi'_i`, $`e''_i`, $`t''_i` for $`E`, with a basis $`(b_k)` of $`V`, for all real $`s` and
+$`r` and $`1 < p < \infty` there is a constant $`C` with
 
-`‖φ · (χ ℓ(t' u) ∘ e⁻¹)‖_{H^{s + m,p}} ≤`
-`  C (∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ c_k*(tᵢ (P u)) ∘ e'ᵢ⁻¹)‖_{H^{s,p}} +`
-`    ∑ᵢ ∑ₖ ‖ψ'ᵢ · (ρ'ᵢ b_k*(t''ᵢ u) ∘ e''ᵢ⁻¹)‖_{H^{r,p}})`
+$`\|\varphi \cdot (\chi\, \ell(t'(u)) \circ e^{-1})\|_{H^{s + m,p}} \le`
+$`C (\sum_i \sum_k \|\psi_i \cdot (\rho_i\, c_k^*(t_i(P(u))) \circ {e'_i}^{-1})\|_{H^{s,p}} +`
+$`\sum_i \sum_k \|\psi'_i \cdot (\rho'_i\, b_k^*(t''_i(u)) \circ {e''_i}^{-1})\|_{H^{r,p}})`
 
-for every smooth section `u` of `E`
-(`IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`),
-and likewise in the Besov norms `B^s_{p,∞}`, `1 ≤ p ≤ ∞`, which at `p = ∞` are the Hölder–Zygmund
-norms
-(`TauCeti.IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesovSpaceCLM_le_add`). The
-order `s + m` norm of `u` near the support of `φ` is controlled by the order `s` norm of `P u`
-and an arbitrarily weak norm of `u`, both on the compact set `K`, with no global hypothesis on
-`u`. Cutoffs adding up to `1` on `K` exist (`IsCompact.exists_sum_cutoffPullback_eq_one`). On a
-compact manifold, cutoffs adding up to `1` everywhere serve for every `K`, and the estimate is the
-elliptic estimate
-`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`.
+for every smooth section $`u` of $`E`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add)}`IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`),
+and likewise in the Besov norms $`B^s_{p,\infty}`, $`1 \le p \le \infty`, which at $`p = \infty` are
+the Hölder–Zygmund norms
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesovSpaceCLM_le_add`).
+The order $`s + m` norm of $`u` near the support of $`\varphi` is controlled by the order $`s` norm
+of $`P(u)` and an arbitrarily weak norm of $`u`, both on the compact set $`K`, with no global
+hypothesis on $`u`. Cutoffs adding up to $`1` on $`K` exist
+({name}`IsCompact.exists_sum_cutoffPullback_eq_one`). On a compact manifold, cutoffs adding up to
+$`1` everywhere serve for every $`K`, and the estimate is the elliptic estimate
+{name (full := TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add)}`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`.
 These are the bundle forms of the scalar interior estimate
-`TauCeti.IsClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`.
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Interior")}`TauCeti.IsClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`.
 
-The proof is the parametrix argument, localized by proper support. A
-parametrix `Q : Γ(F) → Γ(E)` of `P`, of order `-m`, has `R = Q ∘ P - 1` of every order `-N`
-(`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`),
-so `u = Q (P u) - R u`. Both `Q` and `R` are properly supported, so near the support of `φ` the
-readings of `Q (P u)` and `R u` only depend on `P u` and `u` on a compact set `K`
-(`TauCeti.IsSectionProperlySupported.exists_isCompact_forall_eqOn`), and the chart-patching
-estimate for cutoffs adding up to `1` on `K`
-(`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum_of_eqOn`) bounds them by the
-readings of `P u` in order `s` and of `u` in order `r`, since `R` has an order `-N` with
-`s + m ≤ r + N`. This is the interior estimate for abstract norms
-`‖Ls ·‖`, `‖Lr ·‖` and `‖Lt ·‖` on `𝓢(ℝⁿ, ℂ)`
-(`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add_of_eqOn`, of which the
-compact case is the instance `K = univ`), applied to the `H^{s,p}` and Besov norms.
+The proof is the parametrix argument, localized by proper support. A parametrix
+$`Q : \Gamma(F) \to \Gamma(E)` of $`P`, of order $`-m`, has $`R = Q \circ P - 1` of every order
+$`-N`
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators)}`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`),
+so $`u = Q(P(u)) - R(u)`. Both $`Q` and $`R` are properly supported, so near the support of
+$`\varphi` the readings of $`Q(P(u))` and $`R(u)` only depend on $`P(u)` and $`u` on a compact set
+$`K` ({name}`TauCeti.IsSectionProperlySupported.exists_isCompact_forall_eqOn`), and the
+chart-patching estimate for cutoffs adding up to $`1` on $`K`
+({name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum_of_eqOn`) bounds them
+by the readings of $`P(u)` in order $`s` and of $`u` in order $`r`, since $`R` has an order $`-N`
+with $`s + m \le r + N`. This is the interior estimate for abstract norms
+$`\|\operatorname{Ls}(\cdot)\|`, $`\|\operatorname{Lr}(\cdot)\|` and $`\|\operatorname{Lt}(\cdot)\|`
+on $`\mathcal{S}(\mathbb{R}^n, \mathbb{C})`
+({name}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add_of_eqOn`, of which the
+compact case is the instance $`K = \operatorname{univ}`), applied to the $`H^{s,p}` and Besov norms.
 
 ## Main results
 
-* `IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`:
-  the interior elliptic estimate in `H^{s,p}` norms, `1 < p < ∞`, on a σ-compact manifold.
-* `TauCeti.IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesovSpaceCLM_le_add`: the
-  interior elliptic estimate in `B^s_{p,∞}` norms, `1 ≤ p ≤ ∞`, on a σ-compact manifold.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add)}`IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`:
+  the interior elliptic estimate in $`H^{s,p}` norms, $`1 < p < \infty`, on a σ-compact manifold.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesovSpaceCLM_le_add`:
+  the interior elliptic estimate in $`B^s_{p,\infty}` norms, $`1 \le p \le \infty`, on a σ-compact
+  manifold.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (4.6)–(4.11),
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (4.6)–(4.11),
   (3.32)–(3.34) and §8, and Lecture II, (3.1)–(3.8).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 (properly supported operators, parametrices and operators between bundles).
 -/
 
@@ -96,9 +103,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
   {m N : ℝ} {e : OpenPartialHomeomorph M (CoordinateSpace n)}
 
-/-- An elliptic operator between bundles on a σ-compact manifold has a parametrix `Q` of order `-m`
-and a compact set `K` such that, near the support of a cutoff `φ` in a chart `e`, `Q` and
-`R = Q ∘ P - 1` only see their inputs on `K`; `R` has every order `-N`. -/
+/-- An elliptic operator between bundles on a σ-compact manifold has a parametrix $`Q` of order
+$`-m` and a compact set $`K` such that, near the support of a cutoff {lean}`φ` in a chart {lean}`e`,
+$`Q` and $`R = Q \circ P - 1` only see their inputs on $`K`; $`R` has every order $`-N`. -/
 private theorem IsSectionClassicalElliptic.exists_parametrix_isCompact_forall_eqOn
     [SigmaCompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) (φ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) :
@@ -119,20 +126,22 @@ private theorem IsSectionClassicalElliptic.exists_parametrix_isCompact_forall_eq
     fun v w hvw ↦ hQK v w fun x hx ↦ hvw x (Or.inl hx),
     fun u v huv x hx ↦ by simpa using hRK u v (fun x hx ↦ huv x (Or.inr hx)) x hx⟩
 
-/-- **The interior elliptic estimate between bundles, in `H^{s,p}`.** Let `P : Γ(E) → Γ(F)` be an
-elliptic classical pseudodifferential operator of order `m` between bundles on a σ-compact
-manifold, and `φ` a cutoff in a chart `e`. There is a compact set `K ⊆ M` with the following
-property. Read `P u` through cutoffs `ψᵢ` in charts `e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M`, extended
-by `0`, add up to `1` on `K`, trivializations `tᵢ` of `F` with smooth functions `ρᵢ` supported in
-their base sets and equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`, and a basis `(c_k)` of `W`; read `u` through a
-second such family `ψ'ᵢ`, `e''ᵢ`, `t''ᵢ`, `ρ'ᵢ` for `E`, adding up to `1` on `K`, with a basis
-`(b_k)` of `V`. For a trivialization `t'` of `E` with a cutoff `χ`, a functional `ℓ` on `V`,
-`1 < p < ∞` and all real `s` and `r`, there is a constant `C` such that every smooth section `u` of
-`E` satisfies
+/-- *The interior elliptic estimate between bundles, in $`H^{s,p}`.* Let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` between bundles on a σ-compact manifold, and {lean}`φ` a cutoff in a chart {lean}`e`.
+There is a compact set $`K \subseteq M` with the following property. Read $`P(u)` through cutoffs
+$`\psi_i` in charts $`e'_i` whose readings $`\psi_i \circ e'_i` on {lean}`M`, extended by $`0`, add
+up to $`1` on $`K`, trivializations $`t_i` of {lean}`F` with smooth functions $`\rho_i` supported in
+their base sets and equal to $`1` on $`{e'_i}^{-1}(\operatorname{supp} \psi_i)`, and a basis
+$`(c_k)` of {lean}`W`; read $`u` through a second such family $`\psi'_i`, $`e''_i`, $`t''_i`,
+$`\rho'_i` for {lean}`E`, adding up to $`1` on $`K`, with a basis $`(b_k)` of {lean}`V`. For a
+trivialization $`t'` of {lean}`E` with a cutoff $`\chi`, a functional $`\mathcal{l}` on {lean}`V`,
+$`1 < p < \infty` and all real $`s` and $`r`, there is a constant $`C` such that every smooth
+section $`u` of {lean}`E` satisfies
 
-`‖φ · (χ ℓ(t' u) ∘ e⁻¹)‖_{H^{s + m,p}} ≤`
-`  C (∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ c_k*(tᵢ (P u)) ∘ e'ᵢ⁻¹)‖_{H^{s,p}} +`
-`    ∑ᵢ ∑ₖ ‖ψ'ᵢ · (ρ'ᵢ b_k*(t''ᵢ u) ∘ e''ᵢ⁻¹)‖_{H^{r,p}})`. -/
+$`\|\varphi \cdot (\chi\, \ell(t'(u)) \circ e^{-1})\|_{H^{s + m,p}} \le`
+$`C (\sum_i \sum_k \|\psi_i \cdot (\rho_i\, c_k^*(t_i(P(u))) \circ {e'_i}^{-1})\|_{H^{s,p}} +`
+$`\sum_i \sum_k \|\psi'_i \cdot (\rho'_i\, b_k^*(t''_i(u)) \circ {e''_i}^{-1})\|_{H^{r,p}})`. -/
 theorem IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add
     [SigmaCompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -191,21 +200,23 @@ theorem IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentia
     (fun a ha ↦ ha.isUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_le hN
       hp hp_top) he φ hQK hRK t' χ hχ ℓ he' ψ hψ t ρ hρ hρψ c he'' ψ' hψ' t'' ρ' hρ' hρψ' b
 
-/-- **The interior elliptic estimate between bundles, in Besov and Hölder–Zygmund norms.** Let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m` between bundles
-on a σ-compact manifold, and `φ` a cutoff in a chart `e`. There is a compact set `K ⊆ M` with the
-following property. Read `P u` and `u` through two families of cutoffs `ψᵢ`, `ψ'ᵢ` in charts adding
-up to `1` on `K`, with trivializations `tᵢ` of `F` and `t''ᵢ` of `E` and bases `(c_k)` of `W` and
-`(b_k)` of `V`, as in
-`TauCeti.IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`.
-For a trivialization `t'` of `E` with a cutoff `χ`, a functional `ℓ` on `V`, `1 ≤ p ≤ ∞` and all
-real `s` and `r`, there is a constant `C` such that every smooth section `u` of `E` satisfies
+/-- *The interior elliptic estimate between bundles, in Besov and Hölder–Zygmund norms.* Let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m` between bundles on a σ-compact manifold, and {lean}`φ` a cutoff in a chart {lean}`e`.
+There is a compact set $`K \subseteq M` with the following property. Read $`P(u)` and $`u` through
+two families of cutoffs $`\psi_i`, $`\psi'_i` in charts adding up to $`1` on $`K`, with
+trivializations $`t_i` of {lean}`F` and $`t''_i` of {lean}`E` and bases $`(c_k)` of {lean}`W` and
+$`(b_k)` of {lean}`V`, as in
+{name}`TauCeti.IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesselPotentialSpaceCLM_le_add`.
+For a trivialization $`t'` of {lean}`E` with a cutoff $`\chi`, a functional $`\mathcal{l}` on
+{lean}`V`, $`1 \le p \le \infty` and all real $`s` and $`r`, there is a constant $`C` such that
+every smooth section $`u` of {lean}`E` satisfies
 
-`‖φ · (χ ℓ(t' u) ∘ e⁻¹)‖_{B^{s + m}_{p,∞}} ≤`
-`  C (∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ c_k*(tᵢ (P u)) ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}} +`
-`    ∑ᵢ ∑ₖ ‖ψ'ᵢ · (ρ'ᵢ b_k*(t''ᵢ u) ∘ e''ᵢ⁻¹)‖_{B^r_{p,∞}})`.
+$`\|\varphi \cdot (\chi\, \ell(t'(u)) \circ e^{-1})\|_{B^{s + m}_{p,\infty}} \le`
+$`C (\sum_i \sum_k \|\psi_i \cdot (\rho_i\, c_k^*(t_i(P(u))) \circ {e'_i}^{-1})\|_{B^s_{p,\infty}} +`
+$`\sum_i \sum_k \|\psi'_i \cdot (\rho'_i\, b_k^*(t''_i(u)) \circ {e''_i}^{-1})\|_{B^r_{p,\infty}})`.
 
-For `p = ∞` these are the Hölder–Zygmund norms `𝒞^s = B^s_{∞,∞}`. -/
+For $`p = \infty` these are the Hölder–Zygmund norms $`\mathcal{C}^s = B^s_{\infty,\infty}`. -/
 theorem IsSectionClassicalElliptic.exists_isCompact_forall_norm_toBesovSpaceCLM_le_add
     [SigmaCompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)

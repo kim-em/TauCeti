@@ -9,42 +9,49 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Connecti
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.Equivariant
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.Isometry
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral powers of an invariant positive connection Laplacian
 
-Let `M` be a closed Riemannian manifold, `E` a smooth complex vector bundle over `M` with a
-Hermitian metric whose real part is a smooth Riemannian metric, and `∇` a complex-linear metric
-connection on `E`. Let `A` be the realization in `L²(E, dV)`, with domain `H²(M; E)`, of the
-positive connection Laplacian `L = 1 + ∇*∇`, a strictly positive self-adjoint operator with compact
-resolvent (`isSelfAdjoint_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian` in the
-namespace `CovariantDerivative`).
+Let $`M` be a closed Riemannian manifold, $`E` a smooth complex vector bundle over $`M` with a
+Hermitian metric whose real part is a smooth Riemannian metric, and $`\nabla` a complex-linear
+metric connection on $`E`. Let $`A` be the realization in $`L^2(E, dV)`, with domain $`H^2(M; E)`,
+of the positive connection Laplacian $`L = 1 + \nabla\cdot\nabla`, a strictly positive self-adjoint
+operator with compact resolvent
+({name (full := CovariantDerivative.isSelfAdjoint_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian)}`isSelfAdjoint_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`
+in the namespace {name}`CovariantDerivative`).
 
-Let a group `G` act on `M` by smooth isometries and on `E` by fibrewise linear isometries `Φ`
-mapping smooth sections to smooth sections, so that `G` acts on `L²(E, dV)` by the unitary
-representation `Φ.lpSectionRepresentation`; the Riemannian volume is invariant
-(`TauCeti.measurePreserving_smul_riemannianVolume`). If `∇` is invariant,
-`∇ (g • σ) y = Φ g y ∘ ∇ σ (g⁻¹ • y) ∘ d(g⁻¹ •)_y`, then `L` commutes with the action
-(`CovariantDerivative.id_add_complexSmoothRoughLaplacian_smul_section`), and so the spectral powers
-of `A` are invariant. In the namespace `CovariantDerivative`:
+Let a group $`G` act on $`M` by smooth isometries and on $`E` by fibrewise linear isometries $`\Phi`
+mapping smooth sections to smooth sections, so that $`G` acts on $`L^2(E, dV)` by the unitary
+representation
+{name (full := TauCeti.IsometricBundleAction.lpSectionRepresentation)}`lpSectionRepresentation`
+of $`\Phi`; the Riemannian volume is invariant
+({name}`TauCeti.measurePreserving_smul_riemannianVolume`). If $`\nabla` is invariant,
+$`\nabla (g \cdot \sigma) y = \Phi g y \circ \nabla \sigma (g^{-1} \cdot y) \circ d(g^{-1} \cdot)_y`,
+then $`L` commutes with the action
+({name}`CovariantDerivative.id_add_complexSmoothRoughLaplacian_smul_section`), and so the spectral
+powers of $`A` are invariant. In the namespace {name}`CovariantDerivative`:
 
-* every negative power `A^{-s}` commutes with the representation
-  (`commute_negPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`);
-* the action preserves the domain `H^{2 s}(M; E)` of every positive power `A^s` and commutes with
-  `A^s` there
-  (`isEquivariant_posPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`).
+* every negative power $`A^{-s}` commutes with the representation
+  ({forward (full := CovariantDerivative.commute_negPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian)}`commute_negPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`);
+* the action preserves the domain $`H^{2 s}(M; E)` of every positive power $`A^s` and commutes with
+  $`A^s` there
+  ({forward (full := CovariantDerivative.isEquivariant_posPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian)}`isEquivariant_posPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`).
 
-These are the invariant powers `L^{1/2}` and `L^{-σ}` used to change the order of an equivariant
-elliptic operator while keeping it equivariant. Haar averaging over a compact Lie group produces
-smooth invariant connections
-(`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`), not necessarily
-metric or complex linear.
+These are the invariant powers $`L^{1/2}` and $`L^{-\sigma}` used to change the order of an
+equivariant elliptic operator while keeping it equivariant. Haar averaging over a compact Lie group
+produces smooth invariant connections
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.HaarAverage")}`TauCeti.LinearBundleAction.exists_contMDiffCovariantDerivative_smul_section`),
+not necessarily metric or complex linear.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §6 (`G`-invariant elliptic operators) and §9 (the normalization by `L^{1/2}`).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §6 ($`G`-invariant elliptic operators) and §9 (the normalization by $`L^{1/2}`).
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §10 (powers of an elliptic operator).
 -/
 
@@ -113,8 +120,8 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
 omit [CompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
   [FiniteDimensional ℂ V] [ContinuousFiberNorm V E] in
 include hG hinv in
-/-- The positive connection Laplacian `1 + ∇*∇` of an invariant connection commutes with an action
-by isometries of `M`, in the form taken by the equivariant spectral theory. -/
+/-- The positive connection Laplacian $`1 + \nabla\cdot\nabla` of an invariant connection commutes
+with an action by isometries of {lean}`M`, in the form taken by the equivariant spectral theory. -/
 private theorem id_add_complexSmoothRoughLaplacian_smul_section_of_inner (g : G)
     (u v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (huv : ∀ y, v y = Φ g y (u (g⁻¹ • y))) (y : M) :
     (LinearMap.id + cov.complexSmoothRoughLaplacian
@@ -130,12 +137,12 @@ private theorem id_add_complexSmoothRoughLaplacian_smul_section_of_inner (g : G)
     (RiemannianIsometry.constSMul k (hG k)).isLocalRiemannianIsometry
 
 include hE hcov hΦ hG hinv in
-/-- **The negative powers of an invariant positive connection Laplacian are invariant.** On a
-closed Riemannian manifold, let a group `G` act by isometries and on a Hermitian bundle `E` by
-fibrewise linear isometries `Φ`, mapping smooth sections to smooth sections, and let `∇` be a
-complex-linear metric connection on `E` invariant under the action. Then every negative power
-`A^{-s}` of the realization `A` of `1 + ∇*∇` in `L²(E, dV)` commutes with the representation of
-`G` on `L²(E, dV)`. -/
+/-- *The negative powers of an invariant positive connection Laplacian are invariant.* On a closed
+Riemannian manifold, let a group {lean}`G` act by isometries and on a Hermitian bundle {lean}`E` by
+fibrewise linear isometries {lean}`Φ`, mapping smooth sections to smooth sections, and let $`\nabla`
+be a complex-linear metric connection on {lean}`E` invariant under the action. Then every negative
+power $`A^{-s}` of the realization $`A` of $`1 + \nabla\cdot\nabla` in $`L^2(E, dV)` commutes with
+the representation of {lean}`G` on $`L^2(E, dV)`. -/
 theorem commute_negPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian
     (s : ℝ≥0) (g : G) :
     Commute ((sectionChartSobolevRealization hasSmoothPositiveDensity_riemannianVolume he ψ t ρ
@@ -153,12 +160,13 @@ theorem commute_negPow_sectionChartSobolevRealization_id_add_complexSmoothRoughL
     (cov.id_add_complexSmoothRoughLaplacian_smul_section_of_inner hJ Φ hG hinv) _ _ s g
 
 include hE hcov hΦ hG hinv in
-/-- **The positive powers of an invariant positive connection Laplacian are invariant.** On a
-closed Riemannian manifold, let a group `G` act by isometries and on a Hermitian bundle `E` by
-fibrewise linear isometries `Φ`, mapping smooth sections to smooth sections, and let `∇` be a
-complex-linear metric connection on `E` invariant under the action. Then for every real `s ≥ 0`,
-the representation of `G` on `L²(E, dV)` preserves the domain `H^{2 s}(M; E)` of the positive
-power `A^s` of the realization `A` of `1 + ∇*∇`, and commutes with `A^s` there. -/
+/-- *The positive powers of an invariant positive connection Laplacian are invariant.* On a closed
+Riemannian manifold, let a group {lean}`G` act by isometries and on a Hermitian bundle {lean}`E` by
+fibrewise linear isometries {lean}`Φ`, mapping smooth sections to smooth sections, and let $`\nabla`
+be a complex-linear metric connection on {lean}`E` invariant under the action. Then for every real
+$`s \ge 0`, the representation of {lean}`G` on $`L^2(E, dV)` preserves the domain $`H^{2 s}(M; E)`
+of the positive power $`A^s` of the realization $`A` of $`1 + \nabla\cdot\nabla`, and commutes with
+$`A^s` there. -/
 theorem isEquivariant_posPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian
     (s : ℝ≥0) :
     ((sectionChartSobolevRealization hasSmoothPositiveDensity_riemannianVolume he ψ t ρ hρ b hψ hρψ

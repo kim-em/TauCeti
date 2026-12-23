@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.ExternalProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of a quantized cut-off external product
 
-Let `M₁` and `M₂` be compact manifolds, charted on `ℝⁿ¹⁺ⁿ²` by products of charts
-(`TauCeti.prodEuclideanChartedSpace`), with complex vector bundles `E₀`, `E₁` over `M₁` and
-`F₀`, `F₁` over `M₂`. For normalized factors, `a' a = a a' = s₁` and `b' b = b b' = s₂` at nonzero
-covectors, with `s₁`, `s₂` positive there, the cut-off external product
+Let $`M_1` and $`M_2` be compact manifolds, charted on $`\mathbb{R}^{n1+n2}` by products of charts
+({name}`TauCeti.prodEuclideanChartedSpace`), with complex vector bundles $`E_0`, $`E_1` over $`M_1`
+and $`F_0`, $`F_1` over $`M_2`. For normalized factors, $`a' a = a a' = s_1` and
+$`b' b = b b' = s_2` at nonzero covectors, with $`s_1`, $`s_2` positive there, the cut-off external
+product
 
-`A_χ = [[c₁ a ⊗ 1, -c₂ 1 ⊗ b'], [c₂ 1 ⊗ b, c₁ a' ⊗ 1]]`,
-`c₁ = χ(q₁ / (q₁ + q₂))`, `c₂ = χ(q₂ / (q₁ + q₂))`,
+$`A_{\chi} = [[c_1 a \otimes 1, -c_2 1 \otimes b'], [c_2 1 \otimes b, c_1 a' \otimes 1]]`,
+$`c_1 = \chi(q_1 / (q_1 + q_2))`, $`c_2 = \chi(q_2 / (q_1 + q_2))`,
 
-(`TauCeti.sectionExternalProductCotangentSymbol`) is the principal symbol of an elliptic classical
-operator from `E₀ ⊠ F₀ ⊕ E₁ ⊠ F₁` to `E₁ ⊠ F₀ ⊕ E₀ ⊠ F₁`
-(`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol`). This
-file shows that the index of such an operator does not depend on the choices made in `A_χ`: neither
-on the conic cutoff `χ`, nor on the functions `q₁`, `q₂` that its cutoffs are read with (which need
-not be the normalizations `s₁`, `s₂`), nor on a rescaling of the factors by positive functions,
-such as the change of normalization that comes with a change of the Riemannian metrics on `M₁`
-and `M₂` (the covector lengths), the bundle metrics being fixed
-(`TauCeti.index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol`).
+({name}`TauCeti.sectionExternalProductCotangentSymbol`) is the principal symbol of an elliptic
+classical operator from $`E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1` to
+$`E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1`
+({name}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol`).
+This file shows that the index of such an operator does not depend on the choices made in
+$`A_{\chi}`: neither on the conic cutoff $`\chi`, nor on the functions $`q_1`, $`q_2` that its
+cutoffs are read with (which need not be the normalizations $`s_1`, $`s_2`), nor on a rescaling of
+the factors by positive functions, such as the change of normalization that comes with a change of
+the Riemannian metrics on $`M_1` and $`M_2` (the covector lengths), the bundle metrics being fixed
+({forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol`).
 The two principal symbols are joined by the straight segment, whose points are bijective at nonzero
-covectors (`TauCeti.bijective_smul_add_smul_sectionExternalProductCotangentSymbol`), and the index
-is constant along segments of elliptic symbols
-(`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`).
+covectors ({name}`TauCeti.bijective_smul_add_smul_sectionExternalProductCotangentSymbol`), and the
+index is constant along segments of elliptic symbols
+({name}`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`).
 
 ## Main results
 
-* `TauCeti.index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol`:
+* {forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol`:
   two quantizations of cut-off external products with different cutoffs, and factors that differ
   by positive rescalings, have the same index.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §2, p. 490 (the external product of symbols), §6 (homotopy invariance of the index) and §9,
   pp. 526–530 (the external product of elliptic operators).
 -/
@@ -111,15 +116,18 @@ variable {n₁ n₂ : ℕ} {M₁ M₂ : Type*} [TopologicalSpace M₁] [ChartedS
   {hθ : ∀ j, tsupport (θ j) ⊆ (t' j).baseSet}
   {β' : Module.Basis μ ℂ (ProjectiveTensor ℂ V₁ W₀ × ProjectiveTensor ℂ V₀ W₁)}
 
-/-- **The index of a quantized cut-off external product does not depend on the cutoff or on the
-normalization.** On compact `M₁` and `M₂`, let `q₁`, `q₂` and `q₁'`, `q₂'` vanish at the zero
-covector and be positive at nonzero covectors, and let `a' a = a a' = s₁` and `b' b = b b' = s₂` at
-nonzero covectors, for functions `s₁`, `s₂` positive there, which need not be `q₁`, `q₂`. Let
-`c = r₁ a`, `c' = r₁ a'`, `d = r₂ b` and `d' = r₂ b'` at nonzero covectors, for functions `r₁`,
-`r₂` positive there. If classical pseudodifferential operators `P` and `R` of
-order `m` from `E₀ ⊠ F₀ ⊕ E₁ ⊠ F₁` to `E₁ ⊠ F₀ ⊕ E₀ ⊠ F₁` have principal symbols
-`A_χ(a, a', b, b')`, with cutoffs read with `q₁`, `q₂`, and `A_χ'(c, c', d, d')`, with cutoffs read
-with `q₁'`, `q₂'`, then their extensions to `H^s → H^{s - m}` have the same index, for every `s`. -/
+/-- *The index of a quantized cut-off external product does not depend on the cutoff or on the
+normalization.* On compact {lean}`M₁` and {lean}`M₂`, let {lean}`q₁`, {lean}`q₂` and {lean}`q₁'`,
+{lean}`q₂'` vanish at the zero covector and be positive at nonzero covectors, and let
+$`a' a = a a' = s_1` and $`b' b = b b' = s_2` at nonzero covectors, for functions {lean}`s₁`,
+{lean}`s₂` positive there, which need not be {lean}`q₁`, {lean}`q₂`. Let $`c = r_1 a`,
+$`c' = r_1 a'`, $`d = r_2 b` and $`d' = r_2 b'` at nonzero covectors, for functions {lean}`r₁`,
+{lean}`r₂` positive there. If classical pseudodifferential operators {lean}`P` and {lean}`R` of
+order {lean}`m` from $`E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1` to
+$`E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1` have principal symbols $`A_{\chi}(a, a', b, b')`, with
+cutoffs read with {lean}`q₁`, {lean}`q₂`, and $`A_{\chi}'(c, c', d, d')`, with cutoffs read with
+{lean}`q₁'`, {lean}`q₂'`, then their extensions to $`H^s \to H^{s - m}` have the same index, for
+every {lean}`s`. -/
 theorem index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol
     (χ χ' : ConicCutoff)
     {q₁ q₁' : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℝ}

@@ -8,44 +8,48 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Classical
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.HaarAverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Haar averages of operators between bundles are equivariant
 
-Let a compact group `G` which is a manifold, for instance a compact Lie group, act on a compact
-manifold `M` of positive dimension, preserving a measure `μ` with smooth nonvanishing densities in
-the charts, and on smooth complex vector bundles `E` and `F` of finite rank over `M` by linear
-isometries of the fibres covering this action (`TauCeti.IsometricBundleAction`), written
-`Φ g y : E_{g⁻¹ y} → E_y` and `Ψ g y : F_{g⁻¹ y} → F_y`. For an operator `P : Γ(E) → Γ(F)` of
-order `-∞` the Haar average `∫ g ∘ P ∘ g⁻¹ dν(g)`, for a finite measure `ν` on `G`, is an operator
-of order `-∞`
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral`). This
-file shows that for a left-invariant `ν`, such as the Haar measure, it is moreover **equivariant**:
-it commutes with the actions of `G` on the sections of `E` and `F`
-(`exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq` in
-`TauCeti`). This is how an operator of order `-∞` between bundles is made equivariant, in the form
-of equivariance from which the realizations of equivariant elliptic operators in `L²` commute
-with the unitary representations of `G`
-(`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`).
+Let a compact group $`G` which is a manifold, for instance a compact Lie group, act on a compact
+manifold $`M` of positive dimension, preserving a measure $`\mu` with smooth nonvanishing densities
+in the charts, and on smooth complex vector bundles $`E` and $`F` of finite rank over $`M` by linear
+isometries of the fibres covering this action ({name}`TauCeti.IsometricBundleAction`), written
+$`\Phi g y : E_{g^{-1} y} \to E_y` and $`\Psi g y : F_{g^{-1} y} \to F_y`. For an operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`-\infty` the Haar average
+$`\int g \circ P \circ g^{-1} \, d\nu(g)`, for a finite measure $`\nu` on $`G`, is an operator of
+order $`-\infty`
+({name}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral`).
+This file shows that for a left-invariant $`\nu`, such as the Haar measure, it is moreover
+*equivariant*: it commutes with the actions of $`G` on the sections of $`E` and $`F`
+({forward (full := TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq)}`exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
+in TauCeti). This is how an operator of order $`-\infty` between bundles is made equivariant, in the
+form of equivariance from which the realizations of equivariant elliptic operators in $`L^2` commute
+with the unitary representations of $`G`
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.EquivariantIndex")}`TauCeti.IsSectionClassicalElliptic.isEquivariant_sectionChartSobolevRealization`).
 
-The same holds for classical pseudodifferential operators of every order `m`, when `G` is
-boundaryless and acts on `M` through a group homomorphism `g ↦ ρ g` into the diffeomorphisms, as
-a compact Lie group does: the average of an operator of order `m` is an equivariant operator of
-order `m`
-(`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq` in
-`TauCeti`), and here no measure on `M` is needed. This is the form in which averaging makes a
+The same holds for classical pseudodifferential operators of every order $`m`, when $`G` is
+boundaryless and acts on $`M` through a group homomorphism $`g \mapsto \rho g` into the
+diffeomorphisms, as a compact Lie group does: the average of an operator of order $`m` is an
+equivariant operator of order $`m`
+({forward (full := TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq)}`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
+in TauCeti), and here no measure on $`M` is needed. This is the form in which averaging makes a
 quantization of an invariant symbol equivariant.
 
-The averaging theorem moves operators through diffeomorphisms `ρ g` of `M` and fibre maps
-`Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x`, which are asked to be smooth in trivializations jointly in `g` and
-the point. Here these are the action of `g`: `ρ g` acts on `M` as `g` does and
-`Φ_g(x) (t ((ρ g)⁻¹ x)) = Ψ g x (t (g⁻¹ x))` for every smooth section `t` of `F`. The average then
-has the form to which the equivariance of Haar averages
-(`TauCeti.IsometricBundleAction.apply_eq_apply_inv_smul_of_forall_apply_eq_integral`) applies.
+The averaging theorem moves operators through diffeomorphisms $`\rho g` of $`M` and fibre maps
+$`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x`, which are asked to be smooth in trivializations jointly
+in $`g` and the point. Here these are the action of $`g`: $`\rho g` acts on $`M` as $`g` does and
+$`\Phi_g(x) (t ((\rho g)^{-1} x)) = \Psi g x (t (g^{-1} x))` for every smooth section $`t` of $`F`.
+The average then has the form to which the equivariance of Haar averages
+({name}`TauCeti.IsometricBundleAction.apply_eq_apply_inv_smul_of_forall_apply_eq_integral`) applies.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging pseudodifferential operators over a compact group).
 -/
 
@@ -75,18 +79,21 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [Group G] [MulAction G M] [MeasurableMul G] (ν : Measure G) [IsFiniteMeasure ν]
   [ν.IsMulLeftInvariant]
 
-/-- **The Haar average of an operator of order `-∞` between bundles is an equivariant operator of
-order `-∞`.** Let a compact manifold `G` with a group structure act on a compact manifold `M` of
-positive dimension, preserving a measure `μ` with smooth nonvanishing densities in the charts, and
-on the bundles `E` and `F` by linear isometries `Φa` and `Ψa` of the fibres. Read this action
-through diffeomorphisms `ρ g` of `M` and fibre maps `Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x` and
-`Ψ_g(y) : E_y → E_{(ρ g)⁻¹ y}` smooth in trivializations jointly in `g` and the point, with
-`Φ_g(x) (t ((ρ g)⁻¹ x)) = Ψa g x (t (g⁻¹ • x))` for smooth sections `t` of `F`, and let `σ g` move
-smooth sections of `E` by `g⁻¹`. For a finite left-invariant measure `ν` on `G` and an operator `P`
-of order `-∞`, there is an operator `Q` of order `-∞` which is the average of the moved operators,
-`φ (Q s x) = ∫ φ (Ψa g x (P (σ g s) (g⁻¹ • x))) dν(g)` for every continuous linear functional `φ`
-on `F_x`, and which commutes with the actions: if `v y = Φa h y (u (h⁻¹ • y))` for all `y`, then
-`Q v y = Ψa h y (Q u (h⁻¹ • y))`. -/
+/-- *The Haar average of an operator of order $`-\infty` between bundles is an equivariant operator
+of order $`-\infty`.* Let a compact manifold {lean}`G` with a group structure act on a compact
+manifold {lean}`M` of positive dimension, preserving a measure {lean}`μ` with smooth nonvanishing
+densities in the charts, and on the bundles {lean}`E` and {lean}`F` by linear isometries {lean}`Φa`
+and {lean}`Ψa` of the fibres. Read this action through diffeomorphisms $`\rho g` of {lean}`M` and
+fibre maps $`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x` and $`\Psi_g(y) : E_y \to E_{(\rho g)^{-1} y}`
+smooth in trivializations jointly in $`g` and the point, with
+$`\Phi_g(x)(t((\rho g)^{-1} x)) = \Psi a(g, x)(t(g^{-1} \cdot x))` for smooth sections $`t` of
+{lean}`F`, and let $`\sigma g` move smooth sections of {lean}`E` by $`g^{-1}`. For a finite
+left-invariant measure {lean}`ν` on {lean}`G` and an operator {lean}`P` of order $`-\infty`, there
+is an operator $`Q` of order $`-\infty` which is the average of the moved operators,
+$`\varphi(Q(s)(x)) = \int \varphi(\Psi a(g, x)(P((\sigma g)(s))(g^{-1} \cdot x))) \, d\nu(g)` for
+every continuous linear functional $`\varphi` on $`F_x`, and which commutes with the actions: if
+$`v(y) = \Phi a(h, y)(u(h^{-1} \cdot y))` for all $`y`, then
+$`Q(v)(y) = \Psi a(h, y)(Q(u)(h^{-1} \cdot y))`. -/
 theorem
     exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq
     (hμ : ∀ e : OpenPartialHomeomorph M (CoordinateSpace n),
@@ -137,19 +144,22 @@ theorem
       (Q := ⇑Q) hσa hQa h hv y⟩
 
 omit [MeasurableSpace M] [BorelSpace M] in
-/-- **The Haar average of a classical pseudodifferential operator between bundles is an
-equivariant classical operator of the same order.** Let a compact boundaryless manifold `G` with a
-group structure act on a compact manifold `M` of positive dimension by diffeomorphisms `ρ g`, with
-`(g, x) ↦ (ρ g)⁻¹ x` smooth, and on the bundles `E` and `F` by linear isometries `Φa` and `Ψa` of
-the fibres. Read this action through fibre maps `Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x` and
-`Ψ_g(y) : E_y → E_{(ρ g)⁻¹ y}` smooth in trivializations jointly in `g` and the point, with
-`Φ_g(x) (t ((ρ g)⁻¹ x)) = Ψa g x (t (g⁻¹ • x))` for smooth sections `t` of `F`, and let `σ g` move
-smooth sections of `E` by `g⁻¹`. For a finite left-invariant measure `ν` on `G` and a classical
-pseudodifferential operator `P` of order `m`, there is a classical pseudodifferential operator `Q`
-of order `m` which is the average of the moved operators,
-`φ (Q s x) = ∫ φ (Ψa g x (P (σ g s) (g⁻¹ • x))) dν(g)` with integrable integrand for every
-continuous linear functional `φ` on `F_x`, and which commutes with the actions: if
-`v y = Φa h y (u (h⁻¹ • y))` for all `y`, then `Q v y = Ψa h y (Q u (h⁻¹ • y))`. -/
+/-- *The Haar average of a classical pseudodifferential operator between bundles is an equivariant
+classical operator of the same order.* Let a compact boundaryless manifold {lean}`G` with a group
+structure act on a compact manifold {lean}`M` of positive dimension by diffeomorphisms $`\rho g`,
+with $`(g, x) \mapsto (\rho g)^{-1} x` smooth, and on the bundles {lean}`E` and {lean}`F` by linear
+isometries {lean}`Φa` and {lean}`Ψa` of the fibres. Read this action through fibre maps
+$`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x` and $`\Psi_g(y) : E_y \to E_{(\rho g)^{-1} y}` smooth in
+trivializations jointly in $`g` and the point, with
+$`\Phi_g(x)(t((\rho g)^{-1} x)) = \Psi a(g, x)(t(g^{-1} \cdot x))` for smooth sections $`t` of
+{lean}`F`, and let $`\sigma g` move smooth sections of {lean}`E` by $`g^{-1}`. For a finite
+left-invariant measure {lean}`ν` on {lean}`G` and a classical pseudodifferential operator {lean}`P`
+of order {lean}`m`, there is a classical pseudodifferential operator $`Q` of order {lean}`m` which
+is the average of the moved operators,
+$`\varphi(Q(s)(x)) = \int \varphi(\Psi a(g, x)(P((\sigma g)(s))(g^{-1} \cdot x))) \, d\nu(g)` with
+integrable integrand for every continuous linear functional $`\varphi` on $`F_x`, and which commutes
+with the actions: if $`v(y) = \Phi a(h, y)(u(h^{-1} \cdot y))` for all $`y`, then
+$`Q(v)(y) = \Psi a(h, y)(Q(u)(h^{-1} \cdot y))`. -/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq
     [FiniteDimensional ℝ EG] [IG.Boundaryless]
     {ρ : G →* (M ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n), 𝓘(ℝ, CoordinateSpace n)⟯ M)}

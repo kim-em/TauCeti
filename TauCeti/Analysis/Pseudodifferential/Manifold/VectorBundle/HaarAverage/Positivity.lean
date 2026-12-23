@@ -7,39 +7,44 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.LinearMap
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.PrincipalSymbol
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaging keeps positivity relative to an invariant family
 
-Let a group `G`, compact and a manifold, act on a compact manifold `M` through diffeomorphisms
-`α g`, and through fibre maps `κF g x : F_{(α g)⁻¹ x} → F_x` and `κE g x : E_x → E_{(α g)⁻¹ x}` on
-smooth complex vector bundles `E`, `F` over `M`, as in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.PrincipalSymbol`. Let the
-fibres of `F` carry Hermitian inner products preserved by the maps `κF g x`. Call a family
-`S(x, ξ) : E_x → F_x` of linear maps indexed by covectors *invariant* if
-`κF g x ∘ S((α g)⁻¹ x, ξ ∘ dα_g) ∘ κE g x = S(x, ξ)`.
+Let a group $`G`, compact and a manifold, act on a compact manifold $`M` through diffeomorphisms
+$`\alpha g`, and through fibre maps $`\kappa_F(g, x) : F_{\alpha(g)^{-1}(x)} \to F_x` and
+$`\kappa_E(g, x) : E_x \to E_{\alpha(g)^{-1}(x)}` on smooth complex vector bundles $`E`, $`F` over
+$`M`, as in
+{module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.PrincipalSymbol`. Let
+the fibres of $`F` carry Hermitian inner products preserved by the maps $`\kappa_F(g, x)`. Call a
+family $`S(x, \xi) : E_x \to F_x` of linear maps indexed by covectors _invariant_ if
+$`\kappa_F(g, x) \circ S(\alpha(g)^{-1}(x), \xi \circ d\alpha_g) \circ \kappa_E(g, x) = S(x, \xi)`.
 
-This file shows that if `S` is invariant and injective at nonzero covectors, and the principal
-symbol of a classical pseudodifferential operator `P` is positive relative to `S`,
+This file shows that if $`S` is invariant and injective at nonzero covectors, and the principal
+symbol of a classical pseudodifferential operator $`P` is positive relative to $`S`,
 
-`0 < re ⟪S(x, ξ) v, σ_m(P)(x, ξ) v⟫` for every nonzero covector `ξ` and every `v ≠ 0`,
+$`0 < \operatorname{re} \langle S(x, \xi) v, \sigma_m(P)(x, \xi) v \rangle` for every nonzero
+covector $`\xi` and every $`v \ne 0`,
 
-then so is the principal symbol of every average `Q` of `P` over a probability measure on `G`
-(`TauCeti.re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral`). The principal
-symbol of `Q` is the average of the moved principal symbols of `P`
-(`integrable_and_apply_sectionClassicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral` in
-the namespace `TauCeti`), each of which is positive relative to the moved `S`, that is to `S`
-itself, since the maps `κF g x` are isometric. This positivity is what makes the average of an
-operator whose principal symbol is close to an invariant elliptic symbol elliptic.
+then so is the principal symbol of every average $`Q` of $`P` over a probability measure on $`G`
+({forward}`TauCeti.re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral`). The
+principal symbol of $`Q` is the average of the moved principal symbols of $`P`
+({name (full := TauCeti.integrable_and_apply_sectionClassicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral)}`integrable_and_apply_sectionClassicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral`
+in the namespace TauCeti), each of which is positive relative to the moved $`S`, that is to $`S`
+itself, since the maps $`\kappa_F(g, x)` are isometric. This positivity is what makes the average of
+an operator whose principal symbol is close to an invariant elliptic symbol elliptic.
 
 ## Main results
 
-* `TauCeti.re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral`: averaging
-  keeps positivity relative to an invariant family.
+* {forward}`TauCeti.re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral`:
+  averaging keeps positivity relative to an invariant family.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §5, (5.5)–(5.6) (averaging over a compact group).
 -/
 
@@ -73,18 +78,21 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {κE : ∀ (g : G) (y : M), E y →L[ℂ] E ((α g).symm y)}
   {σ : G → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
 
-/-- **Averaging keeps positivity relative to an invariant family.** Let `Q` be the average of a
-classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` over a compact group `G`
-acting through diffeomorphisms `α g` of `M` and fibre maps `κF g x : F_{(α g)⁻¹ x} → F_x` and
-`κE g x : E_x → E_{(α g)⁻¹ x}`, for a probability measure `ν`, as in
-`integrable_and_apply_sectionClassicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral` in
-the namespace `TauCeti`, where the maps `κF g x` preserve the Hermitian norms. Let `S` be a
-family of linear maps `S(x, ξ) : E_x → F_x`, injective at nonzero covectors and invariant:
-`κF g x ∘ S((α g)⁻¹ x, ξ ∘ dα_g) ∘ κE g x = S(x, ξ)`. If `0 < re ⟪S(x, ξ) v, σ_m(P)(x, ξ) v⟫` for
-every nonzero covector `ξ` and every `v ≠ 0`, then the same holds for `σ_m(Q)`. This is the
+/-- *Averaging keeps positivity relative to an invariant family.* Let {lean}`Q` be the average of a
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` over a
+compact group {lean}`G` acting through diffeomorphisms $`\alpha g` of {lean}`M` and fibre maps
+$`\kappa_F(g, x) : F_{\alpha(g)^{-1}(x)} \to F_x` and
+$`\kappa_E(g, x) : E_x \to E_{\alpha(g)^{-1}(x)}`, for a probability measure {lean}`ν`, as in
+{name}`integrable_and_apply_sectionClassicalPrincipalSymbol_eq_integral_of_forall_apply_eq_integral`
+in the namespace TauCeti, where the maps $`\kappa_F(g, x)` preserve the Hermitian norms. Let
+{lean}`S` be a family of linear maps $`S(x, \xi) : E_x \to F_x`, injective at nonzero covectors and
+invariant:
+$`\kappa_F(g, x) \circ S(\alpha(g)^{-1}(x), \xi \circ d\alpha_g) \circ \kappa_E(g, x) = S(x, \xi)`.
+If $`0 < \operatorname{re} \langle S(x, \xi) v, \sigma_m(P)(x, \xi) v \rangle` for every nonzero
+covector {lean}`ξ` and every $`v \ne 0`, then the same holds for $`\sigma_m(Q)`. This is the
 positivity that makes the average of an operator with principal symbol close to an invariant
-elliptic symbol elliptic: the principal symbol of `Q` is the average of the moved principal symbols
-of `P`, each of which is positive relative to `S` by invariance. -/
+elliptic symbol elliptic: the principal symbol of {lean}`Q` is the average of the moved principal
+symbols of {lean}`P`, each of which is positive relative to {lean}`S` by invariance. -/
 theorem re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral
     (hα : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (α p.1).symm p.2)

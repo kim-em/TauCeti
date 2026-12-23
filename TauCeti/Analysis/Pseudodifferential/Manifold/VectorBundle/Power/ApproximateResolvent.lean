@@ -7,105 +7,113 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power
 import TauCeti.Analysis.Normed.Operator.Compact.Ehrling
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative powers of an elliptic operator on a vector bundle from approximate resolvents
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, `E` a smooth complex vector bundle over `M` with finite-dimensional model fibre whose
-fibres carry Hermitian inner products with continuous norms, and `P : Γ(E) → Γ(E)` an elliptic
-classical pseudodifferential operator of order `m ≥ 0` whose realization `A` in `L²(E, μ)`, with
-domain `H^m(M; E)` (`TauCeti.sectionChartSobolevRealization`), is self-adjoint, strictly positive
-and has compact resolvent, for instance `1 + ∇*∇` for a metric connection `∇`. Seeley's
-construction of the powers of `A` integrates approximate resolvents of `A`, built from local
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, $`E` a smooth complex vector bundle over $`M` with finite-dimensional model
+fibre whose fibres carry Hermitian inner products with continuous norms, and
+$`P : \Gamma(E) \to \Gamma(E)` an elliptic classical pseudodifferential operator of order $`m \ge 0`
+whose realization $`A` in $`L^2(E, \mu)`, with domain $`H^m(M; E)`
+({name}`TauCeti.sectionChartSobolevRealization`), is self-adjoint, strictly positive and has compact
+resolvent, for instance $`1 + \nabla\cdot\nabla` for a metric connection $`\nabla`. Seeley's
+construction of the powers of $`A` integrates approximate resolvents of $`A`, built from local
 parametrices in charts, against the spectral parameter. This file shows that such approximate
-resolvents determine the negative powers `A^{-σ}`, `0 < σ < 1`, modulo operators that gain as many
-orders as the remainders do.
+resolvents determine the negative powers $`A^{-\sigma}`, $`0 < \sigma < 1`, modulo operators that
+gain as many orders as the remainders do.
 
-**Approximate resolvents with Sobolev remainders.** If bounded operators `B t` on `L²(E, μ)`,
-`t > 0`, take values in the domain of `A` and satisfy `(A + t) B t = 1 + R t` with remainders
-`R t : L²(E, μ) → H^{s m}(M; E)` that are a.e. strongly measurable and essentially bounded in
-`t`, then
+*Approximate resolvents with Sobolev remainders.* If bounded operators $`B(t)` on $`L^2(E, \mu)`,
+$`t > 0`, take values in the domain of $`A` and satisfy $`(A + t) B(t) = 1 + R(t)` with remainders
+$`R(t) : L^2(E, \mu) \to H^{s m}(M; E)` that are a.e. strongly measurable and essentially bounded in
+$`t`, then
 
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) B t dt - S`
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B(t) \, dt - S`
 
-for a bounded `S : L²(E, μ) → H^{s m}(M; E)`
-(`TauCeti.IsSectionClassicalElliptic.exists_negPow_sectionChartSobolevRealization_eq_integral_sub`).
-This is `LinearPMap.exists_negPow_eq_integral_sub_comp_of_negPow_eq`, Balakrishnan's formula for
-approximate resolvents with remainders in a space carried by `A^{-s}`, applied to the isomorphism
-`A^{-s} : L²(E, μ) ≃ H^{s m}(M; E)`
-(`exists_continuousLinearEquiv_sectionChartSobolevToLpSection_eq_negPow` in the namespace
-`TauCeti.IsSectionClassicalElliptic`).
+for a bounded $`S : L^2(E, \mu) \to H^{s m}(M; E)`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_sectionChartSobolevRealization_eq_integral_sub`).
+This is {name}`LinearPMap.exists_negPow_eq_integral_sub_comp_of_negPow_eq`, Balakrishnan's formula
+for approximate resolvents with remainders in a space carried by $`A^{-s}`, applied to the
+isomorphism $`A^{-s} : L^2(E, \mu) \simeq H^{s m}(M; E)`
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevToLpSection_eq_negPow)}`exists_continuousLinearEquiv_sectionChartSobolevToLpSection_eq_negPow`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
-**Right parametrices on the Sobolev scale.** Parametrices built from symbols, such as Seeley's
+*Right parametrices on the Sobolev scale.* Parametrices built from symbols, such as Seeley's
 resolvent parametrix, act on the whole Sobolev scale. Consider operators
-`G z : H⁰(M; E) → H^{s'}(M; E)`, `s' ≥ m`, with
-`P G z - z G z = 1 + T z` for remainders `T z : H⁰(M; E) → H^{r'}(M; E)`, where `P` stands for its
-extension `H^{s'}(M; E) → H⁰(M; E)`. Read in `L²(E, μ)`, they are right parametrices of `A - z`
-(`TauCeti.exists_mem_domain_sectionChartSobolevRealization_sub_smul_eq_add`). If the remainders are
-bounded uniformly in `z` and the parametrices, followed by an inclusion into some `H^ρ(M; E)` with
-`ρ ≤ m`, depend continuously on `z`, then the remainders depend continuously on `z` as operators
-into `H^{σ'}(M; E)` for every `σ'` with `ρ - m ≤ σ' < r'`
-(`TauCeti.continuousOn_sectionChartSobolevInclusion_comp_of_sub_smul_eq_add`): the identity
-expresses them, in the weaker space `H^{ρ - m}(M; E)`, through the `G z`, and the compact
-inclusion `H^{r'}(M; E) ⊆ H^{σ'}(M; E)` upgrades this by Ehrling's inequality
-(`IsCompactOperator.continuousOn_comp_of_continuousOn_comp`). So for `0 < σ < 1` and `s m < r'`,
+$`G(z) : H^0(M; E) \to H^{s'}(M; E)`, $`s' \ge m`, with $`P G(z) - z G(z) = 1 + T(z)` for remainders
+$`T(z) : H^0(M; E) \to H^{r'}(M; E)`, where $`P` stands for its extension
+$`H^{s'}(M; E) \to H^0(M; E)`. Read in $`L^2(E, \mu)`, they are right parametrices of $`A - z`
+({forward}`TauCeti.exists_mem_domain_sectionChartSobolevRealization_sub_smul_eq_add`). If the
+remainders are bounded uniformly in $`z` and the parametrices, followed by an inclusion into some
+$`H^\rho(M; E)` with $`\rho \le m`, depend continuously on $`z`, then the remainders depend
+continuously on $`z` as operators into $`H^{\sigma'}(M; E)` for every $`\sigma'` with
+$`\rho - m \le \sigma' < r'`
+({forward}`TauCeti.continuousOn_sectionChartSobolevInclusion_comp_of_sub_smul_eq_add`): the identity
+expresses them, in the weaker space $`H^{\rho - m}(M; E)`, through the $`G(z)`, and the compact
+inclusion $`H^{r'}(M; E) \subseteq H^{\sigma'}(M; E)` upgrades this by Ehrling's inequality
+({name}`IsCompactOperator.continuousOn_comp_of_continuousOn_comp`). So for $`0 < \sigma < 1` and
+$`s m < r'`,
 
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) G(-t) dt - S`
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G(-t) \, dt - S`
 
-with `G(-t)` read in `L²(E, μ)` and `S : L²(E, μ) → H^{s m}(M; E)` bounded
-(`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`). When the
-parametrices are only available for the spectral parameters `-t` with `t > T`, as for the weakly
-parametric parametrices of an operator of any order, the integral runs over `t > T` and the missing
-part is replaced by a combination of integer powers `A^{-(k + 1)}`
-(`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add`).
+with $`G(-t)` read in $`L^2(E, \mu)` and $`S : L^2(E, \mu) \to H^{s m}(M; E)` bounded
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`).
+When the parametrices are only available for the spectral parameters $`-t` with $`t > T`, as for the
+weakly parametric parametrices of an operator of any order, the integral runs over $`t > T` and the
+missing part is replaced by a combination of integer powers $`A^{-(k + 1)}`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add`).
 
-**Balakrishnan integrals of the parametrices.** For remainders gaining `r' > 0` orders the
-integrand `τ ^ (-σ) G(-τ)` is integrable on `(0, ∞)` in operator norm
-(`TauCeti.integrableOn_rpow_neg_smul_sectionChartSobolevToLpSection_comp_of_sub_smul_eq_add`),
+*Balakrishnan integrals of the parametrices.* For remainders gaining $`r' > 0` orders the integrand
+$`\tau^{-\sigma} G(-\tau)` is integrable on $`(0, \infty)` in operator norm
+({forward}`TauCeti.integrableOn_rpow_neg_smul_sectionChartSobolevToLpSection_comp_of_sub_smul_eq_add`),
 so bounded operators may be moved through the integral. Suppose that, read in a weaker space
-`H^q(M; E)`, `q ≤ 0`, each parametrix `G(-τ)` is `τ⁻¹ X τ` for operators `X τ` whose Balakrishnan
-integral is known up to a remainder. Comparing both descriptions through the injective inclusion
-`L²(E, μ) ≃ H⁰(M; E) ⊆ H^q(M; E)` gives: if
+$`H^q(M; E)`, $`q \le 0`, each parametrix $`G(-\tau)` is $`\tau^{-1} X \tau` for operators $`X \tau`
+whose Balakrishnan integral is known up to a remainder. Comparing both descriptions through the
+injective inclusion $`L^2(E, \mu) \simeq H^0(M; E) \subseteq H^q(M; E)` gives: if
 
-`(sin (π σ) / π) ∫₀^∞ τ ^ (-σ - 1) X τ dτ = K - K'`
+$`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty \tau^{-\sigma - 1} X(\tau) \, d\tau = K - K'`
 
-with `K : H⁰(M; E) → H^a(M; E)`, `a ≥ 0`, and `K' : H⁰(M; E) → H^c(M; E)`, `c ≥ s m`, then
-`A^{-σ}` is `K` read in `L²(E, μ)` up to an operator `L²(E, μ) → H^{s m}(M; E)`
-(`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_sub_of_integral_eq_sub`).
+with $`K : H^0(M; E) \to H^a(M; E)`, $`a \ge 0`, and $`K' : H^0(M; E) \to H^c(M; E)`, $`c \ge s m`,
+then $`A^{-\sigma}` is $`K` read in $`L^2(E, \mu)` up to an operator
+$`L^2(E, \mu) \to H^{s m}(M; E)`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_sub_of_integral_eq_sub`).
 
 This is the bundle form of the section on negative powers from approximate resolvents in
-`TauCeti.Analysis.Pseudodifferential.Manifold.Power.Basic`, for operators on functions, and
-follows it.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Power.Basic`, for operators on
+functions, and follows it.
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.exists_negPow_sectionChartSobolevRealization_eq_integral_sub`:
-  `A^{-σ}` is Balakrishnan's integral of approximate resolvents with remainders gaining `s m`
-  orders, modulo an operator `L²(E, μ) → H^{s m}(M; E)`.
-* `TauCeti.exists_mem_domain_sectionChartSobolevRealization_sub_smul_eq_add`: a right parametrix of
-  `P - z` on the Sobolev scale is a right parametrix of `A - z` in `L²(E, μ)`.
-* `TauCeti.continuousOn_sectionChartSobolevInclusion_comp_of_sub_smul_eq_add`: continuity of the
-  remainders of continuous families of right parametrices with uniformly bounded remainders.
-* `TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`: `A^{-σ}`
-  is Balakrishnan's integral of right parametrices on the Sobolev scale, modulo an operator
-  `L²(E, μ) → H^{s m}(M; E)`.
-* `TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add`:
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_sectionChartSobolevRealization_eq_integral_sub`:
+  $`A^{-\sigma}` is Balakrishnan's integral of approximate resolvents with remainders gaining $`s m`
+  orders, modulo an operator $`L^2(E, \mu) \to H^{s m}(M; E)`.
+* {forward}`TauCeti.exists_mem_domain_sectionChartSobolevRealization_sub_smul_eq_add`: a right
+  parametrix of $`P - z` on the Sobolev scale is a right parametrix of $`A - z` in $`L^2(E, \mu)`.
+* {forward}`TauCeti.continuousOn_sectionChartSobolevInclusion_comp_of_sub_smul_eq_add`: continuity
+  of the remainders of continuous families of right parametrices with uniformly bounded remainders.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`:
+  $`A^{-\sigma}` is Balakrishnan's integral of right parametrices on the Sobolev scale, modulo an
+  operator $`L^2(E, \mu) \to H^{s m}(M; E)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add`:
   the same for right parametrices available only for large spectral parameters.
-* `TauCeti.integrableOn_rpow_neg_smul_sectionChartSobolevToLpSection_comp_of_sub_smul_eq_add`: the
-  integrand of that integral is integrable in operator norm.
-* `TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_sub_of_integral_eq_sub`: `A^{-σ}` is, modulo
-  an operator `L²(E, μ) → H^{s m}(M; E)`, any operator to which the Balakrishnan integral of the
-  parametrices, read in a weaker Sobolev space, is equal modulo such an operator.
+* {forward}`TauCeti.integrableOn_rpow_neg_smul_sectionChartSobolevToLpSection_comp_of_sub_smul_eq_add`:
+  the integrand of that integral is integrable in operator norm.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_sub_of_integral_eq_sub`:
+  $`A^{-\sigma}` is, modulo an operator $`L^2(E, \mu) \to H^{s m}(M; E)`, any operator to which the
+  Balakrishnan integral of the parametrices, read in a weaker Sobolev space, is equal modulo such an
+  operator.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§9–10 (the resolvent parametrix and the powers of an elliptic operator).
-* A. V. Balakrishnan, *Fractional powers of closed operators and the semigroups generated by them*,
-  Pacific J. Math. **10** (1960), 419–437.
+* A. V. Balakrishnan, _Fractional powers of closed operators and the semigroups generated by them_,
+  Pacific J. Math. *10* (1960), 419–437.
 -/
 
 public section
@@ -146,19 +154,21 @@ variable {hm : 0 ≤ m}
       hm u, (u : LpSection ℂ V E 2 μ)⟫_ℂ)
 
 include hpos in
-/-- **Negative powers from approximate resolvents with Sobolev remainders.** Let
-`P : Γ(E) → Γ(E)` be elliptic of order `m ≥ 0`, with a strictly positive self-adjoint realization
-`A` in `L²(E, μ)` that has compact resolvent, and let `0 < σ < 1` and `s ≥ 0` real. Suppose that
-for every `t > 0` the bounded operator `B t` on `L²(E, μ)` inverts `A + t` up to a remainder
-gaining `s m` orders: `B t` takes its values in `H^m(M; E)` and
+/-- *Negative powers from approximate resolvents with Sobolev remainders.* Let
+$`P : \Gamma(E) \to \Gamma(E)` be elliptic of order $`m \ge 0`, with a strictly positive
+self-adjoint realization $`A` in $`L^2(E, \mu)` that has compact resolvent, and let
+$`0 < \sigma < 1` and $`s \ge 0` real. Suppose that for every $`t > 0` the bounded operator $`B(t)`
+on $`L^2(E, \mu)` inverts $`A + t` up to a remainder gaining $`s m` orders: $`B(t)` takes its values
+in $`H^m(M; E)` and
 
-`(A + t) B t f = f + R t f`
+$`(A + t) B(t) f = f + R(t) f`
 
-with `R t : L²(E, μ) → H^{s m}(M; E)` bounded, a.e. strongly measurable and essentially bounded in
-`t > 0`. Then `A^{-σ}` is Balakrishnan's integral of the approximate resolvents up to an operator
-with values in `H^{s m}(M; E)`: there is a bounded `S : L²(E, μ) → H^{s m}(M; E)` with
+with $`R(t) : L^2(E, \mu) \to H^{s m}(M; E)` bounded, a.e. strongly measurable and essentially
+bounded in $`t > 0`. Then $`A^{-\sigma}` is Balakrishnan's integral of the approximate resolvents up
+to an operator with values in $`H^{s m}(M; E)`: there is a bounded
+$`S : L^2(E, \mu) \to H^{s m}(M; E)` with
 
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) B t dt - S`. -/
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B(t) \, dt - S`. -/
 theorem IsSectionClassicalElliptic.exists_negPow_sectionChartSobolevRealization_eq_integral_sub
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hker : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -186,11 +196,12 @@ theorem IsSectionClassicalElliptic.exists_negPow_sectionChartSobolevRealization_
     hRm hRC
 
 variable (hμ hψ hρψ hm) in
-/-- **Right parametrices on the Sobolev scale are right parametrices in `L²`.** Let `G` be a right
-parametrix of `P - z` on the Sobolev scale, `G : H⁰(M; E) → H^{s'}(M; E)` with `s' ≥ m`, whose
-remainder `T : H⁰(M; E) → H^{r'}(M; E)` satisfies `P G - z G = 1 + T`, where `P` is the extension
-`H^{s'}(M; E) → H⁰(M; E)`. Then `G`, read in `L²(E, μ)`, takes values in the domain of the
-realization `A` of `P`, and `A G f - z G f = f + T f` for every `f ∈ L²(E, μ)`. -/
+/-- *Right parametrices on the Sobolev scale are right parametrices in $`L^2`.* Let {lean}`G` be a
+right parametrix of $`P - z` on the Sobolev scale, $`G : H^0(M; E) \to H^{s'}(M; E)` with
+$`s' \ge m`, whose remainder $`T : H^0(M; E) \to H^{r'}(M; E)` satisfies $`P G - z G = 1 + T`, where
+{lean}`P` is the extension $`H^{s'}(M; E) \to H^0(M; E)`. Then {lean}`G`, read in $`L^2(E, \mu)`,
+takes values in the domain of the realization $`A` of {lean}`P`, and $`A G(f) - z G(f) = f + T(f)`
+for every $`f \in L^2(E, \mu)`. -/
 theorem exists_mem_domain_sectionChartSobolevRealization_sub_smul_eq_add
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {s' r' : ℝ} (hms' : m ≤ s')
     (hr' : 0 ≤ r') {z : ℂ}
@@ -232,11 +243,11 @@ omit [CompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpac
   [IsFiniteMeasure μ] [ContinuousFiberNorm V E] in
 variable (hψ hρψ hm) in
 include hψ hρψ in
-/-- **Continuity of the remainders.** Let `G z` be right parametrices of `P - z` on the Sobolev
-scale of `E`, with remainders `T z` gaining `r'` orders, bounded uniformly in `z ∈ Λ`. If the
-`G z`, followed by an inclusion into `H^ρ(M; E)` with `ρ ≤ m`, depend continuously on `z ∈ Λ`, then
-the remainders depend continuously on `z ∈ Λ` as operators into `H^{σ'}(M; E)` for every `σ' < r'`
-with `ρ - m ≤ σ'`. -/
+/-- *Continuity of the remainders.* Let $`G(z)` be right parametrices of $`P - z` on the Sobolev
+scale of {lean}`E`, with remainders $`T(z)` gaining {lean}`r'` orders, bounded uniformly in
+$`z \in \Lambda`. If the $`G(z)`, followed by an inclusion into $`H^\rho(M; E)` with $`\rho \le m`,
+depend continuously on $`z \in \Lambda`, then the remainders depend continuously on $`z \in \Lambda`
+as operators into $`H^{\sigma'}(M; E)` for every $`\sigma' < r'` with $`\rho - m \le \sigma'`. -/
 theorem continuousOn_sectionChartSobolevInclusion_comp_of_sub_smul_eq_add
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {s' r' ρ' σ' : ℝ} (hms' : m ≤ s')
     (hr' : 0 ≤ r') (hρs' : ρ' ≤ s') (hρm : ρ' ≤ m) (hσ' : ρ' - m ≤ σ') (hσr' : σ' < r')
@@ -277,22 +288,24 @@ theorem continuousOn_sectionChartSobolevInclusion_comp_of_sub_smul_eq_add
   abel
 
 include hpos in
-/-- **Negative powers from right parametrices on the Sobolev scale for large spectral
-parameters.** Let `G z : H⁰(M; E) → H^{s'}(M; E)` be right parametrices of `P - z` with remainders
-`T z : H⁰(M; E) → H^{r'}(M; E)`, for `z` in a set `Λ` containing the half-line `{-τ | τ > T₀}`,
-`T₀ ≥ 0`, the remainders bounded uniformly and the parametrices continuous in `z` as operators into
-some `H^ρ(M; E)`, `ρ ≤ m`. Then for `0 < σ < 1`, `s m < r'` and natural `K ≥ s`, the negative
-power `A^{-σ}` of the realization `A` of `P` is Balakrishnan's integral of the parametrices
-`G(-τ)` over `τ > T₀`, read in `L²(E, μ)`, plus the combination `∑_{k < K} c_k A^{-(k + 1)}` of
-integer powers with `c_k = (-1) ^ k T₀ ^ (k + 1 - σ) / (k + 1 - σ)`, up to an operator
-`L²(E, μ) → H^{s m}(M; E)`.
+/-- *Negative powers from right parametrices on the Sobolev scale for large spectral parameters.*
+Let $`G(z) : H^0(M; E) \to H^{s'}(M; E)` be right parametrices of $`P - z` with remainders
+$`T(z) : H^0(M; E) \to H^{r'}(M; E)`, for $`z` in a set {lean}`Λ` containing the half-line
+{lean}`{-τ | τ > T₀}`, $`T_0 \ge 0`, the remainders bounded uniformly and the parametrices
+continuous in $`z` as operators into some $`H^\rho(M; E)`, $`\rho \le m`. Then for
+$`0 < \sigma < 1`, $`s m < r'` and natural $`K \ge s`, the negative power $`A^{-\sigma}` of the
+realization $`A` of {lean}`P` is Balakrishnan's integral of the parametrices $`G(-\tau)` over
+$`\tau > T_0`, read in $`L^2(E, \mu)`, plus the combination $`\sum_{k < K} c_k A^{-(k + 1)}` of
+integer powers with $`c_k = (-1)^k T_0^{k + 1 - \sigma} / (k + 1 - \sigma)`, up to an operator
+$`L^2(E, \mu) \to H^{s m}(M; E)`.
 
 Such parametrices come from symbols that are elliptic with parameter only for large spectral
-parameters, as the weakly parametric resolvent parametrices of a positive elliptic operator of
-any order are. For `T₀ = 0` the integer powers drop out
-(`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`). This is
-the bundle form of
-`TauCeti.IsClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add`. -/
+parameters, as the weakly parametric resolvent parametrices of a positive elliptic operator of any
+order are. For $`T_0 = 0` the integer powers drop out
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`).
+This is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Power.Basic")}`TauCeti.IsClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add`.
+-/
 theorem IsSectionClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_sub_smul_eq_add
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hker : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -352,13 +365,13 @@ theorem IsSectionClassicalElliptic.exists_negPow_eq_integral_Ioi_add_sum_sub_of_
       _ ≤ _ := by gcongr; exact hT _ (hΛ τ hτ)
 
 include hpos in
-/-- **Negative powers from right parametrices on the Sobolev scale.** Let
-`G z : H⁰(M; E) → H^{s'}(M; E)` be right parametrices of `P - z` with remainders
-`T z : H⁰(M; E) → H^{r'}(M; E)`, for `z` in a set `Λ` containing the negative real axis, the
-remainders bounded uniformly and the parametrices continuous in `z` as operators into some
-`H^ρ(M; E)`, `ρ ≤ m`. Then for `0 < σ < 1` and `s m < r'`, the negative power `A^{-σ}` of the
-realization `A` of `P` is Balakrishnan's integral of the parametrices `G(-t)`, read in `L²(E, μ)`,
-up to an operator `L²(E, μ) → H^{s m}(M; E)`. -/
+/-- *Negative powers from right parametrices on the Sobolev scale.* Let
+$`G(z) : H^0(M; E) \to H^{s'}(M; E)` be right parametrices of $`P - z` with remainders
+$`T(z) : H^0(M; E) \to H^{r'}(M; E)`, for $`z` in a set {lean}`Λ` containing the negative real axis,
+the remainders bounded uniformly and the parametrices continuous in $`z` as operators into some
+$`H^\rho(M; E)`, $`\rho \le m`. Then for $`0 < \sigma < 1` and $`s m < r'`, the negative power
+$`A^{-\sigma}` of the realization $`A` of {lean}`P` is Balakrishnan's integral of the parametrices
+$`G(-t)`, read in $`L^2(E, \mu)`, up to an operator $`L^2(E, \mu) \to H^{s m}(M; E)`. -/
 theorem IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hker : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -393,15 +406,17 @@ theorem IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_
 
 include hA h hpos in
 variable (hμ hψ hρψ hm) in
-/-- **Balakrishnan's integrand of right parametrices is integrable.** Let `P : Γ(E) → Γ(E)` be a
-classical pseudodifferential operator of order `m ≥ 0` whose realization `A` in `L²(E, μ)` is
-self-adjoint, strictly positive and has compact resolvent. Let `G z : H⁰(M; E) → H^{s'}(M; E)`,
-`s' ≥ m`, be right parametrices of `P - z` with remainders `T z : H⁰(M; E) → H^{r'}(M; E)`,
-`r' > 0`, for `z` in a set `Λ` containing the negative real axis, the remainders bounded uniformly
-and the parametrices continuous in `z` as operators into some `H^ρ(M; E)`, `ρ ≤ m`. Then for
-`0 < σ < 1` the integrand `τ ↦ τ ^ (-σ) G(-τ)` of
-`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`, read in
-`L²(E, μ)`, is integrable on `(0, ∞)` in operator norm, like `τ ↦ τ ^ (-σ) (A + τ)⁻¹`. -/
+/-- *Balakrishnan's integrand of right parametrices is integrable.* Let
+$`P : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of order $`m \ge 0` whose
+realization $`A` in $`L^2(E, \mu)` is self-adjoint, strictly positive and has compact resolvent. Let
+$`G(z) : H^0(M; E) \to H^{s'}(M; E)`, $`s' \ge m`, be right parametrices of $`P - z` with remainders
+$`T(z) : H^0(M; E) \to H^{r'}(M; E)`, $`r' > 0`, for $`z` in a set {lean}`Λ` containing the negative
+real axis, the remainders bounded uniformly and the parametrices continuous in $`z` as operators
+into some $`H^\rho(M; E)`, $`\rho \le m`. Then for $`0 < \sigma < 1` the integrand
+$`\tau \mapsto \tau^{-\sigma} G(-\tau)` of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`, read in
+$`L^2(E, \mu)`, is integrable on $`(0, \infty)` in operator norm, like
+$`\tau \mapsto \tau^{-\sigma} (A + \tau)^{-1}`. -/
 theorem integrableOn_rpow_neg_smul_sectionChartSobolevToLpSection_comp_of_sub_smul_eq_add
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hker : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -452,10 +467,10 @@ theorem integrableOn_rpow_neg_smul_sectionChartSobolevToLpSection_comp_of_sub_sm
             (by gcongr; exact ContinuousLinearMap.opNorm_comp_le _ _)
       _ ≤ _ := by gcongr; exact hT _ (hΛ τ hτ)
 
-/-- **The integrand of Balakrishnan's integral in a weaker space.** If, read in `H^q(M; E)`,
-`q ≤ 0`, the operator `B : H⁰(M; E) → H^{s'}(M; E)` is `τ⁻¹ X` for some `τ > 0`, then
-`τ ^ (-σ) B`, read in `L²(E, μ)`, becomes `τ ^ (-σ - 1) X` once its source is identified with
-`H⁰(M; E)` and its target included in `H^q(M; E)`. -/
+/-- *The integrand of Balakrishnan's integral in a weaker space.* If, read in $`H^q(M; E)`,
+$`q \le 0`, the operator $`B : H^0(M; E) \to H^{s'}(M; E)` is $`\tau^{-1} X` for some $`\tau > 0`,
+then $`\tau^{-\sigma} B`, read in $`L^2(E, \mu)`, becomes $`\tau^{-\sigma - 1} X` once its source is
+identified with $`H^0(M; E)` and its target included in $`H^q(M; E)`. -/
 private theorem comp_rpow_smul_comp_eq {σ q s' τ : ℝ} (hq : q ≤ 0) (hs' : 0 ≤ s') (hτ : 0 < τ)
     {B : sectionChartSobolevSpace he ψ t ρ hρ b 0 →L[ℂ] sectionChartSobolevSpace he ψ t ρ hρ b s'}
     {X : sectionChartSobolevSpace he ψ t ρ hρ b 0 →L[ℂ] sectionChartSobolevSpace he ψ t ρ hρ b q}
@@ -479,15 +494,18 @@ private theorem comp_rpow_smul_comp_eq {σ q s' τ : ℝ} (hq : q ≤ 0) (hs' : 
   simp [← Complex.coe_smul, sectionChartSobolevToLpSection_apply,
     sectionChartSobolevInclusion_sectionChartSobolevInclusion_apply, hx, smul_smul, hστ]
 
-/-- **Comparing two descriptions of an operator on `L²(E, μ)`.** Let `N` be Balakrishnan's
-integral `(sin (π σ) / π) ∫₀^∞ τ ^ (-σ) B τ dτ` of operators `B τ : H⁰(M; E) → H^{s'}(M; E)` read
-in `L²(E, μ)`, with integrable integrand, minus an operator `S : L²(E, μ) → H^r(M; E)`. Suppose
-that in `H^q(M; E)`, `q ≤ 0`, each `B τ` is `τ⁻¹ X τ`, and that
-`(sin (π σ) / π) ∫₀^∞ τ ^ (-σ - 1) X τ dτ = K - K'` for operators `K : H⁰(M; E) → H^a(M; E)` and
-`K' : H⁰(M; E) → H^c(M; E)`, `0 ≤ a` and `r ≤ c`. Then `N` is `K` read in `L²(E, μ)` minus an
-operator `L²(E, μ) → H^r(M; E)`. Both sides are compared as operators `H⁰(M; E) → H^q(M; E)`,
-through the injective map `Y ↦ ι Y e₀` with `ι : L²(E, μ) ≃ H⁰(M; E) ⊆ H^q(M; E)`, which may be
-moved through the integral. -/
+/-- *Comparing two descriptions of an operator on $`L^2(E, \mu)`.* Let {lean}`N` be Balakrishnan's
+integral $`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty \tau^{-\sigma} B(\tau) \, d\tau` of operators
+$`B(\tau) : H^0(M; E) \to H^{s'}(M; E)` read in $`L^2(E, \mu)`, with integrable integrand, minus an
+operator $`S : L^2(E, \mu) \to H^r(M; E)`. Suppose that in $`H^q(M; E)`, $`q \le 0`, each $`B \tau`
+is $`\tau^{-1} X \tau`, and that
+$`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty \tau^{-\sigma - 1} X(\tau) \, d\tau = K - K'` for
+operators $`K : H^0(M; E) \to H^a(M; E)` and $`K' : H^0(M; E) \to H^c(M; E)`, $`0 \le a` and
+$`r \le c`. Then {lean}`N` is {lean}`K` read in $`L^2(E, \mu)` minus an operator
+$`L^2(E, \mu) \to H^r(M; E)`. Both sides are compared as operators $`H^0(M; E) \to H^q(M; E)`,
+through the injective map $`Y \mapsto \iota Y e_0` with
+$`\iota : L^2(E, \mu) \simeq H^0(M; E) \subseteq H^q(M; E)`, which may be moved through the
+integral. -/
 private theorem eq_sub_of_eq_integral_sub {σ q a c r s' : ℝ} (hq : q ≤ 0) (ha : 0 ≤ a)
     (hr : 0 ≤ r) (hrc : r ≤ c) (hs' : 0 ≤ s') {N : LpSection ℂ V E 2 μ →L[ℂ] LpSection ℂ V E 2 μ}
     {B : ℝ → sectionChartSobolevSpace he ψ t ρ hρ b 0 →L[ℂ]
@@ -560,25 +578,29 @@ private theorem eq_sub_of_eq_integral_sub {σ q a c r s' : ℝ} (hq : q ≤ 0) (
   abel
 
 include hpos in
-/-- **Negative powers from Balakrishnan integrals of right parametrices.** Let `P : Γ(E) → Γ(E)`
-be elliptic of order `m ≥ 0` with a strictly positive self-adjoint realization `A` in `L²(E, μ)`
-that has compact resolvent, and let `G z : H⁰(M; E) → H^{s'}(M; E)` be right parametrices of
-`P - z` as in `TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`,
-with remainders gaining `r'` orders, for `z` in a set `Λ` containing the negative real axis. Let
-`0 < σ < 1` and `s m < r'`. Suppose that read in `H^q(M; E)`, `q ≤ 0`, each `G(-τ)` is
-`τ⁻¹ X τ`, and that Balakrishnan's integral of the `X τ` is `K` up to an operator gaining
-`c ≥ s m` orders:
+/-- *Negative powers from Balakrishnan integrals of right parametrices.* Let
+$`P : \Gamma(E) \to \Gamma(E)` be elliptic of order $`m \ge 0` with a strictly positive self-adjoint
+realization $`A` in $`L^2(E, \mu)` that has compact resolvent, and let
+$`G(z) : H^0(M; E) \to H^{s'}(M; E)` be right parametrices of $`P - z` as in
+{name}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`, with
+remainders gaining {lean}`r'` orders, for $`z` in a set {lean}`Λ` containing the negative real axis.
+Let $`0 < \sigma < 1` and $`s m < r'`. Suppose that read in $`H^q(M; E)`, $`q \le 0`, each
+$`G(-\tau)` is $`\tau^{-1} X \tau`, and that Balakrishnan's integral of the $`X \tau` is {lean}`K`
+up to an operator gaining $`c \ge s m` orders:
 
-`(sin (π σ) / π) ∫₀^∞ τ ^ (-σ - 1) X τ dτ = K - K'`
+$`\frac{\sin(\pi \sigma)}{\pi} \int_0^\infty \tau^{-\sigma - 1} X(\tau) \, d\tau = K - K'`
 
-in `H^q(M; E)`, for operators `K : H⁰(M; E) → H^a(M; E)`, `a ≥ 0`, and `K' : H⁰(M; E) → H^c(M; E)`.
-Then `A^{-σ}` is `K` read in `L²(E, μ)` up to an operator `L²(E, μ) → H^{s m}(M; E)`.
+in $`H^q(M; E)`, for operators $`K : H^0(M; E) \to H^a(M; E)`, $`a \ge 0`, and
+$`K' : H^0(M; E) \to H^c(M; E)`. Then $`A^{-\sigma}` is {lean}`K` read in $`L^2(E, \mu)` up to an
+operator $`L^2(E, \mu) \to H^{s m}(M; E)`.
 
-The intended application takes `X τ` to be the chart quantization of the truncated parametrices of
-the chart symbols at the reciprocal parameter `-τ⁻¹`, and `K` the chart quantization of classical
-symbols of order `-m σ`; neither the identity `hGX` nor the classicality of `K` is established here
-for these parametrices. Once they are, this describes `A^{-σ}` as in
-`TauCeti.IsSectionClassicalElliptic.exists_mem_sectionClassicalPseudodifferentialOperators_negPow_of_eq_quantization_sub`. -/
+The intended application takes $`X \tau` to be the chart quantization of the truncated parametrices
+of the chart symbols at the reciprocal parameter $`-\tau^{-1}`, and {lean}`K` the chart quantization
+of classical symbols of order $`-m \sigma`; neither the identity {lean}`hGX` nor the classicality of
+{lean}`K` is established here for these parametrices. Once they are, this describes $`A^{-\sigma}`
+as in
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.ClassicalOperator")}`TauCeti.IsSectionClassicalElliptic.exists_mem_sectionClassicalPseudodifferentialOperators_negPow_of_eq_quantization_sub`.
+-/
 theorem IsSectionClassicalElliptic.exists_negPow_eq_sub_of_integral_eq_sub
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hker : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P

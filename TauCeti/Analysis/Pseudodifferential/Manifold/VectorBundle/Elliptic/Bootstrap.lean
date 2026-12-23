@@ -10,79 +10,86 @@ public import TauCeti.Geometry.Manifold.VectorBundle.ContinuousMultilinearMap
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Semilinear
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.CriticalEmbedding.Smooth
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.HomMultiplication.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regularity bootstrap for semilinear elliptic equations between bundles
 
-Let `M` be a compact manifold of dimension `n`, `E`, `F` smooth complex vector bundles over `M`
-with finite bundle atlases `A` and `B`, and `P : Γ(E) → Γ(F)` an elliptic classical
-pseudodifferential operator of positive natural order `m`. This file studies Sobolev solutions
-`f ∈ W^{k,p}(E)`, `k = l + m`, `1 < p < ∞`, of the semilinear equation
+Let $`M` be a compact manifold of dimension $`n`, $`E`, $`F` smooth complex vector bundles over $`M`
+with finite bundle atlases $`A` and $`B`, and $`P : \Gamma(E) \to \Gamma(F)` an elliptic classical
+pseudodifferential operator of positive natural order $`m`. This file studies Sobolev solutions
+$`f \in W^{k,p}(E)`, $`k = l + m`, $`1 < p < \infty`, of the semilinear equation
 
-`P f = Q(f, …, f)`,
+$`P f = Q(f, \ldots, f)`,
 
-where `Q` is a smooth fibrewise multilinear map `E_x × ⋯ × E_x → F_x`, for instance a smooth
-fibrewise bilinear map. The equation is read through the extension
-`P_k : W^{k,p}(E) → W^{l,p}(F)` of `P` (`TauCeti.sectionWkpExtension`): the image of `f` is
-represented by the section `x ↦ Q x (f x, …, f x)`.
+where $`Q` is a smooth fibrewise multilinear map $`E_x \times \cdots \times E_x \to F_x`, for
+instance a smooth fibrewise bilinear map. The equation is read through the extension
+$`P_k : W^{k,p}(E) \to W^{l,p}(F)` of $`P` ({name}`TauCeti.sectionWkpExtension`): the image of $`f`
+is represented by the section $`x \mapsto Q(x)(f(x), \ldots, f(x))`.
 
-**Above the critical order such solutions are smooth.** If `(l + 1) p > n`, then `f` lies in
-`W^{k+d,p}(E)` for every `d`, and its extension of order `k + d` solves the same equation
-(`exists_lowerOrdersL_eq_of_sectionWkpExtension_represents_multilinear_apply`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`), so `f` is the class of a smooth section of `E`
-(`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply`, in the same
-namespace). For a first-order operator, `m = 1` and `l = 0`, the condition is `p > n`: on a
-compact four-manifold a `W^{1,6}` solution of `D f = Q(f, f)` is smooth.
+*Above the critical order such solutions are smooth.* If $`(l + 1) p > n`, then $`f` lies in
+$`W^{k+d,p}(E)` for every $`d`, and its extension of order $`k + d` solves the same equation
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_lowerOrdersL_eq_of_sectionWkpExtension_represents_multilinear_apply)}`exists_lowerOrdersL_eq_of_sectionWkpExtension_represents_multilinear_apply`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), so $`f` is the class of a smooth
+section of $`E`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply)}`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply`,
+in the same namespace). For a first-order operator, $`m = 1` and $`l = 0`, the condition is
+$`p > n`: on a compact four-manifold a $`W^{1,6}` solution of $`D f = Q(f, f)` is smooth.
 
-**Below the critical order, one gain in integrability may suffice.** If `P` has order `k ≥ 1` and
-`f ∈ W^{k,q}(E)` with `q` too small for the bootstrap, the Sobolev embedding and Hölder's
-inequality still place `Q(f, …, f)` in `Lʳ(F)` for `1/r = |ι| (1/q - k/n)`, and elliptic
-regularity in the exponent places `f` in `W^{k,r}(E)`
-(`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply`). When `q ≤ r` and
-`r > n` the bootstrap then applies at the exponent `r`, so `f` is smooth
-(`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply_of_inv_add`,
-in the namespace `TauCeti.IsSectionClassicalElliptic`). The model case is a first-order elliptic
-`D` and a smooth fibrewise bilinear `Q` on a compact four-manifold: a `W^{1,3}` solution of
-`D f = Q(f, f)` is smooth, through `f ∈ L^{12}(E)`, `Q(f, f) ∈ L⁶(F)` and `f ∈ W^{1,6}(E)`
-(`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_bilinear`, in the same
-namespace).
+*Below the critical order, one gain in integrability may suffice.* If $`P` has order $`k \ge 1` and
+$`f \in W^{k,q}(E)` with $`q` too small for the bootstrap, the Sobolev embedding and Hölder's
+inequality still place $`Q(f, \ldots, f)` in $`L^r(F)` for $`1/r = |\iota| (1/q - k/n)`, and
+elliptic regularity in the exponent places $`f` in $`W^{k,r}(E)`
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply)}`exists_ofExponentLEL_eq_of_sectionWkpExtension_represents_multilinear_apply`).
+When $`q \le r` and $`r > n` the bootstrap then applies at the exponent $`r`, so $`f` is smooth
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply_of_inv_add)}`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply_of_inv_add`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). The model case is a first-order
+elliptic $`D` and a smooth fibrewise bilinear $`Q` on a compact four-manifold: a $`W^{1,3}` solution
+of $`D f = Q(f, f)` is smooth, through $`f \in L^{12}(E)`, $`Q(f, f) \in L^6(F)` and
+$`f \in W^{1,6}(E)`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_bilinear)}`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_bilinear`,
+in the same namespace).
 
 ## The argument
 
-The bootstrap gains one derivative at a time. Suppose `f` lies in `W^{k+d,p}(E)`. Since `m ≥ 1`,
-it lies in `W^{l+d+1,p}(E)`, and `(l + d + 1) p > n`. By the algebra property of `W^{l+d+1,p}`
-above the critical order, read in the charts of `B`
-(`exists_represents_contMDiffSection_apply_of_finrank_lt_mul_of_contMDiffVectorBundle`, in the
-namespace `TauCeti.SobolevSection`), the right side `Q(f, …, f)` lies in `W^{l+d+1,p}(F)`. The
-extension of `P` of order `k + d` solves the same equation, since the extensions commute with
-forgetting derivatives (`TauCeti.lowerOrdersL_sectionWkpExtension_apply`,
-`TauCeti.sectionWkpExtension_lowerOrdersL_apply`). Elliptic regularity on the `W^{k,p}` scale
-(`exists_lowerOrderL_eq_of_sectionWkpExtension_eq_lowerOrderL`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`) then places `f` in `W^{k+d+1,p}(E)`. Finally the elements
-of `W^{k,p}(E)` that lift to every higher order are the smooth sections
-(`TauCeti.SobolevSection.exists_eq_ofContMDiffSection_of_forall_exists_chartValueL_ae_eq`).
+The bootstrap gains one derivative at a time. Suppose $`f` lies in $`W^{k+d,p}(E)`. Since
+$`m \ge 1`, it lies in $`W^{l+d+1,p}(E)`, and $`(l + d + 1) p > n`. By the algebra property of
+$`W^{l+d+1,p}` above the critical order, read in the charts of $`B`
+({name (full := TauCeti.SobolevSection.exists_represents_contMDiffSection_apply_of_finrank_lt_mul_of_contMDiffVectorBundle)}`exists_represents_contMDiffSection_apply_of_finrank_lt_mul_of_contMDiffVectorBundle`,
+in the namespace {name}`TauCeti.SobolevSection`), the right side $`Q(f, \ldots, f)` lies in
+$`W^{l+d+1,p}(F)`. The extension of $`P` of order $`k + d` solves the same equation, since the
+extensions commute with forgetting derivatives
+({name}`TauCeti.lowerOrdersL_sectionWkpExtension_apply`,
+{name}`TauCeti.sectionWkpExtension_lowerOrdersL_apply`). Elliptic regularity on the $`W^{k,p}` scale
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_lowerOrderL_eq_of_sectionWkpExtension_eq_lowerOrderL)}`exists_lowerOrderL_eq_of_sectionWkpExtension_eq_lowerOrderL`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`) then places $`f` in $`W^{k+d+1,p}(E)`.
+Finally the elements of $`W^{k,p}(E)` that lift to every higher order are the smooth sections
+({name}`TauCeti.SobolevSection.exists_eq_ofContMDiffSection_of_forall_exists_chartValueL_ae_eq`).
 
 ## Main results
 
-* `exists_lowerOrdersL_eq_of_sectionWkpExtension_represents_multilinear_apply`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: a `W^{l+m,p}` solution of `P f = Q(f, …, f)` with
-  `(l + 1) p > n` lies in `W^{l+m+d,p}` for every `d`.
-* `exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply`, in the
-  namespace `TauCeti.IsSectionClassicalElliptic`: such a solution is smooth.
-* `exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply_of_inv_add`,
-  in the namespace `TauCeti.IsSectionClassicalElliptic`: a `W^{k,q}` solution with
-  `1/r = |ι| (1/q - k/n)`, `q ≤ r < ∞` and `n < r` is smooth.
-* `exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_bilinear`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: on a compact four-manifold, a `W^{1,3}` solution of
-  `D f = Q(f, f)` for a first-order elliptic `D` and a smooth fibrewise bilinear `Q` is smooth.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_lowerOrdersL_eq_of_sectionWkpExtension_represents_multilinear_apply)}`exists_lowerOrdersL_eq_of_sectionWkpExtension_represents_multilinear_apply`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: a $`W^{l+m,p}` solution of
+  $`P f = Q(f, \ldots, f)` with $`(l + 1) p > n` lies in $`W^{l+m+d,p}` for every $`d`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply)}`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: such a solution is smooth.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply_of_inv_add)}`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply_of_inv_add`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: a $`W^{k,q}` solution with
+  $`1/r = |\iota| (1/q - k/n)`, $`q \le r < \infty` and $`n < r` is smooth.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_bilinear)}`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_bilinear`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: on a compact four-manifold, a
+  $`W^{1,3}` solution of $`D f = Q(f, f)` for a first-order elliptic $`D` and a smooth fibrewise
+  bilinear $`Q` is smooth.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II,
   (5.1)–(5.8) (the parametrix bootstrap of regularity for nonlinear elliptic equations).
-* R. A. Adams and J. J. F. Fournier, *Sobolev Spaces*, 2nd ed., Academic Press (2003),
-  Theorem 4.12 (the Sobolev embedding) and Theorem 4.39 (the algebra property of `W^{k,p}` for
-  `k p > n`).
+* R. A. Adams and J. J. F. Fournier, _Sobolev Spaces_, 2nd ed., Academic Press (2003),
+  Theorem 4.12 (the Sobolev embedding) and Theorem 4.39 (the algebra property of $`W^{k,p}` for
+  $`k p > n`).
 -/
 
 public section
@@ -115,15 +122,16 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {ι : Type*} [Fintype ι]
 
 open SobolevSection in
-/-- **Sobolev solutions of semilinear elliptic equations lie in every `W^{k,p}`.** On a compact
-manifold of dimension `n`, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential
-operator of positive natural order `m`, let `Q` be a smooth fibrewise multilinear map
-`E_x × ⋯ × E_x → F_x`, and let `1 < p < ∞` and `l + m = k` with `(l + 1) p > n`. If
-`f ∈ W^{k,p}(E)`, represented by a section `s`, solves `P f = Q(f, …, f)`, that is, the extension
-`P_k f ∈ W^{l,p}(F)` of `P` (`TauCeti.sectionWkpExtension`) is represented by
-`x ↦ Q x (s x, …, s x)`, then for every `d` it lies in `W^{k+d,p}(E)`: it is some
-`f' ∈ W^{k+d,p}(E)` with its `d` highest derivatives forgotten, and `P_{k+d} f' ∈ W^{l+d,p}(F)` is
-represented by the same section. -/
+/-- *Sobolev solutions of semilinear elliptic equations lie in every $`W^{k,p}`.* On a compact
+manifold of dimension {lean}`n`, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of positive natural order {lean}`m`, let {lean}`Q` be a smooth fibrewise
+multilinear map $`E_x \times \cdots \times E_x \to F_x`, and let $`1 < p < \infty` and $`l + m = k`
+with $`(l + 1) p > n`. If $`f \in W^{k,p}(E)`, represented by a section {lean}`s`, solves
+$`P f = Q(f, \ldots, f)`, that is, the extension $`P_k f \in W^{l,p}(F)` of {lean}`P`
+({name}`TauCeti.sectionWkpExtension`) is represented by {lean}`fun x ↦ Q x fun _ ↦ s x`, then for
+every {lean}`d` it lies in $`W^{k+d,p}(E)`: it is some $`f' \in W^{k+d,p}(E)` with its {lean}`d`
+highest derivatives forgotten, and $`P_{k+d} f' \in W^{l+d,p}(F)` is represented by the same
+section. -/
 theorem exists_lowerOrdersL_eq_of_sectionWkpExtension_represents_multilinear_apply {m : ℕ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) (hm : 0 < m) (hp : 1 < p) (hp_top : p ≠ ⊤)
@@ -178,14 +186,15 @@ theorem exists_lowerOrdersL_eq_of_sectionWkpExtension_represents_multilinear_app
   obtain ⟨v, hv⟩ := hstep d
   exact ⟨v, hsol d v hv⟩
 
-/-- **Sobolev solutions of semilinear elliptic equations are smooth.** On a compact manifold of
-dimension `n`, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-positive natural order `m`, let `Q` be a smooth fibrewise multilinear map
-`E_x × ⋯ × E_x → F_x`, and let `1 < p < ∞` and `l + m = k` with `(l + 1) p > n`. If
-`f ∈ W^{k,p}(E)`, represented by a section `s`, solves `P f = Q(f, …, f)`, that is, the extension
-`P_k f ∈ W^{l,p}(F)` of `P` (`TauCeti.sectionWkpExtension`) is represented by
-`x ↦ Q x (s x, …, s x)`, then `f` is the Sobolev class of a smooth section of `E`. For instance,
-for a first-order elliptic `D`, a `W^{1,p}` solution of `D f = Q(f, f)` with `p > n` is smooth. -/
+/-- *Sobolev solutions of semilinear elliptic equations are smooth.* On a compact manifold of
+dimension {lean}`n`, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential
+operator of positive natural order {lean}`m`, let {lean}`Q` be a smooth fibrewise multilinear map
+$`E_x \times \cdots \times E_x \to F_x`, and let $`1 < p < \infty` and $`l + m = k` with
+$`(l + 1) p > n`. If $`f \in W^{k,p}(E)`, represented by a section {lean}`s`, solves
+$`P f = Q(f, \ldots, f)`, that is, the extension $`P_k f \in W^{l,p}(F)` of {lean}`P`
+({name}`TauCeti.sectionWkpExtension`) is represented by {lean}`fun x ↦ Q x fun _ ↦ s x`, then
+{lean}`f` is the Sobolev class of a smooth section of {lean}`E`. For instance, for a first-order
+elliptic $`D`, a $`W^{1,p}` solution of $`D f = Q(f, f)` with $`p > n` is smooth. -/
 theorem exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply {m : ℕ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) (hm : 0 < m) (hp : 1 < p) (hp_top : p ≠ ⊤)
@@ -204,17 +213,19 @@ theorem exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multiline
       exact ⟨f', fun i ↦ by rw [← hf', SectionChartData.chartValueL_lowerOrdersL]⟩
 
 open SobolevSection in
-/-- **Sobolev solutions of semilinear elliptic equations are smooth after one gain in
-integrability.** On a compact manifold of dimension `n`, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of positive natural order `k` and `Q` a smooth fibrewise
-multilinear map `E_x × ⋯ × E_x → F_x` with `|ι|` arguments. Let `1/q⋆ + k/n = 1/q` with `1 < q`,
-and `|ι|/q⋆ = 1/r` with `q ≤ r < ∞` and `n < r` (so `q⋆ < ∞`). If `f ∈ W^{k,q}(E)`, represented
-by a section `s`, solves `P f = Q(f, …, f)`, that is, the extension `P_k f ∈ L^q(F)` of `P`
-(`TauCeti.sectionWkpExtension`) is represented by `x ↦ Q x (s x, …, s x)`, then `f` is the Sobolev
-class of a smooth section of `E`. Here `f` need not satisfy the critical-order condition `q > n`
-of `exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply`: the
-equation first places `f` in `W^{k,r}(E)`. No condition relates the charts of `A` to the
-trivializations of `F`. -/
+/-- *Sobolev solutions of semilinear elliptic equations are smooth after one gain in integrability.*
+On a compact manifold of dimension {lean}`n`, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic
+classical pseudodifferential operator of positive natural order {lean}`k` and {lean}`Q` a smooth
+fibrewise multilinear map $`E_x \times \cdots \times E_x \to F_x` with $`|\iota|` arguments. Let
+$`1/q^\star + k/n = 1/q` with $`1 < q`, and $`|\iota|/q^\star = 1/r` with $`q \le r < \infty` and
+$`n < r` (so $`q^\star < \infty`). If $`f \in W^{k,q}(E)`, represented by a section {lean}`s`,
+solves $`P f = Q(f, \ldots, f)`, that is, the extension $`P_k f \in L^q(F)` of {lean}`P`
+({name}`TauCeti.sectionWkpExtension`) is represented by {lean}`fun x ↦ Q x fun _ ↦ s x`, then
+{lean}`f` is the Sobolev class of a smooth section of {lean}`E`. Here {lean}`f` need not satisfy the
+critical-order condition $`q > n` of
+{name}`exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply`: the
+equation first places {lean}`f` in $`W^{k,r}(E)`. No condition relates the charts of {lean}`A` to
+the trivializations of {lean}`F`. -/
 theorem exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_multilinear_apply_of_inv_add
     {k : ℕ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators k)
@@ -275,14 +286,15 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpace 4) M]
   (B : FiniteBundleAtlas (CoordinateSpace 4) M W F)
   {D : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace 4); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace 4); W, F⟯}
 
-/-- **`W^{1,3}` solutions of a quadratic elliptic equation in dimension four are smooth.** On a
-compact four-manifold, let `D : Γ(E) → Γ(F)` be a first-order elliptic classical
-pseudodifferential operator, such as an elliptic first-order differential operator, and `Q` a
-smooth fibrewise bilinear map `E_x × E_x → F_x`. If `f ∈ W^{1,3}(E)`, represented by a section
-`s`, solves `D f = Q(f, f)`, that is, the extension `D_1 f ∈ L³(F)` of `D` is represented by
-`x ↦ Q x (s x, s x)`, then `f` is the Sobolev class of a smooth section of `E`. The exponents are
-`f ∈ L^{12}(E)` by the Sobolev embedding (`1/12 = 1/3 - 1/4`), `Q(f, f) ∈ L⁶(F)` by Hölder's
-inequality (`1/6 = 1/12 + 1/12`), hence `f ∈ W^{1,6}(E)`, and `6` exceeds the dimension. -/
+/-- *$`W^{1,3}` solutions of a quadratic elliptic equation in dimension four are smooth.* On a
+compact four-manifold, let $`D : \Gamma(E) \to \Gamma(F)` be a first-order elliptic classical
+pseudodifferential operator, such as an elliptic first-order differential operator, and {lean}`Q` a
+smooth fibrewise bilinear map $`E_x \times E_x \to F_x`. If $`f \in W^{1,3}(E)`, represented by a
+section {lean}`s`, solves $`D f = Q(f, f)`, that is, the extension $`D_1 f \in L^3(F)` of {lean}`D`
+is represented by {lean}`fun x ↦ Q x fun _ ↦ s x`, then {lean}`f` is the Sobolev class of a smooth
+section of {lean}`E`. The exponents are $`f \in L^{12}(E)` by the Sobolev embedding
+($`1/12 = 1/3 - 1/4`), $`Q(f, f) \in L^6(F)` by Hölder's inequality ($`1/6 = 1/12 + 1/12`), hence
+$`f \in W^{1,6}(E)`, and $`6` exceeds the dimension. -/
 theorem exists_eq_ofContMDiffSection_of_sectionWkpExtension_represents_bilinear
     (hD : D ∈ sectionClassicalPseudodifferentialOperators 1)
     (hDe : IsSectionClassicalElliptic 1 D)

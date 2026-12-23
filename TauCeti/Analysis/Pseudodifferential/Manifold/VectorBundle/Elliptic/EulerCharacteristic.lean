@@ -10,109 +10,125 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HermitianSum
 import TauCeti.Algebra.Exact.Basic
 import TauCeti.LinearAlgebra.Dimension.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of elliptic complexes of length two and three
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E₀`, `E₁`, `E₂` smooth complex vector bundles over `M` with smooth Hermitian metrics.
-Consider a complex of classical pseudodifferential operators of a common order `m > 0`
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E_0`, $`E_1`, $`E_2` smooth complex vector bundles over $`M` with
+smooth Hermitian metrics. Consider a complex of classical pseudodifferential operators of a common
+order $`m > 0`
 
-`0 → Γ(E₀) --d₀--> Γ(E₁) --d₁--> Γ(E₂) → 0`, `d₁ ∘ d₀ = 0`,
+$`0 \to \Gamma(E_0) --d_0-\to \Gamma(E_1) --d_1-\to \Gamma(E_2) \to 0`, $`d_1 \circ d_0 = 0`,
 
-with formal adjoints `d₀'`, `d₁'` for `μ` and the metrics, and with smooth cohomology
+with formal adjoints $`d_0'`, $`d_1'` for $`\mu` and the metrics, and with smooth cohomology
 
-`H⁰ = ker d₀`, `H¹ = ker d₁ ⧸ range d₀`, `H² = Γ(E₂) ⧸ range d₁`.
+$`H^0 = \ker d_0`, $`H^1 = \ker d_1 / \operatorname{range} d_0`,
+$`H^2 = \Gamma(E_2) / \operatorname{range} d_1`.
 
 Examples are the de Rham and Dolbeault complexes of a surface and the deformation complex
-`Ω⁰ → Ω¹ → Ω²₊` of anti-self-dual connections on a four-manifold.
+$`\Omega^0 \to \Omega^1 \to \Omega^2_+` of anti-self-dual connections on a four-manifold.
 
-Its **folded operator** (Atiyah–Singer I, §7) goes from the bundle of even degree to the bundle of
+Its *folded operator* (Atiyah–Singer I, §7) goes from the bundle of even degree to the bundle of
 odd degree,
 
-`D = d₀ + d₁' : Γ(E₀ ⊕ E₂) → Γ(E₁)`, `D (u₀, u₂) = d₀ u₀ + d₁' u₂`,
+$`D = d_0 + d_1' : \Gamma(E_0 \oplus E_2) \to \Gamma(E_1)`, $`D (u_0, u_2) = d_0 u_0 + d_1' u_2`,
 
-where `E₀ ⊕ E₂` is the direct sum with the orthogonal sum of the metrics
-(`TauCeti.HermitianSum`). This file proves that
+where $`E_0 \oplus E_2` is the direct sum with the orthogonal sum of the metrics
+({name}`TauCeti.HermitianSum`). This file proves that
 
-* `D` is elliptic exactly when the symbol sequence
-  `0 → E₀ₓ → E₁ₓ → E₂ₓ → 0` of the complex is exact at every nonzero covector
-  (`TauCeti.isSectionClassicalElliptic_comp_fstLinearMap_add_comp_sndLinearMap_iff`);
-* when `D` is elliptic (equivalently, the symbol sequence is exact), for every real `s` the index
-  of `D : H^s(M; E₀ ⊕ E₂) → H^{s - m}(M; E₁)` is the Euler characteristic
-  `dim H⁰ - dim H¹ + dim H²` of the complex
-  (`index_sectionChartSobolevExtension_comp_fstLinearMap_add_comp_sndLinearMap`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`).
+* $`D` is elliptic exactly when the symbol sequence
+  $`0 \to E_{0x} \to E_{1x} \to E_{2x} \to 0` of the complex is exact at every nonzero covector
+  ({forward}`TauCeti.isSectionClassicalElliptic_comp_fstLinearMap_add_comp_sndLinearMap_iff`);
+* when $`D` is elliptic (equivalently, the symbol sequence is exact), for every real $`s` the index
+  of $`D : H^s(M; E_0 \oplus E_2) \to H^{s - m}(M; E_1)` is the Euler characteristic
+  $`\dim H^0 - \dim H^1 + \dim H^2` of the complex
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_fstLinearMap_add_comp_sndLinearMap)}`index_sectionChartSobolevExtension_comp_fstLinearMap_add_comp_sndLinearMap`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
 ## The argument
 
 The complex folds into the two-periodic complex
 
-`Γ(E₀ ⊕ E₂) --P--> Γ(E₁) --Q--> Γ(E₀ ⊕ E₂)`, `P (u₀, u₂) = d₀ u₀`, `Q v = (0, d₁ v)`,
+$`\Gamma(E_0 \oplus E_2) --P-\to \Gamma(E_1) --Q-\to \Gamma(E_0 \oplus E_2)`,
+$`P (u_0, u_2) = d_0 u_0`, $`Q v = (0, d_1 v)`,
 
 whose differentials compose to zero both ways. For the orthogonal sum of the metrics the formal
-adjoints of `P` and `Q` are `P' v = (d₀' v, 0)` and `Q' (u₀, u₂) = d₁' u₂`
-(`TauCeti.HermitianSum.integral_inner_comp_fstLinearMap`,
-`TauCeti.HermitianSum.integral_inner_inrLinearMap_comp`), so `D = P + Q'` is the folded operator
-of the two-periodic complex. The projections and inclusions of the direct sum are those of
-`E₀ ×ᵇ E₂`, of order `0`, with principal symbols the projections and inclusions of the fibres
-(`TauCeti.HermitianSum.sectionClassicalPrincipalSymbol_fstLinearMap` and its analogues); so the
-symbol sequences of the two-periodic complex are `(0, σ(d₁)) : E₁ₓ → E₀ₓ ⊕ E₂ₓ` and
-`σ(d₀) ∘ pr₁ : E₀ₓ ⊕ E₂ₓ → E₁ₓ`. They are exact at `E₀ₓ ⊕ E₂ₓ` exactly when `σ(d₀)` is
-injective and `σ(d₁)` surjective (`LinearMap.exact_inr_comp_comp_fst_iff`), and at `E₁ₓ` exactly
-when the symbol sequence of the original complex is exact there. The two-periodic theorem
-(`TauCeti.isSectionClassicalElliptic_add_iff_exact`) gives the first statement.
+adjoints of $`P` and $`Q` are $`P' v = (d_0' v, 0)` and $`Q' (u_0, u_2) = d_1' u_2`
+({name}`TauCeti.HermitianSum.integral_inner_comp_fstLinearMap`,
+{name}`TauCeti.HermitianSum.integral_inner_inrLinearMap_comp`), so $`D = P + Q'` is the folded
+operator of the two-periodic complex. The projections and inclusions of the direct sum are those of
+$`E_0 \times^{\mathrm{b}} E_2`, of order $`0`, with principal symbols the projections and inclusions
+of the fibres ({name}`TauCeti.HermitianSum.sectionClassicalPrincipalSymbol_fstLinearMap` and its
+analogues); so the symbol sequences of the two-periodic complex are
+$`(0, \sigma(d_1)) : E_{1x} \to E_{0x} \oplus E_{2x}` and
+$`\sigma(d_0) \circ pr_1 : E_{0x} \oplus E_{2x} \to E_{1x}`. They are exact at
+$`E_{0x} \oplus E_{2x}` exactly when $`\sigma(d_0)` is injective and $`\sigma(d_1)` surjective
+({name}`LinearMap.exact_inr_comp_comp_fst_iff`), and at $`E_{1x}` exactly when the symbol sequence
+of the original complex is exact there. The two-periodic theorem
+({name}`TauCeti.isSectionClassicalElliptic_add_iff_exact`) gives the first statement.
 
-The cohomology of the folded complex is `ker P ⧸ range Q ≃ ker d₀ × (Γ(E₂) ⧸ range d₁)` at the even
-place and `ker Q ⧸ range P = ker d₁ ⧸ range d₀` at the odd place, so the index of `D`, which is the
-Euler characteristic `dim (ker P ⧸ range Q) - dim (ker Q ⧸ range P)` of the folded complex
-(`index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`),
-is `dim H⁰ + dim H² - dim H¹`. All three spaces are finite dimensional, being cohomology groups
-of an elliptic complex.
+The cohomology of the folded complex is
+$`\ker P / \operatorname{range} Q \simeq \ker d_0 \times (\Gamma(E_2) / \operatorname{range} d_1)`
+at the even place and $`\ker Q / \operatorname{range} P = \ker d_1 / \operatorname{range} d_0` at
+the odd place, so the index of $`D`, which is the Euler characteristic
+$`\dim (\ker P / \operatorname{range} Q) - \dim (\ker Q / \operatorname{range} P)` of the folded
+complex
+({name (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient)}`index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), is $`\dim H^0 + \dim H^2 - \dim H^1`.
+All three spaces are finite dimensional, being cohomology groups of an elliptic complex.
 
 ## Complexes of length three
 
-The same holds for a complex `0 → Γ(E₀) --d₀--> Γ(E₁) --d₁--> Γ(E₂) --d₂--> Γ(E₃) → 0` of length
-three, such as the de Rham complex of a three-manifold, with two bundles of each parity. Its folded
-operator is
+The same holds for a complex
+$`0 \to \Gamma(E_0) --d_0-\to \Gamma(E_1) --d_1-\to \Gamma(E_2) --d_2-\to \Gamma(E_3) \to 0` of
+length three, such as the de Rham complex of a three-manifold, with two bundles of each parity. Its
+folded operator is
 
-`D : Γ(E₀ ⊕ E₂) → Γ(E₁ ⊕ E₃)`, `D (u₀, u₂) = (d₀ u₀ + d₁' u₂, d₂ u₂)`,
+$`D : \Gamma(E_0 \oplus E_2) \to \Gamma(E_1 \oplus E_3)`,
+$`D (u_0, u_2) = (d_0 u_0 + d_1' u_2, d_2 u_2)`,
 
-that is `P + Q'` for the two-periodic complex `Γ(E₀ ⊕ E₂) --P--> Γ(E₁ ⊕ E₃) --Q--> Γ(E₀ ⊕ E₂)`
-with `P = d₀ × d₂` and `Q (v₁, v₃) = (0, d₁ v₁)`. Its formal adjoints are computed componentwise
-(`TauCeti.HermitianSum.integral_inner_comp_sndLinearMap`,
-`TauCeti.HermitianSum.integral_inner_inlLinearMap_comp` and the two above). The symbol sequences of
-the two-periodic complex are exact at `E₀ₓ ⊕ E₂ₓ` exactly when `σ(d₀)` is injective and the symbol
-sequence of the complex is exact at `E₂ₓ` (`LinearMap.exact_inr_comp_comp_fst_prodMap_iff`), and
-at `E₁ₓ ⊕ E₃ₓ` exactly when it is exact at `E₁ₓ` and `σ(d₂)` is surjective
-(`LinearMap.exact_prodMap_inr_comp_comp_fst_iff`). The cohomology of the folded complex is
-`ker d₀ × (ker d₂ ⧸ range d₁)` at the even place and
-`(ker d₁ ⧸ range d₀) × (Γ(E₃) ⧸ range d₂)` at the odd place. Hence
+that is $`P + Q'` for the two-periodic complex
+$`\Gamma(E_0 \oplus E_2) --P-\to \Gamma(E_1 \oplus E_3) --Q-\to \Gamma(E_0 \oplus E_2)` with
+$`P = d_0 \times d_2` and $`Q (v_1, v_3) = (0, d_1 v_1)`. Its formal adjoints are computed
+componentwise ({name}`TauCeti.HermitianSum.integral_inner_comp_sndLinearMap`,
+{name}`TauCeti.HermitianSum.integral_inner_inlLinearMap_comp` and the two above). The symbol
+sequences of the two-periodic complex are exact at $`E_{0x} \oplus E_{2x}` exactly when
+$`\sigma(d_0)` is injective and the symbol sequence of the complex is exact at $`E_{2x}`
+({name}`LinearMap.exact_inr_comp_comp_fst_prodMap_iff`), and at $`E_{1x} \oplus E_{3x}` exactly when
+it is exact at $`E_{1x}` and $`\sigma(d_2)` is surjective
+({name}`LinearMap.exact_prodMap_inr_comp_comp_fst_iff`). The cohomology of the folded complex is
+$`\ker d_0 \times (\ker d_2 / \operatorname{range} d_1)` at the even place and
+$`(\ker d_1 / \operatorname{range} d_0) \times (\Gamma(E_3) / \operatorname{range} d_2)` at the odd
+place. Hence
 
-* `D` is elliptic exactly when the symbol sequence `0 → E₀ₓ → E₁ₓ → E₂ₓ → E₃ₓ → 0` is exact at
-  every nonzero covector
-  (`TauCeti.isSectionClassicalElliptic_inlLinearMap_comp_add_inrLinearMap_comp_iff`);
-* when `D` is elliptic, for every real `s` the index of
-  `D : H^s(M; E₀ ⊕ E₂) → H^{s - m}(M; E₁ ⊕ E₃)` is the Euler characteristic
-  `dim H⁰ - dim H¹ + dim H² - dim H³` of the complex
-  (`index_sectionChartSobolevExtension_inlLinearMap_comp_add_inrLinearMap_comp`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`).
+* $`D` is elliptic exactly when the symbol sequence
+  $`0 \to E_{0x} \to E_{1x} \to E_{2x} \to E_{3x} \to 0` is exact at every nonzero covector
+  ({forward}`TauCeti.isSectionClassicalElliptic_inlLinearMap_comp_add_inrLinearMap_comp_iff`);
+* when $`D` is elliptic, for every real $`s` the index of
+  $`D : H^s(M; E_0 \oplus E_2) \to H^{s - m}(M; E_1 \oplus E_3)` is the Euler characteristic
+  $`\dim H^0 - \dim H^1 + \dim H^2 - \dim H^3` of the complex
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_inlLinearMap_comp_add_inrLinearMap_comp)}`index_sectionChartSobolevExtension_inlLinearMap_comp_add_inrLinearMap_comp`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
 ## Main results
 
-* `TauCeti.isSectionClassicalElliptic_comp_fstLinearMap_add_comp_sndLinearMap_iff`: the folded
-  operator is elliptic exactly when the complex is.
-* `index_sectionChartSobolevExtension_comp_fstLinearMap_add_comp_sndLinearMap`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: when it is elliptic, its index is the Euler characteristic
-  of the complex.
-* `TauCeti.isSectionClassicalElliptic_inlLinearMap_comp_add_inrLinearMap_comp_iff`,
-  `index_sectionChartSobolevExtension_inlLinearMap_comp_add_inrLinearMap_comp`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: the same statements for a complex of length three.
+* {forward}`TauCeti.isSectionClassicalElliptic_comp_fstLinearMap_add_comp_sndLinearMap_iff`: the
+  folded operator is elliptic exactly when the complex is.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_comp_fstLinearMap_add_comp_sndLinearMap)}`index_sectionChartSobolevExtension_comp_fstLinearMap_add_comp_sndLinearMap`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: when it is elliptic, its index is the
+  Euler characteristic of the complex.
+* {forward}`TauCeti.isSectionClassicalElliptic_inlLinearMap_comp_add_inrLinearMap_comp_iff`,
+  {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_inlLinearMap_comp_add_inrLinearMap_comp)}`index_sectionChartSobolevExtension_inlLinearMap_comp_add_inrLinearMap_comp`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: the same statements for a complex of
+  length three.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes and the Euler characteristic as the index of the folded
   operator).
 -/
@@ -159,8 +175,9 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensio
   [ContMDiffVectorBundle ∞ V₀ E₀ 𝓘(ℝ, CoordinateSpace n)] [FiniteDimensional ℂ V₂]
   [ContMDiffVectorBundle ∞ V₂ E₂ 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ V₁ E₁ 𝓘(ℝ, CoordinateSpace n)] in
-/-- The cohomology `ker P ⧸ range Q` of the folded complex at `Γ(E₀ ⊕ E₂)` is
-`ker d₀ × (Γ(E₂) ⧸ range d₁)`, through `u ↦ (pr₁ u, [pr₂ u])`. -/
+/-- The cohomology $`\ker P / \operatorname{range} Q` of the folded complex at
+$`\Gamma(E_0 \oplus E_2)` is $`\ker d_0 \times (\Gamma(E_2) / \operatorname{range} d_1)`, through
+$`u \mapsto (pr_1 u, [pr_2 u])`. -/
 private theorem finrank_foldedKerQuotientRange
     [FiniteDimensional ℂ (LinearMap.ker (d₀ ∘ₗ HermitianSum.fstLinearMap E₀ E₂ V₀ V₂
           𝓘(ℝ, CoordinateSpace n) ∞) ⧸
@@ -217,9 +234,10 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensio
   [ContMDiffVectorBundle ∞ V₀ E₀ 𝓘(ℝ, CoordinateSpace n)] [FiniteDimensional ℂ V₂]
   [ContMDiffVectorBundle ∞ V₂ E₂ 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ V₁ E₁ 𝓘(ℝ, CoordinateSpace n)] in
-/-- The two-periodic complex `Γ(E₀ ⊕ E₂) --P--> Γ(E₁) --Q--> Γ(E₀ ⊕ E₂)`,
-`P = d₀ ∘ fst`, `Q = inr ∘ d₁`, folded from a complex `Γ(E₀) --d₀--> Γ(E₁) --d₁--> Γ(E₂)`, is a
-complex: `Q ∘ P = 0`. -/
+/-- The two-periodic complex
+$`\Gamma(E_0 \oplus E_2) --P-\to \Gamma(E_1) --Q-\to \Gamma(E_0 \oplus E_2)`,
+$`P = d_0 \circ \operatorname{fst}`, $`Q = \operatorname{inr} \circ d_1`, folded from a complex
+$`\Gamma(E_0) --d_0-\to \Gamma(E_1) --d_1-\to \Gamma(E_2)`, is a complex: $`Q \circ P = 0`. -/
 private theorem inrLinearMap_comp_comp_comp_fstLinearMap (hd : d₁ ∘ₗ d₀ = 0) :
     (HermitianSum.inrLinearMap E₀ E₂ V₀ V₂ 𝓘(ℝ, CoordinateSpace n) ∞ ∘ₗ d₁) ∘ₗ
       (d₀ ∘ₗ HermitianSum.fstLinearMap E₀ E₂ V₀ V₂ 𝓘(ℝ, CoordinateSpace n) ∞) = 0 := by
@@ -230,8 +248,8 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensio
   [ContMDiffVectorBundle ∞ V₀ E₀ 𝓘(ℝ, CoordinateSpace n)] [FiniteDimensional ℂ V₂]
   [ContMDiffVectorBundle ∞ V₂ E₂ 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ V₁ E₁ 𝓘(ℝ, CoordinateSpace n)] in
-/-- The two-periodic complex folded from `Γ(E₀) --d₀--> Γ(E₁) --d₁--> Γ(E₂)` is a complex at
-`Γ(E₁)` too: `P ∘ Q = 0`. -/
+/-- The two-periodic complex folded from $`\Gamma(E_0) --d_0-\to \Gamma(E_1) --d_1-\to \Gamma(E_2)`
+is a complex at $`\Gamma(E_1)` too: $`P \circ Q = 0`. -/
 private theorem comp_fstLinearMap_comp_inrLinearMap_comp :
     (d₀ ∘ₗ HermitianSum.fstLinearMap E₀ E₂ V₀ V₂ 𝓘(ℝ, CoordinateSpace n) ∞) ∘ₗ
       (HermitianSum.inrLinearMap E₀ E₂ V₀ V₂ 𝓘(ℝ, CoordinateSpace n) ∞ ∘ₗ d₁) = 0 := by
@@ -239,7 +257,8 @@ private theorem comp_fstLinearMap_comp_inrLinearMap_comp :
     LinearMap.zero_comp, LinearMap.comp_zero]
 
 omit [FiniteDimensional ℂ V₂] in
-/-- The differential `P = d₀ ∘ fst` of the folded complex has the order of `d₀`. -/
+/-- The differential $`P = d_0 \circ \operatorname{fst}` of the folded complex has the order of
+{lean}`d₀`. -/
 private theorem comp_fstLinearMap_mem (hd₀ : d₀ ∈ sectionClassicalPseudodifferentialOperators m) :
     d₀ ∘ₗ HermitianSum.fstLinearMap E₀ E₂ V₀ V₂ 𝓘(ℝ, CoordinateSpace n) ∞ ∈
       sectionClassicalPseudodifferentialOperators m := by
@@ -247,7 +266,8 @@ private theorem comp_fstLinearMap_mem (hd₀ : d₀ ∈ sectionClassicalPseudodi
     HermitianSum.fstLinearMap_mem_sectionClassicalPseudodifferentialOperators
 
 omit [FiniteDimensional ℂ V₀] in
-/-- The differential `Q = inr ∘ d₁` of the folded complex has the order of `d₁`. -/
+/-- The differential $`Q = \operatorname{inr} \circ d_1` of the folded complex has the order of
+{lean}`d₁`. -/
 private theorem inrLinearMap_comp_mem (hd₁ : d₁ ∈ sectionClassicalPseudodifferentialOperators m) :
     HermitianSum.inrLinearMap E₀ E₂ V₀ V₂ 𝓘(ℝ, CoordinateSpace n) ∞ ∘ₗ d₁ ∈
       sectionClassicalPseudodifferentialOperators m := by
@@ -275,18 +295,19 @@ omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensio
   [ContMDiffVectorBundle ∞ V₁ E₁ 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ V₃ E₃ 𝓘(ℝ, CoordinateSpace n)]
 
-/-- The folded operator `(u₀, u₂) ↦ (d₀ u₀ + d₁' u₂, d₂ u₂)` of a complex of length three is
-`P + Q'`, for the differential `P = d₀ × d₂` of the two-periodic complex
-`Γ(E₀ ⊕ E₂) --P--> Γ(E₁ ⊕ E₃) --Q--> Γ(E₀ ⊕ E₂)` and the formal adjoint `Q' = inl ∘ d₁' ∘ snd` of
-its other differential `Q = inr ∘ d₁ ∘ fst`. -/
+/-- The folded operator $`(u_0, u_2) \mapsto (d_0 u_0 + d_1' u_2, d_2 u_2)` of a complex of length
+three is $`P + Q'`, for the differential $`P = d_0 \times d_2` of the two-periodic complex
+$`\Gamma(E_0 \oplus E_2) --P-\to \Gamma(E_1 \oplus E_3) --Q-\to \Gamma(E_0 \oplus E_2)` and the
+formal adjoint $`Q' = \operatorname{inl} \circ d_1' \circ \operatorname{snd}` of its other
+differential $`Q = \operatorname{inr} \circ d_1 \circ \operatorname{fst}`. -/
 private theorem inlLinearMap_comp_add_inrLinearMap_comp_eq :
     inl₁₃ ∘ₗ (d₀ ∘ₗ fst₀₂ + d₁' ∘ₗ snd₀₂) + inr₁₃ ∘ₗ d₂ ∘ₗ snd₀₂ =
       (inl₁₃ ∘ₗ d₀ ∘ₗ fst₀₂ + inr₁₃ ∘ₗ d₂ ∘ₗ snd₀₂) + (inl₁₃ ∘ₗ d₁') ∘ₗ snd₀₂ := by
   rw [LinearMap.comp_add, LinearMap.comp_assoc]
   abel
 
-/-- A section `(u₀, u₂)` of `E₀ ⊕ E₂` lies in the kernel of `P = d₀ × d₂` exactly when `d₀ u₀ = 0`
-and `d₂ u₂ = 0`. -/
+/-- A section $`(u_0, u_2)` of $`E_0 \oplus E_2` lies in the kernel of $`P = d_0 \times d_2` exactly
+when $`d_0 u_0 = 0` and $`d_2 u_2 = 0`. -/
 private theorem mem_ker_prodMap_iff
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₀ × V₂, HermitianSum ℂ E₀ E₂⟯) :
     u ∈ LinearMap.ker (inl₁₃ ∘ₗ d₀ ∘ₗ fst₀₂ + inr₁₃ ∘ₗ d₂ ∘ₗ snd₀₂) ↔
@@ -295,15 +316,16 @@ private theorem mem_ker_prodMap_iff
   · simpa using congrArg fst₁₃ (LinearMap.mem_ker.1 hu)
   · simpa using congrArg snd₁₃ (LinearMap.mem_ker.1 hu)
 
-/-- A section `(v₁, v₃)` of `E₁ ⊕ E₃` lies in the kernel of `Q = inr ∘ d₁ ∘ fst` exactly when
-`d₁ v₁ = 0`. -/
+/-- A section $`(v_1, v_3)` of $`E_1 \oplus E_3` lies in the kernel of
+$`Q = \operatorname{inr} \circ d_1 \circ \operatorname{fst}` exactly when $`d_1 v_1 = 0`. -/
 private theorem mem_ker_inrLinearMap_comp_comp_fstLinearMap_iff
     (v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V₁ × V₃, HermitianSum ℂ E₁ E₃⟯) :
     v ∈ LinearMap.ker (inr₀₂ ∘ₗ d₁ ∘ₗ fst₁₃) ↔ d₁ (fst₁₃ v) = 0 :=
   ⟨fun hv ↦ by simpa using congrArg snd₀₂ (LinearMap.mem_ker.1 hv), fun h ↦ by simp [h]⟩
 
-/-- The cohomology `ker P ⧸ range Q` of the folded complex at `Γ(E₀ ⊕ E₂)` is
-`ker d₀ × (ker d₂ ⧸ range d₁)`, through `u ↦ (pr₁ u, [pr₂ u])`. -/
+/-- The cohomology $`\ker P / \operatorname{range} Q` of the folded complex at
+$`\Gamma(E_0 \oplus E_2)` is $`\ker d_0 \times (\ker d_2 / \operatorname{range} d_1)`, through
+$`u \mapsto (pr_1 u, [pr_2 u])`. -/
 private theorem finrank_ker_prodMap_quotient_range
     [FiniteDimensional ℂ (LinearMap.ker (inl₁₃ ∘ₗ d₀ ∘ₗ fst₀₂ + inr₁₃ ∘ₗ d₂ ∘ₗ snd₀₂) ⧸
         (LinearMap.range (inr₀₂ ∘ₗ d₁ ∘ₗ fst₁₃)).comap
@@ -345,8 +367,10 @@ private theorem finrank_ker_prodMap_quotient_range
     · simp [← hv]
   exact φ.finrank_quotient_eq_finrank_add_finrank_of_surjective hφ hker
 
-/-- The cohomology `ker Q ⧸ range P` of the folded complex at `Γ(E₁ ⊕ E₃)` is
-`(ker d₁ ⧸ range d₀) × (Γ(E₃) ⧸ range d₂)`, through `v ↦ ([pr₁ v], [pr₂ v])`. -/
+/-- The cohomology $`\ker Q / \operatorname{range} P` of the folded complex at
+$`\Gamma(E_1 \oplus E_3)` is
+$`(\ker d_1 / \operatorname{range} d_0) \times (\Gamma(E_3) / \operatorname{range} d_2)`, through
+$`v \mapsto ([pr_1 v], [pr_2 v])`. -/
 private theorem finrank_ker_inrLinearMap_comp_comp_fstLinearMap_quotient_range
     [FiniteDimensional ℂ (LinearMap.ker (inr₀₂ ∘ₗ d₁ ∘ₗ fst₁₃) ⧸
         (LinearMap.range (inl₁₃ ∘ₗ d₀ ∘ₗ fst₀₂ + inr₁₃ ∘ₗ d₂ ∘ₗ snd₀₂)).comap
@@ -391,7 +415,7 @@ private theorem finrank_ker_inrLinearMap_comp_comp_fstLinearMap_quotient_range
   exact φ.finrank_quotient_eq_finrank_add_finrank_of_surjective hφ hker
 
 /-- The two-periodic complex folded from a complex of length three is a complex at
-`Γ(E₀ ⊕ E₂)`: `Q ∘ P = 0`. -/
+$`\Gamma(E_0 \oplus E_2)`: $`Q \circ P = 0`. -/
 private theorem inrLinearMap_comp_comp_fstLinearMap_comp_prodMap (hd : d₁ ∘ₗ d₀ = 0) :
     (inr₀₂ ∘ₗ d₁ ∘ₗ fst₁₃) ∘ₗ (inl₁₃ ∘ₗ d₀ ∘ₗ fst₀₂ + inr₁₃ ∘ₗ d₂ ∘ₗ snd₀₂) = 0 := by
   have hd (u) : d₁ (d₀ u) = 0 := by simpa using LinearMap.congr_fun hd u
@@ -399,7 +423,7 @@ private theorem inrLinearMap_comp_comp_fstLinearMap_comp_prodMap (hd : d₁ ∘�
   simp [hd]
 
 /-- The two-periodic complex folded from a complex of length three is a complex at
-`Γ(E₁ ⊕ E₃)`: `P ∘ Q = 0`. -/
+$`\Gamma(E_1 \oplus E_3)`: $`P \circ Q = 0`. -/
 private theorem prodMap_comp_inrLinearMap_comp_comp_fstLinearMap (hd : d₂ ∘ₗ d₁ = 0) :
     (inl₁₃ ∘ₗ d₀ ∘ₗ fst₀₂ + inr₁₃ ∘ₗ d₂ ∘ₗ snd₀₂) ∘ₗ (inr₀₂ ∘ₗ d₁ ∘ₗ fst₁₃) = 0 := by
   have hd (v) : d₂ (d₁ v) = 0 := by simpa using LinearMap.congr_fun hd v
@@ -408,8 +432,9 @@ private theorem prodMap_comp_inrLinearMap_comp_comp_fstLinearMap (hd : d₂ ∘�
 
 variable [MeasurableSpace M] {μ : Measure M}
 
-/-- If `d₁'` is a formal adjoint of `d₁`, then `(u₀, u₂) ↦ (d₁' u₂, 0)` is a formal adjoint of the
-differential `Q = inr ∘ d₁ ∘ fst` of the folded complex, for the orthogonal sums of the metrics. -/
+/-- If {lean}`d₁'` is a formal adjoint of {lean}`d₁`, then $`(u_0, u_2) \mapsto (d_1' u_2, 0)` is a
+formal adjoint of the differential $`Q = \operatorname{inr} \circ d_1 \circ \operatorname{fst}` of
+the folded complex, for the orthogonal sums of the metrics. -/
 private theorem integral_inner_inrLinearMap_comp_comp_fstLinearMap
     (hd₁d₁' : ∀ u v, ∫ x, ⟪d₁ u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, d₁' v x⟫_ℂ ∂μ) (u v) :
     ∫ x, ⟪(inr₀₂ ∘ₗ d₁ ∘ₗ fst₁₃) u x, v x⟫_ℂ ∂μ =
@@ -419,7 +444,8 @@ private theorem integral_inner_inrLinearMap_comp_comp_fstLinearMap
 
 end LengthThreeAlgebra
 
-/-- The differential `P = d₀ × d₂` of the folded complex has the order of `d₀` and `d₂`. -/
+/-- The differential $`P = d_0 \times d_2` of the folded complex has the order of {lean}`d₀` and
+{lean}`d₂`. -/
 private theorem prodMap_mem [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ V₃]
     (hd₀ : d₀ ∈ sectionClassicalPseudodifferentialOperators m)
     (hd₂ : d₂ ∈ sectionClassicalPseudodifferentialOperators m) :
@@ -432,7 +458,8 @@ private theorem prodMap_mem [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ 
       HermitianSum.sndLinearMap_mem_sectionClassicalPseudodifferentialOperators)
 
 omit [FiniteDimensional ℂ V₀] in
-/-- The differential `Q = inr ∘ d₁ ∘ fst` of the folded complex has the order of `d₁`. -/
+/-- The differential $`Q = \operatorname{inr} \circ d_1 \circ \operatorname{fst}` of the folded
+complex has the order of {lean}`d₁`. -/
 private theorem inrLinearMap_comp_comp_fstLinearMap_mem [FiniteDimensional ℂ V₁]
     (hd₁ : d₁ ∈ sectionClassicalPseudodifferentialOperators m) :
     inr₀₂ ∘ₗ d₁ ∘ₗ fst₁₃ ∈ sectionClassicalPseudodifferentialOperators m :=
@@ -440,9 +467,9 @@ private theorem inrLinearMap_comp_comp_fstLinearMap_mem [FiniteDimensional ℂ V
     HermitianSum.inrLinearMap_mem_sectionClassicalPseudodifferentialOperators hd₁
     HermitianSum.fstLinearMap_mem_sectionClassicalPseudodifferentialOperators
 
-/-- The principal symbol of the differential `P = d₀ × d₂` of the folded complex is
-`σ(d₀) × σ(d₂)`, read through the identifications of the fibres of `E₀ ⊕ E₂` and `E₁ ⊕ E₃` with
-products. -/
+/-- The principal symbol of the differential $`P = d_0 \times d_2` of the folded complex is
+$`\sigma(d_0) \times \sigma(d_2)`, read through the identifications of the fibres of
+$`E_0 \oplus E_2` and $`E_1 \oplus E_3` with products. -/
 private theorem sectionClassicalPrincipalSymbol_prodMap [FiniteDimensional ℂ V₁]
     [FiniteDimensional ℂ V₃] (hd₀ : d₀ ∈ sectionClassicalPseudodifferentialOperators m)
     (hd₂ : d₂ ∈ sectionClassicalPseudodifferentialOperators m) {x : M}
@@ -473,9 +500,10 @@ private theorem sectionClassicalPrincipalSymbol_prodMap [FiniteDimensional ℂ V
     LinearEquiv.coe_toLinearMap, LinearMap.prodMap_apply, LinearMap.fst_apply, LinearMap.snd_apply,
     LinearMap.inl_apply, LinearMap.inr_apply, ← map_add, Prod.mk_add_mk, add_zero, zero_add]
 
-/-- The principal symbol of the differential `Q = inr ∘ d₁ ∘ fst` of the folded complex is
-`inr ∘ σ(d₁) ∘ fst`, read through the identifications of the fibres of `E₁ ⊕ E₃` and `E₀ ⊕ E₂` with
-products. -/
+/-- The principal symbol of the differential
+$`Q = \operatorname{inr} \circ d_1 \circ \operatorname{fst}` of the folded complex is
+$`\operatorname{inr} \circ \sigma(d_1) \circ \operatorname{fst}`, read through the identifications
+of the fibres of $`E_1 \oplus E_3` and $`E_0 \oplus E_2` with products. -/
 private theorem sectionClassicalPrincipalSymbol_inrLinearMap_comp_comp_fstLinearMap
     [FiniteDimensional ℂ V₁] [FiniteDimensional ℂ V₃]
     (hd₁ : d₁ ∈ sectionClassicalPseudodifferentialOperators m) {x : M}
@@ -497,13 +525,14 @@ variable [CompactSpace M] [SecondCountableTopology M] [BorelSpace M] [IsFiniteMe
   [ContinuousFiberNorm V₀ E₀] [ContinuousFiberNorm V₁ E₁] [ContinuousFiberNorm V₂ E₂]
   [FiniteDimensional ℂ V₁]
 
-/-- **The folded operator of a complex of length two is elliptic exactly when the complex is.**
-On a compact manifold, let `Γ(E₀) --d₀--> Γ(E₁) --d₁--> Γ(E₂)` be a complex, `d₁ ∘ d₀ = 0`, of
-classical pseudodifferential operators of order `m` between bundles with smooth Hermitian metrics,
-and `d₀'`, `d₁'` formal adjoints of `d₀`, `d₁` for a measure with a smooth positive density. The
-folded operator `(u₀, u₂) ↦ d₀ u₀ + d₁' u₂` from `Γ(E₀ ⊕ E₂)` to `Γ(E₁)` is elliptic of order `m`
-exactly when, at every nonzero covector `ξ ∈ T*ₓM`, the symbol sequence
-`0 → E₀ₓ --σ(d₀)--> E₁ₓ --σ(d₁)--> E₂ₓ → 0` is exact. -/
+/-- *The folded operator of a complex of length two is elliptic exactly when the complex is.* On a
+compact manifold, let $`\Gamma(E_0) --d_0-\to \Gamma(E_1) --d_1-\to \Gamma(E_2)` be a complex,
+$`d_1 \circ d_0 = 0`, of classical pseudodifferential operators of order {lean}`m` between bundles
+with smooth Hermitian metrics, and {lean}`d₀'`, {lean}`d₁'` formal adjoints of {lean}`d₀`,
+{lean}`d₁` for a measure with a smooth positive density. The folded operator
+$`(u_0, u_2) \mapsto d_0 u_0 + d_1' u_2` from $`\Gamma(E_0 \oplus E_2)` to $`\Gamma(E_1)` is
+elliptic of order {lean}`m` exactly when, at every nonzero covector $`\xi \in T^*_x M`, the symbol
+sequence $`0 \to E_{0x} --\sigma(d_0)-\to E_{1x} --\sigma(d_1)-\to E_{2x} \to 0` is exact. -/
 theorem isSectionClassicalElliptic_comp_fstLinearMap_add_comp_sndLinearMap_iff
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE₀ : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E₀ x)
@@ -565,15 +594,16 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
 
 namespace IsSectionClassicalElliptic
 
-/-- **The index of the folded operator of a complex of length two is its Euler characteristic.**
-On a compact manifold, let `Γ(E₀) --d₀--> Γ(E₁) --d₁--> Γ(E₂)` be a complex, `d₁ ∘ d₀ = 0`, of
-classical pseudodifferential operators of order `m > 0` between bundles with smooth Hermitian
-metrics, and `d₀'`, `d₁'` formal adjoints of `d₀`, `d₁` for a measure `μ` with a smooth positive
-density. If the folded operator `D (u₀, u₂) = d₀ u₀ + d₁' u₂` from `Γ(E₀ ⊕ E₂)` to `Γ(E₁)` is
-elliptic, then for every real `s` the index of its extension `H^s(M; E₀ ⊕ E₂) → H^{s - m}(M; E₁)`
-is the Euler characteristic
+/-- *The index of the folded operator of a complex of length two is its Euler characteristic.* On a
+compact manifold, let $`\Gamma(E_0) --d_0-\to \Gamma(E_1) --d_1-\to \Gamma(E_2)` be a complex,
+$`d_1 \circ d_0 = 0`, of classical pseudodifferential operators of order $`m > 0` between bundles
+with smooth Hermitian metrics, and {lean}`d₀'`, {lean}`d₁'` formal adjoints of {lean}`d₀`,
+{lean}`d₁` for a measure {lean}`μ` with a smooth positive density. If the folded operator
+$`D (u_0, u_2) = d_0 u_0 + d_1' u_2` from $`\Gamma(E_0 \oplus E_2)` to $`\Gamma(E_1)` is elliptic,
+then for every real {lean}`s` the index of its extension
+$`H^s(M; E_0 \oplus E_2) \to H^{s - m}(M; E_1)` is the Euler characteristic
 
-`dim ker d₀ - dim (ker d₁ ⧸ range d₀) + dim (Γ(E₂) ⧸ range d₁)`
+$`\dim \ker d_0 - \dim (\ker d_1 / \operatorname{range} d_0) + \dim (\Gamma(E_2) / \operatorname{range} d_1)`
 
 of the complex of smooth sections. -/
 theorem index_sectionChartSobolevExtension_comp_fstLinearMap_add_comp_sndLinearMap
@@ -646,9 +676,9 @@ omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensional ℂ V₀
   [ContMDiffVectorBundle ∞ V₁ E₁ 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ V₃ E₃ 𝓘(ℝ, CoordinateSpace n)] [FiniteDimensional ℂ V₁]
   [FiniteDimensional ℂ V₃] in
-/-- If `d₀'` and `d₂'` are formal adjoints of `d₀` and `d₂`, then
-`(v₁, v₃) ↦ (d₀' v₁, d₂' v₃)` is a formal adjoint of the differential `P = d₀ × d₂` of the folded
-complex, for the orthogonal sums of the metrics. -/
+/-- If {lean}`d₀'` and {lean}`d₂'` are formal adjoints of {lean}`d₀` and {lean}`d₂`, then
+$`(v_1, v_3) \mapsto (d_0' v_1, d_2' v_3)` is a formal adjoint of the differential
+$`P = d_0 \times d_2` of the folded complex, for the orthogonal sums of the metrics. -/
 private theorem integral_inner_prodMap
     (hd₀d₀' : ∀ u v, ∫ x, ⟪d₀ u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, d₀' v x⟫_ℂ ∂μ)
     (hd₂d₂' : ∀ u v, ∫ x, ⟪d₂ u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, d₂' v x⟫_ℂ ∂μ) (u v) :
@@ -661,14 +691,17 @@ private theorem integral_inner_prodMap
       (HermitianSum.integral_inner_inrLinearMap_comp
         (HermitianSum.integral_inner_comp_sndLinearMap hd₂d₂'))) u v
 
-/-- **The folded operator of a complex of length three is elliptic exactly when the complex is.**
-On a compact manifold, let `Γ(E₀) --d₀--> Γ(E₁) --d₁--> Γ(E₂) --d₂--> Γ(E₃)` be a complex,
-`d₁ ∘ d₀ = 0` and `d₂ ∘ d₁ = 0`, of classical pseudodifferential operators of order `m` between
-bundles with smooth Hermitian metrics, and `d₀'`, `d₁'`, `d₂'` formal adjoints of `d₀`, `d₁`, `d₂`
-for a measure with a smooth positive density. The folded operator
-`(u₀, u₂) ↦ (d₀ u₀ + d₁' u₂, d₂ u₂)` from `Γ(E₀ ⊕ E₂)` to `Γ(E₁ ⊕ E₃)` is elliptic of order `m`
-exactly when, at every nonzero covector `ξ ∈ T*ₓM`, the symbol sequence
-`0 → E₀ₓ --σ(d₀)--> E₁ₓ --σ(d₁)--> E₂ₓ --σ(d₂)--> E₃ₓ → 0` is exact. -/
+/-- *The folded operator of a complex of length three is elliptic exactly when the complex is.* On a
+compact manifold, let
+$`\Gamma(E_0) --d_0-\to \Gamma(E_1) --d_1-\to \Gamma(E_2) --d_2-\to \Gamma(E_3)` be a complex,
+$`d_1 \circ d_0 = 0` and $`d_2 \circ d_1 = 0`, of classical pseudodifferential operators of order
+{lean}`m` between bundles with smooth Hermitian metrics, and {lean}`d₀'`, {lean}`d₁'`, {lean}`d₂'`
+formal adjoints of {lean}`d₀`, {lean}`d₁`, {lean}`d₂` for a measure with a smooth positive density.
+The folded operator $`(u_0, u_2) \mapsto (d_0 u_0 + d_1' u_2, d_2 u_2)` from
+$`\Gamma(E_0 \oplus E_2)` to $`\Gamma(E_1 \oplus E_3)` is elliptic of order {lean}`m` exactly when,
+at every nonzero covector $`\xi \in T^*_x M`, the symbol sequence
+$`0 \to E_{0x} --\sigma(d_0)-\to E_{1x} --\sigma(d_1)-\to E_{2x} --\sigma(d_2)-\to E_{3x} \to 0` is
+exact. -/
 theorem isSectionClassicalElliptic_inlLinearMap_comp_add_inrLinearMap_comp_iff
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE₀ : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E₀ x)
@@ -728,16 +761,18 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
 
 namespace IsSectionClassicalElliptic
 
-/-- **The index of the folded operator of a complex of length three is its Euler characteristic.**
-On a compact manifold, let `Γ(E₀) --d₀--> Γ(E₁) --d₁--> Γ(E₂) --d₂--> Γ(E₃)` be a complex,
-`d₁ ∘ d₀ = 0` and `d₂ ∘ d₁ = 0`, of classical pseudodifferential operators of order `m > 0`
-between bundles with smooth Hermitian metrics, and `d₀'`, `d₁'`, `d₂'` formal adjoints of `d₀`,
-`d₁`, `d₂` for a measure `μ` with a smooth positive density. If the folded operator
-`D (u₀, u₂) = (d₀ u₀ + d₁' u₂, d₂ u₂)` from `Γ(E₀ ⊕ E₂)` to `Γ(E₁ ⊕ E₃)` is elliptic, then for
-every real `s` the index of its extension `H^s(M; E₀ ⊕ E₂) → H^{s - m}(M; E₁ ⊕ E₃)` is the Euler
+/-- *The index of the folded operator of a complex of length three is its Euler characteristic.* On
+a compact manifold, let
+$`\Gamma(E_0) --d_0-\to \Gamma(E_1) --d_1-\to \Gamma(E_2) --d_2-\to \Gamma(E_3)` be a complex,
+$`d_1 \circ d_0 = 0` and $`d_2 \circ d_1 = 0`, of classical pseudodifferential operators of order
+$`m > 0` between bundles with smooth Hermitian metrics, and {lean}`d₀'`, {lean}`d₁'`, {lean}`d₂'`
+formal adjoints of {lean}`d₀`, {lean}`d₁`, {lean}`d₂` for a measure {lean}`μ` with a smooth positive
+density. If the folded operator $`D (u_0, u_2) = (d_0 u_0 + d_1' u_2, d_2 u_2)` from
+$`\Gamma(E_0 \oplus E_2)` to $`\Gamma(E_1 \oplus E_3)` is elliptic, then for every real {lean}`s`
+the index of its extension $`H^s(M; E_0 \oplus E_2) \to H^{s - m}(M; E_1 \oplus E_3)` is the Euler
 characteristic
 
-`dim ker d₀ - dim (ker d₁ ⧸ range d₀) + dim (ker d₂ ⧸ range d₁) - dim (Γ(E₃) ⧸ range d₂)`
+$`\dim \ker d_0 - \dim (\ker d_1 / \operatorname{range} d_0) + \dim (\ker d_2 / \operatorname{range} d_1) - \dim (\Gamma(E_3) / \operatorname{range} d_2)`
 
 of the complex of smooth sections. -/
 theorem index_sectionChartSobolevExtension_inlLinearMap_comp_add_inrLinearMap_comp

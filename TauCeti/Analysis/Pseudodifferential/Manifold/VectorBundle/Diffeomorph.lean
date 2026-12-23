@@ -11,69 +11,79 @@ import TauCeti.Geometry.Manifold.VectorBundle.Section.Semilinear
 import TauCeti.Analysis.Pseudodifferential.Manifold.Diffeomorph
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudodifferential operators between bundles under diffeomorphisms
 
-Let `Φ : M → N` be a diffeomorphism of manifolds modelled on `ℝⁿ`, let `E`, `F` be smooth
-complex vector bundles of finite rank over `M` and `E'`, `F'` smooth complex vector bundles over
-`N`. A smooth bundle map `F → F'` covering `Φ`, with fibre maps `β_x : F_x → F'_{Φ x}`, acts on
-sections by `(B h)(y) = β_{Φ⁻¹ y} (h (Φ⁻¹ y))`, and a smooth bundle map `E' → E` covering `Φ⁻¹`,
-with fibre maps `α_x : E'_{Φ x} → E_x`, acts by `(A s)(x) = α_x (s (Φ x))`. Such maps are
-semilinear over the composition with `Φ`:
+Let $`\Phi : M \to N` be a diffeomorphism of manifolds modelled on $`\mathbb{R}^n`, let $`E`, $`F`
+be smooth complex vector bundles of finite rank over $`M` and $`E'`, $`F'` smooth complex vector
+bundles over $`N`. A smooth bundle map $`F \to F'` covering $`\Phi`, with fibre maps
+$`\beta_x : F_x \to F'_{\Phi x}`, acts on sections by
+$`(B h)(y) = \beta_{\Phi^{-1} y}(h(\Phi^{-1} y))`, and a smooth bundle map $`E' \to E` covering
+$`\Phi^{-1}`, with fibre maps $`\alpha_x : E'_{\Phi x} \to E_x`, acts by
+$`(A s)(x) = \alpha_x(s(\Phi x))`. Such maps are semilinear over the composition with $`\Phi`:
 
-`B (f h) = (f ∘ Φ⁻¹) B h` and `A (g s) = (g ∘ Φ) A s`
+$`B(f h) = (f \circ \Phi^{-1})\, B(h)` and $`A(g s) = (g \circ \Phi)\, A(s)`
 
-for complex-valued smooth functions `f` on `M` and `g` on `N`; the pullback of sections along `Φ`
-satisfies the second law (`ContMDiffSection.pullback_smul_function_of_normedAlgebra`). This file
-shows that these laws alone carry the classical pseudodifferential operators of order `m` from
-`Γ(E) → Γ(F)` to `Γ(E') → Γ(F')`: if `P` is one, so is `B ∘ P ∘ A`
-(`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul`). When `A` and
-`B` are invertible, `B ∘ P ∘ A` is a classical pseudodifferential operator of order `m` exactly
-when `P` is (`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_iff`). For `Φ` the
-identity these are compositions with operators of order `0`
-(`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators`). This is the bundle form of
-the invariance of the scalar operators under the pushforward `P ↦ (u ↦ P (u ∘ Φ) ∘ Φ⁻¹)`
-(`TauCeti.pushforwardOperator_mem_classicalPseudodifferentialOperators`), on which it rests.
+for complex-valued smooth functions $`f` on $`M` and $`g` on $`N`; the pullback of sections along
+$`\Phi` satisfies the second law ({name}`ContMDiffSection.pullback_smul_function_of_normedAlgebra`).
+This file shows that these laws alone carry the classical pseudodifferential operators of order $`m`
+from $`\Gamma(E) \to \Gamma(F)` to $`\Gamma(E') \to \Gamma(F')`: if $`P` is one, so is
+$`B \circ P \circ A`
+({forward}`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul`). When
+$`A` and $`B` are invertible, $`B \circ P \circ A` is a classical pseudodifferential operator of
+order $`m` exactly when $`P` is
+({forward}`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_iff`). For $`\Phi` the
+identity these are compositions with operators of order $`0`
+({name}`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators`). This is the bundle form
+of the invariance of the scalar operators under the pushforward
+$`P \mapsto (u \mapsto P (u \circ \Phi) \circ \Phi^{-1})`
+({name}`TauCeti.pushforwardOperator_mem_classicalPseudodifferentialOperators`), on which it rests.
 
-So a finite group `G` acting on `M` by diffeomorphisms, and on `E` and `F` by smooth bundle maps
+So a finite group $`G` acting on $`M` by diffeomorphisms, and on $`E` and $`F` by smooth bundle maps
 covering this action, acts on the classical pseudodifferential operators of every order, by
-`g • P = g ∘ P ∘ g⁻¹`; averaging over this action is in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Averaging`.
+$`g \cdot P = g \circ P \circ g^{-1}`; averaging over this action is in
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Averaging`.
 
 ## The argument
 
-The semilinearity laws make `A` and `B` local: if `s` vanishes on an open set `U ⊆ N`, then `A s`
-vanishes on `Φ⁻¹(U)` (`TauCeti.apply_eq_zero_of_isOpen_of_map_smul`), and `A` moves supports by
-`Φ⁻¹` (`TauCeti.tsupport_subset_preimage_of_map_smul`). So `B ∘ P ∘ A` is properly supported
-when `P` is (`TauCeti.IsSectionProperlySupported.comp_comp_of_map_smul`).
+The semilinearity laws make $`A` and $`B` local: if $`s` vanishes on an open set $`U \subseteq N`,
+then $`A s` vanishes on $`\Phi^{-1}(U)` ({name}`TauCeti.apply_eq_zero_of_isOpen_of_map_smul`), and
+$`A` moves supports by $`\Phi^{-1}` ({name}`TauCeti.tsupport_subset_preimage_of_map_smul`). So
+$`B \circ P \circ A` is properly supported when $`P` is
+({forward}`TauCeti.IsSectionProperlySupported.comp_comp_of_map_smul`).
 
-A matrix entry `f ↦ χ ℓ(t' (B (P (A (f ψ t⁻¹ v)))))` of `B ∘ P ∘ A` is
-`f ↦ χ ℓ(t' (B (P ((f ∘ Φ) s))))` for the section `s = A (ψ t⁻¹ v)` of `E`. On the functions `f`
-supported in a compact set `K ⊆ N`, the sections `P ((f ∘ Φ) s)` are supported in a compact set
-`K' ⊆ M`, over which they expand in cut-off frames `gᵢ tᵢ⁻¹ bⱼ` of `F` with `∑ᵢ gᵢ² = 1`. By the
-semilinearity of `B` and of the cut-off frame coefficient, the entry agrees there with the
-pushforward along `Φ` of the operator
+A matrix entry $`f \mapsto \chi \ell(t'(B(P(A(f \psi t^{-1} v)))))` of $`B \circ P \circ A` is
+$`f \mapsto \chi \mathcal{l}(t' (B (P ((f \circ \Phi) s))))` for the section $`s = A(\psi t^{-1} v)`
+of $`E`. On the functions $`f` supported in a compact set $`K \subseteq N`, the sections
+$`P ((f \circ \Phi) s)` are supported in a compact set $`K' \subseteq M`, over which they expand in
+cut-off frames $`g_i t_i^{-1} b_j` of $`F` with $`\sum_i g_i^2 = 1`. By the semilinearity of $`B`
+and of the cut-off frame coefficient, the entry agrees there with the pushforward along $`\Phi` of
+the operator
 
-`u ↦ ∑ᵢⱼ (χ ℓ(t' (B (gᵢ tᵢ⁻¹ bⱼ))) ∘ Φ) · gᵢ bⱼ*(tᵢ (P (u s)))`
+$`u \mapsto \sum_{i,j} (\chi \ell(t'(B(g_i t_i^{-1} b_j))) \circ \Phi) \cdot g_i\, b_j^*(t_i(P(u s)))`
 
-on `M`. Each summand reads `P` along the section `s` through a cut-off frame coefficient, so it is
-a classical pseudodifferential operator of order `m`
-(`TauCeti.cutoffFrameCoeff_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`),
-and so is its pushforward (`TauCeti.pushforwardOperator_mem_classicalPseudodifferentialOperators`).
+on $`M`. Each summand reads $`P` along the section $`s` through a cut-off frame coefficient, so it
+is a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.cutoffFrameCoeff_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`),
+and so is its pushforward
+({name}`TauCeti.pushforwardOperator_mem_classicalPseudodifferentialOperators`).
 
 ## Main results
 
-* `TauCeti.IsSectionProperlySupported.comp_comp_of_map_smul`: maps of sections semilinear over a
-  diffeomorphism preserve proper support.
-* `TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul`: they preserve
-  the classical pseudodifferential operators of order `m`.
-* `TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_iff`: for invertible maps,
-  `B ∘ P ∘ A` has order `m` exactly when `P` has.
+* {forward}`TauCeti.IsSectionProperlySupported.comp_comp_of_map_smul`: maps of sections semilinear
+  over a diffeomorphism preserve proper support.
+* {forward}`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul`: they
+  preserve the classical pseudodifferential operators of order $`m`.
+* {forward}`TauCeti.comp_comp_mem_sectionClassicalPseudodifferentialOperators_iff`: for invertible
+  maps, $`B \circ P \circ A` has order $`m` exactly when $`P` has.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 and the discussion after Definition 18.1.20 (invariance under diffeomorphisms and
   bundle maps).
 -/
@@ -112,10 +122,11 @@ variable {n : ℕ} {M N : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateS
 
 /-! ### Proper support -/
 
-/-- **Proper support under diffeomorphisms.** Let `Φ : M → N` be a diffeomorphism, `A` a map from
-the sections of `E'` over `N` to those of `E` over `M` with `A (g s) = (g ∘ Φ) A s`, and `B` a map
-from the sections of `F` over `M` to those of `F'` over `N` with `B (f h) = (f ∘ Φ⁻¹) B h`. If
-`P : Γ(E) → Γ(F)` is properly supported, then so is `B ∘ P ∘ A`. -/
+/-- *Proper support under diffeomorphisms.* Let $`\Phi : M \to N` be a diffeomorphism, {lean}`A` a
+map from the sections of {lean}`E'` over {lean}`N` to those of {lean}`E` over {lean}`M` with
+$`A(g s) = (g \circ \Phi)\, A(s)`, and {lean}`B` a map from the sections of {lean}`F` over {lean}`M`
+to those of {lean}`F'` over {lean}`N` with $`B(f h) = (f \circ \Phi^{-1})\, B(h)`. If
+$`P : \Gamma(E) \to \Gamma(F)` is properly supported, then so is $`B \circ P \circ A`. -/
 theorem IsSectionProperlySupported.comp_comp_of_map_smul [T2Space M]
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space N] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ N]
     (hP : IsSectionProperlySupported P)
@@ -159,8 +170,9 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space N]
   [ContMDiffVectorBundle ∞ W' F' 𝓘(ℝ, CoordinateSpace n)] {m : ℝ}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ N] in
-/-- The matrix entries of `B ∘ P ∘ A` agree, on the functions supported in a compact set `K`,
-with the pushforward along `Φ` of a classical pseudodifferential operator on `M`. -/
+/-- The matrix entries of $`B \circ P \circ A` agree, on the functions supported in a compact set
+{lean}`K`, with the pushforward along {lean}`Φ` of a classical pseudodifferential operator on
+{lean}`M`. -/
 private theorem exists_mem_classicalPseudodifferentialOperators_sectionEntry_eq
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -225,13 +237,15 @@ private theorem exists_mem_classicalPseudodifferentialOperators_sectionEntry_eq
     Diffeomorph.compRightComplexAlgEquiv_apply, Φ.apply_symm_apply, σ]
   exact Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ mul_comm _ _
 
-/-- **Diffeomorphism invariance of the pseudodifferential operators between bundles.** Let
-`Φ : M → N` be a diffeomorphism, `A` a map from the sections of `E'` over `N` to those of `E` over
-`M` with `A (g s) = (g ∘ Φ) A s`, and `B` a map from the sections of `F` over `M` to those of `F'`
-over `N` with `B (f h) = (f ∘ Φ⁻¹) B h`, for all complex-valued smooth functions `f` on `M` and
-`g` on `N`; for instance, the actions on sections of smooth bundle maps `E' → E` and `F → F'`
-covering `Φ⁻¹` and `Φ`. If `E` and `F` have finite-dimensional fibres and `P : Γ(E) → Γ(F)` is a
-classical pseudodifferential operator of order `m`, then so is `B ∘ P ∘ A : Γ(E') → Γ(F')`. -/
+/-- *Diffeomorphism invariance of the pseudodifferential operators between bundles.* Let
+$`\Phi : M \to N` be a diffeomorphism, {lean}`A` a map from the sections of {lean}`E'` over
+{lean}`N` to those of {lean}`E` over {lean}`M` with $`A(g s) = (g \circ \Phi)\, A(s)`, and {lean}`B`
+a map from the sections of {lean}`F` over {lean}`M` to those of {lean}`F'` over {lean}`N` with
+$`B(f h) = (f \circ \Phi^{-1})\, B(h)`, for all complex-valued smooth functions $`f` on {lean}`M`
+and $`g` on {lean}`N`; for instance, the actions on sections of smooth bundle maps $`E' \to E` and
+$`F \to F'` covering $`\Phi^{-1}` and {lean}`Φ`. If {lean}`E` and {lean}`F` have finite-dimensional
+fibres and $`P : \Gamma(E) \to \Gamma(F)` is a classical pseudodifferential operator of order
+{lean}`m`, then so is $`B \circ P \circ A : \Gamma(E') \to \Gamma(F')`. -/
 theorem comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul
     [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -248,11 +262,12 @@ theorem comp_comp_mem_sectionClassicalPseudodifferentialOperators_of_map_smul
         exists_mem_classicalPseudodifferentialOperators_sectionEntry_eq Φ hP hA hB t ψ hψ v t' χ
           hχ ℓ hK⟩⟩
 
-/-- **Invariance under bundle isomorphisms covering a diffeomorphism.** Let `Φ : M → N` be a
-diffeomorphism, `A : Γ(E') ≃ Γ(E)` with `A (g s) = (g ∘ Φ) A s` and `B : Γ(F) ≃ Γ(F')` with
-`B (f h) = (f ∘ Φ⁻¹) B h`, for instance the actions on sections of smooth bundle isomorphisms
-covering `Φ⁻¹` and `Φ`. If all four bundles have finite-dimensional fibres, `B ∘ P ∘ A` is a
-classical pseudodifferential operator of order `m` exactly when `P` is. -/
+/-- *Invariance under bundle isomorphisms covering a diffeomorphism.* Let $`\Phi : M \to N` be a
+diffeomorphism, $`A : \Gamma(E') \simeq \Gamma(E)` with $`A(g s) = (g \circ \Phi)\, A(s)` and
+$`B : \Gamma(F) \simeq \Gamma(F')` with $`B(f h) = (f \circ \Phi^{-1})\, B(h)`, for instance the
+actions on sections of smooth bundle isomorphisms covering $`\Phi^{-1}` and {lean}`Φ`. If all four
+bundles have finite-dimensional fibres, $`B \circ P \circ A` is a classical pseudodifferential
+operator of order {lean}`m` exactly when {lean}`P` is. -/
 theorem comp_comp_mem_sectionClassicalPseudodifferentialOperators_iff [FiniteDimensional ℂ V]
     [FiniteDimensional ℂ W] [FiniteDimensional ℂ V'] [FiniteDimensional ℂ W']
     (A : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V', E'⟯ ≃ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)

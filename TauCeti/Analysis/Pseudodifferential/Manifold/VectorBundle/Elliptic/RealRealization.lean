@@ -8,80 +8,87 @@ module
 public import TauCeti.Analysis.Fredholm.DeterminantLine.Regularity
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Fredholm
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel, cokernel and determinant line of the real realization of a real elliptic operator
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `E` and `E'` smooth real vector bundles over `M`,
-and `D : Γ(E) → Γ(E')` a real operator whose complexification `D_ℂ` is an elliptic classical
-pseudodifferential operator of order `m`. Its real realization
-`H^s(M; E) → H^(s - m)(M; E')` (`TauCeti.sectionChartRealSobolevExtension`) is the restriction of
-the extension of `D_ℂ` to the real Sobolev spaces, the fixed points of conjugation; it is a real
-Fredholm operator, on whose determinant line orientations are defined and transported. This file
-identifies its kernel, its cokernel and its determinant line with those of `D` acting on smooth
-sections, a purely algebraic object with no choice of Sobolev order or chart data.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`E` and $`E'` smooth real vector
+bundles over $`M`, and $`D : \Gamma(E) \to \Gamma(E')` a real operator whose complexification
+$`D_{\mathbb{C}}` is an elliptic classical pseudodifferential operator of order $`m`. Its real
+realization $`H^s(M; E) \to H^{s - m}(M; E')` ({name}`TauCeti.sectionChartRealSobolevExtension`) is
+the restriction of the extension of $`D_{\mathbb{C}}` to the real Sobolev spaces, the fixed points
+of conjugation; it is a real Fredholm operator, on whose determinant line orientations are defined
+and transported. This file identifies its kernel, its cokernel and its determinant line with those
+of $`D` acting on smooth sections, a purely algebraic object with no choice of Sobolev order or
+chart data.
 
-The smooth real sections `1 ⊗ u` form a dense subspace of the real Sobolev space `H^s(M; E)`
-(`TauCeti.toSectionChartRealSobolevSpace`, `TauCeti.denseRange_toSectionChartRealSobolevSpace`), and
-a smooth section of `ℂ ⊗ E` lying in `H^s(M; E)` is real
-(`TauCeti.exists_oneTmulLinearMap_eq_and_toSectionChartRealSobolevSpace_eq`).
+The smooth real sections $`1 \otimes u` form a dense subspace of the real Sobolev space $`H^s(M; E)`
+({name}`TauCeti.toSectionChartRealSobolevSpace`,
+{name}`TauCeti.denseRange_toSectionChartRealSobolevSpace`), and a smooth section of
+$`\mathbb{C} \otimes E` lying in $`H^s(M; E)` is real
+({name}`TauCeti.exists_oneTmulLinearMap_eq_and_toSectionChartRealSobolevSpace_eq`).
 
-* **Regularity.** The real realization agrees with `D` on smooth sections
-  (`TauCeti.sectionChartRealSobolevExtension_toSectionChartRealSobolevSpace`), and if it maps
-  `x ∈ H^s(M; E)` to a smooth section `f`, then `x` is a smooth solution of `D u = f`
-  (`TauCeti.IsSectionClassicalElliptic.exists_toSectionChartRealSobolevSpace_eq`): elliptic
-  regularity for `D_ℂ` (`TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq`)
-  makes `x` a smooth section of `ℂ ⊗ E`, which is then real.
-* **Kernel, cokernel and determinant line.** Consequently the inclusion of smooth sections
-  identifies the kernel of `D` with that of the realization
-  (`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv`) and the cokernel
-  `Γ(E') ⧸ D Γ(E)` with that of the realization
-  (`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv`), the latter because
-  the range of the Fredholm realization is closed of finite codimension and the smooth sections
-  are dense. Together they identify the determinant line `det (ker D) ⊗ (det (Γ(E') ⧸ D Γ(E)))^*`
-  of `D` with the determinant line of the realization
-  (`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv`, an instance of
-  `ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`), and the index of the realization
-  with the index of `D` on smooth sections
-  (`TauCeti.IsSectionClassicalElliptic.index_sectionChartRealSobolevExtension_eq_index`).
-* **The Sobolev scale.** For `s ≤ u`, if the realization at the order `s` maps `x` into
-  `H^(u - m)(M; E') ⊆ H^(s - m)(M; E')`, then `x` lies in `H^u(M; E) ⊆ H^s(M; E)`
-  (`TauCeti.IsSectionClassicalElliptic.exists_sectionChartRealSobolevInclusion_eq`), by elliptic
-  regularity for `D_ℂ` and because a fixed point of conjugation stays one under the injective
-  inclusion. So the realizations at the orders `u` and `s` and the inclusions form a regularity
-  square, and the identification of the determinant line of `D` on smooth sections with that of
-  the realization at the order `s` factors through the order `u`
-  (`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_eq_trans`).
-  An orientation read on smooth sections therefore does not depend on the Sobolev order as soon as
-  the orientations of the realizations correspond under the inclusions.
+* *Regularity.* The real realization agrees with $`D` on smooth sections
+  ({name}`TauCeti.sectionChartRealSobolevExtension_toSectionChartRealSobolevSpace`), and if it maps
+  $`x \in H^s(M; E)` to a smooth section $`f`, then $`x` is a smooth solution of $`D u = f`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_toSectionChartRealSobolevSpace_eq`): elliptic
+  regularity for $`D_{\mathbb{C}}`
+  ({name}`TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq`) makes $`x` a
+  smooth section of $`\mathbb{C} \otimes E`, which is then real.
+* *Kernel, cokernel and determinant line.* Consequently the inclusion of smooth sections identifies
+  the kernel of $`D` with that of the realization
+  ({forward}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv`) and the cokernel
+  $`\Gamma(E') / D \Gamma(E)` with that of the realization
+  ({forward}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv`), the latter
+  because the range of the Fredholm realization is closed of finite codimension and the smooth
+  sections are dense. Together they identify the determinant line
+  $`\det(\ker D) \otimes (\det(\Gamma(E') / D \Gamma(E)))^*` of $`D` with the determinant line of
+  the realization
+  ({forward}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv`, an instance of
+  {name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`), and the index of the realization
+  with the index of $`D` on smooth sections
+  ({forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartRealSobolevExtension_eq_index`).
+* *The Sobolev scale.* For $`s \le u`, if the realization at the order $`s` maps $`x` into
+  $`H^{u - m}(M; E') \subseteq H^{s - m}(M; E')`, then $`x` lies in $`H^u(M; E) \subseteq H^s(M; E)`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartRealSobolevInclusion_eq`), by
+  elliptic regularity for $`D_{\mathbb{C}}` and because a fixed point of conjugation stays one under
+  the injective inclusion. So the realizations at the orders $`u` and $`s` and the inclusions form a
+  regularity square, and the identification of the determinant line of $`D` on smooth sections with
+  that of the realization at the order $`s` factors through the order $`u`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_eq_trans`). An
+  orientation read on smooth sections therefore does not depend on the Sobolev order as soon as the
+  orientations of the realizations correspond under the inclusions.
 
 These are the real counterparts of
-`TauCeti.IsSectionClassicalElliptic.map_ker_sectionChartSobolevExtension`,
-`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv` and
-`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index` for complex
-operators. Through them an orientation of the determinant line of the real realization, such as
-the canonical orientation of a compact perturbation of a complex-linear elliptic operator
-(`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`), is read on the smooth kernel and on a
-complement of the smooth range, for instance on harmonic forms.
+{name}`TauCeti.IsSectionClassicalElliptic.map_ker_sectionChartSobolevExtension`,
+{name}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevCokerEquiv` and
+{name}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_index` for complex
+operators. Through them an orientation of the determinant line of the real realization, such as the
+canonical orientation of a compact perturbation of a complex-linear elliptic operator
+({name}`TauCeti.IsComplexLinearMap.canonicalDetLineOrientation`), is read on the smooth kernel and
+on a complement of the smooth range, for instance on harmonic forms.
 
 ## Main definitions
 
-* `TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv`: `ker D ≃ ker` of the
-  realization.
-* `TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv`:
-  `Γ(E') ⧸ D Γ(E) ≃ coker` of the realization.
-* `TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv`: `det D ≃ det` of the
-  realization.
+* {forward}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv`:
+  $`\ker D \simeq \ker` of the realization.
+* {forward}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv`:
+  $`\Gamma(E') / D \Gamma(E) \simeq \operatorname{coker}` of the realization.
+* {forward}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv`:
+  $`\det D \simeq \det` of the realization.
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.exists_toSectionChartRealSobolevSpace_eq`: elliptic
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_toSectionChartRealSobolevSpace_eq`: elliptic
   regularity for the real realization.
-* `TauCeti.IsSectionClassicalElliptic.index_sectionChartRealSobolevExtension_eq_index`: the index
-  of the real realization is the index of `D` on smooth sections.
-* `TauCeti.IsSectionClassicalElliptic.exists_sectionChartRealSobolevInclusion_eq`: elliptic
+* {forward}`TauCeti.IsSectionClassicalElliptic.index_sectionChartRealSobolevExtension_eq_index`: the
+  index of the real realization is the index of $`D` on smooth sections.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_sectionChartRealSobolevInclusion_eq`: elliptic
   regularity for the real realization on the Sobolev scale.
-* `TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_eq_trans`: the
+* {forward}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_eq_trans`: the
   identifications of the determinant line on smooth sections at two Sobolev orders are related by
   the inclusions.
 -/
@@ -133,10 +140,10 @@ variable {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] [FiniteDimension
 
 variable [CompactSpace M]
 
-/-- **Elliptic regularity for the real realization.** On a compact manifold, let `D` be a real
-operator whose complexification is an elliptic classical pseudodifferential operator of order `m`.
-If the real realization of `D` maps `x ∈ H^s(M; E)` to a smooth section `f` of `E'`, then `x` is a
-smooth section `u` of `E` with `D u = f`. -/
+/-- *Elliptic regularity for the real realization.* On a compact manifold, let {lean}`D` be a real
+operator whose complexification is an elliptic classical pseudodifferential operator of order
+{lean}`m`. If the real realization of {lean}`D` maps $`x \in H^s(M; E)` to a smooth section
+{lean}`f` of {lean}`E'`, then {lean}`x` is a smooth section $`u` of {lean}`E` with $`D u = f`. -/
 theorem IsSectionClassicalElliptic.exists_toSectionChartRealSobolevSpace_eq
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -161,12 +168,13 @@ theorem IsSectionClassicalElliptic.exists_toSectionChartRealSobolevSpace_eq
   rw [complexifyLinearMap_oneTmulLinearMap] at hσ
   simpa using congrArg (realPartLinearMap 𝓘(ℝ, CoordinateSpace n) G ∞ E') hσ
 
-/-- **The regularity hypothesis of the real realization.** On a compact manifold, let `D` be a
+/-- *The regularity hypothesis of the real realization.* On a compact manifold, let {lean}`D` be a
 real operator whose complexification is an elliptic classical pseudodifferential operator of order
-`m`. Every `x ∈ H^s(M; E)` that the real realization of `D` maps to a smooth section of `E'` is a
-smooth section of `E`; this is the hypothesis `hreg` of `LinearMap.kerEquivOfRegularity` and
-`LinearMap.cokerEquivOfRegularity` for the regularity square formed by `D`, its realization and
-the inclusions of smooth real sections. -/
+{lean}`m`. Every $`x \in H^s(M; E)` that the real realization of {lean}`D` maps to a smooth section
+of {lean}`E'` is a smooth section of {lean}`E`; this is the hypothesis hreg of
+{name}`LinearMap.kerEquivOfRegularity` and {name}`LinearMap.cokerEquivOfRegularity` for the
+regularity square formed by {lean}`D`, its realization and the inclusions of smooth real sections.
+-/
 theorem IsSectionClassicalElliptic.exists_toSectionChartRealSobolevSpace_eq_of_apply_eq
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -184,11 +192,11 @@ theorem IsSectionClassicalElliptic.exists_toSectionChartRealSobolevSpace_eq_of_a
   (hDe.exists_toSectionChartRealSobolevSpace_eq he ψ t ρ hρ b hb he' φ t' χ hχ b' hb' hD hψ hρψ
     hφ hχφ hx).imp fun _ h ↦ h.1
 
-/-- **The range of the real realization and the smooth sections span.** On a compact manifold,
-let `D` be a real operator whose complexification is an elliptic classical pseudodifferential
-operator of order `m`. The range of the real realization `H^s(M; E) → H^(s - m)(M; E')`, which is
-closed of finite codimension, and the dense subspace of smooth real sections of `E'` together span
-`H^(s - m)(M; E')`. -/
+/-- *The range of the real realization and the smooth sections span.* On a compact manifold, let
+{lean}`D` be a real operator whose complexification is an elliptic classical pseudodifferential
+operator of order {lean}`m`. The range of the real realization $`H^s(M; E) \to H^{s - m}(M; E')`,
+which is closed of finite codimension, and the dense subspace of smooth real sections of {lean}`E'`
+together span $`H^{s - m}(M; E')`. -/
 theorem IsSectionClassicalElliptic.range_sectionChartRealSobolevExtension_sup_range_eq_top
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -205,10 +213,10 @@ theorem IsSectionClassicalElliptic.range_sectionChartRealSobolevExtension_sup_ra
     (hDe.isFredholm_sectionChartSobolevExtension hD hψ hρψ hφ hχφ s)).range_sup_range_eq_top
       (denseRange_toSectionChartRealSobolevSpace he' φ t' χ hχ b' hb' (s - m))
 
-/-- **The kernel of the real realization.** On a compact manifold, let `D` be a real operator
-whose complexification is an elliptic classical pseudodifferential operator of order `m`. The
-inclusion of smooth real sections identifies the kernel of `D` on smooth sections with the kernel
-of its real realization `H^s(M; E) → H^(s - m)(M; E')`, for every real `s`. -/
+/-- *The kernel of the real realization.* On a compact manifold, let {lean}`D` be a real operator
+whose complexification is an elliptic classical pseudodifferential operator of order {lean}`m`. The
+inclusion of smooth real sections identifies the kernel of {lean}`D` on smooth sections with the
+kernel of its real realization $`H^s(M; E) \to H^{s - m}(M; E')`, for every real {lean}`s`. -/
 def IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -229,7 +237,7 @@ def IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv
     (hDe.exists_toSectionChartRealSobolevSpace_eq_of_apply_eq he ψ t ρ hρ b hb he' φ t' χ hχ b'
       hb' hD hψ hρψ hφ hχφ s)
 
-/-- `TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv` is the inclusion of
+/-- {name}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv` is the inclusion of
 smooth real sections. -/
 @[simp]
 theorem IsSectionClassicalElliptic.coe_sectionChartRealSobolevKerEquiv_apply
@@ -244,11 +252,11 @@ theorem IsSectionClassicalElliptic.coe_sectionChartRealSobolevKerEquiv_apply
       toSectionChartRealSobolevSpace he ψ t ρ hρ b hb s u :=
   LinearMap.coe_kerEquivOfRegularity_apply _ _ _ _ u
 
-/-- **The cokernel of the real realization.** On a compact manifold, let `D` be a real operator
-whose complexification is an elliptic classical pseudodifferential operator of order `m`. The
-inclusion of smooth real sections of `E'` induces a linear equivalence from the cokernel
-`Γ(E') ⧸ D Γ(E)` of `D` on smooth sections onto the cokernel of its real realization
-`H^s(M; E) → H^(s - m)(M; E')`, for every real `s`. -/
+/-- *The cokernel of the real realization.* On a compact manifold, let {lean}`D` be a real operator
+whose complexification is an elliptic classical pseudodifferential operator of order {lean}`m`. The
+inclusion of smooth real sections of {lean}`E'` induces a linear equivalence from the cokernel
+$`\Gamma(E') / D \Gamma(E)` of {lean}`D` on smooth sections onto the cokernel of its real
+realization $`H^s(M; E) \to H^{s - m}(M; E')`, for every real {lean}`s`. -/
 def IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -271,8 +279,8 @@ def IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv
     (hDe.range_sectionChartRealSobolevExtension_sup_range_eq_top he ψ t ρ hρ b hb he' φ t' χ hχ b'
       hb' hD hψ hρψ hφ hχφ s)
 
-/-- `TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv` sends the class of a
-smooth section `f` of `E'` to the class of `1 ⊗ f` in `H^(s - m)(M; E')`. -/
+/-- {name}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv` sends the class of
+a smooth section {lean}`f` of {lean}`E'` to the class of $`1 \otimes f` in $`H^{s - m}(M; E')`. -/
 @[simp]
 theorem IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv_mk
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
@@ -287,15 +295,15 @@ theorem IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv_mk
       Submodule.Quotient.mk (toSectionChartRealSobolevSpace he' φ t' χ hχ b' hb' (s - m) f) := by
   simp only [sectionChartRealSobolevCokerEquiv, LinearMap.cokerEquivOfRegularity_mk]
 
-/-- **The determinant line of the real realization.** On a compact manifold, let `D` be a real
-operator whose complexification is an elliptic classical pseudodifferential operator of order `m`.
-The inclusions of smooth real sections identify the determinant line
-`det (ker D) ⊗ (det (Γ(E') ⧸ D Γ(E)))^*` of `D` on smooth sections with the determinant line of its
-real realization `H^s(M; E) → H^(s - m)(M; E')`, through
-`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv` on kernels and
-`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv` on cokernels. It is the
-identification of the regularity square formed by `D`, its realization and the inclusions
-(`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`). -/
+/-- *The determinant line of the real realization.* On a compact manifold, let {lean}`D` be a real
+operator whose complexification is an elliptic classical pseudodifferential operator of order
+{lean}`m`. The inclusions of smooth real sections identify the determinant line
+$`\det(\ker D) \otimes (\det(\Gamma(E') / D \Gamma(E)))^*` of {lean}`D` on smooth sections with the
+determinant line of its real realization $`H^s(M; E) \to H^{s - m}(M; E')`, through
+{name}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevKerEquiv` on kernels and
+{name}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevCokerEquiv` on cokernels. It is the
+identification of the regularity square formed by {lean}`D`, its realization and the inclusions
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`). -/
 def IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -319,10 +327,10 @@ def IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv
     (hDe.exists_toSectionChartRealSobolevSpace_eq_of_apply_eq he ψ t ρ hρ b hb he' φ t' χ hχ b'
       hb' hD hψ hρψ hφ hχφ s)
 
-/-- `TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv` is the
-identification of determinant lines of the regularity square formed by `D`, its real realization
-and the inclusions of smooth real sections
-(`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`). -/
+/-- {name}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv` is the
+identification of determinant lines of the regularity square formed by {lean}`D`, its real
+realization and the inclusions of smooth real sections
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`). -/
 theorem IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_def
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -346,8 +354,8 @@ theorem IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_def
           hb' hD hψ hρψ hφ hχφ s) :=
   (rfl)
 
-/-- `TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv` is the isomorphism of
-determinant lines induced by the isomorphisms of kernels and cokernels. -/
+/-- {name}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv` is the
+isomorphism of determinant lines induced by the isomorphisms of kernels and cokernels. -/
 theorem IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_eq_detLineCongrKerCoker
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -365,10 +373,11 @@ theorem IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_eq_detLin
   (hDe.sectionChartRealSobolevDetLineEquiv_def he ψ t ρ hρ b hb he' φ t' χ hχ b' hb' hD hψ hρψ hφ
     hχφ s).trans (ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity_def _ _ _ _ _ _)
 
-/-- **The index of the real realization is the index on smooth sections.** On a compact manifold,
-the real realization `H^s(M; E) → H^(s - m)(M; E')` of a real operator `D` whose complexification
-is an elliptic classical pseudodifferential operator of order `m` has the index
-`dim ker D - dim (Γ(E') ⧸ D Γ(E))` of `D` acting on smooth sections, for every real `s`. -/
+/-- *The index of the real realization is the index on smooth sections.* On a compact manifold, the
+real realization $`H^s(M; E) \to H^{s - m}(M; E')` of a real operator {lean}`D` whose
+complexification is an elliptic classical pseudodifferential operator of order {lean}`m` has the
+index $`\dim \ker D - \dim (\Gamma(E') / D \Gamma(E))` of {lean}`D` acting on smooth sections, for
+every real {lean}`s`. -/
 theorem IsSectionClassicalElliptic.index_sectionChartRealSobolevExtension_eq_index
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -392,11 +401,12 @@ theorem IsSectionClassicalElliptic.index_sectionChartRealSobolevExtension_eq_ind
 
 /-! ### Independence of the Sobolev order -/
 
-/-- **Elliptic regularity for the real realization on the Sobolev scale.** On a compact manifold,
-let `D` be a real operator whose complexification is an elliptic classical pseudodifferential
-operator of order `m`, and let `s ≤ u`. If the real realization `H^s(M; E) → H^(s - m)(M; E')` of
-`D` maps `x` into `H^(u - m)(M; E') ⊆ H^(s - m)(M; E')`, then `x` lies in
-`H^u(M; E) ⊆ H^s(M; E)`. -/
+/-- *Elliptic regularity for the real realization on the Sobolev scale.* On a compact manifold, let
+{lean}`D` be a real operator whose complexification is an elliptic classical pseudodifferential
+operator of order {lean}`m`, and let $`s \le u`. If the real realization
+$`H^s(M; E) \to H^{s - m}(M; E')` of {lean}`D` maps {lean}`x` into
+$`H^{u - m}(M; E') \subseteq H^{s - m}(M; E')`, then {lean}`x` lies in
+$`H^u(M; E) \subseteq H^s(M; E)`. -/
 theorem IsSectionClassicalElliptic.exists_sectionChartRealSobolevInclusion_eq
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))
@@ -428,15 +438,17 @@ theorem IsSectionClassicalElliptic.exists_sectionChartRealSobolevInclusion_eq
     exact (mem_sectionChartRealSobolevSpace_iff he ψ t ρ hρ b hb).1 x.property
   exact ⟨⟨z, hzr⟩, Subtype.ext (by rw [coe_sectionChartRealSobolevInclusion_apply]; exact hz)⟩
 
-/-- **The determinant line on smooth sections across Sobolev orders.** On a compact manifold, let
-`D` be a real operator whose complexification is an elliptic classical pseudodifferential operator
-of order `m`, and let `s ≤ u`. The identification of the determinant line of `D` on smooth sections
-with that of its real realization at the order `s`
-(`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv`) is the identification
-at the order `u`, followed by the identification of the regularity square formed by the real
-realizations at the orders `u` and `s` and the inclusions `H^u ⊆ H^s`, `H^(u - m) ⊆ H^(s - m)`
-(`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`): the composite square is the regularity
-square of the order `s` (`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity_trans`). -/
+/-- *The determinant line on smooth sections across Sobolev orders.* On a compact manifold, let
+{lean}`D` be a real operator whose complexification is an elliptic classical pseudodifferential
+operator of order {lean}`m`, and let $`s \le u`. The identification of the determinant line of
+{lean}`D` on smooth sections with that of its real realization at the order {lean}`s`
+({name}`TauCeti.IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv`) is the
+identification at the order {lean}`u`, followed by the identification of the regularity square
+formed by the real realizations at the orders {lean}`u` and {lean}`s` and the inclusions
+$`H^u \subseteq H^s`, $`H^{u - m} \subseteq H^{s - m}`
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity`): the composite square is the
+regularity square of the order {lean}`s`
+({name}`ContinuousLinearMap.IsFredholm.detLineEquivOfRegularity_trans`). -/
 theorem IsSectionClassicalElliptic.sectionChartRealSobolevDetLineEquiv_eq_trans
     (hD : complexifyLinearMap D ∈ sectionClassicalPseudodifferentialOperators m)
     (hDe : IsSectionClassicalElliptic m (complexifyLinearMap D))

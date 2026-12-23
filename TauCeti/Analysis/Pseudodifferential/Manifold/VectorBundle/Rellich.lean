@@ -12,79 +12,89 @@ import TauCeti.Analysis.Normed.Operator.Compact.Estimate
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Adjoint
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Parametrix
 import TauCeti.Geometry.Manifold.Sobolev.ChartReading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rellich compactness for pseudodifferential operators between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and let `E`, `F` be smooth complex vector bundles over `M`
-with model fibres `V` (finite-dimensional) and `W`. A smooth section `u` of `E` is read in charts
-`e'ᵢ`, trivializations `tᵢ` of `E` and cutoffs `ψᵢ` through its frame coefficients: for a basis
-`(b_k)` of `V`, these are the Schwartz functions `ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)` on `ℝⁿ`, where
-`ρᵢ` is a smooth function supported in the base set of `tᵢ` and equal to `1` on
-`e'ᵢ⁻¹(supp ψᵢ)`. When the readings `ψᵢ ∘ e'ᵢ` of the cutoffs on `M` add up to `1`, which forces
-`M` to be compact, `∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{H^s}` is a norm on the smooth sections,
-defining the Sobolev space `H^s(M; E)` up to equivalence: a section all of whose readings vanish
-is zero (`TauCeti.eq_zero_of_forall_cutoffPushforwardSchwartz_cutoffFrameCoeff_eq_zero`), since
-over a point where `ψᵢ ∘ e'ᵢ` does not vanish its readings in the `i`-th chart are, up to a
-nonzero factor, the coordinates of `tᵢ u` in the basis `(b_k)`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and let $`E`, $`F` be smooth complex vector
+bundles over $`M` with model fibres $`V` (finite-dimensional) and $`W`. A smooth section $`u` of
+$`E` is read in charts $`e'_i`, trivializations $`t_i` of $`E` and cutoffs $`\psi_i` through its
+frame coefficients: for a basis $`(b_k)` of $`V`, these are the Schwartz functions
+$`\psi_i \cdot (\rho_i b_k^*(t_i u) \circ {e'_i}^{-1})` on $`\mathbb{R}^n`, where $`\rho_i` is a
+smooth function supported in the base set of $`t_i` and equal to $`1` on
+$`{e'_i}^{-1}(\operatorname{supp} \psi_i)`. When the readings $`\psi_i \circ e'_i` of the cutoffs on
+$`M` add up to $`1`, which forces $`M` to be compact,
+$`\sum_i \sum_k \|\psi_i \cdot (\rho_i b_k^*(t_i u) \circ {e'_i}^{-1})\|_{H^s}` is a norm on the
+smooth sections, defining the Sobolev space $`H^s(M; E)` up to equivalence: a section all of whose
+readings vanish is zero
+({name}`TauCeti.eq_zero_of_forall_cutoffPushforwardSchwartz_cutoffFrameCoeff_eq_zero`), since over a
+point where $`\psi_i \circ e'_i` does not vanish its readings in the $`i`-th chart are, up to a
+nonzero factor, the coordinates of $`t_i u` in the basis $`(b_k)`.
 
 This file proves the compactness statements of the Sobolev theory of pseudodifferential operators
 between bundles on a compact manifold. They are the bundle forms of the scalar statements in
-`TauCeti.Analysis.Pseudodifferential.Manifold.Rellich`.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Rellich`.
 
-* **Rellich's theorem for pseudodifferential operators.** If `P : Γ(E) → Γ(F)` is a classical
-  pseudodifferential operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`)
-  and `r < s - m`, the readings `φⱼ · (χⱼ ℓⱼ(t'ⱼ (P u)) ∘ eⱼ⁻¹)` in `H^r` of `P u`, over the
-  sections `u` of `H^s` norm at most `B`, form a relatively compact set
-  (`isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff`).
-  Indeed `P` maps them to a bounded set of readings in `H^{s - m}`
-  (`exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`),
-  all supported in the fixed compact set `supp φⱼ`, and such sets are relatively compact in `H^r`
-  (`isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le`).
-  For `m < 0` and `r = s` this says that an operator of negative order is compact from
-  `H^s(M; E)` to `H^s(M; F)`, on smooth sections.
-* **Eigenspaces of operators of negative order are finite-dimensional.** If `M` is compact and
-  `R : Γ(E) → Γ(E)` has negative order, then for `μ ≠ 0` the eigenspace `{u | R u = μ u}` is
-  finite-dimensional
-  (`TauCeti.finiteDimensional_eigenspace_of_mem_sectionClassicalPseudodifferentialOperators`).
-  With the readings in `H⁰` as coordinates, the ball of radius `2` of the eigenspace lies in the
-  image under `μ⁻¹ R` of a bounded set, which is relatively compact by Rellich's theorem, and a
-  vector space with an injective linear map into a normed space sending a ball into a totally
-  bounded set is finite-dimensional (`FiniteDimensional.of_injective_of_totallyBounded`, from
+* *Rellich's theorem for pseudodifferential operators.* If $`P : \Gamma(E) \to \Gamma(F)` is a
+  classical pseudodifferential operator of order $`m`
+  ({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) and $`r < s - m`, the readings
+  $`\varphi_j \cdot (\chi_j \ell_j(t'_j(P(u))) \circ e_j^{-1})` in $`H^r` of $`P(u)`, over the
+  sections $`u` of $`H^s` norm at most $`B`, form a relatively compact set
+  ({forward (full := TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff)}`isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff`).
+  Indeed $`P` maps them to a bounded set of readings in $`H^{s - m}`
+  ({name (full := TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum)}`exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`),
+  all supported in the fixed compact set $`\operatorname{supp}(\varphi_j)`, and such sets are
+  relatively compact in $`H^r`
+  ({name (full := TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le)}`isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_of_norm_le`).
+  For $`m < 0` and $`r = s` this says that an operator of negative order is compact from
+  $`H^s(M; E)` to $`H^s(M; F)`, on smooth sections.
+* *Eigenspaces of operators of negative order are finite-dimensional.* If $`M` is compact and
+  $`R : \Gamma(E) \to \Gamma(E)` has negative order, then for $`\mu \ne 0` the eigenspace
+  $`\{u \mid R(u) = \mu u\}` is finite-dimensional
+  ({forward}`TauCeti.finiteDimensional_eigenspace_of_mem_sectionClassicalPseudodifferentialOperators`).
+  With the readings in $`H^0` as coordinates, the ball of radius $`2` of the eigenspace lies in the
+  image under $`\mu^{-1} R` of a bounded set, which is relatively compact by Rellich's theorem, and
+  a vector space with an injective linear map into a normed space sending a ball into a totally
+  bounded set is finite-dimensional ({name}`FiniteDimensional.of_injective_of_totallyBounded`, from
   Riesz's theorem).
-* **Operators with a left parametrix have finite-dimensional kernels.** If `M` is compact and
-  `Q ∘ P - 1` has negative order for some `Q : Γ(F) → Γ(E)`, the kernel of `P : Γ(E) → Γ(F)` is
-  finite-dimensional
-  (`TauCeti.finiteDimensional_ker_of_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`),
-  since it lies in the eigenspace of `1 - Q ∘ P` at `1`. This is how the kernel of an elliptic
-  operator `P` of order `m` is shown to be finite-dimensional, with `Q` a parametrix of order `-m`
-  for which `Q ∘ P - 1` has order `-1`
-  (`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker`).
+* *Operators with a left parametrix have finite-dimensional kernels.* If $`M` is compact and
+  $`Q \circ P - 1` has negative order for some $`Q : \Gamma(F) \to \Gamma(E)`, the kernel of
+  $`P : \Gamma(E) \to \Gamma(F)` is finite-dimensional
+  ({forward}`TauCeti.finiteDimensional_ker_of_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`),
+  since it lies in the eigenspace of $`1 - Q \circ P` at $`1`. This is how the kernel of an elliptic
+  operator $`P` of order $`m` is shown to be finite-dimensional, with $`Q` a parametrix of order
+  $`-m` for which $`Q \circ P - 1` has order $`-1`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker`).
 
 ## Main results
 
-* `isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff`:
-  Rellich's theorem for a classical pseudodifferential operator of order `m` between bundles on a
-  compact manifold, from `H^s` to `H^r` for `r < s - m`.
-* `TauCeti.finiteDimensional_eigenspace_of_mem_sectionClassicalPseudodifferentialOperators`: the
-  eigenspaces of an operator of negative order at nonzero eigenvalues are finite-dimensional.
-* `TauCeti.finiteDimensional_ker_of_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`:
+* {forward (full := TauCeti.isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff)}`isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff`:
+  Rellich's theorem for a classical pseudodifferential operator of order $`m` between bundles on a
+  compact manifold, from $`H^s` to $`H^r` for $`r < s - m`.
+* {forward}`TauCeti.finiteDimensional_eigenspace_of_mem_sectionClassicalPseudodifferentialOperators`:
+  the eigenspaces of an operator of negative order at nonzero eigenvalues are finite-dimensional.
+* {forward}`TauCeti.finiteDimensional_ker_of_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`:
   an operator with a left inverse modulo negative order has a finite-dimensional kernel.
-* `TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker`: the smooth solutions of `P u = 0`
-  for an elliptic classical pseudodifferential operator `P` form a finite-dimensional space, over
-  `ℂ` and over `ℝ` (`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_restrictScalars`).
-* `TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_of_forall_integral_inner_eq`: the
-  formal adjoint, for Hermitian metrics, of an elliptic operator has a finite-dimensional kernel.
-* `TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_of_isFormalAdjoint`: the same for a
-  formal adjoint in the sense of `LinearMap.IsFormalAdjoint`, for fibre inner products invariant
-  under multiplication by `i`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker`: the smooth solutions of
+  $`P(u) = 0` for an elliptic classical pseudodifferential operator $`P` form a finite-dimensional
+  space, over $`\mathbb{C}` and over $`\mathbb{R}`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_restrictScalars`).
+* {forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_of_forall_integral_inner_eq`:
+  the formal adjoint, for Hermitian metrics, of an elliptic operator has a finite-dimensional
+  kernel.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_of_isFormalAdjoint`: the same
+  for a formal adjoint in the sense of {name}`LinearMap.IsFormalAdjoint`, for fibre inner products
+  invariant under multiplication by $`i`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 4, §3
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 4, §3
   (Sobolev spaces of sections of vector bundles on compact manifolds and Rellich's theorem).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §§4 and 8.
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §§4 and 8.
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 and Theorem 19.2.1.
 -/
 
@@ -113,16 +123,19 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
   [VectorBundle ℝ W F] [VectorBundle ℂ W F] [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
   {m : ℝ}
 
-/-- **Rellich's theorem for pseudodifferential operators between bundles.** Let `P` be a classical
-pseudodifferential operator of order `m` from `E` to `F`, and let `ψᵢ` be finitely many cutoffs in
-charts `e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1`, with trivializations `tᵢ` of `E` and
-smooth functions `ρᵢ` supported in their base sets and equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`, and let
-`(b_k)` be a basis of `V`. Let `φⱼ` be cutoffs in charts `eⱼ`, `t'ⱼ` trivializations of `F` with
-cutoffs `χⱼ`, and `ℓⱼ` functionals on `W`. For `r < s - m`, the readings
-`(φⱼ · (χⱼ ℓⱼ(t'ⱼ (P u)) ∘ eⱼ⁻¹))ⱼ` in `H^r` of the sections `P u` with
-`∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{H^s} ≤ B` form a set with compact closure. For `m < 0`,
-`r = s` and `E = F`, with the readings of `P u` taken in the same charts, frames and cutoffs as
-those of `u`, this is the compactness of `P` on smooth sections in the `H^s` norm. -/
+/-- *Rellich's theorem for pseudodifferential operators between bundles.* Let {lean}`P` be a
+classical pseudodifferential operator of order {lean}`m` from {lean}`E` to {lean}`F`, and let
+$`\psi_i` be finitely many cutoffs in charts $`e'_i` whose readings $`\psi_i \circ e'_i` on
+{lean}`M` add up to $`1`, with trivializations $`t_i` of {lean}`E` and smooth functions $`\rho_i`
+supported in their base sets and equal to $`1` on $`{e'_i}^{-1}(\operatorname{supp} \psi_i)`, and
+let $`(b_k)` be a basis of {lean}`V`. Let $`\varphi_j` be cutoffs in charts $`e_j`, $`t'_j`
+trivializations of {lean}`F` with cutoffs $`\chi_j`, and $`\mathcal{l}_j` functionals on {lean}`W`.
+For $`r < s - m`, the readings
+$`(\varphi_j \cdot (\chi_j \mathcal{l}_j(t'_j (P u)) \circ e_j^{-1}))_j` in $`H^r` of the sections
+$`P(u)` with $`\sum_i \sum_k \|\psi_i \cdot (\rho_i b_k^*(t_i u) \circ {e'_i}^{-1})\|_{H^s} \le B`
+form a set with compact closure. For $`m < 0`, $`r = s` and $`E = F`, with the readings of $`P(u)`
+taken in the same charts, frames and cutoffs as those of $`u`, this is the compactness of {lean}`P`
+on smooth sections in the $`H^s` norm. -/
 theorem isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {ν : Type*}
@@ -154,7 +167,7 @@ theorem isCompact_closure_image_toBesselPotentialSpaceCLM_cutoffPushforwardSchwa
 
 omit [Fintype ι] in
 /-- Eigenspaces of operators of negative order are finite-dimensional, for given chart cutoffs and
-frames: the readings in `H⁰` are coordinates on the eigenspace in which its ball of radius `2` is
+frames: the readings in $`H^0` are coordinates on the eigenspace in which its ball of radius $`2` is
 relatively compact. -/
 private theorem finiteDimensional_eigenspace_of_sum_cutoffPullback_eq_one [Finite ι]
     {R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
@@ -210,10 +223,11 @@ private theorem finiteDimensional_eigenspace_of_sum_cutoffPullback_eq_one [Finit
   rw [← hLapply u (i, k)]
   exact (norm_le_pi_norm (L u) (i, k)).trans hu.le
 
-/-- **Eigenspaces of operators of negative order are finite-dimensional.** If `R` is a classical
-pseudodifferential operator of negative order `m` on the smooth sections of a bundle `E` with
-finite-dimensional fibres over a compact manifold, then for every nonzero `μ` the smooth sections
-`u` with `R u = μ u` form a finite-dimensional complex vector space, as for compact operators. -/
+/-- *Eigenspaces of operators of negative order are finite-dimensional.* If {lean}`R` is a classical
+pseudodifferential operator of negative order {lean}`m` on the smooth sections of a bundle {lean}`E`
+with finite-dimensional fibres over a compact manifold, then for every nonzero {lean}`μ` the smooth
+sections $`u` with $`R u = \mu u` form a finite-dimensional complex vector space, as for compact
+operators. -/
 theorem finiteDimensional_eigenspace_of_mem_sectionClassicalPseudodifferentialOperators
     [CompactSpace M]
     {R : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
@@ -228,12 +242,13 @@ theorem finiteDimensional_eigenspace_of_mem_sectionClassicalPseudodifferentialOp
     ρ hρ hρψ (Module.finBasis ℂ V)
 
 omit [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- **An operator with a left parametrix has a finite-dimensional kernel.** Let `P` be a linear
-operator from the smooth sections of `E` to those of `F`, over a compact manifold. If some
-`Q : Γ(F) → Γ(E)` inverts `P` on the left up to a classical pseudodifferential operator of negative
-order, that is `Q ∘ P - 1` has negative order, then the smooth sections `u` with `P u = 0` form a
-finite-dimensional complex vector space. For an elliptic `P` of order `m`, a parametrix `Q` of
-order `-m`, for which `Q ∘ P - 1` has order `-1`, is such an operator. -/
+/-- *An operator with a left parametrix has a finite-dimensional kernel.* Let {lean}`P` be a linear
+operator from the smooth sections of {lean}`E` to those of {lean}`F`, over a compact manifold. If
+some $`Q : \Gamma(F) \to \Gamma(E)` inverts {lean}`P` on the left up to a classical
+pseudodifferential operator of negative order, that is $`Q \circ P - 1` has negative order, then the
+smooth sections $`u` with $`P(u) = 0` form a finite-dimensional complex vector space. For an
+elliptic {lean}`P` of order {lean}`m`, a parametrix {lean}`Q` of order $`-m`, for which
+$`Q \circ P - 1` has order $`-1`, is such an operator. -/
 theorem finiteDimensional_ker_of_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators
     [CompactSpace M]
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
@@ -249,9 +264,9 @@ theorem finiteDimensional_ker_of_comp_sub_id_mem_sectionClassicalPseudodifferent
     Module.End.mem_eigenspace_iff.2 (by simp [LinearMap.mem_ker.1 hu])
   exact Submodule.finiteDimensional_of_le hle
 
-/-- **The kernel of an elliptic operator between bundles is finite-dimensional.** On a compact
-manifold, the smooth solutions of `P u = 0` for an elliptic classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` form a finite-dimensional complex vector space. -/
+/-- *The kernel of an elliptic operator between bundles is finite-dimensional.* On a compact
+manifold, the smooth solutions of $`P(u) = 0` for an elliptic classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` form a finite-dimensional complex vector space. -/
 theorem IsSectionClassicalElliptic.finiteDimensional_ker [CompactSpace M] [FiniteDimensional ℂ W]
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -262,8 +277,8 @@ theorem IsSectionClassicalElliptic.finiteDimensional_ker [CompactSpace M] [Finit
     (hN 1).2 (by norm_num)
 
 /-- On a compact manifold, the smooth kernel of an elliptic classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` is finite-dimensional over `ℝ` as well as over `ℂ`: the real form of
-`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker`. -/
+$`P : \Gamma(E) \to \Gamma(F)` is finite-dimensional over $`\mathbb{R}` as well as over
+$`\mathbb{C}`: the real form of {name}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker`. -/
 theorem IsSectionClassicalElliptic.finiteDimensional_ker_restrictScalars [CompactSpace M]
     [∀ x, IsScalarTower ℝ ℂ (E x)] [FiniteDimensional ℂ W]
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
@@ -286,11 +301,12 @@ variable [CompactSpace M] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMe
   [∀ x, InnerProductSpace ℂ (G' x)] [FiberBundle W G'] [VectorBundle ℝ W G'] [VectorBundle ℂ W G']
   [ContMDiffVectorBundle ∞ W G' 𝓘(ℝ, CoordinateSpace n)]
 
-/-- **The formal adjoint of an elliptic operator has a finite-dimensional kernel.** Let
-`P : Γ(G) → Γ(G')` be an elliptic classical pseudodifferential operator of order `m` between
-bundles with Hermitian metrics with smooth real parts over a compact manifold, and
-`Q : Γ(G') → Γ(G)` a formal adjoint of `P` for these metrics and a measure `μ` with a smooth
-positive density. Then the smooth solutions of `Q v = 0` form a finite-dimensional space. -/
+/-- *The formal adjoint of an elliptic operator has a finite-dimensional kernel.* Let
+$`P : \Gamma(G) \to \Gamma(G')` be an elliptic classical pseudodifferential operator of order
+{lean}`m` between bundles with Hermitian metrics with smooth real parts over a compact manifold, and
+$`Q : \Gamma(G') \to \Gamma(G)` a formal adjoint of {lean}`P` for these metrics and a measure
+{lean}`μ` with a smooth positive density. Then the smooth solutions of $`Q(v) = 0` form a
+finite-dimensional space. -/
 theorem IsSectionClassicalElliptic.finiteDimensional_ker_of_forall_integral_inner_eq
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, G⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, G'⟯}
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, G'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, G⟯}
@@ -327,12 +343,13 @@ variable [CompactSpace M] [FiniteDimensional ℂ W] [MeasurableSpace M] [OpensMe
   [ContMDiffVectorBundle ∞ W G' 𝓘(ℝ, CoordinateSpace n)]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ W G']
 
-/-- **The formal adjoint of an elliptic operator has a finite-dimensional kernel.** Let
-`P : Γ(G) → Γ(G')` be an elliptic classical pseudodifferential operator of order `m` between
-bundles over a compact manifold whose fibres carry real inner products forming smooth Riemannian
-metrics, preserved by multiplication by `i`, and `Q : Γ(G') → Γ(G)` a formal adjoint of `P` for
-these inner products and a measure `μ` with a smooth positive density (`LinearMap.IsFormalAdjoint`).
-Then the smooth solutions of `Q v = 0` form a finite-dimensional space. -/
+/-- *The formal adjoint of an elliptic operator has a finite-dimensional kernel.* Let
+$`P : \Gamma(G) \to \Gamma(G')` be an elliptic classical pseudodifferential operator of order
+{lean}`m` between bundles over a compact manifold whose fibres carry real inner products forming
+smooth Riemannian metrics, preserved by multiplication by $`i`, and $`Q : \Gamma(G') \to \Gamma(G)`
+a formal adjoint of {lean}`P` for these inner products and a measure {lean}`μ` with a smooth
+positive density ({name}`LinearMap.IsFormalAdjoint`). Then the smooth solutions of $`Q(v) = 0` form
+a finite-dimensional space. -/
 theorem IsSectionClassicalElliptic.finiteDimensional_ker_of_isFormalAdjoint
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, G⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, G'⟯}
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, G'⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, G⟯}

@@ -10,80 +10,90 @@ public import TauCeti.LinearAlgebra.Pi.Decomposition
 import TauCeti.Algebra.Exact.Basic
 import TauCeti.Algebra.Exact.Pi
 import TauCeti.LinearAlgebra.Pi.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler characteristic of an elliptic complex of any length
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and consider a finite complex of classical pseudodifferential operators of a common order
-`m > 0` between smooth complex vector bundles with Hermitian metrics. Write its terms of even
-degree as `Xₖ` and those of odd degree as `Yₖ`, for `k` in a finite index set `ι`, so that the
-complex reads
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and consider a finite complex of classical pseudodifferential operators of
+a common order $`m > 0` between smooth complex vector bundles with Hermitian metrics. Write its
+terms of even degree as $`X_k` and those of odd degree as $`Y_k`, for $`k` in a finite index set
+$`\iota`, so that the complex reads
 
-`Γ(X₀) --a₀--> Γ(Y₀) --b₀--> Γ(X₁) --a₁--> Γ(Y₁) --b₁--> ⋯`.
+$`\Gamma(X_0) --a_0-\to \Gamma(Y_0) --b_0-\to \Gamma(X_1) --a_1-\to \Gamma(Y_1) --b_1-\to \cdots`.
 
-Here `aₖ : Γ(Xₖ) → Γ(Yₖ)` and `bₖ : Γ(Yₖ) → Γ(X_{τ k})`, for a permutation `τ` of `ι` giving the
-next even term. A complex `E₀ → E₁ → ⋯ → E_{2N+1}` is the case `ι = Fin (N + 1)`,
-`Xₖ = E_{2k}`, `Yₖ = E_{2k+1}`, `τ = finRotate (N + 1)`, with `b_N = 0`; a complex with an odd
-number of terms is padded by the zero bundle. The complex relations are `bₖ ∘ aₖ = 0` and
-`a_{τ k} ∘ bₖ = 0`, and its smooth cohomology is `ker a_{τ k} ⧸ range bₖ` at `X_{τ k}` and
-`ker bₖ ⧸ range aₖ` at `Yₖ`.
+Here $`a_k : \Gamma(X_k) \to \Gamma(Y_k)` and $`b_k : \Gamma(Y_k) \to \Gamma(X_{\tau k})`, for a
+permutation $`\tau` of $`\iota` giving the next even term. A complex
+$`E_0 \to E_1 \to \cdots \to E_{2N+1}` is the case {forward_lean}`ι = Fin (N + 1)`, $`X_k = E_{2k}`,
+$`Y_k = E_{2k+1}`, $`\tau = \operatorname{finRotate}(N + 1)`, with $`b_N = 0`; a complex with an odd
+number of terms is padded by the zero bundle. The complex relations are $`b_k \circ a_k = 0` and
+$`a_{\tau k} \circ b_k = 0`, and its smooth cohomology is
+$`\ker a_{\tau k} / \operatorname{range} b_k` at $`X_{\tau k}` and
+$`\ker b_k / \operatorname{range} a_k` at $`Y_k`.
 
 Atiyah and Singer (I, §7) fold the complex into an operator from the sum of the even terms to the
-sum of the odd terms. Here these sums are bundles `E` and `F` with smooth Hermitian metrics,
-decomposed orthogonally into the `Xₖ` and the `Yₖ`: there are operators of order `0`,
-`Jₖ : Γ(Xₖ) → Γ(E)` with formal adjoints `pₖ`, and `J'ₖ : Γ(Yₖ) → Γ(F)` with formal adjoints
-`p'ₖ`, such that `pₖ Jₖ = id`, `pₖ Jₗ = 0` for `k ≠ l` and `∑ₖ Jₖ pₖ = id`
-(`LinearMap.IsPiDecomposition`), and likewise for the `J'ₖ`. The model is
-`Ω^even = ⊕ₖ Ω^{2k}`. The **folded operator** is
+sum of the odd terms. Here these sums are bundles $`E` and $`F` with smooth Hermitian metrics,
+decomposed orthogonally into the $`X_k` and the $`Y_k`: there are operators of order $`0`,
+$`J_k : \Gamma(X_k) \to \Gamma(E)` with formal adjoints $`p_k`, and
+$`J'_k : \Gamma(Y_k) \to \Gamma(F)` with formal adjoints $`p'_k`, such that $`p_k J_k = id`,
+$`p_k J_l = 0` for $`k \ne l` and $`\sum_k J_k p_k = \operatorname{id}`
+({name}`LinearMap.IsPiDecomposition`), and likewise for the $`J'_k`. The model is
+$`\Omega^{\mathrm{even}} = \bigoplus_k \Omega^{2k}`. The *folded operator* is
 
-`D = ∑ₖ J'ₖ aₖ pₖ + ∑ₖ J'ₖ bₖ' p_{τ k} : Γ(E) → Γ(F)`,
+$`D = \sum_k J'_k a_k p_k + \sum_k J'_k b_k' p_{\tau k} : \Gamma(E) \to \Gamma(F)`,
 
-that is `d + d*` from the even to the odd terms, where `aₖ'`, `bₖ'` are formal adjoints of `aₖ`,
-`bₖ` for `μ` and the metrics. This file proves:
+that is $`d + d^*` from the even to the odd terms, where $`a_k'`, $`b_k'` are formal adjoints of
+$`a_k`, $`b_k` for $`\mu` and the metrics. This file proves:
 
-* `D` is elliptic exactly when the symbol sequence of the complex is exact at every term and every
+* $`D` is elliptic exactly when the symbol sequence of the complex is exact at every term and every
   nonzero covector
-  (`TauCeti.isSectionClassicalElliptic_sum_comp_comp_add_sum_comp_comp_iff`);
-* when `D` is elliptic, for every real `s` the index of `D : H^s(M; E) → H^{s - m}(M; F)` is the
-  Euler characteristic
+  ({forward}`TauCeti.isSectionClassicalElliptic_sum_comp_comp_add_sum_comp_comp_iff`);
+* when $`D` is elliptic, for every real $`s` the index of $`D : H^s(M; E) \to H^{s - m}(M; F)` is
+  the Euler characteristic
 
-  `∑ₖ dim (ker a_{τ k} ⧸ range bₖ) - ∑ₖ dim (ker bₖ ⧸ range aₖ)`
+  $`\sum_k \dim(\ker a_{\tau k} / \operatorname{range} b_k) - \sum_k \dim(\ker b_k / \operatorname{range} a_k)`
 
-  of the complex (`index_sectionChartSobolevExtension_sum_comp_comp_add_sum_comp_comp`, in the
-  namespace `TauCeti.IsSectionClassicalElliptic`).
+  of the complex
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_sum_comp_comp_add_sum_comp_comp)}`index_sectionChartSobolevExtension_sum_comp_comp_add_sum_comp_comp`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
 ## The argument
 
-The operators `P = ∑ₖ J'ₖ aₖ pₖ : Γ(E) → Γ(F)` and `Q = ∑ₖ J_{τ k} bₖ p'ₖ : Γ(F) → Γ(E)` form a
-two-periodic complex, with formal adjoints `P' = ∑ₖ Jₖ aₖ' p'ₖ` and `Q' = ∑ₖ J'ₖ bₖ' p_{τ k}`, and
-`D = P + Q'`. So the index theorem for two-periodic complexes
-(`index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient`, in the
-namespace `TauCeti.IsSectionClassicalElliptic`) and its ellipticity criterion
-(`TauCeti.isSectionClassicalElliptic_add_iff_exact`) apply. Through the identifications
-`Γ(E) ≃ Π k, Γ(Xₖ)` and `Γ(F) ≃ Π k, Γ(Yₖ)` given by the decompositions
-(`LinearEquiv.ofPiDecomposition`), `P` and `Q` are the componentwise maps of the `aₖ` and of the
-`bₖ`, so the cohomology of the folded complex splits into that of the original complex
-(`LinearEquiv.finrank_ker_symm_comp_piMap_comp_quotient_range`). On the fibres the principal
-symbols of the `Jₖ` and `pₖ` decompose `E_x` and `F_x` in the same way, and the symbol sequences
-of the folded complex are exact exactly when those of the original complex are
-(`LinearEquiv.symm_comp_comp_exact_iff_exact`, `LinearMap.exact_piMap_iff`). The order, principal
-symbol and formal adjoint of the operators `∑ₖ Lₖ Tₖ Rₖ` assembled from blocks are computed by
-`TauCeti.sum_comp_comp_mem_sectionClassicalPseudodifferentialOperators`,
-`TauCeti.sectionClassicalPrincipalSymbol_sum_comp_comp` and
-`ContMDiffSection.integral_inner_sum_comp_comp`, and the decomposition of the fibres by
-`LinearMap.IsPiDecomposition.sectionClassicalPrincipalSymbol`.
+The operators $`P = \sum_k J'_k a_k p_k : \Gamma(E) \to \Gamma(F)` and
+$`Q = \sum_k J_{\tau k} b_k p'_k : \Gamma(F) \to \Gamma(E)` form a two-periodic complex, with formal
+adjoints $`P' = \sum_k J_k a_k' p'_k` and $`Q' = \sum_k J'_k b_k' p_{\tau k}`, and $`D = P + Q'`. So
+the index theorem for two-periodic complexes
+({name (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient)}`index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`) and its ellipticity criterion
+({name}`TauCeti.isSectionClassicalElliptic_add_iff_exact`) apply. Through the identifications
+$`\Gamma(E) \simeq \Pi k, \Gamma(X_k)` and $`\Gamma(F) \simeq \Pi k, \Gamma(Y_k)` given by the
+decompositions ({name}`LinearEquiv.ofPiDecomposition`), $`P` and $`Q` are the componentwise maps of
+the $`a_k` and of the $`b_k`, so the cohomology of the folded complex splits into that of the
+original complex ({name}`LinearEquiv.finrank_ker_symm_comp_piMap_comp_quotient_range`). On the
+fibres the principal symbols of the $`J_k` and $`p_k` decompose $`E_x` and $`F_x` in the same way,
+and the symbol sequences of the folded complex are exact exactly when those of the original complex
+are ({name}`LinearEquiv.symm_comp_comp_exact_iff_exact`, {name}`LinearMap.exact_piMap_iff`). The
+order, principal symbol and formal adjoint of the operators $`\sum_k L_k T_k R_k` assembled from
+blocks are computed by
+{name}`TauCeti.sum_comp_comp_mem_sectionClassicalPseudodifferentialOperators`,
+{name}`TauCeti.sectionClassicalPrincipalSymbol_sum_comp_comp` and
+{name}`ContMDiffSection.integral_inner_sum_comp_comp`, and the decomposition of the fibres by
+{name}`LinearMap.IsPiDecomposition.sectionClassicalPrincipalSymbol`.
 
 ## Main results
 
-* `TauCeti.isSectionClassicalElliptic_sum_comp_comp_add_sum_comp_comp_iff`: the folded operator is
-  elliptic exactly when the complex is.
-* `index_sectionChartSobolevExtension_sum_comp_comp_add_sum_comp_comp`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: its index is the Euler characteristic of the complex.
+* {forward}`TauCeti.isSectionClassicalElliptic_sum_comp_comp_add_sum_comp_comp_iff`: the folded
+  operator is elliptic exactly when the complex is.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_sum_comp_comp_add_sum_comp_comp)}`index_sectionChartSobolevExtension_sum_comp_comp_add_sum_comp_comp`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: its index is the Euler characteristic
+  of the complex.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes and the Euler characteristic as the index of the folded
   operator).
 -/
@@ -141,9 +151,10 @@ variable [CompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [Borel
   {μ : Measure M} [IsFiniteMeasure μ]
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- The folded complex: `P = ∑ₖ J'ₖ aₖ pₖ` and `Q = ∑ₖ J_{τ k} bₖ p'ₖ` are operators of order `m`
-with formal adjoints `∑ₖ Jₖ aₖ' p'ₖ` and `∑ₖ J'ₖ bₖ' p_{τ k}`, and they form a two-periodic
-complex, `Q ∘ P = 0` and `P ∘ Q = 0`. -/
+/-- The folded complex: $`P = \sum_k J'_k a_k p_k` and $`Q = \sum_k J_{\tau k} b_k p'_k` are
+operators of order {lean}`m` with formal adjoints $`\sum_k J_k a_k' p'_k` and
+$`\sum_k J'_k b_k' p_{\tau k}`, and they form a two-periodic complex, $`Q \circ P = 0` and
+$`P \circ Q = 0`. -/
 private theorem folded_complex
     (ha : ∀ k, a k ∈ sectionClassicalPseudodifferentialOperators m)
     (hb : ∀ k, b k ∈ sectionClassicalPseudodifferentialOperators m)
@@ -187,16 +198,17 @@ private theorem folded_complex
     ext u : 1
     simp
 
-/-- **The folded operator is elliptic exactly when the complex is.** On a compact manifold, let
-`aₖ : Γ(Xₖ) → Γ(Yₖ)` and `bₖ : Γ(Yₖ) → Γ(X_{τ k})` be classical pseudodifferential operators of
-order `m` forming a complex, `bₖ ∘ aₖ = 0` and `a_{τ k} ∘ bₖ = 0`, with formal adjoints `aₖ'`,
-`bₖ'` for a measure with a smooth positive density and the Hermitian metrics. Let `E` and `F` be
-bundles with smooth Hermitian metrics decomposed into the `Xₖ` and into the `Yₖ` by operators
-`Jₖ`, `J'ₖ` of order `0` with formal adjoints `pₖ`, `p'ₖ`. The folded operator
-`∑ₖ J'ₖ aₖ pₖ + ∑ₖ J'ₖ bₖ' p_{τ k}` from `Γ(E)` to `Γ(F)` is elliptic of order `m` exactly when, at
-every nonzero covector `ξ ∈ T*ₓM`, the symbol sequences
-`Yₖ x --σ(bₖ)--> X_{τ k} x --σ(a_{τ k})--> Y_{τ k} x` and
-`Xₖ x --σ(aₖ)--> Yₖ x --σ(bₖ)--> X_{τ k} x` are exact for every `k`. -/
+/-- *The folded operator is elliptic exactly when the complex is.* On a compact manifold, let
+$`a_k : \Gamma(X_k) \to \Gamma(Y_k)` and $`b_k : \Gamma(Y_k) \to \Gamma(X_{\tau k})` be classical
+pseudodifferential operators of order {lean}`m` forming a complex, $`b_k \circ a_k = 0` and
+$`a_{\tau k} \circ b_k = 0`, with formal adjoints $`a_k'`, $`b_k'` for a measure with a smooth
+positive density and the Hermitian metrics. Let {lean}`E` and {lean}`F` be bundles with smooth
+Hermitian metrics decomposed into the $`X_k` and into the $`Y_k` by operators $`J_k`, $`J'_k` of
+order $`0` with formal adjoints $`p_k`, $`p'_k`. The folded operator
+$`\sum_k J'_k a_k p_k + \sum_k J'_k b_k' p_{\tau k}` from $`\Gamma(E)` to $`\Gamma(F)` is elliptic
+of order {lean}`m` exactly when, at every nonzero covector $`\xi \in T^*_x M`, the symbol sequences
+$`Y_k x --\sigma(b_k)-\to X_{\tau k} x --\sigma(a_{\tau k})-\to Y_{\tau k} x` and
+$`X_k x --\sigma(a_k)-\to Y_k x --\sigma(b_k)-\to X_{\tau k} x` are exact for every $`k`. -/
 theorem isSectionClassicalElliptic_sum_comp_comp_add_sum_comp_comp_iff
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -258,16 +270,17 @@ variable {ιE κE : Type*} [Fintype ιE] [Fintype κE]
 
 namespace IsSectionClassicalElliptic
 
-/-- **The index of the folded operator is the Euler characteristic of the complex.** On a compact
-manifold, let `aₖ : Γ(Xₖ) → Γ(Yₖ)` and `bₖ : Γ(Yₖ) → Γ(X_{τ k})` be classical pseudodifferential
-operators of order `m > 0` forming a complex, `bₖ ∘ aₖ = 0` and `a_{τ k} ∘ bₖ = 0`, with formal
-adjoints `aₖ'`, `bₖ'` for a measure `μ` with a smooth positive density and the Hermitian metrics.
-Let `E` and `F` be bundles with smooth Hermitian metrics decomposed into the `Xₖ` and into the
-`Yₖ` by operators `Jₖ`, `J'ₖ` of order `0` with formal adjoints `pₖ`, `p'ₖ`. If the folded
-operator `D = ∑ₖ J'ₖ aₖ pₖ + ∑ₖ J'ₖ bₖ' p_{τ k}` is elliptic, then for every real `s` the index of
-its extension `H^s(M; E) → H^{s - m}(M; F)` is the Euler characteristic
+/-- *The index of the folded operator is the Euler characteristic of the complex.* On a compact
+manifold, let $`a_k : \Gamma(X_k) \to \Gamma(Y_k)` and $`b_k : \Gamma(Y_k) \to \Gamma(X_{\tau k})`
+be classical pseudodifferential operators of order $`m > 0` forming a complex, $`b_k \circ a_k = 0`
+and $`a_{\tau k} \circ b_k = 0`, with formal adjoints $`a_k'`, $`b_k'` for a measure {lean}`μ` with
+a smooth positive density and the Hermitian metrics. Let {lean}`E` and {lean}`F` be bundles with
+smooth Hermitian metrics decomposed into the $`X_k` and into the $`Y_k` by operators $`J_k`, $`J'_k`
+of order $`0` with formal adjoints $`p_k`, $`p'_k`. If the folded operator
+$`D = \sum_k J'_k a_k p_k + \sum_k J'_k b_k' p_{\tau k}` is elliptic, then for every real {lean}`s`
+the index of its extension $`H^s(M; E) \to H^{s - m}(M; F)` is the Euler characteristic
 
-`∑ₖ dim (ker a_{τ k} ⧸ range bₖ) - ∑ₖ dim (ker bₖ ⧸ range aₖ)`
+$`\sum_k \dim(\ker a_{\tau k} / \operatorname{range} b_k) - \sum_k \dim(\ker b_k / \operatorname{range} a_k)`
 
 of the complex of smooth sections. -/
 theorem index_sectionChartSobolevExtension_sum_comp_comp_add_sum_comp_comp

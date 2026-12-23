@@ -13,182 +13,204 @@ import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic
 import TauCeti.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Commute
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ComplexInterpolation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev domains of the powers of an elliptic operator on a vector bundle
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, `E` a smooth complex vector bundle over `M` with finite-dimensional model fibre whose
-fibres carry Hermitian inner products with continuous norms, and `P : Γ(E) → Γ(E)` an elliptic
-classical pseudodifferential operator of order `m ≥ 0`. Read the Sobolev spaces `H^s(M; E)`
-through chart and frame data whose chart cutoffs add up to `1`. Suppose the realization `A` of `P`
-in `L²(E, μ)`, with domain `H^m(M; E)` (`TauCeti.sectionChartSobolevRealization`), is
-self-adjoint with compact resolvent. This holds when the Hermitian metric is smooth (its real part
-is a smooth Riemannian metric, `IsContMDiffRiemannianBundle`), `P` is formally self-adjoint and
-`m > 0` (`TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization`,
-`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization`). If `A`
-is moreover strictly positive, `0 ≤ re ⟪A u, u⟫` with `ker A = 0`, it has spectral powers
-`A^{-s} = G^s`, where `G = A⁻¹` is its Green operator (`LinearPMap.negPow`), and `A^s`, the inverse
-of `A^{-s}` on its range (`LinearPMap.posPow`). A typical example is `1 + ∇*∇` for a metric
-connection `∇` on a Hermitian bundle, with `m = 2`.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, $`E` a smooth complex vector bundle over $`M` with finite-dimensional model
+fibre whose fibres carry Hermitian inner products with continuous norms, and
+$`P : \Gamma(E) \to \Gamma(E)` an elliptic classical pseudodifferential operator of order
+$`m \ge 0`. Read the Sobolev spaces $`H^s(M; E)` through chart and frame data whose chart cutoffs
+add up to $`1`. Suppose the realization $`A` of $`P` in $`L^2(E, \mu)`, with domain $`H^m(M; E)`
+({name}`TauCeti.sectionChartSobolevRealization`), is self-adjoint with compact resolvent. This holds
+when the Hermitian metric is smooth (its real part is a smooth Riemannian metric,
+{name}`IsContMDiffRiemannianBundle`), $`P` is formally self-adjoint and $`m > 0`
+({name}`TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization`,
+{name}`TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization`). If
+$`A` is moreover strictly positive, $`0 \le \operatorname{re} \langle A u, u \rangle` with
+$`\ker A = 0`, it has spectral powers $`A^{-s} = G^s`, where $`G = A^{-1}` is its Green operator
+({name}`LinearPMap.negPow`), and $`A^s`, the inverse of $`A^{-s}` on its range
+({name}`LinearPMap.posPow`). A typical example is $`1 + \nabla\cdot\nabla` for a metric connection
+$`\nabla` on a Hermitian bundle, with $`m = 2`.
 
 For such a strictly positive realization, the domains of the powers are the Sobolev spaces
 
-`dom A^s = H^{s m}(M; E)` for every real `s ≥ 0`
+$`\operatorname{dom} A^s = H^{s m}(M; E)` for every real $`s \ge 0`
 
-(`TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevRealization`),
-and the norm `‖A^s x‖` with the norm of `H^{s m}(M; E)`: there is `C` with
-`‖x‖_{H^{s m}} ≤ C ‖A^s x‖` and `‖A^s x‖ ≤ C ‖x‖_{H^{s m}}`
-(`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_posPow`). Equivalently, `A^{-s}` is an
-isomorphism of `L²(E, μ)` onto `H^{s m}(M; E)`, and more generally `A^{-σ}` is an isomorphism of
-`H^{τ m}(M; E)` onto `H^{(σ + τ) m}(M; E)` for all real `σ, τ ≥ 0`
-(`exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow` in the namespace
-`TauCeti.IsSectionClassicalElliptic`), so `A^{-σ}` gains exactly `σ m` orders. For instance, for
-an operator of order `m = 2` such as `1 + ∇*∇`, `dom A^{1/2} = H^1(M; E)`.
-Moreover `A^k` is the realization of `P^k` with domain `H^{k m}(M; E)`
-(`TauCeti.IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow`), so on
-a smooth section `u` it is the class of `P^k u`, and the extension of `P^k` is an isomorphism
-`H^s(M; E) → H^{s - k m}(M; E)` for every real `s`
-(`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective`). Every smooth
-section lies in the domain of every power `A^s`. This is the bundle form of the results of
-`TauCeti.Analysis.Pseudodifferential.Manifold.Power.Basic`, for operators on functions.
+({forward}`TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevRealization`), and
+the norm $`\|A^s x\|` with the norm of $`H^{s m}(M; E)`: there is $`C` with
+$`\|x\|_{H^{s m}} \le C \|A^s x\|` and $`\|A^s x\| \le C \|x\|_{H^{s m}}`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_posPow`). Equivalently,
+$`A^{-s}` is an isomorphism of $`L^2(E, \mu)` onto $`H^{s m}(M; E)`, and more generally
+$`A^{-\sigma}` is an isomorphism of $`H^{\tau m}(M; E)` onto $`H^{(\sigma + \tau) m}(M; E)` for all
+real $`\sigma, \tau \ge 0`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow)}`exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), so $`A^{-\sigma}` gains exactly
+$`\sigma m` orders. For instance, for an operator of order $`m = 2` such as
+$`1 + \nabla\cdot\nabla`, $`\operatorname{dom} A^{1/2} = H^1(M; E)`. Moreover $`A^k` is the
+realization of $`P^k` with domain $`H^{k m}(M; E)`
+({forward}`TauCeti.IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow`),
+so on a smooth section $`u` it is the class of $`P^k u`, and the extension of $`P^k` is an
+isomorphism $`H^s(M; E) \to H^{s - k m}(M; E)` for every real $`s`
+({forward}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective`). Every
+smooth section lies in the domain of every power $`A^s`. This is the bundle form of the results of
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Power.Basic`, for operators on
+functions.
 
-**Continuity in the coefficients.** When `ker A = 0`, the Green operator `G` is the inverse of
-the extension `H^m(M; E) → H⁰(M; E)` of `P`, read in `L²(E, μ)`
-(`TauCeti.greenOperator_sectionChartSobolevRealization_eq_comp_inverse`). Let
-`P_y = ∑ₖ fₖ(y) Aₖ` be a finite-dimensional family of classical operators of order `m`, with
-continuous coefficients `fₖ` on a topological space `Y`. The extensions of `P_y` depend
-continuously on `y` in operator norm, hence so do their inverses, since inversion is continuous on
-the invertible operators. So if every realization `A_y` is self-adjoint with compact resolvent and
-injective, its Green operator depends continuously on `y` in operator norm
-(`TauCeti.continuous_greenOperator_sectionChartSobolevRealization_sum_smul`), and if every `A_y`
-is moreover positive, so does every spectral power `A_y^{-s}`
-(`TauCeti.continuous_negPow_sectionChartSobolevRealization_sum_smul`), since the power `G ↦ G^s`
-is continuous on the positive operators.
+*Continuity in the coefficients.* When $`\ker A = 0`, the Green operator $`G` is the inverse of the
+extension $`H^m(M; E) \to H^0(M; E)` of $`P`, read in $`L^2(E, \mu)`
+({forward}`TauCeti.greenOperator_sectionChartSobolevRealization_eq_comp_inverse`). Let
+$`P_y = \sum_k f_k(y) A_k` be a finite-dimensional family of classical operators of order $`m`, with
+continuous coefficients $`f_k` on a topological space $`Y`. The extensions of $`P_y` depend
+continuously on $`y` in operator norm, hence so do their inverses, since inversion is continuous on
+the invertible operators. So if every realization $`A_y` is self-adjoint with compact resolvent and
+injective, its Green operator depends continuously on $`y` in operator norm
+({forward}`TauCeti.continuous_greenOperator_sectionChartSobolevRealization_sum_smul`), and if every
+$`A_y` is moreover positive, so does every spectral power $`A_y^{-s}`
+({forward}`TauCeti.continuous_negPow_sectionChartSobolevRealization_sum_smul`), since the power
+$`G \mapsto G^s` is continuous on the positive operators.
 
-For `m > 0` the real powers act on the whole Sobolev scale. Every power `A^{-s}` and `A^s` maps
+For $`m > 0` the real powers act on the whole Sobolev scale. Every power $`A^{-s}` and $`A^s` maps
 smooth sections to smooth sections
-(`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_negPow_sectionChartSobolevRealization_toLp`,
-`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp`),
-and for real `s ≥ 0` and every real `r`, including negative orders, `A^{-s}` extends from smooth
-sections to an isomorphism `H^r(M; E) ≃ H^{r + s m}(M; E)`, which is unique and whose inverse
-extends `A^s` (`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
-in the namespace `TauCeti.IsSectionClassicalElliptic`). For instance, for `1 + ∇*∇`, of order
-`m = 2`, `A^{-1/2}` is an isomorphism `H^{-1}(M; E) ≃ H^0(M; E)`.
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_negPow_sectionChartSobolevRealization_toLp`,
+{forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp`),
+and for real $`s \ge 0` and every real $`r`, including negative orders, $`A^{-s}` extends from
+smooth sections to an isomorphism $`H^r(M; E) \simeq H^{r + s m}(M; E)`, which is unique and whose
+inverse extends $`A^s`
+({forward (full := TauCeti.IsSectionClassicalElliptic.existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). For instance, for
+$`1 + \nabla\cdot\nabla`, of order $`m = 2`, $`A^{-1/2}` is an isomorphism
+$`H^{-1}(M; E) \simeq H^0(M; E)`.
 
 ## The argument
 
-We first separate the two inclusions in the description of the range of `G^k`. By elliptic
-regularity, `G f ∈ H^{s + m}(M; E)` if and only if `f ∈ H^s(M; E)` for `s ≥ 0`, since the
-projection of `f` onto the kernel is smooth
-(`TauCeti.IsSectionClassicalElliptic.greenOperator_sectionChartSobolevRealization_mem_range_iff`).
-Iteration gives the inclusion of the range of `G^k` in `H^{k m}(M; E)`. More generally, for
-`k ≤ s`, the same bound holds for the range of `G^s`, the domain of `LinearPMap.posPow`.
-For a nonnegative realization with nontrivial kernel and `s > 0`, this is the reduced domain:
-it excludes nonzero kernel vectors, which belong to the full spectral-power domain.
+We first separate the two inclusions in the description of the range of $`G^k`. By elliptic
+regularity, $`G f \in H^{s + m}(M; E)` if and only if $`f \in H^s(M; E)` for $`s \ge 0`, since the
+projection of $`f` onto the kernel is smooth
+({forward}`TauCeti.IsSectionClassicalElliptic.greenOperator_sectionChartSobolevRealization_mem_range_iff`).
+Iteration gives the inclusion of the range of $`G^k` in $`H^{k m}(M; E)`. More generally, for
+$`k \le s`, the same bound holds for the range of $`G^s`, the domain of {name}`LinearPMap.posPow`.
+For a nonnegative realization with nontrivial kernel and $`s > 0`, this is the reduced domain: it
+excludes nonzero kernel vectors, which belong to the full spectral-power domain.
 
 In the other direction the composition formula
-(`TauCeti.sectionChartSobolevRealization_comp_apply`) gives `G^{k + 1} P^k u = G u` on
-`H^{k m}(M; E)` by induction. The extra factor of `G` kills the projection onto the kernel.
-When `A` is injective we can cancel that factor, so every such `u` is in the range of `G^k`.
-This direction uses no ellipticity. Combining the inclusions identifies the range of `G^k`
-(`TauCeti.IsSectionClassicalElliptic.range_greenOperator_pow_sectionChartSobolevRealization`).
-For a positive realization, `A^{-k} = G^k`, so the same identity identifies the inverse
-`A^k` with the realization of `P^k`.
+({name}`TauCeti.sectionChartSobolevRealization_comp_apply`) gives $`G^{k + 1} P^k u = G u` on
+$`H^{k m}(M; E)` by induction. The extra factor of $`G` kills the projection onto the kernel. When
+$`A` is injective we can cancel that factor, so every such $`u` is in the range of $`G^k`. This
+direction uses no ellipticity. Combining the inclusions identifies the range of $`G^k`
+({forward}`TauCeti.IsSectionClassicalElliptic.range_greenOperator_pow_sectionChartSobolevRealization`).
+For a positive realization, $`A^{-k} = G^k`, so the same identity identifies the inverse $`A^k` with
+the realization of $`P^k`.
 
-For a strictly positive realization the real powers come from complex interpolation
-(Triebel, §1.18.10). For `0 ≤ θ ≤ 1`, the domain of `A^θ` is the interpolation space
-`[L²(E, μ), dom A]_θ`
-(`LinearPMap.domainCoupleComplexMethodEquiv`). The isomorphisms `H⁰(M; E) ≃ L²(E, μ)` and
-`A^{-1} : L²(E, μ) ≃ H^m(M; E)` identify the couple `(L²(E, μ), dom A)` with
-`(H⁰(M; E), H^m(M; E))` (`LinearPMap.exists_continuousLinearEquiv_complexMethodSpace_eq_negPow`),
-and `[H⁰(M; E), H^m(M; E)]_θ = H^{θ m}(M; E)` (`TauCeti.sectionChartSobolevComplexMethodEquiv`). A
-general `s` is `k + θ` with `k = ⌊s⌋`, and `A^{-s} = G^k A^{-θ}`, where `G^k` gains exactly `k m`
-orders (`LinearPMap.range_negPow_eq_of_le_one`).
+For a strictly positive realization the real powers come from complex interpolation (Triebel,
+§1.18.10). For $`0 \le \theta \le 1`, the domain of $`A^{\theta}` is the interpolation space
+$`[L^2(E, \mu), \operatorname{dom} A]_\theta` ({name}`LinearPMap.domainCoupleComplexMethodEquiv`).
+The isomorphisms $`H^0(M; E) \simeq L^2(E, \mu)` and $`A^{-1} : L^2(E, \mu) \simeq H^m(M; E)`
+identify the couple $`(L^2(E, \mu), \operatorname{dom}(A))` with $`(H^0(M; E), H^m(M; E))`
+({name}`LinearPMap.exists_continuousLinearEquiv_complexMethodSpace_eq_negPow`), and
+$`[H^0(M; E), H^m(M; E)]_\theta = H^{\theta m}(M; E)`
+({name}`TauCeti.sectionChartSobolevComplexMethodEquiv`). A general $`s` is $`k + \theta` with
+$`k = \lfloor s\rfloor`, and $`A^{-s} = G^k A^{-\theta}`, where $`G^k` gains exactly $`k m` orders
+({name}`LinearPMap.range_negPow_eq_of_le_one`).
 
-For a smooth section `u`, commutation with `G` gives `G A^{-s} u = G^{k + 1} A^{-s} P^k u`.
-Thus `A^{-s} u` lies in `H^{k m}(M; E)` for every `k`, so it is smooth when `m > 0`
-(`TauCeti.exists_toLp_eq_iff_forall_mem_range_sectionChartSobolevToLpSection`).
-On `H^r(M; E)` with
-`r ≥ 0`, the isomorphism `A^{-s} : H^r(M; E) ≃ H^{r + s m}(M; E)` is the restriction of `A^{-s}`.
-For `r < 0` choose `k` with `r + k m ≥ 0`. Since `A^{-s} = P^k A^{-s} A^{-k}` on smooth sections,
-the isomorphism is the one for `r + k m` conjugated by the isomorphisms
-`P^k : H^{a + k m}(M; E) ≃ H^a(M; E)`. It is unique because smooth sections are dense.
+For a smooth section $`u`, commutation with $`G` gives $`G A^{-s} u = G^{k + 1} A^{-s} P^k u`. Thus
+$`A^{-s} u` lies in $`H^{k m}(M; E)` for every $`k`, so it is smooth when $`m > 0`
+({name}`TauCeti.exists_toLp_eq_iff_forall_mem_range_sectionChartSobolevToLpSection`). On
+$`H^r(M; E)` with $`r \ge 0`, the isomorphism $`A^{-s} : H^r(M; E) \simeq H^{r + s m}(M; E)` is the
+restriction of $`A^{-s}`. For $`r < 0` choose $`k` with $`r + k m \ge 0`. Since
+$`A^{-s} = P^k A^{-s} A^{-k}` on smooth sections, the isomorphism is the one for $`r + k m`
+conjugated by the isomorphisms $`P^k : H^{a + k m}(M; E) \simeq H^a(M; E)`. It is unique because
+smooth sections are dense.
 
 ## Main results
 
-* `IsSelfAdjoint.greenOperator_pow_succ_sectionChartSobolevRealization_pow` and
-  `IsSelfAdjoint.greenOperator_pow_sectionChartSobolevRealization_pow` give
-  `G^{k + 1} P^k u = G u` on `H^{k m}(M; E)` and, when `A` is injective, `G^k P^k u = u`.
-* For strictly positive `A`, `IsSelfAdjoint.range_negPow_sectionChartSobolevRealization_of_le_one`
-  gives `range A^{-θ} = H^{θ m}(M; E)` for `0 ≤ θ ≤ 1` directly from the realization domain.
-  `IsSelfAdjoint.sectionChartSobolevToLpSection_mem_domain_posPow` gives the inclusion
-  `H^{s m}(M; E) ⊆ dom A^s` without ellipticity for all `s ≥ 0`.
-* `TauCeti.IsSectionClassicalElliptic.greenOperator_sectionChartSobolevRealization_mem_range_iff`:
-  `G` gains exactly `m` orders on every `H^s(M; E)`, `s ≥ 0`, and `G^k` gains exactly `k m` orders
-  (`greenOperator_pow_sectionChartSobolevRealization_mem_range_iff` in the same namespace).
-* `TauCeti.IsSectionClassicalElliptic.range_greenOperator_pow_sectionChartSobolevRealization`: the
-  range of `G^k` is `H^{k m}(M; E)` when `A` is injective.
-* `TauCeti.posPow_natCast_sectionChartSobolevRealization_toLp`: on
-  smooth sections, `A^k` is `P^k`, and `A^{-k}` and `P^k` invert each other
-  (`TauCeti.negPow_natCast_contMDiffSectionToLp_pow_apply`,
-  `TauCeti.pow_apply_eq_of_contMDiffSectionToLp_eq_negPow_natCast`).
-* `TauCeti.IsSectionClassicalElliptic.range_negPow_sectionChartSobolevRealization`,
-  `TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevRealization`: for real
-  `s ≥ 0`, the range of `A^{-s}` and the domain of `A^s` are `H^{s m}(M; E)`.
-* `exists_continuousLinearEquiv_sectionChartSobolevToLpSection_eq_negPow` and
-  `exists_norm_le_mul_norm_posPow` in the namespace `TauCeti.IsSectionClassicalElliptic`: for real
-  `s ≥ 0`, `A^{-s}` is an isomorphism of `L²(E, μ)` onto `H^{s m}(M; E)`, and the norm of
-  `H^{s m}(M; E)` is equivalent to `‖A^s x‖`.
-* `exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow` and
-  `negPow_sectionChartSobolevRealization_mem_range_iff` in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: for real `σ, τ ≥ 0`, `A^{-σ}` is an isomorphism of
-  `H^{τ m}(M; E)` onto `H^{(σ + τ) m}(M; E)`.
-* `TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevRealization_subset_range`,
-  `range_sectionChartSobolevToLpSection_subset_domain_posPow_sectionChartSobolevRealization` in
-  the namespace `IsSelfAdjoint` give `H^{r m}(M; E) ⊆ dom A^s ⊆ H^{j m}(M; E)` for `j ≤ s ≤ r`
-  with `j` a natural number and `r` real.
-* `IsSelfAdjoint.exists_norm_posPow_sectionChartSobolevToLpSection_le`: the estimate
-  `‖A^s x‖ ≤ C ‖x‖_{H^{s m}}` needs no ellipticity.
-* `IsSelfAdjoint.toLp_mem_domain_posPow_sectionChartSobolevRealization`:
-  for strictly positive `A`, smooth sections lie in the domain of every power `A^s`, `s ≥ 0`.
-* `TauCeti.IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow`: `A^k`
-  is the realization of `P^k` with domain `H^{k m}(M; E)`.
-* `TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective`,
-  `TauCeti.IsSectionClassicalElliptic.isInvertible_sectionChartSobolevExtension_pow`: `P^k` is an
-  isomorphism `H^s(M; E) → H^{s - k m}(M; E)` for injective `A`, even without nonnegativity.
-* `TauCeti.sectionChartSobolevExtension_bijective_of_ker_eq_bot`: if `A` is injective, the
-  extension of `P` to `H^m(M; E) → H⁰(M; E)` is bijective, and
-  `TauCeti.greenOperator_sectionChartSobolevRealization_eq_comp_inverse`: `G` is its inverse.
-* `TauCeti.continuous_greenOperator_sectionChartSobolevRealization_sum_smul`,
-  `TauCeti.continuous_negPow_sectionChartSobolevRealization_sum_smul`: along a continuous
-  finite-dimensional family of operators, the Green operators and the spectral powers `A_y^{-s}`
+* {forward}`IsSelfAdjoint.greenOperator_pow_succ_sectionChartSobolevRealization_pow` and
+  {forward}`IsSelfAdjoint.greenOperator_pow_sectionChartSobolevRealization_pow` give
+  $`G^{k + 1} P^k u = G u` on $`H^{k m}(M; E)` and, when $`A` is injective, $`G^k P^k u = u`.
+* For strictly positive $`A`,
+  {forward}`IsSelfAdjoint.range_negPow_sectionChartSobolevRealization_of_le_one` gives
+  $`\operatorname{range} A^{-\theta} = H^{\theta m}(M; E)` for $`0 \le \theta \le 1` directly from
+  the realization domain. {forward}`IsSelfAdjoint.sectionChartSobolevToLpSection_mem_domain_posPow`
+  gives the inclusion $`H^{s m}(M; E) \subseteq \operatorname{dom} A^s` without ellipticity for all
+  $`s \ge 0`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.greenOperator_sectionChartSobolevRealization_mem_range_iff`:
+  $`G` gains exactly $`m` orders on every $`H^s(M; E)`, $`s \ge 0`, and $`G^k` gains exactly $`k m`
+  orders
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.greenOperator_pow_sectionChartSobolevRealization_mem_range_iff)}`greenOperator_pow_sectionChartSobolevRealization_mem_range_iff`
+  in the same namespace).
+* {forward}`TauCeti.IsSectionClassicalElliptic.range_greenOperator_pow_sectionChartSobolevRealization`:
+  the range of $`G^k` is $`H^{k m}(M; E)` when $`A` is injective.
+* {forward}`TauCeti.posPow_natCast_sectionChartSobolevRealization_toLp`: on
+  smooth sections, $`A^k` is $`P^k`, and $`A^{-k}` and $`P^k` invert each other
+  ({forward}`TauCeti.negPow_natCast_contMDiffSectionToLp_pow_apply`,
+  {forward}`TauCeti.pow_apply_eq_of_contMDiffSectionToLp_eq_negPow_natCast`).
+* {forward}`TauCeti.IsSectionClassicalElliptic.range_negPow_sectionChartSobolevRealization`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevRealization`: for
+  real $`s \ge 0`, the range of $`A^{-s}` and the domain of $`A^s` are $`H^{s m}(M; E)`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevToLpSection_eq_negPow)}`exists_continuousLinearEquiv_sectionChartSobolevToLpSection_eq_negPow`
+  and
+  {forward (full := TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_posPow)}`exists_norm_le_mul_norm_posPow`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: for real $`s \ge 0`, $`A^{-s}` is an
+  isomorphism of $`L^2(E, \mu)` onto $`H^{s m}(M; E)`, and the norm of $`H^{s m}(M; E)` is
+  equivalent to $`\|A^s x\|`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow)}`exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow`
+  and
+  {forward (full := TauCeti.IsSectionClassicalElliptic.negPow_sectionChartSobolevRealization_mem_range_iff)}`negPow_sectionChartSobolevRealization_mem_range_iff`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: for real $`\sigma, \tau \ge 0`,
+  $`A^{-\sigma}` is an isomorphism of $`H^{\tau m}(M; E)` onto $`H^{(\sigma + \tau) m}(M; E)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevRealization_subset_range`,
+  {forward (full := IsSelfAdjoint.range_sectionChartSobolevToLpSection_subset_domain_posPow_sectionChartSobolevRealization)}`range_sectionChartSobolevToLpSection_subset_domain_posPow_sectionChartSobolevRealization`
+  in the namespace {name}`IsSelfAdjoint` give
+  $`H^{r m}(M; E) \subseteq \operatorname{dom} A^s \subseteq H^{j m}(M; E)` for $`j \le s \le r`
+  with $`j` a natural number and $`r` real.
+* {forward}`IsSelfAdjoint.exists_norm_posPow_sectionChartSobolevToLpSection_le`: the estimate
+  $`\|A^s x\| \le C \|x\|_{H^{s m}}` needs no ellipticity.
+* {forward}`IsSelfAdjoint.toLp_mem_domain_posPow_sectionChartSobolevRealization`:
+  for strictly positive $`A`, smooth sections lie in the domain of every power $`A^s`, $`s \ge 0`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow`:
+  $`A^k` is the realization of $`P^k` with domain $`H^{k m}(M; E)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.isInvertible_sectionChartSobolevExtension_pow`:
+  $`P^k` is an isomorphism $`H^s(M; E) \to H^{s - k m}(M; E)` for injective $`A`, even without
+  nonnegativity.
+* {forward}`TauCeti.sectionChartSobolevExtension_bijective_of_ker_eq_bot`: if $`A` is injective, the
+  extension of $`P` to $`H^m(M; E) \to H^0(M; E)` is bijective, and
+  {forward}`TauCeti.greenOperator_sectionChartSobolevRealization_eq_comp_inverse`: $`G` is its
+  inverse.
+* {forward}`TauCeti.continuous_greenOperator_sectionChartSobolevRealization_sum_smul`,
+  {forward}`TauCeti.continuous_negPow_sectionChartSobolevRealization_sum_smul`: along a continuous
+  finite-dimensional family of operators, the Green operators and the spectral powers $`A_y^{-s}`
   depend continuously on the parameter in operator norm.
-* `TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_negPow_sectionChartSobolevRealization_toLp`,
-  `TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp`:
-  for `m > 0`, the real powers preserve smooth sections.
-* `exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow_of_nonneg` in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: for real `s, r ≥ 0` and `m > 0`, `A^{-s}` restricts to an
-  isomorphism `H^r(M; E) ≃ H^{r + s m}(M; E)`.
-* `exists_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: for real `s ≥ 0` and every real `r`, `A^{-s}` extends to an
-  isomorphism `H^r(M; E) ≃ H^{r + s m}(M; E)`.
-* `existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in the
-  same namespace: this isomorphism is unique, and its inverse extends `A^s`.
-* `TauCeti.IsSectionClassicalElliptic.exists_norm_negPow_toLp_le`: for `r + s m ≥ 0`, `A^{-s}` is
-  bounded from `H^r(M; E)` into `L²(E, μ)` on smooth sections, for instance from `H^{-s m}(M; E)`.
-* `TauCeti.IsSectionClassicalElliptic.negPow_natCast_sectionChartSobolevToLpSection`: for
-  `s ≥ k m` and a strictly positive realization `A`, the inverse of this isomorphism is `A^{-k}`,
-  read in `L²(E, μ)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_negPow_sectionChartSobolevRealization_toLp`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp`:
+  for $`m > 0`, the real powers preserve smooth sections.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow_of_nonneg)}`exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow_of_nonneg`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: for real $`s, r \ge 0` and $`m > 0`,
+  $`A^{-s}` restricts to an isomorphism $`H^r(M; E) \simeq H^{r + s m}(M; E)`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`exists_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: for real $`s \ge 0` and every real
+  $`r`, $`A^{-s}` extends to an isomorphism $`H^r(M; E) \simeq H^{r + s m}(M; E)`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+  in the same namespace: this isomorphism is unique, and its inverse extends $`A^s`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_norm_negPow_toLp_le`: for $`r + s m \ge 0`,
+  $`A^{-s}` is bounded from $`H^r(M; E)` into $`L^2(E, \mu)` on smooth sections, for instance from
+  $`H^{-s m}(M; E)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.negPow_natCast_sectionChartSobolevToLpSection`: for
+  $`s \ge k m` and a strictly positive realization $`A`, the inverse of this isomorphism is
+  $`A^{-k}`, read in $`L^2(E, \mu)`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §10 (powers of an elliptic operator) and Chapter I, §8 (elliptic operators on a
-  compact manifold as closed operators in `L²`).
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+  compact manifold as closed operators in $`L^2`).
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* H. Triebel, *Interpolation Theory, Function Spaces, Differential Operators*, North-Holland,
+* H. Triebel, _Interpolation Theory, Function Spaces, Differential Operators_, North-Holland,
   1978, §1.18.10 (the domains of the fractional powers of a positive self-adjoint operator are
   complex interpolation spaces).
 -/
@@ -234,12 +256,13 @@ variable (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
   (hPe : IsSectionClassicalElliptic m P)
 include hP hPe
 
-/-! ### The Green operator gains `m` orders -/
+/-! ### The Green operator gains $`m` orders -/
 
-/-- **The Green operator gains `m` orders.** On a compact manifold, let `P : Γ(E) → Γ(E)` be an
-elliptic classical pseudodifferential operator of order `m ≥ 0` whose realization `A` in `L²(E, μ)`
-is self-adjoint with compact resolvent, and let `G` be its Green operator. For `f ∈ L²(E, μ)` and
-`s ≥ 0`, `G f ∈ H^{s + m}(M; E)` if and only if `f ∈ H^s(M; E)`. -/
+/-- *The Green operator gains {lean}`m` orders.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent, and let
+$`G` be its Green operator. For $`f \in L^2(E, \mu)` and $`s \ge 0`, $`G f \in H^{s + m}(M; E)` if
+and only if $`f \in H^s(M; E)`. -/
 theorem greenOperator_sectionChartSobolevRealization_mem_range_iff
     {s : ℝ} (hs : 0 ≤ s) (f : LpSection ℂ V E 2 μ) :
     (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -260,11 +283,11 @@ theorem greenOperator_sectionChartSobolevRealization_mem_range_iff
   · rintro ⟨z, hz⟩
     exact ⟨z - w, by rw [map_sub, hz, hw]⟩
 
-/-- **The powers of the Green operator.** On a compact manifold, let `P : Γ(E) → Γ(E)` be an
-elliptic classical pseudodifferential operator of order `m ≥ 0` whose realization `A` in `L²(E, μ)`
-is self-adjoint with compact resolvent, and let `G` be its Green operator. For `f ∈ L²(E, μ)`,
-`s ≥ 0` and every natural number `k`, `G ^ k f ∈ H^{s + k m}(M; E)` if and only if
-`f ∈ H^s(M; E)`. -/
+/-- *The powers of the Green operator.* On a compact manifold, let $`P : \Gamma(E) \to \Gamma(E)` be
+an elliptic classical pseudodifferential operator of order $`m \ge 0` whose realization $`A` in
+$`L^2(E, \mu)` is self-adjoint with compact resolvent, and let $`G` be its Green operator. For
+$`f \in L^2(E, \mu)`, $`s \ge 0` and every natural number {lean}`k`, $`G^k f \in H^{s + k m}(M; E)`
+if and only if $`f \in H^s(M; E)`. -/
 theorem greenOperator_pow_sectionChartSobolevRealization_mem_range_iff
     (k : ℕ) {s : ℝ} (hs : 0 ≤ s) (f : LpSection ℂ V E 2 μ) :
     ((sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -289,9 +312,9 @@ theorem greenOperator_pow_sectionChartSobolevRealization_mem_range_iff
 
 end TauCeti.IsSectionClassicalElliptic
 
-/-! ### The range of `G^k` -/
+/-! ### The range of $`G^k` -/
 
-/-- Even when the realization has a kernel, every value of `G^k` lies in `H^{k m}(M; E)`. -/
+/-- Even when the realization has a kernel, every value of $`G^k` lies in $`H^{k m}(M; E)`. -/
 theorem IsSelfAdjoint.greenOperator_pow_mem_range_sectionChartSobolevToLpSection
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -307,11 +330,11 @@ theorem IsSelfAdjoint.greenOperator_pow_mem_range_sectionChartSobolevToLpSection
   rwa [range_sectionChartSobolevToLpSection_congr he ψ t ρ hρ b hμ hψ hρψ
     (zero_add _) _ (mul_nonneg k.cast_nonneg hm)] at hf
 
-/-- For an elliptic realization, the range of `G^s` lies in `H^{k m}(M; E)` for every natural
-number `k ≤ s`. This range is the domain of `LinearPMap.posPow`. For a nonnegative realization
-with nontrivial kernel and `s > 0`, this reduced domain excludes nonzero kernel vectors, which
-belong to the full spectral-power domain. If `G` is not nonnegative, the functional calculus
-gives zero and this domain is the zero subspace. -/
+/-- For an elliptic realization, the range of $`G^s` lies in $`H^{k m}(M; E)` for every natural
+number $`k \le s`. This range is the domain of {name}`LinearPMap.posPow`. For a nonnegative
+realization with nontrivial kernel and $`s > 0`, this reduced domain excludes nonzero kernel
+vectors, which belong to the full spectral-power domain. If $`G` is not nonnegative, the functional
+calculus gives zero and this domain is the zero subspace. -/
 theorem TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevRealization_subset_range
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P)
@@ -330,10 +353,10 @@ theorem TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevReal
 
 namespace IsSelfAdjoint
 
-/-! ### Inverting the realization of `P^k` on its domain -/
+/-! ### Inverting the realization of $`P^k` on its domain -/
 
-/-- On the domain of the realization of `P^k`, the extra factor of `G` kills the projection
-onto the kernel. Thus `G^{k + 1} P^k = G` without an injectivity assumption. -/
+/-- On the domain of the realization of $`P^k`, the extra factor of $`G` kills the projection
+onto the kernel. Thus $`G^{k + 1} P^k = G` without an injectivity assumption. -/
 theorem greenOperator_pow_succ_sectionChartSobolevRealization_pow
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (k : ℕ) :
@@ -361,7 +384,7 @@ theorem greenOperator_pow_succ_sectionChartSobolevRealization_pow
       map_sub, LinearPMap.greenOperator_apply_of_mem_ker hA h (Submodule.starProjection_apply_mem
         _ _), sub_zero]
 
-/-- For an injective realization, `G^k` inverts the realization of `P^k` on its domain. -/
+/-- For an injective realization, $`G^k` inverts the realization of $`P^k` on its domain. -/
 theorem greenOperator_pow_sectionChartSobolevRealization_pow
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hker : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -378,7 +401,7 @@ theorem greenOperator_pow_sectionChartSobolevRealization_pow
   rw [← mul_apply_eq_comp, ← pow_succ']
   exact hA.greenOperator_pow_succ_sectionChartSobolevRealization_pow h hP k u
 
-/-- If the realization is injective, `H^{k m}(M; E)` lies in the range of `G^k` even without
+/-- If the realization is injective, $`H^{k m}(M; E)` lies in the range of $`G^k` even without
 ellipticity. -/
 theorem sectionChartSobolevToLpSection_mem_range_greenOperator_pow
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -395,10 +418,10 @@ end IsSelfAdjoint
 
 namespace TauCeti
 
-/-- **The range of `G^k` is `H^{k m}(M; E)`.** Let `P : Γ(E) → Γ(E)` be elliptic of order `m ≥ 0`,
-with a self-adjoint injective realization `A` in `L²(E, μ)` that has compact resolvent, and Green
-operator `G = A⁻¹`. For every `k : ℕ`, the range of `G^k` is the image of `H^{k m}(M; E)` in
-`L²(E, μ)`. -/
+/-- *The range of $`G^k` is $`H^{k m}(M; E)`.* Let $`P : \Gamma(E) \to \Gamma(E)` be elliptic of
+order $`m \ge 0`, with a self-adjoint injective realization $`A` in $`L^2(E, \mu)` that has compact
+resolvent, and Green operator $`G = A^{-1}`. For every $`k : \mathbb{N}`, the range of $`G^k` is the
+image of $`H^{k m}(M; E)` in $`L^2(E, \mu)`. -/
 theorem IsSectionClassicalElliptic.range_greenOperator_pow_sectionChartSobolevRealization
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hker : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -433,11 +456,11 @@ variable
     hm).ker = ⊥)
 include hpos hker
 
-/-- **The range of `A^{-θ}` is `H^{θ m}(M; E)` for `0 ≤ θ ≤ 1`.** Let `A` be a self-adjoint
-realization in `L²(E, μ)` with domain `H^m(M; E)`, `m ≥ 0`, and compact resolvent. Suppose `A`
-is nonnegative with trivial kernel. Complex interpolation between `H⁰(M; E) ≃ L²(E, μ)` and
-`A^{-1} : L²(E, μ) ≃ H^m(M; E)` identifies the range with the image of
-`[H⁰(M; E), H^m(M; E)]_θ = H^{θ m}(M; E)` in `L²(E, μ)`. -/
+/-- *The range of $`A^{-\theta}` is $`H^{\theta m}(M; E)` for $`0 \le \theta \le 1`.* Let $`A` be a
+self-adjoint realization in $`L^2(E, \mu)` with domain $`H^m(M; E)`, $`m \ge 0`, and compact
+resolvent. Suppose $`A` is nonnegative with trivial kernel. Complex interpolation between
+$`H^0(M; E) \simeq L^2(E, \mu)` and $`A^{-1} : L^2(E, \mu) \simeq H^m(M; E)` identifies the range
+with the image of $`[H^0(M; E), H^m(M; E)]_\theta = H^{\theta m}(M; E)` in $`L^2(E, \mu)`. -/
 theorem range_negPow_sectionChartSobolevRealization_of_le_one
     {θ : ℝ≥0} (hθ : θ ≤ 1) :
     LinearMap.range ((sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -495,8 +518,9 @@ variable (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     hm).ker = ⊥)
 include hpos hP hker
 
-/-- For a strictly positive realization of a classical operator of order `m ≥ 0`,
-`H^{s m}(M; E)` lies in the domain of `A^s` for every real `s ≥ 0`. No ellipticity is required. -/
+/-- For a strictly positive realization of a classical operator of order $`m \ge 0`,
+$`H^{s m}(M; E)` lies in the domain of $`A^s` for every real $`s \ge 0`. No ellipticity is required.
+-/
 theorem sectionChartSobolevToLpSection_mem_domain_posPow
     {s : ℝ≥0} (x : sectionChartSobolevSpace he ψ t ρ hρ b (s * m)) :
     sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ (mul_nonneg s.coe_nonneg hm) x ∈
@@ -530,8 +554,8 @@ theorem sectionChartSobolevToLpSection_mem_domain_posPow
   rw [ContinuousLinearMap.coe_coe, mul_apply_eq_comp, hg]
   exact hA.greenOperator_pow_sectionChartSobolevRealization_pow h hP hker k ⟨_, hx⟩
 
-/-- For a strictly positive realization and real exponents `0 ≤ s ≤ r`, the domain of `A^s`
-contains `H^{r m}(M; E)`. -/
+/-- For a strictly positive realization and real exponents $`0 \le s \le r`, the domain of $`A^s`
+contains $`H^{r m}(M; E)`. -/
 theorem range_sectionChartSobolevToLpSection_subset_domain_posPow_sectionChartSobolevRealization
     {s r : ℝ≥0} (hsr : s ≤ r) :
     range (sectionChartSobolevToLpSection μ he ψ t ρ hρ b hμ hψ hρψ
@@ -542,8 +566,8 @@ theorem range_sectionChartSobolevToLpSection_subset_domain_posPow_sectionChartSo
   exact LinearPMap.posPow_domain_antitone hsr
     (hA.sectionChartSobolevToLpSection_mem_domain_posPow h hpos hP hker x)
 
-/-- For a strictly positive realization of a classical operator, `A^s` is bounded from
-`H^{s m}(M; E)` into `L²(E, μ)`, without ellipticity. -/
+/-- For a strictly positive realization of a classical operator, $`A^s` is bounded from
+$`H^{s m}(M; E)` into $`L^2(E, \mu)`, without ellipticity. -/
 theorem exists_norm_posPow_sectionChartSobolevToLpSection_le (s : ℝ≥0) :
     ∃ C ≥ 0, ∀ x : sectionChartSobolevSpace he ψ t ρ hρ b (s * m),
       ‖(sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -559,9 +583,9 @@ theorem exists_norm_posPow_sectionChartSobolevToLpSection_le (s : ℝ≥0) :
           h hpos hP hker (le_refl s)
   exact ⟨C, hC, fun x ↦ hbound x _ (LinearPMap.negPow_posPow hpos hker s _)⟩
 
-/-- Let a classical operator of order `m ≥ 0` have a self-adjoint realization `A` in `L²(E, μ)`
-with compact resolvent. If `A` is nonnegative with trivial kernel, the class of every smooth
-section lies in the domain of `A^s` for all real `s ≥ 0`. -/
+/-- Let a classical operator of order $`m \ge 0` have a self-adjoint realization $`A` in
+$`L^2(E, \mu)` with compact resolvent. If $`A` is nonnegative with trivial kernel, the class of
+every smooth section lies in the domain of $`A^s` for all real $`s \ge 0`. -/
 theorem toLp_mem_domain_posPow_sectionChartSobolevRealization
     (s : ℝ≥0) (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     ContMDiffSection.toLp 2 μ u ∈
@@ -583,10 +607,10 @@ include hpos hP hPe hker
 
 /-! ### The domains of the real powers -/
 
-/-- **The range of `A^{-s}` is `H^{s m}(M; E)`.** Let `P : Γ(E) → Γ(E)` be elliptic of order
-`m ≥ 0`, with a strictly positive self-adjoint realization `A` in `L²(E, μ)` that has compact
-resolvent. For every real `s ≥ 0`, the range of the spectral power `A^{-s}` is the image of
-`H^{s m}(M; E)` in `L²(E, μ)`. -/
+/-- *The range of $`A^{-s}` is $`H^{s m}(M; E)`.* Let $`P : \Gamma(E) \to \Gamma(E)` be elliptic of
+order $`m \ge 0`, with a strictly positive self-adjoint realization $`A` in $`L^2(E, \mu)` that has
+compact resolvent. For every real $`s \ge 0`, the range of the spectral power $`A^{-s}` is the image
+of $`H^{s m}(M; E)` in $`L^2(E, \mu)`. -/
 theorem range_negPow_sectionChartSobolevRealization
     (s : ℝ≥0) :
     LinearMap.range ((sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -612,11 +636,11 @@ theorem range_negPow_sectionChartSobolevRealization
     rw [LinearPMap.negPow_natCast hpos]
     exact hG
 
-/-- **The domain of `A^s` is `H^{s m}(M; E)`.** On a compact manifold, let `P : Γ(E) → Γ(E)` be an
-elliptic classical pseudodifferential operator of order `m ≥ 0` whose realization `A` in
-`L²(E, μ)`, with domain `H^m(M; E)`, is self-adjoint with compact resolvent and strictly positive.
-For every real `s ≥ 0`, the domain of the spectral power `A^s` is the image of `H^{s m}(M; E)` in
-`L²(E, μ)`. -/
+/-- *The domain of $`A^s` is $`H^{s m}(M; E)`.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0` whose realization $`A` in $`L^2(E, \mu)`, with domain $`H^m(M; E)`, is self-adjoint with
+compact resolvent and strictly positive. For every real $`s \ge 0`, the domain of the spectral power
+$`A^s` is the image of $`H^{s m}(M; E)` in $`L^2(E, \mu)`. -/
 theorem domain_posPow_sectionChartSobolevRealization
     (s : ℝ≥0) :
     ((sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm).posPow hA h
@@ -626,11 +650,12 @@ theorem domain_posPow_sectionChartSobolevRealization
         sectionChartSobolevSpace he ψ t ρ hρ b (s * m) →ₗ[ℂ] LpSection ℂ V E 2 μ) := by
   rw [LinearPMap.posPow_domain, hPe.range_negPow_sectionChartSobolevRealization hA h hpos hP hker]
 
-/-- **`A^{-s}` is an isomorphism of `L²(E, μ)` onto `H^{s m}(M; E)`.** Let `P : Γ(E) → Γ(E)` be
-elliptic of order `m ≥ 0`, with a strictly positive self-adjoint realization `A` in `L²(E, μ)`
-that has compact resolvent. For every real `s ≥ 0`, there is an isomorphism of Banach spaces
-`L : L²(E, μ) ≃ H^{s m}(M; E)` whose composition with the inclusion `H^{s m}(M; E) ⊆ L²(E, μ)` is
-the spectral power `A^{-s}`. -/
+/-- *$`A^{-s}` is an isomorphism of $`L^2(E, \mu)` onto $`H^{s m}(M; E)`.* Let
+$`P : \Gamma(E) \to \Gamma(E)` be elliptic of order $`m \ge 0`, with a strictly positive
+self-adjoint realization $`A` in $`L^2(E, \mu)` that has compact resolvent. For every real
+$`s \ge 0`, there is an isomorphism of Banach spaces $`L : L^2(E, \mu) \simeq H^{s m}(M; E)` whose
+composition with the inclusion $`H^{s m}(M; E) \subseteq L^2(E, \mu)` is the spectral power
+$`A^{-s}`. -/
 theorem exists_continuousLinearEquiv_sectionChartSobolevToLpSection_eq_negPow
     (s : ℝ≥0) :
     ∃ L : LpSection ℂ V E 2 μ ≃L[ℂ] sectionChartSobolevSpace he ψ t ρ hρ b (s * m), ∀ f,
@@ -646,11 +671,12 @@ theorem exists_continuousLinearEquiv_sectionChartSobolevToLpSection_eq_negPow
     (hPe.range_negPow_sectionChartSobolevRealization hA h hpos hP hker s)
   exact ⟨L, DFunLike.congr_fun hL⟩
 
-/-- **The Sobolev norm of `H^{s m}(M; E)` is equivalent to the norm `‖A^s x‖`.** Let
-`P : Γ(E) → Γ(E)` be elliptic of order `m ≥ 0`, with a strictly positive self-adjoint realization
-`A` in `L²(E, μ)` that has compact resolvent. For every real `s ≥ 0` there is a constant `C` such
-that for all `x ∈ H^{s m}(M; E)`, `‖x‖_{H^{s m}} ≤ C ‖A^s x‖` and `‖A^s x‖ ≤ C ‖x‖_{H^{s m}}`, the
-norms of `A^s x` taken in `L²(E, μ)`. -/
+/-- *The Sobolev norm of $`H^{s m}(M; E)` is equivalent to the norm $`\|A^s x\|`.* Let
+$`P : \Gamma(E) \to \Gamma(E)` be elliptic of order $`m \ge 0`, with a strictly positive
+self-adjoint realization $`A` in $`L^2(E, \mu)` that has compact resolvent. For every real
+$`s \ge 0` there is a constant $`C` such that for all $`x \in H^{s m}(M; E)`,
+$`\|x\|_{H^{s m}} \le C \|A^s x\|` and $`\|A^s x\| \le C \|x\|_{H^{s m}}`, the norms of $`A^s x`
+taken in $`L^2(E, \mu)`. -/
 theorem exists_norm_le_mul_norm_posPow
     (s : ℝ≥0) :
     ∃ C, ∀ x : sectionChartSobolevSpace he ψ t ρ hρ b (s * m),
@@ -668,10 +694,12 @@ theorem exists_norm_le_mul_norm_posPow
 
 /-! ### Shifting the Sobolev order -/
 
-/-- **`A^{-σ}` is an isomorphism of `H^{τ m}(M; E)` onto `H^{(σ + τ) m}(M; E)`.** Let
-`P : Γ(E) → Γ(E)` be elliptic of order `m ≥ 0`, with a strictly positive self-adjoint realization
-`A` in `L²(E, μ)` that has compact resolvent. For all real `σ, τ ≥ 0`, there is an isomorphism of
-Banach spaces `L : H^{τ m}(M; E) ≃ H^{(σ + τ) m}(M; E)` that is `A^{-σ}` read in `L²(E, μ)`. -/
+/-- *$`A^{-\sigma}` is an isomorphism of $`H^{\tau m}(M; E)` onto $`H^{(\sigma + \tau) m}(M; E)`.*
+Let $`P : \Gamma(E) \to \Gamma(E)` be elliptic of order $`m \ge 0`, with a strictly positive
+self-adjoint realization $`A` in $`L^2(E, \mu)` that has compact resolvent. For all real
+$`\sigma, \tau \ge 0`, there is an isomorphism of Banach spaces
+$`L : H^{\tau m}(M; E) \simeq H^{(\sigma + \tau) m}(M; E)` that is $`A^{-\sigma}` read in
+$`L^2(E, \mu)`. -/
 theorem exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow
     (σ τ : ℝ≥0) :
     ∃ L : sectionChartSobolevSpace he ψ t ρ hρ b (τ * m) ≃L[ℂ]
@@ -688,10 +716,10 @@ theorem exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow
       (σ + τ)
   exact LinearPMap.exists_continuousLinearEquiv_eq_negPow_of_negPow_eq hpos Lτ hLτ Lστ hLστ
 
-/-- **`A^{-σ}` gains exactly `σ m` orders.** Let `P : Γ(E) → Γ(E)` be elliptic of order `m ≥ 0`,
-with a strictly positive self-adjoint realization `A` in `L²(E, μ)` that has compact resolvent.
-For `f ∈ L²(E, μ)` and real `σ, τ ≥ 0`, `A^{-σ} f ∈ H^{(σ + τ) m}(M; E)` if and only if
-`f ∈ H^{τ m}(M; E)`. -/
+/-- *$`A^{-\sigma}` gains exactly $`\sigma m` orders.* Let $`P : \Gamma(E) \to \Gamma(E)` be
+elliptic of order $`m \ge 0`, with a strictly positive self-adjoint realization $`A` in
+$`L^2(E, \mu)` that has compact resolvent. For $`f \in L^2(E, \mu)` and real $`\sigma, \tau \ge 0`,
+$`A^{-\sigma} f \in H^{(\sigma + \tau) m}(M; E)` if and only if $`f \in H^{\tau m}(M; E)`. -/
 theorem negPow_sectionChartSobolevRealization_mem_range_iff
     (σ τ : ℝ≥0) (f : LpSection ℂ V E 2 μ) :
     (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm).negPow hA h
@@ -712,7 +740,7 @@ end NonnegativeOrder
 
 namespace TauCeti
 
-/-! ### `A^k` is the realization of `P^k` -/
+/-! ### $`A^k` is the realization of $`P^k` -/
 
 section RealizationPow
 
@@ -731,9 +759,10 @@ variable (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
 
 include hP hpos hker
 
-/-- **On smooth sections, `A^{-k}` inverts `P^k`.** Suppose that the realization of a classical
-operator of order `m ≥ 0` is strictly positive and self-adjoint with compact resolvent. Then
-`A^{-k}` sends the class of `P^k u` in `L²` to the class of `u` for every smooth section `u`. -/
+/-- *On smooth sections, $`A^{-k}` inverts $`P^k`.* Suppose that the realization of a classical
+operator of order $`m \ge 0` is strictly positive and self-adjoint with compact resolvent. Then
+$`A^{-k}` sends the class of $`P^k u` in $`L^2` to the class of {lean}`u` for every smooth section
+{lean}`u`. -/
 theorem negPow_natCast_contMDiffSectionToLp_pow_apply (k : ℕ)
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm).negPow hA h k
@@ -744,9 +773,9 @@ theorem negPow_natCast_contMDiffSectionToLp_pow_apply (k : ℕ)
       (mul_nonneg k.cast_nonneg hm) (pow_mem_sectionClassicalPseudodifferentialOperators hP k)]
   exact hA.greenOperator_pow_sectionChartSobolevRealization_pow h hP hker k _
 
-/-- **On smooth sections, `A^k` is `P^k`.** Under the hypotheses of
-`TauCeti.negPow_natCast_contMDiffSectionToLp_pow_apply`, the spectral power `A^k` sends the class
-of a smooth section `u` in `L²` to the class of `P^k u`. -/
+/-- *On smooth sections, $`A^k` is $`P^k`.* Under the hypotheses of
+{name}`TauCeti.negPow_natCast_contMDiffSectionToLp_pow_apply`, the spectral power $`A^k` sends the
+class of a smooth section {lean}`u` in $`L^2` to the class of $`P^k u`. -/
 theorem posPow_natCast_sectionChartSobolevRealization_toLp (k : ℕ)
     (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm).posPow hA h k
@@ -755,9 +784,9 @@ theorem posPow_natCast_sectionChartSobolevRealization_toLp (k : ℕ)
   rw [LinearPMap.posPow_apply_eq_iff hpos hker]
   exact (negPow_natCast_contMDiffSectionToLp_pow_apply hP hm hA h hpos hker k u).symm
 
-/-- **On smooth sections, `P^k` inverts `A^{-k}`.** Under the hypotheses of
-`TauCeti.negPow_natCast_contMDiffSectionToLp_pow_apply`, if smooth sections `w`, `u` satisfy
-`w = A^{-k} u` in `L²(E, μ)`, then `P^k w = u`. -/
+/-- *On smooth sections, $`P^k` inverts $`A^{-k}`.* Under the hypotheses of
+{name}`TauCeti.negPow_natCast_contMDiffSectionToLp_pow_apply`, if smooth sections {lean}`w`,
+{lean}`u` satisfy $`w = A^{-k} u` in $`L^2(E, \mu)`, then $`P^k w = u`. -/
 theorem pow_apply_eq_of_contMDiffSectionToLp_eq_negPow_natCast (k : ℕ)
     {w u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (hwu : ContMDiffSection.toLp 2 μ w =
@@ -784,9 +813,9 @@ variable (hm : 0 ≤ m)
     hm).ker = ⊥)
 include hA h hker
 
-/-- The extension of `P` to `H^m(M; E) → H⁰(M; E)` is bijective when its realization `A` in
-`L²(E, μ)` is self-adjoint with compact resolvent and injective: through `H⁰(M; E) = L²(E, μ)`,
-its inverse is the Green operator `G = A⁻¹`. -/
+/-- The extension of {lean}`P` to $`H^m(M; E) \to H^0(M; E)` is bijective when its realization $`A`
+in $`L^2(E, \mu)` is self-adjoint with compact resolvent and injective: through
+$`H^0(M; E) = L^2(E, \mu)`, its inverse is the Green operator $`G = A^{-1}`. -/
 theorem sectionChartSobolevExtension_bijective_of_ker_eq_bot :
     Function.Bijective (sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b P m 0) := by
   -- The realization is the operator `ι x ↦ J₀ (P x)` on the common domain `H^m(M; E)`.
@@ -819,14 +848,15 @@ section Bijective
 
 include hA h
 
-/-- **`P^k` is an isomorphism `H^u(M; E) → H^{u - k m}(M; E)`.** On a compact manifold, let
-`P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m ≥ 0` whose
-realization `A` in `L²(E, μ)`, with domain `H^m(M; E)`, is self-adjoint with compact resolvent and
-injective. Then for every `k : ℕ` and every real `u` the extension of `P^k` to
-`H^u(M; E) → H^{u - k m}(M; E)` is bijective. No positivity is assumed. When `A` is moreover
-positive, the realization of `P^k` with domain `H^{k m}(M; E)` is the spectral power `A^k`
-(`TauCeti.IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow`),
-defined as the inverse of `A^{-k}` (`LinearPMap.posPow`, `LinearPMap.negPow`). -/
+/-- *$`P^k` is an isomorphism $`H^u(M; E) \to H^{u - k m}(M; E)`.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0` whose realization $`A` in $`L^2(E, \mu)`, with domain $`H^m(M; E)`, is self-adjoint with
+compact resolvent and injective. Then for every $`k : \mathbb{N}` and every real {lean}`u` the
+extension of $`P^k` to $`H^u(M; E) \to H^{u - k m}(M; E)` is bijective. No positivity is assumed.
+When $`A` is moreover positive, the realization of $`P^k` with domain $`H^{k m}(M; E)` is the
+spectral power $`A^k`
+({forward}`TauCeti.IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow`),
+defined as the inverse of $`A^{-k}` ({name}`LinearPMap.posPow`, {name}`LinearPMap.negPow`). -/
 theorem IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective (k : ℕ) (u : ℝ) :
     Function.Bijective
       (sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P ^ k) u (u - k * m)) :=
@@ -835,9 +865,10 @@ theorem IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective (k
       rw [sub_self]
       exact sectionChartSobolevExtension_bijective_of_ker_eq_bot hm hA h hker) k u
 
-/-- **`P^k` is invertible from `H^p(M; E)` to `H^q(M; E)`, `q = p - k m`.** This is
-`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective` in the form of
-`ContinuousLinearMap.IsInvertible`, with the target order `q` any real equal to `p - k m`. -/
+/-- *$`P^k` is invertible from $`H^p(M; E)` to $`H^q(M; E)`, $`q = p - k m`.* This is
+{name}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective` in the form of
+{name}`ContinuousLinearMap.IsInvertible`, with the target order {lean}`q` any real equal to
+$`p - k m`. -/
 theorem IsSectionClassicalElliptic.isInvertible_sectionChartSobolevExtension_pow (k : ℕ)
     {p q : ℝ} (hpq : q = p - k * m) :
     (sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P ^ k) p q).IsInvertible := by
@@ -849,11 +880,12 @@ end Bijective
 
 include hpos
 
-/-- **Integer powers of a positive elliptic operator.** On a compact manifold, let
-`P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m ≥ 0` whose
-realization `A` in `L²(E, μ)`, with domain `H^m(M; E)`, is self-adjoint with compact resolvent and
-strictly positive. Then for every `k : ℕ` the spectral power `A^k` (`LinearPMap.posPow`) is the
-realization of `P^k` in `L²(E, μ)`, with domain `H^{k m}(M; E)`. -/
+/-- *Integer powers of a positive elliptic operator.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0` whose realization $`A` in $`L^2(E, \mu)`, with domain $`H^m(M; E)`, is self-adjoint with
+compact resolvent and strictly positive. Then for every $`k : \mathbb{N}` the spectral power $`A^k`
+({name}`LinearPMap.posPow`) is the realization of $`P^k` in $`L^2(E, \mu)`, with domain
+$`H^{k m}(M; E)`. -/
 theorem IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow (k : ℕ) :
     (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm).posPow hA h
         k =
@@ -868,12 +900,12 @@ theorem IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealizat
   · rw [LinearPMap.posPow_apply_eq_iff hpos hker, LinearPMap.negPow_natCast hpos]
     exact (hA.greenOperator_pow_sectionChartSobolevRealization_pow h hP hker k ⟨x, hx⟩).symm
 
-/-- **The inverse of `P^k` on the Sobolev scale is `A^{-k}`.** On a compact manifold, let
-`P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order `m ≥ 0` whose
-realization `A` in `L²(E, μ)` is self-adjoint with compact resolvent and strictly positive. For
-`k : ℕ` and real `r ≥ k m`, the inverse of the isomorphism `P^k : H^r(M; E) → H^{r - k m}(M; E)`
-agrees, read in `L²(E, μ)`, with the spectral power `A^{-k}`
-(`LinearPMap.negPow`). -/
+/-- *The inverse of $`P^k` on the Sobolev scale is $`A^{-k}`.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent and
+strictly positive. For $`k : \mathbb{N}` and real $`r \ge k m`, the inverse of the isomorphism
+$`P^k : H^r(M; E) \to H^{r - k m}(M; E)` agrees, read in $`L^2(E, \mu)`, with the spectral power
+$`A^{-k}` ({name}`LinearPMap.negPow`). -/
 theorem IsSectionClassicalElliptic.negPow_natCast_sectionChartSobolevToLpSection
     (k : ℕ) {r : ℝ} (hr : k * m ≤ r)
     (x : sectionChartSobolevSpace he ψ t ρ hρ b (r - k * m)) :
@@ -916,11 +948,13 @@ section Family
 
 variable {hm : 0 ≤ m}
 
-/-- **The Green operator inverts the extension.** On a compact manifold, let `P : Γ(E) → Γ(E)` be
-an operator whose realization `A` in `L²(E, μ)`, with domain `H^m(M; E)`, is self-adjoint with
-compact resolvent and injective. Then the Green operator `G = A⁻¹` is the inverse of the
-extension `H^m(M; E) → H⁰(M; E)` of `P`, read in `L²(E, μ)` through `H⁰(M; E) = L²(E, μ)` and the
-injection of `H^m(M; E)` into `L²(E, μ)`. -/
+/-- *The Green operator inverts the extension.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an operator whose realization $`A` in $`L^2(E, \mu)`, with domain
+$`H^m(M; E)`, is self-adjoint with compact resolvent and injective. Then the Green operator
+$`G = A^{-1}` is the inverse of the extension $`H^m(M; E) \to H^0(M; E)` of {lean}`P`, read in
+$`L^2(E, \mu)` through $`H^0(M; E) = L^2(E, \mu)` and the injection of $`H^m(M; E)` into
+$`L^2(E, \mu)`.
+-/
 theorem greenOperator_sectionChartSobolevRealization_eq_comp_inverse
     (hA : IsSelfAdjoint
       (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P hm))
@@ -957,11 +991,12 @@ variable {Y N : Type*} [TopologicalSpace Y] [Fintype N]
   {hRc : ∀ y, (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ
     (∑ k, f k y • A k) hm).HasCompactResolvent}
 
-/-- **The Green operator depends continuously on the coefficients.** On a compact manifold, let
-`A₁, …, A_N : Γ(E) → Γ(E)` be classical pseudodifferential operators of order `m ≥ 0` and
-`f₁, …, f_N` continuous complex functions on a topological space `Y`. Suppose that for every `y`
-the realization `A_y` of `P_y = ∑ₖ fₖ(y) Aₖ` in `L²(E, μ)` is self-adjoint with compact resolvent
-and injective. Then its Green operator `A_y⁻¹` depends continuously on `y` in operator norm. -/
+/-- *The Green operator depends continuously on the coefficients.* On a compact manifold, let
+$`A_1, \ldots, A_N : \Gamma(E) \to \Gamma(E)` be classical pseudodifferential operators of order
+$`m \ge 0` and $`f_1, \ldots, f_N` continuous complex functions on a topological space {lean}`Y`.
+Suppose that for every $`y` the realization $`A_y` of $`P_y = \sum_k f_k(y) A_k` in $`L^2(E, \mu)`
+is self-adjoint with compact resolvent and injective. Then its Green operator $`A_y^{-1}` depends
+continuously on $`y` in operator norm. -/
 theorem continuous_greenOperator_sectionChartSobolevRealization_sum_smul
     (hA : ∀ k, A k ∈ sectionClassicalPseudodifferentialOperators m) (hf : ∀ k, Continuous (f k))
     (hker : ∀ y, (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ
@@ -975,12 +1010,12 @@ theorem continuous_greenOperator_sectionChartSobolevRealization_sum_smul
       sectionChartSobolevExtension_bijective_of_ker_eq_bot hm (hR y) (hRc y) (hker y))).clm_comp
     continuous_const
 
-/-- **The spectral powers depend continuously on the coefficients.** On a compact manifold, let
-`A₁, …, A_N : Γ(E) → Γ(E)` be classical pseudodifferential operators of order `m ≥ 0` and
-`f₁, …, f_N` continuous complex functions on a topological space `Y`. Suppose that for every `y`
-the realization `A_y` of `P_y = ∑ₖ fₖ(y) Aₖ` in `L²(E, μ)` is self-adjoint with compact resolvent
-and strictly positive. Then for every real `s ≥ 0` the spectral power `A_y^{-s}` depends
-continuously on `y` in operator norm. -/
+/-- *The spectral powers depend continuously on the coefficients.* On a compact manifold, let
+$`A_1, \ldots, A_N : \Gamma(E) \to \Gamma(E)` be classical pseudodifferential operators of order
+$`m \ge 0` and $`f_1, \ldots, f_N` continuous complex functions on a topological space {lean}`Y`.
+Suppose that for every $`y` the realization $`A_y` of $`P_y = \sum_k f_k(y) A_k` in $`L^2(E, \mu)`
+is self-adjoint with compact resolvent and strictly positive. Then for every real $`s \ge 0` the
+spectral power $`A_y^{-s}` depends continuously on $`y` in operator norm. -/
 theorem continuous_negPow_sectionChartSobolevRealization_sum_smul
     (hA : ∀ k, A k ∈ sectionClassicalPseudodifferentialOperators m) (hf : ∀ k, Continuous (f k))
     (hpos : ∀ y, ∀ u : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ
@@ -1018,8 +1053,8 @@ include hP hPe
 
 /-! ### Smooth sections -/
 
-/-- **The negative powers preserve smoothness.** For an elliptic operator of positive order
-with self-adjoint realization and compact resolvent, `A^{-s}` preserves smooth sections even
+/-- *The negative powers preserve smoothness.* For an elliptic operator of positive order
+with self-adjoint realization and compact resolvent, $`A^{-s}` preserves smooth sections even
 when the realization has a kernel. If the Green operator is not nonnegative, the functional
 calculus gives zero. -/
 theorem exists_toLp_eq_negPow_sectionChartSobolevRealization_toLp
@@ -1056,10 +1091,11 @@ theorem exists_toLp_eq_negPow_sectionChartSobolevRealization_toLp
 
 include hpos hker
 
-/-- **The positive powers preserve smoothness.** On a compact manifold, let `P : Γ(E) → Γ(E)` be
-an elliptic classical pseudodifferential operator of order `m > 0` whose realization `A` in
-`L²(E, μ)` is self-adjoint with compact resolvent and strictly positive. For every real `s ≥ 0`
-and every smooth section `u`, `A ^ s u` is the class of a smooth section. -/
+/-- *The positive powers preserve smoothness.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of order
+$`m > 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent and
+strictly positive. For every real $`s \ge 0` and every smooth section {lean}`u`, $`A^s u` is the
+class of a smooth section. -/
 theorem exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp
     (s : ℝ≥0) (u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) :
     ∃ v : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,
@@ -1077,14 +1113,14 @@ theorem exists_toLp_eq_posPow_sectionChartSobolevRealization_toLp
 
 /-! ### The powers on the whole Sobolev scale -/
 
-/-- **`A^{-s}` is an isomorphism `H^r(M; E) ≃ H^{r + s m}(M; E)` for `r ≥ 0`.** On a compact
-manifold, let `P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order
-`m > 0` whose realization `A` in `L²(E, μ)` is self-adjoint with compact resolvent and strictly
-positive. For all real `s ≥ 0` and `r ≥ 0`, there is an isomorphism of Banach spaces
-`L : H^r(M; E) ≃ H^{r + s m}(M; E)` which, read in `L²(E, μ)`, is the spectral power `A^{-s}`.
-This restates
-`TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow`
-with `r = (r / m) m`. -/
+/-- *$`A^{-s}` is an isomorphism $`H^r(M; E) \simeq H^{r + s m}(M; E)` for $`r \ge 0`.* On a compact
+manifold, let $`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of
+order $`m > 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent and
+strictly positive. For all real $`s \ge 0` and $`r \ge 0`, there is an isomorphism of Banach spaces
+$`L : H^r(M; E) \simeq H^{r + s m}(M; E)` which, read in $`L^2(E, \mu)`, is the spectral power
+$`A^{-s}`. This restates
+{name}`TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow`
+with $`r = (r / m) m`. -/
 theorem exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow_of_nonneg
     (s : ℝ≥0) {r : ℝ} (hr : 0 ≤ r) :
     ∃ L : sectionChartSobolevSpace he ψ t ρ hρ b r ≃L[ℂ]
@@ -1110,15 +1146,15 @@ theorem exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow_of_nonne
   rintro a c rfl rfl _ _
   exact hPe.exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow hA h hpos hP hker s τ
 
-/-- **`A^{-s}` is an isomorphism `H^r(M; E) ≃ H^{r + s m}(M; E)` for every real `r`.** On a compact
-manifold, let `P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order
-`m > 0` whose realization `A` in `L²(E, μ)` is self-adjoint with compact resolvent and strictly
-positive. For all real `s ≥ 0` and every real `r`, including negative orders, there is an
-isomorphism of Banach spaces `L : H^r(M; E) ≃ H^{r + s m}(M; E)` extending the spectral power
-`A^{-s}` from smooth sections: if `u` and `v` are smooth and `A^{-s} u = v`, then `L u = v`. Its
-uniqueness, and the inverse extending `A^s`, are
-`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in the
-namespace `TauCeti.IsSectionClassicalElliptic`. -/
+/-- *$`A^{-s}` is an isomorphism $`H^r(M; E) \simeq H^{r + s m}(M; E)` for every real {lean}`r`.* On
+a compact manifold, let $`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential
+operator of order $`m > 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact
+resolvent and strictly positive. For all real $`s \ge 0` and every real {lean}`r`, including
+negative orders, there is an isomorphism of Banach spaces $`L : H^r(M; E) \simeq H^{r + s m}(M; E)`
+extending the spectral power $`A^{-s}` from smooth sections: if $`u` and $`v` are smooth and
+$`A^{-s} u = v`, then $`L u = v`. Its uniqueness, and the inverse extending $`A^s`, are
+{forward}`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in the
+namespace {name}`TauCeti.IsSectionClassicalElliptic`. -/
 theorem exists_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow
     (s : ℝ≥0) (r : ℝ) :
     ∃ L : sectionChartSobolevSpace he ψ t ρ hρ b r ≃L[ℂ]
@@ -1171,13 +1207,14 @@ theorem exists_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_ne
     ← pow_apply_eq_of_contMDiffSectionToLp_eq_negPow_natCast hP hm.le hA h hpos hker k hw,
     ← hB _ _ h₁, ContinuousLinearEquiv.symm_apply_apply, hL₀w, hB _ _ h₂, hPw']
 
-/-- **The isomorphism `A^{-s} : H^r(M; E) ≃ H^{r + s m}(M; E)` is unique, with inverse `A^s`.** On
-a compact manifold, let `P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of
-order `m > 0` whose realization `A` in `L²(E, μ)` is self-adjoint with compact resolvent and
-strictly positive. For all real `s ≥ 0` and every real `r`, there is exactly one isomorphism of
-Banach spaces `L : H^r(M; E) ≃ H^{r + s m}(M; E)` extending the spectral power `A^{-s}` from smooth
-sections: if `u` and `v` are smooth and `A^{-s} u = v`, then `L u = v`. Its inverse extends `A^s`
-in the same way: if `u` and `v` are smooth and `A^s u = v`, then `L⁻¹ u = v`. -/
+/-- *The isomorphism $`A^{-s} : H^r(M; E) \simeq H^{r + s m}(M; E)` is unique, with inverse $`A^s`.*
+On a compact manifold, let $`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical
+pseudodifferential operator of order $`m > 0` whose realization $`A` in $`L^2(E, \mu)` is
+self-adjoint with compact resolvent and strictly positive. For all real $`s \ge 0` and every real
+{lean}`r`, there is exactly one isomorphism of Banach spaces
+$`L : H^r(M; E) \simeq H^{r + s m}(M; E)` extending the spectral power $`A^{-s}` from smooth
+sections: if $`u` and $`v` are smooth and $`A^{-s} u = v`, then $`L u = v`. Its inverse extends
+$`A^s` in the same way: if $`u` and $`v` are smooth and $`A^s u = v`, then $`L^{-1} u = v`. -/
 theorem existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow
     (s : ℝ≥0) (r : ℝ) :
     ∃! L : sectionChartSobolevSpace he ψ t ρ hρ b r ≃L[ℂ]
@@ -1207,13 +1244,13 @@ theorem existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp
     hP s u
   exact (hL' u v hv).trans (hL u v hv).symm
 
-/-- **`A^{-s}` is bounded from `H^r(M; E)` into `L²(E, μ)`, for `r ≥ -s m`.** On a compact
-manifold, let `P : Γ(E) → Γ(E)` be an elliptic classical pseudodifferential operator of order
-`m > 0` whose realization `A` in `L²(E, μ)` is self-adjoint with compact resolvent and strictly
-positive. For real `s ≥ 0` and every real `r` with `r + s m ≥ 0`, there is `C` such that
-`‖A^{-s} u‖ ≤ C ‖u‖_{H^r}` for every smooth section `u`, the norm of `A^{-s} u` taken in
-`L²(E, μ)`. For `r = -s m` this bounds the `L²` norm of `A^{-s} u` by the norm of `u` in the
-Sobolev space `H^{-s m}(M; E)` of negative order. -/
+/-- *$`A^{-s}` is bounded from $`H^r(M; E)` into $`L^2(E, \mu)`, for $`r \ge -s m`.* On a compact
+manifold, let $`P : \Gamma(E) \to \Gamma(E)` be an elliptic classical pseudodifferential operator of
+order $`m > 0` whose realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent and
+strictly positive. For real $`s \ge 0` and every real {lean}`r` with $`r + s m \ge 0`, there is $`C`
+such that $`\|A^{-s} u\| \le C \|u\|_{H^r}` for every smooth section $`u`, the norm of $`A^{-s} u`
+taken in $`L^2(E, \mu)`. For $`r = -s m` this bounds the $`L^2` norm of $`A^{-s} u` by the norm of
+$`u` in the Sobolev space $`H^{-s m}(M; E)` of negative order. -/
 theorem exists_norm_negPow_toLp_le
     (s : ℝ≥0) {r : ℝ} (hr : 0 ≤ r + s * m) :
     ∃ C, ∀ u : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯,

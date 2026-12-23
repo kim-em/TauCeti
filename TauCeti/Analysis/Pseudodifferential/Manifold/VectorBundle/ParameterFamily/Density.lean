@@ -9,53 +9,57 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Paramete
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.Density
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Composition
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Sobolev.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of continuous families of elliptic operators for varying densities
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E` a smooth complex vector bundle over `M` with finite-dimensional model fibre whose
-fibres carry Hermitian inner products with continuous norms. Read the Sobolev spaces `H^s(M; E)`
-through fixed chart and frame data whose chart cutoffs add up to `1`.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E` a smooth complex vector bundle over $`M` with finite-dimensional
+model fibre whose fibres carry Hermitian inner products with continuous norms. Read the Sobolev
+spaces $`H^s(M; E)` through fixed chart and frame data whose chart cutoffs add up to $`1`.
 
-Let `y ↦ P y : Γ(E) → Γ(E)` be a family of elliptic classical pseudodifferential operators of
-order `m > 0`, indexed by a topological space, and let `ν y = |g y|² μ` be a family of densities
-given by units `g y` of the ring of complex smooth functions. Suppose that the realization `A y`
-of `P y` in `L²(E, ν y)`, with domain `H^m(M; E)` (`TauCeti.sectionChartSobolevRealization`), is
-self-adjoint with compact resolvent and strictly positive. This is the situation of a family of
-operators each formally self-adjoint for its own density. For every real `s ≥ 0` and `r`, the
-spectral power `A_y^{-s}` (`LinearPMap.negPow`) extends from smooth sections to an isomorphism
-`H^r(M; E) ≃ H^{r + s m}(M; E)`.
+Let $`y \mapsto P y : \Gamma(E) \to \Gamma(E)` be a family of elliptic classical pseudodifferential
+operators of order $`m > 0`, indexed by a topological space, and let $`\nu y = |g y|^2 \mu` be a
+family of densities given by units $`g y` of the ring of complex smooth functions. Suppose that the
+realization $`A y` of $`P y` in $`L^2(E, \nu y)`, with domain $`H^m(M; E)`
+({name}`TauCeti.sectionChartSobolevRealization`), is self-adjoint with compact resolvent and
+strictly positive. This is the situation of a family of operators each formally self-adjoint for its
+own density. For every real $`s \ge 0` and $`r`, the spectral power $`A_y^{-s}`
+({name}`LinearPMap.negPow`) extends from smooth sections to an isomorphism
+$`H^r(M; E) \simeq H^{r + s m}(M; E)`.
 
-The spaces `L²(E, ν y)` vary with `y`, but the Sobolev spaces `H^r(M; E)` do not, so the extensions
-of the powers to the Sobolev scale can be compared across `y`. This file shows that they depend
-continuously on `y` in the operator norm, as soon as the extensions of the `P y` and of the
-multiplications by `g y` and `(g y)⁻¹` do
-(`continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow_of_eq_withDensity` in the namespace
-`TauCeti.IsSectionClassicalElliptic`). The multiplications are continuous when `g` is jointly
-smooth in the parameter, taken in a real normed space, and the point of `M`
-(`continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow_of_contMDiff`, same namespace).
-The fixed-density case `g = 1` is
-`TauCeti.IsSectionClassicalElliptic.continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`.
+The spaces $`L^2(E, \nu y)` vary with $`y`, but the Sobolev spaces $`H^r(M; E)` do not, so the
+extensions of the powers to the Sobolev scale can be compared across $`y`. This file shows that they
+depend continuously on $`y` in the operator norm, as soon as the extensions of the $`P y` and of the
+multiplications by $`g y` and $`(g y)^{-1}` do
+({forward (full := TauCeti.IsSectionClassicalElliptic.continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow_of_eq_withDensity)}`continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow_of_eq_withDensity`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). The multiplications are continuous
+when $`g` is jointly smooth in the parameter, taken in a real normed space, and the point of $`M`
+({forward (full := TauCeti.IsSectionClassicalElliptic.continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow_of_contMDiff)}`continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow_of_contMDiff`,
+same namespace). The fixed-density case $`g = 1` is
+{name}`TauCeti.IsSectionClassicalElliptic.continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`.
 
 ## The argument
 
-Multiplication by `g y` is a unitary `L²(E, ν y) ≃ L²(E, μ)` conjugating `A y` to the realization
-`B y` in `L²(E, μ)` of the conjugate operator `Q y = g y P y (g y)⁻¹`
-(`TauCeti.sectionChartSobolevRealization_conj_smulWithDensityEquiv`). So `B y` is again
-self-adjoint with compact resolvent and strictly positive, and `Q y` is elliptic with the principal
-symbol of `P y` (`TauCeti.isSectionClassicalElliptic_smul_comp_smul_inv_iff`). The extension of
-`Q y` to `H^r(M; E) → H^{r - m}(M; E)` is the composite of the extensions of the multiplications
-and of `P y` (`TauCeti.sectionChartSobolevExtension_smul_comp_smul_id`), hence continuous in `y`,
-and the reference density `μ` is fixed, so the extensions `L' y` of the powers `B_y^{-s}` are
-continuous in `y`. Finally the extension of `A_y^{-s}` is
-`(g y)⁻¹ L' y (g y)`
-(`comp_comp_sectionChartSobolevExtension_smul_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in
-`TauCeti`), a composite of three families continuous in `y`.
+Multiplication by $`g y` is a unitary $`L^2(E, \nu y) \simeq L^2(E, \mu)` conjugating $`A y` to the
+realization $`B y` in $`L^2(E, \mu)` of the conjugate operator $`Q y = g y P y (g y)^{-1}`
+({name}`TauCeti.sectionChartSobolevRealization_conj_smulWithDensityEquiv`). So $`B y` is again
+self-adjoint with compact resolvent and strictly positive, and $`Q y` is elliptic with the principal
+symbol of $`P y` ({name}`TauCeti.isSectionClassicalElliptic_smul_comp_smul_inv_iff`). The extension
+of $`Q y` to $`H^r(M; E) \to H^{r - m}(M; E)` is the composite of the extensions of the
+multiplications and of $`P y` ({name}`TauCeti.sectionChartSobolevExtension_smul_comp_smul_id`),
+hence continuous in $`y`, and the reference density $`\mu` is fixed, so the extensions $`L' y` of
+the powers $`B_y^{-s}` are continuous in $`y`. Finally the extension of $`A_y^{-s}` is
+$`(g y)^{-1} L' y (g y)`
+({name (full := TauCeti.comp_comp_sectionChartSobolevExtension_smul_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`comp_comp_sectionChartSobolevExtension_smul_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+in TauCeti), a composite of three families continuous in $`y`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §10 (powers of an elliptic operator).
 -/
 
@@ -113,17 +117,17 @@ variable (hμ) (hm : 0 < m) {X : Type*} [TopologicalSpace X]
 namespace IsSectionClassicalElliptic
 
 include hμ hgν hA h hpos hker hP hPe in
-/-- **Continuity of the powers on the Sobolev scale for a family of densities.** On a compact
-manifold, let `y ↦ P y` be a family of elliptic classical pseudodifferential operators
-`Γ(E) → Γ(E)` of order `m > 0` and `ν y = |g y|² μ` a family of densities, for units `g y` of the
-ring of complex smooth functions, such that the realization `A y` of `P y` in `L²(E, ν y)` is
-self-adjoint with compact resolvent and strictly positive. Suppose that for every real `r` the
-extensions `H^r(M; E) → H^{r - m}(M; E)` of the `P y`, and the extensions
-`H^r(M; E) → H^r(M; E)` of the multiplications by `g y` and by `(g y)⁻¹`, depend continuously on
-`y` in the operator norm. Let `s ≥ 0` and `r` be real, and let
-`L y : H^r(M; E) → H^{r + s m}(M; E)` extend the spectral power `A_y^{-s}` from smooth sections:
-if `u` and `v` are smooth and `A_y^{-s} u = v`, then `L y u = v`. Then `L y` depends continuously
-on `y` in the operator norm. -/
+/-- *Continuity of the powers on the Sobolev scale for a family of densities.* On a compact
+manifold, let $`y \mapsto P y` be a family of elliptic classical pseudodifferential operators
+$`\Gamma(E) \to \Gamma(E)` of order $`m > 0` and $`\nu y = |g y|^2 \mu` a family of densities, for
+units $`g y` of the ring of complex smooth functions, such that the realization $`A y` of $`P y` in
+$`L^2(E, \nu y)` is self-adjoint with compact resolvent and strictly positive. Suppose that for
+every real {lean}`r` the extensions $`H^r(M; E) \to H^{r - m}(M; E)` of the $`P y`, and the
+extensions $`H^r(M; E) \to H^r(M; E)` of the multiplications by $`g y` and by $`(g y)^{-1}`, depend
+continuously on $`y` in the operator norm. Let $`s \ge 0` and {lean}`r` be real, and let
+$`L y : H^r(M; E) \to H^{r + s m}(M; E)` extend the spectral power $`A_y^{-s}` from smooth sections:
+if $`u` and $`v` are smooth and $`A_y^{-s} u = v`, then $`L y u = v`. Then $`L y` depends
+continuously on $`y` in the operator norm. -/
 theorem continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow_of_eq_withDensity
     (hc : ∀ r, Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) r
       (r - m))
@@ -217,16 +221,17 @@ variable (hμ) (hm : 0 < m) {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ 
 namespace IsSectionClassicalElliptic
 
 include hμ hgν hA h hpos hker hP hPe in
-/-- **Continuity of the powers on the Sobolev scale for a smooth family of densities.** On a
-compact manifold, let `y ↦ P y` be a family of elliptic classical pseudodifferential operators
-`Γ(E) → Γ(E)` of order `m > 0`, indexed by a real normed space, and `ν y = |g y|² μ` a family of
-densities, for units `g y` of the ring of complex smooth functions jointly smooth in `y` and the
-point of `M`, such that the realization `A y` of `P y` in `L²(E, ν y)` is self-adjoint with
-compact resolvent and strictly positive. Suppose that for every real `r` the extensions
-`H^r(M; E) → H^{r - m}(M; E)` of the `P y` depend continuously on `y` in the operator norm. Let
-`s ≥ 0` and `r` be real, and let `L y : H^r(M; E) → H^{r + s m}(M; E)` extend the spectral power
-`A_y^{-s}` from smooth sections: if `u` and `v` are smooth and `A_y^{-s} u = v`, then
-`L y u = v`. Then `L y` depends continuously on `y` in the operator norm. -/
+/-- *Continuity of the powers on the Sobolev scale for a smooth family of densities.* On a compact
+manifold, let $`y \mapsto P y` be a family of elliptic classical pseudodifferential operators
+$`\Gamma(E) \to \Gamma(E)` of order $`m > 0`, indexed by a real normed space, and
+$`\nu y = |g y|^2 \mu` a family of densities, for units $`g y` of the ring of complex smooth
+functions jointly smooth in $`y` and the point of {lean}`M`, such that the realization $`A y` of
+$`P y` in $`L^2(E, \nu y)` is self-adjoint with compact resolvent and strictly positive. Suppose
+that for every real {lean}`r` the extensions $`H^r(M; E) \to H^{r - m}(M; E)` of the $`P y` depend
+continuously on $`y` in the operator norm. Let $`s \ge 0` and {lean}`r` be real, and let
+$`L y : H^r(M; E) \to H^{r + s m}(M; E)` extend the spectral power $`A_y^{-s}` from smooth sections:
+if $`u` and $`v` are smooth and $`A_y^{-s} u = v`, then $`L y u = v`. Then $`L y` depends
+continuously on $`y` in the operator norm. -/
 theorem continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow_of_contMDiff
     (hc : ∀ r, Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) r
       (r - m))

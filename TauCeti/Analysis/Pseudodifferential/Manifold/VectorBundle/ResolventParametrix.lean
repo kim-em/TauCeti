@@ -12,108 +12,121 @@ public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Se
 import TauCeti.Analysis.Pseudodifferential.HomogeneousSymbol.LowerBound
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQuantization.DifferentialOperator
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Seeley's resolvent parametrix of an operator of Laplace type on a vector bundle
 
-Let `P : Γ(V) → Γ(V)` be a real differential operator of order at most `2` on the smooth sections
-of a real vector bundle `V` over a manifold `M` modelled on `ℝⁿ`, in Grothendieck's sense, whose
-geometric principal symbol is a negative scalar: `σ(P)(ζ) = q • id` with `q < 0` for every nonzero
-covector `ζ`. Operators of Laplace type, `σ(P)(ζ) = -(c ‖ζ‖²) • id` for a Riemannian metric and
-`c > 0` (`TauCeti.IsSectionLaplaceType`), such as rough Laplacians `∇*∇` and their shifts
-`1 + ∇*∇`, are the main example. Seeley's construction of the complex powers of `P` integrates an
-approximation of the resolvent `(P - z)⁻¹` along a contour of spectral parameters, so it needs a
-parametrix of `P - z` whose remainder is bounded uniformly in `z`, down to `z = 0`. This file builds
-it in one chart, and then on a compact manifold by summing over a finite atlas: the bundle forms of
-`TauCeti.exists_complexifyLinearMap_expansionRightParametrix_sub_smul_eq_add` and
-`TauCeti.exists_complexifyLinearMap_sum_expansionRightParametrix_sub_smul_eq_add` for operators on
-functions.
+Let $`P : \Gamma(V) \to \Gamma(V)` be a real differential operator of order at most $`2` on the
+smooth sections of a real vector bundle $`V` over a manifold $`M` modelled on $`\mathbb{R}^n`, in
+Grothendieck's sense, whose geometric principal symbol is a negative scalar:
+$`\sigma(P)(\zeta) = q \cdot id` with $`q < 0` for every nonzero covector $`\zeta`. Operators of
+Laplace type, $`\sigma(P)(\zeta) = -(c \|\zeta\|^2) \cdot id` for a Riemannian metric and $`c > 0`
+({name}`TauCeti.IsSectionLaplaceType`), such as rough Laplacians $`\nabla^*\nabla` and their shifts
+$`1 + \nabla\cdot\nabla`, are the main example. Seeley's construction of the complex powers of $`P`
+integrates an approximation of the resolvent $`(P - z)^{-1}` along a contour of spectral parameters,
+so it needs a parametrix of $`P - z` whose remainder is bounded uniformly in $`z`, down to $`z = 0`.
+This file builds it in one chart, and then on a compact manifold by summing over a finite atlas: the
+bundle forms of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.Basic")}`TauCeti.exists_complexifyLinearMap_expansionRightParametrix_sub_smul_eq_add`
+and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.Basic")}`TauCeti.exists_complexifyLinearMap_sum_expansionRightParametrix_sub_smul_eq_add`
+for operators on functions.
 
-Let `e` be a chart of the maximal atlas, `t` a trivialization of `V` over its source and `b` a basis
-of the model fibre. Read `P` in the chart and the frame along `b` and the dual basis of
-coordinate functionals, compressed by a cutoff `θ` in the chart target
-(`OpenPartialHomeomorph.sectionChartCompressionDifferentialOperators`). This is a matrix of
-differential operators on `ℝⁿ`, whose classical symbol `p` is
-`TauCeti.ClassicalSymbol.ofDifferentialOperatorMatrix`, and on Schwartz functions with values in
-`ℂ^ι` its quantization is the reading of `P` on the sections with these frame coefficients
-(`map_quantizeSchwartzValue_ofDifferentialOperatorMatrix_sectionChartCompression` in the
-namespace `TauCeti.ClassicalSymbol`).
+Let $`e` be a chart of the maximal atlas, $`t` a trivialization of $`V` over its source and $`b` a
+basis of the model fibre. Read $`P` in the chart and the frame along $`b` and the dual basis of
+coordinate functionals, compressed by a cutoff $`\theta` in the chart target
+({name}`OpenPartialHomeomorph.sectionChartCompressionDifferentialOperators`). This is a matrix of
+differential operators on $`\mathbb{R}^n`, whose classical symbol $`p` is
+{name}`TauCeti.ClassicalSymbol.ofDifferentialOperatorMatrix`, and on Schwartz functions with values
+in $`\mathbb{C}^{\iota}` its quantization is the reading of $`P` on the sections with these frame
+coefficients
+({name (full := TauCeti.ClassicalSymbol.map_quantizeSchwartzValue_ofDifferentialOperatorMatrix_sectionChartCompression)}`map_quantizeSchwartzValue_ofDifferentialOperatorMatrix_sectionChartCompression`
+in the namespace {name}`TauCeti.ClassicalSymbol`).
 
-**Principal part.** Since the frame functionals are dual to the frame vectors, the principal
-symbol of `p` at a point `x` of the chart target is the scalar `-θ(x)² q` times the identity
-matrix, where `σ(P)(ξ ∘ de) = q • id` at `e⁻¹ x`. So the summands of order `2` of the coordinate
-expression of `p` are of Laplace type near every compact set on which `θ = 1`, uniformly: they are
-`q(x, ξ) • id` with `q(x, ξ) ≥ μ ‖ξ‖²` for some `μ > 0`
-(`TauCeti.HomogeneousSymbol.exists_isOpen_mul_le_of_pos`).
+*Principal part.* Since the frame functionals are dual to the frame vectors, the principal symbol of
+$`p` at a point $`x` of the chart target is the scalar $`-\theta(x)^2 q` times the identity matrix,
+where $`\sigma(P)(\xi \circ de) = q \cdot id` at $`e^{-1} x`. So the summands of order $`2` of the
+coordinate expression of $`p` are of Laplace type near every compact set on which $`\theta = 1`,
+uniformly: they are $`q(x, \xi) \cdot id` with $`q(x, \xi) \ge \mu \|\xi\|^2` for some $`\mu > 0`
+({name}`TauCeti.HomogeneousSymbol.exists_isOpen_mul_le_of_pos`).
 
-**The parametrix**
-(`TauCeti.exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add`).
-Let `φ`, `ψ`, `θ` be cutoffs in the chart target with `ψ = 1` near the support of `φ` and `θ = 1`
-on the support of `ψ`. In the chart, `p` is replaced by a matrix differential operator `P'` of
-Laplace type at every position of `ℝⁿ` with the same symbol near the support of `ψ`, its blend with
-the flat Laplacian (`TauCeti.ParameterSymbol.exists_differentialSymbol_eq_smul_of_laplaceType`),
-chosen once for every `N ≥ 1`. Seeley's parametrix `Bₙ(z)` of `P' - z`
-(`TauCeti.ParameterSymbol.expansionRightParametrix` of `TauCeti.ParameterSymbol.cutoffExpansion`)
-then gives, for every Schwartz function `u` with values in `ℂ^ι` and `w = ψ · Op(Bₙ(z)) (φ · u)`,
+*The parametrix*
+({forward}`TauCeti.exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add`). Let
+$`\varphi`, $`\psi`, $`\theta` be cutoffs in the chart target with $`\psi = 1` near the support of
+$`\varphi` and $`\theta = 1` on the support of $`\psi`. In the chart, $`p` is replaced by a matrix
+differential operator $`P'` of Laplace type at every position of $`\mathbb{R}^n` with the same
+symbol near the support of $`\psi`, its blend with the flat Laplacian
+({name}`TauCeti.ParameterSymbol.exists_differentialSymbol_eq_smul_of_laplaceType`), chosen once for
+every $`N \ge 1`. Seeley's parametrix $`B_n(z)` of $`P' - z`
+({name}`TauCeti.ParameterSymbol.expansionRightParametrix` of
+{name}`TauCeti.ParameterSymbol.cutoffExpansion`) then gives, for every Schwartz function $`u` with
+values in $`\mathbb{C}^{\iota}` and $`w = \psi \cdot \operatorname{Op}(B_n(z)) (\varphi \cdot u)`,
 
-`Op(p) w - z w = φ · u + Op(T(z)) u`,
+$`\operatorname{Op}(p) w - z w = \varphi \cdot u + \operatorname{Op}(T(z)) u`,
 
-on every open set `Λ` of spectral parameters in a half plane `Re z ≤ r₀`, for some `r₀ > 0`
-depending on `P` and the chart, with remainder symbols `T(z)` of order `-N` vanishing outside the
-support of `ψ`, whose seminorms are bounded uniformly in `z ∈ Λ`. Such a `Λ` can be a neighbourhood
-of the closed negative real axis, so the parametrix is defined and its remainder symbols are of
-order `-N` uniformly in all `z = -t`, `t ≥ 0`, `t = 0` included: the path of Balakrishnan's
-integral for the negative powers.
+on every open set $`\Lambda` of spectral parameters in a half plane $`\operatorname{Re} z \le r_0`,
+for some $`r_0 > 0` depending on $`P` and the chart, with remainder symbols $`T(z)` of order $`-N`
+vanishing outside the support of $`\psi`, whose seminorms are bounded uniformly in $`z \in \Lambda`.
+Such a $`\Lambda` can be a neighbourhood of the closed negative real axis, so the parametrix is
+defined and its remainder symbols are of order $`-N` uniformly in all $`z = -t`, $`t \ge 0`,
+$`t = 0` included: the path of Balakrishnan's integral for the negative powers.
 
-**On `M`**, by
-`exists_complexifyLinearMap_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq_add`.
-The spectral parameter is complex, so `P - z` acts on the sections of the complexification
-`ℂ ⊗ V`, through the complexification of `P` (`ContMDiffSection.complexifyLinearMap`). A section
-`u` of `ℂ ⊗ V` is read in the chart and the frame as the Schwartz function
-`φ · t(u ∘ e⁻¹)` with values in `ℂ^ι` whose components are the frame coefficients of the real
-and imaginary parts of `u` (`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`), and
-a function `h : ℝⁿ → ℂ^ι` is pulled back through `θ` to the section of `ℂ ⊗ V` whose real and
-imaginary parts have the frame coefficients `θ Re h` and `θ Im h`
-(`OpenPartialHomeomorph.sectionComplexCutoffPullback`). Since the real and imaginary parts of
-`Op(p) w` are `θ` times the frame coefficients of `P` applied to the real and imaginary parts of the
-pullback of `w`, and `P` is local, the chart identity pulls back to `M`
-(`TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_sub_smul_eq`): with `g` the pullback
-through `θ` of `ψ · Op(Bₙ(z)) (φ · t(u ∘ e⁻¹))`,
+*On $`M`*, by
+{forward (full := TauCeti.exists_complexifyLinearMap_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq_add)}`exists_complexifyLinearMap_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq_add`.
+The spectral parameter is complex, so $`P - z` acts on the sections of the complexification
+$`\mathbb{C} \otimes V`, through the complexification of $`P`
+({name}`ContMDiffSection.complexifyLinearMap`). A section $`u` of $`\mathbb{C} \otimes V` is read in
+the chart and the frame as the Schwartz function $`\varphi \cdot t(u \circ e^{-1})` with values in
+$`\mathbb{C}^{\iota}` whose components are the frame coefficients of the real and imaginary parts of
+$`u` ({name}`OpenPartialHomeomorph.sectionComplexCutoffPushforwardSchwartz`), and a function
+$`h : \mathbb{R}^n \to \mathbb{C}^{\iota}` is pulled back through $`\theta` to the section of
+$`\mathbb{C} \otimes V` whose real and imaginary parts have the frame coefficients
+$`\theta \operatorname{Re} h` and $`\theta \operatorname{Im} h`
+({name}`OpenPartialHomeomorph.sectionComplexCutoffPullback`). Since the real and imaginary parts of
+$`\operatorname{Op}(p) w` are $`\theta` times the frame coefficients of $`P` applied to the real and
+imaginary parts of the pullback of $`w`, and $`P` is local, the chart identity pulls back to $`M`
+({name}`TauCeti.complexifyLinearMap_sectionComplexCutoffPullback_sub_smul_eq`): with $`g` the
+pullback through $`\theta` of
+$`\psi \cdot \operatorname{Op}(B_n(z)) (\varphi \cdot t(u \circ e^{-1}))`,
 
-`P g - z g = (φ ∘ e) u + (the pullback through θ of Op(T(z)) (ψ · t(u ∘ e⁻¹)))`,
+$`P(g) - z g = (\varphi \circ e) u + (\text{the pullback through } \theta \text{ of } \operatorname{Op}(T(z)) (\psi \cdot t(u \circ e^{-1})))`,
 
-where `(φ ∘ e) u` is the pullback through `θ` of the reading of `u`, by
-`OpenPartialHomeomorph.sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz_apply`.
+where $`(\varphi \circ e) u` is the pullback through $`\theta` of the reading of $`u`, by
+{name}`OpenPartialHomeomorph.sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz_apply`.
 
-**On a compact manifold**, by
-`exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq`.
-For finitely many charts `eᵢ`, frames `tᵢ` and cutoffs `φᵢ` whose readings `φᵢ ∘ eᵢ` add up to `1`,
-the readings of `u` pulled back and summed give back `u`
-(`TauCeti.sum_sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz`), so the sum of
-the local parametrices `gᵢ` is a right parametrix of `P - z`:
+*On a compact manifold*, by
+{forward (full := TauCeti.exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq)}`exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq`.
+For finitely many charts $`e_i`, frames $`t_i` and cutoffs $`\varphi_i` whose readings
+$`\varphi_i \circ e_i` add up to $`1`, the readings of $`u` pulled back and summed give back $`u`
+({name}`TauCeti.sum_sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz`), so the
+sum of the local parametrices $`g_i` is a right parametrix of $`P - z`:
 
-`(P - z) (∑ᵢ gᵢ) = u + ∑ᵢ (the pullback through θᵢ of Op(Tᵢ(z)) (ψᵢ · tᵢ(u ∘ eᵢ⁻¹)))`,
+$`(P - z) \left(\sum_i g_i\right) = u + \sum_i \left(\text{the pullback through } \theta_i \text{ of } \operatorname{Op}(T_i(z)) (\psi_i \cdot t_i(u \circ e_i^{-1}))\right)`,
 
-with remainder symbols `Tᵢ(z)` of order `-N` bounded uniformly in `z` on a neighbourhood of the
+with remainder symbols $`T_i(z)` of order $`-N` bounded uniformly in $`z` on a neighbourhood of the
 closed negative real axis. The extension of these operators to the Sobolev scale of the bundle is
 not treated here.
 
 ## Main results
 
-* `TauCeti.exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add`:
-  Seeley's resolvent parametrix of `P - z`, read in a chart and a frame, with remainder symbols
-  bounded uniformly in `z` on a neighbourhood of the closed negative real axis, `z = 0` included.
-* The same parametrix pulled back to the sections of `ℂ ⊗ V` on `M`, in the namespace `TauCeti`:
-  `exists_complexifyLinearMap_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq_add`
-* Seeley's resolvent parametrix of `P - z` on the sections of `ℂ ⊗ V` over a compact manifold, in
-  the namespace `TauCeti`:
-  `exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq`
+* {forward}`TauCeti.exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add`:
+  Seeley's resolvent parametrix of $`P - z`, read in a chart and a frame, with remainder symbols
+  bounded uniformly in $`z` on a neighbourhood of the closed negative real axis, $`z = 0` included.
+* The same parametrix pulled back to the sections of $`\mathbb{C} \otimes V` on $`M`, in the
+  namespace TauCeti:
+  {forward (full := TauCeti.exists_complexifyLinearMap_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq_add)}`exists_complexifyLinearMap_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq_add`
+* Seeley's resolvent parametrix of $`P - z` on the sections of $`\mathbb{C} \otimes V` over a
+  compact manifold, in the namespace TauCeti:
+  {forward (full := TauCeti.exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq)}`exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq`
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, Proc. Sympos. Pure Math. 10 (1967),
+* R. T. Seeley, _Complex powers of an elliptic operator_, Proc. Sympos. Pure Math. 10 (1967),
   288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, second edition, Springer
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, second edition, Springer
   (2001), Chapter II, §9 and §11.
 -/
 
@@ -151,9 +164,10 @@ section Principal
 
 variable (θ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
 
-/-- At a point `x` of the chart target, if the principal symbol of `P` at the covector `ξ ∘ de`
-is `q • id`, the principal symbol of its matrix in the chart and the frame is the scalar
-`-θ(x)² q` times the identity: the frame functionals are dual to the frame vectors. -/
+/-- At a point {lean}`x` of the chart target, if the principal symbol of {lean}`P` at the covector
+$`\xi \circ de` is $`q \cdot id`, the principal symbol of its matrix in the chart and the frame is
+the scalar $`-\theta(x)^2 q` times the identity: the frame functionals are dual to the frame
+vectors. -/
 theorem coefficient_principal_sectionChartCompression_eq_smul
     {x : CoordinateSpace n} (hx : x ∈ e.target) {ξ : CoordinateSpace n} (hξ : ξ ≠ 0) {q : ℝ}
     (hq : sectionPrincipalSymbol 𝓘(ℝ, CoordinateSpace n) (x := e.symm x)
@@ -169,16 +183,17 @@ theorem coefficient_principal_sectionChartCompression_eq_smul
   simp [Trivialization.continuousLinearMapAt_symmL t hy, Module.Basis.coord_apply,
     Finsupp.single_apply, Complex.I_sq, apply_ite (fun r : ℝ ↦ (r : ℂ)), ite_mul]
 
-/-- **The principal part of `P` in a chart is uniformly of Laplace type near a compact set.** Write
-the symbol of the matrix of compressions of `P` by `θ` as the differential symbol of its coordinate
-expression `∑_{|α| ≤ 2} c_α ∂^α`
-(`TauCeti.ClassicalSymbol.coefficient_toSymbol_ofDifferentialOperatorMatrix_eq_differentialSymbol`).
-If the principal symbol of `P` is a negative scalar over the chart source and `θ = 1` on a compact
-set `K`, there are an open set `U ⊇ K` and `μ > 0` such that at every `x ∈ U` the symbol of the
-summands of order `2` is `q • id` for a real `q ≥ μ ‖ξ‖²`. This is the hypothesis of Seeley's
-parametrix of an operator of Laplace type minus a spectral parameter
-(`exists_quantizeSchwartzValue_expansionRightParametrix_eq_add_of_laplaceType` in the namespace
-`TauCeti.ParameterSymbol`). -/
+/-- *The principal part of {lean}`P` in a chart is uniformly of Laplace type near a compact set.*
+Write the symbol of the matrix of compressions of {lean}`P` by {lean}`θ` as the differential symbol
+of its coordinate expression $`\sum_{|\alpha| \le 2} c_\alpha \partial^\alpha`
+({name}`TauCeti.ClassicalSymbol.coefficient_toSymbol_ofDifferentialOperatorMatrix_eq_differentialSymbol`).
+If the principal symbol of {lean}`P` is a negative scalar over the chart source and $`\theta = 1` on
+a compact set {lean}`K`, there are an open set $`U \supseteq K` and $`\mu > 0` such that at every
+$`x \in U` the symbol of the summands of order $`2` is $`q \cdot id` for a real
+$`q \ge \mu \|\xi\|^2`. This is the hypothesis of Seeley's parametrix of an operator of Laplace type
+minus a spectral parameter
+({name (full := TauCeti.ParameterSymbol.exists_quantizeSchwartzValue_expansionRightParametrix_eq_add_of_laplaceType)}`exists_quantizeSchwartzValue_expansionRightParametrix_eq_add_of_laplaceType`
+in the namespace {name}`TauCeti.ParameterSymbol`). -/
 private theorem exists_isOpen_differentialSymbol_eq_smul_sectionChartCompression
     {K : Set (CoordinateSpace n)} (hK : IsCompact K) (hKθ : ∀ x ∈ K, θ x = 1)
     (hP : ∀ y ∈ e.source, ∀ ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ, ζ ≠ 0 →
@@ -239,32 +254,37 @@ end Principal
 /-! ### Seeley's resolvent parametrix in a chart -/
 
 open ParameterSymbol in
-/-- **Seeley's resolvent parametrix of `P - z` on a vector bundle, in a chart.** Let `P` be a real
-differential operator of order at most `2` on the smooth sections of `V` whose geometric principal
-symbol is a negative scalar `q • id`, `q < 0`, at every nonzero covector over the source of a chart
-`e`, as for an operator of Laplace type. Let `t` be a trivialization of `V` over the chart source,
-`b` a basis of the model fibre, and `p` the matrix-valued classical symbol of the compressions of
-`P` to the chart in the frame along `b` and its dual basis, by a cutoff `θ`. Let `φ`, `ψ` be cutoffs
-in the chart target with `ψ = 1` near the support of `φ` and `θ = 1` on the support of `ψ`. Then
-there are `μ > 0` and a differential operator `P' = ∑ α ∈ s', b'_α(x) ∂^{v'_α}` of
-order at most `2` on `ℝⁿ` with values in the matrices on `ℂ^ι`, of Laplace type at every position
-with principal symbol `q(x, ξ) • id`, `q(x, ξ) ≥ μ ‖ξ‖²`, whose symbol near the support of `ψ` is
-`p`, with the following property. On every open set `Λ` of spectral parameters in a half plane
-`Re z ≤ r₀` with `8 r₀ ≤ 1` and `4 r₀ ≤ μ`, which for `r₀ > 0` is a neighbourhood of the closed
-negative real axis, the leading term of the cut-off expansion of `P' - z` is elliptic with
-parameter, and for every `N ≥ 1` there are symbols `T(z)` of order `-N`, vanishing outside the
-support of `ψ`, with seminorms bounded uniformly in `z ∈ Λ`, such that for every
-`z ∈ Λ` and all Schwartz functions `u` with values in `ℂ^ι`, with `w = ψ · Op(Bₙ(z)) (φ · u)`,
+/-- *Seeley's resolvent parametrix of $`P - z` on a vector bundle, in a chart.* Let {lean}`P` be a
+real differential operator of order at most $`2` on the smooth sections of {lean}`V` whose geometric
+principal symbol is a negative scalar $`q \cdot id`, $`q < 0`, at every nonzero covector over the
+source of a chart {lean}`e`, as for an operator of Laplace type. Let {lean}`t` be a trivialization
+of {lean}`V` over the chart source, {lean}`b` a basis of the model fibre, and $`p` the matrix-valued
+classical symbol of the compressions of {lean}`P` to the chart in the frame along {lean}`b` and its
+dual basis, by a cutoff {lean}`θ`. Let {lean}`φ`, {lean}`ψ` be cutoffs in the chart target with
+$`\psi = 1` near the support of {lean}`φ` and $`\theta = 1` on the support of {lean}`ψ`. Then there
+are $`\mu > 0` and a differential operator
+$`P' = \sum_{\alpha \in s'} b'_\alpha(x) \partial^{v'_\alpha}` of order at most $`2` on
+$`\mathbb{R}^n` with values in the matrices on $`\mathbb{C}^{\iota}`, of Laplace type at every
+position with principal symbol $`q(x, \xi) \cdot id`, $`q(x, \xi) \ge \mu \|\xi\|^2`, whose symbol
+near the support of {lean}`ψ` is $`p`, with the following property. On every open set $`\Lambda` of
+spectral parameters in a half plane $`\operatorname{Re} z \le r_0` with $`8 r_0 \le 1` and
+$`4 r_0 \le \mu`, which for $`r_0 > 0` is a neighbourhood of the closed negative real axis, the
+leading term of the cut-off expansion of $`P' - z` is elliptic with parameter, and for every
+$`N \ge 1` there are symbols $`T(z)` of order $`-N`, vanishing outside the support of {lean}`ψ`,
+with seminorms bounded uniformly in $`z \in \Lambda`, such that for every $`z \in \Lambda` and all
+Schwartz functions $`u` with values in $`\mathbb{C}^{\iota}`, with
+$`w = \psi \cdot \operatorname{Op}(B_n(z)) (\varphi \cdot u)`,
 
-`Op(p) w - z w = φ · u + Op(T(z)) u`,
+$`\operatorname{Op}(p) w - z w = \varphi \cdot u + \operatorname{Op}(T(z)) u`,
 
-where `Bₙ(z)` is the sum of the first `N` terms of Seeley's parametrix of `P' - z`
-(`TauCeti.ParameterSymbol.expansionRightParametrix` of `TauCeti.ParameterSymbol.cutoffExpansion`).
-On `M`, the real and imaginary parts of `Op(p) w` at `x` are `θ(x)` times the frame coefficients
-at `e⁻¹ x` of `P` applied to the sections whose frame coefficients in the chart are `θ` times the
-real and imaginary parts of `w`
-(`map_quantizeSchwartzValue_ofDifferentialOperatorMatrix_sectionChartCompression` in the namespace
-`TauCeti.ClassicalSymbol`). -/
+where $`B_n(z)` is the sum of the first $`N` terms of Seeley's parametrix of $`P' - z`
+({name}`TauCeti.ParameterSymbol.expansionRightParametrix` of
+{name}`TauCeti.ParameterSymbol.cutoffExpansion`). On {lean}`M`, the real and imaginary parts of
+$`\operatorname{Op}(p) w` at $`x` are $`\theta(x)` times the frame coefficients at $`e^{-1} x` of
+{lean}`P` applied to the sections whose frame coefficients in the chart are {lean}`θ` times the real
+and imaginary parts of $`w`
+({name (full := TauCeti.ClassicalSymbol.map_quantizeSchwartzValue_ofDifferentialOperatorMatrix_sectionChartCompression)}`map_quantizeSchwartzValue_ofDifferentialOperatorMatrix_sectionChartCompression`
+in the namespace {name}`TauCeti.ClassicalSymbol`). -/
 theorem exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add
     {φ ψ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφψ : ∀ᶠ x in 𝓝ˢ (tsupport φ), ψ x = 1)
     (hθψ : ∀ x ∈ tsupport ψ, θ x = 1)
@@ -317,7 +337,7 @@ theorem exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add
   rw [ClassicalSymbol.quantizeSchwartzValue_ofDifferentialOperatorMatrix_eq_sum,
     hT z hz u f w hf hw x]
 
-/-! ### Pulling functions on a chart back to sections of `ℂ ⊗ V` -/
+/-! ### Pulling functions on a chart back to sections of $`\mathbb{C} \otimes V` -/
 
 section Complexification
 
@@ -330,25 +350,29 @@ variable [∀ x, TopologicalSpace (ℂ ⊗[ℝ] V x)]
 local notation "Γℂ" => Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); Complexification F, fun x ↦ ℂ ⊗[ℝ] V x⟯
 
 open ParameterSymbol in
-/-- **Seeley's resolvent parametrix of `P - z` on a vector bundle, in a chart, on `M`.** Let `P` be
-a real differential operator of order at most `2` on the smooth sections of `V` whose geometric
-principal symbol is a negative scalar `q • id`, `q < 0`, at every nonzero covector over the source
-of a chart `e`, and let `P` act on the sections of `ℂ ⊗ V` by complexification. Let `t` be a
-trivialization of `V` over the chart source, `b` a basis of the model fibre, `φ`, `ψ`, `θ` cutoffs
-in the chart target with `ψ = 1` near the support of `φ` and `θ = 1` on the support of `ψ`. With
-the matrix operator `P'` of Laplace type and the remainder symbols `T(z)` of
-`TauCeti.exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add`, on every open set
-`Λ` of spectral parameters in a half plane `Re z ≤ r₀`, `8 r₀ ≤ 1`, `4 r₀ ≤ μ`, for every
-`N ≥ 1`, every `z ∈ Λ` and every smooth section `u` of `ℂ ⊗ V`, with `g` the pullback through `θ` of
-`ψ · Op(Bₙ(z)) (φ · t(u ∘ e⁻¹))`,
+/-- *Seeley's resolvent parametrix of $`P - z` on a vector bundle, in a chart, on {lean}`M`.* Let
+{lean}`P` be a real differential operator of order at most $`2` on the smooth sections of {lean}`V`
+whose geometric principal symbol is a negative scalar $`q \cdot id`, $`q < 0`, at every nonzero
+covector over the source of a chart {lean}`e`, and let {lean}`P` act on the sections of
+$`\mathbb{C} \otimes V` by complexification. Let {lean}`t` be a trivialization of {lean}`V` over the
+chart source, {lean}`b` a basis of the model fibre, {lean}`φ`, {lean}`ψ`, {lean}`θ` cutoffs in the
+chart target with $`\psi = 1` near the support of {lean}`φ` and $`\theta = 1` on the support of
+{lean}`ψ`. With the matrix operator $`P'` of Laplace type and the remainder symbols $`T(z)` of
+{name}`TauCeti.exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add`, on every
+open set $`\Lambda` of spectral parameters in a half plane $`\operatorname{Re} z \le r_0`,
+$`8 r_0 \le 1`, $`4 r_0 \le \mu`, for every $`N \ge 1`, every $`z \in \Lambda` and every smooth
+section $`u` of $`\mathbb{C} \otimes V`, with $`g` the pullback through {lean}`θ` of
+$`\psi \cdot \operatorname{Op}(B_n(z)) (\varphi \cdot t(u \circ e^{-1}))`,
 
-`P g - z g = (φ ∘ e) u + (the pullback through θ of Op(T(z)) (ψ · t(u ∘ e⁻¹)))`,
+$`P(g) - z g = (\varphi \circ e) u + (\text{the pullback through } \theta \text{ of } \operatorname{Op}(T(z)) (\psi \cdot t(u \circ e^{-1})))`,
 
-where `Bₙ(z)` is the sum of the first `N` terms of Seeley's parametrix of `P' - z` and `(φ ∘ e) u`
-is written as the pullback through `θ` of the reading `φ · t(u ∘ e⁻¹)`, by
-`OpenPartialHomeomorph.sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz_apply`.
+where $`B_n(z)` is the sum of the first $`N` terms of Seeley's parametrix of $`P' - z` and
+$`(\varphi \circ e) u` is written as the pullback through {lean}`θ` of the reading
+$`\varphi \cdot t(u \circ e^{-1})`, by
+{name}`OpenPartialHomeomorph.sectionComplexCutoffPullback_sectionComplexCutoffPushforwardSchwartz_apply`.
 This is the bundle form of
-`TauCeti.exists_complexifyLinearMap_expansionRightParametrix_sub_smul_eq_add`. -/
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.Basic")}`TauCeti.exists_complexifyLinearMap_expansionRightParametrix_sub_smul_eq_add`.
+-/
 theorem
     exists_complexifyLinearMap_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq_add
     {φ ψ θ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφψ : ∀ᶠ x in 𝓝ˢ (tsupport φ), ψ x = 1)
@@ -434,29 +458,33 @@ theorem
     fun x ↦ by simp [hloc x, ContMDiffMap.coe_ofContDiff]
 
 open ParameterSymbol in
-/-- **Seeley's resolvent parametrix of `P - z` on a vector bundle over a compact manifold.** Let
-`P` be a real differential operator of order at most `2` on the smooth sections of `V` whose
-geometric principal symbol is a negative scalar `q • id`, `q < 0`, at every nonzero covector, as
-for an operator of Laplace type such as `1 + ∇*∇`, and let `P` act on the sections of `ℂ ⊗ V` by
-complexification. Let `φᵢ` be finitely many cutoffs in charts `eᵢ`, over whose sources `V` has
-frames `tᵢ`, such that the readings `φᵢ ∘ eᵢ` on `M` add up to `1`, which forces `M` to be compact,
-let `ψᵢ`, `θᵢ` be cutoffs in the same charts with `ψᵢ = 1` near the support of `φᵢ` and `θᵢ = 1` on
-the support of `ψᵢ`, and let `b` be a basis of the model fibre. Then there are `μ > 0` and, in each
-chart, the matrix operator `P'ᵢ` of Laplace type of
-`TauCeti.exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add`, with principal
-symbol at least `μ ‖ξ‖²`, such that on every open set `Λ` of spectral parameters in a half plane
-`Re z ≤ r₀` with `8 r₀ ≤ 1` and `4 r₀ ≤ μ`, for every `N ≥ 1`, the local Seeley parametrices add up
-to a right parametrix of `P - z`: with `gᵢ` the pullback through `θᵢ` of
-`ψᵢ · Op(Bₙ,ᵢ(z)) (φᵢ · tᵢ(u ∘ eᵢ⁻¹))`, `Bₙ,ᵢ(z)` the sum of the first `N` terms of Seeley's
-parametrix of `P'ᵢ - z`,
+/-- *Seeley's resolvent parametrix of $`P - z` on a vector bundle over a compact manifold.* Let
+{lean}`P` be a real differential operator of order at most $`2` on the smooth sections of {lean}`V`
+whose geometric principal symbol is a negative scalar $`q \cdot id`, $`q < 0`, at every nonzero
+covector, as for an operator of Laplace type such as $`1 + \nabla\cdot\nabla`, and let {lean}`P` act
+on the sections of $`\mathbb{C} \otimes V` by complexification. Let $`\varphi_i` be finitely many
+cutoffs in charts $`e_i`, over whose sources {lean}`V` has frames $`t_i`, such that the readings
+$`\varphi_i \circ e_i` on {lean}`M` add up to $`1`, which forces {lean}`M` to be compact, let
+$`\psi_i`, $`\theta_i` be cutoffs in the same charts with $`\psi_i = 1` near the support of
+$`\varphi_i` and $`\theta_i = 1` on the support of $`\psi_i`, and let {lean}`b` be a basis of the
+model fibre. Then there are $`\mu > 0` and, in each chart, the matrix operator $`P'_i` of Laplace
+type of {name}`TauCeti.exists_sectionChartCompression_expansionRightParametrix_sub_smul_eq_add`,
+with principal symbol at least $`\mu \|\xi\|^2`, such that on every open set $`\Lambda` of spectral
+parameters in a half plane $`\operatorname{Re} z \le r_0` with $`8 r_0 \le 1` and $`4 r_0 \le \mu`,
+for every $`N \ge 1`, the local Seeley parametrices add up to a right parametrix of $`P - z`: with
+$`g_i` the pullback through $`\theta_i` of
+$`\psi_i \cdot \operatorname{Op}(B_{n,i}(z)) (\varphi_i \cdot t_i(u \circ e_i^{-1}))`, $`B_{n,i}(z)`
+the sum of the first $`N` terms of Seeley's parametrix of $`P'_i - z`,
 
-`(P - z) (∑ᵢ gᵢ) = u + ∑ᵢ (the pullback through θᵢ of Op(Tᵢ(z)) (ψᵢ · tᵢ(u ∘ eᵢ⁻¹)))`
+$`(P - z) \left(\sum_i g_i\right) = u + \sum_i \left(\text{the pullback through } \theta_i \text{ of } \operatorname{Op}(T_i(z)) (\psi_i \cdot t_i(u \circ e_i^{-1}))\right)`
 
-for every `z ∈ Λ` and every smooth section `u` of `ℂ ⊗ V`, with remainder symbols `Tᵢ(z)` of
-order `-N` vanishing outside the support of `ψᵢ`, whose seminorms are bounded uniformly in `z ∈ Λ`.
-For `r₀ > 0` the set `Λ` can be a neighbourhood of the closed negative real axis, `z = 0`
-included, the path of Balakrishnan's integral for the negative powers. This is the bundle form of
-`TauCeti.exists_complexifyLinearMap_sum_expansionRightParametrix_sub_smul_eq_add`. -/
+for every $`z \in \Lambda` and every smooth section $`u` of $`\mathbb{C} \otimes V`, with remainder
+symbols $`T_i(z)` of order $`-N` vanishing outside the support of $`\psi_i`, whose seminorms are
+bounded uniformly in $`z \in \Lambda`. For $`r_0 > 0` the set $`\Lambda` can be a neighbourhood of
+the closed negative real axis, $`z = 0` included, the path of Balakrishnan's integral for the
+negative powers. This is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.Basic")}`TauCeti.exists_complexifyLinearMap_sum_expansionRightParametrix_sub_smul_eq_add`.
+-/
 theorem
     exists_complexifyLinearMap_sum_sectionComplexCutoffPullback_expansionRightParametrix_sub_smul_eq
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →

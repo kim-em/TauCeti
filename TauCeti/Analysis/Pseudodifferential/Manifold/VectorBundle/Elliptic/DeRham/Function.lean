@@ -7,82 +7,93 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.L2
 public import TauCeti.Geometry.Manifold.DeRham.Harmonic.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complexified Hodge Laplacian on functions
 
-Let `M` be a compact oriented manifold of positive dimension `m = k + 1`, modelled on `ℝⁿ`, with a
-smooth Riemannian metric and its Riemannian volume. The complexified Hodge Laplacian `Δ_ℂ` of
-complex-valued functions, the sections of `ℂ ⊗ Λ⁰ T*M`, is a formally self-adjoint elliptic
-classical pseudodifferential operator of order `2`, so its realization `A` in `L²(ℂ ⊗ Λ⁰ T*M)` with
-domain `H²(M; ℂ ⊗ Λ⁰ T*M)` (`Bundle.ContMDiffRiemannianMetric.complexifiedRealization`) is
-self-adjoint with compact resolvent. It has an orthogonal projection `Π_A` onto its kernel and a
-Green operator `G_A` (`LinearPMap.greenOperator`), which vanishes on `ker A` and inverts `A` on
-`(ker A)ᗮ`. This file identifies these objects of the elliptic theory with those of the Hodge
-theory of real functions, in degree `0`, where `Δ = d*d`. The intermediate degrees are treated in
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.L2` and
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Green`.
+Let $`M` be a compact oriented manifold of positive dimension $`m = k + 1`, modelled on
+$`\mathbb{R}^n`, with a smooth Riemannian metric and its Riemannian volume. The complexified Hodge
+Laplacian $`\Delta_{\mathbb{C}}` of complex-valued functions, the sections of
+$`\mathbb{C} \otimes \Lambda^0(T)\cdot M`, is a formally self-adjoint elliptic classical
+pseudodifferential operator of order $`2`, so its realization $`A` in
+$`L^2(\mathbb{C} \otimes \Lambda^0(T)\cdot M)` with domain
+$`H^2(M; \mathbb{C} \otimes \Lambda^0 T^*M)`
+({name}`Bundle.ContMDiffRiemannianMetric.complexifiedRealization`) is self-adjoint with compact
+resolvent. It has an orthogonal projection $`\Pi_A` onto its kernel and a Green operator $`G_A`
+({name}`LinearPMap.greenOperator`), which vanishes on $`\ker A` and inverts $`A` on
+$`(\ker A)^\perp`. This file identifies these objects of the elliptic theory with those of the Hodge
+theory of real functions, in degree $`0`, where $`\Delta = d\cdot d`. The intermediate degrees are
+treated in {module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.L2`
+and
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Green`.
 
-A real function `u` is the complex function `1 ⊗ u` (`Bundle.ContMDiffRiemannianMetric.oneTmulLp`).
+A real function $`u` is the complex function $`1 \otimes u`
+({name}`Bundle.ContMDiffRiemannianMetric.oneTmulLp`).
 
-**The `L²` realization.** The Hilbert-space realization of `Δ = d*d` on real `L²` functions is
-`(d_w)† d_w`, for the weak exterior derivative `d_w` (`TauCeti.L2Form.weakExtDeriv`). It is the
-restriction of `A` to real functions: `(u, w)` lies on the graph of `(d_w)† d_w` exactly when
-`(1 ⊗ u, 1 ⊗ w)` lies on the graph of `A`
-(`TauCeti.L2Form.mem_graph_adjointComp_weakExtDeriv_iff_mem_graph_complexifiedRealization`). So its
-domain consists of the real functions of Sobolev class `H²`
-(`TauCeti.L2Form.mem_domain_adjointComp_weakExtDeriv_iff`), and the weakly closed functions are the
-real part of `ker A`
-(`TauCeti.L2Form.oneTmulLp_mem_ker_complexifiedRealization_iff_mem_ker_weakExtDeriv`). This applies
-the uniqueness of self-adjoint realizations of real elliptic operators
-(`TauCeti.mem_graph_iff_mem_graph_complexifiedRealization`) to `(d_w)† d_w`, which is self-adjoint
-(`TauCeti.L2Form.isSelfAdjoint_adjointComp_weakExtDeriv`) and agrees with `Δ` on smooth functions
-(`TauCeti.L2Form.toLp_mem_graph_adjointComp_weakExtDeriv`).
+*The $`L^2` realization.* The Hilbert-space realization of $`\Delta = d\cdot d` on real $`L^2`
+functions is $`(d_w)^\dagger d_w`, for the weak exterior derivative $`d_w`
+({name}`TauCeti.L2Form.weakExtDeriv`). It is the restriction of $`A` to real functions: $`(u, w)`
+lies on the graph of $`(d_w)^\dagger d_w` exactly when $`(1 \otimes u, 1 \otimes w)` lies on the
+graph of $`A`
+({forward}`TauCeti.L2Form.mem_graph_adjointComp_weakExtDeriv_iff_mem_graph_complexifiedRealization`).
+So its domain consists of the real functions of Sobolev class $`H^2`
+({forward}`TauCeti.L2Form.mem_domain_adjointComp_weakExtDeriv_iff`), and the weakly closed functions
+are the real part of $`\ker A`
+({forward}`TauCeti.L2Form.oneTmulLp_mem_ker_complexifiedRealization_iff_mem_ker_weakExtDeriv`). This
+applies the uniqueness of self-adjoint realizations of real elliptic operators
+({name}`TauCeti.mem_graph_iff_mem_graph_complexifiedRealization`) to $`(d_w)^\dagger d_w`, which is
+self-adjoint ({name}`TauCeti.L2Form.isSelfAdjoint_adjointComp_weakExtDeriv`) and agrees with
+$`\Delta` on smooth functions ({forward}`TauCeti.L2Form.toLp_mem_graph_adjointComp_weakExtDeriv`).
 
-**The harmonic projection and the Green operator.** The Hodge theory of smooth real functions
-consists of the harmonic projection `H` (`TauCeti.harmonicProjectionZero`), onto the locally
-constant functions along the coexact ones, and the Green operator `G`
-(`TauCeti.greenOperatorZero`), for which `G φ` is the smooth function with `H (G φ) = 0` and
-`Δ (G φ) = φ - H φ`. The transfer lemmas
-`TauCeti.starProjection_ker_complexifiedRealization_oneTmulLp_of_mem` and
-`TauCeti.greenOperator_complexifiedRealization_oneTmulLp`, applied to `(d_w)† d_w`, give:
+*The harmonic projection and the Green operator.* The Hodge theory of smooth real functions consists
+of the harmonic projection $`H` ({name}`TauCeti.harmonicProjectionZero`), onto the locally constant
+functions along the coexact ones, and the Green operator $`G` ({name}`TauCeti.greenOperatorZero`),
+for which $`G \varphi` is the smooth function with $`H(G \varphi) = 0` and
+$`\Delta(G \varphi) = \varphi - H \varphi`. The transfer lemmas
+{name}`TauCeti.starProjection_ker_complexifiedRealization_oneTmulLp_of_mem` and
+{name}`TauCeti.greenOperator_complexifiedRealization_oneTmulLp`, applied to $`(d_w)^\dagger d_w`,
+give:
 
-* `Π_A (1 ⊗ u) = 1 ⊗ Π u` for every real `L²` function `u`, where `Π` is the orthogonal projection
-  onto the weakly closed functions
-  (`TauCeti.L2Form.starProjection_ker_complexifiedRealization_oneTmulLp_zero`), and
-  `Π_A (1 ⊗ φ) = 1 ⊗ H φ` for every smooth function `φ`
-  (`TauCeti.L2Form.starProjection_ker_complexifiedRealization_oneTmulLp_toL2Form_zero`), since the
-  class of `H φ` is the orthogonal projection of the class of `φ`
-  (`TauCeti.toL2Form_harmonicProjectionZero`);
-* `G_A (1 ⊗ φ) = 1 ⊗ G φ` for every smooth function `φ`
-  (`TauCeti.L2Form.greenOperator_complexifiedRealization_oneTmulLp_toL2Form_zero`);
-* `1 ⊗ φ` lies in `ker A` exactly when the smooth function `φ` is harmonic, that is locally
-  constant
-  (`TauCeti.L2Form.oneTmulLp_toL2Form_mem_ker_complexifiedRealization_iff_mem_harmonicForms`).
+* $`\Pi_A (1 \otimes u) = 1 \otimes \Pi u` for every real $`L^2` function $`u`, where $`\Pi` is the
+  orthogonal projection onto the weakly closed functions
+  ({forward}`TauCeti.L2Form.starProjection_ker_complexifiedRealization_oneTmulLp_zero`), and
+  $`\Pi_A (1 \otimes \varphi) = 1 \otimes H \varphi` for every smooth function $`\varphi`
+  ({forward}`TauCeti.L2Form.starProjection_ker_complexifiedRealization_oneTmulLp_toL2Form_zero`),
+  since the class of $`H \varphi` is the orthogonal projection of the class of $`\varphi`
+  ({name}`TauCeti.toL2Form_harmonicProjectionZero`);
+* $`G_A (1 \otimes \varphi) = 1 \otimes G \varphi` for every smooth function $`\varphi`
+  ({forward}`TauCeti.L2Form.greenOperator_complexifiedRealization_oneTmulLp_toL2Form_zero`);
+* $`1 \otimes \varphi` lies in $`\ker A` exactly when the smooth function $`\varphi` is harmonic,
+  that is locally constant
+  ({forward}`TauCeti.L2Form.oneTmulLp_toL2Form_mem_ker_complexifiedRealization_iff_mem_harmonicForms`).
 
-So the elliptic theory of `Δ_ℂ` on functions and the Hodge theory of real functions have the same
-harmonic functions, harmonic projection and Green operator.
+So the elliptic theory of $`\Delta_{\mathbb{C}}` on functions and the Hodge theory of real functions
+have the same harmonic functions, harmonic projection and Green operator.
 
-The complexified fibres `ℂ ⊗ Λ⁰ T*M` carry the Hermitian structure of the complexified Gram
-metric through local instances of this file, the instances that the `letI`s of
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.L2.Real` provide.
+The complexified fibres $`\mathbb{C} \otimes \Lambda^0(T)\cdot M` carry the Hermitian structure of
+the complexified Gram metric through local instances of this file, the instances that the
+{tactic}`letI`s of {module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.L2.Real`
+provide.
 
 ## Main results
 
-* `TauCeti.L2Form.mem_graph_adjointComp_weakExtDeriv_iff_mem_graph_complexifiedRealization`: the
-  `L²` Hodge Laplacian `(d_w)† d_w` of functions is the restriction to real functions of the
-  realization of `Δ_ℂ`.
-* `TauCeti.L2Form.starProjection_ker_complexifiedRealization_oneTmulLp_toL2Form_zero`,
-  `TauCeti.L2Form.greenOperator_complexifiedRealization_oneTmulLp_toL2Form_zero`: the kernel
-  projection and the Green operator of the realization of `Δ_ℂ` restrict to the harmonic projection
-  and the Green operator of smooth functions.
+* {forward}`TauCeti.L2Form.mem_graph_adjointComp_weakExtDeriv_iff_mem_graph_complexifiedRealization`:
+  the $`L^2` Hodge Laplacian $`(d_w)^\dagger d_w` of functions is the restriction to real functions
+  of the realization of $`\Delta_{\mathbb{C}}`.
+* {forward}`TauCeti.L2Form.starProjection_ker_complexifiedRealization_oneTmulLp_toL2Form_zero`,
+  {forward}`TauCeti.L2Form.greenOperator_complexifiedRealization_oneTmulLp_toL2Form_zero`: the
+  kernel projection and the Green operator of the realization of $`\Delta_{\mathbb{C}}` restrict to
+  the harmonic projection and the Green operator of smooth functions.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Springer GTM 94,
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Springer GTM 94,
   §§6.8–6.10 (the harmonic projection and the Green operator of the Hodge Laplacian).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
-  Chapter I, §8 (elliptic operators on a compact manifold as self-adjoint operators in `L²`).
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
+  Chapter I, §8 (elliptic operators on a compact manifold as self-adjoint operators in $`L^2`).
 -/
 
 public noncomputable section
@@ -117,19 +128,20 @@ local notation "oneTmul(" k ", " u ")" => Bundle.ContMDiffRiemannianMetric.oneTm
   (WithFiberMetric.lpSectionCongr (riemannianVolume I₀ M) 2
     (formMetric_eq_toContinuousRiemannianMetric (n := ∞)) u)
 
-/-- The fibres of `ℂ ⊗ Λᵏ T*M` carry the norm of the complexified Gram metric. -/
+/-- The fibres of $`\mathbb{C} \otimes \Lambda^k(T)\cdot M` carry the norm of the complexified Gram
+metric. -/
 local instance instNormedAddCommGroupComplexifiedFunction (k : ℕ) (x : M) :
     NormedAddCommGroup (ℂ ⊗[ℝ] (TangentSpace I₀ x [⋀^Fin k]→L[ℝ] ℝ)) :=
   (gram(k)).complexificationNormedAddCommGroup x
 
-/-- The fibres of `ℂ ⊗ Λᵏ T*M` carry the Hermitian inner product of the complexified Gram
-metric. -/
+/-- The fibres of $`\mathbb{C} \otimes \Lambda^k(T)\cdot M` carry the Hermitian inner product of the
+complexified Gram metric. -/
 local instance instInnerProductSpaceComplexifiedFunction (k : ℕ) (x : M) :
     InnerProductSpace ℂ (ℂ ⊗[ℝ] (TangentSpace I₀ x [⋀^Fin k]→L[ℝ] ℝ)) :=
   (gram(k)).complexificationInnerProductSpace x
 
 /-- The norm of the complexified Gram metric is continuous on the total space of
-`ℂ ⊗ Λᵏ T*M`. -/
+$`\mathbb{C} \otimes \Lambda^k(T)\cdot M`. -/
 local instance instContinuousFiberNormComplexifiedFunction (k : ℕ) :
     ContinuousFiberNorm (Complexification (CoordinateSpace n [⋀^Fin k]→L[ℝ] ℝ))
       (fun x : M ↦ ℂ ⊗[ℝ] (TangentSpace I₀ x [⋀^Fin k]→L[ℝ] ℝ)) :=
@@ -138,10 +150,10 @@ local instance instContinuousFiberNormComplexifiedFunction (k : ℕ) :
 variable {m k : ℕ} (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin m))
   (hl : 0 + 1 + k = m) (hl' : 0 + (k + 1) = m)
 
-/-- **The `L²` Hodge Laplacian of functions extends the Hodge Laplacian of smooth sections.** On an
-oriented Riemannian manifold of dimension `m = k + 1`, the class in `L²Ω⁰(M)` of a smooth section
-`s` of `Λ⁰ T*M` lies in the domain of `(d_w)† d_w`, which sends it to the class of
-`Δ s = d* d s`. -/
+/-- *The $`L^2` Hodge Laplacian of functions extends the Hodge Laplacian of smooth sections.* On an
+oriented Riemannian manifold of dimension $`m = k + 1`, the class in $`L^2\Omega^0(M)` of a smooth
+section {lean}`s` of $`\Lambda^0(T)\cdot M` lies in the domain of $`(d_w)^\dagger d_w`, which sends
+it to the class of $`\Delta s = d^* d s`. -/
 theorem toLp_mem_graph_adjointComp_weakExtDeriv
     (s : Cₛ^∞⟮I₀; CoordinateSpace n [⋀^Fin 0]→L[ℝ] ℝ,
       fun x : M ↦ TangentSpace I₀ x [⋀^Fin 0]→L[ℝ] ℝ⟯) :
@@ -168,13 +180,14 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
   (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
-/-! ### The `L²` realization -/
+/-! ### The $`L^2` realization -/
 
-/-- **The `L²` Hodge Laplacian of functions is the realization of the complexified Hodge
-Laplacian.** On a compact oriented Riemannian manifold of dimension `m = k + 1`, a pair `(u, w)` of
-real `L²` functions lies on the graph of `(d_w)† d_w` exactly when `(1 ⊗ u, 1 ⊗ w)` lies on the
-graph of the realization of the complexified Hodge Laplacian `Δ_ℂ` on `L²(ℂ ⊗ Λ⁰ T*M)` with domain
-`H²(M; ℂ ⊗ Λ⁰ T*M)`. -/
+/-- *The $`L^2` Hodge Laplacian of functions is the realization of the complexified Hodge
+Laplacian.* On a compact oriented Riemannian manifold of dimension $`m = k + 1`, a pair $`(u, w)` of
+real $`L^2` functions lies on the graph of $`(d_w)^\dagger d_w` exactly when
+$`(1 \otimes u, 1 \otimes w)` lies on the graph of the realization of the complexified Hodge
+Laplacian $`\Delta_{\mathbb{C}}` on $`L^2(\mathbb{C} \otimes \Lambda^0(T)\cdot M)` with domain
+$`H^2(M; \mathbb{C} \otimes \Lambda^0 T^*M)`. -/
 theorem mem_graph_adjointComp_weakExtDeriv_iff_mem_graph_complexifiedRealization
     {u w : L2Form I₀ M 0} :
     (u, w) ∈ (weakExtDeriv o hl).adjointComp.graph ↔
@@ -191,10 +204,11 @@ theorem mem_graph_adjointComp_weakExtDeriv_iff_mem_graph_complexifiedRealization
     (isSelfAdjoint_adjointComp_weakExtDeriv o hl)
     (toLp_mem_graph_adjointComp_weakExtDeriv o hl hl')
 
-/-- **The domain of the `L²` Hodge Laplacian of functions is `H²`.** On a compact oriented
-Riemannian manifold of dimension `m = k + 1`, a real `L²` function `u` lies in the domain of
-`(d_w)† d_w` exactly when `1 ⊗ u` lies in the Sobolev space `H²(M; ℂ ⊗ Λ⁰ T*M)`, the domain of the
-realization of the complexified Hodge Laplacian. -/
+/-- *The domain of the $`L^2` Hodge Laplacian of functions is $`H^2`.* On a compact oriented
+Riemannian manifold of dimension $`m = k + 1`, a real $`L^2` function {lean}`u` lies in the domain
+of $`(d_w)^\dagger d_w` exactly when $`1 \otimes u` lies in the Sobolev space
+$`H^2(M; \mathbb{C} \otimes \Lambda^0 T^*M)`, the domain of the realization of the complexified
+Hodge Laplacian. -/
 theorem mem_domain_adjointComp_weakExtDeriv_iff {u : L2Form I₀ M 0} :
     u ∈ (weakExtDeriv o hl).adjointComp.domain ↔ (oneTmul(0, u)) ∈
       (Bundle.ContMDiffRiemannianMetric.complexifiedRealization
@@ -209,10 +223,11 @@ theorem mem_domain_adjointComp_weakExtDeriv_iff {u : L2Form I₀ M 0} :
     (isSelfAdjoint_adjointComp_weakExtDeriv o hl)
     (toLp_mem_graph_adjointComp_weakExtDeriv o hl hl')
 
-/-- **The weakly closed functions are the real part of the kernel of the realization of `Δ_ℂ`.**
-On a compact oriented Riemannian manifold of dimension `m = k + 1`, a real `L²` function `u` is
-weakly closed exactly when `1 ⊗ u` lies in the kernel of the realization of the complexified Hodge
-Laplacian on `L²(ℂ ⊗ Λ⁰ T*M)`. -/
+/-- *The weakly closed functions are the real part of the kernel of the realization of
+$`\Delta_{\mathbb{C}}`.* On a compact oriented Riemannian manifold of dimension $`m = k + 1`, a real
+$`L^2` function {lean}`u` is weakly closed exactly when $`1 \otimes u` lies in the kernel of the
+realization of the complexified Hodge Laplacian on $`L^2(\mathbb{C} \otimes \Lambda^0(T)\cdot M)`.
+-/
 theorem oneTmulLp_mem_ker_complexifiedRealization_iff_mem_ker_weakExtDeriv
     {u : L2Form I₀ M 0} :
     oneTmul(0, u) ∈
@@ -232,10 +247,11 @@ theorem oneTmulLp_mem_ker_complexifiedRealization_iff_mem_ker_weakExtDeriv
 
 /-! ### The harmonic functions and the harmonic projection -/
 
-/-- **The kernel of the realization of `Δ_ℂ` on smooth real functions.** On a compact oriented
-Riemannian manifold of dimension `m = k + 1`, the complex function `1 ⊗ φ`, for a smooth real
-function `φ`, lies in the kernel of the realization of the complexified Hodge Laplacian on
-`L²(ℂ ⊗ Λ⁰ T*M)` exactly when `φ` is harmonic, that is locally constant. -/
+/-- *The kernel of the realization of $`\Delta_{\mathbb{C}}` on smooth real functions.* On a compact
+oriented Riemannian manifold of dimension $`m = k + 1`, the complex function $`1 \otimes \varphi`,
+for a smooth real function {lean}`φ`, lies in the kernel of the realization of the complexified
+Hodge Laplacian on $`L^2(\mathbb{C} \otimes \Lambda^0(T)\cdot M)` exactly when {lean}`φ` is
+harmonic, that is locally constant. -/
 theorem oneTmulLp_toL2Form_mem_ker_complexifiedRealization_iff_mem_harmonicForms
     (φ : SmoothForm I₀ M ℝ 0) :
     oneTmul(0, compactlySupportedForms.toL2Form I₀ M 0
@@ -248,11 +264,12 @@ theorem oneTmulLp_toL2Form_mem_ker_complexifiedRealization_iff_mem_harmonicForms
   rw [oneTmulLp_mem_ker_complexifiedRealization_iff_mem_ker_weakExtDeriv o hl hl' he ψ t ρ hρ b hψ
     hρψ, toL2Form_mem_ker_weakExtDeriv_iff_mem_harmonicForms o hl' hl]
 
-/-- **The kernel projection of the realization of `Δ_ℂ` on real functions.** On a compact oriented
-Riemannian manifold of dimension `m = k + 1`, the orthogonal projection onto the kernel of the
-realization of the complexified Hodge Laplacian on `L²(ℂ ⊗ Λ⁰ T*M)` sends `1 ⊗ u`, for a real
-`L²` function `u`, to `1 ⊗ Π u`, where `Π` is the orthogonal projection onto the weakly closed
-functions, the `L²` harmonic functions. -/
+/-- *The kernel projection of the realization of $`\Delta_{\mathbb{C}}` on real functions.* On a
+compact oriented Riemannian manifold of dimension $`m = k + 1`, the orthogonal projection onto the
+kernel of the realization of the complexified Hodge Laplacian on
+$`L^2(\mathbb{C} \otimes \Lambda^0(T)\cdot M)` sends $`1 \otimes u`, for a real $`L^2` function
+{lean}`u`, to $`1 \otimes \Pi u`, where $`\Pi` is the orthogonal projection onto the weakly closed
+functions, the $`L^2` harmonic functions. -/
 theorem starProjection_ker_complexifiedRealization_oneTmulLp_zero (u : L2Form I₀ M 0)
     [(Bundle.ContMDiffRiemannianMetric.complexifiedRealization
       hasSmoothPositiveDensity_riemannianVolume gram(0) he ψ t ρ hρ b hψ hρψ
@@ -273,11 +290,12 @@ theorem starProjection_ker_complexifiedRealization_oneTmulLp_zero (u : L2Form I�
   exacts [(weakExtDeriv o hl).ker.starProjection_apply_mem u,
     (weakExtDeriv o hl).ker.sub_starProjection_mem_orthogonal u]
 
-/-- **The kernel projection of the realization of `Δ_ℂ` is the harmonic projection of functions.**
-On a compact oriented Riemannian manifold of dimension `m = k + 1`, the orthogonal projection onto
-the kernel of the realization of the complexified Hodge Laplacian on `L²(ℂ ⊗ Λ⁰ T*M)` sends
-`1 ⊗ φ`, for a smooth real function `φ`, to `1 ⊗ H φ`, where `H` is the harmonic projection of
-smooth functions (`TauCeti.harmonicProjectionZero`). -/
+/-- *The kernel projection of the realization of $`\Delta_{\mathbb{C}}` is the harmonic projection
+of functions.* On a compact oriented Riemannian manifold of dimension $`m = k + 1`, the orthogonal
+projection onto the kernel of the realization of the complexified Hodge Laplacian on
+$`L^2(\mathbb{C} \otimes \Lambda^0(T)\cdot M)` sends $`1 \otimes \varphi`, for a smooth real
+function {lean}`φ`, to $`1 \otimes H \varphi`, where $`H` is the harmonic projection of smooth
+functions ({name}`TauCeti.harmonicProjectionZero`). -/
 theorem starProjection_ker_complexifiedRealization_oneTmulLp_toL2Form_zero
     (φ : SmoothForm I₀ M ℝ 0)
     [(Bundle.ContMDiffRiemannianMetric.complexifiedRealization
@@ -296,11 +314,12 @@ theorem starProjection_ker_complexifiedRealization_oneTmulLp_toL2Form_zero
 
 /-! ### The Green operator -/
 
-/-- **The Green operator of the realization of `Δ_ℂ` on real functions.** On a compact oriented
-Riemannian manifold of dimension `m = k + 1`, let `w` be a real `L²` function in the domain of the
-`L²` Hodge Laplacian `(d_w)† d_w`, orthogonal to the weakly closed functions, such that
-`f - (d_w)† d_w w` is weakly closed. Then the Green operator of the realization of the complexified
-Hodge Laplacian on `L²(ℂ ⊗ Λ⁰ T*M)` sends `1 ⊗ f` to `1 ⊗ w`. -/
+/-- *The Green operator of the realization of $`\Delta_{\mathbb{C}}` on real functions.* On a
+compact oriented Riemannian manifold of dimension $`m = k + 1`, let {lean}`w` be a real $`L^2`
+function in the domain of the $`L^2` Hodge Laplacian $`(d_w)^\dagger d_w`, orthogonal to the weakly
+closed functions, such that $`f - (d_w)^\dagger d_w w` is weakly closed. Then the Green operator of
+the realization of the complexified Hodge Laplacian on
+$`L^2(\mathbb{C} \otimes \Lambda^0(T)\cdot M)` sends $`1 \otimes f` to $`1 \otimes w`. -/
 theorem greenOperator_complexifiedRealization_oneTmulLp_zero {f : L2Form I₀ M 0}
     (w : (weakExtDeriv o hl).adjointComp.domain)
     (hw : (w : L2Form I₀ M 0) ∈ (weakExtDeriv o hl).kerᗮ)
@@ -323,12 +342,13 @@ theorem greenOperator_complexifiedRealization_oneTmulLp_zero {f : L2Form I₀ M 
     (isSelfAdjoint_adjointComp_weakExtDeriv o hl)
     (toLp_mem_graph_adjointComp_weakExtDeriv o hl hl') w hw hf hA hc
 
-/-- **The Green operator of the realization of `Δ_ℂ` is the Green operator of smooth functions.**
-On a compact oriented Riemannian manifold of dimension `m = k + 1`, the Green operator of the
-realization of the complexified Hodge Laplacian on `L²(ℂ ⊗ Λ⁰ T*M)` sends `1 ⊗ φ`, for a smooth
-real function `φ`, to `1 ⊗ G φ`, where `G` is the Green operator of smooth functions
-(`TauCeti.greenOperatorZero`): `G φ` is the smooth function with zero harmonic projection and
-`Δ (G φ) = φ - H φ`. -/
+/-- *The Green operator of the realization of $`\Delta_{\mathbb{C}}` is the Green operator of smooth
+functions.* On a compact oriented Riemannian manifold of dimension $`m = k + 1`, the Green operator
+of the realization of the complexified Hodge Laplacian on
+$`L^2(\mathbb{C} \otimes \Lambda^0(T)\cdot M)` sends $`1 \otimes \varphi`, for a smooth real
+function {lean}`φ`, to $`1 \otimes G \varphi`, where $`G` is the Green operator of smooth functions
+({name}`TauCeti.greenOperatorZero`): $`G \varphi` is the smooth function with zero harmonic
+projection and $`\Delta(G \varphi) = \varphi - H \varphi`. -/
 theorem greenOperator_complexifiedRealization_oneTmulLp_toL2Form_zero
     (φ : SmoothForm I₀ M ℝ 0)
     (hA : IsSelfAdjoint (Bundle.ContMDiffRiemannianMetric.complexifiedRealization

@@ -9,69 +9,76 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Solvability
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Complex
 import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the folded operator of an elliptic complex
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E`, `F` smooth complex vector bundles over `M` with smooth Hermitian metrics.
-Consider classical pseudodifferential operators `P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)` of a
-common order `m > 0` with `Q ∘ P = 0` and `P ∘ Q = 0`, a *two-periodic complex*
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E`, $`F` smooth complex vector bundles over $`M` with smooth
+Hermitian metrics. Consider classical pseudodifferential operators $`P : \Gamma(E) \to \Gamma(F)`
+and $`Q : \Gamma(F) \to \Gamma(E)` of a common order $`m > 0` with $`Q \circ P = 0` and
+$`P \circ Q = 0`, a _two-periodic complex_
 
-`Γ(E) --P--> Γ(F) --Q--> Γ(E) --P--> Γ(F) --Q--> ⋯`,
+$`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(E) --P-\to \Gamma(F) --Q-\to \cdots`,
 
-and let `P'`, `Q'` be formal adjoints of `P`, `Q` for `μ` and the Hermitian metrics. Every finite
-complex `Γ(E₀) → Γ(E₁) → ⋯ → Γ(E_N)` folds into one, with `E` the sum of the bundles of even
-degree, `F` the sum of those of odd degree, `P` the differential on even degrees and `Q` the
-differential on odd degrees; for the de Rham complex this is `d : Ω^even → Ω^odd` together with
-`d : Ω^odd → Ω^even`. The two cohomology groups of the folded complex of smooth sections,
+and let $`P'`, $`Q'` be formal adjoints of $`P`, $`Q` for $`\mu` and the Hermitian metrics. Every
+finite complex $`\Gamma(E_0) \to \Gamma(E_1) \to \cdots \to \Gamma(E_N)` folds into one, with $`E`
+the sum of the bundles of even degree, $`F` the sum of those of odd degree, $`P` the differential on
+even degrees and $`Q` the differential on odd degrees; for the de Rham complex this is
+$`d : \Omega^{\mathrm{even}} \to \Omega^{\mathrm{odd}}` together with
+$`d : \Omega^{\mathrm{odd}} \to \Omega^{\mathrm{even}}`. The two cohomology groups of the folded
+complex of smooth sections,
 
-`H⁰ = ker P ⧸ range Q` and `H¹ = ker Q ⧸ range P`,
+$`H^0 = \ker P / \operatorname{range} Q` and $`H^1 = \ker Q / \operatorname{range} P`,
 
 are the even and the odd part of the cohomology of the original complex.
 
-The **folded operator** of the complex is `D = P + Q' : Γ(E) → Γ(F)`, with formal adjoint
-`D' = P' + Q` (`ContMDiffSection.forall_integral_inner_add_eq`). This file proves the statement of
-Atiyah and Singer (I, §7) that its index is the Euler characteristic of the complex.
+The *folded operator* of the complex is $`D = P + Q' : \Gamma(E) \to \Gamma(F)`, with formal adjoint
+$`D' = P' + Q` ({name}`ContMDiffSection.forall_integral_inner_add_eq`). This file proves the
+statement of Atiyah and Singer (I, §7) that its index is the Euler characteristic of the complex.
 
-* **Ellipticity.** Since `Q ∘ P = 0` forces `P' ∘ Q' = 0`
-  (`ContMDiffSection.comp_eq_zero_of_forall_integral_inner_eq`), and likewise `P ∘ Q = 0` forces
-  `Q' ∘ P' = 0`, the products `D' D` and `D D'` are the Laplacians `Q Q' + P' P` and `P P' + Q' Q`
-  of the complex at `E` and at `F`. So `D` is elliptic of order `m` exactly when both Laplacians
-  are elliptic of order `2m` (`TauCeti.isSectionClassicalElliptic_add_iff_comp_add_comp`): the
-  principal symbol of `D` is injective wherever that of `D' D` is bijective, and surjective
-  wherever that of `D D'` is bijective. By the ellipticity
-  criterion for Laplacians (`TauCeti.isSectionClassicalElliptic_comp_add_comp_iff`), this happens
-  exactly when the symbol sequences of the complex are exact at every nonzero covector, at `E` and
-  at `F` (`TauCeti.isSectionClassicalElliptic_add_iff_exact`).
-* **Kernels.** The smooth solutions of `D u = 0` are the harmonic sections `P u = 0`, `Q' u = 0`
-  of the complex at `E` (`ContMDiffSection.ker_add_eq_inf_ker`): if `P u = -Q' u`, this section
-  lies both in the range of `Q'` and in the kernel of `Q`, which meet only in `0`. Likewise the
-  smooth solutions of `D' v = 0` are the harmonic sections `P' v = 0`, `Q v = 0` at `F`.
-* **The index.** The index of the extension `D : H^s(M; E) → H^{s - m}(M; F)` is
-  `dim ker D - dim ker D'`
-  (`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_finrank_sub_finrank`),
-  and by the smooth Hodge theorem the harmonic sections at `E` and at `F` represent `H⁰` and `H¹`
-  (`TauCeti.IsSectionClassicalElliptic.finrank_ker_quotient_range`). So
+* *Ellipticity.* Since $`Q \circ P = 0` forces $`P' \circ Q' = 0`
+  ({name}`ContMDiffSection.comp_eq_zero_of_forall_integral_inner_eq`), and likewise $`P \circ Q = 0`
+  forces $`Q' \circ P' = 0`, the products $`D' D` and $`D D'` are the Laplacians $`Q Q' + P' P` and
+  $`P P' + Q' Q` of the complex at $`E` and at $`F`. So $`D` is elliptic of order $`m` exactly when
+  both Laplacians are elliptic of order $`2m`
+  ({forward}`TauCeti.isSectionClassicalElliptic_add_iff_comp_add_comp`): the principal symbol of
+  $`D` is injective wherever that of $`D' D` is bijective, and surjective wherever that of $`D D'`
+  is bijective. By the ellipticity criterion for Laplacians
+  ({name}`TauCeti.isSectionClassicalElliptic_comp_add_comp_iff`), this happens exactly when the
+  symbol sequences of the complex are exact at every nonzero covector, at $`E` and at $`F`
+  ({forward}`TauCeti.isSectionClassicalElliptic_add_iff_exact`).
+* *Kernels.* The smooth solutions of $`D u = 0` are the harmonic sections $`P u = 0`, $`Q' u = 0` of
+  the complex at $`E` ({name}`ContMDiffSection.ker_add_eq_inf_ker`): if $`P u = -Q' u`, this section
+  lies both in the range of $`Q'` and in the kernel of $`Q`, which meet only in $`0`. Likewise the
+  smooth solutions of $`D' v = 0` are the harmonic sections $`P' v = 0`, $`Q v = 0` at $`F`.
+* *The index.* The index of the extension $`D : H^s(M; E) \to H^{s - m}(M; F)` is
+  $`\dim \ker D - \dim \ker D'`
+  ({name}`TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_eq_finrank_sub_finrank`),
+  and by the smooth Hodge theorem the harmonic sections at $`E` and at $`F` represent $`H^0` and
+  $`H^1` ({name}`TauCeti.IsSectionClassicalElliptic.finrank_ker_quotient_range`). So
 
-  `index D = dim H⁰ - dim H¹`
+  $`\operatorname{index}(D) = \dim H^0 - \dim H^1`
 
-  (`index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient`, in the
-  namespace `TauCeti.IsSectionClassicalElliptic`).
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient)}`index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
 ## Main results
 
-* `TauCeti.isSectionClassicalElliptic_add_iff_comp_add_comp`,
-  `TauCeti.isSectionClassicalElliptic_add_iff_exact`: the folded operator is elliptic exactly when
-  the Laplacians of the complex at `E` and at `F` are, and exactly when its symbol complex is
-  exact.
-* `index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient`, in the
-  namespace `TauCeti.IsSectionClassicalElliptic`: the index of the folded operator is the Euler
-  characteristic `dim H⁰ - dim H¹` of the complex.
+* {forward}`TauCeti.isSectionClassicalElliptic_add_iff_comp_add_comp`,
+  {forward}`TauCeti.isSectionClassicalElliptic_add_iff_exact`: the folded operator is elliptic
+  exactly when the Laplacians of the complex at $`E` and at $`F` are, and exactly when its symbol
+  complex is exact.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient)}`index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: the index of the folded operator is
+  the Euler characteristic $`\dim H^0 - \dim H^1` of the complex.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes and the Euler characteristic as the index of the folded
   operator).
 -/
@@ -104,12 +111,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
   {Q' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
 
-/-- **The folded operator is elliptic exactly when the complex is.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)` be classical pseudodifferential operators of order `m`
-with `Q ∘ P = 0` and `P ∘ Q = 0`, and `P'`, `Q'` formal adjoints of `P`, `Q` for a measure with a
-smooth positive density and smooth Hermitian metrics. The folded operator `P + Q'` is elliptic of
-order `m` exactly when the Laplacians `Q Q' + P' P` at `E` and `P P' + Q' Q` at `F` are elliptic of
-order `2m`, which are its products with its formal adjoint `P' + Q`. -/
+/-- *The folded operator is elliptic exactly when the complex is.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` and $`Q : \Gamma(F) \to \Gamma(E)` be classical pseudodifferential
+operators of order {lean}`m` with $`Q \circ P = 0` and $`P \circ Q = 0`, and {lean}`P'`, {lean}`Q'`
+formal adjoints of {lean}`P`, {lean}`Q` for a measure with a smooth positive density and smooth
+Hermitian metrics. The folded operator $`P + Q'` is elliptic of order {lean}`m` exactly when the
+Laplacians $`Q Q' + P' P` at {lean}`E` and $`P P' + Q' Q` at {lean}`F` are elliptic of order $`2m`,
+which are its products with its formal adjoint $`P' + Q`. -/
 theorem isSectionClassicalElliptic_add_iff_comp_add_comp
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -153,11 +161,11 @@ theorem isSectionClassicalElliptic_add_iff_comp_add_comp
     rw [sectionClassicalPrincipalSymbol_comp hD hD', LinearMap.coe_comp] at hr
     exact ⟨hl.1.of_comp, hr.2.of_comp⟩
 
-/-- **The folded operator is elliptic exactly when the symbol complex is exact.** Under the
-hypotheses of `TauCeti.isSectionClassicalElliptic_add_iff_comp_add_comp`, the folded operator
-`P + Q'` is elliptic of order `m` exactly when, at every nonzero covector `ξ ∈ T*ₓM`, the symbol
-sequences `σ_m(Q)(x, ξ)`, `σ_m(P)(x, ξ)` at `E_x` and `σ_m(P)(x, ξ)`, `σ_m(Q)(x, ξ)` at `F_x` are
-exact. -/
+/-- *The folded operator is elliptic exactly when the symbol complex is exact.* Under the hypotheses
+of {name}`TauCeti.isSectionClassicalElliptic_add_iff_comp_add_comp`, the folded operator $`P + Q'`
+is elliptic of order {lean}`m` exactly when, at every nonzero covector $`\xi \in T^*_x M`, the
+symbol sequences $`\sigma_m(Q)(x, \xi)`, $`\sigma_m(P)(x, \xi)` at $`E_x` and
+$`\sigma_m(P)(x, \xi)`, $`\sigma_m(Q)(x, \xi)` at $`F_x` are exact. -/
 theorem isSectionClassicalElliptic_add_iff_exact
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -210,16 +218,17 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
 
 namespace IsSectionClassicalElliptic
 
-/-- **The index of the folded operator is the Euler characteristic.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` and `Q : Γ(F) → Γ(E)` be classical pseudodifferential operators of order `m > 0`
-with `Q ∘ P = 0` and `P ∘ Q = 0`, between bundles with smooth Hermitian metrics, and `P'`, `Q'`
-formal adjoints of `P`, `Q` for a measure `μ` with a smooth positive density. If the folded
-operator `P + Q'` is elliptic, then for every real `s` the index of its extension
-`H^s(M; E) → H^{s - m}(M; F)` is the Euler characteristic
+/-- *The index of the folded operator is the Euler characteristic.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` and $`Q : \Gamma(F) \to \Gamma(E)` be classical pseudodifferential
+operators of order $`m > 0` with $`Q \circ P = 0` and $`P \circ Q = 0`, between bundles with smooth
+Hermitian metrics, and {lean}`P'`, {lean}`Q'` formal adjoints of {lean}`P`, {lean}`Q` for a measure
+{lean}`μ` with a smooth positive density. If the folded operator $`P + Q'` is elliptic, then for
+every real {lean}`s` the index of its extension $`H^s(M; E) \to H^{s - m}(M; F)` is the Euler
+characteristic
 
-`dim (ker P ⧸ range Q) - dim (ker Q ⧸ range P)`
+$`\dim (\ker P / \operatorname{range} Q) - \dim (\ker Q / \operatorname{range} P)`
 
-of the complex of smooth sections `Γ(E) --P--> Γ(F) --Q--> Γ(E)`. -/
+of the complex of smooth sections $`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(E)`. -/
 theorem index_sectionChartSobolevExtension_add_eq_finrank_quotient_sub_finrank_quotient
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)

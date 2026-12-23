@@ -10,73 +10,83 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.L2.Real
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Codifferential.FormalAdjoint
 public import TauCeti.Geometry.Manifold.Riemannian.L2Form.Laplacian.Basic
 public import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `L²` Hodge Laplacian is the realization of the complexified Hodge Laplacian
+# The $`L^2` Hodge Laplacian is the realization of the complexified Hodge Laplacian
 
-Let `M` be a compact oriented manifold of dimension `m`, modelled on `ℝⁿ`, with a smooth
-Riemannian metric and its Riemannian volume. This file concerns real `(k + 1)`-forms with
-`0 < k + 1 ≤ m`; the top degree `m = k + 1` is treated at the end. For `0 < k + 1 < m`, the Hodge
-Laplacian `Δ = d d* + d* d` of real `(k + 1)`-forms has two self-adjoint realizations:
+Let $`M` be a compact oriented manifold of dimension $`m`, modelled on $`\mathbb{R}^n`, with a
+smooth Riemannian metric and its Riemannian volume. This file concerns real $`(k + 1)`-forms with
+$`0 < k + 1 \le m`; the top degree $`m = k + 1` is treated at the end. For $`0 < k + 1 < m`, the
+Hodge Laplacian $`\Delta = d d^* + d^* d` of real $`(k + 1)`-forms has two self-adjoint
+realizations:
 
-* the **Hilbert-complex realization** `TauCeti.L2Form.hodgeLaplacian` on the real space
-  `L²Ωᵏ⁺¹(M)` of square-integrable forms, the Laplacian `(d*_w)† d*_w + (d_w)† d_w` of the
-  Hilbert complex of the weak exterior derivative, defined without any regularity theory;
-* the **pseudodifferential realization** of the complexified Hodge Laplacian `Δ_ℂ`
-  (`Bundle.ContMDiffRiemannianMetric.complexifiedRealization`) on the complex space
-  `L²(ℂ ⊗ Λᵏ⁺¹ T*M)` of square-integrable complex-valued forms, for the Hermitian metric of the
-  Gram metric of forms, with domain the Sobolev space `H²(M; ℂ ⊗ Λᵏ⁺¹ T*M)` of chart and frame
-  data; it is self-adjoint since `Δ_ℂ` is a formally self-adjoint elliptic classical
-  pseudodifferential operator of order `2`
-  (`TauCeti.isSectionClassicalElliptic_complexifyLinearMap_hodgeLaplacianSection`).
+* the *Hilbert-complex realization* {name}`TauCeti.L2Form.hodgeLaplacian` on the real space
+  $`L^2\Omega^{k+1}(M)` of square-integrable forms, the Laplacian
+  $`(d^*_w)^\dagger d^*_w + (d_w)^\dagger d_w` of the Hilbert complex of the weak exterior
+  derivative, defined without any regularity theory;
+* the *pseudodifferential realization* of the complexified Hodge Laplacian $`\Delta_{\mathbb{C}}`
+  ({name}`Bundle.ContMDiffRiemannianMetric.complexifiedRealization`) on the complex space
+  $`L^2(\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M)` of square-integrable complex-valued forms, for
+  the Hermitian metric of the Gram metric of forms, with domain the Sobolev space
+  $`H^2(M; \mathbb{C} \otimes \Lambda^{k+1} T^*M)` of chart and frame data; it is self-adjoint since
+  $`\Delta_{\mathbb{C}}` is a formally self-adjoint elliptic classical pseudodifferential operator
+  of order $`2`
+  ({name}`TauCeti.isSectionClassicalElliptic_complexifyLinearMap_hodgeLaplacianSection`).
 
-A real form `u` is the complex form `1 ⊗ u` (`Bundle.ContMDiffRiemannianMetric.oneTmulLp`). This
-file shows that the two realizations are the same operator: a pair `(u, w)` of real `L²` forms lies
-on the graph of the Hilbert-complex realization exactly when `(1 ⊗ u, 1 ⊗ w)` lies on the graph of
-the pseudodifferential one
-(`TauCeti.L2Form.mem_graph_hodgeLaplacian_iff_mem_graph_complexifiedRealization`). In particular
-the domain of the Hilbert-complex realization consists exactly of the real forms `u` with `1 ⊗ u`
-of Sobolev class `H²` (`TauCeti.L2Form.mem_domain_hodgeLaplacian_iff`,
-`Bundle.ContMDiffRiemannianMetric.mem_domain_complexifiedRealization_iff`), and there it takes the
-values of the pseudodifferential realization (`TauCeti.L2Form.oneTmulLp_hodgeLaplacian`). Its
-kernel, the `L²` harmonic space of weakly closed and weakly coclosed forms, is the real part of the
-kernel of the pseudodifferential realization
-(`TauCeti.L2Form.oneTmulLp_mem_ker_complexifiedRealization_iff`). So the `L²` Hodge theory of forms
-and the elliptic theory of `Δ_ℂ` concern the same analytic object.
+A real form $`u` is the complex form $`1 \otimes u`
+({name}`Bundle.ContMDiffRiemannianMetric.oneTmulLp`). This file shows that the two realizations are
+the same operator: a pair $`(u, w)` of real $`L^2` forms lies on the graph of the Hilbert-complex
+realization exactly when $`(1 \otimes u, 1 \otimes w)` lies on the graph of the pseudodifferential
+one ({forward}`TauCeti.L2Form.mem_graph_hodgeLaplacian_iff_mem_graph_complexifiedRealization`). In
+particular the domain of the Hilbert-complex realization consists exactly of the real forms $`u`
+with $`1 \otimes u` of Sobolev class $`H^2`
+({forward}`TauCeti.L2Form.mem_domain_hodgeLaplacian_iff`,
+{name}`Bundle.ContMDiffRiemannianMetric.mem_domain_complexifiedRealization_iff`), and there it takes
+the values of the pseudodifferential realization
+({forward}`TauCeti.L2Form.oneTmulLp_hodgeLaplacian`). Its kernel, the $`L^2` harmonic space of
+weakly closed and weakly coclosed forms, is the real part of the kernel of the pseudodifferential
+realization ({forward}`TauCeti.L2Form.oneTmulLp_mem_ker_complexifiedRealization_iff`). So the $`L^2`
+Hodge theory of forms and the elliptic theory of $`\Delta_{\mathbb{C}}` concern the same analytic
+object.
 
-In the top degree `m = k + 1` the Hilbert-complex realization of `Δ = d d*` is `(d*_w)† d*_w`, for
-the weak codifferential `d*_w`, and the same holds: it is the restriction to real forms of the
-realization of `Δ_ℂ`
-(`TauCeti.L2Form.mem_graph_adjointComp_weakCodifferential_iff_mem_graph_complexifiedRealization`),
-its domain consists of the real top forms of class `H²`
-(`TauCeti.L2Form.mem_domain_adjointComp_weakCodifferential_iff`), and the weakly coclosed top
-forms are the real part of the kernel of the realization of `Δ_ℂ`
-(`TauCeti.L2Form.oneTmulLp_mem_ker_complexifiedRealization_iff_mem_ker_weakCodifferential`).
+In the top degree $`m = k + 1` the Hilbert-complex realization of $`\Delta = d d^*` is
+$`(d^*_w)^\dagger d^*_w`, for the weak codifferential $`d^*_w`, and the same holds: it is the
+restriction to real forms of the realization of $`\Delta_{\mathbb{C}}`
+({forward}`TauCeti.L2Form.mem_graph_adjointComp_weakCodifferential_iff_mem_graph_complexifiedRealization`),
+its domain consists of the real top forms of class $`H^2`
+({forward}`TauCeti.L2Form.mem_domain_adjointComp_weakCodifferential_iff`), and the weakly coclosed
+top forms are the real part of the kernel of the realization of $`\Delta_{\mathbb{C}}`
+({forward}`TauCeti.L2Form.oneTmulLp_mem_ker_complexifiedRealization_iff_mem_ker_weakCodifferential`).
 
 The proof applies the uniqueness of self-adjoint realizations of real elliptic operators
-(`TauCeti.mem_graph_iff_mem_graph_complexifiedRealization`): the Hilbert-complex realization is
-self-adjoint (`TauCeti.L2Form.isSelfAdjoint_hodgeLaplacian`), and it agrees with the Hodge Laplacian
-of smooth sections on their classes (`TauCeti.L2Form.toLp_mem_graph_hodgeLaplacian`), by its
-agreement with `Δ` on smooth forms (`TauCeti.L2Form.toL2Form_mem_graph_hodgeLaplacian`).
+({name}`TauCeti.mem_graph_iff_mem_graph_complexifiedRealization`): the Hilbert-complex realization
+is self-adjoint ({name}`TauCeti.L2Form.isSelfAdjoint_hodgeLaplacian`), and it agrees with the Hodge
+Laplacian of smooth sections on their classes
+({forward}`TauCeti.L2Form.toLp_mem_graph_hodgeLaplacian`), by its agreement with $`\Delta` on smooth
+forms ({name}`TauCeti.L2Form.toL2Form_mem_graph_hodgeLaplacian`).
 
 ## Main results
 
-* `TauCeti.L2Form.mem_graph_hodgeLaplacian_iff_mem_graph_complexifiedRealization`: the
-  Hilbert-complex Hodge Laplacian is the restriction to real forms of the realization of `Δ_ℂ`.
-* `TauCeti.L2Form.mem_domain_hodgeLaplacian_iff`: its domain is the space of real forms of class
-  `H²`.
-* `TauCeti.L2Form.oneTmulLp_hodgeLaplacian`: on its domain it takes the values of the realization
-  of `Δ_ℂ`.
-* `TauCeti.L2Form.oneTmulLp_mem_ker_complexifiedRealization_iff`: the `L²` harmonic space is the
-  real part of the kernel of the realization of `Δ_ℂ`.
-* `TauCeti.L2Form.mem_graph_adjointComp_weakCodifferential_iff_mem_graph_complexifiedRealization`:
-  the same for the Hilbert-complex Hodge Laplacian `(d*_w)† d*_w` of top forms.
+* {forward}`TauCeti.L2Form.mem_graph_hodgeLaplacian_iff_mem_graph_complexifiedRealization`: the
+  Hilbert-complex Hodge Laplacian is the restriction to real forms of the realization of
+  $`\Delta_{\mathbb{C}}`.
+* {forward}`TauCeti.L2Form.mem_domain_hodgeLaplacian_iff`: its domain is the space of real forms of
+  class $`H^2`.
+* {forward}`TauCeti.L2Form.oneTmulLp_hodgeLaplacian`: on its domain it takes the values of the
+  realization of $`\Delta_{\mathbb{C}}`.
+* {forward}`TauCeti.L2Form.oneTmulLp_mem_ker_complexifiedRealization_iff`: the $`L^2` harmonic space
+  is the real part of the kernel of the realization of $`\Delta_{\mathbb{C}}`.
+* {forward}`TauCeti.L2Form.mem_graph_adjointComp_weakCodifferential_iff_mem_graph_complexifiedRealization`:
+  the same for the Hilbert-complex Hodge Laplacian $`(d^*_w)^\dagger d^*_w` of top forms.
 
 ## References
 
-* M. P. Gaffney, *Hilbert space methods in the theory of harmonic integrals*, Trans. Amer. Math.
+* M. P. Gaffney, _Hilbert space methods in the theory of harmonic integrals_, Trans. Amer. Math.
   Soc. 78 (1955), 426–444.
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Springer GTM 94,
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Springer GTM 94,
   Chapter 6 (the Hodge theorem and elliptic regularity of the Hodge Laplacian).
 -/
 
@@ -112,10 +122,10 @@ local notation "oneTmul(" k ", " u ")" => Bundle.ContMDiffRiemannianMetric.oneTm
   (WithFiberMetric.lpSectionCongr (riemannianVolume I₀ M) 2
     (formMetric_eq_toContinuousRiemannianMetric (n := ∞)) u)
 
-/-- **The `L²` Hodge Laplacian extends the Hodge Laplacian of smooth sections.** On a compact
-oriented Riemannian manifold of dimension `m = k + 2 + l`, the class in `L²Ωᵏ⁺¹(M)` of a smooth
-section `s` of the bundle of `(k + 1)`-forms lies in the domain of the Hilbert-complex Hodge
-Laplacian, which sends it to the class of `Δ s`. -/
+/-- *The $`L^2` Hodge Laplacian extends the Hodge Laplacian of smooth sections.* On a compact
+oriented Riemannian manifold of dimension $`m = k + 2 + l`, the class in $`L^2\Omega^{k+1}(M)` of a
+smooth section {lean}`s` of the bundle of $`(k + 1)`-forms lies in the domain of the Hilbert-complex
+Hodge Laplacian, which sends it to the class of $`\Delta s`. -/
 theorem toLp_mem_graph_hodgeLaplacian {m k l : ℕ}
     (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M (Fin m)) (hkl : k + 1 + 1 + l = m)
     (s : Cₛ^∞⟮I₀; CoordinateSpace n [⋀^Fin (k + 1)]→L[ℝ] ℝ,
@@ -145,12 +155,14 @@ variable {m k l : ℕ} (o : Manifold.Orientation 𝓘(ℝ, CoordinateSpace n) M 
   (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
-/-- **The `L²` Hodge Laplacian is the realization of the complexified Hodge Laplacian.** On a
-compact oriented Riemannian manifold of dimension `m = k + 2 + l`, a pair `(u, w)` of real `L²`
-`(k + 1)`-forms lies on the graph of the Hilbert-complex Hodge Laplacian
-`TauCeti.L2Form.hodgeLaplacian` exactly when `(1 ⊗ u, 1 ⊗ w)` lies on the graph of the realization
-of the complexified Hodge Laplacian `Δ_ℂ` on `L²(ℂ ⊗ Λᵏ⁺¹ T*M)` with domain
-`H²(M; ℂ ⊗ Λᵏ⁺¹ T*M)`, for the Hermitian metric of the Gram metric of forms. -/
+/-- *The $`L^2` Hodge Laplacian is the realization of the complexified Hodge Laplacian.* On a
+compact oriented Riemannian manifold of dimension $`m = k + 2 + l`, a pair $`(u, w)` of real $`L^2`
+$`(k + 1)`-forms lies on the graph of the Hilbert-complex Hodge Laplacian
+{name}`TauCeti.L2Form.hodgeLaplacian` exactly when $`(1 \otimes u, 1 \otimes w)` lies on the graph
+of the realization of the complexified Hodge Laplacian $`\Delta_{\mathbb{C}}` on
+$`L^2(\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M)` with domain
+$`H^2(M; \mathbb{C} \otimes \Lambda^{k+1} T^*M)`, for the Hermitian metric of the Gram metric of
+forms. -/
 theorem mem_graph_hodgeLaplacian_iff_mem_graph_complexifiedRealization
     {u w : L2Form I₀ M (k + 1)} :
     (u, w) ∈ (hodgeLaplacian o hkl).graph ↔
@@ -166,11 +178,11 @@ theorem mem_graph_hodgeLaplacian_iff_mem_graph_complexifiedRealization
     (isFormalAdjoint_hodgeLaplacianSection_alternatingFormRiemannianMetric o _)
     (isSelfAdjoint_hodgeLaplacian o hkl) (toLp_mem_graph_hodgeLaplacian o hkl)
 
-/-- **The domain of the `L²` Hodge Laplacian is `H²`.** On a compact oriented Riemannian manifold
-of dimension `m = k + 2 + l`, a real `L²` `(k + 1)`-form `u` lies in the domain of the
-Hilbert-complex Hodge Laplacian exactly when `1 ⊗ u` lies in the domain of the realization of the
-complexified Hodge Laplacian, the Sobolev space `H²(M; ℂ ⊗ Λᵏ⁺¹ T*M)`
-(`Bundle.ContMDiffRiemannianMetric.mem_domain_complexifiedRealization_iff`). -/
+/-- *The domain of the $`L^2` Hodge Laplacian is $`H^2`.* On a compact oriented Riemannian manifold
+of dimension $`m = k + 2 + l`, a real $`L^2` $`(k + 1)`-form {lean}`u` lies in the domain of the
+Hilbert-complex Hodge Laplacian exactly when $`1 \otimes u` lies in the domain of the realization of
+the complexified Hodge Laplacian, the Sobolev space $`H^2(M; \mathbb{C} \otimes \Lambda^{k+1} T^*M)`
+({name}`Bundle.ContMDiffRiemannianMetric.mem_domain_complexifiedRealization_iff`). -/
 theorem mem_domain_hodgeLaplacian_iff {u : L2Form I₀ M (k + 1)} :
     u ∈ (hodgeLaplacian o hkl).domain ↔ (oneTmul(k + 1, u)) ∈
       (Bundle.ContMDiffRiemannianMetric.complexifiedRealization
@@ -184,9 +196,9 @@ theorem mem_domain_hodgeLaplacian_iff {u : L2Form I₀ M (k + 1)} :
     (isFormalAdjoint_hodgeLaplacianSection_alternatingFormRiemannianMetric o _)
     (isSelfAdjoint_hodgeLaplacian o hkl) (toLp_mem_graph_hodgeLaplacian o hkl)
 
-/-- **On its domain, the `L²` Hodge Laplacian is the complexified Hodge Laplacian.** For `u` in
-the domain of the Hilbert-complex Hodge Laplacian on `L²Ωᵏ⁺¹(M)`, `1 ⊗ Δ u` is the realization of
-the complexified Hodge Laplacian at `1 ⊗ u`. -/
+/-- *On its domain, the $`L^2` Hodge Laplacian is the complexified Hodge Laplacian.* For {lean}`u`
+in the domain of the Hilbert-complex Hodge Laplacian on $`L^2\Omega^{k+1}(M)`, $`1 \otimes \Delta u`
+is the realization of the complexified Hodge Laplacian at $`1 \otimes u`. -/
 theorem oneTmulLp_hodgeLaplacian (u : (hodgeLaplacian o hkl).domain)
     (hu : (oneTmul(k + 1, (u : L2Form I₀ M (k + 1)))) ∈
       (Bundle.ContMDiffRiemannianMetric.complexifiedRealization
@@ -204,10 +216,11 @@ theorem oneTmulLp_hodgeLaplacian (u : (hodgeLaplacian o hkl).domain)
     (isFormalAdjoint_hodgeLaplacianSection_alternatingFormRiemannianMetric o _)
     (isSelfAdjoint_hodgeLaplacian o hkl) (toLp_mem_graph_hodgeLaplacian o hkl) u hu
 
-/-- **The kernel of the `L²` Hodge Laplacian is the real part of the kernel of the realization of
-`Δ_ℂ`.** On a compact oriented Riemannian manifold of dimension `m = k + 2 + l`, a real `L²`
-`(k + 1)`-form `u` is weakly closed and weakly coclosed exactly when `1 ⊗ u` lies in the kernel of
-the realization of the complexified Hodge Laplacian on `L²(ℂ ⊗ Λᵏ⁺¹ T*M)`. -/
+/-- *The kernel of the $`L^2` Hodge Laplacian is the real part of the kernel of the realization of
+$`\Delta_{\mathbb{C}}`.* On a compact oriented Riemannian manifold of dimension $`m = k + 2 + l`, a
+real $`L^2` $`(k + 1)`-form {lean}`u` is weakly closed and weakly coclosed exactly when
+$`1 \otimes u` lies in the kernel of the realization of the complexified Hodge Laplacian on
+$`L^2(\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M)`. -/
 theorem oneTmulLp_mem_ker_complexifiedRealization_iff {u : L2Form I₀ M (k + 1)} :
     oneTmul(k + 1, u) ∈
       (Bundle.ContMDiffRiemannianMetric.complexifiedRealization
@@ -225,18 +238,18 @@ theorem oneTmulLp_mem_ker_complexifiedRealization_iff {u : L2Form I₀ M (k + 1)
 
 /-! ### The top degree
 
-In the top degree `m = k + 1` the Hilbert-complex realization of the Hodge Laplacian `d d*` is
-`(d*_w)† d*_w`, for the weak codifferential `d*_w`, and its kernel consists of the weakly coclosed
-forms (`TauCeti.L2Form.ker_adjointComp_weakCodifferential`). -/
+In the top degree $`m = k + 1` the Hilbert-complex realization of the Hodge Laplacian $`d d^*` is
+$`(d^*_w)^\dagger d^*_w`, for the weak codifferential $`d^*_w`, and its kernel consists of the
+weakly coclosed forms ({name}`TauCeti.L2Form.ker_adjointComp_weakCodifferential`). -/
 
 section Top
 
 variable (hk : k + 1 + 0 = m)
 
-/-- **The `L²` Hodge Laplacian of top forms extends the Hodge Laplacian of smooth sections.** On a
-compact oriented Riemannian manifold of dimension `m = k + 1`, the class in `L²Ωᵏ⁺¹(M)` of a smooth
-section `s` of the bundle of top forms lies in the domain of `(d*_w)† d*_w`, which sends it to the
-class of `Δ s = d d* s`. -/
+/-- *The $`L^2` Hodge Laplacian of top forms extends the Hodge Laplacian of smooth sections.* On a
+compact oriented Riemannian manifold of dimension $`m = k + 1`, the class in $`L^2\Omega^{k+1}(M)`
+of a smooth section {lean}`s` of the bundle of top forms lies in the domain of
+$`(d^*_w)^\dagger d^*_w`, which sends it to the class of $`\Delta s = d d^* s`. -/
 theorem toLp_mem_graph_adjointComp_weakCodifferential
     (s : Cₛ^∞⟮I₀; CoordinateSpace n [⋀^Fin (k + 1)]→L[ℝ] ℝ,
       fun x : M ↦ TangentSpace I₀ x [⋀^Fin (k + 1)]→L[ℝ] ℝ⟯) :
@@ -250,11 +263,12 @@ theorem toLp_mem_graph_adjointComp_weakCodifferential
     compactlySupportedForms.toL2Form_ofCompactSpace_ofContMDiffSection,
     compactlySupportedForms.toL2Form_ofCompactSpace_ofContMDiffSection] at h
 
-/-- **The `L²` Hodge Laplacian of top forms is the realization of the complexified Hodge
-Laplacian.** On a compact oriented Riemannian manifold of dimension `m = k + 1`, a pair `(u, w)` of
-real `L²` top forms lies on the graph of `(d*_w)† d*_w` exactly when `(1 ⊗ u, 1 ⊗ w)` lies on the
-graph of the realization of the complexified Hodge Laplacian `Δ_ℂ` on `L²(ℂ ⊗ Λᵏ⁺¹ T*M)` with
-domain `H²(M; ℂ ⊗ Λᵏ⁺¹ T*M)`. -/
+/-- *The $`L^2` Hodge Laplacian of top forms is the realization of the complexified Hodge
+Laplacian.* On a compact oriented Riemannian manifold of dimension $`m = k + 1`, a pair $`(u, w)` of
+real $`L^2` top forms lies on the graph of $`(d^*_w)^\dagger d^*_w` exactly when
+$`(1 \otimes u, 1 \otimes w)` lies on the graph of the realization of the complexified Hodge
+Laplacian $`\Delta_{\mathbb{C}}` on $`L^2(\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M)` with domain
+$`H^2(M; \mathbb{C} \otimes \Lambda^{k+1} T^*M)`. -/
 theorem mem_graph_adjointComp_weakCodifferential_iff_mem_graph_complexifiedRealization
     {u w : L2Form I₀ M (k + 1)} :
     (u, w) ∈ (weakCodifferential I₀ M k).adjointComp.graph ↔
@@ -271,10 +285,11 @@ theorem mem_graph_adjointComp_weakCodifferential_iff_mem_graph_complexifiedReali
     (isSelfAdjoint_adjointComp_weakCodifferential o hk)
     (toLp_mem_graph_adjointComp_weakCodifferential o hk)
 
-/-- **The domain of the `L²` Hodge Laplacian of top forms is `H²`.** On a compact oriented
-Riemannian manifold of dimension `m = k + 1`, a real `L²` top form `u` lies in the domain of
-`(d*_w)† d*_w` exactly when `1 ⊗ u` lies in the Sobolev space `H²(M; ℂ ⊗ Λᵏ⁺¹ T*M)`, the domain of
-the realization of the complexified Hodge Laplacian. -/
+/-- *The domain of the $`L^2` Hodge Laplacian of top forms is $`H^2`.* On a compact oriented
+Riemannian manifold of dimension $`m = k + 1`, a real $`L^2` top form {lean}`u` lies in the domain
+of $`(d^*_w)^\dagger d^*_w` exactly when $`1 \otimes u` lies in the Sobolev space
+$`H^2(M; \mathbb{C} \otimes \Lambda^{k+1} T^*M)`, the domain of the realization of the complexified
+Hodge Laplacian. -/
 theorem mem_domain_adjointComp_weakCodifferential_iff {u : L2Form I₀ M (k + 1)} :
     u ∈ (weakCodifferential I₀ M k).adjointComp.domain ↔ (oneTmul(k + 1, u)) ∈
       (Bundle.ContMDiffRiemannianMetric.complexifiedRealization
@@ -289,10 +304,11 @@ theorem mem_domain_adjointComp_weakCodifferential_iff {u : L2Form I₀ M (k + 1)
     (isSelfAdjoint_adjointComp_weakCodifferential o hk)
     (toLp_mem_graph_adjointComp_weakCodifferential o hk)
 
-/-- **The weakly coclosed top forms are the real part of the kernel of the realization of
-`Δ_ℂ`.** On a compact oriented Riemannian manifold of dimension `m = k + 1`, a real `L²` top form
-`u` is weakly coclosed exactly when `1 ⊗ u` lies in the kernel of the realization of the
-complexified Hodge Laplacian on `L²(ℂ ⊗ Λᵏ⁺¹ T*M)`. -/
+/-- *The weakly coclosed top forms are the real part of the kernel of the realization of
+$`\Delta_{\mathbb{C}}`.* On a compact oriented Riemannian manifold of dimension $`m = k + 1`, a real
+$`L^2` top form {lean}`u` is weakly coclosed exactly when $`1 \otimes u` lies in the kernel of the
+realization of the complexified Hodge Laplacian on
+$`L^2(\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M)`. -/
 theorem oneTmulLp_mem_ker_complexifiedRealization_iff_mem_ker_weakCodifferential
     {u : L2Form I₀ M (k + 1)} :
     oneTmul(k + 1, u) ∈

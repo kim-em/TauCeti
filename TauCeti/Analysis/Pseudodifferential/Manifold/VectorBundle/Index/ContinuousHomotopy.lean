@@ -7,35 +7,39 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Homotopy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index along continuous homotopies of principal symbols
 
-Let `M` be a compact manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M`
-with finite-dimensional model fibres. An elliptic classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` extends to a Fredholm operator `H^s(M; E) → H^{s - m}(M; F)` whose
-index is invariant along jointly smooth homotopies of elliptic principal symbols
-(`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`). This file shows that the
-index is invariant along homotopies `p ↦ H p` of principal symbols that are merely continuous
-(`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`). Each `H p` is a family of
-linear maps `H p (x, ξ) : E_x → F_x` indexed by covectors `ξ ∈ T*ₓM`, positively homogeneous of
-degree `m` and bijective at nonzero covectors, whose readings in trivializations and charts depend
-continuously on the parameter, the position and the nonzero frequency. Only the endpoints `H 0` and
-`H 1` need to be principal symbols, and the intermediate `H p` need not be smooth at all: the
-endpoints are also joined by a jointly smooth homotopy of elliptic symbols
-(`TauCeti.exists_contDiffOn_homotopy_of_continuous_homotopy`), built over charts with cutoffs whose
-pullbacks add up to `1`, which exist since `M` is compact.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector
+bundles over $`M` with finite-dimensional model fibres. An elliptic classical pseudodifferential
+operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m` extends to a Fredholm operator
+$`H^s(M; E) \to H^{s - m}(M; F)` whose index is invariant along jointly smooth homotopies of
+elliptic principal symbols
+({name}`TauCeti.index_sectionChartSobolevExtension_eq_of_contDiffOn_homotopy`). This file shows that
+the index is invariant along homotopies $`p \mapsto H p` of principal symbols that are merely
+continuous ({forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`). Each
+$`H p` is a family of linear maps $`H p (x, \xi) : E_x \to F_x` indexed by covectors
+$`\xi \in T^*_x M`, positively homogeneous of degree $`m` and bijective at nonzero covectors, whose
+readings in trivializations and charts depend continuously on the parameter, the position and the
+nonzero frequency. Only the endpoints $`H 0` and $`H 1` need to be principal symbols, and the
+intermediate $`H p` need not be smooth at all: the endpoints are also joined by a jointly smooth
+homotopy of elliptic symbols ({name}`TauCeti.exists_contDiffOn_homotopy_of_continuous_homotopy`),
+built over charts with cutoffs whose pullbacks add up to $`1`, which exist since $`M` is compact.
 
 ## Main results
 
-* `TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`: the index is invariant
-  along continuous homotopies of elliptic principal symbols.
+* {forward}`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`: the index is
+  invariant along continuous homotopies of elliptic principal symbols.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, (6.2) (homotopy invariance of the index in the symbol).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §19.2.
 -/
 
@@ -78,15 +82,16 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [CompactSpa
   [∀ j, MemTrivializationAtlas (t' j)] {χ : ν → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
   {hχ : ∀ j, tsupport (χ j) ⊆ (t' j).baseSet} {b' : Module.Basis μ ℂ W}
 
-/-- **Homotopy invariance of the index along continuous homotopies of principal symbols**
-(Atiyah–Singer, (6.2)). On a compact manifold, let `p ↦ H p`, `p ∈ [0, 1]`, be a family of linear
-maps `H p (x, ξ) : E_x → F_x` indexed by covectors, positively homogeneous of degree `m` and
-bijective at every nonzero covector, whose readings
-`χ(x) ψ(x) ℓ(t'ₓ (H p (x, ξ) (t⁻¹ₓ v)))` in all trivializations, read in every chart of the maximal
-atlas, depend continuously on the parameter, the position and the nonzero frequency. No smoothness
-is assumed. If classical pseudodifferential operators `P, R : Γ(E) → Γ(F)` of order `m` have
-principal symbols `H 0` and `H 1` at nonzero covectors, then their extensions to
-`H^s(M; E) → H^{s - m}(M; F)` have the same index. -/
+/-- *Homotopy invariance of the index along continuous homotopies of principal symbols*
+(Atiyah–Singer, (6.2)). On a compact manifold, let $`p \mapsto H p`, $`p \in [0, 1]`, be a family of
+linear maps $`H p (x, \xi) : E_x \to F_x` indexed by covectors, positively homogeneous of degree
+{lean}`m` and bijective at every nonzero covector, whose readings
+$`\chi(x) \psi(x) \mathcal{l}(t'_x (H p (x, \xi) (t^{-1}_x v)))` in all trivializations, read in
+every chart of the maximal atlas, depend continuously on the parameter, the position and the nonzero
+frequency. No smoothness is assumed. If classical pseudodifferential operators
+$`P, R : \Gamma(E) \to \Gamma(F)` of order {lean}`m` have principal symbols {lean}`H 0` and
+{lean}`H 1` at nonzero covectors, then their extensions to $`H^s(M; E) \to H^{s - m}(M; F)` have the
+same index. -/
 theorem index_sectionChartSobolevExtension_eq_of_continuous_homotopy
     {H : ℝ → (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (hH : ∀ (t₀ : Trivialization V (π V E)) [MemTrivializationAtlas t₀]

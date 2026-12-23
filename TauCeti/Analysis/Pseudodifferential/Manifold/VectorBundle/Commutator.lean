@@ -23,7 +23,7 @@ smooth complex vector bundles over a manifold modelled on $`\mathbb{R}^n`
 function on the base. Multiplication by $`g` acts on the sections of both bundles, and the
 commutator
 
-`[P, g] s = P (g s) - g P s`
+$`[P, g] s = P(g s) - g P s`
 
 ({name}`TauCeti.smulCommutator`) has order $`m - 1`
 ({forward}`TauCeti.smulCommutator_mem_sectionClassicalPseudodifferentialOperators`). A matrix entry
@@ -38,7 +38,7 @@ commutator with a bundle endomorphism need not lose an order.
 Since the full symbol of multiplication by a real function $`f` is $`f(x)` times the identity, the
 principal symbol of $`[P, f]` is the Poisson bracket formula of scalar operators, even though
 $`\sigma_m(P)` takes values in $`\operatorname{Hom}(E_x, F_x)`: at every nonzero covector
-`ξ ∈ T*ₓM`,
+$`\xi \in T^*_x M`,
 
 $`\sigma_{m-1}([P, f])(x, \xi) = -i d/dt \sigma_m(P)(x, \xi + t df_x)|_{t = 0}`
 
@@ -52,53 +52,53 @@ the $`k`-fold commutator are the $`k`-fold commutators of the entries of $`P`
 ({name}`TauCeti.sectionEntry_smulCommutator_pow`), and the scalar formula
 {name}`TauCeti.classicalPrincipalSymbol_smulCommutator_pow_ofReal` applies to them.
 
-For smooth functions $`g_i` with `∑ᵢ gᵢ² = 1`, the operator `s ↦ ∑ᵢ gᵢ P (gᵢ s)` is $`P` up to order
-$`m - 2`
+For smooth functions $`g_i` with $`\sum_i g_i^2 = 1`, the operator $`s \mapsto \sum_i g_i P(g_i s)`
+is $`P` up to order $`m - 2`
 ({forward}`TauCeti.sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators`), since
-it differs from $`P` by `-½ ∑ᵢ [[P, gᵢ], gᵢ]` ({name}`TauCeti.sub_sum_smul_comp_lsmul_eq`). This is
-the bundle form of
+it differs from $`P` by $`-\frac{1}{2} \sum_i [[P, g_i], g_i]`
+({name}`TauCeti.sub_sum_smul_comp_lsmul_eq`). This is the bundle form of
 {name}`TauCeti.sum_mulLeft_comp_comp_mulLeft_sub_mem_classicalPseudodifferentialOperators`:
 localizing an operator between bundles symmetrically over a square partition of unity changes it
 only at order $`m - 2`, and the commutators $`[P, \psi]` with the cutoffs of a patching construction
 have order $`m - 1`.
 
 For two classical pseudodifferential operators $`P` and $`Q` of orders $`m'` and $`m` on the
-sections of one bundle $`E`, the commutator `⁅P, Q⁆ = P ∘ Q - Q ∘ P` has order $`m' + m`
+sections of one bundle $`E`, the commutator $`[P, Q] = P \circ Q - Q \circ P` has order $`m' + m`
 ({forward}`TauCeti.lie_mem_sectionClassicalPseudodifferentialOperators`), and its principal symbol
 is the commutator of the principal symbols ({forward}`TauCeti.sectionClassicalPrincipalSymbol_lie`),
 
-`σ_{m'+m}(⁅P, Q⁆)(x, ξ) = ⁅σ_{m'}(P)(x, ξ), σ_m(Q)(x, ξ)⁆`,
+$`\sigma_{m'+m}([P, Q])(x, \xi) = [\sigma_{m'}(P)(x, \xi), \sigma_m(Q)(x, \xi)]`,
 
 since the principal symbol of a composition is the composition of the principal symbols
 ({name}`TauCeti.sectionClassicalPrincipalSymbol_comp`). The principal symbols are endomorphisms of
-the fibre $`E_x`, so unlike for scalar operators they need not commute: `⁅P, Q⁆` has order
+the fibre $`E_x`, so unlike for scalar operators they need not commute: $`[P, Q]` has order
 $`m' + m - 1` exactly when $`\sigma_{m'}(P)(x, \xi)` and $`\sigma_m(Q)(x, \xi)` commute at every
 covector ({forward}`TauCeti.lie_mem_sectionClassicalPseudodifferentialOperators_sub_one_iff`). This
 holds in particular when the principal symbol of $`Q` is a scalar multiple of the identity of each
 fibre, as for an operator of Laplace type
 ({forward}`TauCeti.lie_mem_sectionClassicalPseudodifferentialOperators_sub_one_of_forall_exists_smul_id`).
 
-When the principal symbols commute, the principal symbol of order $`m' + m - 1` of `⁅P, Q⁆` is
+When the principal symbols commute, the principal symbol of order $`m' + m - 1` of $`[P, Q]` is
 computed in a chart $`e` and a frame $`t` of $`E` over its source
 ({forward}`TauCeti.sectionClassicalPrincipalSymbol_lie_of_commute`). Let $`a` and $`b` be the
 symbols of the chart compressions
 $`u \mapsto \chi \cdot t (P (t^{-1} ((\chi_2 u) \circ e))) \circ e^{-1}` of $`P` and $`Q`, with
 homogeneous terms $`a_{m'}, a_{m'-1}, \ldots` and $`b_m, b_{m-1}, \ldots`. Read in the frame, at the
-covector `⟪η, ·⟫ ∘ de_x`, the principal symbol is
+covector $`\langle \eta, \cdot \rangle \circ de_x`, the principal symbol is
 
-`-i ∑ⱼ (∂_{ηⱼ} a_{m'} ∂_{yⱼ} b_m - ∂_{ηⱼ} b_m ∂_{yⱼ} a_{m'}) + [a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]`
+$`-i \sum_j (\partial_{\eta_j} a_{m'} \partial_{y_j} b_m - \partial_{\eta_j} b_m \partial_{y_j} a_{m'}) + [a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]`
 
 at $`(e x, \eta)`: the matrix Poisson bracket of the principal symbols plus the commutators of a
-principal with a subprincipal term, which commuting principal symbols do not remove. The proof
-reads `⁅P, Q⁆` in the chart as `φ Op(a # b - b # a) φ` up to an operator of order $`-\infty`, for a
-cutoff $`\varphi` equal to $`1` near `e x`
+principal with a subprincipal term, which commuting principal symbols do not remove. The proof reads
+$`[P, Q]` in the chart as $`\varphi \operatorname{Op}(a \# b - b \# a) \varphi` up to an operator of
+order $`-\infty`, for a cutoff $`\varphi` equal to $`1` near $`e(x)`
 ({name}`TauCeti.quantizeSchwartzValue_sharp_eq_apply_chartCutoffSection_comp_smul_comp` and
 pseudolocality), and applies the Euclidean commutator formula
 {name}`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator` to $`a` and $`b`. The sum is the
-intrinsic symbol `σ_{m'+m-1}(⁅P, Q⁆)` at the covector `⟪η, ·⟫ ∘ de_x`, read in the frame $`t`, so a
-change of frame conjugates it; the theorem says nothing about the individual terms separately.
-For scalar operators the sum is the Poisson bracket alone
-({name}`TauCeti.chartClassicalPrincipalSymbol_lie`).
+intrinsic symbol $`\sigma_{m'+m-1}([P, Q])` at the covector
+$`\langle \eta, \cdot \rangle \circ de_x`, read in the frame $`t`, so a change of frame conjugates
+it; the theorem says nothing about the individual terms separately. For scalar operators the sum is
+the Poisson bracket alone ({name}`TauCeti.chartClassicalPrincipalSymbol_lie`).
 
 The condition cannot be dropped. Over a manifold of positive dimension, a smooth bundle map
 $`\Gamma(E) \to \Gamma(F)`, an operator linear over the smooth functions, has order $`-1` only when
@@ -167,7 +167,7 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
 
-/-- *Entries of a commutator.* The matrix entry of the commutator `s ↦ P (g s) - g P s` of an
+/-- *Entries of a commutator.* The matrix entry of the commutator $`s \mapsto P(g s) - g P s` of an
 operator {lean}`P` between bundles with multiplication by a complex-valued smooth function {lean}`g`
 is the commutator of the matrix entry of {lean}`P` with multiplication by {lean}`g`. -/
 theorem sectionEntry_smulCommutator (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -187,7 +187,7 @@ variable [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] {m : ℝ}
 
 /-- *Commutators with multiplication operators lose one order.* If {lean}`P` is a classical
 pseudodifferential operator of order {lean}`m` between bundles and {lean}`g` a complex-valued smooth
-function on the base, the commutator `s ↦ P (g s) - g P s` is a classical pseudodifferential
+function on the base, the commutator $`s \mapsto P(g s) - g P s` is a classical pseudodifferential
 operator of order $`m - 1`. -/
 theorem smulCommutator_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -209,8 +209,8 @@ theorem smulCommutator_mem_sectionClassicalPseudodifferentialOperators
 
 /-- *Double commutators with multiplication operators lose two orders.* If {lean}`P` is a classical
 pseudodifferential operator of order {lean}`m` between bundles and $`g_i` are finitely many
-complex-valued smooth functions on the base, the sum of the double commutators `∑ᵢ [[P, gᵢ], gᵢ]`
-has order $`m - 2`. -/
+complex-valued smooth functions on the base, the sum of the double commutators
+$`\sum_i [[P, g_i], g_i]` has order $`m - 2`. -/
 theorem sum_smulCommutator_smulCommutator_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {ι : Type*} (s : Finset ι)
     (g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) :
@@ -223,8 +223,8 @@ theorem sum_smulCommutator_smulCommutator_mem_sectionClassicalPseudodifferential
 
 /-- *Square partitions reproduce an operator modulo order $`m - 2`.* If {lean}`P` is a classical
 pseudodifferential operator of order {lean}`m` between bundles and the complex-valued smooth
-functions $`g_i` satisfy `∑ᵢ gᵢ² = 1`, then `s ↦ ∑ᵢ gᵢ P (gᵢ s)` differs from {lean}`P` by an
-operator of order $`m - 2`, not only $`m - 1`. -/
+functions $`g_i` satisfy $`\sum_i g_i^2 = 1`, then $`s \mapsto \sum_i g_i P(g_i s)` differs from
+{lean}`P` by an operator of order $`m - 2`, not only $`m - 1`. -/
 theorem sum_smul_comp_smul_sub_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {ι : Type*} {s : Finset ι}
     {g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} (hg : ∑ i ∈ s, g i ^ 2 = 1) :
@@ -266,8 +266,8 @@ $`m - k` has the principal symbol
 
 $`\sigma_{m-k}([\cdots[P, f], \ldots, f])(x, \xi) = (-i)^k d^k/dt^k \sigma_m(P)(x, \xi + t df_x)|_{t = 0}`
 
-at every nonzero covector `ξ ∈ T*ₓM`. The fibres carry no norm, so the derivatives are taken after
-applying a linear functional {lean}`ℓ` on $`F_x` to the values on a vector $`w \in E_x`; since
+at every nonzero covector $`\xi \in T^*_x M`. The fibres carry no norm, so the derivatives are taken
+after applying a linear functional {lean}`ℓ` on $`F_x` to the values on a vector $`w \in E_x`; since
 $`F_x` has finite dimension, these functionals determine the principal symbol. The matrix entries of
 the commutator are the commutators of the entries of {lean}`P`
 ({name}`TauCeti.sectionEntry_smulCommutator_pow`), so this is the scalar formula
@@ -290,15 +290,16 @@ theorem sectionClassicalPrincipalSymbol_smulCommutator_pow_ofReal
 
 /-- *The principal symbol of a commutator with a real function.* For a classical pseudodifferential
 operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` and a real smooth function {lean}`f` on
-the base, the commutator `[P, f] = s ↦ P (f s) - f P s` of order $`m - 1` has the principal symbol
+the base, the commutator $`[P, f] = s \mapsto P(f s) - f P s` of order $`m - 1` has the principal
+symbol
 
 $`\sigma_{m-1}([P, f])(x, \xi) = -i d/dt \sigma_m(P)(x, \xi + t df_x)|_{t = 0}`
 
-at every nonzero covector `ξ ∈ T*ₓM`, read through a linear functional {lean}`ℓ` on $`F_x` and a
-vector $`w \in E_x`. In coordinates this is `-i ∑ₖ ∂ₖf ∂_{ξₖ} σ_m(P) = i {f, σ_m(P)}`:
-multiplication by {lean}`f` has the full symbol $`f(x)` times the identity, and the commutator with
-it is the Poisson bracket even though the principal symbols take values in
-$`\operatorname{Hom}(E_x, F_x)`. -/
+at every nonzero covector $`\xi \in T^*_x M`, read through a linear functional {lean}`ℓ` on $`F_x`
+and a vector $`w \in E_x`. In coordinates this is
+$`-i \sum_k \partial_k f \, \partial_{\xi_k} \sigma_m(P) = i \{f, \sigma_m(P)\}`: multiplication by
+{lean}`f` has the full symbol $`f(x)` times the identity, and the commutator with it is the Poisson
+bracket even though the principal symbols take values in $`\operatorname{Hom}(E_x, F_x)`. -/
 theorem sectionClassicalPrincipalSymbol_smulCommutator_ofReal
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (x : M)
@@ -333,10 +334,10 @@ theorem lie_mem_sectionClassicalPseudodifferentialOperators
   exact comp_mem_sectionClassicalPseudodifferentialOperators hQ hP
 
 /-- *The principal symbol of a commutator* is the commutator of the principal symbols:
-`σ_{m'+m}(⁅P, Q⁆)(x, ξ) = ⁅σ_{m'}(P)(x, ξ), σ_m(Q)(x, ξ)⁆` for classical pseudodifferential
-operators {lean}`P` and {lean}`Q` of orders {lean}`m'` and {lean}`m` on the sections of a bundle
-{lean}`E`. The principal symbols are endomorphisms of the fibre $`E_x`, which need not commute, so
-in contrast with scalar operators the commutator need not lose an order. -/
+$`\sigma_{m'+m}([P, Q])(x, \xi) = [\sigma_{m'}(P)(x, \xi), \sigma_m(Q)(x, \xi)]` for classical
+pseudodifferential operators {lean}`P` and {lean}`Q` of orders {lean}`m'` and {lean}`m` on the
+sections of a bundle {lean}`E`. The principal symbols are endomorphisms of the fibre $`E_x`, which
+need not commute, so in contrast with scalar operators the commutator need not lose an order. -/
 theorem sectionClassicalPrincipalSymbol_lie
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m')
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) (x : M)
@@ -357,7 +358,8 @@ theorem sectionClassicalPrincipalSymbol_lie
 /-- *A commutator loses an order exactly when the principal symbols commute.* For classical
 pseudodifferential operators {lean}`P` and {lean}`Q` of orders {lean}`m'` and {lean}`m` on the
 sections of a bundle, the commutator {lean}`⁅P, Q⁆` has order $`m' + m - 1` if and only if
-$`\sigma_{m'}(P)(x, \xi)` and $`\sigma_m(Q)(x, \xi)` commute at every covector `ξ ∈ T*ₓM`. -/
+$`\sigma_{m'}(P)(x, \xi)` and $`\sigma_m(Q)(x, \xi)` commute at every covector $`\xi \in T^*_x M`.
+-/
 theorem lie_mem_sectionClassicalPseudodifferentialOperators_sub_one_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m')
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) :
@@ -445,9 +447,9 @@ omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
 compressions of {lean}`P` and {lean}`Q` by {lean}`χ` and {lean}`χ₂`, where $`\chi = 1` on the
 support of {lean}`φ`, $`\theta = 1` on the support of {lean}`φ`, and $`\chi_2 = 1` on the support of
 {lean}`χ`. Then the chart compression of {lean}`⁅P, Q⁆` by {lean}`φ` and {lean}`φ` is
-`u ↦ φ Op(a # b - b # a) (φ u)` plus the chart compression of the part
-$`\Theta P (1 - X) Q - \Theta Q (1 - X) P` of {lean}`⁅P, Q⁆` away from the diagonal, where $`\Theta`
-and $`X` are {lean}`θ` and {lean}`χ` read on {lean}`M`. -/
+$`u \mapsto \varphi \operatorname{Op}(a \# b - b \# a) (\varphi u)` plus the chart compression of
+the part $`\Theta P (1 - X) Q - \Theta Q (1 - X) P` of {lean}`⁅P, Q⁆` away from the diagonal, where
+$`\Theta` and $`X` are {lean}`θ` and {lean}`χ` read on {lean}`M`. -/
 private theorem smul_apply_chartCutoffSection_lie {m : ℝ}
     {φ θ χ χ₂ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hθφ : ∀ z ∈ tsupport φ, θ z = 1)
     (hχφ : ∀ z ∈ tsupport φ, χ z = 1) (hχ₂χ : ∀ z ∈ tsupport χ, χ₂ z = 1)
@@ -503,9 +505,9 @@ a chart {lean}`e` over whose source {lean}`E` is trivialized by {lean}`t`, let {
 $`u \mapsto \chi \cdot t (P (t^{-1} ((\chi_2 u) \circ e))) \circ e^{-1}` of {lean}`P` and {lean}`Q`,
 for cutoffs with $`\chi_2 = 1` on the support of {lean}`χ`, and let {lean}`x` be a point of the
 chart source with $`\chi = 1` near {lean}`e x`. Then the principal symbol of {lean}`⁅P, Q⁆` at the
-covector `⟪η, ·⟫ ∘ de_x`, read in the frame {lean}`t`, is
+covector $`\langle \eta, \cdot \rangle \circ de_x`, read in the frame {lean}`t`, is
 
-`-i ∑ⱼ (∂_{ηⱼ} a_{m'} ∂_{yⱼ} b_m - ∂_{ηⱼ} b_m ∂_{yⱼ} a_{m'}) + [a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]`
+$`-i \sum_j (\partial_{\eta_j} a_{m'} \partial_{y_j} b_m - \partial_{\eta_j} b_m \partial_{y_j} a_{m'}) + [a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]`
 
 at {lean}`(e x, η)`, where $`a_{m'-1}` and $`b_{m-1}` are the second homogeneous terms of {lean}`a`
 and {lean}`b`. The first sum is the matrix Poisson bracket of the principal symbols; unlike for
@@ -514,11 +516,11 @@ with a subprincipal term remain, although the principal symbols commute.
 
 The same formula for full symbols of {lean}`P` and {lean}`Q` in the chart and the frame, whose chart
 quantizations represent {lean}`P` and {lean}`Q` for every pair of cutoffs, is
-`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply`. Neither theorem is a
-case of the other: {lean}`a` and {lean}`b` here have compact spatial support and represent {lean}`P`
-and {lean}`Q` only through the cutoffs {lean}`χ` and {lean}`χ₂`, so they are not full symbols, and a
-full symbol is not the exact symbol of a compression, whose second homogeneous term near {lean}`e x`
-would first have to be matched with that of the full symbol. -/
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.FullSymbol.Commutator")}`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply`.
+Neither theorem is a case of the other: {lean}`a` and {lean}`b` here have compact spatial support
+and represent {lean}`P` and {lean}`Q` only through the cutoffs {lean}`χ` and {lean}`χ₂`, so they are
+not full symbols, and a full symbol is not the exact symbol of a compression, whose second
+homogeneous term near {lean}`e x` would first have to be matched with that of the full symbol. -/
 theorem sectionClassicalPrincipalSymbol_lie_of_commute {m : ℝ}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m')
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m)

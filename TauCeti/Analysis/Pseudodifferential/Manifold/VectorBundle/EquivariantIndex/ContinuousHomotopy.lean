@@ -12,92 +12,99 @@ import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Pos
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.Approximation
 import TauCeti.Geometry.Manifold.VectorBundle.Section.IsometricAction
 import TauCeti.MeasureTheory.Measure.Haar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant index along continuous homotopies of invariant symbols
 
-Let a compact Lie group `G` act on a compact manifold `M`, preserving a measure `μ` with a smooth
-positive density, and on Hermitian bundles `E`, `F` over `M` by fibrewise linear isometries. The
-equivariant index `[ker P] - [coker P]` of an equivariant elliptic classical pseudodifferential
-operator `P : Γ(E) → Γ(F)` (`TauCeti.sectionChartSobolevEquivariantIndex`) is invariant along
-jointly smooth homotopies of principal symbols
-(`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_contDiffOn_homotopy`). This file shows that it
-is invariant along homotopies `p ↦ H p` of invariant elliptic symbols that are merely continuous
-(`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy`). For that theorem only the
-ends `H 0` and `H 1` need to be principal symbols. Straight lines through symbols that are only
-continuous, such as the homotopy from the uncut external product of two symbols to its cut-off
-version, are homotopies of this kind. This is the equivariant form of
-`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`.
+Let a compact Lie group $`G` act on a compact manifold $`M`, preserving a measure $`\mu` with a
+smooth positive density, and on Hermitian bundles $`E`, $`F` over $`M` by fibrewise linear
+isometries. The equivariant index $`[\ker P] - [\operatorname{coker}(P)]` of an equivariant elliptic
+classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)`
+({name}`TauCeti.sectionChartSobolevEquivariantIndex`) is invariant along jointly smooth homotopies
+of principal symbols
+({name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_contDiffOn_homotopy`). This file shows
+that it is invariant along homotopies $`p \mapsto H p` of invariant elliptic symbols that are merely
+continuous ({forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy`). For
+that theorem only the ends $`H 0` and $`H 1` need to be principal symbols. Straight lines through
+symbols that are only continuous, such as the homotopy from the uncut external product of two
+symbols to its cut-off version, are homotopies of this kind. This is the equivariant form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index.ContinuousHomotopy")}`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`.
 
 The ends need not even be principal symbols: it suffices that the principal symbols of the two
-operators are *positive relative to* `H 0` and `H 1` in the sense below
-(`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos`). A
-principal symbol `σ` is positive relative to `H 0` when `0 < re ⟪H 0 (x, ξ) v, σ(x, ξ) v⟫` for every
-nonzero covector `ξ` and every `v ≠ 0`. This holds in particular when `σ` is closer to `H 0` than
-`H 0` is to `0`, `‖σ(x, ξ) v - H 0 (x, ξ) v‖ < ‖H 0 (x, ξ) v‖` for `v ≠ 0`
-(`TauCeti.re_inner_pos_of_norm_sub_lt`). So `H 0` may be a continuous symbol that is not smooth,
-such as the uncut external product `A` of two symbols, and the operator at that end may be any
-equivariant operator whose principal symbol is that close to it. Positivity relative to an invariant
-family survives Haar averaging, so the operator at that end may also be the Haar average of an
-operator that is not equivariant
-(`TauCeti.exists_sectionChartSobolevEquivariantIndex_eq_of_forall_apply_eq_integral`). This is how
-an equivariant elliptic operator is compared with the averages of non-equivariant approximations
-whose principal symbols approach a continuous invariant symbol: the straight line from the averaged
-principal symbol to `H 0`, followed by the homotopy `H`, consists of elliptic symbols.
+operators are _positive relative to_ $`H 0` and $`H 1` in the sense below
+({forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos`).
+A principal symbol $`\sigma` is positive relative to $`H 0` when
+$`0 < \operatorname{re} \langle H 0 (x, \xi) v, \sigma(x, \xi) v \rangle` for every nonzero covector
+$`\xi` and every $`v \ne 0`. This holds in particular when $`\sigma` is closer to $`H 0` than $`H 0`
+is to $`0`, $`\|\sigma(x, \xi) v - H 0 (x, \xi) v\| < \|H 0 (x, \xi) v\|` for $`v \ne 0`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Positive.Relative")}`TauCeti.re_inner_pos_of_norm_sub_lt`).
+So $`H 0` may be a continuous symbol that is not smooth, such as the uncut external product $`A` of
+two symbols, and the operator at that end may be any equivariant operator whose principal symbol is
+that close to it. Positivity relative to an invariant family survives Haar averaging, so the
+operator at that end may also be the Haar average of an operator that is not equivariant
+({forward}`TauCeti.exists_sectionChartSobolevEquivariantIndex_eq_of_forall_apply_eq_integral`). This
+is how an equivariant elliptic operator is compared with the averages of non-equivariant
+approximations whose principal symbols approach a continuous invariant symbol: the straight line
+from the averaged principal symbol to $`H 0`, followed by the homotopy $`H`, consists of elliptic
+symbols.
 
 ## The argument
 
 Without a group, the intermediate symbols are replaced by nearby smooth ones
-(`TauCeti.exists_mem_forall_dist_chartFrameReading_lt`). These need not be invariant, and they
+({name}`TauCeti.exists_mem_forall_dist_chartFrameReading_lt`). These need not be invariant, and they
 must be: every symbol compared along the way has to be the principal symbol of an equivariant
-operator. Averaging over `G` makes them invariant, but an average of symbols close to `H p` need not
-be close to `H p` in the chart readings, which the action of `G` moves around. Closeness is
-replaced by a condition the action preserves. Call a family `S` *positive relative to* `H p` if
+operator. Averaging over $`G` makes them invariant, but an average of symbols close to $`H p` need
+not be close to $`H p` in the chart readings, which the action of $`G` moves around. Closeness is
+replaced by a condition the action preserves. Call a family $`S` _positive relative to_ $`H p` if
 
-`0 < re ⟪H p (x, ξ) v, S (x, ξ) v⟫` for every nonzero covector `ξ` and every `v ≠ 0`,
+$`0 < \operatorname{re} \langle H p (x, \xi) v, S (x, \xi) v \rangle` for every nonzero covector
+$`\xi` and every $`v \ne 0`,
 
-for the Hermitian inner products of the fibres of `F`.
+for the Hermitian inner products of the fibres of $`F`.
 
-* **Positivity is open in the readings.** There are margins `δᵢ > 0`, one for each chart of a
-  finite atlas with cutoffs `θᵢ`, such that a family whose readings at unit frequencies over the
-  support of `θᵢ` are within `δᵢ` of those of `H p` is positive relative to `H p`, for every
-  `p ∈ [0, 1]`. This compares the Hermitian norms of the fibres with the norms of the frames over
-  the compact supports of the cutoffs
-  (`TauCeti.exists_forall_dist_chartFrameReading_lt_re_inner_pos_of_abs_sub_lt`), and uses
+* *Positivity is open in the readings.* There are margins $`\delta_i > 0`, one for each chart of a
+  finite atlas with cutoffs $`\theta_i`, such that a family whose readings at unit frequencies over
+  the support of $`\theta_i` are within $`\delta_i` of those of $`H p` is positive relative to
+  $`H p`, for every $`p \in [0, 1]`. This compares the Hermitian norms of the fibres with the norms
+  of the frames over the compact supports of the cutoffs
+  ({name}`TauCeti.exists_forall_dist_chartFrameReading_lt_re_inner_pos_of_abs_sub_lt`), and uses
   homogeneity to pass from unit frequencies to all covectors
-  (`TauCeti.re_inner_pos_of_forall_norm_eq_one`).
-* **Averaging keeps positivity.** If `H p` is invariant and `σ_m(B)` is positive relative to `H p`,
-  then so is the principal symbol of the Haar average of `B`
-  (`TauCeti.re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral`): it is the
-  average of the moved principal symbols of `B`, each of which is positive relative to the moved
-  `H p`, that is to `H p` itself, since the action is isometric.
-* **Positivity is convex.** If `S₀` and `S₁` are positive relative to `H p`, every point
-  `(1 - τ) S₀ + τ S₁` of the segment between them is injective, hence bijective, at nonzero
-  covectors (`TauCeti.bijective_smul_add_smul_of_forall_re_inner_pos`).
+  ({name}`TauCeti.re_inner_pos_of_forall_norm_eq_one`).
+* *Averaging keeps positivity.* If $`H p` is invariant and $`\sigma_m(B)` is positive relative to
+  $`H p`, then so is the principal symbol of the Haar average of $`B`
+  ({name}`TauCeti.re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral`): it is
+  the average of the moved principal symbols of $`B`, each of which is positive relative to the
+  moved $`H p`, that is to $`H p` itself, since the action is isometric.
+* *Positivity is convex.* If $`S_0` and $`S_1` are positive relative to $`H p`, every point
+  $`(1 - \tau) S_0 + \tau S_1` of the segment between them is injective, hence bijective, at nonzero
+  covectors ({name}`TauCeti.bijective_smul_add_smul_of_forall_re_inner_pos`).
 
-For each `p ∈ [0, 1]` take a classical operator `B p` with principal symbol within `δᵢ / 2` of
-`H p` and its Haar average `Q p`, an equivariant classical operator. For `p` close to `p₀` the
-readings of `H p` and `H p₀` are within `δᵢ / 2`, so the principal symbols of `Q p` and `Q p₀` are
-both positive relative to `H p₀`. The segment between them consists of elliptic symbols, so `Q p`
-and `Q p₀` have the same equivariant index
-(`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_segment`). The equivariant index of `Q p` is
-therefore locally constant on `[0, 1]`, hence constant, and the same comparison joins `P` to `Q 0`
-and `R` to `Q 1`.
+For each $`p \in [0, 1]` take a classical operator $`B p` with principal symbol within
+$`\delta_i / 2` of $`H p` and its Haar average $`Q p`, an equivariant classical operator. For $`p`
+close to $`p_0` the readings of $`H p` and $`H p_0` are within $`\delta_i / 2`, so the principal
+symbols of $`Q p` and $`Q p_0` are both positive relative to $`H p_0`. The segment between them
+consists of elliptic symbols, so $`Q p` and $`Q p_0` have the same equivariant index
+({name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_segment`). The equivariant index of $`Q p`
+is therefore locally constant on $`[0, 1]`, hence constant, and the same comparison joins $`P` to
+$`Q 0` and $`R` to $`Q 1`.
 
 ## Main results
 
-* `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy`: the equivariant index
-  is invariant along continuous homotopies of invariant elliptic principal symbols.
-* `TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos`: two
-  equivariant operators whose principal symbols are positive relative to the ends of such a
+* {forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy`: the equivariant
+  index is invariant along continuous homotopies of invariant elliptic principal symbols.
+* {forward}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos`:
+  two equivariant operators whose principal symbols are positive relative to the ends of such a
   homotopy have the same equivariant index.
-* `TauCeti.exists_sectionChartSobolevEquivariantIndex_eq_of_forall_apply_eq_integral`:
+* {forward}`TauCeti.exists_sectionChartSobolevEquivariantIndex_eq_of_forall_apply_eq_integral`:
   the same holds for the Haar average of an operator whose principal symbol is positive relative to
   the start of the homotopy.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §5, (5.5)–(5.6) (averaging over a compact group) and §6, (6.2) (homotopy invariance of
   the index in the symbol).
 -/
@@ -139,15 +146,17 @@ variable [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [T2Space M] [CompactSpa
   {κE : ∀ (g : G) (y : M), E y →L[ℂ] E ((α g).symm y)}
   {σ : G → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
 
-/-- **Equivariant operators positive relative to an invariant homotopy.** Let a compact group `G`
-act as in `TauCeti.re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral`, the
-diffeomorphisms `α g` acting as `g` and the fibre maps `κF g x` as the isometries `Ψ g x`, and let
-`p ↦ H p`, `p ∈ [0, 1]`, be a continuous homotopy of invariant elliptic families of linear maps.
-Then there are `η > 0` and equivariant classical pseudodifferential operators `Q p`,
-`p ∈ [0, 1]`, of order `m` such that the principal symbol of `Q p` is positive relative to `H p₀`
-whenever `|p - p₀| < η`: `0 < re ⟪H p₀ (x, ξ) v, σ_m(Q p)(x, ξ) v⟫` for every nonzero covector `ξ`
-and every `v ≠ 0`. Each `Q p` is the Haar average of an operator whose principal symbol is close
-to `H p` in the readings of a finite atlas. -/
+/-- *Equivariant operators positive relative to an invariant homotopy.* Let a compact group
+{lean}`G` act as in
+{name}`TauCeti.re_inner_sectionClassicalPrincipalSymbol_pos_of_forall_apply_eq_integral`, the
+diffeomorphisms $`\alpha g` acting as $`g` and the fibre maps $`\kappa_F(g, x)` as the isometries
+$`\Psi g x`, and let $`p \mapsto H p`, $`p \in [0, 1]`, be a continuous homotopy of invariant
+elliptic families of linear maps. Then there are $`\eta > 0` and equivariant classical
+pseudodifferential operators $`Q p`, $`p \in [0, 1]`, of order {lean}`m` such that the principal
+symbol of $`Q p` is positive relative to $`H p_0` whenever $`|p - p_0| < \eta`:
+$`0 < \operatorname{re} \langle H p_0 (x, \xi) v, \sigma_m(Q p)(x, \xi) v \rangle` for every nonzero
+covector $`\xi` and every $`v \ne 0`. Each $`Q p` is the Haar average of an operator whose principal
+symbol is close to $`H p` in the readings of a finite atlas. -/
 private theorem exists_forall_re_inner_sectionClassicalPrincipalSymbol_pos
     [ContinuousFiberNorm W F] [MulAction G M] [MeasurableMul G] [ν.IsMulLeftInvariant]
     (hα : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
@@ -342,30 +351,37 @@ variable
 
 include hα hαG hκF hκE hσ hκFΨ hσΦ hH hHh hHb hHG
 
-/-- **The equivariant index of operators positive relative to the ends of a continuous homotopy of
-invariant symbols** (Atiyah–Singer, (6.2), for a compact group). Let a compact Lie group `G` act on
-a compact manifold `M` of positive dimension, preserving `μ`, through diffeomorphisms `α g` with
-`(α g)⁻¹ x = g⁻¹ • x`, and on the Hermitian bundles `E`, `F` by fibrewise linear isometries `Φ`,
-`Ψ`, with strongly continuous representations on `L²(E, μ)` and `L²(F, μ)`. Read the actions
-through fibre maps `κF g x : F_{(α g)⁻¹ x} → F_x` and `κE g x : E_x → E_{(α g)⁻¹ x}` smooth in
-trivializations jointly in `g` and the point, as for the Haar averages of operators
-(`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq` in
-`TauCeti`).
+/-- *The equivariant index of operators positive relative to the ends of a continuous homotopy of
+invariant symbols* (Atiyah–Singer, (6.2), for a compact group). Let a compact Lie group {lean}`G`
+act on a compact manifold {lean}`M` of positive dimension, preserving {lean}`μ`, through
+diffeomorphisms $`\alpha g` with $`(\alpha g)^{-1} x = g^{-1} \cdot x`, and on the Hermitian bundles
+{lean}`E`, {lean}`F` by fibrewise linear isometries {lean}`Φ`, {lean}`Ψ`, with strongly continuous
+representations on $`L^2(E, \mu)` and $`L^2(F, \mu)`. Read the actions through fibre maps
+$`\kappa_F(g, x) : F_{(\alpha g)^{-1} x} \to F_x` and
+$`\kappa_E(g, x) : E_x \to E_{(\alpha g)^{-1} x}` smooth in trivializations jointly in $`g` and the
+point, as for the Haar averages of operators
+({name}`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
+in TauCeti).
 
-Let `p ↦ H p`, `p ∈ [0, 1]`, be a family of linear maps `H p (x, ξ) : E_x → F_x` indexed by
-covectors, positively homogeneous of degree `m` and bijective at every nonzero covector, whose
-readings in all trivializations, read in every chart of the maximal atlas, depend continuously on
-the parameter, the position and the nonzero frequency, and which are invariant:
-`κF g x ∘ H p ((α g)⁻¹ x, ξ ∘ dα_g) ∘ κE g x = H p (x, ξ)`. No smoothness is assumed. If
-equivariant elliptic classical pseudodifferential operators `P, R : Γ(E) → Γ(F)` of order `m ≥ 0`
-have principal symbols positive relative to `H 0` and `H 1`,
+Let $`p \mapsto H p`, $`p \in [0, 1]`, be a family of linear maps $`H p (x, \xi) : E_x \to F_x`
+indexed by covectors, positively homogeneous of degree {lean}`m` and bijective at every nonzero
+covector, whose readings in all trivializations, read in every chart of the maximal atlas, depend
+continuously on the parameter, the position and the nonzero frequency, and which are invariant:
+$`\kappa_F(g, x) \circ H p ((\alpha g)^{-1} x, \xi \circ d\alpha_g) \circ \kappa_E(g, x) = H p (x, \xi)`.
+No smoothness is assumed. If equivariant elliptic classical pseudodifferential operators
+$`P, R : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` have principal symbols positive relative to
+{lean}`H 0` and {lean}`H 1`,
 
-`0 < re ⟪H 0 (x, ξ) v, σ_m(P)(x, ξ) v⟫` and `0 < re ⟪H 1 (x, ξ) v, σ_m(R)(x, ξ) v⟫`
+$`0 < \operatorname{re} \langle H 0 (x, \xi) v, \sigma_m(P)(x, \xi) v \rangle` and
+$`0 < \operatorname{re} \langle H 1 (x, \xi) v, \sigma_m(R)(x, \xi) v \rangle`
 
-for every nonzero covector `ξ` and every `v ≠ 0`, then they have the same equivariant index. The
-ends `H 0` and `H 1` need not be principal symbols. A principal symbol closer to `H 0` than `H 0`
-is to `0`, `‖σ_m(P)(x, ξ) v - H 0 (x, ξ) v‖ < ‖H 0 (x, ξ) v‖` for `v ≠ 0`, is positive relative to
-it (`TauCeti.re_inner_pos_of_norm_sub_lt`), and so is `H 0` itself. -/
+for every nonzero covector $`\xi` and every $`v \ne 0`, then they have the same equivariant index.
+The ends {lean}`H 0` and {lean}`H 1` need not be principal symbols. A principal symbol closer to
+{lean}`H 0` than {lean}`H 0` is to $`0`,
+$`\|\sigma_m(P)(x, \xi) v - H 0 (x, \xi) v\| < \|H 0 (x, \xi) v\|` for $`v \ne 0`, is positive
+relative to it
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Positive.Relative")}`TauCeti.re_inner_pos_of_norm_sub_lt`),
+and so is {lean}`H 0` itself. -/
 theorem sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -420,15 +436,17 @@ theorem sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inne
     isPreconnected_iff_preconnectedSpace.1 isPreconnected_Icc
   exact hP₀.trans ((hf.apply_eq_of_preconnectedSpace p₀ p₁).trans hR₁.symm)
 
-/-- **Homotopy invariance of the equivariant index along continuous homotopies of invariant
-principal symbols** (Atiyah–Singer, (6.2), for a compact group). In the setting of
-`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos`, let
-`p ↦ H p`, `p ∈ [0, 1]`, be a continuous homotopy of invariant families of linear maps
-`H p (x, ξ) : E_x → F_x`, positively homogeneous of degree `m` and bijective at every nonzero
-covector; no smoothness is assumed. If equivariant elliptic classical pseudodifferential operators
-`P, R : Γ(E) → Γ(F)` of order `m ≥ 0` have principal symbols `H 0` and `H 1` at nonzero
-covectors, then they have the same equivariant index. This is the equivariant form of
-`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`. -/
+/-- *Homotopy invariance of the equivariant index along continuous homotopies of invariant principal
+symbols* (Atiyah–Singer, (6.2), for a compact group). In the setting of
+{name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos`, let
+$`p \mapsto H p`, $`p \in [0, 1]`, be a continuous homotopy of invariant families of linear maps
+$`H p (x, \xi) : E_x \to F_x`, positively homogeneous of degree {lean}`m` and bijective at every
+nonzero covector; no smoothness is assumed. If equivariant elliptic classical pseudodifferential
+operators $`P, R : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` have principal symbols {lean}`H 0`
+and {lean}`H 1` at nonzero covectors, then they have the same equivariant index. This is the
+equivariant form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index.ContinuousHomotopy")}`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`.
+-/
 theorem sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy
     {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -452,24 +470,26 @@ theorem sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy
     (fun x ξ hξ v hv ↦ by rw [hPH x ξ hξ]; exact hHpos 0 (left_mem_Icc.2 zero_le_one) x ξ hξ v hv)
     (fun x ξ hξ v hv ↦ by rw [hRH x ξ hξ]; exact hHpos 1 (right_mem_Icc.2 zero_le_one) x ξ hξ v hv)
 
-/-- **The Haar average of an operator positive relative to the start of a continuous homotopy of
-invariant symbols.** In the setting of
-`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos`, let
-`p ↦ H p`, `p ∈ [0, 1]`, be a continuous homotopy of invariant families of linear maps
-`H p (x, ξ) : E_x → F_x`, positively homogeneous of degree `m` and bijective at every nonzero
-covector. Let `P : Γ(E) → Γ(F)` be a classical pseudodifferential operator of order `m ≥ 0`, not
-necessarily equivariant, whose principal symbol is positive relative to `H 0`:
-`0 < re ⟪H 0 (x, ξ) v, σ_m(P)(x, ξ) v⟫` for every nonzero covector `ξ` and every `v ≠ 0`. Let `Q`
-be an equivariant classical pseudodifferential operator of order `m` which is an average of `P` for
-a probability measure `ν` on `G`,
+/-- *The Haar average of an operator positive relative to the start of a continuous homotopy of
+invariant symbols.* In the setting of
+{name}`TauCeti.sectionChartSobolevEquivariantIndex_eq_of_continuous_homotopy_of_re_inner_pos`, let
+$`p \mapsto H p`, $`p \in [0, 1]`, be a continuous homotopy of invariant families of linear maps
+$`H p (x, \xi) : E_x \to F_x`, positively homogeneous of degree {lean}`m` and bijective at every
+nonzero covector. Let $`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of
+order $`m \ge 0`, not necessarily equivariant, whose principal symbol is positive relative to
+{lean}`H 0`: $`0 < \operatorname{re} \langle H 0 (x, \xi) v, \sigma_m(P)(x, \xi) v \rangle` for
+every nonzero covector $`\xi` and every $`v \ne 0`. Let {lean}`Q` be an equivariant classical
+pseudodifferential operator of order {lean}`m` which is an average of {lean}`P` for a probability
+measure {lean}`ν` on {lean}`G`,
 
-`φ (Q s x) = ∫ φ (Ψ g x (P (σ g s) (g⁻¹ • x))) dν(g)`
+$`\varphi(Q(s)(x)) = \int \varphi(\Psi(g, x)(P(\sigma(g, s))(g^{-1} \cdot x)))\, d\nu(g)`
 
-for every smooth section `s` and every continuous linear functional `φ` on `F_x`, such as the Haar
-average of `P`
-(`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq` in
-`TauCeti`). If an equivariant elliptic classical operator `R` of order `m` has principal symbol
-positive relative to `H 1`, then `Q` is elliptic and has the equivariant index of `R`. -/
+for every smooth section $`s` and every continuous linear functional {lean}`φ` on $`F_x`, such as
+the Haar average of {lean}`P`
+({name}`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
+in TauCeti). If an equivariant elliptic classical operator {lean}`R` of order {lean}`m` has
+principal symbol positive relative to {lean}`H 1`, then {lean}`Q` is elliptic and has the
+equivariant index of {lean}`R`. -/
 theorem exists_sectionChartSobolevEquivariantIndex_eq_of_forall_apply_eq_integral
     [MeasurableSpace G] [OpensMeasurableSpace G] (ν : Measure G) [IsProbabilityMeasure ν]
     {P Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}

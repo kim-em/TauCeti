@@ -10,86 +10,94 @@ import TauCeti.Analysis.InnerProductSpace.LinearPMap.SelfAdjointMaximal
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Complex
 import TauCeti.Geometry.Manifold.VectorBundle.Section.CutoffFrame
 import TauCeti.LinearAlgebra.LinearMap.HodgeDecomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth Hodge theory of an elliptic complex on a compact manifold
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E`, `F`, `G` smooth complex vector bundles over `M` with Hermitian fibres, that of `F`
-smooth. Consider an elliptic complex `Γ(E) --P--> Γ(F) --Q--> Γ(G)` of classical
-pseudodifferential operators of a common order `m`, with formal adjoints `P'` and `Q'` and elliptic
-Laplacian `P P' + Q' Q`, and its `L²` Hilbert complex of weak realizations `d₀ = (P')†`,
-`d₁ = (Q')†` (`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.HilbertComplex`).
-This file connects the Hodge theory of that Hilbert complex to smooth sections.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E`, $`F`, $`G` smooth complex vector bundles over $`M` with Hermitian
+fibres, that of $`F` smooth. Consider an elliptic complex
+$`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(G)` of classical pseudodifferential operators of a
+common order $`m`, with formal adjoints $`P'` and $`Q'` and elliptic Laplacian $`P P' + Q' Q`, and
+its $`L^2` Hilbert complex of weak realizations $`d_0 = (P')^\dagger`, $`d_1 = (Q')^\dagger`
+({module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.HilbertComplex`). This
+file connects the Hodge theory of that Hilbert complex to smooth sections.
 
-The class of every smooth section `v` of `F` lies in the domain of the Laplacian
-`Δ = d₀ d₀† + d₁† d₁`, with `Δ v = (P P' + Q' Q) v` (`TauCeti.toLp_mem_domain_hodgeLaplacian`,
-`TauCeti.hodgeLaplacian_toLp`). So every `g` in the domain of `Δ` is a weak solution of
-`(P P' + Q' Q) g = Δ g`, and elliptic regularity for weak solutions puts it in `H^{2m}(M; F)`: `Δ`
-lies inside the realization of the formally self-adjoint elliptic operator `P P' + Q' Q` with domain
-`H^{2m}(M; F)`. Since `Δ` is self-adjoint, it has no proper symmetric extension, and the two
+The class of every smooth section $`v` of $`F` lies in the domain of the Laplacian
+$`\Delta = d_0 d_0^\dagger + d_1^\dagger d_1`, with $`\Delta v = (P P' + Q' Q) v`
+({forward}`TauCeti.toLp_mem_domain_hodgeLaplacian`, {forward}`TauCeti.hodgeLaplacian_toLp`). So
+every $`g` in the domain of $`\Delta` is a weak solution of $`(P P' + Q' Q) g = \Delta g`, and
+elliptic regularity for weak solutions puts it in $`H^{2m}(M; F)`: $`\Delta` lies inside the
+realization of the formally self-adjoint elliptic operator $`P P' + Q' Q` with domain
+$`H^{2m}(M; F)`. Since $`\Delta` is self-adjoint, it has no proper symmetric extension, and the two
 operators are equal
-(`TauCeti.IsSectionClassicalElliptic.hodgeLaplacian_eq_sectionChartSobolevRealization`). Elliptic
-regularity for this realization then gives the Hodge theory of the complex of smooth sections:
+({forward}`TauCeti.IsSectionClassicalElliptic.hodgeLaplacian_eq_sectionChartSobolevRealization`).
+Elliptic regularity for this realization then gives the Hodge theory of the complex of smooth
+sections:
 
-* the harmonic sections `ker d₁ ∩ ker d₀†` are exactly the classes of the smooth sections `h` of
-  `F` with `P' h = 0` and `Q h = 0`
-  (`TauCeti.IsSectionClassicalElliptic.harmonicSpace_eq_map_toLp`), which make up the kernel of the
-  realization of `P P' + Q' Q`
-  (`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_comp_add_comp`);
-* for `m > 0`, every smooth section `f` of `F` is `(P P' + Q' Q) w + h` for smooth sections `w` and
-  `h` with `P' h = 0` and `Q h = 0`
-  (`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`): `h` is the orthogonal
-  projection of `f` onto the harmonic sections, and the solution `w` of `(P P' + Q' Q) w = f - h`
-  is smooth by elliptic regularity. This is the **smooth Hodge
-  decomposition** `Γ(F) = P Γ(E) + ℋ + Q' Γ(G)`
-  (`TauCeti.IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top`);
-* a smooth section `f` with `Q f = 0` is the sum of an element of the range of `P` and a smooth
-  harmonic section (`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`), so the
-  cohomology `ker Q ⧸ range P` of the complex of smooth sections is isomorphic to the space of
-  smooth harmonic sections (`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv`), which
-  sends a class to a harmonic representative
-  (`TauCeti.IsSectionClassicalElliptic.sub_kerQuotientRangeEquiv_mk_mem_range`), finite
-  dimensional
-  (`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range`), of the dimension of
-  the space of smooth harmonic sections
-  (`TauCeti.IsSectionClassicalElliptic.finrank_ker_quotient_range`).
+* the harmonic sections $`\ker d_1 \cap \ker d_0^\dagger` are exactly the classes of the smooth
+  sections $`h` of $`F` with $`P' h = 0` and $`Q h = 0`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.harmonicSpace_eq_map_toLp`), which make up the
+  kernel of the realization of $`P P' + Q' Q`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_comp_add_comp`);
+* for $`m > 0`, every smooth section $`f` of $`F` is $`(P P' + Q' Q) w + h` for smooth sections $`w`
+  and $`h` with $`P' h = 0` and $`Q h = 0`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`): $`h` is the orthogonal
+  projection of $`f` onto the harmonic sections, and the solution $`w` of $`(P P' + Q' Q) w = f - h`
+  is smooth by elliptic regularity. This is the *smooth Hodge decomposition*
+  $`\Gamma(F) = P \Gamma(E) + \mathcal{H} + Q' \Gamma(G)`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top`);
+* a smooth section $`f` with $`Q f = 0` is the sum of an element of the range of $`P` and a smooth
+  harmonic section ({forward}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`), so
+  the cohomology $`\ker Q / \operatorname{range} P` of the complex of smooth sections is isomorphic
+  to the space of smooth harmonic sections
+  ({forward}`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv`), which sends a class to a
+  harmonic representative
+  ({forward}`TauCeti.IsSectionClassicalElliptic.sub_kerQuotientRangeEquiv_mk_mem_range`), finite
+  dimensional ({forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range`),
+  of the dimension of the space of smooth harmonic sections
+  ({forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_quotient_range`).
 
 The smooth Hodge decomposition
-(`TauCeti.IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top`) and the results of
-the last item are instances of the linear algebra of
-`TauCeti.LinearAlgebra.LinearMap.HodgeDecomposition`, applied to the decomposition
-`Γ(F) = (P P' + Q' Q) Γ(F) + ℋ` of `TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`
-(restated as `TauCeti.IsSectionClassicalElliptic.codisjoint_range_comp_add_comp_ker_inf_ker`).
+({forward}`TauCeti.IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top`) and the
+results of the last item are instances of the linear algebra of
+{module}`TauCeti.LinearAlgebra.LinearMap.HodgeDecomposition`, applied to the decomposition
+$`\Gamma(F) = (P P' + Q' Q) \Gamma(F) + \mathcal{H}` of
+{forward}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker` (restated as
+{forward}`TauCeti.IsSectionClassicalElliptic.codisjoint_range_comp_add_comp_ker_inf_ker`).
 
 ## Main results
 
-* `TauCeti.toLp_mem_domain_hodgeLaplacian`, `TauCeti.hodgeLaplacian_toLp`: on smooth sections
-  the Laplacian of the complex is `P P' + Q' Q`.
-* `TauCeti.IsSectionClassicalElliptic.hodgeLaplacian_eq_sectionChartSobolevRealization`: the
-  Laplacian of the complex is the realization of `P P' + Q' Q` with domain `H^{2m}(M; F)`.
-* `TauCeti.IsSectionClassicalElliptic.harmonicSpace_eq_map_toLp`,
-  `TauCeti.IsSectionClassicalElliptic.finrank_harmonicSpace`: the harmonic sections are smooth.
-* `TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker`: the smooth harmonic sections
-  form a finite-dimensional space.
-* `TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`,
-  `TauCeti.IsSectionClassicalElliptic.codisjoint_range_comp_add_comp_ker_inf_ker`,
-  `TauCeti.IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top`: the smooth Hodge
-  decomposition.
-* `TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`,
-  `TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv`,
-  `TauCeti.IsSectionClassicalElliptic.sub_kerQuotientRangeEquiv_mk_mem_range`,
-  `TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range`,
-  `TauCeti.IsSectionClassicalElliptic.finrank_ker_quotient_range`: the smooth cohomology is finite
-  dimensional and represented by the smooth harmonic sections.
+* {forward}`TauCeti.toLp_mem_domain_hodgeLaplacian`, {forward}`TauCeti.hodgeLaplacian_toLp`: on
+  smooth sections the Laplacian of the complex is $`P P' + Q' Q`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.hodgeLaplacian_eq_sectionChartSobolevRealization`:
+  the Laplacian of the complex is the realization of $`P P' + Q' Q` with domain $`H^{2m}(M; F)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.harmonicSpace_eq_map_toLp`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.finrank_harmonicSpace`: the harmonic sections are
+  smooth.
+* {forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker`: the smooth harmonic
+  sections form a finite-dimensional space.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.codisjoint_range_comp_add_comp_ker_inf_ker`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top`: the smooth
+  Hodge decomposition.
+* {forward}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.sub_kerQuotientRangeEquiv_mk_mem_range`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range`,
+  {forward}`TauCeti.IsSectionClassicalElliptic.finrank_ker_quotient_range`: the smooth cohomology is
+  finite dimensional and represented by the smooth harmonic sections.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes, their Laplacians and finite cohomology).
-* J. Brüning, M. Lesch, *Hilbert complexes*, J. Funct. Anal. 108 (1992), §§2–3 (Hilbert complexes
+* J. Brüning, M. Lesch, _Hilbert complexes_, J. Funct. Anal. 108 (1992), §§2–3 (Hilbert complexes
   and elliptic complexes on closed manifolds).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §5 (Hodge theory of elliptic complexes).
 -/
 
@@ -149,8 +157,8 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Smooth sections and the Laplacian of the complex -/
 
-/-- If `P'` is a formal adjoint of `P`, the weak realization `(P')†` of `P` sends the class of a
-smooth section `u` of `E` to that of `P u`. -/
+/-- If {lean}`P'` is a formal adjoint of {lean}`P`, the weak realization $`(P')^\dagger` of
+{lean}`P` sends the class of a smooth section {lean}`u` of {lean}`E` to that of {lean}`P u`. -/
 private theorem exists_adjoint_sectionChartSobolevRealization_toLp_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -167,8 +175,9 @@ private theorem exists_adjoint_sectionChartSobolevRealization_toLp_eq
   exact ⟨hle.1 hu, (LinearPMap.apply_comp_inclusion hle ⟨_, hu⟩).symm.trans
     (sectionChartSobolevRealization_toLp hμ he ψ t ρ hρ b hψ hρψ he' φ t' χ hχ b' hφ hχφ P hm hP u)⟩
 
-/-- If `P'` is a formal adjoint of `P`, the double adjoint `(P')††` of the realization of `P'` sends
-the class of a smooth section `v` of `F` to that of `P' v`. -/
+/-- If {lean}`P'` is a formal adjoint of {lean}`P`, the double adjoint $`(P')^{\dagger\dagger}` of
+the realization of {lean}`P'` sends the class of a smooth section {lean}`v` of {lean}`F` to that of
+{lean}`P' v`. -/
 private theorem exists_adjoint_adjoint_sectionChartSobolevRealization_toLp_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -186,9 +195,10 @@ private theorem exists_adjoint_adjoint_sectionChartSobolevRealization_toLp_eq
     (sectionChartSobolevRealization_toLp hμ he' φ t' χ hχ b' hφ hχφ he ψ t ρ hρ b hψ hρψ P' hm hP'
       v)⟩
 
-/-- If `P'` is a formal adjoint of `P`, the triple adjoint `(P')†††` of the realization of `P'`, the
-double adjoint of the weak realization `(P')†` of `P`, sends the class of a smooth section `u` of
-`E` to that of `P u`. -/
+/-- If {lean}`P'` is a formal adjoint of {lean}`P`, the triple adjoint
+$`(P')^{\dagger\dagger\dagger}` of the realization of {lean}`P'`, the double adjoint of the weak
+realization $`(P')^\dagger` of {lean}`P`, sends the class of a smooth section {lean}`u` of {lean}`E`
+to that of {lean}`P u`. -/
 private theorem exists_adjoint_adjoint_adjoint_sectionChartSobolevRealization_toLp_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -210,9 +220,9 @@ private theorem exists_adjoint_adjoint_adjoint_sectionChartSobolevRealization_to
     (b := b) (t' := t') (hχ := hχ) (b' := b') hμ hψ hρψ hφ hχφ hP hP' hPP' hm u
   exact ⟨hle.1 hu, (LinearPMap.apply_comp_inclusion hle ⟨_, hu⟩).symm.trans hAu⟩
 
-/-- The Laplacian `d₀ d₀† + d₁† d₁` of the weak realizations `d₀ = (P')†` and `d₁ = (Q')†` contains
-the class of every smooth section `v` of `F` in its domain, and sends it to the class of
-`(P P' + Q' Q) v`. -/
+/-- The Laplacian $`d_0 d_0^\dagger + d_1^\dagger d_1` of the weak realizations
+$`d_0 = (P')^\dagger` and $`d_1 = (Q')^\dagger` contains the class of every smooth section {lean}`v`
+of {lean}`F` in its domain, and sends it to the class of $`(P P' + Q' Q) v`. -/
 private theorem exists_hodgeLaplacian_toLp_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -258,10 +268,12 @@ private theorem exists_hodgeLaplacian_toLp_eq
     _ = ContMDiffSection.toLp 2 μ ((P ∘ₗ P' + Q' ∘ₗ Q) v) := by
         rw [hA₀', hB₁', LinearMap.add_apply, LinearMap.comp_apply, LinearMap.comp_apply, map_add]
 
-/-- **Smooth sections lie in the domain of the Laplacian of the complex.** Let `P : Γ(E) → Γ(F)` and
-`Q : Γ(F) → Γ(G)` be classical pseudodifferential operators of order `m ≥ 0` with formal adjoints
-`P'` and `Q'` of order `m`. The class of every smooth section of `F` lies in the domain of the
-Laplacian `d₀ d₀† + d₁† d₁` of the weak realizations `d₀ = (P')†` of `P` and `d₁ = (Q')†` of `Q`. -/
+/-- *Smooth sections lie in the domain of the Laplacian of the complex.* Let
+$`P : \Gamma(E) \to \Gamma(F)` and $`Q : \Gamma(F) \to \Gamma(G)` be classical pseudodifferential
+operators of order $`m \ge 0` with formal adjoints {lean}`P'` and {lean}`Q'` of order {lean}`m`. The
+class of every smooth section of {lean}`F` lies in the domain of the Laplacian
+$`d_0 d_0^\dagger + d_1^\dagger d_1` of the weak realizations $`d_0 = (P')^\dagger` of {lean}`P` and
+$`d_1 = (Q')^\dagger` of {lean}`Q`. -/
 theorem toLp_mem_domain_hodgeLaplacian
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -276,10 +288,10 @@ theorem toLp_mem_domain_hodgeLaplacian
         hm)†).domain :=
   (exists_hodgeLaplacian_toLp_eq hμ hψ hρψ hφ hχφ hϑ hσϑ hP hP' hQ hQ' hPP' hQQ' hm v).1
 
-/-- **On smooth sections the Laplacian of the complex is `P P' + Q' Q`.** Under the hypotheses of
-`TauCeti.toLp_mem_domain_hodgeLaplacian`, the Laplacian `d₀ d₀† + d₁† d₁` of the weak realizations
-`d₀ = (P')†` of `P` and `d₁ = (Q')†` of `Q` sends the class of a smooth section `v` of `F` to the
-class of `(P P' + Q' Q) v`. -/
+/-- *On smooth sections the Laplacian of the complex is $`P P' + Q' Q`.* Under the hypotheses of
+{name}`TauCeti.toLp_mem_domain_hodgeLaplacian`, the Laplacian $`d_0 d_0^\dagger + d_1^\dagger d_1`
+of the weak realizations $`d_0 = (P')^\dagger` of {lean}`P` and $`d_1 = (Q')^\dagger` of {lean}`Q`
+sends the class of a smooth section {lean}`v` of {lean}`F` to the class of $`(P P' + Q' Q) v`. -/
 theorem hodgeLaplacian_toLp
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -298,14 +310,15 @@ theorem hodgeLaplacian_toLp
 
 /-! ### The Laplacian of an elliptic complex and its harmonic sections -/
 
-/-- **The Laplacian of an elliptic complex is the realization of `P P' + Q' Q`.** On a compact
-manifold modelled on `ℝⁿ`, with a finite measure `μ` that has a smooth positive density, let `E`,
-`F`, `G` be bundles with Hermitian fibres, that of `F` smooth, and
-`Γ(E) --P--> Γ(F) --Q--> Γ(G)` classical pseudodifferential operators of order `m ≥ 0` with
-`Q ∘ P = 0`, with formal adjoints `P'` and `Q'` of order `m`, such that `P P' + Q' Q` is elliptic
-of order `2m`. Then the Laplacian `d₀ d₀† + d₁† d₁` of the weak realizations `d₀ = (P')†` of `P`
-and `d₁ = (Q')†` of `Q`, on its maximal domain, is the realization of `P P' + Q' Q` in `L²(F, μ)`
-with domain `H^{2m}(M; F)`. -/
+/-- *The Laplacian of an elliptic complex is the realization of $`P P' + Q' Q`.* On a compact
+manifold modelled on $`\mathbb{R}^n`, with a finite measure {lean}`μ` that has a smooth positive
+density, let {lean}`E`, {lean}`F`, {lean}`G` be bundles with Hermitian fibres, that of {lean}`F`
+smooth, and $`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(G)` classical pseudodifferential operators
+of order $`m \ge 0` with $`Q \circ P = 0`, with formal adjoints {lean}`P'` and {lean}`Q'` of order
+{lean}`m`, such that $`P P' + Q' Q` is elliptic of order $`2m`. Then the Laplacian
+$`d_0 d_0^\dagger + d_1^\dagger d_1` of the weak realizations $`d_0 = (P')^\dagger` of {lean}`P` and
+$`d_1 = (Q')^\dagger` of {lean}`Q`, on its maximal domain, is the realization of $`P P' + Q' Q` in
+$`L^2(F, \mu)` with domain $`H^{2m}(M; F)`. -/
 theorem IsSectionClassicalElliptic.hodgeLaplacian_eq_sectionChartSobolevRealization
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -371,13 +384,14 @@ theorem IsSectionClassicalElliptic.hodgeLaplacian_eq_sectionChartSobolevRealizat
       h2m hD u] at hu
     rw [hu, ← hgg', hweak]
 
-/-- **The kernel of the realization of the Laplacian.** On a compact manifold modelled on `ℝⁿ`,
-with a finite measure `μ` that has a smooth positive density, let `E`, `F`, `G` be bundles with
-Hermitian fibres, that of `F` smooth, and `P : Γ(E) → Γ(F)`, `Q : Γ(F) → Γ(G)` classical
-pseudodifferential operators of order `m ≥ 0` with formal adjoints `P'` and `Q'` of order `m`,
-such that `P P' + Q' Q` is elliptic of order `2m`. The kernel of the realization of `P P' + Q' Q`
-in `L²(F, μ)` with domain `H^{2m}(M; F)` consists of the classes of the smooth sections `h` of `F`
-with `P' h = 0` and `Q h = 0`. -/
+/-- *The kernel of the realization of the Laplacian.* On a compact manifold modelled on
+$`\mathbb{R}^n`, with a finite measure {lean}`μ` that has a smooth positive density, let {lean}`E`,
+{lean}`F`, {lean}`G` be bundles with Hermitian fibres, that of {lean}`F` smooth, and
+$`P : \Gamma(E) \to \Gamma(F)`, $`Q : \Gamma(F) \to \Gamma(G)` classical pseudodifferential
+operators of order $`m \ge 0` with formal adjoints {lean}`P'` and {lean}`Q'` of order {lean}`m`,
+such that $`P P' + Q' Q` is elliptic of order $`2m`. The kernel of the realization of $`P P' + Q' Q`
+in $`L^2(F, \mu)` with domain $`H^{2m}(M; F)` consists of the classes of the smooth sections $`h` of
+{lean}`F` with $`P' h = 0` and $`Q h = 0`. -/
 theorem IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_comp_add_comp
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -409,11 +423,12 @@ theorem IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_comp_add_c
       rw [sectionChartSobolevRealization_toLp hμ he' φ t' χ hχ b' hφ hχφ he' φ t' χ hχ b' hφ hχφ _
         h2m hD u, LinearMap.mem_ker.1 hu, map_zero]⟩
 
-/-- **Harmonic sections of an elliptic complex are smooth.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.hodgeLaplacian_eq_sectionChartSobolevRealization`, the `L²`
-harmonic sections `ker d₁ ∩ ker d₀†` of the weak realizations `d₀ = (P')†` of `P` and
-`d₁ = (Q')†` of `Q` are exactly the classes of the smooth sections `h` of `F` with `P' h = 0` and
-`Q h = 0`, the kernel of the realization of `P P' + Q' Q`. -/
+/-- *Harmonic sections of an elliptic complex are smooth.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.hodgeLaplacian_eq_sectionChartSobolevRealization`, the
+$`L^2` harmonic sections $`\ker d_1 \cap \ker d_0^\dagger` of the weak realizations
+$`d_0 = (P')^\dagger` of {lean}`P` and $`d_1 = (Q')^\dagger` of {lean}`Q` are exactly the classes of
+the smooth sections $`h` of {lean}`F` with $`P' h = 0` and $`Q h = 0`, the kernel of the realization
+of $`P P' + Q' Q`. -/
 theorem IsSectionClassicalElliptic.harmonicSpace_eq_map_toLp
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -439,9 +454,9 @@ theorem IsSectionClassicalElliptic.harmonicSpace_eq_map_toLp
       hPP' hQQ' hQP hm,
     hΔ.ker_sectionChartSobolevRealization_comp_add_comp hμ hφ hχφ hP hP' hQ hQ' hPP' hQQ' hm]
 
-/-- Under the hypotheses of `TauCeti.IsSectionClassicalElliptic.harmonicSpace_eq_map_toLp`, the
-`L²` harmonic sections of the weak realizations of an elliptic complex have the dimension of the
-space of smooth sections `h` of `F` with `P' h = 0` and `Q h = 0`. -/
+/-- Under the hypotheses of {name}`TauCeti.IsSectionClassicalElliptic.harmonicSpace_eq_map_toLp`,
+the $`L^2` harmonic sections of the weak realizations of an elliptic complex have the dimension of
+the space of smooth sections $`h` of {lean}`F` with $`P' h = 0` and $`Q h = 0`. -/
 theorem IsSectionClassicalElliptic.finrank_harmonicSpace
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -464,11 +479,11 @@ theorem IsSectionClassicalElliptic.finrank_harmonicSpace
 
 include hμ in
 /-- Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_comp_add_comp`, with the
-Hermitian metric of `F` smooth and `m > 0`, the smooth sections `h` of `F` with `P' h = 0` and
-`Q h = 0` form a finite-dimensional space: their
-classes are the kernel of the realization of `P P' + Q' Q`, which has compact resolvent. For fibre
-inner products over `ℝ` this is `TauCeti.finiteDimensional_ker_inf_ker_of_exact`. -/
+{name}`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_comp_add_comp`, with
+the Hermitian metric of {lean}`F` smooth and $`m > 0`, the smooth sections $`h` of {lean}`F` with
+$`P' h = 0` and $`Q h = 0` form a finite-dimensional space: their classes are the kernel of the
+realization of $`P P' + Q' Q`, which has compact resolvent. For fibre inner products over
+$`\mathbb{R}` this is {name}`TauCeti.finiteDimensional_ker_inf_ker_of_exact`. -/
 theorem IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -501,12 +516,12 @@ theorem IsSectionClassicalElliptic.finiteDimensional_ker_inf_ker
 /-! ### The smooth Hodge decomposition -/
 
 include hμ in
-/-- **The smooth Hodge decomposition of an elliptic complex.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_comp_add_comp`, with the
-Hermitian metric of `F` smooth and `m > 0`, every smooth section `f` of `F` is
-`(P P' + Q' Q) w + h` for smooth sections `w` and `h` of `F` with `P' h = 0` and `Q h = 0`. Here
-`h` is the orthogonal projection of `f` onto the harmonic sections, and `w` solves
-`(P P' + Q' Q) w = f - h`. -/
+/-- *The smooth Hodge decomposition of an elliptic complex.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.ker_sectionChartSobolevRealization_comp_add_comp`, with
+the Hermitian metric of {lean}`F` smooth and $`m > 0`, every smooth section {lean}`f` of {lean}`F`
+is $`(P P' + Q' Q) w + h` for smooth sections $`w` and $`h` of {lean}`F` with $`P' h = 0` and
+$`Q h = 0`. Here $`h` is the orthogonal projection of {lean}`f` onto the harmonic sections, and $`w`
+solves $`(P P' + Q' Q) w = f - h`. -/
 theorem IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -562,10 +577,10 @@ theorem IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker
   rwa [hDw, sub_sub_cancel]
 
 include hμ in
-/-- **The smooth Laplacian of an elliptic complex is onto up to harmonic sections.** Under the
-hypotheses of `TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`, the range of
-`P P' + Q' Q` and the smooth harmonic sections, killed by `P'` and `Q`, together span the smooth
-sections of `F`. -/
+/-- *The smooth Laplacian of an elliptic complex is onto up to harmonic sections.* Under the
+hypotheses of {name}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`, the range of
+$`P P' + Q' Q` and the smooth harmonic sections, killed by {lean}`P'` and {lean}`Q`, together span
+the smooth sections of {lean}`F`. -/
 theorem IsSectionClassicalElliptic.codisjoint_range_comp_add_comp_ker_inf_ker
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -582,10 +597,10 @@ theorem IsSectionClassicalElliptic.codisjoint_range_comp_add_comp_ker_inf_ker
   exact Submodule.mem_sup.2 ⟨_, ⟨w, rfl⟩, _, hw, add_sub_cancel _ _⟩
 
 include hμ in
-/-- **The smooth Hodge splitting of an elliptic complex.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`, the smooth sections of `F` are
-the sums of an element of the range of `P`, a smooth harmonic section, killed by `P'` and `Q`, and
-an element of the range of `Q'`. -/
+/-- *The smooth Hodge splitting of an elliptic complex.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`, the smooth sections of
+{lean}`F` are the sums of an element of the range of {lean}`P`, a smooth harmonic section, killed by
+{lean}`P'` and {lean}`Q`, and an element of the range of {lean}`Q'`. -/
 theorem IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -603,10 +618,10 @@ theorem IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top
 /-! ### The smooth cohomology of an elliptic complex -/
 
 include hμ in
-/-- **Closed smooth sections are exact up to harmonic ones.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`, if `Q ∘ P = 0`, a smooth section
-`f` of `F` with `Q f = 0` is the sum of an element of the range of `P` and a smooth harmonic
-section, killed by `P'` and `Q`. -/
+/-- *Closed smooth sections are exact up to harmonic ones.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_sub_mem_ker_inf_ker`, if $`Q \circ P = 0`, a smooth
+section $`f` of {lean}`F` with $`Q f = 0` is the sum of an element of the range of {lean}`P` and a
+smooth harmonic section, killed by {lean}`P'` and {lean}`Q`. -/
 theorem IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -626,11 +641,12 @@ theorem IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker
       (ContMDiffSection.integral_inner_symm_of_forall_integral_inner_eq hQQ')) hQP
 
 include hμ in
-/-- **The smooth cohomology of an elliptic complex is represented by harmonic sections.** Under the
-hypotheses of `TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology
-`ker Q ⧸ range P` of the complex of smooth sections at `F` is isomorphic to the space of smooth
-harmonic sections, killed by `P'` and `Q`. The inverse sends a harmonic section to its class
-(`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv_symm_apply`). -/
+/-- *The smooth cohomology of an elliptic complex is represented by harmonic sections.* Under the
+hypotheses of {name}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`, the
+cohomology $`\ker Q / \operatorname{range} P` of the complex of smooth sections at {lean}`F` is
+isomorphic to the space of smooth harmonic sections, killed by {lean}`P'` and {lean}`Q`. The inverse
+sends a harmonic section to its class
+({forward}`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv_symm_apply`). -/
 noncomputable def IsSectionClassicalElliptic.kerQuotientRangeEquiv
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -651,9 +667,10 @@ noncomputable def IsSectionClassicalElliptic.kerQuotientRangeEquiv
     (ContMDiffSection.disjoint_range_ker_of_forall_integral_inner_eq
       (ContMDiffSection.integral_inner_symm_of_forall_integral_inner_eq hQQ')) hQP
 
-/-- The isomorphism `TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv` sends the class of
-a smooth harmonic section to itself: its inverse sends a smooth section `h` of `F` with `P' h = 0`
-and `Q h = 0` to the class of `h` in `ker Q ⧸ range P`. -/
+/-- The isomorphism {name}`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv` sends the class
+of a smooth harmonic section to itself: its inverse sends a smooth section {lean}`h` of {lean}`F`
+with {lean}`P' h = 0` and {lean}`Q h = 0` to the class of {lean}`h` in
+$`\ker Q / \operatorname{range} P`. -/
 @[simp]
 theorem IsSectionClassicalElliptic.kerQuotientRangeEquiv_symm_apply
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
@@ -670,9 +687,10 @@ theorem IsSectionClassicalElliptic.kerQuotientRangeEquiv_symm_apply
       Submodule.Quotient.mk ⟨h, (Submodule.mem_inf.1 h.property).2⟩ := by
   rw [kerQuotientRangeEquiv, LinearMap.kerQuotientRangeEquivOfCodisjoint_symm_apply]
 
-/-- **The harmonic representative of a smooth cohomology class.** The isomorphism
-`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv` sends the class of a smooth section `f`
-with `Q f = 0` to a smooth harmonic section differing from `f` by an element of the range of `P`. -/
+/-- *The harmonic representative of a smooth cohomology class.* The isomorphism
+{name}`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv` sends the class of a smooth section
+{lean}`f` with {lean}`Q f = 0` to a smooth harmonic section differing from {lean}`f` by an element
+of the range of {lean}`P`. -/
 theorem IsSectionClassicalElliptic.sub_kerQuotientRangeEquiv_mk_mem_range
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -692,9 +710,10 @@ theorem IsSectionClassicalElliptic.sub_kerQuotientRangeEquiv_mk_mem_range
   exact LinearMap.sub_kerQuotientRangeEquivOfCodisjoint_mk_mem_range _ _ _ hQP f
 
 include hμ in
-/-- **The smooth cohomology of an elliptic complex is finite dimensional.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology `ker Q ⧸ range P`
-of the complex of smooth sections `Γ(E) --P--> Γ(F) --Q--> Γ(G)` at `F` is finite dimensional. -/
+/-- *The smooth cohomology of an elliptic complex is finite dimensional.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology
+$`\ker Q / \operatorname{range} P` of the complex of smooth sections
+$`\Gamma(E) --P-\to \Gamma(F) --Q-\to \Gamma(G)` at {lean}`F` is finite dimensional. -/
 theorem IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)
@@ -711,10 +730,10 @@ theorem IsSectionClassicalElliptic.finiteDimensional_ker_quotient_range
   (hΔ.kerQuotientRangeEquiv hμ hF hP hP' hQ hQ' hPP' hQQ' hQP hm).symm.finiteDimensional
 
 include hμ in
-/-- **Hodge theorem for the smooth cohomology of an elliptic complex.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology `ker Q ⧸ range P`
-of the complex of smooth sections at `F` has the dimension of the space of smooth harmonic sections,
-killed by `P'` and `Q`. -/
+/-- *Hodge theorem for the smooth cohomology of an elliptic complex.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology
+$`\ker Q / \operatorname{range} P` of the complex of smooth sections at {lean}`F` has the dimension
+of the space of smooth harmonic sections, killed by {lean}`P'` and {lean}`Q`. -/
 theorem IsSectionClassicalElliptic.finrank_ker_quotient_range
     (hΔ : IsSectionClassicalElliptic (2 * m) (P ∘ₗ P' + Q' ∘ₗ Q))
     (hF : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (F x)

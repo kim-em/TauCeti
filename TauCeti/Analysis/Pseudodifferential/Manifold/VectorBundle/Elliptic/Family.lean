@@ -14,67 +14,72 @@ import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.UnitFrequ
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ellipticity along continuous families of principal symbols
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres `V` and `W`. The principal symbols of the classical
-pseudodifferential operators `Γ(E) → Γ(F)` of order `m` are the smooth positively homogeneous
-`Hom(E, F)`-valued symbols of degree `m` on the cotangent bundle
-(`TauCeti.sectionHomogeneousCotangentSymbols`). A family `y ↦ a y` of them, indexed by a
-topological space `X`, is *continuous* when all its readings
-`θ(e x) χ(x) ψ(x) ℓ(t'ₓ (a_y(x, ξ) (t⁻¹ₓ v)))` in trivializations `t`, `t'`, read in a chart `e` of
-the maximal atlas and localized by cutoffs `θ`, `χ`, `ψ`
-(`OpenPartialHomeomorph.chartHomogeneousSymbol`), depend continuously on `y` as homogeneous symbols
-on `ℝⁿ`. This is the continuity under which the index of elliptic operators is invariant
-(`isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq` in
-`TauCeti`).
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres $`V` and $`W`. The principal symbols of the classical
+pseudodifferential operators $`\Gamma(E) \to \Gamma(F)` of order $`m` are the smooth positively
+homogeneous $`\operatorname{Hom}(E, F)`-valued symbols of degree $`m` on the cotangent bundle
+({name}`TauCeti.sectionHomogeneousCotangentSymbols`). A family $`y \mapsto a y` of them, indexed by
+a topological space $`X`, is _continuous_ when all its readings
+$`\theta(e x) \chi(x) \psi(x) \mathcal{l}(t'_x (a_y(x, \xi) (t^{-1}_x v)))` in trivializations $`t`,
+$`t'`, read in a chart $`e` of the maximal atlas and localized by cutoffs $`\theta`, $`\chi`,
+$`\psi` ({name}`OpenPartialHomeomorph.chartHomogeneousSymbol`), depend continuously on $`y` as
+homogeneous symbols on $`\mathbb{R}^n`. This is the continuity under which the index of elliptic
+operators is invariant
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index")}`TauCeti.isLocallyConstant_index_sectionChartSobolevExtension_of_sectionClassicalPrincipalSymbol_eq`
+in TauCeti).
 
 This file shows that ellipticity propagates along such families.
 
-* **Ellipticity is open in the parameter.** If `a y₀` is bijective at every nonzero covector at
-  `x₀`, then `a y` is bijective at every nonzero covector at `x` for all `(y, x)` near `(y₀, x₀)`
-  (`TauCeti.eventually_forall_bijective_of_continuous_chartHomogeneousSymbol`). In a chart at `x₀`
-  and frames of `E` and `F` over it, the readings of `a y` assemble into a continuous family of
-  matrix-valued homogeneous symbols on `ℝⁿ`, whose invertibility is open in the parameter and the
-  position (`TauCeti.HomogeneousSymbol.eventually_forall_isInvertible_coefficient_of_continuousOn`).
-* **Short segments are elliptic.** If `a y₀` is bijective at every nonzero covector over a compact
-  set `K`, then for every `y` near `y₀` the whole straight-line homotopy
-  `(1 - τ) a y₀ + τ a y`, `τ ∈ [0, 1]`, is bijective at every nonzero covector over `K`
-  (`TauCeti.eventually_forall_bijective_smul_add_smul_of_isCompact`). This follows from the first
-  statement applied to the family `(y, τ) ↦ (1 - τ) a y₀ + τ a y`, by compactness of
-  `[0, 1] × K`.
+* *Ellipticity is open in the parameter.* If $`a y_0` is bijective at every nonzero covector at
+  $`x_0`, then $`a y` is bijective at every nonzero covector at $`x` for all $`(y, x)` near
+  $`(y_0, x_0)`
+  ({forward}`TauCeti.eventually_forall_bijective_of_continuous_chartHomogeneousSymbol`). In a chart
+  at $`x_0` and frames of $`E` and $`F` over it, the readings of $`a y` assemble into a continuous
+  family of matrix-valued homogeneous symbols on $`\mathbb{R}^n`, whose invertibility is open in the
+  parameter and the position
+  ({name}`TauCeti.HomogeneousSymbol.eventually_forall_isInvertible_coefficient_of_continuousOn`).
+* *Short segments are elliptic.* If $`a y_0` is bijective at every nonzero covector over a compact
+  set $`K`, then for every $`y` near $`y_0` the whole straight-line homotopy
+  $`(1 - \tau) a y_0 + \tau a y`, $`\tau \in [0, 1]`, is bijective at every nonzero covector over
+  $`K` ({forward}`TauCeti.eventually_forall_bijective_smul_add_smul_of_isCompact`). This follows
+  from the first statement applied to the family $`(y, \tau) \mapsto (1 - \tau) a y_0 + \tau a y`,
+  by compactness of $`[0, 1] \times K`.
 
 On a compact manifold the second statement reduces the invariance of an index along a continuous
 family of elliptic principal symbols to its invariance along straight-line homotopies. That is how
 the equivariant index is shown to be locally constant along such families
-(`isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq` in
-`TauCeti`), where the operators realizing the family must all be equivariant.
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.EquivariantIndex")}`TauCeti.isLocallyConstant_sectionChartSobolevEquivariantIndex_of_sectionClassicalPrincipalSymbol_eq`
+in TauCeti), where the operators realizing the family must all be equivariant.
 
 For families that are not smooth, ellipticity is read off a margin of invertibility instead: if the
 readings of two positively homogeneous families at unit frequencies, in the charts and frames of a
-partition of unity, are within margins `δᵢ` of those of one family `G` such that every matrix within
-`δᵢ` of a reading of `G` is invertible, then the straight line between them is bijective at every
-nonzero covector
-(`TauCeti.bijective_smul_add_smul_of_dist_lt`).
+partition of unity, are within margins $`\delta_i` of those of one family $`G` such that every
+matrix within $`\delta_i` of a reading of $`G` is invertible, then the straight line between them is
+bijective at every nonzero covector ({forward}`TauCeti.bijective_smul_add_smul_of_dist_lt`).
 
 ## Main results
 
-* `TauCeti.eventually_forall_bijective_of_continuous_chartHomogeneousSymbol`: ellipticity of a
-  continuous family of principal symbols is open in the parameter and the point.
-* `TauCeti.continuous_chartHomogeneousSymbol_smul_add_smul`: the straight-line homotopy
-  `(y, τ) ↦ (1 - τ) a y₀ + τ a y` of a continuous family is a continuous family.
-* `TauCeti.eventually_forall_bijective_smul_add_smul_of_isCompact`: over a compact set, the
+* {forward}`TauCeti.eventually_forall_bijective_of_continuous_chartHomogeneousSymbol`: ellipticity
+  of a continuous family of principal symbols is open in the parameter and the point.
+* {forward}`TauCeti.continuous_chartHomogeneousSymbol_smul_add_smul`: the straight-line homotopy
+  $`(y, \tau) \mapsto (1 - \tau) a y_0 + \tau a y` of a continuous family is a continuous family.
+* {forward}`TauCeti.eventually_forall_bijective_smul_add_smul_of_isCompact`: over a compact set, the
   straight-line homotopy from an elliptic member of a continuous family to every nearby member is
   elliptic.
-* `TauCeti.bijective_smul_add_smul_of_dist_lt`: convex combinations of two families whose readings
-  in charts and frames (`Bundle.Trivialization.chartFrameReading`) are within a margin of
-  invertibility of an elliptic family are bijective at nonzero covectors.
+* {forward}`TauCeti.bijective_smul_add_smul_of_dist_lt`: convex combinations of two families whose
+  readings in charts and frames ({name}`Bundle.Trivialization.chartFrameReading`) are within a
+  margin of invertibility of an elliptic family are bijective at nonzero covectors.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6 (homotopies of elliptic symbols).
 -/
 
@@ -108,10 +113,11 @@ variable (e : OpenPartialHomeomorph M (CoordinateSpace n))
   (σ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hσE : tsupport σ ⊆ t.baseSet)
   (hσF : tsupport σ ⊆ t'.baseSet)
 
-/-- The matrix-valued homogeneous symbol on `ℝⁿ` assembled from the readings of a principal symbol
-`s` in the chart `e` and the trivializations `t`, `t'`, localized by `θ` and `σ`: its entry in the
-bases `Module.finBasis` is the reading `θ(y) σ(x)² ℓⱼ(t'ₓ (s(x, ξ) (t⁻¹ₓ bᵢ)))`, `x = e⁻¹ y`, for
-the coordinate functionals `ℓⱼ`. -/
+/-- The matrix-valued homogeneous symbol on $`\mathbb{R}^n` assembled from the readings of a
+principal symbol {lean}`s` in the chart {lean}`e` and the trivializations {lean}`t`, {lean}`t'`,
+localized by {lean}`θ` and {lean}`σ`: its entry in the bases {name}`Module.finBasis` is the reading
+$`\theta(y) \sigma(x)^2 \mathcal{l}_j(t'_x (s(x, \xi) (t^{-1}_x b_i)))`, $`x = e^{-1} y`, for the
+coordinate functionals $`\mathcal{l}_j`. -/
 private def frameReading (s : sectionHomogeneousCotangentSymbols n V E W F m) :
     HomogeneousSymbol (CoordinateSpace n) (CoordinateSpace n) V W m :=
   ∑ i, ∑ j, (e.chartHomogeneousSymbol he θ
@@ -149,8 +155,9 @@ private theorem continuousOn_frameReading_coefficient
   simp
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- Where the cutoffs are `1`, the reading of a principal symbol `s` at `(e x, η)` is `s` at the
-covector `⟪η, ·⟫ ∘ de_x` between the frame isomorphisms. -/
+/-- Where the cutoffs are $`1`, the reading of a principal symbol {lean}`s` at {lean}`(e x, η)` is
+{lean}`s` at the covector $`\langle \eta, \cdot \rangle \circ d e_x` between the frame isomorphisms.
+-/
 private theorem coe_frameReading_coefficient (s : sectionHomogeneousCotangentSymbols n V E W F m)
     {x : M} (hx : x ∈ e.source) (hxE : x ∈ t.baseSet) (hxF : x ∈ t'.baseSet) (hθx : θ (e x) = 1)
     (hσx : σ x = 1) (η : CoordinateSpace n) :
@@ -192,8 +199,9 @@ private theorem coe_frameReading_coefficient (s : sectionHomogeneousCotangentSym
   simp only [smul_smul, mul_comm]
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- Where the cutoffs are `1`, the reading of a principal symbol `s` at `(e x, η)` is invertible
-exactly when `s` is bijective at the covector `⟪η, ·⟫ ∘ de_x`. -/
+/-- Where the cutoffs are $`1`, the reading of a principal symbol {lean}`s` at {lean}`(e x, η)` is
+invertible exactly when {lean}`s` is bijective at the covector
+$`\langle \eta, \cdot \rangle \circ d e_x`. -/
 private theorem isInvertible_frameReading_coefficient_iff
     (s : sectionHomogeneousCotangentSymbols n V E W F m) {x : M} (hx : x ∈ e.source)
     (hxE : x ∈ t.baseSet) (hxF : x ∈ t'.baseSet) (hθx : θ (e x) = 1) (hσx : σ x = 1)
@@ -215,12 +223,13 @@ end Reading
 
 /-! ### Ellipticity along continuous families -/
 
-/-- **Ellipticity is open along continuous families of principal symbols.** Let `y ↦ a y` be a
-family of smooth positively homogeneous `Hom(E, F)`-valued symbols of degree `m` whose readings
-`χ(x) ψ(x) ℓ(t'ₓ (a_y(x, ξ) (t⁻¹ₓ v)))` in all trivializations, read in every chart of the maximal
-atlas and localized by every cutoff, depend continuously on `y` as homogeneous symbols. If `a y₀` is
-bijective at every nonzero covector at `x₀`, then `a y` is bijective at every nonzero covector at
-`x` for all `(y, x)` near `(y₀, x₀)`. -/
+/-- *Ellipticity is open along continuous families of principal symbols.* Let $`y \mapsto a y` be a
+family of smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbols of degree
+{lean}`m` whose readings $`\chi(x) \psi(x) \mathcal{l}(t'_x (a_y(x, \xi) (t^{-1}_x v)))` in all
+trivializations, read in every chart of the maximal atlas and localized by every cutoff, depend
+continuously on $`y` as homogeneous symbols. If {lean}`a y₀` is bijective at every nonzero covector
+at {lean}`x₀`, then $`a y` is bijective at every nonzero covector at $`x` for all $`(y, x)` near
+$`(y_0, x_0)`. -/
 theorem eventually_forall_bijective_of_continuous_chartHomogeneousSymbol
     (ha : ∀ (t₀ : Trivialization V (π V E)) [MemTrivializationAtlas t₀]
       (ψ₀ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hψ₀ : tsupport ψ₀ ⊆ t₀.baseSet) (v : V)
@@ -276,11 +285,11 @@ theorem eventually_forall_bijective_of_continuous_chartHomogeneousSymbol
 
 omit [T2Space M] [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [NormedSpace ℂ V]
   [FiniteDimensional ℂ V] [VectorBundle ℂ V E] [FiniteDimensional ℂ W] in
-/-- **Straight-line homotopies of continuous families are continuous.** The readings of the family
-`(y, τ) ↦ (1 - τ) a y₀ + τ a y` are continuous in `(y, τ)`: each reading is continuous in
-`(y, τ)` as soon as the same reading of `a` is continuous in `y`, since the readings are linear in
-the symbol (`OpenPartialHomeomorph.chartHomogeneousSymbol_add`,
-`OpenPartialHomeomorph.chartHomogeneousSymbol_smul`). -/
+/-- *Straight-line homotopies of continuous families are continuous.* The readings of the family
+$`(y, \tau) \mapsto (1 - \tau) a y_0 + \tau a y` are continuous in $`(y, \tau)`: each reading is
+continuous in $`(y, \tau)` as soon as the same reading of {lean}`a` is continuous in $`y`, since the
+readings are linear in the symbol ({name}`OpenPartialHomeomorph.chartHomogeneousSymbol_add`,
+{name}`OpenPartialHomeomorph.chartHomogeneousSymbol_smul`). -/
 theorem continuous_chartHomogeneousSymbol_smul_add_smul
     {y₀ : X} (t₀ : Trivialization V (π V E)) [MemTrivializationAtlas t₀]
     (ψ₀ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hψ₀ : tsupport ψ₀ ⊆ t₀.baseSet) (v : V)
@@ -300,12 +309,13 @@ theorem continuous_chartHomogeneousSymbol_smul_add_smul
     continuous_const).add ((Complex.continuous_ofReal.comp continuous_snd).smul
       (ha.comp continuous_fst))
 
-/-- **Short segments of a continuous family of principal symbols are elliptic.** Let `y ↦ a y` be a
-family of smooth positively homogeneous `Hom(E, F)`-valued symbols of degree `m` whose readings in
-all trivializations, read in every chart of the maximal atlas and localized by every cutoff, depend
-continuously on `y` as homogeneous symbols. If `a y₀` is bijective at every nonzero covector over a
-compact set `K`, then for every `y` near `y₀` the straight-line homotopy
-`(1 - τ) a y₀ + τ a y`, `τ ∈ [0, 1]`, is bijective at every nonzero covector over `K`. -/
+/-- *Short segments of a continuous family of principal symbols are elliptic.* Let $`y \mapsto a y`
+be a family of smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbols of degree
+{lean}`m` whose readings in all trivializations, read in every chart of the maximal atlas and
+localized by every cutoff, depend continuously on $`y` as homogeneous symbols. If {lean}`a y₀` is
+bijective at every nonzero covector over a compact set {lean}`K`, then for every $`y` near
+{lean}`y₀` the straight-line homotopy $`(1 - \tau) a y_0 + \tau a y`, $`\tau \in [0, 1]`, is
+bijective at every nonzero covector over {lean}`K`. -/
 theorem eventually_forall_bijective_smul_add_smul_of_isCompact
     (ha : ∀ (t₀ : Trivialization V (π V E)) [MemTrivializationAtlas t₀]
       (ψ₀ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hψ₀ : tsupport ψ₀ ⊆ t₀.baseSet) (v : V)
@@ -377,11 +387,11 @@ variable {N : ℕ} {c : Fin N → OpenPartialHomeomorph M (CoordinateSpace n)}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensional ℂ W] in
 include hc in
-/-- **Convex combinations near an elliptic family are bijective.** Let `G` be a family of linear
-maps `G(x, ξ) : E_x → F_x` whose readings at unit frequencies over the supports of the chart cutoffs
-`θᵢ` have a margin of invertibility `δᵢ`. If two positively homogeneous families `s`, `s'` of
-degree `m` are within `δᵢ` of `G` there, then every convex combination `(1 - τ) s + τ s'` is
-bijective at every nonzero covector. -/
+/-- *Convex combinations near an elliptic family are bijective.* Let {lean}`G` be a family of linear
+maps $`G(x, \xi) : E_x \to F_x` whose readings at unit frequencies over the supports of the chart
+cutoffs $`\theta_i` have a margin of invertibility $`\delta_i`. If two positively homogeneous
+families {lean}`s`, {lean}`s'` of degree {lean}`m` are within $`\delta_i` of {lean}`G` there, then
+every convex combination $`(1 - \tau) s + \tau s'` is bijective at every nonzero covector. -/
 theorem bijective_smul_add_smul_of_dist_lt
     (hθ : ∀ x, ∑ i, (c i).cutoffPullback (hc i) (θ i) 1 x = 1)
     (hθT : ∀ i, (c i).symm '' tsupport (θ i) ⊆ (T i).baseSet ∩ (T' i).baseSet)

@@ -12,70 +12,83 @@ import TauCeti.Analysis.Calculus.IteratedFDeriv.Basis.Basic
 import TauCeti.Analysis.Sobolev.BesselPotential.Embedding.Schwartz
 import TauCeti.Geometry.Manifold.PartitionOfUnity.Compact
 import TauCeti.Geometry.Manifold.VectorBundle.Section.ChartReading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudodifferential operators between bundles on bundle tests and their duals
 
-Let `M` be a σ-compact manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles
-over `M` with finite-dimensional model fibres `V` and `W`, and let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`).
-Since `P` is properly supported, it sends compactly supported smooth sections of `E` to compactly
-supported smooth sections of `F`. This file proves that it does so continuously for the test
-topologies, so that `P` acts on the bundle tests `TauCeti.BundleTest` as a continuous linear map
-(`TauCeti.BundleTest.sectionPseudodifferentialCLM`). Its transpose, the precomposition
-`T ↦ T ∘ P`, then acts on continuous linear functionals on the bundle tests of `F`
-(`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`). For a differential operator, which is
-local, the same transpose is `TauCeti.BundleTest.localOperatorDualCLM`
-(`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_eq_localOperatorDualCLM`). On a compact
-manifold, the action on scalar test functions of the operators of
-`TauCeti.classicalPseudodifferentialOperators` is `TauCeti.BundleTest.pseudodifferentialCLM`.
+Let $`M` be a σ-compact manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex
+vector bundles over $`M` with finite-dimensional model fibres $`V` and $`W`, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a classical pseudodifferential operator of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). Since $`P` is properly supported, it
+sends compactly supported smooth sections of $`E` to compactly supported smooth sections of $`F`.
+This file proves that it does so continuously for the test topologies, so that $`P` acts on the
+bundle tests {name}`TauCeti.BundleTest` as a continuous linear map
+({forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM`). Its transpose, the precomposition
+$`T \mapsto T \circ P`, then acts on continuous linear functionals on the bundle tests of $`F`
+({forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`). For a differential operator, which
+is local, the same transpose is {name}`TauCeti.BundleTest.localOperatorDualCLM`
+({forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_eq_localOperatorDualCLM`). On a
+compact manifold, the action on scalar test functions of the operators of
+{name}`TauCeti.classicalPseudodifferentialOperators` is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.BundleTest")}`TauCeti.BundleTest.pseudodifferentialCLM`.
 
 ## The argument
 
 The test topology is the final locally convex topology of its fixed-compact support stages
-(`TauCeti.BundleTest.continuous_iff_continuous_comp`). On the stage of a compact set `K`, a test is
-the sum of the extensions, through charts `c` of the maximal atlas and frames `t`, of its chart
-localizations, test functions supported in fixed compact subsets `L` of the chart targets
-(`TauCeti.ChartCutoffs.sum_chartTestCLM_localize`). So it suffices that `φ ↦ P (ext φ)` is
-continuous from `𝓓_L(ℝⁿ, V)` to the bundle tests of `F`. Proper support puts all these outputs in
-one compact set `K'`, on which they are again sums of chart extensions of their localizations, and
-it suffices that each localization `φ ↦ loc (P (ext φ))`, with values in `𝓓_{L'}(ℝⁿ, W)`, is
-continuous.
+({name}`TauCeti.BundleTest.continuous_iff_continuous_comp`). On the stage of a compact set $`K`, a
+test is the sum of the extensions, through charts $`c` of the maximal atlas and frames $`t`, of its
+chart localizations, test functions supported in fixed compact subsets $`L` of the chart targets
+({name}`TauCeti.ChartCutoffs.sum_chartTestCLM_localize`). So it suffices that
+$`\varphi \mapsto P(\operatorname{ext}(\varphi))` is continuous from
+$`\mathcal{D}_L(\mathbb{R}^n, V)` to the bundle tests of $`F`. Proper support puts all these outputs
+in one compact set $`K'`, on which they are again sums of chart extensions of their localizations,
+and it suffices that each localization
+$`\varphi \mapsto \operatorname{loc}(P(\operatorname{ext}(\varphi)))`, with values in
+$`\mathcal{D}_{L'}(\mathbb{R}^n, W)`, is continuous.
 
-This is an estimate. In a basis of `W`, the coordinates of `loc (P (ext φ))` are chart readings
-of cut-off frame coefficients of `P (ext φ)`, so by the Sobolev embedding their derivatives of order
-`i` are bounded by their `H^r` norms for `r > i + n / 2`. The Sobolev estimate between two charts
-(`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`)
-bounds these by the `H^{r + m}` norms of the coordinates of `φ`, which depend continuously on `φ`.
+This is an estimate. In a basis of $`W`, the coordinates of
+$`\operatorname{loc}(P(\operatorname{ext}(\varphi)))` are chart readings of cut-off frame
+coefficients of $`P(\operatorname{ext}(\varphi))`, so by the Sobolev embedding their derivatives of
+order $`i` are bounded by their $`H^r` norms for $`r > i + n / 2`. The Sobolev estimate between two
+charts
+({name}`TauCeti.exists_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_smul_le`)
+bounds these by the $`H^{r + m}` norms of the coordinates of $`\varphi`, which depend continuously
+on $`\varphi`.
 
 ## Main declarations
 
-* `TauCeti.BundleTest.sectionPseudodifferentialCLM`: the action of `P` on bundle tests, as a
-  continuous linear map, with `TauCeti.BundleTest.sectionPseudodifferentialCLM_apply` and, on a
-  compact manifold, `TauCeti.BundleTest.sectionPseudodifferentialCLM_ofCompactSpace`, the
-  identity, linearity and composition rules `TauCeti.BundleTest.sectionPseudodifferentialCLM_id`,
-  `TauCeti.BundleTest.sectionPseudodifferentialCLM_add`,
-  `TauCeti.BundleTest.sectionPseudodifferentialCLM_sub`,
-  `TauCeti.BundleTest.sectionPseudodifferentialCLM_zero`,
-  `TauCeti.BundleTest.sectionPseudodifferentialCLM_ofReal_smul` and
-  `TauCeti.BundleTest.sectionPseudodifferentialCLM_comp`, the cutoff rule
-  `TauCeti.BundleTest.sectionPseudodifferentialCLM_smul_comp_smul`, and the comparison
-  `TauCeti.BundleTest.sectionPseudodifferentialCLM_eq_localOperatorCLM`.
-* `TauCeti.BundleTest.exists_isCompact_forall_tsupport_sectionPseudodifferentialCLM_subset`,
-  `TauCeti.BundleTest.exists_isCompact_forall_sectionPseudodifferentialCLM_apply_eq_zero`: the
-  two halves of proper support for the action on bundle tests.
-* `TauCeti.BundleTest.sectionPseudodifferentialDualCLM`: its transpose on functionals on bundle
-  tests, with `TauCeti.BundleTest.sectionPseudodifferentialDualCLM_apply`, the identity, addition
-  and composition rules `TauCeti.BundleTest.sectionPseudodifferentialDualCLM_id`,
-  `TauCeti.BundleTest.sectionPseudodifferentialDualCLM_add` and
-  `TauCeti.BundleTest.sectionPseudodifferentialDualCLM_comp` (composites in the reverse order),
-  and the comparison `TauCeti.BundleTest.sectionPseudodifferentialDualCLM_eq_localOperatorDualCLM`.
+* {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM`: the action of $`P` on bundle tests, as
+  a continuous linear map, with {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_apply`
+  and, on a compact manifold,
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_ofCompactSpace`, the identity, linearity
+  and composition rules {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_id`,
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_add`,
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_sub`,
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_zero`,
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_ofReal_smul` and
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_comp`, the cutoff rule
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_smul_comp_smul`, and the comparison
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM_eq_localOperatorCLM`.
+* {forward}`TauCeti.BundleTest.exists_isCompact_forall_tsupport_sectionPseudodifferentialCLM_subset`,
+  {forward}`TauCeti.BundleTest.exists_isCompact_forall_sectionPseudodifferentialCLM_apply_eq_zero`:
+  the two halves of proper support for the action on bundle tests.
+* {forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM`: its transpose on functionals on
+  bundle tests, with {forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_apply`, the
+  identity, addition and composition rules
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_id`,
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_add` and
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_comp` (composites in the reverse
+  order), and the comparison
+  {forward}`TauCeti.BundleTest.sectionPseudodifferentialDualCLM_eq_localOperatorDualCLM`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators I*, second edition,
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators I_, second edition,
   Springer, 1990, §6.3 (distributions on manifolds).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985, §18.1
   (properly supported pseudodifferential operators on manifolds and their action on
   distributions).
 -/
@@ -106,11 +119,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpace n) M]
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯} {m : ℝ}
 
 omit [∀ x, IsScalarTower ℝ ℂ (E x)] [∀ x, IsScalarTower ℝ ℂ (F x)] in
-/-- **The core estimate.** Let `c` and `c'` be charts of the maximal atlas over which `E` and `F`
-are trivialized by `t` and `t'`. Extend a test function `φ` supported in a compact subset `L` of
-the target of `c` through `c` and `t`, apply `P`, and localize the result through `c'`, `t'` and a
-cutoff `ψ`. The derivatives of order `i` of this localization are bounded by the `H^{r + m}` norms
-of the coordinates of `φ`, for `r = i + n + 1`. -/
+/-- *The core estimate.* Let {lean}`c` and {lean}`c'` be charts of the maximal atlas over which
+{lean}`E` and {lean}`F` are trivialized by {lean}`t` and {lean}`t'`. Extend a test function
+$`\varphi` supported in a compact subset {lean}`L` of the target of {lean}`c` through {lean}`c` and
+{lean}`t`, apply {lean}`P`, and localize the result through {lean}`c'`, {lean}`t'` and a cutoff
+{lean}`ψ`. The derivatives of order {lean}`i` of this localization are bounded by the $`H^{r + m}`
+norms of the coordinates of $`\varphi`, for $`r = i + n + 1`. -/
 private theorem exists_seminorm_chartLocalization_apply_chartTestSection_le
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -180,9 +194,10 @@ private theorem exists_seminorm_chartLocalization_apply_chartTestSection_le
     (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _))) hCemb0
 
 omit [∀ x, IsScalarTower ℝ ℂ (E x)] [∀ x, IsScalarTower ℝ ℂ (F x)] in
-/-- Extending a test function `φ` supported in a compact subset `L` of the target of a chart `c`
-through `c` and `t`, applying `P` and localizing the result through a chart `c'`, a
-trivialization `t'` and a cutoff `ψ`, is continuous in `φ`. -/
+/-- Extending a test function $`\varphi` supported in a compact subset {lean}`L` of the target of a
+chart {lean}`c` through {lean}`c` and {lean}`t`, applying {lean}`P` and localizing the result
+through a chart {lean}`c'`, a trivialization {lean}`t'` and a cutoff {lean}`ψ`, is continuous in
+$`\varphi`. -/
 private theorem continuous_chartLocalization_apply_chartTestSection
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {c : OpenPartialHomeomorph M (CoordinateSpace n)}
@@ -227,7 +242,7 @@ private theorem continuous_chartLocalization_apply_chartTestSection
 
 /-! ### The action on bundle tests -/
 
-/-- The linear map underlying `TauCeti.BundleTest.sectionPseudodifferentialCLM`: a properly
+/-- The linear map underlying {forward}`TauCeti.BundleTest.sectionPseudodifferentialCLM`: a properly
 supported operator sends compactly supported sections to compactly supported sections. -/
 private def testLinearMap (hP : IsSectionProperlySupported P) :
     BundleTest 𝓘(ℝ, CoordinateSpace n) V E →ₗ[ℝ] BundleTest 𝓘(ℝ, CoordinateSpace n) W F :=
@@ -248,8 +263,9 @@ private theorem val_symm_testLinearMap (hP : IsSectionProperlySupported P)
       P ((BundleTest.ofCompactlySupported _ V E).symm Φ).val := by
   simp [testLinearMap, LinearMap.restrict_apply]
 
-/-- Extending test functions supported in a compact subset `L` of the target of a chart `c` of the
-maximal atlas through `c` and a trivialization `t`, and then applying `P`, is continuous. -/
+/-- Extending test functions supported in a compact subset {lean}`L` of the target of a chart
+{lean}`c` of the maximal atlas through {lean}`c` and a trivialization {lean}`t`, and then applying
+{lean}`P`, is continuous. -/
 private theorem continuous_testLinearMap_chartTestCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (A : ChartCutoffs 𝓘(ℝ, CoordinateSpace n) M ⊤ M)
@@ -328,16 +344,17 @@ private theorem continuous_testLinearMap (hP : P ∈ sectionClassicalPseudodiffe
 namespace BundleTest
 
 variable (P) in
-/-- **Pseudodifferential operators act on bundle tests.** A classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` between bundles is properly supported, so it sends compactly supported smooth
-sections of `E` to compactly supported smooth sections of `F`, and it does so continuously for the
-test topologies. -/
+/-- *Pseudodifferential operators act on bundle tests.* A classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` between bundles is properly supported, so it sends compactly
+supported smooth sections of {lean}`E` to compactly supported smooth sections of {lean}`F`, and it
+does so continuously for the test topologies. -/
 def sectionPseudodifferentialCLM (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     BundleTest 𝓘(ℝ, CoordinateSpace n) V E →L[ℝ] BundleTest 𝓘(ℝ, CoordinateSpace n) W F where
   toLinearMap := testLinearMap (mem_sectionClassicalPseudodifferentialOperators_iff.1 hP).1
   cont := continuous_testLinearMap hP
 
-/-- The action of `P` on a bundle test is the action of `P` on its underlying section. -/
+/-- The action of {lean}`P` on a bundle test is the action of {lean}`P` on its underlying section.
+-/
 @[simp]
 theorem sectionPseudodifferentialCLM_apply (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (Φ : BundleTest 𝓘(ℝ, CoordinateSpace n) V E) (x : M) :
@@ -355,7 +372,7 @@ theorem sectionPseudodifferentialCLM_ofCompactSpace [CompactSpace M]
   BundleTest.ext fun x ↦ by simp
 
 /-- For a local operator, such as a differential operator, the action on bundle tests is the
-action of local operators, `TauCeti.BundleTest.localOperatorCLM`. -/
+action of local operators, {name}`TauCeti.BundleTest.localOperatorCLM`. -/
 theorem sectionPseudodifferentialCLM_eq_localOperatorCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hloc : ∀ (s : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) →
@@ -416,8 +433,8 @@ theorem sectionPseudodifferentialCLM_ofReal_smul (c : ℝ) {m' : ℝ}
   -- Keep the complex scalar `(c : ℂ)` on the operator side, matching the real scalar pointwise.
   simp [-Complex.coe_smul, RCLike.real_smul_eq_coe_smul (K := ℂ)]
 
-/-- Cutting off `P` by smooth functions `f` and `g` cuts off its action on bundle tests by `f`
-and `g`. -/
+/-- Cutting off {lean}`P` by smooth functions {lean}`f` and {lean}`g` cuts off its action on bundle
+tests by {lean}`f` and {lean}`g`. -/
 theorem sectionPseudodifferentialCLM_smul_comp_smul {f g : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯}
     {m' : ℝ} (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : ContMDiffMap.ofReal f • (P ∘ₗ (ContMDiffMap.ofReal g • LinearMap.id)) ∈
@@ -449,9 +466,9 @@ theorem sectionPseudodifferentialCLM_comp {U : Type*} [NormedAddCommGroup U] [No
   ext
   simp [sectionPseudodifferentialCLM, val_symm_testLinearMap]
 
-/-- **Pseudodifferential operators have compactly supported outputs.** For every compact `L ⊆ M`
-there is a compact `L' ⊆ M` containing the supports of the `P t` for all bundle tests `t` of `E`
-supported in `L`. -/
+/-- *Pseudodifferential operators have compactly supported outputs.* For every compact
+$`L \subseteq M` there is a compact $`L' \subseteq M` containing the supports of the $`P(t)` for all
+bundle tests $`t` of {lean}`E` supported in {lean}`L`. -/
 theorem exists_isCompact_forall_tsupport_sectionPseudodifferentialCLM_subset
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {L : Set M} (hL : IsCompact L) :
     ∃ L' : Set M, IsCompact L' ∧ ∀ t : BundleTest 𝓘(ℝ, CoordinateSpace n) V E,
@@ -464,9 +481,9 @@ theorem exists_isCompact_forall_tsupport_sectionPseudodifferentialCLM_subset
   have := hPL' ((ofCompactlySupported _ V E).symm t).val (by rwa [ContMDiffSection.tsupport_def])
   simpa [ContMDiffSection.tsupport_def] using this
 
-/-- **Pseudodifferential operators have finite propagation.** For every compact `K ⊆ M` there is a
-compact `K' ⊆ M` such that `P t` vanishes on `K` whenever the bundle test `t` of `E` vanishes near
-`K'`. -/
+/-- *Pseudodifferential operators have finite propagation.* For every compact $`K \subseteq M` there
+is a compact $`K' \subseteq M` such that $`P(t)` vanishes on {lean}`K` whenever the bundle test $`t`
+of {lean}`E` vanishes near $`K'`. -/
 theorem exists_isCompact_forall_sectionPseudodifferentialCLM_apply_eq_zero
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) {K : Set M} (hK : IsCompact K) :
     ∃ K' : Set M, IsCompact K' ∧ ∀ t : BundleTest 𝓘(ℝ, CoordinateSpace n) V E,
@@ -484,10 +501,10 @@ variable {G : Type*} [AddCommGroup G] [Module ℝ G] [TopologicalSpace G] [IsTop
   [ContinuousConstSMul ℝ G]
 
 variable (P) in
-/-- **The transpose of a pseudodifferential operator** on functionals on bundle tests: a continuous
-linear functional `T` on the bundle tests of `F` is sent to `T ∘ P`, a functional on the bundle
-tests of `E`, as a continuous linear map for the topologies of uniform convergence on compact sets
-of tests. -/
+/-- *The transpose of a pseudodifferential operator* on functionals on bundle tests: a continuous
+linear functional $`T` on the bundle tests of {lean}`F` is sent to $`T \circ P`, a functional on the
+bundle tests of {lean}`E`, as a continuous linear map for the topologies of uniform convergence on
+compact sets of tests. -/
 def sectionPseudodifferentialDualCLM (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     (BundleTest 𝓘(ℝ, CoordinateSpace n) W F →L_c[ℝ] G) →L[ℝ]
       BundleTest 𝓘(ℝ, CoordinateSpace n) V E →L_c[ℝ] G :=
@@ -502,7 +519,7 @@ theorem sectionPseudodifferentialDualCLM_apply
   ContinuousLinearMap.precompCompactConvergenceCLM_apply_apply _ _ _
 
 /-- For a local operator, such as a differential operator, the transpose is the transpose of
-local operators, `TauCeti.BundleTest.localOperatorDualCLM`. -/
+local operators, {name}`TauCeti.BundleTest.localOperatorDualCLM`. -/
 theorem sectionPseudodifferentialDualCLM_eq_localOperatorDualCLM
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hloc : ∀ (s : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯) (x : M), (∀ᶠ y in 𝓝 x, s y = 0) →
@@ -553,10 +570,11 @@ theorem sectionPseudodifferentialDualCLM_comp {U : Type*} [NormedAddCommGroup U]
   ext T Φ
   simp [sectionPseudodifferentialCLM_comp hR hP hRP]
 
-/-- **Transposing a right parametrix.** If `Q : Γ(F) → Γ(E)` is a classical pseudodifferential
-operator, then every functional `T` on the bundle tests of `F` is
-`T = (T ∘ P) ∘ Q - T ∘ (P ∘ Q - 1)`. This is how a right parametrix `Q` of `P`, with `P ∘ Q - 1`
-of low order, recovers the regularity of `T` from that of its transpose `T ∘ P`. -/
+/-- *Transposing a right parametrix.* If $`Q : \Gamma(F) \to \Gamma(E)` is a classical
+pseudodifferential operator, then every functional {lean}`T` on the bundle tests of {lean}`F` is
+$`T = (T \circ P) \circ Q - T \circ (P \circ Q - 1)`. This is how a right parametrix {lean}`Q` of
+{lean}`P`, with $`P \circ Q - 1` of low order, recovers the regularity of {lean}`T` from that of its
+transpose $`T \circ P`. -/
 theorem eq_sectionPseudodifferentialDualCLM_comp_sub {m' m'' : ℝ}
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)

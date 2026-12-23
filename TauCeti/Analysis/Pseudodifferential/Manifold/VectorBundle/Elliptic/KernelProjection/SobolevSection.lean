@@ -8,48 +8,60 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol
 public import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Pairing.Complement
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Rellich
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The kernel projection of an elliptic operator between bundles on `W^{k,p}`
+# The kernel projection of an elliptic operator between bundles on $`W^{k,p}`
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `ν` a positive continuous density measure on `M`
-(`TauCeti.IsPositiveDensityMeasure`), such as a Riemannian volume, and `E` a smooth complex vector
-bundle with finite-dimensional model fibre whose fibres carry real inner products forming a smooth
-Riemannian metric. Let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m` (`TauCeti.IsSectionClassicalElliptic`); its smooth kernel `ker P` is finite-dimensional
-(`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\nu` a positive continuous density
+measure on $`M` ({name}`TauCeti.IsPositiveDensityMeasure`), such as a Riemannian volume, and $`E` a
+smooth complex vector bundle with finite-dimensional model fibre whose fibres carry real inner
+products forming a smooth Riemannian metric. Let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic
+classical pseudodifferential operator of order $`m` ({name}`TauCeti.IsSectionClassicalElliptic`);
+its smooth kernel $`\ker P` is finite-dimensional
+({name}`TauCeti.IsSectionClassicalElliptic.finiteDimensional_ker`).
 
-Read through a finite bundle atlas `A` of `E`, the Sobolev space `W^{k,p}(E)` of sections
-(`TauCeti.SobolevSection A μ p k`), for every order `k` and `1 ≤ p ≤ ∞`, contains the smooth
-sections, and its elements pair with smooth sections `v` through the `L²` pairing
-`⟨v, w⟩ = ∫ ⟪v x, s x⟫ dν`, `s` a section representing `w`
-(`TauCeti.SobolevSection.integralInnerL`). This file shows that the image of `ker P` in `W^{k,p}(E)`
-and the elements `L²`-orthogonal to `ker P` are topological complements
-(`TauCeti.IsSectionClassicalElliptic.isTopCompl_map_ker_ofContMDiffSection_comp_ofLE`). So the
-`L²`-orthogonal projection onto the smooth kernel extends to a continuous projection of
-`W^{k,p}(E)` onto `ker P` (`Submodule.projectionL` of this complement), vanishing exactly on the
-elements orthogonal to the kernel. When multiplication by `i` preserves the inner products, so that
-`⟪v, u⟫_ℂ = ⟪v, u⟫ - i ⟪v, i u⟫` (`ContMDiffSection.complexInnerSection`) is a Hermitian metric, its
-value on a smooth section `u` is the Hermitian-orthogonal projection: the smooth `w ∈ ker P` with
-`∫ ⟪v, u - w⟫_ℂ dν = 0` for every `v ∈ ker P`
-(`TauCeti.IsSectionClassicalElliptic.exists_projectionL_ofContMDiffSection_ofLE_eq`).
+Read through a finite bundle atlas $`A` of $`E`, the Sobolev space $`W^{k,p}(E)` of sections
+({name}`TauCeti.SobolevSection`, applied to $`A`, a measure $`\mu` on the model space, $`p` and
+$`k`), for every order $`k` and $`1 \le p \le \infty`, contains the smooth sections,
+and its elements pair with smooth sections $`v` through the $`L^2` pairing
+$`\langle v, w \rangle = \int \langle\!\langle v(x), s(x) \rangle\!\rangle \, d\nu`, $`s` a section
+representing $`w` ({name}`TauCeti.SobolevSection.integralInnerL`). This file shows that the image of
+$`\ker P` in $`W^{k,p}(E)` and the elements $`L^2`-orthogonal to $`\ker P` are topological
+complements
+({forward}`TauCeti.IsSectionClassicalElliptic.isTopCompl_map_ker_ofContMDiffSection_comp_ofLE`). So
+the $`L^2`-orthogonal projection onto the smooth kernel extends to a continuous projection of
+$`W^{k,p}(E)` onto $`\ker P` ({name}`Submodule.projectionL` of this complement), vanishing exactly
+on the elements orthogonal to the kernel. When multiplication by $`i` preserves the inner products,
+so that
+$`\langle\!\langle v, u \rangle\!\rangle_{\mathbb{C}} = \langle\!\langle v, u \rangle\!\rangle - i \langle\!\langle v, i u \rangle\!\rangle`
+({name}`ContMDiffSection.complexInnerSection`) is a Hermitian metric, its value on a smooth section
+$`u` is the Hermitian-orthogonal projection: the smooth $`w \in \ker P` with
+$`\int \langle\!\langle v, u - w \rangle\!\rangle_{\mathbb{C}} \, d\nu = 0` for every
+$`v \in \ker P`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_projectionL_ofContMDiffSection_ofLE_eq`).
 
-This is the `W^{k,p}` form, for every `1 ≤ p ≤ ∞`, of
-`TauCeti.IsSectionClassicalElliptic.isTopCompl_ker_sectionChartSobolevExtension` and
-`TauCeti.IsSectionClassicalElliptic.exists_projectionL_toSectionChartSobolevSpace_eq`, which treat
-the `L²` Sobolev scale. It is the case `K = ker P` of the complement of any finite-dimensional space
-`K` of sections (`TauCeti.SobolevSection.isTopCompl_map_ofContMDiffSection_comp_ofLE`).
+This is the $`W^{k,p}` form, for every $`1 \le p \le \infty`, of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.KernelProjection")}`TauCeti.IsSectionClassicalElliptic.isTopCompl_ker_sectionChartSobolevExtension`
+and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.KernelProjection")}`TauCeti.IsSectionClassicalElliptic.exists_projectionL_toSectionChartSobolevSpace_eq`,
+which treat the $`L^2` Sobolev scale. It is the case $`K = \ker P` of the complement of any
+finite-dimensional space $`K` of sections
+({name}`TauCeti.SobolevSection.isTopCompl_map_ofContMDiffSection_comp_ofLE`).
 
 ## Main results
 
-* `TauCeti.IsSectionClassicalElliptic.isTopCompl_map_ker_ofContMDiffSection_comp_ofLE`: the smooth
-  kernel and its `L²`-orthogonal complement are topological complements in `W^{k,p}(E)`.
-* `TauCeti.IsSectionClassicalElliptic.exists_projectionL_ofContMDiffSection_ofLE_eq`: on smooth
-  sections the resulting kernel projection is the Hermitian-orthogonal projection onto the kernel.
+* {forward}`TauCeti.IsSectionClassicalElliptic.isTopCompl_map_ker_ofContMDiffSection_comp_ofLE`: the
+  smooth kernel and its $`L^2`-orthogonal complement are topological complements in $`W^{k,p}(E)`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_projectionL_ofContMDiffSection_ofLE_eq`: on
+  smooth sections the resulting kernel projection is the Hermitian-orthogonal projection onto the
+  kernel.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
   (the orthogonal complement of the kernel of an elliptic operator on a compact manifold).
 -/
 
@@ -79,12 +91,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   [μ.IsAddHaarMeasure] {p : ℝ≥0∞} [Fact (1 ≤ p)] {k : ℕ} {ν : Measure M}
   (hν : IsPositiveDensityMeasure 𝓘(ℝ, CoordinateSpace n) ν)
 
-/-- **The kernel of an elliptic operator between bundles and its orthogonal complement in
-`W^{k,p}`.** On a compact manifold with a positive continuous density measure `ν`, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`. For every
-order `k` and `1 ≤ p ≤ ∞`, the image of the smooth kernel `ker P` in `W^{k,p}(E)` and the elements
-`w` with `∫ ⟪v x, s x⟫ dν = 0` for every `v ∈ ker P`, where `s` represents `w`, are topological
-complements in `W^{k,p}(E)`. -/
+/-- *The kernel of an elliptic operator between bundles and its orthogonal complement in
+$`W^{k,p}`.* On a compact manifold with a positive continuous density measure {lean}`ν`, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. For every order {lean}`k` and $`1 \le p \le \infty`, the image of the smooth kernel
+$`\ker P` in $`W^{k,p}(E)` and the elements $`w` with
+$`\int \langle\!\langle v(x), s(x) \rangle\!\rangle \, d\nu = 0` for every $`v \in \ker P`, where
+$`s` represents $`w`, are topological complements in $`W^{k,p}(E)`. -/
 theorem isTopCompl_map_ker_ofContMDiffSection_comp_ofLE
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -97,12 +110,14 @@ theorem isTopCompl_map_ker_ofContMDiffSection_comp_ofLE
   have := hPe.finiteDimensional_ker_restrictScalars hP
   exact SobolevSection.isTopCompl_map_ofContMDiffSection_comp_ofLE hν _ _
 
-/-- **The kernel projection on `W^{k,p}` is the orthogonal projection onto the smooth kernel.** On a
-compact manifold with a positive continuous density measure `ν`, let `P : Γ(E) → Γ(F)` be an
-elliptic classical pseudodifferential operator of order `m`, with `E` carrying a Hermitian metric
-whose real part is smooth. For every order `k` and `1 ≤ p ≤ ∞`, the projection of `W^{k,p}(E)` onto
-the smooth kernel `ker P` along its `L²`-orthogonal complement sends every smooth section `u` to the
-smooth `w ∈ ker P` with `∫ ⟪v, u - w⟫_ℂ dν = 0` for every `v ∈ ker P`. -/
+/-- *The kernel projection on $`W^{k,p}` is the orthogonal projection onto the smooth kernel.* On a
+compact manifold with a positive continuous density measure {lean}`ν`, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, with {lean}`E` carrying a Hermitian metric whose real part is smooth. For every order
+{lean}`k` and $`1 \le p \le \infty`, the projection of $`W^{k,p}(E)` onto the smooth kernel
+$`\ker P` along its $`L^2`-orthogonal complement sends every smooth section {lean}`u` to the smooth
+$`w \in \ker P` with $`\int \langle\!\langle v, u - w \rangle\!\rangle_{\mathbb{C}} \, d\nu = 0` for
+every $`v \in \ker P`. -/
 theorem exists_projectionL_ofContMDiffSection_ofLE_eq
     [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)

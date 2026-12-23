@@ -9,57 +9,65 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Composit
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.FullSymbol.Basic
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.ChartQuantization
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of a full symbol between bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres `V` and `W`. Let `e` be a chart whose source lies in the base sets
-of trivializations `t` of `E` and `t'` of `F`. A classical symbol `a` with values in `V →L[ℂ] W` is
-a full symbol of an operator `P : Γ(E) → Γ(F)` in the chart and the frames
-(`TauCeti.HasSectionChartFullSymbol`) when the compressions `φ P ψ` by cutoffs in the chart agree
-with the chart quantizations of `a` modulo order `-∞`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres $`V` and $`W`. Let $`e` be a chart whose source lies in
+the base sets of trivializations $`t` of $`E` and $`t'` of $`F`. A classical symbol $`a` with values
+in continuous $`\mathbb{C}`-linear maps from $`V` to $`W` is a full symbol of an operator
+$`P : \Gamma(E) \to \Gamma(F)` in the chart and the frames
+({name}`TauCeti.HasSectionChartFullSymbol`) when the compressions $`\varphi P \psi` by cutoffs in
+the chart agree with the chart quantizations of $`a` modulo order $`-\infty`.
 
 This file shows that the leading homogeneous term of a full symbol is the principal symbol of the
-operator read in the chart and the frames. If `P` is classical of order `m` and `a` is a full
-symbol of `P` of order `m`, then at every point `x` of the chart source and every covector
-`ξ ∈ T*ₓM`,
+operator read in the chart and the frames. If $`P` is classical of order $`m` and $`a` is a full
+symbol of $`P` of order $`m`, then at every point $`x` of the chart source and every covector
+$`\xi \in T^*_x M`,
 
-`σ_m(P)(x, ξ) = t'⁻¹ₓ ∘ σ(a)(e x, η) ∘ tₓ`,
+$`\sigma_m(P)(x, \xi) = t'^{-1}_x \circ \sigma(a)(e x, \eta) \circ t_x`,
 
-where `η` is the frequency dual to `ξ ∘ (de_x)⁻¹`
-(`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_apply`). Equivalently, at a
-point `y` of the chart target, `σ(a)(y, η) = t'_z ∘ σ_m(P)(z, ⟪η, ·⟫ ∘ de_z) ∘ t⁻¹_z` for
-`z = e⁻¹ y` (`TauCeti.HasSectionChartFullSymbol.coefficient_principal_apply`). So two full
-symbols of `P` in the same chart and frames have the same principal symbol on the chart target,
-although their lower order terms are only determined modulo order `-∞`, and the principal symbols of
-full symbols in different charts and frames are related by the transformation law of the intrinsic
-principal symbol.
+where $`\eta` is the frequency dual to $`\xi \circ (de_x)^{-1}`
+({forward}`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_apply`). Equivalently,
+at a point $`y` of the chart target,
+$`\sigma(a)(y, \eta) = t'_z \circ \sigma_m(P)(z, \langle \eta, \cdot \rangle \circ de_z) \circ t^{-1}_z`
+for $`z = e^{-1} y` ({forward}`TauCeti.HasSectionChartFullSymbol.coefficient_principal_apply`). So
+two full symbols of $`P` in the same chart and frames have the same principal symbol on the chart
+target, although their lower order terms are only determined modulo order $`-\infty`, and the
+principal symbols of full symbols in different charts and frames are related by the transformation
+law of the intrinsic principal symbol.
 
 Both follow from a statement about one compression
-(`TauCeti.smul_sectionClassicalPrincipalSymbol_apply_of_smul_comp_comp_smul_sub_mem`): if `φ P ψ`
-differs from the chart quantization of `a` by cutoffs `φ`, `ψ` by an operator of order `m - 1`,
-then `φ(e x) ψ(e x) σ_m(P)(x, ξ) = φ(e x) ψ(e x) t'⁻¹ₓ ∘ σ(a)(e x, η) ∘ tₓ`. The principal symbol of
-`φ P ψ` is `φ(e x) ψ(e x) σ_m(P)(x, ξ)` (`TauCeti.sectionClassicalPrincipalSymbol_smul_left`,
-`TauCeti.sectionClassicalPrincipalSymbol_comp_smul`), that of the chart quantization is
-`φ(e x) ψ(e x) t'⁻¹ₓ ∘ σ(a)(e x, η) ∘ tₓ`
-(`OpenPartialHomeomorph.sectionClassicalPrincipalSymbol_sectionChartQuantization`), and operators
-differing by order `m - 1` have the same principal symbol of order `m`.
+({forward}`TauCeti.smul_sectionClassicalPrincipalSymbol_apply_of_smul_comp_comp_smul_sub_mem`): if
+$`\varphi P \psi` differs from the chart quantization of $`a` by cutoffs $`\varphi`, $`\psi` by an
+operator of order $`m - 1`, then
+$`\varphi(e x) \psi(e x) \sigma_m(P)(x, \xi) = \varphi(e x) \psi(e x) t'^{-1}_x \circ \sigma(a)(e x, \eta) \circ t_x`.
+The principal symbol of $`\varphi P \psi` is $`\varphi(e x) \psi(e x) \sigma_m(P)(x, \xi)`
+({name}`TauCeti.sectionClassicalPrincipalSymbol_smul_left`,
+{name}`TauCeti.sectionClassicalPrincipalSymbol_comp_smul`), that of the chart quantization is
+$`\varphi(e x) \psi(e x) t'^{-1}_x \circ \sigma(a)(e x, \eta) \circ t_x`
+({name}`OpenPartialHomeomorph.sectionClassicalPrincipalSymbol_sectionChartQuantization`), and
+operators differing by order $`m - 1` have the same principal symbol of order $`m`.
 
 ## Main results
 
-* `TauCeti.smul_sectionClassicalPrincipalSymbol_apply_of_smul_comp_comp_smul_sub_mem`: the principal
-  symbol of an operator, times the cutoffs, from that of one chart symbol of a compression.
-* `TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_apply`: the principal symbol
-  of an operator from the principal symbol of a full symbol.
-* `TauCeti.HasSectionChartFullSymbol.coefficient_principal_apply`: the principal symbol of a full
-  symbol from that of the operator.
+* {forward}`TauCeti.smul_sectionClassicalPrincipalSymbol_apply_of_smul_comp_comp_smul_sub_mem`: the
+  principal symbol of an operator, times the cutoffs, from that of one chart symbol of a
+  compression.
+* {forward}`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_apply`: the principal
+  symbol of an operator from the principal symbol of a full symbol.
+* {forward}`TauCeti.HasSectionChartFullSymbol.coefficient_principal_apply`: the principal symbol of
+  a full symbol from that of the operator.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators between sections of vector bundles and their principal symbols).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -87,13 +95,15 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {t : Trivialization V (π V E)} [MemTrivializationAtlas t]
   {t' : Trivialization W (π W F)} [MemTrivializationAtlas t']
 
-/-- **The principal symbol from one compression.** Let `P` be a classical pseudodifferential
-operator of order `m` between bundles, and let the compression `φ P ψ` by cutoffs in the chart `e`
-differ from the chart quantization of the classical symbol `a` by `φ`, `ψ` in the frames `t`, `t'`
-by an operator of order `m - 1`. Then at every point `x` of the chart source and every covector
-`ξ ∈ T*ₓM`, with `η` the frequency dual to `ξ ∘ (de_x)⁻¹`,
+/-- *The principal symbol from one compression.* Let {lean}`P` be a classical pseudodifferential
+operator of order {lean}`m` between bundles, and let the compression $`\varphi P \psi` by cutoffs in
+the chart {lean}`e` differ from the chart quantization of the classical symbol {lean}`a` by
+{lean}`φ`, {lean}`ψ` in the frames {lean}`t`, {lean}`t'` by an operator of order $`m - 1`. Then at
+every point {lean}`x` of the chart source and every covector $`\xi \in T^*_x M`, with $`\eta` the
+frequency dual to $`\xi \circ (de_x)^{-1}`,
 
-`φ(e x) ψ(e x) σ_m(P)(x, ξ) = φ(e x) ψ(e x) t'⁻¹ₓ ∘ σ(a)(e x, η) ∘ tₓ`. -/
+$`\varphi(e x) \psi(e x) \sigma_m(P)(x, \xi) = \varphi(e x) \psi(e x) t'^{-1}_x \circ \sigma(a)(e x, \eta) \circ t_x`.
+-/
 theorem smul_sectionClassicalPrincipalSymbol_apply_of_smul_comp_comp_smul_sub_mem
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} (hφ : e.symm '' tsupport φ ⊆ t'.baseSet)
@@ -128,13 +138,14 @@ theorem smul_sectionClassicalPrincipalSymbol_apply_of_smul_comp_comp_smul_sub_me
 
 variable {hE : e.source ⊆ t.baseSet} {hF : e.source ⊆ t'.baseSet} {a : ClassicalSymbol n V W m}
 
-/-- **The principal symbol of an operator from a full symbol.** If `a` is a full symbol of order
-`m` of a classical pseudodifferential operator `P` of order `m` in the chart `e` and the frames
-`t`, `t'`, then at every point `x` of the chart source and every covector `ξ ∈ T*ₓM`,
+/-- *The principal symbol of an operator from a full symbol.* If {lean}`a` is a full symbol of order
+{lean}`m` of a classical pseudodifferential operator {lean}`P` of order {lean}`m` in the chart
+{lean}`e` and the frames {lean}`t`, {lean}`t'`, then at every point {lean}`x` of the chart source
+and every covector $`\xi \in T^*_x M`,
 
-`σ_m(P)(x, ξ) = t'⁻¹ₓ ∘ σ(a)(e x, η) ∘ tₓ`,
+$`\sigma_m(P)(x, \xi) = t'^{-1}_x \circ \sigma(a)(e x, \eta) \circ t_x`,
 
-where `η` is the frequency dual to `ξ ∘ (de_x)⁻¹`. -/
+where $`\eta` is the frequency dual to $`\xi \circ (de_x)^{-1}`. -/
 theorem HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (ha : HasSectionChartFullSymbol P he t hE t' hF a) {x : M} (hx : x ∈ e.source)
@@ -153,11 +164,12 @@ theorem HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_apply
       (m - 1) (hasSectionChartFullSymbol_iff.1 ha φ φ)) hx ξ u
   simpa [hφ.self_of_nhds] using h
 
-/-- **The principal symbol of a full symbol.** If `a` is a full symbol of order `m` of a classical
-pseudodifferential operator `P` of order `m` in the chart `e` and the frames `t`, `t'`, then at
-every point `y` of the chart target and every frequency `η`, with `z = e⁻¹ y`,
+/-- *The principal symbol of a full symbol.* If {lean}`a` is a full symbol of order {lean}`m` of a
+classical pseudodifferential operator {lean}`P` of order {lean}`m` in the chart {lean}`e` and the
+frames {lean}`t`, {lean}`t'`, then at every point {lean}`y` of the chart target and every frequency
+{lean}`η`, with $`z = e^{-1} y`,
 
-`σ(a)(y, η) = t'_z ∘ σ_m(P)(z, ⟪η, ·⟫ ∘ de_z) ∘ t⁻¹_z`.
+$`\sigma(a)(y, \eta) = t'_z \circ \sigma_m(P)(z, \langle \eta, \cdot \rangle \circ de_z) \circ t^{-1}_z`.
 
 So the principal symbol of a full symbol is determined by the operator on the chart target. -/
 theorem HasSectionChartFullSymbol.coefficient_principal_apply

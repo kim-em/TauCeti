@@ -10,108 +10,127 @@ public import TauCeti.Analysis.InnerProductSpace.TensorProduct.Completion
 public import TauCeti.Geometry.Manifold.Measure.SmoothDensity.Prod
 public import TauCeti.Geometry.Manifold.VectorBundle.EuclideanProd
 public import TauCeti.MeasureTheory.Function.LpSection.ExternalTensor.ContMDiff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Truncated amplifications on external tensor products have order `-∞`
+# Truncated amplifications on external tensor products have order $`-\infty`
 
-Let `M` and `N` be compact manifolds modelled on `ℝⁿ` and `ℝⁿ²`, with finite measures `μ` and `ν`
-having smooth positive densities, and let `E → M` and `E₂ → N` be smooth complex vector bundles
-whose Hermitian metrics are smooth. Chart `M × N` on `ℝⁿ⁺ⁿ²` by products of charts
-(`TauCeti.prodEuclideanChartedSpace`), so that the classical pseudodifferential operators between
-bundles over `M × N` are defined, and give the complex external tensor product `E ⊠ E₂` its
-tensor product Hermitian metric. The space `L²(E ⊠ E₂, μ ⊗ ν)` is the completed Hilbert tensor
-product `L²(E, μ) ⊗̂ L²(E₂, ν)` through the unitary `U` sending `f ⊗ g` to `(x, y) ↦ f x ⊗ g y`
-(`TauCeti.LpSection.completedTensorProdEquiv`), so Hilbert bases `b` of `L²(E, μ)` and `b'` of
-`L²(E₂, ν)` give the product basis `B = b ⊠ b'` of `L²(E ⊠ E₂, μ ⊗ ν)`
-(`HilbertBasis.externalTensor`).
+Let $`M` and $`N` be compact manifolds modelled on $`\mathbb{R}^n` and $`\mathbb{R}^{n2}`, with
+finite measures $`\mu` and $`\nu` having smooth positive densities, and let $`E \to M` and
+$`E_2 \to N` be smooth complex vector bundles whose Hermitian metrics are smooth. Chart
+$`M \times N` on $`\mathbb{R}^{n+n2}` by products of charts
+({name}`TauCeti.prodEuclideanChartedSpace`), so that the classical pseudodifferential operators
+between bundles over $`M \times N` are defined, and give the complex external tensor product
+$`E \boxtimes E_2` its tensor product Hermitian metric. The space
+$`L^2(E \boxtimes E_2, \mu \otimes \nu)` is the completed Hilbert tensor product
+$`L^2(E, \mu) \mathbin{\hat\otimes} L^2(E_2, \nu)` through the unitary $`U` sending $`f \otimes g`
+to $`(x, y) \mapsto f x \otimes g y` ({name}`TauCeti.LpSection.completedTensorProdEquiv`), so
+Hilbert bases $`b` of $`L^2(E, \mu)` and $`b'` of $`L^2(E_2, \nu)` give the product basis
+$`B = b \boxtimes b'` of $`L^2(E \boxtimes E_2, \mu \otimes \nu)`
+({name}`HilbertBasis.externalTensor`).
 
-This file shows that when the vectors `bᵢ` and `b'ⱼ` involved are classes of smooth sections `uᵢ`
-and `vⱼ`, as for the eigenbases of elliptic operators, every linear map `T` from
-`L²(E ⊠ E₂, μ ⊗ ν)` to `L²(F', μ ⊗ ν)`, for any smooth complex bundle `F'` over `M × N`, sending
-the vectors `B (i, j)`, `(i, j) ∈ s`, of a finite set `s` to classes of smooth sections, composed
-with the projection `Π_s` onto these vectors, is given on smooth sections by an operator of order
-`-∞` on `M × N`
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_prod`).
-In particular this holds for the amplification `S ⊗ 1` of a bounded operator
-`S : L²(E, μ) → L²(F, μ)`, read on `L²(E ⊠ E₂)` through `U`, as soon as `S` sends the `bᵢ`
-involved to classes of smooth sections `wᵢ`, as a smoothing operator does
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_rTensorCompletion`), and
-for `1 ⊗ S'` with `S' : L²(E₂, ν) → L²(F₂, ν)`
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_lTensorCompletion`).
+This file shows that when the vectors $`b_i` and $`b'_j` involved are classes of smooth sections
+$`u_i` and $`v_j`, as for the eigenbases of elliptic operators, every linear map $`T` from
+$`L^2(E \boxtimes E_2, \mu \otimes \nu)` to $`L^2(F', \mu \otimes \nu)`, for any smooth complex
+bundle $`F'` over $`M \times N`, sending the vectors $`B(i, j)`, $`(i, j) \in s`, of a finite set
+$`s` to classes of smooth sections, composed with the projection $`\Pi_s` onto these vectors, is
+given on smooth sections by an operator of order $`-\infty` on $`M \times N`
+({forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_prod`).
+In particular this holds for the amplification $`S \otimes 1` of a bounded operator
+$`S : L^2(E, \mu) \to L^2(F, \mu)`, read on $`L^2(E \boxtimes E_2)` through $`U`, as soon as $`S`
+sends the $`b_i` involved to classes of smooth sections $`w_i`, as a smoothing operator does
+({forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_rTensorCompletion`),
+and for $`1 \otimes S'` with $`S' : L^2(E_2, \nu) \to L^2(F_2, \nu)`
+({forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_lTensorCompletion`).
 
-Truncations `T Π_R`, with `Π_R` the spectral truncation at `R²` of the shifted connection
-Laplacian of `E ⊠ E₂`, which keeps finitely many products of eigensections, are how the bounded
-amplified terms `S ⊗ 1` of the external product of two elliptic operators, such as the smoothing
-remainders of the factors, are approximated by finite-rank operators in the operator norm from
-`H¹`; for real bundles the error is at most `‖S‖ / R`
-(`CovariantDerivative.SobolevH1.norm_comp_toLp_sub_comp_projection_tensorProduct_comp_toLp_le`).
-This file does not treat `Π_R` itself: it covers truncations `Π_s` by finitely many product-basis
-vectors that are classes of smooth sections, and `T Π_R` is an instance once `Π_R` is identified
-with such a projection. The truncated operators
-`T Π_s` are operators of order `-∞` between bundles over `M × N`, so that they may be added to
-classical pseudodifferential operators on the product. This is the bundle form of
-`TauCeti.Manifold.SobolevH1.exists_rTensorCompletion_comp_projection_eq_integralOperatorL2`
+Truncations $`T \Pi_R`, with $`\Pi_R` the spectral truncation at $`R^2` of the shifted connection
+Laplacian of $`E \boxtimes E_2`, which keeps finitely many products of eigensections, are how the
+bounded amplified terms $`S \otimes 1` of the external product of two elliptic operators, such as
+the smoothing remainders of the factors, are approximated by finite-rank operators in the operator
+norm from $`H^1`; for real bundles the error is at most $`\|S\| / R`
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.RoughLaplacian.Truncation")}`CovariantDerivative.SobolevH1.norm_comp_toLp_sub_comp_projection_tensorProduct_comp_toLp_le`).
+This file does not treat $`\Pi_R` itself: it covers truncations $`\Pi_s` by finitely many
+product-basis vectors that are classes of smooth sections, and $`T \Pi_R` is an instance once
+$`\Pi_R` is identified with such a projection. The truncated operators $`T \Pi_s` are operators of
+order $`-\infty` between bundles over $`M \times N`, so that they may be added to classical
+pseudodifferential operators on the product. This is the bundle form of
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Prod.Truncation")}`TauCeti.Manifold.SobolevH1.exists_rTensorCompletion_comp_projection_eq_integralOperatorL2`
 for functions.
 
-**Truncations on `H ⊗̂ H₂`.** For elliptic `P` and `Q`, the product `D = D_P ⊗ 1 + Γ ⊗ D_Q` acts
-on `H ⊗̂ H₂` with `H = L²(E₀) ⊕ L²(E₁)` and `H₂ = L²(E₂₀) ⊕ L²(E₂₁)`
-(`HilbertBasis.gradedTensorSum`), diagonally in a product `b ⊗ c` of eigenbases of `D_P` and `D_Q`
-whose vectors are pairs of classes of smooth sections. Its spectral truncation `Π_C`, the
-projection onto the vectors `bᵢ ⊗ cⱼ` with `λᵢ² + μⱼ² ≤ C`, approximates bounded operators such as
-`S ⊗ 1` and `Γ ⊗ S'` from the graph space of `D`
-(`HilbertBasis.norm_comp_graphFst_sub_comp_projection_comp_graphFst_le`), and keeps finitely many
-vectors (`HilbertBasis.finite_setOf_sq_add_sq_le`). This file reads a truncation `T Π_s` by a
-finite set `s` on `H ⊗̂ H₂` between external tensor products, through bounded operators
-`J : L²(E) → H` and `J₂ : L²(E₂) → H₂` on the source, such as the inclusions of the summands, and
-shows that it has order `-∞` on `M × N` whenever `J† bᵢ`, `J₂† cⱼ` and `T (bᵢ ⊗ cⱼ)` are classes of
-smooth sections for `(i, j) ∈ s`
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_mapLCompletion`).
-For `T = L ⊗ L₂`, which covers the entries of `(S ⊗ 1) Π_s` and `(Γ ⊗ S') Π_s`, it suffices that
-`L bᵢ` and `L₂ cⱼ` are classes of smooth sections
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_mapLCompletion_projection`).
-The results on `L²(E ⊠ E₂)` above are the case `H = L²(E)`, `H₂ = L²(E₂)` and `J = J₂ = 1`, since
-`B = b ⊠ b'` is the transport of `b ⊗ b'` along `U` (`HilbertBasis.externalTensor_eq_mapₗᵢ`), so
-that `Π_s` on `L²(E ⊠ E₂)` is the conjugate by `U` of `Π_s` on `L²(E) ⊗̂ L²(E₂)`
-(`HilbertBasis.projection_mapₗᵢ_apply`).
+*Truncations on $`H \mathbin{\hat\otimes} H_2`.* For elliptic $`P` and $`Q`, the product
+$`D = D_P \otimes 1 + \Gamma \otimes D_Q` acts on $`H \mathbin{\hat\otimes} H_2` with
+$`H = L^2(E_0) \oplus L^2(E_1)` and $`H_2 = L^2(E_{20}) \oplus L^2(E_{21})`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Basic")}`HilbertBasis.gradedTensorSum`),
+diagonally in a product $`b \otimes c` of eigenbases of $`D_P` and $`D_Q` whose vectors are pairs of
+classes of smooth sections. Its spectral truncation $`\Pi_C`, the projection onto the vectors
+$`b_i \otimes c_j` with $`\lambda_i^2 + \mu_j^2 \le C`, approximates bounded operators such as
+$`S \otimes 1` and $`\Gamma \otimes S'` from the graph space of $`D`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Truncation")}`HilbertBasis.norm_comp_graphFst_sub_comp_projection_comp_graphFst_le`),
+and keeps finitely many vectors
+({name (scope := "TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Truncation")}`HilbertBasis.finite_setOf_sq_add_sq_le`).
+This file reads a truncation $`T \Pi_s` by a finite set $`s` on $`H \mathbin{\hat\otimes} H_2`
+between external tensor products, through bounded operators $`J : L^2(E) \to H` and
+$`J_2 : L^2(E_2) \to H_2` on the source, such as the inclusions of the summands, and shows that it
+has order $`-\infty` on $`M \times N` whenever $`J^\dagger b_i`, $`J_2^\dagger c_j` and
+$`T (b_i \otimes c_j)` are classes of smooth sections for $`(i, j) \in s`
+({forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_mapLCompletion`).
+For $`T = L \otimes L_2`, which covers the entries of $`(S \otimes 1) \Pi_s` and
+$`(\Gamma \otimes S') \Pi_s`, it suffices that $`L b_i` and $`L_2 c_j` are classes of smooth
+sections
+({forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_mapLCompletion_projection`).
+The results on $`L^2(E \boxtimes E_2)` above are the case $`H = L^2(E)`, $`H_2 = L^2(E_2)` and
+$`J = J_2 = 1`, since $`B = b \boxtimes b'` is the transport of $`b \otimes b'` along $`U`
+({name}`HilbertBasis.externalTensor_eq_mapₗᵢ`), so that $`\Pi_s` on $`L^2(E \boxtimes E_2)` is the
+conjugate by $`U` of $`\Pi_s` on $`L^2(E) \mathbin{\hat\otimes} L^2(E_2)`
+({name}`HilbertBasis.projection_mapₗᵢ_apply`).
 
 ## The argument
 
-The operator `T Π_s` sends `f` to `∑_{(i, j) ∈ s} ⟪B (i, j), f⟫ T B (i, j)`, where `B (i, j)` is
-the class of the smooth section `(x, y) ↦ uᵢ x ⊗ vⱼ y` (`ContMDiffSection.externalTensorComplex`,
-read in Euclidean charts by `ContMDiffSection.prodEuclideanChartedSpace`; its class is computed by
-`ContMDiffSection.toLp_eq_prodTmul`) and `T B (i, j)` is the class of a smooth section by
-assumption. For the amplifications `S ⊗ 1` and `1 ⊗ S'` the latter is again a pure tensor
-`(x, y) ↦ wᵢ x ⊗ vⱼ y`, respectively `(x, y) ↦ uᵢ x ⊗ w'ⱼ y`. A finite sum of rank-one operators
-`f ↦ ⟪[σ], f⟫ [τ]` built from smooth sections is an operator of order `-∞`
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_sum_inner_smul`), so
-`T Π_s` is one, provided the measure has a smooth density in every chart, which holds for `μ ⊗ ν`
-since it has a smooth positive density (`TauCeti.HasSmoothPositiveDensity.prod`), and the Hermitian
-metric of the source bundle is smooth, which holds for the tensor product metric of `E ⊠ E₂`
-(`IsContMDiffRiemannianBundle.externalTensor_rclikeToReal_prodEuclideanChartedSpace`).
-On `H ⊗̂ H₂` the coordinate of `(J ⊗ J₂) f` along `bᵢ ⊗ cⱼ` is the coordinate of `f` along
-`J† bᵢ ⊗ J₂† cⱼ` (`TensorProduct.adjoint_mapLCompletion`), which `U` carries to the pointwise tensor
-of the smooth sections `J† bᵢ` and `J₂† cⱼ`. The rank-one argument is the truncation `T Π_s A` by a
-Hilbert basis of any Hilbert space read through a bounded `A`
-(`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_finset`),
-applied with `A = (J ⊗ J₂) U⁻¹`, and the results on `L²(E ⊠ E₂)` follow with `J = J₂ = 1`.
+The operator $`T \Pi_s` sends $`f` to $`\sum_{(i, j) \in s} \langle B(i, j), f\rangle \, T B(i, j)`,
+where $`B(i, j)` is the class of the smooth section $`(x, y) \mapsto u_i x \otimes v_j y`
+({name}`ContMDiffSection.externalTensorComplex`, read in Euclidean charts by
+{name}`ContMDiffSection.prodEuclideanChartedSpace`; its class is computed by
+{name}`ContMDiffSection.toLp_eq_prodTmul`) and $`T B(i, j)` is the class of a smooth section by
+assumption. For the amplifications $`S \otimes 1` and $`1 \otimes S'` the latter is again a pure
+tensor $`(x, y) \mapsto w_i x \otimes v_j y`, respectively $`(x, y) \mapsto u_i x \otimes w'_j y`. A
+finite sum of rank-one operators $`f \mapsto \langle [\sigma], f\rangle [\tau]` built from smooth
+sections is an operator of order $`-\infty`
+({name}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_sum_inner_smul`), so
+$`T \Pi_s` is one, provided the measure has a smooth density in every chart, which holds for
+$`\mu \otimes \nu` since it has a smooth positive density
+({name}`TauCeti.HasSmoothPositiveDensity.prod`), and the Hermitian metric of the source bundle is
+smooth, which holds for the tensor product metric of $`E \boxtimes E_2`
+({name}`IsContMDiffRiemannianBundle.externalTensor_rclikeToReal_prodEuclideanChartedSpace`). On
+$`H \mathbin{\hat\otimes} H_2` the coordinate of $`(J \otimes J_2) f` along $`b_i \otimes c_j` is
+the coordinate of $`f` along $`J^\dagger b_i \otimes J_2^\dagger c_j`
+({name}`TensorProduct.adjoint_mapLCompletion`), which $`U` carries to the pointwise tensor of the
+smooth sections $`J^\dagger b_i` and $`J_2^\dagger c_j`. The rank-one argument is the truncation
+$`T \Pi_s A` by a Hilbert basis of any Hilbert space read through a bounded $`A`
+({name}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_finset`),
+applied with $`A = (J \otimes J_2) U^{-1}`, and the results on $`L^2(E \boxtimes E_2)` follow with
+$`J = J_2 = 1`.
 
 ## Main results
 
-* `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_prod`:
-  `T Π_s` has order `-∞` on `M × N` when `T` sends the `B (i, j)`, `(i, j) ∈ s`, to classes of
-  smooth sections.
-* `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_rTensorCompletion`,
-  `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_lTensorCompletion`:
-  the truncated amplifications `(S ⊗ 1) Π_s` and `(1 ⊗ S') Π_s` have order `-∞` on `M × N`.
-* The truncation `T Π_s (J ⊗ J₂)` on a completed tensor product `H ⊗̂ H₂`, read on
-  `L²(E ⊠ E₂)`, has order `-∞`:
-  `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_mapLCompletion`.
-* The truncation `(L ⊗ L₂) Π_s (J ⊗ J₂)`, read from `L²(E ⊠ E₂)` to `L²(F ⊠ F₂)`, has order `-∞`:
-  `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_mapLCompletion_projection`.
+* {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_prod`:
+  $`T \Pi_s` has order $`-\infty` on $`M \times N` when $`T` sends the $`B(i, j)`, $`(i, j) \in s`,
+  to classes of smooth sections.
+* {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_rTensorCompletion`,
+  {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_lTensorCompletion`:
+  the truncated amplifications $`(S \otimes 1) \Pi_s` and $`(1 \otimes S') \Pi_s` have order
+  $`-\infty` on $`M \times N`.
+* The truncation $`T \Pi_s (J \otimes J_2)` on a completed tensor product
+  $`H \mathbin{\hat\otimes} H_2`, read on $`L^2(E \boxtimes E_2)`, has order $`-\infty`:
+  {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_mapLCompletion`.
+* The truncation $`(L \otimes L_2) \Pi_s (J \otimes J_2)`, read from $`L^2(E \boxtimes E_2)` to
+  $`L^2(F \boxtimes F_2)`, has order $`-\infty`:
+  {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_mapLCompletion_projection`.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §9 (the product of two elliptic operators, and the approximation of operators by finite-rank
   operators built from eigensections).
 -/
@@ -168,20 +187,26 @@ variable {H H₂ : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [Comp
   [NormedAddCommGroup H₂] [InnerProductSpace ℂ H₂] [CompleteSpace H₂]
   {ι κ : Type*} {b : HilbertBasis ι ℂ H} {c : HilbertBasis κ ℂ H₂}
 
-/-- **Entries of truncations on `H ⊗̂ H₂` have order `-∞` on `M × N`.** Let `μ` and `ν` have smooth
-positive densities, let the Hermitian metrics of `E` and `E₂` be smooth, and let `b` and `c` be
-Hilbert bases of Hilbert spaces `H` and `H₂`, with product basis `B = b ⊗ c` of `H ⊗̂ H₂`. Read
-`L²(E ⊠ E₂, μ ⊗ ν)` in `H ⊗̂ H₂` through the unitary `U` of
-`TauCeti.LpSection.completedTensorProdEquiv` and bounded operators `J : L²(E, μ) → H` and
-`J₂ : L²(E₂, ν) → H₂`. For a finite set `s` of pairs of indices such that `J† bᵢ = [uᵢ]` and
-`J₂† cⱼ = [vⱼ]` are classes of smooth sections for every `(i, j) ∈ s`, and a linear map
-`T : H ⊗̂ H₂ → L²(F', μ ⊗ ν)` into the `L²` sections of any smooth complex bundle `F'` over `M × N`
-sending each such `B (i, j)` to the class of a smooth section `wᵢⱼ`, the operator
-`T ∘ Π_s ∘ (J ⊗ J₂) ∘ U⁻¹`, where `Π_s = B.projection s`, is given on smooth sections of `E ⊠ E₂`,
-over `M × N` charted by `TauCeti.prodEuclideanChartedSpace`, by an operator `Q` of order `-∞`.
+/-- *Entries of truncations on $`H \mathbin{\hat\otimes} H_2` have order $`-\infty` on
+$`M \times N`.* Let {lean}`μ` and {lean}`ν` have smooth positive densities, let the Hermitian
+metrics of {lean}`E` and {lean}`E₂` be smooth, and let {lean}`b` and {lean}`c` be Hilbert bases of
+Hilbert spaces {lean}`H` and {lean}`H₂`, with product basis $`B = b \otimes c` of
+$`H \mathbin{\hat\otimes} H_2`. Read $`L^2(E \boxtimes E_2, \mu \otimes \nu)` in
+$`H \mathbin{\hat\otimes} H_2` through the unitary $`U` of
+{name}`TauCeti.LpSection.completedTensorProdEquiv` and bounded operators $`J : L^2(E, \mu) \to H`
+and $`J_2 : L^2(E_2, \nu) \to H_2`. For a finite set {lean}`s` of pairs of indices such that
+$`J^\dagger b_i = [u_i]` and $`J_2^\dagger c_j = [v_j]` are classes of smooth sections for every
+$`(i, j) \in s`, and a linear map $`T : H \mathbin{\hat\otimes} H_2 \to L^2(F', \mu \otimes \nu)`
+into the $`L^2` sections of any smooth complex bundle {lean}`F'` over $`M \times N` sending each
+such $`B(i, j)` to the class of a smooth section $`w_{ij}`, the operator
+$`T \circ \Pi_s \circ (J \otimes J_2) \circ U^{-1}`, where $`\Pi_s` =
+{name}`HilbertBasis.projection` of $`B` at $`s`, is given on smooth sections of $`E \boxtimes E_2`,
+over $`M \times N` charted by {name}`TauCeti.prodEuclideanChartedSpace`, by an operator $`Q` of
+order $`-\infty`.
 
-For `H = L²(E₀) ⊕ L²(E₁)` and `J` the inclusion of a summand, `J†` is the projection onto it, so
-this covers the entries of operators on `(L²(E₀) ⊕ L²(E₁)) ⊗̂ (L²(E₂₀) ⊕ L²(E₂₁))` between the
+For $`H = L^2(E_0) \oplus L^2(E_1)` and {lean}`J` the inclusion of a summand, $`J^\dagger` is the
+projection onto it, so this covers the entries of operators on
+$`(L^2(E_0) \oplus L^2(E_1)) \mathbin{\hat\otimes} (L^2(E_{20}) \oplus L^2(E_{21}))` between the
 four external tensor products. -/
 theorem
     exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_mapLCompletion
@@ -239,22 +264,28 @@ theorem
       simp)
     T fun p hp ↦ hT p (hs.mem_toFinset.1 hp)
 
-/-- **Truncated tensor products of operators have order `-∞` on `M × N`.** Let `μ` and `ν` have
-smooth positive densities, let the Hermitian metrics of `E` and `E₂` be smooth, and let `b` and `c`
-be Hilbert bases of Hilbert spaces `H` and `H₂`, with product basis `B = b ⊗ c` of `H ⊗̂ H₂`. Let
-`J : L²(E, μ) → H`, `J₂ : L²(E₂, ν) → H₂`, `L : H → L²(F, μ)` and `L₂ : H₂ → L²(F₂, ν)` be bounded
-operators, and `s` a finite set of pairs of indices such that `J† bᵢ = [uᵢ]`, `J₂† cⱼ = [vⱼ]`,
-`L bᵢ = [wᵢ]` and `L₂ cⱼ = [w'ⱼ]` are classes of smooth sections for every `(i, j) ∈ s`. Then the
-operator `U (L ⊗ L₂) Π_s (J ⊗ J₂) U⁻¹`, where `Π_s = B.projection s` and `U` is the unitary of
-`TauCeti.LpSection.completedTensorProdEquiv` on both sides, is given on smooth sections of `E ⊠ E₂`,
-over `M × N` charted by `TauCeti.prodEuclideanChartedSpace`, by an operator `Q` of order `-∞` from
-`E ⊠ E₂` to `F ⊠ F₂`.
+/-- *Truncated tensor products of operators have order $`-\infty` on $`M \times N`.* Let {lean}`μ`
+and {lean}`ν` have smooth positive densities, let the Hermitian metrics of {lean}`E` and {lean}`E₂`
+be smooth, and let {lean}`b` and {lean}`c` be Hilbert bases of Hilbert spaces {lean}`H` and
+{lean}`H₂`, with product basis $`B = b \otimes c` of $`H \mathbin{\hat\otimes} H_2`. Let
+$`J : L^2(E, \mu) \to H`, $`J_2 : L^2(E_2, \nu) \to H_2`, $`L : H \to L^2(F, \mu)` and
+$`L_2 : H_2 \to L^2(F_2, \nu)` be bounded operators, and {lean}`s` a finite set of pairs of indices
+such that $`J^\dagger b_i = [u_i]`, $`J_2^\dagger c_j = [v_j]`, $`L b_i = [w_i]` and
+$`L_2 c_j = [w'_j]` are classes of smooth sections for every $`(i, j) \in s`. Then the operator
+$`U (L \otimes L_2) \Pi_s (J \otimes J_2) U^{-1}`, where $`\Pi_s` = {name}`HilbertBasis.projection`
+of $`B` at $`s` and $`U` is the unitary of {name}`TauCeti.LpSection.completedTensorProdEquiv` on
+both sides, is given on smooth sections of $`E \boxtimes E_2`, over $`M \times N` charted by
+{name}`TauCeti.prodEuclideanChartedSpace`, by an operator $`Q` of order $`-\infty` from
+$`E \boxtimes E_2` to $`F \boxtimes F_2`.
 
-With `L = π ∘ S` and `L₂ = π₂` for a bounded operator `S` on `H` and coordinate projections `π`,
-`π₂`, or with `L = π ∘ Γ` and `L₂ = π₂ ∘ S'`, these are the entries of the truncated amplifications
-`(S ⊗ 1) Π_s` and `(Γ ⊗ S') Π_s` between the external tensor products of the summands. The
-spectral truncation `Π_C` of the graded tensor sum is the case `s = {(i, j) | λᵢ² + μⱼ² ≤ C}`,
-finite when `D_P` and `D_Q` have compact resolvent (`HilbertBasis.finite_setOf_sq_add_sq_le`). -/
+With $`L = \pi \circ S` and $`L_2 = \pi_2` for a bounded operator $`S` on {lean}`H` and coordinate
+projections $`\pi`, $`\pi_2`, or with $`L = \pi \circ \Gamma` and $`L_2 = \pi_2 \circ S'`, these are
+the entries of the truncated amplifications $`(S \otimes 1) \Pi_s` and $`(\Gamma \otimes S') \Pi_s`
+between the external tensor products of the summands. The spectral truncation $`\Pi_C` of the graded
+tensor sum is the case $`s = \{(i, j) \mid \lambda_i^2 + \mu_j^2 \le C\}`, finite when $`D_P` and
+$`D_Q` have compact resolvent
+({name (scope := "TauCeti.Analysis.InnerProductSpace.TensorProduct.GradedTensorSum.Truncation")}`HilbertBasis.finite_setOf_sq_add_sq_le`).
+-/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_mapLCompletion_projection
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hν : HasSmoothPositiveDensity (CoordinateSpace n₂) ν)
@@ -316,22 +347,25 @@ theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_mapLCompl
 
 end CompletedTensorProduct
 
-/-! ### Truncations in the product basis of `L²(E ⊠ E₂)` -/
+/-! ### Truncations in the product basis of $`L^2(E \boxtimes E_2)` -/
 
 section General
 
 attribute [local instance] prodEuclideanChartedSpace
 
-/-- **Truncations of operators on external tensor products have order `-∞` on `M × N`.** Let `μ`
-and `ν` have smooth positive densities, let the Hermitian metrics of `E` and `E₂` be smooth, and
-let `b` and `b'` be Hilbert bases of `L²(E, μ)` and `L²(E₂, ν)`, with product basis
-`B = b ⊠ b'` of `L²(E ⊠ E₂, μ ⊗ ν)`. Chart `M × N` by `TauCeti.prodEuclideanChartedSpace`. For a
-finite set `s` of pairs of indices such that `bᵢ = [uᵢ]` and `b'ⱼ = [vⱼ]` are classes of smooth
-sections for every `(i, j) ∈ s`, and a linear map `T : L²(E ⊠ E₂, μ ⊗ ν) → L²(F', μ ⊗ ν)` into the
-`L²` sections of any smooth complex bundle `F'` over `M × N`, sending each such `B (i, j)` to the
-class of a smooth section `wᵢⱼ` of `F'`, the operator `T ∘ Π_s`, where `Π_s = B.projection s`, is
-given on smooth sections of `E ⊠ E₂` by an operator `Q` of order `-∞` from `E ⊠ E₂` to `F'`:
-`[Q σ] = T (Π_s [σ])`. -/
+/-- *Truncations of operators on external tensor products have order $`-\infty` on $`M \times N`.*
+Let {lean}`μ` and {lean}`ν` have smooth positive densities, let the Hermitian metrics of {lean}`E`
+and {lean}`E₂` be smooth, and let {lean}`b` and {lean}`b'` be Hilbert bases of $`L^2(E, \mu)` and
+$`L^2(E_2, \nu)`, with product basis $`B = b \boxtimes b'` of
+$`L^2(E \boxtimes E_2, \mu \otimes \nu)`. Chart $`M \times N` by
+{name}`TauCeti.prodEuclideanChartedSpace`. For a finite set {lean}`s` of pairs of indices such that
+$`b_i = [u_i]` and $`b'_j = [v_j]` are classes of smooth sections for every $`(i, j) \in s`, and a
+linear map $`T : L^2(E \boxtimes E_2, \mu \otimes \nu) \to L^2(F', \mu \otimes \nu)` into the $`L^2`
+sections of any smooth complex bundle {lean}`F'` over $`M \times N`, sending each such $`B(i, j)` to
+the class of a smooth section $`w_{ij}` of {lean}`F'`, the operator $`T \circ \Pi_s`, where $`\Pi_s`
+= {name}`HilbertBasis.projection` of $`B` at $`s`, is given on smooth sections of $`E \boxtimes E_2`
+by an operator $`Q` of order $`-\infty` from $`E \boxtimes E_2` to {lean}`F'`:
+$`[Q \sigma] = T (\Pi_s [\sigma])`. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection_prod
     {W' : Type*} [NormedAddCommGroup W'] [NormedSpace ℂ W'] {F' : M × N → Type*}
     [TopologicalSpace (TotalSpace W' F')] [∀ p, NormedAddCommGroup (F' p)]
@@ -388,17 +422,20 @@ theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_proj
 
 end General
 
-/-- **The truncated amplification `(S ⊗ 1) Π_s` has order `-∞` on `M × N`.** Let `μ` and `ν` have
-smooth positive densities, let the Hermitian metrics of `E` and `E₂` be smooth, and let `b` and
-`b'` be Hilbert bases of `L²(E, μ)` and `L²(E₂, ν)`. For a bounded operator
-`S : L²(E, μ) → L²(F, μ)` and a finite set `s` of pairs of indices such that `bᵢ = [uᵢ]` and
-`b'ⱼ = [vⱼ]` are classes of smooth sections and `S bᵢ` is the class of a smooth section `wᵢ` of
-`F` for every `(i, j) ∈ s`, as for a smoothing operator, the amplification `S ⊗ 1`, read on
-`L²(E ⊠ E₂, μ ⊗ ν)` through the unitary `U` of `TauCeti.LpSection.completedTensorProdEquiv` and
-composed with the projection `Π_s` onto the vectors `B (i, j) = [uᵢ ⊠ vⱼ]`, `(i, j) ∈ s`, of the
-product basis `B = b ⊠ b'`, is given on smooth sections of `E ⊠ E₂` over `M × N`, charted by
-`TauCeti.prodEuclideanChartedSpace`, by an operator `Q` of order `-∞` from `E ⊠ E₂` to `F ⊠ E₂`:
-`[Q σ] = U ((S ⊗ 1) (U⁻¹ (Π_s [σ])))`. -/
+/-- *The truncated amplification $`(S \otimes 1) \Pi_s` has order $`-\infty` on $`M \times N`.* Let
+{lean}`μ` and {lean}`ν` have smooth positive densities, let the Hermitian metrics of {lean}`E` and
+{lean}`E₂` be smooth, and let {lean}`b` and {lean}`b'` be Hilbert bases of $`L^2(E, \mu)` and
+$`L^2(E_2, \nu)`. For a bounded operator $`S : L^2(E, \mu) \to L^2(F, \mu)` and a finite set
+{lean}`s` of pairs of indices such that $`b_i = [u_i]` and $`b'_j = [v_j]` are classes of smooth
+sections and $`S b_i` is the class of a smooth section $`w_i` of {lean}`F` for every
+$`(i, j) \in s`, as for a smoothing operator, the amplification $`S \otimes 1`, read on
+$`L^2(E \boxtimes E_2, \mu \otimes \nu)` through the unitary $`U` of
+{name}`TauCeti.LpSection.completedTensorProdEquiv` and composed with the projection $`\Pi_s` onto
+the vectors $`B (i, j) = [u_i \boxtimes v_j]`, $`(i, j) \in s`, of the product basis
+$`B = b \boxtimes b'`, is given on smooth sections of $`E \boxtimes E_2` over $`M \times N`, charted
+by {name}`TauCeti.prodEuclideanChartedSpace`, by an operator $`Q` of order $`-\infty` from
+$`E \boxtimes E_2` to $`F \boxtimes E_2`:
+$`[Q \sigma] = U ((S \otimes 1) (U^{-1} (\Pi_s [\sigma])))`. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_rTensorCompletion
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hν : HasSmoothPositiveDensity (CoordinateSpace n₂) ν)
@@ -454,16 +491,19 @@ theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_rTensorCo
     HilbertBasis.externalTensor_eq_mapₗᵢ, HilbertBasis.projection_mapₗᵢ_apply,
     LinearIsometryEquiv.symm_apply_apply]
 
-/-- **The truncated amplification `(1 ⊗ S') Π_s` has order `-∞` on `M × N`.** Let `μ` and `ν` have
-smooth positive densities, let the Hermitian metrics of `E` and `E₂` be smooth, and let `b` and
-`b'` be Hilbert bases of `L²(E, μ)` and `L²(E₂, ν)`. For a bounded operator
-`S' : L²(E₂, ν) → L²(F₂, ν)` and a finite set `s` of pairs of indices such that `bᵢ = [uᵢ]` and
-`b'ⱼ = [vⱼ]` are classes of smooth sections and `S' b'ⱼ` is the class of a smooth section `w'ⱼ` of
-`F₂` for every `(i, j) ∈ s`, the amplification `1 ⊗ S'`, read on `L²(E ⊠ E₂, μ ⊗ ν)` through the
-unitary `U` of `TauCeti.LpSection.completedTensorProdEquiv` and composed with the projection `Π_s`
-onto the vectors `B (i, j) = [uᵢ ⊠ vⱼ]`, `(i, j) ∈ s`, of the product basis `B = b ⊠ b'`, is given
-on smooth sections of `E ⊠ E₂` over `M × N`, charted by `TauCeti.prodEuclideanChartedSpace`, by an
-operator `Q` of order `-∞` from `E ⊠ E₂` to `E ⊠ F₂`: `[Q σ] = U ((1 ⊗ S') (U⁻¹ (Π_s [σ])))`. -/
+/-- *The truncated amplification $`(1 \otimes S') \Pi_s` has order $`-\infty` on $`M \times N`.* Let
+{lean}`μ` and {lean}`ν` have smooth positive densities, let the Hermitian metrics of {lean}`E` and
+{lean}`E₂` be smooth, and let {lean}`b` and {lean}`b'` be Hilbert bases of $`L^2(E, \mu)` and
+$`L^2(E_2, \nu)`. For a bounded operator $`S' : L^2(E_2, \nu) \to L^2(F_2, \nu)` and a finite set
+{lean}`s` of pairs of indices such that $`b_i = [u_i]` and $`b'_j = [v_j]` are classes of smooth
+sections and $`S' b'_j` is the class of a smooth section $`w'_j` of {lean}`F₂` for every
+$`(i, j) \in s`, the amplification $`1 \otimes S'`, read on $`L^2(E \boxtimes E_2, \mu \otimes \nu)`
+through the unitary $`U` of {name}`TauCeti.LpSection.completedTensorProdEquiv` and composed with the
+projection $`\Pi_s` onto the vectors $`B (i, j) = [u_i \boxtimes v_j]`, $`(i, j) \in s`, of the
+product basis $`B = b \boxtimes b'`, is given on smooth sections of $`E \boxtimes E_2` over
+$`M \times N`, charted by {name}`TauCeti.prodEuclideanChartedSpace`, by an operator $`Q` of order
+$`-\infty` from $`E \boxtimes E_2` to $`E \boxtimes F_2`:
+$`[Q \sigma] = U ((1 \otimes S') (U^{-1} (\Pi_s [\sigma])))`. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_lTensorCompletion
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hν : HasSmoothPositiveDensity (CoordinateSpace n₂) ν)

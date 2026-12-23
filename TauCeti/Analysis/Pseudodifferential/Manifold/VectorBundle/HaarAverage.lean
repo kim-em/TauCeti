@@ -10,60 +10,68 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Geometry.Manifold.ContMDiff.FiniteDimension
 import TauCeti.Geometry.Manifold.ContMDiff.ParametricIntegral.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Averaging operators of order `-∞` between bundles over a compact group
+# Averaging operators of order $`-\infty` between bundles over a compact group
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `n ≠ 0`, with a measure `μ` that has smooth
-nonvanishing densities in the charts, and let `E`, `F` be smooth complex vector bundles of finite
-rank over `M`. Let `G` be a compact manifold, for instance a compact Lie group, carrying a finite
-measure `ν`, such as its normalized Haar measure, and let `ρ g` be diffeomorphisms of `M`
-preserving `μ`, with `(g, x) ↦ (ρ g)⁻¹ x` smooth on `G × M`. Let `Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x` and
-`Ψ_g(y) : E_y → E_{(ρ g)⁻¹ y}` be continuous linear fibre maps which, read in trivializations, are
-smooth jointly in `g` and the base point. They move an operator `P : Γ(E) → Γ(F)` to
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`n \ne 0`, with a measure $`\mu` that
+has smooth nonvanishing densities in the charts, and let $`E`, $`F` be smooth complex vector bundles
+of finite rank over $`M`. Let $`G` be a compact manifold, for instance a compact Lie group, carrying
+a finite measure $`\nu`, such as its normalized Haar measure, and let $`\rho g` be diffeomorphisms
+of $`M` preserving $`\mu`, with $`(g, x) \mapsto (\rho g)^{-1} x` smooth on $`G \times M`. Let
+$`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x` and $`\Psi_g(y) : E_y \to E_{(\rho g)^{-1} y}` be
+continuous linear fibre maps which, read in trivializations, are smooth jointly in $`g` and the base
+point. They move an operator $`P : \Gamma(E) \to \Gamma(F)` to
 
-`(g • P) s (x) = Φ_g(x) (P (σ_g s) ((ρ g)⁻¹ x))`,
+$`(g \cdot P) s (x) = \Phi_g(x) (P (\sigma_g s) ((\rho g)^{-1} x))`,
 
-where `σ_g s` is the section with `(σ_g s) ((ρ g)⁻¹ y) = Ψ_g(y) (s y)`. For a smooth action of a
-group `G` on `E` and `F` by linear maps of the fibres covering the action `ρ` on `M`, `Φ_g` is the
-action of `g` on `F`, `Ψ_g` that of `g⁻¹` on `E`, so that `g • P = g ∘ P ∘ g⁻¹`, and the average
-`∫ g • P dν(g)` is the Haar average of `P`, an equivariant operator when `ν` is a Haar measure.
-No group structure is needed for the result below.
+where $`\sigma_g s` is the section with $`(\sigma_g s) ((\rho g)^{-1} y) = \Psi_g(y) (s y)`. For a
+smooth action of a group $`G` on $`E` and $`F` by linear maps of the fibres covering the action
+$`\rho` on $`M`, $`\Phi_g` is the action of $`g` on $`F`, $`\Psi_g` that of $`g^{-1}` on $`E`, so
+that $`g \cdot P = g \circ P \circ g^{-1}`, and the average $`\int g \cdot P \, d\nu(g)` is the Haar
+average of $`P`, an equivariant operator when $`\nu` is a Haar measure. No group structure is needed
+for the result below.
 
-* `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral`:
-  **the average of an operator of order `-∞` is an operator of order `-∞`**: there is an operator
-  `Q` of order `-∞` with `φ (Q s x) = ∫ φ ((g • P) s x) dν(g)` for every smooth section `s` and
-  every continuous linear functional `φ` on `F_x`. The fibres of `F` carry no norm, so the average
-  is read weakly; it determines `Q`, since such functionals separate the points of a fibre.
+* {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral`:
+  *the average of an operator of order $`-\infty` is an operator of order $`-\infty`*: there is an
+  operator $`Q` of order $`-\infty` with
+  $`\varphi(Q(s)(x)) = \int \varphi((g \cdot P)(s)(x)) \, d\nu(g)` for every smooth section $`s` and
+  every continuous linear functional $`\varphi` on $`F_x`. The fibres of $`F` carry no norm, so the
+  average is read weakly; it determines $`Q`, since such functionals separate the points of a fibre.
 
 This is the bundle form of
-`TauCeti.exists_mem_smoothingPseudodifferentialOperators_apply_eq_integral_pushforwardOperator` for
-operators on functions. It is the smoothing part of making an operator between bundles equivariant
-by averaging over a compact group without changing its order.
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.HaarAverage")}`TauCeti.exists_mem_smoothingPseudodifferentialOperators_apply_eq_integral_pushforwardOperator`
+for operators on functions. It is the smoothing part of making an operator between bundles
+equivariant by averaging over a compact group without changing its order.
 
 ## The argument
 
-An operator `P` of order `-∞` on a compact manifold is the integral operator of a kernel `K`
+An operator $`P` of order $`-\infty` on a compact manifold is the integral operator of a kernel $`K`
 smooth in trivializations
-(`TauCeti.exists_forall_apply_eq_integral_of_mem_sectionSmoothingPseudodifferentialOperators`).
-Since `ρ g` preserves `μ`, the moved operator `g • P` is the integral operator of the kernel
+({name}`TauCeti.exists_forall_apply_eq_integral_of_mem_sectionSmoothingPseudodifferentialOperators`).
+Since $`\rho g` preserves $`\mu`, the moved operator $`g \cdot P` is the integral operator of the
+kernel
 
-`K_g(x, y) = Φ_g(x) ∘ K((ρ g)⁻¹ x, (ρ g)⁻¹ y) ∘ Ψ_g(y) : E_y → F_x`.
+$`K_g(x, y) = \Phi_g(x) \circ K((\rho g)^{-1} x, (\rho g)^{-1} y) \circ \Psi_g(y) : E_y \to F_x`.
 
-Read in trivializations, `K_g(x, y)` is smooth jointly in `(x, y, g)`: near a point, insert the
-trivializations at the moved points `(ρ g)⁻¹ x` and `(ρ g)⁻¹ y` between the three factors, each of
-which is then smooth by hypothesis. The averaged kernel `∫ K_g dν(g)`, formed in trivializations,
-is smooth by differentiation under the integral over the compact manifold `G`
-(`TauCeti.contMDiffAt_parametric_integral`). So the integral operator of the averaged kernel
-(`TauCeti.sectionSmoothKernelOperator`) has order `-∞`, and Fubini's theorem on the compact space
-`M × G` identifies its values with the averages of the values of the moved operators.
+Read in trivializations, $`K_g(x, y)` is smooth jointly in $`(x, y, g)`: near a point, insert the
+trivializations at the moved points $`(\rho g)^{-1} x` and $`(\rho g)^{-1} y` between the three
+factors, each of which is then smooth by hypothesis. The averaged kernel $`\int K_g \, d\nu(g)`,
+formed in trivializations, is smooth by differentiation under the integral over the compact manifold
+$`G` ({name}`TauCeti.contMDiffAt_parametric_integral`). So the integral operator of the averaged
+kernel ({name}`TauCeti.sectionSmoothKernelOperator`) has order $`-\infty`, and Fubini's theorem on
+the compact space $`M \times G` identifies its values with the averages of the values of the moved
+operators.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging pseudodifferential operators over a compact group).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (the operators
-  of order `-∞` are those with smooth kernels).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (the operators
+  of order $`-\infty` are those with smooth kernels).
 -/
 
 public section
@@ -89,13 +97,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {Ψ : ∀ (g : G) (y : M), E y →L[ℂ] E ((ρ g).symm y)} {K : ∀ x y : M, E y →L[ℂ] F x}
 
 variable (ρ Φ Ψ K) in
-/-- The kernel `Φ_g(x) ∘ K((ρ g)⁻¹ x, (ρ g)⁻¹ y) ∘ Ψ_g(y) : E_y → F_x` of the operator obtained by
-moving the integral operator of `K` along `g`. -/
+/-- The kernel $`\Phi_g(x) \circ K((\rho g)^{-1} x, (\rho g)^{-1} y) \circ \Psi_g(y) : E_y \to F_x`
+of the operator obtained by moving the integral operator of {lean}`K` along {lean}`g`. -/
 private def transportKernel (g : G) (x y : M) : E y →L[ℂ] F x :=
   (Φ g x).comp ((K ((ρ g).symm x) ((ρ g).symm y)).comp (Ψ g y))
 
-/-- Moving the integral operator of `K` along `g` gives the integral operator of the transported
-kernel, since `ρ g` preserves `μ`. -/
+/-- Moving the integral operator of {lean}`K` along {lean}`g` gives the integral operator of the
+transported kernel, since {lean}`ρ g` preserves {lean}`μ`. -/
 private theorem apply_eq_integral_transportKernel
     [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
     [MeasurableSpace M] [BorelSpace M] {μ : Measure M}
@@ -117,9 +125,10 @@ private theorem apply_eq_integral_transportKernel
 variable [TopologicalSpace G] [ChartedSpace HG G] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
 
 omit [FiniteDimensional ℂ W] in
-/-- A kernel smooth in trivializations, taken at the moved points `((ρ g)⁻¹ x, (ρ g)⁻¹ y)` and read
-in trivializations `T'` of `F` and `T` of `E`, is smooth in `((x, y), g)` near every point whose
-moved points lie in the base sets. -/
+/-- A kernel smooth in trivializations, taken at the moved points
+$`((\rho g)^{-1} x, (\rho g)^{-1} y)` and read in trivializations {lean}`T'` of {lean}`F` and
+{lean}`T` of {lean}`E`, is smooth in $`((x, y), g)` near every point whose moved points lie in the
+base sets. -/
 private theorem contMDiffAt_kernel_symm_symm
     (hρ : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -142,8 +151,8 @@ private theorem contMDiffAt_kernel_symm_symm
       (hρ.comp (contMDiff_snd.prodMk (contMDiff_snd.comp contMDiff_fst)))).contMDiffAt
   exact (hK T T' v).contMDiffAt ((T'.open_baseSet.prod T.open_baseSet).mem_nhds ⟨hz₀, hw₀⟩)
 
-/-- The transported kernels, read in trivializations `t'` of `F` and `t` of `E`, are smooth in
-`((x, y), g)` near every point with `x` and `y` in the base sets. -/
+/-- The transported kernels, read in trivializations {lean}`t'` of {lean}`F` and {lean}`t` of
+{lean}`E`, are smooth in $`((x, y), g)` near every point with $`x` and $`y` in the base sets. -/
 private theorem contMDiffAt_transportKernel
     (hρ : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -217,8 +226,8 @@ private theorem contMDiffAt_transportKernel
     Function.comp_apply, transportKernel, T.symmL_continuousLinearMapAt hp.2.2.2,
     T'.symmL_continuousLinearMapAt hp.2.2.1]
 
-/-- For fixed `x`, the transported kernels applied to a smooth section and read through a
-continuous linear functional are continuous in `(y, g)`. -/
+/-- For fixed {lean}`x`, the transported kernels applied to a smooth section and read through a
+continuous linear functional are continuous in $`(y, g)`. -/
 private theorem continuous_transportKernel_apply
     (hρ : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -267,16 +276,17 @@ variable [CompactSpace G] [MeasurableSpace G] [OpensMeasurableSpace G]
   (ν : Measure G) [IsFiniteMeasure ν]
 
 variable (V W ρ Φ Ψ K) in
-/-- The average `∫ Φ_g(x) ∘ K((ρ g)⁻¹ x, (ρ g)⁻¹ y) ∘ Ψ_g(y) dν(g) : E_y → F_x` of the transported
-kernels. The fibres carry no norm, so the integral is formed in the preferred trivializations of
-`E` at `y` and of `F` at `x`. -/
+/-- The average
+$`\int \Phi_g(x) \circ K((\rho g)^{-1} x, (\rho g)^{-1} y) \circ \Psi_g(y) \, d\nu(g) : E_y \to F_x`
+of the transported kernels. The fibres carry no norm, so the integral is formed in the preferred
+trivializations of {lean}`E` at {lean}`y` and of {lean}`F` at {lean}`x`. -/
 private def averageKernel (x y : M) : E y →L[ℂ] F x :=
   ((trivializationAt W F x).symmL ℂ x).comp ((∫ g, (trivializationAt W F x).continuousLinearMapAt
     ℂ x ∘L transportKernel ρ Φ Ψ K g x y ∘L (trivializationAt V E y).symmL ℂ y ∂ν).comp
       ((trivializationAt V E y).continuousLinearMapAt ℂ y))
 
-/-- For fixed `x` and `y`, the transported kernels read in the preferred trivializations are
-integrable in `g`. -/
+/-- For fixed {lean}`x` and {lean}`y`, the transported kernels read in the preferred trivializations
+are integrable in $`g`. -/
 private theorem integrable_transportKernel
     (hρ : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -305,8 +315,8 @@ private theorem integrable_transportKernel
       (continuous_const.prodMk continuous_id).continuousAt).integrable_of_hasCompactSupport
     (.of_compactSpace _)
 
-/-- The averaged kernel, read through a continuous linear map `L` on `F_x`, is the average of the
-transported kernels. -/
+/-- The averaged kernel, read through a continuous linear map {lean}`L` on $`F_x`, is the average of
+the transported kernels. -/
 private theorem map_averageKernel_apply
     (hρ : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -379,17 +389,18 @@ private theorem contMDiffOn_averageKernel [IsManifold 𝓘(ℝ, CoordinateSpace 
     (fun q _ ↦ map_averageKernel_apply ν hρ hΦ hΨ hK _ _)
     (map_averageKernel_apply ν hρ hΦ hΨ hK _ _)
 
-/-- **The average of an operator of order `-∞` between bundles has order `-∞`.** Let `M` be a
-compact manifold of positive dimension with a measure `μ` that has smooth nonvanishing densities in
-the charts, and let `ρ g`, for `g` in a compact manifold `G`, be diffeomorphisms of `M` preserving
-`μ`, with `(g, x) ↦ (ρ g)⁻¹ x` smooth. Let `Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x` and
-`Ψ_g(y) : E_y → E_{(ρ g)⁻¹ y}` be fibre maps that are smooth in trivializations jointly in `g`
-and the base point, and let `σ_g` move sections of `E` by
-`(σ_g s) ((ρ g)⁻¹ y) = Ψ_g(y) (s y)`. For every finite measure `ν` on `G` and every operator `P` of
-order `-∞`, the average `s ↦ (x ↦ ∫ Φ_g(x) (P (σ_g s) ((ρ g)⁻¹ x)) dν(g))`, read through every
-continuous linear functional `φ` on `F_x`, is an operator of order `-∞`. For a smooth linear action
-of a compact Lie group on the bundles and its Haar measure, this is the Haar average
-`∫ g ∘ P ∘ g⁻¹ dν(g)`. -/
+/-- *The average of an operator of order $`-\infty` between bundles has order $`-\infty`.* Let
+{lean}`M` be a compact manifold of positive dimension with a measure {lean}`μ` that has smooth
+nonvanishing densities in the charts, and let $`\rho g`, for $`g` in a compact manifold {lean}`G`,
+be diffeomorphisms of {lean}`M` preserving {lean}`μ`, with $`(g, x) \mapsto (\rho g)^{-1} x` smooth.
+Let $`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x` and $`\Psi_g(y) : E_y \to E_{(\rho g)^{-1} y}` be
+fibre maps that are smooth in trivializations jointly in $`g` and the base point, and let
+$`\sigma_g` move sections of {lean}`E` by $`(\sigma_g s) ((\rho g)^{-1} y) = \Psi_g(y) (s y)`. For
+every finite measure {lean}`ν` on {lean}`G` and every operator {lean}`P` of order $`-\infty`, the
+average $`s \mapsto (x \mapsto \int \Phi_g(x) (P(\sigma_g s)((\rho g)^{-1} x)) \, d\nu(g))`, read
+through every continuous linear functional $`\varphi` on $`F_x`, is an operator of order $`-\infty`.
+For a smooth linear action of a compact Lie group on the bundles and its Haar measure, this is the
+Haar average $`\int g \circ P \circ g^{-1} \, d\nu(g)`. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_forall_apply_eq_integral
     [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F]
     [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]

@@ -9,68 +9,75 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Commutat
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.FullSymbol.Composition
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.FullSymbol.PrincipalSymbol
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutator formula between bundles from full symbols
 
-Let `P` and `Q` be classical pseudodifferential operators of orders `m'` and `m` on the sections of
-a smooth complex vector bundle `E` over a manifold modelled on `ℝⁿ`. Their principal symbols are
-endomorphisms of the fibres, and the commutator `⁅P, Q⁆ = P ∘ Q - Q ∘ P` drops to order
-`m' + m - 1` exactly when they commute at every covector
-(`TauCeti.lie_mem_sectionClassicalPseudodifferentialOperators_sub_one_iff`). This file computes the
-principal symbol of order `m' + m - 1` of `⁅P, Q⁆` in that case, from full symbols `a` of `P` and
-`b` of `Q` in a chart `e` and one frame `t` of `E` (`TauCeti.HasSectionChartFullSymbol`). At a
-point `y` of the chart target and a frequency `η`, read in the chart and the frame, it is
+Let $`P` and $`Q` be classical pseudodifferential operators of orders $`m'` and $`m` on the sections
+of a smooth complex vector bundle $`E` over a manifold modelled on $`\mathbb{R}^n`. Their principal
+symbols are endomorphisms of the fibres, and the commutator $`[P, Q] = P \circ Q - Q \circ P` drops
+to order $`m' + m - 1` exactly when they commute at every covector
+({name}`TauCeti.lie_mem_sectionClassicalPseudodifferentialOperators_sub_one_iff`). This file
+computes the principal symbol of order $`m' + m - 1` of $`[P, Q]` in that case, from full symbols
+$`a` of $`P` and $`b` of $`Q` in a chart $`e` and one frame $`t` of $`E`
+({name}`TauCeti.HasSectionChartFullSymbol`). At a point $`y` of the chart target and a frequency
+$`\eta`, read in the chart and the frame, it is
 
-`-i ∑ⱼ (∂_{ξⱼ} a_{m'} ∂_{xⱼ} b_m - ∂_{ξⱼ} b_m ∂_{xⱼ} a_{m'}) + [a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]`
+$`-i \sum_j (\partial_{\xi_j} a_{m'} \partial_{x_j} b_m - \partial_{\xi_j} b_m \partial_{x_j} a_{m'}) + [a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]`
 
-at `(y, η)`, where `a_{m'}`, `a_{m'-1}` and `b_m`, `b_{m-1}` are the first two homogeneous terms of
-`a` and `b` (`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply`). This is
-the Euclidean commutator formula `TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator`
-derived for the operators themselves. The same formula for the symbols of exact chart
-compressions of `P` and `Q`, tied to two fixed cutoffs, is
-`TauCeti.sectionClassicalPrincipalSymbol_lie_of_commute`; full symbols represent `P` and `Q` for
-every pair of cutoffs at once. Commuting principal symbols do not remove the commutators of
-the principal terms with the subprincipal terms: the formula involves the full symbols, not only
-the principal symbols of `P` and `Q`. When the full symbol of `P` is central, as for a scalar
-symbol times the identity, these commutators vanish and the formula is `-i` times the Poisson
-bracket of the principal symbols
-(`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply_of_forall_commute`).
+at $`(y, \eta)`, where $`a_{m'}`, $`a_{m'-1}` and $`b_m`, $`b_{m-1}` are the first two homogeneous
+terms of $`a` and $`b`
+({forward}`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply`). This is
+the Euclidean commutator formula {name}`TauCeti.ClassicalSymbol.exists_inclusion_eq_sharpCommutator`
+derived for the operators themselves. The same formula for the symbols of exact chart compressions
+of $`P` and $`Q`, tied to two fixed cutoffs, is
+{name}`TauCeti.sectionClassicalPrincipalSymbol_lie_of_commute`; full symbols represent $`P` and $`Q`
+for every pair of cutoffs at once. Commuting principal symbols do not remove the commutators of the
+principal terms with the subprincipal terms: the formula involves the full symbols, not only the
+principal symbols of $`P` and $`Q`. When the full symbol of $`P` is central, as for a scalar symbol
+times the identity, these commutators vanish and the formula is $`-i` times the Poisson bracket of
+the principal symbols
+({forward}`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply_of_forall_commute`).
 
 ## The argument
 
-Fix cutoffs in the chart: `φ` equal to `1` near `y` and `χ` equal to `1` near the support of `φ`.
-Up to order `-∞`, the compressions `φ (P ∘ Q) φ` and `φ (Q ∘ P) φ` are the chart quantizations by
-`φ` and `φ` of `a # (χ b)` and of `b # (χ a)`
-(`TauCeti.HasSectionChartFullSymbol.smul_comp_comp_smul_sub_sectionChartQuantization_sharp_mem`).
-Since `(χ a) # (χ b) = χ · (a # (χ b))`, as the left factor of `#` only enters at the position
-where the symbol is taken (`TauCeti.Symbol.coefficient_sharp_of_coefficient_eq_smul`), and since
-`χ` is invisible to the chart quantization by `φ`
-(`OpenPartialHomeomorph.sectionChartQuantization_smulLeft`), `φ ⁅P, Q⁆ φ` is the chart quantization
-of the commutator symbol `(χ a) # (χ b) - (χ b) # (χ a)` of the compactly supported symbols `χ a`
-and `χ b`, up to order `-∞`. On the chart target the
-principal symbols of `a` and `b` are those of `P` and `Q` read in the chart and the frame
-(`TauCeti.HasSectionChartFullSymbol.coefficient_principal_apply`), so those of `χ a` and `χ b`
-commute everywhere, and the Euclidean commutator formula gives a classical symbol of order
-`m' + m - 1` whose principal symbol is the displayed one for `χ a` and `χ b`. Its value at `(y, η)`
-is the one for `a` and `b`, because `χ = 1` near `y`. Finally the principal symbol of `⁅P, Q⁆` is
-read off its compression by `φ`
-(`TauCeti.smul_sectionClassicalPrincipalSymbol_apply_of_smul_comp_comp_smul_sub_mem`).
+Fix cutoffs in the chart: $`\varphi` equal to $`1` near $`y` and $`\chi` equal to $`1` near the
+support of $`\varphi`. Up to order $`-\infty`, the compressions $`\varphi (P \circ Q) \varphi` and
+$`\varphi (Q \circ P) \varphi` are the chart quantizations by $`\varphi` and $`\varphi` of
+$`a \# (\chi b)` and of $`b \# (\chi a)`
+({name}`TauCeti.HasSectionChartFullSymbol.smul_comp_comp_smul_sub_sectionChartQuantization_sharp_mem`).
+Since $`(\chi a) \# (\chi b) = \chi \cdot (a \# (\chi b))`, as the left factor of $`\#` only enters
+at the position where the symbol is taken
+({name}`TauCeti.Symbol.coefficient_sharp_of_coefficient_eq_smul`), and since $`\chi` is invisible to
+the chart quantization by $`\varphi`
+({name}`OpenPartialHomeomorph.sectionChartQuantization_smulLeft`), $`\varphi [P, Q] \varphi` is the
+chart quantization of the commutator symbol $`(\chi a) \# (\chi b) - (\chi b) \# (\chi a)` of the
+compactly supported symbols $`\chi a` and $`\chi b`, up to order $`-\infty`. On the chart target the
+principal symbols of $`a` and $`b` are those of $`P` and $`Q` read in the chart and the frame
+({name}`TauCeti.HasSectionChartFullSymbol.coefficient_principal_apply`), so those of $`\chi a` and
+$`\chi b` commute everywhere, and the Euclidean commutator formula gives a classical symbol of order
+$`m' + m - 1` whose principal symbol is the displayed one for $`\chi a` and $`\chi b`. Its value at
+$`(y, \eta)` is the one for $`a` and $`b`, because $`\chi = 1` near $`y`. Finally the principal
+symbol of $`[P, Q]` is read off its compression by $`\varphi`
+({name}`TauCeti.smul_sectionClassicalPrincipalSymbol_apply_of_smul_comp_comp_smul_sub_mem`).
 
 ## Main results
 
-* `TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply`: the principal
-  symbol of order `m' + m - 1` of a commutator with commuting principal symbols, in a chart and a
-  frame, from the full symbols of the two operators.
-* `TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply_of_forall_commute`:
-  the Poisson bracket formula, when one of the full symbols is central, as for a scalar symbol
-  times the identity.
+* {forward}`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply`: the
+  principal symbol of order $`m' + m - 1` of a commutator with commuting principal symbols, in a
+  chart and a frame, from the full symbols of the two operators.
+* {forward}`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply_of_forall_commute`:
+  the Poisson bracket formula, when one of the full symbols is central, as for a scalar symbol times
+  the identity.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem 18.1.8
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem 18.1.8
   and Definition 18.1.20 (with the bundle version in §18.1).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, (2.5)–(2.7)
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, (2.5)–(2.7)
   and §8.
 -/
 
@@ -113,10 +120,11 @@ private theorem comp_coefficient_principal_comm
     hb.coefficient_principal_apply hQ hy, t.symmL_apply hz]
   exact t.continuousLinearMapAt_symm_comm_of_commute (hPQ _ _) hz v
 
-/-- **The localized commutator.** Let `χ` be equal to `1` near the support of `φ`, and let `c₀`
-be a classical symbol of order `m' + m - 1` whose inclusion is the commutator symbol
-`(χ a) # (χ b) - (χ b) # (χ a)`. Then `φ ⁅P, Q⁆ φ` and the chart quantization of `c₀` by `φ` and
-`φ` in the frame `t` differ by an operator of order `-∞`. -/
+/-- *The localized commutator.* Let {lean}`χ` be equal to $`1` near the support of {lean}`φ`, and
+let {lean}`c₀` be a classical symbol of order $`m' + m - 1` whose inclusion is the commutator symbol
+$`(\chi a) \# (\chi b) - (\chi b) \# (\chi a)`. Then $`\varphi [P, Q] \varphi` and the chart
+quantization of {lean}`c₀` by {lean}`φ` and {lean}`φ` in the frame {lean}`t` differ by an operator
+of order $`-\infty`. -/
 private theorem smul_lie_comp_smul_sub_sectionChartQuantization_mem
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m')
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m)
@@ -170,24 +178,26 @@ private theorem smul_lie_comp_smul_sub_sectionChartQuantization_mem
     (hb.smul_comp_comp_smul_sub_sectionChartQuantization_sharp_mem hQ hP ha hχ) using 1
   abel
 
-/-- **The commutator formula between bundles.** Let `P` and `Q` be classical pseudodifferential
-operators of orders `m'` and `m` on the sections of `E` whose principal symbols commute at every
-covector, so that `⁅P, Q⁆` has order `m' + m - 1`, and let `a` and `b` be full symbols of `P` and
-`Q` in the chart `e` and the frame `t`. Then at every point `y` of the chart target and every
-frequency `η`, the principal symbol of order `m' + m - 1` of `⁅P, Q⁆` at `z = e⁻¹ y` and the
-covector `⟪η, ·⟫ ∘ de_z`, read in the frame `t`, is
+/-- *The commutator formula between bundles.* Let {lean}`P` and {lean}`Q` be classical
+pseudodifferential operators of orders {lean}`m'` and {lean}`m` on the sections of {lean}`E` whose
+principal symbols commute at every covector, so that {lean}`⁅P, Q⁆` has order $`m' + m - 1`, and let
+{lean}`a` and {lean}`b` be full symbols of {lean}`P` and {lean}`Q` in the chart {lean}`e` and the
+frame {lean}`t`. Then at every point {lean}`y` of the chart target and every frequency {lean}`η`,
+the principal symbol of order $`m' + m - 1` of {lean}`⁅P, Q⁆` at $`z = e^{-1} y` and the covector
+$`\langle \eta, \cdot \rangle \circ de_z`, read in the frame {lean}`t`, is
 
-`-i ∑ⱼ (∂_{ξⱼ} a_{m'} ∂_{xⱼ} b_m - ∂_{ξⱼ} b_m ∂_{xⱼ} a_{m'}) + [a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]`
+$`-i \sum_j (\partial_{\xi_j} a_{m'} \partial_{x_j} b_m - \partial_{\xi_j} b_m \partial_{x_j} a_{m'}) + [a_{m'}, b_{m-1}] + [a_{m'-1}, b_m]`
 
-at `(y, η)`, for the first two homogeneous terms `a_{m'}`, `a_{m'-1}` of `a` and `b_m`, `b_{m-1}`
-of `b`.
+at $`(y, \eta)`, for the first two homogeneous terms $`a_{m'}`, $`a_{m'-1}` of {lean}`a` and $`b_m`,
+$`b_{m-1}` of {lean}`b`.
 
-`TauCeti.sectionClassicalPrincipalSymbol_lie_of_commute` is the same formula for the symbols of the
-exact chart compressions `u ↦ χ · t (P (t⁻¹ ((χ₂ u) ∘ e))) ∘ e⁻¹` of `P` and `Q`. Neither theorem is
-a case of the other: those compression symbols have compact spatial support and represent `P` and
-`Q` only through the cutoffs `χ` and `χ₂`, so they are not full symbols, and a full symbol is not
-the exact symbol of a compression, whose second homogeneous term near `y` would first have to be
-matched with that of the full symbol. -/
+{name}`TauCeti.sectionClassicalPrincipalSymbol_lie_of_commute` is the same formula for the symbols
+of the exact chart compressions
+$`u \mapsto \chi \cdot t (P (t^{-1} ((\chi_2 u) \circ e))) \circ e^{-1}` of {lean}`P` and {lean}`Q`.
+Neither theorem is a case of the other: those compression symbols have compact spatial support and
+represent {lean}`P` and {lean}`Q` only through the cutoffs $`\chi` and $`\chi_2`, so they are not
+full symbols, and a full symbol is not the exact symbol of a compression, whose second homogeneous
+term near {lean}`y` would first have to be matched with that of the full symbol. -/
 theorem HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m')
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m)
@@ -257,16 +267,16 @@ theorem HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply
     ClassicalSymbol.coefficient_spatialDeriv_principal_smulLeft_of_eventually_eq_one hθ _ hθy,
     ClassicalSymbol.coefficient_frequencyDeriv_principal_smulLeft]
 
-/-- **The Poisson bracket formula between bundles for a central full symbol.** If, in addition to
-the hypotheses of `TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply`,
-every value of the full symbol `a` of `P` in the chart and the frame commutes with every operator on
-`V`, as for a scalar symbol times the identity, then the principal symbol of order `m' + m - 1` of
-`⁅P, Q⁆`, read in the frame at `(y, η)`, is
+/-- *The Poisson bracket formula between bundles for a central full symbol.* If, in addition to the
+hypotheses of {name}`TauCeti.HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply`,
+every value of the full symbol {lean}`a` of {lean}`P` in the chart and the frame commutes with every
+operator on {lean}`V`, as for a scalar symbol times the identity, then the principal symbol of order
+$`m' + m - 1` of {lean}`⁅P, Q⁆`, read in the frame at $`(y, \eta)`, is
 
-`-i ∑ⱼ (∂_{ξⱼ} a_{m'} ∂_{xⱼ} b_m - ∂_{xⱼ} a_{m'} ∂_{ξⱼ} b_m)`,
+$`-i \sum_j (\partial_{\xi_j} a_{m'} \partial_{x_j} b_m - \partial_{x_j} a_{m'} \partial_{\xi_j} b_m)`,
 
-`-i` times the Poisson bracket of the principal symbols: the commutators with the subprincipal terms
-vanish, since all homogeneous terms of `a` are central as well. -/
+$`-i` times the Poisson bracket of the principal symbols: the commutators with the subprincipal
+terms vanish, since all homogeneous terms of {lean}`a` are central as well. -/
 theorem HasSectionChartFullSymbol.sectionClassicalPrincipalSymbol_lie_apply_of_forall_commute
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m')
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m)

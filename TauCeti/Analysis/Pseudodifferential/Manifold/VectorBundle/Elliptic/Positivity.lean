@@ -9,35 +9,41 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic
 public import TauCeti.Topology.VectorBundle.Riemannian.Hermitian
 import TauCeti.Analysis.InnerProductSpace.Positive.Relative
 import TauCeti.Geometry.Manifold.DifferentialOperator.ChartCompression.UnitFrequency
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positivity relative to an elliptic family
 
-Let `H` be a family of linear maps `E_x → F_x` over the cotangent bundle of `M`, with values in a
-Hermitian bundle `F`, bijective at nonzero covectors. A family `S` is *positive relative to* `H` if
+Let $`H` be a family of linear maps $`E_x \to F_x` over the cotangent bundle of $`M`, with values in
+a Hermitian bundle $`F`, bijective at nonzero covectors. A family $`S` is _positive relative to_
+$`H` if
 
-`0 < re ⟪H (x, ξ) v, S (x, ξ) v⟫` for every nonzero covector `ξ` and every `v ≠ 0`.
+$`0 < \operatorname{re} \langle H(x, \xi) v, S(x, \xi) v \rangle` for every nonzero covector $`\xi`
+and every $`v \ne 0`.
 
 Unlike closeness in the chart readings, this condition does not refer to charts or frames, so it
 is preserved by changes of coordinates such as the action of a group. This file collects the facts
 that let it replace closeness in homotopy arguments.
 
-* **Positivity is open in the readings.** For a continuous homotopy `p ↦ H p`, `p ∈ [0, 1]`, of
-  families bijective at nonzero covectors, there are margins `δᵢ > 0` over the cutoffs `θᵢ` of
-  finitely many charts and a step `η > 0` such that a family whose readings at unit frequencies over
-  the support of `θᵢ` are within `δᵢ` of those of `H p` is positive relative to `H p₀` there,
-  whenever `|p - p₀| < η`
-  (`TauCeti.exists_forall_dist_chartFrameReading_lt_re_inner_pos_of_abs_sub_lt`).
-* **Unit frequencies suffice.** For positively homogeneous families of the same degree, positivity
-  at the unit frequencies of charts whose cutoffs add up to `1` gives positivity at every nonzero
-  covector (`TauCeti.re_inner_pos_of_forall_norm_eq_one`).
-* **Positivity is convex.** If `S₀` and `S₁` are positive relative to `G`, every point
-  `(1 - τ) S₀ + τ S₁` of the segment between them is bijective at nonzero covectors
-  (`TauCeti.bijective_smul_add_smul_of_forall_re_inner_pos`).
-* **Positivity gives ellipticity.** A classical pseudodifferential operator whose principal symbol
-  is positive relative to a family bijective at nonzero covectors is elliptic
-  (`TauCeti.isSectionClassicalElliptic_of_re_inner_pos`); in particular so is one whose principal
-  symbol is positive definite (`TauCeti.isSectionClassicalElliptic_of_re_inner_apply_self_pos`).
+* *Positivity is open in the readings.* For a continuous homotopy $`p \mapsto H p`, $`p \in [0, 1]`,
+  of families bijective at nonzero covectors, there are margins $`\delta_i > 0` over the cutoffs
+  $`\theta_i` of finitely many charts and a step $`\eta > 0` such that a family whose readings at
+  unit frequencies over the support of $`\theta_i` are within $`\delta_i` of those of $`H p` is
+  positive relative to $`H p_0` there, whenever $`|p - p_0| < \eta`
+  ({forward}`TauCeti.exists_forall_dist_chartFrameReading_lt_re_inner_pos_of_abs_sub_lt`).
+* *Unit frequencies suffice.* For positively homogeneous families of the same degree, positivity
+  at the unit frequencies of charts whose cutoffs add up to $`1` gives positivity at every nonzero
+  covector ({forward}`TauCeti.re_inner_pos_of_forall_norm_eq_one`).
+* *Positivity is convex.* If $`S_0` and $`S_1` are positive relative to $`G`, every point
+  $`(1 - \tau) S_0 + \tau S_1` of the segment between them is bijective at nonzero covectors
+  ({forward}`TauCeti.bijective_smul_add_smul_of_forall_re_inner_pos`).
+* *Positivity gives ellipticity.* A classical pseudodifferential operator whose principal symbol is
+  positive relative to a family bijective at nonzero covectors is elliptic
+  ({forward}`TauCeti.isSectionClassicalElliptic_of_re_inner_pos`); in particular so is one whose
+  principal symbol is positive definite
+  ({forward}`TauCeti.isSectionClassicalElliptic_of_re_inner_apply_self_pos`).
 -/
 
 public section
@@ -69,9 +75,9 @@ variable {c : OpenPartialHomeomorph M (CoordinateSpace n)}
 
 omit [FiniteDimensional ℂ W] [T2Space M] in
 include hc in
-/-- If `H p` is bijective at nonzero covectors and has continuous readings, then over the support
-of `θ` the Hermitian norm of `t'⁻¹ (R w)`, for the reading `R` of `H p` at a unit frequency, is at
-least a fixed `κ > 0` times `‖w‖`. -/
+/-- If $`H p` is bijective at nonzero covectors and has continuous readings, then over the support
+of {lean}`θ` the Hermitian norm of $`t'^{-1}(R(w))`, for the reading $`R` of $`H p` at a unit
+frequency, is at least a fixed $`\kappa > 0` times $`\|w\|`. -/
 private theorem exists_pos_forall_mul_norm_le_norm_symmL [ContinuousFiberNorm W F]
     (hθT : c.symm '' tsupport θ ⊆ t.baseSet ∩ t'.baseSet)
     {H : ℝ → (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
@@ -128,12 +134,14 @@ private theorem exists_pos_forall_mul_norm_le_norm_symmL [ContinuousFiberNorm W 
 
 omit [T2Space M] in
 include hc in
-/-- **A uniform margin of positivity.** Let `H p`, `p ∈ [0, 1]`, be a family of linear maps whose
-readings in the chart `c` and the frames of `t`, `t'` are continuous over the support of `θ` at
-unit frequencies, and which is bijective at nonzero covectors. Then there is `δ > 0` such that every
-family `s` whose reading at a unit frequency `u` over the support of `θ` is within `δ` of that of
-`H p` satisfies `0 < re ⟪H p (x, ξ) v, s (x, ξ) v⟫` at the point `x` and the covector `ξ` of `u`,
-for every `v ≠ 0`, for the Hermitian inner products of the fibres of `F`. -/
+/-- *A uniform margin of positivity.* Let $`H p`, $`p \in [0, 1]`, be a family of linear maps whose
+readings in the chart {lean}`c` and the frames of {lean}`t`, {lean}`t'` are continuous over the
+support of {lean}`θ` at unit frequencies, and which is bijective at nonzero covectors. Then there is
+$`\delta > 0` such that every family $`s` whose reading at a unit frequency $`u` over the support of
+{lean}`θ` is within $`\delta` of that of $`H p` satisfies
+$`0 < \operatorname{re} \langle H p (x, \xi) v, s(x, \xi) v \rangle` at the point $`x` and the
+covector $`\xi` of $`u`, for every $`v \ne 0`, for the Hermitian inner products of the fibres of
+{lean}`F`. -/
 private theorem exists_forall_dist_chartFrameReading_lt_re_inner_pos [ContinuousFiberNorm W F]
     (hθT : c.symm '' tsupport θ ⊆ t.baseSet ∩ t'.baseSet)
     {H : ℝ → (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
@@ -184,10 +192,10 @@ private theorem exists_forall_dist_chartFrameReading_lt_re_inner_pos [Continuous
     _ < κ * ‖w‖ := by rw [← mul_assoc]; exact mul_lt_mul_of_pos_right hd hw
 
 omit [T2Space M] in
-/-- **Margins of positivity along the homotopy.** Over charts `cᵢ` with cutoffs `θᵢ` and frames
-`Tᵢ`, `T'ᵢ`, there are margins `δᵢ > 0` and `η > 0` such that a family whose readings at unit
-frequencies over the support of `θᵢ` are within `δᵢ` of those of `H p` is positive relative to
-`H p₀` there, whenever `|p - p₀| < η`. -/
+/-- *Margins of positivity along the homotopy.* Over charts $`c_i` with cutoffs $`\theta_i` and
+frames $`T_i`, $`T'_i`, there are margins $`\delta_i > 0` and $`\eta > 0` such that a family whose
+readings at unit frequencies over the support of $`\theta_i` are within $`\delta_i` of those of
+$`H p` is positive relative to $`H p_0` there, whenever $`|p - p_0| < \eta`. -/
 theorem exists_forall_dist_chartFrameReading_lt_re_inner_pos_of_abs_sub_lt
     [ContinuousFiberNorm W F] {N : ℕ} {c : Fin N → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -227,11 +235,12 @@ theorem exists_forall_dist_chartFrameReading_lt_re_inner_pos_of_abs_sub_lt
     _ = δ i := add_halves _
 
 omit [∀ x, TopologicalSpace (E x)] in
-/-- **Positivity at unit frequencies gives positivity at every covector.** Let `cᵢ` be charts with
-cutoffs `θᵢ`, and let `G`, `s` be positively homogeneous families of the same degree `m`. If
-`0 < re ⟪G (x, ξ) v, s (x, ξ) v⟫` for every `v ≠ 0` at the points over the support of each `θᵢ` and
-the covectors of the unit frequencies in `cᵢ`, then this holds at every nonzero covector at each
-point where the pullbacks of the cutoffs add up to `1`. -/
+/-- *Positivity at unit frequencies gives positivity at every covector.* Let $`c_i` be charts with
+cutoffs $`\theta_i`, and let {lean}`G`, {lean}`s` be positively homogeneous families of the same
+degree {lean}`m`. If $`0 < \operatorname{re} \langle G(x, \xi) v, s(x, \xi) v \rangle` for every
+$`v \ne 0` at the points over the support of each $`\theta_i` and the covectors of the unit
+frequencies in $`c_i`, then this holds at every nonzero covector at each point where the pullbacks
+of the cutoffs add up to $`1`. -/
 theorem re_inner_pos_of_forall_norm_eq_one
     {N : ℕ} {c : Fin N → OpenPartialHomeomorph M (CoordinateSpace n)}
     (hc : ∀ i, c i ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -258,10 +267,11 @@ theorem re_inner_pos_of_forall_norm_eq_one
   exact mul_pos hrm (mul_pos hrm hpos)
 
 omit [∀ x, TopologicalSpace (E x)] [T2Space M] in
-/-- **Straight lines of maps positive relative to a bijective family.** If `G` is bijective at
-nonzero covectors and the families `S₀`, `S₁` are positive relative to `G`,
-`0 < re ⟪G (x, ξ) v, Sᵢ (x, ξ) v⟫` for every nonzero covector `ξ` and every `v ≠ 0`, then
-`(1 - τ) S₀ + τ S₁` is bijective at every nonzero covector for `τ ∈ [0, 1]`. -/
+/-- *Straight lines of maps positive relative to a bijective family.* If {lean}`G` is bijective at
+nonzero covectors and the families {lean}`S₀`, {lean}`S₁` are positive relative to {lean}`G`,
+$`0 < \operatorname{re} \langle G(x, \xi) v, S_i(x, \xi) v \rangle` for every nonzero covector
+{lean}`ξ` and every $`v \ne 0`, then $`(1 - \tau) S_0 + \tau S_1` is bijective at every nonzero
+covector for $`\tau \in [0, 1]`. -/
 theorem bijective_smul_add_smul_of_forall_re_inner_pos [∀ x, FiniteDimensional ℂ (F x)]
     {G S₀ S₁ : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (hG : ∀ x ξ, ξ ≠ 0 → Function.Bijective (G x ξ))
@@ -281,10 +291,11 @@ theorem bijective_smul_add_smul_of_forall_re_inner_pos [∀ x, FiniteDimensional
   · nlinarith [mul_pos (sub_pos.2 hlt) h₀v, mul_nonneg hτ.1 h₁v.le]
   · simpa using h₁v
 
-/-- **Positivity relative to a bijective family gives ellipticity.** If `S` is bijective at
-nonzero covectors and the principal symbol of `P : Γ(E) → Γ(F)` of order `m` is positive relative
-to `S`, `0 < re ⟪S (x, ξ) v, σ_m(P)(x, ξ) v⟫` for every nonzero covector `ξ` and every `v ≠ 0`, then
-`P` is elliptic of order `m`. -/
+/-- *Positivity relative to a bijective family gives ellipticity.* If {lean}`S` is bijective at
+nonzero covectors and the principal symbol of $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is
+positive relative to {lean}`S`,
+$`0 < \operatorname{re} \langle S(x, \xi) v, \sigma_m(P)(x, \xi) v \rangle` for every nonzero
+covector {lean}`ξ` and every $`v \ne 0`, then {lean}`P` is elliptic of order {lean}`m`. -/
 theorem isSectionClassicalElliptic_of_re_inner_pos [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     [∀ x, Module ℝ (E x)] [VectorBundle ℝ V E] [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
     [VectorBundle ℝ W F] [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]
@@ -298,10 +309,11 @@ theorem isSectionClassicalElliptic_of_re_inner_pos [IsManifold 𝓘(ℝ, Coordin
     have : FiniteDimensional ℂ (F x) := VectorBundle.finiteDimensional ℂ W F x
     bijective_of_re_inner_pos (hS x ξ hξ) (hP x ξ hξ)
 
-/-- **A positive definite principal symbol is elliptic.** If the principal symbol of
-`P : Γ(F) → Γ(F)` of order `m` satisfies `0 < re ⟪σ_m(P)(x, ξ) v, v⟫` for every nonzero covector
-`ξ` and every `v ≠ 0`, then `P` is elliptic of order `m`. This is positivity relative to the
-identity. -/
+/-- *A positive definite principal symbol is elliptic.* If the principal symbol of
+$`P : \Gamma(F) \to \Gamma(F)` of order {lean}`m` satisfies
+$`0 < \operatorname{re} \langle \sigma_m(P)(x, \xi) v, v \rangle` for every nonzero covector
+{lean}`ξ` and every $`v \ne 0`, then {lean}`P` is elliptic of order {lean}`m`. This is positivity
+relative to the identity. -/
 theorem isSectionClassicalElliptic_of_re_inner_apply_self_pos
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [VectorBundle ℝ W F]
     [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)]

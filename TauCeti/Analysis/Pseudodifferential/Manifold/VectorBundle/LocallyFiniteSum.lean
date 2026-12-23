@@ -7,51 +7,60 @@ module
 
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.LocallyFiniteSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally finite sums of pseudodifferential operators between bundles
 
-Let `M` be a manifold modelled on `ℝⁿ`, which need not be compact, and let `E`, `F` be smooth
-complex vector bundles over `M` with model fibres `V` and `W`. A classical pseudodifferential
-operator `Γ(E) → Γ(F)` on a noncompact manifold is typically assembled from infinitely many local
-pieces, one for each member of a locally finite cover. This file shows that such a **locally
-finite sum** `s ↦ ∑ᵢ Pᵢ s` (`ContMDiffSection.locallyFiniteSum`) of classical pseudodifferential
-operators `Pᵢ` of order `m` is again one, when each `Pᵢ` has its outputs supported in a compact set
-`Sᵢ` and only sees its input near `Sᵢ`, the sets `Sᵢ` forming a locally finite family
-(`TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators`), and that its
-principal symbol is the sum of the principal symbols of the `Pᵢ`
-(`TauCeti.sectionClassicalPrincipalSymbol_locallyFiniteSum`). These are the bundle versions of
-`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators` and
-`TauCeti.classicalPrincipalSymbol_locallyFiniteSum`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, which need not be compact, and let $`E`, $`F` be
+smooth complex vector bundles over $`M` with model fibres $`V` and $`W`. A classical
+pseudodifferential operator $`\Gamma(E) \to \Gamma(F)` on a noncompact manifold is typically
+assembled from infinitely many local pieces, one for each member of a locally finite cover. This
+file shows that such a *locally finite sum* $`s \mapsto \sum_i P_i s`
+({name}`ContMDiffSection.locallyFiniteSum`) of classical pseudodifferential operators $`P_i` of
+order $`m` is again one, when each $`P_i` has its outputs supported in a compact set $`S_i` and only
+sees its input near $`S_i`, the sets $`S_i` forming a locally finite family
+({forward}`TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators`), and that its
+principal symbol is the sum of the principal symbols of the $`P_i`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_locallyFiniteSum`). These are the bundle versions
+of {name}`TauCeti.locallyFiniteSum_mem_classicalPseudodifferentialOperators` and
+{name}`TauCeti.classicalPrincipalSymbol_locallyFiniteSum`.
 
-The sum is properly supported (`TauCeti.isSectionProperlySupported_locallyFiniteSum`): over a
-compact set `K` only the finitely many `Pᵢ` with `Sᵢ` meeting `K` act, and a section supported in
-`K` is only seen by those. Its matrix entries `f ↦ χ ℓ(t' (∑ᵢ Pᵢ (f ψ t⁻¹ v)))` in cut-off frames
-(`TauCeti.sectionEntry`) are the locally finite sums of the entries of the `Pᵢ`
-(`TauCeti.sectionEntry_locallyFiniteSum_apply`), so they are classical by the scalar theorem. The
-principal symbol is local (`TauCeti.sectionClassicalPrincipalSymbol_eq_of_eventually_apply_eq`),
-and near a point the sum is the finite sum of the `Pᵢ` whose sets `Sᵢ` come close.
+The sum is properly supported ({forward}`TauCeti.isSectionProperlySupported_locallyFiniteSum`): over
+a compact set $`K` only the finitely many $`P_i` with $`S_i` meeting $`K` act, and a section
+supported in $`K` is only seen by those. Its matrix entries
+$`f \mapsto \chi\, \ell(t'(\sum_i P_i(f \psi t^{-1} v)))` in cut-off frames
+({name}`TauCeti.sectionEntry`) are the locally finite sums of the entries of the $`P_i`
+({forward}`TauCeti.sectionEntry_locallyFiniteSum_apply`), so they are classical by the scalar
+theorem. The principal symbol is local
+({name}`TauCeti.sectionClassicalPrincipalSymbol_eq_of_eventually_apply_eq`), and near a point the
+sum is the finite sum of the $`P_i` whose sets $`S_i` come close.
 
 ## Main results
 
-* `TauCeti.isSectionProperlySupported_locallyFiniteSum`: a locally finite sum of operators with
-  outputs in compact sets `Sᵢ`, each only seeing its input near `Sᵢ`, is properly supported.
-* `TauCeti.exists_isSectionProperlySupported_locallyFiniteSum`: operators attached to the pieces
-  `u ↦ gᵢ T (gⱼ u)` of a properly supported operator `T`, with outputs in `supp gⱼ` and only seeing
-  their inputs on `supp gᵢ`, have a properly supported locally finite sum.
-* `TauCeti.sectionEntry_locallyFiniteSum_apply`: the matrix entries of a locally finite sum are the
-  locally finite sums of the matrix entries.
-* `locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators_of_isSectionProperlySupported`:
-  a properly supported locally finite sum of classical pseudodifferential operators of order `m`
-  between bundles, with outputs in the sets `Sᵢ` of a locally finite family, is one.
-* `TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators`: such a locally finite
-  sum with compact sets `Sᵢ`, each `Pᵢ` only seeing its input near `Sᵢ`, is one.
-* `TauCeti.sectionClassicalPrincipalSymbol_locallyFiniteSum`: its principal symbol is the locally
-  finite sum of the principal symbols.
+* {forward}`TauCeti.isSectionProperlySupported_locallyFiniteSum`: a locally finite sum of operators
+  with outputs in compact sets $`S_i`, each only seeing its input near $`S_i`, is properly
+  supported.
+* {forward}`TauCeti.exists_isSectionProperlySupported_locallyFiniteSum`: operators attached to the
+  pieces $`u \mapsto g_i T(g_j u)` of a properly supported operator $`T`, with outputs in
+  $`\operatorname{supp}(g_j)` and only seeing their inputs on $`\operatorname{supp}(g_i)`, have a
+  properly supported locally finite sum.
+* {forward}`TauCeti.sectionEntry_locallyFiniteSum_apply`: the matrix entries of a locally finite sum
+  are the locally finite sums of the matrix entries.
+* {forward (full := TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators_of_isSectionProperlySupported)}`locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators_of_isSectionProperlySupported`:
+  a properly supported locally finite sum of classical pseudodifferential operators of order $`m`
+  between bundles, with outputs in the sets $`S_i` of a locally finite family, is one.
+* {forward}`TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators`: such a
+  locally finite sum with compact sets $`S_i`, each $`P_i` only seeing its input near $`S_i`, is
+  one.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_locallyFiniteSum`: its principal symbol is the
+  locally finite sum of the principal symbols.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators between sections of vector bundles, and their construction from
   local pieces by a locally finite partition of unity).
 -/
@@ -77,9 +86,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {P : ι → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
   {hP : ∀ s, LocallyFinite fun i ↦ {x | P i s x ≠ 0}} {S : ι → Set M}
 
-/-- **Locally finite sums are properly supported.** A locally finite sum of operators `Pᵢ` between
-bundles, with outputs supported in compact sets `Sᵢ` forming a locally finite family and each only
-seeing its input near `Sᵢ`, is properly supported. -/
+/-- *Locally finite sums are properly supported.* A locally finite sum of operators $`P_i` between
+bundles, with outputs supported in compact sets $`S_i` forming a locally finite family and each only
+seeing its input near $`S_i`, is properly supported. -/
 theorem isSectionProperlySupported_locallyFiniteSum [T2Space M] (hS : LocallyFinite S)
     (hSc : ∀ i, IsCompact (S i)) (hsupp : ∀ i s, (P i s).tsupport ⊆ S i)
     (hloc : ∀ i s, (∀ᶠ y in 𝓝ˢ (S i), s y = 0) → P i s = 0) :
@@ -116,13 +125,14 @@ variable [T2Space M] {V' : Type*} [NormedAddCommGroup V'] [NormedSpace ℂ V']
   [∀ x, Module ℝ (F' x)] [∀ x, Module ℂ (F' x)] [∀ x, TopologicalSpace (F' x)]
   [FiberBundle W' F'] [VectorBundle ℝ W' F'] [VectorBundle ℂ W' F']
 
-/-- **Locally finite sums of operators attached to the pieces of a properly supported operator.**
-Let the functions `gᵢ` have supports in compact sets `Bᵢ` forming a locally finite family, and let
-`T : Γ(E) → Γ(F)` be properly supported. Let `Q'ᵢⱼ : Γ(F') → Γ(E')` be operators with outputs
-supported in `supp gⱼ`, vanishing on the sections `v` with `gᵢ v = 0`, and zero when the piece
-`u ↦ gᵢ T (gⱼ u)` is. Then the locally finite sum of the `Q'ᵢⱼ` is defined and properly supported,
-and `Q'ᵢⱼ v x ≠ 0` only at points `x` of `Bⱼ`, for sections `v` not vanishing on `Bᵢ`. This
-assembles transposes and formal adjoints of `T` from those of its pieces. -/
+/-- *Locally finite sums of operators attached to the pieces of a properly supported operator.* Let
+the functions $`g_i` have supports in compact sets $`B_i` forming a locally finite family, and let
+$`T : \Gamma(E) \to \Gamma(F)` be properly supported. Let $`Q'_{ij} : \Gamma(F') \to \Gamma(E')` be
+operators with outputs supported in $`\operatorname{supp}(g_j)`, vanishing on the sections $`v` with
+$`g_i v = 0`, and zero when the piece $`u \mapsto g_i T(g_j u)` is. Then the locally finite sum of
+the $`Q'_{ij}` is defined and properly supported, and $`Q'_{ij} v x \ne 0` only at points $`x` of
+$`B_j`, for sections $`v` not vanishing on $`B_i`. This assembles transposes and formal adjoints of
+{lean}`T` from those of its pieces. -/
 theorem exists_isSectionProperlySupported_locallyFiniteSum
     {g : ι → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯} {B : ι → Set M} (hB : LocallyFinite B)
     (hBc : ∀ i, IsCompact (B i)) (hgB : ∀ i, tsupport (g i) ⊆ B i)
@@ -180,7 +190,7 @@ variable [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]
   (t' : Trivialization W (π W F)) [MemTrivializationAtlas t']
   (χ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hχ : tsupport χ ⊆ t'.baseSet) (ℓ : W →L[ℂ] ℂ)
 
-/-- **The entries of a locally finite sum.** The matrix entry of a locally finite sum of operators
+/-- *The entries of a locally finite sum.* The matrix entry of a locally finite sum of operators
 between bundles is, pointwise, the locally finite sum of their matrix entries. -/
 theorem sectionEntry_locallyFiniteSum_apply (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)
     (x : M) :
@@ -192,10 +202,11 @@ theorem sectionEntry_locallyFiniteSum_apply (f : C^∞⟮𝓘(ℝ, CoordinateSpa
   congr 1
   exact map_finsum ((ℓ ∘L t'.continuousLinearMapAt ℂ x : F x →L[ℂ] ℂ) : F x →+ ℂ) hfin
 
-/-- **Properly supported locally finite sums of pseudodifferential operators between bundles.**
-Let `Pᵢ` be classical pseudodifferential operators of order `m` from `Γ(E)` to `Γ(F)` whose outputs
-are supported in the sets `Sᵢ` of a locally finite family. If their locally finite sum
-`s ↦ ∑ᵢ Pᵢ s` is properly supported, it is a classical pseudodifferential operator of order `m`. -/
+/-- *Properly supported locally finite sums of pseudodifferential operators between bundles.* Let
+$`P_i` be classical pseudodifferential operators of order {lean}`m` from $`\Gamma(E)` to
+$`\Gamma(F)` whose outputs are supported in the sets $`S_i` of a locally finite family. If their
+locally finite sum $`s \mapsto \sum_i P_i s` is properly supported, it is a classical
+pseudodifferential operator of order {lean}`m`. -/
 theorem
     locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators_of_isSectionProperlySupported
     [T2Space M] {m : ℝ} (hS : LocallyFinite S)
@@ -224,11 +235,11 @@ theorem
     (fun i ↦ (mem_sectionClassicalPseudodifferentialOperators_iff.1 (hPm i)).2 t ψ hψ v t' χ hχ ℓ)
     hsuppE (heq ▸ hprop.sectionEntry t ψ hψ v t' χ hχ ℓ)
 
-/-- **Locally finite sums of pseudodifferential operators between bundles.** Let `Pᵢ` be classical
-pseudodifferential operators of order `m` from `Γ(E)` to `Γ(F)`, and `Sᵢ` compact sets forming a
-locally finite family, such that the outputs of `Pᵢ` are supported in `Sᵢ` and `Pᵢ s = 0` whenever
-`s` vanishes near `Sᵢ`. Then the locally finite sum `s ↦ ∑ᵢ Pᵢ s` is a classical
-pseudodifferential operator of order `m`. -/
+/-- *Locally finite sums of pseudodifferential operators between bundles.* Let $`P_i` be classical
+pseudodifferential operators of order {lean}`m` from $`\Gamma(E)` to $`\Gamma(F)`, and $`S_i`
+compact sets forming a locally finite family, such that the outputs of $`P_i` are supported in
+$`S_i` and $`P_i s = 0` whenever $`s` vanishes near $`S_i`. Then the locally finite sum
+$`s \mapsto \sum_i P_i s` is a classical pseudodifferential operator of order {lean}`m`. -/
 theorem locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators [T2Space M] {m : ℝ}
     (hS : LocallyFinite S) (hSc : ∀ i, IsCompact (S i))
     (hPm : ∀ i, P i ∈ sectionClassicalPseudodifferentialOperators m)
@@ -240,11 +251,12 @@ theorem locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators [T2Spac
 
 end Entry
 
-/-- **The principal symbol of a locally finite sum.** Let `Pᵢ` be classical pseudodifferential
-operators of order `m` between bundles whose outputs are supported in the sets `Sᵢ` of a locally
-finite family. If their locally finite sum `s ↦ ∑ᵢ Pᵢ s` is a classical pseudodifferential operator
-of order `m`, as `TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators`
-provides, its principal symbol is the (locally finite) sum of the principal symbols of the `Pᵢ`. -/
+/-- *The principal symbol of a locally finite sum.* Let $`P_i` be classical pseudodifferential
+operators of order {lean}`m` between bundles whose outputs are supported in the sets $`S_i` of a
+locally finite family. If their locally finite sum $`s \mapsto \sum_i P_i s` is a classical
+pseudodifferential operator of order {lean}`m`, as
+{name}`TauCeti.locallyFiniteSum_mem_sectionClassicalPseudodifferentialOperators` provides, its
+principal symbol is the (locally finite) sum of the principal symbols of the $`P_i`. -/
 theorem sectionClassicalPrincipalSymbol_locallyFiniteSum [T2Space M]
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
     [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)]

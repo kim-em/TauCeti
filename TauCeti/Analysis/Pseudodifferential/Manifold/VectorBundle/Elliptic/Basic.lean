@@ -11,76 +11,83 @@ import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Geometry.Manifold.MFDeriv.ModelChart
 import TauCeti.Geometry.Manifold.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic pseudodifferential operators between vector bundles in charts
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres `V` and `W`. A classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`) has a
-principal symbol `σ_m(P)(x, ξ) : E_x → F_x` (`TauCeti.sectionClassicalPrincipalSymbol`), and it is
-elliptic at `x` (`TauCeti.IsSectionClassicalEllipticAt`) when `σ_m(P)(x, ξ)` is bijective at every
-nonzero covector `ξ`. This file reads the principal symbol and ellipticity off the local
-description of `P`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres $`V` and $`W`. A classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) has a principal symbol
+$`\sigma_m(P)(x, \xi) : E_x \to F_x` ({name}`TauCeti.sectionClassicalPrincipalSymbol`), and it is
+elliptic at $`x` ({name}`TauCeti.IsSectionClassicalEllipticAt`) when $`\sigma_m(P)(x, \xi)` is
+bijective at every nonzero covector $`\xi`. This file reads the principal symbol and ellipticity off
+the local description of $`P`.
 
-In a chart `e` whose source lies in the base sets of trivializations `t` of `E` and `t'` of `F`,
-the compression `u ↦ φ · t' (P (t⁻¹ ((ψ u) ∘ e))) ∘ e⁻¹` of `P` by cutoffs `φ`, `ψ` is the
-quantization of a classical symbol `a` with values in `V →L[ℂ] W`
-(`TauCeti.exists_quantizeSchwartzValue_eq_apply_chartCutoffSection`). Its principal symbol is the
-principal symbol of `P` read in the frames, multiplied by the cutoffs: for `x` in the chart source
-and every frequency `η`,
+In a chart $`e` whose source lies in the base sets of trivializations $`t` of $`E` and $`t'` of
+$`F`, the compression $`u \mapsto \varphi \cdot t' (P (t^{-1} ((\psi u) \circ e))) \circ e^{-1}` of
+$`P` by cutoffs $`\varphi`, $`\psi` is the quantization of a classical symbol $`a` with values in
+continuous $`\mathbb{C}`-linear maps from $`V` to $`W`
+({name}`TauCeti.exists_quantizeSchwartzValue_eq_apply_chartCutoffSection`). Its principal symbol is
+the principal symbol of $`P` read in the frames, multiplied by the cutoffs: for $`x` in the chart
+source and every frequency $`\eta`,
 
-`a_m(e x, η) v = φ(e x) ψ(e x) t'ₓ (σ_m(P)(x, ⟪η, ·⟫ ∘ de_x) (t⁻¹ₓ v))`
+$`a_m(e x, \eta) v = \varphi(e x) \psi(e x) t'_x (\sigma_m(P)(x, \langle \eta, \cdot \rangle \circ de_x) (t^{-1}_x v))`
 
-(`TauCeti.coefficient_principal_apply_eq_sectionClassicalPrincipalSymbol`). This is the
-transformation law of the principal symbol under changes of charts and frames
-(Hörmander III, §18.1; Taylor, Lecture I, §8): the chart principal symbols of `P` are the
-readings in charts and frames of one function on the cotangent bundle with values in
-`Hom(E, F)`. The proof reads `a` entry by entry. Its scalar entry `ℓ ∘ a ∘ v` is the symbol of
-the scalar chart compression of the matrix entry `f ↦ ρ ℓ(t' (P (f ρ t⁻¹ v)))` of `P`, for a
-cutoff `ρ` equal to `1` over the supports of `φ` and `ψ`
-(`Bundle.Trivialization.chartCutoffSection_postcompCLM_toSpanSingleton`). So the scalar
-description `TauCeti.coefficient_principal_eq_classicalPrincipalSymbol` of chart principal
-symbols and the transformation law `TauCeti.classicalPrincipalSymbol_sectionEntry` of the entries
-apply.
+({forward}`TauCeti.coefficient_principal_apply_eq_sectionClassicalPrincipalSymbol`). This is the
+transformation law of the principal symbol under changes of charts and frames (Hörmander III, §18.1;
+Taylor, Lecture I, §8): the chart principal symbols of $`P` are the readings in charts and frames of
+one function on the cotangent bundle with values in $`\operatorname{Hom}(E, F)`. The proof reads
+$`a` entry by entry. Its scalar entry $`\mathcal{l} \circ a \circ v` is the symbol of the scalar
+chart compression of the matrix entry $`f \mapsto \rho\, \ell(t' (P (f \rho t^{-1} v)))` of $`P`,
+for a cutoff $`\rho` equal to $`1` over the supports of $`\varphi` and $`\psi`
+({name}`Bundle.Trivialization.chartCutoffSection_postcompCLM_toSpanSingleton`). So the scalar
+description {name}`TauCeti.coefficient_principal_eq_classicalPrincipalSymbol` of chart principal
+symbols and the transformation law {name}`TauCeti.classicalPrincipalSymbol_sectionEntry` of the
+entries apply.
 
-Consequently, where `φ ψ` does not vanish, the matrix `a_m(e x, η)` is invertible exactly when
-`σ_m(P)(x, ⟪η, ·⟫ ∘ de_x)` is bijective
-(`TauCeti.isInvertible_coefficient_principal_iff_bijective_sectionClassicalPrincipalSymbol`), so `P`
-is elliptic at `x` exactly when `a_m(e x, η)` is invertible at every nonzero frequency
-(`TauCeti.isSectionClassicalEllipticAt_iff_forall_isInvertible`), and on an open set `U` where
-`φ ψ ≠ 0` the restriction of `a` to `U` is an elliptic classical symbol exactly when `P` is
-elliptic over `U` (`TauCeti.isElliptic_restrict_iff_forall_isSectionClassicalEllipticAt`).
-Ellipticity is an open condition (`TauCeti.IsSectionClassicalEllipticAt.eventually`). On a compact
-set over which `P` is elliptic and `φ ψ ≠ 0`, the chart symbol is elliptic at large frequencies
-with the inverse bound of order `-m`, and a symbol of order `-m` with values in `W →L[ℂ] V`
-inverts it on both sides at large frequencies near that set
-(`TauCeti.exists_isEllipticOn_of_forall_isSectionClassicalEllipticAt`,
-`TauCeti.exists_comp_eq_id_of_forall_isSectionClassicalEllipticAt`). These are the local inverse
-symbols from which a parametrix of an elliptic operator between bundles is assembled chart by
-chart, and through which the Euclidean elliptic theory of matrix-valued symbols applies to `P`.
-The scalar forms of these statements are in
-`TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic`.
+Consequently, where $`\varphi \psi` does not vanish, the matrix $`a_m(e x, \eta)` is invertible
+exactly when $`\sigma_m(P)(x, \langle \eta, \cdot \rangle \circ de_x)` is bijective
+({forward}`TauCeti.isInvertible_coefficient_principal_iff_bijective_sectionClassicalPrincipalSymbol`),
+so $`P` is elliptic at $`x` exactly when $`a_m(e x, \eta)` is invertible at every nonzero frequency
+({forward}`TauCeti.isSectionClassicalEllipticAt_iff_forall_isInvertible`), and on an open set $`U`
+where $`\varphi \psi \ne 0` the restriction of $`a` to $`U` is an elliptic classical symbol exactly
+when $`P` is elliptic over $`U`
+({forward}`TauCeti.isElliptic_restrict_iff_forall_isSectionClassicalEllipticAt`). Ellipticity is an
+open condition ({forward}`TauCeti.IsSectionClassicalEllipticAt.eventually`). On a compact set over
+which $`P` is elliptic and $`\varphi \psi \ne 0`, the chart symbol is elliptic at large frequencies
+with the inverse bound of order $`-m`, and a symbol of order $`-m` with values in continuous
+$`\mathbb{C}`-linear maps from $`W` to $`V` inverts it on both sides at large frequencies near that
+set ({forward}`TauCeti.exists_isEllipticOn_of_forall_isSectionClassicalEllipticAt`,
+{forward}`TauCeti.exists_comp_eq_id_of_forall_isSectionClassicalEllipticAt`). These are the local
+inverse symbols from which a parametrix of an elliptic operator between bundles is assembled chart
+by chart, and through which the Euclidean elliptic theory of matrix-valued symbols applies to $`P`.
+The scalar forms of these statements are in the scalar elliptic module of the manifold
+pseudodifferential theory.
 
 ## Main results
 
-* `TauCeti.coefficient_principal_apply_eq_sectionClassicalPrincipalSymbol`: the principal symbol
-  of a chart symbol of `P` is the principal symbol of `P` read in the chart and the frames.
-* `TauCeti.isInvertible_coefficient_principal_iff_bijective_sectionClassicalPrincipalSymbol`: the
-  chart principal symbol is invertible exactly when `σ_m(P)` is bijective.
-* `TauCeti.isSectionClassicalEllipticAt_iff_forall_isInvertible`: ellipticity in a chart.
-* `TauCeti.isElliptic_restrict_iff_forall_isSectionClassicalEllipticAt`: the chart symbol is
-  elliptic over an open set exactly when `P` is.
-* `TauCeti.IsSectionClassicalEllipticAt.eventually`,
-  `TauCeti.isOpen_setOf_isSectionClassicalEllipticAt`: ellipticity is an open condition.
-* `TauCeti.exists_isEllipticOn_of_forall_isSectionClassicalEllipticAt`,
-  `TauCeti.exists_comp_eq_id_of_forall_isSectionClassicalEllipticAt`: local inverse symbols.
+* {forward}`TauCeti.coefficient_principal_apply_eq_sectionClassicalPrincipalSymbol`: the principal
+  symbol of a chart symbol of $`P` is the principal symbol of $`P` read in the chart and the frames.
+* {forward}`TauCeti.isInvertible_coefficient_principal_iff_bijective_sectionClassicalPrincipalSymbol`:
+  the chart principal symbol is invertible exactly when $`\sigma_m(P)` is bijective.
+* {forward}`TauCeti.isSectionClassicalEllipticAt_iff_forall_isInvertible`: ellipticity in a chart.
+* {forward}`TauCeti.isElliptic_restrict_iff_forall_isSectionClassicalEllipticAt`: the chart symbol
+  is elliptic over an open set exactly when $`P` is.
+* {forward}`TauCeti.IsSectionClassicalEllipticAt.eventually`,
+  {forward}`TauCeti.isOpen_setOf_isSectionClassicalEllipticAt`: ellipticity is an open condition.
+* {forward}`TauCeti.exists_isEllipticOn_of_forall_isSectionClassicalEllipticAt`,
+  {forward}`TauCeti.exists_comp_eq_id_of_forall_isSectionClassicalEllipticAt`: local inverse
+  symbols.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1
   (pseudodifferential operators between sections of vector bundles and their principal symbols).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §4 and §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §4 and §8.
 -/
 
 public section
@@ -116,9 +123,10 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {a : ClassicalSymbol n V W m}
 
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] in
-/-- The scalar entry `ℓ ∘ a ∘ v` of the chart symbol `a` of `P` is the symbol of the scalar chart
-compression of the matrix entry `f ↦ ρ ℓ(t' (P (f ρ t⁻¹ v)))` of `P`, for a cutoff `ρ` equal to
-`1` over the supports of `φ` and `ψ`. -/
+/-- The scalar entry $`\mathcal{l} \circ a \circ v` of the chart symbol {lean}`a` of {lean}`P` is
+the symbol of the scalar chart compression of the matrix entry
+$`f \mapsto \rho\, \ell(t' (P (f \rho t^{-1} v)))` of {lean}`P`, for a cutoff {lean}`ρ` equal to
+$`1` over the supports of {lean}`φ` and {lean}`ψ`. -/
 private theorem quantizeSchwartzValue_map_entryMap_eq_complexChartCompression
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
       quantizeSchwartzValue a.toSymbol.coefficient u y =
@@ -138,12 +146,13 @@ private theorem quantizeSchwartzValue_map_entryMap_eq_complexChartCompression
   · simp [hφ]
   rw [hρ y (Or.inl (subset_tsupport _ hφ)), one_smul, ContinuousLinearMap.map_smul_of_tower]
 
-/-- **The principal symbol in a chart.** Let `a` be the symbol of the compression
-`u ↦ φ · t' (P (t⁻¹ ((ψ u) ∘ e))) ∘ e⁻¹` of a classical pseudodifferential operator `P` of order
-`m` between bundles, in a chart `e` whose source lies in the base sets of the trivializations `t`
-and `t'`. At a point `x` of the chart source, the principal symbol of `a` at the frequency `η` is
-the principal symbol of `P` at the covector `⟪η, ·⟫ ∘ de_x`, read in the frames `t` and `t'`, times
-`φ(e x) ψ(e x)`. -/
+/-- *The principal symbol in a chart.* Let {lean}`a` be the symbol of the compression
+$`u \mapsto \varphi \cdot t' (P (t^{-1} ((\psi u) \circ e))) \circ e^{-1}` of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` between bundles, in a chart {lean}`e` whose
+source lies in the base sets of the trivializations {lean}`t` and {lean}`t'`. At a point {lean}`x`
+of the chart source, the principal symbol of {lean}`a` at the frequency {lean}`η` is the principal
+symbol of {lean}`P` at the covector $`\langle \eta, \cdot \rangle \circ de_x`, read in the frames
+{lean}`t` and {lean}`t'`, times $`\varphi(e x) \psi(e x)`. -/
 theorem coefficient_principal_apply_eq_sectionClassicalPrincipalSymbol
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hF : e.source ⊆ t'.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
@@ -183,11 +192,12 @@ theorem coefficient_principal_apply_eq_sectionClassicalPrincipalSymbol
     simpa [e.left_inv hx] using hρ (e x) (Or.inl (subset_tsupport _ (left_ne_zero_of_mul hφψ)))
   rw [hρx, mul_one, Complex.ofReal_one, one_mul]
 
-/-- **Invertibility in a chart.** Let `a` be the symbol of the chart compression
-`u ↦ φ · t' (P (t⁻¹ ((ψ u) ∘ e))) ∘ e⁻¹` of a classical pseudodifferential operator `P` of order
-`m` between bundles. At a point `x` of the chart source where `φ ψ` does not vanish, the principal
-symbol of `a` at `(e x, η)` is invertible exactly when the principal symbol of `P` at the covector
-`⟪η, ·⟫ ∘ de_x` is bijective. -/
+/-- *Invertibility in a chart.* Let {lean}`a` be the symbol of the chart compression
+$`u \mapsto \varphi \cdot t' (P (t^{-1} ((\psi u) \circ e))) \circ e^{-1}` of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` between bundles. At a point {lean}`x` of
+the chart source where $`\varphi \psi` does not vanish, the principal symbol of {lean}`a` at
+{lean}`(e x, η)` is invertible exactly when the principal symbol of {lean}`P` at the covector
+$`\langle \eta, \cdot \rangle \circ de_x` is bijective. -/
 theorem isInvertible_coefficient_principal_iff_bijective_sectionClassicalPrincipalSymbol
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hF : e.source ⊆ t'.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
@@ -212,10 +222,11 @@ theorem isInvertible_coefficient_principal_iff_bijective_sectionClassicalPrincip
   rw [ContinuousLinearMap.isInvertible_iff_bijective, key, (MulAction.bijective₀ hc).of_comp_iff',
     T.bijective.of_comp_iff', Function.Bijective.of_comp_iff _ S.bijective]
 
-/-- **Ellipticity in a chart.** Let `a` be the symbol of the chart compression
-`u ↦ φ · t' (P (t⁻¹ ((ψ u) ∘ e))) ∘ e⁻¹` of a classical pseudodifferential operator `P` of order
-`m` between bundles. At a point `x` of the chart source where `φ ψ` does not vanish, `P` is elliptic
-exactly when the principal symbol of `a` is invertible at `e x` at every nonzero frequency. -/
+/-- *Ellipticity in a chart.* Let {lean}`a` be the symbol of the chart compression
+$`u \mapsto \varphi \cdot t' (P (t^{-1} ((\psi u) \circ e))) \circ e^{-1}` of a classical
+pseudodifferential operator {lean}`P` of order {lean}`m` between bundles. At a point {lean}`x` of
+the chart source where $`\varphi \psi` does not vanish, {lean}`P` is elliptic exactly when the
+principal symbol of {lean}`a` is invertible at {lean}`e x` at every nonzero frequency. -/
 theorem isSectionClassicalEllipticAt_iff_forall_isInvertible
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hF : e.source ⊆ t'.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
@@ -236,10 +247,11 @@ theorem isSectionClassicalEllipticAt_iff_forall_isInvertible
   have hηξ := innerSL_toDual_symm_comp_inverse_mvfderiv he₁ hx ξ
   exact hηξ ▸ h _ (toDual_symm_comp_inverse_mvfderiv_ne_zero he₁ hx hξ)
 
-/-- **The chart symbol of an elliptic operator.** Let `a` be the symbol of the chart compression of
-`P` by `φ`, `ψ` in a chart `e` and frames `t`, `t'`, and let `U` be an open set on which `φ ψ` does
-not vanish (so `U` lies in the chart target). The restriction of `a` to `U` is an elliptic
-classical symbol on `U` exactly when `P` is elliptic at `e⁻¹ y` for every `y ∈ U`. -/
+/-- *The chart symbol of an elliptic operator.* Let {lean}`a` be the symbol of the chart compression
+of {lean}`P` by {lean}`φ`, {lean}`ψ` in a chart {lean}`e` and frames {lean}`t`, {lean}`t'`, and let
+{lean}`U` be an open set on which $`\varphi \psi` does not vanish (so {lean}`U` lies in the chart
+target). The restriction of {lean}`a` to {lean}`U` is an elliptic classical symbol on {lean}`U`
+exactly when {lean}`P` is elliptic at $`e^{-1} y` for every $`y \in U`. -/
 theorem isElliptic_restrict_iff_forall_isSectionClassicalEllipticAt
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hF : e.source ⊆ t'.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
@@ -260,8 +272,8 @@ end Chart
 
 /-! ### Openness -/
 
-/-- **Ellipticity is an open condition.** An operator between bundles elliptic at `x` is elliptic
-at every point near `x`. -/
+/-- *Ellipticity is an open condition.* An operator between bundles elliptic at {lean}`x` is
+elliptic at every point near {lean}`x`. -/
 theorem IsSectionClassicalEllipticAt.eventually {x : M}
     (hPx : IsSectionClassicalEllipticAt m P x) :
     ∀ᶠ y in 𝓝 x, IsSectionClassicalEllipticAt m P y := by
@@ -287,7 +299,7 @@ theorem IsSectionClassicalEllipticAt.eventually {x : M}
     hy'.2
 
 variable (m P) in
-/-- **Ellipticity is an open condition.** The points at which an operator between bundles is
+/-- *Ellipticity is an open condition.* The points at which an operator between bundles is
 elliptic form an open set. -/
 theorem isOpen_setOf_isSectionClassicalEllipticAt :
     IsOpen {x : M | IsSectionClassicalEllipticAt m P x} :=
@@ -303,8 +315,8 @@ variable {e : OpenPartialHomeomorph M (CoordinateSpace n)}
   {t' : Trivialization W (π W F)} [MemTrivializationAtlas t']
   {φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)} {a : ClassicalSymbol n V W m}
 
-/-- The chart symbol of `P` is elliptic on an open set containing a set `K` at whose points `φ ψ`
-does not vanish and over which `P` is elliptic. -/
+/-- The chart symbol of {lean}`P` is elliptic on an open set containing a set {lean}`K` at whose
+points $`\varphi \psi` does not vanish and over which {lean}`P` is elliptic. -/
 private theorem exists_isElliptic_restrict_of_forall_isSectionClassicalEllipticAt
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hF : e.source ⊆ t'.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
@@ -322,11 +334,12 @@ private theorem exists_isElliptic_restrict_of_forall_isSectionClassicalEllipticA
     (isElliptic_restrict_iff_forall_isSectionClassicalEllipticAt (U := U) hP hF ha
       fun _ hy ↦ hy.1).2 fun _ hy ↦ hy.2⟩
 
-/-- **Ellipticity of a chart symbol over a compact set.** Let `a` be the symbol of the chart
-compression of `P` by `φ`, `ψ` in a chart `e` and frames `t`, `t'`, and `K` a compact set at whose
-points `φ ψ` does not vanish (so `K` lies in the chart target) and over which `P` is elliptic. Then
-`a` is elliptic over `K` at all frequencies of norm at least some radius `R`: its value is
-invertible there, with `‖a(y, ξ)⁻¹‖ ≤ C ⟨ξ⟩^(-m)`. -/
+/-- *Ellipticity of a chart symbol over a compact set.* Let {lean}`a` be the symbol of the chart
+compression of {lean}`P` by {lean}`φ`, {lean}`ψ` in a chart {lean}`e` and frames {lean}`t`,
+{lean}`t'`, and {lean}`K` a compact set at whose points $`\varphi \psi` does not vanish (so
+{lean}`K` lies in the chart target) and over which {lean}`P` is elliptic. Then {lean}`a` is elliptic
+over {lean}`K` at all frequencies of norm at least some radius $`R`: its value is invertible there,
+with $`\|a(y, \xi)^{-1}\| \le C \langle\xi\rangle^{-m}`. -/
 theorem exists_isEllipticOn_of_forall_isSectionClassicalEllipticAt
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hF : e.source ⊆ t'.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),
@@ -340,11 +353,12 @@ theorem exists_isEllipticOn_of_forall_isSectionClassicalEllipticAt
     exists_isElliptic_restrict_of_forall_isSectionClassicalEllipticAt hP hF ha hKφψ hKP
   exact ClassicalSymbol.exists_isEllipticOn_of_isElliptic_restrict hUa hKU hK
 
-/-- **Local inverse symbols of an elliptic operator between bundles.** Let `a` be the symbol of
-the chart compression of `P` by `φ`, `ψ` in a chart `e` and frames `t`, `t'`, and `K` a compact set
-at whose points `φ ψ` does not vanish (so `K` lies in the chart target) and over which `P` is
-elliptic. Then a symbol `b` of order `-m` with values in `W →L[ℂ] V` inverts `a` on both sides at
-all large frequencies and all positions near `K`. -/
+/-- *Local inverse symbols of an elliptic operator between bundles.* Let {lean}`a` be the symbol of
+the chart compression of {lean}`P` by {lean}`φ`, {lean}`ψ` in a chart {lean}`e` and frames
+{lean}`t`, {lean}`t'`, and {lean}`K` a compact set at whose points $`\varphi \psi` does not vanish
+(so {lean}`K` lies in the chart target) and over which {lean}`P` is elliptic. Then a symbol $`b` of
+order $`-m` with values in {lean}`W →L[ℂ] V` inverts {lean}`a` on both sides at all large
+frequencies and all positions near {lean}`K`. -/
 theorem exists_comp_eq_id_of_forall_isSectionClassicalEllipticAt
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hF : e.source ⊆ t'.baseSet)
     (ha : ∀ (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n),

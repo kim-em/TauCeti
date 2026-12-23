@@ -17,108 +17,123 @@ import TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.GraphSpace
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.EquivariantIndex
 import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Spectrum
 import TauCeti.Topology.Algebra.Module.LinearPMap.CommonDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The self-adjoint operator `[[0, P*], [P, 0]]` of an elliptic operator between bundles
+# The self-adjoint operator $`[[0, P^*], [P, 0]]` of an elliptic operator between bundles
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E`, `F` smooth complex vector bundles with Hermitian fibres. Let `P : Γ(E) → Γ(F)` be
-an elliptic classical pseudodifferential operator of order `m ≥ 0`, and `Q : Γ(F) → Γ(E)` an
-elliptic classical formal adjoint of `P` of order `m`: `∫ ⟪P u, v⟫ dμ = ∫ ⟪u, Q v⟫ dμ`. Let `T` be
-the realization of `P` in `L²`, from `L²(E, μ)` to `L²(F, μ)` with domain `H^m(M; E)`
-(`TauCeti.sectionChartSobolevRealization`). Its **Hermitian dilation**
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E`, $`F` smooth complex vector bundles with Hermitian fibres. Let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+$`m \ge 0`, and $`Q : \Gamma(F) \to \Gamma(E)` an elliptic classical formal adjoint of $`P` of order
+$`m`: $`\int \langle P u, v \rangle \, d\mu = \int \langle u, Q v \rangle \, d\mu`. Let $`T` be the
+realization of $`P` in $`L^2`, from $`L^2(E, \mu)` to $`L^2(F, \mu)` with domain $`H^m(M; E)`
+({name}`TauCeti.sectionChartSobolevRealization`). Its *Hermitian dilation*
 
-`D_P = [[0, T†], [T, 0]]`, `D_P (f, g) = (T† g, T f)`,
+$`D_P = [[0, T^\dagger], [T, 0]]`, $`D_P (f, g) = (T^\dagger g, T f)`,
 
-on the Hilbert direct sum `L²(E, μ) ⊕ L²(F, μ)` (`LinearPMap.hermitianDilation`) is the operator
-by which Atiyah and Singer combine an elliptic operator and its adjoint into one self-adjoint
-operator, whose kernel holds the kernel and the cokernel of `P`. This file identifies it with the
-operator `[[0, Q], [P, 0]]` of the two elliptic operators, on the domain `H^m(M; E) × H^m(M; F)`.
+on the Hilbert direct sum $`L^2(E, \mu) \oplus L^2(F, \mu)` ({name}`LinearPMap.hermitianDilation`)
+is the operator by which Atiyah and Singer combine an elliptic operator and its adjoint into one
+self-adjoint operator, whose kernel holds the kernel and the cokernel of $`P`. This file identifies
+it with the operator $`[[0, Q], [P, 0]]` of the two elliptic operators, on the domain
+$`H^m(M; E) \times H^m(M; F)`.
 
-* **Self-adjointness.** `D_P` is self-adjoint
-  (`IsSectionClassicalElliptic.isSelfAdjoint_hermitianDilation_sectionChartSobolevRealization`),
-  since `T` is closed by the elliptic estimate.
-* **Domain and action.** The adjoint `T†` is the realization of `Q`, with domain `H^m(M; F)`, by
-  elliptic regularity for the weak solutions of `Q f = g`. So `D_P` has the domain
-  `H^m(M; E) × H^m(M; F)`
-  (`IsSectionClassicalElliptic.mem_domain_hermitianDilation_sectionChartSobolevRealization_iff`)
-  and acts there by `(x, y) ↦ (Q y, P x)`, through the extensions of `P` and `Q` to the Sobolev
-  spaces (`hermitianDilation_sectionChartSobolevRealization_apply`). On smooth sections it
-  is `(u, v) ↦ (Q v, P u)` (`hermitianDilation_sectionChartSobolevRealization_toLp`). The
-  action only needs `Q` to be a formal adjoint, since the realization of `Q` lies in `T†` in any
-  case.
-* **Graph space.** The graph space of `D_P` is isomorphic to the Hilbert sum
-  `H^m(M; E) ⊕ H^m(M; F)`, compatibly with the inclusions of both in `L²(E, μ) ⊕ L²(F, μ)`
-  (`exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization`, in
-  the namespace `TauCeti.IsSectionClassicalElliptic`): the graph norm of `D_P` is equivalent to the
-  Sobolev norm.
-* **Smooth sections are a core.** `D_P` is the closure of its restriction to pairs of classes of
+* *Self-adjointness.* $`D_P` is self-adjoint
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_hermitianDilation_sectionChartSobolevRealization)}`IsSectionClassicalElliptic.isSelfAdjoint_hermitianDilation_sectionChartSobolevRealization`),
+  since $`T` is closed by the elliptic estimate.
+* *Domain and action.* The adjoint $`T^\dagger` is the realization of $`Q`, with domain
+  $`H^m(M; F)`, by elliptic regularity for the weak solutions of $`Q f = g`. So $`D_P` has the
+  domain $`H^m(M; E) \times H^m(M; F)`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.mem_domain_hermitianDilation_sectionChartSobolevRealization_iff)}`IsSectionClassicalElliptic.mem_domain_hermitianDilation_sectionChartSobolevRealization_iff`)
+  and acts there by $`(x, y) \mapsto (Q y, P x)`, through the extensions of $`P` and $`Q` to the
+  Sobolev spaces
+  ({forward (full := TauCeti.hermitianDilation_sectionChartSobolevRealization_apply)}`hermitianDilation_sectionChartSobolevRealization_apply`).
+  On smooth sections it is $`(u, v) \mapsto (Q v, P u)`
+  ({forward (full := TauCeti.hermitianDilation_sectionChartSobolevRealization_toLp)}`hermitianDilation_sectionChartSobolevRealization_toLp`).
+  The action only needs $`Q` to be a formal adjoint, since the realization of $`Q` lies in
+  $`T^\dagger` in any case.
+* *Graph space.* The graph space of $`D_P` is isomorphic to the Hilbert sum
+  $`H^m(M; E) \oplus H^m(M; F)`, compatibly with the inclusions of both in
+  $`L^2(E, \mu) \oplus L^2(F, \mu)`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization)}`exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`): the graph norm of $`D_P` is
+  equivalent to the Sobolev norm.
+* *Smooth sections are a core.* $`D_P` is the closure of its restriction to pairs of classes of
   smooth sections
-  (`IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization`).
-* **Kernel.** The kernel of `D_P` is `ker P × ker Q`
-  (`IsSectionClassicalElliptic.mem_ker_hermitianDilation_sectionChartSobolevRealization_iff`),
-  the kernel and the cokernel of `P` on the two summands.
-* **Compact resolvent.** For `m > 0`, `D_P` has compact resolvent
-  (`hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`), since its domain `H^m(M; E) × H^m(M; F)` embeds
-  compactly in `L²(E, μ) ⊕ L²(F, μ)` by Rellich's theorem. So `L²(E, μ) ⊕ L²(F, μ)` has a
-  Hilbert basis of eigenvectors of `D_P` with real eigenvalues
-  (`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`).
-* **Eigenvectors are smooth.** For `m > 0`, an eigenvector of `D_P` with eigenvalue `z` is a pair
-  of classes of smooth sections `u` of `E` and `v` of `F` with `Q v = z u` and `P u = z v`
-  (`exists_toLp_eq_of_hermitianDilation_sectionChartSobolevRealization_eq_smul`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`).
-  Its components `x ∈ H^m(M; E)` and `y ∈ H^m(M; F)` satisfy `Q y = z x` and `P x = z y`, so
-  they are smooth by the coupled elliptic bootstrap
-  (`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul`, in
-  the same namespace). Hence `L²(E, μ) ⊕ L²(F, μ)` has a Hilbert basis of eigenvectors of `D_P`
-  that are pairs of smooth sections, with eigenvalues only finitely many of which lie in a bounded
-  set
-  (`exists_hilbertBasis_hermitianDilation_sectionChartSobolevRealization_toLp_eq`, in the same
-  namespace).
-  These are the two-bundle counterparts of, and follow the proofs of, the single-operator results
-  `exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul` and `exists_hilbertBasis_toLp_eq`,
-  both in the namespace `TauCeti.IsSectionClassicalElliptic`, in
-  `TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Spectrum`.
-  Smooth eigenvectors are what the finite spectral truncations of `D_P ⊗ 1 + Γ ⊗ D_Q` need in
-  order to have smooth kernels on the product.
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization)}`IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization`).
+* *Kernel.* The kernel of $`D_P` is $`\ker P \times \ker Q`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.mem_ker_hermitianDilation_sectionChartSobolevRealization_iff)}`IsSectionClassicalElliptic.mem_ker_hermitianDilation_sectionChartSobolevRealization_iff`),
+  the kernel and the cokernel of $`P` on the two summands.
+* *Compact resolvent.* For $`m > 0`, $`D_P` has compact resolvent
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization)}`hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`), since its domain
+  $`H^m(M; E) \times H^m(M; F)` embeds compactly in $`L^2(E, \mu) \oplus L^2(F, \mu)` by Rellich's
+  theorem. So $`L^2(E, \mu) \oplus L^2(F, \mu)` has a Hilbert basis of eigenvectors of $`D_P` with
+  real eigenvalues
+  ({name}`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`).
+* *Eigenvectors are smooth.* For $`m > 0`, an eigenvector of $`D_P` with eigenvalue $`z` is a pair
+  of classes of smooth sections $`u` of $`E` and $`v` of $`F` with $`Q v = z u` and $`P u = z v`
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_hermitianDilation_sectionChartSobolevRealization_eq_smul)}`exists_toLp_eq_of_hermitianDilation_sectionChartSobolevRealization_eq_smul`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). Its components $`x \in H^m(M; E)`
+  and $`y \in H^m(M; F)` satisfy $`Q y = z x` and $`P x = z y`, so they are smooth by the coupled
+  elliptic bootstrap
+  ({name (full := TauCeti.IsSectionClassicalElliptic.exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul)}`exists_toSectionChartSobolevSpace_eq_of_sectionChartSobolevExtension_eq_smul_of_eq_smul`,
+  in the same namespace). Hence $`L^2(E, \mu) \oplus L^2(F, \mu)` has a Hilbert basis of
+  eigenvectors of $`D_P` that are pairs of smooth sections, with eigenvalues only finitely many of
+  which lie in a bounded set
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_hermitianDilation_sectionChartSobolevRealization_toLp_eq)}`exists_hilbertBasis_hermitianDilation_sectionChartSobolevRealization_toLp_eq`,
+  in the same namespace). These are the two-bundle counterparts of, and follow the proofs of, the
+  single-operator results
+  {name (full := TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul)}`exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`
+  and
+  {name (full := TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq)}`exists_hilbertBasis_toLp_eq`,
+  both in the namespace {name}`TauCeti.IsSectionClassicalElliptic`, in
+  {module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Spectrum`. Smooth eigenvectors
+  are what the finite spectral truncations of $`D_P \otimes 1 + \Gamma \otimes D_Q` need in order to
+  have smooth kernels on the product.
 
-For the order-`1` operators of the external product index, these are the operators `D_P` and
-`D_Q` from which the product operator `D_P ⊗ 1 + Γ ⊗ D_Q` on the external product bundle is built.
+For the order-$`1` operators of the external product index, these are the operators $`D_P` and
+$`D_Q` from which the product operator $`D_P \otimes 1 + \Gamma \otimes D_Q` on the external product
+bundle is built.
 
 ## Main results
 
-All declarations are in the namespace `TauCeti`.
+All declarations are in the namespace TauCeti.
 
-* `IsSectionClassicalElliptic.isSelfAdjoint_hermitianDilation_sectionChartSobolevRealization`:
-  `D_P` is self-adjoint.
-* `IsSectionClassicalElliptic.mem_domain_hermitianDilation_sectionChartSobolevRealization_iff`:
-  its domain is `H^m(M; E) × H^m(M; F)`.
-* `hermitianDilation_sectionChartSobolevRealization_apply`,
-  `hermitianDilation_sectionChartSobolevRealization_toLp`: it acts by `(x, y) ↦ (Q y, P x)`.
-* `exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization`, in
-  the namespace `TauCeti.IsSectionClassicalElliptic`: its graph space is `H^m(M; E) ⊕ H^m(M; F)`
-  up to isomorphism.
-* `IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization`:
+* {forward (full := TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_hermitianDilation_sectionChartSobolevRealization)}`IsSectionClassicalElliptic.isSelfAdjoint_hermitianDilation_sectionChartSobolevRealization`:
+  $`D_P` is self-adjoint.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.mem_domain_hermitianDilation_sectionChartSobolevRealization_iff)}`IsSectionClassicalElliptic.mem_domain_hermitianDilation_sectionChartSobolevRealization_iff`:
+  its domain is $`H^m(M; E) \times H^m(M; F)`.
+* {forward (full := TauCeti.hermitianDilation_sectionChartSobolevRealization_apply)}`hermitianDilation_sectionChartSobolevRealization_apply`,
+  {forward (full := TauCeti.hermitianDilation_sectionChartSobolevRealization_toLp)}`hermitianDilation_sectionChartSobolevRealization_toLp`:
+  it acts by $`(x, y) \mapsto (Q y, P x)`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization)}`exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: its graph space is
+  $`H^m(M; E) \oplus H^m(M; F)` up to isomorphism.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization)}`IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization`:
   pairs of smooth sections are a core.
-* `IsSectionClassicalElliptic.mem_ker_hermitianDilation_sectionChartSobolevRealization_iff`:
-  its kernel is `ker P × ker Q`.
-* `hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: for `m > 0` it has compact resolvent.
-* `exists_toLp_eq_of_hermitianDilation_sectionChartSobolevRealization_eq_smul`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: for `m > 0` its eigenvectors are pairs of smooth sections.
-* `exists_hilbertBasis_hermitianDilation_sectionChartSobolevRealization_toLp_eq`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: for `m > 0` it has a Hilbert basis of eigenvectors that
-  are pairs of smooth sections.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.mem_ker_hermitianDilation_sectionChartSobolevRealization_iff)}`IsSectionClassicalElliptic.mem_ker_hermitianDilation_sectionChartSobolevRealization_iff`:
+  its kernel is $`\ker P \times \ker Q`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization)}`hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: for $`m > 0` it has compact
+  resolvent.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_hermitianDilation_sectionChartSobolevRealization_eq_smul)}`exists_toLp_eq_of_hermitianDilation_sectionChartSobolevRealization_eq_smul`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: for $`m > 0` its eigenvectors are
+  pairs of smooth sections.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_hermitianDilation_sectionChartSobolevRealization_toLp_eq)}`exists_hilbertBasis_hermitianDilation_sectionChartSobolevRealization_toLp_eq`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: for $`m > 0` it has a Hilbert basis
+  of eigenvectors that are pairs of smooth sections.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
-  484–530, §9 (the operators `[[0, P*], [P, 0]]` combined into the external product).
-* H. B. Lawson and M.-L. Michelsohn, *Spin Geometry*, Princeton University Press, 1989,
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
+  484–530, §9 (the operators $`[[0, P^*], [P, 0]]` combined into the external product).
+* H. B. Lawson and M.-L. Michelsohn, _Spin Geometry_, Princeton University Press, 1989,
   Chapter III, §5 (elliptic operators between bundles on a compact manifold, their closures and
   adjoints).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter I, §8 (smoothness of the eigenvectors of an elliptic operator on a compact manifold and
   the basis of smooth eigensections, Theorem 8.4).
 -/
@@ -166,10 +181,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Self-adjointness -/
 
-/-- **The operator `[[0, P*], [P, 0]]` is self-adjoint.** For an elliptic classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≥ 0` on a compact manifold, the Hermitian
-dilation `[[0, T†], [T, 0]]` on `L²(E, μ) ⊕ L²(F, μ)` of the realization `T` of `P` in `L²`, with
-domain `H^m(M; E)`, is self-adjoint. -/
+/-- *The operator $`[[0, P^*], [P, 0]]` is self-adjoint.* For an elliptic classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0` on a compact
+manifold, the Hermitian dilation $`[[0, T^\dagger], [T, 0]]` on $`L^2(E, \mu) \oplus L^2(F, \mu)` of
+the realization $`T` of {lean}`P` in $`L^2`, with domain $`H^m(M; E)`, is self-adjoint. -/
 theorem IsSectionClassicalElliptic.isSelfAdjoint_hermitianDilation_sectionChartSobolevRealization
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -183,11 +198,12 @@ theorem IsSectionClassicalElliptic.isSelfAdjoint_hermitianDilation_sectionChartS
 
 /-! ### Domain and action -/
 
-/-- **The action of `[[0, P*], [P, 0]]`.** Let `Q : Γ(F) → Γ(E)` be a classical formal adjoint of
-order `m` of the classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≥ 0`. If the
-components of a vector `u` in the domain of the Hermitian dilation of the realization of `P` are
-the images in `L²` of `x ∈ H^m(M; E)` and `y ∈ H^m(M; F)`, then the dilation sends `u` to the images
-of the extensions `Q y` and `P x`. -/
+/-- *The action of $`[[0, P^*], [P, 0]]`.* Let $`Q : \Gamma(F) \to \Gamma(E)` be a classical formal
+adjoint of order {lean}`m` of the classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0`. If the components of a vector {lean}`u` in the
+domain of the Hermitian dilation of the realization of {lean}`P` are the images in $`L^2` of
+$`x \in H^m(M; E)` and $`y \in H^m(M; F)`, then the dilation sends {lean}`u` to the images of the
+extensions $`Q y` and $`P x`. -/
 theorem hermitianDilation_sectionChartSobolevRealization_apply
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m)
@@ -219,10 +235,11 @@ theorem hermitianDilation_sectionChartSobolevRealization_apply
     sectionChartSobolevRealization_apply hμ he' φ t' χ hχ b' hφ hχφ he ψ t ρ hρ b hψ hρψ Q hm hy,
     sectionChartSobolevRealization_apply hμ he ψ t ρ hρ b hψ hρψ he' φ t' χ hχ b' hφ hχφ P hm hx]
 
-/-- **`[[0, P*], [P, 0]]` on smooth sections.** Let `Q : Γ(F) → Γ(E)` be a classical formal adjoint
-of order `m` of the classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≥ 0`. The
-Hermitian dilation of the realization of `P` sends the pair of classes of smooth sections `u` of
-`E` and `v` of `F` to the pair of classes of `Q v` and `P u`. -/
+/-- *$`[[0, P^*], [P, 0]]` on smooth sections.* Let $`Q : \Gamma(F) \to \Gamma(E)` be a classical
+formal adjoint of order {lean}`m` of the classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0`. The Hermitian dilation of the realization of
+{lean}`P` sends the pair of classes of smooth sections {lean}`u` of {lean}`E` and {lean}`v` of
+{lean}`F` to the pair of classes of {lean}`Q v` and {lean}`P u`. -/
 theorem hermitianDilation_sectionChartSobolevRealization_toLp
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m)
@@ -248,11 +265,12 @@ theorem hermitianDilation_sectionChartSobolevRealization_toLp
     sectionChartSobolevSpaceZeroEquivLpSection_toSectionChartSobolevSpace,
     sectionChartSobolevSpaceZeroEquivLpSection_toSectionChartSobolevSpace]
 
-/-- **The domain of `[[0, P*], [P, 0]]` is `H^m(M; E) × H^m(M; F)`.** Let `E` carry a smooth
-Hermitian metric, and let `Q : Γ(F) → Γ(E)` be an elliptic classical formal adjoint of order `m` of
-the classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≥ 0`. A vector of
-`L²(E, μ) ⊕ L²(F, μ)` lies in the domain of the Hermitian dilation of the realization of `P` exactly
-when its components are images of elements of `H^m(M; E)` and of `H^m(M; F)`. -/
+/-- *The domain of $`[[0, P^*], [P, 0]]` is $`H^m(M; E) \times H^m(M; F)`.* Let {lean}`E` carry a
+smooth Hermitian metric, and let $`Q : \Gamma(F) \to \Gamma(E)` be an elliptic classical formal
+adjoint of order {lean}`m` of the classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m \ge 0`. A vector of $`L^2(E, \mu) \oplus L^2(F, \mu)`
+lies in the domain of the Hermitian dilation of the realization of {lean}`P` exactly when its
+components are images of elements of $`H^m(M; E)` and of $`H^m(M; F)`. -/
 theorem IsSectionClassicalElliptic.mem_domain_hermitianDilation_sectionChartSobolevRealization_iff
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -271,11 +289,11 @@ theorem IsSectionClassicalElliptic.mem_domain_hermitianDilation_sectionChartSobo
 
 /-! ### Cores and kernel -/
 
-/-- **Smooth sections are a core of `[[0, P*], [P, 0]]`.** Let `E` carry a smooth Hermitian
-metric, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order
-`m ≥ 0`, and let `Q : Γ(F) → Γ(E)` be an elliptic classical formal adjoint of `P` of order `m`.
-The Hermitian dilation of the realization of `P` is the closure of its restriction to the pairs of
-classes of smooth sections of `E` and of `F`. -/
+/-- *Smooth sections are a core of $`[[0, P^*], [P, 0]]`.* Let {lean}`E` carry a smooth Hermitian
+metric, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of
+order $`m \ge 0`, and let $`Q : \Gamma(F) \to \Gamma(E)` be an elliptic classical formal adjoint of
+{lean}`P` of order {lean}`m`. The Hermitian dilation of the realization of {lean}`P` is the closure
+of its restriction to the pairs of classes of smooth sections of {lean}`E` and of {lean}`F`. -/
 theorem IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolevRealization
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -300,12 +318,12 @@ theorem IsSectionClassicalElliptic.hasCore_hermitianDilation_sectionChartSobolev
   exact hQe.hasCore_range_toLp_sectionChartSobolevRealization hμ he' φ t' χ hχ b' hφ hχφ he ψ t ρ hρ
     b hψ hρψ hm hQ
 
-/-- **The kernel of `[[0, P*], [P, 0]]` is `ker P × ker Q`.** Let `E` carry a smooth Hermitian
-metric, and let `Q : Γ(F) → Γ(E)` be an elliptic classical formal adjoint of order `m` of the
-classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m ≥ 0`. A vector of
-`L²(E, μ) ⊕ L²(F, μ)` lies in the kernel of the Hermitian dilation of the realization of `P` exactly
-when its first component lies in the kernel of the realization of `P` and its second in that of
-the realization of `Q`. -/
+/-- *The kernel of $`[[0, P^*], [P, 0]]` is $`\ker P \times \ker Q`.* Let {lean}`E` carry a smooth
+Hermitian metric, and let $`Q : \Gamma(F) \to \Gamma(E)` be an elliptic classical formal adjoint of
+order {lean}`m` of the classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order
+$`m \ge 0`. A vector of $`L^2(E, \mu) \oplus L^2(F, \mu)` lies in the kernel of the Hermitian
+dilation of the realization of {lean}`P` exactly when its first component lies in the kernel of the
+realization of {lean}`P` and its second in that of the realization of {lean}`Q`. -/
 theorem IsSectionClassicalElliptic.mem_ker_hermitianDilation_sectionChartSobolevRealization_iff
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -327,9 +345,9 @@ theorem IsSectionClassicalElliptic.mem_ker_hermitianDilation_sectionChartSobolev
 
 namespace IsSectionClassicalElliptic
 
-/-- The Hermitian dilation of the realization of `P` is the operator `(x, y) ↦ (Q y, P x)` on
-`H^m(M; E) × H^m(M; F)`, read in `L²` through the product of the two Sobolev inclusions, when `Q` is
-an elliptic classical formal adjoint of `P`. -/
+/-- The Hermitian dilation of the realization of {lean}`P` is the operator
+$`(x, y) \mapsto (Q y, P x)` on $`H^m(M; E) \times H^m(M; F)`, read in $`L^2` through the product of
+the two Sobolev inclusions, when {lean}`Q` is an elliptic classical formal adjoint of {lean}`P`. -/
 private theorem exists_hermitianDilation_sectionChartSobolevRealization_eq_domainOperator
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -366,13 +384,14 @@ private theorem exists_hermitianDilation_sectionChartSobolevRealization_eq_domai
       ((hQe.adjoint_sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he' φ t' χ hχ b' hφ hχφ
         hm hE hP hQ hPQ).trans (sectionChartSobolevRealization_def ..))⟩
 
-/-- **The graph space of `[[0, P*], [P, 0]]` is `H^m(M; E) × H^m(M; F)`.** Let `E` carry a smooth
-Hermitian metric, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m ≥ 0`, and let `Q : Γ(F) → Γ(E)` be an elliptic classical formal adjoint of `P` of order
-`m`. There is an isomorphism from the Hilbert sum `H^m(M; E) ⊕ H^m(M; F)` onto the graph space of
-the Hermitian dilation `D_P` of the realization of `P`, whose composite with the inclusion of that
-graph space in `L²(E, μ) ⊕ L²(F, μ)` is the product of the two Sobolev inclusions. So the graph
-norm of `D_P` is equivalent to the norm of `H^m(M; E) ⊕ H^m(M; F)`. -/
+/-- *The graph space of $`[[0, P^*], [P, 0]]` is $`H^m(M; E) \times H^m(M; F)`.* Let {lean}`E` carry
+a smooth Hermitian metric, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order $`m \ge 0`, and let $`Q : \Gamma(F) \to \Gamma(E)` be an
+elliptic classical formal adjoint of {lean}`P` of order {lean}`m`. There is an isomorphism from the
+Hilbert sum $`H^m(M; E) \oplus H^m(M; F)` onto the graph space of the Hermitian dilation $`D_P` of
+the realization of {lean}`P`, whose composite with the inclusion of that graph space in
+$`L^2(E, \mu) \oplus L^2(F, \mu)` is the product of the two Sobolev inclusions. So the graph norm of
+$`D_P` is equivalent to the norm of $`H^m(M; E) \oplus H^m(M; F)`. -/
 theorem exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSobolevRealization
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -398,11 +417,13 @@ theorem exists_continuousLinearEquiv_graphSpace_hermitianDilation_sectionChartSo
     ContinuousLinearMap.graphFst_comp_domainOperatorGraphSpaceEquiv,
     ContinuousLinearMap.withLpProdMap_def, ContinuousLinearMap.comp_assoc]
 
-/-- **`[[0, P*], [P, 0]]` has compact resolvent.** Let `E` carry a smooth Hermitian metric, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m > 0`, and let
-`Q : Γ(F) → Γ(E)` be an elliptic classical formal adjoint of `P` of order `m`. The Hermitian
-dilation of the realization of `P` has compact resolvent: its domain `H^m(M; E) × H^m(M; F)` embeds
-compactly in `L²(E, μ) ⊕ L²(F, μ)`. -/
+/-- *$`[[0, P^*], [P, 0]]` has compact resolvent.* Let {lean}`E` carry a smooth Hermitian metric,
+let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+$`m > 0`, and let $`Q : \Gamma(F) \to \Gamma(E)` be an elliptic classical formal adjoint of
+{lean}`P` of order {lean}`m`. The Hermitian dilation of the realization of {lean}`P` has compact
+resolvent: its domain $`H^m(M; E) \times H^m(M; F)` embeds compactly in
+$`L^2(E, \mu) \oplus L^2(F, \mu)`.
+-/
 theorem hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -431,13 +452,15 @@ theorem hasCompactResolvent_hermitianDilation_sectionChartSobolevRealization
 
 /-! ### Eigenvectors -/
 
-/-- **Eigenvectors of `[[0, P*], [P, 0]]` are pairs of smooth sections.** Let `E` carry a smooth
-Hermitian metric, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m > 0`, and let `Q : Γ(F) → Γ(E)` be an elliptic classical formal adjoint of `P` of order
-`m`. If a vector `f` of the domain of the Hermitian dilation of the realization of `P` satisfies
-`D_P f = z f`, then `f` is the pair of classes of smooth sections `u` of `E` and `v` of `F` with
-`Q v = z u` and `P u = z v`. This is the two-bundle counterpart of
-`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`. -/
+/-- *Eigenvectors of $`[[0, P^*], [P, 0]]` are pairs of smooth sections.* Let {lean}`E` carry a
+smooth Hermitian metric, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order $`m > 0`, and let $`Q : \Gamma(F) \to \Gamma(E)` be an elliptic
+classical formal adjoint of {lean}`P` of order {lean}`m`. If a vector {lean}`f` of the domain of the
+Hermitian dilation of the realization of {lean}`P` satisfies $`D_P f = z f`, then {lean}`f` is the
+pair of classes of smooth sections $`u` of {lean}`E` and $`v` of {lean}`F` with $`Q v = z u` and
+$`P u = z v`. This is the two-bundle counterpart of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_toLp_eq_of_sectionChartSobolevRealization_eq_smul`.
+-/
 theorem exists_toLp_eq_of_hermitianDilation_sectionChartSobolevRealization_eq_smul
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)
@@ -478,14 +501,15 @@ theorem exists_toLp_eq_of_hermitianDilation_sectionChartSobolevRealization_eq_sm
   rw [hx, hy]
   exact WithLp.ofLp_injective 2 (Prod.ext (by simp) (by simp))
 
-/-- **The smooth eigenbasis of `[[0, P*], [P, 0]]`.** Let `E` carry a smooth Hermitian metric, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m > 0`, and let
-`Q : Γ(F) → Γ(E)` be an elliptic classical formal adjoint of `P` of order `m`. Then
-`L²(E, μ) ⊕ L²(F, μ)` has a Hilbert basis of eigenvectors of the Hermitian dilation `D_P` of the
-realization of `P`, with real eigenvalues `λₖ`, each of which is the pair of classes of smooth
-sections `uₖ` of `E` and `vₖ` of `F` with `Q vₖ = λₖ uₖ` and `P uₖ = λₖ vₖ`; only finitely many of
-the `λₖ` lie in any bounded set. This is the two-bundle counterpart of
-`TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq`. -/
+/-- *The smooth eigenbasis of $`[[0, P^*], [P, 0]]`.* Let {lean}`E` carry a smooth Hermitian metric,
+let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+$`m > 0`, and let $`Q : \Gamma(F) \to \Gamma(E)` be an elliptic classical formal adjoint of
+{lean}`P` of order {lean}`m`. Then $`L^2(E, \mu) \oplus L^2(F, \mu)` has a Hilbert basis of
+eigenvectors of the Hermitian dilation $`D_P` of the realization of {lean}`P`, with real eigenvalues
+$`\lambda_k`, each of which is the pair of classes of smooth sections $`u_k` of {lean}`E` and $`v_k`
+of {lean}`F` with $`Q v_k = \lambda_k u_k` and $`P u_k = \lambda_k v_k`; only finitely many of the
+$`\lambda_k` lie in any bounded set. This is the two-bundle counterpart of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq`. -/
 theorem exists_hilbertBasis_hermitianDilation_sectionChartSobolevRealization_toLp_eq
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
       IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E)

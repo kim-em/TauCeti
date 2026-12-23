@@ -3691,3 +3691,45 @@
 2026-12-23 23:11:05 chunk 68: 9 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ChartQuantization.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/CompactOperator.lean
 2026-12-23 23:12:31 chunk 68 done in 85s: 9 files, chunk cost $0.63, escalated 1, errors 0; total 25053 files, $1679.12
 2026-12-23 23:12:31 chunk 69: 6 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Commutator.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/DensityTranspose/LocalRegularity.lean
+2026-12-23 23:13:14 chunk 69 done in 42s: 6 files, chunk cost $0.37, escalated 0, errors 0; total 25059 files, $1679.49
+2026-12-23 23:13:14 chunk 70: 3 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Diffeomorph.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Distribution.lean
+2026-12-23 23:13:50 chunk 70 done in 36s: 3 files, chunk cost $0.19, escalated 0, errors 0; total 25062 files, $1679.68
+2026-12-23 23:13:51 chunk 71: 4 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/DensityTranspose.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/BesselPotential.lean
+2026-12-23 23:14:46 chunk 71 done in 55s: 4 files, chunk cost $0.30, escalated 0, errors 0; total 25066 files, $1679.98
+2026-12-23 23:14:47 chunk 72: 4 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Bootstrap.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Curl.lean
+2026-12-23 23:15:19 chunk 72 done in 32s: 4 files, chunk cost $0.23, escalated 0, errors 0; total 25070 files, $1680.21
+2026-12-23 23:15:20 chunk 73: 4 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Complex.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/DeRham/Hodge/Cohomology.lean
+2026-12-23 23:16:36 chunk 73 done in 76s: 4 files, chunk cost $0.33, escalated 1, errors 0; total 25074 files, $1680.54
+2026-12-23 23:16:37 chunk 74: 7 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/DeRham/Function.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/DeRham/L2.lean
+2026-12-23 23:18:53 chunk 74 done in 136s: 7 files, chunk cost $0.60, escalated 2, errors 0; total 25081 files, $1681.13
+2026-12-23 23:18:54 chunk 75: 8 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Estimate.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Homotopy.lean
+2026-12-23 23:20:09 chunk 75 done in 75s: 8 files, chunk cost $0.68, escalated 0, errors 0; total 25089 files, $1681.82
+2026-12-23 23:20:10 chunk 76: 6 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/HilbertComplex.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Positivity.lean
+2026-12-23 23:21:54 chunk 76 done in 104s: 6 files, chunk cost $0.63, escalated 1, errors 0; total 25095 files, $1682.45
+2026-12-23 23:21:54 chunk 77: 9 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/RealCokernel.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/WaveFrontSet.lean
+2026-12-23 23:23:06 chunk 77 done in 71s: 9 files, chunk cost $0.62, escalated 0, errors 0; total 25104 files, $1683.07
+2026-12-23 23:23:07 chunk 78: 5 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Elliptic/Wkp.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/FiniteRank.lean
+2026-12-23 23:24:44 chunk 78 done in 98s: 5 files, chunk cost $0.46, escalated 1, errors 0; total 25109 files, $1683.54
+2026-12-23 23:24:45 chunk 79: 5 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/FiniteRank/ExternalTensor.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/FullSymbol/Commutator.lean
+2026-12-23 23:26:17 chunk 79 done in 92s: 5 files, chunk cost $0.60, escalated 1, errors 0; total 25114 files, $1684.14
+2026-12-23 23:26:18 chunk 80: 6 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/FullSymbol/Composition.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/HaarAverage.lean
+2026-12-23 23:27:47 chunk 80 done in 88s: 6 files, chunk cost $0.36, escalated 1, errors 0; total 25120 files, $1684.50
+2026-12-23 23:27:47 chunk 81: 9 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/FullSymbol/Quotient.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/HermitianSum.lean
+2026-12-23 23:28:53 chunk 81 done in 66s: 9 files, chunk cost $0.62, escalated 0, errors 0; total 25129 files, $1685.12
+2026-12-23 23:28:54 chunk 82: 5 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/HermitianDilation.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/IntegralPairing.lean
+2026-12-23 23:30:06 chunk 82 done in 72s: 5 files, chunk cost $0.34, escalated 1, errors 0; total 25134 files, $1685.47
+2026-12-23 23:30:06 chunk 83: 5 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Index.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/LocallyFiniteSum.lean
+2026-12-23 23:31:52 chunk 83 done in 106s: 5 files, chunk cost $0.54, escalated 1, errors 0; total 25139 files, $1686.01
+2026-12-23 23:31:53 chunk 84: 6 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/L2.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Parametrix.lean
+2026-12-23 23:32:58 chunk 84 done in 66s: 6 files, chunk cost $0.60, escalated 0, errors 0; total 25145 files, $1686.61
+2026-12-23 23:32:59 chunk 85: 4 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/MicrolocalEllipticRegularity.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Positivity.lean
+2026-12-23 23:34:08 chunk 85 done in 69s: 4 files, chunk cost $0.48, escalated 0, errors 0; total 25149 files, $1687.09
+2026-12-23 23:34:09 chunk 86: 4 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Power/ApproximateResolvent.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Power/Equivariant.lean
+2026-12-23 23:36:14 chunk 86 done in 125s: 4 files, chunk cost $0.53, escalated 2, errors 0; total 25153 files, $1687.62
+2026-12-23 23:36:15 chunk 87: 9 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Power.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/PrincipalSymbol/Complexification.lean
+2026-12-23 23:37:29 chunk 87 done in 74s: 9 files, chunk cost $0.76, escalated 0, errors 0; total 25162 files, $1688.38
+2026-12-23 23:37:30 chunk 88: 3 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/PrincipalSymbol.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/PrincipalSymbol/Reading.lean
+2026-12-23 23:38:30 chunk 88 done in 60s: 3 files, chunk cost $0.28, escalated 0, errors 0; total 25165 files, $1688.66
+2026-12-23 23:38:31 chunk 89: 3 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/PrincipalSymbol/Prod.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/Rellich.lean
+2026-12-23 23:40:34 chunk 89 done in 123s: 3 files, chunk cost $0.53, escalated 2, errors 0; total 25168 files, $1689.19
+2026-12-23 23:40:35 chunk 90: 6 files from TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/PrincipalSymbol/ExternalProduct.lean to TauCeti/Analysis/Pseudodifferential/Manifold/VectorBundle/ResolventParametrix/NegativePower/PrincipalSymbol.lean

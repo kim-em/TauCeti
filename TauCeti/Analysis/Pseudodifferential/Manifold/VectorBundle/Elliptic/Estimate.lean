@@ -10,72 +10,82 @@ public import TauCeti.Analysis.Pseudodifferential.Lp.BesselPotentialSpace
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartPatching
 import TauCeti.Analysis.FunctionalSpaces.BesovSpace.LocalizedChangeOfVariables
 import TauCeti.Analysis.Sobolev.BesselPotential.LocalizedChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elliptic estimate between vector bundles on a compact manifold
 
-Let `M` be a manifold modelled on `ℝⁿ`, let `E`, `F` be smooth complex vector bundles over `M`
-with finite-dimensional model fibres `V` and `W`, and let `P : Γ(E) → Γ(F)` be a linear map
-between their smooth sections. A smooth section `u` of `E` is read through finitely many cutoffs
-`ψᵢ` in charts `e'ᵢ`, whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1`, trivializations `tᵢ` of `E`
-and a basis `(b_k)` of `V`: its readings are the Schwartz functions
-`ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)` on `ℝⁿ`, where `ρᵢ b_k*(tᵢ u)` is the cut-off frame coefficient
-(`Bundle.Trivialization.cutoffFrameCoeff`). For `1 < p < ∞` the norm
-`∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ b_k*(tᵢ u) ∘ e'ᵢ⁻¹)‖_{H^{s,p}}` defines the Bessel-potential space
-`H^{s,p}(M; E)` up to equivalence, and the same sum of `B^s_{p,∞}` norms the Besov space
-`B^s_{p,∞}(M; E)`, for `1 ≤ p ≤ ∞`; at `p = ∞` it is the Hölder–Zygmund space `𝒞^s(M; E)`.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n`, let $`E`, $`F` be smooth complex vector bundles
+over $`M` with finite-dimensional model fibres $`V` and $`W`, and let $`P : \Gamma(E) \to \Gamma(F)`
+be a linear map between their smooth sections. A smooth section $`u` of $`E` is read through
+finitely many cutoffs $`\psi_i` in charts $`e'_i`, whose readings $`\psi_i \circ e'_i` on $`M` add
+up to $`1`, trivializations $`t_i` of $`E` and a basis $`(b_k)` of $`V`: its readings are the
+Schwartz functions $`\psi_i \cdot (\rho_i \, b_k^*(t_i(u)) \circ (e'_i)^{-1})` on $`\mathbb{R}^n`,
+where $`\rho_i(b_k)\cdot(t_i(u))` is the cut-off frame coefficient
+({name}`Bundle.Trivialization.cutoffFrameCoeff`). For $`1 < p < \infty` the norm
+$`\sum_i \sum_k \|\psi_i \cdot (\rho_i \, b_k^*(t_i(u)) \circ (e'_i)^{-1})\|_{H^{s,p}}` defines the
+Bessel-potential space $`H^{s,p}(M; E)` up to equivalence, and the same sum of $`B^s_{p,\infty}`
+norms the Besov space $`B^s_{p,\infty}(M; E)`, for $`1 \le p \le \infty`; at $`p = \infty` it is the
+Hölder–Zygmund space $`\mathcal{C}^s(M; E)`.
 
-Suppose that `P` has a **left parametrix** of order `-m` modulo order `-N`: a classical
-pseudodifferential operator `Q : Γ(F) → Γ(E)` of order `-m`
-(`TauCeti.sectionClassicalPseudodifferentialOperators`) such that `Q ∘ P - 1` has order `-N`. This
-file proves the **elliptic estimate** for `P` in these norms: for real `s` and `r` with
-`s + m ≤ r + N` there is a constant `C` such that every smooth section `u` of `E` satisfies
+Suppose that $`P` has a *left parametrix* of order $`-m` modulo order $`-N`: a classical
+pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(E)` of order $`-m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) such that $`Q \circ P - 1` has order
+$`-N`. This file proves the *elliptic estimate* for $`P` in these norms: for real $`s` and $`r` with
+$`s + m \le r + N` there is a constant $`C` such that every smooth section $`u` of $`E` satisfies
 
-`‖u‖_{s + m} ≤ C (‖P u‖_s + ‖u‖_r)`
+$`\|u\|_{s + m} \le C (\|P u\|_s + \|u\|_r)`
 
-(`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`
-and `exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`, in the
-namespace `TauCeti`, where the left side may be read through any finite family of charts,
-trivializations and functionals). Elliptic classical pseudodifferential operators of order `m`
-between bundles over a compact manifold have such parametrices for every `N` (Hörmander, §18.1),
-and for them the estimate holds for all real `s` and `r`. Only the existence of `Q` is used, so the
-estimate also applies to operators which are invertible modulo lower order only on the left. The
-lower-order term cannot be dropped: on the circle, the Laplacian kills the constant function `1`,
+({forward (full := TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add)}`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`
+and
+{forward (full := TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add)}`exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`,
+in the namespace TauCeti, where the left side may be read through any finite family of charts,
+trivializations and functionals). Elliptic classical pseudodifferential operators of order $`m`
+between bundles over a compact manifold have such parametrices for every $`N` (Hörmander, §18.1),
+and for them the estimate holds for all real $`s` and $`r`. Only the existence of $`Q` is used, so
+the estimate also applies to operators which are invertible modulo lower order only on the left. The
+lower-order term cannot be dropped: on the circle, the Laplacian kills the constant function $`1`,
 whose norms are positive.
 
-The proof is the parametrix argument, `u = Q (P u) - R u` with `R = Q ∘ P - 1`. The mapping
-estimates between bundles bound `Q (P u)` in order `s + m` by `P u` in order `s`, and `R u` in
-order `r + N` by `u` in order `r`; the space of order `r + N` embeds continuously into the space of
-order `s + m`. As for the mapping estimates
-(`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`), the argument is
-carried out once for abstract norms `‖Ls ·‖`, `‖Lr ·‖` and `‖Lt ·‖` on `𝓢(ℝⁿ, ℂ)`, and for a single
-target reading near the support of a cutoff `φ`, with cutoffs adding up to `1` only on a set `K`
-on which `Q` and `R` see their inputs
-(`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add_of_eqOn`). The elliptic
-estimate is its case `K = univ`, summed over finitely many target readings
-(`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`); the general case
-gives the interior estimate on a noncompact manifold. This is the bundle form of the scalar
-elliptic estimate `TauCeti.IsClassicalElliptic.exists_sum_norm_cutoffPushforwardSchwartz_le_add`.
+The proof is the parametrix argument, $`u = Q(P(u)) - R(u)` with $`R = Q \circ P - 1`. The mapping
+estimates between bundles bound $`Q(P(u))` in order $`s + m` by $`P(u)` in order $`s`, and $`R(u)`
+in order $`r + N` by $`u` in order $`r`; the space of order $`r + N` embeds continuously into the
+space of order $`s + m`. As for the mapping estimates
+({name}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_sum`), the argument is
+carried out once for abstract norms $`\|L_s(\cdot)\|`, $`\|L_r(\cdot)\|` and $`\|L_t(\cdot)\|` on
+$`\mathcal{S}(\mathbb{R}^n, \mathbb{C})`, and for a single target reading near the support of a
+cutoff $`\varphi`, with cutoffs adding up to $`1` only on a set $`K` on which $`Q` and $`R` see
+their inputs
+({forward}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add_of_eqOn`). The
+elliptic estimate is its case $`K = \operatorname{univ}`, summed over finitely many target readings
+({forward}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`); the general
+case gives the interior estimate on a noncompact manifold. This is the bundle form of the scalar
+elliptic estimate
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Estimate")}`TauCeti.IsClassicalElliptic.exists_sum_norm_cutoffPushforwardSchwartz_le_add`.
 
 ## Main results
 
-* `TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add_of_eqOn`: the parametrix
-  estimate for abstract norms, for readings adding up to `1` on a set `K` on which the parametrix
-  and its remainder see their inputs.
-* `TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`: the elliptic
+* {forward}`TauCeti.exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add_of_eqOn`: the
+  parametrix estimate for abstract norms, for readings adding up to $`1` on a set $`K` on which the
+  parametrix and its remainder see their inputs.
+* {forward}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`: the elliptic
   estimate for abstract norms on the readings of frame coefficients.
-* `exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`:
-  the elliptic estimate `‖u‖_{H^{s + m,p}} ≤ C (‖P u‖_{H^{s,p}} + ‖u‖_{H^{r,p}})`, `1 < p < ∞`.
-* `TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`: the
-  elliptic estimate `‖u‖_{B^{s + m}_{p,∞}} ≤ C (‖P u‖_{B^s_{p,∞}} + ‖u‖_{B^r_{p,∞}})`,
-  `1 ≤ p ≤ ∞`, which at `p = ∞` is the Hölder–Zygmund estimate.
+* {forward (full := TauCeti.exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add)}`exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`:
+  the elliptic estimate $`\|u\|_{H^{s + m,p}} \le C (\|P(u)\|_{H^{s,p}} + \|u\|_{H^{r,p}})`,
+  $`1 < p < \infty`.
+* {forward}`TauCeti.exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`:
+  the elliptic estimate
+  $`\|u\|_{B^{s + m}_{p,\infty}} \le C (\|P(u)\|_{B^s_{p,\infty}} + \|u\|_{B^r_{p,\infty}})`,
+  $`1 \le p \le \infty`, which at $`p = \infty` is the Hölder–Zygmund estimate.
 
 ## References
 
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §4,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §4,
   (4.6)–(4.11) (elliptic estimates from a parametrix), (3.32)–(3.34) (Zygmund spaces) and §8
-  (operators between bundles), and Lecture II, (3.1)–(3.8) (the `H^{s,p}` estimates).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, Springer, 1985,
+  (operators between bundles), and Lecture II, (3.1)–(3.8) (the $`H^{s,p}` estimates).
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, Springer, 1985,
   §18.1 and §19.2.
 -/
 
@@ -102,25 +112,29 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
   {m N : ℝ}
 
-/-- **The interior elliptic estimate between bundles, for abstract norms.** Let `Ls`, `Lr` and `Lt`
-be linear maps out of `𝓢(ℝⁿ, ℂ)` into normed spaces, with `Ls` and `Lr` injective and every
-localized change of variables bounded in `‖Ls ·‖` and in `‖Lr ·‖`. Suppose that for every symbol `a`
-with compact spatial support, `‖Lt (Op(a) w)‖ ≤ A ‖Ls w‖` when `a` has order `-m`, and
-`‖Lt (Op(a) w)‖ ≤ A ‖Lr w‖` when `a` has order `-N`. Let `P : Γ(E) → Γ(F)` be linear with a left
-parametrix `Q : Γ(F) → Γ(E)`, a classical pseudodifferential operator of order `-m` such that
-`R = Q ∘ P - 1` has order `-N`.
+/-- *The interior elliptic estimate between bundles, for abstract norms.* Let {lean}`Ls`, {lean}`Lr`
+and {lean}`Lt` be linear maps out of $`\mathcal{S}(\mathbb{R}^n, \mathbb{C})` into normed spaces,
+with {lean}`Ls` and {lean}`Lr` injective and every localized change of variables bounded in
+$`\|L_s(\cdot)\|` and in $`\|L_r(\cdot)\|`. Suppose that for every symbol $`a` with compact spatial
+support, $`\|L_t(\operatorname{Op}(a)(w))\| \le A \|L_s(w)\|` when $`a` has order $`-m`, and
+$`\|L_t(\operatorname{Op}(a)(w))\| \le A \|L_r(w)\|` when $`a` has order $`-N`. Let
+$`P : \Gamma(E) \to \Gamma(F)` be linear with a left parametrix $`Q : \Gamma(F) \to \Gamma(E)`, a
+classical pseudodifferential operator of order $`-m` such that $`R = Q \circ P - 1` has order $`-N`.
 
-Let `φ` be a cutoff in a chart `e`, and `K ⊆ M` a set such that `Q v` and `Q w` agree on
-`e⁻¹(supp φ)` whenever `v` and `w` agree on `K`, and likewise for `R`. Read `P u` through cutoffs
-`ψᵢ` in charts `e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1` on `K`, trivializations `tᵢ` of
-`F` with smooth functions `ρᵢ` supported in their base sets and equal to `1` on `e'ᵢ⁻¹(supp ψᵢ)`,
-and a basis `(c_k)` of `W`; read `u` through a second such family `ψ'ᵢ`, `e''ᵢ`, `t''ᵢ`, `ρ'ᵢ` for
-`E`, with a basis `(b_k)` of `V`. For a trivialization `t'` of `E` with a cutoff `χ` and a
-functional `ℓ` on `V`, there is a constant `C` such that every smooth section `u` of `E` satisfies
+Let {lean}`φ` be a cutoff in a chart {lean}`e`, and $`K \subseteq M` a set such that $`Q(v)` and
+$`Q(w)` agree on $`e^{-1}(\operatorname{supp}(\varphi))` whenever $`v` and $`w` agree on {lean}`K`,
+and likewise for $`R`. Read $`P(u)` through cutoffs $`\psi_i` in charts $`e'_i` whose readings
+$`\psi_i \circ e'_i` on {lean}`M` add up to $`1` on {lean}`K`, trivializations $`t_i` of {lean}`F`
+with smooth functions $`\rho_i` supported in their base sets and equal to $`1` on
+$`(e'_i)^{-1}(\operatorname{supp}(\psi_i))`, and a basis $`(c_k)` of {lean}`W`; read $`u` through a
+second such family $`\psi'_i`, $`e''_i`, $`t''_i`, $`\rho'_i` for {lean}`E`, with a basis $`(b_k)`
+of {lean}`V`. For a trivialization {lean}`t'` of {lean}`E` with a cutoff {lean}`χ` and a functional
+{lean}`ℓ` on {lean}`V`, there is a constant $`C` such that every smooth section $`u` of {lean}`E`
+satisfies
 
-`‖Lt (φ · (χ ℓ(t' u) ∘ e⁻¹))‖ ≤`
-`  C (∑ᵢ ∑ₖ ‖Ls (ψᵢ · (ρᵢ c_k*(tᵢ (P u)) ∘ e'ᵢ⁻¹))‖ +`
-`    ∑ᵢ ∑ₖ ‖Lr (ψ'ᵢ · (ρ'ᵢ b_k*(t''ᵢ u) ∘ e''ᵢ⁻¹))‖)`. -/
+$`\|L_t(\varphi \cdot (\chi \, \ell(t'(u)) \circ e^{-1}))\| \le`
+$`C (\sum_i \sum_k \|L_s(\psi_i \cdot (\rho_i \, c_k^*(t_i(P(u))) \circ (e'_i)^{-1}))\| +`
+$`\sum_i \sum_k \|L_r(\psi'_i \cdot (\rho'_i \, b_k^*(t''_i(u)) \circ (e''_i)^{-1}))\|)`. -/
 theorem exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add_of_eqOn
     {Xs Xr Y Gs Gr Gt : Type*} [NormedAddCommGroup Xs] [NormedSpace ℂ Xs]
     [NormedAddCommGroup Xr] [NormedSpace ℂ Xr] [SeminormedAddCommGroup Y] [NormedSpace ℂ Y]
@@ -207,24 +221,27 @@ theorem exists_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add_of_eqOn
         have := mul_nonneg (abs_nonneg B) hX
         nlinarith
 
-/-- **The elliptic estimate between bundles, for abstract norms.** Let `Ls`, `Lr` and `Lt` be
-linear maps out of `𝓢(ℝⁿ, ℂ)` into normed spaces, with `Ls` and `Lr` injective and every localized
-change of variables bounded in `‖Ls ·‖` and in `‖Lr ·‖`. Suppose that for every symbol `a` with
-compact spatial support, `‖Lt (Op(a) w)‖ ≤ A ‖Ls w‖` when `a` has order `-m`, and
-`‖Lt (Op(a) w)‖ ≤ A ‖Lr w‖` when `a` has order `-N`. Let `P : Γ(E) → Γ(F)` be linear with a left
-parametrix `Q : Γ(F) → Γ(E)`, a classical pseudodifferential operator of order `-m` such that
-`Q ∘ P - 1` has order `-N`.
+/-- *The elliptic estimate between bundles, for abstract norms.* Let {lean}`Ls`, {lean}`Lr` and
+{lean}`Lt` be linear maps out of $`\mathcal{S}(\mathbb{R}^n, \mathbb{C})` into normed spaces, with
+{lean}`Ls` and {lean}`Lr` injective and every localized change of variables bounded in
+$`\|L_s(\cdot)\|` and in $`\|L_r(\cdot)\|`. Suppose that for every symbol $`a` with compact spatial
+support, $`\|L_t(\operatorname{Op}(a)(w))\| \le A \|L_s(w)\|` when $`a` has order $`-m`, and
+$`\|L_t(\operatorname{Op}(a)(w))\| \le A \|L_r(w)\|` when $`a` has order $`-N`. Let
+$`P : \Gamma(E) \to \Gamma(F)` be linear with a left parametrix $`Q : \Gamma(F) \to \Gamma(E)`, a
+classical pseudodifferential operator of order $`-m` such that $`Q \circ P - 1` has order $`-N`.
 
-Read `P u` through cutoffs `ψᵢ` in charts `e'ᵢ` whose readings `ψᵢ ∘ e'ᵢ` on `M` add up to `1`,
-trivializations `tᵢ` of `F` with smooth functions `ρᵢ` supported in their base sets and equal to
-`1` on `e'ᵢ⁻¹(supp ψᵢ)`, and a basis `(c_k)` of `W`; read `u` through a second such family `ψ'ᵢ`,
-`e''ᵢ`, `t''ᵢ`, `ρ'ᵢ` for `E`, with a basis `(b_k)` of `V`. For finitely many cutoffs `φⱼ` in
-charts `eⱼ`, trivializations `t'ⱼ` of `E` with cutoffs `χⱼ` and finitely many functionals `ℓₗ` on
-`V`, there is a constant `C` such that every smooth section `u` of `E` satisfies
+Read $`P(u)` through cutoffs $`\psi_i` in charts $`e'_i` whose readings $`\psi_i \circ e'_i` on
+{lean}`M` add up to $`1`, trivializations $`t_i` of {lean}`F` with smooth functions $`\rho_i`
+supported in their base sets and equal to $`1` on $`(e'_i)^{-1}(\operatorname{supp}(\psi_i))`, and a
+basis $`(c_k)` of {lean}`W`; read $`u` through a second such family $`\psi'_i`, $`e''_i`, $`t''_i`,
+$`\rho'_i` for {lean}`E`, with a basis $`(b_k)` of {lean}`V`. For finitely many cutoffs $`\varphi_j`
+in charts $`e_j`, trivializations $`t'_j` of {lean}`E` with cutoffs $`\chi_j` and finitely many
+functionals $`\mathcal{l}_l` on {lean}`V`, there is a constant $`C` such that every smooth section
+$`u` of {lean}`E` satisfies
 
-`∑ⱼ ∑ₗ ‖Lt (φⱼ · (χⱼ ℓₗ(t'ⱼ u) ∘ eⱼ⁻¹))‖ ≤`
-`  C (∑ᵢ ∑ₖ ‖Ls (ψᵢ · (ρᵢ c_k*(tᵢ (P u)) ∘ e'ᵢ⁻¹))‖ +`
-`    ∑ᵢ ∑ₖ ‖Lr (ψ'ᵢ · (ρ'ᵢ b_k*(t''ᵢ u) ∘ e''ᵢ⁻¹))‖)`. -/
+$`\sum_j \sum_l \|L_t(\varphi_j \cdot (\chi_j \, \ell_l(t'_j(u)) \circ e_j^{-1}))\| \le`
+$`C (\sum_i \sum_k \|L_s(\psi_i \cdot (\rho_i \, c_k^*(t_i(P(u))) \circ (e'_i)^{-1}))\| +`
+$`\sum_i \sum_k \|L_r(\psi'_i \cdot (\rho'_i \, b_k^*(t''_i(u)) \circ (e''_i)^{-1}))\|)`. -/
 theorem exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add
     {Xs Xr Y Gs Gr Gt : Type*} [NormedAddCommGroup Xs] [NormedSpace ℂ Xs]
     [NormedAddCommGroup Xr] [NormedSpace ℂ Xr] [SeminormedAddCommGroup Y] [NormedSpace ℂ Y]
@@ -290,18 +307,20 @@ theorem exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add
   simp only [Finset.sum_mul]
   exact Finset.sum_le_sum fun j _ ↦ Finset.sum_le_sum fun l _ ↦ hC j l u
 
-/-- **The elliptic estimate between bundles, in `H^{s,p}`.** Let `P : Γ(E) → Γ(F)` be linear with a
-left parametrix `Q : Γ(F) → Γ(E)`, a classical pseudodifferential operator of order `-m` such that
-`Q ∘ P - 1` has order `-N`. Read `P u` and `u` through two families of cutoffs `ψᵢ`, `ψ'ᵢ` in
-charts, adding up to `1` on `M`, with trivializations `tᵢ` of `F` and `t''ᵢ` of `E` and bases
-`(c_k)` of `W` and `(b_k)` of `V`, as in
-`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`. For finitely many
-target readings `φⱼ · (χⱼ ℓₗ(t'ⱼ u) ∘ eⱼ⁻¹)` of `u`, `1 < p < ∞` and real `s`, `r` with
-`s + m ≤ r + N`, there is a constant `C` such that every smooth section `u` of `E` satisfies
+/-- *The elliptic estimate between bundles, in $`H^{s,p}`.* Let $`P : \Gamma(E) \to \Gamma(F)` be
+linear with a left parametrix $`Q : \Gamma(F) \to \Gamma(E)`, a classical pseudodifferential
+operator of order $`-m` such that $`Q \circ P - 1` has order $`-N`. Read $`P(u)` and $`u` through
+two families of cutoffs $`\psi_i`, $`\psi'_i` in charts, adding up to $`1` on {lean}`M`, with
+trivializations $`t_i` of {lean}`F` and $`t''_i` of {lean}`E` and bases $`(c_k)` of {lean}`W` and
+$`(b_k)` of {lean}`V`, as in
+{name}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`. For finitely many
+target readings $`\varphi_j \cdot (\chi_j \mathcal{l}_l(t'_j u) \circ e_j^{-1})` of $`u`,
+$`1 < p < \infty` and real {lean}`s`, {lean}`r` with $`s + m \le r + N`, there is a constant $`C`
+such that every smooth section $`u` of {lean}`E` satisfies
 
-`∑ⱼ ∑ₗ ‖φⱼ · (χⱼ ℓₗ(t'ⱼ u) ∘ eⱼ⁻¹)‖_{H^{s + m,p}} ≤`
-`  C (∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ c_k*(tᵢ (P u)) ∘ e'ᵢ⁻¹)‖_{H^{s,p}} +`
-`    ∑ᵢ ∑ₖ ‖ψ'ᵢ · (ρ'ᵢ b_k*(t''ᵢ u) ∘ e''ᵢ⁻¹)‖_{H^{r,p}})`. -/
+$`\sum_j \sum_l \|\varphi_j \cdot (\chi_j \, \ell_l(t'_j(u)) \circ e_j^{-1})\|_{H^{s + m,p}} \le`
+$`C (\sum_i \sum_k \|\psi_i \cdot (\rho_i \, c_k^*(t_i(P(u))) \circ (e'_i)^{-1})\|_{H^{s,p}} +`
+$`\sum_i \sum_k \|\psi'_i \cdot (\rho'_i \, b_k^*(t''_i(u)) \circ (e''_i)^{-1})\|_{H^{r,p}})`. -/
 theorem exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators (-m))
     (hQP : Q ∘ₗ P - LinearMap.id ∈ sectionClassicalPseudodifferentialOperators (-N))
@@ -354,20 +373,22 @@ theorem exists_sum_norm_toBesselPotentialSpaceCLM_cutoffPushforwardSchwartz_cuto
     (fun a ha ↦ ha.isUniform.exists_norm_toBesselPotentialSpaceCLM_quantizeUniformCLM_le_of_le hN
       hp hp_top) he φ t' χ hχ ℓ he' ψ hψ t ρ hρ hρψ c he'' ψ' hψ' t'' ρ' hρ' hρψ' b
 
-/-- **The elliptic estimate between bundles, in Besov and Hölder–Zygmund norms.** Let
-`P : Γ(E) → Γ(F)` be linear with a left parametrix `Q : Γ(F) → Γ(E)`, a classical
-pseudodifferential operator of order `-m` such that `Q ∘ P - 1` has order `-N`. Read `P u` and `u`
-through two families of cutoffs `ψᵢ`, `ψ'ᵢ` in charts, adding up to `1` on `M`, with
-trivializations `tᵢ` of `F` and `t''ᵢ` of `E` and bases `(c_k)` of `W` and `(b_k)` of `V`, as in
-`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`. For finitely many
-target readings `φⱼ · (χⱼ ℓₗ(t'ⱼ u) ∘ eⱼ⁻¹)` of `u`, `1 ≤ p ≤ ∞` and real `s`, `r` with
-`s + m ≤ r + N`, there is a constant `C` such that every smooth section `u` of `E` satisfies
+/-- *The elliptic estimate between bundles, in Besov and Hölder–Zygmund norms.* Let
+$`P : \Gamma(E) \to \Gamma(F)` be linear with a left parametrix $`Q : \Gamma(F) \to \Gamma(E)`, a
+classical pseudodifferential operator of order $`-m` such that $`Q \circ P - 1` has order $`-N`.
+Read $`P(u)` and $`u` through two families of cutoffs $`\psi_i`, $`\psi'_i` in charts, adding up to
+$`1` on {lean}`M`, with trivializations $`t_i` of {lean}`F` and $`t''_i` of {lean}`E` and bases
+$`(c_k)` of {lean}`W` and $`(b_k)` of {lean}`V`, as in
+{name}`TauCeti.exists_sum_norm_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add`. For finitely many
+target readings $`\varphi_j \cdot (\chi_j \mathcal{l}_l(t'_j u) \circ e_j^{-1})` of $`u`,
+$`1 \le p \le \infty` and real {lean}`s`, {lean}`r` with $`s + m \le r + N`, there is a constant
+$`C` such that every smooth section $`u` of {lean}`E` satisfies
 
-`∑ⱼ ∑ₗ ‖φⱼ · (χⱼ ℓₗ(t'ⱼ u) ∘ eⱼ⁻¹)‖_{B^{s + m}_{p,∞}} ≤`
-`  C (∑ᵢ ∑ₖ ‖ψᵢ · (ρᵢ c_k*(tᵢ (P u)) ∘ e'ᵢ⁻¹)‖_{B^s_{p,∞}} +`
-`    ∑ᵢ ∑ₖ ‖ψ'ᵢ · (ρ'ᵢ b_k*(t''ᵢ u) ∘ e''ᵢ⁻¹)‖_{B^r_{p,∞}})`.
+$`\sum_j \sum_l \|\varphi_j \cdot (\chi_j \, \ell_l(t'_j(u)) \circ e_j^{-1})\|_{B^{s + m}_{p,\infty}} \le`
+$`C (\sum_i \sum_k \|\psi_i \cdot (\rho_i \, c_k^*(t_i(P(u))) \circ (e'_i)^{-1})\|_{B^s_{p,\infty}} +`
+$`\sum_i \sum_k \|\psi'_i \cdot (\rho'_i \, b_k^*(t''_i(u)) \circ (e''_i)^{-1})\|_{B^r_{p,\infty}})`.
 
-For `p = ∞` these are the Hölder–Zygmund norms `𝒞^s = B^s_{∞,∞}`. -/
+For $`p = \infty` these are the Hölder–Zygmund norms $`\mathcal{C}^s = B^s_{\infty,\infty}`. -/
 theorem exists_sum_norm_toBesovSpaceCLM_cutoffPushforwardSchwartz_cutoffFrameCoeff_le_add
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators (-m))
     (hQP : Q ∘ₗ P - LinearMap.id ∈ sectionClassicalPseudodifferentialOperators (-N))

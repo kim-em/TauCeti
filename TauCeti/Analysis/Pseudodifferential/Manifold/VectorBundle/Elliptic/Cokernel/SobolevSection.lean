@@ -8,75 +8,87 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Wkp
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Solvability
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Solvability of elliptic equations between bundles on `W^{k,p}`
+# Solvability of elliptic equations between bundles on $`W^{k,p}`
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume, and `E`, `F` smooth
-complex vector bundles with finite-dimensional model fibres and finite bundle atlases `A` and `B`,
-whose fibres carry real inner products forming smooth Riemannian metrics, preserved by
-multiplication by `i`. Let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator
-of order `m` (`TauCeti.IsSectionClassicalElliptic`), `Q : Γ(F) → Γ(E)` a formal adjoint of `P` for
-`μ` and these inner products (`LinearMap.IsFormalAdjoint`), and `1 < p < ∞`. For natural numbers
-`k`, `l` with `l + m = k`, `P` extends to a bounded operator
-`P_k = TauCeti.sectionWkpExtension A B P k l : W^{k,p}(E) → W^{l,p}(F)` between the Sobolev spaces
-of sections of `TauCeti.SobolevSection`.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume, and
+$`E`, $`F` smooth complex vector bundles with finite-dimensional model fibres and finite bundle
+atlases $`A` and $`B`, whose fibres carry real inner products forming smooth Riemannian metrics,
+preserved by multiplication by $`i`. Let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order $`m` ({name}`TauCeti.IsSectionClassicalElliptic`),
+$`Q : \Gamma(F) \to \Gamma(E)` a formal adjoint of $`P` for $`\mu` and these inner products
+({name}`LinearMap.IsFormalAdjoint`), and $`1 < p < \infty`. For natural numbers $`k`, $`l` with
+$`l + m = k`, $`P` extends to a bounded operator $`P_k` = {name}`TauCeti.sectionWkpExtension`
+applied to $`A`, $`B`, $`P`, $`k`, $`l`, a map $`W^{k,p}(E) \to W^{l,p}(F)` between the Sobolev
+spaces of sections of {name}`TauCeti.SobolevSection`.
 
-This file identifies the range of `P_k`. An element `f` of `W^{l,p}(F)` is `P_k u` for some
-`u ∈ W^{k,p}(E)` exactly when its `L²` pairing `⟨v, f⟩ = ∫ ⟪v x, s x⟫ dμ` with every smooth
-solution `v` of `Q v = 0` vanishes, `s` a section representing `f`
-(`mem_range_sectionWkpExtension_iff_of_isFormalAdjoint`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`): the equation `P_k u = f` is solvable exactly when its right
-side satisfies the finitely many compatibility conditions given by the kernel of the formal
-adjoint. So the range of `P_k` and the image of `ker Q` are **topological complements** in
-`W^{l,p}(F)` (`isTopCompl_range_sectionWkpExtension_of_isFormalAdjoint`, in the same namespace),
-and the projection of `W^{l,p}(F)` onto `ker Q` along the range of `P_k` (`Submodule.projectionL`)
-represents the cokernel of `P_k` by `ker Q`. This is the `W^{k,p}` form of
-`mem_range_sectionChartSobolevExtension_iff_of_isFormalAdjoint` and
-`isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint`, in the namespace
-`TauCeti.IsSectionClassicalElliptic`, which treat the `L²` Sobolev scale.
+This file identifies the range of $`P_k`. An element $`f` of $`W^{l,p}(F)` is $`P_k u` for some
+$`u \in W^{k,p}(E)` exactly when its $`L^2` pairing
+$`\langle v, f\rangle = \int \langle\!\langle v(x), s(x) \rangle\!\rangle \, d\mu` with every smooth
+solution $`v` of $`Q(v) = 0` vanishes, $`s` a section representing $`f`
+({forward (full := TauCeti.IsSectionClassicalElliptic.mem_range_sectionWkpExtension_iff_of_isFormalAdjoint)}`mem_range_sectionWkpExtension_iff_of_isFormalAdjoint`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`): the equation $`P_k u = f` is solvable
+exactly when its right side satisfies the finitely many compatibility conditions given by the kernel
+of the formal adjoint. So the range of $`P_k` and the image of $`\ker Q` are *topological
+complements* in $`W^{l,p}(F)`
+({forward (full := TauCeti.IsSectionClassicalElliptic.isTopCompl_range_sectionWkpExtension_of_isFormalAdjoint)}`isTopCompl_range_sectionWkpExtension_of_isFormalAdjoint`,
+in the same namespace), and the projection of $`W^{l,p}(F)` onto $`\ker Q` along the range of $`P_k`
+({name}`Submodule.projectionL`) represents the cokernel of $`P_k` by $`\ker Q`. This is the
+$`W^{k,p}` form of
+{name (full := TauCeti.IsSectionClassicalElliptic.mem_range_sectionChartSobolevExtension_iff_of_isFormalAdjoint)}`mem_range_sectionChartSobolevExtension_iff_of_isFormalAdjoint`
+and
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.Cokernel")}`TauCeti.IsSectionClassicalElliptic.isTopCompl_range_sectionChartSobolevExtension_of_isFormalAdjoint`,
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`, which treat the $`L^2` Sobolev scale.
 
 ## The argument
 
 That the conditions are necessary is integration by parts: on smooth sections
-`⟨v, P u⟩ = ⟨Q v, u⟩ = 0`, and both sides are continuous in `u ∈ W^{k,p}(E)`
-(`TauCeti.integralInnerL_sectionWkpExtension_eq_zero_of_isFormalAdjoint`).
+$`\langle v, P u\rangle = \langle Q v, u\rangle = 0`, and both sides are continuous in
+$`u \in W^{k,p}(E)`
+({forward}`TauCeti.integralInnerL_sectionWkpExtension_eq_zero_of_isFormalAdjoint`).
 
 For the converse, two facts combine.
 
-* **The range is closed** (`TauCeti.IsSectionClassicalElliptic.isClosed_range_sectionWkpExtension`).
-  This needs no formal adjoint, measure or metric: `P_k` is antilipschitz on the elements of
-  `W^{k,p}(E)` orthogonal to the smooth kernel of `P`, by the elliptic estimate without lower-order
-  term, and these together with the kernel of `P_k` span `W^{k,p}(E)`.
-* **The orthogonal part of a smooth section is in the range.** Let `π` be the projection of
-  `W^{l,p}(F)` onto the smooth kernel of `Q` along its `L²`-orthogonal complement
-  (`TauCeti.IsSectionClassicalElliptic.isTopCompl_map_ker_ofContMDiffSection_comp_ofLE`, applied to
-  `Q`, which is elliptic). For a smooth section `g` of `F`, `π g = w` is a smooth solution of
-  `Q w = 0` with `g - w` Hermitian-orthogonal to `ker Q`
-  (`TauCeti.IsSectionClassicalElliptic.exists_projectionL_ofContMDiffSection_ofLE_eq`), so by
-  solvability in smooth sections `g - w = P u` for a smooth `u`
-  (`TauCeti.IsSectionClassicalElliptic.exists_eq_iff_forall_integral_complexInnerSection_eq_zero`).
+* *The range is closed*
+  ({name}`TauCeti.IsSectionClassicalElliptic.isClosed_range_sectionWkpExtension`). This needs no
+  formal adjoint, measure or metric: $`P_k` is antilipschitz on the elements of $`W^{k,p}(E)`
+  orthogonal to the smooth kernel of $`P`, by the elliptic estimate without lower-order term, and
+  these together with the kernel of $`P_k` span $`W^{k,p}(E)`.
+* *The orthogonal part of a smooth section is in the range.* Let $`\pi` be the projection of
+  $`W^{l,p}(F)` onto the smooth kernel of $`Q` along its $`L^2`-orthogonal complement
+  ({name}`TauCeti.IsSectionClassicalElliptic.isTopCompl_map_ker_ofContMDiffSection_comp_ofLE`,
+  applied to $`Q`, which is elliptic). For a smooth section $`g` of $`F`, $`\pi g = w` is a smooth
+  solution of $`Q(w) = 0` with $`g - w` Hermitian-orthogonal to $`\ker Q`
+  ({name}`TauCeti.IsSectionClassicalElliptic.exists_projectionL_ofContMDiffSection_ofLE_eq`), so by
+  solvability in smooth sections $`g - w = P(u)` for a smooth $`u`
+  ({name}`TauCeti.IsSectionClassicalElliptic.exists_eq_iff_forall_integral_complexInnerSection_eq_zero`).
 
-The smooth sections are dense in `W^{l,p}(F)` and the range of `P_k` is closed, so `g - π g` lies in
-the range of `P_k` for every `g ∈ W^{l,p}(F)`. An `f` satisfying the compatibility conditions is
-orthogonal to `ker Q`, so `π f = 0` and `f` lies in the range.
+The smooth sections are dense in $`W^{l,p}(F)` and the range of $`P_k` is closed, so $`g - \pi g`
+lies in the range of $`P_k` for every $`g \in W^{l,p}(F)`. An $`f` satisfying the compatibility
+conditions is orthogonal to $`\ker Q`, so $`\pi f = 0` and $`f` lies in the range.
 
 ## Main results
 
-* `TauCeti.integralInnerL_sectionWkpExtension_eq_zero_of_isFormalAdjoint`: the range of `P_k` is
-  orthogonal to the smooth kernel of the formal adjoint.
-* `mem_range_sectionWkpExtension_iff_of_isFormalAdjoint`, in the namespace
-  `TauCeti.IsSectionClassicalElliptic`: solvability of `P_k u = f` on `W^{k,p}`.
-* `isTopCompl_range_sectionWkpExtension_of_isFormalAdjoint`, in the same namespace: the range of
-  `P_k` and the smooth kernel of the formal adjoint are topological complements in `W^{l,p}(F)`.
+* {forward}`TauCeti.integralInnerL_sectionWkpExtension_eq_zero_of_isFormalAdjoint`: the range of
+  $`P_k` is orthogonal to the smooth kernel of the formal adjoint.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.mem_range_sectionWkpExtension_iff_of_isFormalAdjoint)}`mem_range_sectionWkpExtension_iff_of_isFormalAdjoint`,
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`: solvability of $`P_k u = f` on
+  $`W^{k,p}`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.isTopCompl_range_sectionWkpExtension_of_isFormalAdjoint)}`isTopCompl_range_sectionWkpExtension_of_isFormalAdjoint`,
+  in the same namespace: the range of $`P_k` and the smooth kernel of the formal adjoint are
+  topological complements in $`W^{l,p}(F)`.
 
 ## References
 
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§1 and 9
   (the range of an elliptic operator on a compact manifold and the kernel of its adjoint).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture II, (3.1)–(3.8)
-  (the `H^{s,p}` estimates for elliptic operators).
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture II, (3.1)–(3.8)
+  (the $`H^{s,p}` estimates for elliptic operators).
 -/
 
 public section
@@ -112,12 +124,13 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 omit [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ V E]
   [IsContMDiffRiemannianBundle 𝓘(ℝ, CoordinateSpace n) ∞ W F] in
-/-- **The range of `P_k` is orthogonal to the kernel of the formal adjoint.** On a compact manifold
-with a finite measure `μ` having a smooth positive density, let `P : Γ(E) → Γ(F)` be a classical
-pseudodifferential operator of order `m` with a formal adjoint `Q` for `μ`, and let `1 < p < ∞`.
-For natural numbers `k`, `l` with `l + m ≤ k` and every smooth solution `v` of `Q v = 0`, the `L²`
-pairing of `v` with `P_k u` vanishes for every `u ∈ W^{k,p}(E)`, where
-`P_k : W^{k,p}(E) → W^{l,p}(F)` is the extension of `P` (`TauCeti.sectionWkpExtension`). -/
+/-- *The range of $`P_k` is orthogonal to the kernel of the formal adjoint.* On a compact manifold
+with a finite measure {lean}`μ` having a smooth positive density, let $`P : \Gamma(E) \to \Gamma(F)`
+be a classical pseudodifferential operator of order {lean}`m` with a formal adjoint {lean}`Q` for
+{lean}`μ`, and let $`1 < p < \infty`. For natural numbers {lean}`k`, {lean}`l` with $`l + m \le k`
+and every smooth solution {lean}`v` of {lean}`Q v = 0`, the $`L^2` pairing of {lean}`v` with
+$`P_k u` vanishes for every $`u \in W^{k,p}(E)`, where $`P_k : W^{k,p}(E) \to W^{l,p}(F)` is the
+extension of {lean}`P` ({name}`TauCeti.sectionWkpExtension`). -/
 theorem integralInnerL_sectionWkpExtension_eq_zero_of_isFormalAdjoint
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPQ : (P.restrictScalars ℝ).IsFormalAdjoint (Q.restrictScalars ℝ) μ)
@@ -140,13 +153,15 @@ namespace IsSectionClassicalElliptic
 
 include hμ
 
-/-- **Solvability on `W^{k,p}`.** On a compact manifold with a finite measure `μ` having a smooth
-positive density, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of
-order `m` with a formal adjoint `Q` for `μ` and fibre inner products invariant under multiplication
-by `i`, and let `1 < p < ∞`. For natural numbers `k`, `l` with `l + m = k`, an element `f` of
-`W^{l,p}(F)` is `P_k u` for some `u ∈ W^{k,p}(E)`, where `P_k` is the extension of `P`
-(`TauCeti.sectionWkpExtension`), exactly when `∫ ⟪v x, s x⟫ dμ = 0` for every smooth solution `v`
-of `Q v = 0`, where `s` represents `f`. -/
+/-- *Solvability on $`W^{k,p}`.* On a compact manifold with a finite measure {lean}`μ` having a
+smooth positive density, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical
+pseudodifferential operator of order {lean}`m` with a formal adjoint {lean}`Q` for {lean}`μ` and
+fibre inner products invariant under multiplication by $`i`, and let $`1 < p < \infty`. For natural
+numbers {lean}`k`, {lean}`l` with $`l + m = k`, an element {lean}`f` of $`W^{l,p}(F)` is $`P_k u`
+for some $`u \in W^{k,p}(E)`, where $`P_k` is the extension of {lean}`P`
+({name}`TauCeti.sectionWkpExtension`), exactly when
+$`\int \langle\!\langle v(x), s(x) \rangle\!\rangle \, d\mu = 0` for every smooth solution $`v` of
+$`Q(v) = 0`, where $`s` represents {lean}`f`. -/
 theorem mem_range_sectionWkpExtension_iff_of_isFormalAdjoint
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
     (hF : ∀ x (v w : F x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
@@ -189,15 +204,16 @@ theorem mem_range_sectionWkpExtension_iff_of_isFormalAdjoint
       (Submodule.mem_iInf _ |>.2 fun v ↦ hf v v.property)
   simpa [hπ] using hsub f
 
-/-- **The range of `P_k` and the kernel of the formal adjoint.** On a compact manifold with a
-finite measure `μ` having a smooth positive density, let `P : Γ(E) → Γ(F)` be an elliptic
-classical pseudodifferential operator of order `m` with a formal adjoint `Q` for `μ` and fibre
-inner products invariant under multiplication by `i`, and let `1 < p < ∞`. For natural numbers
-`k`, `l` with `l + m = k`, the range of the extension `P_k : W^{k,p}(E) → W^{l,p}(F)` of `P`
-(`TauCeti.sectionWkpExtension`) and the image of the space of smooth solutions of `Q v = 0` are
-topological complements in `W^{l,p}(F)`. So the cokernel of `P_k` is represented by `ker Q`, and
-there is a continuous projection of `W^{l,p}(F)` onto `ker Q` along the range of `P_k`
-(`Submodule.projectionL`). -/
+/-- *The range of $`P_k` and the kernel of the formal adjoint.* On a compact manifold with a finite
+measure {lean}`μ` having a smooth positive density, let $`P : \Gamma(E) \to \Gamma(F)` be an
+elliptic classical pseudodifferential operator of order {lean}`m` with a formal adjoint {lean}`Q`
+for {lean}`μ` and fibre inner products invariant under multiplication by $`i`, and let
+$`1 < p < \infty`. For natural numbers {lean}`k`, {lean}`l` with $`l + m = k`, the range of the
+extension $`P_k : W^{k,p}(E) \to W^{l,p}(F)` of {lean}`P` ({name}`TauCeti.sectionWkpExtension`) and
+the image of the space of smooth solutions of $`Q(v) = 0` are topological complements in
+$`W^{l,p}(F)`. So the cokernel of $`P_k` is represented by $`\ker Q`, and there is a continuous
+projection of $`W^{l,p}(F)` onto $`\ker Q` along the range of $`P_k`
+({name}`Submodule.projectionL`). -/
 theorem isTopCompl_range_sectionWkpExtension_of_isFormalAdjoint
     (hE : ∀ x (v w : E x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)
     (hF : ∀ x (v w : F x), ⟪Complex.I • v, Complex.I • w⟫ = ⟪v, w⟫)

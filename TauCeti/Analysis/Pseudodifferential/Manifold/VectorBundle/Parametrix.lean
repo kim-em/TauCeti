@@ -9,103 +9,111 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Asymptot
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Composition
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Smoothing
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Symbol.Quantization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parametrices of pseudodifferential operators between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres `V` and `W`. A classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m` (`TauCeti.sectionClassicalPseudodifferentialOperators`) is
-elliptic (`TauCeti.IsSectionClassicalElliptic`) when its principal symbol
-`σ_m(P)(x, ξ) : E_x → F_x` is bijective at every nonzero covector `ξ ∈ T*ₓM`. This file constructs
-parametrices of elliptic operators between bundles on a σ-compact manifold, for instance a compact
-one: operators `Q : Γ(F) → Γ(E)` of order `-m` inverting `P` on both sides modulo operators of order
-`-∞`. Like every classical pseudodifferential operator between bundles they are properly
-supported, also when `M` is not compact. They are the bundle counterpart of the scalar parametrices
-of `Manifold/Parametrix.lean`, and the input of the elliptic estimates and of the Fredholm theory
-of `P` between Sobolev spaces of sections.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres $`V` and $`W`. A classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order $`m`
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`) is elliptic
+({name}`TauCeti.IsSectionClassicalElliptic`) when its principal symbol
+$`\sigma_m(P)(x, \xi) : E_x \to F_x` is bijective at every nonzero covector $`\xi \in T^*_x M`. This
+file constructs parametrices of elliptic operators between bundles on a σ-compact manifold, for
+instance a compact one: operators $`Q : \Gamma(F) \to \Gamma(E)` of order $`-m` inverting $`P` on
+both sides modulo operators of order $`-\infty`. Like every classical pseudodifferential operator
+between bundles they are properly supported, also when $`M` is not compact. They are the bundle
+counterpart of the scalar parametrices of
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.Parametrix`, and the input of the
+elliptic estimates and of the Fredholm theory of $`P` between Sobolev spaces of sections.
 
-**The inverse principal symbol is a symbol.** The fibrewise inverses `σ_m(P)(x, ξ)⁻¹ : F_x → E_x`
-form a smooth positively homogeneous `Hom(F, E)`-valued symbol of degree `-m`
-(`TauCeti.IsSectionClassicalElliptic.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`), in
-the sense of `TauCeti.sectionHomogeneousCotangentSymbols`. This is the general fact that the
-fibrewise inverse of a smooth homogeneous symbol bijective at nonzero covectors is again one
-(`TauCeti.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`), applied to `σ_m(P)`. The
-scalar statement is
-`TauCeti.IsClassicalElliptic.inv_classicalPrincipalSymbol_mem_homogeneousCotangentSymbols`.
+*The inverse principal symbol is a symbol.* The fibrewise inverses
+$`\sigma_m(P)(x, \xi)^{-1} : F_x \to E_x` form a smooth positively homogeneous
+$`\operatorname{Hom}(F, E)`-valued symbol of degree $`-m`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`),
+in the sense of {name}`TauCeti.sectionHomogeneousCotangentSymbols`. This is the general fact that
+the fibrewise inverse of a smooth homogeneous symbol bijective at nonzero covectors is again one
+({name}`TauCeti.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`), applied to
+$`\sigma_m(P)`. The scalar statement is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.Elliptic.Basic")}`TauCeti.IsClassicalElliptic.inv_classicalPrincipalSymbol_mem_homogeneousCotangentSymbols`.
 
-**Parametrices.** On a σ-compact manifold every smooth homogeneous `Hom(F, E)`-valued symbol is a
-principal symbol (`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`), so there is an
-operator `Q₀` of order `-m` with principal symbol `σ_m(P)⁻¹`
-(`TauCeti.IsSectionClassicalElliptic.exists_sectionClassicalPrincipalSymbol_comp_eq_id`). The
-principal symbols of `P Q₀` and `Q₀ P` are those of the identities, so `P Q₀ = 1 - R` and
-`Q₀ P = 1 - L` with `R` and `L` of order `-1`. On a σ-compact manifold, the Neumann series on a
-bundle (`exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators`) inverts
-`1 - R` and `1 - L` modulo operators of every order `-N`, by operators `S` and `S'`. Then
-`Q = Q₀ S` is a right parametrix and `Q' = S' Q₀` a left parametrix, and they agree modulo order
-`-∞`, since `Q' - Q = Q' (1 - P Q) + (Q' P - 1) Q`. So `Q` is a two-sided parametrix:
-`P Q - 1` and `Q P - 1` have every order `-N`
-(`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`).
+*Parametrices.* On a σ-compact manifold every smooth homogeneous $`\operatorname{Hom}(F, E)`-valued
+symbol is a principal symbol ({name}`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`),
+so there is an operator $`Q_0` of order $`-m` with principal symbol $`\sigma_m(P)^{-1}`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_sectionClassicalPrincipalSymbol_comp_eq_id`).
+The principal symbols of $`P Q_0` and $`Q_0 P` are those of the identities, so $`P Q_0 = 1 - R` and
+$`Q_0 P = 1 - L` with $`R` and $`L` of order $`-1`. On a σ-compact manifold, the Neumann series on a
+bundle
+({name (full := TauCeti.exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators)}`exists_forall_one_sub_mul_sub_one_mem_sectionClassicalPseudodifferentialOperators`)
+inverts $`1 - R` and $`1 - L` modulo operators of every order $`-N`, by operators $`S` and $`S'`.
+Then $`Q = Q_0 S` is a right parametrix and $`Q' = S' Q_0` a left parametrix, and they agree modulo
+order $`-\infty`, since $`Q' - Q = Q' (1 - P Q) + (Q' P - 1) Q`. So $`Q` is a two-sided parametrix:
+$`P Q - 1` and $`Q P - 1` have every order $`-N`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators)}`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`).
 Conversely an operator with such a parametrix is elliptic
-(`TauCeti.IsSectionClassicalEllipticAt.of_comp_sub_id_mem`), so on a σ-compact manifold the
-elliptic operators between bundles are exactly those invertible modulo operators of order `-∞`
-(`TauCeti.isSectionClassicalElliptic_iff_exists_comp_sub_id_mem`).
+({name}`TauCeti.IsSectionClassicalEllipticAt.of_comp_sub_id_mem`), so on a σ-compact manifold the
+elliptic operators between bundles are exactly those invertible modulo operators of order $`-\infty`
+({forward}`TauCeti.isSectionClassicalElliptic_iff_exists_comp_sub_id_mem`).
 
-The algebraic half of the theory uses only that the operators of order `-∞`
-(`TauCeti.sectionSmoothingPseudodifferentialOperators`) form a two-sided ideal
-(`TauCeti.comp_mem_sectionSmoothingPseudodifferentialOperators_of_left`,
-`TauCeti.comp_mem_sectionSmoothingPseudodifferentialOperators_of_right`), and needs no compactness.
+The algebraic half of the theory uses only that the operators of order $`-\infty`
+({name}`TauCeti.sectionSmoothingPseudodifferentialOperators`) form a two-sided ideal
+({name}`TauCeti.comp_mem_sectionSmoothingPseudodifferentialOperators_of_left`,
+{name}`TauCeti.comp_mem_sectionSmoothingPseudodifferentialOperators_of_right`), and needs no
+compactness.
 
-**Left and right parametrices agree.** If `L` is a left parametrix and `R` a right parametrix of
-`P`, then `L - R` has order `-∞`
-(`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_sub_id`), because
+*Left and right parametrices agree.* If $`L` is a left parametrix and $`R` a right parametrix of
+$`P`, then $`L - R` has order $`-\infty`
+({forward}`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_sub_id`), because
 
-`L - R = (L ∘ P - 1) ∘ R - L ∘ (P ∘ R - 1)`.
+$`L - R = (L \circ P - 1) \circ R - L \circ (P \circ R - 1)`.
 
 Consequently each of them is a two-sided parametrix
-(`TauCeti.right_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators`,
-`TauCeti.comp_left_sub_id_mem_sectionSmoothingPseudodifferentialOperators`). So a parametrix of an
-elliptic operator between bundles may be built one side at a time, for instance from the left and
-right inverse-symbol recursions.
+({forward}`TauCeti.right_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators`,
+{forward}`TauCeti.comp_left_sub_id_mem_sectionSmoothingPseudodifferentialOperators`). So a
+parametrix of an elliptic operator between bundles may be built one side at a time, for instance
+from the left and right inverse-symbol recursions.
 
-**Uniqueness.** A two-sided parametrix is unique modulo operators of order `-∞`: given one
-parametrix `Q` of `P`, a classical pseudodifferential operator `Q'` is another exactly when
-`Q' - Q` has order `-∞`
-(`comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_sectionSmoothingPseudodifferentialOperators`).
-Dually, the parametrices of `P` only depend on `P` modulo operators of order `-∞`
-(`comp_sub_id_mem_and_comp_sub_id_mem_iff_of_sub_mem_sectionSmoothingPseudodifferentialOperators`).
+*Uniqueness.* A two-sided parametrix is unique modulo operators of order $`-\infty`: given one
+parametrix $`Q` of $`P`, a classical pseudodifferential operator $`Q'` is another exactly when
+$`Q' - Q` has order $`-\infty`
+({forward (full := TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_sectionSmoothingPseudodifferentialOperators)}`comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_sectionSmoothingPseudodifferentialOperators`).
+Dually, the parametrices of $`P` only depend on $`P` modulo operators of order $`-\infty`
+({forward (full := TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_of_sub_mem_sectionSmoothingPseudodifferentialOperators)}`comp_sub_id_mem_and_comp_sub_id_mem_iff_of_sub_mem_sectionSmoothingPseudodifferentialOperators`).
 
 ## Main results
 
-* `TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_sub_id`: a left and a right
-  parametrix of the same operator differ by an operator of order `-∞`.
-* `TauCeti.right_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators`,
-  `TauCeti.comp_left_sub_id_mem_sectionSmoothingPseudodifferentialOperators`: if an operator has
-  both a left and a right parametrix, each of them is a two-sided parametrix.
-* `comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_sectionSmoothingPseudodifferentialOperators`:
-  two-sided parametrices are unique modulo operators of order `-∞`.
-* `comp_sub_id_mem_and_comp_sub_id_mem_iff_of_sub_mem_sectionSmoothingPseudodifferentialOperators`:
-  operators which agree modulo order `-∞` have the same two-sided parametrices.
-* `TauCeti.IsSectionClassicalElliptic.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`:
+* {forward}`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_sub_id`: a left and
+  a right parametrix of the same operator differ by an operator of order $`-\infty`.
+* {forward}`TauCeti.right_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators`,
+  {forward}`TauCeti.comp_left_sub_id_mem_sectionSmoothingPseudodifferentialOperators`: if an
+  operator has both a left and a right parametrix, each of them is a two-sided parametrix.
+* {forward (full := TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_sectionSmoothingPseudodifferentialOperators)}`comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_sectionSmoothingPseudodifferentialOperators`:
+  two-sided parametrices are unique modulo operators of order $`-\infty`.
+* {forward (full := TauCeti.comp_sub_id_mem_and_comp_sub_id_mem_iff_of_sub_mem_sectionSmoothingPseudodifferentialOperators)}`comp_sub_id_mem_and_comp_sub_id_mem_iff_of_sub_mem_sectionSmoothingPseudodifferentialOperators`:
+  operators which agree modulo order $`-\infty` have the same two-sided parametrices.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id`:
   the inverse principal symbol of an elliptic operator between bundles is a smooth positively
-  homogeneous `Hom(F, E)`-valued symbol of degree `-m`.
-* `TauCeti.IsSectionClassicalElliptic.exists_sectionClassicalPrincipalSymbol_comp_eq_id`: on a
-  σ-compact manifold, it is the principal symbol of an operator of order `-m`.
-* `IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`:
-  on a σ-compact manifold, an elliptic operator between bundles has a two-sided parametrix of
-  order `-m` modulo operators of every order `-N`;
-  `IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators`
-  restates this modulo operators of order `-∞`.
-* `TauCeti.isSectionClassicalElliptic_iff_exists_comp_sub_id_mem`: on a σ-compact manifold,
-  ellipticity is invertibility modulo operators of order `-∞`.
+  homogeneous $`\operatorname{Hom}(F, E)`-valued symbol of degree $`-m`.
+* {forward}`TauCeti.IsSectionClassicalElliptic.exists_sectionClassicalPrincipalSymbol_comp_eq_id`:
+  on a σ-compact manifold, it is the principal symbol of an operator of order $`-m`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators)}`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators`:
+  on a σ-compact manifold, an elliptic operator between bundles has a two-sided parametrix of order
+  $`-m` modulo operators of every order $`-N`;
+  {forward (full := TauCeti.IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators)}`IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators`
+  restates this modulo operators of order $`-\infty`.
+* {forward}`TauCeti.isSectionClassicalElliptic_iff_exists_comp_sub_id_mem`: on a σ-compact manifold,
+  ellipticity is invertibility modulo operators of order $`-\infty`.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (parametrices
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (parametrices
   of elliptic operators, and operators between vector bundles after Definition 18.1.20).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §4,
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §4,
   (4.1)–(4.6), and §8.
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3.
 -/
 
 public section
@@ -142,10 +150,11 @@ variable {m' m'' : ℝ} (hL : L ∈ sectionClassicalPseudodifferentialOperators 
 
 include hL hR hLP hPR
 
-/-- **Left and right parametrices agree modulo order `-∞`.** If `L, R : Γ(F) → Γ(E)` are classical
-pseudodifferential operators between bundles of finite rank such that `L ∘ P - 1` and `P ∘ R - 1`
-have order `-∞`, then `L - R` has order `-∞`, since `L - R = (L ∘ P - 1) ∘ R - L ∘ (P ∘ R - 1)`.
-No hypothesis on `P` is needed. -/
+/-- *Left and right parametrices agree modulo order $`-\infty`.* If
+$`L, R : \Gamma(F) \to \Gamma(E)` are classical pseudodifferential operators between bundles of
+finite rank such that $`L \circ P - 1` and $`P \circ R - 1` have order $`-\infty`, then $`L - R` has
+order $`-\infty`, since $`L - R = (L \circ P - 1) \circ R - L \circ (P \circ R - 1)`. No hypothesis
+on {lean}`P` is needed. -/
 theorem sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_sub_id :
     L - R ∈ sectionSmoothingPseudodifferentialOperators := by
   have h : L - R = (L ∘ₗ P - LinearMap.id) ∘ₗ R - L ∘ₗ (P ∘ₗ R - LinearMap.id) := by
@@ -155,9 +164,9 @@ theorem sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_sub_id :
   exact sub_mem (comp_mem_sectionSmoothingPseudodifferentialOperators_of_left hLP hR)
     (comp_mem_sectionSmoothingPseudodifferentialOperators_of_right hL hPR)
 
-/-- **A right parametrix is a left parametrix.** If a classical pseudodifferential operator `P`
-between bundles of finite rank has a left parametrix `L` and a right parametrix `R`, then
-`R ∘ P - 1` has order `-∞`. -/
+/-- *A right parametrix is a left parametrix.* If a classical pseudodifferential operator {lean}`P`
+between bundles of finite rank has a left parametrix {lean}`L` and a right parametrix {lean}`R`,
+then $`R \circ P - 1` has order $`-\infty`. -/
 theorem right_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     R ∘ₗ P - LinearMap.id ∈ sectionSmoothingPseudodifferentialOperators := by
@@ -168,9 +177,9 @@ theorem right_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators
   exact sub_mem hLP (comp_mem_sectionSmoothingPseudodifferentialOperators_of_left
     (sub_mem_sectionSmoothingPseudodifferentialOperators_of_comp_sub_id hL hR hLP hPR) hP)
 
-/-- **A left parametrix is a right parametrix.** If a classical pseudodifferential operator `P`
-between bundles of finite rank has a left parametrix `L` and a right parametrix `R`, then
-`P ∘ L - 1` has order `-∞`. -/
+/-- *A left parametrix is a right parametrix.* If a classical pseudodifferential operator {lean}`P`
+between bundles of finite rank has a left parametrix {lean}`L` and a right parametrix {lean}`R`,
+then $`P \circ L - 1` has order $`-\infty`. -/
 theorem comp_left_sub_id_mem_sectionSmoothingPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     P ∘ₗ L - LinearMap.id ∈ sectionSmoothingPseudodifferentialOperators := by
@@ -185,10 +194,10 @@ end LeftRight
 
 /-! ### Uniqueness of parametrices -/
 
-/-- **Parametrices are unique modulo operators of order `-∞`.** Let `Q` be a two-sided parametrix
-of a classical pseudodifferential operator `P` between bundles of finite rank, modulo operators of
-order `-∞`. A classical pseudodifferential operator `Q'` is also a two-sided parametrix of `P`
-exactly when `Q' - Q` has order `-∞`. -/
+/-- *Parametrices are unique modulo operators of order $`-\infty`.* Let {lean}`Q` be a two-sided
+parametrix of a classical pseudodifferential operator {lean}`P` between bundles of finite rank,
+modulo operators of order $`-\infty`. A classical pseudodifferential operator {lean}`Q'` is also a
+two-sided parametrix of {lean}`P` exactly when $`Q' - Q` has order $`-\infty`. -/
 theorem
     comp_sub_id_mem_and_comp_sub_id_mem_iff_sub_mem_sectionSmoothingPseudodifferentialOperators
     {m' m'' : ℝ}
@@ -211,9 +220,10 @@ theorem
       ext u : 1; simp]
     exact add_mem hQP (comp_mem_sectionSmoothingPseudodifferentialOperators_of_left h hP)
 
-/-- **Parametrices only see an operator modulo order `-∞`.** If `P, P' : Γ(E) → Γ(F)` differ by an
-operator of order `-∞`, between bundles of finite rank, then a classical pseudodifferential operator
-`Q` is a two-sided parametrix of `P'` exactly when it is one of `P`. -/
+/-- *Parametrices only see an operator modulo order $`-\infty`.* If
+$`P, P' : \Gamma(E) \to \Gamma(F)` differ by an operator of order $`-\infty`, between bundles of
+finite rank, then a classical pseudodifferential operator {lean}`Q` is a two-sided parametrix of
+{lean}`P'` exactly when it is one of {lean}`P`. -/
 theorem
     comp_sub_id_mem_and_comp_sub_id_mem_iff_of_sub_mem_sectionSmoothingPseudodifferentialOperators
     {m' : ℝ}
@@ -237,11 +247,12 @@ theorem
 
 /-! ### The inverse principal symbol -/
 
-/-- **The inverse principal symbol.** If `P : Γ(E) → Γ(F)` is elliptic of order `m`, the fibrewise
-inverses `σ_m(P)(x, ξ)⁻¹ : F_x → E_x` at nonzero covectors form a smooth positively homogeneous
-`Hom(F, E)`-valued symbol of degree `-m`: there is `s` in
-`TauCeti.sectionHomogeneousCotangentSymbols n W F V E (-m)` with `s(x, ξ) ∘ σ_m(P)(x, ξ) = 1` and
-`σ_m(P)(x, ξ) ∘ s(x, ξ) = 1` for every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *The inverse principal symbol.* If $`P : \Gamma(E) \to \Gamma(F)` is elliptic of order
+{lean}`m`, the fibrewise inverses $`\sigma_m(P)(x, \xi)^{-1} : F_x \to E_x` at nonzero covectors
+form a smooth positively homogeneous $`\operatorname{Hom}(F, E)`-valued symbol of degree $`-m`:
+there is $`s` in {lean}`TauCeti.sectionHomogeneousCotangentSymbols n W F V E (-m)` with
+$`s(x, \xi) \circ \sigma_m(P)(x, \xi) = 1` and $`\sigma_m(P)(x, \xi) \circ s(x, \xi) = 1` for every
+nonzero covector $`\xi \in T^*_x M`. -/
 theorem IsSectionClassicalElliptic.exists_mem_sectionHomogeneousCotangentSymbols_comp_eq_id
     (hPe : IsSectionClassicalElliptic m P) :
     ∃ s ∈ sectionHomogeneousCotangentSymbols n W F V E (-m), ∀ x ξ, ξ ≠ 0 →
@@ -251,10 +262,12 @@ theorem IsSectionClassicalElliptic.exists_mem_sectionHomogeneousCotangentSymbols
     sectionClassicalPrincipalSymbol_mem_sectionHomogeneousCotangentSymbols fun x ξ hξ ↦
       isSectionClassicalEllipticAt_iff.1 (isSectionClassicalElliptic_iff.1 hPe x) ξ hξ
 
-/-- **Quantizing the inverse principal symbol.** On a σ-compact manifold, an elliptic operator
-`P : Γ(E) → Γ(F)` of order `m` has an operator `Q : Γ(F) → Γ(E)` of order `-m` whose principal
-symbol is the fibrewise inverse of that of `P`: `σ_{-m}(Q)(x, ξ) ∘ σ_m(P)(x, ξ) = 1` and
-`σ_m(P)(x, ξ) ∘ σ_{-m}(Q)(x, ξ) = 1` at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- *Quantizing the inverse principal symbol.* On a σ-compact manifold, an elliptic operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` has an operator $`Q : \Gamma(F) \to \Gamma(E)` of
+order $`-m` whose principal symbol is the fibrewise inverse of that of {lean}`P`:
+$`\sigma_{-m}(Q)(x, \xi) \circ \sigma_m(P)(x, \xi) = 1` and
+$`\sigma_m(P)(x, \xi) \circ \sigma_{-m}(Q)(x, \xi) = 1` at every nonzero covector
+$`\xi \in T^*_x M`. -/
 theorem IsSectionClassicalElliptic.exists_sectionClassicalPrincipalSymbol_comp_eq_id
     [SigmaCompactSpace M] (hPe : IsSectionClassicalElliptic m P) :
     ∃ Q ∈ sectionClassicalPseudodifferentialOperators (V := W) (E := F) (W := V) (F := E) (-m),
@@ -272,9 +285,9 @@ theorem IsSectionClassicalElliptic.exists_sectionClassicalPrincipalSymbol_comp_e
 
 /-! ### Parametrices -/
 
-/-- **Inverting the principal symbol.** On a σ-compact manifold, an elliptic operator `P` of order
-`m` between bundles has an inverse modulo operators of order `-1`: an operator `Q` of order `-m`
-whose principal symbol is the inverse of that of `P`. -/
+/-- *Inverting the principal symbol.* On a σ-compact manifold, an elliptic operator {lean}`P` of
+order {lean}`m` between bundles has an inverse modulo operators of order $`-1`: an operator $`Q` of
+order $`-m` whose principal symbol is the inverse of that of {lean}`P`. -/
 private theorem IsSectionClassicalElliptic.exists_comp_sub_id_mem_neg_one [SigmaCompactSpace M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : IsSectionClassicalElliptic m P) :
@@ -304,11 +317,12 @@ private theorem IsSectionClassicalElliptic.exists_comp_sub_id_mem_neg_one [Sigma
       rw [neg_add_cancel] at h
       rw [h, (hσ x ξ hξ).1, sectionClassicalPrincipalSymbol_id x hξ]
 
-/-- **Parametrices of elliptic operators between bundles.** On a σ-compact manifold, for instance a
-compact one, let `P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order
-`m` between bundles with finite-dimensional fibres. Then there is a classical pseudodifferential
-operator `Q : Γ(F) → Γ(E)` of order `-m`, in particular properly supported, that inverts `P` on
-both sides modulo operators of order `-∞`: `P ∘ Q - 1` and `Q ∘ P - 1` have every order `-N`. -/
+/-- *Parametrices of elliptic operators between bundles.* On a σ-compact manifold, for instance a
+compact one, let $`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator
+of order {lean}`m` between bundles with finite-dimensional fibres. Then there is a classical
+pseudodifferential operator $`Q : \Gamma(F) \to \Gamma(E)` of order $`-m`, in particular properly
+supported, that inverts {lean}`P` on both sides modulo operators of order $`-\infty`:
+$`P \circ Q - 1` and $`Q \circ P - 1` have every order $`-N`. -/
 theorem
     IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionClassicalPseudodifferentialOperators
     [SigmaCompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -357,10 +371,10 @@ theorem
     simp]
   exact sub_mem (hQ'P N) (hdiff N)
 
-/-- **Parametrices of elliptic operators between bundles, modulo smoothing operators.** On a
-σ-compact manifold, an elliptic classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order
-`m` has a classical pseudodifferential parametrix `Q : Γ(F) → Γ(E)` of order `-m` with
-`P ∘ Q - 1` and `Q ∘ P - 1` of order `-∞`. -/
+/-- *Parametrices of elliptic operators between bundles, modulo smoothing operators.* On a σ-compact
+manifold, an elliptic classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order
+{lean}`m` has a classical pseudodifferential parametrix $`Q : \Gamma(F) \to \Gamma(E)` of order
+$`-m` with $`P \circ Q - 1` and $`Q \circ P - 1` of order $`-\infty`. -/
 theorem
     IsSectionClassicalElliptic.exists_comp_sub_id_mem_sectionSmoothingPseudodifferentialOperators
     [SigmaCompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
@@ -374,10 +388,11 @@ theorem
     (mem_sectionSmoothingPseudodifferentialOperators_iff_forall_mem 0).2 fun N ↦ by
       simpa using (hQN N).2⟩
 
-/-- **Ellipticity is invertibility modulo order `-∞`.** On a σ-compact manifold, a classical
-pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` between bundles with
-finite-dimensional fibres is elliptic exactly when it has a two-sided parametrix of order `-m`: an
-operator `Q : Γ(F) → Γ(E)` of order `-m` with `P ∘ Q - 1` and `Q ∘ P - 1` of every order `-N`. -/
+/-- *Ellipticity is invertibility modulo order $`-\infty`.* On a σ-compact manifold, a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` between bundles with
+finite-dimensional fibres is elliptic exactly when it has a two-sided parametrix of order $`-m`: an
+operator $`Q : \Gamma(F) \to \Gamma(E)` of order $`-m` with $`P \circ Q - 1` and $`Q \circ P - 1` of
+every order $`-N`. -/
 theorem isSectionClassicalElliptic_iff_exists_comp_sub_id_mem
     [SigmaCompactSpace M] (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     IsSectionClassicalElliptic m P ↔

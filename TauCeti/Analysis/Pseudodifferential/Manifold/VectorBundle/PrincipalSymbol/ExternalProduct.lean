@@ -11,145 +11,162 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Symbol.D
 import TauCeti.Algebra.Order.Ring.WeightedSquares
 import TauCeti.Analysis.InnerProductSpace.ExternalProductBlock.LinearMap
 import TauCeti.LinearAlgebra.Isomorphisms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cut-off external product of bundle-valued symbols
 
-Let `M₁` and `M₂` be manifolds modelled on `ℝⁿ¹` and `ℝⁿ²`, charted on `ℝⁿ¹⁺ⁿ²` by products of
-charts (`TauCeti.prodEuclideanChartedSpace`), let `E₀`, `E₁` be complex vector bundles over `M₁`
-and `F₀`, `F₁` complex vector bundles over `M₂`, all with finite-dimensional model fibres. A
-covector `ζ` of `M₁ × M₂` at `(x, y)` has the components `ξ` on `T_xM₁` and `η` on `T_yM₂`
-(`TauCeti.prodCotangentFst`, `TauCeti.prodCotangentSnd`).
+Let $`M_1` and $`M_2` be manifolds modelled on $`\mathbb{R}^{n1}` and $`\mathbb{R}^{n2}`, charted on
+$`\mathbb{R}^{n1+n2}` by products of charts ({name}`TauCeti.prodEuclideanChartedSpace`), let $`E_0`,
+$`E_1` be complex vector bundles over $`M_1` and $`F_0`, $`F_1` complex vector bundles over $`M_2`,
+all with finite-dimensional model fibres. A covector $`\zeta` of $`M_1 \times M_2` at $`(x, y)` has
+the components $`\xi` on $`T_x M_1` and $`\eta` on $`T_y M_2` ({name}`TauCeti.prodCotangentFst`,
+{name}`TauCeti.prodCotangentSnd`).
 
-For families of linear maps `a(x, ξ) : E₀ → E₁` and `a'(x, ξ) : E₁ → E₀` on the cotangent bundle
-of `M₁` and `b(y, η) : F₀ → F₁` and `b'(y, η) : F₁ → F₀` on that of `M₂`, for instance the
-principal symbols `σ_P`, `σ_P*` of an operator `P : Γ(E₀) → Γ(E₁)` and its adjoint and `σ_Q`,
-`σ_Q*` of `Q : Γ(F₀) → Γ(F₁)`, the **cut-off external product**
-(`TauCeti.sectionExternalProductCotangentSymbol`) is the block
+For families of linear maps $`a(x, \xi) : E_0 \to E_1` and $`a'(x, \xi) : E_1 \to E_0` on the
+cotangent bundle of $`M_1` and $`b(y, \eta) : F_0 \to F_1` and $`b'(y, \eta) : F_1 \to F_0` on that
+of $`M_2`, for instance the principal symbols $`\sigma_P`, $`\sigma_P^*` of an operator
+$`P : \Gamma(E_0) \to \Gamma(E_1)` and its adjoint and $`\sigma_Q`, $`\sigma_Q^*` of
+$`Q : \Gamma(F_0) \to \Gamma(F_1)`, the *cut-off external product*
+({forward}`TauCeti.sectionExternalProductCotangentSymbol`) is the block
 
-`A_χ = [[a ⊗ 1, -(1 ⊗ b')], [1 ⊗ b, a' ⊗ 1]] : E₀ ⊠ F₀ ⊕ E₁ ⊠ F₁ → E₁ ⊠ F₀ ⊕ E₀ ⊠ F₁`
+$`A_{\chi} = [[a \otimes 1, -(1 \otimes b')], [1 \otimes b, a' \otimes 1]] : E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1 \to E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1`
 
-over `M₁ × M₂`, in which the entries lifted from `M₁` carry the conic cutoff
-`χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η)))` and those lifted from `M₂` the cutoff
-`χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η)))`: its entries are the cut-off lifts
-`TauCeti.sectionConicCutoffFstCotangentSymbol` and `TauCeti.sectionConicCutoffSndCotangentSymbol`.
-Here `q₁` and `q₂` are smooth positively homogeneous functions of a common degree `k > 0`, positive
-at nonzero covectors, such as the squared lengths `|ξ|²` and `|η|²` of covectors for Riemannian
-metrics. For those, and for `a' = a†` and `b' = b†` (fibrewise adjoints for Hermitian metrics),
-`A_χ` is the bundle form of the Euclidean cut-off external product
-`TauCeti.HomogeneousSymbol.externalProduct`, and the uncut block is Atiyah and Singer's
-representative of the external product of the symbols of `P` and `Q`.
+over $`M_1 \times M_2`, in which the entries lifted from $`M_1` carry the conic cutoff
+$`\chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta)))` and those lifted from $`M_2` the cutoff
+$`\chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta)))`: its entries are the cut-off lifts
+{name}`TauCeti.sectionConicCutoffFstCotangentSymbol` and
+{name}`TauCeti.sectionConicCutoffSndCotangentSymbol`. Here $`q_1` and $`q_2` are smooth positively
+homogeneous functions of a common degree $`k > 0`, positive at nonzero covectors, such as the
+squared lengths $`|\xi|^2` and $`|\eta|^2` of covectors for Riemannian metrics. For those, and for
+$`a' = a^\dagger` and $`b' = b^\dagger` (fibrewise adjoints for Hermitian metrics), $`A_{\chi}` is
+the bundle form of the Euclidean cut-off external product
+{name}`TauCeti.HomogeneousSymbol.externalProduct`, and the uncut block is Atiyah and Singer's
+representative of the external product of the symbols of $`P` and $`Q`.
 
-* **Symbols.** If `a`, `a'`, `b` and `b'` are smooth homogeneous symbols of degree `m`, then so is
-  `A_χ`, between the direct sums of external tensor products over `M₁ × M₂`
-  (`TauCeti.sectionExternalProductCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`).
-* **Normalized factors.** Suppose `a' a = a a' = q₁` and `b' b = b b' = q₂` at nonzero covectors,
-  as for the normalizations `σ† σ = σ σ† = |ξ| ^ 2` of elliptic symbols of order `1`
-  (`TauCeti.adjoint_smul_sectionSymbolPolarFactor_comp_smul_sectionSymbolPolarFactor`). The block
-  `A_χ(a', a, -b, -b')`, which for `a' = a†` and `b' = b†` is the fibrewise adjoint of `A_χ` for
-  the tensor product Hermitian metrics, as in `ContinuousLinearMap.adjoint_externalProductBlock`,
-  is an inverse of `A_χ` up to the scalar
-  `χ(q₁ / d)² q₁ + χ(q₂ / d)² q₂`, `d = q₁ + q₂`
-  (`TauCeti.sectionExternalProductCotangentSymbol_comp_sectionExternalProductCotangentSymbol`).
-  The cross terms cancel because `a ⊗ 1` and `1 ⊗ b` commute. At a nonzero covector one of the
-  two cutoffs is `1` (`TauCeti.ConicCutoff.apply_div_add_eq_one_or`), so the scalar is positive
-  and `A_χ` is bijective (`TauCeti.bijective_sectionExternalProductCotangentSymbol`).
-* **Changing the cutoff and the normalization.** Let the factors be normalized by functions `s₁`,
-  `s₂`, positive at nonzero covectors, which need not be the functions `q₁`, `q₂` in the ratios:
-  `a' a = a a' = s₁` and `b' b = b b' = s₂`. For another cutoff `χ'` and other functions `q₁'`,
-  `q₂'`, the segment `S = (1 - τ) A_χ + τ A_χ'` between the cut-off external products of the same
-  factors is inverted by the same segment `S'` for `(a', a, -b, -b')` up to a scalar:
-  `S' S = c₁² s₁ + c₂² s₂`, `cᵢ = (1 - τ) χ(qᵢ / d) + τ χ'(qᵢ' / d')`
-  (`TauCeti.smul_add_smul_comp_smul_add_smul_sectionExternalProductCotangentSymbol`). More
-  generally, let `c = r₁ a`, `c' = r₁ a'`, `d = r₂ b` and `d' = r₂ b'` at nonzero covectors, for
-  functions `r₁`, `r₂` positive there, as for the normalizations of the same two symbols for other
-  Riemannian metrics on `M₁`, `M₂` (other covector lengths), with the bundle metrics fixed. For
-  every other conic cutoff `χ'` and every other pair `q₁'`, `q₂'` to read it with, each point
-  `(1 - τ) A_χ(a, a', b, b') + τ A_χ'(c, c', d, d')`, `τ ∈ [0, 1]`, of the segment between the two
-  cut-off external products is bijective at nonzero covectors
-  (`TauCeti.bijective_smul_add_smul_sectionExternalProductCotangentSymbol`). Its entries are
-  `C₁ a ⊗ 1`, `C₂ 1 ⊗ b'`, `C₂ 1 ⊗ b` and `C₁ a' ⊗ 1` with nonnegative scalars `C₁`, `C₂`, so the
-  same cancellation inverts it up to `C₁² s₁ + C₂² s₂`. At each end one cutoff is `1`, so one
-  `Cᵢ` is positive, and this scalar is positive (`TauCeti.sq_mul_add_sq_mul_pos`). Since the
-  index of an elliptic operator only depends on its principal symbol up to such segments
-  (`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`), on compact `M₁`, `M₂`
-  quantizations of `A_χ` for different cutoffs and normalizations have the same index
-  (`TauCeti.index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol`).
-* **Hermitian bundles.** For Hermitian `E₀`, `E₁`, `F₀`, `F₁` and the fibrewise adjoints
-  `a' = a†`, `b' = b†` (`TauCeti.sectionSymbolAdjoint`), no normalization is needed. `A_χ` is a
-  smooth homogeneous symbol as soon as `a` and `b` are and the Hermitian metrics are smooth
-  (`TauCeti.sectionExternalProductCotangentSymbol_adjoint_mem_sectionHomogeneousCotangentSymbols`).
-  If `a` and `b` are bijective at nonzero covectors, so is `A_χ`
-  (`TauCeti.bijective_sectionExternalProductCotangentSymbol_adjoint`): at a nonzero covector one
-  of the two ratios is at least `1/2`, say the first, so `c₁ = 1` and `ξ ≠ 0`, and `A_χ` is the
-  external product block of the invertible `a(x, ξ)` and of `c₂ b(y, η)`
-  (`TauCeti.sectionExternalProductCotangentSymbol_adjoint_of_le`, and
-  `TauCeti.sectionExternalProductCotangentSymbol_adjoint_of_ge` on the other cone), which in
-  finite dimensions is invertible
-  (`LinearMap.bijective_prod_coprod_rTensor_lTensor_of_left`).
-* **Affine in the cutoff.** For the convex combination `χ_s = (1 - s) χ₀ + s χ₁` of two conic
-  cutoffs (`TauCeti.ConicCutoff.lineMap`), `A_{χ_s} = (1 - s) A_{χ₀} + s A_{χ₁}`
-  (`TauCeti.sectionExternalProductCotangentSymbol_conicCutoffLineMap`).
-* **Invariance.** Let `h₁`, `h₂` be diffeomorphisms of `M₁`, `M₂`, read on each of the four
-  bundles through fibre maps over `h₁⁻¹`, respectively `h₂⁻¹`, and its inverse direction, which
-  compose to the identity. If `q₁`, `q₂` and the four entries are invariant, then so is `A_χ`
-  under `h = (h₁, h₂)`, with the fibre maps `A₁ ⊗ C₀ ⊕ A₀ ⊗ C₁` and `B₀ ⊗ D₀ ⊕ B₁ ⊗ D₁` on the
-  direct sums
-  (`TauCeti.prodMap_sectionExternalProductCotangentSymbol_prodMap_prodCongrProdEuclidean`). For
-  Hermitian bundles and fibre maps adjoint to each other, as for unitary actions, the invariance
-  of `a` and `b` suffices, since the fibrewise adjoints of invariant symbols are invariant
-  (`TauCeti.prodMap_sectionExternalProductCotangentSymbol_adjoint_prodMap_prodCongrProdEuclidean`).
+* *Symbols.* If $`a`, $`a'`, $`b` and $`b'` are smooth homogeneous symbols of degree $`m`, then so
+  is $`A_{\chi}`, between the direct sums of external tensor products over $`M_1 \times M_2`
+  ({forward}`TauCeti.sectionExternalProductCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`).
+* *Normalized factors.* Suppose $`a' a = a a' = q_1` and $`b' b = b b' = q_2` at nonzero covectors,
+  as for the normalizations $`\sigma^\dagger \sigma = \sigma \sigma^\dagger = |\xi|^2` of elliptic
+  symbols of order $`1`
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PolarDecomposition")}`TauCeti.adjoint_smul_sectionSymbolPolarFactor_comp_smul_sectionSymbolPolarFactor`).
+  The block $`A_{\chi}(a', a, -b, -b')`, which for $`a' = a^\dagger` and $`b' = b^\dagger` is the
+  fibrewise adjoint of $`A_{\chi}` for the tensor product Hermitian metrics, as in
+  {name}`ContinuousLinearMap.adjoint_externalProductBlock`, is an inverse of $`A_{\chi}` up to the
+  scalar $`\chi(q_1 / d)^2 q_1 + \chi(q_2 / d)^2 q_2`, $`d = q_1 + q_2`
+  ({forward}`TauCeti.sectionExternalProductCotangentSymbol_comp_sectionExternalProductCotangentSymbol`).
+  The cross terms cancel because $`a \otimes 1` and $`1 \otimes b` commute. At a nonzero covector
+  one of the two cutoffs is $`1` ({name}`TauCeti.ConicCutoff.apply_div_add_eq_one_or`), so the
+  scalar is positive and $`A_{\chi}` is bijective
+  ({forward}`TauCeti.bijective_sectionExternalProductCotangentSymbol`).
+* *Changing the cutoff and the normalization.* Let the factors be normalized by functions $`s_1`,
+  $`s_2`, positive at nonzero covectors, which need not be the functions $`q_1`, $`q_2` in the
+  ratios: $`a' a = a a' = s_1` and $`b' b = b b' = s_2`. For another cutoff $`\chi'` and other
+  functions $`q_1'`, $`q_2'`, the segment $`S = (1 - \tau) A_{\chi} + \tau A_{\chi}'` between the
+  cut-off external products of the same factors is inverted by the same segment $`S'` for
+  $`(a', a, -b, -b')` up to a scalar: $`S' S = c_1^2 s_1 + c_2^2 s_2`,
+  $`c_i = (1 - \tau) \chi(q_i / d) + \tau \chi'(q_i' / d')`
+  ({forward}`TauCeti.smul_add_smul_comp_smul_add_smul_sectionExternalProductCotangentSymbol`). More
+  generally, let $`c = r_1 a`, $`c' = r_1 a'`, $`d = r_2 b` and $`d' = r_2 b'` at nonzero covectors,
+  for functions $`r_1`, $`r_2` positive there, as for the normalizations of the same two symbols for
+  other Riemannian metrics on $`M_1`, $`M_2` (other covector lengths), with the bundle metrics
+  fixed. For every other conic cutoff $`\chi'` and every other pair $`q_1'`, $`q_2'` to read it
+  with, each point $`(1 - \tau) A_{\chi}(a, a', b, b') + \tau A_{\chi}'(c, c', d, d')`,
+  $`\tau \in [0, 1]`, of the segment between the two cut-off external products is bijective at
+  nonzero covectors
+  ({forward}`TauCeti.bijective_smul_add_smul_sectionExternalProductCotangentSymbol`). Its entries
+  are $`C_1 a \otimes 1`, $`C_2 1 \otimes b'`, $`C_2 1 \otimes b` and $`C_1 a' \otimes 1` with
+  nonnegative scalars $`C_1`, $`C_2`, so the same cancellation inverts it up to
+  $`C_1^2 s_1 + C_2^2 s_2`. At each end one cutoff is $`1`, so one $`C_i` is positive, and this
+  scalar is positive ({name}`TauCeti.sq_mul_add_sq_mul_pos`). Since the index of an elliptic
+  operator only depends on its principal symbol up to such segments
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index")}`TauCeti.index_sectionChartSobolevExtension_eq_of_segment`),
+  on compact $`M_1`, $`M_2` quantizations of $`A_{\chi}` for different cutoffs and normalizations
+  have the same index
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index.ExternalProduct")}`TauCeti.index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol`).
+* *Hermitian bundles.* For Hermitian $`E_0`, $`E_1`, $`F_0`, $`F_1` and the fibrewise adjoints
+  $`a' = a^\dagger`, $`b' = b^\dagger` ({name}`TauCeti.sectionSymbolAdjoint`), no normalization is
+  needed. $`A_{\chi}` is a smooth homogeneous symbol as soon as $`a` and $`b` are and the Hermitian
+  metrics are smooth
+  ({forward}`TauCeti.sectionExternalProductCotangentSymbol_adjoint_mem_sectionHomogeneousCotangentSymbols`).
+  If $`a` and $`b` are bijective at nonzero covectors, so is $`A_{\chi}`
+  ({forward}`TauCeti.bijective_sectionExternalProductCotangentSymbol_adjoint`): at a nonzero
+  covector one of the two ratios is at least $`1/2`, say the first, so $`c_1 = 1` and $`\xi \ne 0`,
+  and $`A_{\chi}` is the external product block of the invertible $`a(x, \xi)` and of
+  $`c_2 b(y, \eta)` ({forward}`TauCeti.sectionExternalProductCotangentSymbol_adjoint_of_le`, and
+  {forward}`TauCeti.sectionExternalProductCotangentSymbol_adjoint_of_ge` on the other cone), which
+  in finite dimensions is invertible
+  ({name}`LinearMap.bijective_prod_coprod_rTensor_lTensor_of_left`).
+* *Affine in the cutoff.* For the convex combination $`\chi_s = (1 - s) \chi_0 + s \chi_1` of two
+  conic cutoffs ({name}`TauCeti.ConicCutoff.lineMap`),
+  $`A_{\chi_s} = (1 - s) A_{\chi_0} + s A_{\chi_1}`
+  ({forward}`TauCeti.sectionExternalProductCotangentSymbol_conicCutoffLineMap`).
+* *Invariance.* Let $`h_1`, $`h_2` be diffeomorphisms of $`M_1`, $`M_2`, read on each of the four
+  bundles through fibre maps over $`h_1^{-1}`, respectively $`h_2^{-1}`, and its inverse direction,
+  which compose to the identity. If $`q_1`, $`q_2` and the four entries are invariant, then so is
+  $`A_{\chi}` under $`h = (h_1, h_2)`, with the fibre maps $`A_1 \otimes C_0 \oplus A_0 \otimes C_1`
+  and $`B_0 \otimes D_0 \oplus B_1 \otimes D_1` on the direct sums
+  ({forward}`TauCeti.prodMap_sectionExternalProductCotangentSymbol_prodMap_prodCongrProdEuclidean`).
+  For Hermitian bundles and fibre maps adjoint to each other, as for unitary actions, the invariance
+  of $`a` and $`b` suffices, since the fibrewise adjoints of invariant symbols are invariant
+  ({forward}`TauCeti.prodMap_sectionExternalProductCotangentSymbol_adjoint_prodMap_prodCongrProdEuclidean`).
   For group actions this is the invariance of a principal symbol that Haar averaging needs to
   produce an equivariant operator
-  (`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`).
-* **Quantization.** On a compact product, `A_χ` is then the principal symbol of an elliptic
-  classical pseudodifferential operator of order `m` between the direct sums of external tensor
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Invariant")}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`).
+* *Quantization.* On a compact product, $`A_{\chi}` is then the principal symbol of an elliptic
+  classical pseudodifferential operator of order $`m` between the direct sums of external tensor
   products
-  (`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol`, and
-  for Hermitian bundles and bijective factors,
-  `TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol_adjoint`
+  ({forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol`,
+  and for Hermitian bundles and bijective factors,
+  {forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol_adjoint`
   ).
 
-Smooth sections over `M₁ × M₂` need the external tensor products as real smooth vector bundles.
-These structures are instance arguments here; for Hermitian bundles they come from restricting
-scalars (`ContMDiffVectorBundle.externalTensor_restrictScalars_prodEuclideanChartedSpace`).
+Smooth sections over $`M_1 \times M_2` need the external tensor products as real smooth vector
+bundles. These structures are instance arguments here; for Hermitian bundles they come from
+restricting scalars
+({name (scope := "TauCeti.Geometry.Manifold.VectorBundle.EuclideanProd")}`ContMDiffVectorBundle.externalTensor_restrictScalars_prodEuclideanChartedSpace`).
 
 ## Main definitions
 
-* `TauCeti.sectionExternalProductCotangentSymbol χ q₁ q₂ a a' b b'`: the cut-off external product
-  block `A_χ`.
+* {forward_lean (ns := TauCeti)}`sectionExternalProductCotangentSymbol χ q₁ q₂ a a' b b'`: the
+  cut-off external product block $`A_{\chi}`.
 
 ## Main results
 
-* `TauCeti.sectionExternalProductCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`: `A_χ` is
-  a smooth homogeneous symbol.
-* `TauCeti.sectionExternalProductCotangentSymbol_comp_sectionExternalProductCotangentSymbol`: for
-  normalized factors, `A_χ(a', a, -b, -b') A_χ(a, a', b, b')` is a scalar.
-* `TauCeti.bijective_sectionExternalProductCotangentSymbol`: for normalized factors, `A_χ` is
-  bijective at nonzero covectors.
-* `TauCeti.sectionExternalProductCotangentSymbol_conicCutoffLineMap`: `A_χ` is affine in `χ`.
-* `TauCeti.smul_add_smul_comp_smul_add_smul_sectionExternalProductCotangentSymbol`: the segment
-  between two cut-off external products of the same normalized factors is invertible up to a
+* {forward}`TauCeti.sectionExternalProductCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`:
+  $`A_{\chi}` is a smooth homogeneous symbol.
+* {forward}`TauCeti.sectionExternalProductCotangentSymbol_comp_sectionExternalProductCotangentSymbol`:
+  for normalized factors, $`A_{\chi}(a', a, -b, -b') A_{\chi}(a, a', b, b')` is a scalar.
+* {forward}`TauCeti.bijective_sectionExternalProductCotangentSymbol`: for normalized factors,
+  $`A_{\chi}` is bijective at nonzero covectors.
+* {forward}`TauCeti.sectionExternalProductCotangentSymbol_conicCutoffLineMap`: $`A_{\chi}` is affine
+  in $`\chi`.
+* {forward}`TauCeti.smul_add_smul_comp_smul_add_smul_sectionExternalProductCotangentSymbol`: the
+  segment between two cut-off external products of the same normalized factors is invertible up to a
   scalar.
-* `TauCeti.bijective_smul_add_smul_sectionExternalProductCotangentSymbol`: the segment from `A_χ`
-  to a cut-off external product with another cutoff and rescaled factors consists of symbols
-  bijective at nonzero covectors.
-* `TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol`: on a
-  compact product, `A_χ` is the principal symbol of an elliptic operator.
-* `TauCeti.prodMap_sectionExternalProductCotangentSymbol_prodMap_prodCongrProdEuclidean`: `A_χ` of
-  invariant entries is invariant under products of diffeomorphisms.
-* `TauCeti.bijective_sectionExternalProductCotangentSymbol_adjoint`: for Hermitian
-  bundles, `A_χ(a, a†, b, b†)` is bijective at nonzero covectors when `a` and `b` are.
-* `TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol_adjoint`:
-  on a compact product, `A_χ(a, a†, b, b†)` for elliptic `a`, `b` is the principal symbol of an
-  elliptic operator.
-* `TauCeti.prodMap_sectionExternalProductCotangentSymbol_adjoint_prodMap_prodCongrProdEuclidean`:
-  for Hermitian bundles and fibre maps adjoint to each other, `A_χ(a, a†, b, b†)` is invariant
-  under products of diffeomorphisms when `a` and `b` are.
+* {forward}`TauCeti.bijective_smul_add_smul_sectionExternalProductCotangentSymbol`: the segment from
+  $`A_{\chi}` to a cut-off external product with another cutoff and rescaled factors consists of
+  symbols bijective at nonzero covectors.
+* {forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol`:
+  on a compact product, $`A_{\chi}` is the principal symbol of an elliptic operator.
+* {forward}`TauCeti.prodMap_sectionExternalProductCotangentSymbol_prodMap_prodCongrProdEuclidean`:
+  $`A_{\chi}` of invariant entries is invariant under products of diffeomorphisms.
+* {forward}`TauCeti.bijective_sectionExternalProductCotangentSymbol_adjoint`: for Hermitian bundles,
+  $`A_{\chi}(a, a^\dagger, b, b^\dagger)` is bijective at nonzero covectors when $`a` and $`b` are.
+* {forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol_adjoint`:
+  on a compact product, $`A_{\chi}(a, a^\dagger, b, b^\dagger)` for elliptic $`a`, $`b` is the
+  principal symbol of an elliptic operator.
+* {forward}`TauCeti.prodMap_sectionExternalProductCotangentSymbol_adjoint_prodMap_prodCongrProdEuclidean`:
+  for Hermitian bundles and fibre maps adjoint to each other,
+  $`A_{\chi}(a, a^\dagger, b, b^\dagger)` is invariant under products of diffeomorphisms when $`a`
+  and $`b` are.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §2, p. 490 (the external product of symbols) and §9, pp. 526–530 (the external product of
   elliptic operators).
 -/
@@ -185,8 +202,8 @@ variable {n₁ n₂ : ℕ} {M₁ M₂ : Type*} [TopologicalSpace M₁] [ChartedS
 variable (χ : ConicCutoff) (q₁ : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → ℝ)
   (q₂ : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → ℝ)
 
-/-- A normalization `g ∘ f = q` that holds wherever a weight `C` is nonzero gives
-`C g (f v) = C q v` for every `v`. -/
+/-- A normalization $`g \circ f = q` that holds wherever a weight {lean}`C` is nonzero gives
+$`C g(f(v)) = C q v` for every {lean}`v`. -/
 private theorem smul_apply_apply_eq_of_ne_zero {X Y : Type*} [AddCommGroup X] [Module ℂ X]
     [AddCommGroup Y] [Module ℂ Y] {f : X →ₗ[ℂ] Y} {g : Y →ₗ[ℂ] X} {C q : ℝ}
     (h : C ≠ 0 → g ∘ₗ f = (q : ℂ) • LinearMap.id) (v : X) :
@@ -195,8 +212,8 @@ private theorem smul_apply_apply_eq_of_ne_zero {X Y : Type*} [AddCommGroup X] [M
   · simp [hC]
   · rw [← LinearMap.comp_apply, h hC, LinearMap.smul_apply, LinearMap.id_apply, smul_smul]
 
-/-- A function on the fibres of a family that vanishes at `0` and is positive elsewhere, such as
-`q₁` or `q₂` on covectors, is nonnegative. -/
+/-- A function on the fibres of a family that vanishes at $`0` and is positive elsewhere, such as
+$`q_1` or $`q_2` on covectors, is nonnegative. -/
 private theorem nonneg_of_apply_zero_of_pos {X : Type*} {V : X → Type*} [∀ x, Zero (V x)]
     {q : (x : X) → V x → ℝ} (hq0 : ∀ x, q x 0 = 0) (hqpos : ∀ x ξ, ξ ≠ 0 → 0 < q x ξ) (x : X)
     (ξ : V x) : 0 ≤ q x ξ := by
@@ -204,14 +221,16 @@ private theorem nonneg_of_apply_zero_of_pos {X : Type*} {V : X → Type*} [∀ x
   · exact (hq0 x).ge
   · exact (hqpos x ξ hξ).le
 
-/-- The **cut-off external product** of `a : E₀ → E₁`, `a' : E₁ → E₀` on the cotangent bundle of
-`M₁` and `b : F₀ → F₁`, `b' : F₁ → F₀` on that of `M₂`: at a covector `ζ` of `M₁ × M₂` with
-components `ξ` and `η`, the block
+/-- The *cut-off external product* of $`a : E_0 \to E_1`, $`a' : E_1 \to E_0` on the cotangent
+bundle of {lean}`M₁` and $`b : F_0 \to F_1`, $`b' : F_1 \to F_0` on that of {lean}`M₂`: at a
+covector {lean}`ζ` of $`M_1 \times M_2` with components $`\xi` and $`\eta`, the block
 
-`[[c₁ a(x, ξ) ⊗ 1, -c₂ 1 ⊗ b'(y, η)], [c₂ 1 ⊗ b(y, η), c₁ a'(x, ξ) ⊗ 1]]`
+$`[[c_1 a(x, \xi) \otimes 1, -c_2 1 \otimes b'(y, \eta)], [c_2 1 \otimes b(y, \eta), c_1 a'(x, \xi) \otimes 1]]`
 
-from `(E₀ ⊠ F₀ ×ᵇ E₁ ⊠ F₁)_(x, y)` to `(E₁ ⊠ F₀ ×ᵇ E₀ ⊠ F₁)_(x, y)`, with the conic cutoffs
-`c₁ = χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η)))` and `c₂ = χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η)))`. -/
+from $`(E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1)_{(x, y)}` to
+$`(E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1)_{(x, y)}`, with the conic cutoffs
+$`c_1 = \chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta)))` and
+$`c_2 = \chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta)))`. -/
 def sectionExternalProductCotangentSymbol
     (a : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₀ x →ₗ[ℂ] E₁ x)
     (a' : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₁ x →ₗ[ℂ] E₀ x)
@@ -227,8 +246,9 @@ def sectionExternalProductCotangentSymbol
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- The cut-off external product sends `(w₁, w₂)` to `(c₁ (a ⊗ 1) w₁ - c₂ (1 ⊗ b') w₂,
-c₂ (1 ⊗ b) w₁ + c₁ (a' ⊗ 1) w₂)`, in terms of the cut-off lifts of the four entries. -/
+/-- The cut-off external product sends $`(w_1, w_2)` to
+$`(c_1 (a \otimes 1) w_1 - c_2 (1 \otimes b') w_2, c_2 (1 \otimes b) w_1 + c_1 (a' \otimes 1) w_2)`,
+in terms of the cut-off lifts of the four entries. -/
 @[simp]
 theorem sectionExternalProductCotangentSymbol_apply
     (a : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₀ x →ₗ[ℂ] E₁ x)
@@ -246,11 +266,12 @@ theorem sectionExternalProductCotangentSymbol_apply
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- **Composing two blocks, read on pure tensors.** Let `S` act on pure tensors as the block
-`[[s f ⊗ 1, -t 1 ⊗ g'], [t 1 ⊗ g, s f' ⊗ 1]]` and `N` as the block
-`[[s f' ⊗ 1, -t 1 ⊗ k'], [t 1 ⊗ k, s f ⊗ 1]]` with `k = -g` and `k' = -g'`, for scalars `s`, `t`.
-If `s f' f = s f f' = s q` and `t g' g = t g g' = t q'`, then `N S = s² q + t² q'`: the cross terms
-cancel because `f ⊗ 1` and `1 ⊗ g` commute. -/
+/-- *Composing two blocks, read on pure tensors.* Let {lean}`S` act on pure tensors as the block
+$`[[s f \otimes 1, -t 1 \otimes g'], [t 1 \otimes g, s f' \otimes 1]]` and {lean}`N` as the block
+$`[[s f' \otimes 1, -t 1 \otimes k'], [t 1 \otimes k, s f \otimes 1]]` with $`k = -g` and
+$`k' = -g'`, for scalars {lean}`s`, {lean}`t`. If $`s f' f = s f f' = s q` and
+$`t g' g = t g g' = t q'`, then $`N S = s^2 q + t^2 q'`: the cross terms cancel because
+$`f \otimes 1` and $`1 \otimes g` commute. -/
 private theorem comp_eq_smul_of_apply_tmul {p : M₁ × M₂}
     {S : (ExternalTensor ℂ E₀ F₀ ×ᵇ ExternalTensor ℂ E₁ F₁) p →ₗ[ℂ]
       (ExternalTensor ℂ E₁ F₀ ×ᵇ ExternalTensor ℂ E₀ F₁) p}
@@ -316,14 +337,16 @@ private theorem comp_eq_smul_of_apply_tmul {p : M₁ × M₂}
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- **The cut-off external product of normalized factors is invertible up to a scalar.** Suppose
-`q₁` and `q₂` vanish at the zero covector and that `a' a = a a' = q₁` and `b' b = b b' = q₂` at
-nonzero covectors. Then at every covector `ζ` of `M₁ × M₂`, with components `ξ` and `η`,
+/-- *The cut-off external product of normalized factors is invertible up to a scalar.* Suppose
+{lean}`q₁` and {lean}`q₂` vanish at the zero covector and that $`a' a = a a' = q_1` and
+$`b' b = b b' = q_2` at nonzero covectors. Then at every covector {lean}`ζ` of $`M_1 \times M_2`,
+with components $`\xi` and $`\eta`,
 
-`A_χ(a', a, -b, -b') A_χ(a, a', b, b') = χ(q₁ / d)² q₁ + χ(q₂ / d)² q₂`, `d = q₁ + q₂`,
+$`A_{\chi}(a', a, -b, -b') A_{\chi}(a, a', b, b') = \chi(q_1 / d)^2 q_1 + \chi(q_2 / d)^2 q_2`,
+$`d = q_1 + q_2`,
 
-where `q₁ = q₁(x, ξ)` and `q₂ = q₂(y, η)`. Replacing `(a, a', b, b')` by `(a', a, -b, -b')` gives
-the same identity in the other order. -/
+where $`q_1 = q_1(x, \xi)` and $`q_2 = q_2(y, \eta)`. Replacing $`(a, a', b, b')` by
+$`(a', a, -b, -b')` gives the same identity in the other order. -/
 theorem sectionExternalProductCotangentSymbol_comp_sectionExternalProductCotangentSymbol
     (hq₁0 : ∀ x, q₁ x 0 = 0) (hq₂0 : ∀ y, q₂ y 0 = 0)
     {a : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₀ x →ₗ[ℂ] E₁ x}
@@ -374,10 +397,11 @@ variable (χ' : ConicCutoff)
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- A combination `s A_χ(a, a', b, b') + s' A_χ'(c, c', d, d')` of two cut-off external products
-whose entries combine to `C₁ a`, `C₁ a'`, `C₂ b` and `C₂ b'` acts on pure tensors as the block
-`[[C₁ a ⊗ 1, -C₂ 1 ⊗ b'], [C₂ 1 ⊗ b, C₁ a' ⊗ 1]]`. Here `ξ`, `η` are the components of `ζ`, and
-`k₁`, `k₂` and `l₁`, `l₂` are the cutoffs of `A_χ` and of `A_χ'` there. -/
+/-- A combination $`s A_{\chi}(a, a', b, b') + s' A_{\chi}'(c, c', d, d')` of two cut-off external
+products whose entries combine to $`C_1 a`, $`C_1 a'`, $`C_2 b` and $`C_2 b'` acts on pure tensors
+as the block $`[[C_1 a \otimes 1, -C_2 1 \otimes b'], [C_2 1 \otimes b, C_1 a' \otimes 1]]`. Here
+{lean}`ξ`, {lean}`η` are the components of {lean}`ζ`, and {lean}`k₁`, {lean}`k₂` and {lean}`l₁`,
+{lean}`l₂` are the cutoffs of $`A_{\chi}` and of $`A_{\chi}'` there. -/
 private theorem smul_add_smul_sectionExternalProductCotangentSymbol_apply_tmul {s s' C₁ C₂ : ℂ}
     {a : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₀ x →ₗ[ℂ] E₁ x}
     {a' : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₁ x →ₗ[ℂ] E₀ x}
@@ -438,12 +462,12 @@ private theorem smul_add_smul_sectionExternalProductCotangentSymbol_apply_tmul {
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- A combination `s A_χ(a, a', b, b') + s' A_χ'(c, c', d, d')` whose entries combine to `C₁ a`,
-`C₁ a'`, `C₂ b` and `C₂ b'` is bijective when `C₁ a' a = C₁ a a' = C₁ q`,
-`C₂ b' b = C₂ b b' = C₂ q'` and `C₁² q + C₂² q' ≠ 0`: the same combination of the blocks of
-`(a', a, -b, -b')` and `(c', c, -d, -d')` inverts it up to that scalar. The cutoffs `k₁`, `k₂`,
-`l₁`, `l₂` are read at the components `ξ`, `η` of `ζ`, as in
-`smul_add_smul_sectionExternalProductCotangentSymbol_apply_tmul`. -/
+/-- A combination $`s A_{\chi}(a, a', b, b') + s' A_{\chi}'(c, c', d, d')` whose entries combine to
+$`C_1 a`, $`C_1 a'`, $`C_2 b` and $`C_2 b'` is bijective when $`C_1 a' a = C_1 a a' = C_1 q`,
+$`C_2 b' b = C_2 b b' = C_2 q'` and $`C_1^2 q + C_2^2 q' \ne 0`: the same combination of the blocks
+of $`(a', a, -b, -b')` and $`(c', c, -d, -d')` inverts it up to that scalar. The cutoffs {lean}`k₁`,
+{lean}`k₂`, {lean}`l₁`, {lean}`l₂` are read at the components {lean}`ξ`, {lean}`η` of {lean}`ζ`, as
+in {name}`smul_add_smul_sectionExternalProductCotangentSymbol_apply_tmul`. -/
 private theorem bijective_smul_add_smul_of_apply_eq {s s' C₁ C₂ q q' : ℂ}
     {a : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₀ x →ₗ[ℂ] E₁ x}
     {a' : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₁ x →ₗ[ℂ] E₀ x}
@@ -493,8 +517,9 @@ private theorem bijective_smul_add_smul_of_apply_eq {s s' C₁ C₂ q q' : ℂ}
   · exact fun w ↦ by simpa only [Pi.neg_apply, LinearMap.neg_apply, map_neg, neg_neg] using hnb w
   · exact fun w ↦ by simpa only [Pi.neg_apply, LinearMap.neg_apply, map_neg, neg_neg] using hnb' w
 
-/-- On the segment, an entry `g` that is a multiple `r f` of `f` wherever its weight `l` is nonzero
-combines with `f` into a multiple of `f`: `(1 - τ) k f + τ l g = ((1 - τ) k + τ l r) f`. -/
+/-- On the segment, an entry {lean}`g` that is a multiple {lean}`(r : ℂ) • f` of {lean}`f` wherever
+its weight {lean}`l` is nonzero combines with {lean}`f` into a multiple of {lean}`f`:
+$`(1 - \tau) k f + \tau l g = ((1 - \tau) k + \tau l r) f`. -/
 private theorem smul_add_smul_apply_eq_of_ne_zero {X Y : Type*} [AddCommGroup X] [Module ℂ X]
     [AddCommGroup Y] [Module ℂ Y] (τ k : ℝ) {l r : ℝ} {f g : X →ₗ[ℂ] Y}
     (hl : l ≠ 0 → g = (r : ℂ) • f) (v : X) :
@@ -508,17 +533,18 @@ private theorem smul_add_smul_apply_eq_of_ne_zero {X Y : Type*} [AddCommGroup X]
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- **The segment between two cut-off external products is invertible up to a scalar.** Suppose
-that `q₁`, `q₂`, `q₁'` and `q₂'` vanish at the zero covector and that `a' a = a a' = s₁` and
-`b' b = b b' = s₂` at nonzero covectors. Let `S = (1 - τ) A_χ(a, a', b, b') + τ A_χ'(a, a', b, b')`,
-with the ratios of `A_χ` formed by `q₁`, `q₂` and those of `A_χ'` by `q₁'`, `q₂'`, and let `S'` be
-the same combination for `(a', a, -b, -b')`. Then at every covector `ζ` of `M₁ × M₂`, with
-components `ξ` and `η`,
+/-- *The segment between two cut-off external products is invertible up to a scalar.* Suppose that
+{lean}`q₁`, {lean}`q₂`, {lean}`q₁'` and {lean}`q₂'` vanish at the zero covector and that
+$`a' a = a a' = s_1` and $`b' b = b b' = s_2` at nonzero covectors. Let
+$`S = (1 - \tau) A_{\chi}(a, a', b, b') + \tau A_{\chi}'(a, a', b, b')`, with the ratios of
+$`A_{\chi}` formed by {lean}`q₁`, {lean}`q₂` and those of $`A_{\chi}'` by {lean}`q₁'`, {lean}`q₂'`,
+and let $`S'` be the same combination for $`(a', a, -b, -b')`. Then at every covector {lean}`ζ` of
+$`M_1 \times M_2`, with components $`\xi` and $`\eta`,
 
-`S' S = c₁² s₁ + c₂² s₂`, `cᵢ = (1 - τ) χ(qᵢ / d) + τ χ'(qᵢ' / d')`,
+$`S' S = c_1^2 s_1 + c_2^2 s_2`, $`c_i = (1 - \tau) \chi(q_i / d) + \tau \chi'(q_i' / d')`,
 
-where `d = q₁ + q₂` and `d' = q₁' + q₂'`. Replacing `(a, a', b, b')` by `(a', a, -b, -b')` gives the
-same identity in the other order. -/
+where $`d = q_1 + q_2` and $`d' = q_1' + q_2'`. Replacing $`(a, a', b, b')` by $`(a', a, -b, -b')`
+gives the same identity in the other order. -/
 theorem smul_add_smul_comp_smul_add_smul_sectionExternalProductCotangentSymbol
     (hq₁0 : ∀ x, q₁ x 0 = 0) (hq₂0 : ∀ y, q₂ y 0 = 0)
     (hq₁'0 : ∀ x, q₁' x 0 = 0) (hq₂'0 : ∀ y, q₂' y 0 = 0)
@@ -595,23 +621,24 @@ theorem smul_add_smul_comp_smul_add_smul_sectionExternalProductCotangentSymbol
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- **Changing the cutoff and the normalization of the cut-off external product.** Let `q₁`, `q₂`
-and `q₁'`, `q₂'` vanish at the zero covector and be positive at nonzero covectors, and let
-`a' a = a a' = s₁` and `b' b = b b' = s₂` at nonzero covectors, for functions `s₁`, `s₂` positive
-there, which need not be `q₁`, `q₂`. Let `c = r₁ a`, `c' = r₁ a'`,
-`d = r₂ b` and `d' = r₂ b'` at nonzero covectors, for functions `r₁`, `r₂` positive there: for
-instance the normalizations of the same two symbols for other Riemannian metrics on `M₁`, `M₂`
-(other covector lengths), with the bundle metrics fixed. Then for every other conic
-cutoff `χ'` and every `τ ∈ [0, 1]`, the point
+/-- *Changing the cutoff and the normalization of the cut-off external product.* Let {lean}`q₁`,
+{lean}`q₂` and {lean}`q₁'`, {lean}`q₂'` vanish at the zero covector and be positive at nonzero
+covectors, and let $`a' a = a a' = s_1` and $`b' b = b b' = s_2` at nonzero covectors, for functions
+{lean}`s₁`, {lean}`s₂` positive there, which need not be {lean}`q₁`, {lean}`q₂`. Let $`c = r_1 a`,
+$`c' = r_1 a'`, $`d = r_2 b` and $`d' = r_2 b'` at nonzero covectors, for functions {lean}`r₁`,
+{lean}`r₂` positive there: for instance the normalizations of the same two symbols for other
+Riemannian metrics on {lean}`M₁`, {lean}`M₂` (other covector lengths), with the bundle metrics
+fixed. Then for every other conic cutoff {lean}`χ'` and every $`\tau \in [0, 1]`, the point
 
-`(1 - τ) A_χ(a, a', b, b') + τ A_χ'(c, c', d, d')`
+$`(1 - \tau) A_{\chi}(a, a', b, b') + \tau A_{\chi}'(c, c', d, d')`
 
-of the segment between the two cut-off external products is bijective at every nonzero covector
-of `M₁ × M₂`, where the cutoffs of `A_χ'` are read with `q₁'` and `q₂'`. No normalization of
-`c`, `c'`, `d`, `d'` against `q₁'`, `q₂'` is needed. So the index of an elliptic operator with
-principal symbol `A_χ` depends neither on the cutoff `χ` nor on the functions `q₁`, `q₂` in its
-ratios
-(`TauCeti.index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol`). -/
+of the segment between the two cut-off external products is bijective at every nonzero covector of
+$`M_1 \times M_2`, where the cutoffs of $`A_{\chi}'` are read with {lean}`q₁'` and {lean}`q₂'`. No
+normalization of {lean}`c`, {lean}`c'`, {lean}`d`, {lean}`d'` against {lean}`q₁'`, {lean}`q₂'` is
+needed. So the index of an elliptic operator with principal symbol $`A_{\chi}` depends neither on
+the cutoff {lean}`χ` nor on the functions {lean}`q₁`, {lean}`q₂` in its ratios
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index.ExternalProduct")}`TauCeti.index_sectionChartSobolevExtension_eq_of_sectionExternalProductCotangentSymbol`).
+-/
 theorem bijective_smul_add_smul_sectionExternalProductCotangentSymbol
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂]
     (hq₁0 : ∀ x, q₁ x 0 = 0) (hq₂0 : ∀ y, q₂ y 0 = 0)
@@ -716,10 +743,10 @@ theorem bijective_smul_add_smul_sectionExternalProductCotangentSymbol
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- **The cut-off external product of normalized factors is elliptic.** Suppose `q₁` and `q₂`
-vanish at the zero covector and are positive at nonzero covectors, and that `a' a = a a' = q₁` and
-`b' b = b b' = q₂` at nonzero covectors. Then `A_χ(a, a', b, b')` is bijective at every nonzero
-covector of `M₁ × M₂`. -/
+/-- *The cut-off external product of normalized factors is elliptic.* Suppose {lean}`q₁` and
+{lean}`q₂` vanish at the zero covector and are positive at nonzero covectors, and that
+$`a' a = a a' = q_1` and $`b' b = b b' = q_2` at nonzero covectors. Then $`A_{\chi}(a, a', b, b')`
+is bijective at every nonzero covector of $`M_1 \times M_2`. -/
 theorem bijective_sectionExternalProductCotangentSymbol
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂]
     (hq₁0 : ∀ x, q₁ x 0 = 0) (hq₂0 : ∀ y, q₂ y 0 = 0)
@@ -745,10 +772,10 @@ theorem bijective_sectionExternalProductCotangentSymbol
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- **The cut-off external product is affine in the cutoff.** For the convex combination
-`χ_s = (1 - s) χ₀ + s χ₁` of two conic cutoffs (`TauCeti.ConicCutoff.lineMap`),
-`A_{χ_s} = (1 - s) A_{χ₀} + s A_{χ₁}`, since each entry of `A_χ` is a cutoff value times a map
-that does not depend on `χ`. -/
+/-- *The cut-off external product is affine in the cutoff.* For the convex combination
+$`\chi_s = (1 - s) \chi_0 + s \chi_1` of two conic cutoffs ({name}`TauCeti.ConicCutoff.lineMap`),
+$`A_{\chi_s} = (1 - s) A_{\chi_0} + s A_{\chi_1}`, since each entry of $`A_{\chi}` is a cutoff value
+times a map that does not depend on $`\chi`. -/
 theorem sectionExternalProductCotangentSymbol_conicCutoffLineMap (χ₀ χ₁ : ConicCutoff)
     (s : unitInterval)
     (a : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₀ x →ₗ[ℂ] E₁ x)
@@ -775,23 +802,27 @@ variable (h₁ : M₁ ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n₁), 𝓘(ℝ, Co
 
 omit [∀ x, TopologicalSpace (E₀ x)] [∀ x, TopologicalSpace (E₁ x)] [∀ y, TopologicalSpace (F₀ y)]
   [∀ y, TopologicalSpace (F₁ y)] in
-/-- **Invariance of the cut-off external product.** Let `h₁` and `h₂` be diffeomorphisms of `M₁`
-and `M₂`, read on the fibres of each bundle `X ∈ {E₀, E₁}` through linear maps
-`A_X x : X (h₁⁻¹ x) → X x` and `B_X x : X x → X (h₁⁻¹ x)` with `A_X x ∘ B_X x = 1`, and likewise
-on `F₀`, `F₁` through `C_Y y`, `D_Y y` over `h₂`. Suppose the four entries are invariant,
+/-- *Invariance of the cut-off external product.* Let {lean}`h₁` and {lean}`h₂` be diffeomorphisms
+of {lean}`M₁` and {lean}`M₂`, read on the fibres of each bundle $`X \in \{E_0, E_1\}` through linear
+maps $`A_X(x) : X(h_1^{-1}(x)) \to X(x)` and $`B_X(x) : X(x) \to X(h_1^{-1}(x))` with
+$`A_X x \circ B_X x = 1`, and likewise on {lean}`F₀`, {lean}`F₁` through $`C_Y y`, $`D_Y y` over
+{lean}`h₂`. Suppose the four entries are invariant,
 
-`A₁ ∘ a(h₁⁻¹ x, ξ ∘ dh₁) ∘ B₀ = a(x, ξ)`, `A₀ ∘ a'(h₁⁻¹ x, ξ ∘ dh₁) ∘ B₁ = a'(x, ξ)`,
-`C₁ ∘ b(h₂⁻¹ y, η ∘ dh₂) ∘ D₀ = b(y, η)`, `C₀ ∘ b'(h₂⁻¹ y, η ∘ dh₂) ∘ D₁ = b'(y, η)`,
+$`A_1 \circ a(h_1^{-1} x, \xi \circ dh_1) \circ B_0 = a(x, \xi)`,
+$`A_0 \circ a'(h_1^{-1} x, \xi \circ dh_1) \circ B_1 = a'(x, \xi)`,
+$`C_1 \circ b(h_2^{-1} y, \eta \circ dh_2) \circ D_0 = b(y, \eta)`,
+$`C_0 \circ b'(h_2^{-1} y, \eta \circ dh_2) \circ D_1 = b'(y, \eta)`,
 
-and that `q₁`, `q₂` are invariant under `h₁`, `h₂`. Then `A_χ(a, a', b, b')` is invariant under
-`h = (h₁, h₂)`, with the fibre maps `A₁ ⊗ C₀ ⊕ A₀ ⊗ C₁` on `E₁ ⊠ F₀ ×ᵇ E₀ ⊠ F₁` and
-`B₀ ⊗ D₀ ⊕ B₁ ⊗ D₁` on `E₀ ⊠ F₀ ×ᵇ E₁ ⊠ F₁`:
-`(A₁ ⊗ C₀ ⊕ A₀ ⊗ C₁) ∘ A_χ(h⁻¹ p, ζ ∘ dh) ∘ (B₀ ⊗ D₀ ⊕ B₁ ⊗ D₁) = A_χ(p, ζ)`.
+and that {lean}`q₁`, {lean}`q₂` are invariant under {lean}`h₁`, {lean}`h₂`. Then
+$`A_{\chi}(a, a', b, b')` is invariant under $`h = (h_1, h_2)`, with the fibre maps
+$`A_1 \otimes C_0 \oplus A_0 \otimes C_1` on $`E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1` and
+$`B_0 \otimes D_0 \oplus B_1 \otimes D_1` on $`E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1`:
+$`(A_1 \otimes C_0 \oplus A_0 \otimes C_1) \circ A_{\chi}(h^{-1} p, \zeta \circ dh) \circ (B_0 \otimes D_0 \oplus B_1 \otimes D_1) = A_{\chi}(p, \zeta)`.
 
-For actions of groups `G₁` on `M₁` and `G₂` on `M₂`, combined by
-`Diffeomorph.prodCongrProdEuclideanHom`, this is the invariance under `G₁ × G₂` that
-`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq` asks of a principal symbol before
-quantizing it to an equivariant operator. -/
+For actions of groups $`G_1` on {lean}`M₁` and $`G_2` on {lean}`M₂`, combined by
+{name}`Diffeomorph.prodCongrProdEuclideanHom`, this is the invariance under $`G_1 \times G_2` that
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Invariant")}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`
+asks of a principal symbol before quantizing it to an equivariant operator. -/
 theorem prodMap_sectionExternalProductCotangentSymbol_prodMap_prodCongrProdEuclidean
     (A₀ : ∀ x, E₀ (h₁.symm x) →ₗ[ℂ] E₀ x) (B₀ : ∀ x, E₀ x →ₗ[ℂ] E₀ (h₁.symm x))
     (A₁ : ∀ x, E₁ (h₁.symm x) →ₗ[ℂ] E₁ x) (B₁ : ∀ x, E₁ x →ₗ[ℂ] E₁ (h₁.symm x))
@@ -893,11 +924,12 @@ variable [T2Space M₁] [T2Space M₂] [IsManifold 𝓘(ℝ, CoordinateSpace n�
   [ContMDiffVectorBundle ∞ (ProjectiveTensor ℂ V₀ W₁) (ExternalTensor ℂ E₀ F₁)
     𝓘(ℝ, CoordinateSpace (n₁ + n₂))]
 
-/-- **The cut-off external product is a symbol.** Let `q₁` and `q₂` be smooth positively
-homogeneous functions of a common degree `k > 0` on the cotangent bundles of `M₁` and `M₂`,
-positive at nonzero covectors. If `a`, `a'`, `b` and `b'` are smooth homogeneous symbols of degree
-`m`, then their cut-off external product `A_χ` is a smooth homogeneous symbol of degree `m` from
-`E₀ ⊠ F₀ ×ᵇ E₁ ⊠ F₁` to `E₁ ⊠ F₀ ×ᵇ E₀ ⊠ F₁` on `M₁ × M₂`. -/
+/-- *The cut-off external product is a symbol.* Let {lean}`q₁` and {lean}`q₂` be smooth positively
+homogeneous functions of a common degree $`k > 0` on the cotangent bundles of {lean}`M₁` and
+{lean}`M₂`, positive at nonzero covectors. If {lean}`a`, {lean}`a'`, {lean}`b` and {lean}`b'` are
+smooth homogeneous symbols of degree {lean}`m`, then their cut-off external product $`A_{\chi}` is a
+smooth homogeneous symbol of degree {lean}`m` from $`E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1` to
+$`E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1` on $`M_1 \times M_2`. -/
 theorem sectionExternalProductCotangentSymbol_mem_sectionHomogeneousCotangentSymbols {k m : ℝ}
     (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
@@ -928,13 +960,14 @@ theorem sectionExternalProductCotangentSymbol_mem_sectionHomogeneousCotangentSym
     (sectionConicCutoffFstCotangentSymbol_mem_sectionHomogeneousCotangentSymbols χ q₁ q₂ hk hq₁ hq₂
       hq₁pos hq₂pos ha')
 
-/-- **Quantization of the cut-off external product.** On compact `M₁` and `M₂`, let `q₁`, `q₂` be
-smooth positively homogeneous functions of a common degree `k > 0`, positive at nonzero
-covectors, and let `a`, `a'`, `b`, `b'` be smooth homogeneous symbols of degree `m` with
-`a' a = a a' = q₁` and `b' b = b b' = q₂` at nonzero covectors. Then there is an elliptic classical
-pseudodifferential operator of order `m` from `Γ(E₀ ⊠ F₀ ×ᵇ E₁ ⊠ F₁)` to
-`Γ(E₁ ⊠ F₀ ×ᵇ E₀ ⊠ F₁)` over `M₁ × M₂` whose principal symbol is the cut-off external product
-`A_χ(a, a', b, b')`. -/
+/-- *Quantization of the cut-off external product.* On compact {lean}`M₁` and {lean}`M₂`, let
+{lean}`q₁`, {lean}`q₂` be smooth positively homogeneous functions of a common degree $`k > 0`,
+positive at nonzero covectors, and let {lean}`a`, {lean}`a'`, {lean}`b`, {lean}`b'` be smooth
+homogeneous symbols of degree {lean}`m` with $`a' a = a a' = q_1` and $`b' b = b b' = q_2` at
+nonzero covectors. Then there is an elliptic classical pseudodifferential operator of order
+{lean}`m` from $`\Gamma(E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1)` to
+$`\Gamma(E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1)` over $`M_1 \times M_2` whose principal symbol
+is the cut-off external product $`A_{\chi}(a, a', b, b')`. -/
 theorem exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol
     [CompactSpace M₁] [CompactSpace M₂] {k m : ℝ} (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
@@ -984,8 +1017,8 @@ section Hermitian
 
 /-! ### The cut-off external product of symbols between Hermitian bundles
 
-For Hermitian bundles, the entries `a'` and `b'` of `A_χ` are the fibrewise adjoints of `a` and
-`b`, and the block is invertible at nonzero covectors as soon as `a` and `b` are. -/
+For Hermitian bundles, the entries $`a'` and $`b'` of $`A_{\chi}` are the fibrewise adjoints of $`a`
+and $`b`, and the block is invertible at nonzero covectors as soon as $`a` and $`b` are. -/
 
 variable {n₁ n₂ : ℕ} {M₁ M₂ : Type*} [TopologicalSpace M₁] [ChartedSpace (CoordinateSpace n₁) M₁]
   [TopologicalSpace M₂] [ChartedSpace (CoordinateSpace n₂) M₂]
@@ -1007,8 +1040,9 @@ variable (χ : ConicCutoff) (q₁ : (x : M₁) → (TangentSpace 𝓘(ℝ, Coord
   (a : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E₀ x →ₗ[ℂ] E₁ x)
   (b : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → F₀ y →ₗ[ℂ] F₁ y)
 
-/-- On the cone `0 ≤ q₂(y, η) ≤ q₁(x, ξ)` with `q₁(x, ξ) > 0`, the first cutoff is `1`, and the
-cut-off external product `A_χ(a, a†, b, b†)` is the block of `a(x, ξ)` and `c₂ b(y, η)`. -/
+/-- On the cone $`0 \le q_2(y, \eta) \le q_1(x, \xi)` with $`q_1(x, \xi) > 0`, the first cutoff is
+$`1`, and the cut-off external product $`A_{\chi}(a, a^\dagger, b, b^\dagger)` is the block of
+$`a(x, \xi)` and $`c_2 b(y, \eta)`. -/
 theorem sectionExternalProductCotangentSymbol_adjoint_of_le {p : M₁ × M₂}
     {ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ} [FiniteDimensional ℂ (E₀ p.1)]
     [FiniteDimensional ℂ (E₁ p.1)] [FiniteDimensional ℂ (F₀ p.2)] [FiniteDimensional ℂ (F₁ p.2)]
@@ -1032,8 +1066,9 @@ theorem sectionExternalProductCotangentSymbol_adjoint_of_le {p : M₁ × M₂}
   -- `E p.1 ⊗[ℂ] F p.2`, which `rfl` unfolds.
   rfl
 
-/-- On the cone `0 ≤ q₁(x, ξ) ≤ q₂(y, η)` with `q₂(y, η) > 0`, the second cutoff is `1`, and the
-cut-off external product `A_χ(a, a†, b, b†)` is the block of `c₁ a(x, ξ)` and `b(y, η)`. -/
+/-- On the cone $`0 \le q_1(x, \xi) \le q_2(y, \eta)` with $`q_2(y, \eta) > 0`, the second cutoff is
+$`1`, and the cut-off external product $`A_{\chi}(a, a^\dagger, b, b^\dagger)` is the block of
+$`c_1 a(x, \xi)` and $`b(y, \eta)`. -/
 theorem sectionExternalProductCotangentSymbol_adjoint_of_ge {p : M₁ × M₂}
     {ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ} [FiniteDimensional ℂ (E₀ p.1)]
     [FiniteDimensional ℂ (E₁ p.1)] [FiniteDimensional ℂ (F₀ p.2)] [FiniteDimensional ℂ (F₁ p.2)]
@@ -1057,11 +1092,11 @@ theorem sectionExternalProductCotangentSymbol_adjoint_of_ge {p : M₁ × M₂}
   -- `E p.1 ⊗[ℂ] F p.2`, which `rfl` unfolds.
   rfl
 
-/-- **The cut-off external product of elliptic symbols between Hermitian bundles is elliptic.**
-Let `q₁` and `q₂` vanish at the zero covector and be positive at nonzero covectors. If `a(x, ξ)`
-and `b(y, η)` are bijective at nonzero covectors, then so is `A_χ(a, a†, b, b†)` at every nonzero
-covector of `M₁ × M₂`: one of the two cutoffs is `1` there, and an external product block with an
-invertible factor is invertible. -/
+/-- *The cut-off external product of elliptic symbols between Hermitian bundles is elliptic.* Let
+{lean}`q₁` and {lean}`q₂` vanish at the zero covector and be positive at nonzero covectors. If
+$`a(x, \xi)` and $`b(y, \eta)` are bijective at nonzero covectors, then so is
+$`A_{\chi}(a, a^\dagger, b, b^\dagger)` at every nonzero covector of $`M_1 \times M_2`: one of the
+two cutoffs is $`1` there, and an external product block with an invertible factor is invertible. -/
 theorem bijective_sectionExternalProductCotangentSymbol_adjoint
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) 1 M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₂) 1 M₂]
     (hq₁0 : ∀ x, q₁ x 0 = 0) (hq₂0 : ∀ y, q₂ y 0 = 0) (hq₁pos : ∀ x ξ, ξ ≠ 0 → 0 < q₁ x ξ)
@@ -1096,16 +1131,18 @@ theorem bijective_sectionExternalProductCotangentSymbol_adjoint
       (hq₂pos _ _ hη) hq₁nonneg hle]
     exact LinearMap.bijective_prod_coprod_rTensor_lTensor_of_right _ (hb _ _ hη)
 
-/-- **Invariance of the cut-off external product between Hermitian bundles.** Let `h₁`, `h₂` and
-the fibre maps `A_X`, `B_X`, `C_Y`, `D_Y` be as in
-`TauCeti.prodMap_sectionExternalProductCotangentSymbol_prodMap_prodCongrProdEuclidean`, with
-moreover `A_X x = (B_X x)†` and `C_Y y = (D_Y y)†`, as for an action by fibrewise unitary maps. If
-`a` and `b` are invariant,
-`A₁ ∘ a(h₁⁻¹ x, ξ ∘ dh₁) ∘ B₀ = a(x, ξ)` and `C₁ ∘ b(h₂⁻¹ y, η ∘ dh₂) ∘ D₀ = b(y, η)`,
-and `q₁`, `q₂` are invariant under `h₁`, `h₂`, then so are the fibrewise adjoints `a†`, `b†`
-(`TauCeti.apply_sectionSymbolAdjoint_apply`), and `A_χ(a, a†, b, b†)` is invariant under
-`h = (h₁, h₂)`:
-`(A₁ ⊗ C₀ ⊕ A₀ ⊗ C₁) ∘ A_χ(h⁻¹ p, ζ ∘ dh) ∘ (B₀ ⊗ D₀ ⊕ B₁ ⊗ D₁) = A_χ(p, ζ)`. -/
+/-- *Invariance of the cut-off external product between Hermitian bundles.* Let {lean}`h₁`,
+{lean}`h₂` and the fibre maps $`A_X`, $`B_X`, $`C_Y`, $`D_Y` be as in
+{name}`TauCeti.prodMap_sectionExternalProductCotangentSymbol_prodMap_prodCongrProdEuclidean`, with
+moreover $`A_X(x) = (B_X(x))^\dagger` and $`C_Y(y) = (D_Y(y))^\dagger`, as for an action by
+fibrewise unitary maps. If {lean}`a` and {lean}`b` are invariant,
+$`A_1 \circ a(h_1^{-1} x, \xi \circ dh_1) \circ B_0 = a(x, \xi)` and
+$`C_1 \circ b(h_2^{-1} y, \eta \circ dh_2) \circ D_0 = b(y, \eta)`, and {lean}`q₁`, {lean}`q₂` are
+invariant under {lean}`h₁`, {lean}`h₂`, then so are the fibrewise adjoints $`a^\dagger`,
+$`b^\dagger` ({name}`TauCeti.apply_sectionSymbolAdjoint_apply`), and
+$`A_{\chi}(a, a^\dagger, b, b^\dagger)` is invariant under $`h = (h_1, h_2)`:
+$`(A_1 \otimes C_0 \oplus A_0 \otimes C_1) \circ A_{\chi}(h^{-1} p, \zeta \circ dh) \circ (B_0 \otimes D_0 \oplus B_1 \otimes D_1) = A_{\chi}(p, \zeta)`.
+-/
 theorem prodMap_sectionExternalProductCotangentSymbol_adjoint_prodMap_prodCongrProdEuclidean
     (h₁ : M₁ ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n₁), 𝓘(ℝ, CoordinateSpace n₁)⟯ M₁)
     (h₂ : M₂ ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n₂), 𝓘(ℝ, CoordinateSpace n₂)⟯ M₂)
@@ -1189,12 +1226,14 @@ variable [T2Space M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁] [T
   [ContMDiffVectorBundle ∞ (ProjectiveTensor ℂ V₀ W₁) (ExternalTensor ℂ E₀ F₁)
     𝓘(ℝ, CoordinateSpace (n₁ + n₂))]
 
-/-- **The cut-off external product between Hermitian bundles is a smooth homogeneous symbol.** Let
-`q₁` and `q₂` be smooth positively homogeneous functions of a common degree `k > 0` on the
-cotangent bundles of `M₁` and `M₂`, positive at nonzero covectors, and let the Hermitian
-structures of `E₀`, `E₁`, `F₀`, `F₁` be smooth. If `a` and `b` are smooth homogeneous symbols of a
-common degree `m`, then `A_χ(a, a†, b, b†)` is a smooth homogeneous symbol of degree `m` from
-`E₀ ⊠ F₀ ⊕ E₁ ⊠ F₁` to `E₁ ⊠ F₀ ⊕ E₀ ⊠ F₁` on `M₁ × M₂`. -/
+/-- *The cut-off external product between Hermitian bundles is a smooth homogeneous symbol.* Let
+{lean}`q₁` and {lean}`q₂` be smooth positively homogeneous functions of a common degree $`k > 0` on
+the cotangent bundles of {lean}`M₁` and {lean}`M₂`, positive at nonzero covectors, and let the
+Hermitian structures of {lean}`E₀`, {lean}`E₁`, {lean}`F₀`, {lean}`F₁` be smooth. If {lean}`a` and
+{lean}`b` are smooth homogeneous symbols of a common degree {lean}`m`, then
+$`A_{\chi}(a, a^\dagger, b, b^\dagger)` is a smooth homogeneous symbol of degree {lean}`m` from
+$`E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1` to $`E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1` on
+$`M_1 \times M_2`. -/
 theorem sectionExternalProductCotangentSymbol_adjoint_mem_sectionHomogeneousCotangentSymbols
     {k m : ℝ} (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
@@ -1221,13 +1260,14 @@ theorem sectionExternalProductCotangentSymbol_adjoint_mem_sectionHomogeneousCota
     hq₁pos hq₂pos ha (sectionSymbolAdjoint_mem_sectionHomogeneousCotangentSymbols ha hE₀ hE₁) hb
     (sectionSymbolAdjoint_mem_sectionHomogeneousCotangentSymbols hb hF₀ hF₁)
 
-/-- **Quantizing the cut-off external product between Hermitian bundles.** Let `M₁` and `M₂` be
-compact, and let the data be as in
-`TauCeti.sectionExternalProductCotangentSymbol_adjoint_mem_sectionHomogeneousCotangentSymbols`.
-If moreover `a(x, ξ)` and `b(y, η)` are bijective at nonzero covectors, as the principal symbols of
-elliptic operators are, then there is an elliptic classical pseudodifferential operator of order `m`
-from `Γ(E₀ ⊠ F₀ ⊕ E₁ ⊠ F₁)` to `Γ(E₁ ⊠ F₀ ⊕ E₀ ⊠ F₁)` on `M₁ × M₂` whose principal symbol is the
-cut-off external product `A_χ(a, a†, b, b†)`. -/
+/-- *Quantizing the cut-off external product between Hermitian bundles.* Let {lean}`M₁` and
+{lean}`M₂` be compact, and let the data be as in
+{name}`TauCeti.sectionExternalProductCotangentSymbol_adjoint_mem_sectionHomogeneousCotangentSymbols`.
+If moreover $`a(x, \xi)` and $`b(y, \eta)` are bijective at nonzero covectors, as the principal
+symbols of elliptic operators are, then there is an elliptic classical pseudodifferential operator
+of order {lean}`m` from $`\Gamma(E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1)` to
+$`\Gamma(E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1)` on $`M_1 \times M_2` whose principal symbol is
+the cut-off external product $`A_{\chi}(a, a^\dagger, b, b^\dagger)`. -/
 theorem exists_sectionClassicalPrincipalSymbol_eq_sectionExternalProductCotangentSymbol_adjoint
     [CompactSpace M₁] [CompactSpace M₂] {k m : ℝ} (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)

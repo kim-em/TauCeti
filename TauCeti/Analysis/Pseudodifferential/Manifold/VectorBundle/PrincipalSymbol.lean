@@ -15,153 +15,168 @@ import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Dual
 import TauCeti.Topology.FiberBundle.Trivialization
 import TauCeti.Topology.VectorBundle.FiniteDimensional
 import TauCeti.Topology.VectorBundle.Trivialization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The principal symbol of a pseudodifferential operator between vector bundles
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres `V` and `W`. A classical pseudodifferential operator `P` of order
-`m` from `E` to `F` (`TauCeti.sectionClassicalPseudodifferentialOperators`) has scalar matrix
-entries `f ↦ χ · ℓ(t' (P (f · ψ t⁻¹ v)))` (`TauCeti.sectionEntry`), each a classical
-pseudodifferential operator of order `m` on `M` with a principal symbol on the cotangent bundle
-(`TauCeti.classicalPrincipalSymbol`). This file assembles them into the **principal symbol** of
-`P`, a complex-linear map
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres $`V` and $`W`. A classical pseudodifferential operator
+$`P` of order $`m` from $`E` to $`F` ({name}`TauCeti.sectionClassicalPseudodifferentialOperators`)
+has scalar matrix entries $`f \mapsto \chi \cdot \ell(t'(P(f \cdot \psi t^{-1} v)))`
+({name}`TauCeti.sectionEntry`), each a classical pseudodifferential operator of order $`m` on $`M`
+with a principal symbol on the cotangent bundle ({name}`TauCeti.classicalPrincipalSymbol`). This
+file assembles them into the *principal symbol* of $`P`, a complex-linear map
 
-`σ_m(P)(x, ξ) : E_x → F_x`
+$`\sigma_m(P)(x, \xi) : E_x \to F_x`
 
-for every covector `ξ ∈ T*ₓM` (`TauCeti.sectionClassicalPrincipalSymbol`), so that `σ_m(P)` is a
-pointwise `Hom(E_x, F_x)`-valued function on the cotangent bundle that does not depend on the
-frames. Its regularity in `(x, ξ)` is not proved here.
+for every covector $`\xi \in T^*_x M` ({forward}`TauCeti.sectionClassicalPrincipalSymbol`), so that
+$`\sigma_m(P)` is a pointwise $`\operatorname{Hom}(E_x, F_x)`-valued function on the cotangent
+bundle that does not depend on the frames. Its regularity in $`(x, \xi)` is not proved here.
 
-It is read off in the preferred trivializations of `E` and `F` at `x`, with the matrix whose
-entries are the principal symbols of the matrix entries of `P` in these frames. That it does not
-depend on this choice is the **transformation law** of the principal symbol: for all
-trivializations `t` of `E` and `t'` of `F` in their atlases, all cutoffs `ψ`, `χ` supported in
-their base sets, all `v ∈ V` and all complex-linear `ℓ : W → ℂ`,
+It is read off in the preferred trivializations of $`E` and $`F` at $`x`, with the matrix whose
+entries are the principal symbols of the matrix entries of $`P` in these frames. That it does not
+depend on this choice is the *transformation law* of the principal symbol: for all trivializations
+$`t` of $`E` and $`t'` of $`F` in their atlases, all cutoffs $`\psi`, $`\chi` supported in their
+base sets, all $`v \in V` and all complex-linear $`\mathcal{l} : W \to \mathbb{C}`,
 
-`σ_m(χ ℓ t' P ψ t⁻¹ v)(x, ξ) = χ(x) ψ(x) ℓ(t'ₓ (σ_m(P)(x, ξ) (t⁻¹ₓ v)))`
+$`\sigma_m(\chi \mathcal{l} t' P \psi t^{-1} v)(x, \xi) = \chi(x) \psi(x) \mathcal{l}(t'_x (\sigma_m(P)(x, \xi) (t^{-1}_x v)))`
 
-(`TauCeti.classicalPrincipalSymbol_sectionEntry`). The proof changes frames on both sides. On the
-output side a frame change multiplies the entries by smooth functions near `x`
-(`Bundle.Trivialization.cutoffFrameCoeff_apply_eq_sum`), and the principal symbol of a product
-with a function `g` on the left is `g(x)` times that of the operator
-(`TauCeti.classicalPrincipalSymbol_mulLeft_comp`). On the input side the section `ψ t⁻¹ v` is a
-combination of the preferred frame sections near `x`, plus a section vanishing near `x`
-(`Bundle.Trivialization.smul_eq_sum_smul_cutoffFrameSection_add`); the principal symbol of a
-product with `g` on the right is that of the operator times `g(x)`
-(`TauCeti.classicalPrincipalSymbol_comp_mulLeft`), so the remainder does not contribute.
+({forward}`TauCeti.classicalPrincipalSymbol_sectionEntry`). The proof changes frames on both sides.
+On the output side a frame change multiplies the entries by smooth functions near $`x`
+({name}`Bundle.Trivialization.cutoffFrameCoeff_apply_eq_sum`), and the principal symbol of a product
+with a function $`g` on the left is $`g(x)` times that of the operator
+({name}`TauCeti.classicalPrincipalSymbol_mulLeft_comp`). On the input side the section
+$`\psi t^{-1} v` is a combination of the preferred frame sections near $`x`, plus a section
+vanishing near $`x` ({name}`Bundle.Trivialization.smul_eq_sum_smul_cutoffFrameSection_add`); the
+principal symbol of a product with $`g` on the right is that of the operator times $`g(x)`
+({name}`TauCeti.classicalPrincipalSymbol_comp_mulLeft`), so the remainder does not contribute.
 
-The principal symbol is linear in the operator, vanishes exactly on the operators of order `m - 1`
-(`TauCeti.sectionClassicalPrincipalSymbol_eq_zero_iff`), vanishes at the zero covector and is
-positively homogeneous of degree `m` in `ξ`.
+The principal symbol is linear in the operator, vanishes exactly on the operators of order $`m - 1`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_eq_zero_iff`), vanishes at the zero covector and
+is positively homogeneous of degree $`m` in $`\xi`.
 
-For a **differential operator** `P` of order at most `k` between the bundles, in Grothendieck's
+For a *differential operator* $`P` of order at most $`k` between the bundles, in Grothendieck's
 sense for commutators with multiplication by complex-valued smooth functions, the principal symbol
-is read from iterated commutators, in the angular-frequency convention `σ(∂ⱼ) = i ξⱼ`: at the
-nonzero differential `df_x` of a real-valued smooth function `f`,
-`σ_k(P)(x, df_x) (s x) = (i ^ k / k!) ([⋯[P, f], …, f] s)(x)` for every smooth section `s`
-(`TauCeti.sectionClassicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`). The `k`-fold
-commutator is linear over the functions, so its value at `x` only depends on `s(x)`
-(`TauCeti.apply_eq_apply_of_map_smul`), and in frames this is the scalar statement
-`TauCeti.classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators` for the matrix entries.
-In particular a smooth bundle map from `E` to `F`, acting on sections, has as principal symbol of
-order `0` its fibre map at every nonzero covector
-(`TauCeti.sectionClassicalPrincipalSymbol_apply_of_map_smul`), so over a manifold of positive
-dimension it has order `-1` only when it is zero
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_neg_one_iff_of_map_smul`).
+is read from iterated commutators, in the angular-frequency convention
+$`\sigma(\partial_j) = i \xi_j`: at the nonzero differential $`df_x` of a real-valued smooth
+function $`f`, $`\sigma_k(P)(x, df_x) (s x) = (i^k / k!) ([\cdots[P, f], \ldots, f] s)(x)` for every
+smooth section $`s`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`). The
+$`k`-fold commutator is linear over the functions, so its value at $`x` only depends on $`s(x)`
+({name}`TauCeti.apply_eq_apply_of_map_smul`), and in frames this is the scalar statement
+{name}`TauCeti.classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators` for the matrix
+entries. In particular a smooth bundle map from $`E` to $`F`, acting on sections, has as principal
+symbol of order $`0` its fibre map at every nonzero covector
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_apply_of_map_smul`), so over a manifold of
+positive dimension it has order $`-1` only when it is zero
+({forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_neg_one_iff_of_map_smul`).
 
-An operator is **elliptic at** `x` (`TauCeti.IsSectionClassicalEllipticAt`) when `σ_m(P)(x, ξ)` is
-bijective for every nonzero covector `ξ`. Ellipticity is unchanged by perturbations of order
-`m - 1` and by nonzero scalars, and over a manifold of positive dimension it forces the two bundles
-to have the same rank (`TauCeti.IsSectionClassicalEllipticAt.finrank_eq`). In dimension zero there
-are no nonzero covectors, every operator is elliptic and the ranks are unconstrained.
+An operator is *elliptic at* $`x` ({forward}`TauCeti.IsSectionClassicalEllipticAt`) when
+$`\sigma_m(P)(x, \xi)` is bijective for every nonzero covector $`\xi`. Ellipticity is unchanged by
+perturbations of order $`m - 1` and by nonzero scalars, and over a manifold of positive dimension it
+forces the two bundles to have the same rank
+({forward}`TauCeti.IsSectionClassicalEllipticAt.finrank_eq`). In dimension zero there are no nonzero
+covectors, every operator is elliptic and the ranks are unconstrained.
 
-A differential operator `P : Γ(E) → Γ(F)` of order at most `k`, in Grothendieck's sense for
-commutators with complex-valued smooth functions, is a classical pseudodifferential operator of
-order `k`. When the real structures of the fibres are those underlying their complex structures,
-`P` also has a geometric principal symbol `σ_geom(P)` (`TauCeti.sectionPrincipalSymbol`), defined
-by `σ_geom(P)(df_x) s(x) = (1 / k!) ([⋯[P, f], …, f] s)(x)` for real-valued functions `f`, and
+A differential operator $`P : \Gamma(E) \to \Gamma(F)` of order at most $`k`, in Grothendieck's
+sense for commutators with complex-valued smooth functions, is a classical pseudodifferential
+operator of order $`k`. When the real structures of the fibres are those underlying their complex
+structures, $`P` also has a geometric principal symbol $`\sigma_{\mathrm{geom}}(P)`
+({name}`TauCeti.sectionPrincipalSymbol`), defined by
+$`\sigma_{\mathrm{geom}}(P)(df_x) s(x) = (1 / k!) ([\cdots[P, f], \ldots, f] s)(x)` for real-valued
+functions $`f`, and
 
-`σ_k(P)(x, ξ) = i ^ k σ_geom(P)(ξ)`
+$`\sigma_k(P)(x, \xi) = i^k \sigma_{\mathrm{geom}}(P)(\xi)`
 
-at every nonzero covector `ξ`
-(`TauCeti.sectionClassicalPrincipalSymbol_apply_of_mem_differentialOperators`). This is the
-angular-frequency convention `σ(∂ⱼ) = i ξⱼ`. The matrix entries of `P` are complex differential
-operators on functions, whose principal symbols are `i ^ k / k!` times their iterated commutators
-with a real function `f` at `df_x`
-(`TauCeti.classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`), and these commutators
-are the entries of the iterated commutators of `P` with `f`. Since `i ^ k` is invertible, `P` is
-elliptic as a pseudodifferential operator exactly when it is elliptic as a differential operator
-(`TauCeti.isSectionClassicalElliptic_iff_isSectionElliptic`), so the elliptic theory of
-pseudodifferential operators between bundles applies to elliptic differential operators.
+at every nonzero covector $`\xi`
+({forward}`TauCeti.sectionClassicalPrincipalSymbol_apply_of_mem_differentialOperators`). This is the
+angular-frequency convention $`\sigma(\partial_j) = i \xi_j`. The matrix entries of $`P` are complex
+differential operators on functions, whose principal symbols are $`i^k / k!` times their iterated
+commutators with a real function $`f` at $`df_x`
+({name}`TauCeti.classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`), and these
+commutators are the entries of the iterated commutators of $`P` with $`f`. Since $`i^k` is
+invertible, $`P` is elliptic as a pseudodifferential operator exactly when it is elliptic as a
+differential operator ({forward}`TauCeti.isSectionClassicalElliptic_iff_isSectionElliptic`), so the
+elliptic theory of pseudodifferential operators between bundles applies to elliptic differential
+operators.
 
 ## Main definitions
 
-* `TauCeti.sectionClassicalPrincipalSymbol m P x ξ`: the principal symbol `E_x →ₗ[ℂ] F_x`.
-* `TauCeti.IsSectionClassicalEllipticAt m P x`, `TauCeti.IsSectionClassicalElliptic m P`:
-  ellipticity at a point and everywhere.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol` m P x ξ: the principal symbol as a
+  complex-linear map from $`E_x` to $`F_x`.
+* {forward}`TauCeti.IsSectionClassicalEllipticAt` m P x,
+  {forward}`TauCeti.IsSectionClassicalElliptic` m P: ellipticity at a point and everywhere.
 
 ## Main results
 
-* `TauCeti.classicalPrincipalSymbol_sectionEntry`: the principal symbols of the matrix entries of
-  `P` in arbitrary frames are read off from `σ_m(P)`.
-* `TauCeti.sectionClassicalPrincipalSymbol_eq_iff`: conversely, `σ_m(P)(x, ξ)` is the linear map
-  whose readings in one pair of frames are the principal symbols of these entries.
-* `TauCeti.classicalPrincipalSymbol_cutoffFrameCoeff_comp_comp_toSpanSingleton`: more generally,
-  reading `P` along any smooth section `s` gives an operator with principal symbol
-  `χ(x) ℓ(t'ₓ (σ_m(P)(x, ξ) s(x)))`.
-* `TauCeti.comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators_of_apply_eq`,
-  `TauCeti.classicalPrincipalSymbol_comp_comp_toSpanSingleton_of_apply_eq`: pairing the output of
-  `P` along `s` with a compactly supported field `φ` of functionals on `F` gives a classical
-  operator with principal symbol `φ x (σ_m(P)(x, ξ) s(x))`.
-* `TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_cutoffFrameCoeff_eq_sum`: a
-  properly supported operator is classical when, over each compact set, its frame coefficients are
+* {forward}`TauCeti.classicalPrincipalSymbol_sectionEntry`: the principal symbols of the matrix
+  entries of $`P` in arbitrary frames are read off from $`\sigma_m(P)`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_eq_iff`: conversely, $`\sigma_m(P)(x, \xi)` is
+  the linear map whose readings in one pair of frames are the principal symbols of these entries.
+* {forward}`TauCeti.classicalPrincipalSymbol_cutoffFrameCoeff_comp_comp_toSpanSingleton`: more
+  generally, reading $`P` along any smooth section $`s` gives an operator with principal symbol
+  $`\chi(x) \mathcal{l}(t'_x (\sigma_m(P)(x, \xi) s(x)))`.
+* {forward}`TauCeti.comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators_of_apply_eq`,
+  {forward}`TauCeti.classicalPrincipalSymbol_comp_comp_toSpanSingleton_of_apply_eq`: pairing the
+  output of $`P` along $`s` with a compactly supported field $`\varphi` of functionals on $`F` gives
+  a classical operator with principal symbol $`\varphi x (\sigma_m(P)(x, \xi) s(x))`.
+* {forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_forall_cutoffFrameCoeff_eq_sum`:
+  a properly supported operator is classical when, over each compact set, its frame coefficients are
   combinations of classical scalar readings of the operator.
-* `TauCeti.sectionClassicalPrincipalSymbol_eq_of_eventually_apply_eq`: the principal symbol at `x`
-  only depends on the outputs of `P` near `x`.
-* `TauCeti.exists_sectionEntry_classicalPrincipalSymbol_eq`: a reading `ℓ (σ_r(R)(x, ξ) w)` is
-  the principal symbol of one matrix entry of `R`, chosen uniformly in `r`, `R` and `ξ`.
-* `TauCeti.sectionClassicalPrincipalSymbol_add`, `TauCeti.sectionClassicalPrincipalSymbol_smul`,
-  `TauCeti.sectionClassicalPrincipalSymbol_zero`, `TauCeti.sectionClassicalPrincipalSymbol_neg`,
-  `TauCeti.sectionClassicalPrincipalSymbol_sub`, `TauCeti.sectionClassicalPrincipalSymbol_sum`:
-  linearity in the operator.
-* `TauCeti.sectionClassicalPrincipalSymbol_smul_of_ne_zero`: a nonzero scalar factor multiplies
-  the principal symbol, whatever the order of the operator.
-* `TauCeti.sectionClassicalPrincipalSymbol_eq_zero_iff`: the principal symbol of an operator of
-  order `m` vanishes exactly when the operator has order `m - 1`.
-* `TauCeti.sectionClassicalPrincipalSymbol_zero_covector`,
-  `TauCeti.sectionClassicalPrincipalSymbol_smul_covector`: homogeneity in the covector.
-* `TauCeti.sectionClassicalPrincipalSymbol_id`, `TauCeti.isSectionClassicalElliptic_id`: the
-  identity of `Γ(E)` has principal symbol the identity of `E_x` and is elliptic of order `0`.
-* `TauCeti.isSectionClassicalElliptic_of_sectionClassicalPrincipalSymbol_eq_smul_id`: an operator
-  whose principal symbol is a nowhere vanishing scalar times the identity is elliptic.
-* `TauCeti.sectionClassicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`: the principal
-  symbol of a differential operator at `df_x` is `i ^ k / k!` times its `k`-fold commutator with
-  `f`, evaluated at `x`.
-* `TauCeti.sectionClassicalPrincipalSymbol_apply_of_map_smul`,
-  `TauCeti.sectionClassicalPrincipalSymbol_eq_of_map_smul`: a smooth bundle map acting on
-  sections has as principal symbol of order `0` its fibre map at every nonzero covector.
-* `TauCeti.mem_sectionClassicalPseudodifferentialOperators_neg_one_iff_of_map_smul`: in positive
-  dimension, a smooth bundle map of order `-1` is zero.
-* `TauCeti.isSectionClassicalEllipticAt_add_iff`: ellipticity only depends on the principal symbol.
-* `TauCeti.isSectionClassicalEllipticAt_smul_iff`: ellipticity is unchanged by nonzero scalars.
-* `TauCeti.IsSectionClassicalEllipticAt.finrank_eq`: in positive dimension, ellipticity at a
-  point forces `rank E = rank F`.
-* `TauCeti.IsSectionClassicalEllipticAt.mem_or_subsingleton`: in positive dimension, ellipticity at
-  a point forces order `m` unless both model fibres are trivial.
-* `TauCeti.sectionClassicalPrincipalSymbol_apply_of_mem_differentialOperators`: the principal
-  symbol of a differential operator of order at most `k` is `i ^ k` times its geometric principal
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_eq_of_eventually_apply_eq`: the principal symbol
+  at $`x` only depends on the outputs of $`P` near $`x`.
+* {forward}`TauCeti.exists_sectionEntry_classicalPrincipalSymbol_eq`: a reading
+  $`\mathcal{l} (\sigma_r(R)(x, \xi) w)` is the principal symbol of one matrix entry of $`R`, chosen
+  uniformly in $`r`, $`R` and $`\xi`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_add`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_smul`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_zero`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_neg`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_sub`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_sum`: linearity in the operator.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_smul_of_ne_zero`: a nonzero scalar factor
+  multiplies the principal symbol, whatever the order of the operator.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_eq_zero_iff`: the principal symbol of an
+  operator of order $`m` vanishes exactly when the operator has order $`m - 1`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_zero_covector`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_smul_covector`: homogeneity in the covector.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_id`,
+  {forward}`TauCeti.isSectionClassicalElliptic_id`: the identity of $`\Gamma(E)` has principal
+  symbol the identity of $`E_x` and is elliptic of order $`0`.
+* {forward}`TauCeti.isSectionClassicalElliptic_of_sectionClassicalPrincipalSymbol_eq_smul_id`: an
+  operator whose principal symbol is a nowhere vanishing scalar times the identity is elliptic.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`: the
+  principal symbol of a differential operator at $`df_x` is $`i^k / k!` times its $`k`-fold
+  commutator with $`f`, evaluated at $`x`.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_apply_of_map_smul`,
+  {forward}`TauCeti.sectionClassicalPrincipalSymbol_eq_of_map_smul`: a smooth bundle map acting on
+  sections has as principal symbol of order $`0` its fibre map at every nonzero covector.
+* {forward}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_neg_one_iff_of_map_smul`: in
+  positive dimension, a smooth bundle map of order $`-1` is zero.
+* {forward}`TauCeti.isSectionClassicalEllipticAt_add_iff`: ellipticity only depends on the principal
   symbol.
-* `TauCeti.isSectionClassicalEllipticAt_iff_isSectionEllipticAt`,
-  `TauCeti.isSectionClassicalElliptic_iff_isSectionElliptic`: a differential operator is elliptic
-  as a pseudodifferential operator exactly when it is elliptic as a differential operator.
+* {forward}`TauCeti.isSectionClassicalEllipticAt_smul_iff`: ellipticity is unchanged by nonzero
+  scalars.
+* {forward}`TauCeti.IsSectionClassicalEllipticAt.finrank_eq`: in positive dimension, ellipticity at
+  a point forces $`\operatorname{rank} E = \operatorname{rank} F`.
+* {forward}`TauCeti.IsSectionClassicalEllipticAt.mem_or_subsingleton`: in positive dimension,
+  ellipticity at a point forces order $`m` unless both model fibres are trivial.
+* {forward}`TauCeti.sectionClassicalPrincipalSymbol_apply_of_mem_differentialOperators`: the
+  principal symbol of a differential operator of order at most $`k` is $`i^k` times its geometric
+  principal symbol.
+* {forward}`TauCeti.isSectionClassicalEllipticAt_iff_isSectionEllipticAt`,
+  {forward}`TauCeti.isSectionClassicalElliptic_iff_isSectionElliptic`: a differential operator is
+  elliptic as a pseudodifferential operator exactly when it is elliptic as a differential operator.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (the principal
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (the principal
   symbol of a pseudodifferential operator between sections of vector bundles, after Definition
   18.1.20).
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -185,9 +200,9 @@ variable (n) {V : Type*} [NormedAddCommGroup V] (E : M → Type*) [TopologicalSp
   {W : Type*} [NormedAddCommGroup W] (F : M → Type*) [TopologicalSpace (TotalSpace W F)]
   [∀ x, TopologicalSpace (F x)] [FiberBundle W F]
 
-/-- The cutoff through which the principal symbol at `x` is read off: a real smooth function equal
-to `1` near `x`, supported in the base sets of the preferred trivializations of `E` and `F` at
-`x`. -/
+/-- The cutoff through which the principal symbol at {lean}`x` is read off: a real smooth function
+equal to $`1` near {lean}`x`, supported in the base sets of the preferred trivializations of
+{lean}`E` and {lean}`F` at {lean}`x`. -/
 private def frameCutoff (x : M) : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯ :=
   (ContMDiffMap.exists_tsupport_subset_baseSet_trivializationAt_eventually_eq_one V E W F x).choose
 
@@ -227,9 +242,10 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 /-! ### The principal symbol -/
 
 variable (m P) in
-/-- The matrix of principal symbols of the entries of `P` in the preferred frames at `x`: its entry
-in row `j` and column `i` is the principal symbol at `ξ` of the entry of `P` from the `i`-th frame
-vector of `E` to the `j`-th frame coordinate of `F`. -/
+/-- The matrix of principal symbols of the entries of {lean}`P` in the preferred frames at
+{lean}`x`: its entry in row $`j` and column $`i` is the principal symbol at {lean}`ξ` of the entry
+of {lean}`P` from the $`i`-th frame vector of {lean}`E` to the $`j`-th frame coordinate of
+{lean}`F`. -/
 private def framePrincipalSymbolMatrix (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     Matrix (Fin (finrank ℂ W)) (Fin (finrank ℂ V)) ℂ :=
@@ -241,12 +257,13 @@ private def framePrincipalSymbolMatrix (x : M)
       ((finBasis ℂ W).coord j).toContinuousLinearMap P) x ξ
 
 variable (m P) in
-/-- **The principal symbol** of order `m` of a classical pseudodifferential operator
-`P : Γ(E) → Γ(F)` of order `m`, at a covector `ξ ∈ T*ₓM`: a complex-linear map `E_x → F_x`. It
-is read off in the preferred trivializations of `E` and `F` at `x` from the principal symbols of
-the matrix entries of `P` (`TauCeti.sectionEntry`); by
-`TauCeti.classicalPrincipalSymbol_sectionEntry` the same map is read off in every pair of frames.
-It is `0` when `P` is not a classical pseudodifferential operator of order `m`. -/
+/-- *The principal symbol* of order {lean}`m` of a classical pseudodifferential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m`, at a covector $`\xi \in T^*_x M`: a
+complex-linear map $`E_x \to F_x`. It is read off in the preferred trivializations of {lean}`E` and
+{lean}`F` at {lean}`x` from the principal symbols of the matrix entries of {lean}`P`
+({name}`TauCeti.sectionEntry`); by {forward}`TauCeti.classicalPrincipalSymbol_sectionEntry` the same
+map is read off in every pair of frames. It is $`0` when {lean}`P` is not a classical
+pseudodifferential operator of order {lean}`m`. -/
 def sectionClassicalPrincipalSymbol (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) : E x →ₗ[ℂ] F x :=
   open Classical in
@@ -257,15 +274,16 @@ def sectionClassicalPrincipalSymbol (x : M)
   else 0
 
 /-- The principal symbol of an operator that is not a classical pseudodifferential operator of
-order `m` is `0`, by convention. -/
+order {lean}`m` is $`0`, by convention. -/
 theorem sectionClassicalPrincipalSymbol_of_notMem
     (hP : P ∉ sectionClassicalPseudodifferentialOperators m) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     sectionClassicalPrincipalSymbol m P x ξ = 0 := by
   simp [sectionClassicalPrincipalSymbol, hP]
 
-/-- The coordinates in the preferred frame of `F` at `x` of `σ_m(P)(x, ξ) u` are the matrix of
-principal symbols applied to the coordinates of `u` in the preferred frame of `E`. -/
+/-- The coordinates in the preferred frame of {lean}`F` at {lean}`x` of $`\sigma_m(P)(x, \xi) u` are
+the matrix of principal symbols applied to the coordinates of {lean}`u` in the preferred frame of
+{lean}`E`. -/
 private theorem repr_sectionClassicalPrincipalSymbol
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) (u : E x) :
@@ -280,9 +298,10 @@ private theorem repr_sectionClassicalPrincipalSymbol
 /-! ### Changes of frames -/
 
 omit [FiniteDimensional ℂ V] in
-/-- **Changing the output frame.** The principal symbol of an entry of `P` with output frame
-`(t', χ, ℓ)` is a combination of the principal symbols of the entries with the same input and the
-preferred output frame at `x`, with the coefficients `χ(x) ℓ(t'ₓ t₀'⁻¹ bⱼ)`. -/
+/-- *Changing the output frame.* The principal symbol of an entry of {lean}`P` with output frame
+$`(t', \chi, \mathcal{l})` is a combination of the principal symbols of the entries with the same
+input and the preferred output frame at {lean}`x`, with the coefficients
+$`\chi(x) \ell(t'_x {t'_0}^{-1} b_j)`. -/
 private theorem classicalPrincipalSymbol_sectionEntry_eq_sum_output
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -324,10 +343,10 @@ private theorem classicalPrincipalSymbol_sectionEntry_eq_sum_output
     (trivializationAt W F x).symmL_apply (R := ℂ) hx]
 
 omit [FiniteDimensional ℂ W] in
-/-- **Changing the input frame.** The principal symbol of `f ↦ χ ℓ(t' (P (f s)))`, reading `P`
-along a smooth section `s`, is a combination of the principal symbols of the entries with the
-preferred input frame at `x` and the same output, with the coefficients `bᵢ*(t₀ₓ s(x))` of `s(x)`
-in that frame. -/
+/-- *Changing the input frame.* The principal symbol of $`f \mapsto \chi \ell(t'(P(f s)))`, reading
+{lean}`P` along a smooth section {lean}`s`, is a combination of the principal symbols of the entries
+with the preferred input frame at {lean}`x` and the same output, with the coefficients
+$`b_i^*(t_{0,x} s(x))` of $`s(x)` in that frame. -/
 private theorem classicalPrincipalSymbol_cutoffFrameCoeff_comp_comp_toSpanSingleton_eq_sum
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (s : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
@@ -383,9 +402,10 @@ private theorem classicalPrincipalSymbol_cutoffFrameCoeff_comp_comp_toSpanSingle
   simp [k, ContMDiffMap.ofReal_apply, hθx, frameCutoff_self (V := V) (W := W) n E F x, mul_comm]
 
 omit [FiniteDimensional ℂ W] in
-/-- **Changing the input frame of an entry.** The principal symbol of an entry of `P` with input
-frame `(t, ψ, v)` is a combination of the principal symbols of the entries with the preferred input
-frame at `x` and the same output, with the coefficients `ψ(x) bᵢ*(t₀ₓ t⁻¹ₓ v)`. -/
+/-- *Changing the input frame of an entry.* The principal symbol of an entry of {lean}`P` with input
+frame $`(t, \psi, v)` is a combination of the principal symbols of the entries with the preferred
+input frame at {lean}`x` and the same output, with the coefficients
+$`\psi(x) b_i^*(t_{0,x} t^{-1}_x v)`. -/
 private theorem classicalPrincipalSymbol_sectionEntry_eq_sum_input
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -408,12 +428,12 @@ private theorem classicalPrincipalSymbol_sectionEntry_eq_sum_input
 
 /-! ### The transformation law -/
 
-/-- **The transformation law of the principal symbol.** For all trivializations `t` of `E` and `t'`
-of `F` in their atlases, real smooth functions `ψ`, `χ` supported in their base sets, `v ∈ V` and
-complex-linear `ℓ : W → ℂ`, the principal symbol of the matrix entry
-`f ↦ χ ℓ(t' (P (f ψ t⁻¹ v)))` of `P` at `ξ ∈ T*ₓM` is
-`χ(x) ψ(x) ℓ(t'ₓ (σ_m(P)(x, ξ) (t⁻¹ₓ v)))`. So `σ_m(P)(x, ξ)` does not depend on the frames it is
-read off in. -/
+/-- *The transformation law of the principal symbol.* For all trivializations {lean}`t` of {lean}`E`
+and {lean}`t'` of {lean}`F` in their atlases, real smooth functions {lean}`ψ`, {lean}`χ` supported
+in their base sets, $`v \in V` and complex-linear $`\mathcal{l} : W \to \mathbb{C}`, the principal
+symbol of the matrix entry $`f \mapsto \chi \ell(t'(P(f \psi t^{-1} v)))` of {lean}`P` at
+$`\xi \in T^*_x M` is $`\chi(x) \psi(x) \mathcal{l}(t'_x (\sigma_m(P)(x, \xi) (t^{-1}_x v)))`. So
+$`\sigma_m(P)(x, \xi)` does not depend on the frames it is read off in. -/
 theorem classicalPrincipalSymbol_sectionEntry
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -437,10 +457,12 @@ theorem classicalPrincipalSymbol_sectionEntry
   push_cast
   ring
 
-/-- **Characterization of the principal symbol.** Fix trivializations `t` of `E` and `t'` of `F`
-in their atlases and cutoffs `ψ`, `χ` supported in their base sets and nonzero at `x`. Then
-`σ_m(P)(x, ξ)` is the linear map `A : E_x → F_x` exactly when the principal symbol of every matrix
-entry `f ↦ χ ℓ(t' (P (f ψ t⁻¹ v)))` of `P` at `ξ` is `χ(x) ψ(x) ℓ(t'ₓ (A (t⁻¹ₓ v)))`. -/
+/-- *Characterization of the principal symbol.* Fix trivializations {lean}`t` of {lean}`E` and
+{lean}`t'` of {lean}`F` in their atlases and cutoffs {lean}`ψ`, {lean}`χ` supported in their base
+sets and nonzero at {lean}`x`. Then $`\sigma_m(P)(x, \xi)` is the linear map $`A : E_x \to F_x`
+exactly when the principal symbol of every matrix entry
+$`f \mapsto \chi \ell(t'(P(f \psi t^{-1} v)))` of {lean}`P` at {lean}`ξ` is
+$`\chi(x) \psi(x) \ell(t'_x(A(t^{-1}_x v)))`. -/
 theorem sectionClassicalPrincipalSymbol_eq_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -459,13 +481,14 @@ theorem sectionClassicalPrincipalSymbol_eq_iff
   exact mul_left_cancel₀ hc
     ((classicalPrincipalSymbol_sectionEntry hP t ψ hψ v t' χ hχ ℓ x ξ).symm.trans (h v ℓ))
 
-/-- **Reading an operator along a section.** For a smooth section `s` of `E`, a trivialization
-`t'` of `F` in its atlas, a cutoff `χ` supported in its base set and a complex-linear functional
-`ℓ`, the principal symbol at `ξ ∈ T*ₓM` of the classical pseudodifferential operator
-`f ↦ χ ℓ(t' (P (f s)))` is `χ(x) ℓ(t'ₓ (σ_m(P)(x, ξ) s(x)))`. That this operator is classical is
-`cutoffFrameCoeff_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`. The
-transformation law `TauCeti.classicalPrincipalSymbol_sectionEntry` is the case of the cut-off
-frame sections `s = ψ t⁻¹ v`. -/
+/-- *Reading an operator along a section.* For a smooth section {lean}`s` of {lean}`E`, a
+trivialization {lean}`t'` of {lean}`F` in its atlas, a cutoff {lean}`χ` supported in its base set
+and a complex-linear functional {lean}`ℓ`, the principal symbol at $`\xi \in T^*_x M` of the
+classical pseudodifferential operator $`f \mapsto \chi \ell(t'(P(f s)))` is
+$`\chi(x) \mathcal{l}(t'_x (\sigma_m(P)(x, \xi) s(x)))`. That this operator is classical is
+{name}`cutoffFrameCoeff_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators`. The
+transformation law {name}`TauCeti.classicalPrincipalSymbol_sectionEntry` is the case of the cut-off
+frame sections $`s = \psi t^{-1} v`. -/
 theorem classicalPrincipalSymbol_cutoffFrameCoeff_comp_comp_toSpanSingleton
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (s : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
@@ -486,10 +509,11 @@ theorem classicalPrincipalSymbol_cutoffFrameCoeff_comp_comp_toSpanSingleton
   simp only [mul_one, Basis.coord_apply]
   ring
 
-/-- **Pairing the output of an operator with a field of functionals.** Let `L` send a smooth section
-`σ` of `F` to the function `x ↦ φ x (σ x)`, for a field `φ` of complex-linear functionals on the
-fibres of `F` vanishing outside a compact set. For a smooth section `s` of `E`, the operator
-`f ↦ L (P (f · s))` is a classical pseudodifferential operator of order `m`. -/
+/-- *Pairing the output of an operator with a field of functionals.* Let {lean}`L` send a smooth
+section $`\sigma` of {lean}`F` to the function $`x \mapsto \varphi(x)(\sigma(x))`, for a field
+{lean}`φ` of complex-linear functionals on the fibres of {lean}`F` vanishing outside a compact set.
+For a smooth section {lean}`s` of {lean}`E`, the operator $`f \mapsto L (P (f \cdot s))` is a
+classical pseudodifferential operator of order {lean}`m`. -/
 theorem comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators_of_apply_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (s : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
@@ -527,9 +551,10 @@ theorem comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators_of_ap
     (cutoffFrameCoeff_comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators _ _ _ _
       hP s) _
 
-/-- The principal symbol at `ξ ∈ T*ₓM` of the operator `f ↦ L (P (f · s))` of
-`TauCeti.comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators_of_apply_eq`, where
-`L σ = (x ↦ φ x (σ x))`, is `φ x (σ_m(P)(x, ξ) (s x))`. -/
+/-- The principal symbol at $`\xi \in T^*_x M` of the operator $`f \mapsto L (P (f \cdot s))` of
+{name}`TauCeti.comp_comp_toSpanSingleton_mem_classicalPseudodifferentialOperators_of_apply_eq`,
+where $`L(\sigma) = (x \mapsto \varphi(x)(\sigma(x)))`, is $`\varphi x (\sigma_m(P)(x, \xi) (s x))`.
+-/
 theorem classicalPrincipalSymbol_comp_comp_toSpanSingleton_of_apply_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (s : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
@@ -579,13 +604,14 @@ theorem classicalPrincipalSymbol_comp_comp_toSpanSingleton_of_apply_eq
   simp [g, hL, hρx.self_of_nhds, t'.symmL_apply (R := ℂ) hx, mul_comm]
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] in
-/-- **Classicality from scalar readings.** A properly supported operator `P` from `E` to `F` is a
-classical pseudodifferential operator of order `m` when, for every compactly supported smooth
-section `σ` of `E`, every compact set `K` and every cut-off frame coefficient
-`h ↦ χ ℓ(t' h)` of the sections of `F`, there are finitely many maps `L i` from the sections of
-`F` to the functions, with `L i h` vanishing wherever `h` does, such that each scalar operator
-`g ↦ L i (P (g · σ))` is classical of order `m` and, over `K`, the frame coefficient is a
-combination `∑ a i · L i` with smooth coefficients `a i`. -/
+/-- *Classicality from scalar readings.* A properly supported operator {lean}`P` from {lean}`E` to
+{lean}`F` is a classical pseudodifferential operator of order {lean}`m` when, for every compactly
+supported smooth section $`\sigma` of {lean}`E`, every compact set $`K` and every cut-off frame
+coefficient $`h \mapsto \chi \mathcal{l}(t' h)` of the sections of {lean}`F`, there are finitely
+many maps $`L(i)` from the sections of {lean}`F` to the functions, with $`L(i)(h)` vanishing
+wherever {lean}`h` does, such that each scalar operator $`g \mapsto L i (P (g \cdot \sigma))` is
+classical of order {lean}`m` and, over $`K`, the frame coefficient is a combination
+$`\sum_i a(i) \cdot L(i)` with smooth coefficients $`a(i)`. -/
 theorem mem_sectionClassicalPseudodifferentialOperators_of_forall_cutoffFrameCoeff_eq_sum
     (hP : IsSectionProperlySupported P)
     (h : ∀ σ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯, IsCompact σ.tsupport → ∀ K : Set M,
@@ -628,8 +654,9 @@ theorem mem_sectionClassicalPseudodifferentialOperators_of_forall_cutoffFrameCoe
 omit [T2Space M] [FiniteDimensional ℂ V] [FiniteDimensional ℂ W] [∀ x, Module ℝ (E x)]
   [VectorBundle ℝ V E] [∀ x, Module ℝ (F x)] [VectorBundle ℝ W F] in
 variable (V W) in
-/-- Two linear maps `E_x → F_x` are equal when every functional `ℓ` takes the same value on their
-readings `t₀'ₓ (A (t₀⁻¹ₓ v))` in the preferred trivializations at `x`. -/
+/-- Two linear maps $`E_x \to F_x` are equal when every functional $`\mathcal{l}` takes the same
+value on their readings $`t'_{0,x}(A(t^{-1}_{0,x} v))` in the preferred trivializations at
+{lean}`x`. -/
 private theorem linearMap_ext_trivializationAt {x : M} {A B : E x →ₗ[ℂ] F x}
     (h : ∀ (v : V) (ℓ : W →L[ℂ] ℂ),
       ℓ ((trivializationAt W F x).continuousLinearMapAt ℂ x
@@ -641,8 +668,8 @@ private theorem linearMap_ext_trivializationAt {x : M} {A B : E x →ₗ[ℂ] F 
     (FiberBundle.mem_baseSet_trivializationAt' x) (FiberBundle.mem_baseSet_trivializationAt' x)
       fun v ↦ (SeparatingDual.eq_iff_forall_dual_eq (R := ℂ)).2 (h v)
 
-/-- In the preferred frames at `x`, the coordinates of the principal symbol are the principal
-symbols of the entries of `P`. -/
+/-- In the preferred frames at {lean}`x`, the coordinates of the principal symbol are the principal
+symbols of the entries of {lean}`P`. -/
 private theorem coord_sectionClassicalPrincipalSymbol
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) (v : V) (ℓ : W →L[ℂ] ℂ) :
@@ -656,10 +683,11 @@ private theorem coord_sectionClassicalPrincipalSymbol
   rw [classicalPrincipalSymbol_sectionEntry hP, frameCutoff_self (V := V) (W := W) n E F x]
   simp
 
-/-- **The principal symbol is local.** If two classical pseudodifferential operators
-`P, Q : Γ(E) → Γ(F)` of order `m` have the same outputs near `x`, that is `P s = Q s` near `x` for
-every smooth section `s` of `E`, then they have the same principal symbol at `x`. This is the
-bundle version of `TauCeti.classicalPrincipalSymbol_eq_of_eventually_apply_eq`. -/
+/-- *The principal symbol is local.* If two classical pseudodifferential operators
+$`P, Q : \Gamma(E) \to \Gamma(F)` of order {lean}`m` have the same outputs near {lean}`x`, that is
+$`P(s) = Q(s)` near {lean}`x` for every smooth section $`s` of {lean}`E`, then they have the same
+principal symbol at {lean}`x`. This is the bundle version of
+{name}`TauCeti.classicalPrincipalSymbol_eq_of_eventually_apply_eq`. -/
 theorem sectionClassicalPrincipalSymbol_eq_of_eventually_apply_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) {x : M}
@@ -674,12 +702,12 @@ theorem sectionClassicalPrincipalSymbol_eq_of_eventually_apply_eq
     ((mem_sectionClassicalPseudodifferentialOperators_iff.1 hQ).2 _ _ _ _ _ _ _ _)
     (h.mono fun y hy f ↦ by simp only [sectionEntry_apply, hy]) ξ
 
-/-- **Reading the principal symbol through one matrix entry.** For a linear functional `ℓ` on
-`F_x` and a vector `w ∈ E_x`, there are cutoffs `ψ`, `χ`, a vector `v` and a functional `ℓ'`
-such that the matrix entry of each operator `R` in the preferred trivializations at `x` with these
-data has principal symbol `ℓ (σ_r(R)(x, ξ) w)` at `ξ`, for every order `r`, every classical
-pseudodifferential operator `R` of order `r` and every covector `ξ ∈ T*ₓM`. The point is that the
-entry data do not depend on `r`, `R` or `ξ`. -/
+/-- *Reading the principal symbol through one matrix entry.* For a linear functional {lean}`ℓ` on
+$`F_x` and a vector $`w \in E_x`, there are cutoffs $`\psi`, $`\chi`, a vector $`v` and a functional
+$`\mathcal{l}'` such that the matrix entry of each operator $`R` in the preferred trivializations at
+{lean}`x` with these data has principal symbol $`\mathcal{l} (\sigma_r(R)(x, \xi) w)` at $`\xi`, for
+every order $`r`, every classical pseudodifferential operator $`R` of order $`r` and every covector
+$`\xi \in T^*_x M`. The point is that the entry data do not depend on $`r`, $`R` or $`\xi`. -/
 theorem exists_sectionEntry_classicalPrincipalSymbol_eq (x : M) (ℓ : F x →ₗ[ℂ] ℂ) (w : E x) :
     ∃ (ψ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hψ : tsupport ψ ⊆ (trivializationAt V E x).baseSet)
       (χ : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯) (hχ : tsupport χ ⊆ (trivializationAt W F x).baseSet)
@@ -721,7 +749,7 @@ theorem sectionClassicalPrincipalSymbol_add
     ← coord_sectionClassicalPrincipalSymbol hP, ← coord_sectionClassicalPrincipalSymbol hQ,
     LinearMap.add_apply, map_add, map_add]
 
-/-- The principal symbol is homogeneous in the operator: `σ_m(c P) = c σ_m(P)`. -/
+/-- The principal symbol is homogeneous in the operator: $`\sigma_m(c P) = c \sigma_m(P)`. -/
 theorem sectionClassicalPrincipalSymbol_smul
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (c : ℂ) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -734,8 +762,8 @@ theorem sectionClassicalPrincipalSymbol_smul
     ← coord_sectionClassicalPrincipalSymbol hP,
     LinearMap.smul_apply, map_smul, map_smul, smul_eq_mul]
 
-/-- Multiplying by a nonzero complex number multiplies the principal symbol, whether or not `P`
-is of order `m`. -/
+/-- Multiplying by a nonzero complex number multiplies the principal symbol, whether or not
+{lean}`P` is of order {lean}`m`. -/
 theorem sectionClassicalPrincipalSymbol_smul_of_ne_zero {c : ℂ} (hc : c ≠ 0) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     sectionClassicalPrincipalSymbol m (c • P) x ξ =
@@ -748,7 +776,7 @@ theorem sectionClassicalPrincipalSymbol_smul_of_ne_zero {c : ℂ} (hc : c ≠ 0)
     rw [sectionClassicalPrincipalSymbol_of_notMem hP, sectionClassicalPrincipalSymbol_of_notMem hcP,
       smul_zero]
 
-/-- The principal symbol of the zero operator is `0`. -/
+/-- The principal symbol of the zero operator is $`0`. -/
 @[simp]
 theorem sectionClassicalPrincipalSymbol_zero (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -758,7 +786,7 @@ theorem sectionClassicalPrincipalSymbol_zero (x : M)
     (zero_mem (sectionClassicalPseudodifferentialOperators (V := V) (E := E) (W := W) (F := F) m))
     0 x ξ
 
-/-- The principal symbol of `-P` is the negative of that of `P`. -/
+/-- The principal symbol of $`-P` is the negative of that of {lean}`P`. -/
 theorem sectionClassicalPrincipalSymbol_neg (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
     sectionClassicalPrincipalSymbol m (-P) x ξ = -sectionClassicalPrincipalSymbol m P x ξ := by
@@ -767,7 +795,7 @@ theorem sectionClassicalPrincipalSymbol_neg (x : M)
   · rw [sectionClassicalPrincipalSymbol_of_notMem hP,
       sectionClassicalPrincipalSymbol_of_notMem (by rwa [neg_mem_iff]), neg_zero]
 
-/-- The principal symbol of `P - Q` is the difference of those of `P` and `Q`. -/
+/-- The principal symbol of $`P - Q` is the difference of those of {lean}`P` and {lean}`Q`. -/
 theorem sectionClassicalPrincipalSymbol_sub
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) (x : M)
@@ -777,8 +805,8 @@ theorem sectionClassicalPrincipalSymbol_sub
   rw [sub_eq_add_neg, sectionClassicalPrincipalSymbol_add hP (neg_mem hQ),
     sectionClassicalPrincipalSymbol_neg, ← sub_eq_add_neg]
 
-/-- The principal symbol of a finite sum of operators of order `m` between bundles is the sum of
-their principal symbols. -/
+/-- The principal symbol of a finite sum of operators of order {lean}`m` between bundles is the sum
+of their principal symbols. -/
 theorem sectionClassicalPrincipalSymbol_sum {ι : Type*} (s : Finset ι)
     {P : ι → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     (hP : ∀ i ∈ s, P i ∈ sectionClassicalPseudodifferentialOperators m) (x : M)
@@ -794,8 +822,8 @@ theorem sectionClassicalPrincipalSymbol_sum {ι : Type*} (s : Finset ι)
         (Submodule.sum_mem _ fun j hj ↦ hP j (Finset.mem_insert_of_mem hj)),
       ih fun j hj ↦ hP j (Finset.mem_insert_of_mem hj)]
 
-/-- **Operators of lower order.** A classical pseudodifferential operator between bundles of order
-`m - 1` has principal symbol `0` in order `m`. -/
+/-- *Operators of lower order.* A classical pseudodifferential operator between bundles of order
+$`m - 1` has principal symbol $`0` in order {lean}`m`. -/
 theorem sectionClassicalPrincipalSymbol_eq_zero_of_mem_sub_one
     (hP : P ∈ sectionClassicalPseudodifferentialOperators (m - 1)) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -806,9 +834,9 @@ theorem sectionClassicalPrincipalSymbol_eq_zero_of_mem_sub_one
     ((mem_sectionClassicalPseudodifferentialOperators_iff.1 hP).2 _ _ _ _ _ _ _ _)]
   simp
 
-/-- **The kernel of the principal symbol.** The principal symbol of a classical
-pseudodifferential operator of order `m` between bundles vanishes exactly when the operator has
-order `m - 1`. -/
+/-- *The kernel of the principal symbol.* The principal symbol of a classical pseudodifferential
+operator of order {lean}`m` between bundles vanishes exactly when the operator has order $`m - 1`.
+-/
 theorem sectionClassicalPrincipalSymbol_eq_zero_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) :
     (∀ x ξ, sectionClassicalPrincipalSymbol m P x ξ = 0) ↔
@@ -821,8 +849,8 @@ theorem sectionClassicalPrincipalSymbol_eq_zero_iff
   rw [classicalPrincipalSymbol_sectionEntry hP, h]
   simp
 
-/-- Two classical pseudodifferential operators of order `m` between bundles with the same
-principal symbol differ by an operator of order `m - 1`. -/
+/-- Two classical pseudodifferential operators of order {lean}`m` between bundles with the same
+principal symbol differ by an operator of order $`m - 1`. -/
 theorem sub_mem_sectionClassicalPseudodifferentialOperators_of_sectionClassicalPrincipalSymbol_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m)
@@ -832,7 +860,7 @@ theorem sub_mem_sectionClassicalPseudodifferentialOperators_of_sectionClassicalP
   refine (sectionClassicalPrincipalSymbol_eq_zero_iff (sub_mem hP hQ)).1 fun x ξ ↦ ?_
   rw [sectionClassicalPrincipalSymbol_sub hP hQ, h x ξ, sub_self]
 
-/-- Adding an operator of order `m - 1` does not change the principal symbol of order `m`. -/
+/-- Adding an operator of order $`m - 1` does not change the principal symbol of order {lean}`m`. -/
 theorem sectionClassicalPrincipalSymbol_add_of_mem_sub_one
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators (m - 1)) (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) :
@@ -857,8 +885,8 @@ theorem sectionClassicalPrincipalSymbol_zero_covector (x : M) :
     simp
   · exact sectionClassicalPrincipalSymbol_of_notMem hP x 0
 
-/-- **Homogeneity.** The principal symbol of order `m` is positively homogeneous of degree `m` in
-the covector: `σ_m(P)(x, t ξ) = t ^ m σ_m(P)(x, ξ)` for `t > 0`. -/
+/-- *Homogeneity.* The principal symbol of order {lean}`m` is positively homogeneous of degree
+{lean}`m` in the covector: $`\sigma_m(P)(x, t \xi) = t^m \sigma_m(P)(x, \xi)` for $`t > 0`. -/
 theorem sectionClassicalPrincipalSymbol_smul_covector (x : M)
     (ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) {t : ℝ} (ht : 0 < t) :
     sectionClassicalPrincipalSymbol m P x (t • ξ) =
@@ -872,18 +900,20 @@ theorem sectionClassicalPrincipalSymbol_smul_covector (x : M)
 
 /-! ### Differential operators -/
 
-/-- **The principal symbol of a differential operator between bundles.** Let `P : Γ(E) → Γ(F)` be a
-differential operator of order at most `k` in Grothendieck's sense, for commutators with
-multiplication by complex-valued smooth functions, so that `P` is a classical pseudodifferential
-operator of order `k`
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_mem_differentialOperators`). At the
-differential `df_x` of a real-valued smooth function `f`, if it is nonzero, its principal
-symbol of order `k` is read from the `k`-fold commutator of `P` with multiplication by `f`:
+/-- *The principal symbol of a differential operator between bundles.* Let
+$`P : \Gamma(E) \to \Gamma(F)` be a differential operator of order at most {lean}`k` in
+Grothendieck's sense, for commutators with multiplication by complex-valued smooth functions, so
+that {lean}`P` is a classical pseudodifferential operator of order {lean}`k`
+({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_mem_differentialOperators`). At
+the differential $`df_x` of a real-valued smooth function {lean}`f`, if it is nonzero, its principal
+symbol of order {lean}`k` is read from the {lean}`k`-fold commutator of {lean}`P` with
+multiplication by {lean}`f`:
 
-`σ_k(P)(x, df_x) (s x) = (i ^ k / k!) ([⋯[P, f], …, f] s)(x)`
+$`\sigma_k(P)(x, df_x) (s x) = (i^k / k!) ([\cdots[P, f], \ldots, f] s)(x)`
 
-for every smooth section `s` of `E`. This is the angular-frequency convention `σ(∂ⱼ) = i ξⱼ`;
-the scalar case is `TauCeti.classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`. -/
+for every smooth section {lean}`s` of {lean}`E`. This is the angular-frequency convention
+$`\sigma(\partial_j) = i \xi_j`; the scalar case is
+{name}`TauCeti.classicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators`. -/
 theorem sectionClassicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators {k : ℕ}
     (hP : P ∈ differentialOperators ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯
       Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ k)
@@ -923,11 +953,11 @@ theorem sectionClassicalPrincipalSymbol_mvfderiv_of_mem_differentialOperators {k
     ← sectionEntry_smulCommutator_pow]
   simp [sectionEntry_apply, ← hRdef, hRs, hρx]
 
-/-- **The principal symbol of a bundle map.** If `P : Γ(E) → Γ(F)` is linear over the
-complex-valued smooth functions, that is, a smooth bundle map from `E` to `F` acting on sections,
-then its principal symbol of order `0` at every nonzero covector `ξ ∈ T*ₓM` is its fibre map at
-`x`: `σ₀(P)(x, ξ) (s x) = (P s)(x)`. This generalizes
-`TauCeti.sectionClassicalPrincipalSymbol_id`. -/
+/-- *The principal symbol of a bundle map.* If $`P : \Gamma(E) \to \Gamma(F)` is linear over the
+complex-valued smooth functions, that is, a smooth bundle map from {lean}`E` to {lean}`F` acting on
+sections, then its principal symbol of order $`0` at every nonzero covector $`\xi \in T^*_x M` is
+its fibre map at {lean}`x`: $`\sigma_0(P)(x, \xi) (s x) = (P s)(x)`. This generalizes
+{forward}`TauCeti.sectionClassicalPrincipalSymbol_id`. -/
 theorem sectionClassicalPrincipalSymbol_apply_of_map_smul
     (hP : ∀ (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) s, P (f • s) = f • P s) {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0)
@@ -942,10 +972,10 @@ theorem sectionClassicalPrincipalSymbol_apply_of_map_smul
   rw [hf] at h
   simpa using h
 
-/-- **The principal symbol of a bundle map is its fibre map.** If `P : Γ(E) → Γ(F)` is linear over
-the complex-valued smooth functions and acts at `x` through a linear map `L : E_x → F_x`, that is
-`(P s)(x) = L (s x)` for every smooth section `s`, then `σ₀(P)(x, ξ) = L` at every nonzero
-covector `ξ ∈ T*ₓM`. -/
+/-- *The principal symbol of a bundle map is its fibre map.* If $`P : \Gamma(E) \to \Gamma(F)` is
+linear over the complex-valued smooth functions and acts at {lean}`x` through a linear map
+$`L : E_x \to F_x`, that is $`(P(s))(x) = L(s(x))` for every smooth section $`s`, then
+$`\sigma_0(P)(x, \xi) = L` at every nonzero covector $`\xi \in T^*_x M`. -/
 theorem sectionClassicalPrincipalSymbol_eq_of_map_smul
     (hP : ∀ (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) s, P (f • s) = f • P s) {x : M}
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) {L : E x →ₗ[ℂ] F x}
@@ -960,10 +990,10 @@ theorem sectionClassicalPrincipalSymbol_eq_of_map_smul
       (trivializationAt V E x).symm_apply_apply_mk (FiberBundle.mem_baseSet_trivializationAt V E x)]
   rw [← hv, sectionClassicalPrincipalSymbol_apply_of_map_smul hP hξ, hL]
 
-/-- **Bundle maps of order `-1` vanish.** Over a manifold of positive dimension, an operator
-`P : Γ(E) → Γ(F)` which is linear over the smooth functions, that is a smooth bundle map, is a
-classical pseudodifferential operator of order `-1` only when it is zero: its principal symbol of
-order `0` at a nonzero covector is its fibre map. -/
+/-- *Bundle maps of order $`-1` vanish.* Over a manifold of positive dimension, an operator
+$`P : \Gamma(E) \to \Gamma(F)` which is linear over the smooth functions, that is a smooth bundle
+map, is a classical pseudodifferential operator of order $`-1` only when it is zero: its principal
+symbol of order $`0` at a nonzero covector is its fibre map. -/
 theorem mem_sectionClassicalPseudodifferentialOperators_neg_one_iff_of_map_smul
     [Nontrivial (CoordinateSpace n)]
     (hP : ∀ (f : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯) s, P (f • s) = f • P s) :
@@ -978,16 +1008,18 @@ theorem mem_sectionClassicalPseudodifferentialOperators_neg_one_iff_of_map_smul
 /-! ### Ellipticity -/
 
 variable (m P) in
-/-- A classical pseudodifferential operator `P : Γ(E) → Γ(F)` of order `m` is **elliptic at** `x`
-if its principal symbol `σ_m(P)(x, ξ) : E_x → F_x` (`TauCeti.sectionClassicalPrincipalSymbol`)
-is bijective at every nonzero covector `ξ ∈ T*ₓM`. -/
+/-- A classical pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` of order {lean}`m` is
+*elliptic at* {lean}`x` if its principal symbol $`\sigma_m(P)(x, \xi) : E_x \to F_x`
+({name}`TauCeti.sectionClassicalPrincipalSymbol`) is bijective at every nonzero covector
+$`\xi \in T^*_x M`.
+-/
 def IsSectionClassicalEllipticAt (x : M) : Prop :=
   ∀ ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ, ξ ≠ 0 →
     Function.Bijective (sectionClassicalPrincipalSymbol m P x ξ)
 
 variable (m P) in
-/-- A classical pseudodifferential operator between bundles is **elliptic** if it is elliptic at
-every point (`TauCeti.IsSectionClassicalEllipticAt`). -/
+/-- A classical pseudodifferential operator between bundles is *elliptic* if it is elliptic at
+every point ({name}`TauCeti.IsSectionClassicalEllipticAt`). -/
 def IsSectionClassicalElliptic : Prop :=
   ∀ x : M, IsSectionClassicalEllipticAt m P x
 
@@ -1000,15 +1032,15 @@ theorem isSectionClassicalElliptic_iff :
     IsSectionClassicalElliptic m P ↔ ∀ x : M, IsSectionClassicalEllipticAt m P x :=
   Iff.rfl
 
-/-- At a point where `P` is elliptic, the principal symbol `σ_m(P)(x, ξ)` at a nonzero covector
-`ξ` sends nonzero vectors to nonzero vectors, since it is injective. -/
+/-- At a point where {lean}`P` is elliptic, the principal symbol $`\sigma_m(P)(x, \xi)` at a nonzero
+covector {lean}`ξ` sends nonzero vectors to nonzero vectors, since it is injective. -/
 theorem IsSectionClassicalEllipticAt.sectionClassicalPrincipalSymbol_apply_ne_zero {x : M}
     (hPx : IsSectionClassicalEllipticAt m P x)
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) {v : E x} (hv : v ≠ 0) :
     sectionClassicalPrincipalSymbol m P x ξ v ≠ 0 :=
   ((isSectionClassicalEllipticAt_iff.1 hPx ξ hξ).1.ne_iff' (map_zero _)).2 hv
 
-/-- **Ellipticity only sees the principal symbol.** Adding an operator of order `m - 1` does not
+/-- *Ellipticity only sees the principal symbol.* Adding an operator of order $`m - 1` does not
 change ellipticity at a point. -/
 theorem isSectionClassicalEllipticAt_add_iff
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators (m - 1)) {x : M} :
@@ -1016,7 +1048,7 @@ theorem isSectionClassicalEllipticAt_add_iff
   simp only [isSectionClassicalEllipticAt_iff,
     sectionClassicalPrincipalSymbol_add_of_mem_sub_one hQ]
 
-/-- **Ellipticity only sees the principal symbol.** Adding an operator of order `m - 1` does not
+/-- *Ellipticity only sees the principal symbol.* Adding an operator of order $`m - 1` does not
 change ellipticity. -/
 theorem isSectionClassicalElliptic_add_iff
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators (m - 1)) :
@@ -1036,10 +1068,10 @@ theorem isSectionClassicalElliptic_smul_iff {c : ℂ} (hc : c ≠ 0) :
     IsSectionClassicalElliptic m (c • P) ↔ IsSectionClassicalElliptic m P :=
   forall_congr' fun _ ↦ isSectionClassicalEllipticAt_smul_iff hc
 
-/-- A linear combination `a P + b Q` of operators of order `m` is elliptic exactly when the same
-combination `a σ_m(P)(x, ξ) + b σ_m(Q)(x, ξ)` of their principal symbols is bijective at every
-nonzero covector. With `a = 1 - τ` and `b = τ`, this is the ellipticity of the straight-line
-homotopy from `P` to `Q`. -/
+/-- A linear combination {lean}`a • P + b • Q` of operators of order {lean}`m` is elliptic exactly
+when the same combination $`a \sigma_m(P)(x, \xi) + b \sigma_m(Q)(x, \xi)` of their principal
+symbols is bijective at every nonzero covector. With $`a = 1 - \tau` and $`b = \tau`, this is the
+ellipticity of the straight-line homotopy from {lean}`P` to {lean}`Q`. -/
 theorem isSectionClassicalElliptic_smul_add_smul_iff
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hQ : Q ∈ sectionClassicalPseudodifferentialOperators m) (a b : ℂ) :
@@ -1051,17 +1083,17 @@ theorem isSectionClassicalElliptic_smul_add_smul_iff
     sectionClassicalPrincipalSymbol_add (Submodule.smul_mem _ a hP) (Submodule.smul_mem _ b hQ),
     sectionClassicalPrincipalSymbol_smul hP, sectionClassicalPrincipalSymbol_smul hQ]
 
-/-- **Ellipticity forces equal ranks.** Over a manifold of positive dimension, if `P : Γ(E) → Γ(F)`
-is elliptic at some point, then `E` and `F` have the same rank: the principal symbol at a nonzero
-covector is a linear isomorphism between the fibres. -/
+/-- *Ellipticity forces equal ranks.* Over a manifold of positive dimension, if
+$`P : \Gamma(E) \to \Gamma(F)` is elliptic at some point, then {lean}`E` and {lean}`F` have the same
+rank: the principal symbol at a nonzero covector is a linear isomorphism between the fibres. -/
 theorem IsSectionClassicalEllipticAt.finrank_eq [Nontrivial (CoordinateSpace n)] {x : M}
     (hPx : IsSectionClassicalEllipticAt m P x) : finrank ℂ V = finrank ℂ W := by
   obtain ⟨ξ, hξ⟩ := exists_ne (0 : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ)
   exact finrank_eq_of_bijective_fiber (hPx _ hξ)
 
-/-- **Ellipticity forces the order.** Over a manifold of positive dimension, an operator between
-bundles elliptic at some point is a classical pseudodifferential operator of order `m` unless both
-model fibres are trivial: otherwise its principal symbol vanishes, and the zero map between the
+/-- *Ellipticity forces the order.* Over a manifold of positive dimension, an operator between
+bundles elliptic at some point is a classical pseudodifferential operator of order {lean}`m` unless
+both model fibres are trivial: otherwise its principal symbol vanishes, and the zero map between the
 fibres is not bijective. -/
 theorem IsSectionClassicalEllipticAt.mem_or_subsingleton [Nontrivial (CoordinateSpace n)] {x : M}
     (hPx : IsSectionClassicalEllipticAt m P x) :
@@ -1092,9 +1124,9 @@ theorem isSectionClassicalEllipticAt_of_subsingleton_fiber [Subsingleton V] [Sub
 /-! ### The identity -/
 
 omit [FiniteDimensional ℂ W] in
-/-- **The principal symbol of the identity.** The identity of `Γ(E)` has principal symbol of order
-`0` the identity of `E_x` at every nonzero covector `ξ ∈ T*ₓM`: the case `P = id` of
-`TauCeti.sectionClassicalPrincipalSymbol_eq_of_map_smul`. -/
+/-- *The principal symbol of the identity.* The identity of $`\Gamma(E)` has principal symbol of
+order $`0` the identity of $`E_x` at every nonzero covector $`\xi \in T^*_x M`: the case
+$`P = \operatorname{id}` of {name}`TauCeti.sectionClassicalPrincipalSymbol_eq_of_map_smul`. -/
 @[simp]
 theorem sectionClassicalPrincipalSymbol_id (x : M)
     {ξ : TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ} (hξ : ξ ≠ 0) :
@@ -1103,7 +1135,7 @@ theorem sectionClassicalPrincipalSymbol_id (x : M)
   sectionClassicalPrincipalSymbol_eq_of_map_smul (fun _ _ ↦ rfl) hξ fun _ ↦ rfl
 
 omit [FiniteDimensional ℂ W] in
-/-- **The identity is elliptic** of order `0`: its principal symbol at a nonzero covector is the
+/-- *The identity is elliptic* of order $`0`: its principal symbol at a nonzero covector is the
 identity of the fibre. -/
 theorem isSectionClassicalElliptic_id :
     IsSectionClassicalElliptic 0 (LinearMap.id : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ]
@@ -1112,9 +1144,9 @@ theorem isSectionClassicalElliptic_id :
   exact Function.bijective_id
 
 omit [FiniteDimensional ℂ W] in
-/-- **Scalar principal symbols.** An operator `Λ : Γ(E) → Γ(E)` whose principal symbol is
-`σ_m(Λ)(x, ξ) = a(x, ξ) • 1` for a scalar function `a` vanishing at no nonzero covector is
-elliptic. -/
+/-- *Scalar principal symbols.* An operator $`\Lambda : \Gamma(E) \to \Gamma(E)` whose principal
+symbol is $`\sigma_m(\Lambda)(x, \xi) = a(x, \xi) \cdot 1` for a scalar function {lean}`a` vanishing
+at no nonzero covector is elliptic. -/
 theorem isSectionClassicalElliptic_of_sectionClassicalPrincipalSymbol_eq_smul_id
     {Λ : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     {a : (x : M) → (TangentSpace 𝓘(ℝ, CoordinateSpace n) x →L[ℝ] ℝ) → ℂ}
@@ -1130,9 +1162,9 @@ section DifferentialOperator
 variable [∀ x, IsScalarTower ℝ ℂ (E x)] [∀ x, IsScalarTower ℝ ℂ (F x)] {k : ℕ}
 
 omit [FiniteDimensional ℂ W] in
-/-- The matrix entries of a differential operator `P : Γ(E) → Γ(F)` of order at most `k` have
-principal symbol `i ^ k` times the reading in the frames of the geometric principal symbol of
-`P`. -/
+/-- The matrix entries of a differential operator $`P : \Gamma(E) \to \Gamma(F)` of order at most
+{lean}`k` have principal symbol $`i^k` times the reading in the frames of the geometric principal
+symbol of {lean}`P`. -/
 private theorem classicalPrincipalSymbol_sectionEntry_of_mem_differentialOperators
     (hP : P ∈ differentialOperators ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯
       Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ k)
@@ -1188,20 +1220,20 @@ private theorem classicalPrincipalSymbol_sectionEntry_of_mem_differentialOperato
   push_cast
   field_simp
 
-/-- **The principal symbol of a differential operator between bundles.** Let the real structures
-of the fibres of `E` and `F` be those underlying their complex structures, and let
-`P : Γ(E) → Γ(F)` be a differential operator of order at most `k` in Grothendieck's sense, for
-commutators with multiplication by complex-valued smooth functions, so that `P` is a classical
-pseudodifferential operator of order `k`
-(`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_mem_differentialOperators`). At every
-nonzero covector `ξ ∈ T*ₓM` its principal symbol of order `k` is `i ^ k` times its geometric
-principal symbol (`TauCeti.sectionPrincipalSymbol`), defined by iterated commutators with
-real-valued functions:
+/-- *The principal symbol of a differential operator between bundles.* Let the real structures of
+the fibres of {lean}`E` and {lean}`F` be those underlying their complex structures, and let
+$`P : \Gamma(E) \to \Gamma(F)` be a differential operator of order at most {lean}`k` in
+Grothendieck's sense, for commutators with multiplication by complex-valued smooth functions, so
+that {lean}`P` is a classical pseudodifferential operator of order {lean}`k`
+({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_mem_differentialOperators`). At
+every nonzero covector $`\xi \in T^*_x M` its principal symbol of order {lean}`k` is $`i^k` times
+its geometric principal symbol ({name}`TauCeti.sectionPrincipalSymbol`), defined by iterated
+commutators with real-valued functions:
 
-`σ_k(P)(x, ξ) = i ^ k σ_geom(P)(ξ)`.
+$`\sigma_k(P)(x, \xi) = i^k \sigma_{\mathrm{geom}}(P)(\xi)`.
 
-This is the angular-frequency convention `σ(∂ⱼ) = i ξⱼ`, as for scalar operators
-(`TauCeti.classicalPrincipalSymbol_complexifyLinearMap`). -/
+This is the angular-frequency convention $`\sigma(\partial_j) = i \xi_j`, as for scalar operators
+({name}`TauCeti.classicalPrincipalSymbol_complexifyLinearMap`). -/
 theorem sectionClassicalPrincipalSymbol_apply_of_mem_differentialOperators
     (hP : P ∈ differentialOperators ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯
       Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ k)
@@ -1225,11 +1257,12 @@ theorem sectionClassicalPrincipalSymbol_apply_of_mem_differentialOperators
     frameCutoff_self (V := V) (W := W) n E F x]
   simp
 
-/-- **Ellipticity of a differential operator between bundles.** A differential operator
-`P : Γ(E) → Γ(F)` of order at most `k`, as in
-`TauCeti.sectionClassicalPrincipalSymbol_apply_of_mem_differentialOperators`, is elliptic at `x` as
-a classical pseudodifferential operator of order `k` exactly when it is elliptic at `x` in the
-sense of its geometric principal symbol (`TauCeti.IsSectionEllipticAt`). -/
+/-- *Ellipticity of a differential operator between bundles.* A differential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order at most {lean}`k`, as in
+{name}`TauCeti.sectionClassicalPrincipalSymbol_apply_of_mem_differentialOperators`, is elliptic at
+{lean}`x` as a classical pseudodifferential operator of order {lean}`k` exactly when it is elliptic
+at {lean}`x` in the sense of its geometric principal symbol ({name}`TauCeti.IsSectionEllipticAt`).
+-/
 theorem isSectionClassicalEllipticAt_iff_isSectionEllipticAt
     (hP : P ∈ differentialOperators ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯
       Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ k) {x : M} :
@@ -1251,12 +1284,12 @@ theorem isSectionClassicalEllipticAt_iff_isSectionEllipticAt
   exact ⟨fun hP' _ ξ hξ ↦ (h ξ hξ).1 (hP' ξ hξ),
     fun hP' ξ hξ ↦ (h ξ hξ).2 (hP' BoundarylessManifold.isInteriorPoint ξ hξ)⟩
 
-/-- **Ellipticity of a differential operator between bundles.** A differential operator
-`P : Γ(E) → Γ(F)` of order at most `k` is elliptic as a classical pseudodifferential operator of
-order `k` exactly when it is elliptic in the sense of its geometric principal symbol
-(`TauCeti.IsSectionElliptic`). So the elliptic theory of pseudodifferential operators applies to
-elliptic differential operators, such as operators of Laplace type
-(`TauCeti.IsSectionLaplaceType.isSectionElliptic`). -/
+/-- *Ellipticity of a differential operator between bundles.* A differential operator
+$`P : \Gamma(E) \to \Gamma(F)` of order at most {lean}`k` is elliptic as a classical
+pseudodifferential operator of order {lean}`k` exactly when it is elliptic in the sense of its
+geometric principal symbol ({name}`TauCeti.IsSectionElliptic`). So the elliptic theory of
+pseudodifferential operators applies to elliptic differential operators, such as operators of
+Laplace type ({name}`TauCeti.IsSectionLaplaceType.isSectionElliptic`). -/
 theorem isSectionClassicalElliptic_iff_isSectionElliptic
     (hP : P ∈ differentialOperators ℂ C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯
       Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ k) :

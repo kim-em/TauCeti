@@ -9,107 +9,115 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ChartQua
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power.ApproximateResolvent
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ResolventParametrix.Sobolev
 public import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative powers from Seeley's resolvent parametrix on a vector bundle
 
-Let `V` be a real vector bundle over a compact manifold `M` modelled on `ℝⁿ`, with a smooth
-Riemannian metric `g`, and let `P : Γ(V) → Γ(V)` be a real differential operator of order at most
-`2` whose geometric principal symbol is a negative scalar at every nonzero covector, such as an
-operator of Laplace type `1 + ∇*∇`. It acts on the sections of the complexification `ℂ ⊗ V` by
-complexification. Give the fibres of `ℂ ⊗ V` the Hermitian metric of the complexification of `g`
-(`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`), let `μ` be a finite
-measure on `M` with a smooth positive density, and let `A` be the realization of `P` in
-`L²(ℂ ⊗ V, μ)` with domain `H²(M; ℂ ⊗ V)` (`TauCeti.sectionChartSobolevRealization`). This file
-describes the negative powers `A^{-σ}`, `0 < σ < 1`, when `A` is self-adjoint, strictly positive and
-has compact resolvent. It is the bundle form of
-`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub` for functions, and
-it follows that proof.
+Let $`V` be a real vector bundle over a compact manifold $`M` modelled on $`\mathbb{R}^n`, with a
+smooth Riemannian metric $`g`, and let $`P : \Gamma(V) \to \Gamma(V)` be a real differential
+operator of order at most $`2` whose geometric principal symbol is a negative scalar at every
+nonzero covector, such as an operator of Laplace type $`1 + \nabla\cdot\nabla`. It acts on the
+sections of the complexification $`\mathbb{C} \otimes V` by complexification. Give the fibres of
+$`\mathbb{C} \otimes V` the Hermitian metric of the complexification of $`g`
+({name}`Bundle.ContMDiffRiemannianMetric.complexificationInnerProductSpace`), let $`\mu` be a finite
+measure on $`M` with a smooth positive density, and let $`A` be the realization of $`P` in
+$`L^2(\mathbb{C} \otimes V, \mu)` with domain $`H^2(M; \mathbb{C} \otimes V)`
+({name}`TauCeti.sectionChartSobolevRealization`). This file describes the negative powers
+$`A^{-\sigma}`, $`0 < \sigma < 1`, when $`A` is self-adjoint, strictly positive and has compact
+resolvent. It is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.NegativePower")}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`
+for functions, and it follows that proof.
 
-**Negative powers as Balakrishnan's integral.** Seeley's resolvent parametrix `G(z)` on the
-Sobolev scale of `ℂ ⊗ V`
-(`TauCeti.exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add`)
-is a family of right parametrices of `P - z` whose remainders gain `N` orders uniformly in `z`, on
-an open set of spectral parameters containing the closed negative real axis. These are the
+*Negative powers as Balakrishnan's integral.* Seeley's resolvent parametrix $`G(z)` on the Sobolev
+scale of $`\mathbb{C} \otimes V`
+({name}`TauCeti.exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add`)
+is a family of right parametrices of $`P - z` whose remainders gain $`N` orders uniformly in $`z`,
+on an open set of spectral parameters containing the closed negative real axis. These are the
 hypotheses of Balakrishnan's formula for the negative powers of the realization of an elliptic
 operator on a Hermitian bundle
-(`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`), so for
-`2 s < N`
+({name}`TauCeti.IsSectionClassicalElliptic.exists_negPow_eq_integral_sub_of_sub_smul_eq_add`), so
+for $`2 s < N`
 
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) G(-t) dt - S`
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G(-t) \, dt - S`
 
-with `G(-t)` read in `L²(ℂ ⊗ V, μ)` and `S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)` bounded, in the
-namespace `TauCeti`:
-`exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub`.
+with $`G(-t)` read in $`L^2(\mathbb{C} \otimes V, \mu)` and
+$`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)` bounded, in the namespace
+TauCeti:
+{forward (full := TauCeti.exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub)}`exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub`.
 
-**Seeley's symbol of the negative powers.** The parametrices `G(z)` are chart quantizations of
-parameter-dependent matrix symbols `Bᵢ`. Between the `L²` spaces of any Hermitian bundles, the chart
-quantization of Balakrishnan integrals of symbols is the Balakrishnan integral of their chart
+*Seeley's symbol of the negative powers.* The parametrices $`G(z)` are chart quantizations of
+parameter-dependent matrix symbols $`B_i`. Between the $`L^2` spaces of any Hermitian bundles, the
+chart quantization of Balakrishnan integrals of symbols is the Balakrishnan integral of their chart
 quantizations
-(`TauCeti.sectionChartSobolevToLpSection_comp_sectionChartSobolevQuantization_balakrishnanIntegral`,
-from `TauCeti.comp_sectionChartSobolevQuantization_balakrishnanIntegral_comp`). Hence
+({forward}`TauCeti.sectionChartSobolevToLpSection_comp_sectionChartSobolevQuantization_balakrishnanIntegral`,
+from {name}`TauCeti.comp_sectionChartSobolevQuantization_balakrishnanIntegral_comp`). Hence
 
-`A^{-σ} = Op_χ(B_σ(B)) - S`,
+$`A^{-\sigma} = \operatorname{Op}_{\chi}(B_{\sigma}(B)) - S`,
 
-where `B_σ(Bᵢ) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) Bᵢ(-t) dt`
-(`TauCeti.ParameterSymbol.balakrishnanIntegral`) are the symbols of order `-2 σ` that Seeley's
-construction assigns to `A^{-σ}` in the charts
-(`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`).
+where $`B_\sigma(B_i) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B_i(-t) \, dt`
+({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`) are the symbols of order $`-2 \sigma` that
+Seeley's construction assigns to $`A^{-\sigma}` in the charts
+({forward}`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`).
 
-**Classical symbols.** Seeley's symbols are classical up to any order. In each chart there is one
-classical matrix symbol `cᵢ` of order `-2 σ` on `ℂ^ι`, vanishing at the positions outside the
-support of `ψᵢ`, with principal symbol `ψᵢ(x) qᵢ(x, ξ) ^ (-σ) • id`, where `qᵢ` is the principal
-symbol of `P` read in the chart, such that `B_σ(Bᵢ)` is `cᵢ` up to a symbol of order `-N - 2 σ`
-for the truncation with `N` terms
-(`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub` in the namespace
-`TauCeti.ParameterSymbol`).
-The principal symbol of `P` is a positive scalar, so its powers need no functional calculus on
-`ℂ^ι`, which with its sup norm is not a Hilbert space. Splitting the quantization of
-`B_σ(Bᵢ) = cᵢ - Rᵢ` gives
+*Classical symbols.* Seeley's symbols are classical up to any order. In each chart there is one
+classical matrix symbol $`c_i` of order $`-2 \sigma` on $`\mathbb{C}^{\iota}`, vanishing at the
+positions outside the support of $`\psi_i`, with principal symbol
+$`\psi_i(x) q_i(x, \xi)^{-\sigma} \cdot id`, where $`q_i` is the principal symbol of $`P` read in
+the chart, such that $`B_{\sigma}(B_i)` is $`c_i` up to a symbol of order $`-N - 2 \sigma` for the
+truncation with $`N` terms
+({name (full := TauCeti.ParameterSymbol.exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub)}`exists_classicalSymbol_forall_balakrishnanIntegral_ofSpatial_comp_eq_sub`
+in the namespace {name}`TauCeti.ParameterSymbol`). The principal symbol of $`P` is a positive
+scalar, so its powers need no functional calculus on $`\mathbb{C}^{\iota}`, which with its sup norm
+is not a Hilbert space. Splitting the quantization of $`B_{\sigma}(B_i) = c_i - R_i` gives
 
-`A^{-σ} = Op_χ(c) - S`,
+$`A^{-\sigma} = \operatorname{Op}_{\chi}(c) - S`,
 
-with `S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)`, for every `s ≥ 0` and the same symbols `cᵢ`
-(`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`). So
-`A^{-σ}` is patched from classical pseudodifferential operators of order `-2 σ` in the charts, whose
-principal symbols are the powers of that of `P`, modulo an operator mapping `L²(ℂ ⊗ V, μ)` into
-every `H^{2 s}(M; ℂ ⊗ V)`.
+with $`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)`, for every
+$`s \ge 0` and the same symbols $`c_i`
+({forward}`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`).
+So $`A^{-\sigma}` is patched from classical pseudodifferential operators of order $`-2 \sigma` in
+the charts, whose principal symbols are the powers of that of $`P`, modulo an operator mapping
+$`L^2(\mathbb{C} \otimes V, \mu)` into every $`H^{2 s}(M; \mathbb{C} \otimes V)`.
 
-**The real structure of `ℂ ⊗ V`.** The `L²` theory of a Hermitian bundle reads the real vector
-space structure of its fibres from the complex one (`NormedSpace.complexToReal`), while the
-Sobolev scale of `ℂ ⊗ V` and Seeley's parametrix use the real structure of the tensor products
-`ℂ ⊗[ℝ] V x`, and that of the model fibre `TauCeti.Complexification F`. The two are
-definitionally equal, but instance search does not identify them. The statements therefore install
-the real structures `NormedSpace.complexToReal` on the fibres and on the model fibre as local
-instances, together with the real vector bundle structure and smoothness of `ℂ ⊗ V` for them and
-the continuity of the fibre norm
-(`Bundle.ContMDiffRiemannianMetric.continuousFiberNorm_complexification`).
+*The real structure of $`\mathbb{C} \otimes V`.* The $`L^2` theory of a Hermitian bundle reads the
+real vector space structure of its fibres from the complex one ({name}`NormedSpace.complexToReal`),
+while the Sobolev scale of $`\mathbb{C} \otimes V` and Seeley's parametrix use the real structure of
+the tensor products $`\mathbb{C} \otimes_{\mathbb{R}} V x`, and that of the model fibre
+{forward_lean}`TauCeti.Complexification F`. The two are definitionally equal, but instance search
+does not identify them. The statements therefore install the real structures
+{name}`NormedSpace.complexToReal` on the fibres and on the model fibre as local instances, together
+with the real vector bundle structure and smoothness of $`\mathbb{C} \otimes V` for them and the
+continuity of the fibre norm
+({name}`Bundle.ContMDiffRiemannianMetric.continuousFiberNorm_complexification`).
 
 ## Main results
 
-* In the namespace `TauCeti`,
-  `sectionChartSobolevToLpSection_comp_sectionChartSobolevQuantization_balakrishnanIntegral`:
-  Balakrishnan's formula for chart quantizations between Hermitian bundles on `L²`.
-* In the namespace `TauCeti`,
-  `exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub`:
+* In the namespace TauCeti,
+  {forward (full := TauCeti.sectionChartSobolevToLpSection_comp_sectionChartSobolevQuantization_balakrishnanIntegral)}`sectionChartSobolevToLpSection_comp_sectionChartSobolevQuantization_balakrishnanIntegral`:
+  Balakrishnan's formula for chart quantizations between Hermitian bundles on $`L^2`.
+* In the namespace TauCeti,
+  {forward (full := TauCeti.exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub)}`exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub`:
   the negative powers of the realization as Balakrishnan's integral of Seeley's parametrix on the
-  bundle, modulo an operator gaining `2 s < N` orders.
-* `TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`:
-  the negative powers of the realization as the chart quantization of Seeley's symbol on the
-  bundle, modulo an operator gaining `2 s < N` orders.
-* `TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`: the
-  negative powers of the realization as the chart quantization of classical symbols of order
-  `-2 σ` with principal symbol `q ^ (-σ) • id`, modulo an operator mapping `L²(ℂ ⊗ V, μ)` into
-  every `H^{2 s}(M; ℂ ⊗ V)`.
+  bundle, modulo an operator gaining $`2 s < N` orders.
+* {forward}`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`:
+  the negative powers of the realization as the chart quantization of Seeley's symbol on the bundle,
+  modulo an operator gaining $`2 s < N` orders.
+* {forward}`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub`:
+  the negative powers of the realization as the chart quantization of classical symbols of order
+  $`-2 \sigma` with principal symbol $`q^{-\sigma} \cdot id`, modulo an operator mapping
+  $`L^2(\mathbb{C} \otimes V, \mu)` into every $`H^{2 s}(M; \mathbb{C} \otimes V)`.
 
 ## References
 
-* R. T. Seeley, *Complex powers of an elliptic operator*, in *Singular Integrals*, Proc. Sympos.
-  Pure Math. **10**, Amer. Math. Soc., 1967, 288–307.
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* R. T. Seeley, _Complex powers of an elliptic operator_, in _Singular Integrals_, Proc. Sympos.
+  Pure Math. *10*, Amer. Math. Soc., 1967, 288–307.
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §§9–11 (the resolvent parametrix and the complex powers).
-* A. V. Balakrishnan, *Fractional powers of closed operators and the semigroups generated by them*,
-  Pacific J. Math. **10** (1960), 419–437.
+* A. V. Balakrishnan, _Fractional powers of closed operators and the semigroups generated by them_,
+  Pacific J. Math. *10* (1960), 419–437.
 -/
 
 public section
@@ -157,7 +165,7 @@ variable {κ γ : Type*} [Fintype κ] [Fintype γ]
     Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, V⟯ Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); F, V⟯ 2} [DecidableEq ι]
   (g : ContMDiffRiemannianMetric 𝓘(ℝ, CoordinateSpace n) ∞ F V)
 
-/-! ### Balakrishnan's formula on `L²` -/
+/-! ### Balakrishnan's formula on $`L^2` -/
 
 section Balakrishnan
 
@@ -199,20 +207,22 @@ variable {W₁ : Type*} [NormedAddCommGroup W₁] [NormedSpace ℂ W₁] [Finite
   (hBK : ∀ i, ∀ x ∉ K i, ∀ ξ z, (B i).coefficient ((x, ξ), z) = 0)
 
 include hBK in
-/-- **Balakrishnan's formula for chart quantizations between Hermitian bundles on `L²`.** Let `Bᵢ`
-be parameter-dependent symbols of order `m` with values in `W₁ →L[ℂ] W₂`, for the model fibres
-`W₁`, `W₂` of Hermitian bundles `E₁`, `E₂`, on a set `Λ` of spectral parameters containing the
-closed negative real axis, vanishing at the positions outside compact sets `Kᵢ`, and let `σ < 1`
-with `m - 2 σ + 2 < 0`. Read from `L²(E₁, μ)` to `L²(E₂, μ)`, the chart quantization of their
-Balakrishnan integrals `B_σ(Bᵢ)` (`TauCeti.ParameterSymbol.balakrishnanIntegral`), symbols of order
-`m - 2 σ + 2`, is the Balakrishnan integral of the chart quantizations `G(-t)` of the symbols
-`Bᵢ(-t)`:
+/-- *Balakrishnan's formula for chart quantizations between Hermitian bundles on $`L^2`.* Let $`B_i`
+be parameter-dependent symbols of order {lean}`m` with values in {lean}`W₁ →L[ℂ] W₂`, for the model
+fibres {lean}`W₁`, {lean}`W₂` of Hermitian bundles {lean}`E₁`, {lean}`E₂`, on a set {lean}`Λ` of
+spectral parameters containing the closed negative real axis, vanishing at the positions outside
+compact sets $`K_i`, and let $`\sigma < 1` with $`m - 2 \sigma + 2 < 0`. Read from $`L^2(E_1, \mu)`
+to $`L^2(E_2, \mu)`, the chart quantization of their Balakrishnan integrals $`B_{\sigma}(B_i)`
+({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`), symbols of order $`m - 2 \sigma + 2`, is the
+Balakrishnan integral of the chart quantizations $`G(-t)` of the symbols $`B_i(-t)`:
 
-`Op_χ(B_σ(B)) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) G(-t) dt`,
+$`\operatorname{Op}_\chi(B_\sigma(B)) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G(-t) \, dt`,
 
-a Bochner integral of bounded operators `L²(E₁, μ) → L²(E₂, μ)`. This is the bundle form of
-`TauCeti.chartSobolevToLp_comp_chartSobolevQuantization_balakrishnanIntegral`, and the `L²` reading
-of `TauCeti.comp_sectionChartSobolevQuantization_balakrishnanIntegral_comp`. -/
+a Bochner integral of bounded operators $`L^2(E_1, \mu) \to L^2(E_2, \mu)`. This is the bundle form
+of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.NegativePower")}`TauCeti.chartSobolevToLp_comp_chartSobolevQuantization_balakrishnanIntegral`,
+and the $`L^2` reading of
+{name}`TauCeti.comp_sectionChartSobolevQuantization_balakrishnanIntegral_comp`. -/
 theorem sectionChartSobolevToLpSection_comp_sectionChartSobolevQuantization_balakrishnanIntegral :
     sectionChartSobolevToLpSection μ he₂ φ₂ t₂ ρ₂ hρ₂ b₂ hμ hφ₂ hρ₂φ₂
         (by linarith : (0 : ℝ) ≤ 0 - (m - 2 * σ + 2)) ∘L
@@ -284,10 +294,10 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimension
   [∀ i, MemTrivializationAtlas (s' i)] (ρ₂ χ₂ : γ → C^∞⟮𝓘(ℝ, CoordinateSpace n), M; ℝ⟯)
   (hρ₂ : ∀ i, tsupport (ρ₂ i) ⊆ (s i).baseSet) (hχ₂ : ∀ i, tsupport (χ₂ i) ⊆ (s' i).baseSet)
 
-/-- Read in `L²(E, μ)`, the chart quantization of symbols `Tᵢ` of order `κ ≤ 0` whose coefficients
-are those of `T₁ᵢ - T₂ᵢ`, for symbols `T₁ᵢ` of order `a ≤ κ` and `T₂ᵢ` of order `d ≤ κ`, is the
-chart quantization of the `T₁ᵢ` minus that of the `T₂ᵢ`, the latter with values in `H^r(E)` for
-`0 ≤ r ≤ -d`. -/
+/-- Read in $`L^2(E, \mu)`, the chart quantization of symbols $`T_i` of order $`\kappa \le 0` whose
+coefficients are those of $`T_{1i} - T_{2i}`, for symbols $`T_{1i}` of order $`a \le \kappa` and
+$`T_{2i}` of order $`d \le \kappa`, is the chart quantization of the $`T_{1i}` minus that of the
+$`T_{2i}`, the latter with values in $`H^r(E)` for $`0 \le r \le -d`. -/
 theorem sectionChartSobolevToLpSection_comp_sectionChartSobolevQuantization_eq_sub
     {κ a d r : ℝ} (hκ : κ ≤ 0) (ha : a ≤ κ) (hd : d ≤ κ) (hr0 : 0 ≤ r) (hr : r ≤ 0 - d)
     {T : γ → Symbol n W W κ} {T₁ : γ → Symbol n W W a} {T₂ : γ → Symbol n W W d}
@@ -362,25 +372,28 @@ local notation "𝒜" => sectionChartSobolevRealization hμ he₀ φ₀ t₀ ρ�
   (zero_le_two : (0 : ℝ) ≤ 2)
 
 open ParameterSymbol in
-/-- **Negative powers from Seeley's resolvent parametrix on a vector bundle.** Let `P` be a real
-differential operator of order at most `2` on the sections of `V` whose geometric principal symbol
-is a negative scalar at every nonzero covector, and let the charts, frames and cutoffs be as in
-Seeley's parametrix on the Sobolev scale of `ℂ ⊗ V` (in the namespace `TauCeti`,
-`exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add`). Give
-the fibres of `ℂ ⊗ V` the Hermitian metric of the complexification of a smooth Riemannian metric
-`g` on `V`, let `μ` be a finite measure with a smooth positive density, and suppose that the
-realization `A` of the complexification of `P` in `L²(ℂ ⊗ V, μ)` with domain `H²(M; ℂ ⊗ V)` is
-self-adjoint, strictly positive and has compact resolvent. Let `0 < σ < 1`. Then on an open set `Λ`
+/-- *Negative powers from Seeley's resolvent parametrix on a vector bundle.* Let {lean}`P` be a real
+differential operator of order at most $`2` on the sections of {lean}`V` whose geometric principal
+symbol is a negative scalar at every nonzero covector, and let the charts, frames and cutoffs be as
+in Seeley's parametrix on the Sobolev scale of $`\mathbb{C} \otimes V` (in the namespace TauCeti,
+{name}`exists_sectionChartSobolevExtension_comp_sectionChartSobolevQuantization_sub_smul_eq_add`).
+Give the fibres of $`\mathbb{C} \otimes V` the Hermitian metric of the complexification of a smooth
+Riemannian metric {lean}`g` on {lean}`V`, let {lean}`μ` be a finite measure with a smooth positive
+density, and suppose that the realization $`A` of the complexification of {lean}`P` in
+$`L^2(\mathbb{C} \otimes V, \mu)` with domain $`H^2(M; \mathbb{C} \otimes V)` is self-adjoint,
+strictly positive and has compact resolvent. Let $`0 < \sigma < 1`. Then on an open set $`\Lambda`
 of spectral parameters containing the closed negative real axis the local Seeley parametrices are
-defined, and for all `s ≥ 0` and `N > 2 s`, with `G(z) : H⁰(M; ℂ ⊗ V) → H²(M; ℂ ⊗ V)` the chart
-quantization of the symbols `Qᵢ(z)` of their first `N` terms, read in `L²(ℂ ⊗ V, μ)`, there is a
-bounded operator `S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)` with
+defined, and for all $`s \ge 0` and $`N > 2 s`, with
+$`G(z) : H^0(M; \mathbb{C} \otimes V) \to H^2(M; \mathbb{C} \otimes V)` the chart quantization of
+the symbols $`Q_i(z)` of their first $`N` terms, read in $`L^2(\mathbb{C} \otimes V, \mu)`, there is
+a bounded operator $`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)` with
 
-`A^{-σ} = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) G(-t) dt - S`.
+$`A^{-\sigma} = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} G(-t) \, dt - S`.
 
-The local operators of Laplace type whose parametrices are used, and the set `Λ`, are the same for
-all `s` and `N`. This is the bundle form of
-`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`. -/
+The local operators of Laplace type whose parametrices are used, and the set $`\Lambda`, are the
+same for all $`s` and $`N`. This is the bundle form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.NegativePower")}`TauCeti.exists_negPow_chartSobolevRealization_eq_integral_chartSobolevQuantization_sub`.
+-/
 theorem exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
       ∃ q : ℝ, q < 0 ∧ sectionPrincipalSymbol 𝓘(ℝ, CoordinateSpace n)
@@ -479,27 +492,31 @@ theorem exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSob
   · exact hcont 0
 
 open ParameterSymbol in
-/-- **The negative powers are chart quantizations of Seeley's symbol on a vector bundle.** Let `P`,
-the charts, frames and cutoffs, the Hermitian metric of `ℂ ⊗ V` and the realization `A` be as in
-Balakrishnan's formula above (in the namespace `TauCeti`,
-`exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub`),
-so that `A` is self-adjoint, strictly positive and has compact resolvent, and let `0 < σ < 1`. On an
-open set `Λ` of spectral parameters containing the closed negative real axis, chosen independently
-of `s` and `N`, let `s ≥ 0` and `N > 2 s`, and let `Bᵢ` be the parameter-dependent matrix symbols
-`ψᵢ Bₙ,ᵢ` of the first `N` terms of the local Seeley parametrices. Their Balakrishnan integrals
-`B_σ(Bᵢ) = (sin (π σ) / π) ∫₀^∞ t ^ (-σ) Bᵢ(-t) dt`
-(`TauCeti.ParameterSymbol.balakrishnanIntegral`), Seeley's symbols of `A^{-σ}` in the charts, are
-symbols of order `-2 σ`, and there is a bounded operator
-`S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)` with
+/-- *The negative powers are chart quantizations of Seeley's symbol on a vector bundle.* Let
+{lean}`P`, the charts, frames and cutoffs, the Hermitian metric of $`\mathbb{C} \otimes V` and the
+realization $`A` be as in Balakrishnan's formula above (in the namespace TauCeti,
+{name}`exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub`),
+so that $`A` is self-adjoint, strictly positive and has compact resolvent, and let
+$`0 < \sigma < 1`. On an open set $`\Lambda` of spectral parameters containing the closed negative
+real axis, chosen independently of $`s` and $`N`, let $`s \ge 0` and $`N > 2 s`, and let $`B_i` be
+the parameter-dependent matrix symbols $`\psi_i B_{n,i}` of the first $`N` terms of the local Seeley
+parametrices. Their Balakrishnan integrals
+$`B_\sigma(B_i) = \frac{\sin(\pi \sigma)}{\pi} \int_0^\infty t^{-\sigma} B_i(-t) \, dt`
+({name}`TauCeti.ParameterSymbol.balakrishnanIntegral`), Seeley's symbols of $`A^{-\sigma}` in the
+charts, are symbols of order $`-2 \sigma`, and there is a bounded operator
+$`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)` with
 
-`A^{-σ} = Op_χ(B_σ(B)) - S`,
+$`A^{-\sigma} = \operatorname{Op}_{\chi}(B_{\sigma}(B)) - S`,
 
-where `Op_χ(B_σ(B)) : H⁰(M; ℂ ⊗ V) → H^{2 σ}(M; ℂ ⊗ V)` is the chart quantization of these
-symbols, the matrices on `ℂ^ι` acting on the model fibre through the coordinates along the
-complexified basis, read in `L²(ℂ ⊗ V, μ)`. So `A^{-σ}` is the chart quantization of Seeley's symbol
-up to an operator gaining `2 s` orders, for any `s` once the parametrices have `N > 2 s` terms. This
+where
+$`\operatorname{Op}_\chi(B_\sigma(B)) : H^0(M; \mathbb{C} \otimes V) \to H^{2 \sigma}(M; \mathbb{C} \otimes V)`
+is the chart quantization of these symbols, the matrices on $`\mathbb{C}^{\iota}` acting on the
+model fibre through the coordinates along the complexified basis, read in
+$`L^2(\mathbb{C} \otimes V, \mu)`. So $`A^{-\sigma}` is the chart quantization of Seeley's symbol up
+to an operator gaining $`2 s` orders, for any $`s` once the parametrices have $`N > 2 s` terms. This
 is the bundle form of
-`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`. -/
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.NegativePower")}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_sub`.
+-/
 theorem exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →
       ∃ q : ℝ, q < 0 ∧ sectionPrincipalSymbol 𝓘(ℝ, CoordinateSpace n)
@@ -592,25 +609,31 @@ theorem exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuant
     hBK).symm
 
 open ParameterSymbol in
-/-- **The negative powers are chart quantizations of classical symbols on a vector bundle.** Let
-`P`, the charts, frames and cutoffs, the Hermitian metric of `ℂ ⊗ V` and the realization `A` be as
-in Balakrishnan's formula above (in the namespace `TauCeti`,
-`exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub`), so
-that `A` is self-adjoint, strictly positive and has compact resolvent, and let `0 < σ < 1`. Then,
-with `qᵢ` the principal symbol of `P` read in the chart `eᵢ`, there are classical matrix symbols
-`cᵢ` of order `-2 σ` on `ℂ^ι`, vanishing at the positions outside the support of `ψᵢ`, with
-principal symbol `ψᵢ(x) qᵢ(x, ξ) ^ (-σ) • id` at every nonzero frequency, such that for every
-`s ≥ 0` there is a bounded operator `S : L²(ℂ ⊗ V, μ) → H^{2 s}(M; ℂ ⊗ V)` with
+/-- *The negative powers are chart quantizations of classical symbols on a vector bundle.* Let
+{lean}`P`, the charts, frames and cutoffs, the Hermitian metric of $`\mathbb{C} \otimes V` and the
+realization $`A` be as in Balakrishnan's formula above (in the namespace TauCeti,
+{name}`exists_negPow_sectionChartSobolevRealization_eq_integral_sectionChartSobolevQuantization_sub`),
+so that $`A` is self-adjoint, strictly positive and has compact resolvent, and let
+$`0 < \sigma < 1`. Then, with $`q_i` the principal symbol of {lean}`P` read in the chart $`e_i`,
+there are classical matrix symbols $`c_i` of order $`-2 \sigma` on $`\mathbb{C}^{\iota}`, vanishing
+at the positions outside the support of $`\psi_i`, with principal symbol
+$`\psi_i(x) q_i(x, \xi)^{-\sigma} \cdot id` at every nonzero frequency, such that for every
+$`s \ge 0` there is a bounded operator
+$`S : L^2(\mathbb{C} \otimes V, \mu) \to H^{2 s}(M; \mathbb{C} \otimes V)` with
 
-`A^{-σ} = Op_χ(c) - S`,
+$`A^{-\sigma} = \operatorname{Op}_{\chi}(c) - S`,
 
-where `Op_χ(c) : H⁰(M; ℂ ⊗ V) → H^{2 σ}(M; ℂ ⊗ V)` is the chart quantization of the `cᵢ`, the
-matrices on `ℂ^ι` acting on the model fibre through the coordinates along the complexified basis,
-read in `L²(ℂ ⊗ V, μ)`. The symbols `cᵢ` do not depend on `s`, so `A^{-σ} - Op_χ(c)` maps
-`L²(ℂ ⊗ V, μ)` into every `H^{2 s}(M; ℂ ⊗ V)`. This refines
-`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`,
+where
+$`\operatorname{Op}_\chi(c) : H^0(M; \mathbb{C} \otimes V) \to H^{2 \sigma}(M; \mathbb{C} \otimes V)`
+is the chart quantization of the $`c_i`, the matrices on $`\mathbb{C}^{\iota}` acting on the model
+fibre through the coordinates along the complexified basis, read in
+$`L^2(\mathbb{C} \otimes V, \mu)`. The symbols $`c_i` do not depend on $`s`, so
+$`A^{-\sigma} - \operatorname{Op}_{\chi}(c)` maps $`L^2(\mathbb{C} \otimes V, \mu)` into every
+$`H^{2 s}(M; \mathbb{C} \otimes V)`. This refines
+{name}`TauCeti.exists_negPow_sectionChartSobolevRealization_eq_sectionChartSobolevQuantization_sub`,
 whose symbols are the Balakrishnan integrals of the truncated parametrices, and is the bundle form
-of `TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`.
+of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.ResolventParametrix.ClassicalPower")}`TauCeti.exists_negPow_chartSobolevRealization_eq_chartSobolevQuantization_classicalSymbol_sub`.
 -/
 theorem exists_negPow_sectionChartSobolevRealization_eq_quantization_classicalSymbol_sub
     (hP : ∀ (y : M) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace n) y →L[ℝ] ℝ), ζ ≠ 0 →

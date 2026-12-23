@@ -9,85 +9,99 @@ public import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Truncation
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.FiniteRank
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power
 import TauCeti.Analysis.InnerProductSpace.LinearPMap.Spectral.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spectral truncation of a classical operator on a vector bundle
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, `E` a smooth complex vector bundle over `M` with finite-dimensional model fibre whose
-fibres carry Hermitian inner products with continuous norms, and `P : Γ(E) → Γ(E)` a classical
-pseudodifferential operator of order `m ≥ 0`. Suppose its realization `A` in `L²(E, μ)` has compact
-resolvent. Let `B` be a Hilbert basis of eigenvectors of `A`, with `A (B k) = λₖ B k` and real
-eigenvalues bounded below by a common constant `c`. The spectral truncation at `Λ` is the
-coordinate projection
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, $`E` a smooth complex vector bundle over $`M` with finite-dimensional model
+fibre whose fibres carry Hermitian inner products with continuous norms, and
+$`P : \Gamma(E) \to \Gamma(E)` a classical pseudodifferential operator of order $`m \ge 0`. Suppose
+its realization $`A` in $`L^2(E, \mu)` has compact resolvent. Let $`B` be a Hilbert basis of
+eigenvectors of $`A`, with $`A(B(k)) = \lambda_k B(k)` and real eigenvalues bounded below by a
+common constant $`c`. The spectral truncation at $`\Lambda` is the coordinate projection
 
-`Π_Λ = B.projection {k | λₖ ≤ Λ}`
+$`\Pi_{\Lambda}`, the projection {name}`HilbertBasis.projection` of $`B` onto
+$`\{k \mid \lambda_k \le \Lambda\}`
 
-onto the eigenvectors with eigenvalues at most `Λ`. For the finite sum and smooth kernel results
-suppose `B` is represented by smooth eigensections `uₖ` of `P`.
-When `m > 0`, the Hermitian metric is smooth and `P` is elliptic and formally self-adjoint,
-`TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq` supplies such a basis.
-The lower bound on the eigenvalues is a separate hypothesis. It can be negative, for instance
-for a Laplacian shifted down by a constant.
+onto the eigenvectors with eigenvalues at most $`\Lambda`. For the finite sum and smooth kernel
+results suppose $`B` is represented by smooth eigensections $`u_k` of $`P`. When $`m > 0`, the
+Hermitian metric is smooth and $`P` is elliptic and formally self-adjoint,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Spectrum")}`TauCeti.IsSectionClassicalElliptic.exists_hilbertBasis_toLp_eq`
+supplies such a basis. The lower bound on the eigenvalues is a separate hypothesis. It can be
+negative, for instance for a Laplacian shifted down by a constant.
 
-* **Finite rank.** Only finitely many eigenvalues `λₖ` are at most `Λ`, and
-  `Π_Λ f = ∑_{λₖ ≤ Λ} ⟪uₖ, f⟫ uₖ` (`TauCeti.exists_finset_projection_setOf_le_apply_eq_sum`).
-* **Smooth kernels.** If the Hermitian metric of `E` is smooth, then on smooth sections `Π_Λ`
-  agrees in `L²` with an operator of order `-∞`
-  (`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_projection`). More
-  generally, so does `T Π_Λ` for every linear map `T` from `L²(E, μ)` to `L²(F, μ)` sending the
-  eigensections `uₖ` with `λₖ ≤ Λ` to smooth sections `wₖ`
-  (`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection`).
-  The operator constructed is `s ↦ ∑_{λₖ ≤ Λ} (∫ ⟪uₖ, s⟫ dμ) • wₖ`, which has order `-∞` with
-  the smooth kernel `∑_{λₖ ≤ Λ} wₖ(x) ⟪uₖ(y), ·⟫` by
-  `TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_sum_integral_smul`;
+* *Finite rank.* Only finitely many eigenvalues $`\lambda_k` are at most $`\Lambda`, and
+  $`\Pi_{\Lambda} f = \sum_{\lambda_k \le \Lambda} \langle u_k, f \rangle u_k`
+  ({forward}`TauCeti.exists_finset_projection_setOf_le_apply_eq_sum`).
+* *Smooth kernels.* If the Hermitian metric of $`E` is smooth, then on smooth sections
+  $`\Pi_{\Lambda}` agrees in $`L^2` with an operator of order $`-\infty`
+  ({forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_projection`).
+  More generally, so does $`T \Pi_{\Lambda}` for every linear map $`T` from $`L^2(E, \mu)` to
+  $`L^2(F, \mu)` sending the eigensections $`u_k` with $`\lambda_k \le \Lambda` to smooth sections
+  $`w_k`
+  ({forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection`).
+  The operator constructed is
+  $`s \mapsto \sum_{\lambda_k \le \Lambda} \left(\int \langle u_k, s \rangle \, d\mu\right) \cdot w_k`,
+  which has order $`-\infty` with the smooth kernel
+  $`\sum_{\lambda_k \le \Lambda} w_k(x) \langle u_k(y), \cdot \rangle` by
+  {name}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_apply_eq_sum_integral_smul`;
   the statements record only its existence.
 
-For the two norm estimates suppose `A` is self-adjoint and strictly positive. They apply to any
+For the two norm estimates suppose $`A` is self-adjoint and strictly positive. They apply to any
 Hilbert eigenbasis, including the one given by
-`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`.
-For a basis represented by smooth eigensections,
-`TauCeti.exists_mem_domain_sectionChartSobolevRealization_eq_smul` gives the eigenvector
-equations for `A`. A typical example is `L = 1 + ∇*∇` for a metric connection `∇`, with `m = 2`.
+{name}`IsSelfAdjoint.exists_hilbertBasis_forall_apply_eq_smul_of_hasCompactResolvent`. For a basis
+represented by smooth eigensections,
+{name}`TauCeti.exists_mem_domain_sectionChartSobolevRealization_eq_smul` gives the eigenvector
+equations for $`A`. A typical example is $`L = 1 + \nabla\cdot\nabla` for a metric connection
+$`\nabla`, with $`m = 2`.
 
-* **The tail estimate.** For every real `s ≥ 0` there is a constant `C`, independent of `Λ`, with
+* *The tail estimate.* For every real $`s \ge 0` there is a constant $`C`, independent of
+  $`\Lambda`, with
 
-  `‖x - Π_Λ x‖_{L²} ≤ C Λ^{-s} ‖x‖_{H^{s m}}` for all `Λ > 0` and `x ∈ H^{s m}(M; E)`
+  $`\|x - \Pi_{\Lambda} x\|_{L^2} \le C \Lambda^{-s} \|x\|_{H^{s m}}` for all $`\Lambda > 0` and
+  $`x \in H^{s m}(M; E)`
 
-  (`IsSelfAdjoint.exists_norm_sub_projection_apply_le`). It combines the
-  abstract estimate `‖u - Π_Λ u‖ ≤ Λ^{-s} ‖A^s u‖` (`LinearPMap.norm_sub_projection_apply_le`)
-  with the one-sided bound `‖A^s x‖ ≤ C ‖x‖_{H^{s m}}`
-  (`IsSelfAdjoint.exists_norm_posPow_sectionChartSobolevToLpSection_le`). Neither estimate
+  ({forward}`IsSelfAdjoint.exists_norm_sub_projection_apply_le`). It combines the abstract estimate
+  $`\|u - \Pi_{\Lambda} u\| \le \Lambda^{-s} \|A^s u\|`
+  ({name}`LinearPMap.norm_sub_projection_apply_le`) with the one-sided bound
+  $`\|A^s x\| \le C \|x\|_{H^{s m}}`
+  ({name}`IsSelfAdjoint.exists_norm_posPow_sectionChartSobolevToLpSection_le`). Neither estimate
   requires ellipticity.
-* **Finite-rank approximation of bounded operators.** For `s ≥ 0` and every bounded linear map
-  `T : L²(E, μ) → F` into a seminormed complex vector space, the tail estimate gives
-  `‖T - T Π_Λ‖_{H^{s m} → F} ≤ C ‖T‖ Λ^{-s}` for `Λ > 0`
-  (`IsSelfAdjoint.exists_norm_comp_sub_comp_projection_comp_le`). For `s > 0` this gives
-  convergence in operator norm as `Λ → ∞`. At `s = 0` the bound is uniform in `Λ` and convergence
-  can fail, for instance for the identity on an infinite-dimensional `L²(E, μ)`.
+* *Finite-rank approximation of bounded operators.* For $`s \ge 0` and every bounded linear map
+  $`T : L^2(E, \mu) \to F` into a seminormed complex vector space, the tail estimate gives
+  $`\|T - T \Pi_{\Lambda}\|_{H^{s m} \to F} \le C \|T\| \Lambda^{-s}` for $`\Lambda > 0`
+  ({forward}`IsSelfAdjoint.exists_norm_comp_sub_comp_projection_comp_le`). For $`s > 0` this gives
+  convergence in operator norm as $`\Lambda \to \infty`. At $`s = 0` the bound is uniform in
+  $`\Lambda` and convergence can fail, for instance for the identity on an infinite-dimensional
+  $`L^2(E, \mu)`.
 
-For `L = 1 + ∇*∇`, `s = 1/2` and `Λ = R²` with `R > 0` the last estimate reads
-`‖T - T Π_{R²}‖_{H¹ → F} ≤ C ‖T‖ / R`. This is the bundle form of
-`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`, for the Laplacian on
-functions.
+For $`L = 1 + \nabla\cdot\nabla`, $`s = 1/2` and $`\Lambda = R^2` with $`R > 0` the last estimate
+reads $`\|T - T \Pi_{R^2}\|_{H^1 \to F} \le C \|T\| / R`. This is the bundle form of
+{name (scope := "TauCeti.Geometry.Manifold.Riemannian.Sobolev.Truncation")}`TauCeti.Manifold.SobolevH1.norm_comp_toLp_sub_comp_projection_comp_toLp_le`,
+for the Laplacian on functions.
 
 ## Main results
 
-* `TauCeti.exists_finset_projection_setOf_le_apply_eq_sum`: `Π_Λ` is a finite sum of rank-one
-  projections onto smooth eigensections.
-* `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection`,
-  `TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_projection`: `T Π_Λ` and
-  `Π_Λ` are given on smooth sections by operators of order `-∞`.
-* `IsSelfAdjoint.exists_norm_sub_projection_apply_le`: the tail estimate
-  from `H^{s m}(M; E)` to `L²(E, μ)`.
-* `IsSelfAdjoint.exists_norm_comp_sub_comp_projection_comp_le` bounds the truncation error in
-  the operator norm of `H^{s m}(M; E) → F` for `s ≥ 0`, with decay for `s > 0`.
+* {forward}`TauCeti.exists_finset_projection_setOf_le_apply_eq_sum`: $`\Pi_{\Lambda}` is a finite
+  sum of rank-one projections onto smooth eigensections.
+* {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection`,
+  {forward}`TauCeti.exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_projection`:
+  $`T \Pi_{\Lambda}` and $`\Pi_{\Lambda}` are given on smooth sections by operators of order
+  $`-\infty`.
+* {forward}`IsSelfAdjoint.exists_norm_sub_projection_apply_le`: the tail estimate
+  from $`H^{s m}(M; E)` to $`L^2(E, \mu)`.
+* {forward}`IsSelfAdjoint.exists_norm_comp_sub_comp_projection_comp_le` bounds the truncation error
+  in the operator norm of $`H^{s m}(M; E) \to F` for $`s \ge 0`, with decay for $`s > 0`.
 
 ## References
 
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §8 (the eigenfunction expansion of an elliptic operator) and §10 (its powers).
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968), §9
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968), §9
   (approximation of operators by finite-rank operators built from eigensections).
 -/
 
@@ -131,12 +145,14 @@ variable {u : ν → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
   {c : ℝ} (hlam : ∀ k, c ≤ lam k)
 include h hB hlam
 
-/-- **The spectral truncation is a finite sum of rank-one maps onto smooth eigensections.** On a
-compact manifold, let `P : Γ(E) → Γ(E)` be a classical pseudodifferential operator of order
-`m ≥ 0` whose realization in `L²(E, μ)` has compact resolvent. Suppose `B` is a Hilbert basis
-represented by smooth eigensections `uₖ`, with `P uₖ = λₖ uₖ` and `c ≤ λₖ` for all `k`.
-For every real `Λ`, only finitely many eigenvalues `λₖ` are at most `Λ`, and the truncation
-`B.projection {k | λₖ ≤ Λ}` is `f ↦ ∑_{λₖ ≤ Λ} ⟪uₖ, f⟫ uₖ`. -/
+/-- *The spectral truncation is a finite sum of rank-one maps onto smooth eigensections.* On a
+compact manifold, let $`P : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of
+order $`m \ge 0` whose realization in $`L^2(E, \mu)` has compact resolvent. Suppose {lean}`B` is a
+Hilbert basis represented by smooth eigensections $`u_k`, with $`P u_k = \lambda_k u_k` and
+$`c \le \lambda_k` for all $`k`. For every real {lean}`Λ`, only finitely many eigenvalues
+$`\lambda_k` are at most {lean}`Λ`, and the truncation the projection of $`B` onto
+$`\{k \mid \lambda_k \le \Lambda\}` is
+$`f \mapsto \sum_{\lambda_k \le \Lambda} \langle u_k, f \rangle u_k`. -/
 theorem exists_finset_projection_setOf_le_apply_eq_sum
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (Λ : ℝ) :
     ∃ S : Finset ν, (∀ k, k ∈ S ↔ lam k ≤ Λ) ∧ ∀ f : LpSection ℂ V E 2 μ,
@@ -155,13 +171,15 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] {F : M → Type*
   [FiberBundle W F] [VectorBundle ℝ W F] [VectorBundle ℂ W F]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] [ContinuousFiberNorm W F]
 
-/-- **Truncated operators have smooth kernels.** On a compact manifold, let `P : Γ(E) → Γ(E)` be a
-classical pseudodifferential operator of order `m ≥ 0` whose realization in `L²(E, μ)` has compact
-resolvent. Suppose `B` is a Hilbert basis represented by smooth eigensections `uₖ`, with
-`P uₖ = λₖ uₖ` and `c ≤ λₖ` for all `k`, and the Hermitian metric of `E` is smooth.
-Let `T : L²(E, μ) → L²(F, μ)` be a linear map sending each `uₖ` with `λₖ ≤ Λ` to the class
-of a smooth section `wₖ` of `F`. Then `T ∘ Π_Λ`, where `Π_Λ = B.projection {k | λₖ ≤ Λ}`, is given
-on smooth sections by an operator `Q` of order `-∞`: `[Q s] = T (Π_Λ [s])`. -/
+/-- *Truncated operators have smooth kernels.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of order $`m \ge 0` whose
+realization in $`L^2(E, \mu)` has compact resolvent. Suppose {lean}`B` is a Hilbert basis
+represented by smooth eigensections $`u_k`, with $`P u_k = \lambda_k u_k` and $`c \le \lambda_k` for
+all $`k`, and the Hermitian metric of {lean}`E` is smooth. Let $`T : L^2(E, \mu) \to L^2(F, \mu)` be
+a linear map sending each $`u_k` with $`\lambda_k \le \Lambda` to the class of a smooth section
+$`w_k` of {lean}`F`. Then $`T \circ \Pi_{\Lambda}`, where $`\Pi_{\Lambda}`, the projection
+{name}`HilbertBasis.projection` of $`B` onto $`\{k \mid \lambda_k \le \Lambda\}`, is given on smooth
+sections by an operator $`Q` of order $`-\infty`: $`[Q s] = T (\Pi_{\Lambda} [s])`. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_projection
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -185,12 +203,13 @@ theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_comp_proj
       fun k hk ↦ by rw [(hB k).1, hw k ((hS k).1 hk)]
   exact ⟨Q, hQ, fun s ↦ by rw [hQs, ContinuousLinearMap.id_apply]⟩
 
-/-- **The spectral truncation has a smooth kernel.** On a compact manifold, let `P : Γ(E) → Γ(E)`
-be a classical pseudodifferential operator of order `m ≥ 0` whose realization in `L²(E, μ)` has
-compact resolvent. Suppose `B` is a Hilbert basis represented by smooth eigensections `uₖ`, with
-`P uₖ = λₖ uₖ` and `c ≤ λₖ` for all `k`, and the Hermitian metric of `E` is smooth.
-Then the truncation `Π_Λ = B.projection {k | λₖ ≤ Λ}` is given on smooth
-sections by an operator `Q` of order `-∞`: `[Q s] = Π_Λ [s]`. -/
+/-- *The spectral truncation has a smooth kernel.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of order $`m \ge 0` whose
+realization in $`L^2(E, \mu)` has compact resolvent. Suppose {lean}`B` is a Hilbert basis
+represented by smooth eigensections $`u_k`, with $`P u_k = \lambda_k u_k` and $`c \le \lambda_k` for
+all $`k`, and the Hermitian metric of {lean}`E` is smooth. Then the truncation $`\Pi_{\Lambda}`, the
+projection {name}`HilbertBasis.projection` of $`B` onto $`\{k \mid \lambda_k \le \Lambda\}` is given
+on smooth sections by an operator $`Q` of order $`-\infty`: $`[Q s] = \Pi_{\Lambda} [s]`. -/
 theorem exists_mem_sectionSmoothingPseudodifferentialOperators_toLp_eq_projection
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -221,15 +240,17 @@ variable
     hm).ker = ⊥)
 include hA h hpos hker hB
 
-/-- **The tail estimate for the spectral truncation.** On a compact manifold, let
-`P : Γ(E) → Γ(E)` be a classical pseudodifferential operator of order `m ≥ 0` whose
-realization `A` in `L²(E, μ)` is self-adjoint with compact resolvent and strictly positive, and let
-`B` be any Hilbert basis of eigenvectors of `A`, with `A (B k) = λₖ B k`. For every real
-`s ≥ 0` there is a constant `C` such that for all `Λ > 0` and `x ∈ H^{s m}(M; E)`,
+/-- *The tail estimate for the spectral truncation.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of order $`m \ge 0` whose
+realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent and strictly positive, and
+let {lean}`B` be any Hilbert basis of eigenvectors of $`A`, with $`A(B(k)) = \lambda_k B(k)`. For
+every real $`s \ge 0` there is a constant $`C` such that for all $`\Lambda > 0` and
+$`x \in H^{s m}(M; E)`,
 
-`‖x - Π_Λ x‖ ≤ C Λ^{-s} ‖x‖_{H^{s m}}`,
+$`\|x - \Pi_{\Lambda} x\| \le C \Lambda^{-s} \|x\|_{H^{s m}}`,
 
-the left side computed in `L²(E, μ)`, where `Π_Λ = B.projection {k | λₖ ≤ Λ}`. -/
+the left side computed in $`L^2(E, \mu)`, where $`\Pi_{\Lambda}`, the projection
+{name}`HilbertBasis.projection` of $`B` onto $`\{k \mid \lambda_k \le \Lambda\}`. -/
 theorem exists_norm_sub_projection_apply_le
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (s : ℝ≥0) :
@@ -249,18 +270,19 @@ theorem exists_norm_sub_projection_apply_le
     _ ≤ Λ ^ (-(s : ℝ)) * (C * ‖x‖) := mul_le_mul_of_nonneg_left (hC x) hΛs
     _ = C * Λ ^ (-(s : ℝ)) * ‖x‖ := by ring
 
-/-- **Approximation of bounded operators by finite-rank operators.** On a compact manifold, let
-`P : Γ(E) → Γ(E)` be a classical pseudodifferential operator of order `m ≥ 0` whose
-realization `A` in `L²(E, μ)` is self-adjoint with compact resolvent and strictly positive, and let
-`B` be any Hilbert basis of eigenvectors of `A`, with `A (B k) = λₖ B k`. For every real
-`s ≥ 0` there is a constant `C` such that every bounded linear map `T : L²(E, μ) → F` into a
-seminormed complex vector space satisfies, for all `Λ > 0`,
+/-- *Approximation of bounded operators by finite-rank operators.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(E)` be a classical pseudodifferential operator of order $`m \ge 0` whose
+realization $`A` in $`L^2(E, \mu)` is self-adjoint with compact resolvent and strictly positive, and
+let {lean}`B` be any Hilbert basis of eigenvectors of $`A`, with $`A(B(k)) = \lambda_k B(k)`. For
+every real $`s \ge 0` there is a constant $`C` such that every bounded linear map
+$`T : L^2(E, \mu) \to F` into a seminormed complex vector space satisfies, for all $`\Lambda > 0`,
 
-`‖T ∘ ι - T ∘ Π_Λ ∘ ι‖ ≤ C ‖T‖ Λ^{-s}`,
+$`\|T \circ \iota - T \circ \Pi_{\Lambda} \circ \iota\| \le C \|T\| \Lambda^{-s}`,
 
-where `ι : H^{s m}(M; E) → L²(E, μ)` is the inclusion and `Π_Λ = B.projection {k | λₖ ≤ Λ}`.
-For `s > 0`, the finite-rank maps `T ∘ Π_Λ ∘ ι` therefore converge to `T ∘ ι` in operator norm as
-`Λ → ∞`. At `s = 0`, the estimate gives only a uniform bound. -/
+where $`\iota : H^{s m}(M; E) \to L^2(E, \mu)` is the inclusion and $`\Pi_{\Lambda}`, the projection
+{name}`HilbertBasis.projection` of $`B` onto $`\{k \mid \lambda_k \le \Lambda\}`. For $`s > 0`, the
+finite-rank maps $`T \circ \Pi_{\Lambda} \circ \iota` therefore converge to $`T \circ \iota` in
+operator norm as $`\Lambda \to \infty`. At $`s = 0`, the estimate gives only a uniform bound. -/
 theorem exists_norm_comp_sub_comp_projection_comp_le
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (s : ℝ≥0) {F : Type*} [SeminormedAddCommGroup F] [NormedSpace ℂ F] :

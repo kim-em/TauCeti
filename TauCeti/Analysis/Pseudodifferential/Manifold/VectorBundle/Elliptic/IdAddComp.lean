@@ -8,44 +8,51 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Adjoint
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Composition
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.L2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The operator `1 + P' P`
+# The operator $`1 + P' P`
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, `E`, `F` smooth complex vector bundles with Hermitian fibres, `P : Γ(E) → Γ(F)` a classical
-pseudodifferential operator of order `m`, and `P' : Γ(F) → Γ(E)` a formal adjoint of `P` for `μ`
-and the Hermitian metrics. Then `1 + P' P` is formally self-adjoint
-(`TauCeti.forall_integral_inner_id_add_comp_eq`). When `P'` is also classical of order `m` and
-`2 m` is a natural number, `1 + P' P` is a classical pseudodifferential operator of order `2 m`
-(`TauCeti.id_add_comp_mem_sectionClassicalPseudodifferentialOperators`), elliptic when `P` and `P'`
-are and `2 m` is positive (`TauCeti.IsSectionClassicalElliptic.id_add_comp`). If the Hermitian
-metrics are smooth, the formal adjoint `P'` is itself classical, and elliptic exactly when `P` is,
-so these conditions on `P'` reduce to conditions on `P`
-(`id_add_comp_mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq`,
-`IsSectionClassicalElliptic.id_add_comp_of_forall_integral_inner_eq`, in the namespace `TauCeti`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, $`E`, $`F` smooth complex vector bundles with Hermitian fibres,
+$`P : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order $`m`, and
+$`P' : \Gamma(F) \to \Gamma(E)` a formal adjoint of $`P` for $`\mu` and the Hermitian metrics. Then
+$`1 + P' P` is formally self-adjoint ({forward}`TauCeti.forall_integral_inner_id_add_comp_eq`). When
+$`P'` is also classical of order $`m` and $`2 m` is a natural number, $`1 + P' P` is a classical
+pseudodifferential operator of order $`2 m`
+({forward}`TauCeti.id_add_comp_mem_sectionClassicalPseudodifferentialOperators`), elliptic when $`P`
+and $`P'` are and $`2 m` is positive ({forward}`TauCeti.IsSectionClassicalElliptic.id_add_comp`). If
+the Hermitian metrics are smooth, the formal adjoint $`P'` is itself classical, and elliptic exactly
+when $`P` is, so these conditions on $`P'` reduce to conditions on $`P`
+({forward (full := TauCeti.id_add_comp_mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq)}`id_add_comp_mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq`,
+{forward (full := TauCeti.IsSectionClassicalElliptic.id_add_comp_of_forall_integral_inner_eq)}`IsSectionClassicalElliptic.id_add_comp_of_forall_integral_inner_eq`,
+in the namespace TauCeti).
 
-The realization `A` of `1 + P' P` in `L²(E, μ)`, with domain `H^{2 m}(M; E)`, satisfies
-`Re ⟪A f, f⟫ = ‖f‖² + ‖P f‖²` (`TauCeti.re_inner_sectionChartSobolevRealization_id_add_comp`).
-Hence it is bounded below by `1` and injective. When moreover `2 m` is a positive integer, `P` is
-elliptic and the Hermitian metrics are smooth, it is self-adjoint with compact resolvent.
+The realization $`A` of $`1 + P' P` in $`L^2(E, \mu)`, with domain $`H^{2 m}(M; E)`, satisfies
+$`\operatorname{Re} \langle A f, f \rangle = \|f\|^2 + \|P f\|^2`
+({forward}`TauCeti.re_inner_sectionChartSobolevRealization_id_add_comp`). Hence it is bounded below
+by $`1` and injective. When moreover $`2 m` is a positive integer, $`P` is elliptic and the
+Hermitian metrics are smooth, it is self-adjoint with compact resolvent.
 
 ## Main results
 
-In the namespace `TauCeti`:
+In the namespace TauCeti:
 
-* `re_inner_sectionChartSobolevRealization_id_add_comp`: the quadratic form of `1 + P' P`.
-* `norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp`,
-  `re_inner_nonneg_sectionChartSobolevRealization_id_add_comp`,
-  `ker_sectionChartSobolevRealization_id_add_comp`: the realization of `1 + P' P` is bounded below
-  by `1`, nonnegative and injective.
-* `IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization_id_add_comp`,
-  `IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization_id_add_comp`: the
-  realization of `1 + P' P` is self-adjoint with compact resolvent.
+* {forward (full := TauCeti.re_inner_sectionChartSobolevRealization_id_add_comp)}`re_inner_sectionChartSobolevRealization_id_add_comp`:
+  the quadratic form of $`1 + P' P`.
+* {forward (full := TauCeti.norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp)}`norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp`,
+  {forward (full := TauCeti.re_inner_nonneg_sectionChartSobolevRealization_id_add_comp)}`re_inner_nonneg_sectionChartSobolevRealization_id_add_comp`,
+  {forward (full := TauCeti.ker_sectionChartSobolevRealization_id_add_comp)}`ker_sectionChartSobolevRealization_id_add_comp`:
+  the realization of $`1 + P' P` is bounded below by $`1`, nonnegative and injective.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization_id_add_comp)}`IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization_id_add_comp`,
+  {forward (full := TauCeti.IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization_id_add_comp)}`IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization_id_add_comp`:
+  the realization of $`1 + P' P` is self-adjoint with compact resolvent.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §9 (the normalization of the factors of an external product).
 -/
 
@@ -91,9 +98,10 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimension
 
 omit [CompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
   [FiniteDimensional ℂ V] [ContinuousFiberNorm V E] [ContinuousFiberNorm W F] in
-/-- **`1 + P' P` is classical.** If `P : Γ(E) → Γ(F)` and `P' : Γ(F) → Γ(E)` are classical
-pseudodifferential operators of order `m` and `2 m` is a natural number, then `1 + P' P` is a
-classical pseudodifferential operator of order `2 m`. -/
+/-- *$`1 + P' P` is classical.* If $`P : \Gamma(E) \to \Gamma(F)` and
+$`P' : \Gamma(F) \to \Gamma(E)` are classical pseudodifferential operators of order {lean}`m` and
+$`2 m` is a natural number, then $`1 + P' P` is a classical pseudodifferential operator of order
+$`2 m`. -/
 theorem id_add_comp_mem_sectionClassicalPseudodifferentialOperators
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m) {k : ℕ} (hk : m + m = k) :
@@ -104,9 +112,9 @@ theorem id_add_comp_mem_sectionClassicalPseudodifferentialOperators
 
 omit [CompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M]
   [ContinuousFiberNorm V E] [ContinuousFiberNorm W F] in
-/-- **`1 + P' P` is elliptic.** If `P : Γ(E) → Γ(F)` and `P' : Γ(F) → Γ(E)` are elliptic classical
-pseudodifferential operators of order `m` and `2 m` is a positive natural number, then `1 + P' P`
-is elliptic of order `2 m`: the identity has lower order. -/
+/-- *$`1 + P' P` is elliptic.* If $`P : \Gamma(E) \to \Gamma(F)` and $`P' : \Gamma(F) \to \Gamma(E)`
+are elliptic classical pseudodifferential operators of order {lean}`m` and $`2 m` is a positive
+natural number, then $`1 + P' P` is elliptic of order $`2 m`: the identity has lower order. -/
 theorem IsSectionClassicalElliptic.id_add_comp
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -118,10 +126,11 @@ theorem IsSectionClassicalElliptic.id_add_comp
   exact hP'e.comp hP' hP hPe
 
 omit [ContinuousFiberNorm V E] [ContinuousFiberNorm W F] in
-/-- **`1 + P' P` is classical for a formal adjoint.** Let `E`, `F` be bundles with smooth Hermitian
-metrics, `P : Γ(E) → Γ(F)` a classical pseudodifferential operator of order `m` with `2 m` a
-natural number, and `P' : Γ(F) → Γ(E)` a formal adjoint of `P`. Then `P'` is classical of order
-`m`, so `1 + P' P` is a classical pseudodifferential operator of order `2 m`. -/
+/-- *$`1 + P' P` is classical for a formal adjoint.* Let {lean}`E`, {lean}`F` be bundles with smooth
+Hermitian metrics, $`P : \Gamma(E) \to \Gamma(F)` a classical pseudodifferential operator of order
+{lean}`m` with $`2 m` a natural number, and $`P' : \Gamma(F) \to \Gamma(E)` a formal adjoint of
+{lean}`P`. Then {lean}`P'` is classical of order {lean}`m`, so $`1 + P' P` is a classical
+pseudodifferential operator of order $`2 m`. -/
 theorem id_add_comp_mem_sectionClassicalPseudodifferentialOperators_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -136,10 +145,11 @@ theorem id_add_comp_mem_sectionClassicalPseudodifferentialOperators_of_forall_in
       hPP') hk
 
 omit [ContinuousFiberNorm V E] [ContinuousFiberNorm W F] in
-/-- **`1 + P' P` is elliptic for a formal adjoint.** Let `E`, `F` be bundles with smooth Hermitian
-metrics, `P : Γ(E) → Γ(F)` an elliptic classical pseudodifferential operator of order `m` with
-`2 m` a positive natural number, and `P' : Γ(F) → Γ(E)` a formal adjoint of `P`. Then `P'` is
-classical and elliptic of order `m`, so `1 + P' P` is elliptic of order `2 m`. -/
+/-- *$`1 + P' P` is elliptic for a formal adjoint.* Let {lean}`E`, {lean}`F` be bundles with smooth
+Hermitian metrics, $`P : \Gamma(E) \to \Gamma(F)` an elliptic classical pseudodifferential operator
+of order {lean}`m` with $`2 m` a positive natural number, and $`P' : \Gamma(F) \to \Gamma(E)` a
+formal adjoint of {lean}`P`. Then {lean}`P'` is classical and elliptic of order {lean}`m`, so
+$`1 + P' P` is elliptic of order $`2 m`. -/
 theorem IsSectionClassicalElliptic.id_add_comp_of_forall_integral_inner_eq
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -157,8 +167,9 @@ theorem IsSectionClassicalElliptic.id_add_comp_of_forall_integral_inner_eq
 omit [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M] [FiniteDimensional ℂ V]
   [ContMDiffVectorBundle ∞ V E 𝓘(ℝ, CoordinateSpace n)] [FiniteDimensional ℂ W]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] [ContinuousFiberNorm W F] in
-/-- **`1 + P' P` is formally self-adjoint.** If `P' : Γ(F) → Γ(E)` is a formal adjoint of
-`P : Γ(E) → Γ(F)` for `μ` and the Hermitian metrics, then `1 + P' P` is formally self-adjoint. -/
+/-- *$`1 + P' P` is formally self-adjoint.* If $`P' : \Gamma(F) \to \Gamma(E)` is a formal adjoint
+of $`P : \Gamma(E) \to \Gamma(F)` for {lean}`μ` and the Hermitian metrics, then $`1 + P' P` is
+formally self-adjoint. -/
 theorem forall_integral_inner_id_add_comp_eq
     (hPP' : ∀ u v, ∫ x, ⟪P u x, v x⟫_ℂ ∂μ = ∫ x, ⟪u x, P' v x⟫_ℂ ∂μ) :
     ∀ u v, ∫ x, ⟪(LinearMap.id + P' ∘ₗ P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ]
@@ -172,10 +183,11 @@ theorem forall_integral_inner_id_add_comp_eq
   simp only [ContMDiffSection.inner_toLp]
   rw [ContMDiffSection.integral_inner_symm_of_forall_integral_inner_eq hPP', hPP']
 
-/-- **The quadratic form of `1 + P' P`.** Let `P' : Γ(F) → Γ(E)` be a formal adjoint of
-`P : Γ(E) → Γ(F)`, both classical pseudodifferential operators of order `m ≥ 0`. Every `f` in the
-domain `H^{2 m}(M; E)` of the realization `A` of `1 + P' P` in `L²(E, μ)` lies in the domain
-`H^m(M; E)` of the realization `T` of `P`, and `Re ⟪A f, f⟫ = ‖f‖² + ‖T f‖²`. -/
+/-- *The quadratic form of $`1 + P' P`.* Let $`P' : \Gamma(F) \to \Gamma(E)` be a formal adjoint of
+$`P : \Gamma(E) \to \Gamma(F)`, both classical pseudodifferential operators of order $`m \ge 0`.
+Every {lean}`f` in the domain $`H^{2 m}(M; E)` of the realization $`A` of $`1 + P' P` in
+$`L^2(E, \mu)` lies in the domain $`H^m(M; E)` of the realization $`T` of {lean}`P`, and
+$`\operatorname{Re} \langle A f, f \rangle = \|f\|^2 + \|T f\|^2`. -/
 theorem re_inner_sectionChartSobolevRealization_id_add_comp (hm : 0 ≤ m) (hmm : 0 ≤ m + m)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -201,10 +213,11 @@ theorem re_inner_sectionChartSobolevRealization_id_add_comp (hm : 0 ≤ m) (hmm 
   rw [hRf, inner_add_left, ← hcomp, hadj, map_add, inner_self_eq_norm_sq, inner_self_eq_norm_sq]
 
 omit [ContinuousFiberNorm W F] in
-/-- **`1 + P' P` has a self-adjoint realization.** On a compact manifold, let `E`, `F` be bundles
-with smooth Hermitian metrics, `P : Γ(E) → Γ(F)` an elliptic classical pseudodifferential operator
-of order `m` with `2 m` a positive natural number, and `P' : Γ(F) → Γ(E)` a formal adjoint of `P`.
-The realization of `1 + P' P` in `L²(E, μ)`, with domain `H^{2 m}(M; E)`, is self-adjoint. -/
+/-- *$`1 + P' P` has a self-adjoint realization.* On a compact manifold, let {lean}`E`, {lean}`F` be
+bundles with smooth Hermitian metrics, $`P : \Gamma(E) \to \Gamma(F)` an elliptic classical
+pseudodifferential operator of order {lean}`m` with $`2 m` a positive natural number, and
+$`P' : \Gamma(F) \to \Gamma(E)` a formal adjoint of {lean}`P`. The realization of $`1 + P' P` in
+$`L^2(E, \mu)`, with domain $`H^{2 m}(M; E)`, is self-adjoint. -/
 theorem IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization_id_add_comp
     (hmm : 0 ≤ m + m)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -223,9 +236,9 @@ theorem IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization_
     (forall_integral_inner_id_add_comp_eq hPP')
 
 omit [ContinuousFiberNorm W F] in
-/-- **`1 + P' P` has compact resolvent.** Under the hypotheses of
-`TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization_id_add_comp`, the
-realization of `1 + P' P` in `L²(E, μ)` has compact resolvent. -/
+/-- *$`1 + P' P` has compact resolvent.* Under the hypotheses of
+{name}`TauCeti.IsSectionClassicalElliptic.isSelfAdjoint_sectionChartSobolevRealization_id_add_comp`,
+the realization of $`1 + P' P` in $`L^2(E, \mu)` has compact resolvent. -/
 theorem IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealization_id_add_comp
     (hmm : 0 ≤ m + m)
     (hE : letI := fun x ↦ InnerProductSpace.rclikeToReal ℂ (E x)
@@ -243,9 +256,10 @@ theorem IsSectionClassicalElliptic.hasCompactResolvent_sectionChartSobolevRealiz
       hF hP hPP' (hk.trans (Nat.cast_succ k).symm))
     (by rw [hk]; positivity) (forall_integral_inner_id_add_comp_eq hPP')
 
-/-- **`1 + P' P` is bounded below by `1`.** Let `P' : Γ(F) → Γ(E)` be a formal adjoint of
-`P : Γ(E) → Γ(F)`, both classical pseudodifferential operators of order `m`. The realization `A` of
-`1 + P' P` in `L²(E, μ)`, with domain `H^{2 m}(M; E)`, satisfies `‖f‖² ≤ Re ⟪A f, f⟫`. -/
+/-- *$`1 + P' P` is bounded below by $`1`.* Let $`P' : \Gamma(F) \to \Gamma(E)` be a formal adjoint
+of $`P : \Gamma(E) \to \Gamma(F)`, both classical pseudodifferential operators of order {lean}`m`.
+The realization $`A` of $`1 + P' P` in $`L^2(E, \mu)`, with domain $`H^{2 m}(M; E)`, satisfies
+$`\|f\|^2 \le \operatorname{Re} \langle A f, f \rangle`. -/
 theorem norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp (hmm : 0 ≤ m + m)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -267,10 +281,10 @@ theorem norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp (hmm : 0 
   rw [h]
   exact le_add_of_nonneg_right (sq_nonneg _)
 
-/-- **`1 + P' P` is nonnegative.** Under the hypotheses of
-`TauCeti.norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp`, the realization `A` of
-`1 + P' P` in `L²(E, μ)` satisfies `0 ≤ Re ⟪A f, f⟫`, the positivity hypothesis of its spectral
-powers. -/
+/-- *$`1 + P' P` is nonnegative.* Under the hypotheses of
+{name}`TauCeti.norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp`, the realization $`A`
+of $`1 + P' P` in $`L^2(E, \mu)` satisfies $`0 \le \operatorname{Re} \langle A f, f \rangle`, the
+positivity hypothesis of its spectral powers. -/
 theorem re_inner_nonneg_sectionChartSobolevRealization_id_add_comp (hmm : 0 ≤ m + m)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)
@@ -282,9 +296,9 @@ theorem re_inner_nonneg_sectionChartSobolevRealization_id_add_comp (hmm : 0 ≤ 
   (sq_nonneg _).trans
     (norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp hmm hP hP' hPP' f)
 
-/-- **`1 + P' P` has an injective realization.** Under the hypotheses of
-`TauCeti.norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp`, the realization of
-`1 + P' P` in `L²(E, μ)` has trivial kernel. -/
+/-- *$`1 + P' P` has an injective realization.* Under the hypotheses of
+{name}`TauCeti.norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_comp`, the realization of
+$`1 + P' P` in $`L^2(E, \mu)` has trivial kernel. -/
 theorem ker_sectionChartSobolevRealization_id_add_comp (hmm : 0 ≤ m + m)
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m)
     (hP' : P' ∈ sectionClassicalPseudodifferentialOperators m)

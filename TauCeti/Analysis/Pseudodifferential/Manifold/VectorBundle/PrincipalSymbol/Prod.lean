@@ -10,130 +10,150 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Symbol.Q
 public import TauCeti.Geometry.Manifold.VectorBundle.ExternalTensor.Basic
 import TauCeti.Analysis.Normed.Module.TensorProduct.FiniteDimension
 import TauCeti.Geometry.Manifold.BumpFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bundle-valued homogeneous symbols lifted from a factor to a product, cut off near an axis
 
-Let `M₁` and `M₂` be manifolds modelled on `ℝⁿ¹` and `ℝⁿ²`, charted on `ℝⁿ¹⁺ⁿ²` by products of
-charts (`TauCeti.prodEuclideanChartedSpace`), and let `E`, `F` be complex vector bundles over `M₁`
-and `G`, `H` complex vector bundles over `M₂`, all with finite-dimensional model fibres. A
-covector `ζ` of `M₁ × M₂` at `(x, y)` has the components `ξ` on `T_xM₁` and `η` on `T_yM₂`
-(`TauCeti.prodCotangentFst`, `TauCeti.prodCotangentSnd`).
+Let $`M_1` and $`M_2` be manifolds modelled on $`\mathbb{R}^{n1}` and $`\mathbb{R}^{n2}`, charted on
+$`\mathbb{R}^{n1+n2}` by products of charts ({name}`TauCeti.prodEuclideanChartedSpace`), and let
+$`E`, $`F` be complex vector bundles over $`M_1` and $`G`, $`H` complex vector bundles over $`M_2`,
+all with finite-dimensional model fibres. A covector $`\zeta` of $`M_1 \times M_2` at $`(x, y)` has
+the components $`\xi` on $`T_x M_1` and $`\eta` on $`T_y M_2` ({name}`TauCeti.prodCotangentFst`,
+{name}`TauCeti.prodCotangentSnd`).
 
-A smooth homogeneous `Hom(E, F)`-valued symbol `s(x, ξ)` of degree `m` on `M₁`
-(`TauCeti.sectionHomogeneousCotangentSymbols`), such as the principal symbol of an operator
-`P : Γ(E) → Γ(F)`, acts on the external tensor products `E ⊠ G → F ⊠ G` over `M₁ × M₂` as
-`s(x, ξ) ⊗ 1`. As for scalar functions (`TauCeti.conicCutoffFstCotangentSymbol`), this lift need
-not be smooth along the nonzero covectors with `ξ = 0`, and the remedy is a conic cutoff. For
-smooth positively homogeneous `q₁` on `T*M₁` and `q₂` on `T*M₂` of a common degree `k > 0`,
-positive at nonzero covectors, such as the squared norms of covectors for Riemannian metrics, and
-a conic cutoff `χ` (`TauCeti.ConicCutoff`), the **cut-off lift**
+A smooth homogeneous $`\operatorname{Hom}(E, F)`-valued symbol $`s(x, \xi)` of degree $`m` on $`M_1`
+({name}`TauCeti.sectionHomogeneousCotangentSymbols`), such as the principal symbol of an operator
+$`P : \Gamma(E) \to \Gamma(F)`, acts on the external tensor products
+$`E \boxtimes G \to F \boxtimes G` over $`M_1 \times M_2` as $`s(x, \xi) \otimes 1`. As for scalar
+functions ({name}`TauCeti.conicCutoffFstCotangentSymbol`), this lift need not be smooth along the
+nonzero covectors with $`\xi = 0`, and the remedy is a conic cutoff. For smooth positively
+homogeneous $`q_1` on $`T\cdot M_1` and $`q_2` on $`T\cdot M_2` of a common degree $`k > 0`,
+positive at nonzero covectors, such as the squared norms of covectors for Riemannian metrics, and a
+conic cutoff $`\chi` ({name}`TauCeti.ConicCutoff`), the *cut-off lift*
 
-`((x, y), ζ) ↦ χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η))) s(x, ξ) ⊗ 1_{G_y}`
+$`((x, y), \zeta) \mapsto \chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta))) s(x, \xi) \otimes 1_{G_y}`
 
-(`TauCeti.sectionConicCutoffFstCotangentSymbol`) is a smooth homogeneous `Hom(E ⊠ G, F ⊠ G)`-valued
-symbol of degree `m` on `M₁ × M₂`
-(`TauCeti.sectionConicCutoffFstCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`). It is
-`s(x, ξ) ⊗ 1` on the cone `q₂(y, η) ≤ q₁(x, ξ)` minus the zero covector
-(`TauCeti.sectionConicCutoffFstCotangentSymbol_of_le`). Likewise a smooth homogeneous
-`Hom(G, H)`-valued symbol `s(y, η)` on `M₂` lifts to
-`χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η))) 1_{E_x} ⊗ s(y, η)` on `E ⊠ G → E ⊠ H`
-(`TauCeti.sectionConicCutoffSndCotangentSymbol`,
-`TauCeti.sectionConicCutoffSndCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`,
-`TauCeti.sectionConicCutoffSndCotangentSymbol_of_le`). The bundle on which a lift acts trivially
-must be smooth, since its coordinate changes enter the readings of the lift.
+({forward}`TauCeti.sectionConicCutoffFstCotangentSymbol`) is a smooth homogeneous
+$`\operatorname{Hom}(E \boxtimes G, F \boxtimes G)`-valued symbol of degree $`m` on
+$`M_1 \times M_2`
+({forward}`TauCeti.sectionConicCutoffFstCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`). It
+is $`s(x, \xi) \otimes 1` on the cone $`q_2(y, \eta) \le q_1(x, \xi)` minus the zero covector
+({forward}`TauCeti.sectionConicCutoffFstCotangentSymbol_of_le`). Likewise a smooth homogeneous
+$`\operatorname{Hom}(G, H)`-valued symbol $`s(y, \eta)` on $`M_2` lifts to
+$`\chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta))) 1_{E_x} \otimes s(y, \eta)` on
+$`E \boxtimes G \to E \boxtimes H` ({forward}`TauCeti.sectionConicCutoffSndCotangentSymbol`,
+{forward}`TauCeti.sectionConicCutoffSndCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`,
+{forward}`TauCeti.sectionConicCutoffSndCotangentSymbol_of_le`). The bundle on which a lift acts
+trivially must be smooth, since its coordinate changes enter the readings of the lift.
 
-The cut-off lifts are **invariant** under products `h = (h₁, h₂)` of diffeomorphisms of `M₁` and
-`M₂` (`Diffeomorph.prodCongrProdEuclidean`) when their data are: if `q₁`, `q₂` are invariant under
-`h₁`, `h₂`, and `s` is invariant for fibre maps `A x : F (h₁⁻¹ x) → F x`, `B x : E x → E (h₁⁻¹ x)`,
-`A x ∘ s(h₁⁻¹ x, ξ ∘ dh₁) ∘ B x = s(x, ξ)`, while the fibre maps `C y : G (h₂⁻¹ y) → G y` and
-`D y : G y → G (h₂⁻¹ y)` of the other factor satisfy `C y ∘ D y = 1`, then
-`(A ⊗ C) ∘ lift(h⁻¹ p, ζ ∘ dh) ∘ (B ⊗ D) = lift(p, ζ)`
-(`TauCeti.map_sectionConicCutoffFstCotangentSymbol_map_prodCongrProdEuclidean`, and
-`TauCeti.map_sectionConicCutoffSndCotangentSymbol_map_prodCongrProdEuclidean` for the second
-factor). For actions of groups `G₁` on `M₁` and `G₂` on `M₂` by diffeomorphisms, combined by
-`Diffeomorph.prodCongrProdEuclideanHom`, this is invariance under `G₁ × G₂` in the form that Haar
-averaging asks of a principal symbol before quantizing it to an equivariant operator
-(`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`). It holds because pulling a
-covector back along `h` pulls back its two components along `h₁` and `h₂`
-(`TauCeti.prodCotangentFst_comp_mfderiv_prodCongrProdEuclidean`).
+The cut-off lifts are *invariant* under products $`h = (h_1, h_2)` of diffeomorphisms of $`M_1` and
+$`M_2` ({name}`Diffeomorph.prodCongrProdEuclidean`) when their data are: if $`q_1`, $`q_2` are
+invariant under $`h_1`, $`h_2`, and $`s` is invariant for fibre maps
+$`A(x) : F(h_1^{-1}(x)) \to F(x)`, $`B(x) : E(x) \to E(h_1^{-1}(x))`,
+$`A x \circ s(h_1^{-1} x, \xi \circ dh_1) \circ B x = s(x, \xi)`, while the fibre maps
+$`C(y) : G(h_2^{-1}(y)) \to G(y)` and $`D(y) : G(y) \to G(h_2^{-1}(y))` of the other factor satisfy
+$`C y \circ D y = 1`, then
+$`(A \otimes C) \circ \operatorname{lift}(h^{-1}(p), \zeta \circ dh) \circ (B \otimes D) = \operatorname{lift}(p, \zeta)`
+({forward}`TauCeti.map_sectionConicCutoffFstCotangentSymbol_map_prodCongrProdEuclidean`, and
+{forward}`TauCeti.map_sectionConicCutoffSndCotangentSymbol_map_prodCongrProdEuclidean` for the
+second factor). For actions of groups $`G_1` on $`M_1` and $`G_2` on $`M_2` by diffeomorphisms,
+combined by {name}`Diffeomorph.prodCongrProdEuclideanHom`, this is invariance under
+$`G_1 \times G_2` in the form that Haar averaging asks of a principal symbol before quantizing it to
+an equivariant operator
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Invariant")}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`).
+It holds because pulling a covector back along $`h` pulls back its two components along $`h_1` and
+$`h_2` ({name}`TauCeti.prodCotangentFst_comp_mfderiv_prodCongrProdEuclidean`).
 
-The uncut lifts `s(x, ξ) ⊗ 1` and `1 ⊗ s(y, η)` (`TauCeti.sectionLiftFstCotangentSymbol`,
-`TauCeti.sectionLiftSndCotangentSymbol`) are homogeneous of the degree of `s`, vanish at the zero
-covector, and for `s` of positive degree are continuous on the whole cotangent bundle of `M₁ × M₂`:
-their readings in trivializations, through cutoffs supported in the base sets, are continuous in
-every chart (`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftFstCotangentSymbol`,
-`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftSndCotangentSymbol`). The cut-off lifts are
-the uncut lifts multiplied by their cutoffs (`TauCeti.sectionConicCutoffFstCotangentSymbol_eq_smul`,
-`TauCeti.sectionConicCutoffSndCotangentSymbol_eq_smul`).
+The uncut lifts $`s(x, \xi) \otimes 1` and $`1 \otimes s(y, \eta)`
+({forward}`TauCeti.sectionLiftFstCotangentSymbol`, {forward}`TauCeti.sectionLiftSndCotangentSymbol`)
+are homogeneous of the degree of $`s`, vanish at the zero covector, and for $`s` of positive degree
+are continuous on the whole cotangent bundle of $`M_1 \times M_2`: their readings in
+trivializations, through cutoffs supported in the base sets, are continuous in every chart
+({forward}`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftFstCotangentSymbol`,
+{forward}`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftSndCotangentSymbol`). The cut-off
+lifts are the uncut lifts multiplied by their cutoffs
+({forward}`TauCeti.sectionConicCutoffFstCotangentSymbol_eq_smul`,
+{forward}`TauCeti.sectionConicCutoffSndCotangentSymbol_eq_smul`).
 
-These are the four entries `σ_P ⊗ 1`, `-(1 ⊗ σ_Q*)`, `1 ⊗ σ_Q` and `σ_P* ⊗ 1` of the cut-off
-product symbol `A_χ` of two elliptic operators `P : Γ(E₀) → Γ(E₁)` on `M₁` and
-`Q : Γ(F₀) → Γ(F₁)` on `M₂`, from `E₀ ⊠ F₀ ⊕ E₁ ⊠ F₁` to `E₁ ⊠ F₀ ⊕ E₀ ⊠ F₁`, read on the
-cotangent bundle of `M₁ × M₂`; on Euclidean spaces that symbol is
-`TauCeti.HomogeneousSymbol.externalProduct`. The uncut lifts are the entries of the continuous
-product symbol `A`, and the straight line from `A` to `A_χ` interpolates each cutoff from `1` to
-its value; continuity of the uncut lifts is what makes it a continuous homotopy of principal
+These are the four entries $`\sigma_P \otimes 1`, $`-(1 \otimes \sigma_Q^*)`, $`1 \otimes \sigma_Q`
+and $`\sigma_P^* \otimes 1` of the cut-off product symbol $`A_{\chi}` of two elliptic operators
+$`P : \Gamma(E_0) \to \Gamma(E_1)` on $`M_1` and $`Q : \Gamma(F_0) \to \Gamma(F_1)` on $`M_2`, from
+$`E_0 \boxtimes F_0 \oplus E_1 \boxtimes F_1` to $`E_1 \boxtimes F_0 \oplus E_0 \boxtimes F_1`, read
+on the cotangent bundle of $`M_1 \times M_2`; on Euclidean spaces that symbol is
+{name}`TauCeti.HomogeneousSymbol.externalProduct`. The uncut lifts are the entries of the continuous
+product symbol $`A`, and the straight line from $`A` to $`A_{\chi}` interpolates each cutoff from
+$`1` to its value; continuity of the uncut lifts is what makes it a continuous homotopy of principal
 symbols, the kind along which the index is invariant
-(`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`). On Euclidean spaces this
-homotopy is `TauCeti.HomogeneousSymbol.externalProductHomotopy`.
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index.ContinuousHomotopy")}`TauCeti.index_sectionChartSobolevExtension_eq_of_continuous_homotopy`).
+On Euclidean spaces this homotopy is {name}`TauCeti.HomogeneousSymbol.externalProductHomotopy`.
 
 ## The proof
 
-Every trivialization of `E ⊠ G` in its atlas is induced by trivializations `t` of `E` and `t₂` of
-`G` (`TauCeti.ExternalTensor.exists_eq_externalTensor`), and it reads `u ⊗ w` as `t u ⊗ t₂ w`. So
-in trivializations `t ⊠ t₂` of `E ⊠ G` and `t' ⊠ t₂'` of `F ⊠ G`, the lift of `s` sends the frame
-vector `t⁻¹ bᵢ ⊗ t₂⁻¹ cⱼ` to `χ(…) t'(s(x, ξ) (t⁻¹ bᵢ)) ⊗ t₂'(t₂⁻¹ cⱼ)`. Expanding the first factor
-in a basis `(b'ₖ)`, every reading of the lift is a finite sum of products of
+Every trivialization of $`E \boxtimes G` in its atlas is induced by trivializations $`t` of $`E` and
+$`t_2` of $`G` ({name}`TauCeti.ExternalTensor.exists_eq_externalTensor`), and it reads
+$`u \otimes w` as $`t u \otimes t_2 w`. So in trivializations $`t \boxtimes t_2` of $`E \boxtimes G`
+and $`t' \boxtimes t_2'` of $`F \boxtimes G`, the lift of $`s` sends the frame vector
+$`t^{-1} b_i \otimes t_2^{-1} c_j` to
+$`\chi(\ldots) t'(s(x, \xi) (t^{-1} b_i)) \otimes t_2'(t_2^{-1} c_j)`. Expanding the first factor in
+a basis $`(b'_k)`, every reading of the lift is a finite sum of products of
 
-* the cut-off lifts `χ(…) b'ₖ*(t'(s(x, ξ) (t⁻¹ bᵢ)))` of readings of `s`, smooth homogeneous
-  functions on the cotangent bundle of `M₁ × M₂` by
-  `TauCeti.conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols`, and
-* the coordinate changes `y ↦ t₂'(t₂⁻¹ cⱼ)` of `G`, smooth on the overlap of the base sets.
+* the cut-off lifts $`\chi(\ldots)\, b'^*_k(t'(s(x, \xi)(t^{-1}(b_i))))` of readings of $`s`, smooth
+  homogeneous functions on the cotangent bundle of $`M_1 \times M_2` by
+  {name}`TauCeti.conicCutoffFstCotangentSymbol_mem_homogeneousCotangentSymbols`, and
+* the coordinate changes $`y \mapsto t_2'(t_2^{-1} c_j)` of $`G`, smooth on the overlap of the base
+  sets.
 
-Near each point the readings of `s` are taken through a cutoff on `M₁` equal to `1` there, as
-the definition of `TauCeti.sectionHomogeneousCotangentSymbols` asks, and smoothness at that
-point is all that `TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffWithinAt` needs.
-For the uncut lift the same expansion has the uncut lifts of the readings of `s` in place of the
+Near each point the readings of $`s` are taken through a cutoff on $`M_1` equal to $`1` there, as
+the definition of {name}`TauCeti.sectionHomogeneousCotangentSymbols` asks, and smoothness at that
+point is all that {name}`TauCeti.mem_sectionHomogeneousCotangentSymbols_of_contDiffWithinAt` needs.
+For the uncut lift the same expansion has the uncut lifts of the readings of $`s` in place of the
 cut-off ones; these are continuous by
-`TauCeti.continuousOn_chartCotangentSymbol_liftFstCotangentSymbol`, which gives continuity.
+{name}`TauCeti.continuousOn_chartCotangentSymbol_liftFstCotangentSymbol`, which gives continuity.
 
 ## Main definitions
 
-* `TauCeti.sectionLiftFstCotangentSymbol G s`, `TauCeti.sectionLiftSndCotangentSymbol E s`: the
-  lifts `s ⊗ 1` and `1 ⊗ s` of a bundle-valued function on the cotangent bundle of a factor to the
-  external tensor products.
-* `TauCeti.sectionConicCutoffFstCotangentSymbol G χ q₁ q₂ s`,
-  `TauCeti.sectionConicCutoffSndCotangentSymbol E χ q₁ q₂ s`: the cut-off lifts of a
-  bundle-valued function on the cotangent bundle of a factor to the external tensor products.
+* {forward}`TauCeti.sectionLiftFstCotangentSymbol` applied to $`G` and $`s`,
+  {forward}`TauCeti.sectionLiftSndCotangentSymbol` applied to $`E` and $`s`: the lifts
+  $`s \otimes 1` and $`1 \otimes s` of a bundle-valued function on the cotangent bundle of a factor
+  to the external tensor products.
+* {forward}`TauCeti.sectionConicCutoffFstCotangentSymbol` applied to $`G`, $`\chi`, $`q_1`,
+  $`q_2` and $`s`, {forward}`TauCeti.sectionConicCutoffSndCotangentSymbol` applied to $`E`,
+  $`\chi`, $`q_1`, $`q_2` and $`s`: the cut-off lifts of a bundle-valued function on the
+  cotangent bundle of a factor to the external tensor products.
 
 ## Main results
 
-* `TauCeti.sectionConicCutoffFstCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`,
-  `TauCeti.sectionConicCutoffSndCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`: the
-  cut-off lifts of smooth homogeneous symbols are smooth homogeneous symbols on `M₁ × M₂`.
-* `TauCeti.sectionConicCutoffFstCotangentSymbol_of_le`,
-  `TauCeti.sectionConicCutoffSndCotangentSymbol_of_le`: on the cone where its cutoff is `1`, a
-  cut-off lift is the uncut lift `s ⊗ 1`, respectively `1 ⊗ s`.
-* `TauCeti.map_sectionConicCutoffFstCotangentSymbol_map_prodCongrProdEuclidean`,
-  `TauCeti.map_sectionConicCutoffSndCotangentSymbol_map_prodCongrProdEuclidean`: the cut-off lifts
-  of invariant data are invariant under products of diffeomorphisms.
-* `TauCeti.sectionLiftFstCotangentSymbol_smul`, `TauCeti.sectionLiftSndCotangentSymbol_smul`: the
-  uncut lifts of homogeneous symbols are homogeneous.
-* `TauCeti.continuousOn_chartCotangentSymbol_sectionLiftFstCotangentSymbol`,
-  `TauCeti.continuousOn_chartCotangentSymbol_sectionLiftSndCotangentSymbol`: the uncut lifts of
-  smooth homogeneous symbols of positive degree are continuous on the cotangent bundle of
-  `M₁ × M₂`.
-* `TauCeti.sectionConicCutoffFstCotangentSymbol_conicCutoffLineMap`,
-  `TauCeti.sectionConicCutoffSndCotangentSymbol_conicCutoffLineMap`: the cut-off lifts are affine
-  in the cutoff, along convex combinations of conic cutoffs (`TauCeti.ConicCutoff.lineMap`).
+* {forward}`TauCeti.sectionConicCutoffFstCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`,
+  {forward}`TauCeti.sectionConicCutoffSndCotangentSymbol_mem_sectionHomogeneousCotangentSymbols`:
+  the cut-off lifts of smooth homogeneous symbols are smooth homogeneous symbols on
+  $`M_1 \times M_2`.
+* {forward}`TauCeti.sectionConicCutoffFstCotangentSymbol_of_le`,
+  {forward}`TauCeti.sectionConicCutoffSndCotangentSymbol_of_le`: on the cone where its cutoff is
+  $`1`, a cut-off lift is the uncut lift $`s \otimes 1`, respectively $`1 \otimes s`.
+* {forward}`TauCeti.map_sectionConicCutoffFstCotangentSymbol_map_prodCongrProdEuclidean`,
+  {forward}`TauCeti.map_sectionConicCutoffSndCotangentSymbol_map_prodCongrProdEuclidean`: the
+  cut-off lifts of invariant data are invariant under products of diffeomorphisms.
+* {forward}`TauCeti.sectionLiftFstCotangentSymbol_smul`,
+  {forward}`TauCeti.sectionLiftSndCotangentSymbol_smul`: the uncut lifts of homogeneous symbols are
+  homogeneous.
+* {forward}`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftFstCotangentSymbol`,
+  {forward}`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftSndCotangentSymbol`: the uncut
+  lifts of smooth homogeneous symbols of positive degree are continuous on the cotangent bundle of
+  $`M_1 \times M_2`.
+* {forward}`TauCeti.sectionConicCutoffFstCotangentSymbol_conicCutoffLineMap`,
+  {forward}`TauCeti.sectionConicCutoffSndCotangentSymbol_conicCutoffLineMap`: the cut-off lifts are
+  affine in the cutoff, along convex combinations of conic cutoffs
+  ({name}`TauCeti.ConicCutoff.lineMap`).
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §2, p. 490 (the external product of symbols) and §9, pp. 526–530 (the external product of
   elliptic operators).
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1 (principal
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1 (principal
   symbols as functions on the cotangent bundle).
 -/
 
@@ -146,10 +166,10 @@ open scoped ContDiff Manifold Topology TensorProduct
 
 namespace TauCeti
 
-/-- A coordinate change of a smooth complex vector bundle `X` over `N`, read at a fixed vector `u`
-of the model fibre and paired with a functional `L`, along a map `f` into `N` that is smooth at
-`z`: `z ↦ L(t'(t⁻¹ u))` at `f z` is smooth at `z` when `f z` lies over the base sets of `t` and
-`t'`. -/
+/-- A coordinate change of a smooth complex vector bundle {lean}`X` over {lean}`N`, read at a fixed
+vector {lean}`u` of the model fibre and paired with a functional {lean}`L`, along a map {lean}`f`
+into {lean}`N` that is smooth at {lean}`z`: $`z \mapsto L(t'(t^{-1} u))` at {lean}`f z` is smooth at
+{lean}`z` when {lean}`f z` lies over the base sets of {lean}`t` and {lean}`t'`. -/
 private theorem contDiffAt_continuousLinearMapAt_symm_comp {d n' : ℕ} {N : Type*}
     [TopologicalSpace N] [ChartedSpace (CoordinateSpace n') N]
     {U : Type*} [NormedAddCommGroup U] [NormedSpace ℂ U]
@@ -194,12 +214,12 @@ variable (χ : ConicCutoff) (q₁ : (x : M₁) → (TangentSpace 𝓘(ℝ, Coord
 /-! ### The lifts -/
 
 variable (G) in
-/-- The **lift** of a `Hom(E, F)`-valued function `s` on the cotangent bundle of the first factor
-`M₁` to the external tensor products `E ⊠ G → F ⊠ G` over `M₁ × M₂`: at a covector `ζ` with
-component `ξ` on `M₁`, it is `s(x, ξ) ⊗ 1`. For a smooth homogeneous `s` of positive degree it is
-continuous
-(`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftFstCotangentSymbol`), but it need not be
-smooth along the nonzero covectors with `ξ = 0`. -/
+/-- The *lift* of a $`\operatorname{Hom}(E, F)`-valued function {lean}`s` on the cotangent bundle of
+the first factor {lean}`M₁` to the external tensor products $`E \boxtimes G \to F \boxtimes G` over
+$`M_1 \times M_2`: at a covector {lean}`ζ` with component $`\xi` on {lean}`M₁`, it is
+$`s(x, \xi) \otimes 1`. For a smooth homogeneous {lean}`s` of positive degree it is continuous
+({forward}`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftFstCotangentSymbol`), but it need
+not be smooth along the nonzero covectors with $`\xi = 0`. -/
 def sectionLiftFstCotangentSymbol
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -207,12 +227,12 @@ def sectionLiftFstCotangentSymbol
   (s p.1 (prodCotangentFst p ζ)).rTensor (G p.2)
 
 variable (E) in
-/-- The **lift** of a `Hom(G, H)`-valued function `s` on the cotangent bundle of the second factor
-`M₂` to the external tensor products `E ⊠ G → E ⊠ H` over `M₁ × M₂`: at a covector `ζ` with
-component `η` on `M₂`, it is `1 ⊗ s(y, η)`. For a smooth homogeneous `s` of positive degree it is
-continuous
-(`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftSndCotangentSymbol`), but it need not be
-smooth along the nonzero covectors with `η = 0`. -/
+/-- The *lift* of a $`\operatorname{Hom}(G, H)`-valued function {lean}`s` on the cotangent bundle of
+the second factor {lean}`M₂` to the external tensor products $`E \boxtimes G \to E \boxtimes H` over
+$`M_1 \times M_2`: at a covector {lean}`ζ` with component $`\eta` on {lean}`M₂`, it is
+$`1 \otimes s(y, \eta)`. For a smooth homogeneous {lean}`s` of positive degree it is continuous
+({forward}`TauCeti.continuousOn_chartCotangentSymbol_sectionLiftSndCotangentSymbol`), but it need
+not be smooth along the nonzero covectors with $`\eta = 0`. -/
 def sectionLiftSndCotangentSymbol
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -220,7 +240,7 @@ def sectionLiftSndCotangentSymbol
   (s p.2 (prodCotangentSnd p ζ)).lTensor (E p.1)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- The lift from the first factor is `s(x, ξ) ⊗ 1`. -/
+/-- The lift from the first factor is $`s(x, \xi) \otimes 1`. -/
 theorem sectionLiftFstCotangentSymbol_def
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -228,7 +248,7 @@ theorem sectionLiftFstCotangentSymbol_def
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- The lift from the second factor is `1 ⊗ s(y, η)`. -/
+/-- The lift from the second factor is $`1 \otimes s(y, \eta)`. -/
 theorem sectionLiftSndCotangentSymbol_def
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -236,7 +256,7 @@ theorem sectionLiftSndCotangentSymbol_def
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- The lift from the first factor sends `u ⊗ w` to `s(x, ξ) u ⊗ w`. -/
+/-- The lift from the first factor sends $`u \otimes w` to $`s(x, \xi) u \otimes w`. -/
 @[simp]
 theorem sectionLiftFstCotangentSymbol_tmul
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
@@ -247,7 +267,7 @@ theorem sectionLiftFstCotangentSymbol_tmul
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- The lift from the second factor sends `u ⊗ w` to `u ⊗ s(y, η) w`. -/
+/-- The lift from the second factor sends $`u \otimes w` to $`u \otimes s(y, \eta) w`. -/
 @[simp]
 theorem sectionLiftSndCotangentSymbol_tmul
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
@@ -258,8 +278,8 @@ theorem sectionLiftSndCotangentSymbol_tmul
   (rfl)
 
 omit [FiniteDimensional ℂ V] [∀ y, TopologicalSpace (G y)] in
-/-- The lift from the first factor of a homogeneous symbol of degree `m` is homogeneous of degree
-`m`. -/
+/-- The lift from the first factor of a homogeneous symbol of degree {lean}`m` is homogeneous of
+degree {lean}`m`. -/
 theorem sectionLiftFstCotangentSymbol_smul [T2Space M₁]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁] {m : ℝ}
     {s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
@@ -272,8 +292,8 @@ theorem sectionLiftFstCotangentSymbol_smul [T2Space M₁]
   exact LinearMap.rTensor_smul _ _ _
 
 omit [FiniteDimensional ℂ V₂] [∀ x, TopologicalSpace (E x)] in
-/-- The lift from the second factor of a homogeneous symbol of degree `m` is homogeneous of degree
-`m`. -/
+/-- The lift from the second factor of a homogeneous symbol of degree {lean}`m` is homogeneous of
+degree {lean}`m`. -/
 theorem sectionLiftSndCotangentSymbol_smul [T2Space M₂]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₂) ∞ M₂] {m : ℝ}
     {s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y}
@@ -286,7 +306,7 @@ theorem sectionLiftSndCotangentSymbol_smul [T2Space M₂]
   exact LinearMap.lTensor_smul _ _ _
 
 omit [FiniteDimensional ℂ V] [∀ y, TopologicalSpace (G y)] in
-/-- At the zero covector the lift from the first factor of a homogeneous symbol is `0`. -/
+/-- At the zero covector the lift from the first factor of a homogeneous symbol is $`0`. -/
 theorem sectionLiftFstCotangentSymbol_zero [T2Space M₁]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁] {m : ℝ}
     {s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
@@ -298,7 +318,7 @@ theorem sectionLiftFstCotangentSymbol_zero [T2Space M₁]
   exact LinearMap.rTensor_zero _
 
 omit [FiniteDimensional ℂ V₂] [∀ x, TopologicalSpace (E x)] in
-/-- At the zero covector the lift from the second factor of a homogeneous symbol is `0`. -/
+/-- At the zero covector the lift from the second factor of a homogeneous symbol is $`0`. -/
 theorem sectionLiftSndCotangentSymbol_zero [T2Space M₂]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₂) ∞ M₂] {m : ℝ}
     {s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y}
@@ -312,12 +332,14 @@ theorem sectionLiftSndCotangentSymbol_zero [T2Space M₂]
 /-! ### The cut-off lifts -/
 
 variable (G) in
-/-- The **cut-off lift** of a `Hom(E, F)`-valued function `s` on the cotangent bundle of the first
-factor `M₁` to the external tensor products `E ⊠ G → F ⊠ G` over `M₁ × M₂`: at a covector `ζ` with
-components `ξ` on `M₁` and `η` on `M₂`, it is `χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η))) s(x, ξ) ⊗ 1`.
-The cutoff is that of `TauCeti.conicCutoffFstCotangentSymbol`: for homogeneous `q₁`, `q₂` of a
-common positive degree, positive at nonzero covectors, it vanishes near the nonzero covectors with
-`ξ = 0`, and it is `0` at the zero covector. -/
+/-- The *cut-off lift* of a $`\operatorname{Hom}(E, F)`-valued function {lean}`s` on the cotangent
+bundle of the first factor {lean}`M₁` to the external tensor products
+$`E \boxtimes G \to F \boxtimes G` over $`M_1 \times M_2`: at a covector {lean}`ζ` with components
+$`\xi` on {lean}`M₁` and $`\eta` on {lean}`M₂`, it is
+$`\chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta))) s(x, \xi) \otimes 1`. The cutoff is that of
+{name}`TauCeti.conicCutoffFstCotangentSymbol`: for homogeneous {lean}`q₁`, {lean}`q₂` of a common
+positive degree, positive at nonzero covectors, it vanishes near the nonzero covectors with
+$`\xi = 0`, and it is $`0` at the zero covector. -/
 def sectionConicCutoffFstCotangentSymbol
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -327,10 +349,12 @@ def sectionConicCutoffFstCotangentSymbol
     (s p.1 (prodCotangentFst p ζ)).rTensor (G p.2)
 
 variable (E) in
-/-- The **cut-off lift** of a `Hom(G, H)`-valued function `s` on the cotangent bundle of the second
-factor `M₂` to the external tensor products `E ⊠ G → E ⊠ H` over `M₁ × M₂`: at a covector `ζ` with
-components `ξ` on `M₁` and `η` on `M₂`, it is `χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η))) 1 ⊗ s(y, η)`.
-The cutoff is that of `TauCeti.conicCutoffSndCotangentSymbol`. -/
+/-- The *cut-off lift* of a $`\operatorname{Hom}(G, H)`-valued function {lean}`s` on the cotangent
+bundle of the second factor {lean}`M₂` to the external tensor products
+$`E \boxtimes G \to E \boxtimes H` over $`M_1 \times M_2`: at a covector {lean}`ζ` with components
+$`\xi` on {lean}`M₁` and $`\eta` on {lean}`M₂`, it is
+$`\chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta))) 1 \otimes s(y, \eta)`. The cutoff is that of
+{name}`TauCeti.conicCutoffSndCotangentSymbol`. -/
 def sectionConicCutoffSndCotangentSymbol
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -340,7 +364,7 @@ def sectionConicCutoffSndCotangentSymbol
     (s p.2 (prodCotangentSnd p ζ)).lTensor (E p.1)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- The cut-off lift from the first factor is `χ(q₁ / (q₁ + q₂)) s(x, ξ) ⊗ 1`. -/
+/-- The cut-off lift from the first factor is $`\chi(q_1 / (q_1 + q_2)) s(x, \xi) \otimes 1`. -/
 theorem sectionConicCutoffFstCotangentSymbol_def
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -351,7 +375,7 @@ theorem sectionConicCutoffFstCotangentSymbol_def
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- The cut-off lift from the second factor is `χ(q₂ / (q₁ + q₂)) 1 ⊗ s(y, η)`. -/
+/-- The cut-off lift from the second factor is $`\chi(q_2 / (q_1 + q_2)) 1 \otimes s(y, \eta)`. -/
 theorem sectionConicCutoffSndCotangentSymbol_def
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -362,7 +386,8 @@ theorem sectionConicCutoffSndCotangentSymbol_def
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- The cut-off lift from the first factor sends `u ⊗ w` to `χ(q₁ / (q₁ + q₂)) s(x, ξ) u ⊗ w`. -/
+/-- The cut-off lift from the first factor sends $`u \otimes w` to
+$`\chi(q_1 / (q_1 + q_2)) s(x, \xi) u \otimes w`. -/
 @[simp]
 theorem sectionConicCutoffFstCotangentSymbol_tmul
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
@@ -375,7 +400,8 @@ theorem sectionConicCutoffFstCotangentSymbol_tmul
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- The cut-off lift from the second factor sends `u ⊗ w` to `χ(q₂ / (q₁ + q₂)) u ⊗ s(y, η) w`. -/
+/-- The cut-off lift from the second factor sends $`u \otimes w` to
+$`\chi(q_2 / (q_1 + q_2)) u \otimes s(y, \eta) w`. -/
 @[simp]
 theorem sectionConicCutoffSndCotangentSymbol_tmul
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
@@ -388,8 +414,8 @@ theorem sectionConicCutoffSndCotangentSymbol_tmul
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- The cut-off lift from the first factor is the lift `s(x, ξ) ⊗ 1` multiplied by the cutoff
-`χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η)))`. -/
+/-- The cut-off lift from the first factor is the lift $`s(x, \xi) \otimes 1` multiplied by the
+cutoff $`\chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta)))`. -/
 theorem sectionConicCutoffFstCotangentSymbol_eq_smul
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -400,8 +426,8 @@ theorem sectionConicCutoffFstCotangentSymbol_eq_smul
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- The cut-off lift from the second factor is the lift `1 ⊗ s(y, η)` multiplied by the cutoff
-`χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η)))`. -/
+/-- The cut-off lift from the second factor is the lift $`1 \otimes s(y, \eta)` multiplied by the
+cutoff $`\chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta)))`. -/
 theorem sectionConicCutoffSndCotangentSymbol_eq_smul
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     (p : M₁ × M₂) (ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ) :
@@ -412,8 +438,8 @@ theorem sectionConicCutoffSndCotangentSymbol_eq_smul
   (rfl)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- On the cone `0 ≤ q₂(y, η) ≤ q₁(x, ξ)` with `q₁(x, ξ) > 0`, the cut-off lift of `s` from the
-first factor is `s(x, ξ) ⊗ 1`. -/
+/-- On the cone $`0 \le q_2(y, \eta) \le q_1(x, \xi)` with $`q_1(x, \xi) > 0`, the cut-off lift of
+{lean}`s` from the first factor is $`s(x, \xi) \otimes 1`. -/
 theorem sectionConicCutoffFstCotangentSymbol_of_le
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     {p : M₁ × M₂} {ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ}
@@ -427,8 +453,8 @@ theorem sectionConicCutoffFstCotangentSymbol_of_le
   linarith
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- On the cone `0 ≤ q₁(x, ξ) ≤ q₂(y, η)` with `q₂(y, η) > 0`, the cut-off lift of `s` from the
-second factor is `1 ⊗ s(y, η)`. -/
+/-- On the cone $`0 \le q_1(x, \xi) \le q_2(y, \eta)` with $`q_2(y, \eta) > 0`, the cut-off lift of
+{lean}`s` from the second factor is $`1 \otimes s(y, \eta)`. -/
 theorem sectionConicCutoffSndCotangentSymbol_of_le
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     {p : M₁ × M₂} {ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ}
@@ -449,11 +475,12 @@ variable (h₁ : M₁ ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n₁), 𝓘(ℝ, Co
   (h₂ : M₂ ≃ₘ^∞⟮𝓘(ℝ, CoordinateSpace n₂), 𝓘(ℝ, CoordinateSpace n₂)⟯ M₂)
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- **Transport of the cut-off lift from the first factor.** Let `ζ'` be a covector at `p'` and
-`ζ` one at `p`, with the same values of `q₁` and `q₂` on their components. If linear maps
-`A : F p'.1 → F p.1`, `B : E p.1 → E p'.1` carry `s` at the first component of `ζ'` to `s` at that
-of `ζ`, and `C : G p'.2 → G p.2`, `D : G p.2 → G p'.2` satisfy `C ∘ D = 1`, then `A ⊗ C` and
-`B ⊗ D` carry the cut-off lift at `ζ'` to the cut-off lift at `ζ`. -/
+/-- *Transport of the cut-off lift from the first factor.* Let {lean}`ζ'` be a covector at
+{lean}`p'` and {lean}`ζ` one at {lean}`p`, with the same values of {lean}`q₁` and {lean}`q₂` on
+their components. If linear maps {lean}`A : F p'.1 → F p.1`, {lean}`B : E p.1 → E p'.1` carry
+{lean}`s` at the first component of {lean}`ζ'` to {lean}`s` at that of {lean}`ζ`, and
+{lean}`C : G p'.2 → G p.2`, {lean}`D : G p.2 → G p'.2` satisfy $`C \circ D = 1`, then $`A \otimes C`
+and $`B \otimes D` carry the cut-off lift at {lean}`ζ'` to the cut-off lift at {lean}`ζ`. -/
 private theorem map_sectionConicCutoffFstCotangentSymbol_map
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     {p p' : M₁ × M₂} {ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ}
@@ -484,13 +511,16 @@ private theorem map_sectionConicCutoffFstCotangentSymbol_map
     map_smul, hAC, hq₁, hq₂, sectionConicCutoffFstCotangentSymbol_tmul]
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- **Invariance of the cut-off lift from the first factor.** Let `h₁` and `h₂` be
-diffeomorphisms of `M₁` and `M₂`, read on the fibres through linear maps
-`A x : F (h₁⁻¹ x) → F x`, `B x : E x → E (h₁⁻¹ x)`, `C y : G (h₂⁻¹ y) → G y` and
-`D y : G y → G (h₂⁻¹ y)` with `C y ∘ D y = 1`. If `s` is invariant,
-`A x ∘ s(h₁⁻¹ x, ξ ∘ dh₁) ∘ B x = s(x, ξ)`, and `q₁`, `q₂` are invariant under `h₁`, `h₂`, then
-the cut-off lift of `s` is invariant under `h = (h₁, h₂)` with the fibre maps `A ⊗ C` and `B ⊗ D`:
-`(A ⊗ C) ∘ lift(h⁻¹ p, ζ ∘ dh) ∘ (B ⊗ D) = lift(p, ζ)`. -/
+/-- *Invariance of the cut-off lift from the first factor.* Let {lean}`h₁` and {lean}`h₂` be
+diffeomorphisms of {lean}`M₁` and {lean}`M₂`, read on the fibres through linear maps
+$`A(x) : F(h_1^{-1}(x)) \to F(x)`, $`B(x) : E(x) \to E(h_1^{-1}(x))`,
+$`C(y) : G(h_2^{-1}(y)) \to G(y)` and $`D(y) : G(y) \to G(h_2^{-1}(y))` with $`C y \circ D y = 1`.
+If {lean}`s` is invariant, $`A x \circ s(h_1^{-1} x, \xi \circ dh_1) \circ B x = s(x, \xi)`, and
+{lean}`q₁`, {lean}`q₂` are invariant under {lean}`h₁`, {lean}`h₂`, then the cut-off lift of
+{lean}`s` is invariant under $`h = (h_1, h_2)` with the fibre maps $`A \otimes C` and
+$`B \otimes D`:
+$`(A \otimes C) \circ \operatorname{lift}(h^{-1}(p), \zeta \circ dh) \circ (B \otimes D) = \operatorname{lift}(p, \zeta)`.
+-/
 theorem map_sectionConicCutoffFstCotangentSymbol_map_prodCongrProdEuclidean
     (A : ∀ x, F (h₁.symm x) →ₗ[ℂ] F x) (B : ∀ x, E x →ₗ[ℂ] E (h₁.symm x))
     (C : ∀ y, G (h₂.symm y) →ₗ[ℂ] G y) (D : ∀ y, G y →ₗ[ℂ] G (h₂.symm y))
@@ -528,11 +558,12 @@ theorem map_sectionConicCutoffFstCotangentSymbol_map_prodCongrProdEuclidean
     (by rw [hSnd]; exact hq₂ p.2 _) w
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- **Transport of the cut-off lift from the second factor.** Let `ζ'` be a covector at `p'` and
-`ζ` one at `p`, with the same values of `q₁` and `q₂` on their components. If linear maps
-`C : H p'.2 → H p.2`, `D : G p.2 → G p'.2` carry `s` at the second component of `ζ'` to `s` at
-that of `ζ`, and `A : E p'.1 → E p.1`, `B : E p.1 → E p'.1` satisfy `A ∘ B = 1`, then `A ⊗ C` and
-`B ⊗ D` carry the cut-off lift at `ζ'` to the cut-off lift at `ζ`. -/
+/-- *Transport of the cut-off lift from the second factor.* Let {lean}`ζ'` be a covector at
+{lean}`p'` and {lean}`ζ` one at {lean}`p`, with the same values of {lean}`q₁` and {lean}`q₂` on
+their components. If linear maps {lean}`C : H p'.2 → H p.2`, {lean}`D : G p.2 → G p'.2` carry
+{lean}`s` at the second component of {lean}`ζ'` to {lean}`s` at that of {lean}`ζ`, and
+{lean}`A : E p'.1 → E p.1`, {lean}`B : E p.1 → E p'.1` satisfy $`A \circ B = 1`, then $`A \otimes C`
+and $`B \otimes D` carry the cut-off lift at {lean}`ζ'` to the cut-off lift at {lean}`ζ`. -/
 private theorem map_sectionConicCutoffSndCotangentSymbol_map
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     {p p' : M₁ × M₂} {ζ : TangentSpace 𝓘(ℝ, CoordinateSpace (n₁ + n₂)) p →L[ℝ] ℝ}
@@ -563,13 +594,15 @@ private theorem map_sectionConicCutoffSndCotangentSymbol_map
     map_smul, hAC, hq₁, hq₂, sectionConicCutoffSndCotangentSymbol_tmul]
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- **Invariance of the cut-off lift from the second factor.** Let `h₁` and `h₂` be
-diffeomorphisms of `M₁` and `M₂`, read on the fibres through linear maps
-`A x : E (h₁⁻¹ x) → E x`, `B x : E x → E (h₁⁻¹ x)` with `A x ∘ B x = 1`, and
-`C y : H (h₂⁻¹ y) → H y`, `D y : G y → G (h₂⁻¹ y)`. If `s` is invariant,
-`C y ∘ s(h₂⁻¹ y, η ∘ dh₂) ∘ D y = s(y, η)`, and `q₁`, `q₂` are invariant under `h₁`, `h₂`, then
-the cut-off lift of `s` is invariant under `h = (h₁, h₂)` with the fibre maps `A ⊗ C` and `B ⊗ D`:
-`(A ⊗ C) ∘ lift(h⁻¹ p, ζ ∘ dh) ∘ (B ⊗ D) = lift(p, ζ)`. -/
+/-- *Invariance of the cut-off lift from the second factor.* Let {lean}`h₁` and {lean}`h₂` be
+diffeomorphisms of {lean}`M₁` and {lean}`M₂`, read on the fibres through linear maps
+$`A(x) : E(h_1^{-1}(x)) \to E(x)`, $`B(x) : E(x) \to E(h_1^{-1}(x))` with $`A x \circ B x = 1`, and
+$`C(y) : H(h_2^{-1}(y)) \to H(y)`, $`D(y) : G(y) \to G(h_2^{-1}(y))`. If {lean}`s` is invariant,
+$`C y \circ s(h_2^{-1} y, \eta \circ dh_2) \circ D y = s(y, \eta)`, and {lean}`q₁`, {lean}`q₂` are
+invariant under {lean}`h₁`, {lean}`h₂`, then the cut-off lift of {lean}`s` is invariant under
+$`h = (h_1, h_2)` with the fibre maps $`A \otimes C` and $`B \otimes D`:
+$`(A \otimes C) \circ \operatorname{lift}(h^{-1}(p), \zeta \circ dh) \circ (B \otimes D) = \operatorname{lift}(p, \zeta)`.
+-/
 theorem map_sectionConicCutoffSndCotangentSymbol_map_prodCongrProdEuclidean
     (A : ∀ x, E (h₁.symm x) →ₗ[ℂ] E x) (B : ∀ x, E x →ₗ[ℂ] E (h₁.symm x))
     (C : ∀ y, H (h₂.symm y) →ₗ[ℂ] H y) (D : ∀ y, G y →ₗ[ℂ] G (h₂.symm y))
@@ -609,8 +642,9 @@ end Invariance
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
 /-- The cut-off lift from the first factor is affine in the cutoff: for the convex combination
-`χ_s = (1 - s) χ₀ + s χ₁` of two conic cutoffs (`TauCeti.ConicCutoff.lineMap`), the lift for
-`χ_s` is `(1 - s)` times the lift for `χ₀` plus `s` times the lift for `χ₁`. -/
+$`\chi_s = (1 - s) \chi_0 + s \chi_1` of two conic cutoffs ({name}`TauCeti.ConicCutoff.lineMap`),
+the lift for $`\chi_s` is $`(1 - s)` times the lift for {lean}`χ₀` plus {lean}`s` times the lift for
+{lean}`χ₁`. -/
 theorem sectionConicCutoffFstCotangentSymbol_conicCutoffLineMap (χ₀ χ₁ : ConicCutoff)
     (s : unitInterval)
     (f : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
@@ -628,8 +662,9 @@ theorem sectionConicCutoffFstCotangentSymbol_conicCutoffLineMap (χ₀ χ₁ : C
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
 /-- The cut-off lift from the second factor is affine in the cutoff: for the convex combination
-`χ_s = (1 - s) χ₀ + s χ₁` of two conic cutoffs (`TauCeti.ConicCutoff.lineMap`), the lift for
-`χ_s` is `(1 - s)` times the lift for `χ₀` plus `s` times the lift for `χ₁`. -/
+$`\chi_s = (1 - s) \chi_0 + s \chi_1` of two conic cutoffs ({name}`TauCeti.ConicCutoff.lineMap`),
+the lift for $`\chi_s` is $`(1 - s)` times the lift for {lean}`χ₀` plus {lean}`s` times the lift for
+{lean}`χ₁`. -/
 theorem sectionConicCutoffSndCotangentSymbol_conicCutoffLineMap (χ₀ χ₁ : ConicCutoff)
     (s : unitInterval)
     (f : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
@@ -646,7 +681,7 @@ theorem sectionConicCutoffSndCotangentSymbol_conicCutoffLineMap (χ₀ χ₁ : C
   rfl
 
 omit [∀ x, TopologicalSpace (E x)] [∀ x, TopologicalSpace (F x)] [∀ y, TopologicalSpace (G y)] in
-/-- At the zero covector the cut-off lift from the first factor is `0`. -/
+/-- At the zero covector the cut-off lift from the first factor is $`0`. -/
 private theorem sectionConicCutoffFstCotangentSymbol_apply_zero
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     (hq₁0 : ∀ x, q₁ x 0 = 0) (hq₂0 : ∀ y, q₂ y 0 = 0) (p : M₁ × M₂) :
@@ -656,7 +691,7 @@ private theorem sectionConicCutoffFstCotangentSymbol_apply_zero
   simp [hq₁0, hq₂0, χ.apply_eq_zero_of_le_one_div_four (t := 0) (by norm_num)]
 
 omit [∀ x, TopologicalSpace (E x)] [∀ y, TopologicalSpace (G y)] [∀ y, TopologicalSpace (H y)] in
-/-- At the zero covector the cut-off lift from the second factor is `0`. -/
+/-- At the zero covector the cut-off lift from the second factor is $`0`. -/
 private theorem sectionConicCutoffSndCotangentSymbol_apply_zero
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     (hq₁0 : ∀ x, q₁ x 0 = 0) (hq₂0 : ∀ y, q₂ y 0 = 0) (p : M₁ × M₂) :
@@ -666,8 +701,8 @@ private theorem sectionConicCutoffSndCotangentSymbol_apply_zero
   simp [hq₁0, hq₂0, χ.apply_eq_zero_of_le_one_div_four (t := 0) (by norm_num)]
 
 omit [FiniteDimensional ℂ V] [∀ y, TopologicalSpace (G y)] in
-/-- The cut-off lift from the first factor of a homogeneous symbol of degree `m` is homogeneous of
-degree `m`, since its cutoff ratio is homogeneous of degree `0`. -/
+/-- The cut-off lift from the first factor of a homogeneous symbol of degree {lean}`m` is
+homogeneous of degree {lean}`m`, since its cutoff ratio is homogeneous of degree $`0`. -/
 private theorem sectionConicCutoffFstCotangentSymbol_smul [T2Space M₁]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁]
     {k m : ℝ} (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
@@ -686,8 +721,8 @@ private theorem sectionConicCutoffFstCotangentSymbol_smul [T2Space M₁]
   exact smul_comm _ _ _
 
 omit [FiniteDimensional ℂ V₂] [∀ x, TopologicalSpace (E x)] in
-/-- The cut-off lift from the second factor of a homogeneous symbol of degree `m` is homogeneous of
-degree `m`, since its cutoff ratio is homogeneous of degree `0`. -/
+/-- The cut-off lift from the second factor of a homogeneous symbol of degree {lean}`m` is
+homogeneous of degree {lean}`m`, since its cutoff ratio is homogeneous of degree $`0`. -/
 private theorem sectionConicCutoffSndCotangentSymbol_smul [T2Space M₂]
     [IsManifold 𝓘(ℝ, CoordinateSpace n₂) ∞ M₂]
     {k m : ℝ} (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
@@ -707,12 +742,13 @@ private theorem sectionConicCutoffSndCotangentSymbol_smul [T2Space M₂]
 
 /-! ### Readings in frames -/
 
-/-- The reading of the lift of `s` from the first factor in trivializations `t ⊠ t₂` of
-`E ⊠ G` and `t' ⊠ t₂'` of `F ⊠ G`, through a cutoff `g` supported in their base sets, at a vector
-`v` and a functional `ℓ`: at a point `(x, y)` where the cutoff `g₁` on `M₁` is `1`, it is the
-finite sum over basis vectors `bᵢ ⊗ cⱼ` and `b'ₖ` of the coordinates of `v`, the coordinate
-changes `ℓ(b'ₖ ⊗ t₂'(t₂⁻¹ cⱼ))` of `G`, and the lifts of the readings
-`g₁² b'ₖ*(t'(s(x, ξ) (t⁻¹ bᵢ)))` of `s`. -/
+/-- The reading of the lift of {lean}`s` from the first factor in trivializations $`t \boxtimes t_2`
+of $`E \boxtimes G` and $`t' \boxtimes t_2'` of $`F \boxtimes G`, through a cutoff {lean}`g`
+supported in their base sets, at a vector {lean}`v` and a functional {lean}`ℓ`: at a point $`(x, y)`
+where the cutoff {lean}`g₁` on {lean}`M₁` is $`1`, it is the finite sum over basis vectors
+$`b_i \otimes c_j` and $`b'_k` of the coordinates of {lean}`v`, the coordinate changes
+$`\mathcal{l}(b'_k \otimes t_2'(t_2^{-1} c_j))` of {lean}`G`, and the lifts of the readings
+$`g_1^2\, b'^*_k(t'(s(x, \xi)(t^{-1}(b_i))))` of {lean}`s`. -/
 private theorem mul_apply_sectionLiftFstCotangentSymbol_eq_sum
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -759,12 +795,13 @@ private theorem mul_apply_sectionLiftFstCotangentSymbol_eq_sum
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   ring
 
-/-- The reading of the lift of `s` from the second factor in trivializations `t ⊠ t₂` of
-`E ⊠ G` and `t' ⊠ t₂'` of `E ⊠ H`, through a cutoff `g` supported in their base sets, at a vector
-`v` and a functional `ℓ`: at a point `(x, y)` where the cutoff `g₂` on `M₂` is `1`, it is the
-finite sum over basis vectors `bᵢ ⊗ cⱼ` and `c'ₗ` of the coordinates of `v`, the coordinate
-changes `ℓ(t'(t⁻¹ bᵢ) ⊗ c'ₗ)` of `E`, and the lifts of the readings
-`g₂² c'ₗ*(t₂'(s(y, η) (t₂⁻¹ cⱼ)))` of `s`. -/
+/-- The reading of the lift of {lean}`s` from the second factor in trivializations
+$`t \boxtimes t_2` of $`E \boxtimes G` and $`t' \boxtimes t_2'` of $`E \boxtimes H`, through a
+cutoff {lean}`g` supported in their base sets, at a vector {lean}`v` and a functional {lean}`ℓ`: at
+a point $`(x, y)` where the cutoff {lean}`g₂` on {lean}`M₂` is $`1`, it is the finite sum over basis
+vectors $`b_i \otimes c_j` and $`c'_l` of the coordinates of {lean}`v`, the coordinate changes
+$`\mathcal{l}(t'(t^{-1} b_i) \otimes c'_l)` of {lean}`E`, and the lifts of the readings
+$`g_2^2\, c'^*_l(t_2'(s(y, \eta)(t_2^{-1}(c_j))))` of {lean}`s`. -/
 private theorem mul_apply_sectionLiftSndCotangentSymbol_eq_sum
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -811,12 +848,13 @@ private theorem mul_apply_sectionLiftSndCotangentSymbol_eq_sum
   refine Finset.sum_congr rfl fun l _ ↦ ?_
   ring
 
-/-- The reading of the cut-off lift of `s` from the first factor in trivializations `t ⊠ t₂` of
-`E ⊠ G` and `t' ⊠ t₂'` of `F ⊠ G`, through a cutoff `g` supported in their base sets, at a vector
-`v` and a functional `ℓ`: at a point `(x, y)` where the cutoff `g₁` on `M₁` is `1`, it is the
-finite sum over basis vectors `bᵢ ⊗ cⱼ` and `b'ₖ` of the coordinates of `v`, the coordinate
-changes `ℓ(b'ₖ ⊗ t₂'(t₂⁻¹ cⱼ))` of `G`, and the cut-off lifts of the readings
-`g₁² b'ₖ*(t'(s(x, ξ) (t⁻¹ bᵢ)))` of `s`. -/
+/-- The reading of the cut-off lift of {lean}`s` from the first factor in trivializations
+$`t \boxtimes t_2` of $`E \boxtimes G` and $`t' \boxtimes t_2'` of $`F \boxtimes G`, through a
+cutoff {lean}`g` supported in their base sets, at a vector {lean}`v` and a functional {lean}`ℓ`: at
+a point $`(x, y)` where the cutoff {lean}`g₁` on {lean}`M₁` is $`1`, it is the finite sum over basis
+vectors $`b_i \otimes c_j` and $`b'_k` of the coordinates of {lean}`v`, the coordinate changes
+$`\mathcal{l}(b'_k \otimes t_2'(t_2^{-1} c_j))` of {lean}`G`, and the cut-off lifts of the readings
+$`g_1^2\, b'^*_k(t'(s(x, \xi)(t^{-1}(b_i))))` of {lean}`s`. -/
 private theorem mul_apply_sectionConicCutoffFstCotangentSymbol_eq_sum
     (s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -845,12 +883,13 @@ private theorem mul_apply_sectionConicCutoffFstCotangentSymbol_eq_sum
   rw [conicCutoffFstCotangentSymbol_eq_mul]
   ring
 
-/-- The reading of the cut-off lift of `s` from the second factor in trivializations `t ⊠ t₂` of
-`E ⊠ G` and `t' ⊠ t₂'` of `E ⊠ H`, through a cutoff `g` supported in their base sets, at a vector
-`v` and a functional `ℓ`: at a point `(x, y)` where the cutoff `g₂` on `M₂` is `1`, it is the
-finite sum over basis vectors `bᵢ ⊗ cⱼ` and `c'ₗ` of the coordinates of `v`, the coordinate
-changes `ℓ(t'(t⁻¹ bᵢ) ⊗ c'ₗ)` of `E`, and the cut-off lifts of the readings
-`g₂² c'ₗ*(t₂'(s(y, η) (t₂⁻¹ cⱼ)))` of `s`. -/
+/-- The reading of the cut-off lift of {lean}`s` from the second factor in trivializations
+$`t \boxtimes t_2` of $`E \boxtimes G` and $`t' \boxtimes t_2'` of $`E \boxtimes H`, through a
+cutoff {lean}`g` supported in their base sets, at a vector {lean}`v` and a functional {lean}`ℓ`: at
+a point $`(x, y)` where the cutoff {lean}`g₂` on {lean}`M₂` is $`1`, it is the finite sum over basis
+vectors $`b_i \otimes c_j` and $`c'_l` of the coordinates of {lean}`v`, the coordinate changes
+$`\mathcal{l}(t'(t^{-1} b_i) \otimes c'_l)` of {lean}`E`, and the cut-off lifts of the readings
+$`g_2^2\, c'^*_l(t_2'(s(y, \eta)(t_2^{-1}(c_j))))` of {lean}`s`. -/
 private theorem mul_apply_sectionConicCutoffSndCotangentSymbol_eq_sum
     (s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t]
@@ -889,10 +928,11 @@ variable [T2Space M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁]
 
 omit [FiniteDimensional ℂ W] [T2Space M₁] [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁]
   [IsManifold 𝓘(ℝ, CoordinateSpace n₂) ∞ M₂] in
-/-- A coordinate change of `G` read in a chart `e` of the maximal atlas of `M₁ × M₂`: paired with a
-fixed vector `w` of the first tensor factor and a functional `ℓ`, the map
-`z ↦ ℓ(w ⊗ t₂'(t₂⁻¹ u))` at the second component of `e⁻¹ z` is smooth at points `z` of the chart
-target over the base sets of `t₂` and `t₂'`. -/
+/-- A coordinate change of {lean}`G` read in a chart {lean}`e` of the maximal atlas of
+$`M_1 \times M_2`: paired with a fixed vector {lean}`w` of the first tensor factor and a functional
+{lean}`ℓ`, the map $`z \mapsto \mathcal{l}(w \otimes t_2'(t_2^{-1} u))` at the second component of
+$`e^{-1} z` is smooth at points {lean}`z` of the chart target over the base sets of {lean}`t₂` and
+{lean}`t₂'`. -/
 private theorem contDiffAt_tmul_continuousLinearMapAt_symm_snd
     (t₂ t₂' : Trivialization V₂ (π V₂ G)) [MemTrivializationAtlas t₂] [MemTrivializationAtlas t₂']
     (ℓ : ProjectiveTensor ℂ W V₂ →L[ℂ] ℂ) (w : W) (u : V₂)
@@ -909,9 +949,10 @@ private theorem contDiffAt_tmul_continuousLinearMapAt_symm_snd
       ((contMDiffOn_symm_of_mem_maximalAtlas he z hz).contMDiffAt (e.open_target.mem_nhds hz)))
     hzt).congr_of_eventuallyEq (Eventually.of_forall fun z ↦ by simp)
 
-/-- The readings of the cut-off lift of `s` from the first factor, in trivializations induced by
-those of the factors and through a cutoff `g` supported in their base sets, are smooth in every
-chart of the maximal atlas of `M₁ × M₂` at the nonzero frequencies over the support of `g`. -/
+/-- The readings of the cut-off lift of {lean}`s` from the first factor, in trivializations induced
+by those of the factors and through a cutoff {lean}`g` supported in their base sets, are smooth in
+every chart of the maximal atlas of $`M_1 \times M_2` at the nonzero frequencies over the support of
+{lean}`g`. -/
 private theorem contDiffWithinAt_sectionConicCutoffFstCotangentSymbol {k m : ℝ} (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
     (hq₂ : (fun y η ↦ (q₂ y η : ℂ)) ∈ homogeneousCotangentSymbols n₂ M₂ k)
@@ -975,12 +1016,14 @@ private theorem contDiffWithinAt_sectionConicCutoffFstCotangentSymbol {k m : ℝ
   simp only [chartCotangentSymbol_apply]
   exact mul_apply_sectionConicCutoffFstCotangentSymbol_eq_sum χ q₁ q₂ s t t₂ t' t₂' v ℓ hgT hq _
 
-/-- **The cut-off lift from the first factor is a smooth homogeneous symbol.** Let `q₁` and `q₂` be
-smooth positively homogeneous functions of a common degree `k > 0` on the cotangent bundles of
-`M₁` and `M₂`, positive at nonzero covectors, and let `G` be a smooth complex vector bundle over
-`M₂`. If `s` is a smooth homogeneous `Hom(E, F)`-valued symbol of degree `m` on `M₁`, then its
-cut-off lift `((x, y), ζ) ↦ χ(q₁(x, ξ) / (q₁(x, ξ) + q₂(y, η))) s(x, ξ) ⊗ 1` is a smooth
-homogeneous `Hom(E ⊠ G, F ⊠ G)`-valued symbol of degree `m` on `M₁ × M₂`. -/
+/-- *The cut-off lift from the first factor is a smooth homogeneous symbol.* Let {lean}`q₁` and
+{lean}`q₂` be smooth positively homogeneous functions of a common degree $`k > 0` on the cotangent
+bundles of {lean}`M₁` and {lean}`M₂`, positive at nonzero covectors, and let {lean}`G` be a smooth
+complex vector bundle over {lean}`M₂`. If {lean}`s` is a smooth homogeneous
+$`\operatorname{Hom}(E, F)`-valued symbol of degree {lean}`m` on {lean}`M₁`, then its cut-off lift
+$`((x, y), \zeta) \mapsto \chi(q_1(x, \xi) / (q_1(x, \xi) + q_2(y, \eta))) s(x, \xi) \otimes 1` is a
+smooth homogeneous $`\operatorname{Hom}(E \boxtimes G, F \boxtimes G)`-valued symbol of degree
+{lean}`m` on $`M_1 \times M_2`. -/
 theorem sectionConicCutoffFstCotangentSymbol_mem_sectionHomogeneousCotangentSymbols {k m : ℝ}
     (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
@@ -1006,9 +1049,10 @@ theorem sectionConicCutoffFstCotangentSymbol_mem_sectionHomogeneousCotangentSymb
   exact contDiffWithinAt_sectionConicCutoffFstCotangentSymbol χ q₁ q₂ hk hq₁ hq₂ hq₁pos hq₂pos hs
     t t₂ t' t₂' hg hgT v ℓ he hp hpg
 
-/-- The readings of the lift of `s` from the first factor, in trivializations induced by those of
-the factors and through a continuous cutoff `g` supported in their base sets, are continuous in
-every chart of the maximal atlas of `M₁ × M₂` at the points over the support of `g`. -/
+/-- The readings of the lift of {lean}`s` from the first factor, in trivializations induced by those
+of the factors and through a continuous cutoff {lean}`g` supported in their base sets, are
+continuous in every chart of the maximal atlas of $`M_1 \times M_2` at the points over the support
+of {lean}`g`. -/
 private theorem continuousAt_sectionLiftFstCotangentSymbol {m : ℝ} (hm : 0 < m)
     {s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (hs : s ∈ sectionHomogeneousCotangentSymbols n₁ V E W F m)
@@ -1070,14 +1114,16 @@ private theorem continuousAt_sectionLiftFstCotangentSymbol {m : ℝ} (hm : 0 < m
   simp only [chartCotangentSymbol_apply]
   exact (mul_apply_sectionLiftFstCotangentSymbol_eq_sum s t t₂ t' t₂' v ℓ hgT hq _).symm
 
-/-- **The lift from the first factor is continuous.** Let `G` be a smooth complex vector bundle over
-`M₂`. If `s` is a smooth homogeneous `Hom(E, F)`-valued symbol of positive degree `m` on `M₁`, the
-readings `φ(x, y) ψ(x, y) ℓ(T'(s(x, ξ) ⊗ 1) (T⁻¹ v))` of its lift `s ⊗ 1` to `E ⊠ G → F ⊠ G`, in
-trivializations `T` of `E ⊠ G` and `T'` of `F ⊠ G` through smooth cutoffs `φ`, `ψ` supported in
-their base sets, are continuous in every chart of the maximal atlas of `M₁ × M₂`, on the chart
-target times all frequencies. These are the readings of
-`TauCeti.sectionHomogeneousCotangentSymbols`, with continuity in place of smoothness, which can
-fail along the nonzero covectors with `ξ = 0`. -/
+/-- *The lift from the first factor is continuous.* Let {lean}`G` be a smooth complex vector bundle
+over {lean}`M₂`. If {lean}`s` is a smooth homogeneous $`\operatorname{Hom}(E, F)`-valued symbol of
+positive degree {lean}`m` on {lean}`M₁`, the readings
+$`\varphi(x, y) \psi(x, y) \mathcal{l}(T'(s(x, \xi) \otimes 1) (T^{-1} v))` of its lift
+$`s \otimes 1` to $`E \boxtimes G \to F \boxtimes G`, in trivializations {lean}`T` of
+$`E \boxtimes G` and {lean}`T'` of $`F \boxtimes G` through smooth cutoffs {lean}`φ`, {lean}`ψ`
+supported in their base sets, are continuous in every chart of the maximal atlas of
+$`M_1 \times M_2`, on the chart target times all frequencies. These are the readings of
+{name}`TauCeti.sectionHomogeneousCotangentSymbols`, with continuity in place of smoothness, which
+can fail along the nonzero covectors with $`\xi = 0`. -/
 theorem continuousOn_chartCotangentSymbol_sectionLiftFstCotangentSymbol {m : ℝ} (hm : 0 < m)
     {s : (x : M₁) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₁) x →L[ℝ] ℝ) → E x →ₗ[ℂ] F x}
     (hs : s ∈ sectionHomogeneousCotangentSymbols n₁ V E W F m)
@@ -1112,10 +1158,11 @@ variable [T2Space M₂] [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁]
 
 omit [FiniteDimensional ℂ W₂] [T2Space M₂] [IsManifold 𝓘(ℝ, CoordinateSpace n₁) ∞ M₁]
   [IsManifold 𝓘(ℝ, CoordinateSpace n₂) ∞ M₂] in
-/-- A coordinate change of `E` read in a chart `e` of the maximal atlas of `M₁ × M₂`: paired with a
-fixed vector `w` of the second tensor factor and a functional `ℓ`, the map
-`z ↦ ℓ(t'(t⁻¹ u) ⊗ w)` at the first component of `e⁻¹ z` is smooth at points `z` of the chart
-target over the base sets of `t` and `t'`. -/
+/-- A coordinate change of {lean}`E` read in a chart {lean}`e` of the maximal atlas of
+$`M_1 \times M_2`: paired with a fixed vector {lean}`w` of the second tensor factor and a functional
+{lean}`ℓ`, the map $`z \mapsto \mathcal{l}(t'(t^{-1} u) \otimes w)` at the first component of
+$`e^{-1} z` is smooth at points {lean}`z` of the chart target over the base sets of {lean}`t` and
+{lean}`t'`. -/
 private theorem contDiffAt_tmul_continuousLinearMapAt_symm_fst
     (t t' : Trivialization V (π V E)) [MemTrivializationAtlas t] [MemTrivializationAtlas t']
     (ℓ : ProjectiveTensor ℂ V W₂ →L[ℂ] ℂ) (u : V) (w : W₂)
@@ -1132,9 +1179,10 @@ private theorem contDiffAt_tmul_continuousLinearMapAt_symm_fst
       ((contMDiffOn_symm_of_mem_maximalAtlas he z hz).contMDiffAt (e.open_target.mem_nhds hz)))
     hzt).congr_of_eventuallyEq (Eventually.of_forall fun z ↦ by simp)
 
-/-- The readings of the cut-off lift of `s` from the second factor, in trivializations induced by
-those of the factors and through a cutoff `g` supported in their base sets, are smooth in every
-chart of the maximal atlas of `M₁ × M₂` at the nonzero frequencies over the support of `g`. -/
+/-- The readings of the cut-off lift of {lean}`s` from the second factor, in trivializations induced
+by those of the factors and through a cutoff {lean}`g` supported in their base sets, are smooth in
+every chart of the maximal atlas of $`M_1 \times M_2` at the nonzero frequencies over the support of
+{lean}`g`. -/
 private theorem contDiffWithinAt_sectionConicCutoffSndCotangentSymbol {k m : ℝ} (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
     (hq₂ : (fun y η ↦ (q₂ y η : ℂ)) ∈ homogeneousCotangentSymbols n₂ M₂ k)
@@ -1198,12 +1246,14 @@ private theorem contDiffWithinAt_sectionConicCutoffSndCotangentSymbol {k m : ℝ
   simp only [chartCotangentSymbol_apply]
   exact mul_apply_sectionConicCutoffSndCotangentSymbol_eq_sum χ q₁ q₂ s t t₂ t' t₂' v ℓ hgT hq _
 
-/-- **The cut-off lift from the second factor is a smooth homogeneous symbol.** Let `q₁` and `q₂` be
-smooth positively homogeneous functions of a common degree `k > 0` on the cotangent bundles of
-`M₁` and `M₂`, positive at nonzero covectors, and let `E` be a smooth complex vector bundle over
-`M₁`. If `s` is a smooth homogeneous `Hom(G, H)`-valued symbol of degree `m` on `M₂`, then its
-cut-off lift `((x, y), ζ) ↦ χ(q₂(y, η) / (q₁(x, ξ) + q₂(y, η))) 1 ⊗ s(y, η)` is a smooth
-homogeneous `Hom(E ⊠ G, E ⊠ H)`-valued symbol of degree `m` on `M₁ × M₂`. -/
+/-- *The cut-off lift from the second factor is a smooth homogeneous symbol.* Let {lean}`q₁` and
+{lean}`q₂` be smooth positively homogeneous functions of a common degree $`k > 0` on the cotangent
+bundles of {lean}`M₁` and {lean}`M₂`, positive at nonzero covectors, and let {lean}`E` be a smooth
+complex vector bundle over {lean}`M₁`. If {lean}`s` is a smooth homogeneous
+$`\operatorname{Hom}(G, H)`-valued symbol of degree {lean}`m` on {lean}`M₂`, then its cut-off lift
+$`((x, y), \zeta) \mapsto \chi(q_2(y, \eta) / (q_1(x, \xi) + q_2(y, \eta))) 1 \otimes s(y, \eta)` is
+a smooth homogeneous $`\operatorname{Hom}(E \boxtimes G, E \boxtimes H)`-valued symbol of degree
+{lean}`m` on $`M_1 \times M_2`. -/
 theorem sectionConicCutoffSndCotangentSymbol_mem_sectionHomogeneousCotangentSymbols {k m : ℝ}
     (hk : 0 < k)
     (hq₁ : (fun x ξ ↦ (q₁ x ξ : ℂ)) ∈ homogeneousCotangentSymbols n₁ M₁ k)
@@ -1229,9 +1279,10 @@ theorem sectionConicCutoffSndCotangentSymbol_mem_sectionHomogeneousCotangentSymb
   exact contDiffWithinAt_sectionConicCutoffSndCotangentSymbol χ q₁ q₂ hk hq₁ hq₂ hq₁pos hq₂pos hs
     t t₂ t' t₂' hg hgT v ℓ he hp hpg
 
-/-- The readings of the lift of `s` from the second factor, in trivializations induced by those of
-the factors and through a continuous cutoff `g` supported in their base sets, are continuous in
-every chart of the maximal atlas of `M₁ × M₂` at the points over the support of `g`. -/
+/-- The readings of the lift of {lean}`s` from the second factor, in trivializations induced by
+those of the factors and through a continuous cutoff {lean}`g` supported in their base sets, are
+continuous in every chart of the maximal atlas of $`M_1 \times M_2` at the points over the support
+of {lean}`g`. -/
 private theorem continuousAt_sectionLiftSndCotangentSymbol {m : ℝ} (hm : 0 < m)
     {s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y}
     (hs : s ∈ sectionHomogeneousCotangentSymbols n₂ V₂ G W₂ H m)
@@ -1293,13 +1344,15 @@ private theorem continuousAt_sectionLiftSndCotangentSymbol {m : ℝ} (hm : 0 < m
   simp only [chartCotangentSymbol_apply]
   exact (mul_apply_sectionLiftSndCotangentSymbol_eq_sum s t t₂ t' t₂' v ℓ hgT hq _).symm
 
-/-- **The lift from the second factor is continuous.** Let `E` be a smooth complex vector bundle
-over `M₁`. If `s` is a smooth homogeneous `Hom(G, H)`-valued symbol of positive degree `m` on
-`M₂`, the readings `φ(x, y) ψ(x, y) ℓ(T'(1 ⊗ s(y, η)) (T⁻¹ v))` of its lift `1 ⊗ s` to
-`E ⊠ G → E ⊠ H`, in trivializations `T` of `E ⊠ G` and `T'` of `E ⊠ H` through smooth cutoffs
-`φ`, `ψ` supported in their base sets, are continuous in every chart of the maximal atlas of
-`M₁ × M₂`, on the chart target times all frequencies. Smoothness can fail along the nonzero
-covectors with `η = 0`. -/
+/-- *The lift from the second factor is continuous.* Let {lean}`E` be a smooth complex vector bundle
+over {lean}`M₁`. If {lean}`s` is a smooth homogeneous $`\operatorname{Hom}(G, H)`-valued symbol of
+positive degree {lean}`m` on {lean}`M₂`, the readings
+$`\varphi(x, y) \psi(x, y) \mathcal{l}(T'(1 \otimes s(y, \eta)) (T^{-1} v))` of its lift
+$`1 \otimes s` to $`E \boxtimes G \to E \boxtimes H`, in trivializations {lean}`T` of
+$`E \boxtimes G` and {lean}`T'` of $`E \boxtimes H` through smooth cutoffs {lean}`φ`, {lean}`ψ`
+supported in their base sets, are continuous in every chart of the maximal atlas of
+$`M_1 \times M_2`, on the chart target times all frequencies. Smoothness can fail along the nonzero
+covectors with $`\eta = 0`. -/
 theorem continuousOn_chartCotangentSymbol_sectionLiftSndCotangentSymbol {m : ℝ} (hm : 0 < m)
     {s : (y : M₂) → (TangentSpace 𝓘(ℝ, CoordinateSpace n₂) y →L[ℝ] ℝ) → G y →ₗ[ℂ] H y}
     (hs : s ∈ sectionHomogeneousCotangentSymbols n₂ V₂ G W₂ H m)

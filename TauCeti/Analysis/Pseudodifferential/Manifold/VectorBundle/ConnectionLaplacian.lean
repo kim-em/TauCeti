@@ -17,54 +17,58 @@ set_option doc.verso true
 # The connection Laplacian of a Hermitian bundle as a pseudodifferential operator
 
 Let $`M` be a manifold modelled on $`\mathbb{R}^n` with a smooth Riemannian metric, $`E` a smooth
-complex vector bundle over $`M` and `∇` a complex-linear connection on $`E`, so that the rough
-Laplacian `∇*∇` is a complex-linear operator on the smooth sections
-({name}`CovariantDerivative.complexSmoothRoughLaplacian`). This file places `∇*∇`, and the *positive
-connection Laplacian* $`L = 1 + \nabla\cdot\nabla`, in the calculus of classical pseudodifferential
-operators between bundles ({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). On a closed
-manifold it shows that the realization of $`L` in $`L^2` is a strictly positive self-adjoint
-operator with compact resolvent, and identifies the domains of its spectral powers with Sobolev
-spaces.
+complex vector bundle over $`M` and $`\nabla` a complex-linear connection on $`E`, so that the rough
+Laplacian $`\nabla^*\nabla` is a complex-linear operator on the smooth sections
+({name}`CovariantDerivative.complexSmoothRoughLaplacian`). This file places $`\nabla^*\nabla`, and
+the *positive connection Laplacian* $`L = 1 + \nabla\cdot\nabla`, in the calculus of classical
+pseudodifferential operators between bundles
+({name}`TauCeti.sectionClassicalPseudodifferentialOperators`). On a closed manifold it shows that
+the realization of $`L` in $`L^2` is a strictly positive self-adjoint operator with compact
+resolvent, and identifies the domains of its spectral powers with Sobolev spaces.
 
-* `∇*∇` and $`L` are classical pseudodifferential operators of order $`2`
+* $`\nabla^*\nabla` and $`L` are classical pseudodifferential operators of order $`2`
   ({forward (full := CovariantDerivative.complexSmoothRoughLaplacian_mem_sectionClassicalPseudodifferentialOperators)}`complexSmoothRoughLaplacian_mem_sectionClassicalPseudodifferentialOperators`),
   as complex differential operators of order at most $`2`
   ({name}`TauCeti.mem_sectionClassicalPseudodifferentialOperators_of_mem_differentialOperators`).
 * They are elliptic
   ({forward}`CovariantDerivative.isSectionClassicalElliptic_complexSmoothRoughLaplacian`,
   {forward}`CovariantDerivative.isSectionClassicalElliptic_id_add_complexSmoothRoughLaplacian`): the
-  principal symbol of `∇*∇` is `‖ξ‖² Id` in the Fourier convention, since the rough Laplacian is of
-  Laplace type ({name}`CovariantDerivative.isSectionLaplaceType_smoothRoughLaplacian`) and the
-  ellipticity of a differential operator as a classical pseudodifferential operator is that of its
-  geometric principal symbol ({name}`TauCeti.isSectionClassicalElliptic_iff_isSectionElliptic`).
+  principal symbol of $`\nabla^*\nabla` is $`\|\xi\|^2 \operatorname{Id}` in the Fourier convention,
+  since the rough Laplacian is of Laplace type
+  ({name}`CovariantDerivative.isSectionLaplaceType_smoothRoughLaplacian`) and the ellipticity of a
+  differential operator as a classical pseudodifferential operator is that of its geometric
+  principal symbol ({name}`TauCeti.isSectionClassicalElliptic_iff_isSectionElliptic`).
 
-Now let $`M` be closed, with Riemannian volume `dV`, and let $`E` carry a Hermitian metric whose
-real part is a smooth Riemannian metric, for which `∇` is metric. Read the Sobolev spaces
-`H^s(M; E)` through chart and frame data whose cutoffs add up to $`1`
-({name}`TauCeti.sectionChartSobolevSpace`), and let $`A` be the realization of $`L` in `L²(E, dV)`
-with domain `H²(M; E)` ({name}`TauCeti.sectionChartSobolevRealization`).
+Now let $`M` be closed, with Riemannian volume $`dV`, and let $`E` carry a Hermitian metric whose
+real part is a smooth Riemannian metric, for which $`\nabla` is metric. Read the Sobolev spaces
+$`H^s(M; E)` through chart and frame data whose cutoffs add up to $`1`
+({name}`TauCeti.sectionChartSobolevSpace`), and let $`A` be the realization of $`L` in $`L^2(E, dV)`
+with domain $`H^2(M; E)` ({name}`TauCeti.sectionChartSobolevRealization`).
 
-* The realization of `∇*∇` with domain `H²(M; E)` is self-adjoint
+* The realization of $`\nabla^*\nabla` with domain $`H^2(M; E)` is self-adjoint
   ({forward (full := CovariantDerivative.isSelfAdjoint_sectionChartSobolevRealization_complexSmoothRoughLaplacian)}`isSelfAdjoint_sectionChartSobolevRealization_complexSmoothRoughLaplacian`),
-  since `∇*∇` is a formally self-adjoint elliptic operator.
+  since $`\nabla^*\nabla` is a formally self-adjoint elliptic operator.
 * $`A` is self-adjoint with compact resolvent
   ({forward (full := CovariantDerivative.isSelfAdjoint_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian)}`isSelfAdjoint_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`,
   {forward (full := CovariantDerivative.hasCompactResolvent_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian)}`hasCompactResolvent_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`),
   since $`L` is a formally self-adjoint elliptic operator of positive order
   ({name}`CovariantDerivative.integral_inner_id_add_complexSmoothRoughLaplacian_left_eq_right`).
-* $`A` is bounded below by $`1`: `‖f‖² ≤ re ⟪A f, f⟫` for $`f` in its domain
+* $`A` is bounded below by $`1`: $`\|f\|^2 \le \operatorname{re} \langle A f, f \rangle` for $`f` in
+  its domain
   ({forward (full := CovariantDerivative.norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian)}`norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`).
-  On a smooth section $`u`, `re ⟪A u, u⟫ = ‖u‖² + re ∫ ⟪∇*∇ u, u⟫ dV` and the second term is
-  nonnegative ({name}`CovariantDerivative.re_integral_inner_complexSmoothRoughLaplacian_nonneg`);
-  both sides are continuous on `H²(M; E)`, in which the smooth sections are dense. In particular
-  $`A` is injective
+  On a smooth section $`u`,
+  $`\operatorname{re} \langle A u, u \rangle = \|u\|^2 + \operatorname{re} \int \langle \nabla^*\nabla u, u \rangle \, dV`
+  and the second term is nonnegative
+  ({name}`CovariantDerivative.re_integral_inner_complexSmoothRoughLaplacian_nonneg`); both sides are
+  continuous on $`H^2(M; E)`, in which the smooth sections are dense. In particular $`A` is
+  injective
   ({forward (full := CovariantDerivative.ker_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian_eq_bot)}`ker_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian_eq_bot`).
 * So $`A` has spectral powers $`A^s`, and for every real $`s \ge 0` the domain of $`A^s` is the
-  Sobolev space `H^{2 s}(M; E)`
+  Sobolev space $`H^{2 s}(M; E)`
   ({forward (full := CovariantDerivative.domain_posPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian)}`domain_posPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian`),
   by the identification of the domains of the powers of a strictly positive elliptic operator
   ({name}`TauCeti.IsSectionClassicalElliptic.domain_posPow_sectionChartSobolevRealization`). In
-  particular `dom A^{1/2} = H¹(M; E)`.
+  particular $`\operatorname{dom} A^{1/2} = H^1(M; E)`.
 
 ## References
 
@@ -123,8 +127,8 @@ theorem id_add_complexSmoothRoughLaplacian_mem_sectionClassicalPseudodifferentia
 
 variable [FiniteDimensional ℂ V]
 
-/-- *The rough Laplacian is elliptic.* Its principal symbol of order $`2` is `‖ξ‖² Id` in the
-Fourier convention, invertible at every nonzero covector. -/
+/-- *The rough Laplacian is elliptic.* Its principal symbol of order $`2` is
+$`\|\xi\|^2 \operatorname{Id}` in the Fourier convention, invertible at every nonzero covector. -/
 theorem isSectionClassicalElliptic_complexSmoothRoughLaplacian :
     IsSectionClassicalElliptic 2 (cov.complexSmoothRoughLaplacian covT hJ) := by
   -- As a real operator it is the rough Laplacian, which is of Laplace type.
@@ -188,9 +192,9 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ] {e : ι → OpenPartialHomeom
   (hρψ : ∀ i, ∀ y ∈ tsupport (ψ i), ρ i ((e i).symm y) = 1)
 
 include hE hcov in
-/-- The realization of the rough Laplacian `∇*∇` in `L²(E, dV)` with domain `H²(M; E)` is
-symmetric, for a complex-linear connection on a Hermitian bundle over a closed Riemannian manifold
-that is metric for the real part of the Hermitian metric. -/
+/-- The realization of the rough Laplacian $`\nabla^*\nabla` in $`L^2(E, dV)` with domain
+$`H^2(M; E)` is symmetric, for a complex-linear connection on a Hermitian bundle over a closed
+Riemannian manifold that is metric for the real part of the Hermitian metric. -/
 theorem isFormalAdjoint_sectionChartSobolevRealization_complexSmoothRoughLaplacian :
     (sectionChartSobolevRealization hasSmoothPositiveDensity_riemannianVolume he ψ t ρ hρ b hψ hρψ
       he ψ t ρ hρ b hψ hρψ
@@ -206,10 +210,10 @@ theorem isFormalAdjoint_sectionChartSobolevRealization_complexSmoothRoughLaplaci
     (cov.integral_inner_complexSmoothRoughLaplacian_left_eq_right hJ hE hcov)
 
 include hE hcov in
-/-- *The realization of `∇*∇` is self-adjoint.* On a closed Riemannian manifold, for a
+/-- *The realization of $`\nabla^*\nabla` is self-adjoint.* On a closed Riemannian manifold, for a
 complex-linear connection on a Hermitian bundle that is metric for the real part of the Hermitian
-metric, the realization of the rough Laplacian `∇*∇` in `L²(E, dV)` with domain the Sobolev space
-`H²(M; E)` is self-adjoint. -/
+metric, the realization of the rough Laplacian $`\nabla^*\nabla` in $`L^2(E, dV)` with domain the
+Sobolev space $`H^2(M; E)` is self-adjoint. -/
 theorem isSelfAdjoint_sectionChartSobolevRealization_complexSmoothRoughLaplacian :
     IsSelfAdjoint (sectionChartSobolevRealization hasSmoothPositiveDensity_riemannianVolume he ψ t
       ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ
@@ -224,8 +228,8 @@ theorem isSelfAdjoint_sectionChartSobolevRealization_complexSmoothRoughLaplacian
 include hE hcov in
 /-- *The realization of $`1 + \nabla\cdot\nabla` is self-adjoint.* On a closed Riemannian manifold,
 for a complex-linear connection on a Hermitian bundle that is metric for the real part of the
-Hermitian metric, the realization of $`L = 1 + \nabla\cdot\nabla` in `L²(E, dV)` with domain the
-Sobolev space `H²(M; E)` is self-adjoint. -/
+Hermitian metric, the realization of $`L = 1 + \nabla\cdot\nabla` in $`L^2(E, dV)` with domain the
+Sobolev space $`H^2(M; E)` is self-adjoint. -/
 theorem isSelfAdjoint_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian :
     IsSelfAdjoint (sectionChartSobolevRealization hasSmoothPositiveDensity_riemannianVolume he ψ t
       ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ (LinearMap.id +
@@ -251,10 +255,11 @@ theorem hasCompactResolvent_sectionChartSobolevRealization_id_add_complexSmoothR
     two_pos (cov.integral_inner_id_add_complexSmoothRoughLaplacian_left_eq_right hJ hE hcov)
 
 include hE hcov in
-/-- *The realization of $`1 + \nabla\cdot\nabla` is bounded below by $`1`*: `‖f‖² ≤ re ⟪L f, f⟫` for
-every {lean}`f` in its domain `H²(M; E)`. For a smooth section $`u`,
-`re ⟪L u, u⟫ = ‖u‖² + re ∫ ⟪∇*∇ u, u⟫ dV` with a nonnegative second term, and the smooth sections
-are dense in `H²(M; E)`. -/
+/-- *The realization of $`1 + \nabla\cdot\nabla` is bounded below by $`1`*:
+$`\|f\|^2 \le \operatorname{re} \langle L f, f \rangle` for every {lean}`f` in its domain
+$`H^2(M; E)`. For a smooth section $`u`,
+$`\operatorname{re} \langle L u, u \rangle = \|u\|^2 + \operatorname{re} \int \langle \nabla^*\nabla u, u \rangle \, dV`
+with a nonnegative second term, and the smooth sections are dense in $`H^2(M; E)`. -/
 theorem norm_sq_le_re_inner_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian
     (f : (sectionChartSobolevRealization hasSmoothPositiveDensity_riemannianVolume he ψ t ρ hρ b hψ
       hρψ he ψ t ρ hρ b hψ hρψ (LinearMap.id +
@@ -302,10 +307,10 @@ theorem ker_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian_eq
 
 include hE hcov in
 /-- *The Sobolev domains of the powers of $`1 + \nabla\cdot\nabla`.* On a closed Riemannian
-manifold, let `∇` be a complex-linear connection on a Hermitian bundle {lean}`E`, metric for the
-real part of the Hermitian metric, and let $`L` be the realization of $`1 + \nabla\cdot\nabla` in
-`L²(E, dV)`, a strictly positive self-adjoint operator with compact resolvent. For every real
-$`s \ge 0`, the domain of the spectral power $`L^s` is the Sobolev space `H^{2 s}(M; E)`. -/
+manifold, let $`\nabla` be a complex-linear connection on a Hermitian bundle {lean}`E`, metric for
+the real part of the Hermitian metric, and let $`L` be the realization of $`1 + \nabla\cdot\nabla`
+in $`L^2(E, dV)`, a strictly positive self-adjoint operator with compact resolvent. For every real
+$`s \ge 0`, the domain of the spectral power $`L^s` is the Sobolev space $`H^{2 s}(M; E)`. -/
 theorem domain_posPow_sectionChartSobolevRealization_id_add_complexSmoothRoughLaplacian
     (s : ℝ≥0) :
     ((sectionChartSobolevRealization hasSmoothPositiveDensity_riemannianVolume he ψ t ρ hρ b hψ hρψ

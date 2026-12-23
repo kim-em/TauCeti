@@ -13,108 +13,117 @@ import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.RealComplexi
 import TauCeti.Geometry.Manifold.Riemannian.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
 import TauCeti.LinearAlgebra.LinearMap.HodgeDecomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of a real elliptic differential operator and real elliptic complexes
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density (`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume, and `V`, `W` smooth real
-vector bundles with smooth Riemannian metrics. Let `D : Γ(V) → Γ(W)` be a real elliptic differential
-operator (`TauCeti.IsSectionElliptic`) and `D' : Γ(W) → Γ(V)` a formal adjoint of `D` for `μ` and
-the metrics (`LinearMap.IsFormalAdjoint`). This file proves the Fredholm alternative for `D` on
-smooth sections:
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density ({name}`TauCeti.HasSmoothPositiveDensity`), such as a Riemannian volume, and
+$`V`, $`W` smooth real vector bundles with smooth Riemannian metrics. Let
+$`D : \Gamma(V) \to \Gamma(W)` be a real elliptic differential operator
+({name}`TauCeti.IsSectionElliptic`) and $`D' : \Gamma(W) \to \Gamma(V)` a formal adjoint of $`D` for
+$`\mu` and the metrics ({name}`LinearMap.IsFormalAdjoint`). This file proves the Fredholm
+alternative for $`D` on smooth sections:
 
-`Γ(W) = D Γ(V) ⊕ ker D'`
+$`\Gamma(W) = D \Gamma(V) \oplus \ker D'`
 
-(`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`): `D u = f` has a smooth
-solution exactly when `f` is `L²`-orthogonal to `ker D'`
-(`TauCeti.IsSectionElliptic.exists_eq_iff_forall_integral_inner_eq_zero`), and `ker D'` is
-finite-dimensional (`TauCeti.IsSectionElliptic.finiteDimensional_ker_of_isFormalAdjoint`). So the
-cokernel `Γ(W) ⧸ D Γ(V)` of `D` is represented by the smooth solutions of `D' v = 0`, and has
+({forward}`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`): $`D u = f` has a smooth
+solution exactly when $`f` is $`L^2`-orthogonal to $`\ker D'`
+({forward}`TauCeti.IsSectionElliptic.exists_eq_iff_forall_integral_inner_eq_zero`), and $`\ker D'`
+is finite-dimensional
+({forward}`TauCeti.IsSectionElliptic.finiteDimensional_ker_of_isFormalAdjoint`). So the cokernel
+$`\Gamma(W) / D \Gamma(V)` of $`D` is represented by the smooth solutions of $`D' v = 0`, and has
 their dimension
-(`TauCeti.IsSectionElliptic.finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint`).
-The kernel of `D` is finite-dimensional as well (`TauCeti.IsSectionElliptic.finiteDimensional_ker`).
+({forward}`TauCeti.IsSectionElliptic.finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint`). The
+kernel of $`D` is finite-dimensional as well
+({forward}`TauCeti.IsSectionElliptic.finiteDimensional_ker`).
 
-For instance, the Atiyah–Hitchin–Singer operator `δ₀ = (-d*, √2 d⁺) : Ω¹ → Ω⁰ ⊕ Ω⁺` of an
-oriented Riemannian four-manifold is elliptic
-(`TauCeti.SeibergWitten.isSectionElliptic_asdDeformationSection`), and the kernel of its formal
-adjoint consists of the closed functions and the closed self-dual forms
-(`TauCeti.SeibergWitten.ker_asdDeformationFormalAdjoint`), the harmonic representatives of
-`H⁰ ⊕ H⁺`. Applied to `δ₀` and its formal adjoint read on sections, the decomposition above says
-that these harmonic forms complement the range of `δ₀`, the complement through which its
-determinant line is identified with that of the harmonic model.
+For instance, the Atiyah–Hitchin–Singer operator
+$`\delta_0 = (-d^*, \sqrt{2} d^+) : \Omega^1 \to \Omega^0 \oplus \Omega^+` of an oriented Riemannian
+four-manifold is elliptic
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Section")}`TauCeti.SeibergWitten.isSectionElliptic_asdDeformationSection`),
+and the kernel of its formal adjoint consists of the closed functions and the closed self-dual forms
+({name (scope := "TauCeti.Analysis.PDE.SeibergWitten.ASDDeformation.Hodge.Basic")}`TauCeti.SeibergWitten.ker_asdDeformationFormalAdjoint`),
+the harmonic representatives of $`H^0 \oplus H^+`. Applied to $`\delta_0` and its formal adjoint
+read on sections, the decomposition above says that these harmonic forms complement the range of
+$`\delta_0`, the complement through which its determinant line is identified with that of the
+harmonic model.
 
-**Complexification.** The elliptic theory of `TauCeti.IsSectionClassicalElliptic` is set up for
-complex bundles. The complexification `D_ℂ` of `D` (`ContMDiffSection.complexifyLinearMap`),
-acting on the sections of the complexified bundles `ℂ ⊗ V` and `ℂ ⊗ W`, is an elliptic classical
-pseudodifferential operator
-(`TauCeti.complexifyLinearMap_mem_sectionClassicalPseudodifferentialOperators`,
-`TauCeti.isSectionClassicalElliptic_complexifyLinearMap_iff`). The complexified metric
-`g_ℂ(s + i t, s' + i t') = g(s, s') + g(t, t')`
-(`Bundle.ContMDiffRiemannianMetric.complexification`) is invariant under multiplication by `i`,
-and for it the complexification `D'_ℂ` of `D'` is a formal adjoint of `D_ℂ`, since `D_ℂ` and
-`D'_ℂ` act on real and imaginary parts separately
-(`LinearMap.IsFormalAdjoint.complexifyLinearMap`). The complex decomposition
-`Γ(ℂ ⊗ W) = D_ℂ Γ(ℂ ⊗ V) ⊕ ker D'_ℂ`
-(`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`) then gives the real one
-by taking real parts.
+*Complexification.* The elliptic theory of {name}`TauCeti.IsSectionClassicalElliptic` is set up for
+complex bundles. The complexification $`D_{\mathbb{C}}` of $`D`
+({name}`ContMDiffSection.complexifyLinearMap`), acting on the sections of the complexified bundles
+$`\mathbb{C} \otimes V` and $`\mathbb{C} \otimes W`, is an elliptic classical pseudodifferential
+operator ({name}`TauCeti.complexifyLinearMap_mem_sectionClassicalPseudodifferentialOperators`,
+{name}`TauCeti.isSectionClassicalElliptic_complexifyLinearMap_iff`). The complexified metric
+$`g_{\mathbb{C}}(s + i t, s' + i t') = g(s, s') + g(t, t')`
+({name}`Bundle.ContMDiffRiemannianMetric.complexification`) is invariant under multiplication by
+$`i`, and for it the complexification $`D'_{\mathbb{C}}` of $`D'` is a formal adjoint of
+$`D_{\mathbb{C}}`, since $`D_{\mathbb{C}}` and $`D'_{\mathbb{C}}` act on real and imaginary parts
+separately ({name}`LinearMap.IsFormalAdjoint.complexifyLinearMap`). The complex decomposition
+$`\Gamma(\mathbb{C} \otimes W) = D_{\mathbb{C}} \Gamma(\mathbb{C} \otimes V) \oplus \ker D'_{\mathbb{C}}`
+({name}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`) then gives the
+real one by taking real parts.
 
-**Elliptic complexes.** Let `Γ(V) --P--> Γ(W) --Q--> Γ(U)` be real operators between bundles with
-Riemannian metrics, with formal adjoints `P'` and `Q'` for `μ` and the metrics, such that the
-Laplacian `Δ = P P' + Q' Q` at `W` is an elliptic differential operator, for instance the de Rham
-complex with `P = d`, `Q = d` and the codifferentials. The Laplacian is its own formal adjoint
-(`LinearMap.IsFormalAdjoint.isFormalAdjoint_comp_add_comp`) and its kernel is `ker P' ⊓ ker Q`
-(`LinearMap.IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker`), so the decomposition above, applied to
-`Δ`, gives `Γ(W) = Δ Γ(W) ⊕ (ker P' ⊓ ker Q)`
-(`TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`), with finite-dimensional
-space of harmonic sections `ker P' ⊓ ker Q`
-(`TauCeti.IsSectionElliptic.finiteDimensional_ker_inf_ker`).
-Expanding `Δ w = P (P' w) + Q' (Q w)` gives the smooth Hodge decomposition
-`Γ(W) = P Γ(V) + (ker P' ⊓ ker Q) + Q' Γ(U)`
-(`TauCeti.IsSectionElliptic.range_sup_ker_inf_ker_sup_range_eq_top`). When `Q ∘ P = 0`, the
-summand `Q' (Q w)` of a section killed by `Q` lies in the range of `Q'` and in the kernel of `Q`,
-which meet trivially (`LinearMap.IsFormalAdjoint.disjoint_range_ker`), so it vanishes. Hence
-`ker Q = P Γ(V) ⊕ (ker P' ⊓ ker Q)`
-(`TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`): the smooth cohomology
-`ker Q ⧸ range P` at `W` is isomorphic to the space of harmonic sections
-(`TauCeti.IsSectionElliptic.kerQuotientRangeEquiv`) and is finite-dimensional
-(`TauCeti.IsSectionElliptic.finiteDimensional_ker_quotient_range`). These are the real forms of the
-smooth Hodge theory of complex elliptic complexes of
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge`, here with no
-common order of `P` and `Q` and no condition on them beyond the ellipticity of `Δ`. Both are
-instances of the linear algebra of `TauCeti.LinearAlgebra.LinearMap.HodgeDecomposition`
-(`LinearMap.ker_eq_range_sup_ker_inf_ker_of_codisjoint`,
-`LinearMap.kerQuotientRangeEquivOfCodisjoint`).
+*Elliptic complexes.* Let $`\Gamma(V) --P-\to \Gamma(W) --Q-\to \Gamma(U)` be real operators between
+bundles with Riemannian metrics, with formal adjoints $`P'` and $`Q'` for $`\mu` and the metrics,
+such that the Laplacian $`\Delta = P P' + Q' Q` at $`W` is an elliptic differential operator, for
+instance the de Rham complex with $`P = d`, $`Q = d` and the codifferentials. The Laplacian is its
+own formal adjoint ({name}`LinearMap.IsFormalAdjoint.isFormalAdjoint_comp_add_comp`) and its kernel
+is $`\ker P' \sqcap \ker Q` ({name}`LinearMap.IsFormalAdjoint.ker_comp_add_comp_eq_inf_ker`), so the
+decomposition above, applied to $`\Delta`, gives
+$`\Gamma(W) = \Delta \Gamma(W) \oplus (\ker P' \sqcap \ker Q)`
+({forward}`TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`), with
+finite-dimensional space of harmonic sections $`\ker P' \sqcap \ker Q`
+({forward}`TauCeti.IsSectionElliptic.finiteDimensional_ker_inf_ker`). Expanding
+$`\Delta w = P(P' w) + Q'(Q w)` gives the smooth Hodge decomposition
+$`\Gamma(W) = P \Gamma(V) + (\ker P' \sqcap \ker Q) + Q' \Gamma(U)`
+({forward}`TauCeti.IsSectionElliptic.range_sup_ker_inf_ker_sup_range_eq_top`). When
+$`Q \circ P = 0`, the summand $`Q'(Q w)` of a section killed by $`Q` lies in the range of $`Q'` and
+in the kernel of $`Q`, which meet trivially ({name}`LinearMap.IsFormalAdjoint.disjoint_range_ker`),
+so it vanishes. Hence $`\ker Q = P \Gamma(V) \oplus (\ker P' \sqcap \ker Q)`
+({forward}`TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`): the smooth cohomology
+$`\ker Q / \operatorname{range} P` at $`W` is isomorphic to the space of harmonic sections
+({forward}`TauCeti.IsSectionElliptic.kerQuotientRangeEquiv`) and is finite-dimensional
+({forward}`TauCeti.IsSectionElliptic.finiteDimensional_ker_quotient_range`). These are the real
+forms of the smooth Hodge theory of complex elliptic complexes of
+the smooth Hodge theory files for complex elliptic complexes, here with no
+common order of $`P` and $`Q` and no condition on them beyond the ellipticity of $`\Delta`. Both are
+instances of the linear algebra of {module}`TauCeti.LinearAlgebra.LinearMap.HodgeDecomposition`
+({name}`LinearMap.ker_eq_range_sup_ker_inf_ker_of_codisjoint`,
+{name}`LinearMap.kerQuotientRangeEquivOfCodisjoint`).
 
 ## Main results
 
-* `TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`: `Γ(W) = D Γ(V) ⊕ ker D'` on
-  smooth sections.
-* `TauCeti.IsSectionElliptic.exists_eq_iff_forall_integral_inner_eq_zero`: `D u = f` is solvable
-  exactly when `f` is orthogonal to `ker D'`.
-* `TauCeti.IsSectionElliptic.finiteDimensional_ker_of_isFormalAdjoint`: `ker D'` is
+* {forward}`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`:
+  $`\Gamma(W) = D \Gamma(V) \oplus \ker D'` on smooth sections.
+* {forward}`TauCeti.IsSectionElliptic.exists_eq_iff_forall_integral_inner_eq_zero`: $`D u = f` is
+  solvable exactly when $`f` is orthogonal to $`\ker D'`.
+* {forward}`TauCeti.IsSectionElliptic.finiteDimensional_ker_of_isFormalAdjoint`: $`\ker D'` is
   finite-dimensional.
-* `TauCeti.IsSectionElliptic.finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint`: `ker D'`
-  has the dimension of the cokernel of `D`.
-* `TauCeti.IsSectionElliptic.finiteDimensional_ker`: `ker D` is finite-dimensional.
-* `TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`: the Laplacian of a real
-  elliptic complex satisfies `Γ(W) = Δ Γ(W) ⊕ (ker P' ⊓ ker Q)`.
-* `TauCeti.IsSectionElliptic.finiteDimensional_ker_inf_ker`: the harmonic sections form a
+* {forward}`TauCeti.IsSectionElliptic.finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint`:
+  $`\ker D'` has the dimension of the cokernel of $`D`.
+* {forward}`TauCeti.IsSectionElliptic.finiteDimensional_ker`: $`\ker D` is finite-dimensional.
+* {forward}`TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`: the Laplacian of a
+  real elliptic complex satisfies $`\Gamma(W) = \Delta \Gamma(W) \oplus (\ker P' \sqcap \ker Q)`.
+* {forward}`TauCeti.IsSectionElliptic.finiteDimensional_ker_inf_ker`: the harmonic sections form a
   finite-dimensional space.
-* `TauCeti.IsSectionElliptic.range_sup_ker_inf_ker_sup_range_eq_top`,
-  `TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`: the smooth Hodge decomposition.
-* `TauCeti.IsSectionElliptic.kerQuotientRangeEquiv`,
-  `TauCeti.IsSectionElliptic.sub_kerQuotientRangeEquiv_mk_mem_range`,
-  `TauCeti.IsSectionElliptic.finiteDimensional_ker_quotient_range`,
-  `TauCeti.IsSectionElliptic.finrank_ker_quotient_range`: the smooth cohomology is
+* {forward}`TauCeti.IsSectionElliptic.range_sup_ker_inf_ker_sup_range_eq_top`,
+  {forward}`TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`: the smooth Hodge decomposition.
+* {forward}`TauCeti.IsSectionElliptic.kerQuotientRangeEquiv`,
+  {forward}`TauCeti.IsSectionElliptic.sub_kerQuotientRangeEquiv_mk_mem_range`,
+  {forward}`TauCeti.IsSectionElliptic.finiteDimensional_ker_quotient_range`,
+  {forward}`TauCeti.IsSectionElliptic.finrank_ker_quotient_range`: the smooth cohomology is
   finite-dimensional and represented by the harmonic sections.
 
 ## References
 
-* M. F. Atiyah and I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah and I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, pp. 517–519 (the cokernel of an elliptic operator as the kernel of its adjoint),
   and §7, pp. 520–522 (elliptic complexes, their Laplacians and finite cohomology).
-* M. E. Taylor, *Partial Differential Equations I*, 2nd ed., Springer, 2011, Chapter 5, §§9 and 11
+* M. E. Taylor, _Partial Differential Equations I_, 2nd ed., Springer, 2011, Chapter 5, §§9 and 11
   (the range of an elliptic operator on a compact manifold and its orthogonal complement).
 -/
 
@@ -145,9 +154,9 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 local notation "I₀" => 𝓘(ℝ, CoordinateSpace n)
 
-/-- **The kernel of a real elliptic operator is finite-dimensional.** On a compact manifold, the
-smooth solutions of `D u = 0` for a real elliptic differential operator `D : Γ(V) → Γ(W)` form a
-finite-dimensional real vector space. -/
+/-- *The kernel of a real elliptic operator is finite-dimensional.* On a compact manifold, the
+smooth solutions of $`D u = 0` for a real elliptic differential operator
+$`D : \Gamma(V) \to \Gamma(W)` form a finite-dimensional real vector space. -/
 theorem IsSectionElliptic.finiteDimensional_ker
     (hD : D ∈ differentialOperators ℝ C^∞⟮I₀, M; ℝ⟯ Cₛ^∞⟮I₀; F, V⟯ Cₛ^∞⟮I₀; G, W⟯ k)
     (hDe : IsSectionElliptic ⟨D, hD⟩) : FiniteDimensional ℝ (LinearMap.ker D) :=
@@ -182,9 +191,11 @@ local notation "I₀" => 𝓘(ℝ, CoordinateSpace n)
 
 namespace IsSectionElliptic
 
-/-- The complexification of a real elliptic differential operator and of its formal adjoint
-satisfy the complex Fredholm alternative, `Γ(ℂ ⊗ W) = D_ℂ Γ(ℂ ⊗ V) ⊕ ker D'_ℂ`, and `ker D'_ℂ`
-is finite-dimensional. This is the input of the real statements below. -/
+/-- The complexification of a real elliptic differential operator and of its formal adjoint satisfy
+the complex Fredholm alternative,
+$`\Gamma(\mathbb{C} \otimes W) = D_{\mathbb{C}} \Gamma(\mathbb{C} \otimes V) \oplus \ker D'_{\mathbb{C}}`,
+and $`\ker D'_{\mathbb{C}}` is finite-dimensional. This is the input of the real statements below.
+-/
 private theorem isCompl_and_finiteDimensional_complexifyLinearMap
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I₀, M; ℝ⟯ Cₛ^∞⟮I₀; F, V⟯ Cₛ^∞⟮I₀; G, W⟯ k)
@@ -223,12 +234,13 @@ private theorem isCompl_and_finiteDimensional_complexifyLinearMap
   exact ⟨hPe.isCompl_range_ker_of_isFormalAdjoint hμ hE hF hP hadj,
     hPe.finiteDimensional_ker_of_isFormalAdjoint hμ hE hF hP hadj⟩
 
-/-- **The smooth sections are the range of a real elliptic operator plus the kernel of its formal
-adjoint.** On a compact manifold with a finite measure `μ` having a smooth positive density, let
-`D : Γ(V) → Γ(W)` be a real elliptic differential operator between bundles with smooth Riemannian
-metrics, and `D'` a formal adjoint of `D` for `μ` and these metrics. Then `Γ(W) = D Γ(V) ⊕ ker D'`,
-so the smooth solutions of `D' v = 0` represent the cokernel of `D`. This is the real form of
-`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`. -/
+/-- *The smooth sections are the range of a real elliptic operator plus the kernel of its formal
+adjoint.* On a compact manifold with a finite measure {lean}`μ` having a smooth positive density,
+let $`D : \Gamma(V) \to \Gamma(W)` be a real elliptic differential operator between bundles with
+smooth Riemannian metrics, and {lean}`D'` a formal adjoint of {lean}`D` for {lean}`μ` and these
+metrics. Then $`\Gamma(W) = D \Gamma(V) \oplus \ker D'`, so the smooth solutions of $`D' v = 0`
+represent the cokernel of {lean}`D`. This is the real form of
+{name}`TauCeti.IsSectionClassicalElliptic.isCompl_range_ker_of_isFormalAdjoint`. -/
 theorem isCompl_range_ker_of_isFormalAdjoint
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I₀, M; ℝ⟯ Cₛ^∞⟮I₀; F, V⟯ Cₛ^∞⟮I₀; G, W⟯ k)
@@ -248,10 +260,11 @@ theorem isCompl_range_ker_of_isFormalAdjoint
       map_zero]
   · simpa using congrArg (realPartLinearMap I₀ G ∞ W) huv
 
-/-- **Solvability of a real elliptic equation.** Under the hypotheses of
-`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`, the equation `D u = f` has a
-smooth solution exactly when `f` is `L²`-orthogonal to every smooth solution of `D' v = 0`. This is
-the real form of `TauCeti.IsSectionClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero`.
+/-- *Solvability of a real elliptic equation.* Under the hypotheses of
+{name}`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`, the equation $`D u = f` has
+a smooth solution exactly when {lean}`f` is $`L^2`-orthogonal to every smooth solution of
+$`D' v = 0`. This is the real form of
+{name}`TauCeti.IsSectionClassicalElliptic.exists_eq_iff_forall_integral_inner_eq_zero`.
 -/
 theorem exists_eq_iff_forall_integral_inner_eq_zero
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
@@ -279,9 +292,9 @@ theorem exists_eq_iff_forall_integral_inner_eq_zero
       horth u v hv, zero_add] at this
   simp [eq_zero_of_integral_inner_self_eq_zero (hK v) h0]
 
-/-- **The formal adjoint of a real elliptic operator has a finite-dimensional kernel.** Under the
-hypotheses of `TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`, the smooth
-solutions of `D' v = 0` form a finite-dimensional real vector space. -/
+/-- *The formal adjoint of a real elliptic operator has a finite-dimensional kernel.* Under the
+hypotheses of {name}`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`, the smooth
+solutions of $`D' v = 0` form a finite-dimensional real vector space. -/
 theorem finiteDimensional_ker_of_isFormalAdjoint
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I₀, M; ℝ⟯ Cₛ^∞⟮I₀; F, V⟯ Cₛ^∞⟮I₀; G, W⟯ k)
@@ -291,10 +304,10 @@ theorem finiteDimensional_ker_of_isFormalAdjoint
   exact finiteDimensional_ker_of_complexifyLinearMap
     (.of_fg (Module.Finite.iff_fg.1 hfin).restrictScalars)
 
-/-- **The kernel of the formal adjoint has the dimension of the cokernel.** Under the hypotheses of
-`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`, the smooth solutions of
-`D' v = 0` have the dimension of the cokernel `Γ(W) ⧸ D Γ(V)` of `D` acting on smooth sections,
-which involves neither `μ` nor the metrics. -/
+/-- *The kernel of the formal adjoint has the dimension of the cokernel.* Under the hypotheses of
+{name}`TauCeti.IsSectionElliptic.isCompl_range_ker_of_isFormalAdjoint`, the smooth solutions of
+$`D' v = 0` have the dimension of the cokernel $`\Gamma(W) / D \Gamma(V)` of {lean}`D` acting on
+smooth sections, which involves neither {lean}`μ` nor the metrics. -/
 theorem finrank_ker_eq_finrank_quotient_range_of_isFormalAdjoint
     (hμ : HasSmoothPositiveDensity (CoordinateSpace n) μ)
     (hD : D ∈ differentialOperators ℝ C^∞⟮I₀, M; ℝ⟯ Cₛ^∞⟮I₀; F, V⟯ Cₛ^∞⟮I₀; G, W⟯ k)
@@ -341,12 +354,14 @@ local notation "I₀" => 𝓘(ℝ, CoordinateSpace n)
 namespace IsSectionElliptic
 
 include hμ in
-/-- **The Hodge decomposition at a term of a real elliptic complex.** On a compact manifold with a
-finite measure `μ` having a smooth positive density, let `P : Γ(V) → Γ(W)` and `Q : Γ(W) → Γ(U)`
-be real operators between bundles with Riemannian metrics, with formal adjoints `P'` and `Q'` for
-`μ` and the metrics, such that the Laplacian `Δ = P P' + Q' Q` at `W` is an elliptic differential
-operator. Then `Γ(W) = Δ Γ(W) ⊕ (ker P' ⊓ ker Q)`: every smooth section `f` of `W` is `Δ w + h`
-for a smooth section `w` and a unique harmonic section `h`, killed by `P'` and `Q`. -/
+/-- *The Hodge decomposition at a term of a real elliptic complex.* On a compact manifold with a
+finite measure {lean}`μ` having a smooth positive density, let $`P : \Gamma(V) \to \Gamma(W)` and
+$`Q : \Gamma(W) \to \Gamma(U)` be real operators between bundles with Riemannian metrics, with
+formal adjoints {lean}`P'` and {lean}`Q'` for {lean}`μ` and the metrics, such that the Laplacian
+$`\Delta = P P' + Q' Q` at {lean}`W` is an elliptic differential operator. Then
+$`\Gamma(W) = \Delta \Gamma(W) \oplus (\ker P' \sqcap \ker Q)`: every smooth section $`f` of
+{lean}`W` is $`\Delta w + h` for a smooth section $`w` and a unique harmonic section $`h`, killed by
+{lean}`P'` and {lean}`Q`. -/
 theorem isCompl_range_comp_add_comp_ker_inf_ker (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) :
     IsCompl (LinearMap.range (P ∘ₗ P' + Q' ∘ₗ Q)) (LinearMap.ker P' ⊓ LinearMap.ker Q) := by
@@ -358,9 +373,10 @@ theorem isCompl_range_comp_add_comp_ker_inf_ker (hΔe : IsSectionElliptic ⟨_, 
     (hPP'.isFormalAdjoint_comp_add_comp hQQ')
 
 include hμ in
-/-- **The harmonic sections of a real elliptic complex form a finite-dimensional space.** Under the
-hypotheses of `TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`, the smooth
-sections of `W` killed by `P'` and `Q` form a finite-dimensional real vector space. -/
+/-- *The harmonic sections of a real elliptic complex form a finite-dimensional space.* Under the
+hypotheses of {name}`TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`, the smooth
+sections of {lean}`W` killed by {lean}`P'` and {lean}`Q` form a finite-dimensional real vector
+space. -/
 theorem finiteDimensional_ker_inf_ker (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) :
     FiniteDimensional ℝ ↥(LinearMap.ker P' ⊓ LinearMap.ker Q) := by
@@ -371,11 +387,12 @@ theorem finiteDimensional_ker_inf_ker (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
   exact finiteDimensional_ker hΔ hΔe
 
 include hμ in
-/-- **The smooth Hodge splitting at a term of a real elliptic complex.** Under the hypotheses of
-`TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`, the smooth sections of `W`
-are the sums of an element of the range of `P`, a smooth harmonic section, killed by `P'` and `Q`,
-and an element of the range of `Q'`. This is the real form of
-`TauCeti.IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top`. -/
+/-- *The smooth Hodge splitting at a term of a real elliptic complex.* Under the hypotheses of
+{name}`TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`, the smooth sections of
+{lean}`W` are the sums of an element of the range of {lean}`P`, a smooth harmonic section, killed by
+{lean}`P'` and {lean}`Q`, and an element of the range of {lean}`Q'`. This is the real form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic")}`TauCeti.IsSectionClassicalElliptic.range_sup_ker_inf_ker_sup_range_eq_top`.
+-/
 theorem range_sup_ker_inf_ker_sup_range_eq_top (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) :
     LinearMap.range P ⊔ (LinearMap.ker P' ⊓ LinearMap.ker Q) ⊔ LinearMap.range Q' = ⊤ :=
@@ -383,11 +400,13 @@ theorem range_sup_ker_inf_ker_sup_range_eq_top (hΔe : IsSectionElliptic ⟨_, h
     (isCompl_range_comp_add_comp_ker_inf_ker hμ hΔ hΔe hPP' hQQ').codisjoint
 
 include hμ in
-/-- **Closed smooth sections of a real elliptic complex are exact up to harmonic ones.** Under the
-hypotheses of `TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`, if
-`Q ∘ P = 0`, a smooth section `f` of `W` with `Q f = 0` is the sum of an element of the range of
-`P` and a smooth harmonic section, killed by `P'` and `Q`. This is the real form of
-`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`. -/
+/-- *Closed smooth sections of a real elliptic complex are exact up to harmonic ones.* Under the
+hypotheses of {name}`TauCeti.IsSectionElliptic.isCompl_range_comp_add_comp_ker_inf_ker`, if
+$`Q \circ P = 0`, a smooth section $`f` of {lean}`W` with $`Q f = 0` is the sum of an element of the
+range of {lean}`P` and a smooth harmonic section, killed by {lean}`P'` and {lean}`Q`. This is the
+real form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic")}`TauCeti.IsSectionClassicalElliptic.ker_eq_range_sup_ker_inf_ker`.
+-/
 theorem ker_eq_range_sup_ker_inf_ker (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) (hQP : Q ∘ₗ P = 0) :
     LinearMap.ker Q = LinearMap.range P ⊔ (LinearMap.ker P' ⊓ LinearMap.ker Q) :=
@@ -399,12 +418,14 @@ theorem ker_eq_range_sup_ker_inf_ker (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     hQQ'.symm.disjoint_range_ker hQP
 
 include hμ in
-/-- **The smooth cohomology of a real elliptic complex is represented by harmonic sections.** Under
-the hypotheses of `TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology
-`ker Q ⧸ range P` of the complex of smooth sections at `W` is isomorphic to the space of smooth
-harmonic sections, killed by `P'` and `Q`. The inverse sends a harmonic section to its class
-(`TauCeti.IsSectionElliptic.kerQuotientRangeEquiv_symm_apply`). This is the real form of
-`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv`. -/
+/-- *The smooth cohomology of a real elliptic complex is represented by harmonic sections.* Under
+the hypotheses of {name}`TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology
+$`\ker Q / \operatorname{range} P` of the complex of smooth sections at {lean}`W` is isomorphic to
+the space of smooth harmonic sections, killed by {lean}`P'` and {lean}`Q`. The inverse sends a
+harmonic section to its class
+({forward}`TauCeti.IsSectionElliptic.kerQuotientRangeEquiv_symm_apply`). This is the real form of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic")}`TauCeti.IsSectionClassicalElliptic.kerQuotientRangeEquiv`.
+-/
 noncomputable def kerQuotientRangeEquiv (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) (hQP : Q ∘ₗ P = 0) :
     (LinearMap.ker Q ⧸ (LinearMap.range P).comap (LinearMap.ker Q).subtype) ≃ₗ[ℝ]
@@ -416,9 +437,10 @@ noncomputable def kerQuotientRangeEquiv (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (isCompl_range_comp_add_comp_ker_inf_ker hμ hΔ hΔe hPP' hQQ').codisjoint
     hPP'.disjoint_range_ker hQQ'.symm.disjoint_range_ker hQP
 
-/-- The isomorphism `TauCeti.IsSectionElliptic.kerQuotientRangeEquiv` sends the class of a smooth
-harmonic section to itself: its inverse sends a smooth section `h` of `W` with `P' h = 0` and
-`Q h = 0` to the class of `h` in `ker Q ⧸ range P`. -/
+/-- The isomorphism {name}`TauCeti.IsSectionElliptic.kerQuotientRangeEquiv` sends the class of a
+smooth harmonic section to itself: its inverse sends a smooth section {lean}`h` of {lean}`W` with
+{lean}`P' h = 0` and {lean}`Q h = 0` to the class of {lean}`h` in
+$`\ker Q / \operatorname{range} P`. -/
 @[simp]
 theorem kerQuotientRangeEquiv_symm_apply (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) (hQP : Q ∘ₗ P = 0)
@@ -427,9 +449,10 @@ theorem kerQuotientRangeEquiv_symm_apply (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
       Submodule.Quotient.mk ⟨h, (Submodule.mem_inf.1 h.property).2⟩ := by
   rw [kerQuotientRangeEquiv, LinearMap.kerQuotientRangeEquivOfCodisjoint_symm_apply]
 
-/-- **The harmonic representative of a smooth cohomology class.** The isomorphism
-`TauCeti.IsSectionElliptic.kerQuotientRangeEquiv` sends the class of a smooth section `f` of `W`
-with `Q f = 0` to a smooth harmonic section differing from `f` by an element of the range of `P`. -/
+/-- *The harmonic representative of a smooth cohomology class.* The isomorphism
+{name}`TauCeti.IsSectionElliptic.kerQuotientRangeEquiv` sends the class of a smooth section
+{lean}`f` of {lean}`W` with {lean}`Q f = 0` to a smooth harmonic section differing from {lean}`f` by
+an element of the range of {lean}`P`. -/
 theorem sub_kerQuotientRangeEquiv_mk_mem_range (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) (hQP : Q ∘ₗ P = 0)
     (f : LinearMap.ker Q) :
@@ -439,10 +462,10 @@ theorem sub_kerQuotientRangeEquiv_mk_mem_range (hΔe : IsSectionElliptic ⟨_, h
   exact LinearMap.sub_kerQuotientRangeEquivOfCodisjoint_mk_mem_range _ _ _ hQP f
 
 include hμ in
-/-- **The smooth cohomology of a real elliptic complex is finite-dimensional.** Under the
-hypotheses of `TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology
-`ker Q ⧸ range P` of the complex of smooth sections `Γ(V) --P--> Γ(W) --Q--> Γ(U)` at `W` is
-finite-dimensional. -/
+/-- *The smooth cohomology of a real elliptic complex is finite-dimensional.* Under the hypotheses
+of {name}`TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology
+$`\ker Q / \operatorname{range} P` of the complex of smooth sections
+$`\Gamma(V) --P-\to \Gamma(W) --Q-\to \Gamma(U)` at {lean}`W` is finite-dimensional. -/
 theorem finiteDimensional_ker_quotient_range (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) (hQP : Q ∘ₗ P = 0) :
     FiniteDimensional ℝ (LinearMap.ker Q ⧸ (LinearMap.range P).comap (LinearMap.ker Q).subtype) :=
@@ -450,10 +473,10 @@ theorem finiteDimensional_ker_quotient_range (hΔe : IsSectionElliptic ⟨_, hΔ
   (kerQuotientRangeEquiv hμ hΔ hΔe hPP' hQQ' hQP).symm.finiteDimensional
 
 include hμ in
-/-- **Hodge theorem for the smooth cohomology of a real elliptic complex.** Under the hypotheses of
-`TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology `ker Q ⧸ range P` of the
-complex of smooth sections at `W` has the dimension of the space of smooth harmonic sections,
-killed by `P'` and `Q`. -/
+/-- *Hodge theorem for the smooth cohomology of a real elliptic complex.* Under the hypotheses of
+{name}`TauCeti.IsSectionElliptic.ker_eq_range_sup_ker_inf_ker`, the cohomology
+$`\ker Q / \operatorname{range} P` of the complex of smooth sections at {lean}`W` has the dimension
+of the space of smooth harmonic sections, killed by {lean}`P'` and {lean}`Q`. -/
 theorem finrank_ker_quotient_range (hΔe : IsSectionElliptic ⟨_, hΔ⟩)
     (hPP' : P.IsFormalAdjoint P' μ) (hQQ' : Q.IsFormalAdjoint Q' μ) (hQP : Q ∘ₗ P = 0) :
     Module.finrank ℝ (LinearMap.ker Q ⧸ (LinearMap.range P).comap (LinearMap.ker Q).subtype) =

@@ -12,112 +12,128 @@ import TauCeti.Analysis.Normed.Module.ContinuousInverse
 import TauCeti.Analysis.Normed.Operator.Banach
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
 import TauCeti.Geometry.Manifold.VectorBundle.Sobolev.ComplexInterpolation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green operators and powers of continuous families of elliptic operators on a bundle
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, and `E` a smooth complex vector bundle over `M` with finite-dimensional model fibre whose
-fibres carry Hermitian inner products with continuous norms. Read the Sobolev spaces `H^s(M; E)`
-through fixed chart and frame data whose chart cutoffs add up to `1`. Let `y ↦ P y : Γ(E) → Γ(E)`
-be a family of operators of order `m ≥ 0` indexed by a topological space, for instance a compact
-set of coefficients, whose realizations `A y` in `L²(E, μ)` with domain `H^m(M; E)`
-(`TauCeti.sectionChartSobolevRealization`) are self-adjoint with compact resolvent and injective.
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, and $`E` a smooth complex vector bundle over $`M` with finite-dimensional
+model fibre whose fibres carry Hermitian inner products with continuous norms. Read the Sobolev
+spaces $`H^s(M; E)` through fixed chart and frame data whose chart cutoffs add up to $`1`. Let
+$`y \mapsto P y : \Gamma(E) \to \Gamma(E)` be a family of operators of order $`m \ge 0` indexed by a
+topological space, for instance a compact set of coefficients, whose realizations $`A y` in
+$`L^2(E, \mu)` with domain $`H^m(M; E)` ({name}`TauCeti.sectionChartSobolevRealization`) are
+self-adjoint with compact resolvent and injective.
 
-This file shows that the inverses of the `A y`, and their powers, depend continuously on `y` in the
-operator topologies as soon as the operators themselves do.
+This file shows that the inverses of the $`A y`, and their powers, depend continuously on $`y` in
+the operator topologies as soon as the operators themselves do.
 
-* **Green operators.** If the extensions `H^m(M; E) → H⁰(M; E)` of the `P y`
-  (`TauCeti.sectionChartSobolevExtension`) are continuous in `y` in the operator norm, so are the
-  Green operators `G y = (A y)⁻¹` on `L²(E, μ)`
-  (`TauCeti.continuous_greenOperator_sectionChartSobolevRealization`). If the `A y` are moreover
-  strictly positive, then for every real `s ≥ 0` the spectral powers `(A y)^{-s} = (G y)^s`
-  (`LinearPMap.negPow`) are continuous in `y` on `L²(E, μ)`
-  (`TauCeti.continuous_negPow_sectionChartSobolevRealization`).
-* **The Sobolev scale.** Suppose the `P y` are classical pseudodifferential operators whose
-  extensions `H^r(M; E) → H^{r - m}(M; E)` are continuous in `y` for every real `r`, as for the
+* *Green operators.* If the extensions $`H^m(M; E) \to H^0(M; E)` of the $`P y`
+  ({name}`TauCeti.sectionChartSobolevExtension`) are continuous in $`y` in the operator norm, so are
+  the Green operators $`G y = (A y)^{-1}` on $`L^2(E, \mu)`
+  ({forward}`TauCeti.continuous_greenOperator_sectionChartSobolevRealization`). If the $`A y` are
+  moreover strictly positive, then for every real $`s \ge 0` the spectral powers
+  $`(A y)^{-s} = (G y)^s` ({name}`LinearPMap.negPow`) are continuous in $`y` on $`L^2(E, \mu)`
+  ({forward}`TauCeti.continuous_negPow_sectionChartSobolevRealization`).
+* *The Sobolev scale.* Suppose the $`P y` are classical pseudodifferential operators whose
+  extensions $`H^r(M; E) \to H^{r - m}(M; E)` are continuous in $`y` for every real $`r`, as for the
   continuous lifts of families of principal symbols
-  (`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_continuous_sectionChartSobolevExtension`).
-  Then so are the extensions `H^r(M; E) → H^{r - k m}(M; E)` of the powers `(P y)^k`
-  (`TauCeti.continuous_sectionChartSobolevExtension_pow`). If the `P y` are moreover elliptic and
-  invertible at one order, `H^s(M; E) → H^{s - m}(M; E)` bijective (for instance when the `A y` are
-  self-adjoint with compact resolvent and injective), then for every `k : ℕ` and every real `r` the
-  extension of `(P y)^k` is an isomorphism `H^r(M; E) → H^{r - k m}(M; E)` whose inverse is
-  continuous in `y`
-  (`TauCeti.IsSectionClassicalElliptic.continuous_inverse_sectionChartSobolevExtension_pow`).
-  For `r ≥ k m` and strictly positive `A y`, this inverse is the spectral power `(A y)^{-k}` read
-  in `L²(E, μ)` through the inclusions `H^{r - k m}(M; E), H^r(M; E) → L²(E, μ)`
-  (`TauCeti.IsSectionClassicalElliptic.negPow_natCast_sectionChartSobolevToLpSection`).
-* **Relative comparison.** Let `m > 0`, let `P y₀` be elliptic with strictly positive `A y₀`, and
-  let the extensions `H^{m/2}(M; E) → H^{m/2 - m}(M; E)` of the `P y` be continuous at `y₀`. This
-  gives more than continuity in `L²(E, μ)`: for every `δ > 0`, the quadratic forms
-  `q_y(x) = re ⟪P y x, x⟫` on `H^m(M; E)` satisfy `|q_y - q_{y₀}| ≤ δ q_{y₀}` for `y` near `y₀`
-  (`TauCeti.IsSectionClassicalElliptic.eventually_abs_re_inner_sub_le`). If moreover every `A y`
-  is self-adjoint with compact resolvent, then for `0 ≤ θ ≤ 1` and every `ε > 0`, for `y` near
-  `y₀`
-  `(1 - ε) A_{y₀}^{-θ} ≤ A_y^{-θ} ≤ (1 + ε) A_{y₀}^{-θ}` as positive operators
-  (`TauCeti.IsSectionClassicalElliptic.eventually_smul_negPow_le_and_negPow_le_smul`), so the
-  quadratic forms of the fractional powers `A_y^{-θ}` are continuous at `y₀` relative to the norm
-  of `H^{-θ m / 2}(M; E)`
-  (`TauCeti.IsSectionClassicalElliptic.exists_eventually_abs_re_inner_negPow_sub_le`).
-* **The fractional powers on the Sobolev scale.** Let `m > 0`, let every `P y` be elliptic with a
-  self-adjoint, strictly positive realization `A y` with compact resolvent, and let the extensions
-  `H^r(M; E) → H^{r - m}(M; E)` of the `P y` be continuous in `y` for every real `r`. Then for all
-  real `s ≥ 0` and `r`, the isomorphisms `A_y^{-s} : H^r(M; E) ≃ H^{r + s m}(M; E)` extending the
-  spectral powers from smooth sections depend continuously on `y` in the operator norm
-  (`continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in the namespace
-  `TauCeti.IsSectionClassicalElliptic`).
+  ({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ContinuousQuantization")}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_continuous_sectionChartSobolevExtension`).
+  Then so are the extensions $`H^r(M; E) \to H^{r - k m}(M; E)` of the powers $`(P y)^k`
+  ({forward}`TauCeti.continuous_sectionChartSobolevExtension_pow`). If the $`P y` are moreover
+  elliptic and invertible at one order, $`H^s(M; E) \to H^{s - m}(M; E)` bijective (for instance
+  when the $`A y` are self-adjoint with compact resolvent and injective), then for every
+  $`k : \mathbb{N}` and every real $`r` the extension of $`(P y)^k` is an isomorphism
+  $`H^r(M; E) \to H^{r - k m}(M; E)` whose inverse is continuous in $`y`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.continuous_inverse_sectionChartSobolevExtension_pow`).
+  For $`r \ge k m` and strictly positive $`A y`, this inverse is the spectral power $`(A y)^{-k}`
+  read in $`L^2(E, \mu)` through the inclusions $`H^{r - k m}(M; E), H^r(M; E) \to L^2(E, \mu)`
+  ({name}`TauCeti.IsSectionClassicalElliptic.negPow_natCast_sectionChartSobolevToLpSection`).
+* *Relative comparison.* Let $`m > 0`, let $`P y_0` be elliptic with strictly positive $`A y_0`, and
+  let the extensions $`H^{m/2}(M; E) \to H^{m/2 - m}(M; E)` of the $`P y` be continuous at $`y_0`.
+  This gives more than continuity in $`L^2(E, \mu)`: for every $`\delta > 0`, the quadratic forms
+  $`q_y(x) = \operatorname{re} \langle P y x, x \rangle` on $`H^m(M; E)` satisfy
+  $`|q_y - q_{y_0}| \le \delta q_{y_0}` for $`y` near $`y_0`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.eventually_abs_re_inner_sub_le`). If moreover every
+  $`A y` is self-adjoint with compact resolvent, then for $`0 \le \theta \le 1` and every
+  $`\varepsilon > 0`, for $`y` near $`y_0`
+  $`(1 - \varepsilon) A_{y_0}^{-\theta} \le A_y^{-\theta} \le (1 + \varepsilon) A_{y_0}^{-\theta}`
+  as positive operators
+  ({forward}`TauCeti.IsSectionClassicalElliptic.eventually_smul_negPow_le_and_negPow_le_smul`), so
+  the quadratic forms of the fractional powers $`A_y^{-\theta}` are continuous at $`y_0` relative to
+  the norm of $`H^{-\theta m / 2}(M; E)`
+  ({forward}`TauCeti.IsSectionClassicalElliptic.exists_eventually_abs_re_inner_negPow_sub_le`).
+* *The fractional powers on the Sobolev scale.* Let $`m > 0`, let every $`P y` be elliptic with a
+  self-adjoint, strictly positive realization $`A y` with compact resolvent, and let the extensions
+  $`H^r(M; E) \to H^{r - m}(M; E)` of the $`P y` be continuous in $`y` for every real $`r`. Then for
+  all real $`s \ge 0` and $`r`, the isomorphisms $`A_y^{-s} : H^r(M; E) \simeq H^{r + s m}(M; E)`
+  extending the spectral powers from smooth sections depend continuously on $`y` in the operator
+  norm
+  ({forward (full := TauCeti.IsSectionClassicalElliptic.continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+  in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
 ## The argument
 
-The realization `A y` is the operator `ι x ↦ T y x` with domain the range of the injection
-`ι : H^m(M; E) → L²(E, μ)`, where `T y` is the extension of `P y` to `H^m(M; E) → H⁰(M; E)` read
-in `L²(E, μ)`. Its Green operator is `ι ∘ (T y)⁻¹`
-(`ContinuousLinearMap.greenOperator_domainOperator`), and inversion is continuous on the invertible
-operators (`Continuous.clm_inverse`). On the Sobolev scale,
-the extension of `(P y)^k` is the composite of `k` extensions of `P y`
-(`TauCeti.sectionChartSobolevExtension_comp_of_mem`), hence continuous in `y`, and it is bijective
-(`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective_of_bijective`). The
-identification with `A^{-k}` uses that `A^k` is the realization of `P^k` with domain `H^{k m}(M; E)`
-(`TauCeti.IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow`).
+The realization $`A y` is the operator $`\iota x \mapsto T y x` with domain the range of the
+injection $`\iota : H^m(M; E) \to L^2(E, \mu)`, where $`T y` is the extension of $`P y` to
+$`H^m(M; E) \to H^0(M; E)` read in $`L^2(E, \mu)`. Its Green operator is $`\iota \circ (T y)^{-1}`
+({name}`ContinuousLinearMap.greenOperator_domainOperator`), and inversion is continuous on the
+invertible operators ({name}`Continuous.clm_inverse`). On the Sobolev scale, the extension of
+$`(P y)^k` is the composite of $`k` extensions of $`P y`
+({name}`TauCeti.sectionChartSobolevExtension_comp_of_mem`), hence continuous in $`y`, and it is
+bijective
+({name}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective_of_bijective`).
+The identification with $`A^{-k}` uses that $`A^k` is the realization of $`P^k` with domain
+$`H^{k m}(M; E)`
+({name}`TauCeti.IsSectionClassicalElliptic.posPow_natCast_eq_sectionChartSobolevRealization_pow`).
 
-For the relative comparison, write a smooth section `w` as `A_{y₀}^{-1/2} g`, where
-`‖g‖² = q_{y₀}(w)` and `‖w‖_{H^{m/2}} ≤ C ‖g‖`. Then
-`q_y(w) - q_{y₀}(w) = re ⟪A_{y₀}^{-1/2} (P y - P y₀) w, g⟫`, and `A_{y₀}^{-1/2}` is bounded from
-`H^{-m/2}(M; E)` into `L²(E, μ)` (`TauCeti.IsSectionClassicalElliptic.exists_norm_negPow_toLp_le`),
-so `|q_y(w) - q_{y₀}(w)| ≤ C' ‖P y - P y₀‖ q_{y₀}(w)` with the operator norm from `H^{m/2}(M; E)` to
-`H^{-m/2}(M; E)`; smooth sections are dense in `H^m(M; E)`. Comparable quadratic forms have
-comparable Green operators (`LinearPMap.inv_smul_greenOperator_le_greenOperator`), and the
-Löwner–Heinz inequality passes the comparison to the powers of exponent at most `1`
-(`LinearPMap.inv_rpow_smul_negPow_le_negPow`).
+For the relative comparison, write a smooth section $`w` as $`A_{y_0}^{-1/2} g`, where
+$`\|g\|^2 = q_{y_0}(w)` and $`\|w\|_{H^{m/2}} \le C \|g\|`. Then
+$`q_y(w) - q_{y_0}(w) = \operatorname{re} \langle A_{y_0}^{-1/2} (P y - P y_0) w, g \rangle`, and
+$`A_{y_0}^{-1/2}` is bounded from $`H^{-m/2}(M; E)` into $`L^2(E, \mu)`
+({name}`TauCeti.IsSectionClassicalElliptic.exists_norm_negPow_toLp_le`), so
+$`|q_y(w) - q_{y_0}(w)| \le C' \|P y - P y_0\| q_{y_0}(w)` with the operator norm from
+$`H^{m/2}(M; E)` to $`H^{-m/2}(M; E)`; smooth sections are dense in $`H^m(M; E)`. Comparable
+quadratic forms have comparable Green operators
+({name}`LinearPMap.inv_smul_greenOperator_le_greenOperator`), and the Löwner–Heinz inequality passes
+the comparison to the powers of exponent at most $`1`
+({name}`LinearPMap.inv_rpow_smul_negPow_le_negPow`).
 
-On the Sobolev scale, write `s = k + θ` with `k = ⌊s⌋`, so that `A_y^{-s} = A_y^{-θ} P_y^{-k}`,
-where `P_y^{-k}` is continuous in `y`. For `0 ≤ θ ≤ 1`, the comparison
-`-ε A_{y₀}^{-θ} ≤ A_y^{-θ} - A_{y₀}^{-θ} ≤ ε A_{y₀}^{-θ}` bounds the off-diagonal entries
-`re ⟪g, (A_y^{-θ} - A_{y₀}^{-θ}) f⟫` by `ε (‖A_{y₀}^{-θ/2} g‖² + ‖A_{y₀}^{-θ/2} f‖²) / 2`
-(`LinearMap.two_mul_abs_re_inner_le_of_isPositive_add_of_isPositive_sub`); applied to
-`g = A_{y₀}^{θ/2} z` with `z = A_{y₀}^{θ/2} (A_y^{-θ} - A_{y₀}^{-θ}) f`, it gives
-`‖z‖ ≤ √ε ‖A_{y₀}^{-θ/2} f‖` (`LinearPMap.norm_sq_le_of_smul_negPow_le`), that is, continuity of
-`A_y^{-θ}` from `H^{-θ m / 2}(M; E)` to `H^{θ m / 2}(M; E)`. Conjugating by the powers `P_y^j`
-gives continuity from `H^a(M; E)` to `H^{a + θ m}(M; E)` at the orders `a = -θ m / 2 + j m`,
-`j ∈ ℤ`, since `A_y^{-θ}` commutes with `P_y^j` on smooth sections. Every real order lies between
-two consecutive such orders, and the complex interpolation of operators on the Sobolev scale
-(`TauCeti.exists_opNorm_le_mul_rpow_mul_rpow_of_toSectionChartSobolevSpace`) bounds the norm of
-`A_y^{-θ} - A_{y₀}^{-θ}` there by its norms at those two orders.
+On the Sobolev scale, write $`s = k + \theta` with $`k = \lfloor s\rfloor`, so that
+$`A_y^{-s} = A_y^{-\theta} P_y^{-k}`, where $`P_y^{-k}` is continuous in $`y`. For
+$`0 \le \theta \le 1`, the comparison
+$`-\varepsilon A_{y_0}^{-\theta} \le A_y^{-\theta} - A_{y_0}^{-\theta} \le \varepsilon A_{y_0}^{-\theta}`
+bounds the off-diagonal entries
+$`\operatorname{re} \langle g, (A_y^{-\theta} - A_{y_0}^{-\theta}) f \rangle` by
+$`\varepsilon (\|A_{y_0}^{-\theta/2} g\|^2 + \|A_{y_0}^{-\theta/2} f\|^2) / 2`
+({name (scope := "TauCeti.Analysis.InnerProductSpace.Positive.Basic")}`LinearMap.two_mul_abs_re_inner_le_of_isPositive_add_of_isPositive_sub`);
+applied to $`g = A_{y_0}^{\theta/2} z` with
+$`z = A_{y_0}^{\theta/2} (A_y^{-\theta} - A_{y_0}^{-\theta}) f`, it gives
+$`\|z\| \le \sqrt{\varepsilon} \|A_{y_0}^{-\theta/2} f\|`
+({name}`LinearPMap.norm_sq_le_of_smul_negPow_le`), that is, continuity of $`A_y^{-\theta}` from
+$`H^{-\theta m / 2}(M; E)` to $`H^{\theta m / 2}(M; E)`. Conjugating by the powers $`P_y^j` gives
+continuity from $`H^a(M; E)` to $`H^{a + \theta m}(M; E)` at the orders $`a = -\theta m / 2 + j m`,
+$`j \in \mathbb{Z}`, since $`A_y^{-\theta}` commutes with $`P_y^j` on smooth sections. Every real
+order lies between two consecutive such orders, and the complex interpolation of operators on the
+Sobolev scale ({name}`TauCeti.exists_opNorm_le_mul_rpow_mul_rpow_of_toSectionChartSobolevSpace`)
+bounds the norm of $`A_y^{-\theta} - A_{y_0}^{-\theta}` there by its norms at those two orders.
 
-Families in which the density varies with `y` reduce to this case by a change of density
-(`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ParameterFamily.Density`). Families in
-which the Hermitian metric of `E` varies with `y` are not treated.
+Families in which the density varies with $`y` reduce to this case by a change of density
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ParameterFamily.Density`).
+Families in which the Hermitian metric of $`E` varies with $`y` are not treated.
 
 ## References
 
-* T. Kato, *Perturbation Theory for Linear Operators*, Chapter IV, §2 (continuity of the
+* T. Kato, _Perturbation Theory for Linear Operators_, Chapter IV, §2 (continuity of the
   resolvent in the operator for a fixed domain).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §10 (powers of an elliptic operator).
-* E. Heinz, *Beiträge zur Störungstheorie der Spektralzerlegung*, Math. Ann. **123** (1951),
+* E. Heinz, _Beiträge zur Störungstheorie der Spektralzerlegung_, Math. Ann. *123* (1951),
   415–438 (the Löwner–Heinz inequality).
-* J. Bergh and J. Löfström, *Interpolation Spaces. An Introduction*, Grundlehren 223, Springer,
+* J. Bergh and J. Löfström, _Interpolation Spaces. An Introduction_, Grundlehren 223, Springer,
   1976, Theorem 4.1.2 (exact interpolation of operators by the complex method).
 -/
 
@@ -163,11 +179,11 @@ variable {X : Type*} [TopologicalSpace X]
     hm).ker = ⊥)
 
 include hker in
-/-- **Continuity of the Green operator in a parameter.** On a compact manifold, let `y ↦ P y` be a
-family of operators `Γ(E) → Γ(E)` whose extensions `H^m(M; E) → H⁰(M; E)` depend continuously on
-`y` in the operator norm, and whose realizations `A y` in `L²(E, μ)`, with domain `H^m(M; E)`, are
-self-adjoint with compact resolvent and injective. Then the Green operators `(A y)⁻¹` depend
-continuously on `y` in the operator norm of `L²(E, μ)`. -/
+/-- *Continuity of the Green operator in a parameter.* On a compact manifold, let $`y \mapsto P y`
+be a family of operators $`\Gamma(E) \to \Gamma(E)` whose extensions $`H^m(M; E) \to H^0(M; E)`
+depend continuously on $`y` in the operator norm, and whose realizations $`A y` in $`L^2(E, \mu)`,
+with domain $`H^m(M; E)`, are self-adjoint with compact resolvent and injective. Then the Green
+operators $`(A y)^{-1}` depend continuously on $`y` in the operator norm of $`L^2(E, \mu)`. -/
 theorem continuous_greenOperator_sectionChartSobolevRealization
     (hc : Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) m 0) :
     Continuous fun y ↦ (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ
@@ -181,11 +197,12 @@ theorem continuous_greenOperator_sectionChartSobolevRealization
     (continuous_const.clm_comp hc)).congr fun y ↦ by simp only [hdef]
 
 include hker in
-/-- **Continuity of the spectral powers in a parameter.** On a compact manifold, let `y ↦ P y` be a
-family of operators `Γ(E) → Γ(E)` whose extensions `H^m(M; E) → H⁰(M; E)` depend continuously on
-`y` in the operator norm, and whose realizations `A y` in `L²(E, μ)`, with domain `H^m(M; E)`, are
-self-adjoint with compact resolvent and strictly positive. Then for every real `s ≥ 0` the spectral
-power `(A y)^{-s}` depends continuously on `y` in the operator norm of `L²(E, μ)`. -/
+/-- *Continuity of the spectral powers in a parameter.* On a compact manifold, let $`y \mapsto P y`
+be a family of operators $`\Gamma(E) \to \Gamma(E)` whose extensions $`H^m(M; E) \to H^0(M; E)`
+depend continuously on $`y` in the operator norm, and whose realizations $`A y` in $`L^2(E, \mu)`,
+with domain $`H^m(M; E)`, are self-adjoint with compact resolvent and strictly positive. Then for
+every real $`s \ge 0` the spectral power $`(A y)^{-s}` depends continuously on $`y` in the operator
+norm of $`L^2(E, \mu)`. -/
 theorem continuous_negPow_sectionChartSobolevRealization
     (hc : Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) m 0)
     (hpos : ∀ y (u : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ
@@ -206,12 +223,13 @@ omit [CompactSpace M] [SecondCountableTopology M] [MeasurableSpace M] [BorelSpac
   [IsFiniteMeasure μ] [ContinuousFiberNorm V E] in
 variable (hψ hρψ) in
 include hψ hρψ in
-/-- **Continuity of the powers in a parameter.** Let `y ↦ P y` be a family of classical
-pseudodifferential operators `Γ(E) → Γ(E)` of order `m` whose extensions
-`H^r(M; E) → H^{r - m}(M; E)` depend continuously on `y` in the operator norm for every real `r`.
-Then for every `k : ℕ` the extensions `H^r(M; E) → H^q(M; E)`, `q = r - k m`, of the powers
-`(P y)^k` depend continuously on `y`. The target order is given by an equation `q = r - k m`, so
-that orders written differently need no cast between Sobolev spaces. -/
+/-- *Continuity of the powers in a parameter.* Let $`y \mapsto P y` be a family of classical
+pseudodifferential operators $`\Gamma(E) \to \Gamma(E)` of order {lean}`m` whose extensions
+$`H^r(M; E) \to H^{r - m}(M; E)` depend continuously on $`y` in the operator norm for every real
+{lean}`r`. Then for every $`k : \mathbb{N}` the extensions $`H^r(M; E) \to H^q(M; E)`,
+{lean}`q = r - k * m`, of the powers $`(P y)^k` depend continuously on $`y`. The target order is
+given by an equation {lean}`q = r - k * m`, so that orders written differently need no cast between
+Sobolev spaces. -/
 theorem continuous_sectionChartSobolevExtension_pow
     (hP : ∀ y, P y ∈ sectionClassicalPseudodifferentialOperators m)
     (hc : ∀ r, Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) r
@@ -236,16 +254,18 @@ omit [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M] [IsFiniteMea
   [ContinuousFiberNorm V E] in
 variable (hψ hρψ) in
 include hψ hρψ in
-/-- **Continuity of the negative integer powers on the Sobolev scale.** On a compact manifold, let
-`y ↦ P y` be a family of elliptic classical pseudodifferential operators `Γ(E) → Γ(E)` of order `m`
-whose extensions `H^r(M; E) → H^{r - m}(M; E)` depend continuously on `y` in the operator norm for
-every real `r`, and are bijective for one real `r = s`. Then for every `k : ℕ` and every real `r`,
-the extension of `(P y)^k` is an isomorphism `H^r(M; E) → H^{r - k m}(M; E)`, and its inverse
-depends continuously on `y` in the operator norm. Bijectivity holds for instance when `m ≥ 0` and
-the realizations `A y` in `L²(E, μ)` are self-adjoint with compact resolvent and injective
-(`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective`). When the `A y`
-are moreover strictly positive and `r ≥ k m`, this inverse is the spectral power `(A y)^{-k}`
-(`TauCeti.IsSectionClassicalElliptic.negPow_natCast_sectionChartSobolevToLpSection`). -/
+/-- *Continuity of the negative integer powers on the Sobolev scale.* On a compact manifold, let
+$`y \mapsto P y` be a family of elliptic classical pseudodifferential operators
+$`\Gamma(E) \to \Gamma(E)` of order {lean}`m` whose extensions $`H^r(M; E) \to H^{r - m}(M; E)`
+depend continuously on $`y` in the operator norm for every real {lean}`r`, and are bijective for one
+real $`r = s`. Then for every $`k : \mathbb{N}` and every real {lean}`r`, the extension of
+$`(P y)^k` is an isomorphism $`H^r(M; E) \to H^{r - k m}(M; E)`, and its inverse depends
+continuously on $`y` in the operator norm. Bijectivity holds for instance when $`m \ge 0` and the
+realizations $`A y` in $`L^2(E, \mu)` are self-adjoint with compact resolvent and injective
+({name}`TauCeti.IsSectionClassicalElliptic.sectionChartSobolevExtension_pow_bijective`). When the
+$`A y` are moreover strictly positive and $`r \ge k m`, this inverse is the spectral power
+$`(A y)^{-k}`
+({name}`TauCeti.IsSectionClassicalElliptic.negPow_natCast_sectionChartSobolevToLpSection`). -/
 theorem IsSectionClassicalElliptic.continuous_inverse_sectionChartSobolevExtension_pow
     (hP : ∀ y, P y ∈ sectionClassicalPseudodifferentialOperators m)
     (hPe : ∀ y, IsSectionClassicalElliptic m (P y))
@@ -271,10 +291,11 @@ open scoped Topology
 
 variable (hm : 0 < m)
 
-/-- The form of `Q - P` at a smooth section `w` is controlled by the form of `P`, for a strictly
-positive elliptic `P` of order `m > 0` and `Q` of order `m`: writing `w = A^{-1/2} g` with
-`‖g‖² = re ⟪P w, w⟫`, the pairing `⟪(Q - P) w, w⟫ = ⟪A^{-1/2} (Q - P) w, g⟫` is bounded through the
-norm of `(Q - P) w` in `H^{m/2 - m}(M; E)`. -/
+/-- The form of $`Q - P` at a smooth section {lean}`w` is controlled by the form of {lean}`P`, for a
+strictly positive elliptic {lean}`P` of order $`m > 0` and {lean}`Q` of order {lean}`m`: writing
+$`w = A^{-1/2} g` with $`\|g\|^2 = \operatorname{re} \langle P w, w \rangle`, the pairing
+$`\langle (Q - P) w, w \rangle = \langle A^{-1/2} (Q - P) w, g \rangle` is bounded through the norm
+of {lean}`(Q - P) w` in $`H^{m/2 - m}(M; E)`. -/
 private theorem abs_re_inner_toLp_sub_le
     {P Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
     (hA : IsSelfAdjoint
@@ -355,8 +376,8 @@ private theorem abs_re_inner_toLp_sub_le
         exact (D.le_opNorm _).trans (mul_le_mul_of_nonneg_left hw (norm_nonneg _))
     _ = _ := by rw [← hg]; ring
 
-/-- On their common domain, the quadratic forms of the realizations of `P` and `Q` are those of
-the extensions `H^m(M; E) → H⁰(M; E)` of `P` and `Q`. -/
+/-- On their common domain, the quadratic forms of the realizations of {lean}`P` and {lean}`Q` are
+those of the extensions $`H^m(M; E) \to H^0(M; E)` of {lean}`P` and {lean}`Q`. -/
 private theorem exists_re_inner_sectionChartSobolevRealization_eq
     (P Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯)
     (u : (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ P
@@ -387,17 +408,19 @@ variable {X : Type*} [TopologicalSpace X]
   (h : ∀ y, (sectionChartSobolevRealization hμ he ψ t ρ hρ b hψ hρψ he ψ t ρ hρ b hψ hρψ (P y)
     hm.le).HasCompactResolvent)
 
-/-- **The quadratic forms of a continuous family are relatively close.** On a compact manifold,
-let `y ↦ P y` be a family of classical pseudodifferential operators `Γ(E) → Γ(E)` of order `m > 0`
-whose extensions `H^{m/2}(M; E) → H^{m/2 - m}(M; E)` are continuous in `y` at `y₀` in the operator
-norm, and such that `P y₀` is elliptic with a self-adjoint, strictly positive realization `A y₀` in
-`L²(E, μ)` with compact resolvent. Then for every `δ > 0` and all `y` near `y₀`, the
-quadratic forms `q_y(x) = re ⟪P y x, x⟫` on `H^m(M; E)` satisfy `|q_y - q_{y₀}| ≤ δ q_{y₀}`.
+/-- *The quadratic forms of a continuous family are relatively close.* On a compact manifold, let
+$`y \mapsto P y` be a family of classical pseudodifferential operators $`\Gamma(E) \to \Gamma(E)` of
+order $`m > 0` whose extensions $`H^{m/2}(M; E) \to H^{m/2 - m}(M; E)` are continuous in $`y` at
+{lean}`y₀` in the operator norm, and such that {lean}`P y₀` is elliptic with a self-adjoint,
+strictly positive realization $`A y_0` in $`L^2(E, \mu)` with compact resolvent. Then for every
+$`\delta > 0` and all $`y` near {lean}`y₀`, the quadratic forms
+$`q_y(x) = \operatorname{re} \langle P y x, x \rangle` on $`H^m(M; E)` satisfy
+$`|q_y - q_{y_0}| \le \delta q_{y_0}`.
 
-This is stronger than the continuity of `P y` from `H^m(M; E)` to `L²(E, μ)`, which only bounds
-`|q_y - q_{y₀}|` by a multiple of `‖x‖_{H^m}²`: the comparison is with
-`q_{y₀}(x) = ‖A_{y₀}^{1/2} x‖²`, which is comparable to `‖x‖_{H^{m/2}}²`
-(`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_posPow`). -/
+This is stronger than the continuity of $`P y` from $`H^m(M; E)` to $`L^2(E, \mu)`, which only
+bounds $`|q_y - q_{y_0}|` by a multiple of $`\|x\|_{H^m}^2`: the comparison is with
+$`q_{y_0}(x) = \|A_{y_0}^{1/2} x\|^2`, which is comparable to $`\|x\|_{H^{m/2}}^2`
+({name}`TauCeti.IsSectionClassicalElliptic.exists_norm_le_mul_norm_posPow`). -/
 theorem IsSectionClassicalElliptic.eventually_abs_re_inner_sub_le
     (hP : ∀ y, P y ∈ sectionClassicalPseudodifferentialOperators m) {y₀ : X}
     (hPe : IsSectionClassicalElliptic m (P y₀))
@@ -461,20 +484,21 @@ theorem IsSectionClassicalElliptic.eventually_abs_re_inner_sub_le
       (norm_nonneg _))) L hL w).trans (mul_le_mul_of_nonneg_right hy.le hP₀)
 
 include hA h in
-/-- **Relative continuity of the fractional powers in a parameter.** On a compact manifold, let
-`y ↦ P y` be a family of classical pseudodifferential operators `Γ(E) → Γ(E)` of order `m > 0`
-whose realizations `A y` in `L²(E, μ)` are self-adjoint with compact resolvent, with `P y₀`
-elliptic, `A y₀` strictly positive and the extensions `H^{m/2}(M; E) → H^{m/2 - m}(M; E)` of the
-`P y` continuous in `y` at `y₀` in the operator norm. Then for `0 ≤ θ ≤ 1` and every `ε > 0`, for
-all `y` near `y₀`,
+/-- *Relative continuity of the fractional powers in a parameter.* On a compact manifold, let
+$`y \mapsto P y` be a family of classical pseudodifferential operators $`\Gamma(E) \to \Gamma(E)` of
+order $`m > 0` whose realizations $`A y` in $`L^2(E, \mu)` are self-adjoint with compact resolvent,
+with {lean}`P y₀` elliptic, $`A y_0` strictly positive and the extensions
+$`H^{m/2}(M; E) \to H^{m/2 - m}(M; E)` of the $`P y` continuous in $`y` at {lean}`y₀` in the
+operator norm. Then for $`0 \le \theta \le 1` and every $`\varepsilon > 0`, for all $`y` near
+{lean}`y₀`,
 
-`(1 - ε) A_{y₀}^{-θ} ≤ A_y^{-θ} ≤ (1 + ε) A_{y₀}^{-θ}`
+$`(1 - \varepsilon) A_{y_0}^{-\theta} \le A_y^{-\theta} \le (1 + \varepsilon) A_{y_0}^{-\theta}`
 
-in the order of positive operators on `L²(E, μ)`. It makes the quadratic forms of the spectral
-powers `A_y^{-θ}` continuous at `y₀` relative to the norm of `H^{-θ m / 2}(M; E)`
-(`TauCeti.IsSectionClassicalElliptic.exists_eventually_abs_re_inner_negPow_sub_le`), a statement on
-the Sobolev scale that the continuity of `A_y^{-θ}` in the operator norm of `L²(E, μ)`
-(`TauCeti.continuous_negPow_sectionChartSobolevRealization`) does not give. -/
+in the order of positive operators on $`L^2(E, \mu)`. It makes the quadratic forms of the spectral
+powers $`A_y^{-\theta}` continuous at {lean}`y₀` relative to the norm of $`H^{-\theta m / 2}(M; E)`
+({forward}`TauCeti.IsSectionClassicalElliptic.exists_eventually_abs_re_inner_negPow_sub_le`), a
+statement on the Sobolev scale that the continuity of $`A_y^{-\theta}` in the operator norm of
+$`L^2(E, \mu)` ({name}`TauCeti.continuous_negPow_sectionChartSobolevRealization`) does not give. -/
 theorem IsSectionClassicalElliptic.eventually_smul_negPow_le_and_negPow_le_smul
     (hP : ∀ y, P y ∈ sectionClassicalPseudodifferentialOperators m) {y₀ : X}
     (hPe : IsSectionClassicalElliptic m (P y₀))
@@ -545,12 +569,13 @@ theorem IsSectionClassicalElliptic.eventually_smul_negPow_le_and_negPow_le_smul
     _ ≤ _ := smul_le_smul_of_nonneg_right hk₂ (LinearPMap.negPow_nonneg _)
 
 include hA h in
-/-- **Continuity of the fractional powers relative to a negative Sobolev norm.** Under the
-hypotheses of
-`TauCeti.IsSectionClassicalElliptic.eventually_smul_negPow_le_and_negPow_le_smul`, for `0 ≤ θ ≤ 1`
-there is `C` such that for every `ε > 0`, for all `y` near `y₀` and all smooth sections `u`,
+/-- *Continuity of the fractional powers relative to a negative Sobolev norm.* Under the hypotheses
+of {name}`TauCeti.IsSectionClassicalElliptic.eventually_smul_negPow_le_and_negPow_le_smul`, for
+$`0 \le \theta \le 1` there is $`C` such that for every $`\varepsilon > 0`, for all $`y` near
+{lean}`y₀` and all smooth sections $`u`,
 
-`|re ⟪A_y^{-θ} u, u⟫ - re ⟪A_{y₀}^{-θ} u, u⟫| ≤ ε C ‖u‖²_{H^{-θ m / 2}}`. -/
+$`|\operatorname{re} \langle A_y^{-\theta} u, u \rangle - \operatorname{re} \langle A_{y_0}^{-\theta} u, u \rangle| \le \varepsilon C \|u\|^2_{H^{-\theta m / 2}}`.
+-/
 theorem IsSectionClassicalElliptic.exists_eventually_abs_re_inner_negPow_sub_le
     (hP : ∀ y, P y ∈ sectionClassicalPseudodifferentialOperators m) {y₀ : X}
     (hPe : IsSectionClassicalElliptic m (P y₀))
@@ -624,10 +649,11 @@ variable (hm : 0 < m) {X : Type*} [TopologicalSpace X]
   (hPe : ∀ y, IsSectionClassicalElliptic m (P y))
 
 include hA h hpos hker hP hPe in
-/-- At the order `-θ m / 2`, for `0 ≤ θ ≤ 1`, the spectral powers `A_y^{-θ}` of smooth sections
-are close to `A_{y₀}^{-θ}` in `H^{θ m / 2}(M; E)`, relative to the norm of `H^{-θ m / 2}(M; E)`:
-there is `C` such that for every `ε > 0` and all `y` near `y₀`, if `v = A_y^{-θ} u` and
-`w = A_{y₀}^{-θ} u` for smooth sections, then `‖v - w‖_{H^{θ m / 2}} ≤ ε C ‖u‖_{H^{-θ m / 2}}`. -/
+/-- At the order $`-\theta m / 2`, for $`0 \le \theta \le 1`, the spectral powers $`A_y^{-\theta}`
+of smooth sections are close to $`A_{y_0}^{-\theta}` in $`H^{\theta m / 2}(M; E)`, relative to the
+norm of $`H^{-\theta m / 2}(M; E)`: there is $`C` such that for every $`\varepsilon > 0` and all
+$`y` near {lean}`y₀`, if $`v = A_y^{-\theta} u` and $`w = A_{y_0}^{-\theta} u` for smooth sections,
+then $`\|v - w\|_{H^{\theta m / 2}} \le \varepsilon C \|u\|_{H^{-\theta m / 2}}`. -/
 private theorem exists_eventually_norm_toSectionChartSobolevSpace_sub_le {y₀ : X}
     (hc : ContinuousAt (fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y)
       (((1 / 2 : ℝ≥0) : ℝ) * m) (((1 / 2 : ℝ≥0) : ℝ) * m - m)) y₀) {θ : ℝ≥0} (hθ : θ ≤ 1)
@@ -689,9 +715,9 @@ private theorem exists_eventually_norm_toSectionChartSobolevSpace_sub_le {y₀ :
     _ = _ := by ring
 
 include hA h hpos hker hP hPe in
-/-- At the order `a = -θ m / 2`, for `0 ≤ θ ≤ 1`, a family of operators
-`L y : H^a(M; E) → H^{a + θ m}(M; E)` extending the spectral powers `A_y^{-θ}` from smooth sections
-is continuous in the operator norm. -/
+/-- At the order $`a = -\theta m / 2`, for $`0 \le \theta \le 1`, a family of operators
+$`L y : H^a(M; E) \to H^{a + \theta m}(M; E)` extending the spectral powers $`A_y^{-\theta}` from
+smooth sections is continuous in the operator norm. -/
 private theorem tendsto_of_eq_neg_half_mul
     (hc : ∀ r, Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) r
       (r - m)) {θ : ℝ≥0} (hθ : θ ≤ 1) {a c : ℝ} (ha : a = -(((θ / 2 : ℝ≥0) : ℝ) * m))
@@ -734,8 +760,8 @@ private theorem tendsto_of_eq_neg_half_mul
 
 omit [TopologicalSpace X] in
 include hA h hpos hker hP hPe in
-/-- If `L y`, `L' y` extend the spectral powers `A_y^{-s}` from smooth sections, at orders `a` and
-`a + k m`, then `L' y = P_y^{-k} ∘ L y ∘ P_y^k`. -/
+/-- If {lean}`L y`, {lean}`L' y` extend the spectral powers $`A_y^{-s}` from smooth sections, at
+orders {lean}`a` and {lean}`a + k * m`, then $`L' y = P_y^{-k} \circ L y \circ P_y^k`. -/
 private theorem eq_inverse_comp_comp_sectionChartSobolevExtension_pow (s : ℝ≥0) (k : ℕ)
     {a c a' c' : ℝ} (ha' : a' = a + k * m) (hc' : c' = c + k * m)
     {L : X →
@@ -779,8 +805,8 @@ private theorem eq_inverse_comp_comp_sectionChartSobolevExtension_pow (s : ℝ�
 
 omit [TopologicalSpace X] in
 include hA h hpos hker hP hPe in
-/-- If `L y`, `L' y` extend the spectral powers `A_y^{-s}` from smooth sections, at orders `a` and
-`a - k m`, then `L' y = P_y^k ∘ L y ∘ P_y^{-k}`. -/
+/-- If {lean}`L y`, {lean}`L' y` extend the spectral powers $`A_y^{-s}` from smooth sections, at
+orders {lean}`a` and {lean}`a - k * m`, then $`L' y = P_y^k \circ L y \circ P_y^{-k}`. -/
 private theorem eq_comp_comp_inverse_sectionChartSobolevExtension_pow (s : ℝ≥0) (k : ℕ)
     {a c a' c' : ℝ} (ha' : a' = a - k * m) (hc' : c' = c - k * m)
     {L : X →
@@ -829,9 +855,10 @@ private theorem eq_comp_comp_inverse_sectionChartSobolevExtension_pow (s : ℝ�
       (by rw [hc']) w₁, hw₁v]
 
 include hA h hpos hker hP hPe in
-/-- At the orders `a = -θ m / 2 + j m`, `j ∈ ℤ`, for `0 ≤ θ ≤ 1`, a family of operators
-`L y : H^a(M; E) → H^{a + θ m}(M; E)` extending the spectral powers `A_y^{-θ}` from smooth sections
-is continuous in the operator norm: conjugate the family at `-θ m / 2` by the powers of `P_y`. -/
+/-- At the orders $`a = -\theta m / 2 + j m`, $`j \in \mathbb{Z}`, for $`0 \le \theta \le 1`, a
+family of operators $`L y : H^a(M; E) \to H^{a + \theta m}(M; E)` extending the spectral powers
+$`A_y^{-\theta}` from smooth sections is continuous in the operator norm: conjugate the family at
+$`-\theta m / 2` by the powers of $`P_y`. -/
 private theorem continuousAt_of_eq_neg_half_mul_add_intCast_mul
     (hc : ∀ r, Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) r
       (r - m)) {θ : ℝ≥0} (hθ : θ ≤ 1) (j : ℤ) {a c : ℝ}
@@ -881,11 +908,11 @@ private theorem continuousAt_of_eq_neg_half_mul_add_intCast_mul
           (by rw [ha']))).symm)
 
 include hA h hP hPe in
-/-- **Interpolation of the continuity.** Let `0 ≤ l ≤ 1`, `a = (1 - l) a₀ + l a₁` and
-`c = (1 - l) c₀ + l c₁`. If families of operators `L₀ y : H^{a₀}(M; E) → H^{c₀}(M; E)`,
-`L₁ y : H^{a₁}(M; E) → H^{c₁}(M; E)` and `L y : H^a(M; E) → H^c(M; E)` extend the spectral powers
-`A_y^{-s}` from smooth sections, and `L₀`, `L₁` are continuous at `y₀` in the operator norm, then so
-is `L`. -/
+/-- *Interpolation of the continuity.* Let $`0 \le l \le 1`, $`a = (1 - l) a_0 + l a_1` and
+$`c = (1 - l) c_0 + l c_1`. If families of operators $`L_0 y : H^{a_0}(M; E) \to H^{c_0}(M; E)`,
+$`L_1 y : H^{a_1}(M; E) \to H^{c_1}(M; E)` and $`L y : H^a(M; E) \to H^c(M; E)` extend the spectral
+powers $`A_y^{-s}` from smooth sections, and {lean}`L₀`, {lean}`L₁` are continuous at {lean}`y₀` in
+the operator norm, then so is {lean}`L`. -/
 private theorem continuousAt_of_continuousAt_of_continuousAt (s : ℝ≥0) {a₀ a₁ a c₀ c₁ c l : ℝ}
     (hl : l ∈ Icc (0 : ℝ) 1) (ha : a = (1 - l) * a₀ + l * a₁)
     (hc : c = (1 - l) * c₀ + l * c₁)
@@ -941,10 +968,10 @@ private theorem continuousAt_of_continuousAt_of_continuousAt (s : ℝ≥0) {a₀
     (((tendsto_iff_norm_sub_tendsto_zero (f := L₁)).1 h₁).const_mul l)).const_mul (max C 0)
 
 include hA h hpos hker hP hPe in
-/-- For `0 ≤ θ ≤ 1` and every real order `a`, a family of operators
-`L y : H^a(M; E) → H^{a + θ m}(M; E)` extending the spectral powers `A_y^{-θ}` from smooth sections
-is continuous in the operator norm: interpolate between the neighbouring orders
-`-θ m / 2 + j m ≤ a ≤ -θ m / 2 + (j + 1) m`. -/
+/-- For $`0 \le \theta \le 1` and every real order {lean}`a`, a family of operators
+$`L y : H^a(M; E) \to H^{a + \theta m}(M; E)` extending the spectral powers $`A_y^{-\theta}` from
+smooth sections is continuous in the operator norm: interpolate between the neighbouring orders
+$`-\theta m / 2 + j m \le a \le -\theta m / 2 + (j + 1) m`. -/
 private theorem continuousAt_of_le_one
     (hc : ∀ r, Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) r
       (r - m)) {θ : ℝ≥0} (hθ : θ ≤ 1) {a c : ℝ} (hc' : c = a + θ * m)
@@ -992,16 +1019,17 @@ private theorem continuousAt_of_le_one
       (L := D₁) (fun y ↦ hL₁ y) y₀)
 
 include hA h hpos hker hP hPe in
-/-- **Continuity of the fractional powers on the Sobolev scale in a parameter.** On a compact
-manifold, let `y ↦ P y` be a family of elliptic classical pseudodifferential operators
-`Γ(E) → Γ(E)` of order `m > 0` whose extensions `H^r(M; E) → H^{r - m}(M; E)` depend continuously
-on `y` in the operator norm for every real `r`, and whose realizations `A y` in `L²(E, μ)` are
-self-adjoint with compact resolvent and strictly positive. Let `s ≥ 0` and `r` be real, and let
-`L y : H^r(M; E) → H^{r + s m}(M; E)` extend the spectral power `A_y^{-s}` from smooth sections:
-if `u` and `v` are smooth and `A_y^{-s} u = v`, then `L y u = v`. Then `L y` depends continuously
-on `y` in the operator norm. Such an `L y` exists, is unique and is an isomorphism
-(`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in the
-namespace `TauCeti.IsSectionClassicalElliptic`). -/
+/-- *Continuity of the fractional powers on the Sobolev scale in a parameter.* On a compact
+manifold, let $`y \mapsto P y` be a family of elliptic classical pseudodifferential operators
+$`\Gamma(E) \to \Gamma(E)` of order $`m > 0` whose extensions $`H^r(M; E) \to H^{r - m}(M; E)`
+depend continuously on $`y` in the operator norm for every real {lean}`r`, and whose realizations
+$`A y` in $`L^2(E, \mu)` are self-adjoint with compact resolvent and strictly positive. Let
+$`s \ge 0` and {lean}`r` be real, and let $`L y : H^r(M; E) \to H^{r + s m}(M; E)` extend the
+spectral power $`A_y^{-s}` from smooth sections: if $`u` and $`v` are smooth and $`A_y^{-s} u = v`,
+then $`(L y)(u) = v`. Then $`L y` depends continuously on $`y` in the operator norm. Such an $`L y`
+exists, is unique and is an isomorphism
+({name (full := TauCeti.IsSectionClassicalElliptic.existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`existsUnique_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). -/
 theorem IsSectionClassicalElliptic.continuous_of_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow
     (hc : ∀ r, Continuous fun y ↦ sectionChartSobolevExtension he ψ t ρ hρ b he ψ t ρ hρ b (P y) r
       (r - m)) (s : ℝ≥0) (r : ℝ)

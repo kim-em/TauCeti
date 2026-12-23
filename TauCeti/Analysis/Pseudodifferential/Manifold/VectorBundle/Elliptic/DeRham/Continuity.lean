@@ -11,59 +11,67 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Flow.Family.FrameTopolo
 public import TauCeti.Geometry.Manifold.DifferentialOperator.Complexification.Continuity
 public import TauCeti.Geometry.Manifold.VectorBundle.Section.FiniteAtlas
 import TauCeti.Geometry.Manifold.VectorBundle.Section.SmoothCurve
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of the Green operator and of the primitive selector
 
-Let `M` be a compact oriented Riemannian manifold without boundary, modelled on `ℝⁿ` with `n > 0`,
-of dimension `m`, and let `0 < k + 1 < m`. The Green operator `G` of the Hodge Laplacian on smooth
-`(k + 1)`-forms (`TauCeti.greenOperatorSection`) and the primitive selector `S = d* ∘ G`
-(`TauCeti.primitiveSelectorSection`), which sends an exact `(k + 1)`-form `η` to a `k`-form `S η`
-with `d (S η) = η`, are continuous linear maps for the `C^∞` topologies
-`ContMDiffSection.frameTopology` of the smooth forms, computed in any covering families of smooth
-frames of the form bundles (`TauCeti.continuous_greenOperatorSection`,
-`TauCeti.continuous_primitiveSelectorSection`). So for every `j` there are `r` and `C` with
-`‖S η‖_{C^j} ≤ C ‖η‖_{C^{j + r}}` in the `C^j` norms of finite chart-frame atlases
-(`TauCeti.exists_finiteAtlasSeminorm_primitiveSelectorSection_le`). Moser's argument needs
-primitives of a family of exact forms depending smoothly on a parameter. For a smooth form `η` on
-`ℝ × M`, representing the family of its slices `η_t`, the difference quotients of the slices
-converge to the slice `(∂_t η)_t` of the time derivative in the `C^∞` topology
-(`TauCeti.SmoothForm.tendsto_slope_toContMDiffSection_mpullback_prodMk`), so by continuity the
-difference quotients of the primitives `S η_u` converge to `S (∂_t η)_t` in the `C^∞` topology
-(`TauCeti.tendsto_slope_primitiveSelectorSection_mpullback_prodMk`). Since `∂_t η` is again a smooth
-form on `ℝ × M`, this applies to it as well, and so on to every order of time derivative. A curve
-of sections that is differentiable to all orders in the `C^∞` topology is a jointly smooth family
-(`ContMDiffSection.contMDiff_totalSpace_of_tendsto_slope`), so the primitives `S η_t` form a
-jointly smooth family of `k`-forms on `ℝ × M`
-(`TauCeti.contMDiff_primitiveSelectorSection_mpullback_prodMk`).
+Let $`M` be a compact oriented Riemannian manifold without boundary, modelled on $`\mathbb{R}^n`
+with $`n > 0`, of dimension $`m`, and let $`0 < k + 1 < m`. The Green operator $`G` of the Hodge
+Laplacian on smooth $`(k + 1)`-forms ({name}`TauCeti.greenOperatorSection`) and the primitive
+selector $`S = d^* \circ G` ({name}`TauCeti.primitiveSelectorSection`), which sends an exact
+$`(k + 1)`-form $`\eta` to a $`k`-form $`S \eta` with $`d(S \eta) = \eta`, are continuous linear
+maps for the $`C^{\infty}` topologies {name}`ContMDiffSection.frameTopology` of the smooth forms,
+computed in any covering families of smooth frames of the form bundles
+({forward}`TauCeti.continuous_greenOperatorSection`,
+{forward}`TauCeti.continuous_primitiveSelectorSection`). So for every $`j` there are $`r` and $`C`
+with $`\|S \eta\|_{C^j} \le C \|\eta\|_{C^{j + r}}` in the $`C^j` norms of finite chart-frame
+atlases ({forward}`TauCeti.exists_finiteAtlasSeminorm_primitiveSelectorSection_le`). Moser's
+argument needs primitives of a family of exact forms depending smoothly on a parameter. For a smooth
+form $`\eta` on $`\mathbb{R} \times M`, representing the family of its slices $`\eta_t`, the
+difference quotients of the slices converge to the slice $`(\partial_t \eta)_t` of the time
+derivative in the $`C^{\infty}` topology
+({name}`TauCeti.SmoothForm.tendsto_slope_toContMDiffSection_mpullback_prodMk`), so by continuity the
+difference quotients of the primitives $`S \eta_u` converge to $`S (\partial_t \eta)_t` in the
+$`C^{\infty}` topology ({forward}`TauCeti.tendsto_slope_primitiveSelectorSection_mpullback_prodMk`).
+Since $`\partial_t \eta` is again a smooth form on $`\mathbb{R} \times M`, this applies to it as
+well, and so on to every order of time derivative. A curve of sections that is differentiable to all
+orders in the $`C^{\infty}` topology is a jointly smooth family
+({name}`ContMDiffSection.contMDiff_totalSpace_of_tendsto_slope`), so the primitives $`S \eta_t` form
+a jointly smooth family of $`k`-forms on $`\mathbb{R} \times M`
+({forward}`TauCeti.contMDiff_primitiveSelectorSection_mpullback_prodMk`).
 
-The complexifications of `G` and `S` are classical pseudodifferential operators of orders `-2` and
-`-1` (`complexifyLinearMap_greenOperatorSection_mem_sectionClassicalPseudodifferentialOperators`
+The complexifications of $`G` and $`S` are classical pseudodifferential operators of orders $`-2`
+and $`-1`
+({name (full := TauCeti.complexifyLinearMap_greenOperatorSection_mem_sectionClassicalPseudodifferentialOperators)}`complexifyLinearMap_greenOperatorSection_mem_sectionClassicalPseudodifferentialOperators`
 and
-`complexifyLinearMap_primitiveSelectorSection_mem_sectionClassicalPseudodifferentialOperators`, in
-the namespace `TauCeti`), hence continuous on smooth sections of the compact manifold `M`
-(`TauCeti.continuous_of_mem_sectionClassicalPseudodifferentialOperators`), and a real operator is
-continuous when its complexification is (`ContMDiffSection.continuous_complexifyLinearMap_iff`).
+{name (full := TauCeti.complexifyLinearMap_primitiveSelectorSection_mem_sectionClassicalPseudodifferentialOperators)}`complexifyLinearMap_primitiveSelectorSection_mem_sectionClassicalPseudodifferentialOperators`,
+in the namespace TauCeti), hence continuous on smooth sections of the compact manifold $`M`
+({name}`TauCeti.continuous_of_mem_sectionClassicalPseudodifferentialOperators`), and a real operator
+is continuous when its complexification is
+({name}`ContMDiffSection.continuous_complexifyLinearMap_iff`).
 
 ## Main results
 
-* `TauCeti.continuous_greenOperatorSection`: the Green operator is continuous in the `C^∞`
-  topology.
-* `TauCeti.continuous_primitiveSelectorSection`: the primitive selector is continuous in the `C^∞`
-  topology.
-* `TauCeti.exists_finiteAtlasSeminorm_primitiveSelectorSection_le`: the primitive selector loses
-  finitely many derivatives, `‖S η‖_{C^j} ≤ C ‖η‖_{C^{j + r}}`.
-* `TauCeti.tendsto_slope_primitiveSelectorSection_mpullback_prodMk`: the difference quotients of
-  the primitive selector of a smooth family of forms converge, in the `C^∞` topology, to the
-  primitive selector of the velocity.
-* `TauCeti.contMDiff_primitiveSelectorSection_mpullback_prodMk`: the primitive selector of a
-  smooth family of forms is a jointly smooth family.
+* {forward}`TauCeti.continuous_greenOperatorSection`: the Green operator is continuous in the
+  $`C^{\infty}` topology.
+* {forward}`TauCeti.continuous_primitiveSelectorSection`: the primitive selector is continuous in
+  the $`C^{\infty}` topology.
+* {forward}`TauCeti.exists_finiteAtlasSeminorm_primitiveSelectorSection_le`: the primitive selector
+  loses finitely many derivatives, $`\|S \eta\|_{C^j} \le C \|\eta\|_{C^{j + r}}`.
+* {forward}`TauCeti.tendsto_slope_primitiveSelectorSection_mpullback_prodMk`: the difference
+  quotients of the primitive selector of a smooth family of forms converge, in the $`C^{\infty}`
+  topology, to the primitive selector of the velocity.
+* {forward}`TauCeti.contMDiff_primitiveSelectorSection_mpullback_prodMk`: the primitive selector of
+  a smooth family of forms is a jointly smooth family.
 
 ## References
 
-* F. W. Warner, *Foundations of Differentiable Manifolds and Lie Groups*, Springer GTM 94,
+* F. W. Warner, _Foundations of Differentiable Manifolds and Lie Groups_, Springer GTM 94,
   Chapter 6 (the Hodge theorem and the Green operator).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University Press,
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University Press,
   2017, §3.2 (Moser's argument, which needs primitives depending smoothly on a parameter).
 -/
 
@@ -96,10 +104,11 @@ variable {n : ℕ} [NeZero n] {M : Type*} [TopologicalSpace M]
   (hU' : ∀ j, (U' j : Set M) ⊆ (e' j).baseSet) (hcover' : ∀ x, ∃ j, x ∈ U' j)
 
 include hcover in
-/-- **The Green operator is continuous in the `C^∞` topology.** On a compact oriented Riemannian
-manifold of dimension `m`, in a degree `k + 1` with `0 < k + 1 < m`, the Green operator of smooth
-`(k + 1)`-forms is continuous for the `C^∞` topology `ContMDiffSection.frameTopology` of any
-covering family of smooth frames of `Λᵏ⁺¹ T*M`. -/
+/-- *The Green operator is continuous in the $`C^{\infty}` topology.* On a compact oriented
+Riemannian manifold of dimension {lean}`m`, in a degree $`k + 1` with $`0 < k + 1 < m`, the Green
+operator of smooth $`(k + 1)`-forms is continuous for the $`C^{\infty}` topology
+{name}`ContMDiffSection.frameTopology` of any covering family of smooth frames of
+$`\Lambda^{k+1}(T)\cdot M`. -/
 theorem continuous_greenOperatorSection :
     letI := frameTopology (I := 𝓘(ℝ, CoordinateSpace n)) (n := ∞) e U hU
     Continuous (greenOperatorSection o hkl hkl') :=
@@ -112,11 +121,11 @@ theorem continuous_greenOperatorSection :
       (Trivialization.subset_baseSet_complexification e hU) hcover)
 
 include hcover hcover' in
-/-- **The primitive selector is continuous in the `C^∞` topology.** On a compact oriented
-Riemannian manifold of dimension `m`, in a degree `k + 1` with `0 < k + 1 < m`, the primitive
-selector `S = d* ∘ G` from smooth `(k + 1)`-forms to smooth `k`-forms is continuous for the `C^∞`
-topologies `ContMDiffSection.frameTopology` of any covering families of smooth frames of
-`Λᵏ⁺¹ T*M` and of `Λᵏ T*M`. -/
+/-- *The primitive selector is continuous in the $`C^{\infty}` topology.* On a compact oriented
+Riemannian manifold of dimension {lean}`m`, in a degree $`k + 1` with $`0 < k + 1 < m`, the
+primitive selector $`S = d^* \circ G` from smooth $`(k + 1)`-forms to smooth {lean}`k`-forms is
+continuous for the $`C^{\infty}` topologies {name}`ContMDiffSection.frameTopology` of any covering
+families of smooth frames of $`\Lambda^{k+1}(T)\cdot M` and of $`\Lambda^k(T)\cdot M`. -/
 theorem continuous_primitiveSelectorSection :
     letI := frameTopology (I := 𝓘(ℝ, CoordinateSpace n)) (n := ∞) e U hU
     letI := frameTopology (I := 𝓘(ℝ, CoordinateSpace n)) (n := ∞) e' U' hU'
@@ -129,11 +138,12 @@ theorem continuous_primitiveSelectorSection :
       hcover (fun j ↦ (e' j).complexification) U'
       (Trivialization.subset_baseSet_complexification e' hU') hcover')
 
-/-- **The primitive selector loses finitely many derivatives.** On a compact oriented Riemannian
-manifold of dimension `m`, in a degree `k + 1` with `0 < k + 1 < m`, measure smooth forms by the
-`C^j` seminorms `ContMDiffSection.finiteAtlasSeminorm` of finite chart-frame atlases of `Λᵏ⁺¹ T*M`
-and of `Λᵏ T*M` whose compact pieces have relative interiors covering `M`. For every `j` there are
-`r` and `C` such that `‖S η‖_{C^j} ≤ C ‖η‖_{C^{j + r}}` for every smooth `(k + 1)`-form `η`. -/
+/-- *The primitive selector loses finitely many derivatives.* On a compact oriented Riemannian
+manifold of dimension {lean}`m`, in a degree $`k + 1` with $`0 < k + 1 < m`, measure smooth forms by
+the $`C^j` seminorms {name}`ContMDiffSection.finiteAtlasSeminorm` of finite chart-frame atlases of
+$`\Lambda^{k+1}(T)\cdot M` and of $`\Lambda^k(T)\cdot M` whose compact pieces have relative
+interiors covering {lean}`M`. For every {lean}`j` there are $`r` and $`C` such that
+$`\|S \eta\|_{C^j} \le C \|\eta\|_{C^{j + r}}` for every smooth $`(k + 1)`-form $`\eta`. -/
 theorem exists_finiteAtlasSeminorm_primitiveSelectorSection_le [Fintype ι] [Fintype κ]
     {c : ∀ i, U i} {K : ∀ i, Compacts (extChartAt 𝓘(ℝ, CoordinateSpace n) (c i)).target}
     (hK : ∀ y : M, ∃ i, ∃ hyU : y ∈ U i,
@@ -158,12 +168,14 @@ theorem exists_finiteAtlasSeminorm_primitiveSelectorSection_le [Fintype ι] [Fin
       (cover_of_extChartAt_cover hK')) j
 
 include hcover' in
-/-- **The primitive selector of a smooth family of forms is differentiable in time.** On a
-compact oriented Riemannian manifold of dimension `m`, in a degree `k + 1` with `0 < k + 1 < m`,
-let `η` be a smooth `(k + 1)`-form on `ℝ × M`, representing the family of its slices `η_u`. Then
-the difference quotients `(S η_u - S η_t) / (u - t)` of the primitive selectors of the slices
-converge, as `u → t`, to the primitive selector `S (∂_t η)_t` of the velocity, in the `C^∞`
-topology of any covering family of frames of `Λᵏ T*M`. -/
+/-- *The primitive selector of a smooth family of forms is differentiable in time.* On a compact
+oriented Riemannian manifold of dimension {lean}`m`, in a degree $`k + 1` with $`0 < k + 1 < m`, let
+{lean}`η` be a smooth $`(k + 1)`-form on $`\mathbb{R} \times M`, representing the family of its
+slices $`\eta_u`. Then the difference quotients $`(S \eta_u - S \eta_t) / (u - t)` of the primitive
+selectors of the slices converge, as $`u \to t`, to the primitive selector $`S (\partial_t \eta)_t`
+of the velocity, in the $`C^{\infty}` topology of any covering family of frames of
+$`\Lambda^k(T)\cdot M`.
+-/
 theorem tendsto_slope_primitiveSelectorSection_mpullback_prodMk
     (η : SmoothForm (𝓘(ℝ, ℝ).prod 𝓘(ℝ, CoordinateSpace n)) (ℝ × M) ℝ (k + 1)) (t : ℝ) :
     letI := frameTopology (I := 𝓘(ℝ, CoordinateSpace n)) (n := ∞) e' U' hU'
@@ -183,11 +195,12 @@ theorem tendsto_slope_primitiveSelectorSection_mpullback_prodMk
     (continuous_primitiveSelectorSection o hkl hkl' e₀ _ (fun _ ↦ subset_rfl)
       (fun x ↦ ⟨x, FiberBundle.mem_baseSet_trivializationAt' x⟩) e' U' hU' hcover') η t
 
-/-- **The primitive selector of a smooth family of forms is a smooth family.** On a compact
-oriented Riemannian manifold of dimension `m`, in a degree `k + 1` with `0 < k + 1 < m`, let `η` be
-a smooth `(k + 1)`-form on `ℝ × M`, representing the family of its slices `η_t`. Then the
-primitives `S η_t` given by the primitive selector `S = d* ∘ G` form a jointly smooth family of
-`k`-forms: `(t, x) ↦ (S η_t)ₓ` is smooth from `ℝ × M` to the bundle `Λᵏ T*M`. -/
+/-- *The primitive selector of a smooth family of forms is a smooth family.* On a compact oriented
+Riemannian manifold of dimension {lean}`m`, in a degree $`k + 1` with $`0 < k + 1 < m`, let
+{lean}`η` be a smooth $`(k + 1)`-form on $`\mathbb{R} \times M`, representing the family of its
+slices $`\eta_t`. Then the primitives $`S \eta_t` given by the primitive selector $`S = d^* \circ G`
+form a jointly smooth family of {lean}`k`-forms: $`(t, x) \mapsto (S \eta_t)_x` is smooth from
+$`\mathbb{R} \times M` to the bundle $`\Lambda^k(T)\cdot M`. -/
 theorem contMDiff_primitiveSelectorSection_mpullback_prodMk
     (η : SmoothForm (𝓘(ℝ, ℝ).prod 𝓘(ℝ, CoordinateSpace n)) (ℝ × M) ℝ (k + 1)) :
     ContMDiff (𝓘(ℝ, ℝ).prod 𝓘(ℝ, CoordinateSpace n))

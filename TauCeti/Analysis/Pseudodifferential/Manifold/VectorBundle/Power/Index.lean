@@ -8,81 +8,96 @@ module
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.IdAddComp
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Fredholm
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the order of an elliptic operator by spectral powers keeps its index
 
-Let `M` be a compact manifold modelled on `ℝⁿ`, `μ` a finite measure on `M` with a smooth positive
-density, `E` a smooth complex vector bundle with Hermitian fibres, and `P : Γ(E) → Γ(F)` an
-elliptic classical pseudodifferential operator of order `m`. Let `Q : Γ(E) → Γ(E)` be elliptic of
-order `d ≥ 0`, with a realization `A` in `L²(E, μ)` that is self-adjoint, strictly positive and has
-compact resolvent, such as `1 + ∇*∇` for a metric connection `∇`. Its spectral powers restrict to
-isomorphisms `A^{-σ} : H^{τ d}(M; E) ≃ H^{(σ + τ) d}(M; E)` for `σ, τ ≥ 0`
-(`exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow`; the names in this paragraph
-are in the namespace `TauCeti.IsSectionClassicalElliptic`). Composing `P` with them on the right
-gives Fredholm maps `P A^{-σ} : H^{τ d}(M; E) → H^{(σ + τ) d - m}(M; F)` and
-`P A^σ : H^{(σ + τ) d}(M; E) → H^{τ d - m}(M; F)` with the index of `P`
-(`exists_index_sectionChartSobolevExtension_comp_negPow_eq`,
-`exists_index_sectionChartSobolevExtension_comp_negPow_symm_eq`). They shift the Sobolev degree by
-`m - σ d` and `m + σ d`; for `σ d = m - 1` or `σ d = 1 - m` the shift is `1`. Only these
-statements on the Sobolev scale are proved here; this file does not show that the composites are
-classical pseudodifferential operators of order `m ∓ σ d`. Since the right factor is an
-isomorphism, the kernel and the cokernel of the composite are those of `P` transported through
-it, which is finer than the equality of indices for the composites with an arbitrary elliptic
-operator of positive scalar principal symbol (`exists_index_sectionChartSobolevExtension_eq`).
+Let $`M` be a compact manifold modelled on $`\mathbb{R}^n`, $`\mu` a finite measure on $`M` with a
+smooth positive density, $`E` a smooth complex vector bundle with Hermitian fibres, and
+$`P : \Gamma(E) \to \Gamma(F)` an elliptic classical pseudodifferential operator of order $`m`. Let
+$`Q : \Gamma(E) \to \Gamma(E)` be elliptic of order $`d \ge 0`, with a realization $`A` in
+$`L^2(E, \mu)` that is self-adjoint, strictly positive and has compact resolvent, such as
+$`1 + \nabla\cdot\nabla` for a metric connection $`\nabla`. Its spectral powers restrict to
+isomorphisms $`A^{-\sigma} : H^{\tau d}(M; E) \simeq H^{(\sigma + \tau) d}(M; E)` for
+$`\sigma, \tau \ge 0`
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow)}`exists_continuousLinearEquiv_sectionChartSobolevSpace_eq_negPow`;
+the names in this paragraph are in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
+Composing $`P` with them on the right gives Fredholm maps
+$`P A^{-\sigma} : H^{\tau d}(M; E) \to H^{(\sigma + \tau) d - m}(M; F)` and
+$`P A^{\sigma} : H^{(\sigma + \tau) d}(M; E) \to H^{\tau d - m}(M; F)` with the index of $`P`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_eq)}`exists_index_sectionChartSobolevExtension_comp_negPow_eq`,
+{forward (full := TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_symm_eq)}`exists_index_sectionChartSobolevExtension_comp_negPow_symm_eq`).
+They shift the Sobolev degree by $`m - \sigma d` and $`m + \sigma d`; for $`\sigma d = m - 1` or
+$`\sigma d = 1 - m` the shift is $`1`. Only these statements on the Sobolev scale are proved here;
+this file does not show that the composites are classical pseudodifferential operators of order
+$`m \mp \sigma d`. Since the right factor is an isomorphism, the kernel and the cokernel of the
+composite are those of $`P` transported through it, which is finer than the equality of indices for
+the composites with an arbitrary elliptic operator of positive scalar principal symbol
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Index")}`TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_eq`).
 
-The second part concerns a formal adjoint `P' : Γ(F) → Γ(E)` of `P` for `μ` and smooth Hermitian
-metrics, when `2 m` is a positive integer. The realization `A` of `1 + P' P` in `L²(E, μ)` is then
-self-adjoint, bounded below by `1`, injective and has compact resolvent (see
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.IdAddComp`). Hence
-`P A^{-1/2} : H^{2 τ m}(M; E) → H^{2 τ m}(M; F)`, which does not shift the Sobolev degree, is
-Fredholm with the index of `P`
-(`exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_eq` in the namespace
-`TauCeti.IsSectionClassicalElliptic`).
+The second part concerns a formal adjoint $`P' : \Gamma(F) \to \Gamma(E)` of $`P` for $`\mu` and
+smooth Hermitian metrics, when $`2 m` is a positive integer. The realization $`A` of $`1 + P' P` in
+$`L^2(E, \mu)` is then self-adjoint, bounded below by $`1`, injective and has compact resolvent (see
+{module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.IdAddComp`). Hence
+$`P A^{-1/2} : H^{2 \tau m}(M; E) \to H^{2 \tau m}(M; F)`, which does not shift the Sobolev degree,
+is Fredholm with the index of $`P`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_eq)}`exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_eq`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`).
 
-The second normalization composes this further on the right with a positive power `A^σ`, where
-`A` again denotes, as in the first paragraph, the realization of a strictly positive elliptic
-operator `Q : Γ(E) → Γ(E)`, now of order `d > 0`. Both `(1 + P' P)^{-1/2}`
-and `A^{-σ}` extend to isomorphisms on the whole Sobolev scale, `H^r(M; E) ≃ H^{r + m}(M; E)` and
-`H^r(M; E) ≃ H^{r + σ d}(M; E)` for every real `r`
-(`exists_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow` in the namespace
-`TauCeti.IsSectionClassicalElliptic`). So the right factor
-`(1 + P' P)^{-1/2} A^σ : H^{r + σ d}(M; E) ≃ H^{r + m}(M; E)` is an isomorphism, and
-`P (1 + P' P)^{-1/2} A^σ : H^{r + σ d}(M; E) → H^r(M; F)` is Fredholm with the index of `P`
-(`exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_comp_negPow_symm_eq` in the
-namespace `TauCeti.IsSectionClassicalElliptic`). The typical case is the positive connection
-Laplacian `L = 1 + ∇*∇` of a metric connection on a closed Riemannian manifold, of order `d = 2`,
-which satisfies the hypotheses on `Q`
-(`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ConnectionLaplacian`), with `σ = 1/2`:
-then `P (1 + P' P)^{-1/2} L^{1/2} : H^{r + 1}(M; E) → H^r(M; F)` shifts the Sobolev degree by `1`.
-As above, this file does not show that the composite is a classical pseudodifferential operator.
+The second normalization composes this further on the right with a positive power $`A^{\sigma}`,
+where $`A` again denotes, as in the first paragraph, the realization of a strictly positive elliptic
+operator $`Q : \Gamma(E) \to \Gamma(E)`, now of order $`d > 0`. Both $`(1 + P' P)^{-1/2}` and
+$`A^{-\sigma}` extend to isomorphisms on the whole Sobolev scale,
+$`H^r(M; E) \simeq H^{r + m}(M; E)` and $`H^r(M; E) \simeq H^{r + \sigma d}(M; E)` for every real
+$`r`
+({name (full := TauCeti.IsSectionClassicalElliptic.exists_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow)}`exists_continuousLinearEquiv_toSectionChartSobolevSpace_eq_of_toLp_eq_negPow`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). So the right factor
+$`(1 + P' P)^{-1/2} A^{\sigma} : H^{r + \sigma d}(M; E) \simeq H^{r + m}(M; E)` is an isomorphism,
+and $`P (1 + P' P)^{-1/2} A^{\sigma} : H^{r + \sigma d}(M; E) \to H^r(M; F)` is Fredholm with the
+index of $`P`
+({forward (full := TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_comp_negPow_symm_eq)}`exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_comp_negPow_symm_eq`
+in the namespace {name}`TauCeti.IsSectionClassicalElliptic`). The typical case is the positive
+connection Laplacian $`L = 1 + \nabla\cdot\nabla` of a metric connection on a closed Riemannian
+manifold, of order $`d = 2`, which satisfies the hypotheses on $`Q`
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.ConnectionLaplacian`),
+with $`\sigma = 1/2`: then $`P (1 + P' P)^{-1/2} L^{1/2} : H^{r + 1}(M; E) \to H^r(M; F)` shifts the
+Sobolev degree by $`1`. As above, this file does not show that the composite is a classical
+pseudodifferential operator.
 
 Atiyah and Singer use these two normalizations to prepare the factors of an external product of
-elliptic operators. There the principal symbols must moreover satisfy `σ_P* σ_P = |ξ|²` and
-`σ_P σ_P* = |ξ|²`; this file proves only the index statements, not that symbol condition.
+elliptic operators. There the principal symbols must moreover satisfy
+$`\sigma_P^* \sigma_P = |\xi|^2` and $`\sigma_P \sigma_P^* = |\xi|^2`; this file proves only the
+index statements, not that symbol condition.
 
 ## Main results
 
-In the namespace `TauCeti.IsSectionClassicalElliptic`:
+In the namespace {name}`TauCeti.IsSectionClassicalElliptic`:
 
-* `isFredholm_sectionChartSobolevExtension_comp_equiv_and_index_eq`: `P L : X → H^{a - m}(M; F)`
-  is Fredholm with the index of `P` for every isomorphism `L : X ≃ H^a(M; E)`.
-* `exists_index_sectionChartSobolevExtension_comp_negPow_eq`:
-  `P A^{-σ} : H^{τ d}(M; E) → H^{(σ + τ) d - m}(M; F)` is Fredholm with the index of `P`.
-* `exists_index_sectionChartSobolevExtension_comp_negPow_symm_eq`:
-  `P A^σ : H^{(σ + τ) d}(M; E) → H^{τ d - m}(M; F)` is Fredholm with the index of `P`.
-* `exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_eq`:
-  `P (1 + P' P)^{-1/2} : H^{2 τ m}(M; E) → H^{2 τ m}(M; F)` is Fredholm with the index of `P`.
-* `exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_comp_negPow_symm_eq`:
-  `P (1 + P' P)^{-1/2} A^σ : H^{r + σ d}(M; E) → H^r(M; F)` is Fredholm with the index of `P`,
-  for every real `r`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension_comp_equiv_and_index_eq)}`isFredholm_sectionChartSobolevExtension_comp_equiv_and_index_eq`:
+  $`P L : X \to H^{a - m}(M; F)` is Fredholm with the index of $`P` for every isomorphism
+  $`L : X \simeq H^a(M; E)`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_eq)}`exists_index_sectionChartSobolevExtension_comp_negPow_eq`:
+  $`P A^{-\sigma} : H^{\tau d}(M; E) \to H^{(\sigma + \tau) d - m}(M; F)` is Fredholm with the index
+  of $`P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_symm_eq)}`exists_index_sectionChartSobolevExtension_comp_negPow_symm_eq`:
+  $`P A^{\sigma} : H^{(\sigma + \tau) d}(M; E) \to H^{\tau d - m}(M; F)` is Fredholm with the index
+  of $`P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_eq)}`exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_eq`:
+  $`P (1 + P' P)^{-1/2} : H^{2 \tau m}(M; E) \to H^{2 \tau m}(M; F)` is Fredholm with the index of
+  $`P`.
+* {forward (full := TauCeti.IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_comp_negPow_symm_eq)}`exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_comp_negPow_symm_eq`:
+  $`P (1 + P' P)^{-1/2} A^{\sigma} : H^{r + \sigma d}(M; E) \to H^r(M; F)` is Fredholm with the
+  index of $`P`, for every real $`r`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   484–530, §6, (6.3) (invariance of the index under change of order) and §9 (the normalization of
   the factors of an external product).
-* M. A. Shubin, *Pseudodifferential Operators and Spectral Theory*, 2nd ed., Springer, 2001,
+* M. A. Shubin, _Pseudodifferential Operators and Spectral Theory_, 2nd ed., Springer, 2001,
   Chapter II, §10 (powers of an elliptic operator).
 -/
 
@@ -138,10 +153,11 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimension
       u, (u : LpSection ℂ V E 2 μ)⟫_ℂ)
 
 omit [SecondCountableTopology M] [MeasurableSpace M] [BorelSpace M] [ContinuousFiberNorm V E] in
-/-- **Composing with an isomorphism keeps the index.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`. For real `a`
-and an isomorphism `L : X ≃ H^a(M; E)`, the composite `P L : X → H^{a - m}(M; F)` is Fredholm,
-with the index of the extension `H^s(M; E) → H^{s - m}(M; F)` of `P` for every real `s`. -/
+/-- *Composing with an isomorphism keeps the index.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`. For real {lean}`a` and an isomorphism $`L : X \simeq H^a(M; E)`, the composite
+$`P L : X \to H^{a - m}(M; F)` is Fredholm, with the index of the extension
+$`H^s(M; E) \to H^{s - m}(M; F)` of {lean}`P` for every real $`s`. -/
 theorem IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension_comp_equiv_and_index_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hψ : ∀ x, ∑ i, (e i).cutoffPullback (he i) (ψ i) 1 x = 1)
@@ -161,13 +177,14 @@ theorem IsSectionClassicalElliptic.isFredholm_sectionChartSobolevExtension_comp_
 
 include hpos
 
-/-- **Lowering the order by `A^{-σ}` keeps the index.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`, and let
-`Q : Γ(E) → Γ(E)` be elliptic of order `d ≥ 0` with a strictly positive self-adjoint realization
-`A` in `L²(E, μ)` that has compact resolvent. For real `σ, τ ≥ 0`, let
-`L : H^{τ d}(M; E) ≃ H^{(σ + τ) d}(M; E)` be the isomorphism given by `A^{-σ}`. Then
-`P A^{-σ} : H^{τ d}(M; E) → H^{(σ + τ) d - m}(M; F)`, which shifts the Sobolev degree by
-`m - σ d`, is Fredholm with the index of `P`. -/
+/-- *Lowering the order by $`A^{-\sigma}` keeps the index.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, and let $`Q : \Gamma(E) \to \Gamma(E)` be elliptic of order $`d \ge 0` with a strictly
+positive self-adjoint realization $`A` in $`L^2(E, \mu)` that has compact resolvent. For real
+$`\sigma, \tau \ge 0`, let $`L : H^{\tau d}(M; E) \simeq H^{(\sigma + \tau) d}(M; E)` be the
+isomorphism given by $`A^{-\sigma}`. Then
+$`P A^{-\sigma} : H^{\tau d}(M; E) \to H^{(\sigma + \tau) d - m}(M; F)`, which shifts the Sobolev
+degree by $`m - \sigma d`, is Fredholm with the index of {lean}`P`. -/
 theorem IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
@@ -192,13 +209,14 @@ theorem IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_com
   exact ⟨L, hL, hPe.isFredholm_sectionChartSobolevExtension_comp_equiv_and_index_eq (t' := t')
     (hχ := hχ) (b' := b') hP hψ hρψ hφ hχφ L⟩
 
-/-- **Raising the order by `A^σ` keeps the index.** On a compact manifold, let
-`P : Γ(E) → Γ(F)` be an elliptic classical pseudodifferential operator of order `m`, and let
-`Q : Γ(E) → Γ(E)` be elliptic of order `d ≥ 0` with a strictly positive self-adjoint realization
-`A` in `L²(E, μ)` that has compact resolvent. For real `σ, τ ≥ 0`, let
-`L : H^{τ d}(M; E) ≃ H^{(σ + τ) d}(M; E)` be the isomorphism given by `A^{-σ}`, whose inverse is
-`A^σ`. Then `P A^σ : H^{(σ + τ) d}(M; E) → H^{τ d - m}(M; F)`, which shifts the Sobolev degree by
-`m + σ d`, is Fredholm with the index of `P`. -/
+/-- *Raising the order by $`A^{\sigma}` keeps the index.* On a compact manifold, let
+$`P : \Gamma(E) \to \Gamma(F)` be an elliptic classical pseudodifferential operator of order
+{lean}`m`, and let $`Q : \Gamma(E) \to \Gamma(E)` be elliptic of order $`d \ge 0` with a strictly
+positive self-adjoint realization $`A` in $`L^2(E, \mu)` that has compact resolvent. For real
+$`\sigma, \tau \ge 0`, let $`L : H^{\tau d}(M; E) \simeq H^{(\sigma + \tau) d}(M; E)` be the
+isomorphism given by $`A^{-\sigma}`, whose inverse is $`A^{\sigma}`. Then
+$`P A^{\sigma} : H^{(\sigma + \tau) d}(M; E) \to H^{\tau d - m}(M; F)`, which shifts the Sobolev
+degree by $`m + \sigma d`, is Fredholm with the index of {lean}`P`. -/
 theorem IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_symm_eq
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m) (hPe : IsSectionClassicalElliptic m P)
     (hφ : ∀ x, ∑ j, (e' j).cutoffPullback (he' j) (φ j) 1 x = 1)
@@ -225,7 +243,7 @@ theorem IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_com
 
 end Power
 
-/-! ### The normalization `P (1 + P' P)^{-1/2}` -/
+/-! ### The normalization $`P (1 + P' P)^{-1/2}` -/
 
 section OneAddComp
 
@@ -243,13 +261,14 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimension
   {P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
   {P' : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯} {m : ℝ}
 
-/-- **The normalization `P (1 + P' P)^{-1/2}` keeps the index.** On a compact manifold, let `E`,
-`F` be bundles with smooth Hermitian metrics, `P : Γ(E) → Γ(F)` an elliptic classical
-pseudodifferential operator of order `m` with `2 m` a positive natural number, and
-`P' : Γ(F) → Γ(E)` a formal adjoint of `P`. Let `A` be the realization of `1 + P' P` in
-`L²(E, μ)`, and for real `τ ≥ 0` let `L : H^{2 τ m}(M; E) ≃ H^{(2 τ + 1) m}(M; E)` be the
-isomorphism given by `A^{-1/2}`. Then `P A^{-1/2} : H^{2 τ m}(M; E) → H^{2 τ m}(M; F)`, which does
-not shift the Sobolev degree, is Fredholm with the index of `P`. -/
+/-- *The normalization $`P (1 + P' P)^{-1/2}` keeps the index.* On a compact manifold, let
+{lean}`E`, {lean}`F` be bundles with smooth Hermitian metrics, $`P : \Gamma(E) \to \Gamma(F)` an
+elliptic classical pseudodifferential operator of order {lean}`m` with $`2 m` a positive natural
+number, and $`P' : \Gamma(F) \to \Gamma(E)` a formal adjoint of {lean}`P`. Let $`A` be the
+realization of $`1 + P' P` in $`L^2(E, \mu)`, and for real $`\tau \ge 0` let
+$`L : H^{2 \tau m}(M; E) \simeq H^{(2 \tau + 1) m}(M; E)` be the isomorphism given by $`A^{-1/2}`.
+Then $`P A^{-1/2} : H^{2 \tau m}(M; E) \to H^{2 \tau m}(M; F)`, which does not shift the Sobolev
+degree, is Fredholm with the index of {lean}`P`. -/
 theorem
     IsSectionClassicalElliptic.exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_eq
     (hmm : 0 ≤ m + m)
@@ -290,19 +309,21 @@ theorem
 
 namespace IsSectionClassicalElliptic
 
-/-- **The second normalization `P (1 + P' P)^{-1/2} A^σ` keeps the index.** On a compact manifold,
-let `E`, `F` be bundles with smooth Hermitian metrics, `P : Γ(E) → Γ(F)` an elliptic classical
-pseudodifferential operator of order `m` with `2 m` a positive natural number, and
-`P' : Γ(F) → Γ(E)` a formal adjoint of `P`. Let `Q : Γ(E) → Γ(E)` be elliptic of order `d > 0`
-with a strictly positive self-adjoint realization `A` in `L²(E, μ)` that has compact resolvent,
-such as `1 + ∇*∇` for a metric connection `∇` (with `d = 2`). For real `σ ≥ 0` and every real `r`,
-let `L : H^r(M; E) ≃ H^{r + m}(M; E)` and `L' : H^r(M; E) ≃ H^{r + σ d}(M; E)` be the isomorphisms
-extending the spectral powers `(1 + P' P)^{-1/2}` and `A^{-σ}` from smooth sections. Then the
-right factor `L L'⁻¹ : H^{r + σ d}(M; E) ≃ H^{r + m}(M; E)`, which extends
-`(1 + P' P)^{-1/2} A^σ`, is an isomorphism, and
-`P (1 + P' P)^{-1/2} A^σ : H^{r + σ d}(M; E) → H^r(M; F)` is Fredholm with the index of `P`.
-For `Q = 1 + ∇*∇` and `σ = 1/2` this is the normalization `P (1 + P' P)^{-1/2} (1 + ∇*∇)^{1/2}`,
-from `H^{r + 1}(M; E)` to `H^r(M; F)`. -/
+/-- *The second normalization $`P (1 + P' P)^{-1/2} A^{\sigma}` keeps the index.* On a compact
+manifold, let {lean}`E`, {lean}`F` be bundles with smooth Hermitian metrics,
+$`P : \Gamma(E) \to \Gamma(F)` an elliptic classical pseudodifferential operator of order {lean}`m`
+with $`2 m` a positive natural number, and $`P' : \Gamma(F) \to \Gamma(E)` a formal adjoint of
+{lean}`P`. Let $`Q : \Gamma(E) \to \Gamma(E)` be elliptic of order $`d > 0` with a strictly positive
+self-adjoint realization $`A` in $`L^2(E, \mu)` that has compact resolvent, such as
+$`1 + \nabla\cdot\nabla` for a metric connection $`\nabla` (with $`d = 2`). For real $`\sigma \ge 0`
+and every real {lean}`r`, let $`L : H^r(M; E) \simeq H^{r + m}(M; E)` and
+$`L' : H^r(M; E) \simeq H^{r + \sigma d}(M; E)` be the isomorphisms extending the spectral powers
+$`(1 + P' P)^{-1/2}` and $`A^{-\sigma}` from smooth sections. Then the right factor
+$`L L'^{-1} : H^{r + \sigma d}(M; E) \simeq H^{r + m}(M; E)`, which extends
+$`(1 + P' P)^{-1/2} A^{\sigma}`, is an isomorphism, and
+$`P (1 + P' P)^{-1/2} A^{\sigma} : H^{r + \sigma d}(M; E) \to H^r(M; F)` is Fredholm with the index
+of {lean}`P`. For $`Q = 1 + \nabla\cdot\nabla` and $`\sigma = 1/2` this is the normalization
+$`P (1 + P' P)^{-1/2} (1 + \nabla^*\nabla)^{1/2}`, from $`H^{r + 1}(M; E)` to $`H^r(M; F)`. -/
 theorem
     exists_index_sectionChartSobolevExtension_comp_negPow_id_add_comp_comp_negPow_symm_eq
     (hmm : 0 ≤ m + m)

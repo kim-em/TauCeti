@@ -9,59 +9,64 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAver
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.PrincipalSymbol
 public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Symbol.Quantization
 import TauCeti.MeasureTheory.Measure.Haar.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivariant operators with a prescribed invariant principal symbol
 
-Let a compact group `G` which is a manifold, for instance a compact Lie group, act on a compact
-manifold `M` of positive dimension by diffeomorphisms `ρ g`, and on smooth complex vector bundles
-`E` and `F` of finite rank over `M` by linear isometries of the fibres covering this action
-(`TauCeti.IsometricBundleAction`). A `Hom(E, F)`-valued function `s` on the cotangent bundle is
-*invariant* when moving it by the action of `g` on the cotangent bundle and on the fibres does not
-change it:
+Let a compact group $`G` which is a manifold, for instance a compact Lie group, act on a compact
+manifold $`M` of positive dimension by diffeomorphisms $`\rho g`, and on smooth complex vector
+bundles $`E` and $`F` of finite rank over $`M` by linear isometries of the fibres covering this
+action ({name}`TauCeti.IsometricBundleAction`). A $`\operatorname{Hom}(E, F)`-valued function $`s`
+on the cotangent bundle is _invariant_ when moving it by the action of $`g` on the cotangent bundle
+and on the fibres does not change it:
 
-`Φ_g(x) ∘ s((ρ g)⁻¹ x, ξ ∘ dρ_g) ∘ Ψ_g(x) = s(x, ξ)`,
+$`\Phi_g(x) \circ s((\rho g)^{-1} x, \xi \circ d\rho_g) \circ \Psi_g(x) = s(x, \xi)`,
 
-where `Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x` and `Ψ_g(y) : E_y → E_{(ρ g)⁻¹ y}` read the actions on `F` and
-on `E` as in `TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Equivariant`.
+where $`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x` and $`\Psi_g(y) : E_y \to E_{(\rho g)^{-1} y}` read
+the actions on $`F` and on $`E` as in
+{module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.HaarAverage.Equivariant`.
 
-This file shows that every invariant smooth positively homogeneous symbol of degree `m` is the
-principal symbol of a `G`-equivariant classical pseudodifferential operator of order `m`
-(`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`). More precisely, a classical
-operator `P` with invariant principal symbol differs only in order `m - 1` from an equivariant
-classical operator
-(`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sub_mem_and_apply_eq`): its
-average over the normalized Haar measure of `G` is equivariant
-(`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq` in
-`TauCeti`), and averaging fixes an invariant principal symbol
-(`TauCeti.sub_smul_mem_sectionClassicalPseudodifferentialOperators_of_forall_apply_eq_integral`).
-Applied to any quantization of `s` (`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`),
-this gives the equivariant operator with principal symbol `s`. Ellipticity only depends on the
-principal symbol, so the operator is elliptic when `s` is, and the equivariant operator agreeing
-with `P` in principal order is elliptic exactly when `P` is
-(`TauCeti.isSectionClassicalElliptic_add_iff`).
+This file shows that every invariant smooth positively homogeneous symbol of degree $`m` is the
+principal symbol of a $`G`-equivariant classical pseudodifferential operator of order $`m`
+({forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`). More precisely, a
+classical operator $`P` with invariant principal symbol differs only in order $`m - 1` from an
+equivariant classical operator
+({forward}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sub_mem_and_apply_eq`):
+its average over the normalized Haar measure of $`G` is equivariant
+({name (full := TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq)}`exists_mem_sectionClassicalPseudodifferentialOperators_forall_apply_eq_integral_and_apply_eq`
+in the namespace TauCeti), and averaging fixes an invariant principal symbol
+({name}`TauCeti.sub_smul_mem_sectionClassicalPseudodifferentialOperators_of_forall_apply_eq_integral`).
+Applied to any quantization of $`s`
+({name}`TauCeti.sectionClassicalPrincipalSymbolLinearMap_surjective`), this gives the equivariant
+operator with principal symbol $`s`. Ellipticity only depends on the principal symbol, so the
+operator is elliptic when $`s` is, and the equivariant operator agreeing with $`P` in principal
+order is elliptic exactly when $`P` is ({name}`TauCeti.isSectionClassicalElliptic_add_iff`).
 
-This is how an invariant elliptic symbol is quantized to an equivariant elliptic operator, which
-has an equivariant index (`TauCeti.sectionChartSobolevEquivariantIndex`). The product index uses
-it for the cut-off external product `A_χ` of two equivariant elliptic symbols, which is invariant
-for the product group
-(`TauCeti.prodMap_sectionExternalProductCotangentSymbol_adjoint_prodMap_prodCongrProdEuclidean`,
-and `TauCeti.Analysis.Pseudodifferential.ExternalProduct.Equivariant` in Euclidean space). For
-finite groups the existence statement, together with its converse, is
-`TauCeti.exists_isIntertwiningMap_sectionClassicalPrincipalSymbol_eq_iff`, where the average is a
-finite sum.
+This is how an invariant elliptic symbol is quantized to an equivariant elliptic operator, which has
+an equivariant index
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.EquivariantIndex")}`TauCeti.sectionChartSobolevEquivariantIndex`).
+The product index uses it for the cut-off external product $`A_{\chi}` of two equivariant elliptic
+symbols, which is invariant for the product group
+({name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PrincipalSymbol.ExternalProduct")}`TauCeti.prodMap_sectionExternalProductCotangentSymbol_adjoint_prodMap_prodCongrProdEuclidean`,
+and {module -checked}`TauCeti.Analysis.Pseudodifferential.ExternalProduct.Equivariant` in Euclidean
+space). For finite groups the existence statement, together with its converse, is
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Averaging")}`TauCeti.exists_isIntertwiningMap_sectionClassicalPrincipalSymbol_eq_iff`,
+where the average is a finite sum.
 
 ## Main results
 
-* `TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sub_mem_and_apply_eq`: a
+* {forward}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sub_mem_and_apply_eq`: a
   classical operator with invariant principal symbol is an equivariant classical operator up to an
-  operator of order `m - 1`.
-* `TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`: an invariant homogeneous
-  symbol is the principal symbol of an equivariant classical operator.
+  operator of order $`m - 1`.
+* {forward}`TauCeti.exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq`: an invariant
+  homogeneous symbol is the principal symbol of an equivariant classical operator.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §5, (5.5)–(5.6), pp. 516–517 (averaging pseudodifferential operators over a compact group).
 -/
 
@@ -94,19 +99,21 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
   {σ : G → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ → Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯}
   {Φa : IsometricBundleAction ℂ V E G} {Ψa : IsometricBundleAction ℂ W F G} {m : ℝ}
 
-/-- **Equivariant operators agreeing with a given operator in principal order.** Let a compact
-group `G` which is a boundaryless manifold, for instance a compact Lie group, act on a compact
-manifold `M` of positive dimension by diffeomorphisms `ρ g`, with `(g, x) ↦ (ρ g)⁻¹ x` smooth, and
-on the bundles `E` and `F` by linear isometries `Φa` and `Ψa` of the fibres. Read this action
-through fibre maps `Φ_g(x) : F_{(ρ g)⁻¹ x} → F_x` and `Ψ_g(y) : E_y → E_{(ρ g)⁻¹ y}`, smooth in
-trivializations jointly in `g` and the point, with `Φ_g(x) (t ((ρ g)⁻¹ x)) = Ψa g x (t (g⁻¹ • x))`
-for smooth sections `t` of `F`, and let `σ g` move smooth sections of `E` by `g⁻¹`. If the
-principal symbol of a classical pseudodifferential operator `P` of order `m` is invariant,
-`Φ_g(x) ∘ σ_m(P)((ρ g)⁻¹ x, ξ ∘ dρ_g) ∘ Ψ_g(x) = σ_m(P)(x, ξ)`, then there is a classical
-pseudodifferential operator `Q` of order `m` which commutes with the actions, so that
-`v y = Φa h y (u (h⁻¹ • y))` for all `y` implies `Q v y = Ψa h y (Q u (h⁻¹ • y))`, and differs
-from `P` by an operator of order `m - 1`. It is the average of `P` over the normalized Haar measure
-of `G`. -/
+/-- *Equivariant operators agreeing with a given operator in principal order.* Let a compact group
+{lean}`G` which is a boundaryless manifold, for instance a compact Lie group, act on a compact
+manifold {lean}`M` of positive dimension by diffeomorphisms $`\rho g`, with
+$`(g, x) \mapsto (\rho g)^{-1} x` smooth, and on the bundles {lean}`E` and {lean}`F` by linear
+isometries {lean}`Φa` and {lean}`Ψa` of the fibres. Read this action through fibre maps
+$`\Phi_g(x) : F_{(\rho g)^{-1} x} \to F_x` and $`\Psi_g(y) : E_y \to E_{(\rho g)^{-1} y}`, smooth in
+trivializations jointly in $`g` and the point, with
+$`\Phi_g(x)(t((\rho g)^{-1} x)) = \Psi a(g, x)(t(g^{-1} \cdot x))` for smooth sections $`t` of
+{lean}`F`, and let $`\sigma g` move smooth sections of {lean}`E` by $`g^{-1}`. If the principal
+symbol of a classical pseudodifferential operator {lean}`P` of order {lean}`m` is invariant,
+$`\Phi_g(x) \circ \sigma_m(P)((\rho g)^{-1} x, \xi \circ d\rho_g) \circ \Psi_g(x) = \sigma_m(P)(x, \xi)`,
+then there is a classical pseudodifferential operator $`Q` of order {lean}`m` which commutes with
+the actions, so that $`v(y) = \Phi a(h, y)(u(h^{-1} \cdot y))` for all $`y` implies
+$`Q(v)(y) = \Psi a(h, y)(Q(u)(h^{-1} \cdot y))`, and differs from {lean}`P` by an operator of order
+$`m - 1`. It is the average of {lean}`P` over the normalized Haar measure of {lean}`G`. -/
 theorem exists_mem_sectionClassicalPseudodifferentialOperators_sub_mem_and_apply_eq
     (hρ : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)
@@ -152,13 +159,15 @@ theorem exists_mem_sectionClassicalPseudodifferentialOperators_sub_mem_and_apply
   rw [probReal_univ, Complex.ofReal_one, one_smul] at h
   exact ⟨Q, hQ, h, hQG⟩
 
-/-- **Equivariant quantization of invariant symbols.** In the setting of
-`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sub_mem_and_apply_eq`, every
-invariant smooth positively homogeneous `Hom(E, F)`-valued symbol `s` of degree `m`,
-`Φ_g(x) ∘ s((ρ g)⁻¹ x, ξ ∘ dρ_g) ∘ Ψ_g(x) = s(x, ξ)`, is the principal symbol of a classical
-pseudodifferential operator `Q` of order `m` which commutes with the actions: if
-`v y = Φa h y (u (h⁻¹ • y))` for all `y`, then `Q v y = Ψa h y (Q u (h⁻¹ • y))`. It is the Haar
-average of any quantization of `s`. -/
+/-- *Equivariant quantization of invariant symbols.* In the setting of
+{name}`TauCeti.exists_mem_sectionClassicalPseudodifferentialOperators_sub_mem_and_apply_eq`, every
+invariant smooth positively homogeneous $`\operatorname{Hom}(E, F)`-valued symbol {lean}`s` of
+degree {lean}`m`,
+$`\Phi_g(x) \circ s((\rho g)^{-1} x, \xi \circ d\rho_g) \circ \Psi_g(x) = s(x, \xi)`, is the
+principal symbol of a classical pseudodifferential operator $`Q` of order {lean}`m` which commutes
+with the actions: if $`v(y) = \Phi a(h, y)(u(h^{-1} \cdot y))` for all $`y`, then
+$`Q(v)(y) = \Psi a(h, y)(Q(u)(h^{-1} \cdot y))`. It is the Haar average of any quantization of
+{lean}`s`. -/
 theorem exists_sectionClassicalPrincipalSymbol_eq_and_apply_eq
     (hρ : ContMDiff (IG.prod 𝓘(ℝ, CoordinateSpace n)) 𝓘(ℝ, CoordinateSpace n) ∞
       fun p : G × M ↦ (ρ p.1).symm p.2)

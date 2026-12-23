@@ -11,81 +11,92 @@ public import TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.PatchedQ
 import TauCeti.Analysis.Distribution.TestFunction.PartitionOfUnity
 import TauCeti.Topology.Algebra.Support
 import TauCeti.Topology.Algebra.Support.EqOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Full symbols of operators between bundles and compatible families of local symbols
 
-Let `M` be a manifold modelled on `ℝⁿ` and `E`, `F` smooth complex vector bundles over `M` with
-finite-dimensional model fibres `V` and `W`. The full symbol of a classical pseudodifferential
-operator `P : Γ(E) → Γ(F)` is only defined chart by chart, in frames, and modulo smoothing
-symbols. Let `e` be a chart whose source lies in the base sets of trivializations `t` of `E` and
-`t'` of `F`. A classical symbol `a` on `ℝⁿ` with values in `V →L[ℂ] W` is a **full symbol of `P` in
-the chart `e` and the frames `t`, `t'`** (`TauCeti.HasSectionChartFullSymbol`) when for all cutoffs
-`φ`, `ψ` with compact supports in the chart target, the compression `s ↦ φ · P (ψ s)` and the chart
-quantization `s ↦ t'⁻¹ (φ · Op(a) (ψ · t(s ∘ e⁻¹))) ∘ e`
-(`OpenPartialHomeomorph.sectionChartQuantization`) differ by an operator of order `-∞`
-(`TauCeti.sectionSmoothingPseudodifferentialOperators`); here `φ` and `ψ` are read on `M` through
-the chart. Only the values of `a` over the chart target matter.
+Let $`M` be a manifold modelled on $`\mathbb{R}^n` and $`E`, $`F` smooth complex vector bundles over
+$`M` with finite-dimensional model fibres $`V` and $`W`. The full symbol of a classical
+pseudodifferential operator $`P : \Gamma(E) \to \Gamma(F)` is only defined chart by chart, in
+frames, and modulo smoothing symbols. Let $`e` be a chart whose source lies in the base sets of
+trivializations $`t` of $`E` and $`t'` of $`F`. A classical symbol $`a` on $`\mathbb{R}^n` with
+values in $`V \to W` (continuous $`\mathbb{C}`-linear maps) is a *full symbol of $`P` in the chart
+$`e` and the frames $`t`, $`t'`* ({forward}`TauCeti.HasSectionChartFullSymbol`) when for all cutoffs
+$`\varphi`, $`\psi` with compact supports in the chart target, the compression
+$`s \mapsto \varphi \cdot P(\psi s)` and the chart quantization
+$`s \mapsto t'^{-1} (\varphi \cdot \operatorname{Op}(a) (\psi \cdot t(s \circ e^{-1}))) \circ e`
+({name}`OpenPartialHomeomorph.sectionChartQuantization`) differ by an operator of order $`-\infty`
+({name}`TauCeti.sectionSmoothingPseudodifferentialOperators`); here $`\varphi` and $`\psi` are read
+on $`M` through the chart. Only the values of $`a` over the chart target matter.
 
 The full symbols of one operator in two charts and two pairs of frames are related on the overlap:
-the two chart quantizations, localized by the cutoffs of both charts, agree modulo order `-∞`
-(`TauCeti.HasSectionChartFullSymbol.isSectionChartSymbolCompatible`). This is the relation
-`TauCeti.IsSectionChartSymbolCompatible`. It compares the operators, not the symbols: it only asks
-the localized chart quantizations of the two symbols to agree modulo order `-∞`. Read in the second
-chart and frames, a quantization in the first chart and frames is the quantization of a symbol with
-the complete expansions of the change of coordinates and of the change of frames
-(`OpenPartialHomeomorph.exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization`).
+the two chart quantizations, localized by the cutoffs of both charts, agree modulo order $`-\infty`
+({forward}`TauCeti.HasSectionChartFullSymbol.isSectionChartSymbolCompatible`). This is the relation
+{forward}`TauCeti.IsSectionChartSymbolCompatible`. It compares the operators, not the symbols: it
+only asks the localized chart quantizations of the two symbols to agree modulo order $`-\infty`.
+Read in the second chart and frames, a quantization in the first chart and frames is the
+quantization of a symbol with the complete expansions of the change of coordinates and of the change
+of frames
+({name}`OpenPartialHomeomorph.exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization`).
 So compatibility says exactly that on the chart overlap the full symbols are related by these
 expansions, modulo smoothing symbols
-(`TauCeti.isSectionChartSymbolCompatible_iff_forall_isAsymptoticSum_frameChange_kuranishiTerm`):
-for the transition map `κ = e ∘ e'⁻¹` and overlap cutoffs `Φ`, `Ψ`, the compression `Φ (a' # Ψ)`
-of the symbol `a'` in `e'` is an asymptotic sum `∑ₖ H ((Φ Tₖ(a)) # G)`, where
-`Tₖ(a) = TauCeti.kuranishiTerm κ Ψ a k` are the terms of the change of coordinates of the symbol
-`a` in `e`, and `H`, `G` are the cut-off transitions between the frames.
+({forward}`TauCeti.isSectionChartSymbolCompatible_iff_forall_isAsymptoticSum_frameChange_kuranishiTerm`):
+for the transition map $`\kappa = e \circ e'^{-1}` and overlap cutoffs $`\Phi`, $`\Psi`, the
+compression $`\Phi (a' \# \Psi)` of the symbol $`a'` in $`e'` is an asymptotic sum
+$`\sum_k H ((\Phi T_k(a)) \# G)`, where $`T_k(a)` = {name}`TauCeti.kuranishiTerm` applied to
+$`\kappa`, $`\Psi`, $`a`, $`k` are the terms of the change of coordinates of the symbol $`a` in
+$`e`, and $`H`, $`G` are the cut-off transitions between the frames.
 
 Conversely, a compatible family of full local symbols determines a classical pseudodifferential
-operator between the bundles modulo order `-∞`, independently of the atlas, the frames, the
+operator between the bundles modulo order $`-\infty`, independently of the atlas, the frames, the
 partition of unity and the cutoffs used to patch it:
 
-* `TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_iff_hasSectionChartFullSymbol`: an
-  operator is determined modulo order `-∞` by its full symbols in the charts of a covering family.
-  This rests on the locality of the order `-∞`,
-  `TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_smul_comp_smul_mem`.
-* `TauCeti.hasSectionChartFullSymbol_sectionPatchedQuantization`: the patched quantization
-  `∑ᵢ Op_{eᵢ}(aᵢ)` (`TauCeti.sectionPatchedQuantization`) of a family `aᵢ`, for chart cutoffs `φᵢ`
-  adding up to `1` and cutoffs `ψᵢ` equal to `1` near the supports of the `φᵢ`, has the full symbol
-  `b` in every chart and pair of frames in which `b` is compatible with all the `aᵢ`. In
-  particular, for a compatible family, the patched quantization has the full symbol `aⱼ` in every
-  chart `eⱼ` of the family.
-* `TauCeti.sectionPatchedQuantization_sub_mem_sectionSmoothingPseudodifferentialOperators`:
+* {forward}`TauCeti.sub_mem_sectionSmoothingPseudodifferentialOperators_iff_hasSectionChartFullSymbol`:
+  an operator is determined modulo order $`-\infty` by its full symbols in the charts of a covering
+  family. This rests on the locality of the order $`-\infty`,
+  {name}`TauCeti.mem_sectionSmoothingPseudodifferentialOperators_of_forall_smul_comp_smul_mem`.
+* {forward}`TauCeti.hasSectionChartFullSymbol_sectionPatchedQuantization`: the patched quantization
+  $`\sum_i \operatorname{Op}_{e_i}(a_i)` ({name}`TauCeti.sectionPatchedQuantization`) of a family
+  $`a_i`, for chart cutoffs $`\varphi_i` adding up to $`1` and cutoffs $`\psi_i` equal to $`1` near
+  the supports of the $`\varphi_i`, has the full symbol $`b` in every chart and pair of frames in
+  which $`b` is compatible with all the $`a_i`. In particular, for a compatible family, the patched
+  quantization has the full symbol $`a_j` in every chart $`e_j` of the family.
+* {forward}`TauCeti.sectionPatchedQuantization_sub_mem_sectionSmoothingPseudodifferentialOperators`:
   the patched quantizations of two compatible families, mutually compatible, differ by an operator
-  of order `-∞`. Taking the same family twice, the patched quantization of a compatible family does
-  not depend on the partition of unity and the cutoffs modulo order `-∞`.
+  of order $`-\infty`. Taking the same family twice, the patched quantization of a compatible family
+  does not depend on the partition of unity and the cutoffs modulo order $`-\infty`.
 
-These are the bundle versions of `TauCeti.HasChartFullSymbol`, `TauCeti.IsChartSymbolCompatible`
-and their properties (`Manifold/FullSymbol/Basic.lean`), and the proofs follow theirs.
+These are the bundle versions of
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Basic")}`TauCeti.HasChartFullSymbol`,
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Basic")}`TauCeti.IsChartSymbolCompatible`
+and their properties
+({module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Basic`), and the proofs
+follow theirs.
 
 ## Main definitions
 
-* `TauCeti.HasSectionChartFullSymbol P he t hE t' hF a`: `a` is a full symbol of `P` in the chart
-  `e` and the frames `t`, `t'`, modulo order `-∞`.
-* `TauCeti.IsSectionChartSymbolCompatible`: two symbols, each in a chart and a pair of frames, agree
-  on the chart overlap modulo order `-∞`.
+* {forward}`TauCeti.HasSectionChartFullSymbol`: $`a` is a full symbol of $`P` in the chart $`e`
+  and the frames $`t`, $`t'`, modulo order $`-\infty`.
+* {forward}`TauCeti.IsSectionChartSymbolCompatible`: two symbols, each in a chart and a pair of
+  frames, agree on the chart overlap modulo order $`-\infty`.
 
 ## Main results
 
-* `TauCeti.HasSectionChartFullSymbol.isSectionChartSymbolCompatible`: the full symbols of one
-  operator in two charts and two pairs of frames are compatible.
-* `TauCeti.isSectionChartSymbolCompatible_iff_forall_isAsymptoticSum_frameChange_kuranishiTerm`:
+* {forward}`TauCeti.HasSectionChartFullSymbol.isSectionChartSymbolCompatible`: the full symbols of
+  one operator in two charts and two pairs of frames are compatible.
+* {forward}`TauCeti.isSectionChartSymbolCompatible_iff_forall_isAsymptoticSum_frameChange_kuranishiTerm`:
   compatibility is the complete change of coordinates and of frames of the full symbols, modulo
   smoothing symbols.
 
 ## References
 
-* L. Hörmander, *The Analysis of Linear Partial Differential Operators III*, §18.1, Theorem
+* L. Hörmander, _The Analysis of Linear Partial Differential Operators III_, §18.1, Theorem
   18.1.17 and Definition 18.1.20 (pseudodifferential operators between sections of vector bundles).
-* R. Melrose, *Introduction to Microlocal Analysis*, §5.3, Propositions 5.1 and 5.2.
-* M. Taylor, *Pseudodifferential Operators: Four Lectures at MSRI* (2008), Lecture I, §8.
+* R. Melrose, _Introduction to Microlocal Analysis_, §5.3, Propositions 5.1 and 5.2.
+* M. Taylor, _Pseudodifferential Operators: Four Lectures at MSRI_ (2008), Lecture I, §8.
 -/
 
 public section
@@ -112,13 +123,15 @@ variable {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (CoordinateSpa
 
 /-! ### Full symbols in a chart and frames -/
 
-/-- **A full symbol in a chart and frames.** Let `e` be a chart whose source lies in the base sets
-of trivializations `t` of `E` and `t'` of `F`. The classical symbol `a` with values in `V →L[ℂ] W`
-is a full symbol of the operator `P : Γ(E) → Γ(F)` in the chart `e` and the frames `t`, `t'`,
-modulo order `-∞`, when for all cutoffs `φ`, `ψ` with compact supports in the chart target the
-compression `s ↦ φ · P (ψ s)` differs from the chart quantization
-`s ↦ t'⁻¹ (φ · Op(a) (ψ · t(s ∘ e⁻¹))) ∘ e` by an operator of order `-∞`. The cutoffs are read on
-`M` through the chart and extended by `0`. -/
+/-- *A full symbol in a chart and frames.* Let {lean}`e` be a chart whose source lies in the base
+sets of trivializations {lean}`t` of {lean}`E` and {lean}`t'` of {lean}`F`. The classical symbol
+{lean}`a` with values in {lean}`V →L[ℂ] W` is a full symbol of the operator
+$`P : \Gamma(E) \to \Gamma(F)` in the chart {lean}`e` and the frames {lean}`t`, {lean}`t'`, modulo
+order $`-\infty`, when for all cutoffs $`\varphi`, $`\psi` with compact supports in the chart target
+the compression $`s \mapsto \varphi \cdot P(\psi s)` differs from the chart quantization
+$`s \mapsto t'^{-1} (\varphi \cdot \operatorname{Op}(a) (\psi \cdot t(s \circ e^{-1}))) \circ e` by
+an operator of order $`-\infty`. The cutoffs are read on {lean}`M` through the chart and extended by
+$`0`. -/
 def HasSectionChartFullSymbol
     (P : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯)
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
@@ -131,16 +144,19 @@ def HasSectionChartFullSymbol
           ((e.symm_image_tsupport_subset_source ψ).trans hE) a ∈
       sectionSmoothingPseudodifferentialOperators
 
-/-- **Compatible symbols in two charts and frames.** Let `e` be a chart whose source lies in the
-base sets of trivializations `t` of `E` and `t'` of `F`, and `e'` a chart whose source lies in the
-base sets of trivializations `t₂` of `E` and `t₂'` of `F`. The classical symbol `a` in `e`, `t`,
-`t'` and the classical symbol `a'` in `e'`, `t₂`, `t₂'` are compatible when their chart
-quantizations agree on the chart overlap modulo order `-∞`: for cutoffs `φ`, `ψ` in `e` and `ρ`,
-`τ` in `e'`, all read on `M`, the operators `ρ Op_e(a) τ` and `φ Op_{e'}(a') ψ`, where `Op_e(a)`
-is localized by `φ` and `ψ` and `Op_{e'}(a')` by `ρ` and `τ`, differ by an operator of order `-∞`.
-Both are the localization of the same operator to `φ ρ` on the left and `ψ τ` on the right. The
-full symbols of one operator in two charts are compatible
-(`TauCeti.HasSectionChartFullSymbol.isSectionChartSymbolCompatible`). -/
+/-- *Compatible symbols in two charts and frames.* Let {lean}`e` be a chart whose source lies in the
+base sets of trivializations {lean}`t` of {lean}`E` and {lean}`t'` of {lean}`F`, and {lean}`e'` a
+chart whose source lies in the base sets of trivializations {lean}`t₂` of {lean}`E` and {lean}`t₂'`
+of {lean}`F`. The classical symbol {lean}`a` in {lean}`e`, {lean}`t`, {lean}`t'` and the classical
+symbol {lean}`a'` in {lean}`e'`, {lean}`t₂`, {lean}`t₂'` are compatible when their chart
+quantizations agree on the chart overlap modulo order $`-\infty`: for cutoffs $`\varphi`, $`\psi` in
+{lean}`e` and $`\rho`, $`\tau` in {lean}`e'`, all read on {lean}`M`, the operators
+$`\rho \operatorname{Op}_e(a) \tau` and $`\varphi \operatorname{Op}_{e'}(a') \psi`, where
+$`\operatorname{Op}_e(a)` is localized by $`\varphi` and $`\psi` and $`\operatorname{Op}_{e'}(a')`
+by $`\rho` and $`\tau`, differ by an operator of order $`-\infty`. Both are the localization of the
+same operator to $`\varphi \rho` on the left and $`\psi \tau` on the right. The full symbols of one
+operator in two charts are compatible
+({forward}`TauCeti.HasSectionChartFullSymbol.isSectionChartSymbolCompatible`). -/
 def IsSectionChartSymbolCompatible
     (he : e ∈ IsManifold.maximalAtlas 𝓘(ℝ, CoordinateSpace n) ∞ M)
     (t : Trivialization V (π V E)) [MemTrivializationAtlas t] (hE : e.source ⊆ t.baseSet)
@@ -194,8 +210,8 @@ theorem isSectionChartSymbolCompatible_iff :
           sectionSmoothingPseudodifferentialOperators :=
   Iff.rfl
 
-/-- A full symbol of `P` is a full symbol of every operator differing from `P` by an operator of
-order `-∞`. -/
+/-- A full symbol of {lean}`P` is a full symbol of every operator differing from {lean}`P` by an
+operator of order $`-\infty`. -/
 theorem HasSectionChartFullSymbol.of_sub_mem (ha : HasSectionChartFullSymbol P he t hE t' hF a)
     (hPP' : P - P' ∈ sectionSmoothingPseudodifferentialOperators) :
     HasSectionChartFullSymbol P' he t hE t' hF a := fun φ ψ ↦ by
@@ -222,7 +238,7 @@ theorem hasSectionChartFullSymbol_zero :
   exact zero_mem _
 
 /-- A symbol is a full symbol of the zero operator in a chart and frames exactly when all its chart
-quantizations have order `-∞`. -/
+quantizations have order $`-\infty`. -/
 theorem hasSectionChartFullSymbol_zero_iff {a : ClassicalSymbol n V W m} :
     HasSectionChartFullSymbol (0 : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ]
         Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯) he t hE t' hF a ↔
@@ -233,8 +249,8 @@ theorem hasSectionChartFullSymbol_zero_iff {a : ClassicalSymbol n V W m} :
   simp only [hasSectionChartFullSymbol_iff, LinearMap.zero_comp, smul_zero, zero_sub,
     neg_mem_iff]
 
-/-- Full symbols in a chart and frames are additive: if `a` is a full symbol of `P` and `b` one of
-`Q`, then `a + b` is a full symbol of `P + Q`. -/
+/-- Full symbols in a chart and frames are additive: if {lean}`a` is a full symbol of {lean}`P` and
+{lean}`b` one of {lean}`Q`, then $`a + b` is a full symbol of $`P + Q`. -/
 theorem HasSectionChartFullSymbol.add
     {Q : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯}
     {a b : ClassicalSymbol n V W m} (ha : HasSectionChartFullSymbol P he t hE t' hF a)
@@ -244,8 +260,8 @@ theorem HasSectionChartFullSymbol.add
   rw [e.sectionChartQuantization_add, LinearMap.add_comp, smul_add, add_sub_add_comm]
   exact add_mem (hasSectionChartFullSymbol_iff.1 ha φ ψ) (hasSectionChartFullSymbol_iff.1 hb φ ψ)
 
-/-- Full symbols in a chart and frames are homogeneous: if `a` is a full symbol of `P`, then
-`c • a` is a full symbol of `c • P`. -/
+/-- Full symbols in a chart and frames are homogeneous: if {lean}`a` is a full symbol of {lean}`P`,
+then $`c \cdot a` is a full symbol of $`c \cdot P`. -/
 theorem HasSectionChartFullSymbol.smul {a : ClassicalSymbol n V W m}
     (ha : HasSectionChartFullSymbol P he t hE t' hF a) (c : ℂ) :
     HasSectionChartFullSymbol (c • P) he t hE t' hF (c • a) :=
@@ -282,9 +298,11 @@ theorem IsSectionChartSymbolCompatible.smul {a : ClassicalSymbol n V W m}
     LinearMap.smul_comp, smul_comm _ c, smul_comm _ c, ← smul_sub]
   exact Submodule.smul_mem _ c (isSectionChartSymbolCompatible_iff.1 h φ ψ ρ τ)
 
-/-- **A symbol is compatible with itself.** In a single chart and pair of frames, the operators
-`ρ Op(a) τ` localized by `φ` and `ψ` and `φ Op(a) ψ` localized by `ρ` and `τ` are equal: both are
-`s ↦ t'⁻¹ (φ ρ · Op(a) (ψ τ · t(s ∘ e⁻¹))) ∘ e`. -/
+/-- *A symbol is compatible with itself.* In a single chart and pair of frames, the operators
+$`\rho \operatorname{Op}(a) \tau` localized by {lean}`φ` and {lean}`ψ` and
+$`\varphi \operatorname{Op}(a) \psi` localized by {lean}`ρ` and {lean}`τ` are equal: both are
+$`s \mapsto t'^{-1} (\varphi \rho \cdot \operatorname{Op}(a) (\psi \tau \cdot t(s \circ e^{-1}))) \circ e`.
+-/
 theorem isSectionChartSymbolCompatible_self :
     IsSectionChartSymbolCompatible he t hE t' hF a he t hE t' hF a := fun φ ψ ρ τ ↦ by
   convert zero_mem (sectionSmoothingPseudodifferentialOperators (n := n) (M := M) (V := V)
@@ -307,10 +325,11 @@ theorem isSectionChartSymbolCompatible_self :
       OpenPartialHomeomorph.sectionChartQuantization_apply_of_notMem he t t' _ _ _ _ a _ hx,
       smul_zero, smul_zero]
 
-/-- **The full symbols of one operator in two charts are compatible.** If `a` is a full symbol of
-`P` in the chart `e` and frames `t`, `t'`, and `a'` a full symbol of `P` in the chart `e'` and
-frames `t₂`, `t₂'`, then `a` and `a'` agree on the chart overlap modulo order `-∞`: both
-localizations are `φ ρ P ψ τ` modulo order `-∞`. -/
+/-- *The full symbols of one operator in two charts are compatible.* If {lean}`a` is a full symbol
+of {lean}`P` in the chart {lean}`e` and frames {lean}`t`, {lean}`t'`, and {lean}`a'` a full symbol
+of {lean}`P` in the chart {lean}`e'` and frames {lean}`t₂`, {lean}`t₂'`, then {lean}`a` and
+{lean}`a'` agree on the chart overlap modulo order $`-\infty`: both localizations are
+$`\varphi \rho P \psi \tau` modulo order $`-\infty`. -/
 theorem HasSectionChartFullSymbol.isSectionChartSymbolCompatible
     (ha : HasSectionChartFullSymbol P he t hE t' hF a)
     (ha' : HasSectionChartFullSymbol P he' t₂ hE₂ t₂' hF₂ a') :
@@ -341,12 +360,13 @@ theorem HasSectionChartFullSymbol.isSectionChartSymbolCompatible
     (smul_mem_sectionSmoothingPseudodifferentialOperators
       (comp_smul_mem_sectionSmoothingPseudodifferentialOperators (ha φ ψ) T) R)
 
-/-- **An operator between bundles is determined by its full symbols modulo order `-∞`.** Let `e`
-be a family of charts of the maximal atlas whose sources cover `M`, each source lying in the base
-sets of trivializations `tᵢ` of `E` and `t'ᵢ` of `F`, and let `P` be a classical pseudodifferential
-operator with full symbol `aᵢ` in each chart `eᵢ` and frames `tᵢ`, `t'ᵢ`. A classical
-pseudodifferential operator `P'` of the same order differs from `P` by an operator of order `-∞`
-exactly when it has the same full symbols. -/
+/-- *An operator between bundles is determined by its full symbols modulo order $`-\infty`.* Let
+{lean}`e` be a family of charts of the maximal atlas whose sources cover {lean}`M`, each source
+lying in the base sets of trivializations $`t_i` of {lean}`E` and $`t'_i` of {lean}`F`, and let
+{lean}`P` be a classical pseudodifferential operator with full symbol $`a_i` in each chart $`e_i`
+and frames $`t_i`, $`t'_i`. A classical pseudodifferential operator {lean}`P'` of the same order
+differs from {lean}`P` by an operator of order $`-\infty` exactly when it has the same full symbols.
+-/
 theorem sub_mem_sectionSmoothingPseudodifferentialOperators_iff_hasSectionChartFullSymbol
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     (hP : P ∈ sectionClassicalPseudodifferentialOperators m')
@@ -375,9 +395,10 @@ section CoordinateChange
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
   [ContMDiffVectorBundle ∞ W F 𝓘(ℝ, CoordinateSpace n)] in
-/-- The compression to the chart `e'` and the frames `t₂`, `t₂'` of the localization `ρ Q τ` of an
-operator `Q`, by cutoffs `ρ₀` and `τ₀` equal to `1` on the supports of `ρ` and `τ`, is the
-compression of `Q` by `ρ` and `τ`. -/
+/-- The compression to the chart {lean}`e'` and the frames {lean}`t₂`, {lean}`t₂'` of the
+localization $`\rho Q \tau` of an operator {lean}`Q`, by cutoffs {lean}`ρ₀` and {lean}`τ₀` equal to
+$`1` on the supports of {lean}`ρ` and {lean}`τ`, is the compression of {lean}`Q` by {lean}`ρ` and
+{lean}`τ`. -/
 private theorem smul_continuousLinearMapAt_smul_comp_smul_apply
     {ρ τ ρ₀ τ₀ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hρ₀ : ∀ y ∈ tsupport ρ, ρ₀ y = 1)
     (hτ₀ : ∀ y ∈ tsupport τ, τ₀ y = 1)
@@ -397,10 +418,12 @@ private theorem smul_continuousLinearMapAt_smul_comp_smul_apply
   · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hy (ρ.tsupport_subset h),
       image_eq_zero_of_notMem_tsupport fun h ↦ hy (ρ₀.tsupport_subset h)]
 
-/-- The compression `Φ (a' # Ψ)` of `a'` by the overlap cutoffs `Φ = ρ · (φ ∘ κ)` and
-`Ψ = τ · (ψ ∘ κ)`, where `κ = e ∘ e'⁻¹`, quantizes to the compression to the chart `e'` and the
-frames `t₂`, `t₂'`, by cutoffs `ρ₀` and `τ₀` equal to `1` on the supports of `ρ` and `τ`, of the
-localization `φ Op_{e'}(a') ψ` compared by `TauCeti.IsSectionChartSymbolCompatible`. -/
+/-- The compression $`\Phi (a' \# \Psi)` of {lean}`a'` by the overlap cutoffs
+$`\Phi = \rho \cdot (\varphi \circ \kappa)` and $`\Psi = \tau \cdot (\psi \circ \kappa)`, where
+$`\kappa = e \circ e'^{-1}`, quantizes to the compression to the chart {lean}`e'` and the frames
+{lean}`t₂`, {lean}`t₂'`, by cutoffs {lean}`ρ₀` and {lean}`τ₀` equal to $`1` on the supports of
+{lean}`ρ` and {lean}`τ`, of the localization $`\varphi \operatorname{Op}_{e'}(a') \psi` compared by
+{name}`TauCeti.IsSectionChartSymbolCompatible`. -/
 private theorem quantizeSchwartzValue_compress_overlapCutoff (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     {ρ τ ρ₀ τ₀ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hρ₀ : ∀ y ∈ tsupport ρ, ρ₀ y = 1)
     (hτ₀ : ∀ y ∈ tsupport τ, τ₀ y = 1) (u : 𝓢(CoordinateSpace n, V)) (y : CoordinateSpace n) :
@@ -451,8 +474,9 @@ private theorem quantizeSchwartzValue_compress_overlapCutoff (φ ψ : 𝓓(⟨e.
   · simp [image_eq_zero_of_notMem_tsupport fun h ↦ hy (ρ.tsupport_subset h),
       image_eq_zero_of_notMem_tsupport fun h ↦ hy (ρ₀.tsupport_subset h)]
 
-/-- The localizations compared by `TauCeti.IsSectionChartSymbolCompatible` are unchanged by cutoffs
-`ρ₀` and `τ₀` in the chart `e'` equal to `1` on the supports of `ρ` and `τ`. -/
+/-- The localizations compared by {name}`TauCeti.IsSectionChartSymbolCompatible` are unchanged by
+cutoffs {lean}`ρ₀` and {lean}`τ₀` in the chart {lean}`e'` equal to $`1` on the supports of {lean}`ρ`
+and {lean}`τ`. -/
 private theorem smul_sub_comp_smul_eq (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ))
     {ρ τ ρ₀ τ₀ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)} (hρ₀ : ∀ y ∈ tsupport ρ, ρ₀ y = 1)
     (hτ₀ : ∀ y ∈ tsupport τ, τ₀ y = 1)
@@ -523,10 +547,12 @@ private theorem smul_sub_comp_smul_eq (φ ψ : 𝓓(⟨e.target, e.open_target�
   rw [hT, hin, smul_smul, mul_comm (e'.complexCutoffPullback he' ρ₀ 1 p), hR,
     smul_comm (e'.complexCutoffPullback he' ρ₀ 1 p), hout]
 
-/-- The compression to the chart `e'` and the frames `t₂`, `t₂'`, by cutoffs `ρ₀` and `τ₀` equal to
-`1` on the supports of `ρ` and `τ`, of the difference of the two localizations compared by
-`TauCeti.IsSectionChartSymbolCompatible` is `Op(b - Φ (a' # Ψ))`, whenever `Op(b)` is the
-compression of the chart quantization `Op_e(a)` to `e'`, `t₂`, `t₂'` by `ρ` and `τ`. -/
+/-- The compression to the chart {lean}`e'` and the frames {lean}`t₂`, {lean}`t₂'`, by cutoffs
+{lean}`ρ₀` and {lean}`τ₀` equal to $`1` on the supports of {lean}`ρ` and {lean}`τ`, of the
+difference of the two localizations compared by {name}`TauCeti.IsSectionChartSymbolCompatible` is
+$`\operatorname{Op}(b - \Phi (a' \# \Psi))`, whenever $`\operatorname{Op}(b)` is the compression of
+the chart quantization $`\operatorname{Op}_e(a)` to {lean}`e'`, {lean}`t₂`, {lean}`t₂'` by {lean}`ρ`
+and {lean}`τ`. -/
 private theorem quantizeSchwartzValue_sub_compress_eq (hm' : m' ≤ m)
     (φ ψ : 𝓓(⟨e.target, e.open_target⟩, ℝ)) {ρ τ ρ₀ τ₀ : 𝓓(⟨e'.target, e'.open_target⟩, ℝ)}
     (hρ₀ : ∀ y ∈ tsupport ρ, ρ₀ y = 1) (hτ₀ : ∀ y ∈ tsupport τ, τ₀ y = 1) {b : Symbol n V W m}
@@ -566,27 +592,33 @@ private theorem quantizeSchwartzValue_sub_compress_eq (hm' : m' ≤ m)
     ← hop, quantizeSchwartzValue_compress_overlapCutoff (t₂ := t₂) (t₂' := t₂') (hE₂ := hE₂)
       (hF₂ := hF₂) φ ψ hρ₀ hτ₀]
 
-/-- **Compatibility is the complete change of coordinates and of frames of the full symbols.** Let
-`a` and `a'` be classical symbols of orders `m` and `m' ≤ m` in the charts `e` and `e'`, with the
-frames `t`, `t'` over the source of `e` and `t₂`, `t₂'` over that of `e'`, and `κ = e ∘ e'⁻¹` the
-transition map. Then `a` and `a'` are compatible (`TauCeti.IsSectionChartSymbolCompatible`) exactly
-when, for all cutoffs `φ`, `ψ` in `e` and `ρ`, `τ` in `e'`, with the overlap cutoffs
-`Φ = ρ · (φ ∘ κ)` and `Ψ = τ · (ψ ∘ κ)` (`OpenPartialHomeomorph.overlapCutoff`), the compression
-`Φ (a' # Ψ)` of `a'` (`TauCeti.Symbol.compress`) has the asymptotic expansion
+/-- *Compatibility is the complete change of coordinates and of frames of the full symbols.* Let
+{lean}`a` and {lean}`a'` be classical symbols of orders {lean}`m` and $`m' \le m` in the charts
+{lean}`e` and {lean}`e'`, with the frames {lean}`t`, {lean}`t'` over the source of {lean}`e` and
+{lean}`t₂`, {lean}`t₂'` over that of {lean}`e'`, and $`\kappa = e \circ e'^{-1}` the transition map.
+Then {lean}`a` and {lean}`a'` are compatible ({name}`TauCeti.IsSectionChartSymbolCompatible`)
+exactly when, for all cutoffs $`\varphi`, $`\psi` in {lean}`e` and $`\rho`, $`\tau` in {lean}`e'`,
+with the overlap cutoffs $`\Phi = \rho \cdot (\varphi \circ \kappa)` and
+$`\Psi = \tau \cdot (\psi \circ \kappa)` ({name}`OpenPartialHomeomorph.overlapCutoff`), the
+compression $`\Phi (a' \# \Psi)` of {lean}`a'` ({name}`TauCeti.Symbol.compress`) has the asymptotic
+expansion
 
-`Φ (a' # Ψ) ∼ ∑ₖ H ((Φ Tₖ(a)) # G)`, `Tₖ(a) = TauCeti.kuranishiTerm κ Ψ a k`.
+$`\Phi (a' \# \Psi) \sim \sum_k H ((\Phi T_k(a)) \# G)`, $`T_k(a)` = {name}`TauCeti.kuranishiTerm`
+applied to $`\kappa`, $`\Psi`, $`a`, $`k`.
 
-Here `Tₖ(a)` is the term of order `m - k` of the change of coordinates of `a` by `κ`, and
-`H ((Φ Tₖ(a)) # G)` its frame change (`TauCeti.Symbol.frameChange`) by the cut-off transitions
-`H(y) = χ(y) t₂' t'⁻¹` and `G(y) = χ'(y) t t₂⁻¹` at `e'⁻¹ y`
-(`OpenPartialHomeomorph.cutoffCoordChange`), for any cutoffs `χ`, `χ'` in `e'` with
-`e'⁻¹(supp χ)`, `e'⁻¹(supp χ')` in the source of `e`, equal to `1` on the supports of `Φ` and `Ψ`.
-So on the chart overlap the two full symbols are related by the complete coordinate and frame
-transformation expansions, modulo smoothing symbols. The terms are those of the full symbol of
-`Op_e(a)` read in `e'`, `t₂`, `t₂'`
-(`OpenPartialHomeomorph.exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization`).
+Here $`T_k(a)` is the term of order $`m - k` of the change of coordinates of {lean}`a` by $`\kappa`,
+and $`H ((\Phi T_k(a)) \# G)` its frame change ({name}`TauCeti.Symbol.frameChange`) by the cut-off
+transitions $`H(y) = \chi(y) t_2' t'^{-1}` and $`G(y) = \chi'(y) t t_2^{-1}` at $`e'^{-1} y`
+({name}`OpenPartialHomeomorph.cutoffCoordChange`), for any cutoffs $`\chi`, $`\chi'` in {lean}`e'`
+with $`e'^{-1}(\operatorname{supp}(\chi))`, $`e'^{-1}(\operatorname{supp}(\chi'))` in the source of
+{lean}`e`, equal to $`1` on the supports of $`\Phi` and $`\Psi`. So on the chart overlap the two
+full symbols are related by the complete coordinate and frame transformation expansions, modulo
+smoothing symbols. The terms are those of the full symbol of $`\operatorname{Op}_e(a)` read in
+{lean}`e'`, {lean}`t₂`, {lean}`t₂'`
+({name}`OpenPartialHomeomorph.exists_isAsymptoticSum_quantizeSchwartzValue_eq_sectionChartQuantization`).
 This is the bundle version of
-`TauCeti.isChartSymbolCompatible_iff_forall_isAsymptoticSum_kuranishiTerm`. -/
+{name (scope := "TauCeti.Analysis.Pseudodifferential.Manifold.FullSymbol.Basic")}`TauCeti.isChartSymbolCompatible_iff_forall_isAsymptoticSum_kuranishiTerm`.
+-/
 theorem isSectionChartSymbolCompatible_iff_forall_isAsymptoticSum_frameChange_kuranishiTerm
     (hm' : m' ≤ m) :
     IsSectionChartSymbolCompatible he t hE t' hF a he' t₂ hE₂ t₂' hF₂ a' ↔
@@ -667,8 +699,9 @@ variable {ι : Type*} {e : ι → OpenPartialHomeomorph M (CoordinateSpace n)}
   (φ ψ : ∀ i, 𝓓(⟨(e i).target, (e i).open_target⟩, ℝ)) (a : ι → ClassicalSymbol n V W m)
   (hS : LocallyFinite fun i ↦ (e i).symm '' (tsupport (φ i) ∪ tsupport (ψ i)))
 
-/-- The outputs of `ρ (φᵢ Op_{eᵢ}(aᵢ) ψᵢ) τ - φᵢ C` are supported in
-`eᵢ⁻¹(supp φᵢ ∪ supp ψᵢ)`, for any operator `C`. -/
+/-- The outputs of $`\rho (\varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i) \tau - \varphi_i C` are
+supported in $`e_i^{-1}(\operatorname{supp}(\varphi_i) \cup \operatorname{supp}(\psi_i))`, for any
+operator {lean}`C`. -/
 private theorem tsupport_smul_sectionChartQuantization_comp_smul_sub_subset (i : ι)
     (C : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯)
     (R T : C^∞⟮𝓘(ℝ, CoordinateSpace n), M; 𝓘(ℝ, ℂ), ℂ⟯)
@@ -692,8 +725,9 @@ private theorem tsupport_smul_sectionChartQuantization_comp_smul_sub_subset (i :
       hx (tsupport_sectionChartQuantization_subset_union he t t' hE hF φ ψ a i _ h),
     smul_zero, zero_smul, sub_zero]
 
-/-- At a point, `ρ Q τ - C` is the locally finite sum of the operators
-`ρ (φᵢ Op_{eᵢ}(aᵢ) ψᵢ) τ - φᵢ C`, for any operator `C`, since the `φᵢ` add up to `1`. -/
+/-- At a point, $`\rho Q \tau - C` is the locally finite sum of the operators
+$`\rho (\varphi_i \operatorname{Op}_{e_i}(a_i) \psi_i) \tau - \varphi_i C`, for any operator
+{lean}`C`, since the $`\varphi_i` add up to $`1`. -/
 private theorem smul_sectionPatchedQuantization_comp_smul_sub_apply
     (hφ : ∀ x, ∑ᶠ i, (e i).complexCutoffPullback (he i) (φ i) 1 x = 1)
     (C : Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); V, E⟯ →ₗ[ℂ] Cₛ^∞⟮𝓘(ℝ, CoordinateSpace n); W, F⟯)
@@ -727,14 +761,15 @@ private theorem smul_sectionPatchedQuantization_comp_smul_sub_apply
     sectionPatchedQuantization_apply]
   rw [finsum_sub_distrib h₁ h₂, ← finsum_smul' hΦ, hφ x, one_smul, smul_finsum' _ h₀]
 
-/-- **The patched quantization has the compatible full symbols.** Let `φᵢ` be cutoffs in charts
-`eᵢ`, whose sources lie in the base sets of trivializations `tᵢ` of `E` and `t'ᵢ` of `F`, with
-pullbacks to `M` adding up to `1`, `ψᵢ` cutoffs equal to `1` near the supports of the `φᵢ`, with
-locally finite chart preimages, and `aᵢ` classical symbols of order `m`. If a symbol `b` in a chart
-`e₀` and frames `t₀`, `t₀'` is compatible with every `aᵢ`, then `b` is a full symbol of the patched
-quantization `Q = ∑ᵢ Op_{eᵢ}(aᵢ)` in `e₀`, `t₀`, `t₀'`. In particular, if the `aᵢ` form a
-compatible family, then `Q` has the full symbol `aⱼ` in every chart `eⱼ` and frames `tⱼ`, `t'ⱼ`
-of the family. -/
+/-- *The patched quantization has the compatible full symbols.* Let $`\varphi_i` be cutoffs in
+charts $`e_i`, whose sources lie in the base sets of trivializations $`t_i` of {lean}`E` and $`t'_i`
+of {lean}`F`, with pullbacks to {lean}`M` adding up to $`1`, $`\psi_i` cutoffs equal to $`1` near
+the supports of the $`\varphi_i`, with locally finite chart preimages, and $`a_i` classical symbols
+of order {lean}`m`. If a symbol {lean}`b` in a chart {lean}`e₀` and frames {lean}`t₀`, {lean}`t₀'`
+is compatible with every $`a_i`, then {lean}`b` is a full symbol of the patched quantization
+$`Q = \sum_i \operatorname{Op}_{e_i}(a_i)` in {lean}`e₀`, {lean}`t₀`, {lean}`t₀'`. In particular, if
+the $`a_i` form a compatible family, then $`Q` has the full symbol $`a_j` in every chart $`e_j` and
+frames $`t_j`, $`t'_j` of the family. -/
 theorem hasSectionChartFullSymbol_sectionPatchedQuantization
     (hφ : ∀ x, ∑ᶠ i, (e i).complexCutoffPullback (he i) (φ i) 1 x = 1)
     (hψ : ∀ i, ∀ᶠ y in 𝓝ˢ (tsupport (φ i)), ψ i y = 1)
@@ -796,15 +831,16 @@ theorem hasSectionChartFullSymbol_sectionPatchedQuantization
         sectionSmoothingPseudodifferentialOperators_le_sectionClassicalPseudodifferentialOperators
           m'' (hD i)) hDS hprop
 
-/-- **Independence of the atlas, the frames, the partition and the cutoffs.** Let
-`Q = ∑ᵢ Op_{eᵢ}(aᵢ)` and `Q' = ∑ₖ Op_{e'ₖ}(a'ₖ)` be the patched quantizations between the bundles
-of two families of classical symbols of order `m`, each for chart cutoffs `φᵢ`, `φ'ₖ` adding up to
-`1`, cutoffs `ψᵢ`, `ψ'ₖ` equal to `1` near their supports, and frames over the chart sources. If
-the first family is compatible and each `a'ₖ` is compatible with each `aᵢ`, then `Q - Q'` has
-order `-∞`. Both operators have the full symbol `aᵢ` in every chart `eᵢ` and frames `tᵢ`, `t'ᵢ`
-(`TauCeti.hasSectionChartFullSymbol_sectionPatchedQuantization`), and these charts cover `M`.
-Taking the same compatible family twice, its patched quantization does not depend on the partition
-of unity and the cutoffs, modulo order `-∞`. -/
+/-- *Independence of the atlas, the frames, the partition and the cutoffs.* Let
+$`Q = \sum_i \operatorname{Op}_{e_i}(a_i)` and $`Q' = \sum_k \operatorname{Op}_{e'_k}(a'_k)` be the
+patched quantizations between the bundles of two families of classical symbols of order {lean}`m`,
+each for chart cutoffs $`\varphi_i`, $`\varphi'_k` adding up to $`1`, cutoffs $`\psi_i`, $`\psi'_k`
+equal to $`1` near their supports, and frames over the chart sources. If the first family is
+compatible and each $`a'_k` is compatible with each $`a_i`, then $`Q - Q'` has order $`-\infty`.
+Both operators have the full symbol $`a_i` in every chart $`e_i` and frames $`t_i`, $`t'_i`
+({name}`TauCeti.hasSectionChartFullSymbol_sectionPatchedQuantization`), and these charts cover
+{lean}`M`. Taking the same compatible family twice, its patched quantization does not depend on the
+partition of unity and the cutoffs, modulo order $`-\infty`. -/
 theorem sectionPatchedQuantization_sub_mem_sectionSmoothingPseudodifferentialOperators
     [IsManifold 𝓘(ℝ, CoordinateSpace n) ∞ M]
     (hφ : ∀ x, ∑ᶠ i, (e i).complexCutoffPullback (he i) (φ i) 1 x = 1)

@@ -12,41 +12,48 @@ import TauCeti.Geometry.Manifold.DifferentialOperator.Codifferential.FormalAdjoi
 import TauCeti.Geometry.Manifold.DifferentialOperator.FormalAdjoint.Complexification
 import TauCeti.Geometry.Manifold.Riemannian.VolumeDensity.SmoothDensity
 import TauCeti.Geometry.Manifold.VectorBundle.Riemannian.Complexification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Setup for the Hodge theory of the complexified de Rham complex
 
 This file collects what the files
-`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Basic`,
-`...Hodge.Cohomology`, `...Hodge.Ends` and `...Hodge.Green` share when they apply the smooth Hodge
-theory of elliptic complexes
-(`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic`) to the
-complexified de Rham complex of a compact oriented Riemannian manifold `M` modelled on `ℝⁿ`, of
-dimension `m`. The applications are split over several files, which compile in parallel, because
-each of them triggers expensive definitional unfolding.
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Basic`,
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Cohomology`,
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Ends`
+and
+{module -checked}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.DeRham.Hodge.Green`
+share when they apply the smooth Hodge theory of elliptic complexes
+({module}`TauCeti.Analysis.Pseudodifferential.Manifold.VectorBundle.Elliptic.SmoothHodge.Basic`) to
+the complexified de Rham complex of a compact oriented Riemannian manifold $`M` modelled on
+$`\mathbb{R}^n`, of dimension $`m`. The applications are split over several files, which compile in
+parallel, because each of them triggers expensive definitional unfolding.
 
-In the namespace `TauCeti.DeRhamHodge`, it provides:
+In the namespace TauCeti.DeRhamHodge, it provides:
 
-* a scoped instance reading the smooth metric of `TM` as a continuous one;
-* `TauCeti.DeRhamHodge.gramMetric`, the Gram metric of `j`-forms, whose complexification is the
-  Hermitian metric of `ℂ ⊗ Λʲ T*M`;
-* the facts about the complexified Hodge Laplacian, `d_ℂ` and `d*_ℂ` that every application needs,
-  in intermediate degrees and, with the zero operator in place of the missing neighbour, in degree
-  `0` and in the top degree.
+* a scoped instance reading the smooth metric of $`TM` as a continuous one;
+* {forward}`TauCeti.DeRhamHodge.gramMetric`, the Gram metric of $`j`-forms, whose complexification
+  is the Hermitian metric of $`\mathbb{C} \otimes \Lambda^j(T)\cdot M`;
+* the facts about the complexified Hodge Laplacian, $`d_{\mathbb{C}}` and $`d^*_{\mathbb{C}}` that
+  every application needs, in intermediate degrees and, with the zero operator in place of the
+  missing neighbour, in degree $`0` and in the top degree.
 
-Each of these files, this one included, declares the local tactic `complexified_gram_metrics n M`,
-which installs the measurable structure of `M` and the Hermitian metrics of the bundles
-`ℂ ⊗ Λʲ T*M` in the local context before an application of the elliptic theory; library code
-may not export macros, so the tactic is repeated in each file.
+Each of these files, this one included, declares the local
+tactic {lit}`complexified_gram_metrics n M`,
+which installs the measurable structure of $`M` and the Hermitian metrics of the bundles
+$`\mathbb{C} \otimes \Lambda^j(T)\cdot M` in the local context before an application of the elliptic
+theory; library code may not export macros, so the tactic is repeated in each file.
 
-It also proves that exact complex forms meet coclosed ones trivially, in the namespace `TauCeti`:
-`disjoint_range_complexifyLinearMap_mextDerivSection_ker_complexifyLinearMap_codifferentialSection`.
+It also proves that exact complex forms meet coclosed ones trivially, in the namespace TauCeti:
+{forward (full := TauCeti.disjoint_range_complexifyLinearMap_mextDerivSection_ker_complexifyLinearMap_codifferentialSection)}`disjoint_range_complexifyLinearMap_mextDerivSection_ker_complexifyLinearMap_codifferentialSection`.
 
 ## References
 
-* M. F. Atiyah, I. M. Singer, *The index of elliptic operators: I*, Ann. of Math. 87 (1968),
+* M. F. Atiyah, I. M. Singer, _The index of elliptic operators: I_, Ann. of Math. 87 (1968),
   §7, pp. 520–522 (elliptic complexes, the de Rham complex and its cohomology).
-* R. O. Wells, *Differential Analysis on Complex Manifolds*, 3rd ed., Springer GTM 65 (2008),
+* R. O. Wells, _Differential Analysis on Complex Manifolds_, 3rd ed., Springer GTM 65 (2008),
   Chapter IV, §5 (Hodge theory of elliptic complexes).
 -/
 
@@ -80,16 +87,18 @@ scoped instance instIsContinuousRiemannianBundleTangentSpace :
 section Metric
 
 variable (M) in
-/-- The Gram metric of `j`-forms, as a smooth Riemannian metric on `Λʲ T*M`. Its complexification
-is the Hermitian metric of `ℂ ⊗ Λʲ T*M` used in the Hodge theory files. -/
+/-- The Gram metric of {lean}`j`-forms, as a smooth Riemannian metric on $`\Lambda^j(T)\cdot M`. Its
+complexification is the Hermitian metric of $`\mathbb{C} \otimes \Lambda^j(T)\cdot M` used in the
+Hodge theory files. -/
 abbrev gramMetric (j : ℕ) :
     ContMDiffRiemannianMetric I₀ ∞ (CoordinateSpace n [⋀^Fin j]→L[ℝ] ℝ)
       (fun x : M ↦ TangentSpace I₀ x [⋀^Fin j]→L[ℝ] ℝ) :=
   alternatingFormRiemannianMetric (CoordinateSpace n) I₀ (fun x : M ↦ TangentSpace I₀ x) ∞ j
 
 omit [CompactSpace M] in
-/-- The Laplacian `d_ℂ d*_ℂ + d*_ℂ d_ℂ` of the complexified de Rham complex at `ℂ ⊗ Λᵏ⁺¹ T*M`, the
-complexified Hodge Laplacian, is elliptic of order `2 * 1`. -/
+/-- The Laplacian $`d_{\mathbb{C}} d^*_{\mathbb{C}} + d^*_{\mathbb{C}} d_{\mathbb{C}}` of the
+complexified de Rham complex at $`\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M`, the complexified
+Hodge Laplacian, is elliptic of order $`2 \cdot 1`. -/
 theorem isSectionClassicalElliptic_complexifiedDeRhamLaplacian
     (hkl : k + 1 + (l + 1) = m) (hkl' : k + 1 + 1 + l = m) :
     IsSectionClassicalElliptic (2 * 1)
@@ -106,8 +115,8 @@ end Metric
 /-! ### The ends of the complex, with the zero operator as missing neighbour -/
 
 omit [CompactSpace M] in
-/-- On functions, the Laplacian `0 + d*_ℂ d_ℂ` of the complexified de Rham complex, extended by
-the zero operator on the left, is elliptic of order `2 * 1`. -/
+/-- On functions, the Laplacian $`0 + d^*_{\mathbb{C}} d_{\mathbb{C}}` of the complexified de Rham
+complex, extended by the zero operator on the left, is elliptic of order $`2 \cdot 1`. -/
 theorem isSectionClassicalElliptic_zero_add_comp (hkl : 0 + (l + 1) = m)
     (hkl' : 0 + 1 + l = m) :
     IsSectionClassicalElliptic (2 * 1)
@@ -122,8 +131,8 @@ theorem isSectionClassicalElliptic_zero_add_comp (hkl : 0 + (l + 1) = m)
   exact isSectionClassicalElliptic_complexifyLinearMap_hodgeLaplacianSection o hkl
 
 omit [CompactSpace M] in
-/-- In the top degree, the Laplacian `d_ℂ d*_ℂ + 0` of the complexified de Rham complex, extended
-by the zero operator on the right, is elliptic of order `2 * 1`. -/
+/-- In the top degree, the Laplacian $`d_{\mathbb{C}} d^*_{\mathbb{C}} + 0` of the complexified de
+Rham complex, extended by the zero operator on the right, is elliptic of order $`2 \cdot 1`. -/
 theorem isSectionClassicalElliptic_comp_add_zero (hkl : k + 1 + 0 = m) :
     IsSectionClassicalElliptic (2 * 1)
       (complexifyLinearMap (mextDerivSection I₀ M k) ∘ₗ
@@ -174,9 +183,10 @@ local macro "complexified_gram_metrics " n:term:max M:term:max : tactic => `(tac
         𝓘(ℝ, CoordinateSpace $n) := hCM j
   have _ (j : ℕ) := (gramMetric (n := $n) $M j).continuousFiberNorm_complexification))
 
-/-- **Exact complex forms meet coclosed ones trivially.** On a compact oriented Riemannian manifold
-of dimension `m = k + 1 + l`, a smooth section of `ℂ ⊗ Λᵏ⁺¹ T*M` in the range of `d_ℂ` and killed by
-`d*_ℂ` vanishes, since `d*_ℂ` is the formal adjoint of `d_ℂ`. -/
+/-- *Exact complex forms meet coclosed ones trivially.* On a compact oriented Riemannian manifold of
+dimension $`m = k + 1 + l`, a smooth section of $`\mathbb{C} \otimes \Lambda^{k+1}(T)\cdot M` in the
+range of $`d_{\mathbb{C}}` and killed by $`d^*_{\mathbb{C}}` vanishes, since $`d^*_{\mathbb{C}}` is
+the formal adjoint of $`d_{\mathbb{C}}`. -/
 theorem
   disjoint_range_complexifyLinearMap_mextDerivSection_ker_complexifyLinearMap_codifferentialSection
     (hkl : k + 1 + l = m) :
